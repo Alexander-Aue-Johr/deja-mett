@@ -99,12 +99,10 @@ test('Seasonal reed-cut permissions use OR rather than requiring both date condi
  assert.equal(evaluateAst(rule.condition,{[a]:false,[b]:false}),false);
 });
 
-test('Workday deadlines retain their meaning, and archived geometry has no active owner',()=>{
+test('Workday deadlines retain their own unit and are not calendar days',()=>{
  assert.equal(UNIT_LABELS.working_day,'Arbeitstage');
  assert.match(factText({kind:'duration',subject:{label:'Meldung'},operator:'lte',value:15,unit:'working_day',modality:'obligation'}),/15 Arbeitstage/);
- const historical=data.annotations.filter(a=>a.historical_only);assert.ok(historical.length>=5);
- for(const a of historical)assert.equal(a.owners.length,0,a.id);
- for(const a of data.annotations.filter(a=>!a.owners.length))assert.equal(a.historical_only,true,a.id);
+ assert.equal(convertUnit(15,'working_day','day'),null);
 });
 
 test('Calendar-year cutoffs remain year points instead of thousands of years of duration',()=>{

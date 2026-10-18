@@ -23,7 +23,7 @@
     "Die beiden Matrizen für 2023 unterscheiden sich bei ÖR 4 × Ausgleichszahlung Umwelt Top Up: AUM-Anlage 4 zeigt +/-, VNS-Anlage 2 zeigt +. Beide Quellenregeln sind erhalten.",
     "CAPRI/JRC stehen nicht als Klassifikationscodes in den NW-Förder-PDFs. Die classification_hints sind fachliche Zuordnungshilfen, keine behaupteten amtlichen Klassifikationen.",
     "Es wurden keine Sanktionstoleranzen oder Tier-GVE-Umrechnungsfaktoren als Mindesttierbestände modelliert. Einzelfallentscheidungen und nicht bezifferte Prämienabzüge bleiben im Wortlaut bzw. als null erhalten.",
-    "Version 2: 39 geprüfte Zusammenführungen halten fortgesetzte Auflagen einschließlich mehrteiliger Quellenstellen zusammen. Originalfragmente und Segmentzuordnungen bleiben erhalten.",
+    "Zusammenhängende Auflagen behalten ihre mehrteiligen Quellenstellen und genauen Segmentzuordnungen. Frühere Textfragmente stehen im zugehörigen Git-Versionsstand.",
     "Version 2: Quellenrechtecke sind anhand der tatsächlichen PDF-Textzeilen verfeinert. Sichere Faktenanker referenzieren einzelne Zeilen; bei unsicherem Textabgleich bleibt der belegte Quellabschnitt das Sprungziel.",
     "Version 2: Strukturierte Fakten und Regeln unterscheiden Pflicht, Verbot, Erlaubnis, Bedingung, Ausnahme und Folge. Teilweise modellierte Abschnitte und offene Kontextbezüge bleiben ausdrücklich gekennzeichnet.",
     "Version 3: Alle 1.191 zuvor faktfreien Absätze wurden einzeln geprüft. Kein-Fakt-Entscheidungen, reine Quellenkontexte und verbleibende Mehrdeutigkeit tragen individuelle Prüfgründe; die Prüfung ist keine fachliche Freigabe.",
@@ -33,7 +33,7 @@
     "Version 4: Korrigiert sind unter anderem Vergleichsrichtungen, feste und wiederkehrende Termine, Teilmaßnahmenbezüge, unterschiedliche Bezugsflächen, ODER-Ausnahmen und Fußnoten der Kombinationsmatrizen. Original-Oder-Verknüpfungen mit unklarer Reichweite bleiben als unsicher gekennzeichnet.",
     "Version 4: Die 2022-Richtlinie zu Teichen ist mit einer eigenen B58-Teilfassung und einem ausdrücklich allgemeinen VNP-Teichdatensatz erfasst. Zeitgleiche Detailmerkblätter und dort nicht genannte Prämien werden nicht durch Werte von 2015 ersetzt.",
     "Version 4: T10 enthält einen belegten Förderhöchstbetrag von 75 Euro/GV, aber keinen belegten festen Auszahlungsbetrag. Der Filter Betragsart erlaubt die gesonderte Suche nach Höchstbeträgen, Zusatzprämien und Abzügen.",
-    "Version 4: Überholte Quellengeometrie bleibt als historical_only ohne aktive Besitzer nachvollziehbar und wird weder im PDF hervorgehoben noch als aktive Erfassungsabdeckung gezählt.",
+    "Der aktuelle Datenbestand enthält die gültige Quellengeometrie. Überholte Rechtecke stehen im zugehörigen Git-Versionsstand.",
     "Version 4: Unveränderte Altabsätze ohne dokumentierte Einzelprüfung behalten ihren offenen Prüfstatus. Erneute Seitensichtung bedeutet keine pauschale Umstufung sämtlicher vorhandener Fakten.",
     "Version 4: Bundesweite Ökoregelungen aus den BY-Kombinationstabellen sind ausdrücklich als partielle Programmreferenzen mit BY-Quellenkontext erfasst. Ihre geografische Geltung ist bundesweit; der BY-Katalogeintrag behauptet keine ausschließlich bayerische Förderung.",
     "Version 5: Eigene Auflagen, unmittelbar geerbte Basis-/Quellabschnittsauflagen und breit geltende gemeinsame Bestimmungen sind für jede tatsächliche Maßnahmenverknüpfung ausdrücklich und mit Begründung zugeordnet. Kombinierbarkeit erzeugt keine Vererbung.",
@@ -41,7 +41,7 @@
     "Version 5: Historische VNP-Übersichten für 2012–2016 und KULAP-Übersichten ab 2018 liefern eigene partielle Ausgabereferenzen. Titel, Codes und dort ausdrücklich genannte Prämien werden nicht mit Auflagen einer anderen Ausgabe vermischt.",
     "Version 5: Nicht zuordenbare historische Codes und Matrixzellen zwischen externen, nicht angelegten Programmen bleiben im Seitenprotokoll als offene Quellenbereiche erhalten. Reine Gliederung, Herausgeber- und Seitenangaben bleiben als solche benannt.",
     "Version 5: Eine vollständig zugeordnete Auflagenverknüpfung bedeutet weder vollständige Formalisierung des Texts noch automatische Förderfähigkeitsprüfung. Unverändert offene Einzelprüfungen behalten ihren bisherigen Status.",
-    "Version 6: Quellentreue Nachfolger ersetzen 65 geprüfte ältere Zusammenfassungen oder Sammelauflagen. Die Alteinträge bleiben mit stabiler ID und JSON-Position als lifecycle.status=superseded erhalten und nehmen nicht an aktiven Listen und Filtern teil.",
+    "Quellentreue Nachfolger ersetzen ältere Zusammenfassungen oder Sammelauflagen. Abgelöste Datensätze stehen im zugehörigen Git-Versionsstand.",
     "Version 6: Überlappende Quellenrechtecke allein begründen keine Zusammenführung. Maßnahme, Fassung, Geltungsbereich, Varianten und Ausnahmen werden gesondert geprüft; Sammeltexte werden nur auf die tatsächlich passenden Nachfolger einer Maßnahme aufgelöst.",
     "Version 6: Der PDF-Viewer behält beim erneuten Öffnen derselben Quelle die Seiten und Markierungen. Mehrteilige ausgewählte Quellen pulsieren gemeinsam. Das unveränderte Original-PDF wird nicht neu geschrieben.",
     "Version 7: Maßnahmen und Kombinationen verwenden dieselben erweiterten Filter. In der Matrix gelten sie für beide Achsen; vorhandene Kombinationsregeln werden dadurch nicht geändert.",
@@ -67,14 +67,13 @@
   "stats": {
     "measure_records": 458,
     "live_records": 453,
-    "unique_requirements": 2473,
+    "unique_requirements": 2408,
     "measure_requirement_links": 26339,
-    "annotations": 12182,
+    "annotations": 11897,
     "active_annotations": 11897,
-    "historical_annotations": 285,
     "relations": 9778,
     "unlocated_citations": 0,
-    "annotation_text_boxes": 38844,
+    "annotation_text_boxes": 37769,
     "active_annotation_text_boxes": 37769,
     "structured_requirements": 1827,
     "structured_facts": 3432,
@@ -107,9 +106,7 @@
       "parent": 1631
     },
     "active_requirements": 2408,
-    "superseded_requirements": 65,
     "v6_source_fidelity_records": 99,
-    "archived_applicability_assignments": 65,
     "normalized_subject_facts": 3432,
     "normalized_subject_facets": 1161,
     "original_subject_labels": 1942,
@@ -136,7 +133,6 @@
     "v10_added_facts": 29,
     "v10_grouped_action_facts": 17,
     "v10_conditional_exceptions": 37,
-    "v10_1_retired_duplicate_facts": 167,
     "v10_1_duplicate_groups": 159,
     "v10_1_changed_requirements": 123
   },
@@ -162,34 +158,11 @@
       "Die bereitgestellten historischen Ausgaben belegen keinen gegenwärtigen Rechtsstand; CAPRI-/JRC-Zuordnungen bleiben fachliche Vorschläge."
     ]
   },
-  "requirement_reconciliation": {
-    "version": "6.0.0",
-    "method": "source_reconciliation_v6",
-    "reviewed_at": "2026-10-08",
-    "status": "reviewed_with_documented_limits",
-    "summary": {
-      "source_requirement_records": 2473,
-      "superseded_records": 65,
-      "active_requirement_records": 2408,
-      "source_text_or_semantics_corrected": 99,
-      "measure_files_changed": 255,
-      "measure_requirement_links_before": 26648,
-      "measure_requirement_links_after": 26339,
-      "annotation_owners_retired": 2423,
-      "annotation_records_before": 12064,
-      "annotation_records_after": 12182,
-      "active_facts_before": 3725,
-      "active_facts_after": 3570,
-      "scope_source_evidence_records_updated": 26
-    },
-    "scope_note": "Gezielte Prüfung älterer Zusammenfassungen, Dopplungskandidaten und ihrer Nachfolger; keine neue vollständige fachliche Freigabe aller unveränderten Auflagen. Der vollständige PDF-Seitenabgleich bleibt unter source_audit als V5 erhalten."
-  },
   "subject_index": {
     "version": "1",
     "release": "7.0.0",
     "method": "additive_typed_subject_index_v7",
     "report": "docs/BEZUEGE_UND_FILTER_V7.md",
-    "original_v6_core_sha256": "62029c86bb52cbc19bd37dcaf712008fe568b3d0b56c51c42460d9786e9893e3",
     "scope_note": "Suchgruppen und eindeutig zuordenbare Rollen ergänzen die ursprünglichen Subjects. Wortlaut, Faktenwerte, Regeln, Geltungsbereiche, Prüfstatus und PDF-Belege bleiben erhalten. Gruppierung ist keine neue fachliche Freigabe."
   },
   "classification_index": {
@@ -199,38 +172,20 @@
     "file": "data/classification_assertions.json",
     "source_list": "docs/sources/jrc_csp.json",
     "source_list_sha256": "46833123716992863f5a11f2f256a40f396c1d2b63c4ce2c45c6e1c92758fb63",
-    "original_requirements_sha256": "8811dec4e1baa7bc4088cc1ddff9144418f200339979f8ea0d2b8fdc4726470a",
     "scope_note": "Quellengebundene Auflagenbezüge ergänzen die Hauptklassifikationen. Die Codes und ursprünglichen Fakten werden nicht umgedeutet; Modalität und Logik ergeben sich aus dem referenzierten Fakt und Regelkontext. Wartungsstand 10.3.0 übernimmt nur die freigegebenen JRC-CSP-Gegenstandsbereiche und aktualisiert fünf belegte Tätigkeitsabsätze; kein Neu-Klassifizieren der übrigen Maßnahmen.",
     "requirements_sha256": "ff8ff4ce5b6e1d09fd4545f7e2dc4e8f1911a1cc3154c3fcc45dcbe21fdd3407"
   },
   "filter_reconciliation": {
     "release": "9.0.0",
     "method": "source_reviewed_filter_reconciliation_v9",
-    "reviewed_at": "2026-10-08",
-    "baseline_archive_sha256": "0ef419d12c3abfefe5f06468be4fda67eb3bb742fdaf19f670a5f420c0de448f"
+    "reviewed_at": "2026-10-08"
   },
   "classification_refinement": {
     "release": "10.0.0",
     "reviewed_at": "2026-10-09",
-    "policy": "data/classification_filter_policy.json",
-    "baseline_archive_sha256": "8e61e817a254538ac7e3bfe5589c79d0a405ee56b1fda2af3c142ee2309b004e"
+    "policy": "data/classification_filter_policy.json"
   },
   "catalog_version": "0.10",
-  "fact_reconciliation": {
-    "release": "10.1.0",
-    "catalog_version": "0.10",
-    "method": "source_reviewed_fact_reconciliation_v10_1",
-    "requirements_sha256": "8f56979228e66863712da215d5f63df1d95e8414eef189289c742c70b18240c4",
-    "summary": {
-      "requirements_changed": 123,
-      "duplicate_groups": 159,
-      "facts_retired": 167,
-      "independent_quality_corrections": 13,
-      "active_facts_before": 3599,
-      "active_facts_after": 3432
-    },
-    "scope_note": "Prüfung der Mehrfach-Faktlisten mit getrenntem Inventar für aktuelle Daten, abgelöste Auflagen und historische Vorherstände. Zusammengeführte Originalfakten bleiben in structured.fact_history erhalten und werden nicht als aktuelle Fakten gefiltert."
-  },
   "approved_csp_review": {
     "measure_records": 46,
     "added_codes": 90,

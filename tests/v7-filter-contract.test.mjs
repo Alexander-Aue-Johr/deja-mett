@@ -213,18 +213,10 @@ test('Typed action/object filtering preserves Kalkung as an exception to the fer
   assert.equal(filterMeasures([m], {rules: [{...rule, action: 'grass_strip', object: 'fertilise'}]}).length, 0, 'Action and object roles cannot be swapped');
 });
 
-test('The approved Datum alias still reads the preserved raw source, without requiring a retired duplicate to stay active', () => {
-  const matches=f=>f.subject?.label==='date'&&f.subject?.normalized?.display_label==='Datum';
-  const source = catalogue.activeRequirements.find(r => r.structured?.facts?.some(matches) || r.structured?.fact_history?.some(h => matches(h.original_fact)));
-  assert.ok(source, 'An exact original raw English date subject is retained with its display alias');
-  const fact=source.structured.facts.find(matches)||source.structured.fact_history.find(h=>matches(h.original_fact)).original_fact;
-  // V10.1 replaces the vague duplicate with the source-specific sowing date.
-  // Exercise the backwards-compatible display adapter on its verbatim original
-  // object as an isolated fixture; archived facts must not re-enter live search.
-  const r={...source,constraints:[],structured:{...source.structured,facts:[fact],fact_history:[]}};
-  const owner = live.find(m => m.requirements.some(x => x.id === source.id));
-  assert.ok(owner);
-  const m = {...owner, requirements: [r]};
+test('The Datum display alias preserves an authored technical subject without requiring archived catalogue rows', () => {
+  const fact={id:'fixture-date',kind:'date',dimension:'date',subject:{id:'date',label:'date',normalized:{version:'1',status:'grouped',topic:'management_timing',property:'date',display_label:'Datum'}},operator:'gte',value:'03-01',unit:'date',modality:'obligation'};
+  const r={id:'fixture-date-requirement',text:'Ab 01.03.',source_refs:[],constraints:[],structured:{facts:[fact]}};
+  const m={id:'fixture-date-measure',code:'FIXTURE',title:'Fixture',requirements:[r],payments:[],classifications:[]};
   const opts = ruleOptions([m], {}, catalogue).contexts;
   assert.equal(opts.filter(o => o.label === 'date').length, 0);
   assert.equal(opts.filter(o => o.label === 'Datum').length, 1);

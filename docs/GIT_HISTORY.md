@@ -20,7 +20,11 @@ unter `var/`, Caches und Testprotokolle werden nicht versioniert.
 Auditberichte und einmalige Prüfwerkzeuge bleiben in ihrem Erzeugungsstand
 erhalten und werden nach ihrer letzten Verwendung aus späteren Arbeitsständen
 entfernt. Allgemeine Datenregeln und Regressionstests werden dauerhaft gepflegt.
-Die bestehenden Datenhistorien in den kanonischen JSON-Dateien bleiben erhalten.
+Abgelöste Auflagen, alte Fakten, frühere Quellenrechtecke und Änderungssnapshots
+stehen in den früheren Git-Commits. Die kanonischen Dateien enthalten den
+aktuellen Bestand samt Quellenbelegen, Prüfstatus und offenen fachlichen Fragen.
+Ein historischer Förderzeitraum ist weiterhin eine eigenständige fachliche Fassung
+und bleibt im aktuellen Katalog erhalten.
 
 Der Zuordnungsabgleich ist in v10.5/v10.6 als eigenständiger Zwischenstand
 erreichbar und ab v10.7 entfernt. Ursprüngliche Handlisten werden nicht mitgeliefert.

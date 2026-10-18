@@ -108,7 +108,7 @@ Die Maßnahme verweist auf diese ID zusammen mit ihren weiteren Auflagen. Eine �
 
 Besondere Sorgfalt erfordern allgemeine Abschnitte mit Ausnahmen für einzelne Maßnahmen. Der Text kann als Kontext zu mehreren Maßnahmen gehören. Eine darin nur für einen bestimmten Code geltende Viehbesatzgrenze darf jedoch nicht als Bedingung sämtlicher Maßnahmen wirksam werden. Seit Version 2 kann der Absatz zusammenbleiben: Die einzelnen Fakten erhalten `applies_to.measure_codes` beziehungsweise `excluded_measure_codes`. Der Suchfilter prüft diese Zuordnung am tatsächlichen Maßnahmencode. Bei zusammengesetzten Codes wird geprüft, ob mindestens ein enthaltener Code passt und nicht sämtliche enthaltenen Codes ausgeschlossen sind. Weiterhin sind separate Auflagen sinnvoll, wenn die Quellabschnitte selbst fachlich eigenständig sind.
 
-Zusammenhängende Quellabsätze werden nicht an einer festen Zeichenzahl getrennt. `source_segments` verbindet die Textpositionen des vollständigen Absatzes mit seinen ursprünglichen Fundstellen. `source_fragments` bewahrt bei reparierten Einträgen die vorherigen Teile einschließlich ihrer IDs und Texte. Ein solcher Absatz kann viele Fakten und mehrere logische Regeln tragen; die Anzahl der Fakten bestimmt nicht die Anzahl der Auflagen.
+Zusammenhängende Quellabsätze werden nicht an einer festen Zeichenzahl getrennt. `source_segments` verbindet die Textpositionen des vollständigen Absatzes mit seinen Fundstellen. Frühere Teiltexte und ihre IDs stehen im zugehörigen Git-Versionsstand. Ein solcher Absatz kann viele Fakten und mehrere logische Regeln tragen; die Anzahl der Fakten bestimmt nicht die Anzahl der Auflagen.
 
 ### 3.1 Einzelprüfung, semantische Abdeckung und Erfassungsunsicherheit
 
@@ -141,16 +141,7 @@ Der initiale Review-Bericht REVIEW_V3.json (Git-Historie) bezieht sich auf die 1
 
 Ein Listenpunkt wie „die Antragsfläche in Bayern liegt“ trägt erst mit seiner Einleitung eine vollständige Bedeutung. Bei einer geprüften Zusammenführung wird die tatsächlich belegte Einleitung im aktuellen `text` wiederholt. `context_prefixes` dokumentiert ihren Wortlaut, ihre `source_refs`, die `original_requirement_id` sowie `relation: "introductory_context"`; optional kann eine `heading` hinzukommen. Der entsprechende Eintrag in `source_segments` hat `role: "context"`. Die übrigen Segmente ordnen den Einzelpunkt seinen eigenen Fundstellen zu.
 
-`source_revisions` protokolliert jeden unmittelbar vorherigen Textstand mit folgenden Angaben:
-
-| Feld | Bedeutung |
-| --- | --- |
-| `version` | Anwendungsversion der Änderung, hier `3.0.0`. |
-| `original_text`, `original_sha256` | Text unmittelbar vor dieser Änderung und SHA-256 seiner UTF-8-Bytes. |
-| `source_refs`, `source_segments` | Quellenverweise und Segmentpositionen dieses vorherigen Standes. |
-| `reason` | Begründung der Änderung, beispielsweise Wiederherstellung einer im PDF sichtbaren Einleitung oder eines verlorenen Unterzeichens. |
-
-Die Spannen in einer Revision beziehen sich auf deren `original_text`. Die aktuellen `source_segments`, Fakten- und Regelbelege beziehen sich dagegen auf den aktuellen `requirement.text`. Textspannen sind Zeichenpositionen als halb offenes Intervall `[start, end)`; sie sind keine UTF-8-Bytepositionen. `evidence.quote` muss genau dem aktuellen Ausschnitt entsprechen. Bei einer Änderung werden die erhaltenen Textstellen neu zugeordnet und die Spannen samt Zitaten angepasst. Der ursprüngliche `review.input_sha256` bleibt als Bezug auf die Baseline-Prüfung erhalten und wird nicht nachträglich zum Hash des umformatierten Textes geändert.
+Vorherige Texte und Änderungsschritte stehen in Git. Im aktuellen Bestand beziehen sich `source_segments`, Fakten- und Regelbelege auf den heutigen `requirement.text`. Textspannen sind Zeichenpositionen als halb offenes Intervall `[start, end)`; sie sind keine UTF-8-Bytepositionen. `evidence.quote` muss genau dem aktuellen Ausschnitt entsprechen. Der ursprüngliche `review.input_sha256` bleibt als Bezug auf die dokumentierte Prüfung erhalten und wird nicht nachträglich zum Hash des umformatierten Textes geändert.
 
 Reine Einleitungen können nach der Verbindung aus `requirements` und den Maßnahmenverweisen entfernt werden. CONTEXT_REPAIRS_V3.json (Git-Historie) bewahrt unter `retired` ihre ursprünglichen IDs, Texte, Quellen, Reviews und Ziel-IDs. Deshalb muss eine `context_prefixes[].original_requirement_id` nicht mehr im aktiven Auflagenarray stehen. Erhaltener `role: "source_context"` wird als Quellenkontext angezeigt und zählt nicht als nummerierte Auflage. Die ursprünglichen PDF-Annotationen bleiben für weiterhin gültige Feldzuordnungen verfügbar; Eigentümerverweise werden auf die tatsächlich zugehörigen Zielangaben angepasst.
 
@@ -530,7 +521,7 @@ Bei einem ausdrücklich **verbotenen** Zeitfenster steht `predicate_role: "prohi
 
 ### 11.5 Quellengeometrie und Faktenanker
 
-Die PDF-Koordinaten bleiben in PDF-Punkten mit Ursprung links oben gespeichert. `boxes` kann viele enge Textrechtecke enthalten. `original_boxes` bewahrt bei verfeinerten Altannotationen den vorherigen Stand; `text_runs` verbindet jedes neue Rechteck mit dem zugehörigen tatsächlichen PDF-Text. Die Geometrie folgt den gedruckten Zeichen und Zeilen statt dem umspannenden Absatzrechteck.
+Die PDF-Koordinaten bleiben in PDF-Punkten mit Ursprung links oben gespeichert. `boxes` kann viele enge Textrechtecke enthalten. `text_runs` verbindet jedes aktuelle Rechteck mit dem zugehörigen tatsächlichen PDF-Text. Frühere Geometrie und Korrekturprotokolle liegen in Git. Die Geometrie folgt den gedruckten Zeichen und Zeilen statt dem umspannenden Absatzrechteck.
 
 Für einen Fakt gleicht `tools/anchor_semantic_facts.py` den vollständigen Auflagentext mit den gespeicherten PDF-Textsegmenten ab. Es bestimmt danach über die exakte Textspanne die beteiligten Quellzeilen. Ein sicher zugeordnetes Ergebnis erhält `locator_status: "aligned_source_lines"` und eigene Quellenannotation-IDs. Bei unzureichender Übereinstimmung bleibt `locator_status: "parent_source"`: Der belegte Quellabschnitt wird geöffnet und die geringere Genauigkeit im Audit festgehalten. Es wird keine Position geschätzt.
 
@@ -593,9 +584,7 @@ Eine leere `payments`-Liste bedeutet, dass kein eigenständiger Fördersatz bele
 
 ### Historische Fundstellen
 
-Eine Annotation mit `historical_only: true` und `owners: []` bewahrt eine überholte ursprüngliche Fundstelle für `source_revisions` oder andere Herkunftsverweise. Sie bleibt in der kanonischen JSON-Datei, wird aber weder im PDF gezeichnet noch bei aktiven Zuordnungen mitgezählt. Eine aktive Annotation benötigt mindestens einen existierenden Besitzer; eine historische Annotation darf keinen aktiven Besitzer haben.
-
-`source_revisions` bleibt eine fortlaufende Historie. Jede Revision bewahrt `version`, `original_text`, dessen `original_sha256`, die ursprünglichen `source_refs` und `source_segments` sowie den Änderungsgrund. Segmentgrenzen einer alten Revision beziehen sich auf ihren eigenen Originaltext, nicht auf den heutigen Absatz. Vorherstände und explizite Ersetzungszuordnungen der V4-Prüfung stehen zusätzlich im Auditprotokoll. Stillgelegte Auflagen dürfen nicht weiter als aktive PDF-Besitzer vorkommen.
+Überholte Quellenrechtecke, alte Besitzerzuordnungen und frühere Textstände werden im aktuellen Katalog nicht mitgeführt. Sie bleiben in Git nachvollziehbar. Aktuelle `source_refs`, `context_source_refs`, Textsegmente und Quellenzitate bleiben erhalten. Reine Abstammungsverweise auf ersetzte Sammelrechtecke werden entfernt; sie sind keine heutigen PDF-Sprungziele.
 
 ### Zahlen, Bezugsgrößen und Logik
 
@@ -632,9 +621,9 @@ Die Browserprojektion hält alle zugeordneten Auflagen weiterhin für Suche und 
 Die V5-Quellenprüfung erhält eigene Berichte unter `docs/audit_v5/`. Frühere Prüfungen und Originaltexte bleiben als Historie erhalten. Ein erneuter Quellenabgleich und eine Scope-Zuordnung ersetzen weder eine fehlende fachliche Einzelprüfung eines Altfakts noch eine fehlende Quelle. Neue Absätze tragen eigene Prüfbegründungen; unbekannte oder ausgabenabhängige Details werden nicht aus anderen Fassungen ergänzt.
 # Redaktionelle Ablösung und Quellenwortlaut ab V6
 
-`data/requirements.json` bleibt die kanonische Gesamtliste. Ein Datensatz ohne `lifecycle` gilt als aktiv. Eine geprüfte redaktionelle Ablösung wird mit `lifecycle.status = "superseded"` gespeichert. Ihre `replaced_by`-IDs, `reason`, `method`, `reviewed_at`, `evidence_source_refs` und `affected_measure_ids` beschreiben die Entscheidung. Bestehende Datensätze werden dabei weder aus dem Array entfernt noch umsortiert. IDs und JSON-Pointer bleiben stabil.
+`data/requirements.json` enthält die aktuellen Auflagen und Quellenkontexte. Redaktionell abgelöste Einträge, frühere Fakten und alte Geltungsbereichszuordnungen stehen in Git. IDs der aktuellen Datensätze bleiben stabil. JSON-Pointer werden über diese IDs aus der aktuellen Arrayposition ermittelt.
 
-Die Maßnahmen-Dateien verknüpfen ausschließlich aktive `requirement_ids`. Frühere Scope-Zeilen behalten ihre Position und erhalten ebenfalls `lifecycle.status = "superseded"`; sie zählen nicht mehr zu den aktiven Zuordnungen. Neue Verknüpfungen werden ausdrücklich angelegt. Der Validator verhindert aktive Links auf abgelöste Einträge, fehlende oder zyklische Nachfolger und einen Nachfolger, der zu keinem aktiven Ersatz des früheren Maßnahmenbesitzers führt.
+Die Maßnahmen-Dateien verknüpfen ausschließlich vorhandene aktuelle `requirement_ids`. Jede Quellenreferenz muss auf eine vorhandene Annotation zeigen. Die Validierung prüft auch verschachtelte Fakten, Ausnahmen, Kontextbelege und Geltungsbereiche. Historische Förderperioden und unterschiedliche Dokumentfassungen bleiben als fachliche Daten erhalten; sie sind keine alten Bearbeitungssnapshots.
 
 Ein früherer Sammeltext kann mehrere Nachfolger besitzen. Für die Anzeige und Weiterleitung werden nur die zur jeweiligen Maßnahme tatsächlich verknüpften Nachfolger verwendet. Daraus entsteht keine Vererbung alternativer Tabellenzeilen oder anderer Förderfassungen.
 
@@ -648,11 +637,11 @@ Ein früherer Sammeltext kann mehrere Nachfolger besitzen. Für die Anzeige und 
 
 `source_fidelity`, der fachliche Prüfstatus `review` und der Formalisierungsgrad `structured.status` bleiben unabhängig. Eine präzise Abschrift klärt nicht automatisch alle fachlichen Alternativen oder Ausnahmen. Redaktionelle Erläuterungen werden außerhalb des Quellenwortlauts gespeichert.
 
-In der Browserprojektion bezeichnet `requirements` weiterhin die vollständige kanonische Liste. `activeRequirements` ist die aktive Auswahlliste. Die Anforderungen einer vorbereiteten Maßnahme, ihre Volltextsuche, Filterfacetten und PDF-Detailziele enthalten keine abgelösten Einträge. Die Datenhistorie einer Nachfolgerauflage besitzt gesonderte JSON-Deskriptoren mit `kind = "requirement_history"` und ohne aktive PDF-Quellenreferenzen.
+Die Anforderungen einer vorbereiteten Maßnahme, ihre Volltextsuche, Filterfacetten und PDF-Detailziele verwenden den aktuellen kanonischen Bestand. Frühere Zuordnungen und Originalfakten sind über den zugehörigen Git-Versionsstand zugänglich.
 
-Bei Annotationen werden ausschließlich abgelöste Besitzer in `historical_owners` verschoben. Solange andere aktive Besitzer vorhanden sind, bleibt die Annotation aktiv. Ohne aktive Besitzer erhält sie `historical_only = true`. Die unveränderte PDF-Stelle kann weiterhin durch ihre aktive Nachfolgerannotation abgedeckt sein. `historical_only` und `lifecycle` bedeuten redaktionelle Historie; sie erklären eine historische Fördermaßnahme nicht für rechtlich unwirksam.
+Aktuelle Annotationen speichern die gültigen PDF-Rechtecke, Textzeilen und Quellenzitate. Überholte Rechtecke und frühere Besitzerzuordnungen werden nicht zusätzlich mitgeführt.
 
-Die überprüften Entscheidungen liegen unter `docs/audit_v6/`. `python3 tools/reconcile_requirements_v6.py --check` prüft den integrierten Stand. `--apply` verwendet ausschließlich das eingefrorene Manifest und seine Prüfsummen; es führt keine heuristische Massenzusammenführung aus. `--prepare` ist für den ursprünglichen V5-Ausgangsstand gedacht und verweigert einen bereits migrierten Bestand. Neue Quellen sollten zunächst über eine Kandidatenliste mit Fundstelle, Geltungsbereich und Inhaltsvergleich geprüft werden; ein abweichender Einleitungstext allein begründet keine neue Auflage.
+Die früheren Prüfentscheidungen und ihre einmaligen Werkzeuge stehen im jeweiligen Git-Versionsstand. Neue Quellen werden anhand von Fundstelle, Geltungsbereich und Inhalt geprüft; ein abweichender Einleitungstext allein begründet keine neue Auflage.
 
-Der optionale Anker-Generator schützt abgelöste Anforderungen und die in V6 geprüften Quellenabschriften samt ihren belegten Annotationen. Der normale Start erzeugt nur den Browserkatalog und die bytegleichen kanonischen Lesekopien; er führt keine erneute Extraktion aus.
+Der optionale Anker-Generator schützt geprüfte Quellenabschriften samt ihren aktuellen Belegen. Der normale Start erzeugt nur den Browserkatalog und die bytegleichen kanonischen Lesekopien; er führt keine erneute Extraktion aus.
 

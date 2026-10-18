@@ -19,6 +19,8 @@ try:
     from .validate_compact_facts import validate_compact_facts
     from .validate_classification_filter_policy import validate_classification_filter_policy
     from .validate_developer_data import validate_developer_data
+    from .validate_source_references import validate_source_references
+    from .validate_current_data import validate_current_data
 except ImportError:
     from validate_applicability import validate_applicability
     from validate_requirement_lifecycle import validate_requirement_lifecycle
@@ -27,6 +29,8 @@ except ImportError:
     from validate_compact_facts import validate_compact_facts
     from validate_classification_filter_policy import validate_classification_filter_policy
     from validate_developer_data import validate_developer_data
+    from validate_source_references import validate_source_references
+    from validate_current_data import validate_current_data
 
 ROOT = Path(__file__).resolve().parents[1]
 CANONICAL_TABLES = ['metadata','regions','periods','requirements','relations','annotations','documents','vocabularies']
@@ -82,7 +86,7 @@ def validate(data, root=ROOT, verify_pdf=False):
         from .build_taxonomies import validate_taxonomies
     except ImportError:
         from build_taxonomies import validate_taxonomies
-    problems = validate_taxonomies(data) + validate_applicability(data) + validate_requirement_lifecycle(data) + validate_subject_model(data) + validate_classification_assertions(data) + validate_compact_facts(data) + validate_classification_filter_policy(data) + validate_developer_data(data)
+    problems = validate_taxonomies(data) + validate_applicability(data) + validate_requirement_lifecycle(data) + validate_subject_model(data) + validate_classification_assertions(data) + validate_compact_facts(data) + validate_classification_filter_policy(data) + validate_developer_data(data) + validate_source_references(data) + validate_current_data(data)
     def require(condition, message):
         if not condition: problems.append(message)
     def ids(items, label):

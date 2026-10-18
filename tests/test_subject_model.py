@@ -122,22 +122,12 @@ class SubjectModelV7Tests(unittest.TestCase):
     def test_german_labels_cover_technical_keys_without_changing_originals(self):
         dimensions={row['id']:row['label'] for row in self.vocabularies['filter_vocabulary']['dimensions']}
         self.assertEqual(dimensions['legal_penalty_amount'],'Geldbußenschwelle für Förderausschluss')
-        active=[f for f in self.facts.values() if f['subject']['label']=='date']
-        histories=[(r,h) for r in self.requirements for h in r.get('structured',{}).get('fact_history',[])
-                   if h.get('original_fact',{}).get('subject',{}).get('label')=='date']
-        self.assertTrue(active or histories)
-        for original in active+[h['original_fact'] for _,h in histories]:
-            self.assertEqual(original['subject']['normalized']['display_label'],'Datum')
-        for req,history in histories:
-            original=history['original_fact']
-            self.assertNotIn(original['id'],self.facts)
-            successor=self.facts[history['replacement_fact_id']]
-            self.assertIn(successor['id'],{f['id'] for f in req['structured']['facts']})
-            for field in ('kind','operator','value','unit'):
-                self.assertEqual(successor[field],original[field])
-            self.assertEqual(successor['subject']['normalized']['property'],'date')
-            self.assertNotEqual(successor['subject']['label'],'date')
-            self.assertTrue(set(original['evidence']['source_refs']) <= set(successor['evidence']['source_refs']))
+        original = {'kind': 'date', 'dimension': 'date', 'subject': {'id': 'date', 'label': 'date'},
+                    'operator': 'gte', 'value': '03-01', 'unit': 'date'}
+        before = copy.deepcopy(original)
+        normalized = normalized_subject(original)
+        self.assertEqual(normalized['display_label'], 'Datum')
+        self.assertEqual(original, before, 'Display aliases must not alter authored source labels.')
 
     def test_topic_matching_does_not_read_sheep_into_bewirtschaftung_or_rice_into_kreis(self):
         samples = ['Ökologisch bewirtschaften', 'Landwirtschaftlicher Betrieb', 'Landschaftspflegeverband',

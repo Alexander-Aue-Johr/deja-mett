@@ -50,9 +50,10 @@ Der Katalog-Build liest die kanonischen JSON-Dateien und erzeugt Browserkatalog
 und JSON-Lesekopien unter `web/data/`. Diese Ausgaben werden nicht versioniert.
 Der Taxonomie-Build verwendet die mitgelieferten Quellentexte und Codelisten.
 
-Abgelöste Auflagen, zusammengeführte Originalfakten und Quellenrevisionen bleiben
-direkt in den Daten erhalten. Einmalige Audits, Patchketten und Releaseprotokolle
-sind in ihrem jeweiligen Git-Stand nachlesbar. Allgemeine Datenprüfungen und
+Abgelöste Auflagen, alte Fakten und Quellenrevisionen stehen in den früheren
+Git-Commits. Die kanonischen Dateien enthalten den aktuellen Bestand mit seinen
+Quellenbelegen und Prüfstatus. Historische Förderperioden und Dokumentfassungen
+bleiben eigenständige fachliche Daten. Allgemeine Datenprüfungen und
 Regressionstests werden dauerhaft gepflegt.
 
 ## Prüfen

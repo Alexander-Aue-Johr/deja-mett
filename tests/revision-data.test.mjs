@@ -39,7 +39,6 @@ test('The EA source stays complete across the former word/paragraph cut', () => 
   assert.match(r.text, /wird die Zuwendung im jeweiligen Jahr nicht ausgezahlt\.$/);
   assert.ok(r.source_refs.includes('a-0d3488d574304666'));
   assert.ok(r.source_refs.includes('a-68679166eb75fc99'));
-  assert.ok(r.source_fragments.some(s => s.original_requirement_id === 'req-d480bf062d9d1ec9'));
   const twentyPercent = r.text.indexOf('20 %');
   assert.ok(r.source_segments.some(s => s.start <= twentyPercent && twentyPercent < s.end
     && s.source_refs.includes('a-68679166eb75fc99')), 'The final clause keeps its own source segment.');
@@ -62,7 +61,7 @@ test('EA and B51 highlights exclude the unrelated preceding source line', () => 
   const b51 = byAnnotation.get('a-ca834eee019d3ab6');
   for (const a of [ea, b51]) {
     assert.ok(a.text_runs?.length > 1, a.id);
-    assert.ok(a.original_boxes?.length, `${a.id}: original geometry is retained for audit`);
+    assert.ok(a.boxes?.length, `${a.id}: current geometry is retained`);
   }
   assert.match(ea.text_runs[0].text, /Erschwernisausgleich \(EA\)/);
   assert.doesNotMatch(ea.text_runs.map(r => r.text).join(' '), /Fläche ist beim ersten Schnitt nicht zulässig/);
