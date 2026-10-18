@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://deja-mett.local/schema/catalog.schema.json",
-  "title": "Deja METT catalogue 1.0 with structured requirements 2.0",
+  "title": "Deja METT catalogue 1.0 with structured requirements 2.0 and review provenance",
   "type": "object",
   "required": [
     "schema_version",
@@ -113,6 +113,32 @@
           "type": "array"
         }
       }
+    },
+    "release_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "Anwendungsversion, in dieser Ausgabe 3.0.0; unabhängig von schema_version 1.0.0 und structured.schema_version 2.0.",
+      "examples": [
+        "3.0.0"
+      ]
+    },
+    "canonicalFiles": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/canonical_path"
+      },
+      "description": "Explizite Liste der kanonischen JSON-Quelldateien, relativ zur Projektwurzel. Der Build veröffentlicht unveränderte Kopien unter web/data/canonical/."
+    },
+    "canonicalFileIntegrity": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/canonical_path"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/canonical_file_integrity"
+      },
+      "description": "SHA-256 und Bytezahl pro kanonischem Pfad. Die Schlüsselliste muss mit canonicalFiles übereinstimmen; diese dateiübergreifende Gleichheit ist zusätzlich beim Build/Audit zu prüfen."
     }
   },
   "$defs": {
@@ -163,7 +189,8 @@
           ]
         },
         "unit": {
-          "type": "string"
+          "type": "string",
+          "description": "Fachliche Einheit; working_day bezeichnet Werktage und wird nicht in day, week oder Stunden umgerechnet."
         },
         "context": {
           "type": "string"
@@ -259,23 +286,26 @@
         "source_segments": {
           "type": "array",
           "items": {
-            "type": "object",
-            "required": [
-              "start",
-              "end",
-              "source_refs"
-            ],
-            "properties": {
-              "start": {
-                "type": "integer"
-              },
-              "end": {
-                "type": "integer"
-              },
-              "source_refs": {
-                "$ref": "#/$defs/refs"
-              }
-            }
+            "$ref": "#/$defs/source_segment"
+          }
+        },
+        "review": {
+          "$ref": "#/$defs/review"
+        },
+        "role": {
+          "const": "source_context",
+          "description": "Erhaltener Quellenkontext ohne eigenständige nummerierte Auflage; getrennt von kind und review.status."
+        },
+        "context_prefixes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/context_prefix"
+          }
+        },
+        "source_revisions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source_revision"
           }
         }
       }
@@ -799,6 +829,10 @@
           "type": "number",
           "minimum": 0,
           "maximum": 1
+        },
+        "context_source_refs": {
+          "$ref": "#/$defs/refs",
+          "description": "Zusätzliche belegende Einleitungen oder Überschriften. Sie ergänzen die spezifischen Faktenanker und werden beim Quellenaufruf mitgeführt."
         }
       }
     },
@@ -874,7 +908,8 @@
           ]
         },
         "unit": {
-          "type": "string"
+          "type": "string",
+          "description": "Fachliche Einheit; working_day bezeichnet Werktage und wird nicht in day, week oder Stunden umgerechnet."
         },
         "context": {
           "type": "string"
@@ -1209,7 +1244,8 @@
           "type": "number"
         },
         "unit": {
-          "type": "string"
+          "type": "string",
+          "description": "Fachliche Einheit; working_day bezeichnet Werktage und wird nicht in day, week oder Stunden umgerechnet."
         }
       }
     },
@@ -1353,6 +1389,218 @@
           ]
         }
       }
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "canonical_path": {
+      "type": "string",
+      "pattern": "^data/(?:metadata|regions|periods|requirements|relations|annotations|documents|vocabularies|measures/[a-z0-9][a-z0-9_-]*)\\.json$",
+      "description": "Kanonischer JSON-Pfad. Keine Browserprojektion, URL, absolute Adresse oder Pfadnavigation."
+    },
+    "canonical_file_integrity": {
+      "type": "object",
+      "required": [
+        "sha256",
+        "bytes"
+      ],
+      "properties": {
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "description": "Prüfsumme und Länge der unverändert kopierten Quelldateibytes; keine Prüfsumme einer neu serialisierten Projektion."
+    },
+    "review": {
+      "type": "object",
+      "required": [
+        "status",
+        "method",
+        "reason"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "unreviewed",
+            "reviewed_structured",
+            "reviewed_no_fact",
+            "reviewed_ambiguous",
+            "reviewed_context"
+          ],
+          "description": "Stand der dokumentierten Einzelprüfung; unabhängig von semantischer Abdeckung und Quellenvollständigkeit."
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1,
+          "examples": [
+            "individual_text_review_v3",
+            "source_context_review_v3"
+          ]
+        },
+        "reviewer": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Benannter Bearbeiter bzw. Assistenzsystem; keine implizite menschliche oder behördliche Freigabe."
+        },
+        "reviewed_at": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Auf diesen Eintrag bezogene Begründung des Ergebnisses, einschließlich verbleibender Unklarheiten."
+        },
+        "input_sha256": {
+          "$ref": "#/$defs/sha256",
+          "description": "SHA-256 der UTF-8-Bytes des ursprünglichen, einzeln geprüften Auflagentextes. Muss nach dokumentierter Kontextreparatur nicht mehr zum aktuellen text passen."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "reviewed_structured",
+                  "reviewed_no_fact",
+                  "reviewed_ambiguous",
+                  "reviewed_context"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reviewer",
+              "reviewed_at"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "method": {
+                "const": "individual_text_review_v3"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "input_sha256"
+            ]
+          }
+        }
+      ]
+    },
+    "source_segment": {
+      "type": "object",
+      "required": [
+        "start",
+        "end",
+        "source_refs"
+      ],
+      "properties": {
+        "start": {
+          "type": "integer"
+        },
+        "end": {
+          "type": "integer"
+        },
+        "source_refs": {
+          "$ref": "#/$defs/refs"
+        },
+        "role": {
+          "const": "context",
+          "description": "Kennzeichnet den übernommenen einleitenden Quellenkontext innerhalb des aktuellen Textes."
+        }
+      }
+    },
+    "context_prefix": {
+      "type": "object",
+      "required": [
+        "text",
+        "source_refs",
+        "original_requirement_id",
+        "relation"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_refs": {
+          "$ref": "#/$defs/refs",
+          "minItems": 1
+        },
+        "original_requirement_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Ursprüngliche Kontext-ID; kann nach Zusammenführung nur noch im Reparaturbericht statt im aktiven Auflagenbestand stehen."
+        },
+        "relation": {
+          "const": "introductory_context"
+        },
+        "heading": {
+          "type": "string"
+        }
+      },
+      "description": "Belegter Vorspann, der mit einem zugehörigen Listenpunkt verbunden wurde; die PDF-Stellen bleiben separat adressierbar."
+    },
+    "source_revision": {
+      "type": "object",
+      "required": [
+        "version",
+        "original_text",
+        "original_sha256",
+        "source_refs",
+        "source_segments",
+        "reason"
+      ],
+      "properties": {
+        "version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$",
+          "examples": [
+            "3.0.0"
+          ]
+        },
+        "original_text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "original_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "source_refs": {
+          "$ref": "#/$defs/refs"
+        },
+        "source_segments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source_segment"
+          }
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "description": "Unmittelbarer Text- und Quellenstand vor einer dokumentierten Bearbeitung. Seine Spannen beziehen sich auf original_text, nicht auf den aktuellen Auflagentext."
     }
+  },
+  "dependentRequired": {
+    "canonicalFiles": [
+      "canonicalFileIntegrity"
+    ],
+    "canonicalFileIntegrity": [
+      "canonicalFiles"
+    ]
   }
 }

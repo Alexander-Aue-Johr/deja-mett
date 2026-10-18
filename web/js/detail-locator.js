@@ -1,0 +1,85 @@
+/** Stable, bidirectional addresses for dashboard fields and canonical JSON. */
+import {requirementStructuredView} from './semantics.js';
+
+const unique=xs=>[...new Set((xs||[]).filter(Boolean))];
+const key=(measureId,fieldId)=>`${measureId}\u0000${fieldId}`;
+export const REVIEW_LABELS={
+ unreviewed:'Detailprüfung offen',
+ reviewed_structured:'Geprüft · Fakten zugeordnet',
+ reviewed_no_fact:'Geprüft · keine eigenständigen Fakten',
+ reviewed_ambiguous:'Geprüft · Zuordnung unsicher',
+ reviewed_context:'Geprüft · Quellenkontext',
+};
+export function reviewState(requirement){return requirement.review?.status||'unreviewed';}
+
+export function createDetailIndex(catalogue){
+ const entries=new Map(),bySource=new Map(),byMeasure=new Map();
+ const reqIndex=new Map(catalogue.requirements.map((r,i)=>[r.id,i]));
+ const relIndex=new Map(catalogue.relations.map((r,i)=>[r.id,i]));
+ const add=(measureId,fieldId,entry)=>{
+  const id=key(measureId,fieldId);if(entries.has(id))return entries.get(id);
+  const value={measureId,fieldId,...entry,refs:unique(entry.refs)};
+  entries.set(id,value);if(!byMeasure.has(measureId))byMeasure.set(measureId,[]);byMeasure.get(measureId).push(value);
+  for(const ref of value.refs){const k=key(measureId,ref);if(!bySource.has(k))bySource.set(k,[]);bySource.get(k).push(value);}
+  return value;
+ };
+ for(const m of catalogue.measures){
+  const file=`data/measures/${m.id}.json`;
+  add(m.id,'measure',{file,pointer:'',kind:'measure',label:m.title,refs:m.title_source_refs,section:'main'});
+  for(const field of ['title','code','summary'])add(m.id,field,{file,pointer:`/${field}`,kind:field,label:({title:'Titel',code:'Code',summary:'Beschreibung'}[field])+': '+(m[field]||'ohne Angabe'),claim:m[field],refs:m[field+'_source_refs'],section:'main'});
+  (m.payments||[]).forEach((p,i)=>add(m.id,p.id,{file,pointer:`/payments/${i}`,kind:'payment',label:'Förderprämie: '+(p.label||'Variante'),claim:p.label,refs:p.source_refs,section:'premiums'}));
+  for(const r of m.requirements||[]){
+   const pointer='/'+reqIndex.get(r.id),reqFile='data/requirements.json',view=requirementStructuredView(r),context=r.role==='source_context';
+   add(m.id,r.id,{file:reqFile,pointer,kind:context?'source_context':'requirement',label:(context?'Quellenkontext: ':'Auflage: ')+r.text,claim:r.text,refs:r.source_refs,section:'requirements'});
+   if(r.review)add(m.id,'review:'+r.id,{file:reqFile,pointer:pointer+'/review',kind:'review',label:'Prüfstatus: '+(REVIEW_LABELS[reviewState(r)]||reviewState(r)),refs:[],section:'requirements',anchorField:r.id});
+   (r.structured?.facts||[]).forEach((f,i)=>add(m.id,f.id,{file:reqFile,pointer:pointer+`/structured/facts/${i}`,kind:'structured_fact',label:view.facts[i].label,claim:view.facts[i].label,refs:view.facts[i].source_refs?.length?view.facts[i].source_refs:r.source_refs,section:'requirements',requirementId:r.id}));
+   (r.structured?.rules||[]).forEach((rule,i)=>add(m.id,rule.id,{file:reqFile,pointer:pointer+`/structured/rules/${i}`,kind:'structured_rule',label:view.rules[i].label,refs:view.rules[i].source_refs?.length?view.rules[i].source_refs:r.source_refs,section:'requirements',requirementId:r.id}));
+   (r.constraints||[]).forEach((c,i)=>{if(!c.fact_id)add(m.id,`constraint:${r.id}:${i}`,{file:reqFile,pointer:pointer+`/constraints/${i}`,kind:'constraint',label:c.context||c.subject,refs:c.source_refs||r.source_refs,section:'requirements',requirementId:r.id,anchorField:r.id});});
+  }
+  (m.classifications||[]).forEach((c,i)=>{
+   add(m.id,`classification-${c.scheme}`,{file,pointer:`/classifications/${i}`,kind:'classification',label:c.scheme.toUpperCase()+' · Zuordnung und Begründung',claim:c.rationale,refs:c.source_refs,section:'classifications'});
+   (c.class_ids||[]).forEach((code,j)=>add(m.id,'classification-'+code,{file,pointer:`/classifications/${i}/class_ids/${j}`,kind:'classification',label:code,claim:code+' · '+c.rationale,refs:c.evidence_by_class?.find(e=>e.class_id===code)?.source_refs||c.source_refs,section:'classifications'}));
+  });
+  for(const r of catalogue.related?.get(m.id)||[]){
+   add(m.id,r.id,{file:'data/relations.json',pointer:'/'+relIndex.get(r.id),kind:'relation',label:r.description,claim:r.description,refs:r.source_refs,section:['same_measure','successor'].includes(r.type)?'history':['extends','modifies'].includes(r.type)?'extensions':'combinations'});
+  }
+  (m.animal_types||[]).forEach((animal,i)=>add(m.id,'animal-'+animal,{file,pointer:`/animal_types/${i}`,kind:'animal',label:'Tierbezug: '+animal,refs:m.animal_source_refs?.[animal]||[],section:'main'}));
+ }
+ catalogue.documents.forEach((d,i)=>add('',d.id,{file:'data/documents.json',pointer:'/'+i,kind:'document',label:d.title,refs:[]}));
+ const targets=({measureId,annotationIds=[]})=>{
+  const matches=new Map();for(const ref of annotationIds)for(const e of bySource.get(key(measureId,ref))||[])if(e.kind!=='measure')matches.set(e.fieldId,e);
+  const order={structured_fact:0,structured_rule:1,requirement:2,payment:3,code:4,title:5,summary:6,classification:7,relation:8};
+  return [...matches.values()].sort((a,b)=>(order[a.kind]??9)-(order[b.kind]??9)||a.label.localeCompare(b.label,'de'));
+ };
+ function resolve({measureId,fieldId,annotationIds,refs,kind,label,documentId}={}){
+  if(fieldId&&entries.has(key(measureId,fieldId)))return entries.get(key(measureId,fieldId));
+  const sourceIds=unique(annotationIds||refs);
+  const candidates=targets({measureId,annotationIds:sourceIds});
+  if(label){const exact=candidates.find(e=>e.claim===label||e.label===label);if(exact)return exact;}
+  if(kind){const exact=candidates.find(e=>e.kind===kind);if(exact)return exact;}
+  if(candidates.length)return candidates[0];
+  if(measureId&&entries.has(key(measureId,'measure')))return entries.get(key(measureId,'measure'));
+  const docId=documentId||catalogue.annotationById?.get(sourceIds[0])?.doc;
+  const di=catalogue.documents.findIndex(d=>d.id===docId);
+  if(di>=0)return {file:'data/documents.json',pointer:'/'+di,fieldId:docId,kind:'document',label:catalogue.documents[di].title,refs:sourceIds};
+  return null;
+ }
+ return {entries,byMeasure,targets,resolve,get:(mid,fid)=>entries.get(key(mid,fid))};
+}
+
+/** Opens every disclosure ancestor, scrolls in the real dashboard, then pulses. */
+export function revealDashboardDetail(root,descriptor,{reducedMotion=false}={}){
+ if(!root||!descriptor)return null;
+ const field=descriptor.anchorField||descriptor.fieldId;
+ const nodes=[...root.querySelectorAll('[data-detail-anchor]')];
+ let target=nodes.find(n=>n.dataset.detailAnchor===field);
+ if(!target&&descriptor.requirementId)target=nodes.find(n=>n.dataset.detailAnchor===descriptor.requirementId);
+ if(!target&&descriptor.section)target=root.querySelector('#'+descriptor.section);
+ if(!target)return null;
+ for(let parent=target.parentElement;parent&&parent!==root;parent=parent.parentElement)if(parent.tagName==='DETAILS')parent.open=true;
+ target.scrollIntoView({block:'center',behavior:reducedMotion?'auto':'smooth'});
+ target.classList.remove('detail-highlight');void target.offsetWidth;target.classList.add('detail-highlight');
+ clearTimeout(target._detailHighlightTimer);target._detailHighlightTimer=setTimeout(()=>target.classList.remove('detail-highlight'),2400);
+ if(!target.hasAttribute('tabindex'))target.setAttribute('tabindex','-1');target.focus?.({preventScroll:true});
+ return target;
+}

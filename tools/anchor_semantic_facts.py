@@ -101,7 +101,7 @@ def make_anchors(root,apply=False):
                     selected=[runs[i] for i in sorted(set(matching))]
                     evidence['alignment_coverage']=round(coverage,4)
             if reason or not selected:
-                evidence['source_refs']=parents;evidence['locator_status']='parent_source'
+                evidence['source_refs']=list(dict.fromkeys(parents+evidence.get('context_source_refs',[])));evidence['locator_status']='parent_source'
                 report['facts_with_parent_source_only']+=1
                 report['fallbacks'].append({'requirement_id':req['id'],'fact_id':fact['id'],'reason':reason or 'no_text_runs'})
                 continue
@@ -116,7 +116,7 @@ def make_anchors(root,apply=False):
                     'locator_status':'aligned_source_lines','origin':ORIGIN,'parent_source_refs':list(dict.fromkeys(x['parent'] for x in group)),
                     'text_runs':[{'text':x['text'],'box':x['box']} for x in group]}
                 refs.append(aid)
-            evidence['source_refs']=refs;evidence['locator_status']='aligned_source_lines'
+            evidence['source_refs']=list(dict.fromkeys(refs+evidence.get('context_source_refs',[])));evidence['locator_status']='aligned_source_lines'
             report['facts_with_specific_anchors']+=1
         def ast_ids(node):
             if not isinstance(node,dict):return []

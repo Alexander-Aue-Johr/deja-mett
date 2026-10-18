@@ -1,3 +1,5 @@
+> **Ergänzung Version 3:** Der aktuelle Stand ist in [AENDERUNGEN_V3.md](AENDERUNGEN_V3.md), [PRUEFSTATUS_V3.md](PRUEFSTATUS_V3.md) und [QA_REVIEW_V3.json](QA_REVIEW_V3.json) beschrieben. Der folgende Bericht dokumentiert die ursprüngliche Erfassung und die V2-Überarbeitung. Die zusätzliche V3-Einzelprüfung aller 1.191 zuvor faktfreien Absätze und die danach reparierten Quellenkontexte sind gesondert protokolliert.
+
 # Erfassungsstand, Quellenabdeckung und Prüfung
 
 Stand der überarbeiteten Projektlieferung, Version 2.0.0: 7. Oktober 2026.
@@ -14,13 +16,13 @@ Der Deja METT erschließt die bereitgestellte PDF-Auswahl aus Bayern und Nordrhe
 | Strukturierte Fakten | noch keine gesonderte Faktenebene | 1.625 in 758 Auflagen |
 | Explizite logische Regeln | noch keine gesonderte Regelebene | 43 |
 
-Die 62 entfallenen Auflagen-IDs sind fortgesetzte Fragmente. Ihre Inhalte sind in den erhaltenen Absätzen und in `source_fragments` nachvollziehbar; sie wurden nicht inhaltlich gelöscht. Fünf zuvor ausgelassene Originalzeilen sind ergänzt. Der gemeldete EA-Absatz von Seite 37 in doc-04 bleibt einschließlich „Altgrasstreifen/-flächen“, zwei von fünf Verpflichtungsjahren und der 20-Prozent-Regel zusammen. [Reparaturaudit](SOURCE_REFINEMENT.json)
+Die 62 entfallenen Auflagen-IDs sind fortgesetzte Fragmente. Ihre Inhalte sind in den erhaltenen Absätzen und in `source_fragments` nachvollziehbar; sie wurden nicht inhaltlich gelöscht. Fünf zuvor ausgelassene Originalzeilen sind ergänzt. Der gemeldete EA-Absatz von Seite 37 in doc-04 bleibt einschließlich „Altgrasstreifen/-flächen“, zwei von fünf Verpflichtungsjahren und der 20-Prozent-Regel zusammen. Reparaturaudit (Git-Historie)
 
 Die 5.912 Grundannotation-IDs enthalten 12.524 eng am tatsächlichen Text ausgerichtete Rechtecke. Ihre gesamte markierte Rechtecksfläche ist gegenüber der vorherigen Geometrie um 45,54 Prozent kleiner; das ist eine Geometriekennzahl und keine inhaltliche Abdeckungsquote. B51, der EA-Absatz sowie die Codezeilen G/D32 und G/D33 wurden auf gerenderten Originalseiten visuell kontrolliert. Die mitgelieferten Vergleichsbilder liegen in docs/qa (Git-Historie).
 
 1.303 der 1.625 Fakten haben sicher zugeordnete eigene PDF-Zeilenanker. Für 322 Fakten bleibt die belegte übergeordnete Quellenstelle erhalten, weil der automatische Abgleich keine ausreichend sichere feinere Position ergibt. Daraus entstehen insgesamt 7.227 Annotation-IDs mit 14.901 Rechtecken. Identische Rechtecke werden im Viewer nur einmal gezeichnet; zugehörige Fakten, Quellen und Maßnahmen bleiben gemeinsam abrufbar. Faktenanker-Audit (Git-Historie)
 
-Die neue Ebene hält Mengen, Fristen, zeitliche und räumliche Bezüge, Tätigkeiten, Modalitäten und logische Verknüpfungen fest. Nicht modellierte Textanteile und Kontextlücken sind ausdrücklich markiert. Das EA-Beispiel hat 19 Fakten und acht Regeln; zwei Regeln bleiben wegen unbekannter Ersatzfristen beziehungsweise der Einordnung von Ausnahmejahren teilweise modelliert. [Extraktionsbericht](SEMANTIC_EXTRACTION.json) · [Datenvertrag](DATENMODELL.md#11-strukturierte-fakten-und-regeln-ab-version-2)
+Die neue Ebene hält Mengen, Fristen, zeitliche und räumliche Bezüge, Tätigkeiten, Modalitäten und logische Verknüpfungen fest. Nicht modellierte Textanteile und Kontextlücken sind ausdrücklich markiert. Das EA-Beispiel hat 19 Fakten und acht Regeln; zwei Regeln bleiben wegen unbekannter Ersatzfristen beziehungsweise der Einordnung von Ausnahmejahren teilweise modelliert. Extraktionsbericht (Git-Historie) · [Datenvertrag](DATENMODELL.md#11-strukturierte-fakten-und-regeln-ab-version-2)
 
 ## 1. Was der Bestand umfasst
 
@@ -139,7 +141,7 @@ Die typisierten Merkmale decken wesentliche Zahlen- und Terminauflagen ab. Nicht
 | Durchgängige Browserprüfung | **Nicht abgeschlossen** | Die Verbindung zur Browsersteuerung schlug in dieser Umgebung fehl. Eine erfolgreiche Ende-zu-Ende-Prüfung der fertigen Oberfläche ist damit hier nicht nachgewiesen. |
 | Vollständige unabhängige Fachprüfung | Offen | Die technische Validierung ersetzt keine vollständige Prüfung aller Originaltexte, Varianten, Ausnahmen, Klassifikationen und Quellenkonflikte durch fachkundige Prüfende. |
 
-Die Tests liegen unter [tests/](../tests/); der Struktur-, Verweis- und PDF-Prüfer liegt in [tools/build_catalog.py](../tools/build_catalog.py). Die genauen Ergebnisse sind in PRUEFERGEBNIS.json (Git-Historie) und [HTTP_SMOKE_TEST.json](HTTP_SMOKE_TEST.json) festgehalten. Aus dem Projektverzeichnis können die Prüfungen erneut ausgeführt werden:
+Die Tests liegen unter [tests/](../tests/); der Struktur-, Verweis- und PDF-Prüfer liegt in [tools/build_catalog.py](../tools/build_catalog.py). Die genauen Ergebnisse sind in PRUEFERGEBNIS.json (Git-Historie) und HTTP_SMOKE_TEST.json (Git-Historie) festgehalten. Aus dem Projektverzeichnis können die Prüfungen erneut ausgeführt werden:
 
 ```bash
 npm test

@@ -2,7 +2,7 @@
 
 Der Deja METT speichert Maßnahmen als nachvollziehbare Datensätze mit Verweisen auf die Original-PDFs. Der Wortlaut einer Auflage, ihre für Filter verwendeten Werte und ihre Fundstelle bleiben miteinander verbunden. Prämien, Varianten und Beziehungen erhalten eigene Belege. Dadurch lässt sich eine Angabe im Dashboard prüfen, ohne die gesamte PDF erneut durchsuchen zu müssen.
 
-Dieses Dokument beschreibt die Anwendungsversion `2.0.0`. Die grundlegende Katalogstruktur bleibt abwärtskompatibel bei `schema_version: "1.0.0"`; die erweiterte Auflagenstruktur hat eine eigene `structured.schema_version: "2.0"`. Maßgeblich sind das [JSON-Schema](../schema/catalog.schema.json), für die Suche und Berechnung [model.js](../web/js/model.js), für die Rekonstruktion [semantics.js](../web/js/semantics.js) und für die technischen Prüfungen [build_catalog.py](../tools/build_catalog.py). Ein Suchtreffer bedeutet, dass eine erfasste einzelne Bedingung zu den gewählten Suchbedingungen passt; die Anwendung trifft keine vollständige Förderentscheidung.
+Dieses Dokument beschreibt die Anwendungsversion `3.0.0`, gespeichert als `release_version`. Die grundlegende Katalogstruktur bleibt abwärtskompatibel bei `schema_version: "1.0.0"`; die erweiterte Auflagenstruktur behält ihre eigene `structured.schema_version: "2.0"`. Version 3 ergänzt dokumentierte Einzelprüfungen, nachvollziehbare Kontextreparaturen und den Zugriff auf die kanonischen JSON-Dateien. Maßgeblich sind das [JSON-Schema](../schema/catalog.schema.json), für die Suche und Berechnung [model.js](../web/js/model.js), für die Rekonstruktion [semantics.js](../web/js/semantics.js) und für die technischen Prüfungen [build_catalog.py](../tools/build_catalog.py). Ein Suchtreffer bedeutet, dass eine erfasste einzelne Bedingung zu den gewählten Suchbedingungen passt; die Anwendung trifft keine vollständige Förderentscheidung.
 
 ## 1. Kanonische Dateien und erzeugter Browserkatalog
 
@@ -21,8 +21,34 @@ Die bearbeitbaren Daten liegen in `data/`. Eine Maßnahme hat genau eine eigene 
 | [data/vocabularies.json](../data/vocabularies.json) | Zugelassene Klassifikationscodes für die Systeme `capri` und `jrc`. |
 | [web/pdf/](../web/pdf/) | Die Original-PDFs, auf die `documents[].url` verweist. |
 | [web/data/catalog.json](../web/data/catalog.json) | Erzeugte Projektion aller kanonischen Daten für den Browser. Diese Datei wird beim Katalogbau ersetzt. |
+| [web/data/canonical/](../web/data/canonical/) | Beim Build erzeugte, byteidentische Kopien der freigegebenen kanonischen JSON-Dateien für den lesenden Quelleninspektor. |
 
 Änderungen gehören in die kanonischen Dateien. Eine direkte Änderung an `web/data/catalog.json` geht beim nächsten Start oder Katalogbau verloren. Der Aufbau benötigt keine Datenbank: `build_catalog.py` liest die Einzeldateien, prüft ihre Verknüpfungen und schreibt die Projektion atomar über eine temporäre Datei. Im Browser löst `prepareCatalogue()` die Auflagen-IDs auf und erstellt Such- und Nachschlageindizes.
+
+### 1.1 Kanonische Quelldateien und Prüfsummen
+
+Der Katalogbau veröffentlicht die acht gemeinsamen JSON-Tabellen aus der obigen Dateiliste und jede Maßnahmen-JSON. `canonicalFiles` enthält ihre tatsächlichen, zur Projektwurzel relativen Pfade. Einträge sind beispielsweise `data/requirements.json` und `data/measures/by-2023-q05.json`. `data/review_v3_a.json` und `data/review_v3_b.json` sind Audit-Patches; sie sind keine weiteren fachlichen Tabellen und gehören nicht zu dieser Freigabeliste.
+
+`canonicalFileIntegrity` enthält unter jedem dieser Pfade ein Objekt mit `sha256` und `bytes`. Der SHA-256 wird über die vollständigen unveränderten Dateibytes berechnet, einschließlich Einrückung und abschließendem Zeilenumbruch. Die Dateilisten beider Felder müssen übereinstimmen. Im Schema sind die beiden Felder gemeinsam optional, damit ältere Kataloge ohne Quelleninspektor weiterhin gültig sind; sobald eines vorhanden ist, ist auch das andere erforderlich. Diese Ausgabe erzeugt beide Felder bei jedem Build. Die Veröffentlichung ist in [publish_canonical_files()](../tools/build_catalog.py) implementiert.
+
+Die Kopie von `data/requirements.json` liegt unter `web/data/canonical/requirements.json`, die einer Maßnahme entsprechend unter `web/data/canonical/measures/<id>.json`. Bei einer über `web/` bereitgestellten Anwendung lautet die HTTP-Adresse daher `data/canonical/requirements.json`. Angezeigt wird weiterhin der ursprüngliche kanonische Pfad `data/requirements.json`. Der JSON-Inspektor lädt diese freigegebene Datei und baut daraus einen lesbaren Baum. Seine Dateiauswahl verwendet `canonicalFiles`; das Integritätsmanifest dokumentiert die beim Build kopierten Bytes. Änderungen werden im Inspektor nicht gespeichert. Der Ablauf ist in [json-viewer.js](../web/js/json-viewer.js) beschrieben.
+
+### 1.2 Eine Angabe in JSON adressieren
+
+Eine Adresse besteht aus **Dateipfad und JSON Pointer**. Der Pointer bezieht sich auf die Wurzel der benannten kanonischen Datei. Die folgenden Beispiele zeigen gültige Adressformen für vorhandene Dateien:
+
+| Angabe | Kanonische Datei | JSON Pointer |
+| --- | --- | --- |
+| Vollständige Maßnahme Q05 | `data/measures/by-2023-q05.json` | `""` |
+| Titel dieser Maßnahme | `data/measures/by-2023-q05.json` | `/title` |
+| Erste Prämienvariante dieser Maßnahme | `data/measures/by-2023-q05.json` | `/payments/0` |
+| Text des ersten gemeinsamen Auflageneintrags | `data/requirements.json` | `/0/text` |
+| Erster Fakt des ersten gemeinsamen Auflageneintrags | `data/requirements.json` | `/0/structured/facts/0` |
+| Erster Beziehungseintrag | `data/relations.json` | `/0` |
+
+Die gemeinsame Auflagendatei ist selbst ein Array; sie hat keinen vorgeschalteten Schlüssel `requirements`. Deshalb beginnt ihr Pointer direkt mit dem Arrayindex. Ein Pointer wie `/requirements/0` würde zum Browserkatalog gehören und wäre für `data/requirements.json` falsch. [detail-locator.js](../web/js/detail-locator.js) ermittelt die aktuellen Arraypositionen über die stabilen Datensatz-IDs. Nach einer Sortierung oder Zusammenführung kann sich der Pointer ändern, während die ID bestehen bleibt; Arrayindizes sind keine dauerhaften fachlichen Kennungen.
+
+Die Umsetzung folgt der Zeichenkettenform von RFC 6901: Der leere String adressiert die Wurzel, `/` trennt die Pfadsegmente, Arrayindizes beginnen bei `0`, `~1` steht innerhalb eines Eigenschaftsnamens für `/` und `~0` für `~`. Für das Objekt `{"a/b":{"~name":[{"value":10}]}}` bezeichnet `/a~1b/~0name/0/value` den Wert `10`. Die URI-Fragmentform mit führendem `#` gehört nicht zum gespeicherten `pointer`. Der [JSON-Viewer](../web/js/json-viewer.js) prüft den Pointer gegen die tatsächlich geladene Datei und meldet fehlende Pfade.
 
 ## 2. Identität, Förderperiode und Dokumentfassung
 
@@ -51,7 +77,7 @@ Eine gemeinsame `family_id` macht die weitere Fassung auffindbar. Sie beweist ke
 
 ## 3. Gemeinsam gespeicherte Auflagen
 
-Eine Auflage liegt einmal in `requirements.json` und kann von mehreren Maßnahmen über `requirement_ids` verwendet werden. Das vermeidet zahlreiche Kopien allgemeiner Förderbedingungen. `kind` beschreibt die Rolle, etwa `general`, `eligibility` oder `management`. Der vollständige Text bleibt auch dann erhalten, wenn er noch keine strukturierten Filterwerte hat; dafür ist `constraints: []` zulässig.
+Eine Auflage liegt einmal in `requirements.json` und kann von mehreren Maßnahmen über `requirement_ids` verwendet werden. Das vermeidet zahlreiche Kopien allgemeiner Förderbedingungen. `kind` beschreibt die fachliche Einordnung, etwa `general`, `eligibility` oder `management`. Der vollständige belegte Text bleibt auch dann erhalten, wenn er keine strukturierten Filterwerte hat; dafür ist `constraints: []` zulässig. `role: "source_context"` kennzeichnet davon unabhängig einen erhaltenen Quellenkontext ohne eigenständige nummerierte Auflage.
 
 Der folgende Datensatz zeigt die Tierzahlauflage der bayerischen Maßnahme A27:
 
@@ -84,6 +110,50 @@ Besondere Sorgfalt erfordern allgemeine Abschnitte mit Ausnahmen für einzelne M
 
 Zusammenhängende Quellabsätze werden nicht an einer festen Zeichenzahl getrennt. `source_segments` verbindet die Textpositionen des vollständigen Absatzes mit seinen ursprünglichen Fundstellen. `source_fragments` bewahrt bei reparierten Einträgen die vorherigen Teile einschließlich ihrer IDs und Texte. Ein solcher Absatz kann viele Fakten und mehrere logische Regeln tragen; die Anzahl der Fakten bestimmt nicht die Anzahl der Auflagen.
 
+### 3.1 Einzelprüfung, semantische Abdeckung und Erfassungsunsicherheit
+
+Version 3 trennt mehrere Prüfdimensionen. Ihr jeweiliger Status beantwortet eine andere Frage:
+
+| Dimension | Felder | Aussage |
+| --- | --- | --- |
+| Dokumentierte Einzelprüfung | `requirement.review` | Wurde genau dieser Auflagentext geprüft, mit welchem Ergebnis und welcher Begründung? |
+| Semantische Abdeckung | `structured.status`, `residual_spans`, `coverage_note`, Regelstatus | Welche Aussagen und Verknüpfungen sind bereits modelliert, und welche Bedeutung bleibt offen? |
+| Erfassungsumfang der Quellen | `measure.extraction_status`, `quality_notes` | Sind die relevanten Quellabschnitte und ergänzenden Unterlagen für diese Maßnahme erfasst? |
+| Sicherheit der Einzelableitung und Fundstelle | `fact.extraction`, `evidence.locator_status`, `alignment_coverage` | Wie sicher ist die Ableitung beziehungsweise wie genau konnte sie PDF-Zeilen zugeordnet werden? |
+
+Eine einzeln geprüfte Auflage kann weiterhin `structured.status: "partial"` tragen. Umgekehrt beweisen vorhandene Fakten oder `curated` keine dokumentierte Einzelprüfung. Ohne `review` zeigt die Anwendung `unreviewed` an; damit bleibt eine noch nicht dokumentierte Detailprüfung erkennbar, auch wenn eine frühere Extraktion bereits Fakten geliefert hat. Auch der Klassifikationsstatus von CAPRI/JRC bleibt eine eigene Prüfdimension.
+
+| `review.status` | Bedeutung |
+| --- | --- |
+| `unreviewed` | Noch keine abgeschlossene Einzelprüfung dokumentiert. |
+| `reviewed_structured` | Der Text wurde einzeln geprüft; belegte Aussagen sind als Fakten oder Regeln zugeordnet. Verbleibende Grenzen stehen in der Begründung und den semantischen Restangaben. |
+| `reviewed_no_fact` | Nach Einzelprüfung enthält die Passage keinen eigenständig zu modellierenden Bewirtschaftungsfakt, beispielsweise ausschließlich einen Prämiensatz, Sanktionsparameter, Umrechnungsfaktor oder Verweis. Die konkrete Begründung ist erforderlich. |
+| `reviewed_ambiguous` | Die Passage wurde geprüft, lässt aber wegen eines benannten Text-, Bezugs- oder Interpretationsproblems keine belastbare Zuordnung zu. |
+| `reviewed_context` | Der Eintrag ist eine Einleitung, Überschrift oder sonstiger Quellenkontext. Er wird als Kontext erhalten oder mit seinen zugehörigen Einzelpunkten verbunden. |
+
+`reviewed_no_fact` ist ein begründetes Prüfergebnis. Es bedeutet weder „unbearbeitet“ noch eine allgemeine Feststellung, dass die Quelle fachlich irrelevant wäre. Eine im Titel enthaltene eigenständige Bedingung, etwa mindestens 5 km einfache Anfahrt, bleibt dagegen als Fakt erhalten. Die Zahl leerer `facts`-Listen ist daher kein Maß für die Zahl ungeprüfter Texte.
+
+Ein abgeschlossener Review enthält `status`, `method`, `reviewer`, `reviewed_at` und eine eintragsspezifische `reason`. `reviewer: "ChatGPT"` benennt das prüfende Assistenzsystem; daraus folgt keine menschliche, behördliche oder rechtliche Freigabe. `method: "individual_text_review_v3"` bezeichnet die dokumentierte Einzelprüfung des ursprünglichen Textes. Dafür ist `input_sha256` verpflichtend: der SHA-256 der UTF-8-Bytes dieses Textes. Bei einer zusätzlichen Kontextprüfung mit `method: "source_context_review_v3"` kann ein ursprünglich bereits strukturierter Eintrag ohne diesen Baseline-Reviewhash ergänzt werden; seine Textrevisionen halten den jeweiligen Vorgängerhash fest. Das [V3-Anwendungsskript](../tools/apply_revision_v3.py) prüft die Eingabehashes vor dem erstmaligen Übernehmen der Review-Patches.
+
+Der initiale Review-Bericht [REVIEW_V3.json](REVIEW_V3.json) bezieht sich auf die 1.191 zuvor faktenfreien V2-Einträge. Er bleibt ein Audit dieses Ausgangsbestands. Spätere Zusammenführungen können einzelne Kontext-IDs aus dem aktiven Auflagenbestand entfernen und einzelne zunächst unklare Fälle auflösen. Die Zahl und Verteilung der aktuell sichtbaren Einträge muss daher aus den aktuellen Daten bestimmt werden.
+
+### 3.2 Einleitungen, Einzelpunkte und nachvollziehbare Textrevisionen
+
+Ein Listenpunkt wie „die Antragsfläche in Bayern liegt“ trägt erst mit seiner Einleitung eine vollständige Bedeutung. Bei einer geprüften Zusammenführung wird die tatsächlich belegte Einleitung im aktuellen `text` wiederholt. `context_prefixes` dokumentiert ihren Wortlaut, ihre `source_refs`, die `original_requirement_id` sowie `relation: "introductory_context"`; optional kann eine `heading` hinzukommen. Der entsprechende Eintrag in `source_segments` hat `role: "context"`. Die übrigen Segmente ordnen den Einzelpunkt seinen eigenen Fundstellen zu.
+
+`source_revisions` protokolliert jeden unmittelbar vorherigen Textstand mit folgenden Angaben:
+
+| Feld | Bedeutung |
+| --- | --- |
+| `version` | Anwendungsversion der Änderung, hier `3.0.0`. |
+| `original_text`, `original_sha256` | Text unmittelbar vor dieser Änderung und SHA-256 seiner UTF-8-Bytes. |
+| `source_refs`, `source_segments` | Quellenverweise und Segmentpositionen dieses vorherigen Standes. |
+| `reason` | Begründung der Änderung, beispielsweise Wiederherstellung einer im PDF sichtbaren Einleitung oder eines verlorenen Unterzeichens. |
+
+Die Spannen in einer Revision beziehen sich auf deren `original_text`. Die aktuellen `source_segments`, Fakten- und Regelbelege beziehen sich dagegen auf den aktuellen `requirement.text`. Textspannen sind Zeichenpositionen als halb offenes Intervall `[start, end)`; sie sind keine UTF-8-Bytepositionen. `evidence.quote` muss genau dem aktuellen Ausschnitt entsprechen. Bei einer Änderung werden die erhaltenen Textstellen neu zugeordnet und die Spannen samt Zitaten angepasst. Der ursprüngliche `review.input_sha256` bleibt als Bezug auf die Baseline-Prüfung erhalten und wird nicht nachträglich zum Hash des umformatierten Textes geändert.
+
+Reine Einleitungen können nach der Verbindung aus `requirements` und den Maßnahmenverweisen entfernt werden. [CONTEXT_REPAIRS_V3.json](CONTEXT_REPAIRS_V3.json) bewahrt unter `retired` ihre ursprünglichen IDs, Texte, Quellen, Reviews und Ziel-IDs. Deshalb muss eine `context_prefixes[].original_requirement_id` nicht mehr im aktiven Auflagenarray stehen. Erhaltener `role: "source_context"` wird als Quellenkontext angezeigt und zählt nicht als nummerierte Auflage. Die ursprünglichen PDF-Annotationen bleiben für weiterhin gültige Feldzuordnungen verfügbar; Eigentümerverweise werden auf die tatsächlich zugehörigen Zielangaben angepasst.
+
 ## 4. Typisierte Mengen, Tierarten und Zeitangaben
 
 ### 4.1 Aufbau einer Bedingung
@@ -97,9 +167,9 @@ Jede Bedingung in `constraints` hat ein Merkmal (`dimension`), einen verständli
 | `area` | Mindestfläche oder maximale Fläche | `ha`, `ar`, `m2` |
 | `stocking_density` | Besatz bezogen auf eine Fläche | `gv/ha`, `rgv/ha`, `head/ha`, `head/100m2`, `tree/ha` |
 | `date` | Termin oder Zeitraum eines Vorgangs | `date` |
-| `duration` | Dauer einer Verpflichtung oder Tätigkeit | `day`, `month`, `year`, `hour` |
+| `duration` | Dauer einer Verpflichtung oder Tätigkeit | `day`, `working_day`, `month`, `year`, `hour` |
 | `percentage` | Anteil | `percent` |
-| `length` | Länge, Breite oder Abstand | `mm`, `cm`, `m`, `km` |
+| `length`, `distance` | Länge, Breite oder Abstand mit konkret bezeichnetem Bezug | `mm`, `cm`, `m`, `km` |
 | `count` | Anzahl anderer Objekte | `count`, `tree` |
 | `frequency` | Häufigkeit einer Tätigkeit mit beschriebenem Bezug | passende Zähleinheit und `aggregation` |
 | `nutrient` | Stoffmenge oder flächenbezogene Ausbringungsmenge | `kg`, `kg/ha`, `kgN/ha`, `t/ha` |
@@ -150,6 +220,8 @@ Für Mengenfilter sind folgende Umrechnungen implementiert:
 - Gleiche Einheiten können unmittelbar verglichen werden.
 
 Andere unterschiedliche Einheiten werden nicht automatisch umgerechnet. Insbesondere bleiben GV und RGV, Tiere und Großvieheinheiten, Bäume und Tiere sowie Bestandszahlen und Besatzdichten getrennt. `tree/ha` ist weder `tree` noch `head`; `gv/ha` ist nicht `rgv/ha`. Kalendermonate und Kalenderjahre werden wegen ihrer unterschiedlichen tatsächlichen Länge nicht in Tage umgerechnet. Neue Einheiten erfordern bewusst ergänzte Anzeige- und Vergleichsregeln in `model.js`.
+
+`working_day` bezeichnet **Werktage**. Diese Einheit bleibt von `day` für Tage getrennt und wird auch nicht in Wochen, Stunden oder Minuten umgerechnet. Eine Ausnahme „höchstens fünf Werktage vor dem Tabellentermin“ trägt deshalb `kind: "duration"`, `operator: "lte"`, `value: 5` und `unit: "working_day"`, verbunden mit ihrem relativen Termin und den Genehmigungsbedingungen. Ein Kalenderdatum wird daraus nur dann ableitbar, wenn die für den konkreten Fall maßgeblichen Kalenderregeln zusätzlich bestimmt sind; der Mengenfilter führt diese Kalenderberechnung nicht durch.
 
 ### 4.5 Wiederkehrende und absolute Termine
 
@@ -253,6 +325,10 @@ Das Rechenmodell behandelt einzelne Paare. Es summiert weder automatisch alle Au
 Das Beispiel ist für die Lesbarkeit gekürzt; insbesondere können tatsächliche PDF-Zeilenumbrüche und weitere Eigentümerzuordnungen im Originaldatensatz enthalten sein. `quote` dient der Nachvollziehbarkeit. Zur Positionierung verwendet die Anwendung die gespeicherten Rechtecke und führt keine erneute Textsuche aus.
 
 `owners` ordnet die Fundstelle einem oder mehreren Maßnahmenfeldern zu. `field_id` kann etwa `title`, eine Auflagen-ID, eine Prämien-ID oder eine Beziehungs-ID sein. `kind` beschreibt die Art. Eine gemeinsame Tabellenzelle oder allgemeine Bedingung kann mehrere Zuordnungen besitzen. Beim Ergänzen eines Quellenverweises sind deshalb sowohl die Referenz am Feld als auch die passenden Zuordnungen in der Annotation zu pflegen.
+
+Eine Angabe kann mehrere `source_refs` besitzen. Sie werden weder auf den ersten Treffer reduziert noch allein wegen gleicher Zitate zusammengelegt: Einleitung, Tabellenkopf, Einzelpunkt, Fußnote oder alternative Dokumentfassung können getrennte Belegstellen beitragen. Ob ihre Inhalte gemeinsam gelten oder alternative Fassungen darstellen, muss durch Text, Geltungsbereich und Regeln geklärt sein; mehrere Referenzen erzeugen keine automatische UND-Verpflichtung.
+
+Bei strukturierten Fakten und Regeln unterscheiden sich drei Quellenfelder: `evidence.source_refs` bezeichnet die zum Aufruf verwendeten Belege, `parent_source_refs` bewahrt die übergeordneten Ausgangsannotationen und `context_source_refs` kennzeichnet zusätzlich benötigte Einleitungen oder Überschriften. Die [Faktenverankerung](../tools/anchor_semantic_facts.py) führt spezifische Faktenanker und `context_source_refs` in der aktiven Quellenliste zusammen. Dadurch bleiben Einzelpunkt und einleitender Verpflichtungs- oder Erlaubniskontext gemeinsam erreichbar, auch wenn sie auf unterschiedlichen Seiten liegen. Der gezielte Textausschnitt des Fakts bleibt weiterhin durch `source_span` und `quote` bestimmt.
 
 ### 7.2 Koordinatensystem
 
@@ -369,7 +445,7 @@ Ein eigenständiger statischer Export kann in ein separates leeres Zielverzeichn
 python tools/export_static.py export-neu
 ```
 
-Der Export enthält den erzeugten Browserkatalog, die PDFs und die lokalen Webressourcen. Er benötigt zur Anzeige einen statischen HTTP-Server und keine Laufzeit-API oder CDN-Verbindung. Die kanonischen Bearbeitungsdateien bleiben Bestandteil des vollständigen Projekts; sie werden nicht durch den Export ersetzt.
+Der Export enthält den erzeugten Browserkatalog, die unveränderten JSON-Quellenkopien unter `data/canonical/`, die PDFs und die lokalen Webressourcen. Er benötigt zur Anzeige einen statischen HTTP-Server und keine Laufzeit-API oder CDN-Verbindung. Die kanonischen Bearbeitungsdateien bleiben Bestandteil des vollständigen Projekts; sie werden nicht durch den Export ersetzt.
 
 ## 10. Was die Validierung absichert
 
@@ -381,6 +457,8 @@ Für eine redaktionelle Prüfung sind die wirksamen Grenzen besonders aussagekr�
 
 Seit Version 2 prüft der Katalogbau außerdem Fakten- und Regel-IDs, alle AST-Faktverweise, zulässige Faktenarten und Modalitäten, erforderliche Vergleichswerte, die Verknüpfung der Suchfacetten sowie Textspannen und ihre Belegzitate. Das Zitat muss genau dem durch `source_span.start/end` beschriebenen Ausschnitt des vollständigen Auflagentextes entsprechen. Der Test der Rekonstruktion entfernt den Quelltext und alle Belegzitate des EA-Beispiels und prüft die weiterhin darstellbare Bedeutung.
 
+Version 3 ergänzt im Katalogbau die Prüfung bekannter Reviewstatus, nichtleerer Prüfmethoden und Gründe sowie der Quellenverweise übernommener Kontextpräfixe und `evidence.context_source_refs`. Die vollständigen Reviewfelder und die Struktur von Revisionen und Dateimanifest sind zusätzlich im JSON-Schema beschrieben. Die Review-Patches prüfen ursprüngliche Text-Hashes, eindeutige Abdeckung des Ausgangsbestands und exakte Evidenzspannen. Der Kontextbericht dokumentiert Zusammenführungen und entfernte Kontext-IDs. Diese Prüfungen haben unterschiedliche Aufgaben: Ein korrekter SHA-256 bestätigt den Bezug auf denselben Text beziehungsweise dieselben Dateibytes; die fachliche Richtigkeit einer Interpretation folgt daraus allein nicht.
+
 ## 11. Strukturierte Fakten und Regeln ab Version 2
 
 ### 11.1 Drei miteinander verbundene Ebenen
@@ -389,13 +467,15 @@ Die vollständige Auflage bleibt die redaktionelle Einheit. In ihr liegen drei g
 
 | Ebene | Inhalt | Zweck |
 | --- | --- | --- |
-| `text`, `source_refs`, `source_segments` | Vollständiger Originalabsatz und seine PDF-Stellen | Nachprüfen und spätere fachliche Ergänzung |
+| `text`, `source_refs`, `source_segments` | Vollständiger belegter Auflagentext, gegebenenfalls mit zugeordneter Quelleinleitung, und seine PDF-Stellen | Nachprüfen und spätere fachliche Ergänzung |
 | `structured.facts`, `structured.rules` | Typisierte Aussagen und ihre Verknüpfung | Bedeutung ohne erneute Auswertung des Quelltextes darstellen |
 | `constraints` mit `fact_id` | Suchbare Projektionen der Mengen-, Zeit- und Tierfakten | Bestehende Filter weiterverwenden und präzise Quellen öffnen |
 
 `structured` besitzt `schema_version: "2.0"`, einen Erfassungsstatus, `facts`, `rules`, `residual_spans` und einen `coverage_note`. `partial` bedeutet teilweise strukturiert. `curated` bezeichnet einen gezielt modellierten Abschnitt; es ist keine fachliche Freigabe. Wenn noch Restspannen vorliegen, zeigt die Anwendung auch bei `curated` weiterhin **Teilweise strukturiert** an. So wird eine ausführliche Modellierung nicht versehentlich als vollständig dargestellt.
 
 Eine Restspanne nennt `start`, `end` und `reason`. Sie kann auf noch nicht modellierte Bedeutung, externe Voraussetzungen oder nicht auflösbare Rückverweise hinweisen. Quelltextabdeckung und semantische Vollständigkeit sind verschieden: Eine vollständig zitierte Textspanne beweist nicht, dass jede Bedingung darin bereits formalisiert ist.
+
+`review` ergänzt diese Ebenen um den Stand der Einzelprüfung. Das Ergebnis `reviewed_structured` wird nicht in `curated` umbenannt und löscht keine Restspannen. Ebenso kann ein begründet mit `reviewed_no_fact` abgeschlossener Text bei einer leeren Faktliste bleiben. Die Gründe in `review.reason` und die semantischen Restangaben sind gemeinsam zu lesen; ihre Felder haben unterschiedliche Bedeutungen.
 
 ### 11.2 Vertrag eines Fakts
 
@@ -416,7 +496,7 @@ Eine Restspanne nennt `start`, `end` und `reason`. Sie kann auf noch nicht model
 | `actor`, `recipient`, `communication` | Zuständigkeit, Meldungsempfänger und beispielsweise Schriftform |
 | `legal_basis`, `legal_basis_logic` | Typisierte Rechtsverweise und deren UND-/ODER-Verknüpfung |
 | `affects_fact_ids` | Andere Fakten, deren Inhalt durch eine Handlung verändert wird, etwa die betroffene Frist |
-| `evidence` | Exakte Textspanne, wörtliches Zitat und PDF-Referenzen |
+| `evidence` | Exakte Textspanne, wörtliches Zitat, PDF-Referenzen und gegebenenfalls zusätzliche `context_source_refs` |
 | `extraction` | Extraktionsverfahren und Einschätzung seiner Verlässlichkeit |
 
 Die Felder `temporal.period: {value, unit}` und `temporal.recurrence` sind unabhängig. Beispielsweise bedeutet eine Mindesthäufigkeit von zwei Jahren innerhalb eines Fünfjahreszeitraums etwas anderes als zwei Schnitte jährlich. `year_offset: 1` bewahrt einen Termin im Folgejahr. `scope.numerator: "unmown_enrolled_area"` und `denominator: "entire_plot_area"` halten fest, dass 20 Prozent an der gesamten Feldstücksfläche gemessen werden.
@@ -456,23 +536,41 @@ Für einen Fakt gleicht `tools/anchor_semantic_facts.py` den vollständigen Aufl
 
 Die Fundstelle eines langen Absatzes darf über mehrere Seiten reichen. Eine Faktquelle darf kleiner als die gesamte Auflagenquelle sein. Beides bleibt auf dieselbe Auflage und ihre Maßnahmen zurückführbar. Die PDF-Farben richten sich weiterhin nach der ausgewählten Angabe und den Beziehungen zur aktuell geöffneten Maßnahme.
 
-### 11.6 Erneute Verarbeitung
+### 11.6 Erneute Verarbeitung und V3-Audit
 
-Die Bearbeitungsschritte sind getrennt und besitzen jeweils einen Prüfbericht in `docs/`. Ein normaler Start führt nur den Katalogbau aus und überschreibt keine redaktionelle Erfassung. Für eine bewusste Regeneration gilt diese Reihenfolge:
+Ein normaler Start führt den Katalogbau aus: Er validiert die vorhandenen Daten und erzeugt Browserprojektion sowie kanonische Quellenkopien. Er führt keine neue Einzelprüfung durch. Die redaktionellen Schritte besitzen eigene Berichte und dürfen mit diesem normalen Start nicht gleichgesetzt werden.
+
+Die V3-Revision wird auf dem vorgesehenen V2-Ausgangsbestand in dieser Reihenfolge angewandt:
 
 ```bash
-# Quellen zuerst prüfen; für die PDF-Geometrie wird PyMuPDF benötigt.
-python tools/refine_sources.py --dry-run
-python tools/refine_sources.py --apply
+# Geschriebene Einzelreviews anhand ihrer ursprünglichen Text-Hashes übernehmen.
+python tools/apply_revision_v3.py --reviews
 
-# Struktur aus häufigen Mustern und gezielt erfassten Regeln ergänzen.
-python tools/structure_requirements.py --dry-run
-python tools/structure_requirements.py --apply
+# Belegte Einleitungen, Fortsetzungen und Textreparaturen verbinden.
+python tools/apply_revision_v3.py --contexts
 
-# Fakten mit ihren PDF-Zeilen verbinden, dann den Browserkatalog bauen.
+# Numerische und zeitliche Suchfacetten aus den geprüften Fakten ergänzen.
+python tools/apply_revision_v3.py --facets
+
+# Fakten und Kontextstellen mit den vorhandenen PDF-Zeilen verbinden.
 python tools/anchor_semantic_facts.py --dry-run
 python tools/anchor_semantic_facts.py --apply
+
+# Aktuelle Daten prüfen und Browserdateien samt Quellenkopien erzeugen.
 python tools/build_catalog.py --verify-pdfs
 ```
 
-Die Strukturierung bewahrt vorhandene Suchfacetten, ergänzt passende Muster und behandelt bewusst modellierte Absätze gesondert. Wiederholtes Anwenden erzeugt keinen stetig wachsenden Dublettenbestand. Bei künftig von Hand ergänzter Semantik muss entschieden werden, ob die Musterregeneration für diese Auflage weiterlaufen soll; eine inhaltlich abweichende manuelle Regel darf nicht ungeprüft mit einem automatisch erzeugten gleichnamigen Fakt zusammengeführt werden.
+Die erstmalige Quellenkontext-Migration mit `--contexts` benötigt PyMuPDF, um zwei nachweislich fehlende Original-PDF-Textstellen exakt zu ergänzen. Im ausgelieferten V3-Projekt ist dieser Schritt bereits angewendet; der normale Starter und der JSON-Katalogbau benötigen weiterhin nur die Python-Standardbibliothek.
+
+[apply_revision_v3.py](../tools/apply_revision_v3.py) übernimmt die bereits geschriebenen Entscheidungen aus `data/review_v3_a.json` und `data/review_v3_b.json`. Es prüft vor der ersten Übernahme den ursprünglichen Texthash und überschreibt keine bereits vorhandenen Fakten. Bereits übernommene Reviews und dokumentierte Kontextreparaturen werden bei Wiederholung nicht nochmals angewandt. Die Hash- und Quellenprüfung ersetzt keine erneute inhaltliche Beurteilung später veränderter Absätze.
+
+| Bericht oder Arbeitsbestand | Zweck |
+| --- | --- |
+| [REVIEW_V3.json](REVIEW_V3.json) | Einzelentscheidungen zum ursprünglichen Bestand der zuvor faktenfreien V2-Auflagen. |
+| [CONTEXT_REPAIRS_V3.json](CONTEXT_REPAIRS_V3.json) | Durchgeführte Textänderungen und aus dem aktiven Bestand entfernte Kontext-IDs mit Zielzuordnung. |
+| `data/review_v3_a.json`, `data/review_v3_b.json` | Unveränderte Review-Patches mit ursprünglichen IDs, Hashes, Gründen, Fakten und Regeln. |
+| `analysis/review_v3_b/inventory.json` | Original-Snapshot für die Reproduktion des ausdrücklich verfassten Gruppe-B-Patches. |
+
+Die V2-Werkzeuge `refine_sources.py` und `structure_requirements.py` dokumentieren die vorausgehende Geometrie- und Musterextraktion. Eine vollständige erneute Musterextraktion mit `structure_requirements.py --apply` ist kein Aktualisierungsschritt für die geprüfte V3-Semantik: Sie kann Fakten- und Regelstrukturen neu erzeugen, ohne die spätere Einzelprüfung selbst zu wiederholen. Neue fachliche Änderungen werden deshalb gezielt in den kanonischen Auflagen samt Review, Herkunft, Belegen und Regelverknüpfungen gepflegt. Ein geänderter Text benötigt einen neuen dokumentierten Prüfbezug; ein früherer Reviewhash wird nicht als Beleg für einen ungeprüften neuen Wortlaut verwendet.
+
+Nach einer gezielten semantischen Änderung können die Suchfacetten, Faktenanker und Browserdateien erneut erstellt und geprüft werden. Nach einer reinen Anzeigeänderung genügt die technische Prüfung der betroffenen Darstellung. Welche Grenze erneut geprüft werden muss, richtet sich nach der tatsächlichen Änderung, etwa nach einer veränderten Ausnahmeklausel, einem neuen Datumsbezug oder einer korrigierten Einheit.

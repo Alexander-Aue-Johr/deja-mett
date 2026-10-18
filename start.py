@@ -18,6 +18,11 @@ mimetypes.add_type('application/wasm','.wasm')
 mimetypes.add_type('application/pdf','.pdf')
 
 class Handler(http.server.SimpleHTTPRequestHandler):
+    def guess_type(self,path):
+        content_type=super().guess_type(path)
+        if content_type.startswith('text/') or content_type in ['application/json','application/javascript','application/manifest+json','image/svg+xml']:
+            return content_type+'; charset=utf-8'
+        return content_type
     def end_headers(self):
         self.send_header('Cache-Control','no-cache')
         self.send_header('X-Content-Type-Options','nosniff')

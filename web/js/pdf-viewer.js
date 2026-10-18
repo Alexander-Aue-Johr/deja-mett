@@ -6,23 +6,43 @@ const icon=k=>`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${ICON[k
 const labels={selected:'Ausgewählte Angabe',current:'Aktuelle Maßnahme',compatible:'Kombinierbare Maßnahme',extends:'Ergänzt / ändert aktuelle Maßnahme',base:'Wird durch aktuelle Maßnahme ergänzt / geändert',other:'Andere Maßnahme'};
 const priority={selected:0,current:1,extends:2,base:3,compatible:4,other:5};
 export class SourceViewer {
- constructor(catalogue,onNavigate){this.data=catalogue;this.onNavigate=onNavigate;this.host=document.getElementById('source-host');this.pdfCache=new Map();this.enabled=new Set(Object.keys(labels));this.generation=0;this.zoom=1;this.selectedIds=[];this.pageNo=1;this.wide=false;this.returnFocus=null;this.paneFraction=.5;this.lastViewportScroll=0;this.targetNavigation=0;this.highlightGroups=[];this.keydown=e=>{if(e.key==='Escape'&&this.opened){if(this.host.querySelector('.pdf-popover'))this.host.querySelector('.pdf-popover').remove();else this.close();}};document.addEventListener('keydown',this.keydown);}
- async open({measureId=null,refs=[],documentId=null,page=null,label=''}){
+ constructor(catalogue,onNavigate,options={}){this.data=catalogue;this.onNavigate=onNavigate;this.options=options;this.embedded=Boolean(options.embedded);this.onOpenJson=options.onOpenJson;this.host=options.host||document.getElementById('source-host');this.pdfCache=new Map();this.enabled=new Set(Object.keys(labels));this.generation=0;this.zoom=1;this.selectedIds=[];this.pageNo=1;this.wide=false;this.returnFocus=null;this.paneFraction=.5;this.lastViewportScroll=0;this.targetNavigation=0;this.highlightGroups=[];this.keydown=e=>{if(e.key==='Escape'&&this.opened){if(this.host.querySelector('.pdf-popover'))this.host.querySelector('.pdf-popover').remove();else this.close();}};if(!this.embedded)document.addEventListener('keydown',this.keydown);}
+ async open({measureId=null,refs=[],documentId=null,page=null,label='',fieldId=null,detail=null}){
   const wasOpen=this.opened;this.returnFocus=wasOpen?this.returnFocus:document.activeElement;if(!wasOpen)this.lastViewportScroll=window.scrollY;
   this.targetNavigation++;this.measureId=measureId;this.selectedIds=refs.filter(id=>this.data.annotationById.has(id));this.targetIndex=0;
   const first=this.data.annotationById.get(this.selectedIds[0]);this.documentId=documentId||first?.doc||this.data.documents[0]?.id;
-  this.label=label;this.pageNo=page||first?.page||1;this.opened=true;this.zoom=1;this.wide=false;this.pdfDocument=null;
-  document.body.classList.add('source-open');document.body.classList.remove('source-wide');this.setPaneFraction(this.paneFraction);
-  this.renderShell();if(!wasOpen)document.getElementById('app').scrollTop=this.lastViewportScroll;await this.loadDocument(this.documentId,this.pageNo,true);
+  this.label=label;this.detail=detail||{measureId,fieldId,annotationIds:this.selectedIds.slice(),label};this.pageNo=page||first?.page||1;this.opened=true;this.zoom=1;this.wide=false;this.pdfDocument=null;
+  if(!this.embedded){document.body.classList.add('source-open');document.body.classList.remove('source-wide');this.setPaneFraction(this.paneFraction);}
+  this.renderShell();if(!wasOpen&&!this.embedded)document.getElementById('app').scrollTop=this.lastViewportScroll;await this.loadDocument(this.documentId,this.pageNo,true);
  }
  renderShell(){
   this.resizeObserver?.disconnect();clearTimeout(this.resizeTimer);
   const m=this.data.byId.get(this.measureId),doc=this.data.byDoc.get(this.documentId);
   const docs=this.selectedIds.length?[...new Set(this.selectedIds.map(id=>this.data.annotationById.get(id).doc))]:this.data.documents.map(d=>d.id);
   if(!docs.includes(this.documentId))docs.push(this.documentId);
-  this.host.innerHTML=`<div class="pdf-divider" role="separator" aria-label="Breite von Dashboard und PDF ändern" aria-orientation="vertical" aria-valuemin="25" aria-valuemax="75" aria-valuenow="${Math.round(this.paneFraction*100)}" tabindex="0" title="Ziehen oder Pfeiltasten: Breite ändern · Doppelklick: gleiche Breite"></div><section class="pdf-panel${this.wide?' wide':''}" role="region" aria-labelledby="pdf-heading"><div class="pdf-head"><div class="pdf-head-main"><strong id="pdf-heading">${h(doc.title)}</strong><small>${m?h(m.code||'')+' · '+h(m.title):'Original-PDF mit zugeordneten Fundstellen'}</small></div><button class="btn icon-only wide-toggle" data-pdf="wide" title="PDF allein anzeigen" aria-label="PDF allein anzeigen" aria-pressed="false">${icon('expand')}</button><button class="btn icon-only" data-pdf="close" title="PDF schließen (Escape)" aria-label="PDF schließen">${icon('x')}</button></div><div class="pdf-controls"><label>Seite <input id="pdf-page-input" aria-label="PDF-Seite" type="number" min="1" max="${doc.page_count}" value="${this.pageNo}"> / <span id="pdf-page-count">${doc.page_count}</span></label><button class="btn icon-only small" data-pdf="zoom-out" aria-label="Verkleinern">${icon('minus')}</button><span id="pdf-zoom">100 %</span><button class="btn icon-only small" data-pdf="zoom-in" aria-label="Vergrößern">${icon('plus')}</button><button class="btn small" data-pdf="fit">Einpassen</button><span class="spacer"></span>${docs.length>1?`<select id="pdf-document" aria-label="Quelldokument">${docs.map(id=>`<option value="${h(id)}" ${id===this.documentId?'selected':''}>${h(this.data.byDoc.get(id)?.short_title||id)}</option>`).join('')}</select>`:''}<a class="btn small" id="pdf-original" href="${h(doc.url)}#page=${this.pageNo}" target="_blank" rel="noopener">Original-PDF</a></div><details class="pdf-legend-wrap" ${window.matchMedia('(max-width: 800px)').matches?'':'open'}><summary>Markierungen & Farben</summary><div class="pdf-legend">${Object.entries(labels).map(([key,label])=>`<label><input type="checkbox" data-category="${key}" ${this.enabled.has(key)?'checked':''}><i class="swatch ${key}"></i>${label}</label>`).join('')}</div></details><div class="pdf-selected" ${this.selectedIds.length?'':'hidden'}><div class="quote" tabindex="0" aria-label="Vollständige ausgewählte Angabe">${h(this.label||this.data.annotationById.get(this.selectedIds[0])?.quote||'')}</div><button class="btn small" data-pdf="target">Zur Fundstelle</button><button class="btn small" data-pdf="next-target" title="Nächste Fundstelle dieser Angabe">Weitere Fundstelle</button></div><div class="pdf-scroll" tabindex="0" aria-label="PDF-Seiten"><div class="pdf-pages"><div class="empty">PDF wird geladen …</div></div></div><div class="pdf-foot">Nicht markierte Bereiche sind noch keiner Maßnahme zugeordnet. Eine Markierung kann mehrere Zuordnungen haben; Anklicken zeigt sie. Farben beschreiben dokumentierte Beziehungen.</div></section>`;
+  this.host.innerHTML=`${this.embedded?'':`<div class="pdf-divider" role="separator" aria-label="Breite von Dashboard und PDF ändern" aria-orientation="vertical" aria-valuemin="25" aria-valuemax="75" aria-valuenow="${Math.round(this.paneFraction*100)}" tabindex="0" title="Ziehen oder Pfeiltasten: Breite ändern · Doppelklick: gleiche Breite"></div>`}
+   <section class="pdf-panel${this.wide?' wide':''}" role="region" aria-labelledby="pdf-heading">
+    <div class="pdf-head"><div class="pdf-head-main"><strong id="pdf-heading">${h(doc.title)}</strong><small>${m?h(m.code||'')+' · '+h(m.title):'Original-PDF mit zugeordneten Fundstellen'}</small></div>
+     ${this.embedded?'':`<button class="btn icon-only wide-toggle" data-pdf="wide" title="PDF allein anzeigen" aria-label="PDF allein anzeigen" aria-pressed="false">${icon('expand')}</button>`}
+     <button class="btn icon-only" data-pdf="close" title="${this.embedded?'PDF ausblenden':'PDF schließen (Escape)'}" aria-label="${this.embedded?'PDF ausblenden':'PDF schließen'}">${icon('x')}</button></div>
+    <div class="pdf-controls"><label>Seite <input id="pdf-page-input" aria-label="PDF-Seite" type="number" min="1" max="${doc.page_count}" value="${this.pageNo}"> / <span id="pdf-page-count">${doc.page_count}</span></label><button class="btn icon-only small" data-pdf="zoom-out" aria-label="Verkleinern">${icon('minus')}</button><span id="pdf-zoom">100 %</span><button class="btn icon-only small" data-pdf="zoom-in" aria-label="Vergrößern">${icon('plus')}</button><button class="btn small" data-pdf="fit">Einpassen</button><span class="spacer"></span>${docs.length>1?`<select id="pdf-document" aria-label="Quelldokument">${docs.map(id=>`<option value="${h(id)}" ${id===this.documentId?'selected':''}>${h(this.data.byDoc.get(id)?.short_title||id)}</option>`).join('')}</select>`:''}<a class="btn small" id="pdf-original" href="${h(doc.url)}#page=${this.pageNo}" target="_blank" rel="noopener">Original-PDF</a></div>
+    <details class="pdf-legend-wrap" ${this.embedded||window.matchMedia('(max-width: 800px)').matches?'':'open'}><summary>Markierungen & Farben</summary><div class="pdf-legend">${Object.entries(labels).map(([key,label])=>`<label><input type="checkbox" data-category="${key}" ${this.enabled.has(key)?'checked':''}><i class="swatch ${key}"></i>${label}</label>`).join('')}</div></details>
+    <div class="pdf-selected" ${this.selectedIds.length?'':'hidden'}><div class="quote" tabindex="0" aria-label="Vollständige ausgewählte Angabe">${h(this.label||this.data.annotationById.get(this.selectedIds[0])?.quote||'')}</div><button class="btn small" data-pdf="target">Zur Fundstelle</button><button class="btn small" data-pdf="next-target" title="Nächste Fundstelle dieser Angabe">Weitere Fundstelle</button>${this.onOpenJson?'<button class="btn small pdf-detail-json" data-pdf="json" title="Diesen Datensatz im JSON ansehen">JSON ansehen</button>':''}</div>
+    <div class="pdf-scroll" tabindex="0" aria-label="PDF-Seiten"><div class="pdf-pages"><div class="empty">PDF wird geladen …</div></div></div>
+    <div class="pdf-foot">Nicht markierte Bereiche sind noch keiner Maßnahme zugeordnet. Eine Markierung kann mehrere Zuordnungen haben; Anklicken zeigt sie. Farben beschreiben dokumentierte Beziehungen.</div>
+   </section>`;
   this.scroll=this.host.querySelector('.pdf-scroll');this.panel=this.host.querySelector('.pdf-panel');
-  this.host.onclick=e=>{const b=e.target.closest('[data-pdf]');if(b){const a=b.dataset.pdf;if(a==='close')this.close();if(a==='wide')this.toggleWide();if(a==='zoom-in')this.changeZoom(Math.min(2.5,this.zoom+.2));if(a==='zoom-out')this.changeZoom(Math.max(.5,this.zoom-.2));if(a==='fit')this.changeZoom(1);if(a==='target'){this.targetNavigation++;this.gotoSelected();}if(a==='next-target')this.nextTarget();}const box=e.target.closest('[data-annotations]');if(box)this.showAnnotation(box.dataset.annotations.split(' '));const open=e.target.closest('[data-open-measure]');if(open){if(this.wide)this.toggleWide();const id=open.dataset.openMeasure;this.host.querySelector('.pdf-popover')?.remove();this.setMeasureContext(id);this.onNavigate(id);}if(e.target.closest('.close-pop'))this.host.querySelector('.pdf-popover')?.remove();};
+  this.host.onclick=e=>{
+   const b=e.target.closest('[data-pdf]');if(b){const a=b.dataset.pdf;
+    if(a==='close'){if(this.options.onClose)this.options.onClose();else this.close();}
+    if(a==='wide')this.toggleWide();if(a==='zoom-in')this.changeZoom(Math.min(2.5,this.zoom+.2));if(a==='zoom-out')this.changeZoom(Math.max(.5,this.zoom-.2));if(a==='fit')this.changeZoom(1);
+    if(a==='target'){this.targetNavigation++;this.gotoSelected();}if(a==='next-target')this.nextTarget();if(a==='json')this.onOpenJson?.(this.detail);
+   }
+   const box=e.target.closest('[data-annotations]');if(box)this.showAnnotation(box.dataset.annotations.split(' '));
+   const open=e.target.closest('[data-open-measure]');if(open)this.navigateOwner(this.popoverOwners?.[Number(open.dataset.ownerIndex)]||{measure_id:open.dataset.openMeasure,annotationIds:[]});
+   const json=e.target.closest('[data-open-json-owner]');if(json){const owner=this.popoverOwners?.[Number(json.dataset.openJsonOwner)];if(owner)this.openOwnerJson(owner);}
+   if(e.target.closest('.close-pop'))this.host.querySelector('.pdf-popover')?.remove();
+  };
   this.host.onchange=e=>{if(e.target.matches('[data-category]')){const c=e.target.dataset.category;e.target.checked?this.enabled.add(c):this.enabled.delete(c);this.applyVisibility();}if(e.target.id==='pdf-page-input'){this.targetNavigation++;this.goPage(Number(e.target.value));}if(e.target.id==='pdf-document'){this.targetNavigation++;this.documentId=e.target.value;this.loadDocument(this.documentId,1,true);}};
   let scrollRaf=null;this.scroll.onscroll=()=>{if(scrollRaf)return;scrollRaf=requestAnimationFrame(()=>{scrollRaf=null;this.updateCurrentPage();});};
   this.setupPaneResize();
@@ -113,13 +133,49 @@ export class SourceViewer {
 
  updatePageControl(){const input=this.host.querySelector('#pdf-page-input');if(input&&document.activeElement!==input)input.value=this.pageNo;const a=this.host.querySelector('#pdf-original');if(a)a.href=this.data.byDoc.get(this.documentId).url+'#page='+this.pageNo;}
  changeZoom(z){this.zoom=z;if(!this.pdfDocument)return;const anchor=this.captureView();this.generation++;this.buildPages();if(anchor)this.restoreView(anchor);else this.goPage(this.pageNo);}
+ ownerTarget(owner){return {measureId:owner.measure_id,fieldId:owner.field_id||null,annotationIds:[...(owner.annotationIds||[])],kind:owner.kind||'',label:owner.label||''};}
+ openOwnerJson(owner){if(owner)this.onOpenJson?.(this.ownerTarget(owner));}
+ navigateOwner(owner){
+  if(!owner?.measure_id)return;if(this.wide)this.toggleWide();
+  const target=this.ownerTarget(owner);this.host.querySelector('.pdf-popover')?.remove();
+  if(this.measureId!==owner.measure_id)this.setMeasureContext(owner.measure_id);
+  this.onNavigate?.(owner.measure_id,target);
+ }
  showAnnotation(ids){
   const annotations=[...new Set(Array.isArray(ids)?ids:[ids])].map(id=>this.data.annotationById.get(id)).filter(Boolean);if(!annotations.length)return;
   this.host.querySelector('.pdf-popover')?.remove();const owners=new Map(),quotes=new Map();
-  for(const a of annotations){for(const owner of a.owners||[])if(!owners.has(owner.measure_id))owners.set(owner.measure_id,owner);const quote=String(a.quote||'');if(!quotes.has(quote))quotes.set(quote,[]);quotes.get(quote).push(a);}
+  for(const a of annotations){
+   for(const owner of a.owners||[]){
+    const key=JSON.stringify([owner.measure_id,owner.field_id||'',owner.kind||'']);
+    if(!owners.has(key))owners.set(key,{...owner,annotationIds:[]});
+    const current=owners.get(key);if(!current.annotationIds.includes(a.id))current.annotationIds.push(a.id);
+   }
+   const quote=String(a.quote||'');if(!quotes.has(quote))quotes.set(quote,[]);quotes.get(quote).push(a);
+  }
+  const measureIds=[...new Set([...owners.values()].map(o=>o.measure_id))],annotationIds=annotations.map(a=>a.id),resolved=[];
+  for(const measureId of measureIds){
+   const targets=this.options.resolveTargets?.({measureId,annotationIds});
+   if(Array.isArray(targets)&&targets.length){
+    const distinct=new Map();
+    for(const t of targets){
+     const key=JSON.stringify([t.fieldId||'',t.kind||'']);if(distinct.has(key))continue;
+     const matched=annotationIds.filter(id=>(t.refs||annotationIds).includes(id));
+     distinct.set(key,{measure_id:measureId,field_id:t.fieldId||'',kind:t.kind||'',label:t.label||t.fieldId||'Datensatz',annotationIds:matched.length?matched:annotationIds.slice()});
+    }
+    resolved.push(...distinct.values());
+   }else resolved.push(...[...owners.values()].filter(o=>o.measure_id===measureId));
+  }
+  this.popoverOwners=resolved;
+  const kindLabels={title:'Titel',code:'Maßnahmencode',summary:'Kurzbeschreibung',payment:'Prämie',requirement:'Auflage',source_context:'Quellenkontext',fact:'Einzelangabe',structured_fact:'Einzelangabe',rule:'Logische Regel',structured_rule:'Logische Regel',classification:'Klassifikation',relation:'Beziehung',document:'Dokument'};
   const pop=document.createElement('div');pop.className='pdf-popover';
-  pop.innerHTML=`<button class="close-pop" aria-label="Fundstellendetails schließen">${icon('x')}</button><h3>Fundstelle auf Seite ${annotations[0].page}</h3>${annotations.length>1?`<p class="inline-note">${annotations.length} Angaben teilen dieses Rechteck. Alle zugehörigen Belege und Maßnahmen bleiben hier erreichbar.</p>`:''}${[...quotes].map(([quote,as])=>`<div class="annotation-quote" data-source-annotation-ids="${h(as.map(a=>a.id).join(' '))}">${as.some(a=>this.selectedIds.includes(a.id))?'<span class="tag note">Ausgewählte Angabe</span>':''}<p>${h(quote)}</p></div>`).join('')}${[...owners.values()].map(o=>{const m=this.data.byId.get(o.measure_id);return `<div class="owner"><i class="swatch ${m?relationCategory(this.data,this.measureId,m.id):'other'}"></i><button class="link-button" data-open-measure="${h(o.measure_id)}">${h(m?.code||'')} · ${h(m?.title||o.label||o.measure_id)}</button></div>`;}).join('')}`;
-  this.panel.append(pop);
+  pop.innerHTML=`<button class="close-pop" aria-label="Fundstellendetails schließen">${icon('x')}</button><h3>Fundstelle auf Seite ${annotations[0].page}</h3>
+   ${annotations.length>1?`<p class="inline-note">${annotations.length} Angaben teilen dieses Rechteck. Alle zugehörigen Belege und Detailzuordnungen sind hier erreichbar.</p>`:''}
+   ${[...quotes].map(([quote,as])=>`<div class="annotation-quote" data-source-annotation-ids="${h(as.map(a=>a.id).join(' '))}">${as.some(a=>this.selectedIds.includes(a.id))?'<span class="tag note">Ausgewählte Angabe</span>':''}<p>${h(quote)}</p></div>`).join('')}
+   <div class="annotation-owner-list">${measureIds.map(measureId=>{
+    const m=this.data.byId.get(measureId),category=m?relationCategory(this.data,this.measureId,m.id):'other';
+    return `<section class="annotation-owner-group"><h4><i class="swatch ${h(category)}"></i><span>${h(m?.code||'')} · ${h(m?.title||measureId)}</span></h4>${resolved.map((o,index)=>({o,index})).filter(({o})=>o.measure_id===measureId).map(({o,index})=>`<div class="owner annotation-owner-field"><div class="annotation-owner-text"><span class="annotation-owner-kind">${h(kindLabels[o.kind]||o.kind||'Angabe')}</span><button class="link-button" data-open-measure="${h(o.measure_id)}" data-owner-index="${index}" data-field-id="${h(o.field_id||'')}" title="Diese Angabe im Dashboard anzeigen">${h(o.label||o.field_id||'Maßnahme öffnen')}</button>${o.field_id?`<code class="annotation-owner-id">${h(o.field_id)}</code>`:''}</div>${this.onOpenJson?`<button class="btn small" data-open-json-owner="${index}" aria-label="JSON für ${h(o.label||o.field_id||'diese Angabe')} ansehen">JSON</button>`:''}</div>`).join('')}</section>`;
+   }).join('')}</div>${resolved.length?'':'<p class="inline-note">Für diese Fundstelle ist noch keine Detailzuordnung hinterlegt.</p>'}`;
+  this.panel.append(pop);pop.querySelector?.('.close-pop')?.focus?.({preventScroll:true});
  }
 
  setPaneFraction(value){
@@ -134,14 +190,15 @@ export class SourceViewer {
   if(!this.wide)this.setPaneFraction(this.paneFraction);this.scheduleReflow();
  }
  setupPaneResize(){
-  const divider=this.host.querySelector('.pdf-divider');
-  divider.onpointerdown=e=>{if(e.button!==0||this.wide)return;e.preventDefault();divider.setPointerCapture(e.pointerId);divider.classList.add('dragging');document.body.classList.add('resizing-panes');};
+  const divider=this.embedded?null:this.host.querySelector('.pdf-divider');
+  if(divider){divider.onpointerdown=e=>{if(e.button!==0||this.wide)return;e.preventDefault();divider.setPointerCapture(e.pointerId);divider.classList.add('dragging');document.body.classList.add('resizing-panes');};
   divider.onpointermove=e=>{if(divider.hasPointerCapture(e.pointerId))this.setPaneFraction((window.innerWidth-e.clientX)/window.innerWidth);};
   const stop=e=>{if(divider.hasPointerCapture(e.pointerId))divider.releasePointerCapture(e.pointerId);divider.classList.remove('dragging');document.body.classList.remove('resizing-panes');};
   divider.onpointerup=stop;divider.onpointercancel=stop;
   divider.ondblclick=()=>this.setPaneFraction(.5);
   divider.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','Home'].includes(e.key))return;e.preventDefault();this.setPaneFraction(e.key==='Home'?.5:this.paneFraction+(e.key==='ArrowLeft'?1:-1)*40/window.innerWidth);};
-  this.resizeObserver=new ResizeObserver(()=>{this.setPaneFraction(this.paneFraction);if(this.opened&&this.pdfDocument&&Math.abs(this.scroll.clientWidth-(this.lastRenderWidth||0))>2)this.scheduleReflow();});this.resizeObserver.observe(this.scroll);this.setPaneFraction(this.paneFraction);
+  }
+  this.resizeObserver=new ResizeObserver(()=>{if(!this.embedded)this.setPaneFraction(this.paneFraction);if(this.opened&&this.pdfDocument&&this.scroll.clientWidth>0&&Math.abs(this.scroll.clientWidth-(this.lastRenderWidth||0))>2)this.scheduleReflow();});this.resizeObserver.observe(this.scroll);if(!this.embedded)this.setPaneFraction(this.paneFraction);
  }
  setMeasureContext(id){
   if(!this.opened)return;this.targetNavigation++;this.measureId=id;this.selectedIds=[];this.targetIndex=0;this.label='';
@@ -149,8 +206,8 @@ export class SourceViewer {
   if(label)label.textContent=measure?`${measure.code||''} · ${measure.title}`:'';if(selected)selected.hidden=true;
   this.host.querySelector('.pdf-popover')?.remove();this.refreshHighlights();
  }
- scheduleReflow(){clearTimeout(this.resizeTimer);this.resizeTimer=setTimeout(()=>{if(!this.opened||!this.pdfDocument)return;const anchor=this.captureView();this.generation++;this.buildPages();if(anchor)this.restoreView(anchor);else this.goPage(this.pageNo);},100);}
+ scheduleReflow(){clearTimeout(this.resizeTimer);this.resizeTimer=setTimeout(()=>{if(!this.opened||!this.pdfDocument||(this.embedded&&this.scroll.clientWidth===0))return;const anchor=this.captureView();this.generation++;this.buildPages();if(anchor)this.restoreView(anchor);else this.goPage(this.pageNo);},100);}
 
- close(){const dashboard=document.getElementById('app'),scrollTop=this.wide?this.dashboardScroll||0:dashboard.scrollTop;this.opened=false;this.targetNavigation++;this.generation++;this.observer?.disconnect();this.resizeObserver?.disconnect();clearTimeout(this.resizeTimer);this.cancelRenders();this.pdfDocument=null;this.highlightGroups=[];this.host.innerHTML='';document.body.classList.remove('source-open','source-wide','resizing-panes');window.scrollTo(0,scrollTop);this.returnFocus?.focus?.({preventScroll:true});}
+ close(){const dashboard=document.getElementById('app'),scrollTop=this.wide?this.dashboardScroll||0:dashboard.scrollTop;this.opened=false;this.targetNavigation++;this.generation++;this.observer?.disconnect();this.resizeObserver?.disconnect();clearTimeout(this.resizeTimer);this.cancelRenders();this.pdfDocument=null;this.highlightGroups=[];this.host.innerHTML='';if(!this.embedded){document.body.classList.remove('source-open','source-wide','resizing-panes');window.scrollTo(0,scrollTop);this.returnFocus?.focus?.({preventScroll:true});}}
 
 }

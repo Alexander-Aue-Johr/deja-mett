@@ -4,9 +4,11 @@ Ein lokales Dashboard zum Erkunden, Vergleichen und Nachvollziehen von Agrarumwe
 
 Das Projekt enthält die Anwendung, die bearbeitbaren Daten, alle 18 Original-PDFs und den PDF-Viewer. Für den normalen Betrieb werden keine Pakete nachgeladen. Ein aktueller Desktop-Browser und Python 3.10 oder neuer genügen. Node.js ist ausschließlich für die mitgelieferten Entwicklertests erforderlich.
 
-Die Änderungen dieser Überarbeitung sind in [docs/AENDERUNGEN_V2.md](docs/AENDERUNGEN_V2.md) beschrieben. Der Startablauf bleibt unverändert.
+Die Änderungen dieser Überarbeitung sind in [docs/AENDERUNGEN_V3.md](docs/AENDERUNGEN_V3.md) beschrieben. Der Startablauf bleibt unverändert.
 
-**Version 2:** präzisere PDF-Markierungen, zusammengeführte Auflagen, ein PDF-Pane neben dem Dashboard und abhängige Auswahlfelder für Kombinationen. Der Bestand enthält jetzt 1.625 strukturierte Fakten und 43 Regeln; 584 Auflagen besitzen Mengen- oder Zeitfacetten. Ein konkretes Beispiel zeigt die [EA-Rekonstruktion ohne Quelltext](docs/examples/EA_rekonstruktion.txt) und ihre [strukturierten Ausgangsdaten](docs/examples/EA_ohne_quelltext.json). Teilweise modellierte Inhalte bleiben gekennzeichnet.
+**Version 3:** PDF-Markierungen führen zum konkreten Dashboarddetail zurück. PDF und gespeichertes JSON stehen in einem gemeinsam verstellbaren Quellenbereich zur Verfügung. Die Kopfzeile mit Bundesland, Periode und Maßnahme bleibt sichtbar; die Oberfläche verwendet Schiefer-, Kreide- und Emaillefarben.
+
+Der Bestand enthält **2.756 strukturierte Fakten und 165 Regeln** in 1.534 Absätzen. Sämtliche **1.191 zuvor faktfreien Einträge** wurden einzeln geprüft. 622 Absätze besitzen numerische oder zeitliche Filterfacetten; Tätigkeiten und Kategorien lassen sich zusätzlich ohne Zahlenwert filtern. Einleitungen und Fortsetzungen sind gemeinsam belegt; reine Quellenüberschriften werden nicht als nummerierte Auflagen ausgegeben. Ein konkretes Beispiel zeigt weiterhin die [EA-Rekonstruktion ohne Quelltext](docs/examples/EA_rekonstruktion.txt) und ihre [strukturierten Ausgangsdaten](docs/examples/EA_ohne_quelltext.json).
 
 ## Starten
 
@@ -56,11 +58,29 @@ Die Startseite bietet Suche, Filter, Sortierung und eine paginierte Ergebnislist
 
 Die Detailseite enthält Titel, ursprünglichen Code, Förderprämien und Varianten, Auflagen mit typisierten Bedingungen, CAPRI-/JRC-Zuordnungen, Kombinationsregeln, gerichtete Erweiterungen bzw. Anpassungen und weitere Fassungen derselben Maßnahmenfamilie. Allgemeine, gemeinsam geltende Auflagen sind eingeklappt, damit die maßnahmenspezifischen Angaben gut auffindbar bleiben.
 
+### Rücknavigation, JSON und geteilte Quellenansicht
+
+Ein Klick auf eine PDF-Markierung zeigt die zugehörigen Maßnahmen und **einzelnen Felder**. Ein Feld öffnet die richtige Maßnahme, klappt nötige Bereiche auf und scrollt zum konkreten Titel, Betrag, Auflagentext, Fakt, Klassifikationscode oder Beziehungsbeleg. Die Stelle wird kurz blau hervorgehoben. Innerhalb derselben Maßnahme bleibt die aktuelle PDF-Auswahl erhalten.
+
+Der zusätzliche **JSON**-Knopf zeigt die tatsächlich gespeicherte Angabe mit Dateipfad und JSON Pointer, etwa `data/requirements.json#/42/structured/facts/0`. Das ist die kanonische JSON-Datei und keine nachgebildete Dashboardansicht. Im JSON-Baum sind übergeordnete Objekte und benachbarte Einträge zugänglich; große Listen laden ihre Äste abschnittsweise. Die Ansicht ist lesend. Datenänderungen erfolgen weiterhin in den Dateien unter `data/`.
+
+Oben im Quellenbereich lassen sich **PDF** und **JSON** unabhängig ein- oder ausblenden. Sind beide sichtbar, liegt die PDF oben und JSON unten. Den waagerechten Anfasser ziehen, um die Höhe zu verteilen; Pfeiltasten funktionieren bei fokussiertem Anfasser ebenfalls. Der äußere senkrechte Anfasser steuert weiterhin die Breite zwischen Dashboard und Quellenbereich. Einblenden, Ausblenden und Größenänderungen erhalten den jeweiligen Lesestand.
+
+Die Brotkrumennavigation bleibt beim Scrollen am oberen Rand des Dashboards. Sie zeigt Bundesland, Förderperiode, Maßnahmencode und Titel.
+
+### Auflagen und Prüfstatus
+
+Jeder geprüfte Absatz zeigt einen Status und seine konkrete Begründung. **Geprüft · Fakten zugeordnet**, **Geprüft · keine eigenständigen Fakten**, **Geprüft · Zuordnung unsicher** und **Geprüft · Quellenkontext** bleiben unterscheidbar. **Detailprüfung offen** kennzeichnet Einträge ohne dokumentierte Einzelprüfung. Die 754 bereits zuvor strukturierten, in dieser Revision nicht vollständig nachgeprüften Absätze werden nicht pauschal als erneut geprüft markiert.
+
+Der Filter **Prüfstatus der Auflagen** findet Maßnahmen, die mindestens einen passenden Absatz enthalten. Die Kennzeichnung gilt für den einzelnen Absatz, nicht pauschal für die ganze Maßnahme. **Teilweise strukturiert** beschreibt unabhängig davon, ob die Fakten/Regeln den gesamten Inhalt wiedergeben. Auch ein einzeln geprüfter Absatz kann noch nicht vollständig formalisiert sein.
+
+Die wiederholte Einleitung „Antragsberechtigt sind: …“ beziehungsweise „Förderkriterium ist, dass …“ macht Einzelpunkte verständlich. Quellenknöpfe markieren Einleitung und Einzelpunkt gleichzeitig; Fakten behalten außerdem ihre genaueren eigenen Fundstellen. Reine Maßnahmentitel erscheinen als unnummerierter Quellenkontext.
+
 ### Von einer Angabe zur Originalquelle
 
 Titel, Codes, Auflagentexte, Mengen-/Zeitangaben, Prämien und Klassifikationsbelege lassen sich anklicken. Die Original-PDF öffnet sich **rechts neben dem Dashboard** in einem eigenen Pane, springt zur physischen PDF-Seite und positioniert die belegende Bounding Box im sichtbaren Bereich. Die Detailseite bleibt gleichzeitig sichtbar und lässt sich unabhängig vom PDF scrollen.
 
-Der Trenner zwischen den Bereichen ist ziehbar. Mit fokussiertem Trenner ändern die Pfeiltasten die Breite; **Home** oder ein Doppelklick stellt gleiche Breite her. Das Dashboard passt seine Darstellung an den verbleibenden Platz an. Auf schmalen Geräten liegen die Bereiche untereinander. **PDF allein anzeigen** schaltet ausdrücklich in die Vollansicht; derselbe Knopf führt zurück zur geteilten Ansicht. Beim Schließen erhält das Dashboard wieder den gesamten Platz.
+Der Trenner zwischen den Bereichen ist ziehbar. Mit fokussiertem Trenner ändern die Pfeiltasten die Breite; **Home** oder ein Doppelklick stellt gleiche Breite her. Das Dashboard passt seine Darstellung an den verbleibenden Platz an. Auf schmalen Geräten liegen die Bereiche untereinander. **Quellenbereich maximieren** schaltet ausdrücklich in die Vollansicht; derselbe Knopf führt zurück zur geteilten Ansicht. Beim Schließen erhält das Dashboard wieder den gesamten Platz.
 
 Bei einer Breitenänderung wird jede PDF-Seite neu eingepasst. Die Markierungen bleiben an ihre PDF-Koordinaten gebunden. Die überarbeiteten Bounding Boxes liegen enger am Text und vermeiden zusätzlichen vertikalen Abstand. Tatsächlich gemeinsam belegte oder sich inhaltlich überschneidende Zuordnungen können sich weiterhin überlagern.
 
@@ -68,13 +88,13 @@ Bei einer Breitenänderung wird jede PDF-Seite neu eingepasst. Die Markierungen 
 | --- | --- |
 | Gelb | Die ausgewählte Angabe |
 | Blau | Weitere Angaben der aktuellen Maßnahme |
-| Grün | Angaben einer dokumentiert kombinierbaren Maßnahme |
+| Türkis | Angaben einer dokumentiert kombinierbaren Maßnahme |
 | Violett | Angaben einer Maßnahme, welche die aktuelle Maßnahme ergänzt oder ändert |
 | Rosa | Angaben einer Basismaßnahme, die durch die aktuelle Maßnahme ergänzt oder geändert wird |
 | Grau | Angaben anderer zugeordneter Maßnahmen |
 | Keine Markierung | Im Datenbestand noch nicht zugeordneter Bereich |
 
-Die Farben können einzeln ausgeblendet werden. Enthält eine Angabe mehrere Fundstellen, wechselt **Weitere Fundstelle** zwischen ihnen. **Zur Fundstelle** springt zum ersten Beleg im aktuell geöffneten Dokument. Zoom, Seitenwahl, Vollansicht und ein Link zur unveränderten PDF sind vorhanden. Lange ausgewählte Quelltexte bleiben vollständig verfügbar und können innerhalb des Textbereichs gescrollt werden. Bei mehreren Zuordnungen zeigt ein Klick auf die Box die verknüpften Maßnahmen; ein weiterer Klick öffnet deren Detailseite.
+Die Farben können einzeln ausgeblendet werden. Enthält eine Angabe mehrere Fundstellen, wechselt **Weitere Fundstelle** zwischen ihnen. **Zur Fundstelle** springt zum ersten Beleg im aktuell geöffneten Dokument. Zoom, Seitenwahl, Vollansicht und ein Link zur unveränderten PDF sind vorhanden. Lange ausgewählte Quelltexte bleiben vollständig verfügbar und können innerhalb des Textbereichs gescrollt werden. Bei mehreren Zuordnungen zeigt ein Klick auf die Box die verknüpften Maßnahmen und einzelnen Felder; ein weiterer Klick bringt das konkrete Dashboarddetail in den sichtbaren Bereich und hebt es kurz hervor.
 
 Eine Markierung bedeutet, dass eine Stelle zugeordnet wurde. Sie bescheinigt keine vollständige fachliche Prüfung des gesamten Absatzes. Gemeinsame Auflagen können mehrere Maßnahmen als Besitzer haben. Bei Überlagerungen hat die ausgewählte bzw. aktuelle Angabe Vorrang.
 
@@ -90,7 +110,7 @@ Die Strukturierung ist nicht für jeden Abschnitt vollständig. **Teilweise stru
 
 ### Semantisch nach Mengen, Tierarten und Zeiten suchen
 
-Unter **Mengen, Tiere & Zeiten** lässt sich eine Bedingung aus Merkmal, Tierart, Einheit, Bezug, Bedeutung und optionalem Wert zusammensetzen. Mehrere Bedingungen werden mit UND verknüpft. Innerhalb einer Bedingung müssen Tierart, Zahlenwert und Einheit dieselbe erfasste Einzelauflage betreffen.
+Unter **Mengen, Tiere, Zeiten & Tätigkeiten** lässt sich eine Bedingung aus Merkmal, Tierart, Einheit, Bezug, Bedeutung und optionalem Wert zusammensetzen. Mehrere Bedingungen werden mit UND verknüpft. Innerhalb einer Bedingung müssen Tierart, Zahlenwert und Einheit dieselbe erfasste Einzelauflage betreffen.
 
 Das ausdrücklich gewünschte Beispiel ist als Testfall umgesetzt:
 
@@ -147,14 +167,15 @@ Die bearbeitbare Grundlage ist ein **normalisiertes JSON-Modell**. Jede Maßnahm
 | `data/regions.json`, `data/periods.json` | Erweiterbare Länder- und Periodenlisten |
 | `data/vocabularies.json` | Verwendete CAPRI-/JRC-Klassen mit Herkunft |
 | `schema/catalog.schema.json` | JSON-Schema des integrierten Katalogs |
-| `web/` | Dashboard, generierter Katalog und unveränderte Original-PDFs |
+| `web/` | Dashboard, generierter Katalog, bytegleiche kanonische JSON-Kopien und unveränderte Original-PDFs |
 | `tools/` | Katalogaufbau, Validierung, statischer Export und optionale PDF-Indexierung |
 | `tests/` | Automatisierte Tests für Daten, Filter, Prämien, strukturierte Regeln und UI-Auswahlzustände |
-| `docs/` | Änderungen, Datenmodell, Erfassungsgrenzen und Prüfprotokoll |
+| `docs/` | Änderungen, Datenmodell, Erfassungsgrenzen, Einzelprüfungen und Quellenreparaturprotokoll |
+| `analysis/review_v3_a/inventory.json`, `analysis/review_v3_b/inventory.json` | Eingefrorene ursprüngliche Textinventare für die reproduzierbaren Einzelprüfungen |
 
 Für eine Ergänzung: PDF hinzufügen und registrieren, Maßnahmenfassung anlegen, Anforderungen und Prämien erfassen, genaue Quellenrechtecke hinterlegen, Beziehungen sowie Klassifikationsstatus setzen und den Validator ausführen. Eine Anleitung mit Datenbeispielen steht in [docs/DATENMODELL.md](docs/DATENMODELL.md).
 
-Der Starter erzeugt nach Änderungen den Browser-Katalog neu. Ohne Serverstart geht dies mit:
+Der Starter erzeugt nach Änderungen den Browser-Katalog und die identischen JSON-Lesekopien neu. `web/data/canonical/` wird automatisch aus `data/` erzeugt und nicht separat gepflegt. Ohne Serverstart geht dies mit:
 
 ```bash
 python3 tools/build_catalog.py --verify-pdfs
@@ -183,6 +204,9 @@ Katalogreferenzen, gültige Seiten und Rechtecke, Prämienreferenzen sowie die S
 ```bash
 # Python-Validierung ohne Fremdpakete
 python3 start.py --check
+
+# Python-Regressionstests
+python3 -m unittest discover -s tests -p "test_*.py"
 
 # Optional: Entwicklertests mit Node.js 22 oder neuer
 node --test tests/*.test.mjs

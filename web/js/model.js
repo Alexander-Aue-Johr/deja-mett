@@ -1,8 +1,8 @@
 /** Pure catalogue queries. Monetary bases and biological units remain distinct. */
 export {factText,structuredRuleText,requirementStructuredView,evaluateAst,astFactIds,ruleFactIds} from './semantics.js';
 export const DE = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 2 });
-export const UNIT_LABELS = { ha:'ha', ar:'ar', m2:'m²', head:'Tiere / Stück', animal:'Tier', rgv:'RGV', gv:'GV', 'rgv/ha':'RGV/ha', 'gv/ha':'GV/ha', tree:'Baum', m:'m', cm:'cm', mm:'mm', km:'km', operation:'Betrieb', percent:'%', cost:'förderfähige Kosten', day:'Tage', week:'Wochen', month:'Monate', year:'Jahre', date:'Datum', count:'Stück', hour:'Stunden', minute:'Minuten', 'kg/ha':'kg/ha', 'kgN/ha':'kg N/ha', 't/ha':'t/ha', m3:'m³', l:'Liter', 'tree/ha':'Bäume/ha', 'head/ha':'Tiere/ha', 'head/100m2':'Tiere/100 m²', kg:'kg', t:'t', 'kg/rgv':'kg/RGV', 'g/m2':'g/m²', 'kg/m3':'kg/m³', 'cut':'Schnitte', 'event':'Vorgänge' };
-export const DIMENSIONS = { animal_count:'Tierzahl', animal_equivalent:'Großvieheinheiten', area:'Fläche', stocking_density:'Besatzdichte', date:'Datum', duration:'Dauer', percentage:'Anteil', length:'Länge / Breite', count:'Anzahl', frequency:'Häufigkeit', nutrient:'Nährstoffmenge', mass:'Masse', volume:'Volumen' };
+export const UNIT_LABELS = { ha:'ha', ar:'ar', m2:'m²', head:'Tiere / Stück', animal:'Tier', rgv:'RGV', gv:'GV', 'rgv/ha':'RGV/ha', 'gv/ha':'GV/ha', tree:'Baum', m:'m', cm:'cm', mm:'mm', km:'km', operation:'Betrieb', percent:'%', cost:'förderfähige Kosten', day:'Tage', week:'Wochen', month:'Monate', year:'Jahre', date:'Datum', count:'Stück', hour:'Stunden', minute:'Minuten', 'kg/ha':'kg/ha', 'kgN/ha':'kg N/ha', 't/ha':'t/ha', m3:'m³', l:'Liter', 'tree/ha':'Bäume/ha', 'head/ha':'Tiere/ha', 'head/100m2':'Tiere/100 m²', kg:'kg', t:'t', 'kg/rgv':'kg/RGV', 'g/m2':'g/m²', 'kg/m3':'kg/m³', 'cut':'Schnitte', 'event':'Vorgänge', working_day:'Werktage', EUR:'€', EMZ:'EMZ' };
+export const DIMENSIONS = { animal_count:'Tierzahl', animal_equivalent:'Großvieheinheiten', area:'Fläche', stocking_density:'Besatzdichte', date:'Datum', duration:'Dauer', percentage:'Anteil', length:'Länge / Breite', count:'Anzahl', frequency:'Häufigkeit', nutrient:'Nährstoffmenge', mass:'Masse', volume:'Volumen', crop_count:'Zahl der Hauptfruchtarten', crop_species_count:'Zahl der Hauptfruchtarten', soil_quality:'Ertragsmesszahl', application_count:'Zahl der Anträge', funding_amount:'Mindestförderbetrag', investment_amount:'Investitionsbetrag', distance:'Entfernung' };
 export const ANIMALS = { sheep:'Schaf', goat:'Ziege', cattle:'Rind', cow:'Kuh', horse:'Pferd', pony:'Pony', pig:'Schwein', chicken:'Huhn', poultry:'Geflügel', goose:'Gans', duck:'Ente', turkey:'Pute', deer:'Wild / Gehegewild', donkey:'Esel', buffalo:'Wasserbüffel', bee:'Biene', fish:'Fisch', carp:'Karpfen', tench:'Schleie', water_buffalo:'Wasserbüffel' };
 export const REL_LABELS = { combinable:'Kombinierbar', incompatible:'Nicht kombinierbar', extends:'Ergänzung', modifies:'Anpassung', requires:'Voraussetzung', same_measure:'Weitere Förderperiode', successor:'Nachfolgende Maßnahme' };
 export function norm(value='') { return String(value).normalize('NFKD').replace(/[\u0300-\u036f\u00ad]/g,'').replace(/ß/g,'ss').toLowerCase().replace(/\s+/g,' ').trim(); }
@@ -45,7 +45,7 @@ export function matchingRequirements(measure, rule) {
  }
  return measure.requirements.filter(req=>{ 
   const cs=req.constraints||[];
-  if(noValue&&!rule.dimension&&!rule.unit&&(req.structured?.facts||[]).some(f=>applies(f)&&(!rule.modality||f.modality===rule.modality)&&animalMatches(f,rule.animal)&&(!rule.context||norm(f.context||f.subject?.label).includes(norm(rule.context)))))return true;
+  if(noValue&&(req.structured?.facts||[]).some(f=>applies(f)&&(!rule.dimension||f.dimension===rule.dimension||f.kind===rule.dimension)&&(!rule.unit||convertUnit(1,rule.unit,f.unit)!=null)&&(!rule.modality||f.modality===rule.modality)&&animalMatches(f,rule.animal)&&(!rule.context||norm(f.context||f.subject?.label).includes(norm(rule.context)))))return true;
   if(rule.value===''||rule.value==null){
    if(rule.animal && !rule.dimension && !rule.context && !rule.unit) return cs.some(c=>roleMatches(req,c)&&animalMatches(c,rule.animal))||(!rule.modality&&(req.animals||[]).some(a=>a.id===rule.animal||norm(a.label)===norm(rule.animal)));
   }
@@ -59,6 +59,7 @@ export function filterMeasures(measures, f) {
   if(f.period && m.period_id!==f.period)return false;
   if(f.program && m.program!==f.program)return false;
   if(f.edition && m.edition!==f.edition)return false;
+  if(f.reviewStatus && !m.requirements.some(r=>(r.review?.status||'unreviewed')===f.reviewStatus))return false;
   if(q && !m._search.includes(q))return false;
   if(f.capri && !m.classifications.some(c=>c.scheme==='capri'&&(c.class_ids||[]).includes(f.capri)&&(!f.classStatus||c.status===f.classStatus)))return false;
   if(f.jrc && !m.classifications.some(c=>c.scheme==='jrc'&&(c.class_ids||[]).includes(f.jrc)&&(!f.classStatus||c.status===f.classStatus)))return false;

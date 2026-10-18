@@ -6,23 +6,26 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import * as model from '../web/js/model.js';
+import * as locator from '../web/js/detail-locator.js';
 
 const appSource=readFileSync(new URL('../web/js/app.js',import.meta.url),'utf8')
  .replace(/^import .*;\s*$/gm,'')
  .replace(/^boot\(\);\s*$/gm,'');
 const catalog=JSON.parse(readFileSync(new URL('../web/data/catalog.json',import.meta.url),'utf8'));
 const context=vm.createContext({
- ...model,h:model.escapeHTML,URLSearchParams,console,setTimeout,clearTimeout,
+ ...model,...locator,h:model.escapeHTML,URLSearchParams,console,setTimeout,clearTimeout,
  catalogInput:catalog,
  document:{getElementById:()=>({addEventListener(){}}),querySelector:()=>null},
  window:{addEventListener(){}},history:{replaceState(){}},
 });
-vm.runInContext(appSource+`\ndata=prepareCatalogue(catalogInput);
+vm.runInContext(appSource+`\ndata=prepareCatalogue(catalogInput);detailIndex=createDetailIndex(data);
 globalThis.ui={
  setCombo(state){combo={region:'BY',period:'p2023',program:'',q:'',view:'matrix',measure:'',...state};comboSelection=null;},
  combo(){return combo;},facets:comboFacets,normalizeCombo,comboHTML:comboFiltersHTML,
  setFilters(state){filters={...defaults(),...state};},filters(){return filters;},
- measureFacets,normalizeMeasureFilters,requirementHTML,
+ measureFacets,normalizeMeasureFilters,requirementHTML,requirementListHTML,
+ measureHTML(id){route={name:'measure',params:new URLSearchParams({id})};renderMeasure();return app.innerHTML;},
+ detailEntries(id){return detailIndex.byMeasure.get(id)||[];},
  annotations(){return data.annotations;},
 };`,context);
 const ui=context.ui;
@@ -91,4 +94,23 @@ test('Auflagen bleiben vollständig; Faktchips verwenden den konkreten Faktbeleg
  assert.ok(chip.includes(`data-sources="${b.id}"`));
  assert.match(chip,/Bedingung: /);
  assert.ok(html.includes(`data-claim="${text}"`));
+});
+
+test('Quellenüberschriften erhalten keine Auflagennummer und verschieben die Nummern nicht',()=>{
+ const m={id:'ui-measure'},ctx={id:'context',role:'source_context',text:'Antragsberechtigt sind:',source_refs:[],review:{status:'reviewed_context',reason:'Einleitung'}},r={id:'requirement',text:'Vollständige Anforderung',source_refs:[],constraints:[]};
+ const html=ui.requirementListHTML([ctx,r],m);
+ assert.match(html,/class="source-context"/);assert.match(html,/data-detail-anchor="context"/);
+ assert.equal((html.match(/class="req-number"/g)||[]).length,1);
+ assert.match(html,/aria-label="Auflage 1"/);assert.doesNotMatch(html,/aria-label="Auflage 2"/);
+});
+
+test('Echte Detailseiten rendern jeden belegten Feldanker für PDF-Rücksprünge',()=>{
+ for(const id of ['by-2014-f22-2015','by-2023-q05','nw-2023-vns-5131']){
+  const html=ui.measureHTML(id);assert.match(html,/class="topbar"/);assert.match(html,/class="crumb-current"/);
+  for(const d of ui.detailEntries(id)){
+   if(!d.refs.length)continue;
+   const target=d.anchorField||d.fieldId;
+   assert.ok(html.includes(`data-detail-anchor="${model.escapeHTML(target)}"`),`${id}: ${d.kind} ${target}`);
+  }
+ }
 });

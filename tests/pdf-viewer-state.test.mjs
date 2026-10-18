@@ -122,3 +122,29 @@ test('Gleiche Koordinaten verschiedener PDF-Seiten bleiben getrennte Markierunge
  v.refreshHighlights();assert.equal(v.highlightGroups.length,2);assert.equal(first.children.length,1);assert.equal(second.children.length,1);
  assert.equal(first.children[0].dataset.annotations,'p1');assert.equal(second.children[0].dataset.annotations,'p2');
 });
+
+test('Ein PDF-Popup behält jedes Feld einer Maßnahme und bündelt nur identische Feldzuordnungen',()=>{
+ const {v,data}=fixture();v.onOpenJson=()=>{};
+ data.annotationById.set('one',{id:'one',doc:'a',page:1,quote:'Erster Beleg',owners:[{measure_id:'m1',field_id:'title',kind:'title',label:'Titel'},{measure_id:'m1',field_id:'req-1',kind:'requirement',label:'Mindestens zehn Tiere'}]});
+ data.annotationById.set('two',{id:'two',doc:'a',page:1,quote:'Zusätzlicher Beleg',owners:[{measure_id:'m1',field_id:'req-1',kind:'requirement',label:'Mindestens zehn Tiere'}]});
+ v.showAnnotation(['one','two']);
+ assert.equal(v.popoverOwners.length,2);assert.deepEqual([...v.popoverOwners.find(o=>o.field_id==='req-1').annotationIds],['one','two']);
+ const html=v.panel.children.at(-1).innerHTML;assert.match(html,/data-field-id="title"/);assert.match(html,/data-field-id="req-1"/);assert.equal((html.match(/data-open-json-owner=/g)||[]).length,2);
+});
+
+test('Feldnavigation in derselben Maßnahme erhält die PDF-Auswahl und übergibt das genaue Ziel',()=>{
+ const {v}=fixture(),selected=['aa'],navigated=[],json=[];v.selectedIds=selected;v.onNavigate=(id,target)=>navigated.push({id,target});v.onOpenJson=target=>json.push(target);
+ const owner={measure_id:'m1',field_id:'fact-17',kind:'fact',label:'Besatzdichte',annotationIds:['parent','fact']};
+ v.navigateOwner(owner);v.openOwnerJson(owner);
+ assert.equal(v.selectedIds,selected);assert.equal(v.opened,true);assert.equal(navigated[0].id,'m1');assert.equal(navigated[0].target.fieldId,'fact-17');assert.deepEqual([...navigated[0].target.annotationIds],['parent','fact']);assert.equal(json[0].fieldId,'fact-17');assert.equal(json[0].kind,'fact');
+});
+
+test('Der Dashboard-Resolver ersetzt grobe Quellenfelder durch alle genauen Detailziele',()=>{
+ const {v,data}=fixture();
+ data.annotationById.set('parent',{id:'parent',doc:'a',page:1,quote:'Elterntext',owners:[{measure_id:'m1',field_id:'coarse',kind:'requirement',label:'Grobe Zuordnung'},{measure_id:'m2',field_id:'other',kind:'requirement',label:'Weitere Maßnahme'}]});
+ data.annotationById.set('fact',{id:'fact',doc:'a',page:1,quote:'Einzelangabe',owners:[{measure_id:'m1',field_id:'coarse',kind:'requirement',label:'Grobe Zuordnung'}]});
+ v.options.resolveTargets=({measureId,annotationIds})=>measureId==='m1'?[{fieldId:'req-1',kind:'requirement',label:'Auflage',refs:['parent']},{fieldId:'fact-2',kind:'fact',label:'Zehn Tiere',refs:['fact']}]:[];
+ v.showAnnotation(['parent','fact']);
+ assert.deepEqual(v.popoverOwners.map(o=>o.field_id).join(','),'req-1,fact-2,other');assert.deepEqual([...v.popoverOwners[0].annotationIds],['parent']);assert.deepEqual([...v.popoverOwners[1].annotationIds],['fact']);
+ const html=v.panel.children.at(-1).innerHTML;assert.match(html,/data-field-id="fact-2"/);assert.doesNotMatch(html,/data-field-id="coarse"/);assert.match(html,/data-open-measure="m2"/);
+});

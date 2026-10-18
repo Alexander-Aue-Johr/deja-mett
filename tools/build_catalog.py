@@ -12,6 +12,29 @@ import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+CANONICAL_TABLES = ['metadata','regions','periods','requirements','relations','annotations','documents','vocabularies']
+
+def canonical_paths(root=ROOT):
+    root=Path(root)
+    return [root/'data'/(name+'.json') for name in CANONICAL_TABLES]+sorted((root/'data/measures').glob('*.json'))
+
+def publish_canonical_files(root, data):
+    """Publish byte-for-byte source JSON for a static, read-only inspector.
+
+    The manifest is an explicit allowlist. A browser projection is never passed
+    off as the original measure/requirement file.
+    """
+    root=Path(root); manifest=[]; integrity={}
+    for source in canonical_paths(root):
+        relative=source.relative_to(root).as_posix()
+        content=source.read_bytes()
+        target=root/'web/data/canonical'/source.relative_to(root/'data')
+        target.parent.mkdir(parents=True,exist_ok=True)
+        temp=target.with_suffix('.tmp');temp.write_bytes(content);os.replace(temp,target)
+        manifest.append(relative)
+        integrity[relative]={'sha256':hashlib.sha256(content).hexdigest(),'bytes':len(content)}
+    data['canonicalFiles']=manifest
+    data['canonicalFileIntegrity']=integrity
 
 def read_json(path):
     with Path(path).open(encoding='utf-8') as stream:
@@ -66,6 +89,14 @@ def validate(data, root=ROOT, verify_pdf=False):
                 require(evidence.get('class_id') in c.get('class_ids',[]),label+': evidence for unassigned classification')
     for req in data['requirements']:
         refs(req,req['id'])
+        if req.get('review'):
+            review=req['review']
+            require(review.get('status') in ['unreviewed','reviewed_structured','reviewed_no_fact','reviewed_ambiguous','reviewed_context'],req['id']+': invalid review status')
+            require(bool(review.get('reason')),req['id']+': review reason missing')
+            require(bool(review.get('method')),req['id']+': review method missing')
+        for prefix in req.get('context_prefixes',[]):
+            refs(prefix,req['id']+' context prefix')
+            require(bool(prefix.get('text')),req['id']+': empty context prefix')
         structured=req.get('structured',{})
         facts=structured.get('facts',[])
         fact_ids=ids(facts,req['id']+' facts')
@@ -76,6 +107,7 @@ def validate(data, root=ROOT, verify_pdf=False):
             e=item.get('evidence',{})
             refs(e,label)
             require(all(r in aids for r in e.get('parent_source_refs',[])),label+': unknown parent source reference')
+            require(all(r in aids for r in e.get('context_source_refs',[])),label+': unknown contextual source reference')
             span=e.get('source_span')
             if span:
                 start,end=span.get('start'),span.get('end')
@@ -160,6 +192,7 @@ def build(root=ROOT, verify_pdf=False):
     data=load_catalogue(root)
     problems=validate(data,root,verify_pdf)
     if problems: raise ValueError('Catalogue validation failed:\n'+'\n'.join(problems[:40]))
+    publish_canonical_files(root,data)
     target=Path(root)/'web/data/catalog.json';target.parent.mkdir(parents=True,exist_ok=True)
     temp=target.with_suffix('.tmp')
     temp.write_text(json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')
