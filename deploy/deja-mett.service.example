@@ -1,4 +1,4 @@
-# Optional backend for nginx-proxy.conf.example; static hosting needs NO Python service.
+# Backend for shared review comments (also required with static dashboard hosting).
 # Create an unprivileged 'dejamett' user. Adjust the absolute project/Python paths.
 [Unit]
 Description=Deja METT local catalogue backend
@@ -9,16 +9,18 @@ Type=simple
 User=dejamett
 Group=dejamett
 WorkingDirectory=/opt/deja-mett
-ExecStart=/usr/bin/python3 -u /opt/deja-mett/start.py --host 127.0.0.1 --port 8765 --strict-port --no-browser
+ExecStart=/usr/bin/python3 -u /opt/deja-mett/start.py --host 127.0.0.1 --port 8765 --strict-port --no-browser --public-url https://mett.example.org/ --feedback-file /var/lib/deja-mett/review-comments.json
 Restart=on-failure
 RestartSec=5
-UMask=0027
+UMask=0077
+StateDirectory=deja-mett
+StateDirectoryMode=0700
 NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=strict
 ProtectHome=true
 # The startup build only needs this directory writable. Source JSON/PDFs stay read-only.
-ReadWritePaths=/opt/deja-mett/web/data
+ReadWritePaths=/opt/deja-mett/web/data /var/lib/deja-mett
 
 [Install]
 WantedBy=multi-user.target

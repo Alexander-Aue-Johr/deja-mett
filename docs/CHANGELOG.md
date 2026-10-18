@@ -195,4 +195,4 @@ Für die erste Fassung ist kein eigener V1-Änderungsbericht erhalten. Die Zusam
 
 ## Nachtrag 10.4.0 zur Katalogversion 0.10
 
-Klassifikationschips mit drei Quellen-/Taxonomieschaltflächen, modales vollständiges Taxonomieregister, Zoomen und Pannen, zugeordnete Knoten und Auflagennavigation. Kontextuelle Trefferzahlen und alle bestätigten Kategorien, inklusive deaktivierter Nulltreffer. Getrennte Suchbereiche Alles, Code, Titel und Auflagentext. Keine Änderungen an Maßnahmenzuordnungen oder Quellenboxen. Details und Quellenunsicherheiten: [AENDERUNGEN_V10_4.md](AENDERUNGEN_V10_4.md).
+Klassifikationschips mit drei Quellen-/Taxonomieschaltflächen, modales vollständiges Taxonomieregister, Zoomen und Pannen, zugeordnete Knoten und Auflagennavigation. Kontextuelle Trefferzahlen und alle bestätigten Kategorien, inklusive deaktivierter Nulltreffer. Getrennte Suchbereiche Alles, Code, Titel und Auflagentext. Keine Änderungen an Maßnahmenzuordnungen oder Quellenboxen. Details und Quellenunsicherheiten: AENDERUNGEN_V10_4.md (Git-Historie).

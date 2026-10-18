@@ -10,7 +10,7 @@ Die kurzen und langen Klassifikationslabels besitzen jetzt **Taxonomie-, PDF- un
 
 Die Klassifikationsauswahl enthält **alle bestätigten eingebundenen Definitionen** mit kontextabhängigen Trefferzahlen; Nulltreffer sind grau. **Suchen nach Alles / Code / Titel / Auflagentext** trennt die Textbereiche in Maßnahmen und Kombinationen. Zuordnungen, Auflagen, PDFs und die Maßnahmenversion 0.10 bleiben unverändert.
 
-**Wichtige Quellenabgrenzung:** JRC verwendet die Original-Tabellenhierarchie; ein nicht sicher abrufbarer Wasser-Zwischenknoten ist ausdrücklich ungeprüft und nicht auswählbar. CAPRI bleibt nach Tabellen/Namensräumen organisiert, keine erfundene gemeinsame Klassenontologie. JRC-CSP-Beschreibungen werden nicht erfunden. [Änderungen, Quellen und Prüfumfang](docs/AENDERUNGEN_V10_4.html), [Textfassung](docs/AENDERUNGEN_V10_4.md), [Lizenzen](docs/sources/TAXONOMY_LICENSES.md).
+**Wichtige Quellenabgrenzung:** JRC verwendet die Original-Tabellenhierarchie; ein nicht sicher abrufbarer Wasser-Zwischenknoten ist ausdrücklich ungeprüft und nicht auswählbar. CAPRI bleibt nach Tabellen/Namensräumen organisiert, keine erfundene gemeinsame Klassenontologie. JRC-CSP-Beschreibungen werden nicht erfunden. Änderungen, Quellen und Prüfumfang (Git-Historie), Textfassung (Git-Historie), [Lizenzen](docs/sources/TAXONOMY_LICENSES.md).
 
 ### Erhaltener Wartungsstand 10.3.0
 

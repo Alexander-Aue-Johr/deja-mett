@@ -49,7 +49,7 @@ def js_bundle():
 def setup(page):
     # Every asset stays inside the local fixture. No network or permission changes.
     html=(WEB/'index.html').read_text(encoding='utf-8');html=re.sub(r'<script[\s\S]*?</script>','',html);html=re.sub(r'<link[^>]+>','',html)
-    css='\n'.join((WEB/name).read_text(encoding='utf-8') for name in ['styles.css','deja-mett.css','source-workspace.css','classification-controls.css','fact-segments.css','developer-controls.css','taxonomy.css'])
+    css='\n'.join((WEB/name).read_text(encoding='utf-8') for name in ['styles.css','deja-mett.css','source-workspace.css','classification-controls.css','fact-segments.css','developer-controls.css','taxonomy.css','review.css'])
     def asset_url(m):
         name=m[1].strip("\"'")
         file=WEB/name
