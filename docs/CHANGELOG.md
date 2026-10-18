@@ -37,7 +37,7 @@ Versionskennzeichnung, Entwicklungshistorie und zusätzliche Werkzeuge zur Daten
 
 - [Gespeicherte Versionshistorie](../data/changelog.json)
 - [Lesbare Versionshistorie und Bedienhinweise](CHANGELOG.md)
-- [Prüfung mehrfacher Fakten und begründete Zusammenführungen](audit_v10_1/duplicate_review.md)
+- Prüfung mehrfacher Fakten und begründete Zusammenführungen (Git-Historie)
 
 ## 0.9 – Abgleich von Tierfiltern und Klassifikationen
 
