@@ -180,20 +180,43 @@
     },
     {
       "scheme": "jrc_csp",
-      "class_ids": [],
-      "status": "unresolved",
-      "rationale": "Noch keine hinreichend konkrete Kategorie aus den vorhandenen Belegen ableitbar. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet. Die Tiergruppe ist nicht hinreichend konkret belegt.",
-      "source_refs": [
-        "a-fbbcdbb86c3bf557"
+      "class_ids": [
+        "jrc-csp:ARAB",
+        "jrc-csp:GRAS"
       ],
-      "evidence_by_class": [],
+      "status": "mapped-verified",
+      "rationale": "Die B50-Quelle nennt als förderfähige Flächen ausdrücklich Grünland UND Ackerfutter (NC 421–428 und 441). Mindestens ARAB und GRAS sollten deshalb enthalten sein; Deja METT weist keine Flächenkategorie zu, die Handliste nur GRAS. Antragsberechtigt sind zwar nur Milcherzeuger, eine bestimmte milchgebende Tierart wird hier aber nicht bezeichnet. Aus diesem Wort allein lässt sich die genaue Auswahl DCOW plus SHGT nicht sicher belegen. Die Handliste trifft den Grünlandbezug, ist aber bezüglich ARAB unvollständig und bezüglich der Tieraufspaltung nicht ausreichend durch diese PDF gedeckt. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 34, C.5 B50 – Heumilch / Extensive Futtergewinnung.",
+      "source_refs": [
+        "a-fbbcdbb86c3bf557",
+        "a-b8a60d16a2f99b45"
+      ],
+      "evidence_by_class": [
+        {
+          "class_id": "jrc-csp:ARAB",
+          "source_refs": [
+            "a-b8a60d16a2f99b45"
+          ],
+          "evidence_selection": "approved_edition_specific_pdf_review",
+          "rationale": "Die B50-Quelle nennt als förderfähige Flächen ausdrücklich Grünland UND Ackerfutter (NC 421–428 und 441). Mindestens ARAB und GRAS sollten deshalb enthalten sein; Deja METT weist keine Flächenkategorie zu, die Handliste nur GRAS. Antragsberechtigt sind zwar nur Milcherzeuger, eine bestimmte milchgebende Tierart wird hier aber nicht bezeichnet. Aus diesem Wort allein lässt sich die genaue Auswahl DCOW plus SHGT nicht sicher belegen. Die Handliste trifft den Grünlandbezug, ist aber bezüglich ARAB unvollständig und bezüglich der Tieraufspaltung nicht ausreichend durch diese PDF gedeckt. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 34, C.5 B50 – Heumilch / Extensive Futtergewinnung."
+        },
+        {
+          "class_id": "jrc-csp:GRAS",
+          "source_refs": [
+            "a-b8a60d16a2f99b45"
+          ],
+          "evidence_selection": "approved_edition_specific_pdf_review",
+          "rationale": "Die B50-Quelle nennt als förderfähige Flächen ausdrücklich Grünland UND Ackerfutter (NC 421–428 und 441). Mindestens ARAB und GRAS sollten deshalb enthalten sein; Deja METT weist keine Flächenkategorie zu, die Handliste nur GRAS. Antragsberechtigt sind zwar nur Milcherzeuger, eine bestimmte milchgebende Tierart wird hier aber nicht bezeichnet. Aus diesem Wort allein lässt sich die genaue Auswahl DCOW plus SHGT nicht sicher belegen. Die Handliste trifft den Grünlandbezug, ist aber bezüglich ARAB unvollständig und bezüglich der Tieraufspaltung nicht ausreichend durch diese PDF gedeckt. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 34, C.5 B50 – Heumilch / Extensive Futtergewinnung."
+        }
+      ],
       "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
       "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "source_bound_classification_index_v8",
-      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit.",
-      "unresolved_details": [
-        "Die Tiergruppe ist nicht hinreichend konkret belegt."
-      ]
+      "method": "user_approved_pdf_review_v10_3",
+      "scope": "Belegter Gegenstands- bzw. möglicher Anwendungsbereich einschließlich benannter Alternativen und Verbote. Keine Behauptung tatsächlich gehaltener Tierbestände oder einer gleichzeitigen Nutzung aller Kategorien.",
+      "approval": {
+        "decision": "Beide zu korrigieren",
+        "release": "10.3.0",
+        "approved_by_user": true
+      }
     }
   ],
   "animal_source_refs": {},

@@ -207,30 +207,50 @@
     {
       "scheme": "jrc_csp",
       "class_ids": [
-        "jrc-csp:GRAS"
+        "jrc-csp:DCOW",
+        "jrc-csp:GRAS",
+        "jrc-csp:OCAT"
       ],
-      "status": "proposed",
-      "rationale": "Vorschlag aus ausdrücklich belegten Flächen- oder Tierkategorien. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet. Rinder sind belegt; eine Unterscheidung zwischen Milchkühen und anderen Rindern ist nicht belegt.",
+      "status": "mapped-verified",
+      "rationale": "Die Maßnahme heißt ausdrücklich „Beweidung durch Rinder auf Almen/Alpen“ und wiederholt dies als Förderverpflichtung. GRAS allein lässt den zentralen Tierbezug weg. Die Handzuordnung GRAS-DCOW-OCAT bildet Grünland sowie die nicht weiter auf einen Nutzungszweig eingegrenzte Rindergruppe ab. DCOW/OCAT sind dabei mögliche Alternativen; aus der allgemeinen Rinderbezeichnung wird kein konkreter Milchkuhbestand behauptet. Eine im Text nicht enthaltene Beschränkung auf ausschließlich sonstige Rinder wird ebenfalls nicht unterstellt. Quelle: BY23_27.pdf (doc-01), PDF-S. 82, G32/D32, Förderverpflichtung.",
       "source_refs": [
         "a-193257898042c669"
       ],
       "evidence_by_class": [
         {
+          "class_id": "jrc-csp:DCOW",
+          "source_refs": [
+            "a-193257898042c669"
+          ],
+          "evidence_selection": "approved_edition_specific_pdf_review",
+          "rationale": "Die Maßnahme heißt ausdrücklich „Beweidung durch Rinder auf Almen/Alpen“ und wiederholt dies als Förderverpflichtung. GRAS allein lässt den zentralen Tierbezug weg. Die Handzuordnung GRAS-DCOW-OCAT bildet Grünland sowie die nicht weiter auf einen Nutzungszweig eingegrenzte Rindergruppe ab. DCOW/OCAT sind dabei mögliche Alternativen; aus der allgemeinen Rinderbezeichnung wird kein konkreter Milchkuhbestand behauptet. Eine im Text nicht enthaltene Beschränkung auf ausschließlich sonstige Rinder wird ebenfalls nicht unterstellt. Quelle: BY23_27.pdf (doc-01), PDF-S. 82, G32/D32, Förderverpflichtung."
+        },
+        {
           "class_id": "jrc-csp:GRAS",
           "source_refs": [
             "a-193257898042c669"
           ],
-          "evidence_selection": "explicit_category_source",
-          "rationale": "Belegter Anwendungsbereich der vorhandenen CAPRI-Zuordnung, in die JRC-CSP-Kategorie übertragen."
+          "evidence_selection": "approved_edition_specific_pdf_review",
+          "rationale": "Die Maßnahme heißt ausdrücklich „Beweidung durch Rinder auf Almen/Alpen“ und wiederholt dies als Förderverpflichtung. GRAS allein lässt den zentralen Tierbezug weg. Die Handzuordnung GRAS-DCOW-OCAT bildet Grünland sowie die nicht weiter auf einen Nutzungszweig eingegrenzte Rindergruppe ab. DCOW/OCAT sind dabei mögliche Alternativen; aus der allgemeinen Rinderbezeichnung wird kein konkreter Milchkuhbestand behauptet. Eine im Text nicht enthaltene Beschränkung auf ausschließlich sonstige Rinder wird ebenfalls nicht unterstellt. Quelle: BY23_27.pdf (doc-01), PDF-S. 82, G32/D32, Förderverpflichtung."
+        },
+        {
+          "class_id": "jrc-csp:OCAT",
+          "source_refs": [
+            "a-193257898042c669"
+          ],
+          "evidence_selection": "approved_edition_specific_pdf_review",
+          "rationale": "Die Maßnahme heißt ausdrücklich „Beweidung durch Rinder auf Almen/Alpen“ und wiederholt dies als Förderverpflichtung. GRAS allein lässt den zentralen Tierbezug weg. Die Handzuordnung GRAS-DCOW-OCAT bildet Grünland sowie die nicht weiter auf einen Nutzungszweig eingegrenzte Rindergruppe ab. DCOW/OCAT sind dabei mögliche Alternativen; aus der allgemeinen Rinderbezeichnung wird kein konkreter Milchkuhbestand behauptet. Eine im Text nicht enthaltene Beschränkung auf ausschließlich sonstige Rinder wird ebenfalls nicht unterstellt. Quelle: BY23_27.pdf (doc-01), PDF-S. 82, G32/D32, Förderverpflichtung."
         }
       ],
       "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
       "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "source_bound_classification_index_v8",
-      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit.",
-      "unresolved_details": [
-        "Rinder sind belegt; eine Unterscheidung zwischen Milchkühen und anderen Rindern ist nicht belegt."
-      ]
+      "method": "user_approved_pdf_review_v10_3",
+      "scope": "Belegter Gegenstands- bzw. möglicher Anwendungsbereich einschließlich benannter Alternativen und Verbote. Keine Behauptung tatsächlich gehaltener Tierbestände oder einer gleichzeitigen Nutzung aller Kategorien.",
+      "approval": {
+        "decision": "Handzuordnung",
+        "release": "10.3.0",
+        "approved_by_user": true
+      }
     }
   ],
   "animal_source_refs": {

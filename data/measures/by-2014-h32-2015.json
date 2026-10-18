@@ -188,30 +188,52 @@
     {
       "scheme": "jrc_csp",
       "class_ids": [
-        "jrc-csp:GRAS"
+        "jrc-csp:DCOW",
+        "jrc-csp:GRAS",
+        "jrc-csp:OCAT"
       ],
-      "status": "proposed",
-      "rationale": "Vorschlag aus ausdrücklich belegten Flächen- oder Tierkategorien. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet. Rinder sind belegt; eine Unterscheidung zwischen Milchkühen und anderen Rindern ist nicht belegt.",
+      "status": "mapped-verified",
+      "rationale": "H32 ist im gemeinsamen Abschnitt H32/F32 ausdrücklich als „Beweidung durch Rinder auf Almen/Alpen“ bezeichnet. Neben GRAS ist damit ein Rinderbezug eindeutig; Deja METT lässt ihn vollständig weg. Da die Quelle innerhalb der Rinder weder Milchtiere noch sonstige Rinder ausschließt, sind DCOW und OCAT als alternative Unterteilung dieser allgemeinen Rindergruppe angemessen. Das Mitführen anderer Tierarten in geringer Zahl wird zwar erlaubt, aber ohne Artbezeichnung: Daraus werden keine weiteren Tiercodes abgeleitet. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 39, 3.1 B – Beweidung durch Rinder auf Almen/Alpen – H32/F32 (H32).",
       "source_refs": [
-        "a-1438a3ba51b605b8"
+        "a-1438a3ba51b605b8",
+        "a-391c8a8e1581bb6a"
       ],
       "evidence_by_class": [
         {
+          "class_id": "jrc-csp:DCOW",
+          "source_refs": [
+            "a-391c8a8e1581bb6a"
+          ],
+          "evidence_selection": "approved_edition_specific_pdf_review",
+          "rationale": "H32 ist im gemeinsamen Abschnitt H32/F32 ausdrücklich als „Beweidung durch Rinder auf Almen/Alpen“ bezeichnet. Neben GRAS ist damit ein Rinderbezug eindeutig; Deja METT lässt ihn vollständig weg. Da die Quelle innerhalb der Rinder weder Milchtiere noch sonstige Rinder ausschließt, sind DCOW und OCAT als alternative Unterteilung dieser allgemeinen Rindergruppe angemessen. Das Mitführen anderer Tierarten in geringer Zahl wird zwar erlaubt, aber ohne Artbezeichnung: Daraus werden keine weiteren Tiercodes abgeleitet. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 39, 3.1 B – Beweidung durch Rinder auf Almen/Alpen – H32/F32 (H32)."
+        },
+        {
           "class_id": "jrc-csp:GRAS",
           "source_refs": [
-            "a-1438a3ba51b605b8"
+            "a-1438a3ba51b605b8",
+            "a-391c8a8e1581bb6a"
           ],
-          "evidence_selection": "explicit_category_source",
-          "rationale": "Belegter Anwendungsbereich der vorhandenen CAPRI-Zuordnung, in die JRC-CSP-Kategorie übertragen."
+          "evidence_selection": "approved_edition_specific_pdf_review",
+          "rationale": "H32 ist im gemeinsamen Abschnitt H32/F32 ausdrücklich als „Beweidung durch Rinder auf Almen/Alpen“ bezeichnet. Neben GRAS ist damit ein Rinderbezug eindeutig; Deja METT lässt ihn vollständig weg. Da die Quelle innerhalb der Rinder weder Milchtiere noch sonstige Rinder ausschließt, sind DCOW und OCAT als alternative Unterteilung dieser allgemeinen Rindergruppe angemessen. Das Mitführen anderer Tierarten in geringer Zahl wird zwar erlaubt, aber ohne Artbezeichnung: Daraus werden keine weiteren Tiercodes abgeleitet. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 39, 3.1 B – Beweidung durch Rinder auf Almen/Alpen – H32/F32 (H32)."
+        },
+        {
+          "class_id": "jrc-csp:OCAT",
+          "source_refs": [
+            "a-391c8a8e1581bb6a"
+          ],
+          "evidence_selection": "approved_edition_specific_pdf_review",
+          "rationale": "H32 ist im gemeinsamen Abschnitt H32/F32 ausdrücklich als „Beweidung durch Rinder auf Almen/Alpen“ bezeichnet. Neben GRAS ist damit ein Rinderbezug eindeutig; Deja METT lässt ihn vollständig weg. Da die Quelle innerhalb der Rinder weder Milchtiere noch sonstige Rinder ausschließt, sind DCOW und OCAT als alternative Unterteilung dieser allgemeinen Rindergruppe angemessen. Das Mitführen anderer Tierarten in geringer Zahl wird zwar erlaubt, aber ohne Artbezeichnung: Daraus werden keine weiteren Tiercodes abgeleitet. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 39, 3.1 B – Beweidung durch Rinder auf Almen/Alpen – H32/F32 (H32)."
         }
       ],
       "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
       "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "source_bound_classification_index_v8",
-      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit.",
-      "unresolved_details": [
-        "Rinder sind belegt; eine Unterscheidung zwischen Milchkühen und anderen Rindern ist nicht belegt."
-      ]
+      "method": "user_approved_pdf_review_v10_3",
+      "scope": "Belegter Gegenstands- bzw. möglicher Anwendungsbereich einschließlich benannter Alternativen und Verbote. Keine Behauptung tatsächlich gehaltener Tierbestände oder einer gleichzeitigen Nutzung aller Kategorien.",
+      "approval": {
+        "decision": "Handzuordnung",
+        "release": "10.3.0",
+        "approved_by_user": true
+      }
     }
   ],
   "animal_source_refs": {

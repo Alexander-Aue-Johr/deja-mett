@@ -200,20 +200,33 @@
     },
     {
       "scheme": "jrc_csp",
-      "class_ids": [],
-      "status": "unresolved",
-      "rationale": "Noch keine hinreichend konkrete Kategorie aus den vorhandenen Belegen ableitbar. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet. Eine Teichfläche allein begründet keine positive Zuordnung zu einer Tierkategorie.",
+      "class_ids": [
+        "jrc-csp:OANI"
+      ],
+      "status": "mapped-verified",
+      "rationale": "Der eigene Abschnitt heißt „Extensive Teichwirtschaft“ und gewährt Prämien je Hektar Teichfläche, getrennt nach Teichgröße. OANI ist als Kategorie des teichwirtschaftlichen Tier-/Fischereibereichs näher am benannten Fördergegenstand als eine vollständig leere JRC-CSP-Zuordnung. Die Ableitung ist sektoral; eine bestimmte Fischart oder ein Besatzwert wird damit nicht behauptet. Die PDF verweist für die Einzelauflagen auf ein gesondertes Teichwirtschaftsmerkblatt, das in dieser Auswahl fehlt. Diese Quellenlücke begrenzt die Detailprüfung, nicht den erkennbaren Teichwirtschaftsbezug. Quelle: BY23_27.pdf (doc-01), PDF-S. 72, K76, Maßnahmenüberschrift und Prämien.",
       "source_refs": [
         "a-2ec200120378d9a8"
       ],
-      "evidence_by_class": [],
+      "evidence_by_class": [
+        {
+          "class_id": "jrc-csp:OANI",
+          "source_refs": [
+            "a-2ec200120378d9a8"
+          ],
+          "evidence_selection": "approved_edition_specific_pdf_review",
+          "rationale": "Der eigene Abschnitt heißt „Extensive Teichwirtschaft“ und gewährt Prämien je Hektar Teichfläche, getrennt nach Teichgröße. OANI ist als Kategorie des teichwirtschaftlichen Tier-/Fischereibereichs näher am benannten Fördergegenstand als eine vollständig leere JRC-CSP-Zuordnung. Die Ableitung ist sektoral; eine bestimmte Fischart oder ein Besatzwert wird damit nicht behauptet. Die PDF verweist für die Einzelauflagen auf ein gesondertes Teichwirtschaftsmerkblatt, das in dieser Auswahl fehlt. Diese Quellenlücke begrenzt die Detailprüfung, nicht den erkennbaren Teichwirtschaftsbezug. Quelle: BY23_27.pdf (doc-01), PDF-S. 72, K76, Maßnahmenüberschrift und Prämien."
+        }
+      ],
       "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
       "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "source_bound_classification_index_v8",
-      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit.",
-      "unresolved_details": [
-        "Eine Teichfläche allein begründet keine positive Zuordnung zu einer Tierkategorie."
-      ]
+      "method": "user_approved_pdf_review_v10_3",
+      "scope": "Belegter Gegenstands- bzw. möglicher Anwendungsbereich einschließlich benannter Alternativen und Verbote. Keine Behauptung tatsächlich gehaltener Tierbestände oder einer gleichzeitigen Nutzung aller Kategorien.",
+      "approval": {
+        "decision": "Handzuordnung",
+        "release": "10.3.0",
+        "approved_by_user": true
+      }
     }
   ],
   "animal_source_refs": {},

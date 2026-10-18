@@ -221,20 +221,36 @@
     },
     {
       "scheme": "jrc_csp",
-      "class_ids": [],
-      "status": "unresolved",
-      "rationale": "Noch keine hinreichend konkrete Kategorie aus den vorhandenen Belegen ableitbar. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet. Eine Teichfläche allein begründet keine positive Zuordnung zu einer Tierkategorie.",
-      "source_refs": [
-        "a-a6057ed0edc57716"
+      "class_ids": [
+        "jrc-csp:OANI"
       ],
-      "evidence_by_class": [],
+      "status": "mapped-verified",
+      "rationale": "W21 regelt Bespannung und Wiederbespannung ausschließlich als Zusatzleistung zu H41–H44. Die Kombinationstabelle ordnet diese Elternmaßnahmen ausdrücklich ökologisch wertvollen Teichen mit extensiver Bewirtschaftung zu; deren Auflagen behandeln Fischbesatz und Abfischen. OANI ist damit ein belegter Fischteich-Gegenstandsbezug. Dass der isolierte W21-Satz nur Ein- und Ablassen von Wasser nennt, rechtfertigt hier nicht, die obligatorisch zugehörige Tierkategorie ganz wegzulassen. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 40, 41, 0.3/21 W21, H41–H44 und Kombinationstabelle Biotoptyp Teiche.",
+      "source_refs": [
+        "a-a6057ed0edc57716",
+        "a-364ec10ce8248184",
+        "a-3b3375a6fca3f67b"
+      ],
+      "evidence_by_class": [
+        {
+          "class_id": "jrc-csp:OANI",
+          "source_refs": [
+            "a-364ec10ce8248184",
+            "a-3b3375a6fca3f67b"
+          ],
+          "evidence_selection": "approved_edition_specific_pdf_review",
+          "rationale": "W21 regelt Bespannung und Wiederbespannung ausschließlich als Zusatzleistung zu H41–H44. Die Kombinationstabelle ordnet diese Elternmaßnahmen ausdrücklich ökologisch wertvollen Teichen mit extensiver Bewirtschaftung zu; deren Auflagen behandeln Fischbesatz und Abfischen. OANI ist damit ein belegter Fischteich-Gegenstandsbezug. Dass der isolierte W21-Satz nur Ein- und Ablassen von Wasser nennt, rechtfertigt hier nicht, die obligatorisch zugehörige Tierkategorie ganz wegzulassen. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 40, 41, 0.3/21 W21, H41–H44 und Kombinationstabelle Biotoptyp Teiche."
+        }
+      ],
       "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
       "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "source_bound_classification_index_v8",
-      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit.",
-      "unresolved_details": [
-        "Eine Teichfläche allein begründet keine positive Zuordnung zu einer Tierkategorie."
-      ]
+      "method": "user_approved_pdf_review_v10_3",
+      "scope": "Belegter Gegenstands- bzw. möglicher Anwendungsbereich einschließlich benannter Alternativen und Verbote. Keine Behauptung tatsächlich gehaltener Tierbestände oder einer gleichzeitigen Nutzung aller Kategorien.",
+      "approval": {
+        "decision": "Handzuordnung",
+        "release": "10.3.0",
+        "approved_by_user": true
+      }
     }
   ],
   "animal_source_refs": {},

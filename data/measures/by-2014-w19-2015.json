@@ -159,27 +159,76 @@
     {
       "scheme": "jrc_csp",
       "class_ids": [
-        "jrc-csp:GRAS"
+        "jrc-csp:DCOW",
+        "jrc-csp:GRAS",
+        "jrc-csp:OANI",
+        "jrc-csp:OCAT",
+        "jrc-csp:SHGT"
       ],
-      "status": "proposed",
-      "rationale": "Vorschlag aus ausdrücklich belegten Flächen- oder Tierkategorien. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet.",
+      "status": "mapped-verified",
+      "rationale": "W19 ist keine beliebige flächenbezogene Kleinparzellenprämie: Die PDF beschränkt sie auf die Grundleistungen H31/F31 und H33/F33. Die Tabelle nennt dafür Schafe, Rinder, Pferde und Ziegen; die Grundleistung präzisiert Rinder einschließlich Wasserbüffeln sowie Pferde einschließlich Eseln. Deshalb sind neben GRAS auch SHGT, OANI und die beiden Teilkategorien der nicht auf einen Nutzungszweck eingeschränkten Rindergruppe (DCOW/OCAT) quellenbezogen. Dies bezeichnet mögliche alternative Beweidungen, nicht die Pflicht, alle Tiergruppen zugleich zu halten. Deja METT verliert mit GRAS allein den zwingenden Bezug zu diesen Grundleistungen. Quellen: BY_14_20_v3.pdf (doc-04), PDF-S. 40, 0.3/19 W19 und Kombinationstabelle Biotoptyp Weiden; BY_14_20_v3.pdf (doc-04), PDF-S. 39, 3.1 A/C – H31/F31 und H33/F33.",
       "source_refs": [
-        "a-bda3b155a71979f8"
+        "a-bda3b155a71979f8",
+        "a-2c323d24034565b8",
+        "audit-v5-byh-a-1ad08a951ba23b77"
       ],
       "evidence_by_class": [
         {
+          "class_id": "jrc-csp:DCOW",
+          "source_refs": [
+            "a-2c323d24034565b8",
+            "audit-v5-byh-a-1ad08a951ba23b77"
+          ],
+          "evidence_selection": "approved_edition_specific_pdf_review",
+          "rationale": "W19 ist keine beliebige flächenbezogene Kleinparzellenprämie: Die PDF beschränkt sie auf die Grundleistungen H31/F31 und H33/F33. Die Tabelle nennt dafür Schafe, Rinder, Pferde und Ziegen; die Grundleistung präzisiert Rinder einschließlich Wasserbüffeln sowie Pferde einschließlich Eseln. Deshalb sind neben GRAS auch SHGT, OANI und die beiden Teilkategorien der nicht auf einen Nutzungszweck eingeschränkten Rindergruppe (DCOW/OCAT) quellenbezogen. Dies bezeichnet mögliche alternative Beweidungen, nicht die Pflicht, alle Tiergruppen zugleich zu halten. Deja METT verliert mit GRAS allein den zwingenden Bezug zu diesen Grundleistungen. Quellen: BY_14_20_v3.pdf (doc-04), PDF-S. 40, 0.3/19 W19 und Kombinationstabelle Biotoptyp Weiden; BY_14_20_v3.pdf (doc-04), PDF-S. 39, 3.1 A/C – H31/F31 und H33/F33."
+        },
+        {
           "class_id": "jrc-csp:GRAS",
           "source_refs": [
-            "a-bda3b155a71979f8"
+            "a-bda3b155a71979f8",
+            "a-2c323d24034565b8",
+            "audit-v5-byh-a-1ad08a951ba23b77"
           ],
-          "evidence_selection": "explicit_category_source",
-          "rationale": "Belegter Anwendungsbereich der vorhandenen CAPRI-Zuordnung, in die JRC-CSP-Kategorie übertragen."
+          "evidence_selection": "approved_edition_specific_pdf_review",
+          "rationale": "W19 ist keine beliebige flächenbezogene Kleinparzellenprämie: Die PDF beschränkt sie auf die Grundleistungen H31/F31 und H33/F33. Die Tabelle nennt dafür Schafe, Rinder, Pferde und Ziegen; die Grundleistung präzisiert Rinder einschließlich Wasserbüffeln sowie Pferde einschließlich Eseln. Deshalb sind neben GRAS auch SHGT, OANI und die beiden Teilkategorien der nicht auf einen Nutzungszweck eingeschränkten Rindergruppe (DCOW/OCAT) quellenbezogen. Dies bezeichnet mögliche alternative Beweidungen, nicht die Pflicht, alle Tiergruppen zugleich zu halten. Deja METT verliert mit GRAS allein den zwingenden Bezug zu diesen Grundleistungen. Quellen: BY_14_20_v3.pdf (doc-04), PDF-S. 40, 0.3/19 W19 und Kombinationstabelle Biotoptyp Weiden; BY_14_20_v3.pdf (doc-04), PDF-S. 39, 3.1 A/C – H31/F31 und H33/F33."
+        },
+        {
+          "class_id": "jrc-csp:OANI",
+          "source_refs": [
+            "a-2c323d24034565b8",
+            "audit-v5-byh-a-1ad08a951ba23b77"
+          ],
+          "evidence_selection": "approved_edition_specific_pdf_review",
+          "rationale": "W19 ist keine beliebige flächenbezogene Kleinparzellenprämie: Die PDF beschränkt sie auf die Grundleistungen H31/F31 und H33/F33. Die Tabelle nennt dafür Schafe, Rinder, Pferde und Ziegen; die Grundleistung präzisiert Rinder einschließlich Wasserbüffeln sowie Pferde einschließlich Eseln. Deshalb sind neben GRAS auch SHGT, OANI und die beiden Teilkategorien der nicht auf einen Nutzungszweck eingeschränkten Rindergruppe (DCOW/OCAT) quellenbezogen. Dies bezeichnet mögliche alternative Beweidungen, nicht die Pflicht, alle Tiergruppen zugleich zu halten. Deja METT verliert mit GRAS allein den zwingenden Bezug zu diesen Grundleistungen. Quellen: BY_14_20_v3.pdf (doc-04), PDF-S. 40, 0.3/19 W19 und Kombinationstabelle Biotoptyp Weiden; BY_14_20_v3.pdf (doc-04), PDF-S. 39, 3.1 A/C – H31/F31 und H33/F33."
+        },
+        {
+          "class_id": "jrc-csp:OCAT",
+          "source_refs": [
+            "a-2c323d24034565b8",
+            "audit-v5-byh-a-1ad08a951ba23b77"
+          ],
+          "evidence_selection": "approved_edition_specific_pdf_review",
+          "rationale": "W19 ist keine beliebige flächenbezogene Kleinparzellenprämie: Die PDF beschränkt sie auf die Grundleistungen H31/F31 und H33/F33. Die Tabelle nennt dafür Schafe, Rinder, Pferde und Ziegen; die Grundleistung präzisiert Rinder einschließlich Wasserbüffeln sowie Pferde einschließlich Eseln. Deshalb sind neben GRAS auch SHGT, OANI und die beiden Teilkategorien der nicht auf einen Nutzungszweck eingeschränkten Rindergruppe (DCOW/OCAT) quellenbezogen. Dies bezeichnet mögliche alternative Beweidungen, nicht die Pflicht, alle Tiergruppen zugleich zu halten. Deja METT verliert mit GRAS allein den zwingenden Bezug zu diesen Grundleistungen. Quellen: BY_14_20_v3.pdf (doc-04), PDF-S. 40, 0.3/19 W19 und Kombinationstabelle Biotoptyp Weiden; BY_14_20_v3.pdf (doc-04), PDF-S. 39, 3.1 A/C – H31/F31 und H33/F33."
+        },
+        {
+          "class_id": "jrc-csp:SHGT",
+          "source_refs": [
+            "a-2c323d24034565b8",
+            "audit-v5-byh-a-1ad08a951ba23b77"
+          ],
+          "evidence_selection": "approved_edition_specific_pdf_review",
+          "rationale": "W19 ist keine beliebige flächenbezogene Kleinparzellenprämie: Die PDF beschränkt sie auf die Grundleistungen H31/F31 und H33/F33. Die Tabelle nennt dafür Schafe, Rinder, Pferde und Ziegen; die Grundleistung präzisiert Rinder einschließlich Wasserbüffeln sowie Pferde einschließlich Eseln. Deshalb sind neben GRAS auch SHGT, OANI und die beiden Teilkategorien der nicht auf einen Nutzungszweck eingeschränkten Rindergruppe (DCOW/OCAT) quellenbezogen. Dies bezeichnet mögliche alternative Beweidungen, nicht die Pflicht, alle Tiergruppen zugleich zu halten. Deja METT verliert mit GRAS allein den zwingenden Bezug zu diesen Grundleistungen. Quellen: BY_14_20_v3.pdf (doc-04), PDF-S. 40, 0.3/19 W19 und Kombinationstabelle Biotoptyp Weiden; BY_14_20_v3.pdf (doc-04), PDF-S. 39, 3.1 A/C – H31/F31 und H33/F33."
         }
       ],
       "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
       "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "source_bound_classification_index_v8",
-      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit."
+      "method": "user_approved_pdf_review_v10_3",
+      "scope": "Belegter Gegenstands- bzw. möglicher Anwendungsbereich einschließlich benannter Alternativen und Verbote. Keine Behauptung tatsächlich gehaltener Tierbestände oder einer gleichzeitigen Nutzung aller Kategorien.",
+      "approval": {
+        "decision": "Handzuordnung",
+        "release": "10.3.0",
+        "approved_by_user": true
+      }
     }
   ],
   "animal_source_refs": {},

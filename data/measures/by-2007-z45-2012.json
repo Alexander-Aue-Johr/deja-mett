@@ -167,20 +167,36 @@
     },
     {
       "scheme": "jrc_csp",
-      "class_ids": [],
-      "status": "unresolved",
-      "rationale": "Noch keine hinreichend konkrete Kategorie aus den vorhandenen Belegen ableitbar. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet. Eine Teichfläche allein begründet keine positive Zuordnung zu einer Tierkategorie.",
-      "source_refs": [
-        "a-a6d9b5d176ea2db7"
+      "class_ids": [
+        "jrc-csp:OANI"
       ],
-      "evidence_by_class": [],
+      "status": "mapped-verified",
+      "rationale": "Z45 steht unter „Biotoptyp Teiche“, ist ausschließlich mit den Teich-Grundleistungen G41–G43 kombinierbar und regelt insbesondere den Verzicht auf Raubfischbesatz sowie die Bespannungszeiten. GRAS ist in dieser Z45-Quelle nicht belegt; die Handzuordnung macht aus einer Teichmaßnahme fälschlich eine Grünlandmaßnahme. Die leere Deja-METT-Zuordnung lässt andererseits den unmittelbar geregelten Fisch-/Teichwirtschaftsbezug weg. Für eine inhaltsbezogene Kategoriezuordnung wäre OANI über Fischbesatz und den zwingenden Parent passend. Nicht die wildlebenden Amphibien/Libellen allein begründen diesen Code. Quelle: BY_07_14v2.pdf (doc-02), PDF-S. 13, 14, 4.1 G41–G43 und 0.5 Z45, Biotoptyp Teiche.",
+      "source_refs": [
+        "a-a6d9b5d176ea2db7",
+        "a-8843e3aee849e17e",
+        "a-e342f7b9a0e9672f"
+      ],
+      "evidence_by_class": [
+        {
+          "class_id": "jrc-csp:OANI",
+          "source_refs": [
+            "a-8843e3aee849e17e",
+            "a-e342f7b9a0e9672f"
+          ],
+          "evidence_selection": "approved_edition_specific_pdf_review",
+          "rationale": "Z45 steht unter „Biotoptyp Teiche“, ist ausschließlich mit den Teich-Grundleistungen G41–G43 kombinierbar und regelt insbesondere den Verzicht auf Raubfischbesatz sowie die Bespannungszeiten. GRAS ist in dieser Z45-Quelle nicht belegt; die Handzuordnung macht aus einer Teichmaßnahme fälschlich eine Grünlandmaßnahme. Die leere Deja-METT-Zuordnung lässt andererseits den unmittelbar geregelten Fisch-/Teichwirtschaftsbezug weg. Für eine inhaltsbezogene Kategoriezuordnung wäre OANI über Fischbesatz und den zwingenden Parent passend. Nicht die wildlebenden Amphibien/Libellen allein begründen diesen Code. Quelle: BY_07_14v2.pdf (doc-02), PDF-S. 13, 14, 4.1 G41–G43 und 0.5 Z45, Biotoptyp Teiche."
+        }
+      ],
       "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
       "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "source_bound_classification_index_v8",
-      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit.",
-      "unresolved_details": [
-        "Eine Teichfläche allein begründet keine positive Zuordnung zu einer Tierkategorie."
-      ]
+      "method": "user_approved_pdf_review_v10_3",
+      "scope": "Belegter Gegenstands- bzw. möglicher Anwendungsbereich einschließlich benannter Alternativen und Verbote. Keine Behauptung tatsächlich gehaltener Tierbestände oder einer gleichzeitigen Nutzung aller Kategorien.",
+      "approval": {
+        "decision": "Beide zu korrigieren",
+        "release": "10.3.0",
+        "approved_by_user": true
+      }
     }
   ],
   "animal_source_refs": {},

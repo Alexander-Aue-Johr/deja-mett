@@ -4,6 +4,13 @@ web/data/catalog.json
 dist/
 node_modules/
 
+# Local TLS secrets and certificates (configure outside web/)
+*.key
+*.pem
+*.p12
+*.pfx
+.env
+
 # Reproducible outputs and local state (history import)
 __pycache__/
 *.pyc

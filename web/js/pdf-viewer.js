@@ -74,7 +74,7 @@ export class SourceViewer {
   this.setupPaneResize();
   this.host.querySelector('[data-pdf="close"]').focus({preventScroll:true});
  }
- async pdf(id){if(this.pdfCache.has(id))return this.pdfCache.get(id);const doc=this.data.byDoc.get(id);const promise=getDocument({url:new URL(doc.url,document.baseURI).href,cMapUrl:new URL('vendor/pdfjs/cmaps/',document.baseURI).href,cMapPacked:true,standardFontDataUrl:new URL('vendor/pdfjs/standard_fonts/',document.baseURI).href,wasmUrl:new URL('vendor/pdfjs/wasm/',document.baseURI).href,isEvalSupported:false,enableXfa:false}).promise;this.pdfCache.set(id,promise);try{return await promise;}catch(error){this.pdfCache.delete(id);throw error;}}
+ async pdf(id){if(this.pdfCache.has(id))return this.pdfCache.get(id);const doc=this.data.byDoc.get(id);const promise=getDocument({url:new URL(doc.url,document.baseURI).href,cMapUrl:new URL('vendor/pdfjs/cmaps/',document.baseURI).href,cMapPacked:true,useSystemFonts:true,wasmUrl:new URL('vendor/pdfjs/wasm/',document.baseURI).href,isEvalSupported:false,enableXfa:false}).promise;this.pdfCache.set(id,promise);try{return await promise;}catch(error){this.pdfCache.delete(id);throw error;}}
  async loadDocument(id,page=1,jump=false){
   const request=this.targetNavigation;
   let loaded=Boolean(this.pdfDocument&&this.documentId===id);

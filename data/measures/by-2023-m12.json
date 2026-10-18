@@ -98,19 +98,36 @@
     },
     {
       "scheme": "jrc_csp",
-      "class_ids": [],
-      "status": "unresolved",
-      "rationale": "Noch keine hinreichend konkrete Kategorie aus den vorhandenen Belegen ableitbar. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet.",
+      "class_ids": [
+        "jrc-csp:GRAS"
+      ],
+      "status": "mapped-verified",
+      "rationale": "Die Übersicht benennt M12 ausdrücklich als „Bewirtschaftung von wiedervernässtem Grünland bzw. Nassgrünland“. GRAS ist damit thematisch eindeutig passender als eine fehlende Flächenkategorie. Die gleiche Tabellenzelle trägt aber „Noch nicht belegt“: Bewertet wird ausschließlich die Kategorie des bezeichneten Platzhalters, nicht eine bereits vollständig ausgestaltete oder antragstellbare Maßnahme. Prämien und konkrete Auflagen lassen sich daraus nicht ergänzen. Quelle: BY23_27.pdf (doc-01), PDF-S. 87, Anlage 2, M12; Vermerk „Noch nicht belegt“.",
       "source_refs": [
         "a-d7c6c9acf5dbb5a4",
         "a-b80bdfaa38710fad",
-        "a-9e44741f5858b424"
+        "a-9e44741f5858b424",
+        "a-v5-byc-254823fb1335ddaa"
       ],
-      "evidence_by_class": [],
+      "evidence_by_class": [
+        {
+          "class_id": "jrc-csp:GRAS",
+          "source_refs": [
+            "a-v5-byc-254823fb1335ddaa"
+          ],
+          "evidence_selection": "approved_edition_specific_pdf_review",
+          "rationale": "Die Übersicht benennt M12 ausdrücklich als „Bewirtschaftung von wiedervernässtem Grünland bzw. Nassgrünland“. GRAS ist damit thematisch eindeutig passender als eine fehlende Flächenkategorie. Die gleiche Tabellenzelle trägt aber „Noch nicht belegt“: Bewertet wird ausschließlich die Kategorie des bezeichneten Platzhalters, nicht eine bereits vollständig ausgestaltete oder antragstellbare Maßnahme. Prämien und konkrete Auflagen lassen sich daraus nicht ergänzen. Quelle: BY23_27.pdf (doc-01), PDF-S. 87, Anlage 2, M12; Vermerk „Noch nicht belegt“."
+        }
+      ],
       "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
       "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "source_bound_classification_index_v8",
-      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit."
+      "method": "user_approved_pdf_review_v10_3",
+      "scope": "Belegter Gegenstands- bzw. möglicher Anwendungsbereich einschließlich benannter Alternativen und Verbote. Keine Behauptung tatsächlich gehaltener Tierbestände oder einer gleichzeitigen Nutzung aller Kategorien.",
+      "approval": {
+        "decision": "Handzuordnung",
+        "release": "10.3.0",
+        "approved_by_user": true
+      }
     }
   ],
   "animal_source_refs": {}

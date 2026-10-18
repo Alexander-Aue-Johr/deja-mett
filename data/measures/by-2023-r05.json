@@ -188,20 +188,33 @@
     },
     {
       "scheme": "jrc_csp",
-      "class_ids": [],
-      "status": "unresolved",
-      "rationale": "Noch keine hinreichend konkrete Kategorie aus den vorhandenen Belegen ableitbar. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet. Eine Teichfläche allein begründet keine positive Zuordnung zu einer Tierkategorie.",
+      "class_ids": [
+        "jrc-csp:OANI"
+      ],
+      "status": "mapped-verified",
+      "rationale": "R05 verbietet ausdrücklich die Angelfischerei und steht bei den Nebenbestimmungen zu den teichwirtschaftlichen Grundmaßnahmen. Damit sind Fische die unmittelbar geregelte Tierkategorie; OANI macht diesen Bezug sichtbar. Die leere Deja-METT-Zuordnung ist für eine inhaltsbezogene Kategoriezuordnung zu eng. Wichtig: OANI wird hier als Gegenstand eines Verbots bewertet, nicht als erlaubte Angelfischerei, vorgeschriebener Fischbesatz oder positiver Produktionsnachweis; die Modalität muss getrennt erhalten bleiben. Quelle: BY23_27.pdf (doc-01), PDF-S. 83, 84, Biotoptyp Teiche; R05 „Angelfischerei ist nicht zulässig“.",
       "source_refs": [
         "a-fd1397e1f7f10911"
       ],
-      "evidence_by_class": [],
+      "evidence_by_class": [
+        {
+          "class_id": "jrc-csp:OANI",
+          "source_refs": [
+            "a-fd1397e1f7f10911"
+          ],
+          "evidence_selection": "approved_edition_specific_pdf_review",
+          "rationale": "R05 verbietet ausdrücklich die Angelfischerei und steht bei den Nebenbestimmungen zu den teichwirtschaftlichen Grundmaßnahmen. Damit sind Fische die unmittelbar geregelte Tierkategorie; OANI macht diesen Bezug sichtbar. Die leere Deja-METT-Zuordnung ist für eine inhaltsbezogene Kategoriezuordnung zu eng. Wichtig: OANI wird hier als Gegenstand eines Verbots bewertet, nicht als erlaubte Angelfischerei, vorgeschriebener Fischbesatz oder positiver Produktionsnachweis; die Modalität muss getrennt erhalten bleiben. Quelle: BY23_27.pdf (doc-01), PDF-S. 83, 84, Biotoptyp Teiche; R05 „Angelfischerei ist nicht zulässig“."
+        }
+      ],
       "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
       "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "source_bound_classification_index_v8",
-      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit.",
-      "unresolved_details": [
-        "Eine Teichfläche allein begründet keine positive Zuordnung zu einer Tierkategorie."
-      ]
+      "method": "user_approved_pdf_review_v10_3",
+      "scope": "Belegter Gegenstands- bzw. möglicher Anwendungsbereich einschließlich benannter Alternativen und Verbote. Keine Behauptung tatsächlich gehaltener Tierbestände oder einer gleichzeitigen Nutzung aller Kategorien.",
+      "approval": {
+        "decision": "Handzuordnung",
+        "release": "10.3.0",
+        "approved_by_user": true
+      }
     }
   ],
   "animal_source_refs": {

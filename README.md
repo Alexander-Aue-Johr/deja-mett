@@ -4,7 +4,17 @@ Ein lokales Dashboard zum Erkunden, Vergleichen und Nachvollziehen von Agrarumwe
 
 Das Projekt enthält die Anwendung, die bearbeitbaren Daten, alle 18 Original-PDFs und den PDF-Viewer. Für den normalen Betrieb werden keine Pakete nachgeladen. Ein aktueller Desktop-Browser und Python 3.10 oder neuer genügen. Node.js ist ausschließlich für die mitgelieferten Entwicklertests erforderlich.
 
-Die aktuelle Überarbeitung **V10** ist im durchsuchbaren Änderungs- und Prüfbericht (Git-Historie) dokumentiert. Er enthält alle 68 Auflagenkorrekturen, die Relevanzprüfung aller 85 Klassifikationskategorien, konkrete Filterergebnisse und Begründungen für unveränderte Zuordnungen. Der Filterabgleich V9 (Git-Historie), das [Klassifikationsmodell V8](docs/KLASSIFIKATIONEN_UND_FACETTEN_V8.md) und die früheren Quellenprüfungen bleiben als Historie erhalten.
+## Aktueller Wartungsstand 10.3.0 (Maßnahmenversion 0.10)
+
+46 freigegebene JRC-CSP-Entscheidungen aus 61 CSV-Zeilen sind editionsgenau übernommen. Fünf Quellenabschnitte zeigen jetzt die konkrete Hüteschafhaltung samt Tierart bereits im Fakt; drei falsche A32-Ableitungen sind korrigiert. CAPRI/JRC-Zuordnungen bleiben unverändert. Der Start erfolgt weiterhin direkt ins Dashboard ohne Splash.
+
+**Linux-Portabfrage:** In VS Code den Ordner `deja-mett` öffnen und **Terminal → Aufgabe ausführen → Deja METT: Linux / SSH starten (Port wählen)** wählen. Der Port wird vor dem Prozessstart abgefragt. Python 3.10+ wird als `python3` auf dem lokalen oder Remote-SSH-Linuxrechner verwendet.
+
+**HTTPS:** Direktes TLS im Starter und zwei nginx-Vorlagen sind vorbereitet. Zertifikate/Schlüssel, DNS und Zugriffsrechte müssen auf dem Server eingerichtet werden. Für dauerhaften Mehrbenutzerbetrieb wird die statische nginx-Site empfohlen; die Anwendung selbst benötigt keine Python-API. Details: [HTTPS_LINUX.md](docs/HTTPS_LINUX.md).
+
+**Bericht:** [Alle freigegebenen Änderungen und Quellen](docs/AENDERUNGEN_V10_3.html). Die Softwareversion lautet `10.3.0`; alle Maßnahmendaten behalten bewusst `"version": "0.10"`.
+
+Die frühere Überarbeitung **V10** ist im durchsuchbaren Änderungs- und Prüfbericht (Git-Historie) dokumentiert. Er enthält alle 68 Auflagenkorrekturen, die Relevanzprüfung aller 85 Klassifikationskategorien, konkrete Filterergebnisse und Begründungen für unveränderte Zuordnungen. Der Filterabgleich V9 (Git-Historie), das [Klassifikationsmodell V8](docs/KLASSIFIKATIONEN_UND_FACETTEN_V8.md) und die früheren Quellenprüfungen bleiben als Historie erhalten.
 
 **Nachtrag zur Katalogversion 0.10:** Alle Maßnahmen erhalten `"version": "0.10"`. Die neue **Changelog**-Seite zeigt die Entwicklung von **0.1 bis 0.10**; der schaltbare **Entwicklermodus** ergänzt Filter für Maßnahmenversion, Subject-Kennung und `coverage_note`. Die Änderungsübersicht des Nachtrags (Git-Historie) erklärt Bedienung und Datenentscheidungen. Mehrfach-Faktlisten werden im Dublettenbericht (Git-Historie) mit ihren begründeten Zusammenführungen dokumentiert. Die [lesbare Versionshistorie](docs/CHANGELOG.md) bleibt auch außerhalb der Anwendung zugänglich.
 
@@ -12,7 +22,7 @@ Die aktuelle Überarbeitung **V10** ist im durchsuchbaren Änderungs- und Prüfb
 
 **Datenprüfung V10:** 68 Auflagen wurden gezielt an ihren Originalbelegen überarbeitet; 29 fehlende Fakten ergänzt. 17 Fakten gruppieren gemeinsam geregelte Gegenstände, ohne deren Operator oder Modalität zu vervielfachen. Dokumentierte Ausnahmen, geprüfte Abschnitte ohne dokumentierte Ausnahme und ungeprüfte Angaben bleiben unterscheidbar. Seltene Sonderbedingungen stehen weiterhin im Quelltext und sind mit `conditional: true` auffindbar. 25 der 27 Kategorien mit mehr als zehn Treffern besitzen mindestens eine belegte Verfeinerung auf höchstens zehn Treffer; G24 und G27 erhalten keine künstliche Unterteilung.
 
-**Weiterhin aus Version 9:** **Tierart Ziege ODER Schaf** und **JRC-CSP SHGT** finden jetzt exakt dieselben **19 Maßnahmenfassungen**. Quellengeprüfte Ergänzungen schließen fehlende Tierattribute und Kategorien; 76 Fassungen erhalten insgesamt 145 zusätzliche CAPRI-/JRC-CSP-Zuordnungen. Vierzehn vorhandene Auflagensätze sind gezielt korrigiert, darunter die echte Alternative **Mahd ODER Hüteschafhaltung** bei A24/B30 und die auf B57/H28/W07 begrenzte Streuobst-Sanktionsdefinition. Die Auflagentexte, Original-PDFs, Quellengeometrie, IDs und Kombinationen bleiben erhalten. Begründete Unterschiede zwischen Tier-/Auflagenbezug und positivem Fördergegenstand werden nicht durch pauschale Umklassifizierung verdeckt.
+**Historischer Stand Version 9:** Damals fanden **Tierart Ziege ODER Schaf** und **JRC-CSP SHGT** exakt dieselben **19 Maßnahmenfassungen**. Nach der freigegebenen CSP-Ergänzung in 10.3 findet SHGT auch W19/Q19 über ihren dokumentierten Parent-Bezug (21 gegenüber 19). Dieser begründete Unterschied wird nicht durch erfundene Tierfakten beseitigt. Quellengeprüfte Ergänzungen schließen fehlende Tierattribute und Kategorien; 76 Fassungen erhalten insgesamt 145 zusätzliche CAPRI-/JRC-CSP-Zuordnungen. Vierzehn vorhandene Auflagensätze sind gezielt korrigiert, darunter die echte Alternative **Mahd ODER Hüteschafhaltung** bei A24/B30 und die auf B57/H28/W07 begrenzte Streuobst-Sanktionsdefinition. Die Auflagentexte, Original-PDFs, Quellengeometrie, IDs und Kombinationen bleiben erhalten. Begründete Unterschiede zwischen Tier-/Auflagenbezug und positivem Fördergegenstand werden nicht durch pauschale Umklassifizierung verdeckt.
 
 **Weiterhin aus Version 8 enthalten:** Drei getrennte Klassifikationssysteme – **CAPRI – Modellkategorien**, **JRC – Landwirtschaftliche Praktiken** und **JRC-CSP – Flächen- und Tierkategorien** – bieten zusätzliche beleggebundene Filter. Ein Praxisbezug behält seine Bedeutung als Verpflichtung, Verbot, Erlaubnis oder Bedingung. Die beigefügte CSP-Liste mit ihren 14 Codes und Quellen ist integriert. **CSV exportieren** gibt die gesamte gefilterte Maßnahmenauswahl mit kurzen Spalten und den drei Code-Spalten aus.
 
@@ -58,7 +68,7 @@ python3 start.py --port 9000 --no-browser
 python3 start.py --check
 ```
 
-Der Server ist standardmäßig nur auf dem eigenen Rechner erreichbar. Die Anwendung benötigt weder Benutzerkonto noch API-Schlüssel oder Datenbankserver. Original-PDFs, Schriftressourcen und PDF.js liegen im Projekt. Externe Taxonomie-Links werden erst geöffnet, wenn sie angeklickt werden.
+Der Server ist standardmäßig nur auf dem eigenen Rechner erreichbar. Die Anwendung benötigt weder Benutzerkonto noch API-Schlüssel oder Datenbankserver. Original-PDFs und PDF.js liegen im Projekt. Eingebettete PDF-Schriften bleiben unverändert; für nicht eingebettete Standardschriften wird die Systemschrift-Unterstützung von PDF.js verwendet. Externe Taxonomie-Links werden erst geöffnet, wenn sie angeklickt werden.
 
 ### VS Code: Starten mit Portabfrage
 

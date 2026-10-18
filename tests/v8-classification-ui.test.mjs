@@ -173,7 +173,7 @@ test('OANI checkboxes select horse OR camelids and preserve both checked values 
   assert.match(checked,/value="species:horse" checked/);assert.match(checked,/value="species:camelid" checked/);
   ui.write();const restored=plain(ui.readFilters(new URLSearchParams(browserLocation.hash.split('?')[1])));
   assert.deepEqual(restored.classFacets.jrc_csp.species,['species:horse','species:camelid']);
-  clearFacet('jrc_csp','species');assert.equal(ui.ids().length,23);
+  clearFacet('jrc_csp','species');assert.equal(ui.ids().length,37); // 14 newly approved contextual/parent OANI references
 });
 
 test('F112 offers reviewed material exceptions and checkbox OR narrows the actual measures',()=>{

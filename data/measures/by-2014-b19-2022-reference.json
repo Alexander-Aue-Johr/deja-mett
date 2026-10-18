@@ -129,17 +129,33 @@
     },
     {
       "scheme": "jrc_csp",
-      "class_ids": [],
-      "status": "unresolved",
-      "rationale": "Noch keine hinreichend konkrete Kategorie aus den vorhandenen Belegen ableitbar. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet.",
+      "class_ids": [
+        "jrc-csp:GRAS"
+      ],
+      "status": "mapped-verified",
+      "rationale": "Die ausgewählte 2022-Referenz nennt B19 in der Fußnote ausdrücklich zusammen mit B20/B21 als „Extensive Grünlandnutzung für Raufutterfresser“. GRAS ist damit auch ohne vollständiges B19-Merkblatt belegt und fehlt Deja METT. Für die zusätzlichen Handcodes DCOW, OCAT, SHGT und OANI nennt diese Referenz jedoch keine konkreten Arten; „Raufutterfresser“ erlaubt keine verifizierte vollständige Aufteilung. Für den belegten Mindeststand sollte GRAS zugeordnet werden und die Tierartenfrage offen bleiben. Die detaillierte B20-Fassung von 2015 wird nicht als Ersatz für den fehlenden B19-Vertragsjahrgang herangezogen. Quelle: BY_14_20.pdf (doc-03), PDF-S. 14, 6.4 Flächenzugang, Fußnote 2: B19–21 Extensive Grünlandnutzung für Raufutterfresser.",
       "source_refs": [
         "a-18f7a8f11c6692f3"
       ],
-      "evidence_by_class": [],
+      "evidence_by_class": [
+        {
+          "class_id": "jrc-csp:GRAS",
+          "source_refs": [
+            "a-18f7a8f11c6692f3"
+          ],
+          "evidence_selection": "approved_edition_specific_pdf_review",
+          "rationale": "Die ausgewählte 2022-Referenz nennt B19 in der Fußnote ausdrücklich zusammen mit B20/B21 als „Extensive Grünlandnutzung für Raufutterfresser“. GRAS ist damit auch ohne vollständiges B19-Merkblatt belegt und fehlt Deja METT. Für die zusätzlichen Handcodes DCOW, OCAT, SHGT und OANI nennt diese Referenz jedoch keine konkreten Arten; „Raufutterfresser“ erlaubt keine verifizierte vollständige Aufteilung. Für den belegten Mindeststand sollte GRAS zugeordnet werden und die Tierartenfrage offen bleiben. Die detaillierte B20-Fassung von 2015 wird nicht als Ersatz für den fehlenden B19-Vertragsjahrgang herangezogen. Quelle: BY_14_20.pdf (doc-03), PDF-S. 14, 6.4 Flächenzugang, Fußnote 2: B19–21 Extensive Grünlandnutzung für Raufutterfresser."
+        }
+      ],
       "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
       "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "source_bound_classification_index_v8",
-      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit."
+      "method": "user_approved_pdf_review_v10_3",
+      "scope": "Belegter Gegenstands- bzw. möglicher Anwendungsbereich einschließlich benannter Alternativen und Verbote. Keine Behauptung tatsächlich gehaltener Tierbestände oder einer gleichzeitigen Nutzung aller Kategorien.",
+      "approval": {
+        "decision": "Beide zu korrigieren",
+        "release": "10.3.0",
+        "approved_by_user": true
+      }
     }
   ],
   "animal_source_refs": {},

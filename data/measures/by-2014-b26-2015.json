@@ -199,17 +199,58 @@
     },
     {
       "scheme": "jrc_csp",
-      "class_ids": [],
-      "status": "unresolved",
-      "rationale": "Noch keine hinreichend konkrete Kategorie aus den vorhandenen Belegen ableitbar. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet.",
-      "source_refs": [
-        "a-5376712648f92ff3"
+      "class_ids": [
+        "jrc-csp:ARAB",
+        "jrc-csp:GRAS",
+        "jrc-csp:OPRM"
       ],
-      "evidence_by_class": [],
+      "status": "mapped-verified",
+      "rationale": "Für B26 (überbetriebliche Ausbringung) ist die Handzuordnung näher an der Quelle, aber nicht vollständig in unveränderten 14er-Codes ausgedrückt. Der B25/B26-Abschnitt erfasst die Ausbringung auf landwirtschaftlich genutzten Flächen und behandelt ausdrücklich Spezialtechnik für Hopfen (NC 856); damit sind ARAB und OPRM nachvollziehbar. Auch Grünland kommt bei geeigneter Technik in Betracht: Nur bei für Grünland ungeeigneten Geräten wird diese Fläche von der Berechnung ausgenommen. Der Handtoken GRASo bildet keinen unveränderten JRC-CSP-Code und wurde im ursprünglichen Vergleich daher nicht als GRAS erkannt; eine saubere Zuordnung wäre ARAB/OPRM sowie GRAS mit separat dokumentierter technischer Bedingung. Die vollständig leere Deja-METT-Zuordnung lässt diese Flächenbezüge weg. Andere Dauerkulturen werden ausdrücklich ausgeschlossen und dürfen nicht pauschal ergänzt werden. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 29, B25/B26 – Emissionsarme Wirtschaftsdüngerausbringung, B26 und technische Flächenabgrenzung.",
+      "source_refs": [
+        "a-5376712648f92ff3",
+        "a-3b504d9caa3f7e17",
+        "a-1c4e2ba41e3ce766"
+      ],
+      "evidence_by_class": [
+        {
+          "class_id": "jrc-csp:ARAB",
+          "source_refs": [
+            "a-3b504d9caa3f7e17",
+            "a-1c4e2ba41e3ce766"
+          ],
+          "evidence_selection": "approved_edition_specific_pdf_review",
+          "rationale": "Für B26 (überbetriebliche Ausbringung) ist die Handzuordnung näher an der Quelle, aber nicht vollständig in unveränderten 14er-Codes ausgedrückt. Der B25/B26-Abschnitt erfasst die Ausbringung auf landwirtschaftlich genutzten Flächen und behandelt ausdrücklich Spezialtechnik für Hopfen (NC 856); damit sind ARAB und OPRM nachvollziehbar. Auch Grünland kommt bei geeigneter Technik in Betracht: Nur bei für Grünland ungeeigneten Geräten wird diese Fläche von der Berechnung ausgenommen. Der Handtoken GRASo bildet keinen unveränderten JRC-CSP-Code und wurde im ursprünglichen Vergleich daher nicht als GRAS erkannt; eine saubere Zuordnung wäre ARAB/OPRM sowie GRAS mit separat dokumentierter technischer Bedingung. Die vollständig leere Deja-METT-Zuordnung lässt diese Flächenbezüge weg. Andere Dauerkulturen werden ausdrücklich ausgeschlossen und dürfen nicht pauschal ergänzt werden. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 29, B25/B26 – Emissionsarme Wirtschaftsdüngerausbringung, B26 und technische Flächenabgrenzung."
+        },
+        {
+          "class_id": "jrc-csp:GRAS",
+          "source_refs": [
+            "a-3b504d9caa3f7e17",
+            "a-1c4e2ba41e3ce766"
+          ],
+          "evidence_selection": "approved_edition_specific_pdf_review",
+          "rationale": "Für B26 (überbetriebliche Ausbringung) ist die Handzuordnung näher an der Quelle, aber nicht vollständig in unveränderten 14er-Codes ausgedrückt. Der B25/B26-Abschnitt erfasst die Ausbringung auf landwirtschaftlich genutzten Flächen und behandelt ausdrücklich Spezialtechnik für Hopfen (NC 856); damit sind ARAB und OPRM nachvollziehbar. Auch Grünland kommt bei geeigneter Technik in Betracht: Nur bei für Grünland ungeeigneten Geräten wird diese Fläche von der Berechnung ausgenommen. Der Handtoken GRASo bildet keinen unveränderten JRC-CSP-Code und wurde im ursprünglichen Vergleich daher nicht als GRAS erkannt; eine saubere Zuordnung wäre ARAB/OPRM sowie GRAS mit separat dokumentierter technischer Bedingung. Die vollständig leere Deja-METT-Zuordnung lässt diese Flächenbezüge weg. Andere Dauerkulturen werden ausdrücklich ausgeschlossen und dürfen nicht pauschal ergänzt werden. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 29, B25/B26 – Emissionsarme Wirtschaftsdüngerausbringung, B26 und technische Flächenabgrenzung.",
+          "conditional": true,
+          "condition_note": "Grünland nur bei dafür geeigneter Ausbringungstechnik; ungeeignete Flächen nicht als tatsächlich begüllt behandeln."
+        },
+        {
+          "class_id": "jrc-csp:OPRM",
+          "source_refs": [
+            "a-3b504d9caa3f7e17",
+            "a-1c4e2ba41e3ce766"
+          ],
+          "evidence_selection": "approved_edition_specific_pdf_review",
+          "rationale": "Für B26 (überbetriebliche Ausbringung) ist die Handzuordnung näher an der Quelle, aber nicht vollständig in unveränderten 14er-Codes ausgedrückt. Der B25/B26-Abschnitt erfasst die Ausbringung auf landwirtschaftlich genutzten Flächen und behandelt ausdrücklich Spezialtechnik für Hopfen (NC 856); damit sind ARAB und OPRM nachvollziehbar. Auch Grünland kommt bei geeigneter Technik in Betracht: Nur bei für Grünland ungeeigneten Geräten wird diese Fläche von der Berechnung ausgenommen. Der Handtoken GRASo bildet keinen unveränderten JRC-CSP-Code und wurde im ursprünglichen Vergleich daher nicht als GRAS erkannt; eine saubere Zuordnung wäre ARAB/OPRM sowie GRAS mit separat dokumentierter technischer Bedingung. Die vollständig leere Deja-METT-Zuordnung lässt diese Flächenbezüge weg. Andere Dauerkulturen werden ausdrücklich ausgeschlossen und dürfen nicht pauschal ergänzt werden. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 29, B25/B26 – Emissionsarme Wirtschaftsdüngerausbringung, B26 und technische Flächenabgrenzung."
+        }
+      ],
       "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
       "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "source_bound_classification_index_v8",
-      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit."
+      "method": "user_approved_pdf_review_v10_3",
+      "scope": "Belegter Gegenstands- bzw. möglicher Anwendungsbereich einschließlich benannter Alternativen und Verbote. Keine Behauptung tatsächlich gehaltener Tierbestände oder einer gleichzeitigen Nutzung aller Kategorien.",
+      "approval": {
+        "decision": "Handzuordnung",
+        "release": "10.3.0",
+        "approved_by_user": true
+      }
     }
   ],
   "animal_source_refs": {},

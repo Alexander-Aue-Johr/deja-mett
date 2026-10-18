@@ -187,17 +187,46 @@
     },
     {
       "scheme": "jrc_csp",
-      "class_ids": [],
-      "status": "unresolved",
-      "rationale": "Noch keine hinreichend konkrete Kategorie aus den vorhandenen Belegen ableitbar. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet.",
-      "source_refs": [
-        "a-93295d7a5d07a2da"
+      "class_ids": [
+        "jrc-csp:ARAB",
+        "jrc-csp:GRAS"
       ],
-      "evidence_by_class": [],
+      "status": "mapped-verified",
+      "rationale": "Die eigene Regel fördert alle Feldstücke des Betriebs mit förderfähiger bzw. landwirtschaftlich nutzbarer Fläche in den genannten Größenklassen. Die Übersicht ordnet K99 bereichsübergreifend unter Grünland, Acker und Sonderbereichen ein. Damit ist die Handzuordnung nur ARAB zu eng; umgekehrt lässt Deja METT jeden belegbaren Flächenbezug offen. ARAB und GRAS sind mindestens nachvollziehbar. Für die feine Aufteilung des gesamten offenen LF-Bereichs in weitere JRC-CSP-Kulturcodes reicht die alleinige Größenregel nicht aus; eine vollständige sechsstellige Kulturartenliste sollte hier nicht geraten werden. Quellen: BY23_27.pdf (doc-01), PDF-S. 73, K99, förderfähige Feldstücke; BY23_27.pdf (doc-01), PDF-S. 87, Anlage 2, übergreifende K99-Zeile.",
+      "source_refs": [
+        "a-93295d7a5d07a2da",
+        "a-82020f0696fbaa0f",
+        "a-v5-byc-8dfd8f616306a313"
+      ],
+      "evidence_by_class": [
+        {
+          "class_id": "jrc-csp:ARAB",
+          "source_refs": [
+            "a-82020f0696fbaa0f",
+            "a-v5-byc-8dfd8f616306a313"
+          ],
+          "evidence_selection": "approved_edition_specific_pdf_review",
+          "rationale": "Die eigene Regel fördert alle Feldstücke des Betriebs mit förderfähiger bzw. landwirtschaftlich nutzbarer Fläche in den genannten Größenklassen. Die Übersicht ordnet K99 bereichsübergreifend unter Grünland, Acker und Sonderbereichen ein. Damit ist die Handzuordnung nur ARAB zu eng; umgekehrt lässt Deja METT jeden belegbaren Flächenbezug offen. ARAB und GRAS sind mindestens nachvollziehbar. Für die feine Aufteilung des gesamten offenen LF-Bereichs in weitere JRC-CSP-Kulturcodes reicht die alleinige Größenregel nicht aus; eine vollständige sechsstellige Kulturartenliste sollte hier nicht geraten werden. Quellen: BY23_27.pdf (doc-01), PDF-S. 73, K99, förderfähige Feldstücke; BY23_27.pdf (doc-01), PDF-S. 87, Anlage 2, übergreifende K99-Zeile."
+        },
+        {
+          "class_id": "jrc-csp:GRAS",
+          "source_refs": [
+            "a-82020f0696fbaa0f",
+            "a-v5-byc-8dfd8f616306a313"
+          ],
+          "evidence_selection": "approved_edition_specific_pdf_review",
+          "rationale": "Die eigene Regel fördert alle Feldstücke des Betriebs mit förderfähiger bzw. landwirtschaftlich nutzbarer Fläche in den genannten Größenklassen. Die Übersicht ordnet K99 bereichsübergreifend unter Grünland, Acker und Sonderbereichen ein. Damit ist die Handzuordnung nur ARAB zu eng; umgekehrt lässt Deja METT jeden belegbaren Flächenbezug offen. ARAB und GRAS sind mindestens nachvollziehbar. Für die feine Aufteilung des gesamten offenen LF-Bereichs in weitere JRC-CSP-Kulturcodes reicht die alleinige Größenregel nicht aus; eine vollständige sechsstellige Kulturartenliste sollte hier nicht geraten werden. Quellen: BY23_27.pdf (doc-01), PDF-S. 73, K99, förderfähige Feldstücke; BY23_27.pdf (doc-01), PDF-S. 87, Anlage 2, übergreifende K99-Zeile."
+        }
+      ],
       "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
       "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "source_bound_classification_index_v8",
-      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit."
+      "method": "user_approved_pdf_review_v10_3",
+      "scope": "Belegter Gegenstands- bzw. möglicher Anwendungsbereich einschließlich benannter Alternativen und Verbote. Keine Behauptung tatsächlich gehaltener Tierbestände oder einer gleichzeitigen Nutzung aller Kategorien.",
+      "approval": {
+        "decision": "Beide zu korrigieren",
+        "release": "10.3.0",
+        "approved_by_user": true
+      }
     }
   ],
   "animal_source_refs": {},

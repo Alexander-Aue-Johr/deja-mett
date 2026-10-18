@@ -173,27 +173,46 @@
     {
       "scheme": "jrc_csp",
       "class_ids": [
+        "jrc-csp:ARAB",
         "jrc-csp:ORCH"
       ],
-      "status": "proposed",
-      "rationale": "Vorschlag aus ausdrücklich belegten Flächen- oder Tierkategorien. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet.",
+      "status": "mapped-verified",
+      "rationale": "Z14 ist „Erhalt von Streuobstäckern“: Die PDF verlangt den Erhalt der Streuobstbäume und erlaubt die Zusatzleistung nur mit den Acker-Grundleistungen G11 oder G12. Die Handzuordnung ARAB beschreibt somit korrekt die Unterfläche, Deja METT mit ORCH korrekt den Obstbaumbestand. Als vollständige Zuordnung ist keine der beiden Ein-Code-Listen ausreichend; quellenbezogen gehört beides zusammen: ARAB-ORCH. Weder der Obstbaumbezug noch der zwingende Acker-Parent darf bei der Klassifikation verloren gehen. Quelle: BY_07_14v2.pdf (doc-02), PDF-S. 11, 0.4 Erhalt von Streuobstäckern – Z14; G11/G12.",
       "source_refs": [
-        "a-c5b390d90bfea7a7"
+        "a-c5b390d90bfea7a7",
+        "a-6f88ff82b49fbf9b",
+        "a-73a61056b86f9ffd"
       ],
       "evidence_by_class": [
         {
+          "class_id": "jrc-csp:ARAB",
+          "source_refs": [
+            "a-6f88ff82b49fbf9b",
+            "a-73a61056b86f9ffd"
+          ],
+          "evidence_selection": "approved_edition_specific_pdf_review",
+          "rationale": "Z14 ist „Erhalt von Streuobstäckern“: Die PDF verlangt den Erhalt der Streuobstbäume und erlaubt die Zusatzleistung nur mit den Acker-Grundleistungen G11 oder G12. Die Handzuordnung ARAB beschreibt somit korrekt die Unterfläche, Deja METT mit ORCH korrekt den Obstbaumbestand. Als vollständige Zuordnung ist keine der beiden Ein-Code-Listen ausreichend; quellenbezogen gehört beides zusammen: ARAB-ORCH. Weder der Obstbaumbezug noch der zwingende Acker-Parent darf bei der Klassifikation verloren gehen. Quelle: BY_07_14v2.pdf (doc-02), PDF-S. 11, 0.4 Erhalt von Streuobstäckern – Z14; G11/G12."
+        },
+        {
           "class_id": "jrc-csp:ORCH",
           "source_refs": [
-            "a-c5b390d90bfea7a7"
+            "a-c5b390d90bfea7a7",
+            "a-6f88ff82b49fbf9b",
+            "a-73a61056b86f9ffd"
           ],
-          "evidence_selection": "explicit_category_source",
-          "rationale": "Der Maßnahmentitel benennt ausdrücklich Streuobst oder Obstbestände."
+          "evidence_selection": "approved_edition_specific_pdf_review",
+          "rationale": "Z14 ist „Erhalt von Streuobstäckern“: Die PDF verlangt den Erhalt der Streuobstbäume und erlaubt die Zusatzleistung nur mit den Acker-Grundleistungen G11 oder G12. Die Handzuordnung ARAB beschreibt somit korrekt die Unterfläche, Deja METT mit ORCH korrekt den Obstbaumbestand. Als vollständige Zuordnung ist keine der beiden Ein-Code-Listen ausreichend; quellenbezogen gehört beides zusammen: ARAB-ORCH. Weder der Obstbaumbezug noch der zwingende Acker-Parent darf bei der Klassifikation verloren gehen. Quelle: BY_07_14v2.pdf (doc-02), PDF-S. 11, 0.4 Erhalt von Streuobstäckern – Z14; G11/G12."
         }
       ],
       "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
       "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "source_bound_classification_index_v8",
-      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit."
+      "method": "user_approved_pdf_review_v10_3",
+      "scope": "Belegter Gegenstands- bzw. möglicher Anwendungsbereich einschließlich benannter Alternativen und Verbote. Keine Behauptung tatsächlich gehaltener Tierbestände oder einer gleichzeitigen Nutzung aller Kategorien.",
+      "approval": {
+        "decision": "Beide zu korrigieren",
+        "release": "10.3.0",
+        "approved_by_user": true
+      }
     }
   ],
   "animal_source_refs": {},

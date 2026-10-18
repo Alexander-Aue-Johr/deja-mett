@@ -59,7 +59,10 @@
     "Version 10: Segmentierte Faktchips öffnen den unveränderten kanonischen Gesamtfakt und markieren das angeklickte JSON-Unterfeld. Hover und Tastaturfokus aktualisieren ausschließlich den bereits geöffneten Fakt.",
     "Version 10: Klassifikationsfacetten verwenden Mehrfachauswahl (ODER innerhalb, UND zwischen Feldern), relevante Kategorien und tatsächliche Treffer. JRC-Eltern schließen standardmäßig ihre expliziten Unterkategorien ein.",
     "Version 10: 68 quellengeprüfte Auflagen sind ergänzt oder korrigiert; 29 fehlende Fakten kommen hinzu. Gemeinsam geregelte Gegenstände teilen einen Operator; dokumentierte Ausnahmen, geprüfte Abwesenheit und ungeprüfte Fälle bleiben unterscheidbar.",
-    "Version 10: conditional=true kennzeichnet bewusst unstrukturierte Zusatzbedingungen im Originaltext. Die gezielte Quellenprüfung ersetzt keine vollständige erneute Prüfung aller PDF-Seiten."
+    "Version 10: conditional=true kennzeichnet bewusst unstrukturierte Zusatzbedingungen im Originaltext. Die gezielte Quellenprüfung ersetzt keine vollständige erneute Prüfung aller PDF-Seiten.",
+    "Wartungsstand 10.3.0: 61 freigegebene CSV-Zeilen (46 Maßnahmenfassungen) sind als JRC-CSP-Zielmengen übernommen. Handzuordnung und Beide zu korrigieren werden nach dem dokumentierten PDF-Rationale umgesetzt, nicht blind kopiert. CAPRI und JRC sowie nicht freigegebene Maßnahmen bleiben unverändert.",
+    "Wartungsstand 10.3.0: Die Gegenstands-Klassifikation umfasst in den ausdrücklich freigegebenen Fällen Fischereiverbote sowie offene Rinder- und Dauerkulturbereiche. Das ist kein Produktionsnachweis. Die engeren V9-Testannahmen sind für diese Fälle überholt.",
+    "Wartungsstand 10.3.0: Sichtbare Tätigkeitsfakten behalten Tierarten und Hüteschafhaltung. A32 erhält das Ende der Begrünungszeit statt einer erfundenen Aussaatfrist, das Nutzungsverbot auch nach dem 15.02. und die Pflicht zum Belassen des Aufwuchses (Mulchen nur beispielhaft)."
   ],
   "stats": {
     "measure_records": 458,
@@ -77,7 +80,7 @@
     "structured_facts": 3432,
     "structured_rules": 410,
     "requirements_with_filter_facets": 734,
-    "filter_facets": 1162,
+    "filter_facets": 1161,
     "source_context_records": 402,
     "substantive_requirement_records": 2006,
     "reviewed_original_fact_free_requirements": 1191,
@@ -85,8 +88,8 @@
       "reviewed_ambiguous": 25,
       "reviewed_context": 323,
       "reviewed_no_fact": 248,
-      "reviewed_structured": 1364,
-      "unreviewed": 448
+      "reviewed_structured": 1366,
+      "unreviewed": 446
     },
     "v4_individually_reviewed_requirements": 279,
     "v5_individually_reviewed_requirements": 446,
@@ -108,27 +111,27 @@
     "v6_source_fidelity_records": 99,
     "archived_applicability_assignments": 65,
     "normalized_subject_facts": 3432,
-    "normalized_subject_facets": 1162,
-    "original_subject_labels": 1935,
+    "normalized_subject_facets": 1161,
+    "original_subject_labels": 1942,
     "subject_topic_groups": 37,
     "subject_model_statuses": {
-      "decomposed": 1390,
-      "grouped": 1891,
+      "decomposed": 1388,
+      "grouped": 1893,
       "verbatim": 151
     },
-    "classification_assertions": 3719,
+    "classification_assertions": 3809,
     "classification_assertions_by_scheme": {
       "capri": 1528,
       "jrc": 873,
-      "jrc_csp": 1318
+      "jrc_csp": 1408
     },
-    "fact_bound_classification_assertions": 3709,
-    "classification_source_facts": 1365,
-    "classification_measure_links": 6632,
-    "measures_with_classification_evidence": 371,
+    "fact_bound_classification_assertions": 3713,
+    "classification_source_facts": 1367,
+    "classification_measure_links": 6722,
+    "measures_with_classification_evidence": 385,
     "jrc_csp_codes": 14,
-    "jrc_csp_assigned_measures": 394,
-    "jrc_csp_unresolved_measures": 64,
+    "jrc_csp_assigned_measures": 420,
+    "jrc_csp_unresolved_measures": 38,
     "v10_reviewed_requirements": 68,
     "v10_added_facts": 29,
     "v10_grouped_action_facts": 17,
@@ -137,7 +140,7 @@
     "v10_1_duplicate_groups": 159,
     "v10_1_changed_requirements": 123
   },
-  "release_version": "10.1.0",
+  "release_version": "10.3.0",
   "source_audit": {
     "version": "5.0.0",
     "reviewed_at": "2026-10-08",
@@ -191,14 +194,16 @@
   },
   "classification_index": {
     "version": "1.0.0",
-    "release": "10.1.0",
-    "method": "source_reviewed_fact_reconciliation_v10_1",
+    "release": "10.3.0",
+    "method": "source_reviewed_v10_1_with_user_approved_csp_review_v10_3",
     "file": "data/classification_assertions.json",
+    "report": "docs/AENDERUNGEN_V10_3.html",
+    "audit": "docs/audit_v10_3/applied_review.json",
     "source_list": "docs/sources/jrc_csp.json",
     "source_list_sha256": "46833123716992863f5a11f2f256a40f396c1d2b63c4ce2c45c6e1c92758fb63",
     "original_requirements_sha256": "8811dec4e1baa7bc4088cc1ddff9144418f200339979f8ea0d2b8fdc4726470a",
-    "scope_note": "Nach der dokumentierten Faktenbereinigung aus aktiven Fakten neu erzeugter Belegindex. Alte Fakt-IDs werden auf ihren erhaltenen Nachfolger aufgelöst; die primären Klassifikationscodes der Maßnahmen bleiben erhalten.",
-    "requirements_sha256": "8f56979228e66863712da215d5f63df1d95e8414eef189289c742c70b18240c4"
+    "scope_note": "Quellengebundene Auflagenbezüge ergänzen die Hauptklassifikationen. Die Codes und ursprünglichen Fakten werden nicht umgedeutet; Modalität und Logik ergeben sich aus dem referenzierten Fakt und Regelkontext. Wartungsstand 10.3.0 übernimmt nur die freigegebenen JRC-CSP-Gegenstandsbereiche und aktualisiert fünf belegte Tätigkeitsabsätze; kein Neu-Klassifizieren der übrigen Maßnahmen.",
+    "requirements_sha256": "ff8ff4ce5b6e1d09fd4545f7e2dc4e8f1911a1cc3154c3fcc45dcbe21fdd3407"
   },
   "filter_reconciliation": {
     "release": "9.0.0",
@@ -227,5 +232,11 @@
       "active_facts_after": 3432
     },
     "scope_note": "Prüfung der Mehrfach-Faktlisten mit getrenntem Inventar für aktuelle Daten, abgelöste Auflagen und historische Vorherstände. Zusammengeführte Originalfakten bleiben in structured.fact_history erhalten und werden nicht als aktuelle Fakten gefiltert."
+  },
+  "approved_csp_review": {
+    "file": "docs/audit_v10_3/applied_review.json",
+    "measure_records": 46,
+    "added_codes": 90,
+    "removed_codes": 0
   }
 }

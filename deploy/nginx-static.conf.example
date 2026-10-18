@@ -1,0 +1,39 @@
+# Install as an HTTP-context include (e.g. sites-available/deja-mett).
+# REPLACE hostname, web root and certificate/key paths before enabling.
+# Build first: cd /opt/deja-mett && python3 -m tools.build_catalog --verify-pdfs
+server {
+    listen 443 ssl;
+    server_name mett.example.org;
+    ssl_certificate     /etc/deja-mett/tls/fullchain.pem;
+    ssl_certificate_key /etc/deja-mett/tls/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_session_cache shared:DejaMettSSL:10m;
+    root /opt/deja-mett/web;
+    index index.html;
+    autoindex off;
+    disable_symlinks on;
+    add_header X-Content-Type-Options nosniff always;
+    add_header Referrer-Policy no-referrer always;
+    add_header Cache-Control no-cache always;
+    # No authentication in the app: restrict access to your LAN/VPN or add
+    # institution-managed authentication here, BEFORE exposing it externally.
+    location ~ /\. { deny all; }
+    location ~* \.(?:pem|key|p12|pfx)$ { deny all; }
+    # Some distribution mime.types files omit .mjs. PDF.js uses ES modules;
+    # with nosniff they MUST have a JavaScript MIME type, not octet-stream.
+    location ~* \.(mjs|wasm)$ {
+        types { application/javascript mjs; application/wasm wasm; }
+        try_files $uri =404;
+        limit_except GET HEAD { deny all; }
+    }
+    location / {
+        try_files $uri $uri/ =404;
+        limit_except GET HEAD { deny all; }
+    }
+}
+# Optional redirect; remove this block if port 80 is not intended to be open.
+server {
+    listen 80;
+    server_name mett.example.org;
+    return 301 https://mett.example.org$request_uri;
+}

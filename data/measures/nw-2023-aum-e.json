@@ -175,32 +175,63 @@
     {
       "scheme": "jrc_csp",
       "class_ids": [
-        "jrc-csp:ARAB"
+        "jrc-csp:ARAB",
+        "jrc-csp:OPRM",
+        "jrc-csp:ORCH",
+        "jrc-csp:VINE"
       ],
-      "status": "proposed",
-      "rationale": "Vorschlag aus ausdrücklich belegten Flächen- oder Tierkategorien. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet. Dauerkulturen sind belegt, ihre konkrete JRC-CSP-Untergruppe ist nicht eindeutig benannt.",
+      "status": "mapped-verified",
+      "rationale": "Nummer 11.2.1 erlaubt die Anlage mehrjähriger Buntbrachen ausdrücklich auf „Acker- oder Dauerkulturfläche“ des Betriebs. ARAB allein in Deja METT ist deshalb zu eng. Die Handzuordnung berücksichtigt mit ORCH/VINE/OPRM zusätzlich die in der vorgegebenen Liste unterschiedenen üblichen Dauerkulturgruppen und ist insoweit näher am offenen Geltungsbereich. Das ist eine Zuordnung zur zulässigen Obergruppe Dauerkulturen, kein wörtlicher Nachweis, dass Obstplantagen, Weinberge und jede sonstige Dauerkultur an dieser Stelle einzeln genannt oder tatsächlich bewilligt wurden. Quelle: NW_AUM_2023_2027_Stand_2025-04-24.pdf (doc-15), PDF-S. 12, 11 E) Anlage mehrjähriger Buntbrachen, insbesondere 11.2.1.",
       "source_refs": [
         "a-489c600f28c060a4",
-        "a-daa98a002094231d"
+        "a-daa98a002094231d",
+        "a-bc68e6fe10d13e14"
       ],
       "evidence_by_class": [
         {
           "class_id": "jrc-csp:ARAB",
           "source_refs": [
             "a-489c600f28c060a4",
-            "a-daa98a002094231d"
+            "a-daa98a002094231d",
+            "a-bc68e6fe10d13e14"
           ],
-          "evidence_selection": "explicit_category_source",
-          "rationale": "Belegter Anwendungsbereich der vorhandenen CAPRI-Zuordnung, in die JRC-CSP-Kategorie übertragen."
+          "evidence_selection": "approved_edition_specific_pdf_review",
+          "rationale": "Nummer 11.2.1 erlaubt die Anlage mehrjähriger Buntbrachen ausdrücklich auf „Acker- oder Dauerkulturfläche“ des Betriebs. ARAB allein in Deja METT ist deshalb zu eng. Die Handzuordnung berücksichtigt mit ORCH/VINE/OPRM zusätzlich die in der vorgegebenen Liste unterschiedenen üblichen Dauerkulturgruppen und ist insoweit näher am offenen Geltungsbereich. Das ist eine Zuordnung zur zulässigen Obergruppe Dauerkulturen, kein wörtlicher Nachweis, dass Obstplantagen, Weinberge und jede sonstige Dauerkultur an dieser Stelle einzeln genannt oder tatsächlich bewilligt wurden. Quelle: NW_AUM_2023_2027_Stand_2025-04-24.pdf (doc-15), PDF-S. 12, 11 E) Anlage mehrjähriger Buntbrachen, insbesondere 11.2.1."
+        },
+        {
+          "class_id": "jrc-csp:OPRM",
+          "source_refs": [
+            "a-bc68e6fe10d13e14"
+          ],
+          "evidence_selection": "approved_edition_specific_pdf_review",
+          "rationale": "Nummer 11.2.1 erlaubt die Anlage mehrjähriger Buntbrachen ausdrücklich auf „Acker- oder Dauerkulturfläche“ des Betriebs. ARAB allein in Deja METT ist deshalb zu eng. Die Handzuordnung berücksichtigt mit ORCH/VINE/OPRM zusätzlich die in der vorgegebenen Liste unterschiedenen üblichen Dauerkulturgruppen und ist insoweit näher am offenen Geltungsbereich. Das ist eine Zuordnung zur zulässigen Obergruppe Dauerkulturen, kein wörtlicher Nachweis, dass Obstplantagen, Weinberge und jede sonstige Dauerkultur an dieser Stelle einzeln genannt oder tatsächlich bewilligt wurden. Quelle: NW_AUM_2023_2027_Stand_2025-04-24.pdf (doc-15), PDF-S. 12, 11 E) Anlage mehrjähriger Buntbrachen, insbesondere 11.2.1."
+        },
+        {
+          "class_id": "jrc-csp:ORCH",
+          "source_refs": [
+            "a-bc68e6fe10d13e14"
+          ],
+          "evidence_selection": "approved_edition_specific_pdf_review",
+          "rationale": "Nummer 11.2.1 erlaubt die Anlage mehrjähriger Buntbrachen ausdrücklich auf „Acker- oder Dauerkulturfläche“ des Betriebs. ARAB allein in Deja METT ist deshalb zu eng. Die Handzuordnung berücksichtigt mit ORCH/VINE/OPRM zusätzlich die in der vorgegebenen Liste unterschiedenen üblichen Dauerkulturgruppen und ist insoweit näher am offenen Geltungsbereich. Das ist eine Zuordnung zur zulässigen Obergruppe Dauerkulturen, kein wörtlicher Nachweis, dass Obstplantagen, Weinberge und jede sonstige Dauerkultur an dieser Stelle einzeln genannt oder tatsächlich bewilligt wurden. Quelle: NW_AUM_2023_2027_Stand_2025-04-24.pdf (doc-15), PDF-S. 12, 11 E) Anlage mehrjähriger Buntbrachen, insbesondere 11.2.1."
+        },
+        {
+          "class_id": "jrc-csp:VINE",
+          "source_refs": [
+            "a-bc68e6fe10d13e14"
+          ],
+          "evidence_selection": "approved_edition_specific_pdf_review",
+          "rationale": "Nummer 11.2.1 erlaubt die Anlage mehrjähriger Buntbrachen ausdrücklich auf „Acker- oder Dauerkulturfläche“ des Betriebs. ARAB allein in Deja METT ist deshalb zu eng. Die Handzuordnung berücksichtigt mit ORCH/VINE/OPRM zusätzlich die in der vorgegebenen Liste unterschiedenen üblichen Dauerkulturgruppen und ist insoweit näher am offenen Geltungsbereich. Das ist eine Zuordnung zur zulässigen Obergruppe Dauerkulturen, kein wörtlicher Nachweis, dass Obstplantagen, Weinberge und jede sonstige Dauerkultur an dieser Stelle einzeln genannt oder tatsächlich bewilligt wurden. Quelle: NW_AUM_2023_2027_Stand_2025-04-24.pdf (doc-15), PDF-S. 12, 11 E) Anlage mehrjähriger Buntbrachen, insbesondere 11.2.1."
         }
       ],
       "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
       "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "source_bound_classification_index_v8",
-      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit.",
-      "unresolved_details": [
-        "Dauerkulturen sind belegt, ihre konkrete JRC-CSP-Untergruppe ist nicht eindeutig benannt."
-      ]
+      "method": "user_approved_pdf_review_v10_3",
+      "scope": "Belegter Gegenstands- bzw. möglicher Anwendungsbereich einschließlich benannter Alternativen und Verbote. Keine Behauptung tatsächlich gehaltener Tierbestände oder einer gleichzeitigen Nutzung aller Kategorien.",
+      "approval": {
+        "decision": "Handzuordnung",
+        "release": "10.3.0",
+        "approved_by_user": true
+      }
     }
   ],
   "animal_source_refs": {},

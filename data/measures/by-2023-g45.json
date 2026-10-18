@@ -198,20 +198,34 @@
     },
     {
       "scheme": "jrc_csp",
-      "class_ids": [],
-      "status": "unresolved",
-      "rationale": "Noch keine hinreichend konkrete Kategorie aus den vorhandenen Belegen ableitbar. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet. Eine Teichfläche allein begründet keine positive Zuordnung zu einer Tierkategorie.",
-      "source_refs": [
-        "a-be6134a8c6e28f97"
+      "class_ids": [
+        "jrc-csp:OANI"
       ],
-      "evidence_by_class": [],
+      "status": "mapped-verified",
+      "rationale": "G45 enthält unmittelbar den Verzicht auf Fischbesatz sowie ein Fütterungsverbot und fördert unbewirtschaftete Teichflächen. Für die hier geprüfte inhaltsbezogene Flächen-/Tierkategorie ist OANI daher treffender: Die Maßnahme regelt die Aufgabe bzw. Unterlassung der Nutzung von Fischen. Das ist keine positive Aussage über einen vorhandenen oder erlaubten Fischbestand. Deja METT scheint nur positive Nutzung als Kategorienbeleg zu übernehmen und verliert dadurch den ausdrücklich geregelten Tierbezug. Unter einer abweichenden, ausschließlich aktuelle Tierproduktion erfassenden Auslegung wäre eine leere Zuordnung vertretbar; diese engere Auslegung ist nicht im eigentlichen PDF-Text vorgegeben. Quelle: BY23_27.pdf (doc-01), PDF-S. 84, G45, vollständiger Nutzungsverzicht, Fischbesatz und Fütterung.",
+      "source_refs": [
+        "a-be6134a8c6e28f97",
+        "a-b8413109495d724e"
+      ],
+      "evidence_by_class": [
+        {
+          "class_id": "jrc-csp:OANI",
+          "source_refs": [
+            "a-b8413109495d724e"
+          ],
+          "evidence_selection": "approved_edition_specific_pdf_review",
+          "rationale": "G45 enthält unmittelbar den Verzicht auf Fischbesatz sowie ein Fütterungsverbot und fördert unbewirtschaftete Teichflächen. Für die hier geprüfte inhaltsbezogene Flächen-/Tierkategorie ist OANI daher treffender: Die Maßnahme regelt die Aufgabe bzw. Unterlassung der Nutzung von Fischen. Das ist keine positive Aussage über einen vorhandenen oder erlaubten Fischbestand. Deja METT scheint nur positive Nutzung als Kategorienbeleg zu übernehmen und verliert dadurch den ausdrücklich geregelten Tierbezug. Unter einer abweichenden, ausschließlich aktuelle Tierproduktion erfassenden Auslegung wäre eine leere Zuordnung vertretbar; diese engere Auslegung ist nicht im eigentlichen PDF-Text vorgegeben. Quelle: BY23_27.pdf (doc-01), PDF-S. 84, G45, vollständiger Nutzungsverzicht, Fischbesatz und Fütterung."
+        }
+      ],
       "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
       "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "source_bound_classification_index_v8",
-      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit.",
-      "unresolved_details": [
-        "Eine Teichfläche allein begründet keine positive Zuordnung zu einer Tierkategorie."
-      ]
+      "method": "user_approved_pdf_review_v10_3",
+      "scope": "Belegter Gegenstands- bzw. möglicher Anwendungsbereich einschließlich benannter Alternativen und Verbote. Keine Behauptung tatsächlich gehaltener Tierbestände oder einer gleichzeitigen Nutzung aller Kategorien.",
+      "approval": {
+        "decision": "Handzuordnung",
+        "release": "10.3.0",
+        "approved_by_user": true
+      }
     }
   ],
   "animal_source_refs": {

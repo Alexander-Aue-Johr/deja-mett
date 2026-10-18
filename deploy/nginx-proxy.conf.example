@@ -1,0 +1,25 @@
+# Alternative to nginx-static.conf.example, NOT enabled alongside it.
+# Backend: python3 start.py --host 127.0.0.1 --port 8765 --strict-port --no-browser
+server {
+    listen 443 ssl;
+    server_name mett.example.org;
+    ssl_certificate     /etc/deja-mett/tls/fullchain.pem;
+    ssl_certificate_key /etc/deja-mett/tls/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_session_cache shared:DejaMettSSL:10m;
+    add_header X-Content-Type-Options nosniff always;
+    location / {
+        proxy_pass http://127.0.0.1:8765;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_connect_timeout 10s;
+        proxy_read_timeout 60s;
+        limit_except GET HEAD { deny all; }
+    }
+}
+server {
+    listen 80;
+    server_name mett.example.org;
+    return 301 https://mett.example.org$request_uri;
+}

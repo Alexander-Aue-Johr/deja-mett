@@ -1,5 +1,10 @@
 # Deja METT – Changelog
 
+## Wartungsnachtrag 10.3.0 zur Katalogversion 0.10
+
+Freigegebene JRC-CSP-Korrekturen aus 61 Vergleichszeilen für 46 Maßnahmenfassungen übernommen (90 Codes ergänzt). Sichtbare Tierartsegmente und konkrete Hüteschafhaltung in fünf Auflagen; A32-Zeit-/Nutzungsdeutungen korrigiert. Linux-/SSH-Task und HTTPS-Task mit Portabfrage, direkter TLS-Start, statische nginx-Site und Proxy-/systemd-Alternativen. Original-PDFs, Auflagentexte und CAPRI-/JRC-Kategorien erhalten. [Details](AENDERUNGEN_V10_3.html) und [HTTPS-Einrichtung](HTTPS_LINUX.md).
+
+
 Die Entwicklung des Maßnahmenkatalogs von 0.1 bis 0.10.
 
 Die Katalogversionen 0.1 bis 0.10 entsprechen den bisherigen Projektständen V1 bis V10. Die Historie wurde aus dem gemeinsamen Arbeitsverlauf und den erhaltenen Änderungsberichten zusammengestellt. Die erste Fassung ist über den Rückblick auf den Ausgangsstand dokumentiert. Die Versionsnummer bezeichnet den Bearbeitungsstand der Daten; Förderperiode und Dokumentfassung bleiben eigene Angaben.

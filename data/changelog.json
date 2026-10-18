@@ -31,7 +31,10 @@
           "Alle Maßnahmendatensätze erhalten das Textfeld version mit dem Wert 0.10. Der Wert beschreibt ihren gespeicherten Katalogstand.",
           "Eine eigene Changelog-Seite fasst die bisherigen zehn Projektstände zusammen und verweist auf die erhaltenen Detailberichte.",
           "Ein schaltbarer Entwicklermodus ergänzt Filter für Maßnahmenversion, gespeicherte Subject-Kennungen wie plot_area und den Abdeckungshinweis coverage_note.",
-          "Mehrfach-Faktlisten auf doppelte Aussagen geprüft und nachgewiesene Dubletten zusammengeführt. Die Subject-Auswahl orientiert sich an den bereits verwendeten strukturierten Begriffen. Ursprüngliche Fakten bleiben mit ihrer Nachfolger-ID in der Datenhistorie erhalten; unterschiedliche fachliche Aussagen bleiben getrennt."
+          "Mehrfach-Faktlisten auf doppelte Aussagen geprüft und nachgewiesene Dubletten zusammengeführt. Die Subject-Auswahl orientiert sich an den bereits verwendeten strukturierten Begriffen. Ursprüngliche Fakten bleiben mit ihrer Nachfolger-ID in der Datenhistorie erhalten; unterschiedliche fachliche Aussagen bleiben getrennt.",
+          "Wartungsstand 10.3.0: Freigegebene JRC-CSP-Entscheidungen aus dem PDF-basierten Kolleg:innenvergleich maßnahmen- und editionsgenau übernommen; andere Klassifikationssysteme bleiben unverändert.",
+          "Wartungsstand 10.3.0: Hüteschafhaltung und Tierarten sind in den Tätigkeitschips sichtbar und mit ihren JSON-Feldern verbunden; drei Fehlinterpretationen im A32-Absatz korrigiert.",
+          "Wartungsstand 10.3.0: Eigene Linux-/SSH- und HTTPS-Tasks mit VS-Code-Portabfrage, direkter TLS-Start sowie nginx- und optionale systemd-Vorlagen. Der Direktstart ohne Splash bleibt erhalten."
         ],
         "evidence": [
           {
@@ -41,6 +44,14 @@
           {
             "path": "docs/CHANGELOG.md",
             "label": "Lesbare Versionshistorie und Bedienhinweise"
+          },
+          {
+            "path": "docs/AENDERUNGEN_V10_3.html",
+            "label": "Freigegebene CSP-Änderungen und Faktenkorrekturen"
+          },
+          {
+            "path": "docs/HTTPS_LINUX.md",
+            "label": "Linux- und HTTPS-Einrichtung"
           }
         ]
       }

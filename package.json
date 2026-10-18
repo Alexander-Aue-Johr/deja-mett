@@ -1,11 +1,11 @@
 {
   "name": "deja-mett",
   "private": true,
-  "version": "10.1.0",
+  "version": "10.3.0",
   "description": "Lokales Maßnahmen-Dashboard mit Quellenbelegen und semantischen Filtern",
   "type": "module",
   "scripts": {
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test --test-concurrency=2 tests/*.test.mjs"
   },
   "engines": {
     "node": ">=22"

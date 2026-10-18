@@ -7281,7 +7281,7 @@
           "kind": "action",
           "subject": {
             "id": "grazing",
-            "label": "Beweiden",
+            "label": "Beweiden durch Hüteschafhaltung",
             "normalized": {
               "version": "1",
               "status": "decomposed",
@@ -7297,7 +7297,7 @@
           "animal_labels": [
             "Schaf"
           ],
-          "context": "Beweiden",
+          "context": "Beweiden durch Hüteschafhaltung",
           "id": "fact-d6999fb56683232b",
           "evidence": {
             "source_refs": [
@@ -7315,15 +7315,24 @@
             "locator_status": "aligned_source_lines"
           },
           "extraction": {
-            "method": "pattern",
-            "confidence": "medium"
-          }
+            "method": "source_review_v10_3",
+            "confidence": "high"
+          },
+          "method": "Hüteschafhaltung"
         }
       ],
       "rules": [],
       "reconciled_prior_facts": 0,
       "residual_spans": [],
-      "coverage_note": "Atomare Teilrekonstruktion; nicht erfasste Ausnahmen und Verweise bleiben im Quellenbeleg maßgeblich. 'curated' kennzeichnet gezielt modellierte Regeln, keine rechtliche oder menschliche Freigabe."
+      "coverage_note": "Gezielt geprüfter Absatz: Die belegte Einschränkung auf Hüteschafhaltung ist jetzt bereits im Tätigkeitsfakt sichtbar. Tierart, jährliche Häufigkeit, Frist und vorhandene ODER-Regel bleiben erhalten. Ein Verbot sonstiger Beweidung ist nicht als Verbot sämtlicher Beweidung beschriftet. Keine Umdeutung der alternativen jährlichen Pflicht in eine unbedingte Erlaubnis. Weitere Kontextvoraussetzungen bleiben im Original; keine automatische Förderfähigkeitsprüfung."
+    },
+    "review": {
+      "status": "reviewed_structured",
+      "method": "targeted_source_review_v10_3",
+      "reviewer": "ChatGPT",
+      "reviewed_at": "2026-10-13",
+      "reason": "Die belegte Einschränkung auf Hüteschafhaltung ist jetzt bereits im Tätigkeitsfakt sichtbar. Tierart, jährliche Häufigkeit, Frist und vorhandene ODER-Regel bleiben erhalten. Ein Verbot sonstiger Beweidung ist nicht als Verbot sämtlicher Beweidung beschriftet. Keine Umdeutung der alternativen jährlichen Pflicht in eine unbedingte Erlaubnis.",
+      "scope": "Gezielte Prüfung des eigenen Originalabsatzes; keine allgemeine Freigabe der Maßnahme."
     }
   },
   {
@@ -7402,7 +7411,7 @@
             "locator_status": "aligned_source_lines"
           },
           "extraction": {
-            "method": "pdf_source_audit_v4",
+            "method": "source_review_v10_3",
             "confidence": "high"
           }
         },
@@ -7436,7 +7445,7 @@
             "locator_status": "aligned_source_lines"
           },
           "extraction": {
-            "method": "pdf_source_audit_v4",
+            "method": "source_review_v10_3",
             "confidence": "high"
           },
           "animal_types": [
@@ -7477,7 +7486,7 @@
             "locator_status": "aligned_source_lines"
           },
           "extraction": {
-            "method": "pdf_source_audit_v4",
+            "method": "source_review_v10_3",
             "confidence": "high"
           },
           "temporal": {
@@ -7521,16 +7530,15 @@
         }
       ],
       "residual_spans": [],
-      "coverage_note": "S. 65: Mindestens eine jährliche Pflege ist durch Mahd ODER Hüteschafhaltung möglich; ein unbedingter Mahdzwang wurde entfernt. Die ausdrücklich benannten logischen Alternativen sind modelliert."
+      "coverage_note": "Gezielt geprüfter Absatz: Die belegte Einschränkung auf Hüteschafhaltung ist jetzt bereits im Tätigkeitsfakt sichtbar. Tierart, jährliche Häufigkeit, Frist und vorhandene ODER-Regel bleiben erhalten. Ein Verbot sonstiger Beweidung ist nicht als Verbot sämtlicher Beweidung beschriftet. Keine Umdeutung der alternativen jährlichen Pflicht in eine unbedingte Erlaubnis. Weitere Kontextvoraussetzungen bleiben im Original; keine automatische Förderfähigkeitsprüfung."
     },
     "review": {
       "status": "reviewed_structured",
-      "method": "pdf_source_audit_v4",
-      "reviewed_at": "2026-10-07",
+      "method": "targeted_source_review_v10_3",
       "reviewer": "ChatGPT",
-      "reason": "S. 65: Mindestens eine jährliche Pflege ist durch Mahd ODER Hüteschafhaltung möglich; ein unbedingter Mahdzwang wurde entfernt.",
-      "input_sha256": "b8c47c49fc111981671b3f65636023ccbf8845ff245f06d704948aca0ec1f8ca",
-      "scope": "Gezielte Einzelprüfung; keine vollständige fachliche Freigabe sämtlicher Quellverweise."
+      "reviewed_at": "2026-10-13",
+      "reason": "Die belegte Einschränkung auf Hüteschafhaltung ist jetzt bereits im Tätigkeitsfakt sichtbar. Tierart, jährliche Häufigkeit, Frist und vorhandene ODER-Regel bleiben erhalten. Ein Verbot sonstiger Beweidung ist nicht als Verbot sämtlicher Beweidung beschriftet. Keine Umdeutung der alternativen jährlichen Pflicht in eine unbedingte Erlaubnis.",
+      "scope": "Gezielte Prüfung des eigenen Originalabsatzes; keine allgemeine Freigabe der Maßnahme."
     },
     "source_revisions": [
       {
@@ -100928,7 +100936,7 @@
           "kind": "action",
           "subject": {
             "id": "grazing",
-            "label": "Beweiden",
+            "label": "Beweiden durch Hüteschafhaltung",
             "normalized": {
               "version": "1",
               "status": "decomposed",
@@ -100947,7 +100955,7 @@
           "animal_labels": [
             "Schaf"
           ],
-          "context": "Beweiden",
+          "context": "Beweiden durch Hüteschafhaltung",
           "id": "fact-3fa1d9e8f401e698",
           "evidence": {
             "source_refs": [
@@ -100966,9 +100974,10 @@
             "locator_status": "aligned_source_lines"
           },
           "extraction": {
-            "method": "pattern",
-            "confidence": "medium"
-          }
+            "method": "source_review_v10_3",
+            "confidence": "high"
+          },
+          "method": "Hüteschafhaltung"
         },
         {
           "kind": "action",
@@ -101006,8 +101015,8 @@
             "locator_status": "aligned_source_lines"
           },
           "extraction": {
-            "method": "pattern",
-            "confidence": "medium"
+            "method": "source_review_v10_3",
+            "confidence": "high"
           }
         },
         {
@@ -101057,8 +101066,8 @@
             "locator_status": "aligned_source_lines"
           },
           "extraction": {
-            "method": "pattern",
-            "confidence": "medium"
+            "method": "source_review_v10_3",
+            "confidence": "high"
           }
         },
         {
@@ -101103,15 +101112,15 @@
             "locator_status": "aligned_source_lines"
           },
           "extraction": {
-            "method": "pattern",
-            "confidence": "medium"
+            "method": "source_review_v10_3",
+            "confidence": "high"
           }
         },
         {
           "kind": "action",
           "subject": {
             "id": "grazing",
-            "label": "Beweiden",
+            "label": "Sonstige Beweidung (z. B. mit Rindern)",
             "normalized": {
               "version": "1",
               "status": "decomposed",
@@ -101127,7 +101136,7 @@
           "animal_labels": [
             "Rind"
           ],
-          "context": "Beweiden",
+          "context": "Sonstige Beweidung (z. B. mit Rindern)",
           "id": "fact-0b38ac7488a5551c",
           "evidence": {
             "source_refs": [
@@ -101145,8 +101154,8 @@
             "locator_status": "aligned_source_lines"
           },
           "extraction": {
-            "method": "pattern",
-            "confidence": "medium"
+            "method": "source_review_v10_3",
+            "confidence": "high"
           }
         },
         {
@@ -101181,8 +101190,8 @@
             "locator_status": "aligned_source_lines"
           },
           "extraction": {
-            "method": "pattern",
-            "confidence": "medium"
+            "method": "source_review_v10_3",
+            "confidence": "high"
           }
         }
       ],
@@ -101238,16 +101247,15 @@
       ],
       "reconciled_prior_facts": 0,
       "residual_spans": [],
-      "coverage_note": "Atomare Teilrekonstruktion; nicht erfasste Ausnahmen und Verweise bleiben im Quellenbeleg maßgeblich. 'curated' kennzeichnet gezielt modellierte Regeln, keine rechtliche oder menschliche Freigabe."
+      "coverage_note": "Gezielt geprüfter Absatz: Die belegte Einschränkung auf Hüteschafhaltung ist jetzt bereits im Tätigkeitsfakt sichtbar. Tierart, jährliche Häufigkeit, Frist und vorhandene ODER-Regel bleiben erhalten. Ein Verbot sonstiger Beweidung ist nicht als Verbot sämtlicher Beweidung beschriftet. Keine Umdeutung der alternativen jährlichen Pflicht in eine unbedingte Erlaubnis. Weitere Kontextvoraussetzungen bleiben im Original; keine automatische Förderfähigkeitsprüfung."
     },
     "review": {
       "status": "reviewed_structured",
-      "method": "source_reviewed_filter_reconciliation_v9",
+      "method": "targeted_source_review_v10_3",
       "reviewer": "ChatGPT",
-      "reviewed_at": "2026-10-08",
-      "reason": "„Zu mähen oder durch Hüteschafhaltung zu beweiden“ ist eine ODER-Pflicht. Bisher wurden zwei unbedingte Tätigkeits-Pflichten gespeichert, ohne ODER-Regel. Vorbild ist die bereits korrekt modellierte K18-Auflage. Ein jährlicher Hauptnutzungstermin gilt für beide Alternativen. Rinder- und Mulchverbote bleiben unverändert.",
-      "input_sha256": "28251fbc124f03c2d578dcd29d7e27bd040b9822c57ea9feb61b86f50648fd4a",
-      "scope": "Gezielte Prüfung der dokumentierten Tierattribute, Geltungsbereiche oder Alternativen an der eigenen Originalquelle. Keine pauschale Vollständigkeits- oder Förderfähigkeitsfreigabe."
+      "reviewed_at": "2026-10-13",
+      "reason": "Die belegte Einschränkung auf Hüteschafhaltung ist jetzt bereits im Tätigkeitsfakt sichtbar. Tierart, jährliche Häufigkeit, Frist und vorhandene ODER-Regel bleiben erhalten. Ein Verbot sonstiger Beweidung ist nicht als Verbot sämtlicher Beweidung beschriftet. Keine Umdeutung der alternativen jährlichen Pflicht in eine unbedingte Erlaubnis.",
+      "scope": "Gezielte Prüfung des eigenen Originalabsatzes; keine allgemeine Freigabe der Maßnahme."
     }
   },
   {
@@ -106044,44 +106052,20 @@
     "constraints": [
       {
         "dimension": "date",
-        "subject": "Aussaat",
-        "operator": "lte",
+        "subject": "Ende der Begrünungszeit",
+        "operator": "eq",
         "value": "02-15",
         "unit": "date",
-        "context": "Aussaat",
+        "context": "Ende der Begrünungszeit, nicht Aussaatfrist",
         "origin": "structured_v2",
         "fact_id": "fact-ffbbb898d329c286",
-        "modality": "obligation",
+        "modality": "definition",
         "source_refs": [
-          "fact-a-e94520600a52be31"
+          "a-4406768c45f9acc6"
         ],
         "temporal": {
-          "recurrence": "annual",
+          "start_event": "sowing",
           "year_offset": 1
-        },
-        "subject_model": {
-          "version": "1",
-          "status": "decomposed",
-          "topic": "sowing",
-          "action": "sow",
-          "property": "date"
-        }
-      },
-      {
-        "dimension": "date",
-        "subject": "Bewirtschaftungszeitpunkt",
-        "operator": "gt",
-        "value": "02-15",
-        "unit": "date",
-        "context": "Bewirtschaftungszeitpunkt",
-        "origin": "structured_v2",
-        "fact_id": "fact-fc3c8223a4491358",
-        "modality": "obligation",
-        "source_refs": [
-          "fact-a-da7085b065c726aa"
-        ],
-        "temporal": {
-          "recurrence": "annual"
         },
         "subject_model": {
           "version": "1",
@@ -106112,52 +106096,8 @@
         {
           "kind": "date",
           "subject": {
-            "id": "sowing_date",
-            "label": "Aussaat",
-            "normalized": {
-              "version": "1",
-              "status": "decomposed",
-              "topic": "sowing",
-              "action": "sow",
-              "property": "date"
-            }
-          },
-          "operator": "lte",
-          "dimension": "date",
-          "value": "02-15",
-          "unit": "date",
-          "temporal": {
-            "recurrence": "annual",
-            "year_offset": 1
-          },
-          "context": "Aussaat",
-          "modality": "obligation",
-          "id": "fact-ffbbb898d329c286",
-          "evidence": {
-            "source_refs": [
-              "fact-a-e94520600a52be31"
-            ],
-            "source_span": {
-              "start": 59,
-              "end": 65
-            },
-            "quote": "15.02.",
-            "parent_source_refs": [
-              "a-4406768c45f9acc6"
-            ],
-            "alignment_coverage": 1.0,
-            "locator_status": "aligned_source_lines"
-          },
-          "extraction": {
-            "method": "pattern",
-            "confidence": "medium"
-          }
-        },
-        {
-          "kind": "date",
-          "subject": {
-            "id": "management_date",
-            "label": "Bewirtschaftungszeitpunkt",
+            "id": "greening_period_end",
+            "label": "Ende der Begrünungszeit",
             "normalized": {
               "version": "1",
               "status": "decomposed",
@@ -106165,77 +106105,138 @@
               "property": "date"
             }
           },
-          "operator": "gt",
+          "operator": "eq",
           "dimension": "date",
           "value": "02-15",
           "unit": "date",
           "temporal": {
-            "recurrence": "annual"
+            "start_event": "sowing",
+            "year_offset": 1
           },
-          "context": "Bewirtschaftungszeitpunkt",
-          "modality": "obligation",
-          "id": "fact-fc3c8223a4491358",
+          "context": "Ende der Begrünungszeit, nicht Aussaatfrist",
+          "modality": "definition",
+          "id": "fact-ffbbb898d329c286",
           "evidence": {
             "source_refs": [
-              "fact-a-da7085b065c726aa"
+              "a-4406768c45f9acc6"
             ],
-            "source_span": {
-              "start": 157,
-              "end": 163
-            },
-            "quote": "15.02.",
             "parent_source_refs": [
               "a-4406768c45f9acc6"
             ],
-            "alignment_coverage": 1.0,
-            "locator_status": "aligned_source_lines"
+            "source_span": {
+              "start": 34,
+              "end": 81
+            },
+            "quote": "Zeitpunkt der Ansaat bis 15.02. des Folgejahres",
+            "locator_status": "source_paragraph_reviewed"
           },
           "extraction": {
-            "method": "pattern",
-            "confidence": "medium"
+            "method": "source_review_v10_3",
+            "confidence": "high"
           }
         },
         {
           "kind": "action",
           "subject": {
-            "id": "mulching",
-            "label": "Mulchen",
+            "id": "biomass_use",
+            "label": "Aufwuchs nutzen (z. B. Futter oder Biogas)",
             "normalized": {
               "version": "1",
-              "status": "decomposed",
-              "topic": "harvest_management",
-              "action": "mulch"
+              "status": "grouped",
+              "topic": "harvest_management"
+            }
+          },
+          "operator": "prohibited",
+          "temporal": {
+            "within": "während der Begrünungszeit und auch nach dem 15.02."
+          },
+          "context": "Nutzungsverbot für den während der Begrünungszeit entstandenen Aufwuchs",
+          "modality": "prohibition",
+          "id": "fact-fc3c8223a4491358",
+          "evidence": {
+            "source_refs": [
+              "a-4406768c45f9acc6"
+            ],
+            "parent_source_refs": [
+              "a-4406768c45f9acc6"
+            ],
+            "source_span": {
+              "start": 0,
+              "end": 232
+            },
+            "quote": "Der während der „Begrünungszeit“ (Zeitpunkt der Ansaat bis 15.02. des Folgejahres) entstandene Aufwuchs darf weder während des o. a. Zeitraums noch nach dem 15.02. genutzt werden (z. B. Futternutzung, Verwertung über Biogasanlagen).",
+            "locator_status": "source_paragraph_reviewed"
+          },
+          "extraction": {
+            "method": "source_review_v10_3",
+            "confidence": "high"
+          },
+          "exception_status": "documented",
+          "exceptions": [
+            {
+              "id": "traditional_shepherded_grazing",
+              "label": "traditionelle Hüteschafhaltung",
+              "applies_to": [
+                "biomass_use"
+              ],
+              "conditional": false,
+              "evidence": {
+                "source_refs": [
+                  "a-4406768c45f9acc6"
+                ],
+                "parent_source_refs": [
+                  "a-4406768c45f9acc6"
+                ],
+                "source_span": {
+                  "start": 284,
+                  "end": 357
+                },
+                "quote": "Eine Beweidung im Rahmen der traditionellen Hüteschafhaltung ist möglich.",
+                "locator_status": "source_paragraph_reviewed"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "action",
+          "subject": {
+            "id": "biomass_retention",
+            "label": "Aufwuchs auf der Fläche belassen",
+            "normalized": {
+              "version": "1",
+              "status": "grouped",
+              "topic": "harvest_management"
             }
           },
           "operator": "required",
           "modality": "obligation",
-          "context": "Mulchen",
+          "context": "Aufwuchs muss verbleiben; Mulchen ist ein Beispiel, keine eigenständige Pflicht",
           "id": "fact-7b9c20e48da32842",
           "evidence": {
             "source_refs": [
-              "fact-a-659f6e3a96d3e28a"
+              "a-4406768c45f9acc6"
             ],
-            "source_span": {
-              "start": 232,
-              "end": 283
-            },
-            "quote": " Er muss auf der Fläche verbleiben (z. B. Mulchen).",
             "parent_source_refs": [
               "a-4406768c45f9acc6"
             ],
-            "alignment_coverage": 1.0,
-            "locator_status": "aligned_source_lines"
+            "source_span": {
+              "start": 233,
+              "end": 284
+            },
+            "quote": "Er muss auf der Fläche verbleiben (z. B. Mulchen). ",
+            "locator_status": "source_paragraph_reviewed"
           },
           "extraction": {
-            "method": "pattern",
-            "confidence": "medium"
-          }
+            "method": "source_review_v10_3",
+            "confidence": "high"
+          },
+          "method": "Mulchen (nur als Beispiel)"
         },
         {
           "kind": "action",
           "subject": {
             "id": "grazing",
-            "label": "Beweiden",
+            "label": "Beweiden durch traditionelle Hüteschafhaltung",
             "normalized": {
               "version": "1",
               "status": "decomposed",
@@ -106251,33 +106252,41 @@
           "animal_labels": [
             "Schaf"
           ],
-          "context": "Beweiden",
+          "context": "Traditionelle Hüteschafhaltung ist möglich; keine allgemeine Weideerlaubnis",
           "id": "fact-002dd977f5923adf",
           "evidence": {
             "source_refs": [
               "fact-a-fa75600bbd3350aa"
             ],
-            "source_span": {
-              "start": 283,
-              "end": 357
-            },
-            "quote": " Eine Beweidung im Rahmen der traditionellen Hüteschafhaltung ist möglich.",
             "parent_source_refs": [
               "a-4406768c45f9acc6"
             ],
-            "alignment_coverage": 1.0,
-            "locator_status": "aligned_source_lines"
+            "source_span": {
+              "start": 284,
+              "end": 357
+            },
+            "quote": "Eine Beweidung im Rahmen der traditionellen Hüteschafhaltung ist möglich.",
+            "locator_status": "source_paragraph_reviewed"
           },
           "extraction": {
-            "method": "pattern",
-            "confidence": "medium"
-          }
+            "method": "source_review_v10_3",
+            "confidence": "high"
+          },
+          "method": "Traditionelle Hüteschafhaltung"
         }
       ],
       "rules": [],
       "reconciled_prior_facts": 0,
       "residual_spans": [],
-      "coverage_note": "Atomare Teilrekonstruktion; nicht erfasste Ausnahmen und Verweise bleiben im Quellenbeleg maßgeblich. 'curated' kennzeichnet gezielt modellierte Regeln, keine rechtliche oder menschliche Freigabe."
+      "coverage_note": "Gezielt geprüfter Absatz: Originalabsatz geprüft: 15.02. bezeichnet das Ende der Begrünungszeit und keine Aussaatfrist. Der in dieser Zeit entstandene Aufwuchs darf weder währenddessen noch danach genutzt werden; es gibt keine Nutzungspflicht nach dem 15.02. Verbleib auf der Fläche ist Pflicht, Mulchen nur ein Beispiel. Traditionelle Hüteschafhaltung ist ausdrücklich erlaubt und bleibt als Ausnahme sichtbar. Weitere Kontextvoraussetzungen bleiben im Original; keine automatische Förderfähigkeitsprüfung."
+    },
+    "review": {
+      "status": "reviewed_structured",
+      "method": "targeted_source_review_v10_3",
+      "reviewer": "ChatGPT",
+      "reviewed_at": "2026-10-13",
+      "reason": "Originalabsatz geprüft: 15.02. bezeichnet das Ende der Begrünungszeit und keine Aussaatfrist. Der in dieser Zeit entstandene Aufwuchs darf weder währenddessen noch danach genutzt werden; es gibt keine Nutzungspflicht nach dem 15.02. Verbleib auf der Fläche ist Pflicht, Mulchen nur ein Beispiel. Traditionelle Hüteschafhaltung ist ausdrücklich erlaubt und bleibt als Ausnahme sichtbar.",
+      "scope": "Gezielte Prüfung des eigenen Originalabsatzes; keine allgemeine Freigabe der Maßnahme."
     }
   },
   {
@@ -139912,7 +139921,7 @@
           "kind": "action",
           "subject": {
             "id": "grazing",
-            "label": "Beweiden",
+            "label": "Beweiden durch Hüteschafhaltung",
             "normalized": {
               "version": "1",
               "status": "decomposed",
@@ -139931,7 +139940,7 @@
           "animal_labels": [
             "Schaf"
           ],
-          "context": "Beweiden",
+          "context": "Beweiden durch Hüteschafhaltung",
           "id": "fact-bdc0497bff25a8d6",
           "evidence": {
             "source_refs": [
@@ -139949,9 +139958,10 @@
             "locator_status": "aligned_source_lines"
           },
           "extraction": {
-            "method": "pattern",
-            "confidence": "medium"
-          }
+            "method": "source_review_v10_3",
+            "confidence": "high"
+          },
+          "method": "Hüteschafhaltung"
         },
         {
           "kind": "action",
@@ -139988,8 +139998,8 @@
             "locator_status": "aligned_source_lines"
           },
           "extraction": {
-            "method": "pattern",
-            "confidence": "medium"
+            "method": "source_review_v10_3",
+            "confidence": "high"
           }
         },
         {
@@ -140039,8 +140049,8 @@
             "locator_status": "aligned_source_lines"
           },
           "extraction": {
-            "method": "pattern",
-            "confidence": "medium"
+            "method": "source_review_v10_3",
+            "confidence": "high"
           }
         },
         {
@@ -140085,15 +140095,15 @@
             "locator_status": "aligned_source_lines"
           },
           "extraction": {
-            "method": "pattern",
-            "confidence": "medium"
+            "method": "source_review_v10_3",
+            "confidence": "high"
           }
         },
         {
           "kind": "action",
           "subject": {
             "id": "grazing",
-            "label": "Beweiden",
+            "label": "Sonstige Beweidung (z. B. mit Rindern oder Pferchung)",
             "normalized": {
               "version": "1",
               "status": "decomposed",
@@ -140109,7 +140119,7 @@
           "animal_labels": [
             "Rind"
           ],
-          "context": "Beweiden",
+          "context": "Sonstige Beweidung (z. B. mit Rindern oder Pferchung)",
           "id": "fact-a9a3e0df2e27ea55",
           "evidence": {
             "source_refs": [
@@ -140127,8 +140137,8 @@
             "locator_status": "aligned_source_lines"
           },
           "extraction": {
-            "method": "pattern",
-            "confidence": "medium"
+            "method": "source_review_v10_3",
+            "confidence": "high"
           }
         }
       ],
@@ -140183,16 +140193,15 @@
       ],
       "reconciled_prior_facts": 0,
       "residual_spans": [],
-      "coverage_note": "Atomare Teilrekonstruktion; nicht erfasste Ausnahmen und Verweise bleiben im Quellenbeleg maßgeblich. 'curated' kennzeichnet gezielt modellierte Regeln, keine rechtliche oder menschliche Freigabe."
+      "coverage_note": "Gezielt geprüfter Absatz: Die belegte Einschränkung auf Hüteschafhaltung ist jetzt bereits im Tätigkeitsfakt sichtbar. Tierart, jährliche Häufigkeit, Frist und vorhandene ODER-Regel bleiben erhalten. Ein Verbot sonstiger Beweidung ist nicht als Verbot sämtlicher Beweidung beschriftet. Keine Umdeutung der alternativen jährlichen Pflicht in eine unbedingte Erlaubnis. Weitere Kontextvoraussetzungen bleiben im Original; keine automatische Förderfähigkeitsprüfung."
     },
     "review": {
       "status": "reviewed_structured",
-      "method": "source_reviewed_filter_reconciliation_v9",
+      "method": "targeted_source_review_v10_3",
       "reviewer": "ChatGPT",
-      "reviewed_at": "2026-10-08",
-      "reason": "„Zu mähen oder durch Hüteschafhaltung zu beweiden“ ist eine ODER-Pflicht. Bisher wurden zwei unbedingte Tätigkeits-Pflichten gespeichert, ohne ODER-Regel. Vorbild ist die bereits korrekt modellierte K18-Auflage. Ein jährlicher Hauptnutzungstermin gilt für beide Alternativen. Rinder- und Mulchverbote bleiben unverändert.",
-      "input_sha256": "d522fd2054a549635825eb9bc501146d463669a83809a3b3e8f27eedd36fa273",
-      "scope": "Gezielte Prüfung der dokumentierten Tierattribute, Geltungsbereiche oder Alternativen an der eigenen Originalquelle. Keine pauschale Vollständigkeits- oder Förderfähigkeitsfreigabe."
+      "reviewed_at": "2026-10-13",
+      "reason": "Die belegte Einschränkung auf Hüteschafhaltung ist jetzt bereits im Tätigkeitsfakt sichtbar. Tierart, jährliche Häufigkeit, Frist und vorhandene ODER-Regel bleiben erhalten. Ein Verbot sonstiger Beweidung ist nicht als Verbot sämtlicher Beweidung beschriftet. Keine Umdeutung der alternativen jährlichen Pflicht in eine unbedingte Erlaubnis.",
+      "scope": "Gezielte Prüfung des eigenen Originalabsatzes; keine allgemeine Freigabe der Maßnahme."
     }
   },
   {

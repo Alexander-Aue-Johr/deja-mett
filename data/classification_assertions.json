@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "method": "source_reviewed_fact_reconciliation_v10_1",
-  "scope_note": "Quellengebundene Auflagenbezüge ergänzen die Hauptklassifikationen. Die Codes und ursprünglichen Fakten werden nicht umgedeutet; Modalität und Logik ergeben sich aus dem referenzierten Fakt und Regelkontext.",
+  "method": "source_reviewed_v10_1_with_user_approved_csp_review_v10_3",
+  "scope_note": "Quellengebundene Auflagenbezüge ergänzen die Hauptklassifikationen. Die Codes und ursprünglichen Fakten werden nicht umgedeutet; Modalität und Logik ergeben sich aus dem referenzierten Fakt und Regelkontext. Wartungsstand 10.3.0 übernimmt nur die freigegebenen JRC-CSP-Gegenstandsbereiche und aktualisiert fünf belegte Tätigkeitsabsätze; kein Neu-Klassifizieren der übrigen Maßnahmen.",
   "assertions": [
     {
       "id": "cla-16b5e51e8e251ffc",
@@ -3481,9 +3481,7 @@
       ],
       "status": "proposed",
       "source_refs": [
-        "fact-a-56f4582a9181ad7b",
-        "fact-a-6d5e59d5b438ee89",
-        "fact-a-cdceb4c0af23d09c"
+        "fact-a-56f4582a9181ad7b"
       ],
       "rule_context": [
         {
@@ -3519,8 +3517,6 @@
       ],
       "status": "proposed",
       "source_refs": [
-        "fact-a-6d5e59d5b438ee89",
-        "fact-a-cdceb4c0af23d09c",
         "fact-a-d3054010ec50d2fa"
       ],
       "rule_context": [
@@ -3533,7 +3529,8 @@
       ],
       "requirement_id": "req-096719a670b79a0b",
       "fact_id": "fact-9621fceef2028b7b",
-      "rationale": "Fachlich passender Einzelfakt im ausdrücklich direkten oder unmittelbaren Eltern-Kontext der Maßnahme; die ursprüngliche Modalität bleibt erhalten."
+      "rationale": "Fachlich passender Einzelfakt im ausdrücklich direkten oder unmittelbaren Eltern-Kontext der Maßnahme; die ursprüngliche Modalität bleibt erhalten.",
+      "facet_terms": {}
     },
     {
       "id": "cla-50b920d09e3737ac",
@@ -3581,9 +3578,7 @@
       ],
       "status": "proposed",
       "source_refs": [
-        "fact-a-56f4582a9181ad7b",
-        "fact-a-cdceb4c0af23d09c",
-        "fact-a-d3054010ec50d2fa"
+        "fact-a-cdceb4c0af23d09c"
       ],
       "rule_context": [
         {
@@ -3607,6 +3602,12 @@
             "id": "species:sheep",
             "label": "Schafe"
           }
+        ],
+        "method": [
+          {
+            "id": "method:text_0615692a596e",
+            "label": "Hüteschafhaltung"
+          }
         ]
       },
       "rationale": "Fachlich passender Einzelfakt im ausdrücklich direkten oder unmittelbaren Eltern-Kontext der Maßnahme; die ursprüngliche Modalität bleibt erhalten."
@@ -3625,9 +3626,7 @@
       ],
       "status": "proposed",
       "source_refs": [
-        "fact-a-56f4582a9181ad7b",
-        "fact-a-6d5e59d5b438ee89",
-        "fact-a-d3054010ec50d2fa"
+        "fact-a-6d5e59d5b438ee89"
       ],
       "rule_context": [
         {
@@ -4715,8 +4714,6 @@
       ],
       "status": "proposed",
       "source_refs": [
-        "fact-a-0c4df29a4cc099bd",
-        "fact-a-54346841bafbbb74",
         "fact-a-8b578703e41fb316"
       ],
       "rule_context": [
@@ -4729,7 +4726,8 @@
       ],
       "requirement_id": "req-1db006e0bc072b43",
       "fact_id": "fact-23e028f51d45af3a",
-      "rationale": "Fachlich passender Einzelfakt im ausdrücklich direkten oder unmittelbaren Eltern-Kontext der Maßnahme; die ursprüngliche Modalität bleibt erhalten."
+      "rationale": "Fachlich passender Einzelfakt im ausdrücklich direkten oder unmittelbaren Eltern-Kontext der Maßnahme; die ursprüngliche Modalität bleibt erhalten.",
+      "facet_terms": {}
     },
     {
       "id": "cla-6486393da2bef3bc",
@@ -4745,8 +4743,6 @@
       ],
       "status": "proposed",
       "source_refs": [
-        "fact-a-0c4df29a4cc099bd",
-        "fact-a-54346841bafbbb74",
         "fact-a-c61df27b150662e2"
       ],
       "rule_context": [
@@ -4783,9 +4779,7 @@
       ],
       "status": "proposed",
       "source_refs": [
-        "fact-a-54346841bafbbb74",
-        "fact-a-8b578703e41fb316",
-        "fact-a-c61df27b150662e2"
+        "fact-a-54346841bafbbb74"
       ],
       "rule_context": [
         {
@@ -4808,6 +4802,12 @@
           {
             "id": "species:sheep",
             "label": "Schafe"
+          }
+        ],
+        "method": [
+          {
+            "id": "method:text_0615692a596e",
+            "label": "Hüteschafhaltung"
           }
         ]
       },
@@ -4853,9 +4853,7 @@
       ],
       "status": "proposed",
       "source_refs": [
-        "fact-a-0c4df29a4cc099bd",
-        "fact-a-8b578703e41fb316",
-        "fact-a-c61df27b150662e2"
+        "fact-a-0c4df29a4cc099bd"
       ],
       "rule_context": [
         {
@@ -18570,12 +18568,13 @@
       "facet_fact_ids": [],
       "status": "proposed",
       "source_refs": [
-        "fact-a-da7085b065c726aa"
+        "a-4406768c45f9acc6"
       ],
       "rule_context": [],
       "requirement_id": "req-3cdefbf2c0079855",
       "fact_id": "fact-fc3c8223a4491358",
-      "rationale": "Fachlich passender Einzelfakt im ausdrücklich direkten oder unmittelbaren Eltern-Kontext der Maßnahme; die ursprüngliche Modalität bleibt erhalten."
+      "rationale": "Fachlich passender Einzelfakt im ausdrücklich direkten oder unmittelbaren Eltern-Kontext der Maßnahme; die ursprüngliche Modalität bleibt erhalten.",
+      "facet_terms": {}
     },
     {
       "id": "cla-52ac0e89d8b42bdd",
@@ -18588,19 +18587,12 @@
       "facet_fact_ids": [],
       "status": "proposed",
       "source_refs": [
-        "fact-a-e94520600a52be31"
+        "a-4406768c45f9acc6"
       ],
       "rule_context": [],
       "requirement_id": "req-3cdefbf2c0079855",
       "fact_id": "fact-ffbbb898d329c286",
-      "facet_terms": {
-        "action": [
-          {
-            "id": "action:sow",
-            "label": "Aussäen"
-          }
-        ]
-      },
+      "facet_terms": {},
       "rationale": "Fachlich passender Einzelfakt im ausdrücklich direkten oder unmittelbaren Eltern-Kontext der Maßnahme; die ursprüngliche Modalität bleibt erhalten."
     },
     {
@@ -33691,12 +33683,13 @@
       "facet_fact_ids": [],
       "status": "proposed",
       "source_refs": [
-        "fact-a-da7085b065c726aa"
+        "a-4406768c45f9acc6"
       ],
       "rule_context": [],
       "requirement_id": "req-3cdefbf2c0079855",
       "fact_id": "fact-fc3c8223a4491358",
-      "rationale": "Fachlich passender Einzelfakt im ausdrücklich direkten oder unmittelbaren Eltern-Kontext der Maßnahme; die ursprüngliche Modalität bleibt erhalten."
+      "rationale": "Fachlich passender Einzelfakt im ausdrücklich direkten oder unmittelbaren Eltern-Kontext der Maßnahme; die ursprüngliche Modalität bleibt erhalten.",
+      "facet_terms": {}
     },
     {
       "id": "cla-810eef1f7be735bf",
@@ -33709,19 +33702,12 @@
       "facet_fact_ids": [],
       "status": "proposed",
       "source_refs": [
-        "fact-a-e94520600a52be31"
+        "a-4406768c45f9acc6"
       ],
       "rule_context": [],
       "requirement_id": "req-3cdefbf2c0079855",
       "fact_id": "fact-ffbbb898d329c286",
-      "facet_terms": {
-        "action": [
-          {
-            "id": "action:sow",
-            "label": "Aussäen"
-          }
-        ]
-      },
+      "facet_terms": {},
       "rationale": "Fachlich passender Einzelfakt im ausdrücklich direkten oder unmittelbaren Eltern-Kontext der Maßnahme; die ursprüngliche Modalität bleibt erhalten."
     },
     {
@@ -37894,9 +37880,7 @@
       ],
       "status": "proposed",
       "source_refs": [
-        "fact-a-56f4582a9181ad7b",
-        "fact-a-cdceb4c0af23d09c",
-        "fact-a-d3054010ec50d2fa"
+        "fact-a-cdceb4c0af23d09c"
       ],
       "rule_context": [
         {
@@ -37920,6 +37904,12 @@
             "id": "species:sheep",
             "label": "Schafe"
           }
+        ],
+        "method": [
+          {
+            "id": "method:text_0615692a596e",
+            "label": "Hüteschafhaltung"
+          }
         ]
       },
       "rationale": "Fachlich passender Einzelfakt im ausdrücklich direkten oder unmittelbaren Eltern-Kontext der Maßnahme; die ursprüngliche Modalität bleibt erhalten."
@@ -37938,9 +37928,7 @@
       ],
       "status": "proposed",
       "source_refs": [
-        "fact-a-54346841bafbbb74",
-        "fact-a-8b578703e41fb316",
-        "fact-a-c61df27b150662e2"
+        "fact-a-54346841bafbbb74"
       ],
       "rule_context": [
         {
@@ -37963,6 +37951,12 @@
           {
             "id": "species:sheep",
             "label": "Schafe"
+          }
+        ],
+        "method": [
+          {
+            "id": "method:text_0615692a596e",
+            "label": "Hüteschafhaltung"
           }
         ]
       },
@@ -60254,19 +60248,12 @@
       "facet_fact_ids": [],
       "status": "proposed",
       "source_refs": [
-        "fact-a-e94520600a52be31"
+        "a-4406768c45f9acc6"
       ],
       "rule_context": [],
       "requirement_id": "req-3cdefbf2c0079855",
       "fact_id": "fact-ffbbb898d329c286",
-      "facet_terms": {
-        "action": [
-          {
-            "id": "action:sow",
-            "label": "Aussäen"
-          }
-        ]
-      },
+      "facet_terms": {},
       "rationale": "Fachlich passender Einzelfakt im ausdrücklich direkten oder unmittelbaren Eltern-Kontext der Maßnahme; die ursprüngliche Modalität bleibt erhalten."
     },
     {
@@ -64665,12 +64652,13 @@
       "facet_fact_ids": [],
       "status": "proposed",
       "source_refs": [
-        "fact-a-da7085b065c726aa"
+        "a-4406768c45f9acc6"
       ],
       "rule_context": [],
       "requirement_id": "req-3cdefbf2c0079855",
       "fact_id": "fact-fc3c8223a4491358",
-      "rationale": "Fachlich passender Einzelfakt im ausdrücklich direkten oder unmittelbaren Eltern-Kontext der Maßnahme; die ursprüngliche Modalität bleibt erhalten."
+      "rationale": "Fachlich passender Einzelfakt im ausdrücklich direkten oder unmittelbaren Eltern-Kontext der Maßnahme; die ursprüngliche Modalität bleibt erhalten.",
+      "facet_terms": {}
     },
     {
       "id": "cla-ecf8468eab3c3205",
@@ -64683,19 +64671,12 @@
       "facet_fact_ids": [],
       "status": "proposed",
       "source_refs": [
-        "fact-a-e94520600a52be31"
+        "a-4406768c45f9acc6"
       ],
       "rule_context": [],
       "requirement_id": "req-3cdefbf2c0079855",
       "fact_id": "fact-ffbbb898d329c286",
-      "facet_terms": {
-        "action": [
-          {
-            "id": "action:sow",
-            "label": "Aussäen"
-          }
-        ]
-      },
+      "facet_terms": {},
       "rationale": "Fachlich passender Einzelfakt im ausdrücklich direkten oder unmittelbaren Eltern-Kontext der Maßnahme; die ursprüngliche Modalität bleibt erhalten."
     },
     {
@@ -76148,9 +76129,7 @@
       ],
       "status": "proposed",
       "source_refs": [
-        "fact-a-56f4582a9181ad7b",
-        "fact-a-6d5e59d5b438ee89",
-        "fact-a-cdceb4c0af23d09c"
+        "fact-a-56f4582a9181ad7b"
       ],
       "rule_context": [
         {
@@ -76186,8 +76165,6 @@
       ],
       "status": "proposed",
       "source_refs": [
-        "fact-a-6d5e59d5b438ee89",
-        "fact-a-cdceb4c0af23d09c",
         "fact-a-d3054010ec50d2fa"
       ],
       "rule_context": [
@@ -76200,7 +76177,8 @@
       ],
       "requirement_id": "req-096719a670b79a0b",
       "fact_id": "fact-9621fceef2028b7b",
-      "rationale": "Fachlich passender Einzelfakt im ausdrücklich direkten oder unmittelbaren Eltern-Kontext der Maßnahme; die ursprüngliche Modalität bleibt erhalten."
+      "rationale": "Fachlich passender Einzelfakt im ausdrücklich direkten oder unmittelbaren Eltern-Kontext der Maßnahme; die ursprüngliche Modalität bleibt erhalten.",
+      "facet_terms": {}
     },
     {
       "id": "cla-90cf4d847a34dd3b",
@@ -76248,9 +76226,7 @@
       ],
       "status": "proposed",
       "source_refs": [
-        "fact-a-56f4582a9181ad7b",
-        "fact-a-cdceb4c0af23d09c",
-        "fact-a-d3054010ec50d2fa"
+        "fact-a-cdceb4c0af23d09c"
       ],
       "rule_context": [
         {
@@ -76274,6 +76250,12 @@
             "id": "species:sheep",
             "label": "Schafe"
           }
+        ],
+        "method": [
+          {
+            "id": "method:text_0615692a596e",
+            "label": "Hüteschafhaltung"
+          }
         ]
       },
       "rationale": "Fachlich passender Einzelfakt im ausdrücklich direkten oder unmittelbaren Eltern-Kontext der Maßnahme; die ursprüngliche Modalität bleibt erhalten."
@@ -76292,9 +76274,7 @@
       ],
       "status": "proposed",
       "source_refs": [
-        "fact-a-56f4582a9181ad7b",
-        "fact-a-6d5e59d5b438ee89",
-        "fact-a-d3054010ec50d2fa"
+        "fact-a-6d5e59d5b438ee89"
       ],
       "rule_context": [
         {
@@ -77382,8 +77362,6 @@
       ],
       "status": "proposed",
       "source_refs": [
-        "fact-a-0c4df29a4cc099bd",
-        "fact-a-54346841bafbbb74",
         "fact-a-8b578703e41fb316"
       ],
       "rule_context": [
@@ -77396,7 +77374,8 @@
       ],
       "requirement_id": "req-1db006e0bc072b43",
       "fact_id": "fact-23e028f51d45af3a",
-      "rationale": "Fachlich passender Einzelfakt im ausdrücklich direkten oder unmittelbaren Eltern-Kontext der Maßnahme; die ursprüngliche Modalität bleibt erhalten."
+      "rationale": "Fachlich passender Einzelfakt im ausdrücklich direkten oder unmittelbaren Eltern-Kontext der Maßnahme; die ursprüngliche Modalität bleibt erhalten.",
+      "facet_terms": {}
     },
     {
       "id": "cla-d0f206409cab54f0",
@@ -77412,8 +77391,6 @@
       ],
       "status": "proposed",
       "source_refs": [
-        "fact-a-0c4df29a4cc099bd",
-        "fact-a-54346841bafbbb74",
         "fact-a-c61df27b150662e2"
       ],
       "rule_context": [
@@ -77450,9 +77427,7 @@
       ],
       "status": "proposed",
       "source_refs": [
-        "fact-a-54346841bafbbb74",
-        "fact-a-8b578703e41fb316",
-        "fact-a-c61df27b150662e2"
+        "fact-a-54346841bafbbb74"
       ],
       "rule_context": [
         {
@@ -77475,6 +77450,12 @@
           {
             "id": "species:sheep",
             "label": "Schafe"
+          }
+        ],
+        "method": [
+          {
+            "id": "method:text_0615692a596e",
+            "label": "Hüteschafhaltung"
           }
         ]
       },
@@ -77520,9 +77501,7 @@
       ],
       "status": "proposed",
       "source_refs": [
-        "fact-a-0c4df29a4cc099bd",
-        "fact-a-8b578703e41fb316",
-        "fact-a-c61df27b150662e2"
+        "fact-a-0c4df29a4cc099bd"
       ],
       "rule_context": [
         {
@@ -95042,9 +95021,7 @@
       ],
       "status": "proposed",
       "source_refs": [
-        "fact-a-56f4582a9181ad7b",
-        "fact-a-cdceb4c0af23d09c",
-        "fact-a-d3054010ec50d2fa"
+        "fact-a-cdceb4c0af23d09c"
       ],
       "rule_context": [
         {
@@ -95067,6 +95044,12 @@
           {
             "id": "species:sheep",
             "label": "Schafe"
+          }
+        ],
+        "method": [
+          {
+            "id": "method:text_0615692a596e",
+            "label": "Hüteschafhaltung"
           }
         ]
       },
@@ -95118,9 +95101,7 @@
       ],
       "status": "proposed",
       "source_refs": [
-        "fact-a-54346841bafbbb74",
-        "fact-a-8b578703e41fb316",
-        "fact-a-c61df27b150662e2"
+        "fact-a-54346841bafbbb74"
       ],
       "rule_context": [
         {
@@ -95143,6 +95124,12 @@
           {
             "id": "species:sheep",
             "label": "Schafe"
+          }
+        ],
+        "method": [
+          {
+            "id": "method:text_0615692a596e",
+            "label": "Hüteschafhaltung"
           }
         ]
       },
@@ -96455,6 +96442,1681 @@
       "requirement_id": "req-v4-byh-2022-b56-eligibility",
       "fact_id": "fact-v4-byh-5e60256e86cf686c",
       "rationale": "Fachlich passender Einzelfakt im ausdrücklich direkten oder unmittelbaren Eltern-Kontext der Maßnahme; die ursprüngliche Modalität bleibt erhalten."
+    },
+    {
+      "id": "cla-v10-3-b1c6d89ba008e703",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2007-z24-2012"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-e1763b30a2ededaa",
+        "a-ff94397940293a24"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "Z24 heißt ausdrücklich „Erhalt von Streuobstwiesen“ und ist an die Wiesen-Grundleistungen gebunden; der Baumerhalt steht innerhalb des Biotoptyps Wiesen. ORCH bezeichnet die Hochstamm-Obstbäume, GRAS die zugleich belegte Wiesenfläche bzw. Unternutzung. Die Handzuordnung GRAS-ORCH erfasst beide Rollen, während Deja METT nur den Baumbestand abbildet. Maßgeblich ist hier die Verlängerungsfassung im Merkblatt vom 20.12.2011, nicht eine spätere gleichnamige Streuobstmaßnahme. Quelle: BY_07_14v2.pdf (doc-02), PDF-S. 12, 13, 0.4 Erhalt von Streuobstwiesen – Z24; Kombinationstabelle Biotoptyp Wiesen."
+    },
+    {
+      "id": "cla-v10-3-4b2c1c00ea3b84bd",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:OANI",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2014-h45-2015"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "fact-a-52790661bb3c63c9",
+        "a-d58d9fadbf8d8af2",
+        "a-9e653b3f5dc175d0"
+      ],
+      "rule_context": [],
+      "facet_terms": {
+        "species": [
+          {
+            "id": "species:fish",
+            "label": "Fische"
+          }
+        ]
+      },
+      "rationale": "H45 regelt ausdrücklich den Verzicht auf Fischbesatz und Fütterung in teichwirtschaftlich nutzbaren, hier unbewirtschafteten Teichen (NC 940). Damit ist OANI als Gegenstandsbezug zu Fischen näher am Quelltext als gar keine Tierkategorie. Das ist KEINE Zuordnung zu tatsächlich betriebener Fischproduktion: Die Modalität ist Nutzungsverzicht. Nur bei einer zusätzlich festgelegten Konvention „ausschließlich positiv betriebene Tierhaltung klassifizieren“ wäre die leere Deja-METT-Zuordnung konsequent; diese Einschränkung ergibt sich nicht aus dem hier verglichenen Fördergegenstand. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 40, Biotoptyp Teiche, 4.2 Vollständiger Nutzungsverzicht – H45.",
+      "requirement_id": "req-f83b951b081c079f",
+      "fact_id": "fact-40cdb0d3e82625f5"
+    },
+    {
+      "id": "cla-v10-3-46c1b4e0e886301b",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2023-k12"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-v5-byc-cf38e8ab3941884c",
+        "a-0f3341190b419d02"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "Die PDF nennt für K12 ausdrücklich Grünlandflächen und Ackerfutter als förderfähige Flächen. Damit sind mindestens GRAS und ARAB belegt; Deja METT lässt diese beiden Flächenkategorien vollständig offen. Die Handzuordnung erfasst GRAS, lässt ARAB jedoch ebenfalls weg und ergänzt DCOW und SHGT, obwohl die Auflage nur Milcherzeuger verlangt und keine Tierarten benennt. Aus „Heumilch“ wird ohne Tierartenbeleg weder ausschließlich Kuhmilch noch zusätzlich Schaf-/Ziegenmilch abgeleitet. Quellennahe Mindestkorrektur: ARAB-GRAS; die konkreten Milchtiere bleiben ungeklärt. Quelle: BY23_27.pdf (doc-01), PDF-S. 64, K12, Antragsberechtigung und Höhe der Zuwendung."
+    },
+    {
+      "id": "cla-v10-3-d31f146cd873ebde",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2023-k12"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-v5-byc-cf38e8ab3941884c",
+        "a-0f3341190b419d02"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "Die PDF nennt für K12 ausdrücklich Grünlandflächen und Ackerfutter als förderfähige Flächen. Damit sind mindestens GRAS und ARAB belegt; Deja METT lässt diese beiden Flächenkategorien vollständig offen. Die Handzuordnung erfasst GRAS, lässt ARAB jedoch ebenfalls weg und ergänzt DCOW und SHGT, obwohl die Auflage nur Milcherzeuger verlangt und keine Tierarten benennt. Aus „Heumilch“ wird ohne Tierartenbeleg weder ausschließlich Kuhmilch noch zusätzlich Schaf-/Ziegenmilch abgeleitet. Quellennahe Mindestkorrektur: ARAB-GRAS; die konkreten Milchtiere bleiben ungeklärt. Quelle: BY23_27.pdf (doc-01), PDF-S. 64, K12, Antragsberechtigung und Höhe der Zuwendung."
+    },
+    {
+      "id": "cla-v10-3-69864a0cf683f08b",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:OANI",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2023-k76"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-2ec200120378d9a8"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "Der eigene Abschnitt heißt „Extensive Teichwirtschaft“ und gewährt Prämien je Hektar Teichfläche, getrennt nach Teichgröße. OANI ist als Kategorie des teichwirtschaftlichen Tier-/Fischereibereichs näher am benannten Fördergegenstand als eine vollständig leere JRC-CSP-Zuordnung. Die Ableitung ist sektoral; eine bestimmte Fischart oder ein Besatzwert wird damit nicht behauptet. Die PDF verweist für die Einzelauflagen auf ein gesondertes Teichwirtschaftsmerkblatt, das in dieser Auswahl fehlt. Diese Quellenlücke begrenzt die Detailprüfung, nicht den erkennbaren Teichwirtschaftsbezug. Quelle: BY23_27.pdf (doc-01), PDF-S. 72, K76, Maßnahmenüberschrift und Prämien."
+    },
+    {
+      "id": "cla-v10-3-28f5db3984e2a727",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:OANI",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2023-k77"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-5f38cfa531d229b2",
+        "a-2ec200120378d9a8"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "K77 ist laut PDF nur zusammen mit der laufenden Maßnahme K76 „Extensive Teichwirtschaft“ förderfähig. Der Fisch-/Teichwirtschaftsbezug ist daher über die zwingende Grundmaßnahme belegt; OANI beschreibt diesen Anwendungsbereich besser als die leere Deja-METT-Zuordnung. OANI wird hier nicht allein aus den wildlebenden Amphibien im Schutzziel abgeleitet. Für Besatzdetails und konkrete Fischarten fehlt weiterhin das ausdrücklich genannte Spezialmerkblatt. Quelle: BY23_27.pdf (doc-01), PDF-S. 72, K76 und K77, Kombination und Zuwendungsvoraussetzungen."
+    },
+    {
+      "id": "cla-v10-3-04a15fff3182c601",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2023-k88"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-e2b7ad71f256965c",
+        "a-v5-byc-d6eb27802971d0fe"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "K88 betrifft die Bereitstellung landwirtschaftlich genutzter Fläche für neu angelegte Struktur- und Landschaftselemente. Die Übersicht stellt K88 als bereichsübergreifend unter Grünland, Acker und Sonderbereichen dar; eine völlig leere Flächenzuordnung ist deshalb zu wenig aussagekräftig. Die Handliste behandelt jedoch ARAB, GRAS, ORCH, VINE, OPRM und HORT wie einzeln nachgewiesene Kategorien. Die eigene K88-Regel nennt nur LF und keine solche vollständige Kulturartenliste. Mindestens ARAB/GRAS sind über die Übersicht nachvollziehbar; die einzelnen Sonderkulturcodes müssten zusätzlich belegt werden. Die neu geschaffene Hecke oder das andere Landschaftselement ist nicht automatisch selbst eine Obst-, Wein- oder Dauerkultur. Quellen: BY23_27.pdf (doc-01), PDF-S. 73, K88, Flächenbereitstellung; BY23_27.pdf (doc-01), PDF-S. 87, Anlage 2, übergreifende K88-Zeile."
+    },
+    {
+      "id": "cla-v10-3-0bd6d4e550cf7389",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2023-k88"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-e2b7ad71f256965c",
+        "a-v5-byc-d6eb27802971d0fe"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "K88 betrifft die Bereitstellung landwirtschaftlich genutzter Fläche für neu angelegte Struktur- und Landschaftselemente. Die Übersicht stellt K88 als bereichsübergreifend unter Grünland, Acker und Sonderbereichen dar; eine völlig leere Flächenzuordnung ist deshalb zu wenig aussagekräftig. Die Handliste behandelt jedoch ARAB, GRAS, ORCH, VINE, OPRM und HORT wie einzeln nachgewiesene Kategorien. Die eigene K88-Regel nennt nur LF und keine solche vollständige Kulturartenliste. Mindestens ARAB/GRAS sind über die Übersicht nachvollziehbar; die einzelnen Sonderkulturcodes müssten zusätzlich belegt werden. Die neu geschaffene Hecke oder das andere Landschaftselement ist nicht automatisch selbst eine Obst-, Wein- oder Dauerkultur. Quellen: BY23_27.pdf (doc-01), PDF-S. 73, K88, Flächenbereitstellung; BY23_27.pdf (doc-01), PDF-S. 87, Anlage 2, übergreifende K88-Zeile."
+    },
+    {
+      "id": "cla-v10-3-a4071a6b9f43f298",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2023-m12"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-v5-byc-254823fb1335ddaa"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "Die Übersicht benennt M12 ausdrücklich als „Bewirtschaftung von wiedervernässtem Grünland bzw. Nassgrünland“. GRAS ist damit thematisch eindeutig passender als eine fehlende Flächenkategorie. Die gleiche Tabellenzelle trägt aber „Noch nicht belegt“: Bewertet wird ausschließlich die Kategorie des bezeichneten Platzhalters, nicht eine bereits vollständig ausgestaltete oder antragstellbare Maßnahme. Prämien und konkrete Auflagen lassen sich daraus nicht ergänzen. Quelle: BY23_27.pdf (doc-01), PDF-S. 87, Anlage 2, M12; Vermerk „Noch nicht belegt“."
+    },
+    {
+      "id": "cla-v10-3-b71561b750f2780b",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:OPRM",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2023-o10"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-v5-byc-345e752e5b26fa30",
+        "a-a2af36d71a1594e6"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "O10 gilt für den gesamten ökologisch bewirtschafteten Betrieb; die Prämien unterscheiden Acker, Grünland, Gemüse/gärtnerische Flächen und landwirtschaftliche Dauerkulturen. Die einschlägigen Bestimmungen nennen außerdem Obst-/Nusskulturen, Hopfen und Weinbaubetriebe. Daher ist die Handliste ARAB-GRAS-ORCH-VINE-OPRM-HORT näher am gesamten geregelten Pflanzenbaubereich als Deja METT mit nur ARAB-GRAS-HORT. Die Dauerkulturzweige fehlen dort. Gemeint sind alternative betriebliche Anwendungsbereiche, nicht ein Nachweis, dass jeder teilnehmende Betrieb sämtliche Kulturen besitzt; die ausdrücklich ausgeschlossenen Nutzungen und FFH-Sonderregel bleiben zu beachten. Quelle: BY23_27.pdf (doc-01), PDF-S. 63, 64, O10, Gesamtbetrieb, Kulturhinweise und Prämiensätze."
+    },
+    {
+      "id": "cla-v10-3-7acd1f4cdaa39d4d",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:ORCH",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2023-o10"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-v5-byc-345e752e5b26fa30",
+        "a-a2af36d71a1594e6"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "O10 gilt für den gesamten ökologisch bewirtschafteten Betrieb; die Prämien unterscheiden Acker, Grünland, Gemüse/gärtnerische Flächen und landwirtschaftliche Dauerkulturen. Die einschlägigen Bestimmungen nennen außerdem Obst-/Nusskulturen, Hopfen und Weinbaubetriebe. Daher ist die Handliste ARAB-GRAS-ORCH-VINE-OPRM-HORT näher am gesamten geregelten Pflanzenbaubereich als Deja METT mit nur ARAB-GRAS-HORT. Die Dauerkulturzweige fehlen dort. Gemeint sind alternative betriebliche Anwendungsbereiche, nicht ein Nachweis, dass jeder teilnehmende Betrieb sämtliche Kulturen besitzt; die ausdrücklich ausgeschlossenen Nutzungen und FFH-Sonderregel bleiben zu beachten. Quelle: BY23_27.pdf (doc-01), PDF-S. 63, 64, O10, Gesamtbetrieb, Kulturhinweise und Prämiensätze."
+    },
+    {
+      "id": "cla-v10-3-241978f77ed6faf8",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:VINE",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2023-o10"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-v5-byc-345e752e5b26fa30",
+        "a-a2af36d71a1594e6"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "O10 gilt für den gesamten ökologisch bewirtschafteten Betrieb; die Prämien unterscheiden Acker, Grünland, Gemüse/gärtnerische Flächen und landwirtschaftliche Dauerkulturen. Die einschlägigen Bestimmungen nennen außerdem Obst-/Nusskulturen, Hopfen und Weinbaubetriebe. Daher ist die Handliste ARAB-GRAS-ORCH-VINE-OPRM-HORT näher am gesamten geregelten Pflanzenbaubereich als Deja METT mit nur ARAB-GRAS-HORT. Die Dauerkulturzweige fehlen dort. Gemeint sind alternative betriebliche Anwendungsbereiche, nicht ein Nachweis, dass jeder teilnehmende Betrieb sämtliche Kulturen besitzt; die ausdrücklich ausgeschlossenen Nutzungen und FFH-Sonderregel bleiben zu beachten. Quelle: BY23_27.pdf (doc-01), PDF-S. 63, 64, O10, Gesamtbetrieb, Kulturhinweise und Prämiensätze."
+    },
+    {
+      "id": "cla-v10-3-709382e4d940d9f2",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2014-w07-2015"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-5904d66566af4b03",
+        "a-8bee0240626bc537",
+        "a-760d77c9dafbdc1f"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "Für die ausgewählte historische W07-Fassung sind beide Einzelzuordnungen unvollständig: Gefördert wird ausdrücklich der Erhalt von Streuobstbäumen (ORCH); der konkrete Abschnitt lässt W07 nur zusammen mit der Grundleistung H11 im Biotoptyp Acker zu (ARAB). Für diese belegte Ausprägung sind daher ARAB und ORCH gemeinsam passender. Die Handzuordnung erfasst nur die Unterfläche, Deja METT nur die Bäume. Die Angabe „siehe W07“ bei H28 in einem anderen Abschnitt darf nicht dazu führen, die Acker-Ausprägung ungeprüft als Grünland zu behandeln. Bewertet wird die in der CSV gewählte W07-Referenz von 2015, nicht stillschweigend die dort ebenfalls genannte neuere Q07-Fassung. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 36, 1.3/07 Erhalt Streuobstbäume – W07 und Kombinationstabelle Biotoptyp Acker."
+    },
+    {
+      "id": "cla-v10-3-dcd7928c2e403c97",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:DCOW",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2023-q19"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-5e9f87e895c7bc0c",
+        "a-b3471690db511f6f",
+        "a-5d27cd41c525bfbd"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "Q19 ist ausdrücklich nur mit G31/D31 oder G33/D33 kombinierbar. Diese Grundmaßnahmen nennen Schafe, Rinder einschließlich Wasserbüffel, Pferde einschließlich Esel, Kamelartige bzw. Ziegen. Die Handzuordnung ergänzt deshalb die über den zwingenden Parent belegten Tierkategorien zu GRAS; Deja METT mit nur GRAS lässt diesen unmittelbaren Bezug weg. „Rinder“ wird als offener Rinderoberbegriff mit DCOW und OCAT abgebildet, nicht nur als Wasserbüffel. Die Codes beschreiben mögliche Alternativen der Grundmaßnahmen und bedeuten keinesfalls, dass alle Tierarten gemeinsam auf jeder Q19-Fläche vorkommen müssen. Quelle: BY23_27.pdf (doc-01), PDF-S. 82, 83, G31/D31, G33/D33 und Q19, nur zulässige Grundmaßnahmen."
+    },
+    {
+      "id": "cla-v10-3-6191b7f85d6adc91",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:OANI",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2023-q19"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-5e9f87e895c7bc0c",
+        "a-b3471690db511f6f",
+        "a-5d27cd41c525bfbd"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "Q19 ist ausdrücklich nur mit G31/D31 oder G33/D33 kombinierbar. Diese Grundmaßnahmen nennen Schafe, Rinder einschließlich Wasserbüffel, Pferde einschließlich Esel, Kamelartige bzw. Ziegen. Die Handzuordnung ergänzt deshalb die über den zwingenden Parent belegten Tierkategorien zu GRAS; Deja METT mit nur GRAS lässt diesen unmittelbaren Bezug weg. „Rinder“ wird als offener Rinderoberbegriff mit DCOW und OCAT abgebildet, nicht nur als Wasserbüffel. Die Codes beschreiben mögliche Alternativen der Grundmaßnahmen und bedeuten keinesfalls, dass alle Tierarten gemeinsam auf jeder Q19-Fläche vorkommen müssen. Quelle: BY23_27.pdf (doc-01), PDF-S. 82, 83, G31/D31, G33/D33 und Q19, nur zulässige Grundmaßnahmen."
+    },
+    {
+      "id": "cla-v10-3-b812e4537d657ad4",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:OCAT",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2023-q19"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-5e9f87e895c7bc0c",
+        "a-b3471690db511f6f",
+        "a-5d27cd41c525bfbd"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "Q19 ist ausdrücklich nur mit G31/D31 oder G33/D33 kombinierbar. Diese Grundmaßnahmen nennen Schafe, Rinder einschließlich Wasserbüffel, Pferde einschließlich Esel, Kamelartige bzw. Ziegen. Die Handzuordnung ergänzt deshalb die über den zwingenden Parent belegten Tierkategorien zu GRAS; Deja METT mit nur GRAS lässt diesen unmittelbaren Bezug weg. „Rinder“ wird als offener Rinderoberbegriff mit DCOW und OCAT abgebildet, nicht nur als Wasserbüffel. Die Codes beschreiben mögliche Alternativen der Grundmaßnahmen und bedeuten keinesfalls, dass alle Tierarten gemeinsam auf jeder Q19-Fläche vorkommen müssen. Quelle: BY23_27.pdf (doc-01), PDF-S. 82, 83, G31/D31, G33/D33 und Q19, nur zulässige Grundmaßnahmen."
+    },
+    {
+      "id": "cla-v10-3-dfebd68fc605fa92",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:SHGT",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2023-q19"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-5e9f87e895c7bc0c",
+        "a-b3471690db511f6f",
+        "a-5d27cd41c525bfbd"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "Q19 ist ausdrücklich nur mit G31/D31 oder G33/D33 kombinierbar. Diese Grundmaßnahmen nennen Schafe, Rinder einschließlich Wasserbüffel, Pferde einschließlich Esel, Kamelartige bzw. Ziegen. Die Handzuordnung ergänzt deshalb die über den zwingenden Parent belegten Tierkategorien zu GRAS; Deja METT mit nur GRAS lässt diesen unmittelbaren Bezug weg. „Rinder“ wird als offener Rinderoberbegriff mit DCOW und OCAT abgebildet, nicht nur als Wasserbüffel. Die Codes beschreiben mögliche Alternativen der Grundmaßnahmen und bedeuten keinesfalls, dass alle Tierarten gemeinsam auf jeder Q19-Fläche vorkommen müssen. Quelle: BY23_27.pdf (doc-01), PDF-S. 82, 83, G31/D31, G33/D33 und Q19, nur zulässige Grundmaßnahmen."
+    },
+    {
+      "id": "cla-v10-3-cf312460e2bc1882",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:OANI",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2023-q21"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-3931cfecd8e3d9e1",
+        "a-41fca946ddefab2b"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "Q21 – Bespannung und Wiederbespannung ist laut PDF ausschließlich mit G41–G44 kombinierbar. Diese Grundmaßnahmen regeln ökologisch wertvolle, teichwirtschaftlich nutzbare Teiche, den Fischbesatz und teilweise Zufütterung/Abfischen. OANI ist deshalb über den zwingenden Maßnahmenkontext belegt; die leere Deja-METT-Zuordnung betrachtet den Wasserstandsbaustein zu isoliert. Es wird weder eine bestimmte Fischart noch Fischbesatz in jedem einzelnen Jahr behauptet. Die Codes der Grundmaßnahmen werden nicht aus einer nur beliebigen Kombinationsmöglichkeit übernommen, sondern aus der ausdrücklich notwendigen Bindung. Quelle: BY23_27.pdf (doc-01), PDF-S. 83, 84, Q21 – Bespannung und Wiederbespannung und G41–G44."
+    },
+    {
+      "id": "cla-v10-3-92cf0598a843f97b",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:OANI",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2023-r05"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "fact-a-8032708cd47aadbd",
+        "a-fd1397e1f7f10911"
+      ],
+      "rule_context": [],
+      "facet_terms": {
+        "species": [
+          {
+            "id": "species:fish",
+            "label": "Fische"
+          }
+        ]
+      },
+      "rationale": "R05 verbietet ausdrücklich die Angelfischerei und steht bei den Nebenbestimmungen zu den teichwirtschaftlichen Grundmaßnahmen. Damit sind Fische die unmittelbar geregelte Tierkategorie; OANI macht diesen Bezug sichtbar. Die leere Deja-METT-Zuordnung ist für eine inhaltsbezogene Kategoriezuordnung zu eng. Wichtig: OANI wird hier als Gegenstand eines Verbots bewertet, nicht als erlaubte Angelfischerei, vorgeschriebener Fischbesatz oder positiver Produktionsnachweis; die Modalität muss getrennt erhalten bleiben. Quelle: BY23_27.pdf (doc-01), PDF-S. 83, 84, Biotoptyp Teiche; R05 „Angelfischerei ist nicht zulässig“.",
+      "requirement_id": "req-6378859adbf4bb80",
+      "fact_id": "fact-9a7e68d2f6a73df8"
+    },
+    {
+      "id": "cla-v10-3-0ef4d18aa80f5d0d",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:DCOW",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2023-t10"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-1003f583729b666d",
+        "a-v5-byc-032ef3e8c04b7a3a"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "Die Richtlinie sagt bei T10 ausdrücklich: „Zuwendungen werden nur für Rinder gewährt.“ Auch die Maßnahmenübersicht benennt Sommerweidehaltung für Rinder. Damit sind GRAS als Weidebezug und die offenen Rinderkategorien DCOW/OCAT wesentlich besser belegt als eine völlig leere Zuordnung. DCOW und OCAT bezeichnen mögliche Rinderzweige, nicht zwei verpflichtende Bestände. Das gesonderte T10-Merkblatt fehlt; aus der hier vorhandenen allgemeinen Rinderregel darf daher insbesondere keine Beschränkung auf Milchkühe oder eine bestimmte Altersklasse erfunden werden. Quellen: BY23_27.pdf (doc-01), PDF-S. 50, 51, XI. T10, insbesondere Zu Nr. 3.1; BY23_27.pdf (doc-01), PDF-S. 87, Anlage 2, T10."
+    },
+    {
+      "id": "cla-v10-3-51909c7a84d9805a",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2023-t10"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-1003f583729b666d",
+        "a-v5-byc-032ef3e8c04b7a3a"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "Die Richtlinie sagt bei T10 ausdrücklich: „Zuwendungen werden nur für Rinder gewährt.“ Auch die Maßnahmenübersicht benennt Sommerweidehaltung für Rinder. Damit sind GRAS als Weidebezug und die offenen Rinderkategorien DCOW/OCAT wesentlich besser belegt als eine völlig leere Zuordnung. DCOW und OCAT bezeichnen mögliche Rinderzweige, nicht zwei verpflichtende Bestände. Das gesonderte T10-Merkblatt fehlt; aus der hier vorhandenen allgemeinen Rinderregel darf daher insbesondere keine Beschränkung auf Milchkühe oder eine bestimmte Altersklasse erfunden werden. Quellen: BY23_27.pdf (doc-01), PDF-S. 50, 51, XI. T10, insbesondere Zu Nr. 3.1; BY23_27.pdf (doc-01), PDF-S. 87, Anlage 2, T10."
+    },
+    {
+      "id": "cla-v10-3-359041cc54a16763",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:OCAT",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2023-t10"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-1003f583729b666d",
+        "a-v5-byc-032ef3e8c04b7a3a"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "Die Richtlinie sagt bei T10 ausdrücklich: „Zuwendungen werden nur für Rinder gewährt.“ Auch die Maßnahmenübersicht benennt Sommerweidehaltung für Rinder. Damit sind GRAS als Weidebezug und die offenen Rinderkategorien DCOW/OCAT wesentlich besser belegt als eine völlig leere Zuordnung. DCOW und OCAT bezeichnen mögliche Rinderzweige, nicht zwei verpflichtende Bestände. Das gesonderte T10-Merkblatt fehlt; aus der hier vorhandenen allgemeinen Rinderregel darf daher insbesondere keine Beschränkung auf Milchkühe oder eine bestimmte Altersklasse erfunden werden. Quellen: BY23_27.pdf (doc-01), PDF-S. 50, 51, XI. T10, insbesondere Zu Nr. 3.1; BY23_27.pdf (doc-01), PDF-S. 87, Anlage 2, T10."
+    },
+    {
+      "id": "cla-v10-3-ac3cf00748574db0",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:DCOW",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2014-w19-2015"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-2c323d24034565b8",
+        "audit-v5-byh-a-1ad08a951ba23b77"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "W19 ist keine beliebige flächenbezogene Kleinparzellenprämie: Die PDF beschränkt sie auf die Grundleistungen H31/F31 und H33/F33. Die Tabelle nennt dafür Schafe, Rinder, Pferde und Ziegen; die Grundleistung präzisiert Rinder einschließlich Wasserbüffeln sowie Pferde einschließlich Eseln. Deshalb sind neben GRAS auch SHGT, OANI und die beiden Teilkategorien der nicht auf einen Nutzungszweck eingeschränkten Rindergruppe (DCOW/OCAT) quellenbezogen. Dies bezeichnet mögliche alternative Beweidungen, nicht die Pflicht, alle Tiergruppen zugleich zu halten. Deja METT verliert mit GRAS allein den zwingenden Bezug zu diesen Grundleistungen. Quellen: BY_14_20_v3.pdf (doc-04), PDF-S. 40, 0.3/19 W19 und Kombinationstabelle Biotoptyp Weiden; BY_14_20_v3.pdf (doc-04), PDF-S. 39, 3.1 A/C – H31/F31 und H33/F33."
+    },
+    {
+      "id": "cla-v10-3-d4c184eb2da60125",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:OANI",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2014-w19-2015"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-2c323d24034565b8",
+        "audit-v5-byh-a-1ad08a951ba23b77"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "W19 ist keine beliebige flächenbezogene Kleinparzellenprämie: Die PDF beschränkt sie auf die Grundleistungen H31/F31 und H33/F33. Die Tabelle nennt dafür Schafe, Rinder, Pferde und Ziegen; die Grundleistung präzisiert Rinder einschließlich Wasserbüffeln sowie Pferde einschließlich Eseln. Deshalb sind neben GRAS auch SHGT, OANI und die beiden Teilkategorien der nicht auf einen Nutzungszweck eingeschränkten Rindergruppe (DCOW/OCAT) quellenbezogen. Dies bezeichnet mögliche alternative Beweidungen, nicht die Pflicht, alle Tiergruppen zugleich zu halten. Deja METT verliert mit GRAS allein den zwingenden Bezug zu diesen Grundleistungen. Quellen: BY_14_20_v3.pdf (doc-04), PDF-S. 40, 0.3/19 W19 und Kombinationstabelle Biotoptyp Weiden; BY_14_20_v3.pdf (doc-04), PDF-S. 39, 3.1 A/C – H31/F31 und H33/F33."
+    },
+    {
+      "id": "cla-v10-3-b9c113fc62f53ff3",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:OCAT",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2014-w19-2015"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-2c323d24034565b8",
+        "audit-v5-byh-a-1ad08a951ba23b77"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "W19 ist keine beliebige flächenbezogene Kleinparzellenprämie: Die PDF beschränkt sie auf die Grundleistungen H31/F31 und H33/F33. Die Tabelle nennt dafür Schafe, Rinder, Pferde und Ziegen; die Grundleistung präzisiert Rinder einschließlich Wasserbüffeln sowie Pferde einschließlich Eseln. Deshalb sind neben GRAS auch SHGT, OANI und die beiden Teilkategorien der nicht auf einen Nutzungszweck eingeschränkten Rindergruppe (DCOW/OCAT) quellenbezogen. Dies bezeichnet mögliche alternative Beweidungen, nicht die Pflicht, alle Tiergruppen zugleich zu halten. Deja METT verliert mit GRAS allein den zwingenden Bezug zu diesen Grundleistungen. Quellen: BY_14_20_v3.pdf (doc-04), PDF-S. 40, 0.3/19 W19 und Kombinationstabelle Biotoptyp Weiden; BY_14_20_v3.pdf (doc-04), PDF-S. 39, 3.1 A/C – H31/F31 und H33/F33."
+    },
+    {
+      "id": "cla-v10-3-191102feb6d453c7",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:SHGT",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2014-w19-2015"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-2c323d24034565b8",
+        "audit-v5-byh-a-1ad08a951ba23b77"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "W19 ist keine beliebige flächenbezogene Kleinparzellenprämie: Die PDF beschränkt sie auf die Grundleistungen H31/F31 und H33/F33. Die Tabelle nennt dafür Schafe, Rinder, Pferde und Ziegen; die Grundleistung präzisiert Rinder einschließlich Wasserbüffeln sowie Pferde einschließlich Eseln. Deshalb sind neben GRAS auch SHGT, OANI und die beiden Teilkategorien der nicht auf einen Nutzungszweck eingeschränkten Rindergruppe (DCOW/OCAT) quellenbezogen. Dies bezeichnet mögliche alternative Beweidungen, nicht die Pflicht, alle Tiergruppen zugleich zu halten. Deja METT verliert mit GRAS allein den zwingenden Bezug zu diesen Grundleistungen. Quellen: BY_14_20_v3.pdf (doc-04), PDF-S. 40, 0.3/19 W19 und Kombinationstabelle Biotoptyp Weiden; BY_14_20_v3.pdf (doc-04), PDF-S. 39, 3.1 A/C – H31/F31 und H33/F33."
+    },
+    {
+      "id": "cla-v10-3-7eb1a015256430a8",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:OANI",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2014-w20-2015"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-43cb858092960d2a",
+        "a-3b3375a6fca3f67b"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "Die Sömmerung W20 ist ausdrücklich nur mit H41–H44 kombinierbar. Diese Grundleistungen betreffen teichwirtschaftlich nutzbare Fischteiche und regeln Fischbesatz, Zufütterung beziehungsweise Abfischen. OANI ist daher über den unmittelbar vorgeschriebenen Förderzusammenhang belegt. Die leere Deja-METT-Zuordnung betrachtet offenbar nur den Wasserstandssatz der Zusatzleistung und lässt den obligatorischen Fischteich-Bezug weg; eine bestimmte Fischart folgt daraus noch nicht. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 40, Biotoptyp Teiche, H41–H44 und 0.3/20 Sömmerung – W20."
+    },
+    {
+      "id": "cla-v10-3-9ff7cfb77a28863e",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:OANI",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2014-w21-2015"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-364ec10ce8248184",
+        "a-3b3375a6fca3f67b"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "W21 regelt Bespannung und Wiederbespannung ausschließlich als Zusatzleistung zu H41–H44. Die Kombinationstabelle ordnet diese Elternmaßnahmen ausdrücklich ökologisch wertvollen Teichen mit extensiver Bewirtschaftung zu; deren Auflagen behandeln Fischbesatz und Abfischen. OANI ist damit ein belegter Fischteich-Gegenstandsbezug. Dass der isolierte W21-Satz nur Ein- und Ablassen von Wasser nennt, rechtfertigt hier nicht, die obligatorisch zugehörige Tierkategorie ganz wegzulassen. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 40, 41, 0.3/21 W21, H41–H44 und Kombinationstabelle Biotoptyp Teiche."
+    },
+    {
+      "id": "cla-v10-3-b42b845d01fc3d95",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2007-z14-2012"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-6f88ff82b49fbf9b",
+        "a-73a61056b86f9ffd"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "Z14 ist „Erhalt von Streuobstäckern“: Die PDF verlangt den Erhalt der Streuobstbäume und erlaubt die Zusatzleistung nur mit den Acker-Grundleistungen G11 oder G12. Die Handzuordnung ARAB beschreibt somit korrekt die Unterfläche, Deja METT mit ORCH korrekt den Obstbaumbestand. Als vollständige Zuordnung ist keine der beiden Ein-Code-Listen ausreichend; quellenbezogen gehört beides zusammen: ARAB-ORCH. Weder der Obstbaumbezug noch der zwingende Acker-Parent darf bei der Klassifikation verloren gehen. Quelle: BY_07_14v2.pdf (doc-02), PDF-S. 11, 0.4 Erhalt von Streuobstäckern – Z14; G11/G12."
+    },
+    {
+      "id": "cla-v10-3-e68089b0586a2e83",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:OANI",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2007-z45-2012"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-8843e3aee849e17e",
+        "a-e342f7b9a0e9672f"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "Z45 steht unter „Biotoptyp Teiche“, ist ausschließlich mit den Teich-Grundleistungen G41–G43 kombinierbar und regelt insbesondere den Verzicht auf Raubfischbesatz sowie die Bespannungszeiten. GRAS ist in dieser Z45-Quelle nicht belegt; die Handzuordnung macht aus einer Teichmaßnahme fälschlich eine Grünlandmaßnahme. Die leere Deja-METT-Zuordnung lässt andererseits den unmittelbar geregelten Fisch-/Teichwirtschaftsbezug weg. Für eine inhaltsbezogene Kategoriezuordnung wäre OANI über Fischbesatz und den zwingenden Parent passend. Nicht die wildlebenden Amphibien/Libellen allein begründen diesen Code. Quelle: BY_07_14v2.pdf (doc-02), PDF-S. 13, 14, 4.1 G41–G43 und 0.5 Z45, Biotoptyp Teiche."
+    },
+    {
+      "id": "cla-v10-3-50e7529e78e45c5e",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:OANI",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2023-q20"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-3931cfecd8e3d9e1",
+        "a-41fca946ddefab2b"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "Q20 – Sömmerung ist laut PDF ausschließlich mit G41–G44 kombinierbar. Diese Grundmaßnahmen regeln ökologisch wertvolle, teichwirtschaftlich nutzbare Teiche, den Fischbesatz und teilweise Zufütterung/Abfischen. OANI ist deshalb über den zwingenden Maßnahmenkontext belegt; die leere Deja-METT-Zuordnung betrachtet den Wasserstandsbaustein zu isoliert. Es wird weder eine bestimmte Fischart noch Fischbesatz in jedem einzelnen Jahr behauptet. Die Codes der Grundmaßnahmen werden nicht aus einer nur beliebigen Kombinationsmöglichkeit übernommen, sondern aus der ausdrücklich notwendigen Bindung. Quelle: BY23_27.pdf (doc-01), PDF-S. 83, 84, Q20 – Sömmerung und G41–G44."
+    },
+    {
+      "id": "cla-v10-3-4e70eeec7d834f98",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:OPRM",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2007-a11-2012"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-9c01f7d889e9cee6",
+        "a-85aa678c510b99f9",
+        "a-2de36e5c33f262b5"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "A11 schreibt die ökologische Bewirtschaftung des Gesamtbetriebs vor und nennt ausdrücklich Acker-/Grünland, gärtnerisch genutzte Flächen sowie landwirtschaftliche Dauerkulturen in den Prämien. Deja METT bildet mit ARAB-GRAS-HORT den Dauerkulturbereich nicht ab. Die Handzuordnung ist als Beschreibung des möglichen Gesamtbetriebsbereichs näher an der Quelle; ORCH, VINE und OPRM gehören zur Untergliederung des ausdrücklich einbezogenen Dauerkulturbereichs. Nicht jede einzelne Fläche oder jeder Betrieb muss alle sechs Kategorien haben; die im selben Absatz aufgezählten Nutzungs-Ausschlüsse bleiben gültig. Quelle: BY_07_14v2.pdf (doc-02), PDF-S. 5, C 1.1 Ökologischer Landbau im Gesamtbetrieb – A11."
+    },
+    {
+      "id": "cla-v10-3-67d19aaf722897c7",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:ORCH",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2007-a11-2012"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-9c01f7d889e9cee6",
+        "a-85aa678c510b99f9",
+        "a-2de36e5c33f262b5"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "A11 schreibt die ökologische Bewirtschaftung des Gesamtbetriebs vor und nennt ausdrücklich Acker-/Grünland, gärtnerisch genutzte Flächen sowie landwirtschaftliche Dauerkulturen in den Prämien. Deja METT bildet mit ARAB-GRAS-HORT den Dauerkulturbereich nicht ab. Die Handzuordnung ist als Beschreibung des möglichen Gesamtbetriebsbereichs näher an der Quelle; ORCH, VINE und OPRM gehören zur Untergliederung des ausdrücklich einbezogenen Dauerkulturbereichs. Nicht jede einzelne Fläche oder jeder Betrieb muss alle sechs Kategorien haben; die im selben Absatz aufgezählten Nutzungs-Ausschlüsse bleiben gültig. Quelle: BY_07_14v2.pdf (doc-02), PDF-S. 5, C 1.1 Ökologischer Landbau im Gesamtbetrieb – A11."
+    },
+    {
+      "id": "cla-v10-3-39893093090cda24",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:VINE",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2007-a11-2012"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-9c01f7d889e9cee6",
+        "a-85aa678c510b99f9",
+        "a-2de36e5c33f262b5"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "A11 schreibt die ökologische Bewirtschaftung des Gesamtbetriebs vor und nennt ausdrücklich Acker-/Grünland, gärtnerisch genutzte Flächen sowie landwirtschaftliche Dauerkulturen in den Prämien. Deja METT bildet mit ARAB-GRAS-HORT den Dauerkulturbereich nicht ab. Die Handzuordnung ist als Beschreibung des möglichen Gesamtbetriebsbereichs näher an der Quelle; ORCH, VINE und OPRM gehören zur Untergliederung des ausdrücklich einbezogenen Dauerkulturbereichs. Nicht jede einzelne Fläche oder jeder Betrieb muss alle sechs Kategorien haben; die im selben Absatz aufgezählten Nutzungs-Ausschlüsse bleiben gültig. Quelle: BY_07_14v2.pdf (doc-02), PDF-S. 5, C 1.1 Ökologischer Landbau im Gesamtbetrieb – A11."
+    },
+    {
+      "id": "cla-v10-3-c067f7c6b4b88db6",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:OPRM",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2014-b10-2015"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-b14e02367b66263a",
+        "a-25881604f4af44f0",
+        "a-35c784f25d90df62"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "B10 verlangt die ökologische Bewirtschaftung des gesamten Betriebs und führt getrennte Prämiensätze für Acker-/Grünland, gärtnerisch genutzte Flächen und landwirtschaftliche Dauerkulturen auf. Die Handzuordnung deckt mit ARAB, GRAS, HORT sowie ORCH/VINE/OPRM den pflanzenbaulichen Geltungsbereich vollständiger ab; Deja METT lässt die gesamte Dauerkulturgruppe aus. ORCH/VINE/OPRM sind dabei die Unterteilung der allgemein zugelassenen landwirtschaftlichen Dauerkulturen in der bereitgestellten Codeliste, keine Behauptung, jeder geförderte Betrieb habe alle drei. Konkrete Nutzungsausschlüsse im selben Abschnitt bleiben maßgeblich. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 28, C.1 B10 – Ökologischer Landbau im Gesamtbetrieb, förderfähige Nutzungen und Prämientabelle."
+    },
+    {
+      "id": "cla-v10-3-d0f83c133b107569",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:ORCH",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2014-b10-2015"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-b14e02367b66263a",
+        "a-25881604f4af44f0",
+        "a-35c784f25d90df62"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "B10 verlangt die ökologische Bewirtschaftung des gesamten Betriebs und führt getrennte Prämiensätze für Acker-/Grünland, gärtnerisch genutzte Flächen und landwirtschaftliche Dauerkulturen auf. Die Handzuordnung deckt mit ARAB, GRAS, HORT sowie ORCH/VINE/OPRM den pflanzenbaulichen Geltungsbereich vollständiger ab; Deja METT lässt die gesamte Dauerkulturgruppe aus. ORCH/VINE/OPRM sind dabei die Unterteilung der allgemein zugelassenen landwirtschaftlichen Dauerkulturen in der bereitgestellten Codeliste, keine Behauptung, jeder geförderte Betrieb habe alle drei. Konkrete Nutzungsausschlüsse im selben Abschnitt bleiben maßgeblich. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 28, C.1 B10 – Ökologischer Landbau im Gesamtbetrieb, förderfähige Nutzungen und Prämientabelle."
+    },
+    {
+      "id": "cla-v10-3-6f99fd0ce0a91b69",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:VINE",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2014-b10-2015"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-b14e02367b66263a",
+        "a-25881604f4af44f0",
+        "a-35c784f25d90df62"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "B10 verlangt die ökologische Bewirtschaftung des gesamten Betriebs und führt getrennte Prämiensätze für Acker-/Grünland, gärtnerisch genutzte Flächen und landwirtschaftliche Dauerkulturen auf. Die Handzuordnung deckt mit ARAB, GRAS, HORT sowie ORCH/VINE/OPRM den pflanzenbaulichen Geltungsbereich vollständiger ab; Deja METT lässt die gesamte Dauerkulturgruppe aus. ORCH/VINE/OPRM sind dabei die Unterteilung der allgemein zugelassenen landwirtschaftlichen Dauerkulturen in der bereitgestellten Codeliste, keine Behauptung, jeder geförderte Betrieb habe alle drei. Konkrete Nutzungsausschlüsse im selben Abschnitt bleiben maßgeblich. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 28, C.1 B10 – Ökologischer Landbau im Gesamtbetrieb, förderfähige Nutzungen und Prämientabelle."
+    },
+    {
+      "id": "cla-v10-3-bd8964586469d5be",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:OANI",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2007-a48-2012"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-aa8dd45323dff846"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "Die ausgewählte Fassung benennt A48 als „Extensive Teichwirtschaft“ und fördert Teichfläche. OANI ist als sektoraler Bezug zu teichwirtschaftlich genutzten Fischen näher am Fördergegenstand als eine vollständig leere Flächen-/Tierzuordnung. Das in der PDF ausdrücklich verwiesene eigene Merkblatt ist nicht enthalten; deshalb bleibt die Einschätzung auf die grobe Kategorie beschränkt. Konkrete Arten, Besatzdichten oder Nutzungspflichten werden nicht aus dem Titel erfunden. Quelle: BY_07_14v2.pdf (doc-02), PDF-S. 10, 4.4 Extensive Teichwirtschaft – A48."
+    },
+    {
+      "id": "cla-v10-3-fdd2a85287245345",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2014-b11-2015"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-a7bf39ee7c77e9c6",
+        "a-b14e02367b66263a",
+        "a-35c784f25d90df62",
+        "a-25881604f4af44f0"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "B11 ist auf dieser Seite als zusätzlicher Zuschuss zur verpflichtenden Teilnahme am Kontrollverfahren unmittelbar in B10 eingebettet. Es handelt sich um einen betriebsbezogenen Kontrollkostenzuschuss zum ökologischen Gesamtbetrieb, nicht um eine eigenständige landnutzungslose Förderpraxis. Die pflanzenbaulichen Kategorien des obligatorischen B10-Bezugs (Acker/Grünland, gärtnerische Flächen, landwirtschaftliche Dauerkulturen) sind deshalb für die Zusatzleistung nachvollziehbar. Die sechs Codes der Handzuordnung sind vollständiger als eine leere Kategorie; die Unterteilung der Dauerkulturen bedeutet nicht, dass jede Unterkultur einzeln auf dieser Seite genannt wird. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 28, C.1 B10 einschließlich B11-Zuschuss zum Kontrollverfahren."
+    },
+    {
+      "id": "cla-v10-3-10ffa9ea67b535e1",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2014-b11-2015"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-a7bf39ee7c77e9c6",
+        "a-b14e02367b66263a",
+        "a-35c784f25d90df62",
+        "a-25881604f4af44f0"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "B11 ist auf dieser Seite als zusätzlicher Zuschuss zur verpflichtenden Teilnahme am Kontrollverfahren unmittelbar in B10 eingebettet. Es handelt sich um einen betriebsbezogenen Kontrollkostenzuschuss zum ökologischen Gesamtbetrieb, nicht um eine eigenständige landnutzungslose Förderpraxis. Die pflanzenbaulichen Kategorien des obligatorischen B10-Bezugs (Acker/Grünland, gärtnerische Flächen, landwirtschaftliche Dauerkulturen) sind deshalb für die Zusatzleistung nachvollziehbar. Die sechs Codes der Handzuordnung sind vollständiger als eine leere Kategorie; die Unterteilung der Dauerkulturen bedeutet nicht, dass jede Unterkultur einzeln auf dieser Seite genannt wird. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 28, C.1 B10 einschließlich B11-Zuschuss zum Kontrollverfahren."
+    },
+    {
+      "id": "cla-v10-3-1fb2a3e03a78494d",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:HORT",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2014-b11-2015"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-a7bf39ee7c77e9c6",
+        "a-b14e02367b66263a",
+        "a-35c784f25d90df62",
+        "a-25881604f4af44f0"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "B11 ist auf dieser Seite als zusätzlicher Zuschuss zur verpflichtenden Teilnahme am Kontrollverfahren unmittelbar in B10 eingebettet. Es handelt sich um einen betriebsbezogenen Kontrollkostenzuschuss zum ökologischen Gesamtbetrieb, nicht um eine eigenständige landnutzungslose Förderpraxis. Die pflanzenbaulichen Kategorien des obligatorischen B10-Bezugs (Acker/Grünland, gärtnerische Flächen, landwirtschaftliche Dauerkulturen) sind deshalb für die Zusatzleistung nachvollziehbar. Die sechs Codes der Handzuordnung sind vollständiger als eine leere Kategorie; die Unterteilung der Dauerkulturen bedeutet nicht, dass jede Unterkultur einzeln auf dieser Seite genannt wird. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 28, C.1 B10 einschließlich B11-Zuschuss zum Kontrollverfahren."
+    },
+    {
+      "id": "cla-v10-3-92d0003fb5193b8f",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:OPRM",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2014-b11-2015"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-a7bf39ee7c77e9c6",
+        "a-b14e02367b66263a",
+        "a-35c784f25d90df62",
+        "a-25881604f4af44f0"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "B11 ist auf dieser Seite als zusätzlicher Zuschuss zur verpflichtenden Teilnahme am Kontrollverfahren unmittelbar in B10 eingebettet. Es handelt sich um einen betriebsbezogenen Kontrollkostenzuschuss zum ökologischen Gesamtbetrieb, nicht um eine eigenständige landnutzungslose Förderpraxis. Die pflanzenbaulichen Kategorien des obligatorischen B10-Bezugs (Acker/Grünland, gärtnerische Flächen, landwirtschaftliche Dauerkulturen) sind deshalb für die Zusatzleistung nachvollziehbar. Die sechs Codes der Handzuordnung sind vollständiger als eine leere Kategorie; die Unterteilung der Dauerkulturen bedeutet nicht, dass jede Unterkultur einzeln auf dieser Seite genannt wird. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 28, C.1 B10 einschließlich B11-Zuschuss zum Kontrollverfahren."
+    },
+    {
+      "id": "cla-v10-3-712fb175f9ac99b9",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:ORCH",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2014-b11-2015"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-a7bf39ee7c77e9c6",
+        "a-b14e02367b66263a",
+        "a-35c784f25d90df62",
+        "a-25881604f4af44f0"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "B11 ist auf dieser Seite als zusätzlicher Zuschuss zur verpflichtenden Teilnahme am Kontrollverfahren unmittelbar in B10 eingebettet. Es handelt sich um einen betriebsbezogenen Kontrollkostenzuschuss zum ökologischen Gesamtbetrieb, nicht um eine eigenständige landnutzungslose Förderpraxis. Die pflanzenbaulichen Kategorien des obligatorischen B10-Bezugs (Acker/Grünland, gärtnerische Flächen, landwirtschaftliche Dauerkulturen) sind deshalb für die Zusatzleistung nachvollziehbar. Die sechs Codes der Handzuordnung sind vollständiger als eine leere Kategorie; die Unterteilung der Dauerkulturen bedeutet nicht, dass jede Unterkultur einzeln auf dieser Seite genannt wird. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 28, C.1 B10 einschließlich B11-Zuschuss zum Kontrollverfahren."
+    },
+    {
+      "id": "cla-v10-3-bb92a71e9b4b2e28",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:VINE",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2014-b11-2015"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-a7bf39ee7c77e9c6",
+        "a-b14e02367b66263a",
+        "a-35c784f25d90df62",
+        "a-25881604f4af44f0"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "B11 ist auf dieser Seite als zusätzlicher Zuschuss zur verpflichtenden Teilnahme am Kontrollverfahren unmittelbar in B10 eingebettet. Es handelt sich um einen betriebsbezogenen Kontrollkostenzuschuss zum ökologischen Gesamtbetrieb, nicht um eine eigenständige landnutzungslose Förderpraxis. Die pflanzenbaulichen Kategorien des obligatorischen B10-Bezugs (Acker/Grünland, gärtnerische Flächen, landwirtschaftliche Dauerkulturen) sind deshalb für die Zusatzleistung nachvollziehbar. Die sechs Codes der Handzuordnung sind vollständiger als eine leere Kategorie; die Unterteilung der Dauerkulturen bedeutet nicht, dass jede Unterkultur einzeln auf dieser Seite genannt wird. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 28, C.1 B10 einschließlich B11-Zuschuss zum Kontrollverfahren."
+    },
+    {
+      "id": "cla-v10-3-e7ec3febacaa184f",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2023-o12"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-7e616a362f01784c",
+        "a-v5-byc-345e752e5b26fa30"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "O12 wird nur zusammen mit der für denselben Verpflichtungszeitraum beantragten und bewilligten Gesamtbetriebsmaßnahme O10 gewährt und nach LF bemessen. Der Zuschuss dient deren Aufzeichnungen, Antragswesen, Information und Weiterbildung. Die Flächenkategorien der Handliste sind deshalb als geerbter Anwendungsbereich von O10 nachvollziehbarer als eine leere Kategorie. ORCH/VINE/OPRM kommen aus dem dort ausdrücklich einbezogenen Dauerkulturbereich neben ARAB/GRAS/HORT. Dies klassifiziert den begünstigten Betriebsbereich, nicht eine zusätzliche Bewirtschaftungspflicht durch O12 selbst. Quelle: BY23_27.pdf (doc-01), PDF-S. 63, 64, O10 und O12, zwingende Verbindung und LF-Bemessung."
+    },
+    {
+      "id": "cla-v10-3-291c64a3f7c4861d",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2023-o12"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-7e616a362f01784c",
+        "a-v5-byc-345e752e5b26fa30"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "O12 wird nur zusammen mit der für denselben Verpflichtungszeitraum beantragten und bewilligten Gesamtbetriebsmaßnahme O10 gewährt und nach LF bemessen. Der Zuschuss dient deren Aufzeichnungen, Antragswesen, Information und Weiterbildung. Die Flächenkategorien der Handliste sind deshalb als geerbter Anwendungsbereich von O10 nachvollziehbarer als eine leere Kategorie. ORCH/VINE/OPRM kommen aus dem dort ausdrücklich einbezogenen Dauerkulturbereich neben ARAB/GRAS/HORT. Dies klassifiziert den begünstigten Betriebsbereich, nicht eine zusätzliche Bewirtschaftungspflicht durch O12 selbst. Quelle: BY23_27.pdf (doc-01), PDF-S. 63, 64, O10 und O12, zwingende Verbindung und LF-Bemessung."
+    },
+    {
+      "id": "cla-v10-3-50ca76440f6e90f8",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:HORT",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2023-o12"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-7e616a362f01784c",
+        "a-v5-byc-345e752e5b26fa30"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "O12 wird nur zusammen mit der für denselben Verpflichtungszeitraum beantragten und bewilligten Gesamtbetriebsmaßnahme O10 gewährt und nach LF bemessen. Der Zuschuss dient deren Aufzeichnungen, Antragswesen, Information und Weiterbildung. Die Flächenkategorien der Handliste sind deshalb als geerbter Anwendungsbereich von O10 nachvollziehbarer als eine leere Kategorie. ORCH/VINE/OPRM kommen aus dem dort ausdrücklich einbezogenen Dauerkulturbereich neben ARAB/GRAS/HORT. Dies klassifiziert den begünstigten Betriebsbereich, nicht eine zusätzliche Bewirtschaftungspflicht durch O12 selbst. Quelle: BY23_27.pdf (doc-01), PDF-S. 63, 64, O10 und O12, zwingende Verbindung und LF-Bemessung."
+    },
+    {
+      "id": "cla-v10-3-6688d669a6679f7b",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:OPRM",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2023-o12"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-7e616a362f01784c",
+        "a-v5-byc-345e752e5b26fa30"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "O12 wird nur zusammen mit der für denselben Verpflichtungszeitraum beantragten und bewilligten Gesamtbetriebsmaßnahme O10 gewährt und nach LF bemessen. Der Zuschuss dient deren Aufzeichnungen, Antragswesen, Information und Weiterbildung. Die Flächenkategorien der Handliste sind deshalb als geerbter Anwendungsbereich von O10 nachvollziehbarer als eine leere Kategorie. ORCH/VINE/OPRM kommen aus dem dort ausdrücklich einbezogenen Dauerkulturbereich neben ARAB/GRAS/HORT. Dies klassifiziert den begünstigten Betriebsbereich, nicht eine zusätzliche Bewirtschaftungspflicht durch O12 selbst. Quelle: BY23_27.pdf (doc-01), PDF-S. 63, 64, O10 und O12, zwingende Verbindung und LF-Bemessung."
+    },
+    {
+      "id": "cla-v10-3-594d0877b7c9355b",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:ORCH",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2023-o12"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-7e616a362f01784c",
+        "a-v5-byc-345e752e5b26fa30"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "O12 wird nur zusammen mit der für denselben Verpflichtungszeitraum beantragten und bewilligten Gesamtbetriebsmaßnahme O10 gewährt und nach LF bemessen. Der Zuschuss dient deren Aufzeichnungen, Antragswesen, Information und Weiterbildung. Die Flächenkategorien der Handliste sind deshalb als geerbter Anwendungsbereich von O10 nachvollziehbarer als eine leere Kategorie. ORCH/VINE/OPRM kommen aus dem dort ausdrücklich einbezogenen Dauerkulturbereich neben ARAB/GRAS/HORT. Dies klassifiziert den begünstigten Betriebsbereich, nicht eine zusätzliche Bewirtschaftungspflicht durch O12 selbst. Quelle: BY23_27.pdf (doc-01), PDF-S. 63, 64, O10 und O12, zwingende Verbindung und LF-Bemessung."
+    },
+    {
+      "id": "cla-v10-3-b8b7b6828e66e7d5",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:VINE",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2023-o12"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-7e616a362f01784c",
+        "a-v5-byc-345e752e5b26fa30"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "O12 wird nur zusammen mit der für denselben Verpflichtungszeitraum beantragten und bewilligten Gesamtbetriebsmaßnahme O10 gewährt und nach LF bemessen. Der Zuschuss dient deren Aufzeichnungen, Antragswesen, Information und Weiterbildung. Die Flächenkategorien der Handliste sind deshalb als geerbter Anwendungsbereich von O10 nachvollziehbarer als eine leere Kategorie. ORCH/VINE/OPRM kommen aus dem dort ausdrücklich einbezogenen Dauerkulturbereich neben ARAB/GRAS/HORT. Dies klassifiziert den begünstigten Betriebsbereich, nicht eine zusätzliche Bewirtschaftungspflicht durch O12 selbst. Quelle: BY23_27.pdf (doc-01), PDF-S. 63, 64, O10 und O12, zwingende Verbindung und LF-Bemessung."
+    },
+    {
+      "id": "cla-v10-3-5d280208144ee654",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2014-b19-2022-reference"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-18f7a8f11c6692f3"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "Die ausgewählte 2022-Referenz nennt B19 in der Fußnote ausdrücklich zusammen mit B20/B21 als „Extensive Grünlandnutzung für Raufutterfresser“. GRAS ist damit auch ohne vollständiges B19-Merkblatt belegt und fehlt Deja METT. Für die zusätzlichen Handcodes DCOW, OCAT, SHGT und OANI nennt diese Referenz jedoch keine konkreten Arten; „Raufutterfresser“ erlaubt keine verifizierte vollständige Aufteilung. Für den belegten Mindeststand sollte GRAS zugeordnet werden und die Tierartenfrage offen bleiben. Die detaillierte B20-Fassung von 2015 wird nicht als Ersatz für den fehlenden B19-Vertragsjahrgang herangezogen. Quelle: BY_14_20.pdf (doc-03), PDF-S. 14, 6.4 Flächenzugang, Fußnote 2: B19–21 Extensive Grünlandnutzung für Raufutterfresser."
+    },
+    {
+      "id": "cla-v10-3-659386d309a51639",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2014-b25-2015"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-3b504d9caa3f7e17",
+        "a-1c4e2ba41e3ce766"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "Für B25 (Ausbringung in Eigenmechanisierung) ist die Handzuordnung näher an der Quelle, aber nicht vollständig in unveränderten 14er-Codes ausgedrückt. Der B25/B26-Abschnitt erfasst die Ausbringung auf landwirtschaftlich genutzten Flächen und behandelt ausdrücklich Spezialtechnik für Hopfen (NC 856); damit sind ARAB und OPRM nachvollziehbar. Auch Grünland kommt bei geeigneter Technik in Betracht: Nur bei für Grünland ungeeigneten Geräten wird diese Fläche von der Berechnung ausgenommen. Der Handtoken GRASo bildet keinen unveränderten JRC-CSP-Code und wurde im ursprünglichen Vergleich daher nicht als GRAS erkannt; eine saubere Zuordnung wäre ARAB/OPRM sowie GRAS mit separat dokumentierter technischer Bedingung. Die vollständig leere Deja-METT-Zuordnung lässt diese Flächenbezüge weg. Andere Dauerkulturen werden ausdrücklich ausgeschlossen und dürfen nicht pauschal ergänzt werden. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 29, B25/B26 – Emissionsarme Wirtschaftsdüngerausbringung, B25 und technische Flächenabgrenzung."
+    },
+    {
+      "id": "cla-v10-3-3378c3c7a670bf00",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2014-b25-2015"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-3b504d9caa3f7e17",
+        "a-1c4e2ba41e3ce766"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "Für B25 (Ausbringung in Eigenmechanisierung) ist die Handzuordnung näher an der Quelle, aber nicht vollständig in unveränderten 14er-Codes ausgedrückt. Der B25/B26-Abschnitt erfasst die Ausbringung auf landwirtschaftlich genutzten Flächen und behandelt ausdrücklich Spezialtechnik für Hopfen (NC 856); damit sind ARAB und OPRM nachvollziehbar. Auch Grünland kommt bei geeigneter Technik in Betracht: Nur bei für Grünland ungeeigneten Geräten wird diese Fläche von der Berechnung ausgenommen. Der Handtoken GRASo bildet keinen unveränderten JRC-CSP-Code und wurde im ursprünglichen Vergleich daher nicht als GRAS erkannt; eine saubere Zuordnung wäre ARAB/OPRM sowie GRAS mit separat dokumentierter technischer Bedingung. Die vollständig leere Deja-METT-Zuordnung lässt diese Flächenbezüge weg. Andere Dauerkulturen werden ausdrücklich ausgeschlossen und dürfen nicht pauschal ergänzt werden. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 29, B25/B26 – Emissionsarme Wirtschaftsdüngerausbringung, B25 und technische Flächenabgrenzung."
+    },
+    {
+      "id": "cla-v10-3-eb7e99ad7b0ccff6",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:OPRM",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2014-b25-2015"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-3b504d9caa3f7e17",
+        "a-1c4e2ba41e3ce766"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "Für B25 (Ausbringung in Eigenmechanisierung) ist die Handzuordnung näher an der Quelle, aber nicht vollständig in unveränderten 14er-Codes ausgedrückt. Der B25/B26-Abschnitt erfasst die Ausbringung auf landwirtschaftlich genutzten Flächen und behandelt ausdrücklich Spezialtechnik für Hopfen (NC 856); damit sind ARAB und OPRM nachvollziehbar. Auch Grünland kommt bei geeigneter Technik in Betracht: Nur bei für Grünland ungeeigneten Geräten wird diese Fläche von der Berechnung ausgenommen. Der Handtoken GRASo bildet keinen unveränderten JRC-CSP-Code und wurde im ursprünglichen Vergleich daher nicht als GRAS erkannt; eine saubere Zuordnung wäre ARAB/OPRM sowie GRAS mit separat dokumentierter technischer Bedingung. Die vollständig leere Deja-METT-Zuordnung lässt diese Flächenbezüge weg. Andere Dauerkulturen werden ausdrücklich ausgeschlossen und dürfen nicht pauschal ergänzt werden. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 29, B25/B26 – Emissionsarme Wirtschaftsdüngerausbringung, B25 und technische Flächenabgrenzung."
+    },
+    {
+      "id": "cla-v10-3-3494ab7d88e117da",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2014-b26-2015"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-3b504d9caa3f7e17",
+        "a-1c4e2ba41e3ce766"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "Für B26 (überbetriebliche Ausbringung) ist die Handzuordnung näher an der Quelle, aber nicht vollständig in unveränderten 14er-Codes ausgedrückt. Der B25/B26-Abschnitt erfasst die Ausbringung auf landwirtschaftlich genutzten Flächen und behandelt ausdrücklich Spezialtechnik für Hopfen (NC 856); damit sind ARAB und OPRM nachvollziehbar. Auch Grünland kommt bei geeigneter Technik in Betracht: Nur bei für Grünland ungeeigneten Geräten wird diese Fläche von der Berechnung ausgenommen. Der Handtoken GRASo bildet keinen unveränderten JRC-CSP-Code und wurde im ursprünglichen Vergleich daher nicht als GRAS erkannt; eine saubere Zuordnung wäre ARAB/OPRM sowie GRAS mit separat dokumentierter technischer Bedingung. Die vollständig leere Deja-METT-Zuordnung lässt diese Flächenbezüge weg. Andere Dauerkulturen werden ausdrücklich ausgeschlossen und dürfen nicht pauschal ergänzt werden. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 29, B25/B26 – Emissionsarme Wirtschaftsdüngerausbringung, B26 und technische Flächenabgrenzung."
+    },
+    {
+      "id": "cla-v10-3-864959a03d24620d",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2014-b26-2015"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-3b504d9caa3f7e17",
+        "a-1c4e2ba41e3ce766"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "Für B26 (überbetriebliche Ausbringung) ist die Handzuordnung näher an der Quelle, aber nicht vollständig in unveränderten 14er-Codes ausgedrückt. Der B25/B26-Abschnitt erfasst die Ausbringung auf landwirtschaftlich genutzten Flächen und behandelt ausdrücklich Spezialtechnik für Hopfen (NC 856); damit sind ARAB und OPRM nachvollziehbar. Auch Grünland kommt bei geeigneter Technik in Betracht: Nur bei für Grünland ungeeigneten Geräten wird diese Fläche von der Berechnung ausgenommen. Der Handtoken GRASo bildet keinen unveränderten JRC-CSP-Code und wurde im ursprünglichen Vergleich daher nicht als GRAS erkannt; eine saubere Zuordnung wäre ARAB/OPRM sowie GRAS mit separat dokumentierter technischer Bedingung. Die vollständig leere Deja-METT-Zuordnung lässt diese Flächenbezüge weg. Andere Dauerkulturen werden ausdrücklich ausgeschlossen und dürfen nicht pauschal ergänzt werden. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 29, B25/B26 – Emissionsarme Wirtschaftsdüngerausbringung, B26 und technische Flächenabgrenzung."
+    },
+    {
+      "id": "cla-v10-3-2c46f2556b14ac1b",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:OPRM",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2014-b26-2015"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-3b504d9caa3f7e17",
+        "a-1c4e2ba41e3ce766"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "Für B26 (überbetriebliche Ausbringung) ist die Handzuordnung näher an der Quelle, aber nicht vollständig in unveränderten 14er-Codes ausgedrückt. Der B25/B26-Abschnitt erfasst die Ausbringung auf landwirtschaftlich genutzten Flächen und behandelt ausdrücklich Spezialtechnik für Hopfen (NC 856); damit sind ARAB und OPRM nachvollziehbar. Auch Grünland kommt bei geeigneter Technik in Betracht: Nur bei für Grünland ungeeigneten Geräten wird diese Fläche von der Berechnung ausgenommen. Der Handtoken GRASo bildet keinen unveränderten JRC-CSP-Code und wurde im ursprünglichen Vergleich daher nicht als GRAS erkannt; eine saubere Zuordnung wäre ARAB/OPRM sowie GRAS mit separat dokumentierter technischer Bedingung. Die vollständig leere Deja-METT-Zuordnung lässt diese Flächenbezüge weg. Andere Dauerkulturen werden ausdrücklich ausgeschlossen und dürfen nicht pauschal ergänzt werden. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 29, B25/B26 – Emissionsarme Wirtschaftsdüngerausbringung, B26 und technische Flächenabgrenzung."
+    },
+    {
+      "id": "cla-v10-3-695ed9f036b39033",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2014-b50-2015"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-b8a60d16a2f99b45"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "Die B50-Quelle nennt als förderfähige Flächen ausdrücklich Grünland UND Ackerfutter (NC 421–428 und 441). Mindestens ARAB und GRAS sollten deshalb enthalten sein; Deja METT weist keine Flächenkategorie zu, die Handliste nur GRAS. Antragsberechtigt sind zwar nur Milcherzeuger, eine bestimmte milchgebende Tierart wird hier aber nicht bezeichnet. Aus diesem Wort allein lässt sich die genaue Auswahl DCOW plus SHGT nicht sicher belegen. Die Handliste trifft den Grünlandbezug, ist aber bezüglich ARAB unvollständig und bezüglich der Tieraufspaltung nicht ausreichend durch diese PDF gedeckt. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 34, C.5 B50 – Heumilch / Extensive Futtergewinnung."
+    },
+    {
+      "id": "cla-v10-3-5cabcda0cb201616",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2014-b50-2015"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-b8a60d16a2f99b45"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "Die B50-Quelle nennt als förderfähige Flächen ausdrücklich Grünland UND Ackerfutter (NC 421–428 und 441). Mindestens ARAB und GRAS sollten deshalb enthalten sein; Deja METT weist keine Flächenkategorie zu, die Handliste nur GRAS. Antragsberechtigt sind zwar nur Milcherzeuger, eine bestimmte milchgebende Tierart wird hier aber nicht bezeichnet. Aus diesem Wort allein lässt sich die genaue Auswahl DCOW plus SHGT nicht sicher belegen. Die Handliste trifft den Grünlandbezug, ist aber bezüglich ARAB unvollständig und bezüglich der Tieraufspaltung nicht ausreichend durch diese PDF gedeckt. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 34, C.5 B50 – Heumilch / Extensive Futtergewinnung."
+    },
+    {
+      "id": "cla-v10-3-e03ddeffe61df28d",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:DCOW",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2014-b60-2022"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "audit-v4-byh-a-eabbb8598fee39a5",
+        "a-4ad11be1168498a7"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "B60 ist ausdrücklich Sommerweidehaltung; die maßnahmenspezifische Regel sagt zudem: „Zuwendungen werden nur für Rinder gewährt.“ Deja METT fehlt deshalb mindestens die belegte Rindergruppe und der Weidebezug. Die Handzuordnung GRAS/DCOW/OCAT trifft diesen Gegenstand besser, ergänzt aber SHGT und OANI trotz der Beschränkung auf Rinder. Für die Kategorieebene ist GRAS plus DCOW/OCAT näher an der Quelle; Rinder werden nicht auf Milch- oder Nichtmilchnutzung eingegrenzt. Schafe/Ziegen oder sonstige Tiere werden hier nicht durch bloße allgemeine Viehbesatzerwägungen ergänzt. Quelle: BY_14_20.pdf (doc-03), PDF-S. 27, 28, IV. B60 Sommerweidehaltung, insbesondere „Zu Nr. 3.1 Förderkriterien“."
+    },
+    {
+      "id": "cla-v10-3-0bb7347e7e5eada3",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2014-b60-2022"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "audit-v4-byh-a-eabbb8598fee39a5",
+        "a-4ad11be1168498a7"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "B60 ist ausdrücklich Sommerweidehaltung; die maßnahmenspezifische Regel sagt zudem: „Zuwendungen werden nur für Rinder gewährt.“ Deja METT fehlt deshalb mindestens die belegte Rindergruppe und der Weidebezug. Die Handzuordnung GRAS/DCOW/OCAT trifft diesen Gegenstand besser, ergänzt aber SHGT und OANI trotz der Beschränkung auf Rinder. Für die Kategorieebene ist GRAS plus DCOW/OCAT näher an der Quelle; Rinder werden nicht auf Milch- oder Nichtmilchnutzung eingegrenzt. Schafe/Ziegen oder sonstige Tiere werden hier nicht durch bloße allgemeine Viehbesatzerwägungen ergänzt. Quelle: BY_14_20.pdf (doc-03), PDF-S. 27, 28, IV. B60 Sommerweidehaltung, insbesondere „Zu Nr. 3.1 Förderkriterien“."
+    },
+    {
+      "id": "cla-v10-3-3fb63bb0175d7113",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:OCAT",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2014-b60-2022"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "audit-v4-byh-a-eabbb8598fee39a5",
+        "a-4ad11be1168498a7"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "B60 ist ausdrücklich Sommerweidehaltung; die maßnahmenspezifische Regel sagt zudem: „Zuwendungen werden nur für Rinder gewährt.“ Deja METT fehlt deshalb mindestens die belegte Rindergruppe und der Weidebezug. Die Handzuordnung GRAS/DCOW/OCAT trifft diesen Gegenstand besser, ergänzt aber SHGT und OANI trotz der Beschränkung auf Rinder. Für die Kategorieebene ist GRAS plus DCOW/OCAT näher an der Quelle; Rinder werden nicht auf Milch- oder Nichtmilchnutzung eingegrenzt. Schafe/Ziegen oder sonstige Tiere werden hier nicht durch bloße allgemeine Viehbesatzerwägungen ergänzt. Quelle: BY_14_20.pdf (doc-03), PDF-S. 27, 28, IV. B60 Sommerweidehaltung, insbesondere „Zu Nr. 3.1 Förderkriterien“."
+    },
+    {
+      "id": "cla-v10-3-0ce278750abfe43b",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2014-b62-2022-reference"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-e599d239ed6f4c90"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "Auch die kurze vorhandene B62-Referenz benennt den Gegenstand ausdrücklich als „Herbizidverzicht im Ackerbau“. ARAB ist deshalb unmittelbar durch den Wortlaut belegt; eine fehlende detaillierte Auflagenliste verhindert nicht diese grobe Flächenzuordnung. Deja METT lässt diesen eindeutigen Ackerbezug weg. Andere Kulturen oder genauere Verpflichtungsdetails werden nicht aus einer fremden Fassung hinzugedacht. Quelle: BY_14_20.pdf (doc-03), PDF-S. 14, 6.4 Flächenzugang, Fußnote 1: B62 – Herbizidverzicht im Ackerbau."
+    },
+    {
+      "id": "cla-v10-3-a4ba7e2455b93848",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2014-b63-2022-reference"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-833a2e574845dc45"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "Die maßnahmenbezogene Fußnote bezeichnet B63 ausdrücklich als „Trichogramma-Einsatz im Mais“. Damit ist ARAB für die benannte Ackerkultur Mais näher am Quellengegenstand als keine Flächenzuordnung. Bewertet wird allein diese grobe Kategorie; die fehlende vollständige B63-Detailquelle wird nicht durch zusätzliche Annahmen über Verfahren, Prämien oder weitere Kulturarten ersetzt. Quelle: BY_14_20.pdf (doc-03), PDF-S. 14, 6.4 Flächenzugang, Fußnote 2: B63 – Trichogramma-Einsatz im Mais."
+    },
+    {
+      "id": "cla-v10-3-621e484ee1177d5c",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:DCOW",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2023-d31"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-b3471690db511f6f"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "Die eigene Beweidungsverpflichtung nennt Schafe, „Rinder einschl. Wasserbüffel“, Pferde einschl. Esel und Kamelartige. Beide Listen erfassen GRAS, SHGT, OANI und OCAT; Deja METT lässt DCOW weg, obwohl die Quelle Rinder allgemein nennt und Milchvieh nicht ausschließt. Für eine Klassifikation des möglichen Anwendungsbereichs ist die offene Rindergruppe mit DCOW und OCAT vollständiger abgebildet. Die Aufnahme beider Rinderkategorien behauptet keinen tatsächlichen Milchkuhbestand und keine Pflicht, Milchkühe und andere Rinder gemeinsam zu halten. Eine Verengung von „Rinder“ auf „Wasserbüffel“ ist durch „einschließlich“ gerade nicht gedeckt. Quelle: BY23_27.pdf (doc-01), PDF-S. 82, G31/D31, Förderverpflichtungen und zulässige Tierkombinationen."
+    },
+    {
+      "id": "cla-v10-3-8445ca6045beac9f",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:DCOW",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2023-d32"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-193257898042c669"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "Die Maßnahme heißt ausdrücklich „Beweidung durch Rinder auf Almen/Alpen“ und wiederholt dies als Förderverpflichtung. GRAS allein lässt den zentralen Tierbezug weg. Die Handzuordnung GRAS-DCOW-OCAT bildet Grünland sowie die nicht weiter auf einen Nutzungszweig eingegrenzte Rindergruppe ab. DCOW/OCAT sind dabei mögliche Alternativen; aus der allgemeinen Rinderbezeichnung wird kein konkreter Milchkuhbestand behauptet. Eine im Text nicht enthaltene Beschränkung auf ausschließlich sonstige Rinder wird ebenfalls nicht unterstellt. Quelle: BY23_27.pdf (doc-01), PDF-S. 82, G32/D32, Förderverpflichtung."
+    },
+    {
+      "id": "cla-v10-3-55341f3d7e1eb168",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:OCAT",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2023-d32"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-193257898042c669"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "Die Maßnahme heißt ausdrücklich „Beweidung durch Rinder auf Almen/Alpen“ und wiederholt dies als Förderverpflichtung. GRAS allein lässt den zentralen Tierbezug weg. Die Handzuordnung GRAS-DCOW-OCAT bildet Grünland sowie die nicht weiter auf einen Nutzungszweig eingegrenzte Rindergruppe ab. DCOW/OCAT sind dabei mögliche Alternativen; aus der allgemeinen Rinderbezeichnung wird kein konkreter Milchkuhbestand behauptet. Eine im Text nicht enthaltene Beschränkung auf ausschließlich sonstige Rinder wird ebenfalls nicht unterstellt. Quelle: BY23_27.pdf (doc-01), PDF-S. 82, G32/D32, Förderverpflichtung."
+    },
+    {
+      "id": "cla-v10-3-ce74276eb932e4bd",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2023-k99"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-82020f0696fbaa0f",
+        "a-v5-byc-8dfd8f616306a313"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "Die eigene Regel fördert alle Feldstücke des Betriebs mit förderfähiger bzw. landwirtschaftlich nutzbarer Fläche in den genannten Größenklassen. Die Übersicht ordnet K99 bereichsübergreifend unter Grünland, Acker und Sonderbereichen ein. Damit ist die Handzuordnung nur ARAB zu eng; umgekehrt lässt Deja METT jeden belegbaren Flächenbezug offen. ARAB und GRAS sind mindestens nachvollziehbar. Für die feine Aufteilung des gesamten offenen LF-Bereichs in weitere JRC-CSP-Kulturcodes reicht die alleinige Größenregel nicht aus; eine vollständige sechsstellige Kulturartenliste sollte hier nicht geraten werden. Quellen: BY23_27.pdf (doc-01), PDF-S. 73, K99, förderfähige Feldstücke; BY23_27.pdf (doc-01), PDF-S. 87, Anlage 2, übergreifende K99-Zeile."
+    },
+    {
+      "id": "cla-v10-3-8149c0062b010a2b",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2023-k99"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-82020f0696fbaa0f",
+        "a-v5-byc-8dfd8f616306a313"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "Die eigene Regel fördert alle Feldstücke des Betriebs mit förderfähiger bzw. landwirtschaftlich nutzbarer Fläche in den genannten Größenklassen. Die Übersicht ordnet K99 bereichsübergreifend unter Grünland, Acker und Sonderbereichen ein. Damit ist die Handzuordnung nur ARAB zu eng; umgekehrt lässt Deja METT jeden belegbaren Flächenbezug offen. ARAB und GRAS sind mindestens nachvollziehbar. Für die feine Aufteilung des gesamten offenen LF-Bereichs in weitere JRC-CSP-Kulturcodes reicht die alleinige Größenregel nicht aus; eine vollständige sechsstellige Kulturartenliste sollte hier nicht geraten werden. Quellen: BY23_27.pdf (doc-01), PDF-S. 73, K99, förderfähige Feldstücke; BY23_27.pdf (doc-01), PDF-S. 87, Anlage 2, übergreifende K99-Zeile."
+    },
+    {
+      "id": "cla-v10-3-f4dda62af78b645e",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:DCOW",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2014-f31-2015"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-e9aa59f145e813fc"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "Die gemeinsame Grundleistung H31/F31 erlaubt ausdrücklich Beweidung durch Schafe, Rinder einschließlich Wasserbüffeln oder Pferde einschließlich Eseln. GRAS, SHGT, OCAT und OANI sind daher richtig; bei F31 fehlt Deja METT jedoch DCOW. Der Wortlaut beschränkt „Rinder“ nicht auf Wasserbüffel oder andere Nichtmilchrinder. Für die nicht weiter eingeschränkte mögliche Rinderbeweidung sind die beiden Teilkategorien DCOW und OCAT nebeneinander sachgerechter als die Beschränkung auf OCAT. Damit wird keine Milchproduktion vorgeschrieben und auch nicht behauptet, alle Tiergruppen würden gleichzeitig gehalten. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 39, 3.1 A – Beweidung durch Schafe, Rinder einschließlich Wasserbüffel oder Pferde einschließlich Esel – H31/F31 (F31)."
+    },
+    {
+      "id": "cla-v10-3-340503bdf421edeb",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:DCOW",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2014-f32-2015"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-391c8a8e1581bb6a"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "F32 ist im gemeinsamen Abschnitt H32/F32 ausdrücklich als „Beweidung durch Rinder auf Almen/Alpen“ bezeichnet. Neben GRAS ist damit ein Rinderbezug eindeutig; Deja METT lässt ihn vollständig weg. Da die Quelle innerhalb der Rinder weder Milchtiere noch sonstige Rinder ausschließt, sind DCOW und OCAT als alternative Unterteilung dieser allgemeinen Rindergruppe angemessen. Das Mitführen anderer Tierarten in geringer Zahl wird zwar erlaubt, aber ohne Artbezeichnung: Daraus werden keine weiteren Tiercodes abgeleitet. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 39, 3.1 B – Beweidung durch Rinder auf Almen/Alpen – H32/F32 (F32)."
+    },
+    {
+      "id": "cla-v10-3-e1680c20b5e6373f",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:OCAT",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2014-f32-2015"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-391c8a8e1581bb6a"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "F32 ist im gemeinsamen Abschnitt H32/F32 ausdrücklich als „Beweidung durch Rinder auf Almen/Alpen“ bezeichnet. Neben GRAS ist damit ein Rinderbezug eindeutig; Deja METT lässt ihn vollständig weg. Da die Quelle innerhalb der Rinder weder Milchtiere noch sonstige Rinder ausschließt, sind DCOW und OCAT als alternative Unterteilung dieser allgemeinen Rindergruppe angemessen. Das Mitführen anderer Tierarten in geringer Zahl wird zwar erlaubt, aber ohne Artbezeichnung: Daraus werden keine weiteren Tiercodes abgeleitet. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 39, 3.1 B – Beweidung durch Rinder auf Almen/Alpen – H32/F32 (F32)."
+    },
+    {
+      "id": "cla-v10-3-9163ff2e63b3d9bd",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:DCOW",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2023-g31"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-b3471690db511f6f"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "Die eigene Beweidungsverpflichtung nennt Schafe, „Rinder einschl. Wasserbüffel“, Pferde einschl. Esel und Kamelartige. Beide Listen erfassen GRAS, SHGT, OANI und OCAT; Deja METT lässt DCOW weg, obwohl die Quelle Rinder allgemein nennt und Milchvieh nicht ausschließt. Für eine Klassifikation des möglichen Anwendungsbereichs ist die offene Rindergruppe mit DCOW und OCAT vollständiger abgebildet. Die Aufnahme beider Rinderkategorien behauptet keinen tatsächlichen Milchkuhbestand und keine Pflicht, Milchkühe und andere Rinder gemeinsam zu halten. Eine Verengung von „Rinder“ auf „Wasserbüffel“ ist durch „einschließlich“ gerade nicht gedeckt. Quelle: BY23_27.pdf (doc-01), PDF-S. 82, G31/D31, Förderverpflichtungen und zulässige Tierkombinationen."
+    },
+    {
+      "id": "cla-v10-3-af0c06ca4d55f4d5",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:DCOW",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2007-g31-2012"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-22302f9ca2de47df"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "Die konkrete Grundleistung lautet „Beweidung durch Schafe, Ziegen, Rinder oder Pferde“. GRAS, SHGT und OANI stimmen in beiden Listen überein; Deja METT lässt die beiden Rinderkategorien vollständig weg. Die Handzuordnung bildet den ausdrücklich genannten offenen Rinderoberbegriff mit DCOW und OCAT vollständiger ab. Diese Codes beschreiben alternative Anwendungsbereiche, keinen nachgewiesenen Milchkuhbestand und keine Pflicht zu gemischter Tierhaltung. Für die fehlenden Rinderbezüge wird keine spätere Wasserbüffel-/Kamelartenfassung herangezogen. Quelle: BY_07_14v2.pdf (doc-02), PDF-S. 13, 3.1 A – G31, Beweidung durch Schafe, Ziegen, Rinder oder Pferde."
+    },
+    {
+      "id": "cla-v10-3-1177dfeaee29cd92",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:OCAT",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2007-g31-2012"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-22302f9ca2de47df"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "Die konkrete Grundleistung lautet „Beweidung durch Schafe, Ziegen, Rinder oder Pferde“. GRAS, SHGT und OANI stimmen in beiden Listen überein; Deja METT lässt die beiden Rinderkategorien vollständig weg. Die Handzuordnung bildet den ausdrücklich genannten offenen Rinderoberbegriff mit DCOW und OCAT vollständiger ab. Diese Codes beschreiben alternative Anwendungsbereiche, keinen nachgewiesenen Milchkuhbestand und keine Pflicht zu gemischter Tierhaltung. Für die fehlenden Rinderbezüge wird keine spätere Wasserbüffel-/Kamelartenfassung herangezogen. Quelle: BY_07_14v2.pdf (doc-02), PDF-S. 13, 3.1 A – G31, Beweidung durch Schafe, Ziegen, Rinder oder Pferde."
+    },
+    {
+      "id": "cla-v10-3-b3381d700b1d14e2",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:DCOW",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2023-g32"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-193257898042c669"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "Die Maßnahme heißt ausdrücklich „Beweidung durch Rinder auf Almen/Alpen“ und wiederholt dies als Förderverpflichtung. GRAS allein lässt den zentralen Tierbezug weg. Die Handzuordnung GRAS-DCOW-OCAT bildet Grünland sowie die nicht weiter auf einen Nutzungszweig eingegrenzte Rindergruppe ab. DCOW/OCAT sind dabei mögliche Alternativen; aus der allgemeinen Rinderbezeichnung wird kein konkreter Milchkuhbestand behauptet. Eine im Text nicht enthaltene Beschränkung auf ausschließlich sonstige Rinder wird ebenfalls nicht unterstellt. Quelle: BY23_27.pdf (doc-01), PDF-S. 82, G32/D32, Förderverpflichtung."
+    },
+    {
+      "id": "cla-v10-3-4366ba128d4303d0",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:OCAT",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2023-g32"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-193257898042c669"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "Die Maßnahme heißt ausdrücklich „Beweidung durch Rinder auf Almen/Alpen“ und wiederholt dies als Förderverpflichtung. GRAS allein lässt den zentralen Tierbezug weg. Die Handzuordnung GRAS-DCOW-OCAT bildet Grünland sowie die nicht weiter auf einen Nutzungszweig eingegrenzte Rindergruppe ab. DCOW/OCAT sind dabei mögliche Alternativen; aus der allgemeinen Rinderbezeichnung wird kein konkreter Milchkuhbestand behauptet. Eine im Text nicht enthaltene Beschränkung auf ausschließlich sonstige Rinder wird ebenfalls nicht unterstellt. Quelle: BY23_27.pdf (doc-01), PDF-S. 82, G32/D32, Förderverpflichtung."
+    },
+    {
+      "id": "cla-v10-3-78a1fc788e96d2a3",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:DCOW",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2007-g32-2012"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-31ac401330b87ff8"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "G32 betrifft ausdrücklich die Beweidung durch Rinder im alpinen Bereich; förderfähig sind Almen und Alpen. GRAS allein bildet die Flächenseite ab, unterschlägt aber die im Namen und in der Auflage benannte Tiergruppe. GRAS-DCOW-OCAT ist als möglicher Anwendungsbereich der offenen Rindergruppe vollständiger. Die Quelle legt hier keinen konkreten Milchkuhbestand fest; die Codes stehen für Rinderzweige als Alternativen, nicht für zusätzliche Haltungspflichten. Quelle: BY_07_14v2.pdf (doc-02), PDF-S. 13, 3.1 B – G32, Beweidung durch Rinder im alpinen Bereich."
+    },
+    {
+      "id": "cla-v10-3-cbd5f9f52944e67f",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:OCAT",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2007-g32-2012"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-31ac401330b87ff8"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "G32 betrifft ausdrücklich die Beweidung durch Rinder im alpinen Bereich; förderfähig sind Almen und Alpen. GRAS allein bildet die Flächenseite ab, unterschlägt aber die im Namen und in der Auflage benannte Tiergruppe. GRAS-DCOW-OCAT ist als möglicher Anwendungsbereich der offenen Rindergruppe vollständiger. Die Quelle legt hier keinen konkreten Milchkuhbestand fest; die Codes stehen für Rinderzweige als Alternativen, nicht für zusätzliche Haltungspflichten. Quelle: BY_07_14v2.pdf (doc-02), PDF-S. 13, 3.1 B – G32, Beweidung durch Rinder im alpinen Bereich."
+    },
+    {
+      "id": "cla-v10-3-ad65a55244a2ef87",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:OANI",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2007-g44-2012"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "fact-a-d120bd2e663b9028",
+        "a-da0df5fde8e718a0",
+        "a-27fac204d07acd8a"
+      ],
+      "rule_context": [],
+      "facet_terms": {
+        "action": [
+          {
+            "id": "action:stock_fish",
+            "label": "Fische besetzen"
+          }
+        ],
+        "object": [
+          {
+            "id": "object:fish_stock",
+            "label": "Fischbestand"
+          }
+        ],
+        "species": [
+          {
+            "id": "species:fish",
+            "label": "Fische"
+          }
+        ]
+      },
+      "rationale": "G44 heißt „Vollständiger Nutzungsverzicht in Teichen“ und verlangt ausdrücklich den Verzicht auf den Besatz von Fischen; gefördert werden unbewirtschaftete Teichflächen. OANI bildet den unmittelbar geregelten Fischereibezug ab, während die leere Deja-METT-Zuordnung ihn ausblendet. Die Bevorzugung gilt für eine inhaltsbezogene Kategorie, einschließlich Nutzungseinschränkungen. OANI bedeutet hier ausdrücklich nicht, dass Fischbesatz vorgeschrieben oder erlaubt wäre. Würde das Schema ausschließlich aktuell betriebene Tierproduktion erfassen, wäre die leere Zuordnung alternativ erklärbar; diese Modellierungsregel steht nicht in der Maßnahmen-PDF. Quelle: BY_07_14v2.pdf (doc-02), PDF-S. 14, 4.2 G44, Fischbesatzverzicht und nicht bewirtschaftete Teichflächen.",
+      "requirement_id": "req-2fa452060b75d11d",
+      "fact_id": "fact-3a8d7873932ae814"
+    },
+    {
+      "id": "cla-v10-3-89586989918ec8b0",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:OANI",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2023-g45"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "fact-a-4ef71e0f536b7e21",
+        "a-b8413109495d724e"
+      ],
+      "rule_context": [],
+      "facet_terms": {
+        "action": [
+          {
+            "id": "action:stock_fish",
+            "label": "Fische besetzen"
+          }
+        ],
+        "object": [
+          {
+            "id": "object:fish_stock",
+            "label": "Fischbestand"
+          }
+        ],
+        "species": [
+          {
+            "id": "species:fish",
+            "label": "Fische"
+          }
+        ]
+      },
+      "rationale": "G45 enthält unmittelbar den Verzicht auf Fischbesatz sowie ein Fütterungsverbot und fördert unbewirtschaftete Teichflächen. Für die hier geprüfte inhaltsbezogene Flächen-/Tierkategorie ist OANI daher treffender: Die Maßnahme regelt die Aufgabe bzw. Unterlassung der Nutzung von Fischen. Das ist keine positive Aussage über einen vorhandenen oder erlaubten Fischbestand. Deja METT scheint nur positive Nutzung als Kategorienbeleg zu übernehmen und verliert dadurch den ausdrücklich geregelten Tierbezug. Unter einer abweichenden, ausschließlich aktuelle Tierproduktion erfassenden Auslegung wäre eine leere Zuordnung vertretbar; diese engere Auslegung ist nicht im eigentlichen PDF-Text vorgegeben. Quelle: BY23_27.pdf (doc-01), PDF-S. 84, G45, vollständiger Nutzungsverzicht, Fischbesatz und Fütterung.",
+      "requirement_id": "req-f436b67acbcae43b",
+      "fact_id": "fact-704b3de8e1022e25"
+    },
+    {
+      "id": "cla-v10-3-db2e1b4f8031621e",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:DCOW",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2014-h31-2015"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-e9aa59f145e813fc"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "Die gemeinsame Grundleistung H31/F31 erlaubt ausdrücklich Beweidung durch Schafe, Rinder einschließlich Wasserbüffeln oder Pferde einschließlich Eseln. GRAS, SHGT, OCAT und OANI sind daher richtig; bei H31 fehlt Deja METT jedoch DCOW. Der Wortlaut beschränkt „Rinder“ nicht auf Wasserbüffel oder andere Nichtmilchrinder. Für die nicht weiter eingeschränkte mögliche Rinderbeweidung sind die beiden Teilkategorien DCOW und OCAT nebeneinander sachgerechter als die Beschränkung auf OCAT. Damit wird keine Milchproduktion vorgeschrieben und auch nicht behauptet, alle Tiergruppen würden gleichzeitig gehalten. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 39, 3.1 A – Beweidung durch Schafe, Rinder einschließlich Wasserbüffel oder Pferde einschließlich Esel – H31/F31 (H31)."
+    },
+    {
+      "id": "cla-v10-3-899e76c121b8f120",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:DCOW",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2014-h32-2015"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-391c8a8e1581bb6a"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "H32 ist im gemeinsamen Abschnitt H32/F32 ausdrücklich als „Beweidung durch Rinder auf Almen/Alpen“ bezeichnet. Neben GRAS ist damit ein Rinderbezug eindeutig; Deja METT lässt ihn vollständig weg. Da die Quelle innerhalb der Rinder weder Milchtiere noch sonstige Rinder ausschließt, sind DCOW und OCAT als alternative Unterteilung dieser allgemeinen Rindergruppe angemessen. Das Mitführen anderer Tierarten in geringer Zahl wird zwar erlaubt, aber ohne Artbezeichnung: Daraus werden keine weiteren Tiercodes abgeleitet. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 39, 3.1 B – Beweidung durch Rinder auf Almen/Alpen – H32/F32 (H32)."
+    },
+    {
+      "id": "cla-v10-3-34d3afb24a2b8403",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:OCAT",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2014-h32-2015"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-391c8a8e1581bb6a"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "H32 ist im gemeinsamen Abschnitt H32/F32 ausdrücklich als „Beweidung durch Rinder auf Almen/Alpen“ bezeichnet. Neben GRAS ist damit ein Rinderbezug eindeutig; Deja METT lässt ihn vollständig weg. Da die Quelle innerhalb der Rinder weder Milchtiere noch sonstige Rinder ausschließt, sind DCOW und OCAT als alternative Unterteilung dieser allgemeinen Rindergruppe angemessen. Das Mitführen anderer Tierarten in geringer Zahl wird zwar erlaubt, aber ohne Artbezeichnung: Daraus werden keine weiteren Tiercodes abgeleitet. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 39, 3.1 B – Beweidung durch Rinder auf Almen/Alpen – H32/F32 (H32)."
+    },
+    {
+      "id": "cla-v10-3-6f1c2ff2be8d344f",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:OPRM",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "nw-2014-aum-d"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-0ff5349e78073d31"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "Nummer 10.2.1 erlaubt Blüh- und Schonstreifen beziehungsweise -flächen ausdrücklich auf „Acker- oder Dauerkulturfläche“ des Betriebs. Die Beschränkung in Deja METT auf ARAB lässt damit eine ausdrücklich zugelassene Flächengruppe aus. Die Handcodes ORCH/VINE/OPRM bilden neben ARAB die in der bereitgestellten Codeliste unterschiedenen nicht-olivenbezogenen Dauerkulturgruppen ab und sind insoweit näher am allgemeinen Geltungsbereich. Die PDF nennt Obst, Wein und einzelne sonstige Dauerkulturen an dieser Stelle nicht separat; die Bewertung betrifft die offene Zulassung der Obergruppe, nicht einen Nachweis, dass alle drei Kulturen tatsächlich teilnehmen. Quelle: NW_AUM_2015_Konsolidiert_bis_2021-11-12.pdf (doc-10), PDF-S. 13, 10 D) Anlage von Blüh- und Schonstreifen, insbesondere 10.2.1."
+    },
+    {
+      "id": "cla-v10-3-0d4faf594c20d6da",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:ORCH",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "nw-2014-aum-d"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-0ff5349e78073d31"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "Nummer 10.2.1 erlaubt Blüh- und Schonstreifen beziehungsweise -flächen ausdrücklich auf „Acker- oder Dauerkulturfläche“ des Betriebs. Die Beschränkung in Deja METT auf ARAB lässt damit eine ausdrücklich zugelassene Flächengruppe aus. Die Handcodes ORCH/VINE/OPRM bilden neben ARAB die in der bereitgestellten Codeliste unterschiedenen nicht-olivenbezogenen Dauerkulturgruppen ab und sind insoweit näher am allgemeinen Geltungsbereich. Die PDF nennt Obst, Wein und einzelne sonstige Dauerkulturen an dieser Stelle nicht separat; die Bewertung betrifft die offene Zulassung der Obergruppe, nicht einen Nachweis, dass alle drei Kulturen tatsächlich teilnehmen. Quelle: NW_AUM_2015_Konsolidiert_bis_2021-11-12.pdf (doc-10), PDF-S. 13, 10 D) Anlage von Blüh- und Schonstreifen, insbesondere 10.2.1."
+    },
+    {
+      "id": "cla-v10-3-b124b1eff752ffb1",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:VINE",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "nw-2014-aum-d"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-0ff5349e78073d31"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "Nummer 10.2.1 erlaubt Blüh- und Schonstreifen beziehungsweise -flächen ausdrücklich auf „Acker- oder Dauerkulturfläche“ des Betriebs. Die Beschränkung in Deja METT auf ARAB lässt damit eine ausdrücklich zugelassene Flächengruppe aus. Die Handcodes ORCH/VINE/OPRM bilden neben ARAB die in der bereitgestellten Codeliste unterschiedenen nicht-olivenbezogenen Dauerkulturgruppen ab und sind insoweit näher am allgemeinen Geltungsbereich. Die PDF nennt Obst, Wein und einzelne sonstige Dauerkulturen an dieser Stelle nicht separat; die Bewertung betrifft die offene Zulassung der Obergruppe, nicht einen Nachweis, dass alle drei Kulturen tatsächlich teilnehmen. Quelle: NW_AUM_2015_Konsolidiert_bis_2021-11-12.pdf (doc-10), PDF-S. 13, 10 D) Anlage von Blüh- und Schonstreifen, insbesondere 10.2.1."
+    },
+    {
+      "id": "cla-v10-3-a4a8ad92a9f9ca0b",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:OPRM",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "nw-2023-aum-e"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-bc68e6fe10d13e14"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "Nummer 11.2.1 erlaubt die Anlage mehrjähriger Buntbrachen ausdrücklich auf „Acker- oder Dauerkulturfläche“ des Betriebs. ARAB allein in Deja METT ist deshalb zu eng. Die Handzuordnung berücksichtigt mit ORCH/VINE/OPRM zusätzlich die in der vorgegebenen Liste unterschiedenen üblichen Dauerkulturgruppen und ist insoweit näher am offenen Geltungsbereich. Das ist eine Zuordnung zur zulässigen Obergruppe Dauerkulturen, kein wörtlicher Nachweis, dass Obstplantagen, Weinberge und jede sonstige Dauerkultur an dieser Stelle einzeln genannt oder tatsächlich bewilligt wurden. Quelle: NW_AUM_2023_2027_Stand_2025-04-24.pdf (doc-15), PDF-S. 12, 11 E) Anlage mehrjähriger Buntbrachen, insbesondere 11.2.1."
+    },
+    {
+      "id": "cla-v10-3-a741823c9a031ad3",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:ORCH",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "nw-2023-aum-e"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-bc68e6fe10d13e14"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "Nummer 11.2.1 erlaubt die Anlage mehrjähriger Buntbrachen ausdrücklich auf „Acker- oder Dauerkulturfläche“ des Betriebs. ARAB allein in Deja METT ist deshalb zu eng. Die Handzuordnung berücksichtigt mit ORCH/VINE/OPRM zusätzlich die in der vorgegebenen Liste unterschiedenen üblichen Dauerkulturgruppen und ist insoweit näher am offenen Geltungsbereich. Das ist eine Zuordnung zur zulässigen Obergruppe Dauerkulturen, kein wörtlicher Nachweis, dass Obstplantagen, Weinberge und jede sonstige Dauerkultur an dieser Stelle einzeln genannt oder tatsächlich bewilligt wurden. Quelle: NW_AUM_2023_2027_Stand_2025-04-24.pdf (doc-15), PDF-S. 12, 11 E) Anlage mehrjähriger Buntbrachen, insbesondere 11.2.1."
+    },
+    {
+      "id": "cla-v10-3-806cd17cf8045143",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:VINE",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "nw-2023-aum-e"
+      ],
+      "facet_fact_ids": [],
+      "status": "mapped-verified",
+      "source_refs": [
+        "a-bc68e6fe10d13e14"
+      ],
+      "rule_context": [],
+      "facet_terms": {},
+      "rationale": "Nummer 11.2.1 erlaubt die Anlage mehrjähriger Buntbrachen ausdrücklich auf „Acker- oder Dauerkulturfläche“ des Betriebs. ARAB allein in Deja METT ist deshalb zu eng. Die Handzuordnung berücksichtigt mit ORCH/VINE/OPRM zusätzlich die in der vorgegebenen Liste unterschiedenen üblichen Dauerkulturgruppen und ist insoweit näher am offenen Geltungsbereich. Das ist eine Zuordnung zur zulässigen Obergruppe Dauerkulturen, kein wörtlicher Nachweis, dass Obstplantagen, Weinberge und jede sonstige Dauerkultur an dieser Stelle einzeln genannt oder tatsächlich bewilligt wurden. Quelle: NW_AUM_2023_2027_Stand_2025-04-24.pdf (doc-15), PDF-S. 12, 11 E) Anlage mehrjähriger Buntbrachen, insbesondere 11.2.1."
     }
   ],
   "reviewed_fact_bundles": [

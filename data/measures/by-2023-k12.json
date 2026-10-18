@@ -184,20 +184,46 @@
     },
     {
       "scheme": "jrc_csp",
-      "class_ids": [],
-      "status": "unresolved",
-      "rationale": "Noch keine hinreichend konkrete Kategorie aus den vorhandenen Belegen ableitbar. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet. Die Tiergruppe ist nicht hinreichend konkret belegt.",
-      "source_refs": [
-        "a-85853e41f3c31e43"
+      "class_ids": [
+        "jrc-csp:ARAB",
+        "jrc-csp:GRAS"
       ],
-      "evidence_by_class": [],
+      "status": "mapped-verified",
+      "rationale": "Die PDF nennt für K12 ausdrücklich Grünlandflächen und Ackerfutter als förderfähige Flächen. Damit sind mindestens GRAS und ARAB belegt; Deja METT lässt diese beiden Flächenkategorien vollständig offen. Die Handzuordnung erfasst GRAS, lässt ARAB jedoch ebenfalls weg und ergänzt DCOW und SHGT, obwohl die Auflage nur Milcherzeuger verlangt und keine Tierarten benennt. Aus „Heumilch“ wird ohne Tierartenbeleg weder ausschließlich Kuhmilch noch zusätzlich Schaf-/Ziegenmilch abgeleitet. Quellennahe Mindestkorrektur: ARAB-GRAS; die konkreten Milchtiere bleiben ungeklärt. Quelle: BY23_27.pdf (doc-01), PDF-S. 64, K12, Antragsberechtigung und Höhe der Zuwendung.",
+      "source_refs": [
+        "a-85853e41f3c31e43",
+        "a-v5-byc-cf38e8ab3941884c",
+        "a-0f3341190b419d02"
+      ],
+      "evidence_by_class": [
+        {
+          "class_id": "jrc-csp:ARAB",
+          "source_refs": [
+            "a-v5-byc-cf38e8ab3941884c",
+            "a-0f3341190b419d02"
+          ],
+          "evidence_selection": "approved_edition_specific_pdf_review",
+          "rationale": "Die PDF nennt für K12 ausdrücklich Grünlandflächen und Ackerfutter als förderfähige Flächen. Damit sind mindestens GRAS und ARAB belegt; Deja METT lässt diese beiden Flächenkategorien vollständig offen. Die Handzuordnung erfasst GRAS, lässt ARAB jedoch ebenfalls weg und ergänzt DCOW und SHGT, obwohl die Auflage nur Milcherzeuger verlangt und keine Tierarten benennt. Aus „Heumilch“ wird ohne Tierartenbeleg weder ausschließlich Kuhmilch noch zusätzlich Schaf-/Ziegenmilch abgeleitet. Quellennahe Mindestkorrektur: ARAB-GRAS; die konkreten Milchtiere bleiben ungeklärt. Quelle: BY23_27.pdf (doc-01), PDF-S. 64, K12, Antragsberechtigung und Höhe der Zuwendung."
+        },
+        {
+          "class_id": "jrc-csp:GRAS",
+          "source_refs": [
+            "a-v5-byc-cf38e8ab3941884c",
+            "a-0f3341190b419d02"
+          ],
+          "evidence_selection": "approved_edition_specific_pdf_review",
+          "rationale": "Die PDF nennt für K12 ausdrücklich Grünlandflächen und Ackerfutter als förderfähige Flächen. Damit sind mindestens GRAS und ARAB belegt; Deja METT lässt diese beiden Flächenkategorien vollständig offen. Die Handzuordnung erfasst GRAS, lässt ARAB jedoch ebenfalls weg und ergänzt DCOW und SHGT, obwohl die Auflage nur Milcherzeuger verlangt und keine Tierarten benennt. Aus „Heumilch“ wird ohne Tierartenbeleg weder ausschließlich Kuhmilch noch zusätzlich Schaf-/Ziegenmilch abgeleitet. Quellennahe Mindestkorrektur: ARAB-GRAS; die konkreten Milchtiere bleiben ungeklärt. Quelle: BY23_27.pdf (doc-01), PDF-S. 64, K12, Antragsberechtigung und Höhe der Zuwendung."
+        }
+      ],
       "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
       "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "source_bound_classification_index_v8",
-      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit.",
-      "unresolved_details": [
-        "Die Tiergruppe ist nicht hinreichend konkret belegt."
-      ]
+      "method": "user_approved_pdf_review_v10_3",
+      "scope": "Belegter Gegenstands- bzw. möglicher Anwendungsbereich einschließlich benannter Alternativen und Verbote. Keine Behauptung tatsächlich gehaltener Tierbestände oder einer gleichzeitigen Nutzung aller Kategorien.",
+      "approval": {
+        "decision": "Beide zu korrigieren",
+        "release": "10.3.0",
+        "approved_by_user": true
+      }
     }
   ],
   "animal_source_refs": {},

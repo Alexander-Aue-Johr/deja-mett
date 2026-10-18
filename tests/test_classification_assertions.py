@@ -85,7 +85,10 @@ class ClassificationAssertionsV8Tests(unittest.TestCase):
         self.assertFalse(any('jrc-csp:OPOU' in c['class_ids'] or 'jrc-csp:HENS' in c['class_ids'] for m in self.measures for c in m['classifications']))
         self.assertFalse(self.assertions('jrc-csp:OPOU'))
         t10=next(c for c in self.measure_map['by-2023-t10']['classifications'] if c['scheme']=='jrc_csp')
-        self.assertEqual([],t10['class_ids']);self.assertEqual('unresolved',t10['status'])
+        # Approved review: T10 explicitly says only cattle; not inferred from GV.
+        self.assertEqual({'jrc-csp:GRAS','jrc-csp:DCOW','jrc-csp:OCAT'},set(t10['class_ids']))
+        self.assertEqual('mapped-verified',t10['status'])
+        self.assertTrue(t10['approval']['approved_by_user'])
 
     def test_typed_animal_facets_remain_within_selected_animal_class(self):
         for a in self.assertions('jrc-csp:OCAT'):

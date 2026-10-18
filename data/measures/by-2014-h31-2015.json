@@ -230,25 +230,35 @@
     {
       "scheme": "jrc_csp",
       "class_ids": [
+        "jrc-csp:DCOW",
         "jrc-csp:GRAS",
         "jrc-csp:OANI",
         "jrc-csp:OCAT",
         "jrc-csp:SHGT"
       ],
-      "status": "proposed",
-      "rationale": "Vorschlag aus ausdrücklich belegten Flächen- oder Tierkategorien. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet.",
+      "status": "mapped-verified",
+      "rationale": "Die gemeinsame Grundleistung H31/F31 erlaubt ausdrücklich Beweidung durch Schafe, Rinder einschließlich Wasserbüffeln oder Pferde einschließlich Eseln. GRAS, SHGT, OCAT und OANI sind daher richtig; bei H31 fehlt Deja METT jedoch DCOW. Der Wortlaut beschränkt „Rinder“ nicht auf Wasserbüffel oder andere Nichtmilchrinder. Für die nicht weiter eingeschränkte mögliche Rinderbeweidung sind die beiden Teilkategorien DCOW und OCAT nebeneinander sachgerechter als die Beschränkung auf OCAT. Damit wird keine Milchproduktion vorgeschrieben und auch nicht behauptet, alle Tiergruppen würden gleichzeitig gehalten. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 39, 3.1 A – Beweidung durch Schafe, Rinder einschließlich Wasserbüffel oder Pferde einschließlich Esel – H31/F31 (H31).",
       "source_refs": [
         "a-765f06a802b47db4",
         "a-e9aa59f145e813fc"
       ],
       "evidence_by_class": [
         {
+          "class_id": "jrc-csp:DCOW",
+          "source_refs": [
+            "a-e9aa59f145e813fc"
+          ],
+          "evidence_selection": "approved_edition_specific_pdf_review",
+          "rationale": "Die gemeinsame Grundleistung H31/F31 erlaubt ausdrücklich Beweidung durch Schafe, Rinder einschließlich Wasserbüffeln oder Pferde einschließlich Eseln. GRAS, SHGT, OCAT und OANI sind daher richtig; bei H31 fehlt Deja METT jedoch DCOW. Der Wortlaut beschränkt „Rinder“ nicht auf Wasserbüffel oder andere Nichtmilchrinder. Für die nicht weiter eingeschränkte mögliche Rinderbeweidung sind die beiden Teilkategorien DCOW und OCAT nebeneinander sachgerechter als die Beschränkung auf OCAT. Damit wird keine Milchproduktion vorgeschrieben und auch nicht behauptet, alle Tiergruppen würden gleichzeitig gehalten. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 39, 3.1 A – Beweidung durch Schafe, Rinder einschließlich Wasserbüffel oder Pferde einschließlich Esel – H31/F31 (H31)."
+        },
+        {
           "class_id": "jrc-csp:GRAS",
           "source_refs": [
-            "a-765f06a802b47db4"
+            "a-765f06a802b47db4",
+            "a-e9aa59f145e813fc"
           ],
-          "evidence_selection": "explicit_category_source",
-          "rationale": "Belegter Anwendungsbereich der vorhandenen CAPRI-Zuordnung, in die JRC-CSP-Kategorie übertragen."
+          "evidence_selection": "approved_edition_specific_pdf_review",
+          "rationale": "Die gemeinsame Grundleistung H31/F31 erlaubt ausdrücklich Beweidung durch Schafe, Rinder einschließlich Wasserbüffeln oder Pferde einschließlich Eseln. GRAS, SHGT, OCAT und OANI sind daher richtig; bei H31 fehlt Deja METT jedoch DCOW. Der Wortlaut beschränkt „Rinder“ nicht auf Wasserbüffel oder andere Nichtmilchrinder. Für die nicht weiter eingeschränkte mögliche Rinderbeweidung sind die beiden Teilkategorien DCOW und OCAT nebeneinander sachgerechter als die Beschränkung auf OCAT. Damit wird keine Milchproduktion vorgeschrieben und auch nicht behauptet, alle Tiergruppen würden gleichzeitig gehalten. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 39, 3.1 A – Beweidung durch Schafe, Rinder einschließlich Wasserbüffel oder Pferde einschließlich Esel – H31/F31 (H31)."
         },
         {
           "class_id": "jrc-csp:OANI",
@@ -256,30 +266,36 @@
             "a-765f06a802b47db4",
             "a-e9aa59f145e813fc"
           ],
-          "evidence_selection": "explicit_category_source",
-          "rationale": "Belegter Anwendungsbereich der vorhandenen CAPRI-Zuordnung, in die JRC-CSP-Kategorie übertragen. Die eigene vollständige Originalzeile nennt Pferde einschließlich Esel. Die vorhandene OANI-Kategorie erhält dafür die konkret belegten Tierarten, ohne eine neue Pflicht zu erzeugen."
+          "evidence_selection": "approved_edition_specific_pdf_review",
+          "rationale": "Die gemeinsame Grundleistung H31/F31 erlaubt ausdrücklich Beweidung durch Schafe, Rinder einschließlich Wasserbüffeln oder Pferde einschließlich Eseln. GRAS, SHGT, OCAT und OANI sind daher richtig; bei H31 fehlt Deja METT jedoch DCOW. Der Wortlaut beschränkt „Rinder“ nicht auf Wasserbüffel oder andere Nichtmilchrinder. Für die nicht weiter eingeschränkte mögliche Rinderbeweidung sind die beiden Teilkategorien DCOW und OCAT nebeneinander sachgerechter als die Beschränkung auf OCAT. Damit wird keine Milchproduktion vorgeschrieben und auch nicht behauptet, alle Tiergruppen würden gleichzeitig gehalten. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 39, 3.1 A – Beweidung durch Schafe, Rinder einschließlich Wasserbüffel oder Pferde einschließlich Esel – H31/F31 (H31)."
         },
         {
           "class_id": "jrc-csp:OCAT",
           "source_refs": [
             "a-e9aa59f145e813fc"
           ],
-          "evidence_selection": "explicit_category_source",
-          "rationale": "Belegter Anwendungsbereich der vorhandenen CAPRI-Zuordnung, in die JRC-CSP-Kategorie übertragen. Die Hauptleistung nennt Rinder einschließlich Wasserbüffel sowie Pferde einschließlich Esel. Die Tierart Wasserbüffel ist bereits suchbar; BUFF und OCAT fehlen. Quellenverweise für Wasserbüffel und Esel an der vollständigen Originalzeile ergänzen."
+          "evidence_selection": "approved_edition_specific_pdf_review",
+          "rationale": "Die gemeinsame Grundleistung H31/F31 erlaubt ausdrücklich Beweidung durch Schafe, Rinder einschließlich Wasserbüffeln oder Pferde einschließlich Eseln. GRAS, SHGT, OCAT und OANI sind daher richtig; bei H31 fehlt Deja METT jedoch DCOW. Der Wortlaut beschränkt „Rinder“ nicht auf Wasserbüffel oder andere Nichtmilchrinder. Für die nicht weiter eingeschränkte mögliche Rinderbeweidung sind die beiden Teilkategorien DCOW und OCAT nebeneinander sachgerechter als die Beschränkung auf OCAT. Damit wird keine Milchproduktion vorgeschrieben und auch nicht behauptet, alle Tiergruppen würden gleichzeitig gehalten. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 39, 3.1 A – Beweidung durch Schafe, Rinder einschließlich Wasserbüffel oder Pferde einschließlich Esel – H31/F31 (H31)."
         },
         {
           "class_id": "jrc-csp:SHGT",
           "source_refs": [
-            "a-765f06a802b47db4"
+            "a-765f06a802b47db4",
+            "a-e9aa59f145e813fc"
           ],
-          "evidence_selection": "explicit_category_source",
-          "rationale": "Belegter Anwendungsbereich der vorhandenen CAPRI-Zuordnung, in die JRC-CSP-Kategorie übertragen."
+          "evidence_selection": "approved_edition_specific_pdf_review",
+          "rationale": "Die gemeinsame Grundleistung H31/F31 erlaubt ausdrücklich Beweidung durch Schafe, Rinder einschließlich Wasserbüffeln oder Pferde einschließlich Eseln. GRAS, SHGT, OCAT und OANI sind daher richtig; bei H31 fehlt Deja METT jedoch DCOW. Der Wortlaut beschränkt „Rinder“ nicht auf Wasserbüffel oder andere Nichtmilchrinder. Für die nicht weiter eingeschränkte mögliche Rinderbeweidung sind die beiden Teilkategorien DCOW und OCAT nebeneinander sachgerechter als die Beschränkung auf OCAT. Damit wird keine Milchproduktion vorgeschrieben und auch nicht behauptet, alle Tiergruppen würden gleichzeitig gehalten. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 39, 3.1 A – Beweidung durch Schafe, Rinder einschließlich Wasserbüffel oder Pferde einschließlich Esel – H31/F31 (H31)."
         }
       ],
       "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
       "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "source_bound_classification_index_v8",
-      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit."
+      "method": "user_approved_pdf_review_v10_3",
+      "scope": "Belegter Gegenstands- bzw. möglicher Anwendungsbereich einschließlich benannter Alternativen und Verbote. Keine Behauptung tatsächlich gehaltener Tierbestände oder einer gleichzeitigen Nutzung aller Kategorien.",
+      "approval": {
+        "decision": "Handzuordnung",
+        "release": "10.3.0",
+        "approved_by_user": true
+      }
     }
   ],
   "animal_source_refs": {

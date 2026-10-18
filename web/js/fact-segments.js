@@ -62,6 +62,11 @@ export function factSegments(fact){
  if(hasScalar)addValue(fact.value,['value']);
  if(fact.max_value!=null)addValue(fact.max_value,['max_value'],date?'bis ':'und ');
  if(fact.unit&&!date&&!year)add(UNIT_LABELS[fact.unit]||fact.unit,'/unit',{kind:'unit'});
+ // Animal qualifiers belong to this fact and must not disappear behind a
+ // generic action label. Every segment targets an actual stored JSON field.
+ const speciesField=Array.isArray(fact.animal_labels)&&fact.animal_labels.length?'animal_labels':'animal_types';
+ const species=fact[speciesField];
+ if(Array.isArray(species)&&species.length)species.forEach((value,index)=>named(value,[speciesField,index],index?'':'Tierart: ',{kind:'species'}));
  const aggregation=fact.aggregation;
  if(aggregation)named(aggregation,['aggregation']);
  // Keep ordinary timing and frequency qualifications visible, with their own paths.
@@ -83,7 +88,10 @@ export function factSegments(fact){
  const actionData=fact.action&&typeof fact.action==='object'?fact.action:{};
  for(const [key,prefix] of [['target','Gegenstand: '],['recipient','Empfänger: '],['actor','Zuständig: '],['method','Verfahren: ']]){
   if(own(actionData,key))named(actionData[key],['action',key],prefix);
-  else if(own(fact,key))named(fact[key],[key],prefix);
+  else if(own(fact,key)){
+   const methodLabel=key==='method'?(labelKey(fact.method)?fact.method[labelKey(fact.method)]:fact.method):null;
+   if(!methodLabel||!String(fact.subject?.label||'').toLocaleLowerCase('de').includes(String(methodLabel).toLocaleLowerCase('de')))named(fact[key],[key],prefix);
+  }
  }
  if(fact.communication?.form&&!actionData.method&&!fact.method)named(fact.communication.form,['communication','form'],'Form: ');
  // These qualifiers were already visible in the complete fact label. Keep them

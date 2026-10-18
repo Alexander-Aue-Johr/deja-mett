@@ -166,20 +166,34 @@
     },
     {
       "scheme": "jrc_csp",
-      "class_ids": [],
-      "status": "unresolved",
-      "rationale": "Noch keine hinreichend konkrete Kategorie aus den vorhandenen Belegen ableitbar. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet. Eine Teichfläche allein begründet keine positive Zuordnung zu einer Tierkategorie.",
-      "source_refs": [
-        "a-c2b0aa43e36c2b28"
+      "class_ids": [
+        "jrc-csp:OANI"
       ],
-      "evidence_by_class": [],
+      "status": "mapped-verified",
+      "rationale": "Die ausgewählte Fassung benennt A48 als „Extensive Teichwirtschaft“ und fördert Teichfläche. OANI ist als sektoraler Bezug zu teichwirtschaftlich genutzten Fischen näher am Fördergegenstand als eine vollständig leere Flächen-/Tierzuordnung. Das in der PDF ausdrücklich verwiesene eigene Merkblatt ist nicht enthalten; deshalb bleibt die Einschätzung auf die grobe Kategorie beschränkt. Konkrete Arten, Besatzdichten oder Nutzungspflichten werden nicht aus dem Titel erfunden. Quelle: BY_07_14v2.pdf (doc-02), PDF-S. 10, 4.4 Extensive Teichwirtschaft – A48.",
+      "source_refs": [
+        "a-c2b0aa43e36c2b28",
+        "a-aa8dd45323dff846"
+      ],
+      "evidence_by_class": [
+        {
+          "class_id": "jrc-csp:OANI",
+          "source_refs": [
+            "a-aa8dd45323dff846"
+          ],
+          "evidence_selection": "approved_edition_specific_pdf_review",
+          "rationale": "Die ausgewählte Fassung benennt A48 als „Extensive Teichwirtschaft“ und fördert Teichfläche. OANI ist als sektoraler Bezug zu teichwirtschaftlich genutzten Fischen näher am Fördergegenstand als eine vollständig leere Flächen-/Tierzuordnung. Das in der PDF ausdrücklich verwiesene eigene Merkblatt ist nicht enthalten; deshalb bleibt die Einschätzung auf die grobe Kategorie beschränkt. Konkrete Arten, Besatzdichten oder Nutzungspflichten werden nicht aus dem Titel erfunden. Quelle: BY_07_14v2.pdf (doc-02), PDF-S. 10, 4.4 Extensive Teichwirtschaft – A48."
+        }
+      ],
       "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
       "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "source_bound_classification_index_v8",
-      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit.",
-      "unresolved_details": [
-        "Eine Teichfläche allein begründet keine positive Zuordnung zu einer Tierkategorie."
-      ]
+      "method": "user_approved_pdf_review_v10_3",
+      "scope": "Belegter Gegenstands- bzw. möglicher Anwendungsbereich einschließlich benannter Alternativen und Verbote. Keine Behauptung tatsächlich gehaltener Tierbestände oder einer gleichzeitigen Nutzung aller Kategorien.",
+      "approval": {
+        "decision": "Handzuordnung",
+        "release": "10.3.0",
+        "approved_by_user": true
+      }
     }
   ],
   "animal_source_refs": {},
