@@ -1,10 +1,13 @@
 /** Pure catalogue queries. Monetary bases and biological units remain distinct. */
 import {prepareRequirementScopes} from './requirement-scope.js';
 import {createFilterEngine} from './filter-model.js';
+import {createClassificationEngine,CLASSIFICATION_SCHEMES,normalizeClassificationFacets} from './classification-model.js';
+import {factText} from './semantics.js';
 import {isActiveRequirement,prepareRequirementHistory} from './requirement-lifecycle.js';
 export {isActiveRequirement} from './requirement-lifecycle.js';
 export {requirementScope,partitionRequirements,REQUIREMENT_SCOPE_LABELS,REQUIREMENT_SCOPE_ORDER,activateRequirementTab} from './requirement-scope.js';
 export {factText,structuredRuleText,requirementStructuredView,evaluateAst,astFactIds,ruleFactIds} from './semantics.js';
+export {CLASSIFICATION_SCHEMES,normalizeClassificationFacets};
 export const DE = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 2 });
 export const UNIT_LABELS = { ha:'ha', ar:'ar', m2:'m²', head:'Tiere / Stück', animal:'Tier', rgv:'RGV', gv:'GV', 'rgv/ha':'RGV/ha', 'gv/ha':'GV/ha', tree:'Baum', m:'m', cm:'cm', mm:'mm', km:'km', operation:'Betrieb', percent:'%', cost:'förderfähige Kosten', day:'Tage', week:'Wochen', month:'Monate', year:'Jahre', date:'Datum', count:'Stück', hour:'Stunden', minute:'Minuten', 'kg/ha':'kg/ha', 'kgN/ha':'kg N/ha', 't/ha':'t/ha', m3:'m³', l:'Liter', 'tree/ha':'Bäume/ha', 'head/ha':'Tiere/ha', 'head/100m2':'Tiere/100 m²', kg:'kg', t:'t', 'kg/rgv':'kg/RGV', 'g/m2':'g/m²', 'kg/m3':'kg/m³', 'cut':'Schnitte', 'event':'Vorgänge', working_day:'Arbeitstage', EUR:'€', EMZ:'EMZ' };
 export const DIMENSIONS = { animal_count:'Tierzahl', animal_equivalent:'Großvieheinheiten', area:'Fläche', stocking_density:'Besatzdichte', date:'Datum', duration:'Dauer', percentage:'Anteil', length:'Länge / Breite', count:'Anzahl', frequency:'Häufigkeit', nutrient:'Nährstoffmenge', mass:'Masse', volume:'Volumen', crop_count:'Zahl der Hauptfruchtarten', crop_species_count:'Zahl der Hauptfruchtarten', soil_quality:'Ertragsmesszahl', application_count:'Zahl der Anträge', funding_amount:'Mindestförderbetrag', investment_amount:'Investitionsbetrag', distance:'Entfernung' };
@@ -68,10 +71,13 @@ export function valueSatisfies(c, input, unit=c.unit, mode='satisfies') {
   return c.predicate_role==='prohibited_window'?!result:result;
 }
 const semanticFilters=createFilterEngine({norm,valueSatisfies,constraintUnit,labels:{dimensions:DIMENSIONS,animals:ANIMALS,units:UNIT_LABELS}});
+const classificationFilters=createClassificationEngine({norm,factText,displayDate,filterMeasures,labels:{animals:ANIMALS,units:UNIT_LABELS}});
 export const {filterOptionLabel,createRule,normalizeRule,ruleIsActive,ruleExpressionSummary,ruleGroups,animalMatches,matchingRequirements,ruleOptions,sanitizeRule,normalizedSubjectParts}=semanticFilters;
+export const {classificationFacetOptions,classificationCodes,classificationEvidence}=classificationFilters;
 export function filterMeasures(measures, f) {
  const q=norm(f.q||'');
  const matchesRules=semanticFilters.compileRuleMatcher(f.rules||[]);
+ const matchesClasses=classificationFilters.compileMatcher(f);
  return measures.filter(m=>{
   if(f.region && m.region!==f.region)return false;
   if(f.period && m.period_id!==f.period)return false;
@@ -79,9 +85,7 @@ export function filterMeasures(measures, f) {
   if(f.edition && m.edition!==f.edition)return false;
   if(f.reviewStatus && !m.requirements.some(r=>(r.review?.status||'unreviewed')===f.reviewStatus))return false;
   if(q && !m._search.includes(q))return false;
-  if(f.capri && !m.classifications.some(c=>c.scheme==='capri'&&(c.class_ids||[]).includes(f.capri)&&(!f.classStatus||c.status===f.classStatus)))return false;
-  if(f.jrc && !m.classifications.some(c=>c.scheme==='jrc'&&(c.class_ids||[]).includes(f.jrc)&&(!f.classStatus||c.status===f.classStatus)))return false;
-  if(f.classStatus && !m.classifications.some(c=>c.status===f.classStatus))return false;
+  if(!matchesClasses(m))return false;
   const hasPaymentFilter=f.payKind||f.payBasis||f.payUnit||f.payPeriod||num(f.payMin)!=null||num(f.payMax)!=null;
   const paymentCandidates=f.payKind==='cap'?m.payments.filter(p=>p.kind==='cap'):f.payKind==='addon'?m.payments.filter(p=>p.kind==='addon'):f.payKind==='deduction'?m.payments.filter(p=>['deduction','reduction'].includes(p.kind)):mainPayments(m);
   if(hasPaymentFilter && !paymentCandidates.some(p=>{
@@ -102,7 +106,8 @@ export function prepareCatalogue(data) {
  const measures=data.measures.map(m=>({...m,requirements:(m.requirements||(m.requirement_ids||[]).map(id=>requirementMap.get(id)).filter(Boolean)).filter(isActiveRequirement),payments:m.payments||[],classifications:m.classifications||[],quality_notes:m.quality_notes||[]}));
  const requirementHistory=prepareRequirementHistory(data.requirements||[],measures);
  const applicability=prepareRequirementScopes(data,measures);
- for(const m of measures) m._search=norm([m.title,m.code,m.program,m.summary,...m.requirements.map(r=>r.text),...m.payments.map(p=>p.label),...m.classifications.flatMap(c=>c.class_ids||[])].join(' '));
+ classificationFilters.prepare(data,measures);
+ for(const m of measures) m._search=norm([m.title,m.code,m.program,m.summary,...m.requirements.map(r=>r.text),...m.payments.map(p=>p.label),...m.classifications.flatMap(c=>c.class_ids||[]),...CLASSIFICATION_SCHEMES.flatMap(s=>classificationCodes(m,s.id))].join(' '));
  const byId=new Map(measures.map(m=>[m.id,m]));
  const byDoc=new Map(data.documents.map(d=>[d.id,d]));
  const annotations=new Map(data.annotations.map(a=>[a.id,a]));

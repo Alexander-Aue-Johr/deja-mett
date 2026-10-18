@@ -242,6 +242,37 @@
         "a-8e4f54cda240cde1",
         "a-v5-nw-mirror-d3c6b61dac03d4"
       ]
+    },
+    {
+      "scheme": "jrc_csp",
+      "class_ids": [
+        "jrc-csp:GRAS"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag aus ausdrücklich belegten Flächen- oder Tierkategorien. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet.",
+      "source_refs": [
+        "a-3ccf8bde7451149e",
+        "a-6b25d5f016ba24c8",
+        "a-730aa5e69248d54b",
+        "a-fe2b682266de7734"
+      ],
+      "evidence_by_class": [
+        {
+          "class_id": "jrc-csp:GRAS",
+          "source_refs": [
+            "a-3ccf8bde7451149e",
+            "a-6b25d5f016ba24c8",
+            "a-730aa5e69248d54b",
+            "a-fe2b682266de7734"
+          ],
+          "evidence_selection": "explicit_category_source",
+          "rationale": "Belegter Anwendungsbereich der vorhandenen CAPRI-Zuordnung, in die JRC-CSP-Kategorie übertragen."
+        }
+      ],
+      "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
+      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
+      "method": "source_bound_classification_index_v8",
+      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit."
     }
   ],
   "animal_source_refs": {},

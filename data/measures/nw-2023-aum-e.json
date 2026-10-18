@@ -170,6 +170,36 @@
         "a-bc68e6fe10d13e14",
         "a-489c600f28c060a4"
       ]
+    },
+    {
+      "scheme": "jrc_csp",
+      "class_ids": [
+        "jrc-csp:ARAB"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag aus ausdrücklich belegten Flächen- oder Tierkategorien. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet. Dauerkulturen sind belegt, ihre konkrete JRC-CSP-Untergruppe ist nicht eindeutig benannt.",
+      "source_refs": [
+        "a-489c600f28c060a4",
+        "a-daa98a002094231d"
+      ],
+      "evidence_by_class": [
+        {
+          "class_id": "jrc-csp:ARAB",
+          "source_refs": [
+            "a-489c600f28c060a4",
+            "a-daa98a002094231d"
+          ],
+          "evidence_selection": "explicit_category_source",
+          "rationale": "Belegter Anwendungsbereich der vorhandenen CAPRI-Zuordnung, in die JRC-CSP-Kategorie übertragen."
+        }
+      ],
+      "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
+      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
+      "method": "source_bound_classification_index_v8",
+      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit.",
+      "unresolved_details": [
+        "Dauerkulturen sind belegt, ihre konkrete JRC-CSP-Untergruppe ist nicht eindeutig benannt."
+      ]
     }
   ],
   "animal_source_refs": {},

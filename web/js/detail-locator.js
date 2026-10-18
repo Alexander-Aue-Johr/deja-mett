@@ -1,6 +1,7 @@
 /** Stable, bidirectional addresses for dashboard fields and canonical JSON. */
 import {requirementStructuredView} from './semantics.js';
 import {requirementScope,activateRequirementTab} from './requirement-scope.js';
+import {CLASSIFICATION_SCHEMES} from './classification-model.js';
 
 const unique=xs=>[...new Set((xs||[]).filter(Boolean))];
 const key=(measureId,fieldId)=>`${measureId}\u0000${fieldId}`;
@@ -44,9 +45,14 @@ export function createDetailIndex(catalogue){
    (r.constraints||[]).forEach((c,i)=>{if(!c.fact_id)addRequirement(`constraint:${r.id}:${i}`,{file:reqFile,pointer:pointer+`/constraints/${i}`,kind:'constraint',label:c.context||c.subject,refs:c.source_refs||r.source_refs,section:'requirements',requirementId:r.id,anchorField:r.id});});
   }
   (m.classifications||[]).forEach((c,i)=>{
-   add(m.id,`classification-${c.scheme}`,{file,pointer:`/classifications/${i}`,kind:'classification',label:c.scheme.toUpperCase()+' · Zuordnung und Begründung',claim:c.rationale,refs:c.source_refs,section:'classifications'});
+   add(m.id,`classification-${c.scheme}`,{file,pointer:`/classifications/${i}`,kind:'classification',label:(CLASSIFICATION_SCHEMES.find(s=>s.id===c.scheme)?.label||c.scheme)+' · Zuordnung und Begründung',claim:c.rationale,refs:c.source_refs,section:'classifications'});
    (c.class_ids||[]).forEach((code,j)=>add(m.id,'classification-'+code,{file,pointer:`/classifications/${i}/class_ids/${j}`,kind:'classification',label:code,claim:code+' · '+c.rationale,refs:c.evidence_by_class?.find(e=>e.class_id===code)?.source_refs||c.source_refs,section:'classifications'}));
   });
+  for(const evidence of m._classificationEvidence||[]){
+   add(m.id,evidence.fieldId,{file:'data/classification_assertions.json',pointer:`/assertions/${evidence.assertion_index}`,
+    kind:'classification_assertion',label:evidence.code+' · '+evidence.claim,claim:evidence.claim,
+    refs:evidence.source_refs,section:'classifications',classificationScheme:evidence.scheme,classificationId:evidence.class_id});
+  }
   for(const r of catalogue.related?.get(m.id)||[]){
    add(m.id,r.id,{file:'data/relations.json',pointer:'/'+relIndex.get(r.id),kind:'relation',label:r.description,claim:r.description,refs:r.source_refs,section:['same_measure','successor'].includes(r.type)?'history':['extends','modifies'].includes(r.type)?'extensions':'combinations'});
   }
@@ -55,7 +61,7 @@ export function createDetailIndex(catalogue){
  catalogue.documents.forEach((d,i)=>add('',d.id,{file:'data/documents.json',pointer:'/'+i,kind:'document',label:d.title,refs:[]}));
  const targets=({measureId,annotationIds=[]})=>{
   const matches=new Map();for(const ref of annotationIds)for(const e of bySource.get(key(measureId,ref))||[])if(e.kind!=='measure')matches.set(e.fieldId,e);
-  const order={structured_fact:0,structured_rule:1,requirement:2,payment:3,code:4,title:5,summary:6,classification:7,relation:8};
+  const order={structured_fact:0,structured_rule:1,requirement:2,payment:3,code:4,title:5,summary:6,classification:7,classification_assertion:7,relation:8};
   return [...matches.values()].sort((a,b)=>(order[a.kind]??9)-(order[b.kind]??9)||a.label.localeCompare(b.label,'de'));
  };
  function resolve({measureId,fieldId,annotationIds,refs,kind,label,documentId}={}){

@@ -232,6 +232,55 @@
         "a-baca303bae016afd",
         "a-8b142a91ee09b6c2"
       ]
+    },
+    {
+      "scheme": "jrc_csp",
+      "class_ids": [
+        "jrc-csp:OANI"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag aus ausdrücklich belegten Flächen- oder Tierkategorien. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet.",
+      "source_refs": [
+        "fact-a-06d9dc518e4e2179",
+        "fact-a-5c96b4fb97fc7ddd",
+        "fact-a-725c6af96c7cc9a2",
+        "fact-a-8174235e93d7a04a",
+        "fact-a-92d1e319ecc0a410",
+        "fact-a-9b58e91a190c8f72",
+        "fact-a-ab6c043bebd0c701",
+        "fact-a-c1ca47a1d63658a4",
+        "fact-a-d5f2a8d884155b06",
+        "fact-a-d5fc804f143c0564",
+        "fact-a-e807c99f6f384667",
+        "fact-a-f0fb1e786ecf0792",
+        "fact-a-f5adcfab7c6905b8"
+      ],
+      "evidence_by_class": [
+        {
+          "class_id": "jrc-csp:OANI",
+          "source_refs": [
+            "fact-a-06d9dc518e4e2179",
+            "fact-a-5c96b4fb97fc7ddd",
+            "fact-a-725c6af96c7cc9a2",
+            "fact-a-8174235e93d7a04a",
+            "fact-a-92d1e319ecc0a410",
+            "fact-a-9b58e91a190c8f72",
+            "fact-a-ab6c043bebd0c701",
+            "fact-a-c1ca47a1d63658a4",
+            "fact-a-d5f2a8d884155b06",
+            "fact-a-d5fc804f143c0564",
+            "fact-a-e807c99f6f384667",
+            "fact-a-f0fb1e786ecf0792",
+            "fact-a-f5adcfab7c6905b8"
+          ],
+          "evidence_selection": "explicit_category_source",
+          "rationale": "Konkrete Tierart in einer maßnahmenbezogenen Haltungs-, Besatz- oder Nutzungsvorgabe."
+        }
+      ],
+      "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
+      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
+      "method": "source_bound_classification_index_v8",
+      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit."
     }
   ],
   "animal_source_refs": {},

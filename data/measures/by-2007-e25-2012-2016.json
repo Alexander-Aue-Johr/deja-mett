@@ -24,7 +24,22 @@
       ]
     }
   ],
-  "classifications": [],
+  "classifications": [
+    {
+      "scheme": "jrc_csp",
+      "class_ids": [],
+      "status": "unresolved",
+      "rationale": "Noch keine hinreichend konkrete Kategorie aus den vorhandenen Belegen ableitbar. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet.",
+      "source_refs": [
+        "audit-v5-byh-a-2d8c62cb47db1515"
+      ],
+      "evidence_by_class": [],
+      "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
+      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
+      "method": "source_bound_classification_index_v8",
+      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit."
+    }
+  ],
   "classification_hints": {
     "capri": [],
     "jrc_practices": []

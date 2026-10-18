@@ -91,3 +91,31 @@
 .normalized-subject dt{font-weight:650;color:#54758f}.normalized-subject dd{margin:0;color:#35566e;overflow-wrap:anywhere}
 @container atlas (min-width:1031px){.filter-panel{top:92px;max-height:calc(100dvh - 115px)}}
 @container atlas (max-width:780px){.rule-group.alternative{padding-left:8px}.rule-group .rule{padding:12px}.rule-connector{min-height:39px}.combo-filter-explanation{font-size:.77rem}}
+
+/* Code-specific facets share the existing filters on both catalogue routes. */
+#classification-filters{min-width:0}
+.classification-facets{background:#f1f7fc;border:1px solid #d5e4f0;border-left:3px solid #87afcf;border-radius:7px;margin:-3px 0 18px;padding:12px 11px 4px;min-width:0}
+.classification-facets-title{font-size:.78rem;color:#466b89;margin:0 0 13px;line-height:1.45}
+.classification-facets .field{margin-bottom:11px}.classification-facets .field>span{font-size:.79rem}
+.classification-facets .help{font-size:.72rem}.classification-facet-help{border-top:1px solid #d8e5ef;padding-top:9px}
+.catalogue-toolbar{flex-wrap:wrap}.catalogue-toolbar-actions{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-wrap:wrap;min-width:0}
+.catalogue-toolbar-actions .csv-export{flex-shrink:0}.catalogue-toolbar-actions .view-toggle{flex-shrink:0}
+.classification-scheme{min-width:0}.classification-scheme>h3{font-size:.96rem;line-height:1.45;margin:9px 0 12px;color:#284f6f}
+.classification-scheme+.classification-scheme{border-top:1px solid var(--line);padding-top:16px;margin-top:5px}
+.classification-scheme .class-item+.class-item{margin-top:9px}.classification-scheme .class-item{background:#fbfcfd}
+.classification-evidence{margin-top:15px}.classification-evidence>h4{font-size:.82rem;font-weight:650;color:#526879;margin:0 0 9px}
+.classification-code-evidence{border:1px solid #dce6ee;border-radius:7px;margin-bottom:9px;overflow:hidden}
+.classification-code-evidence>summary{cursor:pointer;padding:11px 12px;color:#355d7b;font-size:.78rem;line-height:1.5}
+.classification-code-evidence>summary:focus-visible{outline:3px solid #5186b1;outline-offset:-3px}
+.classification-code-evidence>summary .class-code{background:#edf5fc;border:0;vertical-align:middle;max-width:100%}
+.classification-evidence-count{display:inline-block;margin:5px 0 0 7px;color:#667d8f;font-size:.73rem}
+.classification-assertion{padding:14px 13px;border-top:1px solid #e0e8ef;min-width:0}
+.classification-assertion-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.classification-assertion-head>strong{font-size:.84rem;line-height:1.5;font-weight:600;flex:1;min-width:min(210px,100%);overflow-wrap:anywhere}
+.classification-assertion .relation-meta{gap:9px 12px}
+.classification-assertion-scope{font-size:.72rem;line-height:1.45;color:#6b8091;margin:7px 0 0}
+.classification-facet-values{display:grid;gap:9px;margin:12px 0 0}
+.classification-facet-values>div{display:grid;grid-template-columns:minmax(105px,150px) minmax(0,1fr);gap:7px 12px;font-size:.76rem;line-height:1.5}
+.classification-facet-values dt{font-weight:600;color:#607b91}.classification-facet-values dd{margin:0;display:flex;flex-wrap:wrap;gap:5px;min-width:0}
+.classification-facet-values dd>span{background:#f0f6fb;border:1px solid #dce8f1;color:#345972;border-radius:5px;padding:3px 6px;overflow-wrap:anywhere;max-width:100%}
+@container atlas (max-width:550px){.catalogue-toolbar-actions{justify-content:flex-start;width:100%}.classification-facet-values>div{grid-template-columns:1fr;gap:3px}.classification-assertion{padding:12px}.classification-evidence-count{margin-left:3px}}

@@ -152,6 +152,39 @@
       "source_refs": [
         "a-7d3776b0ce564e51"
       ]
+    },
+    {
+      "scheme": "jrc_csp",
+      "class_ids": [
+        "jrc-csp:VINE"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag aus ausdrücklich belegten Flächen- oder Tierkategorien. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet.",
+      "source_refs": [
+        "a-07489de4db95e13a",
+        "a-7d3776b0ce564e51",
+        "a-8be9d621cc119351",
+        "a-9c3a12e1efb2f246",
+        "a-d1e715e253ba737f"
+      ],
+      "evidence_by_class": [
+        {
+          "class_id": "jrc-csp:VINE",
+          "source_refs": [
+            "a-07489de4db95e13a",
+            "a-7d3776b0ce564e51",
+            "a-8be9d621cc119351",
+            "a-9c3a12e1efb2f246",
+            "a-d1e715e253ba737f"
+          ],
+          "evidence_selection": "explicit_category_source",
+          "rationale": "Belegter Anwendungsbereich der vorhandenen CAPRI-Zuordnung, in die JRC-CSP-Kategorie übertragen."
+        }
+      ],
+      "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
+      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
+      "method": "source_bound_classification_index_v8",
+      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit."
     }
   ],
   "animal_source_refs": {},

@@ -47,7 +47,11 @@
     "Version 7: Maßnahmen und Kombinationen verwenden dieselben erweiterten Filter. In der Matrix gelten sie für beide Achsen; vorhandene Kombinationsregeln werden dadurch nicht geändert.",
     "Version 7: Neue semantische Bedingungen beginnen ohne Einschränkung. UND/ODER-Schaltflächen und sichtbare Gruppen bilden eine Suche mit UND-Vorrang vor ODER; leere Zeilen haben keine Filterwirkung.",
     "Version 7: Kanonische deutsche Filterbegriffe fassen echte Synonyme zusammen. Tier-Untergruppen, GV/RGV, Arbeitstage und Kalendertage bleiben unterschieden. Bedeutung und weitere vorangehende Felder begrenzen nachfolgende Auswahlwerte auf dieselben anwendbaren Fakten.",
-    "Version 7: subject.normalized und constraint.subject_model ergänzen einen typisierten Suchindex mit getrennten Rollen für Tätigkeit, Gegenstand, Eigenschaft, Bezugspunkt und klar benannte räumliche Zusatzangaben. Die bisherige Aussage und ihre numerischen Grenzen bleiben erhalten."
+    "Version 7: subject.normalized und constraint.subject_model ergänzen einen typisierten Suchindex mit getrennten Rollen für Tätigkeit, Gegenstand, Eigenschaft, Bezugspunkt und klar benannte räumliche Zusatzangaben. Die bisherige Aussage und ihre numerischen Grenzen bleiben erhalten.",
+    "Version 8: CAPRI – Modellkategorien, JRC – Landwirtschaftliche Praktiken und JRC-CSP – Flächen- und Tierkategorien sind getrennte Systeme. Die beigefügte JRC-CSP-Liste mit 14 Codes und Quellenmetadaten bleibt unverändert im Projekt.",
+    "Version 8: Quellengebundene Klassifikationsbezüge unterscheiden Tätigkeit, Modalität, Verfahren, Mengen, Zeiten, Häufigkeiten, Ausnahmen und Regelzusammenhänge. Werte und Aussagen werden aus vorhandenen Fakten referenziert und nicht in einem zweiten Datenbestand bearbeitet.",
+    "Version 8: Zusätzliche Filter erscheinen nach Auswahl eines Klassifikationscodes und bieten nur belegte Werte. Alle Eigenschaften eines Klassifikationsfilters müssen in demselben Belegzusammenhang vorkommen. Die bisherigen Mengen-, Tier-, Zeit-, Tätigkeits- und UND/ODER-Filter bleiben verfügbar.",
+    "Version 8: Der CSV-Export umfasst alle aktuell gefilterten Maßnahmen vor der Seitennavigation und exportiert ausschließlich kurze Felder. Drei getrennte Codespalten enthalten Hauptzuordnungen und belegte Praxisbezüge; lange Auflagentexte und Klassifikationsfacetten werden nicht exportiert."
   ],
   "stats": {
     "measure_records": 458,
@@ -103,9 +107,22 @@
       "decomposed": 1528,
       "grouped": 1891,
       "verbatim": 151
-    }
+    },
+    "classification_assertions": 3473,
+    "classification_assertions_by_scheme": {
+      "capri": 1360,
+      "jrc": 914,
+      "jrc_csp": 1199
+    },
+    "fact_bound_classification_assertions": 3464,
+    "classification_source_facts": 1320,
+    "classification_measure_links": 6191,
+    "measures_with_classification_evidence": 341,
+    "jrc_csp_codes": 14,
+    "jrc_csp_assigned_measures": 351,
+    "jrc_csp_unresolved_measures": 107
   },
-  "release_version": "7.0.0",
+  "release_version": "8.0.0",
   "source_audit": {
     "version": "5.0.0",
     "reviewed_at": "2026-10-08",
@@ -154,8 +171,19 @@
     "release": "7.0.0",
     "method": "additive_typed_subject_index_v7",
     "report": "docs/BEZUEGE_UND_FILTER_V7.md",
-    "audit": "docs/audit_v7/subject_enrichment.json",
     "original_v6_core_sha256": "62029c86bb52cbc19bd37dcaf712008fe568b3d0b56c51c42460d9786e9893e3",
     "scope_note": "Suchgruppen und eindeutig zuordenbare Rollen ergänzen die ursprünglichen Subjects. Wortlaut, Faktenwerte, Regeln, Geltungsbereiche, Prüfstatus und PDF-Belege bleiben erhalten. Gruppierung ist keine neue fachliche Freigabe."
+  },
+  "classification_index": {
+    "version": "1.0.0",
+    "release": "8.0.0",
+    "method": "source_bound_classification_index_v8",
+    "file": "data/classification_assertions.json",
+    "report": "docs/KLASSIFIKATIONEN_UND_FACETTEN_V8.md",
+    "audit": "docs/audit_v8/classification_enrichment.json",
+    "source_list": "docs/sources/jrc_csp.json",
+    "source_list_sha256": "46833123716992863f5a11f2f256a40f396c1d2b63c4ce2c45c6e1c92758fb63",
+    "original_requirements_sha256": "8811dec4e1baa7bc4088cc1ddff9144418f200339979f8ea0d2b8fdc4726470a",
+    "scope_note": "Klassifikationsbezüge ergänzen bestehende Hauptzuordnungen. Modalität, Mengen, Zeiten und Regelzusammenhänge stammen aus referenzierten Fakten; ein Praxiscode allein behauptet keine Verpflichtung. Zuordnungen bleiben fachliche Vorschläge. Keine neue vollständige PDF- oder Auflagenprüfung."
   }
 }

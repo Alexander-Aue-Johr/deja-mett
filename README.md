@@ -4,9 +4,11 @@ Ein lokales Dashboard zum Erkunden, Vergleichen und Nachvollziehen von Agrarumwe
 
 Das Projekt enthält die Anwendung, die bearbeitbaren Daten, alle 18 Original-PDFs und den PDF-Viewer. Für den normalen Betrieb werden keine Pakete nachgeladen. Ein aktueller Desktop-Browser und Python 3.10 oder neuer genügen. Node.js ist ausschließlich für die mitgelieferten Entwicklertests erforderlich.
 
-Die Änderungen dieser Überarbeitung stehen in [docs/AENDERUNGEN_V7.md](docs/AENDERUNGEN_V7.md). Die zusätzlichen Subject-Rollen und ihre Filterlogik erklärt [docs/BEZUEGE_UND_FILTER_V7.md](docs/BEZUEGE_UND_FILTER_V7.md). Die frühere quellenbasierte Bereinigung bleibt in docs/DATENBEREINIGUNG_V6.md (Git-Historie), der vollständige PDF-Seitenabgleich in docs/DATENPRUEFUNG_V5.md (Git-Historie) dokumentiert.
+Die Änderungen dieser Überarbeitung stehen in [docs/AENDERUNGEN_V8.md](docs/AENDERUNGEN_V8.md). Das Modell, die Bedienung und die Pflege der neuen Klassifikationsfacetten erklärt [docs/KLASSIFIKATIONEN_UND_FACETTEN_V8.md](docs/KLASSIFIKATIONEN_UND_FACETTEN_V8.md). Die Subject-Rollen aus V7 bleiben in [docs/BEZUEGE_UND_FILTER_V7.md](docs/BEZUEGE_UND_FILTER_V7.md), die quellenbasierte Bereinigung in docs/DATENBEREINIGUNG_V6.md (Git-Historie) und der vollständige PDF-Seitenabgleich in docs/DATENPRUEFUNG_V5.md (Git-Historie) dokumentiert.
 
-**Version 7:** Maßnahmen und Kombinationen verwenden dieselben erweiterten Filter. Neue Bedingungen beginnen mit **Alle Merkmale**. Anklickbare **UND/ODER**-Verknüpfungen und sichtbare Gruppen zeigen die Auswertung. Deutsche kontrollierte Begriffe fassen echte Synonyme zusammen; Bedeutung und vorangehende Auswahlfelder begrenzen die nachfolgenden Angebote auf tatsächlich passende Fakten. Gruppierte Bezüge führen bei Bedarf zu Tätigkeit, Gegenstand und dem genauen Originalwortlaut. Die ursprünglichen Auflagen bleiben vollständig erhalten.
+**Version 8:** Drei getrennte Klassifikationssysteme – **CAPRI – Modellkategorien**, **JRC – Landwirtschaftliche Praktiken** und **JRC-CSP – Flächen- und Tierkategorien** – erhalten zusätzliche beleggebundene Filter. Ein Praxisbezug behält seine Bedeutung als Verpflichtung, Verbot, Erlaubnis oder Bedingung. Die beigefügte CSP-Liste mit ihren 14 Codes und Quellen ist integriert. **CSV exportieren** gibt die gesamte gefilterte Maßnahmenauswahl mit kurzen Spalten und den drei Code-Spalten aus.
+
+**Weiterhin aus Version 7 enthalten:** Maßnahmen und Kombinationen verwenden dieselben erweiterten Filter. Neue Bedingungen beginnen mit **Alle Merkmale**. Anklickbare **UND/ODER**-Verknüpfungen und sichtbare Gruppen zeigen die Auswertung. Deutsche kontrollierte Begriffe fassen echte Synonyme zusammen; Bedeutung und vorangehende Auswahlfelder begrenzen die nachfolgenden Angebote auf tatsächlich passende Fakten. Gruppierte Bezüge führen bei Bedarf zu Tätigkeit, Gegenstand und dem genauen Originalwortlaut. Die ursprünglichen Auflagen bleiben vollständig erhalten.
 
 **Weiterhin aus Version 6 enthalten:** Wiederholte Klicks auf dieselbe PDF-Quelle behalten die vorhandene Ansicht, die gerenderten Seiten, den Zoom und die Markierungen. Die Markierungen entstehen für die Zielseite und nahe Seiten; weitere Seiten werden beim Blättern ergänzt. Alle Rechtecke einer ausgewählten mehrteiligen Quelle pulsieren gemeinsam. Ein bereits angezeigter identischer JSON-Datensatz behält seinen geöffneten Baum; laufende identische Ladeanforderungen werden geteilt.
 
@@ -83,7 +85,7 @@ Ein Dokumentname bestimmt die Förderperiode nicht allein. Innerhalb der bayeris
 
 Die Startseite bietet Suche, Filter, Sortierung und eine paginierte Ergebnisliste. Ein Klick auf ein Bundesland oder eine Förderperiode öffnet dieselbe Maßnahmenübersicht mit dem entsprechenden Filter. Die übrigen Filter bleiben dort verfügbar. Auch leere Bundesländer und Perioden sind sichtbar. Die Auswahlwerte für Förderperiode, Programm und Dokumentfassung werden aus dem jeweils passenden Datenbestand gebildet; ein Wechsel des Bundeslandes setzt unpassende untergeordnete Werte zurück.
 
-Die Detailseite enthält Titel, ursprünglichen Code, Förderprämien und Varianten, Auflagen mit typisierten Bedingungen, CAPRI-/JRC-Zuordnungen, Kombinationsregeln, gerichtete Erweiterungen bzw. Anpassungen und weitere Fassungen derselben Maßnahmenfamilie. Der Auflagenbereich beginnt mit dem Reiter **Diese Maßnahme**. **Direkter Parent** enthält Auflagen einer ausdrücklich vorausgesetzten Basismaßnahme oder des unmittelbar übergeordneten Quellenabschnitts; die Herkunft steht über der jeweiligen Gruppe. **Gemeinsame Auflagen** enthält programmweite und andere breit geltende Vorschriften in einer eigenen Liste. Falls eine Zuordnung ungeklärt bleibt, erscheint zusätzlich **Zuordnung prüfen**. Jede Verknüpfung steht genau einmal in einem dieser Bereiche.
+Die Detailseite enthält Titel, ursprünglichen Code, Förderprämien und Varianten, Auflagen mit typisierten Bedingungen, Zuordnungen zu CAPRI, JRC und JRC-CSP samt beleggebundenen Klassifikationsfacetten, Kombinationsregeln, gerichtete Erweiterungen bzw. Anpassungen und weitere Fassungen derselben Maßnahmenfamilie. Der Auflagenbereich beginnt mit dem Reiter **Diese Maßnahme**. **Direkter Parent** enthält Auflagen einer ausdrücklich vorausgesetzten Basismaßnahme oder des unmittelbar übergeordneten Quellenabschnitts; die Herkunft steht über der jeweiligen Gruppe. **Gemeinsame Auflagen** enthält programmweite und andere breit geltende Vorschriften in einer eigenen Liste. Falls eine Zuordnung ungeklärt bleibt, erscheint zusätzlich **Zuordnung prüfen**. Jede Verknüpfung steht genau einmal in einem dieser Bereiche.
 
 Die kleine Aktion **Zuordnung** zeigt Begründung, Quellenbeleg und den gespeicherten JSON-Eintrag zum Geltungsbereich. Ein bloßes „kombinierbar mit“ erzeugt keine Vererbung. Auch die Anzahl der Maßnahmen, die einen Text teilen, begründet für sich allein keine Parent-Zuordnung. Quellkontexte bleiben unnummeriert; jeder Reiter zählt seine materiellen Auflagen getrennt.
 
@@ -169,7 +171,7 @@ Flächenwerte können zwischen ha, ar und m² umgerechnet werden. Tiere, Bäume,
 
 Der Prämienfilter trennt Betrag, Bezugsgröße, Einheit und Zahlungszeitraum. Unter **Betragsart** sind Prämien/Varianten, Zusatzprämien, Förderhöchstbeträge sowie Kürzungen/Abzüge separat auswählbar. Grundprämien und Varianten werden von Zuschlägen, Kürzungen und Höchstbeträgen unterschieden. Ein Förderhöchstbetrag wird nicht als regulärer Prämiensatz behandelt. Zuschläge zu einer vorhandenen Grundprämie bilden keine irreführende Untergrenze der Gesamtprämie.
 
-Unter **Kombinationen** stehen eine Matrix und eine Regelliste zur Verfügung. Der zusätzliche gemeinsame Filterbereich bietet Dokumentfassung, CAPRI/JRC, Prämien- und Prüfstatusfilter sowie dieselben semantischen UND/ODER-Bedingungen wie die Maßnahmenübersicht. Die Treffer begrenzen **beide Matrixachsen** und die Regelliste. Ausgefilterte Fokusmaßnahmen und Paare werden zurückgesetzt. Suche, Ansichtsart und sämtliche Filter bleiben in der URL erhalten. Die Auswahlfelder folgen der Reihenfolge **Bundesland → Förderperiode → Programm**: Das Bundeslandfeld enthält die Länder mit Maßnahmen im Datenbestand; die Perioden stammen aus dem gewählten Bundesland und die Programme aus der Kombination von Bundesland und Periode. Für Nordrhein-Westfalen wird daher kein bayerisches KULAP-Programm angeboten. Ein Wechsel setzt ungültige untergeordnete Werte zurück und erhält weiterhin passende Werte.
+Unter **Kombinationen** stehen eine Matrix und eine Regelliste zur Verfügung. Der zusätzliche gemeinsame Filterbereich bietet Dokumentfassung, CAPRI/JRC/JRC-CSP samt zusätzlichen Klassifikationsfacetten, Prämien- und Prüfstatusfilter sowie dieselben semantischen UND/ODER-Bedingungen wie die Maßnahmenübersicht. Die Treffer begrenzen **beide Matrixachsen** und die Regelliste. Ausgefilterte Fokusmaßnahmen und Paare werden zurückgesetzt. Suche, Ansichtsart und sämtliche Filter bleiben in der URL erhalten. Die Auswahlfelder folgen der Reihenfolge **Bundesland → Förderperiode → Programm**: Das Bundeslandfeld enthält die Länder mit Maßnahmen im Datenbestand; die Perioden stammen aus dem gewählten Bundesland und die Programme aus der Kombination von Bundesland und Periode. Für Nordrhein-Westfalen wird daher kein bayerisches KULAP-Programm angeboten. Ein Wechsel setzt ungültige untergeordnete Werte zurück und erhält weiterhin passende Werte.
 
 Ein direkter Link zu einem noch leeren Bundesland zeigt einen entsprechenden Hinweis und deaktivierte untergeordnete Auswahlfelder. Die allgemeine Länderübersicht enthält weiterhin alle Bundesländer. Ein Suchtext kann innerhalb einer gültigen Auswahl auch zu einer leeren Trefferliste führen.
 
@@ -179,16 +181,42 @@ Die Matrix unterscheidet **kombinierbar**, **bedingt / Kürzung / Quellenkonflik
 
 Berechnet werden nur dokumentierte Rechenregeln: expliziter Gesamtbetrag, Summe, Summe mit beziffertem Abzug oder ausschließlich der höhere Prämiensatz. Einheit, Währung, Zeitraum und gegebenenfalls zugelassene Varianten müssen zusammenpassen. Ein realer Regressionstest prüft die historische Kombination **B10 + B35 (2015): 273 + 70 − 30 = 313 Euro/ha/Jahr** und verhindert eine doppelte Berücksichtigung des Abzugs.
 
-## CAPRI und JRC
+## Klassifikationen und zusätzliche Facetten
 
-Die Klassifikationen sind **begründete Vorschläge**, keine in den Maßnahmen-PDFs behaupteten amtlichen Klassifikationsangaben. CAPRI ordnet den landwirtschaftlichen Aktivitäts- bzw. Landnutzungsbereich zu; JRC beschreibt die Bewirtschaftungspraxis. Die offiziellen Codelisten sind verlinkt:
+Die Oberfläche führt drei getrennte Systeme:
+
+- **CAPRI – Modellkategorien**: die bisherigen CAPRI-Hauptzuordnungen und fachlich passende Bezüge zu konkreten Aussagen.
+- **JRC – Landwirtschaftliche Praktiken**: die bisherigen Hauptzuordnungen und zusätzliche Praxisbezüge aus Auflagen.
+- **JRC-CSP – Flächen- und Tierkategorien**: die beigefügten 14 Kategorien mit Originalcodes und Quellenangaben.
+
+Die bestehenden CAPRI-/JRC-Hauptzuordnungen bleiben erhalten. Die neuen Zuordnungen sind **begründete Vorschläge**. Der Status **Offen** bleibt bestehen, wo kein hinreichend konkreter Beleg vorliegt. Die bisherigen JRC-Codes werden nicht verändert; `G24` und `G2X` ergänzen die verwendete Teilmenge der offiziellen Codeliste. Gleiche Kurzzeichen in CAPRI und JRC-CSP bleiben durch ihre gespeicherten Namensräume getrennt.
+
+Nach Auswahl eines Codes erscheinen weitere Filter, soweit dafür Werte belegt sind: Bedeutung der Aussage, Tätigkeit, Verfahren, Tierart, Gegenstand oder Fläche, Zeitraum, Menge, Häufigkeit, Ausnahme und Regelzusammenhang. Die verfügbaren Werte berücksichtigen die übrigen Filter. Alle gewählten Eigenschaften desselben Codes müssen gemeinsam in einem Belegbündel passen. Bloß in derselben Maßnahme erwähnte Zahlen und Tätigkeiten werden nicht miteinander kombiniert. Die bisherigen freien Zahlen- und Datumsfilter bleiben zusätzlich verfügbar.
+
+**Beispiel:** Unter **JRC – Landwirtschaftliche Praktiken → G24 → Bedeutung der Aussage: Verbot** werden ohne weitere Einschränkungen **19 Maßnahmenfassungen** mit einem belegten Nachsaatverbot gefunden. Der Code bezeichnet dabei die angesprochene Praxis; die konkrete Aussage bleibt ein Verbot. Die Detailansicht trennt die **Hauptzuordnung** von den **facettierten Auflagenbezügen** und bietet für jeden Bezug PDF-, JSON- und Auflagenverweise.
+
+Ein Codewechsel entfernt nur die Facetten dieses Systems. Eine nach weiteren Einschränkungen unpassende gespeicherte Auswahl bleibt mit **„aktuell keine Treffer“** sichtbar und lässt sich zurücksetzen. Sämtliche Filter werden in der URL gespeichert. Die bestehenden UND/ODER-Bedingungen und alle übrigen Filter gelten weiter.
+
+Die komplette CSP-Codeliste bleibt auswählbar, auch bei noch fehlenden Zuordnungen. Für **OPOU** sind derzeit keine Maßnahmen oder konkreten Geflügelarten zugeordnet; entsprechende Unterfilter werden nicht erfunden. Auch Verfahrensfacetten enthalten nur belegte Verfahrensbegriffe. Ein bloßer Anlagenverweis ist kein Verfahren. Breite Aliase wie GV/RGV begründen keine pauschale Tierklassifikation.
+
+Codelisten und Herkunft:
 
 - [JRC: A classification scheme based on farming practices, 2024](https://publications.jrc.ec.europa.eu/repository/handle/JRC133862)
 - [CAPRI: Annex Code lists](https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists)
+- [JRC-CSP: CSPs Farm practices file, GAMS format](https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html)
+- [Unveränderte beigefügte CSP-Codeliste](docs/sources/jrc_csp.json)
 
-Jede Zuordnung speichert Namensraum und Code, Status, Begründung, Taxonomiefassung und Originalbelege. Einzelne Codes haben eigene Belege. In diesem Stand sind 14 verwendete CAPRI- und 55 verwendete JRC-Klassen im Vokabular enthalten. Das ist die für diese Erfassung verwendete Teilmenge, kein vollständiger Nachbau sämtlicher Taxonomien.
+Die zusätzlichen Zuordnungen referenzieren kanonische Fakten und vorhandene logische Regeln. Modalitäten, Zahlen und Zeitgrenzen werden nicht in einem zweiten bearbeitbaren Klassifikationsobjekt wiederholt. Die feste Rollenstruktur und Beispiele zur Pflege stehen in [Klassifikationen und Facetten in V8](docs/KLASSIFIKATIONEN_UND_FACETTEN_V8.md).
 
-Der Status **Offen** bleibt erhalten, wo keine belastbare Zuordnung vorliegt. Vorschläge betreffen die belegte Hauptpraxis bzw. eine benannte Variante; sämtliche Nebenauflagen sind damit nicht automatisch vollständig klassifiziert. Aus einer bloßen Ausschlusserwähnung wird keine positive Aktivität abgeleitet. Eine spätere fachliche Freigabe kann den Status ändern, ohne den Originalbeleg zu verlieren.
+## CSV-Export
+
+**CSV exportieren** steht in den Ergebnisleisten der Maßnahmenübersicht und der Kombinationsseite. Exportiert werden sämtliche aktuell gefilterten Maßnahmen vor der Seiteneinteilung. Eine fokussierte Matrixzeile oder ein ausgewähltes Paar schränkt den Export nicht zusätzlich ein. Ohne aktive Filter enthält die reguläre Maßnahmenübersicht alle **453** Fassungen und Referenzen.
+
+Die CSV enthält eine Zeile je Maßnahme und genau zehn kurze Spalten: **ID, Titel, Bundesland, Förderperiode, Maßnahmencode, Programm, Dokumentfassung, CAPRI – Modellkategorien, JRC – Landwirtschaftliche Praktiken, JRC-CSP – Flächen- und Tierkategorien**. Mehrere Codes eines Systems stehen kommagetrennt in einer Zelle. Auflagentexte, verschachtelte Daten und zusätzliche Klassifikationsfacetten werden nicht exportiert.
+
+Die Codes entsprechen der Vereinigung aus Hauptzuordnungen und gültigen Auflagenbezügen. **Ein Praxiscode in der CSV allein bedeutet deshalb keine Pflicht zu dieser Tätigkeit.** Die jeweilige Bedeutung bleibt im Dashboard mit Quellenbeleg nachvollziehbar.
+
+Die Datei verwendet Semikolon als Spaltentrenner und UTF-8 mit BOM. Anführungszeichen werden maskiert, Zeilenumbrüche in kurzen Feldern zu Leerzeichen zusammengeführt und mögliche Tabellenformeln als Text geschützt. Eine leere Auswahl erzeugt eine gültige Datei mit Kopfzeile.
 
 ## Daten bearbeiten und später erweitern
 
@@ -199,11 +227,13 @@ Die bearbeitbare Grundlage ist ein **normalisiertes JSON-Modell**. Jede Maßnahm
 | `data/measures/` | Eine JSON-Datei pro Maßnahmenfassung |
 | `data/requirement_applicability.json` | Explizite direkte, Parent-, gemeinsame oder ungeklärte Zuordnung je Maßnahme-Auflage-Verknüpfung; Quellen- und Parentgruppen |
 | `data/requirements.json` | Aktive und nachvollziehbar abgelöste Auflagen, Quellenabschriften, typisierte Bedingungen, strukturierte Fakten, Regeln und verbleibende Textbereiche |
+| `data/classification_assertions.json` | Zusätzliche Klassifikationsbezüge mit Referenzen auf kanonische Fakten und Regeln; kurze Suchbegriffe in festen Rollen |
 | `data/annotations.json` | PDF-Fundstellen, Bounding Boxes und zugeordnete Felder/Maßnahmen |
 | `data/relations.json` | Kombinationen, Erweiterungen, Anpassungen und historische Beziehungen |
 | `data/documents.json` | Originaldateien, Seitengrößen, Prüfsummen und Fassungsinformationen |
 | `data/regions.json`, `data/periods.json` | Erweiterbare Länder- und Periodenlisten |
-| `data/vocabularies.json` | CAPRI-/JRC-Klassen mit Herkunft, deutsche Filterbegriffe und Aliase sowie getrennte Subject-Rollenvokabulare |
+| `data/vocabularies.json` | CAPRI-, JRC- und JRC-CSP-Klassen mit Herkunft, deutsche Filterbegriffe und Aliase sowie getrennte Subject-Rollenvokabulare |
+| `docs/sources/jrc_csp.json` | Unveränderte beigefügte Codeliste mit ihren ursprünglichen Quellenangaben |
 | `schema/catalog.schema.json` | JSON-Schema des integrierten Katalogs |
 | `web/` | Dashboard, generierter Katalog, bytegleiche kanonische JSON-Kopien und unveränderte Original-PDFs |
 | `tools/` | Katalogaufbau, Validierung, statischer Export und optionale PDF-Indexierung |
@@ -237,7 +267,7 @@ Der enthaltene lokale Python-Server ist für die lokale Arbeit gedacht. Eine sp�
 
 ## Prüfung und Grenzen dieses Standes
 
-Katalogreferenzen, gültige Seiten und Rechtecke, Prämienreferenzen sowie die SHA-256-Prüfsummen aller Original-PDFs werden geprüft. Die mitgelieferten automatisierten Tests decken insbesondere den 12-Tiere-Fall, Tierarten ohne Zahlenwert, Einheiten, wiederkehrende Termine, Prämienobergrenzen und quellengebundene Kombinationsberechnungen ab. Weitere Regressionstests prüfen die abhängigen Auswahlfelder, vollständige Auflagentexte und faktgenaue Quellenverweise. Die Tests für die UI-Auswahlzustände ersetzen keine visuelle Browserprüfung.
+Katalogreferenzen, gültige Seiten und Rechtecke, Prämienreferenzen sowie die SHA-256-Prüfsummen aller Original-PDFs werden geprüft. Die mitgelieferten automatisierten Tests decken insbesondere den 12-Tiere-Fall, Tierarten ohne Zahlenwert, Einheiten, wiederkehrende Termine, Prämienobergrenzen und quellengebundene Kombinationsberechnungen ab. Weitere Regressionstests prüfen die abhängigen Auswahlfelder, vollständige Auflagentexte, faktgenaue Quellenverweise, die neuen Belegbündel und den vollständigen CSV-Export einschließlich Zeichenkodierung und Zellmaskierung. Die Tests für die UI-Auswahlzustände ersetzen keine visuelle Browserprüfung.
 
 ```bash
 # Python-Validierung ohne Fremdpakete
@@ -250,29 +280,31 @@ python3 -m unittest discover -s tests -p "test_*.py"
 node --test tests/*.test.mjs
 ```
 
-Die zusätzliche interaktive Browserprüfung konnte in der Erstellungssitzung wegen eines Verbindungsfehlers der Vorschau nicht abgeschlossen werden. Ein vollständig durchgeklickter End-to-End-Test oder eine bestätigte Bildschirmabnahme wird deshalb nicht behauptet. Datenvalidierung und Logiktests sind getrennt davon ausführbar. Der zugehörige Erfassungs- und Prüfbericht beschreibt den Prüfstand der mitgelieferten Fassung.
+Die UI-Prüfungen verwenden die tatsächlichen Darstellungsfunktionen und Ereignishandler mit DOM-Fixtures; der Runtime-Prüfer startet den lokalen Python-Server tatsächlich. Die Ergebnisse und Ausführungsgrenzen der mitgelieferten Fassung stehen in docs/qa/release-v8.json (Git-Historie). Die Funktionsprüfungen ersetzen keine visuelle Browserabnahme oder einen tatsächlichen Windows-Lauf.
 
 Die Strukturierung und Klassifikation bleiben ein prüfbarer Arbeitsstand. Einzelne in den PDFs ausdrücklich referenzierte Spezialmerkblätter sind im Upload nicht enthalten; betroffene Maßnahmen tragen entsprechende Hinweise. Unterschiedliche Quellfassungen und ungeklärte Übertragungen von Gruppenregeln sind nicht stillschweigend vereinheitlicht. Die gezielte Bereinigung steht im Datenbereinigungsbericht V6 (Git-Historie); der letzte vollständige Seitenabgleich bleibt im Datenprüfbericht V5 (Git-Historie) erhalten.
 
-### Zusätzliche Prüfungen für V7
+### Zusätzliche Prüfungen für V8
 
 ```bash
-# Additive Subject-Anreicherung und unveränderten ursprünglichen V6-Inhalt prüfen
-python3 tools/enrich_subjects_v7.py --check
+# Klassifikationsanreicherung und unveränderte ursprüngliche Auflagendaten prüfen
+python3 tools/enrich_classifications_v8.py --check
 
-# Die weiterhin aktiven V6-Ablösungen und Quellenkorrekturen prüfen
-python3 tools/reconcile_requirements_v6.py --check
+# Katalog und SHA-256-Prüfsummen der Original-PDFs prüfen, ohne Dateien zu schreiben
+python3 tools/build_catalog.py --check --verify-pdfs
 
-# Gemeinsame Filterengine und tatsächliche Darstellungsfunktionen prüfen
-node --test tests/v7-filter-contract.test.mjs tests/v7-filter-ui.test.mjs
+# Lokalen Starter und tatsächliche HTTP-Auslieferung prüfen
+python3 tools/verify_runtime_v8.py
 
-# Lokalen Starter, HTTP, neues Filtermodul und Originaldateien prüfen
-python3 tools/verify_runtime_v7.py
+# Tatsächliche Detail-Darstellungsfunktionen und sämtliche Quellen-/JSON-Verweise prüfen
+node tools/verify_ui_v8.mjs
 ```
 
-Der V7-Prüfstand steht in `docs/qa/release-v7.json` und `docs/audit_v7/`. Vorherige Berichte behalten die Ergebnisse ihrer jeweiligen Version. Die V6-PDF-Optimierung und ihre Regressionstests bleiben enthalten; der alte Vergleich lässt sich mit `node tools/benchmark_pdf_viewer_v6.mjs --baseline /Pfad/zur/V5/deja-mett` reproduzieren. Er zählt Arbeitsschritte und misst keine Browser-Framerate.
+Die vollständigen Python- und JavaScript-Suites werden mit den oben genannten Befehlen ausgeführt. Die Werkzeuge sind unter [enrich_classifications_v8.py](tools/enrich_classifications_v8.py), [build_catalog.py](tools/build_catalog.py), [verify_runtime_v8.py](tools/verify_runtime_v8.py) und [verify_ui_v8.mjs](tools/verify_ui_v8.mjs) enthalten.
 
-Die Anreicherung verändert keine vorhandenen Auflagentexte, fachlichen Werte, Regeln, Geltungsbereiche oder Prüfstatus. 507 aktive Einträge behalten ihre offene Einzelprüfung, 25 ihre Unsicherheitskennzeichnung. Für normale Datenpflege genügt der Katalogaufbau. Alte Extraktions- und Migrationswerkzeuge sind versionierte Entwicklungswerkzeuge; insbesondere schützt die V6-Migration ihren eingefrorenen Ausgangsbestand und wird nicht nochmals auf V7 angewendet.
+Der aktuelle Prüfstand steht in docs/qa/release-v8.json (Git-Historie). Der [V8-Anreicherungsbericht](docs/audit_v8/classification_enrichment.json) dokumentiert die aktuellen Zuordnungszahlen, den unveränderten Ausgangsbestand und ausdrücklich ausgelassene unsichere Fälle. Die historischen V7-/V6-Berichte behalten die Ergebnisse ihrer jeweiligen Version. Die V6-PDF-Optimierung und ihre Regressionstests bleiben enthalten; der alte Vergleich lässt sich mit `node tools/benchmark_pdf_viewer_v6.mjs --baseline /Pfad/zur/V5/deja-mett` reproduzieren. Er zählt Arbeitsschritte und misst keine Browser-Framerate.
+
+V8 verändert keine vorhandenen Auflagentexte, fachlichen Werte, Regeln, Geltungsbereiche oder Prüfstatus und beansprucht keine erneute vollständige PDF-Prüfung. Für normale Datenpflege genügt der Katalogaufbau. Die Anreicherungs-, Extraktions- und Migrationswerkzeuge sind an ihren dokumentierten Ausgangsstand gebunden. Insbesondere wird die V6-Migration nicht erneut auf einen späteren Stand angewendet. Anpassungen der ursprünglichen Fakten müssen mit den davon abhängigen Belegverweisen und Ableitungsregeln abgestimmt werden.
 
 ## Drittkomponenten und Originalunterlagen
 

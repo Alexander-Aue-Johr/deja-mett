@@ -169,6 +169,31 @@
         "a-fc5b6238f9e03a9a",
         "a-29e645826724c883"
       ]
+    },
+    {
+      "scheme": "jrc_csp",
+      "class_ids": [
+        "jrc-csp:ORCH"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag aus ausdrücklich belegten Flächen- oder Tierkategorien. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet.",
+      "source_refs": [
+        "a-29e645826724c883"
+      ],
+      "evidence_by_class": [
+        {
+          "class_id": "jrc-csp:ORCH",
+          "source_refs": [
+            "a-29e645826724c883"
+          ],
+          "evidence_selection": "explicit_category_source",
+          "rationale": "Der Maßnahmentitel benennt ausdrücklich Streuobst oder Obstbestände."
+        }
+      ],
+      "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
+      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
+      "method": "source_bound_classification_index_v8",
+      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit."
     }
   ],
   "animal_source_refs": {},

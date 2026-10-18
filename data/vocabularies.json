@@ -581,6 +581,24 @@
       "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
       "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
       "definition_pdf_page": 53
+    },
+    {
+      "id": "jrc:G2X",
+      "code": "G2X",
+      "label": "Grünlandbewirtschaftung",
+      "original_label": "Grassland management",
+      "url": "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC133862/JRC133862_01.pdf",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 46
+    },
+    {
+      "id": "jrc:G24",
+      "code": "G24",
+      "label": "Grünlandnachsaat",
+      "original_label": "Reseeding",
+      "url": "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC133862/JRC133862_01.pdf",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 48
     }
   ],
   "subject_model": {
@@ -1808,5 +1826,336 @@
         "aliases": []
       }
     ]
+  },
+  "jrc_csp": [
+    {
+      "id": "jrc-csp:ARAB",
+      "code": "ARAB",
+      "label": "Ackerland",
+      "original_label": "Arable land",
+      "group": "landuse",
+      "url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
+      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
+      "source_key": "landuse.ARAB",
+      "aliases": [
+        "Ackerbau",
+        "Ackerland",
+        "Ackerfläche",
+        "AL",
+        "Acker"
+      ],
+      "source_actions": [
+        "Anbau",
+        "Anlage",
+        "Bewirtschaftung",
+        "Winterbegrünung",
+        "Umwandlung"
+      ]
+    },
+    {
+      "id": "jrc-csp:GRAS",
+      "code": "GRAS",
+      "label": "Grünland",
+      "original_label": "Grassland",
+      "group": "landuse",
+      "url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
+      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
+      "source_key": "landuse.GRAS",
+      "aliases": [
+        "Trockenrasen",
+        "Grünlandfläche",
+        "Grünlandnutzung",
+        "Grünlandstandort",
+        "Dauergrünlandfläche",
+        "Dauergrünland",
+        "Heide",
+        "Weide",
+        "Weideland",
+        "Sommerweide",
+        "Standweide",
+        "Wiese",
+        "Mähwiese",
+        "GL",
+        "Alm",
+        "Alpen",
+        "Grünl.",
+        "Steilhangwiese",
+        "Weidenutzung",
+        "Alpiner Bereich",
+        "Grünlandbewirtschaftung",
+        "Hochweide",
+        "Biotopgrünland",
+        "Offenland"
+      ],
+      "source_actions": [
+        "Beweidung",
+        "Mahd",
+        "Hutung",
+        "Umbruch"
+      ]
+    },
+    {
+      "id": "jrc-csp:ORCH",
+      "code": "ORCH",
+      "label": "Obstplantage",
+      "original_label": "Orchards",
+      "group": "landuse",
+      "url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
+      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
+      "source_key": "landuse.ORCH",
+      "aliases": [
+        "Streuobst",
+        "Streuobstbestand",
+        "Streuobstwiese",
+        "Kernobst",
+        "Steinobst",
+        "Baumschulkultur",
+        "Obstbau",
+        "Streuobstbaum"
+      ],
+      "source_actions": []
+    },
+    {
+      "id": "jrc-csp:VINE",
+      "code": "VINE",
+      "label": "Weinbau",
+      "original_label": "Vineyards",
+      "group": "landuse",
+      "url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
+      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
+      "source_key": "landuse.VINE",
+      "aliases": [
+        "Wein",
+        "Weinanbau"
+      ],
+      "source_actions": []
+    },
+    {
+      "id": "jrc-csp:OLIV",
+      "code": "OLIV",
+      "label": "Olivenanbau",
+      "original_label": "Olives",
+      "group": "landuse",
+      "url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
+      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
+      "source_key": "landuse.OLIV",
+      "aliases": [
+        "Oliven",
+        "Olivenbaum",
+        "Olivenbäume",
+        "Olivenhain",
+        "Olivenhaine",
+        "Olivenplantage",
+        "Olivenkultur"
+      ],
+      "source_actions": []
+    },
+    {
+      "id": "jrc-csp:OPRM",
+      "code": "OPRM",
+      "label": "andere Dauerkultur",
+      "original_label": "Other permanent cultures",
+      "group": "landuse",
+      "url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
+      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
+      "source_key": "landuse.OPRM",
+      "aliases": [
+        "Dauerkultur",
+        "Beerenobst",
+        "Wildobst",
+        "Strauchobst",
+        "Waldbewirtschaftung",
+        "Agroforst",
+        "Wald",
+        "Agroforstsystem"
+      ],
+      "source_actions": []
+    },
+    {
+      "id": "jrc-csp:HORT",
+      "code": "HORT",
+      "label": "Gartenbau",
+      "original_label": "Horticulture",
+      "group": "landuse",
+      "url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
+      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
+      "source_key": "landuse.HORT",
+      "aliases": [
+        "Gemüse",
+        "Zierpflanzen",
+        "Heilpflanzen",
+        "Gewürzpflanzen",
+        "Erdbeeren",
+        "Spargel",
+        "Rhabarbar",
+        "Gewächshaus",
+        "Folientunnel",
+        "Blumen",
+        "unter Glas"
+      ],
+      "source_actions": []
+    },
+    {
+      "id": "jrc-csp:DCOW",
+      "code": "DCOW",
+      "label": "Milchkühe",
+      "original_label": "Dairy cows",
+      "group": "animals",
+      "url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
+      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
+      "source_key": "animals.DCOW",
+      "aliases": [
+        "Rinder",
+        "weibl. Rinder",
+        "Kühe",
+        "Milchkühe",
+        "RGV",
+        "GVE"
+      ],
+      "source_actions": []
+    },
+    {
+      "id": "jrc-csp:OCAT",
+      "code": "OCAT",
+      "label": "Andere Rinder",
+      "original_label": "Other cattle",
+      "group": "animals",
+      "url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
+      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
+      "source_key": "animals.OCAT",
+      "aliases": [
+        "Rinder",
+        "Bullen",
+        "Wasserbüffel",
+        "RGV",
+        "GVE"
+      ],
+      "source_actions": []
+    },
+    {
+      "id": "jrc-csp:OANI",
+      "code": "OANI",
+      "label": "Andere Tiere",
+      "original_label": "Other animal categories",
+      "group": "animals",
+      "url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
+      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
+      "source_key": "animals.OANI",
+      "aliases": [
+        "Equiden",
+        "Pferde",
+        "Esel",
+        "Kamelartige",
+        "Fische",
+        "RGV",
+        "GVE"
+      ],
+      "source_actions": []
+    },
+    {
+      "id": "jrc-csp:SHGT",
+      "code": "SHGT",
+      "label": "Schafe und Ziegen",
+      "original_label": "Sheep and goats",
+      "group": "animals",
+      "url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
+      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
+      "source_key": "animals.SHGT",
+      "aliases": [
+        "Schafe",
+        "Ziegen",
+        "RGV",
+        "GVE"
+      ],
+      "source_actions": []
+    },
+    {
+      "id": "jrc-csp:PIGS",
+      "code": "PIGS",
+      "label": "Schweine",
+      "original_label": "Swine",
+      "group": "animals",
+      "url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
+      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
+      "source_key": "animals.PIGS",
+      "aliases": [
+        "GVE"
+      ],
+      "source_actions": []
+    },
+    {
+      "id": "jrc-csp:HENS",
+      "code": "HENS",
+      "label": "Legehennen",
+      "original_label": "Laying Hens",
+      "group": "animals",
+      "url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
+      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
+      "source_key": "animals.HENS",
+      "aliases": [
+        "GVE"
+      ],
+      "source_actions": []
+    },
+    {
+      "id": "jrc-csp:OPOU",
+      "code": "OPOU",
+      "label": "Anderes Geflügel",
+      "original_label": "Other poultry",
+      "group": "animals",
+      "url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
+      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
+      "source_key": "animals.OPOU",
+      "aliases": [
+        "Masthühner",
+        "Pute",
+        "Gans",
+        "Truthahn",
+        "Strauß",
+        "GVE"
+      ],
+      "source_actions": []
+    }
+  ],
+  "jrc_csp_metadata": {
+    "title": "JRC-CSP-Flächen- und Tierkategorien (CAPRI-/GAMS-Codes)",
+    "scheme_id": "jrc-csp-farm-category",
+    "sources": {
+      "code_list": {
+        "type": "xlsx",
+        "title": "Farm practices in Eco-schemes and AECMs in the CAP Strategic Plans of the EU Member States",
+        "version": 3,
+        "version_date": "2025-09-23",
+        "worksheet": "GAMS format",
+        "download_page": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
+        "download_section": "CSPs Farm practices file",
+        "direct_download_url": null
+      },
+      "methodology": {
+        "type": "report",
+        "title": "A classification scheme based on farming practices",
+        "authors": [
+          "Vincenzo Angileri",
+          "Irene Guerrero",
+          "Franz Weiss"
+        ],
+        "year": 2024,
+        "report_id": "JRC133862",
+        "doi": "10.2760/33560",
+        "pdf_url": "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC133862/JRC133862_01.pdf",
+        "relevant_sections": [
+          "3.2 Extra labels",
+          "3.2.1 Land categories",
+          "3.2.2 Animals categories"
+        ],
+        "printed_pages": [
+          58,
+          59
+        ]
+      }
+    },
+    "source_file": "docs/sources/jrc_csp.json",
+    "source_sha256": "46833123716992863f5a11f2f256a40f396c1d2b63c4ce2c45c6e1c92758fb63",
+    "alias_policy": "Originale Suchaliasnamen; keine automatischen fachlichen Zuordnungsregeln."
   }
 }

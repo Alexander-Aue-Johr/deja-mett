@@ -1,0 +1,257 @@
+{
+    "_metadata": {
+        "title": "JRC-CSP-Flächen- und Tierkategorien (CAPRI-/GAMS-Codes)",
+        "scheme_id": "jrc-csp-farm-category",
+        "sources": {
+            "code_list": {
+                "type": "xlsx",
+                "title": "Farm practices in Eco-schemes and AECMs in the CAP Strategic Plans of the EU Member States",
+                "version": 3,
+                "version_date": "2025-09-23",
+                "worksheet": "GAMS format",
+                "download_page": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
+                "download_section": "CSPs Farm practices file",
+                "direct_download_url": null
+            },
+            "methodology": {
+                "type": "report",
+                "title": "A classification scheme based on farming practices",
+                "authors": [
+                    "Vincenzo Angileri",
+                    "Irene Guerrero",
+                    "Franz Weiss"
+                ],
+                "year": 2024,
+                "report_id": "JRC133862",
+                "doi": "10.2760/33560",
+                "pdf_url": "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC133862/JRC133862_01.pdf",
+                "relevant_sections": [
+                    "3.2 Extra labels",
+                    "3.2.1 Land categories",
+                    "3.2.2 Animals categories"
+                ],
+                "printed_pages": [
+                    58,
+                    59
+                ]
+            }
+        }
+    },
+    "capri_codes": {
+        "landuse": {
+            "ARAB": {
+                "code": "ARAB",
+                "en": "Arable land",
+                "dt": "Ackerland",
+                "dt_alias": [
+                    "Ackerbau",
+                    "Ackerland",
+                    "Ackerfläche",
+                    "AL",
+                    "Acker"
+                ],
+                "dt_handlung": [
+                    "Anbau",
+                    "Anlage",
+                    "Bewirtschaftung",
+                    "Winterbegrünung",
+                    "Umwandlung"
+                ]
+            },
+            "GRAS": {
+                "code": "GRAS",
+                "en": "Grassland",
+                "dt": "Grünland",
+                "dt_alias": [
+                    "Trockenrasen",
+                    "Grünlandfläche",
+                    "Grünlandnutzung",
+                    "Grünlandstandort",
+                    "Dauergrünlandfläche",
+                    "Dauergrünland",
+                    "Heide",
+                    "Weide",
+                    "Weideland",
+                    "Sommerweide",
+                    "Standweide",
+                    "Wiese",
+                    "Mähwiese",
+                    "GL",
+                    "Alm",
+                    "Alpen",
+                    "Grünl.",
+                    "Steilhangwiese",
+                    "Weidenutzung",
+                    "Alpiner Bereich",
+                    "Grünlandbewirtschaftung",
+                    "Hochweide",
+                    "Biotopgrünland",
+                    "Offenland"
+                ],
+                "dt_handlung": [
+                    "Beweidung",
+                    "Mahd",
+                    "Hutung",
+                    "Umbruch"
+                ]
+            },
+            "ORCH": {
+                "code": "ORCH",
+                "en": "Orchards",
+                "dt": "Obstplantage",
+                "dt_alias": [
+                    "Streuobst",
+                    "Streuobstbestand",
+                    "Streuobstwiese",
+                    "Kernobst",
+                    "Steinobst",
+                    "Baumschulkultur",
+                    "Obstbau",
+                    "Streuobstbaum"
+                ],
+                "dt_handlung": []
+            },
+            "VINE": {
+                "code": "VINE",
+                "en": "Vineyards",
+                "dt": "Weinbau",
+                "dt_alias": [
+                    "Wein",
+                    "Weinanbau"
+                ],
+                "dt_handlung": []
+            },
+            "OLIV": {
+                "code": "OLIV",
+                "en": "Olives",
+                "dt": "Olivenanbau",
+                "dt_alias": [
+                    "Oliven",
+                    "Olivenbaum",
+                    "Olivenbäume",
+                    "Olivenhain",
+                    "Olivenhaine",
+                    "Olivenplantage",
+                    "Olivenkultur"
+                ],
+                "dt_handlung": []
+            },
+            "OPRM": {
+                "code": "OPRM",
+                "en": "Other permanent cultures",
+                "dt": "andere Dauerkultur",
+                "dt_alias": [
+                    "Dauerkultur",
+                    "Beerenobst",
+                    "Wildobst",
+                    "Strauchobst",
+                    "Waldbewirtschaftung",
+                    "Agroforst",
+                    "Wald",
+                    "Agroforstsystem"
+                ],
+                "dt_handlung": []
+            },
+            "HORT": {
+                "code": "HORT",
+                "en": "Horticulture",
+                "dt": "Gartenbau",
+                "dt_alias": [
+                    "Gemüse",
+                    "Zierpflanzen",
+                    "Heilpflanzen",
+                    "Gewürzpflanzen",
+                    "Erdbeeren",
+                    "Spargel",
+                    "Rhabarbar",
+                    "Gewächshaus",
+                    "Folientunnel",
+                    "Blumen",
+                    "unter Glas"
+                ],
+                "dt_handlung": []
+            }
+        },
+        "animals": {
+            "DCOW": {
+                "code": "DCOW",
+                "en": "Dairy cows",
+                "dt": "Milchkühe",
+                "dt_alias": [
+                    "Rinder",
+                    "weibl. Rinder",
+                    "Kühe",
+                    "Milchkühe",
+                    "RGV",
+                    "GVE"
+                ]
+            },
+            "OCAT": {
+                "code": "OCAT",
+                "en": "Other cattle",
+                "dt": "Andere Rinder",
+                "dt_alias": [
+                    "Rinder",
+                    "Bullen",
+                    "Wasserbüffel",
+                    "RGV",
+                    "GVE"
+                ]
+            },
+            "OANI": {
+                "code": "OANI",
+                "en": "Other animal categories",
+                "dt": "Andere Tiere",
+                "dt_alias": [
+                    "Equiden",
+                    "Pferde",
+                    "Esel",
+                    "Kamelartige",
+                    "Fische",
+                    "RGV",
+                    "GVE"
+                ]
+            },
+            "SHGT": {
+                "code": "SHGT",
+                "en": "Sheep and goats",
+                "dt": "Schafe und Ziegen",
+                "dt_alias": [
+                    "Schafe",
+                    "Ziegen",
+                    "RGV",
+                    "GVE"
+                ]
+            },
+            "PIGS": {
+                "code": "PIGS",
+                "en": "Swine",
+                "dt": "Schweine",
+                "dt_alias": [
+                    "GVE"
+                ]
+            },
+            "HENS": {
+                "code": "HENS",
+                "en": "Laying Hens",
+                "dt": "Legehennen",
+                "dt_alias": [
+                    "GVE"
+                ]
+            },
+            "OPOU": {
+                "code": "OPOU",
+                "en": "Other poultry",
+                "dt": "Anderes Geflügel",
+                "dt_alias": [
+                    "Masthühner",
+                    "Pute",
+                    "Gans",
+                    "Truthahn",
+                    "Strauß",
+                    "GVE"
+                ]
+            }
+        }
+    }
+}
