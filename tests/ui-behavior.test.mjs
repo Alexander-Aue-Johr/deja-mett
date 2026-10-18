@@ -105,12 +105,22 @@ test('Quellenüberschriften erhalten keine Auflagennummer und verschieben die Nu
 });
 
 test('Echte Detailseiten rendern jeden belegten Feldanker für PDF-Rücksprünge',()=>{
- for(const id of ['by-2014-f22-2015','by-2023-q05','nw-2023-vns-5131']){
+ for(const id of ['by-2014-f22-2015','by-2023-q05','nw-2023-vns-5131','by-2014-b58-2022-reference','by-2014-vnp-teiche-2022-group']){
   const html=ui.measureHTML(id);assert.match(html,/class="topbar"/);assert.match(html,/class="crumb-current"/);
   for(const d of ui.detailEntries(id)){
    if(!d.refs.length)continue;
    const target=d.anchorField||d.fieldId;
    assert.ok(html.includes(`data-detail-anchor="${model.escapeHTML(target)}"`),`${id}: ${d.kind} ${target}`);
   }
+ }
+});
+
+test('Behördenfakten bleiben in unnummeriertem Quellenkontext sichtbar und exakt anspringbar',()=>{
+ for(const id of ['req-v4-byh-2022-pond-publication','req-v4-byh-2022-pond-authority-records']){
+  const r=catalog.requirements.find(r=>r.id===id);assert.ok(r);
+  const html=ui.requirementHTML(r,0,{id:'by-2014-b58-2022-reference'});
+  assert.match(html,/class="source-context"/);assert.doesNotMatch(html,/class="req-number"/);
+  assert.match(html,/Geprüft · Fakten zugeordnet/);assert.match(html,/Strukturierte Bedeutung/);
+  for(const f of r.structured.facts)assert.ok(html.includes(`data-detail-anchor="${f.id}"`),f.id);
  }
 });

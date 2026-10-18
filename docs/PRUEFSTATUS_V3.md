@@ -26,4 +26,4 @@ Alle 1.191 zuvor faktfreien V2-Einträge wurden einzeln geprüft. 22 davon sind 
 
 754 schon zuvor strukturierte Absätze wurden in dieser Revision nicht zusätzlich vollständig nachgeprüft. Sie werden deshalb nicht pauschal als erneut einzeln geprüft markiert. Vier weitere, zuvor bereits strukturierte Absätze erhielten im Zuge der Röhricht-Satzreparatur eine dokumentierte gezielte Prüfung.
 
-Die Zahlen und einzelnen Begründungen sind in [REVIEW_V3.json](REVIEW_V3.json), die Änderungen an Quellenkontexten in [CONTEXT_REPAIRS_V3.json](CONTEXT_REPAIRS_V3.json) und die integrierte Datenprüfung in [QA_REVIEW_V3.json](QA_REVIEW_V3.json) nachvollziehbar. Die vollständigen Datenfelder und Verarbeitungsregeln erklärt [DATENMODELL.md](DATENMODELL.md).
+Die Zahlen und einzelnen Begründungen sind in REVIEW_V3.json (Git-Historie), die Änderungen an Quellenkontexten in CONTEXT_REPAIRS_V3.json (Git-Historie) und die integrierte Datenprüfung in QA_REVIEW_V3.json (Git-Historie) nachvollziehbar. Die vollständigen Datenfelder und Verarbeitungsregeln erklärt [DATENMODELL.md](DATENMODELL.md).

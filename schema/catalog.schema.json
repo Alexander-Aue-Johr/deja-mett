@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://deja-mett.local/schema/catalog.schema.json",
-  "title": "Deja METT catalogue 1.0 with structured requirements 2.0 and review provenance",
+  "title": "Deja METT catalogue 1.0 with structured requirements 2.0 and PDF audit provenance",
   "type": "object",
   "required": [
     "schema_version",
@@ -139,6 +139,10 @@
         "$ref": "#/$defs/canonical_file_integrity"
       },
       "description": "SHA-256 und Bytezahl pro kanonischem Pfad. Die Schlüsselliste muss mit canonicalFiles übereinstimmen; diese dateiübergreifende Gleichheit ist zusätzlich beim Build/Audit zu prüfen."
+    },
+    "source_audit": {
+      "type": "object",
+      "description": "Aggregat der dokumentierten physischen PDF-Seitenprüfung; vollständiges Seitenprotokoll unter docs/audit_v4/."
     }
   },
   "$defs": {
@@ -499,6 +503,14 @@
         },
         "summary_source_refs": {
           "$ref": "#/$defs/refs"
+        },
+        "record_scope": {
+          "type": "string",
+          "description": "Granularität: einzelne Maßnahme/Fassung, program_group oder external_program_reference. Referenz-/Gruppendatensätze sind explizit unvollständig."
+        },
+        "geographic_scope": {
+          "type": "string",
+          "description": "Fachlicher Geltungsbereich, z. B. federal. region benennt bei einer externen Programmreferenz den Bundeslandkontext der vorliegenden Quelle."
         }
       }
     },
@@ -541,7 +553,7 @@
         },
         "owners": {
           "type": "array",
-          "minItems": 1,
+          "minItems": 0,
           "items": {
             "type": "object",
             "required": [
@@ -610,8 +622,40 @@
         },
         "locator_status": {
           "type": "string"
+        },
+        "historical_only": {
+          "type": "boolean",
+          "description": "Ohne aktive Besitzer erhaltener Herkunftsanker. Dient der Revisionshistorie und wird weder im PDF hervorgehoben noch als aktive Quellenzuordnung gezählt."
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "historical_only"
+            ],
+            "properties": {
+              "historical_only": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "owners": {
+                "maxItems": 0
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "owners": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
     },
     "relation": {
       "type": "object",
@@ -784,6 +828,10 @@
               }
             }
           }
+        },
+        "audit": {
+          "type": "object",
+          "description": "Dokumentbezogene Seitensichtung; keine pauschale Freigabe aller zugeordneten Fakten."
         }
       }
     },
@@ -909,7 +957,7 @@
         },
         "unit": {
           "type": "string",
-          "description": "Fachliche Einheit; working_day bezeichnet Werktage und wird nicht in day, week oder Stunden umgerechnet."
+          "description": "Fachliche Einheit; working_day bezeichnet Arbeitstage und wird nicht in Kalendertage, Wochen oder Stunden umgerechnet."
         },
         "context": {
           "type": "string"
@@ -1245,7 +1293,7 @@
         },
         "unit": {
           "type": "string",
-          "description": "Fachliche Einheit; working_day bezeichnet Werktage und wird nicht in day, week oder Stunden umgerechnet."
+          "description": "Fachliche Einheit; working_day bezeichnet Arbeitstage und wird nicht in Kalendertage, Wochen oder Stunden umgerechnet."
         }
       }
     },
@@ -1303,6 +1351,31 @@
         },
         "aggregation": {
           "type": "string"
+        },
+        "reference_period": {
+          "type": "string",
+          "description": "Bezugszeitraum der Originalquelle; period_reference bleibt für frühere Datensätze unterstützt."
+        },
+        "event": {
+          "type": "string"
+        },
+        "reference_event": {
+          "type": "string"
+        },
+        "end_month_day": {
+          "type": "string"
+        },
+        "non_leap_date": {
+          "type": "string"
+        },
+        "inclusive": {
+          "type": "boolean"
+        },
+        "end_inclusive": {
+          "type": "boolean"
+        },
+        "season_crosses_year": {
+          "type": "boolean"
         }
       }
     },
@@ -1334,6 +1407,124 @@
           "type": "string"
         },
         "coverage": {
+          "type": "string"
+        },
+        "extent": {
+          "type": "string"
+        },
+        "applies_to": {
+          "type": "string"
+        },
+        "applies_when": {
+          "type": "string"
+        },
+        "contracting_party": {
+          "type": "string"
+        },
+        "action": {
+          "type": "string"
+        },
+        "crop_group": {
+          "type": "string"
+        },
+        "delivery_form": {
+          "type": "string"
+        },
+        "extension": {
+          "type": "string"
+        },
+        "object": {
+          "type": "string"
+        },
+        "organism": {
+          "type": "string"
+        },
+        "property": {
+          "type": "string"
+        },
+        "recipient": {
+          "type": "string"
+        },
+        "form": {
+          "type": "string"
+        },
+        "timing": {
+          "type": "string"
+        },
+        "within": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "interpretation": {
+          "type": "string"
+        },
+        "unresolved": {
+          "type": "string"
+        },
+        "company_type": {
+          "type": "string"
+        },
+        "time_basis": {
+          "type": "string"
+        },
+        "measure_code": {
+          "type": "string"
+        },
+        "assessment_distance_m": {
+          "type": "number"
+        },
+        "reference_period_years": {
+          "type": "number"
+        },
+        "bracket_min_exclusive_ha": {
+          "type": "number"
+        },
+        "bracket_min_ha": {
+          "type": "number"
+        },
+        "bracket_max_ha": {
+          "type": "number"
+        },
+        "distance_min_m": {
+          "type": "number"
+        },
+        "distance_max_m": {
+          "type": "number"
+        },
+        "measurement_height": {
+          "type": "object",
+          "required": [
+            "value",
+            "unit"
+          ],
+          "properties": {
+            "value": {
+              "type": "number"
+            },
+            "unit": {
+              "type": "string"
+            }
+          },
+          "description": "Messhöhe als Wert und Längeneinheit."
+        },
+        "not_field_minimum": {
+          "type": "boolean"
+        },
+        "aggregation": {
+          "type": "string"
+        },
+        "stocking_region": {
+          "type": "string"
+        },
+        "age_stage": {
+          "type": "string"
+        },
+        "rule_scope": {
+          "type": "string"
+        },
+        "context_requirement_id": {
           "type": "string"
         }
       }
@@ -1439,7 +1630,8 @@
           "minLength": 1,
           "examples": [
             "individual_text_review_v3",
-            "source_context_review_v3"
+            "source_context_review_v3",
+            "pdf_source_audit_v4"
           ]
         },
         "reviewer": {
@@ -1568,7 +1760,8 @@
           "type": "string",
           "pattern": "^\\d+\\.\\d+\\.\\d+$",
           "examples": [
-            "3.0.0"
+            "3.0.0",
+            "4.0.0"
           ]
         },
         "original_text": {

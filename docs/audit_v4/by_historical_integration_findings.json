@@ -1,0 +1,672 @@
+{
+  "schema_version": "1.0",
+  "reviewed_at": "2026-10-07",
+  "reviewer": "ChatGPT",
+  "method": "source_audit_integration_review_v4",
+  "status": "proposal_only_no_canonical_edits",
+  "scope": {
+    "source_docs": [
+      "doc-02",
+      "doc-03",
+      "doc-04"
+    ],
+    "code_reviewed": [
+      "web/js/model.js",
+      "web/js/semantics.js",
+      "web/js/app.js:ruleHTML"
+    ],
+    "checks": "Read-only inspection of current source-audited facts and derived constraints, plus direct Node calls to matchingRequirements/valueSatisfies. Root is applying renderer/filter changes concurrently; observed_before values describe the reproduced pre-fix behavior."
+  },
+  "dimension_corrections": [
+    {
+      "requirement_id": "req-aac889f0148c9ed6",
+      "fact_id": "fact-v4-byh-369b6f5afd99a522",
+      "before": {
+        "kind": "quantity",
+        "fact_dimension": null,
+        "constraint_dimension": "quantity",
+        "operator": "lte",
+        "value": 2,
+        "unit": "gv/ha",
+        "modality": "obligation"
+      },
+      "set_fact": {
+        "dimension": "stocking_density",
+        "scope": {
+          "area_basis": "agricultural_area"
+        }
+      },
+      "set_constraint": {
+        "dimension": "stocking_density",
+        "scope": {
+          "area_basis": "agricultural_area"
+        }
+      },
+      "source_locations": [
+        {
+          "source_ref": "a-02f3f9e061b90459",
+          "doc": "doc-02",
+          "page": 5
+        },
+        {
+          "source_ref": "a-263059e404569a54",
+          "doc": "doc-02",
+          "page": 5
+        }
+      ],
+      "reason": "Tatsächlicher jährlicher Viehbesatz A11/A31 je ha LF; kein allgemeiner Mengenfakt."
+    },
+    {
+      "requirement_id": "req-aac889f0148c9ed6",
+      "fact_id": "fact-v4-byh-cbd7c56b6daa77e4",
+      "before": {
+        "kind": "quantity",
+        "fact_dimension": null,
+        "constraint_dimension": "quantity",
+        "operator": "lte",
+        "value": 2,
+        "unit": "gv/ha",
+        "modality": "obligation"
+      },
+      "set_fact": {
+        "dimension": "manure_equivalent_density",
+        "scope": {
+          "area_basis": "agricultural_area"
+        }
+      },
+      "set_constraint": {
+        "dimension": "manure_equivalent_density",
+        "scope": {
+          "area_basis": "agricultural_area"
+        }
+      },
+      "source_locations": [
+        {
+          "source_ref": "a-02f3f9e061b90459",
+          "doc": "doc-02",
+          "page": 5
+        },
+        {
+          "source_ref": "a-263059e404569a54",
+          "doc": "doc-02",
+          "page": 5
+        }
+      ],
+      "reason": "Maximal ausgebrachter Wirtschaftsdünger in GV-Äquivalenten je ha LF; von tatsächlichem Tierbesatz getrennt halten."
+    },
+    {
+      "requirement_id": "req-aac889f0148c9ed6",
+      "fact_id": "fact-v4-byh-a7aafc33575efe9f",
+      "before": {
+        "kind": "quantity",
+        "fact_dimension": null,
+        "constraint_dimension": "quantity",
+        "operator": "lt",
+        "value": 2,
+        "unit": "gv/ha",
+        "modality": "condition"
+      },
+      "set_fact": {
+        "dimension": "stocking_density",
+        "scope": {
+          "area_basis": "agricultural_area"
+        }
+      },
+      "set_constraint": {
+        "dimension": "stocking_density",
+        "scope": {
+          "area_basis": "agricultural_area"
+        }
+      },
+      "source_locations": [
+        {
+          "source_ref": "a-02f3f9e061b90459",
+          "doc": "doc-02",
+          "page": 5
+        },
+        {
+          "source_ref": "a-263059e404569a54",
+          "doc": "doc-02",
+          "page": 5
+        }
+      ],
+      "reason": "Tatsächlicher Tierbesatz unter 2 GV/ha LF ist Bedingung für begrenzte Düngeraufnahme. modality=condition, operator=lt und Verknüpfung der Erlaubnisregel unverändert lassen; kein zusätzlicher unbedingter Höchstbesatz."
+    },
+    {
+      "requirement_id": "req-bd048bb36fb07426",
+      "fact_id": "fact-v4-byh-fda23ffc2a05e880",
+      "before": {
+        "kind": "quantity",
+        "fact_dimension": null,
+        "constraint_dimension": "quantity",
+        "operator": "lte",
+        "value": 1.76,
+        "unit": "gv/ha",
+        "modality": "obligation"
+      },
+      "set_fact": {
+        "dimension": "stocking_density",
+        "scope": {
+          "measure_code": "A22",
+          "area_basis": "main_fodder_area"
+        }
+      },
+      "set_constraint": {
+        "dimension": "stocking_density",
+        "scope": {
+          "measure_code": "A22",
+          "area_basis": "main_fodder_area"
+        }
+      },
+      "source_locations": [
+        {
+          "source_ref": "a-4a9e56093e1d6a3f",
+          "doc": "doc-02",
+          "page": 6
+        }
+      ],
+      "reason": "A22: maximal 1,76 GV/ha Hauptfutterfläche. Eigenständiger tatsächlicher Viehbesatz; nicht LF-Düngerbezug."
+    },
+    {
+      "requirement_id": "req-v4-byh-a23-stock-limit",
+      "fact_id": "fact-v4-byh-93d42bc81e4bcf44",
+      "before": {
+        "kind": "quantity",
+        "fact_dimension": null,
+        "constraint_dimension": "quantity",
+        "operator": "lte",
+        "value": 1.4,
+        "unit": "gv/ha",
+        "modality": "obligation"
+      },
+      "set_fact": {
+        "dimension": "stocking_density",
+        "scope": {
+          "measure_code": "A23",
+          "area_basis": "main_fodder_area"
+        }
+      },
+      "set_constraint": {
+        "dimension": "stocking_density",
+        "scope": {
+          "measure_code": "A23",
+          "area_basis": "main_fodder_area"
+        }
+      },
+      "source_locations": [
+        {
+          "source_ref": "a-4a9e56093e1d6a3f",
+          "doc": "doc-02",
+          "page": 6
+        }
+      ],
+      "reason": "A23: maximal 1,40 GV/ha Hauptfutterfläche. Eigenständiger tatsächlicher Viehbesatz; nicht LF-Düngerbezug."
+    },
+    {
+      "requirement_id": "req-4edbee63852c3728",
+      "fact_id": "fact-v4-byh-7fa1f4e1418ae9d0",
+      "before": {
+        "kind": "quantity",
+        "fact_dimension": null,
+        "constraint_dimension": "quantity",
+        "operator": "lte",
+        "value": 1.76,
+        "unit": "gv/ha",
+        "modality": "obligation"
+      },
+      "set_fact": {
+        "dimension": "manure_equivalent_density",
+        "scope": {
+          "measure_code": "A22",
+          "area_basis": "agricultural_area"
+        }
+      },
+      "set_constraint": {
+        "dimension": "manure_equivalent_density",
+        "scope": {
+          "measure_code": "A22",
+          "area_basis": "agricultural_area"
+        }
+      },
+      "source_locations": [
+        {
+          "source_ref": "a-eb8146eda2fcce24",
+          "doc": "doc-02",
+          "page": 6
+        }
+      ],
+      "reason": "A22: Wirtschaftsdünger höchstens entsprechend 1,76 GV/ha LF; kein tatsächlich gehaltener Tierbesatz und andere Bezugsfläche als HFF."
+    },
+    {
+      "requirement_id": "req-v4-byh-a23-manure-equivalent",
+      "fact_id": "fact-v4-byh-d292061c0d464e8e",
+      "before": {
+        "kind": "quantity",
+        "fact_dimension": null,
+        "constraint_dimension": "quantity",
+        "operator": "lte",
+        "value": 1.4,
+        "unit": "gv/ha",
+        "modality": "obligation"
+      },
+      "set_fact": {
+        "dimension": "manure_equivalent_density",
+        "scope": {
+          "measure_code": "A23",
+          "area_basis": "agricultural_area"
+        }
+      },
+      "set_constraint": {
+        "dimension": "manure_equivalent_density",
+        "scope": {
+          "measure_code": "A23",
+          "area_basis": "agricultural_area"
+        }
+      },
+      "source_locations": [
+        {
+          "source_ref": "a-eb8146eda2fcce24",
+          "doc": "doc-02",
+          "page": 6
+        }
+      ],
+      "reason": "A23: Wirtschaftsdünger höchstens entsprechend 1,40 GV/ha LF; kein tatsächlich gehaltener Tierbesatz und andere Bezugsfläche als HFF."
+    },
+    {
+      "requirement_id": "req-v4-byh-2015-record-retention",
+      "fact_id": "fact-v4-byh-2ba68561a9408107",
+      "before": {
+        "kind": "quantity",
+        "fact_dimension": null,
+        "constraint_dimension": "quantity",
+        "operator": "lte",
+        "value": 2005,
+        "unit": "calendar_year",
+        "modality": "condition"
+      },
+      "set_fact": {
+        "dimension": "calendar_year",
+        "kind": "date"
+      },
+      "set_constraint": {
+        "dimension": "calendar_year"
+      },
+      "source_locations": [
+        {
+          "source_ref": "audit-v4-byh-a-5592e464b1ccbad2",
+          "doc": "doc-04",
+          "page": 42
+        }
+      ],
+      "reason": "Absolutes Düngejahr bis einschließlich 2005 als Bedingung der 9-jährigen Aufbewahrung; 2005 ist keine Dauer."
+    },
+    {
+      "requirement_id": "req-v4-byh-2015-record-retention",
+      "fact_id": "fact-v4-byh-8659700d3c3c6374",
+      "before": {
+        "kind": "quantity",
+        "fact_dimension": null,
+        "constraint_dimension": "quantity",
+        "operator": "gte",
+        "value": 2006,
+        "unit": "calendar_year",
+        "modality": "condition"
+      },
+      "set_fact": {
+        "dimension": "calendar_year",
+        "kind": "date"
+      },
+      "set_constraint": {
+        "dimension": "calendar_year"
+      },
+      "source_locations": [
+        {
+          "source_ref": "audit-v4-byh-a-5592e464b1ccbad2",
+          "doc": "doc-04",
+          "page": 42
+        }
+      ],
+      "reason": "Absolutes Düngejahr ab 2006 als Bedingung der 7-jährigen Aufbewahrung; 2006 ist keine Dauer."
+    }
+  ],
+  "application_contract": {
+    "preserve": [
+      "fact_id",
+      "requirement_id",
+      "evidence including source_refs/source_span",
+      "operator and value",
+      "unit",
+      "modality",
+      "aggregation",
+      "condition_rule_ids",
+      "structured rules and their fact references"
+    ],
+    "constraint_selection": "Find derived constraints by fact_id, not array position. Apply dimension/scope changes to both fact and its constraint. Calendar-year atoms retain numeric values and unit=calendar_year, with fact.kind=date and dimension=calendar_year; do not send them through full-date ordinal parsing.",
+    "review": "Record concrete integration correction with pdf_source_audit_v4 review method and preserve previous revision state in audit history.",
+    "scope_guard": "req-aac889f0148c9ed6 stays attached only to by-2007-a11-2012 and by-2007-a31-2012. Never reattach this 2-GV rule to A22/A23."
+  },
+  "calendar_year_inventory": {
+    "searched": "All structured facts in current data/requirements.json where unit=calendar_year",
+    "count": 2,
+    "facts": [
+      {
+        "requirement_id": "req-v4-byh-2015-record-retention",
+        "fact_id": "fact-v4-byh-2ba68561a9408107"
+      },
+      {
+        "requirement_id": "req-v4-byh-2015-record-retention",
+        "fact_id": "fact-v4-byh-8659700d3c3c6374"
+      }
+    ],
+    "durations_to_preserve": [
+      {
+        "requirement_id": "req-v4-byh-2015-record-retention",
+        "fact_id": "fact-v4-byh-118abdd3951c89a1",
+        "kind": "duration",
+        "value": 9,
+        "unit": "year"
+      },
+      {
+        "requirement_id": "req-v4-byh-2015-record-retention",
+        "fact_id": "fact-v4-byh-208a4bfdabce3b95",
+        "kind": "duration",
+        "value": 7,
+        "unit": "year"
+      }
+    ]
+  },
+  "required_regressions": [
+    {
+      "measure_id": "by-2007-a22-2012",
+      "rule": {
+        "dimension": "stocking_density",
+        "unit": "gv/ha",
+        "context": "Maximaler Viehbesatz",
+        "value": 1.5
+      },
+      "observed_before_requirement_ids": [],
+      "expected_requirement_ids": [
+        "req-bd048bb36fb07426"
+      ]
+    },
+    {
+      "measure_id": "by-2007-a23-2012",
+      "rule": {
+        "dimension": "stocking_density",
+        "unit": "gv/ha",
+        "context": "Maximaler Viehbesatz",
+        "value": 1.5
+      },
+      "observed_before_requirement_ids": [],
+      "expected_requirement_ids": []
+    },
+    {
+      "measure_id": "by-2007-a23-2012",
+      "rule": {
+        "dimension": "stocking_density",
+        "unit": "gv/ha",
+        "context": "Maximaler Viehbesatz",
+        "value": 1.4
+      },
+      "expected_requirement_ids": [
+        "req-v4-byh-a23-stock-limit"
+      ]
+    },
+    {
+      "measure_id": "by-2007-a22-2012",
+      "rule": {
+        "dimension": "manure_equivalent_density",
+        "unit": "gv/ha",
+        "context": "Maximal ausgebrachter Wirtschaftsdünger",
+        "value": 1.5
+      },
+      "expected_requirement_ids": [
+        "req-4edbee63852c3728"
+      ]
+    },
+    {
+      "measure_id": "by-2007-a23-2012",
+      "rule": {
+        "dimension": "manure_equivalent_density",
+        "unit": "gv/ha",
+        "context": "Maximal ausgebrachter Wirtschaftsdünger",
+        "value": 1.5
+      },
+      "expected_requirement_ids": []
+    },
+    {
+      "fact_id": "fact-v4-byh-369b6f5afd99a522",
+      "input": 2,
+      "unit": "gv/ha",
+      "expected_satisfies": true
+    },
+    {
+      "fact_id": "fact-v4-byh-a7aafc33575efe9f",
+      "input": 2,
+      "unit": "gv/ha",
+      "expected_satisfies": false,
+      "note": "The conditional less-than predicate is deliberately distinct from the unconditional maximum."
+    },
+    {
+      "fact_id": "fact-v4-byh-2ba68561a9408107",
+      "unit": "calendar_year",
+      "expected_render_contains": "bis einschließlich 2005",
+      "true_inputs": [
+        2004,
+        2005
+      ],
+      "false_inputs": [
+        2006
+      ],
+      "must_not_render_as": [
+        "2.005 Kalenderjahre",
+        "Dauer"
+      ]
+    },
+    {
+      "fact_id": "fact-v4-byh-8659700d3c3c6374",
+      "unit": "calendar_year",
+      "expected_render_contains": "ab 2006",
+      "true_inputs": [
+        2006,
+        2007
+      ],
+      "false_inputs": [
+        2005
+      ],
+      "must_not_render_as": [
+        "2.006 Kalenderjahre",
+        "Dauer"
+      ]
+    }
+  ],
+  "additional_filter_findings": [
+    {
+      "id": "animal_count_stueck_alias",
+      "status": "reproduced_root_fix_planned",
+      "affected": [
+        {
+          "requirement_id": "req-76b8ab5dd17dd248",
+          "fact_ids": [
+            "fact-f3be66feae31c2ba"
+          ]
+        },
+        {
+          "requirement_id": "req-e5e1b87917e61888",
+          "fact_ids": [
+            "fact-92f9a38ca1f0a952",
+            "fact-bf041318ec9ad8e0"
+          ]
+        }
+      ],
+      "measure_id": "by-2007-a27-2012",
+      "rule": {
+        "dimension": "animal_count",
+        "animal": "sheep",
+        "unit": "count",
+        "value": 12
+      },
+      "observed_before_requirement_ids": [],
+      "control_with_unit_head": [
+        "req-76b8ab5dd17dd248",
+        "req-e5e1b87917e61888"
+      ],
+      "expected_requirement_ids": [
+        "req-76b8ab5dd17dd248",
+        "req-e5e1b87917e61888"
+      ],
+      "proposal": "Treat count as head/animal only for animal_count facts/constraints. Keep head distinct from GV/RGV and from quantities per hectare. Also reproduce with goat and Mutterschaf."
+    },
+    {
+      "id": "fish_taxonomy_parent",
+      "status": "reproduced_root_fix_planned",
+      "affected": [
+        {
+          "requirement_id": "req-7ae650397e065e45",
+          "fact_ids": [
+            "fact-v4-byh-887335951fa200ec",
+            "fact-v4-byh-569e34c0c48bed34",
+            "fact-v4-byh-f86cd6875b00fd97",
+            "fact-v4-byh-464eeb1295a4069e",
+            "fact-v4-byh-330fa503fc36e919",
+            "fact-v4-byh-eb18d67cf7caa05f"
+          ]
+        },
+        {
+          "requirement_id": "req-e44cbb95d034d4df",
+          "fact_ids": [
+            "fact-v4-byh-64f7a2d6a3e700ef",
+            "fact-v4-byh-c61e8bfbdef93095",
+            "fact-v4-byh-d3327ca7b40e02f7",
+            "fact-v4-byh-7cd7c699ec8470a9",
+            "fact-v4-byh-87dc2abb51859f56",
+            "fact-v4-byh-bec3809ab6170549"
+          ]
+        }
+      ],
+      "measure_id": "by-2014-b58-2015",
+      "rule": {
+        "dimension": "animal_count",
+        "animal": "fish",
+        "unit": "head/ha",
+        "value": 300
+      },
+      "observed_before_requirement_ids": [],
+      "control_with_carp": [
+        "req-7ae650397e065e45"
+      ],
+      "control_with_tench": [
+        "req-e44cbb95d034d4df"
+      ],
+      "expected_requirement_ids": [
+        "req-7ae650397e065e45",
+        "req-e44cbb95d034d4df"
+      ],
+      "proposal": "Known animal_types carp/tench satisfy broad parent fish. Do not make a carp query match tench or treat generic fish evidence as evidence of a specific species."
+    },
+    {
+      "id": "calendar_non_leap_cutoff",
+      "status": "reproduced_root_fix_planned",
+      "requirement_id": "req-a7aabb36b50b5b3a",
+      "fact_id": "fact-v4-byh-a88e0b8a0428450b",
+      "measure_id": "by-2014-b49-2022",
+      "temporal": {
+        "recurrence": "annual",
+        "non_leap_date": "02-28",
+        "season_crosses_year": true
+      },
+      "checks": [
+        {
+          "input": "2023-02-28",
+          "mode": "threshold_eq",
+          "observed_before": false,
+          "expected": true
+        },
+        {
+          "input": "2024-02-28",
+          "mode": "threshold_eq",
+          "observed_before": false,
+          "expected": false
+        },
+        {
+          "input": "2024-02-29",
+          "mode": "threshold_eq",
+          "observed_before": true,
+          "expected": true
+        },
+        {
+          "input": "2023-03-01",
+          "mode": "satisfies",
+          "observed_before": false,
+          "expected": false
+        }
+      ],
+      "proposal": "When a recurring date fact has non_leap_date and the query has a valid ISO year, resolve the effective boundary in that year before comparing. Keep yearless recurring comparison behavior explicit."
+    },
+    {
+      "id": "duration_year_month_conversion",
+      "status": "reproduced_optional_small_unit_fix",
+      "requirement_id": "req-7d7a8909b3ae0f99",
+      "fact_id": "fact-v4-byh-5c1ab3914b70725c",
+      "measure_id": "by-2014-b56-2022",
+      "rule": {
+        "dimension": "duration",
+        "unit": "month",
+        "context": "Bewilligungszeitraum",
+        "value": 24
+      },
+      "observed_before_requirement_ids": [],
+      "control_with_2_years": [
+        "req-7d7a8909b3ae0f99"
+      ],
+      "expected_requirement_ids": [
+        "req-7d7a8909b3ae0f99"
+      ],
+      "proposal": "Allow year↔month for duration quantities with 12 months/year. Do not convert calendar_year cutoffs or invent fixed day/month or day/year ratios."
+    }
+  ],
+  "temporal_modifier_checks": [
+    {
+      "keys": [
+        "end_month_day",
+        "end_inclusive"
+      ],
+      "requirement_id": "req-60af4cd3ce17bd8c",
+      "action_fact_id": "fact-v4-byh-320c4a24968a63f5",
+      "status": "no_extra_filter_gap",
+      "reason": "The management-rest action additionally has a separate filterable rest-end date fact fact-v4-byh-8a0f7ad31cf0594b (gte 09-15); the action modifier is not the sole copy of the deadline."
+    },
+    {
+      "keys": [
+        "season_crosses_year",
+        "non_leap_date"
+      ],
+      "requirement_id": "req-a7aabb36b50b5b3a",
+      "status": "one_reproduced_boundary_issue_above",
+      "reason": "Winter start/end are separately indexed date boundaries. No claim is made that matchingRequirements evaluates the complete activity schedule or ANDs them into grant eligibility. Non-leap threshold matching is the concrete bug."
+    },
+    {
+      "keys": [
+        "relation",
+        "event"
+      ],
+      "requirement_id": "req-v4-byh-b58-harvest-notice",
+      "fact_id": "fact-v4-byh-356504525bbeb6b6",
+      "status": "numeric_lead_time_intact",
+      "reason": "At least 5 days before annual fish harvest is stored as gte5 day with before/event metadata; the subject identifies the lead time. Relative calendar deadlines need an actual event date, which this catalogue filter does not claim to evaluate."
+    },
+    {
+      "keys": [
+        "reference_event"
+      ],
+      "requirement_id": "req-v4-byh-2022-b49-payment-request",
+      "fact_id": "fact-v4-byh-7e6160f26e2bc587",
+      "status": "cutoff_filter_intact_context_required",
+      "reason": "March15 payment cutoff is indexed; the reference to the preceding renewal period supplies context, not a second absolute date. Renderer should state the period reference. No new amount/date predicate is needed."
+    }
+  ],
+  "limitations": [
+    "The catalogue query tests search individual source facts; they do not certify full legal eligibility or evaluate all scope/condition predicates jointly.",
+    "No canonical data or code was changed by this review. Renderer and filter fixes owned by root were in progress at observation time."
+  ]
+}

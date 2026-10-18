@@ -135,7 +135,7 @@ Eine einzeln geprüfte Auflage kann weiterhin `structured.status: "partial"` tra
 
 Ein abgeschlossener Review enthält `status`, `method`, `reviewer`, `reviewed_at` und eine eintragsspezifische `reason`. `reviewer: "ChatGPT"` benennt das prüfende Assistenzsystem; daraus folgt keine menschliche, behördliche oder rechtliche Freigabe. `method: "individual_text_review_v3"` bezeichnet die dokumentierte Einzelprüfung des ursprünglichen Textes. Dafür ist `input_sha256` verpflichtend: der SHA-256 der UTF-8-Bytes dieses Textes. Bei einer zusätzlichen Kontextprüfung mit `method: "source_context_review_v3"` kann ein ursprünglich bereits strukturierter Eintrag ohne diesen Baseline-Reviewhash ergänzt werden; seine Textrevisionen halten den jeweiligen Vorgängerhash fest. Das [V3-Anwendungsskript](../tools/apply_revision_v3.py) prüft die Eingabehashes vor dem erstmaligen Übernehmen der Review-Patches.
 
-Der initiale Review-Bericht [REVIEW_V3.json](REVIEW_V3.json) bezieht sich auf die 1.191 zuvor faktenfreien V2-Einträge. Er bleibt ein Audit dieses Ausgangsbestands. Spätere Zusammenführungen können einzelne Kontext-IDs aus dem aktiven Auflagenbestand entfernen und einzelne zunächst unklare Fälle auflösen. Die Zahl und Verteilung der aktuell sichtbaren Einträge muss daher aus den aktuellen Daten bestimmt werden.
+Der initiale Review-Bericht REVIEW_V3.json (Git-Historie) bezieht sich auf die 1.191 zuvor faktenfreien V2-Einträge. Er bleibt ein Audit dieses Ausgangsbestands. Spätere Zusammenführungen können einzelne Kontext-IDs aus dem aktiven Auflagenbestand entfernen und einzelne zunächst unklare Fälle auflösen. Die Zahl und Verteilung der aktuell sichtbaren Einträge muss daher aus den aktuellen Daten bestimmt werden.
 
 ### 3.2 Einleitungen, Einzelpunkte und nachvollziehbare Textrevisionen
 
@@ -152,7 +152,7 @@ Ein Listenpunkt wie „die Antragsfläche in Bayern liegt“ trägt erst mit sei
 
 Die Spannen in einer Revision beziehen sich auf deren `original_text`. Die aktuellen `source_segments`, Fakten- und Regelbelege beziehen sich dagegen auf den aktuellen `requirement.text`. Textspannen sind Zeichenpositionen als halb offenes Intervall `[start, end)`; sie sind keine UTF-8-Bytepositionen. `evidence.quote` muss genau dem aktuellen Ausschnitt entsprechen. Bei einer Änderung werden die erhaltenen Textstellen neu zugeordnet und die Spannen samt Zitaten angepasst. Der ursprüngliche `review.input_sha256` bleibt als Bezug auf die Baseline-Prüfung erhalten und wird nicht nachträglich zum Hash des umformatierten Textes geändert.
 
-Reine Einleitungen können nach der Verbindung aus `requirements` und den Maßnahmenverweisen entfernt werden. [CONTEXT_REPAIRS_V3.json](CONTEXT_REPAIRS_V3.json) bewahrt unter `retired` ihre ursprünglichen IDs, Texte, Quellen, Reviews und Ziel-IDs. Deshalb muss eine `context_prefixes[].original_requirement_id` nicht mehr im aktiven Auflagenarray stehen. Erhaltener `role: "source_context"` wird als Quellenkontext angezeigt und zählt nicht als nummerierte Auflage. Die ursprünglichen PDF-Annotationen bleiben für weiterhin gültige Feldzuordnungen verfügbar; Eigentümerverweise werden auf die tatsächlich zugehörigen Zielangaben angepasst.
+Reine Einleitungen können nach der Verbindung aus `requirements` und den Maßnahmenverweisen entfernt werden. CONTEXT_REPAIRS_V3.json (Git-Historie) bewahrt unter `retired` ihre ursprünglichen IDs, Texte, Quellen, Reviews und Ziel-IDs. Deshalb muss eine `context_prefixes[].original_requirement_id` nicht mehr im aktiven Auflagenarray stehen. Erhaltener `role: "source_context"` wird als Quellenkontext angezeigt und zählt nicht als nummerierte Auflage. Die ursprünglichen PDF-Annotationen bleiben für weiterhin gültige Feldzuordnungen verfügbar; Eigentümerverweise werden auf die tatsächlich zugehörigen Zielangaben angepasst.
 
 ## 4. Typisierte Mengen, Tierarten und Zeitangaben
 
@@ -566,11 +566,53 @@ Die erstmalige Quellenkontext-Migration mit `--contexts` benötigt PyMuPDF, um z
 
 | Bericht oder Arbeitsbestand | Zweck |
 | --- | --- |
-| [REVIEW_V3.json](REVIEW_V3.json) | Einzelentscheidungen zum ursprünglichen Bestand der zuvor faktenfreien V2-Auflagen. |
-| [CONTEXT_REPAIRS_V3.json](CONTEXT_REPAIRS_V3.json) | Durchgeführte Textänderungen und aus dem aktiven Bestand entfernte Kontext-IDs mit Zielzuordnung. |
+| REVIEW_V3.json (Git-Historie) | Einzelentscheidungen zum ursprünglichen Bestand der zuvor faktenfreien V2-Auflagen. |
+| CONTEXT_REPAIRS_V3.json (Git-Historie) | Durchgeführte Textänderungen und aus dem aktiven Bestand entfernte Kontext-IDs mit Zielzuordnung. |
 | `data/review_v3_a.json`, `data/review_v3_b.json` | Unveränderte Review-Patches mit ursprünglichen IDs, Hashes, Gründen, Fakten und Regeln. |
 | `analysis/review_v3_b/inventory.json` | Original-Snapshot für die Reproduktion des ausdrücklich verfassten Gruppe-B-Patches. |
 
 Die V2-Werkzeuge `refine_sources.py` und `structure_requirements.py` dokumentieren die vorausgehende Geometrie- und Musterextraktion. Eine vollständige erneute Musterextraktion mit `structure_requirements.py --apply` ist kein Aktualisierungsschritt für die geprüfte V3-Semantik: Sie kann Fakten- und Regelstrukturen neu erzeugen, ohne die spätere Einzelprüfung selbst zu wiederholen. Neue fachliche Änderungen werden deshalb gezielt in den kanonischen Auflagen samt Review, Herkunft, Belegen und Regelverknüpfungen gepflegt. Ein geänderter Text benötigt einen neuen dokumentierten Prüfbezug; ein früherer Reviewhash wird nicht als Beleg für einen ungeprüften neuen Wortlaut verwendet.
 
 Nach einer gezielten semantischen Änderung können die Suchfacetten, Faktenanker und Browserdateien erneut erstellt und geprüft werden. Nach einer reinen Anzeigeänderung genügt die technische Prüfung der betroffenen Darstellung. Welche Grenze erneut geprüft werden muss, richtet sich nach der tatsächlichen Änderung, etwa nach einer veränderten Ausnahmeklausel, einem neuen Datumsbezug oder einer korrigierten Einheit.
+
+## Ergänzungen in Version 4
+
+### Quellprüfung und Einzelprüfung bleiben getrennt
+
+`metadata.source_audit` fasst die dokumentierte Seitensichtung zusammen; `documents[].audit` enthält deren Umfang pro PDF. Die physischen Seiten werden ab 1 gezählt. `docs/audit_v4/page_ledger.json` enthält für jede Seite Lesestatus, zusätzliche visuelle Kontrolle, Befunde und Grenzen. Ein gelesener Absatz erhält dadurch nicht automatisch einen anderen `requirements[].review.status`.
+
+Eine V4-Einzelprüfung verwendet `review.method: "pdf_source_audit_v4"`, ein Datum, den Bearbeiter und eine konkrete Begründung. `reviewed_ambiguous` kann trotz sorgfältiger Quellenprüfung bestehen bleiben, beispielsweise bei einem unklaren Flächenbezug oder einer widersprüchlichen Fußnote. `structured.status` beschreibt unabhängig davon den Umfang der Formalisierung.
+
+### Mehrere Fassungen und allgemeine Referenzen
+
+Eine neue Teilfassung erhält eine eigene Maßnahmen-ID und die belegte Ausgabe. `record_scope: "program_group"` kennzeichnet allgemeine Programmbestimmungen, die im vorliegenden Dokument keiner einzelnen codierten Maßnahme entsprechen. Eine solche Gruppe bekommt keinen erfundenen Einzelcode.
+
+`record_scope: "external_program_reference"` kennzeichnet beispielsweise eine bundesweite Ökoregelung, die in einer BY-Kombinationstabelle genannt wird. `geographic_scope: "federal"` hält ihre bundesweite Geltung fest. `region: "BY"` beschreibt hier den Quellen- und Katalogkontext; es bedeutet keine ausschließlich bayerische Förderung. Teilbelege und fehlende Einzelmerkblätter stehen in `extraction_status` und `quality_notes`. Verweise aus verschiedenen Ausgaben bleiben als getrennte Quellenregeln mit sichtbarer Ausgabe erhalten.
+
+Eine leere `payments`-Liste bedeutet, dass kein eigenständiger Fördersatz belegt ist. Mindestzuwendungen, Höchstbeträge oder Werte aus älteren Fassungen füllen diese Lücke nicht. `payment_information` kann den Grund und die zugehörigen Belege festhalten. Eine bloße Titelreferenz begründet keine vollständige Förderfähigkeitsregel.
+
+### Historische Fundstellen
+
+Eine Annotation mit `historical_only: true` und `owners: []` bewahrt eine überholte ursprüngliche Fundstelle für `source_revisions` oder andere Herkunftsverweise. Sie bleibt in der kanonischen JSON-Datei, wird aber weder im PDF gezeichnet noch bei aktiven Zuordnungen mitgezählt. Eine aktive Annotation benötigt mindestens einen existierenden Besitzer; eine historische Annotation darf keinen aktiven Besitzer haben.
+
+`source_revisions` bleibt eine fortlaufende Historie. Jede Revision bewahrt `version`, `original_text`, dessen `original_sha256`, die ursprünglichen `source_refs` und `source_segments` sowie den Änderungsgrund. Segmentgrenzen einer alten Revision beziehen sich auf ihren eigenen Originaltext, nicht auf den heutigen Absatz. Vorherstände und explizite Ersetzungszuordnungen der V4-Prüfung stehen zusätzlich im Auditprotokoll. Stillgelegte Auflagen dürfen nicht weiter als aktive PDF-Besitzer vorkommen.
+
+### Zahlen, Bezugsgrößen und Logik
+
+Die Quellenprüfung erweitert die vorhandenen Muster; das Faktenmodell bleibt Version 2.0. `dimension` unterscheidet beispielsweise tatsächlichen Viehbesatz und die aufgenommene Wirtschaftsdüngermenge. Derselbe Wert mit Einheit `gv/ha` kann unterschiedliche Bezugsflächen haben. `scope.area_basis` erhält diese Fläche, etwa `main_fodder_area` oder `agricultural_area`.
+
+`scope` kann außerdem Messhöhe, Empfänger, Flächenstaffel, Entfernungszone, Unternehmensart oder Geltung für eine Tätigkeit festhalten. `temporal` trennt festen oder wiederkehrenden Termin, Beginn/Ende und relativen Bezug. `working_day` bedeutet **Arbeitstage** und wird nicht in Kalendertage umgerechnet. Nährstoffmengen behalten den genannten Stoff und Zeitbezug in der Einheit, etwa `kg_P2O5/ha/year`.
+
+Alternativen werden ausdrücklich verknüpft. Die belegte KMU-Voraussetzung der historischen Teich-Unterlagen lautet beispielsweise: Beschäftigte unter 250 **UND** (Jahresumsatz höchstens 50 Millionen Euro **ODER** Jahresbilanzsumme höchstens 43 Millionen Euro). Die drei Zahlen allein ersetzen diese Regel nicht. Quellen mit unklarer sprachlicher Negation werden nicht durch eine vermutete logische Fassung überschrieben.
+
+Für Zahlungen bleibt `kind: "cap"` vom regulären Fördersatz getrennt. Im Dashboard ist der Höchstbetrag über **Betragsart → Förderhöchstbeträge** suchbar. `isPayable` schließt Höchstbeträge und Abzüge weiterhin von einer automatischen Addition aus.
+
+### Reproduzierbare Pflege
+
+Die V4-Autorenwerkzeuge liegen unter `tools/audit_v4_*.py`. Sie enthalten die anhand der unveränderten PDF-Ausgaben geprüften Korrekturen und schützen bereits angewendete Patches gegen ein erneutes Überschreiben der Vorherstände. Sie sind keine allgemeine automatische Prüfung später ergänzter Quellen.
+
+Nach einer geprüften Änderung werden die Faktenanker mit `tools/anchor_semantic_facts.py --apply` neu erzeugt. Mehrdeutige Textausrichtungen bleiben als Absatzbeleg erhalten. `tools/finalize_v4.py` konsolidiert ausschließlich die vorhandenen V4-Seitenprotokolle und Zählungen; es prüft keine neue PDF-Ausgabe. `tools/build_catalog.py --verify-pdfs` validiert die Verweise, veröffentlicht die kanonischen JSON-Kopien und schreibt den Browserkatalog. Ein späterer neuer Prüflauf muss sein eigenes Seitenprotokoll erhalten.
+
+Ein unnummerierter `source_context` kann ausdrücklich zugewiesene Behördenfakten enthalten. Dann lautet sein Einzelprüfstatus `reviewed_structured`, und das Dashboard zeigt dessen Fakten/Regeln einschließlich ihrer Sprunganker im Kontextblock. Zuständiger Akteur und Gegenstand bleiben sichtbar; daraus wird keine Bewirtschaftungspflicht des Antragstellers. `reviewed_context` bezeichnet dagegen einen Quellenkontext ohne zugewiesene Fakten.
+
+Absolute Jahresgrenzen verwenden `kind: "date"`, `dimension: "calendar_year"` und numerische Jahre. Sie sind keine Dauereinheit. Die Datumsdarstellung unterscheidet sie von `unit: "year"` bei einer Dauer. `temporal.non_leap_date` hält eine ausdrücklich genannte Alternative für Jahre ohne 29. Februar fest.

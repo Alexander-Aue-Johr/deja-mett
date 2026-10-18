@@ -55,7 +55,7 @@ export class SourceViewer {
   const d=this.data.byDoc.get(id);this.documentId=id;this.pageNo=Math.max(1,Math.min(d.page_count,page));
   this.host.querySelector('#pdf-heading').textContent=d.title;this.host.querySelector('#pdf-original').href=d.url+'#page='+this.pageNo;
   this.host.querySelector('#pdf-page-count').textContent=d.page_count;this.host.querySelector('#pdf-page-input').max=d.page_count;
-  this.docAnnotations=this.data.annotations.filter(a=>a.doc===id);this.pageAnnotations=new Map();for(const a of this.docAnnotations){if(!this.pageAnnotations.has(a.page))this.pageAnnotations.set(a.page,[]);this.pageAnnotations.get(a.page).push(a);}
+  this.docAnnotations=this.data.annotations.filter(a=>a.doc===id&&!a.historical_only);this.pageAnnotations=new Map();for(const a of this.docAnnotations){if(!this.pageAnnotations.has(a.page))this.pageAnnotations.set(a.page,[]);this.pageAnnotations.get(a.page).push(a);}
   try{const loaded=await this.pdf(id);if(gen!==this.generation||!this.opened)return false;this.pdfDocument=loaded;this.buildPages();if(jump&&this.selectedIds.some(k=>this.data.annotationById.get(k)?.doc===id))this.gotoSelected();else this.goPage(this.pageNo);return true;}
   catch(error){if(gen===this.generation)this.host.querySelector('.pdf-pages').innerHTML=`<div class="error-banner"><h2>PDF konnte nicht geladen werden</h2><p>${h(error.message)}</p><p>Das vollständige Projekt über START.bat oder start.py öffnen. Das Original ist im Ordner web/pdf enthalten.</p><button class="btn" data-pdf="close">Schließen</button></div>`;return false;}
  }

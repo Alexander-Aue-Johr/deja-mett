@@ -1,4 +1,6 @@
-> **Ergänzung Version 3:** Der aktuelle Stand ist in [AENDERUNGEN_V3.md](AENDERUNGEN_V3.md), [PRUEFSTATUS_V3.md](PRUEFSTATUS_V3.md) und [QA_REVIEW_V3.json](QA_REVIEW_V3.json) beschrieben. Der folgende Bericht dokumentiert die ursprüngliche Erfassung und die V2-Überarbeitung. Die zusätzliche V3-Einzelprüfung aller 1.191 zuvor faktfreien Absätze und die danach reparierten Quellenkontexte sind gesondert protokolliert.
+> Historischer Erfassungsbericht. Der aktuelle Prüfstand dieser Ausgabe steht in [DATENPRUEFUNG_V4.md](DATENPRUEFUNG_V4.md).
+
+> **Ergänzung Version 3:** Der aktuelle Stand ist in AENDERUNGEN_V3.md (Git-Historie), [PRUEFSTATUS_V3.md](PRUEFSTATUS_V3.md) und QA_REVIEW_V3.json (Git-Historie) beschrieben. Der folgende Bericht dokumentiert die ursprüngliche Erfassung und die V2-Überarbeitung. Die zusätzliche V3-Einzelprüfung aller 1.191 zuvor faktfreien Absätze und die danach reparierten Quellenkontexte sind gesondert protokolliert.
 
 # Erfassungsstand, Quellenabdeckung und Prüfung
 

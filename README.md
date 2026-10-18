@@ -4,11 +4,13 @@ Ein lokales Dashboard zum Erkunden, Vergleichen und Nachvollziehen von Agrarumwe
 
 Das Projekt enthält die Anwendung, die bearbeitbaren Daten, alle 18 Original-PDFs und den PDF-Viewer. Für den normalen Betrieb werden keine Pakete nachgeladen. Ein aktueller Desktop-Browser und Python 3.10 oder neuer genügen. Node.js ist ausschließlich für die mitgelieferten Entwicklertests erforderlich.
 
-Die Änderungen dieser Überarbeitung sind in [docs/AENDERUNGEN_V3.md](docs/AENDERUNGEN_V3.md) beschrieben. Der Startablauf bleibt unverändert.
+Die Änderungen dieser Überarbeitung sind in [docs/AENDERUNGEN_V4.md](docs/AENDERUNGEN_V4.md) beschrieben. Der PDF-Abgleich ist in [docs/DATENPRUEFUNG_V4.md](docs/DATENPRUEFUNG_V4.md) dokumentiert.
 
-**Version 3:** PDF-Markierungen führen zum konkreten Dashboarddetail zurück. PDF und gespeichertes JSON stehen in einem gemeinsam verstellbaren Quellenbereich zur Verfügung. Die Kopfzeile mit Bundesland, Periode und Maßnahme bleibt sichtbar; die Oberfläche verwendet Schiefer-, Kreide- und Emaillefarben.
+**Version 4:** Die Sidebar verwendet das bereitgestellte Deja-METT-Bild mit einer nach unten wiederholbaren Schiefertextur. Der zusätzliche Fußzeilen-Slogan entfällt. Ein VS-Code-Starttask fragt den Port ab. Die 18 PDFs wurden erneut seitenweise mit dem Datenbestand abgeglichen; belegte Korrekturen und verbleibende Lücken sind im Prüfbericht nachvollziehbar.
 
-Der Bestand enthält **2.756 strukturierte Fakten und 165 Regeln** in 1.534 Absätzen. Sämtliche **1.191 zuvor faktfreien Einträge** wurden einzeln geprüft. 622 Absätze besitzen numerische oder zeitliche Filterfacetten; Tätigkeiten und Kategorien lassen sich zusätzlich ohne Zahlenwert filtern. Einleitungen und Fortsetzungen sind gemeinsam belegt; reine Quellenüberschriften werden nicht als nummerierte Auflagen ausgegeben. Ein konkretes Beispiel zeigt weiterhin die [EA-Rekonstruktion ohne Quelltext](docs/examples/EA_rekonstruktion.txt) und ihre [strukturierten Ausgangsdaten](docs/examples/EA_ohne_quelltext.json).
+Die Funktionen aus Version 3 bleiben enthalten: PDF-Markierungen führen zum konkreten Dashboarddetail zurück. PDF und gespeichertes JSON stehen in einem gemeinsam verstellbaren Quellenbereich zur Verfügung. Die Kopfzeile mit Bundesland, Periode und Maßnahme bleibt sichtbar.
+
+Der Bestand enthält **3.223 strukturierte Fakten und 366 Regeln** in 1.636 Absätzen. 682 Absätze besitzen numerische oder zeitliche Filterfacetten; Tätigkeiten und Kategorien lassen sich zusätzlich ohne Zahlenwert filtern. Sämtliche **1.191 in V3 zuvor faktfreien Einträge** wurden damals einzeln geprüft. Die V4-Quellenprüfung umfasst zusätzlich 279 gezielt geprüfte Auflagen-/Kontexteinträge. Einleitungen und Fortsetzungen sind gemeinsam belegt; reine Quellenüberschriften werden nicht als nummerierte Auflagen ausgegeben. Ein konkretes Beispiel zeigt weiterhin die [EA-Rekonstruktion ohne Quelltext](docs/examples/EA_rekonstruktion.txt) und ihre [strukturierten Ausgangsdaten](docs/examples/EA_ohne_quelltext.json).
 
 ## Starten
 
@@ -40,11 +42,24 @@ python3 start.py --check
 
 Der Server ist standardmäßig nur auf dem eigenen Rechner erreichbar. Die Anwendung benötigt weder Benutzerkonto noch API-Schlüssel oder Datenbankserver. Original-PDFs, Schriftressourcen und PDF.js liegen im Projekt. Externe Taxonomie-Links werden erst geöffnet, wenn sie angeklickt werden.
 
+### VS Code: Starten mit Portabfrage
+
+1. Den entpackten Ordner **`deja-mett`** in VS Code öffnen, also den Ordner mit `start.py` und `.vscode`.
+2. **Terminal → Run Task… / Aufgabe ausführen…** wählen.
+3. **Deja METT: Dashboard starten (Port wählen)** auswählen.
+4. Den gewünschten Port eingeben, beispielsweise **9000**. Der Vorschlag ist **8765**; **0** lässt das Betriebssystem einen freien Port wählen.
+
+Der Task baut und prüft den Katalog, startet das Dashboard und öffnet den Browser. Die tatsächliche Adresse steht im integrierten Terminal. Ist der gewünschte Port bereits belegt, versucht der Starter die nächsten 29 Ports. Zum Beenden im Task-Terminal **Strg+C** drücken; für einen anderen Port den Task danach erneut starten.
+
+Die Konfiguration liegt in [`.vscode/tasks.json`](.vscode/tasks.json). Unter Windows verwendet sie `py -3`, unter macOS und Linux `python3`. Eine VS-Code-Python-Erweiterung ist nicht erforderlich. Falls eine Python-Installation ausschließlich über `python` erreichbar ist, kann `command` dort entsprechend angepasst werden. Ungültige Portangaben werden vom Starter mit einer Fehlermeldung zurückgewiesen.
+
+Die Portabfrage verwendet die offizielle [VS-Code-Eingabevariable `promptString`](https://code.visualstudio.com/docs/reference/variables-reference#_input-variables); der Start erfolgt als [Prozesstask mit Windows-Override](https://code.visualstudio.com/docs/debugtest/tasks#_operating-system-specific-properties).
+
 ## Enthaltener Datenstand
 
-Der Ausgangsbestand umfasst **18 PDF-Dateien mit 306 physischen Seiten** und **387 Maßnahmen-Datensätze**. Davon erscheinen **382 Maßnahmenfassungen** im regulären Katalog; fünf in der Quelle unbesetzte oder unvollständig bezeichnete Einträge sind gesondert als Platzhalter gespeichert.
+Der aktuelle Bestand umfasst **18 PDF-Dateien mit 306 physischen Seiten** und **399 Maßnahmen-/Referenzdatensätze**. Davon erscheinen **394 Fassungen und Referenzen** im regulären Katalog; fünf in der Quelle unbesetzte oder unvollständig bezeichnete Einträge bleiben gesondert als Platzhalter gespeichert.
 
-Diese Zahl zählt Dokumentfassungen und eigenständige Maßnahmenbausteine. Sie ist keine Behauptung, dass es 382 voneinander unabhängige Förderprogramme gibt. Maßnahmen können in mehreren Fassungen vorkommen. Doppelt beigefügte NRW-Anlagen liefern zusätzliche Fundstellen zu denselben Datensätzen.
+Diese Zahl zählt Dokumentfassungen und eigenständige Maßnahmenbausteine. Neu enthalten sind zwei ausdrücklich partielle Teich-Datensätze zur Richtlinie ab 2022 sowie zehn bundesweite Ökoregelungsreferenzen aus den BY-Kombinationstabellen. Ein allgemeiner Programmteil oder eine Referenz ist im Dashboard kenntlich und entspricht keinem zusätzlich erfundenen vollständigen Förderprogramm. Doppelt beigefügte NRW-Anlagen liefern zusätzliche Fundstellen zu denselben Datensätzen.
 
 Alle 16 Bundesländer sind angelegt. Daten sind derzeit für **Bayern (BY)** und **Nordrhein-Westfalen (NW)** vorhanden. Die Förderperioden **2007–2013**, **2014–2020 mit Übergang 2021/22** und **2023–2027** enthalten Datensätze. **2000–2006** ist als leere Periode vorbereitet. Weitere Perioden können als Datensätze ergänzt werden.
 
@@ -70,7 +85,7 @@ Die Brotkrumennavigation bleibt beim Scrollen am oberen Rand des Dashboards. Sie
 
 ### Auflagen und Prüfstatus
 
-Jeder geprüfte Absatz zeigt einen Status und seine konkrete Begründung. **Geprüft · Fakten zugeordnet**, **Geprüft · keine eigenständigen Fakten**, **Geprüft · Zuordnung unsicher** und **Geprüft · Quellenkontext** bleiben unterscheidbar. **Detailprüfung offen** kennzeichnet Einträge ohne dokumentierte Einzelprüfung. Die 754 bereits zuvor strukturierten, in dieser Revision nicht vollständig nachgeprüften Absätze werden nicht pauschal als erneut geprüft markiert.
+Jeder geprüfte Absatz zeigt einen Status und seine konkrete Begründung. **Geprüft · Fakten zugeordnet**, **Geprüft · keine eigenständigen Fakten**, **Geprüft · Zuordnung unsicher** und **Geprüft · Quellenkontext** bleiben unterscheidbar. **Detailprüfung offen** kennzeichnet Einträge ohne dokumentierte Einzelprüfung. Die 608 Absätze ohne dokumentierte vollständige Einzelprüfung behalten diesen offenen Status. Die erneute PDF-Seitensichtung allein stuft sie nicht automatisch um.
 
 Der Filter **Prüfstatus der Auflagen** findet Maßnahmen, die mindestens einen passenden Absatz enthalten. Die Kennzeichnung gilt für den einzelnen Absatz, nicht pauschal für die ganze Maßnahme. **Teilweise strukturiert** beschreibt unabhängig davon, ob die Fakten/Regeln den gesamten Inhalt wiedergeben. Auch ein einzeln geprüfter Absatz kann noch nicht vollständig formalisiert sein.
 
@@ -124,13 +139,13 @@ Standardmäßig wird geprüft, ob der eingegebene Wert die einzelne Quellenbedin
 
 Der optionale Filter **Bedeutung** unterscheidet **Pflicht**, **Verbot**, **Voraussetzung**, **Ausnahme**, **Folge** und **Erlaubnis**. Ohne Auswahl werden alle Bedeutungen berücksichtigt. So lässt sich zum Beispiel gezielt nach einer Bedingung für eine Ausnahme suchen, ohne deren Grenzwert als allgemeine Verpflichtung zu behandeln.
 
-Flächenwerte können zwischen ha, ar und m² umgerechnet werden. Tiere, Bäume, GV, RGV und Besatzdichten werden nicht ohne sachliche Grundlage ineinander umgerechnet. Bei regelmäßig wiederkehrenden Datumsbedingungen wird der Monat und Tag verglichen; ein Bezug wie **Schnittzeitpunkt** grenzt den Vorgang ein. Zeitfenster über den Jahreswechsel werden berücksichtigt.
+Flächenwerte können zwischen ha, ar und m² umgerechnet werden. Tiere, Bäume, GV, RGV und Besatzdichten werden nicht ohne sachliche Grundlage ineinander umgerechnet. Bei regelmäßig wiederkehrenden Datumsbedingungen wird der Monat und Tag verglichen; ein Bezug wie **Schnittzeitpunkt** grenzt den Vorgang ein. Zeitfenster über den Jahreswechsel werden berücksichtigt. Ein ausdrücklich belegter 28./29.-Februar-Termin wird anhand des eingegebenen Jahres verglichen. **Kalenderjahr eines Vorgangs** trennt Jahreszahlen wie 2005 von einer Dauer. Bei Dauerangaben entsprechen zwei Jahre 24 Monaten; feste Monats-/Tagesumrechnungen werden nicht erfunden. Der Oberbegriff Fisch findet die belegten Karpfen-/Schleienangaben. Stück und Tiere sind nur bei tatsächlichen Tierzahlbedingungen gleichwertig.
 
 **Ein Filtertreffer betrifft eine erfasste Einzelbedingung.** Er ist keine vollständige Förderfähigkeitsprüfung eines Betriebs. Alternativen, Ausnahmen, Bezugsebenen und zusätzliche Bedingungen bleiben am Originalbeleg prüfbar. Noch nicht typisierte Angaben sind weiterhin über den Auflagentext suchbar.
 
 ### Prämien filtern und Kombinationen prüfen
 
-Der Prämienfilter trennt Betrag, Bezugsgröße, Einheit und Zahlungszeitraum. Grundprämien und Varianten werden von Zuschlägen, Kürzungen und Höchstbeträgen unterschieden. Ein Förderhöchstbetrag wird nicht als regulärer Prämiensatz behandelt. Zuschläge zu einer vorhandenen Grundprämie bilden keine irreführende Untergrenze der Gesamtprämie.
+Der Prämienfilter trennt Betrag, Bezugsgröße, Einheit und Zahlungszeitraum. Unter **Betragsart** sind Prämien/Varianten, Zusatzprämien, Förderhöchstbeträge sowie Kürzungen/Abzüge separat auswählbar. Grundprämien und Varianten werden von Zuschlägen, Kürzungen und Höchstbeträgen unterschieden. Ein Förderhöchstbetrag wird nicht als regulärer Prämiensatz behandelt. Zuschläge zu einer vorhandenen Grundprämie bilden keine irreführende Untergrenze der Gesamtprämie.
 
 Unter **Kombinationen** stehen eine Matrix und eine Regelliste zur Verfügung. Die Auswahlfelder folgen der Reihenfolge **Bundesland → Förderperiode → Programm**: Das Bundeslandfeld enthält die Länder mit Maßnahmen im Datenbestand; die Perioden stammen aus dem gewählten Bundesland und die Programme aus der Kombination von Bundesland und Periode. Für Nordrhein-Westfalen wird daher kein bayerisches KULAP-Programm angeboten. Ein Wechsel setzt ungültige untergeordnete Werte zurück und erhält weiterhin passende Werte.
 
@@ -214,7 +229,7 @@ node --test tests/*.test.mjs
 
 Die zusätzliche interaktive Browserprüfung konnte in der Erstellungssitzung wegen eines Verbindungsfehlers der Vorschau nicht abgeschlossen werden. Ein vollständig durchgeklickter End-to-End-Test oder eine bestätigte Bildschirmabnahme wird deshalb nicht behauptet. Datenvalidierung und Logiktests sind getrennt davon ausführbar. Der zugehörige Erfassungs- und Prüfbericht beschreibt den Prüfstand der mitgelieferten Fassung.
 
-Die Strukturierung und Klassifikation bleiben ein prüfbarer Arbeitsstand. Einzelne in den PDFs ausdrücklich referenzierte Spezialmerkblätter sind im Upload nicht enthalten; betroffene Maßnahmen tragen entsprechende Hinweise. Unterschiedliche Quellfassungen und ungeklärte Übertragungen von Gruppenregeln sind nicht stillschweigend vereinheitlicht. Details stehen in [docs/ERFASSUNG_UND_PRUEFUNG.md](docs/ERFASSUNG_UND_PRUEFUNG.md).
+Die Strukturierung und Klassifikation bleiben ein prüfbarer Arbeitsstand. Einzelne in den PDFs ausdrücklich referenzierte Spezialmerkblätter sind im Upload nicht enthalten; betroffene Maßnahmen tragen entsprechende Hinweise. Unterschiedliche Quellfassungen und ungeklärte Übertragungen von Gruppenregeln sind nicht stillschweigend vereinheitlicht. Details stehen im aktuellen [Datenprüfbericht V4](docs/DATENPRUEFUNG_V4.md); der frühere Erfassungsbericht bleibt im Projekt erhalten.
 
 ## Drittkomponenten und Originalunterlagen
 

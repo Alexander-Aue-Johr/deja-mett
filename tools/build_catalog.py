@@ -9,6 +9,7 @@ import hashlib
 import json
 import math
 import os
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -94,6 +95,24 @@ def validate(data, root=ROOT, verify_pdf=False):
             require(review.get('status') in ['unreviewed','reviewed_structured','reviewed_no_fact','reviewed_ambiguous','reviewed_context'],req['id']+': invalid review status')
             require(bool(review.get('reason')),req['id']+': review reason missing')
             require(bool(review.get('method')),req['id']+': review method missing')
+            if review.get('status') != 'unreviewed':
+                require(bool(review.get('reviewer')),req['id']+': reviewer missing')
+                require(bool(re.fullmatch(r'\d{4}-\d{2}-\d{2}',str(review.get('reviewed_at','')))),req['id']+': review date missing or malformed')
+        for revision in req.get('source_revisions',[]):
+            label=req['id']+' source revision'
+            require(bool(re.fullmatch(r'\d+\.\d+\.\d+',str(revision.get('version','')))),label+': version missing or malformed')
+            original=revision.get('original_text')
+            require(isinstance(original,str) and bool(original),label+': original text missing')
+            if isinstance(original,str):
+                require(hashlib.sha256(original.encode('utf-8')).hexdigest()==revision.get('original_sha256'),label+': original text checksum mismatch')
+            require(bool(revision.get('reason')),label+': reason missing')
+            require(isinstance(revision.get('source_refs'),list),label+': original source_refs missing')
+            refs(revision,label)
+            require(isinstance(revision.get('source_segments'),list),label+': original source_segments missing')
+            for segment in revision.get('source_segments',[]):
+                refs(segment,label+' segment')
+                start,end=segment.get('start'),segment.get('end')
+                require(isinstance(original,str) and isinstance(start,int) and isinstance(end,int) and 0<=start<end<=len(original),label+': invalid original text span')
         for prefix in req.get('context_prefixes',[]):
             refs(prefix,req['id']+' context prefix')
             require(bool(prefix.get('text')),req['id']+': empty context prefix')
@@ -161,6 +180,8 @@ def validate(data, root=ROOT, verify_pdf=False):
             require(bool(span.get('reason')),req['id']+': residual text span has no reason')
     for a in data['annotations']:
         label=a['id'];d=docs.get(a.get('doc'))
+        require(bool(a.get('owners')) or a.get('historical_only') is True,label+': unowned annotation must be marked historical_only')
+        require(not a.get('historical_only') or not a.get('owners'),label+': historical-only annotation still has active owners')
         require(d is not None,label+': unknown PDF')
         if not d:continue
         require(isinstance(a.get('page'),int) and 1<=a['page']<=d['page_count'],label+': invalid physical page')

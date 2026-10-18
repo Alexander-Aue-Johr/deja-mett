@@ -39,6 +39,17 @@ test('Nur die jüngste PDF-Ladeanforderung darf den aktiven Dokumentzustand übe
  assert.deepEqual(built,['b']);
 });
 
+test('Historische Quellengeometrie bleibt im JSON, erscheint aber nicht als aktive PDF-Zuordnung',async()=>{
+ const {v,data,addPage}=fixture(),page=addPage(1,20,1000);
+ const retired={id:'retired',doc:'a',page:1,boxes:[[10,90,210,160]],quote:'Überholter Quellabschnitt',owners:[],historical_only:true};
+ data.annotations.push(retired);data.annotationById.set(retired.id,retired);
+ v.pdf=async()=>({id:'pdf-a'});v.buildPages=()=>v.refreshHighlights();v.goPage=()=>{};
+ await v.loadDocument('a',1);
+ assert.ok(data.annotationById.has('retired'));
+ assert.deepEqual([...v.docAnnotations].map(a=>a.id),['aa']);
+ assert.equal(v.highlightGroups.length,1);assert.equal(page.children[0].dataset.annotations,'aa');
+});
+
 test('Ein überholter Weiter-zur-Fundstelle-Aufruf scrollt nach Quellenwechsel nicht weiter',async()=>{
  const {v}=fixture(),pending=defer(),visited=[];v.selectedIds=['aa','bb'];v.targetIndex=0;
  v.loadDocument=async id=>{v.documentId=id;await pending.promise;return true;};v.goAnnotation=a=>visited.push(a.id);

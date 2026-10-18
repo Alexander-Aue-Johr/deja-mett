@@ -17,7 +17,7 @@
       "basis": "area",
       "period": "year",
       "kind": "base",
-      "conditions": "Mindestens 675 €/Alm und höchstens 2750 €/Hirte bei ständigem Personal; bei nichtständigem Personal mindestens 335 €/Alm und höchstens 1375 €/Alm.",
+      "conditions": "Bei nicht ständigem Behirtungspersonal: mindestens 335 EUR je Alm/Alpe und höchstens 1.375 EUR je Alm/Alpe.",
       "id": "by-2007-a43-a44-2012-p1",
       "source_refs": [
         "a-49a2c8d0034c426b"
@@ -57,7 +57,6 @@
     "req-b374bb8f87491113",
     "req-4cfb5f37cbb0d0ec",
     "req-a4adfb0568f1f3ef",
-    "req-aac889f0148c9ed6",
     "req-20e84e41990cc14e",
     "req-98ad8c780fad9afe",
     "req-a314633f5788d69e",
@@ -77,7 +76,9 @@
     "req-9c75e80a2e3c6085",
     "req-c0af26b4cd19e403",
     "req-bc470821d5923b3a",
-    "req-7eab314885e33be9"
+    "req-7eab314885e33be9",
+    "req-v4-byh-2012-application",
+    "req-v4-byh-2012-annual-payment"
   ],
   "title_source_refs": [
     "a-49309b4f0a350006"
@@ -143,5 +144,27 @@
     }
   ],
   "animal_source_refs": {},
-  "status": "recorded"
+  "status": "recorded",
+  "payment_revisions": [
+    {
+      "version": "4.0.0",
+      "method": "pdf_source_audit_v4",
+      "reviewed_at": "2026-10-07",
+      "reason": "Doc-02 S. 9: Bedingungen der beiden Behirtungsvarianten auseinandergehalten; Fördersätze 90/45 EUR je ha bleiben unverändert.",
+      "previous": {
+        "label": "Behirtung je ha Lichtweide",
+        "amount": 45,
+        "currency": "EUR",
+        "unit": "ha",
+        "basis": "area",
+        "period": "year",
+        "kind": "base",
+        "conditions": "Mindestens 675 €/Alm und höchstens 2750 €/Hirte bei ständigem Personal; bei nichtständigem Personal mindestens 335 €/Alm und höchstens 1375 €/Alm.",
+        "id": "by-2007-a43-a44-2012-p1",
+        "source_refs": [
+          "a-49a2c8d0034c426b"
+        ]
+      }
+    }
+  ]
 }

@@ -1040,8 +1040,8 @@ def transform(requirements):
     # An explicit individual review and its qualified rule graph must survive a
     # later bulk extraction. Deliberate re-review is a separate, audited step.
     return [copy.deepcopy(req) if req.get('review',{}).get('method') in
-            ['individual_text_review_v3','source_context_review_v3'] or
-            any(edit.get('version')=='3.0.0' for edit in req.get('source_revisions',[]))
+            ['individual_text_review_v3','source_context_review_v3','pdf_source_audit_v4'] or
+            any(edit.get('version') in ['3.0.0','4.0.0'] for edit in req.get('source_revisions',[]))
             else Extractor(copy.deepcopy(req)).run() for req in requirements]
 
 

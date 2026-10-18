@@ -1,0 +1,1483 @@
+{
+  "release": "4.0.0",
+  "method": "pdf_source_audit_v4",
+  "reviewed_at": "2026-10-07",
+  "region": "NW",
+  "requirements_changed": 89,
+  "requirements_added": 24,
+  "annotations_added": 28,
+  "annotations_geometry_corrected": 1,
+  "measures_changed": 79,
+  "facts_before": 222,
+  "facts_after": 376,
+  "rules_after": 82,
+  "entries": [
+    {
+      "requirement_id": "req-372668683719b9bf",
+      "reason": "doc-10 S. 4 Nr. 5.1: Rechtsanforderungen einhalten, kein Gebot zum Pflanzenschutzmitteleinsatz.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-10",
+          4
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-2051905da049b8ac",
+      "reason": "doc-10 S. 5 Nr. 5.3: fünf weitere Jahre Aufbewahrung nach dem Verpflichtungszeitraum; die frühere Auslegung als Verpflichtungsdauer unter fünf Jahren war falsch.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-10",
+          5
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-806f81cfd28fd2e8",
+      "reason": "doc-18 S. 3 Nr. 5.1 a–e vollständig geprüft: Bewirtschaftung, Konditionalität, Meldepflicht, Aufbewahrung und Evaluierung. Zwei fehlerhafte Altfakten durch getrennte Vorgaben ersetzt.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-18",
+          3
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-84086072a0dd76a9",
+      "reason": "Jährliche Bagatellgrenze unmittelbar mit der Prämienregel im Original-PDF abgeglichen; als Förderbetragsvoraussetzung modelliert, nicht als ausgezahlte Prämie.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-10",
+          7
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-2738f7d31ec09679",
+      "reason": "Jährliche Bagatellgrenze unmittelbar mit der Prämienregel im Original-PDF abgeglichen; als Förderbetragsvoraussetzung modelliert, nicht als ausgezahlte Prämie.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-10",
+          15
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-2f2e0b5519e939d3",
+      "reason": "Jährliche Bagatellgrenze unmittelbar mit der Prämienregel im Original-PDF abgeglichen; als Förderbetragsvoraussetzung modelliert, nicht als ausgezahlte Prämie.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-10",
+          18
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-2c342f133b8f2af5",
+      "reason": "Jährliche Bagatellgrenze unmittelbar mit der Prämienregel im Original-PDF abgeglichen; als Förderbetragsvoraussetzung modelliert, nicht als ausgezahlte Prämie.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-15",
+          6
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-686a5dd572066472",
+      "reason": "Jährliche Bagatellgrenze unmittelbar mit der Prämienregel im Original-PDF abgeglichen; als Förderbetragsvoraussetzung modelliert, nicht als ausgezahlte Prämie.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-15",
+          7
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-b6a679a07c26217f",
+      "reason": "Jährliche Bagatellgrenze unmittelbar mit der Prämienregel im Original-PDF abgeglichen; als Förderbetragsvoraussetzung modelliert, nicht als ausgezahlte Prämie.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-15",
+          9
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-f7845fde986d3bd0",
+      "reason": "Jährliche Bagatellgrenze unmittelbar mit der Prämienregel im Original-PDF abgeglichen; als Förderbetragsvoraussetzung modelliert, nicht als ausgezahlte Prämie.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-15",
+          11
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-59dc7ab1299c9431",
+      "reason": "Jährliche Bagatellgrenze unmittelbar mit der Prämienregel im Original-PDF abgeglichen; als Förderbetragsvoraussetzung modelliert, nicht als ausgezahlte Prämie.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-15",
+          14
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-7ab30b6a87c4691f",
+      "reason": "Jährliche Bagatellgrenze unmittelbar mit der Prämienregel im Original-PDF abgeglichen; als Förderbetragsvoraussetzung modelliert, nicht als ausgezahlte Prämie.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-15",
+          16
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-1a746ae30d8d1fb2",
+      "reason": "Jährliche Bagatellgrenze unmittelbar mit der Prämienregel im Original-PDF abgeglichen; als Förderbetragsvoraussetzung modelliert, nicht als ausgezahlte Prämie.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-15",
+          18
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-953acaad9b5a6c13",
+      "reason": "Jährliche Bagatellgrenze unmittelbar mit der Prämienregel im Original-PDF abgeglichen; als Förderbetragsvoraussetzung modelliert, nicht als ausgezahlte Prämie.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-18",
+          4
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-bec6a55f67bf74c4",
+      "reason": "Jährliche Bagatellgrenze unmittelbar mit der Prämienregel im Original-PDF abgeglichen; als Förderbetragsvoraussetzung modelliert, nicht als ausgezahlte Prämie.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-10",
+          9
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-74bd01f575c89edf",
+      "reason": "Jährliche Bagatellgrenze unmittelbar mit der Prämienregel im Original-PDF abgeglichen; als Förderbetragsvoraussetzung modelliert, nicht als ausgezahlte Prämie.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-10",
+          12
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-3d66ff4f2c40ebd1",
+      "reason": "doc-10 S. 6 / doc-15 S. 6: Mehr als fünf Kulturen und unterschrittener 10-%-Anteil sind Voraussetzungen einer Zusammenfassung; sie sind keine zusätzlichen Anbaupflichten.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-10",
+          6
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-3677e066f1293774",
+      "reason": "doc-10 S. 6 / doc-15 S. 6: Mehr als fünf Kulturen und unterschrittener 10-%-Anteil sind Voraussetzungen einer Zusammenfassung; sie sind keine zusätzlichen Anbaupflichten.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-15",
+          6
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-748cad9007033a20",
+      "reason": "doc-10 S. 22 Nr. 13.1: Antragsfrist und Übergangsvorschriften getrennt, 1 oder 2 Jahre als erlaubte Verkürzung; A nur Folgeantrag, E keine Neuanträge ab 2020.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-10",
+          22
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-cb44749207782b2e",
+      "reason": "doc-10 S. 22 Nr. 13.3: Kalenderjahr für A–D und abweichendes Juli–Juni-Jahr für E getrennt mit Maßnahmenbezug.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-10",
+          22
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-9fccb6318d85052a",
+      "reason": "doc-15 S. 7 Nr. 8.2.1: „keiner ... größer als fünf Hektar“ bedeutet höchstens 5 ha; widersprüchlicher >5-ha-Fakt entfernt, Nachbarschaftsregel mit erfasst.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-15",
+          7
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-3deec4370b835e07",
+      "reason": "doc-15 Nr. 9.3.1/10.3.1/11.2.3/12.2.2: Breite, Lageerhalt, bedingte Wiederherstellung und Aussaat-/Erhaltungsfristen getrennt. Ein Wiederherstellungstermin ist kein Verpflichtungsbeginn; „bis ... beibehalten“ kein spätestes Bestandsende.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-15",
+          8
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-cc5013e1381d288b",
+      "reason": "doc-15 Nr. 9.3.1/10.3.1/11.2.3/12.2.2: Breite, Lageerhalt, bedingte Wiederherstellung und Aussaat-/Erhaltungsfristen getrennt. Ein Wiederherstellungstermin ist kein Verpflichtungsbeginn; „bis ... beibehalten“ kein spätestes Bestandsende.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-15",
+          10
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-0078eaca4ff0dfef",
+      "reason": "doc-15 Nr. 9.3.1/10.3.1/11.2.3/12.2.2: Breite, Lageerhalt, bedingte Wiederherstellung und Aussaat-/Erhaltungsfristen getrennt. Ein Wiederherstellungstermin ist kein Verpflichtungsbeginn; „bis ... beibehalten“ kein spätestes Bestandsende.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-15",
+          12
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-efefb9d74dff99b5",
+      "reason": "doc-15 Nr. 9.3.1/10.3.1/11.2.3/12.2.2: Breite, Lageerhalt, bedingte Wiederherstellung und Aussaat-/Erhaltungsfristen getrennt. Ein Wiederherstellungstermin ist kein Verpflichtungsbeginn; „bis ... beibehalten“ kein spätestes Bestandsende.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-15",
+          14
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-2d89f4e744df6455",
+      "reason": "doc-10 S. 13–14 / doc-15 S. 12/15: Erlaubt wird die Herbsteinsaat nach Ernte der Hauptkultur, kein eigenständiger Erntevorgang. Die erforderliche Beibehaltung wird als frühestes Ende modelliert.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-10",
+          13
+        ],
+        [
+          "doc-10",
+          14
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-13ad67d37436e6e3",
+      "reason": "doc-10 S. 13–14 / doc-15 S. 12/15: Erlaubt wird die Herbsteinsaat nach Ernte der Hauptkultur, kein eigenständiger Erntevorgang. Die erforderliche Beibehaltung wird als frühestes Ende modelliert.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-15",
+          12
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-9069c920149183d7",
+      "reason": "doc-10 S. 13–14 / doc-15 S. 12/15: Erlaubt wird die Herbsteinsaat nach Ernte der Hauptkultur, kein eigenständiger Erntevorgang. Die erforderliche Beibehaltung wird als frühestes Ende modelliert.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-15",
+          15
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-0b6bec6adf2f37a4",
+      "reason": "doc-15 S. 17 Nr. 13.4.1: Stoppelbrache ist Zusatzoption nach Getreide mit weiter Reihe; Erhaltung bis Februar, jährlicher Antrag und maximal gleiche Bezugsfläche erfasst.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-15",
+          17
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-d2cfb882d07f590b",
+      "reason": "doc-15 S. 17 Nr. 13.4.2: Beide Verbote erfasst; die mechanische Stoppelbearbeitung fehlte bisher als Fakt.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-15",
+          17
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-57e19f8c1abdc999",
+      "reason": "doc-15 S. 17 Nr. 13.3.4: Behandlungen, Saatgutbeizung, Insektizid-/Fungizidverbot und Zeitpunkt mechanischer Beikrautregulierung getrennt geprüft.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-15",
+          17
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-7755120837703e85",
+      "reason": "doc-15 Nr. 9.3.5/10.3.5: Nur über notwendige Nachsaat hinausgehende Bodenbearbeitung ist verboten; der unqualifizierte Bodenbearbeitungsverzicht war zu weitgehend.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-15",
+          9
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-ec7682a1e769d58e",
+      "reason": "doc-15 Nr. 9.3.5/10.3.5: Nur über notwendige Nachsaat hinausgehende Bodenbearbeitung ist verboten; der unqualifizierte Bodenbearbeitungsverzicht war zu weitgehend.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-15",
+          11
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-6b1870602434b93b",
+      "reason": "doc-10 S. 16 Nr. 11.3.4: Verlängerte Aussaatfrist bis 1. Oktober nur für späträumende Kulturen und behördlich zugelassene spätsaatgeeignete Zwischenfrüchte.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-10",
+          16
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-ee30eadcb466906e",
+      "reason": "doc-10 S. 16 Nr. 11.3.6: Mindestbeibehaltung bis 15. Februar; den widersprüchlichen „Begrünung höchstens bis“-Fakt entfernt.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-10",
+          16
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-bfcea67f6164bc69",
+      "reason": "doc-10 S. 16 Nr. 11.3.7: Frühere Mahd ist nur bei sicherem Wiederaustrieb erlaubt; vor 16. Februar besteht ein Beweidungsverbot mit Ausnahme der Wanderschäferei.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-10",
+          16
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-c28d8b4605fae160",
+      "reason": "doc-10 S. 10–11 visuell geprüft: Die hochgestellten Wörter Wasser1/Wasser2 gehören zu Nr. 9.2.3, nicht zwischen „min-“ und „destens“ in 9.3.1. Fremde Textfragmente und Bounding-Box-Zuordnung entfernt; ganze Auflage über den Seitenumbruch erhalten.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-10",
+          10
+        ],
+        [
+          "doc-10",
+          11
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-a505baeb787b0894",
+      "reason": "doc-10 S. 11 Nr. 9.3.5: Mindestens jährliches Mulchen/Häckseln ODER Mahd mit Abfuhr. Der 1. April bis 30. Juni ist ein Verbotszeitraum; die alte Modellierung verlangte fälschlich Mahd im Verbotsfenster und beide Pflegealternativen.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-10",
+          11
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-465fe09bdc98cf7a",
+      "reason": "doc-10 S. 11–12 Nr. 9.3.6: Notwendige Nachsaat ist vom Verbot weitergehender Bodenbearbeitung ausgenommen; keine wesentliche Beeinträchtigung der Begrünung.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-10",
+          11
+        ],
+        [
+          "doc-10",
+          12
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-760d6417918a2317",
+      "reason": "doc-10 S. 8 Nr. 8.2.3.1: Nur mineralische Dünger mit wesentlichem N-Gehalt sind verboten; genehmigter PSM-Einsatz im Ausnahmefall führt im betreffenden Jahr zum Prämienausfall auf der betroffenen Fläche.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-10",
+          8
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-a0c9b24c2d6ef33f",
+      "reason": "doc-10 S. 7–8 Nr. 8.2.2: Umwandlungs- und Pflegeumbruchverbot mit behördlichen Ausnahmen und 0,25-ha-Ausnahme unterschieden. 0,25 ha ist keine allgemeine zulässige Maßnahmenflächengröße.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-10",
+          7
+        ],
+        [
+          "doc-10",
+          8
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-d13c2bf9eb3f90b2",
+      "reason": "doc-10 S. 8 Nr. 8.2.3.3: 1,40 GVE/ha beschreibt den Dunganfall als Obergrenze der Wirtschaftsdüngermenge, nicht eine zusätzliche Tierbesatzpflicht.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-10",
+          8
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-d3900ffcbdd302f2",
+      "reason": "doc-10 S. 9 Nr. 8.2.3.4: Beregnung und Melioration sind getrennte Verbote; Melioration fehlte im Faktenmodell.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-10",
+          9
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-ee6ed41ccfff2051",
+      "reason": "doc-10 S. 10 Nr. 9.2.4: Flächenzustand, Selbstbewirtschaftung, übernommene Flächen und Erzeugungsausschluss ergänzen den früheren unspezifischen Antragsfakt.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-10",
+          10
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-764b1196ea68b1f7",
+      "reason": "doc-10 S. 14 Nr. 10.2.8 / doc-15 S. 13 Nr. 11.2.9: Pflege durch Zerkleinern und Verteilen mindestens einmal in zwei Jahren. Der Termin bezieht sich auf Mulchen/Häckseln, nicht auf Bodenbearbeitung.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-10",
+          14
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-91ae3354a13d26a6",
+      "reason": "doc-10 S. 14 Nr. 10.2.8 / doc-15 S. 13 Nr. 11.2.9: Pflege durch Zerkleinern und Verteilen mindestens einmal in zwei Jahren. Der Termin bezieht sich auf Mulchen/Häckseln, nicht auf Bodenbearbeitung.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-15",
+          13
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-3e32d3cc95de3512",
+      "reason": "doc-15 S. 13 Nr. 11.2.6: Pflanzenschutzverbot mit genehmigter Einzelpflanzenbehandlung zur Gefahrenabwehr und erlaubter kleinräumiger mechanischer Beseitigung ergänzt.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-15",
+          13
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-8c39b8a9173a2224",
+      "reason": "doc-15 S. 13 Nr. 11.2.7: Pflege-/Nachsaatverbot April bis August, zulässige Problemartenpflege Juli bis August, ganzjährige Handarbeit und genehmigter Umbruch außerhalb der Sperrfrist als getrennte Regeln. Keine Aussaatpflicht im Sperrfenster.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-15",
+          13
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-7dedee8bb36a9b9a",
+      "reason": "doc-15 S. 15 Nr. 12.2.5: Einmaliger Herbizideinsatz nur im Einsaatjahr zur Etablierung; ansonsten PSM-Verbot mit genehmigten Ausnahmen zur Zielerreichung.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-15",
+          15
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-9073051249ee5131",
+      "reason": "doc-15 S. 15 Nr. 12.2.7: Ernte/Nachsaat nach 15. Juli; bis 10 % nicht geerntete Fläche sind eine Erlaubnis und keine Mindestanforderung.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-15",
+          15
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-79ab97ee13cc7dfd",
+      "reason": "doc-06 / doc-11: Saatmischungstabelle visuell geprüft; Saatstärke in kg/ha neben der schon vorhandenen Mindestartenzahl ergänzt.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-06",
+          1
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-a3e2ec89c9036cf6",
+      "reason": "doc-06 / doc-11: Saatmischungstabelle visuell geprüft; Saatstärke in kg/ha neben der schon vorhandenen Mindestartenzahl ergänzt.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-06",
+          1
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-3c60f3a5c18068ee",
+      "reason": "doc-06 / doc-11: Saatmischungstabelle visuell geprüft; Saatstärke in kg/ha neben der schon vorhandenen Mindestartenzahl ergänzt.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-11",
+          1
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-d5f84c612e5bd5cc",
+      "reason": "doc-16 S. 1 / doc-18 S. 13: Rotation ist bedingt und bei 5010/5033/5036/5037 ausgeschlossen. Drei Jahre aus fünf gelten nur für getreidebezogene Verpflichtungen; die zwei falschen allgemeinen Verpflichtungsdauern entfernt.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-16",
+          1
+        ],
+        [
+          "doc-18",
+          13
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-0b77637ad95b546d",
+      "reason": "doc-16 S. 1/2 / doc-18 S. 13/14: Fungizide Saatgutbeizen sind ausdrücklich vom Pflanzenschutzmittelverzicht ausgenommen.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-16",
+          1
+        ],
+        [
+          "doc-18",
+          13
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-1196c478b543103e",
+      "reason": "doc-16 S. 1/2 / doc-18 S. 13/14: Fungizide Saatgutbeizen sind ausdrücklich vom Pflanzenschutzmittelverzicht ausgenommen.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-16",
+          2
+        ],
+        [
+          "doc-18",
+          14
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-473dde70f40c8b1e",
+      "reason": "doc-16 S. 1/2 / doc-18 S. 13/14: Fungizide Saatgutbeizen sind ausdrücklich vom Pflanzenschutzmittelverzicht ausgenommen.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-16",
+          2
+        ],
+        [
+          "doc-18",
+          14
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-9caa87aa561d7d4d",
+      "reason": "doc-16 S. 1 / doc-18 S. 13: Verbot gilt für flüssige organische und ätzende Dünger sowie Klärschlamm; kein vollständiges Düngungsverbot.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-16",
+          1
+        ],
+        [
+          "doc-18",
+          13
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-b70b483d9fdb19bd",
+      "reason": "doc-16 S. 3/4 / doc-18 S. 15/16: Erhaltungsende bis 15. Oktober, Ausnahmetermin 20. September nur bei nachfolgender Wintergerste oder Winterhafer. Kein Aussaatdatum und keine unbedingte Pflicht zu beiden Terminen.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-16",
+          3
+        ],
+        [
+          "doc-18",
+          15
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-5619ddba9b918c21",
+      "reason": "doc-16 S. 3/4 / doc-18 S. 15/16: Erhaltungsende bis 15. Oktober, Ausnahmetermin 20. September nur bei nachfolgender Wintergerste oder Winterhafer. Kein Aussaatdatum und keine unbedingte Pflicht zu beiden Terminen.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-16",
+          3
+        ],
+        [
+          "doc-18",
+          15
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-8303d5e65edbb63d",
+      "reason": "doc-16 S. 3/4 / doc-18 S. 15/16: Erhaltungsende bis 15. Oktober, Ausnahmetermin 20. September nur bei nachfolgender Wintergerste oder Winterhafer. Kein Aussaatdatum und keine unbedingte Pflicht zu beiden Terminen.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-16",
+          4
+        ],
+        [
+          "doc-18",
+          16
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-d32c1424bedb1511",
+      "reason": "doc-16 S. 2 / doc-18 S. 14: Paket 5033 verbietet Insektizide und Rodentizide. Der Kombinationsausschluss mit weitergehendem PSM-Verzicht war fälschlich selbst als vollständiges PSM-Verbot gespeichert.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-16",
+          2
+        ],
+        [
+          "doc-18",
+          14
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-00d536a21349af13",
+      "reason": "doc-16 S. 4 / doc-18 S. 16: Rodentizidverzicht aus der Paketüberschrift und notwendige Verbindung mit anderen Feldhamstermaßnahmen gemeinsam belegt.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-16",
+          4
+        ],
+        [
+          "doc-18",
+          16
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-4cfa609451a4718f",
+      "reason": "doc-16 S. 4 / doc-18 S. 16: Fruchtfolgemuster als Alternativen modelliert; längerer Luzerne/Klee/Kleegras-Anbau ersetzt Getreide/Körnerleguminosen und wird nicht gleichzeitig verlangt.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-16",
+          4
+        ],
+        [
+          "doc-18",
+          16
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-73059b7e71ea2cd7",
+      "reason": "doc-16 S. 6 / doc-18 S. 18: Nachsaat und Pflegeumbruch sind zwei eigene Verbote; eine allgemeine Grünlandumwandlung wird aus dieser Zeile nicht erfunden.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-16",
+          6
+        ],
+        [
+          "doc-18",
+          18
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-63e05cb1340486eb",
+      "reason": "doc-16 Tabellen 1/2 (S. 7/8) / doc-18 S. 19/20: Extensivierungsstufe 1 verbietet ausgewählte Dünger, nicht jegliche Düngung; Pflegeumbruch nicht als allgemeine Grünlandumwandlung wiedergegeben.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-16",
+          7
+        ],
+        [
+          "doc-18",
+          19
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-f11b7c067deadd15",
+      "reason": "doc-16 Tabellen 1/2 (S. 7/8) / doc-18 S. 19/20: Extensivierungsstufe 1 verbietet ausgewählte Dünger, nicht jegliche Düngung; Pflegeumbruch nicht als allgemeine Grünlandumwandlung wiedergegeben.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-16",
+          8
+        ],
+        [
+          "doc-18",
+          20
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-6528d7b9e3b3d06a",
+      "reason": "doc-16 Tabellen 1/2 (S. 7/8) / doc-18 S. 19/20: Extensivierungsstufe 2 umfasst alle vier ausdrücklich aufgeführten Verbote, einschließlich Stickstoffdüngung und Nachsaat.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-16",
+          7
+        ],
+        [
+          "doc-18",
+          19
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-ccbcd867b2759a02",
+      "reason": "doc-16 Tabellen 1/2 (S. 7/8) / doc-18 S. 19/20: Extensivierungsstufe 2 umfasst alle vier ausdrücklich aufgeführten Verbote, einschließlich Stickstoffdüngung und Nachsaat.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-16",
+          8
+        ],
+        [
+          "doc-18",
+          20
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-c6fc39bf1f6381d5",
+      "reason": "doc-16 S. 6 verweist auf den jeweiligen Tabellenwert 2 bzw. 4 GVE. Ein pauschaler Grenzwert 4 GVE für alle Pakete ist nicht belegt; Zahlen stehen bei den einzelnen Tabellenvarianten.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-16",
+          6
+        ],
+        [
+          "doc-18",
+          18
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-451d4356151b54a8",
+      "reason": "doc-16 S. 6 / doc-18 S. 18: 2 bzw. 4 GVE pro Kleinstfläche sind zulassungsfähige Ausnahmen abhängig von der Flächengröße, keine parallel einzuhaltenden Bestände.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-16",
+          6
+        ],
+        [
+          "doc-18",
+          18
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-6909b176ec2ca601",
+      "reason": "doc-16 S. 7 / doc-18 S. 19: Tabellenzeile, Paket und Spaltenwert visuell abgeglichen. Tabelle 1 nennt die Besatzdichte in GVE, ohne die Bezugsfläche ausdrücklich mit /ha zu bezeichnen. Der Flächenbezug bleibt als Quellenunsicherheit offen; keine Umrechnung in Tiere oder GVE/ha.",
+      "status": "reviewed_ambiguous",
+      "source_pages": [
+        [
+          "doc-16",
+          7
+        ],
+        [
+          "doc-18",
+          19
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-4a76936758c0c3af",
+      "reason": "doc-16 S. 7 / doc-18 S. 19: Tabellenzeile, Paket und Spaltenwert visuell abgeglichen. Tabelle 1 nennt die Besatzdichte in GVE, ohne die Bezugsfläche ausdrücklich mit /ha zu bezeichnen. Der Flächenbezug bleibt als Quellenunsicherheit offen; keine Umrechnung in Tiere oder GVE/ha.",
+      "status": "reviewed_ambiguous",
+      "source_pages": [
+        [
+          "doc-16",
+          7
+        ],
+        [
+          "doc-18",
+          19
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-756c1dfd034a7c58",
+      "reason": "doc-16 S. 7 / doc-18 S. 19: Tabellenzeile, Paket und Spaltenwert visuell abgeglichen. Tabelle 1 nennt die Besatzdichte in GVE, ohne die Bezugsfläche ausdrücklich mit /ha zu bezeichnen. Der Flächenbezug bleibt als Quellenunsicherheit offen; keine Umrechnung in Tiere oder GVE/ha.",
+      "status": "reviewed_ambiguous",
+      "source_pages": [
+        [
+          "doc-16",
+          7
+        ],
+        [
+          "doc-18",
+          19
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-5f1135ab1ebe3b7c",
+      "reason": "doc-16 S. 7 / doc-18 S. 19: Tabellenzeile, Paket und Spaltenwert visuell abgeglichen. Tabelle 1 nennt die Besatzdichte in GVE, ohne die Bezugsfläche ausdrücklich mit /ha zu bezeichnen. Der Flächenbezug bleibt als Quellenunsicherheit offen; keine Umrechnung in Tiere oder GVE/ha.",
+      "status": "reviewed_ambiguous",
+      "source_pages": [
+        [
+          "doc-16",
+          7
+        ],
+        [
+          "doc-18",
+          19
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-0466338b1962cc17",
+      "reason": "doc-16 S. 7 / doc-18 S. 19: Tabellenzeile, Paket und Spaltenwert visuell abgeglichen. Tabelle 1 nennt die Besatzdichte in GVE, ohne die Bezugsfläche ausdrücklich mit /ha zu bezeichnen. Der Flächenbezug bleibt als Quellenunsicherheit offen; keine Umrechnung in Tiere oder GVE/ha.",
+      "status": "reviewed_ambiguous",
+      "source_pages": [
+        [
+          "doc-16",
+          7
+        ],
+        [
+          "doc-18",
+          19
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-b8ff8752ec52f325",
+      "reason": "doc-16 S. 7 / doc-18 S. 19: Tabellenzeile, Paket und Spaltenwert visuell abgeglichen. Tabelle 1 nennt die Besatzdichte in GVE, ohne die Bezugsfläche ausdrücklich mit /ha zu bezeichnen. Der Flächenbezug bleibt als Quellenunsicherheit offen; keine Umrechnung in Tiere oder GVE/ha.",
+      "status": "reviewed_ambiguous",
+      "source_pages": [
+        [
+          "doc-16",
+          7
+        ],
+        [
+          "doc-18",
+          19
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-fb6a33955f3198df",
+      "reason": "doc-16 S. 7 / doc-18 S. 19: Tabellenzeile, Paket und Spaltenwert visuell abgeglichen. Tabelle 1 nennt die Besatzdichte in GVE, ohne die Bezugsfläche ausdrücklich mit /ha zu bezeichnen. Der Flächenbezug bleibt als Quellenunsicherheit offen; keine Umrechnung in Tiere oder GVE/ha.",
+      "status": "reviewed_ambiguous",
+      "source_pages": [
+        [
+          "doc-16",
+          7
+        ],
+        [
+          "doc-18",
+          19
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-51916b98db8b5869",
+      "reason": "doc-16 S. 7 / doc-18 S. 19: Tabellenzeile, Paket und Spaltenwert visuell abgeglichen. Tabelle 1 nennt die Besatzdichte in GVE, ohne die Bezugsfläche ausdrücklich mit /ha zu bezeichnen. Der Flächenbezug bleibt als Quellenunsicherheit offen; keine Umrechnung in Tiere oder GVE/ha.",
+      "status": "reviewed_ambiguous",
+      "source_pages": [
+        [
+          "doc-16",
+          7
+        ],
+        [
+          "doc-18",
+          19
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-2b9465297f71e5c3",
+      "reason": "doc-16 S. 7 / doc-18 S. 19: Tabellenzeile, Paket und Spaltenwert visuell abgeglichen. Tabelle 1 nennt die Besatzdichte in GVE, ohne die Bezugsfläche ausdrücklich mit /ha zu bezeichnen. Der Flächenbezug bleibt als Quellenunsicherheit offen; keine Umrechnung in Tiere oder GVE/ha.",
+      "status": "reviewed_ambiguous",
+      "source_pages": [
+        [
+          "doc-16",
+          7
+        ],
+        [
+          "doc-18",
+          19
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-ed1eee1512536203",
+      "reason": "doc-16 S. 7 / doc-18 S. 19: Tabellenzeile, Paket und Spaltenwert visuell abgeglichen. Tabelle 1 nennt die Besatzdichte in GVE, ohne die Bezugsfläche ausdrücklich mit /ha zu bezeichnen. Der Flächenbezug bleibt als Quellenunsicherheit offen; keine Umrechnung in Tiere oder GVE/ha.",
+      "status": "reviewed_ambiguous",
+      "source_pages": [
+        [
+          "doc-16",
+          7
+        ],
+        [
+          "doc-18",
+          19
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-1cdcc77107b4d49a",
+      "reason": "doc-16 S. 7 / doc-18 S. 19: Tabellenzeile, Paket und Spaltenwert visuell abgeglichen. Tabelle 1 nennt die Besatzdichte in GVE, ohne die Bezugsfläche ausdrücklich mit /ha zu bezeichnen. Der Flächenbezug bleibt als Quellenunsicherheit offen; keine Umrechnung in Tiere oder GVE/ha.",
+      "status": "reviewed_ambiguous",
+      "source_pages": [
+        [
+          "doc-16",
+          7
+        ],
+        [
+          "doc-18",
+          19
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-6543b9d669b19c5b",
+      "reason": "doc-16 S. 7 / doc-18 S. 19: Tabellenzeile, Paket und Spaltenwert visuell abgeglichen. Tabelle 1 nennt die Besatzdichte in GVE, ohne die Bezugsfläche ausdrücklich mit /ha zu bezeichnen. Der Flächenbezug bleibt als Quellenunsicherheit offen; keine Umrechnung in Tiere oder GVE/ha.",
+      "status": "reviewed_ambiguous",
+      "source_pages": [
+        [
+          "doc-16",
+          7
+        ],
+        [
+          "doc-18",
+          19
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-dff6d066265f2bbe",
+      "reason": "doc-16 S. 7 Fußnote 11 / doc-18 S. 19: Artenschutzbedingte Terminverschiebung ist bedingt; 14 Tage sind eine Berechnungseinheit des Zuschlags, keine fixe Verpflichtungsdauer.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-16",
+          7
+        ],
+        [
+          "doc-18",
+          19
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-a5106fda367391be",
+      "reason": "doc-16 S. 7 Fußnote 11 / doc-18 S. 19: Artenschutzbedingte Terminverschiebung ist bedingt; 14 Tage sind eine Berechnungseinheit des Zuschlags, keine fixe Verpflichtungsdauer.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-16",
+          7
+        ],
+        [
+          "doc-18",
+          19
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-5ee47cf116771433",
+      "reason": "doc-16 S. 11 / doc-18 S. 23: 0,15 ha ist Mindestfläche; die Zusatzangabe von zehn Bäumen ist auf den in Klammern genannten Fall der Mindestfläche bezogen.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-16",
+          11
+        ],
+        [
+          "doc-18",
+          23
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-a82e345323cd5e22",
+      "reason": "doc-16 S. 11 / doc-18 S. 23: Die Grenze von 76 Bäumen/ha begrenzt die vergütbare Anzahl, nicht den vorhandenen Baumbestand.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-16",
+          11
+        ],
+        [
+          "doc-18",
+          23
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-502f0b0ec1c95b94",
+      "reason": "doc-16 S. 11 / doc-18 S. 23: Beide Verbote sind auf chemisch-synthetische Mittel bezogen. Die Fußnotenziffer 24 bezeichnet die Prämienanrechnung und kein Wortbestandteil.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-16",
+          11
+        ],
+        [
+          "doc-18",
+          23
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-f04ac51375ea6a72",
+      "reason": "doc-16 S. 11 / doc-18 S. 23: Saumstreifenmahd und Mähgutabfuhr sind nur bei vorhandenem Saumstreifen erforderlich, einmal innerhalb der Bewilligungsperiode.",
+      "status": "reviewed_structured",
+      "source_pages": [
+        [
+          "doc-16",
+          11
+        ],
+        [
+          "doc-18",
+          23
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-46d4e4272ca8b6fb",
+      "reason": "doc-18 S. 2 Nr. 2.2.1: Die bisher fehlende landesweite Förderkulisse für Acker, Ackerumwandlung und Streuobst nach 2.1 a/c ergänzt.",
+      "status": "reviewed_structured",
+      "new": true,
+      "source_section": "doc-18 2.2.1",
+      "source_pages": [
+        [
+          "doc-18",
+          2
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-da907323e51837f9",
+      "reason": "doc-18 S. 2 Nr. 2.2.2: Naturschutzkulissen und Heckenpflegekonzepte ergänzen den bloßen Landesbezug; kein pauschales Förderrecht auf beliebigen NW-Flächen.",
+      "status": "reviewed_structured",
+      "new": true,
+      "source_section": "doc-18 2.2.2",
+      "source_pages": [
+        [
+          "doc-18",
+          2
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-ec689051542ab247",
+      "reason": "doc-18 S. 4: Voraussetzungen einer Umwandlung der Verpflichtung bislang nicht als eigene Quelle erfasst; die allgemeine Regel erlaubt keine erfundenen konkreten Paketbeziehungen.",
+      "status": "reviewed_structured",
+      "new": true,
+      "source_section": "doc-18 7.2.1",
+      "source_pages": [
+        [
+          "doc-18",
+          4
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-b1934c22f9151ee1",
+      "reason": "doc-18 S. 5: Allgemeine Paketwechselregel einschließlich 1.-Dezember-Antrag und regulärem 1.-Januar-Wechsel ergänzt; konkrete Paketbeziehungen werden daraus nicht automatisch abgeleitet.",
+      "status": "reviewed_structured",
+      "new": true,
+      "source_section": "doc-18 7.2.2",
+      "source_pages": [
+        [
+          "doc-18",
+          5
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-04997ebf3711330a",
+      "reason": "doc-18 S. 5: Voraussetzungen einer Flächenausdehnung und Wahl zwischen Restlaufzeit und neuer Verpflichtung ergänzt.",
+      "status": "reviewed_structured",
+      "new": true,
+      "source_section": "doc-18 7.2.3",
+      "source_pages": [
+        [
+          "doc-18",
+          5
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-ba3f3e6a0fa6e786",
+      "reason": "doc-18 S. 5: Jährlich wechselnder Flächenumfang ist nur bei nicht festen Teilschlägen und gewahrtem Verpflichtungsziel möglich.",
+      "status": "reviewed_structured",
+      "new": true,
+      "source_section": "doc-18 7.2.4",
+      "source_pages": [
+        [
+          "doc-18",
+          5
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-6f4970cc29ee9665",
+      "reason": "doc-18 S. 5: Bei Übertragung kann der Nachfolger übernehmen; ohne Übernahme endet die Verpflichtung ohne Rückforderung für die tatsächliche Laufzeit.",
+      "status": "reviewed_structured",
+      "new": true,
+      "source_section": "doc-18 7.2.5",
+      "source_pages": [
+        [
+          "doc-18",
+          5
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-12d1472bb3071a08",
+      "reason": "doc-18 S. 5: Mehr als 10 % Flächenrückgang außerhalb einer Übertragung löst eine Rückzahlung aus; die Grenze ist keine zulässige Anbauflächenvorgabe.",
+      "status": "reviewed_structured",
+      "new": true,
+      "source_section": "doc-18 7.2.6",
+      "source_pages": [
+        [
+          "doc-18",
+          5
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-184a3184cb0d27b8",
+      "reason": "doc-18 S. 6: Höhere Gewalt und außergewöhnliche Umstände einschließlich der dort aufgelisteten Fallgruppen ergänzt; Einzelfallbewertung wird nicht automatisch entschieden.",
+      "status": "reviewed_no_fact",
+      "new": true,
+      "source_section": "doc-18 7.2.7",
+      "source_pages": [
+        [
+          "doc-18",
+          6
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-b8ebea17c71f7d53",
+      "reason": "doc-18 S. 6: Anpassung an den Rechtsrahmen der nächsten Periode bzw. geänderte Standards und Vermeidung von Doppelförderung ergänzt.",
+      "status": "reviewed_no_fact",
+      "new": true,
+      "source_section": "doc-18 7.3.1",
+      "source_pages": [
+        [
+          "doc-18",
+          6
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-3305de6e934cd2d1",
+      "reason": "doc-18 S. 7–8: Allgemeine Sanktionsregeln als zusammenhängenden Quellenabschnitt ergänzt. Sanktionstatbestände und Ermessen sind keine Bewirtschaftungsgebote und werden nicht als solche gefiltert.",
+      "status": "reviewed_no_fact",
+      "new": true,
+      "source_section": "doc-18 8",
+      "source_pages": [
+        [
+          "doc-18",
+          7
+        ],
+        [
+          "doc-18",
+          8
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-8dd6b8cdc79131f4",
+      "reason": "doc-18 S. 8–9: Acker-Sanktionsregeln vollständig dem Ackerbereich zugeordnet; keine Umdeutung der Sanktionsschwellen in Förderauflagen.",
+      "status": "reviewed_no_fact",
+      "new": true,
+      "source_section": "doc-18 8.9",
+      "source_pages": [
+        [
+          "doc-18",
+          8
+        ],
+        [
+          "doc-18",
+          9
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-6814adf396811d60",
+      "reason": "doc-18 S. 9–10: Grünland-Sanktionsregeln einschließlich Zusatzpaketen zugeordnet. Noch kein ausführbares Sanktionsberechnungsmodell.",
+      "status": "reviewed_no_fact",
+      "new": true,
+      "source_section": "doc-18 8.10",
+      "source_pages": [
+        [
+          "doc-18",
+          9
+        ],
+        [
+          "doc-18",
+          10
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-bc9a990a62c6d1dc",
+      "reason": "doc-18 S. 10: Streuobst- und Hecken-Sanktionsregeln zugeordnet; Sanktionen bleiben von normalen Prämien getrennt.",
+      "status": "reviewed_no_fact",
+      "new": true,
+      "source_section": "doc-18 8.11",
+      "source_pages": [
+        [
+          "doc-18",
+          10
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-78c0c1ac56234d31",
+      "reason": "doc-18 S. 10: Zusätzliche Kürzungen, höhere Gewalt und Heilungsmöglichkeiten ergänzt; behördliches Ermessen bleibt im zusammenhängenden Quellenbeleg.",
+      "status": "reviewed_no_fact",
+      "new": true,
+      "source_section": "doc-18 8.12",
+      "source_pages": [
+        [
+          "doc-18",
+          10
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-7385495917173585",
+      "reason": "doc-10 S. 18: Förderfähigkeit zusätzlicher selbst bewirtschafteter Flächen (A/B) bzw. Zwischenfruchtflächen (E) unter Haushaltsvorbehalt ergänzt; C/D fallen nicht unter diese Teilregel.",
+      "status": "reviewed_no_fact",
+      "new": true,
+      "source_section": "doc-10 12.1.2",
+      "source_pages": [
+        [
+          "doc-10",
+          18
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-d7f0c50a2220b792",
+      "reason": "doc-10 S. 19: Neue fünfjährige Ersatzbewilligung bei Flächenerweiterung ist eine Antragsoption, keine automatische Verlängerung.",
+      "status": "reviewed_structured",
+      "new": true,
+      "source_section": "doc-10 12.1.4",
+      "source_pages": [
+        [
+          "doc-10",
+          19
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-be56a1a2131fa91c",
+      "reason": "doc-10 S. 19: Flächen-/Betriebsübertragung, Übernahmemöglichkeit und fehlende Rückzahlung ohne Übernahme ergänzt.",
+      "status": "reviewed_no_fact",
+      "new": true,
+      "source_section": "doc-10 12.1.5",
+      "source_pages": [
+        [
+          "doc-10",
+          19
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-c3c6e52a99344327",
+      "reason": "doc-10 S. 19: Spezifische Rückzahlung bei über 10 % Flächenrückgang im Streifenprogramm ergänzt.",
+      "status": "reviewed_structured",
+      "new": true,
+      "source_section": "doc-10 12.1.6",
+      "source_pages": [
+        [
+          "doc-10",
+          19
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-767f077892e30663",
+      "reason": "doc-10 S. 19–20: Höhere Gewalt, außergewöhnliche Umstände und die bislang fehlende 15-Arbeitstage-Meldefrist ergänzt.",
+      "status": "reviewed_structured",
+      "new": true,
+      "source_section": "doc-10 12.2",
+      "source_pages": [
+        [
+          "doc-10",
+          19
+        ],
+        [
+          "doc-10",
+          20
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-834162b126a170d4",
+      "reason": "doc-10 S. 20: Anpassung an geänderte Anforderungen, Greening oder Folgeperiode und Aufhebungsoption ohne Rückforderung ergänzt.",
+      "status": "reviewed_no_fact",
+      "new": true,
+      "source_section": "doc-10 12.3.1",
+      "source_pages": [
+        [
+          "doc-10",
+          20
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-7175c909dee07902",
+      "reason": "doc-15 S. 18: Zahlung für selbst bewirtschaftete Zusatzflächen nach 14.1.1/2 im Rahmen verfügbarer Mittel ergänzt.",
+      "status": "reviewed_no_fact",
+      "new": true,
+      "source_section": "doc-15 14.1.3",
+      "source_pages": [
+        [
+          "doc-15",
+          18
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-9d3a9508fa17b51e",
+      "reason": "doc-15 S. 19: Ersatzbewilligung zur Flächenerweiterung ergänzt; diese Fassung nennt keine pauschale fünfjährige neue Laufzeit.",
+      "status": "reviewed_structured",
+      "new": true,
+      "source_section": "doc-15 14.1.4",
+      "source_pages": [
+        [
+          "doc-15",
+          19
+        ]
+      ]
+    },
+    {
+      "requirement_id": "req-b0626d8a903334bb",
+      "reason": "doc-15 S. 19: Ablehnung, Rücknahme, Kürzung und Ausschluss einschließlich behördlicher Ausnahmen ergänzen die Anlage 3; keine Förderpraxis-Fakten daraus abgeleitet.",
+      "status": "reviewed_no_fact",
+      "new": true,
+      "source_section": "doc-15 14.2",
+      "source_pages": [
+        [
+          "doc-15",
+          19
+        ]
+      ]
+    }
+  ]
+}

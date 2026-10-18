@@ -1,0 +1,3149 @@
+{
+  "document": "doc-01",
+  "source": "web/pdf/doc-01.pdf",
+  "pdf_sha256": "43836954fb254c0ab40324a41b4143424375b273fe6aef415e760eaf326c1c8d",
+  "method": "Full page-by-page reading of supplied historical PDF; visual table review; targeted code, rate, semantic fact and relationship reconciliation. Not a legal certification.",
+  "counts": {
+    "pages_read": 98,
+    "pages_visually_reviewed": 31,
+    "annex_pages_visually_reviewed": 18,
+    "original_matrix_symbols_verified": 978,
+    "matrix_symbol_mismatches": 0,
+    "existing_requirements_corrected_or_reclassified": 47,
+    "new_requirements": 2,
+    "new_annotation_boxes": 16,
+    "requirements_with_authored_v4_facts": 49,
+    "facts_in_those_requirements": 170,
+    "rules_in_those_requirements": 45,
+    "unique_relations_changed_or_qualified": 100,
+    "pair_types_corrected": 28,
+    "relation_editions_corrected": 2,
+    "relation_source_conflicts_flagged": 2,
+    "followup": {
+      "new_requirements": 13,
+      "new_eligibility_requirements": 1,
+      "new_source_contexts": 12,
+      "new_reference_measures": 10,
+      "new_relations": 370,
+      "explicit_source_cells": 308,
+      "new_annotations": 476,
+      "new_boxes": 889
+    }
+  },
+  "visual_page_numbers": [
+    36,
+    40,
+    51,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    62,
+    63,
+    64,
+    71,
+    73,
+    78,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98
+  ],
+  "open_issues": [
+    {
+      "id": "BYC-OPEN-01",
+      "pages": [
+        6,
+        7,
+        29,
+        31,
+        35,
+        39,
+        43,
+        46,
+        50,
+        51
+      ],
+      "kind": "missing_input",
+      "description": "Gesonderte, in der Richtlinie referenzierte Einzelmerkblätter insbesondere zu K76/K77, I80/I82/I84/I86/I88 und T10 liegen dieser Sammlung nicht bei. Die Richtlinie allein erlaubt keine Zusicherung sämtlicher Detailauflagen oder der tatsächlichen T10-Staffelprämie.",
+      "status": "open_requires_source"
+    },
+    {
+      "id": "BYC-OPEN-02",
+      "pages": [
+        54,
+        94
+      ],
+      "kind": "missing_edition_mapping",
+      "description": "Alt-VNP/O10- und Alt-KULAP/neue-KULAP-Tabellen sind gelesen, aber noch nicht als eindeutig datierte eigene Beziehungsmenge erfasst. Historische Codes dürfen nicht ohne Fassungsklärung auf beliebige gleichnamige Altmaßnahmen zeigen.",
+      "status": "open"
+    },
+    {
+      "id": "BYC-OPEN-03",
+      "pages": [
+        90,
+        91,
+        92,
+        95,
+        96
+      ],
+      "kind": "partial_external_program_definition",
+      "description": "Der Nachtrag erfasst zehn ausdrücklich partielle bundesweite ÖR-Referenzen und alle 308 expliziten Zeichen auf S.90–92 und 95–96 als 370 Beziehungen. Vollständige ÖR-Bedingungen und Prämiensätze fehlen weiterhin; unbezifferte Abschläge bleiben unbekannt. Graue/leere Zellen werden wegen möglicher nutzungsabhängiger Fälle nicht in pauschale Verbote umgedeutet. Historische Zeilen bleiben ohne erfundene Ausgabenzuordnung externe Referenzen.",
+      "status": "available_cells_captured_remaining_input_limits"
+    },
+    {
+      "id": "BYC-OPEN-04",
+      "pages": [
+        56
+      ],
+      "kind": "source_conflict",
+      "description": "Die Plusfelder Q13/Q34 und R07/Q34 stehen neben Fußnoten mit nicht überschneidenden zulässigen Grundleistungen. Als unresolved markiert; keine fachlich gesicherte reale Kombination behauptet.",
+      "status": "flagged_in_patch"
+    },
+    {
+      "id": "BYC-OPEN-05",
+      "pages": [
+        71,
+        88
+      ],
+      "kind": "source_gap",
+      "description": "K56 enthält <3500 und 3501–4500 EMZ. Genau 3500 ist im gelieferten Original nicht ausdrücklich einer Prämienstufe zugeordnet; Grenze nicht erfunden.",
+      "status": "flagged_in_patch"
+    },
+    {
+      "id": "BYC-OPEN-06",
+      "pages": [
+        55,
+        75,
+        95
+      ],
+      "kind": "edition_conflict",
+      "description": "G12/G13: Merkblatt Februar 2023 verwendet ≤6500 / ≥6501; die Tabelle 2025–2029 und die undatierte ÖR-Tabelle schreiben <6500 / >6501. Die Fassungen bleiben getrennt und die Abweichung ist auch an den neuen ÖR-Beziehungen sichtbar.",
+      "status": "flagged_in_patch"
+    },
+    {
+      "id": "BYC-OPEN-07",
+      "pages": [
+        71
+      ],
+      "kind": "ambiguous_scope",
+      "description": "Bei K56 sind Regelfläche bis 3 ha, Erweiterungsmöglichkeit, 10 % Ackerfläche und separater 10-ha-Deckel belegt. Die grammatische Reichweite der 10-%-Bedingung im Regelfall bleibt als reviewed_ambiguous dokumentiert.",
+      "status": "flagged_in_patch"
+    },
+    {
+      "id": "BYC-OPEN-08",
+      "pages": [
+        85,
+        86
+      ],
+      "kind": "ambiguous_legal_scope",
+      "description": "Der vollständige Schwarzarbeits-/Sozialrechtsabsatz auf S.85–86 ist im Nachtrag eine zusammenhängende Antragsvoraussetzung mit sechs Fakten und ausdrücklich originalgetreuer ODER-Verknüpfung. review.status=reviewed_ambiguous betrifft die rechtliche Reichweite und nicht mitgelieferte Normen; kein vollautomatischer Rechtsentscheid. Datenschutz-/Veröffentlichungsabsätze sind als Quellenkontext zugeordnet.",
+      "status": "captured_ambiguity_flagged"
+    },
+    {
+      "id": "BYC-OPEN-09",
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        59,
+        60,
+        61,
+        62,
+        97,
+        98
+      ],
+      "kind": "partial_general_rule_coverage",
+      "description": "Die allgemeinen Rechts-, Antragsteller-, Flächen-, Vollzugs- und Sanktionsabschnitte sind textlich gelesen, aber nicht jeder Absatz ist als eigenständiger strukturierter Datensatz zugeordnet. Die gezielten Ergänzungen schließen konkrete Lücken; die vollständige mathematische Rekonstruktion sämtlicher Förderfähigkeits- und Vollzugsregeln wird nicht behauptet.",
+      "status": "open_or_intentionally_outside_agronomic_facets"
+    },
+    {
+      "id": "BYC-OPEN-10",
+      "pages": [
+        27,
+        87,
+        91,
+        93
+      ],
+      "kind": "placeholder_or_reference_code",
+      "description": "M12/M14/M16/M18 bleiben ausdrücklich nicht belegte Platzhalter. K24 ist nur im Kombinationsmaterial belegt; K75 erscheint nur in einer Gruppierung K75/K76. Daraus werden keine erfundenen Maßnahmendetails oder Förderbeträge abgeleitet.",
+      "status": "documented_input_limit"
+    },
+    {
+      "id": "BYC-OPEN-11",
+      "pages": [
+        88,
+        73
+      ],
+      "kind": "summary_vs_detail_notation",
+      "description": "K99-Übersicht und Detailblatt verwenden die Grenznotation nicht vollständig einheitlich. Die Daten verwenden die expliziten Detailintervalle 0,0100–0,5000 und 0,5001–1,0000 ha auf S.73.",
+      "status": "detail_source_preferred"
+    },
+    {
+      "id": "BYC-OPEN-12",
+      "pages": [
+        85
+      ],
+      "kind": "incomplete_source_reference",
+      "description": "Der Veröffentlichungstext enthält im Original den unvollständigen Platzhalter „VO (EU) Nr. )“. Als Quellenkontext unverfälscht erfasst; fehlende Verordnungsnummer nicht ergänzt.",
+      "status": "captured_source_defect"
+    }
+  ],
+  "pages": [
+    {
+      "doc": "doc-01",
+      "page": 1,
+      "check_scope": "Titel, Richtlinienstand 12.09.2023, Förderinstrumente und EU-Rechtsgrundlagen.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [
+        "BYC-OPEN-09"
+      ],
+      "coverage_limitations": [
+        "Die allgemeinen Rechts-, Antragsteller-, Flächen-, Vollzugs- und Sanktionsabschnitte sind textlich gelesen, aber nicht jeder Absatz ist als eigenständiger strukturierter Datensatz zugeordnet. Die gezielten Ergänzungen schließen konkrete Lücken; die vollständige mathematische Rekonstruktion sämtlicher Förderfähigkeits- und Vollzugsregeln wird nicht behauptet.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "0dd9a6e4ec45be84b67fea9d2846a47cec9540045eb3459166dd3c9dd0f0c7ff",
+      "source_text_path": "analysis/v4/by_current/page-001.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 2,
+      "check_scope": "Fortsetzung EU-/Bundes-/Landesrechtsgrundlagen und maßgebliche Begriffsbezüge.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [
+        "BYC-OPEN-09"
+      ],
+      "coverage_limitations": [
+        "Die allgemeinen Rechts-, Antragsteller-, Flächen-, Vollzugs- und Sanktionsabschnitte sind textlich gelesen, aber nicht jeder Absatz ist als eigenständiger strukturierter Datensatz zugeordnet. Die gezielten Ergänzungen schließen konkrete Lücken; die vollständige mathematische Rekonstruktion sämtlicher Förderfähigkeits- und Vollzugsregeln wird nicht behauptet.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "ccc7a5f46074b2cef79890d30376e9e3ad1f8d125d8ff8de721e5cc4e80bbd55",
+      "source_text_path": "analysis/v4/by_current/page-002.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 3,
+      "check_scope": "Rechtsgrundlagen, Haushaltsvorbehalt und fehlender Rechtsanspruch; Abgrenzung von Bewirtschaftungsauflagen.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [
+        "BYC-OPEN-09"
+      ],
+      "coverage_limitations": [
+        "Die allgemeinen Rechts-, Antragsteller-, Flächen-, Vollzugs- und Sanktionsabschnitte sind textlich gelesen, aber nicht jeder Absatz ist als eigenständiger strukturierter Datensatz zugeordnet. Die gezielten Ergänzungen schließen konkrete Lücken; die vollständige mathematische Rekonstruktion sämtlicher Förderfähigkeits- und Vollzugsregeln wird nicht behauptet.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "7a7f648383dbcdef03910e2bbe18794334a3fa615fd9573a036c8efde4709594",
+      "source_text_path": "analysis/v4/by_current/page-003.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 4,
+      "check_scope": "Förderziele und sachlicher Umfang von Ökolandbau, KULAP, VNP und Moorbauernprogramm.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [
+        "BYC-OPEN-09"
+      ],
+      "coverage_limitations": [
+        "Die allgemeinen Rechts-, Antragsteller-, Flächen-, Vollzugs- und Sanktionsabschnitte sind textlich gelesen, aber nicht jeder Absatz ist als eigenständiger strukturierter Datensatz zugeordnet. Die gezielten Ergänzungen schließen konkrete Lücken; die vollständige mathematische Rekonstruktion sämtlicher Förderfähigkeits- und Vollzugsregeln wird nicht behauptet.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "4e9fe5732997d993bc8664ed981a55643728d87342f0df833d264ae50990764d",
+      "source_text_path": "analysis/v4/by_current/page-004.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 5,
+      "check_scope": "Zuständigkeiten und Förderziele; Abgleich der im Katalog verwendeten Programmgruppen.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [
+        "BYC-OPEN-09"
+      ],
+      "coverage_limitations": [
+        "Die allgemeinen Rechts-, Antragsteller-, Flächen-, Vollzugs- und Sanktionsabschnitte sind textlich gelesen, aber nicht jeder Absatz ist als eigenständiger strukturierter Datensatz zugeordnet. Die gezielten Ergänzungen schließen konkrete Lücken; die vollständige mathematische Rekonstruktion sämtlicher Förderfähigkeits- und Vollzugsregeln wird nicht behauptet.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "c2508a70601bc048a35b6f0f326ee8a61dd5ffb1fdc926eacc0fc71fd93c8391",
+      "source_text_path": "analysis/v4/by_current/page-005.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 6,
+      "check_scope": "Inhaltsverzeichnis und Verweise auf gesonderte Maßnahmenmerkblätter; Vollständigkeit der gelieferten Belegsammlung.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [
+        "BYC-OPEN-01",
+        "BYC-OPEN-09"
+      ],
+      "coverage_limitations": [
+        "Gesonderte, in der Richtlinie referenzierte Einzelmerkblätter insbesondere zu K76/K77, I80/I82/I84/I86/I88 und T10 liegen dieser Sammlung nicht bei. Die Richtlinie allein erlaubt keine Zusicherung sämtlicher Detailauflagen oder der tatsächlichen T10-Staffelprämie.",
+        "Die allgemeinen Rechts-, Antragsteller-, Flächen-, Vollzugs- und Sanktionsabschnitte sind textlich gelesen, aber nicht jeder Absatz ist als eigenständiger strukturierter Datensatz zugeordnet. Die gezielten Ergänzungen schließen konkrete Lücken; die vollständige mathematische Rekonstruktion sämtlicher Förderfähigkeits- und Vollzugsregeln wird nicht behauptet.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "d7bd4b75a3f173b17c2122cdb4743dea53e0cd4a26dbb0d2911228e921ff0341",
+      "source_text_path": "analysis/v4/by_current/page-006.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 7,
+      "check_scope": "Inhaltsverzeichnis / Anlagen und Verweise auf nicht mitgelieferte Einzelmerkblätter.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [
+        "BYC-OPEN-01",
+        "BYC-OPEN-09"
+      ],
+      "coverage_limitations": [
+        "Gesonderte, in der Richtlinie referenzierte Einzelmerkblätter insbesondere zu K76/K77, I80/I82/I84/I86/I88 und T10 liegen dieser Sammlung nicht bei. Die Richtlinie allein erlaubt keine Zusicherung sämtlicher Detailauflagen oder der tatsächlichen T10-Staffelprämie.",
+        "Die allgemeinen Rechts-, Antragsteller-, Flächen-, Vollzugs- und Sanktionsabschnitte sind textlich gelesen, aber nicht jeder Absatz ist als eigenständiger strukturierter Datensatz zugeordnet. Die gezielten Ergänzungen schließen konkrete Lücken; die vollständige mathematische Rekonstruktion sämtlicher Förderfähigkeits- und Vollzugsregeln wird nicht behauptet.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "3f5d64f1d32fa4bc4311606120a36960195ea554290f8737ec87fa39d6314e07",
+      "source_text_path": "analysis/v4/by_current/page-007.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 8,
+      "check_scope": "Allgemeine Antragsberechtigung einschließlich 3-ha-Regelfall, Ausnahmen, Bayernbezug und Verpflichtungsjahr.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [
+        "BYC-OPEN-09"
+      ],
+      "coverage_limitations": [
+        "Die allgemeinen Rechts-, Antragsteller-, Flächen-, Vollzugs- und Sanktionsabschnitte sind textlich gelesen, aber nicht jeder Absatz ist als eigenständiger strukturierter Datensatz zugeordnet. Die gezielten Ergänzungen schließen konkrete Lücken; die vollständige mathematische Rekonstruktion sämtlicher Förderfähigkeits- und Vollzugsregeln wird nicht behauptet.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "5690852b39890bf0d99583e4cca1353ea0fc43315b661ea2994ad0bedb4e1cca",
+      "source_text_path": "analysis/v4/by_current/page-008.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 9,
+      "check_scope": "Abgrenzung von Fördervoraussetzungen/Förderverpflichtungen; jährliche bzw. projektbezogene Zahlungen und Obergrenzen.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [
+        "BYC-OPEN-09"
+      ],
+      "coverage_limitations": [
+        "Die allgemeinen Rechts-, Antragsteller-, Flächen-, Vollzugs- und Sanktionsabschnitte sind textlich gelesen, aber nicht jeder Absatz ist als eigenständiger strukturierter Datensatz zugeordnet. Die gezielten Ergänzungen schließen konkrete Lücken; die vollständige mathematische Rekonstruktion sämtlicher Förderfähigkeits- und Vollzugsregeln wird nicht behauptet.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "0b046a6922eac24f8fa0ae1f7f975365011cb22de4920a7ae3a461a12d22b2d5",
+      "source_text_path": "analysis/v4/by_current/page-009.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 10,
+      "check_scope": "Förderfähige Nutzung, jährliche Auszahlung, Kombinationstabellen und Ausschluss doppelter Förderung.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [
+        "BYC-OPEN-09"
+      ],
+      "coverage_limitations": [
+        "Die allgemeinen Rechts-, Antragsteller-, Flächen-, Vollzugs- und Sanktionsabschnitte sind textlich gelesen, aber nicht jeder Absatz ist als eigenständiger strukturierter Datensatz zugeordnet. Die gezielten Ergänzungen schließen konkrete Lücken; die vollständige mathematische Rekonstruktion sämtlicher Förderfähigkeits- und Vollzugsregeln wird nicht behauptet.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "7012280875af0dd92abff7be3962e1333b0758a6c87ba2381dcf89e77f0a2603",
+      "source_text_path": "analysis/v4/by_current/page-010.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 11,
+      "check_scope": "Überschneidung rechtlicher Bewirtschaftungsverbote und Förderverpflichtungen; Beispiele der Teilidentität.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [
+        "BYC-OPEN-09"
+      ],
+      "coverage_limitations": [
+        "Die allgemeinen Rechts-, Antragsteller-, Flächen-, Vollzugs- und Sanktionsabschnitte sind textlich gelesen, aber nicht jeder Absatz ist als eigenständiger strukturierter Datensatz zugeordnet. Die gezielten Ergänzungen schließen konkrete Lücken; die vollständige mathematische Rekonstruktion sämtlicher Förderfähigkeits- und Vollzugsregeln wird nicht behauptet.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "b0c96b791eb2c89dc66e2a65eb2330bfc42f7bbf10505e7c502a3b27b94f6f38",
+      "source_text_path": "analysis/v4/by_current/page-011.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 12,
+      "check_scope": "Natura-2000-, Wasser-, Pacht- und Naturschutzbezüge sowie Ausnahmen von Doppel- bzw. Kombinationsausschlüssen.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [
+        "BYC-OPEN-09"
+      ],
+      "coverage_limitations": [
+        "Die allgemeinen Rechts-, Antragsteller-, Flächen-, Vollzugs- und Sanktionsabschnitte sind textlich gelesen, aber nicht jeder Absatz ist als eigenständiger strukturierter Datensatz zugeordnet. Die gezielten Ergänzungen schließen konkrete Lücken; die vollständige mathematische Rekonstruktion sämtlicher Förderfähigkeits- und Vollzugsregeln wird nicht behauptet.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "0613d2e55e17857d019f84c6a69edbaf125ec5a681cf8893b3be94a68079942b",
+      "source_text_path": "analysis/v4/by_current/page-012.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 13,
+      "check_scope": "Nutzung nach Verpflichtungsende, Dauergrünlandumwandlung, Wechsel in weitergehende Verpflichtung und neue Flächen.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [
+        "BYC-OPEN-09"
+      ],
+      "coverage_limitations": [
+        "Die allgemeinen Rechts-, Antragsteller-, Flächen-, Vollzugs- und Sanktionsabschnitte sind textlich gelesen, aber nicht jeder Absatz ist als eigenständiger strukturierter Datensatz zugeordnet. Die gezielten Ergänzungen schließen konkrete Lücken; die vollständige mathematische Rekonstruktion sämtlicher Förderfähigkeits- und Vollzugsregeln wird nicht behauptet.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "bed26ed92616b5ceff7751bf92af6a0f5ad001e19950b28fd5ca680bb2cb4c07",
+      "source_text_path": "analysis/v4/by_current/page-013.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 14,
+      "check_scope": "Flächen-/Betriebsübergang, Neuverteilung und Sanktionsflächenrechnung; 0,01-ha-Baumumrechnung nicht als echte Baumfläche übernommen.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [
+        "BYC-OPEN-09"
+      ],
+      "coverage_limitations": [
+        "Die allgemeinen Rechts-, Antragsteller-, Flächen-, Vollzugs- und Sanktionsabschnitte sind textlich gelesen, aber nicht jeder Absatz ist als eigenständiger strukturierter Datensatz zugeordnet. Die gezielten Ergänzungen schließen konkrete Lücken; die vollständige mathematische Rekonstruktion sämtlicher Förderfähigkeits- und Vollzugsregeln wird nicht behauptet.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "8aa66893f291aef0530dbb16e892d36c622097925783a7f419da1a794a2a4658",
+      "source_text_path": "analysis/v4/by_current/page-014.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 15,
+      "check_scope": "Verstoßfolgen und Kürzungssystem; Abgrenzung von rechtlichen Sanktionen und agronomischen Mengenauflagen.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [
+        "BYC-OPEN-09"
+      ],
+      "coverage_limitations": [
+        "Die allgemeinen Rechts-, Antragsteller-, Flächen-, Vollzugs- und Sanktionsabschnitte sind textlich gelesen, aber nicht jeder Absatz ist als eigenständiger strukturierter Datensatz zugeordnet. Die gezielten Ergänzungen schließen konkrete Lücken; die vollständige mathematische Rekonstruktion sämtlicher Förderfähigkeits- und Vollzugsregeln wird nicht behauptet.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "1965f8dae1e7aed1bec8ef6f97bb9747c50642dd8564007a5111932cc70c0568",
+      "source_text_path": "analysis/v4/by_current/page-015.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 16,
+      "check_scope": "Höhere Gewalt, außergewöhnliche Umstände und zuwendungsrechtliche Folgen.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [
+        "BYC-OPEN-09"
+      ],
+      "coverage_limitations": [
+        "Die allgemeinen Rechts-, Antragsteller-, Flächen-, Vollzugs- und Sanktionsabschnitte sind textlich gelesen, aber nicht jeder Absatz ist als eigenständiger strukturierter Datensatz zugeordnet. Die gezielten Ergänzungen schließen konkrete Lücken; die vollständige mathematische Rekonstruktion sämtlicher Förderfähigkeits- und Vollzugsregeln wird nicht behauptet.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "a30cf0a3b522cdab759b116c362d4f162f50fdec77fd14d87d39a0214a798f9f",
+      "source_text_path": "analysis/v4/by_current/page-016.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 17,
+      "check_scope": "Nachträgliche Anpassung/Revision und zeitliche Angleichung von Verpflichtungen.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [
+        "BYC-OPEN-09"
+      ],
+      "coverage_limitations": [
+        "Die allgemeinen Rechts-, Antragsteller-, Flächen-, Vollzugs- und Sanktionsabschnitte sind textlich gelesen, aber nicht jeder Absatz ist als eigenständiger strukturierter Datensatz zugeordnet. Die gezielten Ergänzungen schließen konkrete Lücken; die vollständige mathematische Rekonstruktion sämtlicher Förderfähigkeits- und Vollzugsregeln wird nicht behauptet.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "30f917579bf922583255799d7068d4177b4559dbd7633b69796bf7c33df4e1e3",
+      "source_text_path": "analysis/v4/by_current/page-017.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 18,
+      "check_scope": "Antrags- und Zahlungsablauf sowie zuständige Stellen; Abgleich vorhandener allgemeiner Verfahrensklauseln.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [
+        "BYC-OPEN-09"
+      ],
+      "coverage_limitations": [
+        "Die allgemeinen Rechts-, Antragsteller-, Flächen-, Vollzugs- und Sanktionsabschnitte sind textlich gelesen, aber nicht jeder Absatz ist als eigenständiger strukturierter Datensatz zugeordnet. Die gezielten Ergänzungen schließen konkrete Lücken; die vollständige mathematische Rekonstruktion sämtlicher Förderfähigkeits- und Vollzugsregeln wird nicht behauptet.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "1a0c54d1b466e73d89b875d8f710da849bb86bf31a8f17bbbeb560b4eda0a88c",
+      "source_text_path": "analysis/v4/by_current/page-018.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 19,
+      "check_scope": "Grund-/Zahlungsantrag, geforderte Angaben und Verfahrensvoraussetzungen.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [
+        "BYC-OPEN-09"
+      ],
+      "coverage_limitations": [
+        "Die allgemeinen Rechts-, Antragsteller-, Flächen-, Vollzugs- und Sanktionsabschnitte sind textlich gelesen, aber nicht jeder Absatz ist als eigenständiger strukturierter Datensatz zugeordnet. Die gezielten Ergänzungen schließen konkrete Lücken; die vollständige mathematische Rekonstruktion sämtlicher Förderfähigkeits- und Vollzugsregeln wird nicht behauptet.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "b3f7d7eb7fbf1cc9c3ee3cf4ad584626c06d2650a94b43769aaf95247fb1cdae",
+      "source_text_path": "analysis/v4/by_current/page-019.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 20,
+      "check_scope": "Kontrollen, Nachweise und behördlicher Vollzug; keine Umdeutung von Kontrollschwellen in Förderprämien.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [
+        "BYC-OPEN-09"
+      ],
+      "coverage_limitations": [
+        "Die allgemeinen Rechts-, Antragsteller-, Flächen-, Vollzugs- und Sanktionsabschnitte sind textlich gelesen, aber nicht jeder Absatz ist als eigenständiger strukturierter Datensatz zugeordnet. Die gezielten Ergänzungen schließen konkrete Lücken; die vollständige mathematische Rekonstruktion sämtlicher Förderfähigkeits- und Vollzugsregeln wird nicht behauptet.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "02ad96bebf19656775be64db8e743300347b794cef6910286fbdfea87ff5f07b",
+      "source_text_path": "analysis/v4/by_current/page-020.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 21,
+      "check_scope": "Verfahrensfortsetzung und Aufzeichnung/Zuständigkeit; Trennung von Verpflichtung des Antragstellers und Verwaltungsaufgabe.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [
+        "BYC-OPEN-09"
+      ],
+      "coverage_limitations": [
+        "Die allgemeinen Rechts-, Antragsteller-, Flächen-, Vollzugs- und Sanktionsabschnitte sind textlich gelesen, aber nicht jeder Absatz ist als eigenständiger strukturierter Datensatz zugeordnet. Die gezielten Ergänzungen schließen konkrete Lücken; die vollständige mathematische Rekonstruktion sämtlicher Förderfähigkeits- und Vollzugsregeln wird nicht behauptet.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "4abfcfddcb9ae0f30c6fe412393580bb46c92fe1ad20abf601850b69675805a1",
+      "source_text_path": "analysis/v4/by_current/page-021.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 22,
+      "check_scope": "KULAP: fünf Jahre, Sonderende K44/K48 am 15.02. des sechsten Jahres; Degression 100/200/300 ha und 0/10/20/40 %.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_correction_patch",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [
+        {
+          "requirement_id": "req-31a1022aa346f268",
+          "reason": "S. 22: Sonderende von K44/K48 ist der 15. Februar des sechsten Kalenderjahres und kein jährlich wiederkehrender Auflagentermin."
+        }
+      ],
+      "open_issue_ids": [],
+      "coverage_limitations": [
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "4cb4a2e406ce76c2d80315a7f668780c8fe73b46083a870eb8e729ffd8b65d32",
+      "source_text_path": "analysis/v4/by_current/page-022.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 23,
+      "check_scope": "Brach-/Nichtnutzungsregeln einzelner KULAP-Maßnahmen und Kürzung bei Ökoregelungsüberschneidung.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_no_targeted_correction",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [],
+      "coverage_limitations": [
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "dff3e090b03a9951f3d42d7ad01577493e3e33ecb68db3b51fa1d768e55747ea",
+      "source_text_path": "analysis/v4/by_current/page-023.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 24,
+      "check_scope": "VNP-Antragsberechtigung, KMU- bzw. sonstige Bewirtschafter und fünfjähriger Verpflichtungsbezug.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [
+        "BYC-OPEN-09"
+      ],
+      "coverage_limitations": [
+        "Die allgemeinen Rechts-, Antragsteller-, Flächen-, Vollzugs- und Sanktionsabschnitte sind textlich gelesen, aber nicht jeder Absatz ist als eigenständiger strukturierter Datensatz zugeordnet. Die gezielten Ergänzungen schließen konkrete Lücken; die vollständige mathematische Rekonstruktion sämtlicher Förderfähigkeits- und Vollzugsregeln wird nicht behauptet.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "4b5c1470f3c6bcb8e4209fbf650e4e00e6ba782f3d71236cd727fdfa9a814982",
+      "source_text_path": "analysis/v4/by_current/page-024.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 25,
+      "check_scope": "VNP-Flächensumme 0,05 ha, Gebietskulissen und Verpflichtungsbedingungen.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [
+        "BYC-OPEN-09"
+      ],
+      "coverage_limitations": [
+        "Die allgemeinen Rechts-, Antragsteller-, Flächen-, Vollzugs- und Sanktionsabschnitte sind textlich gelesen, aber nicht jeder Absatz ist als eigenständiger strukturierter Datensatz zugeordnet. Die gezielten Ergänzungen schließen konkrete Lücken; die vollständige mathematische Rekonstruktion sämtlicher Förderfähigkeits- und Vollzugsregeln wird nicht behauptet.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "dad518b7b241e6865b04dcbece9ab1bbf15e86e996d2affa56839756b2c04369",
+      "source_text_path": "analysis/v4/by_current/page-025.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 26,
+      "check_scope": "VNP-Veröffentlichung und behördliche Aufzeichnungen; Datums-/Geldgrenzen von Beihilfeadministration getrennt.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [
+        "BYC-OPEN-09"
+      ],
+      "coverage_limitations": [
+        "Die allgemeinen Rechts-, Antragsteller-, Flächen-, Vollzugs- und Sanktionsabschnitte sind textlich gelesen, aber nicht jeder Absatz ist als eigenständiger strukturierter Datensatz zugeordnet. Die gezielten Ergänzungen schließen konkrete Lücken; die vollständige mathematische Rekonstruktion sämtlicher Förderfähigkeits- und Vollzugsregeln wird nicht behauptet.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "c84bafc2fcd36d611fa83213f3994a90ff1b89ddbbfc24770a3f85fcb8d56d4f",
+      "source_text_path": "analysis/v4/by_current/page-026.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 27,
+      "check_scope": "Moorbauernprogramm: Antragsteller, Eigentum/Nutzungsrecht, Gebietskulisse; M12/M14/M16/M18 ohne ausgefüllte Einzelmaßnahmen.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [
+        "BYC-OPEN-09",
+        "BYC-OPEN-10"
+      ],
+      "coverage_limitations": [
+        "Die allgemeinen Rechts-, Antragsteller-, Flächen-, Vollzugs- und Sanktionsabschnitte sind textlich gelesen, aber nicht jeder Absatz ist als eigenständiger strukturierter Datensatz zugeordnet. Die gezielten Ergänzungen schließen konkrete Lücken; die vollständige mathematische Rekonstruktion sämtlicher Förderfähigkeits- und Vollzugsregeln wird nicht behauptet.",
+        "M12/M14/M16/M18 bleiben ausdrücklich nicht belegte Platzhalter. K24 ist nur im Kombinationsmaterial belegt; K75 erscheint nur in einer Gruppierung K75/K76. Daraus werden keine erfundenen Maßnahmendetails oder Förderbeträge abgeleitet.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "6d314411096819be75f4585c6c92415a968216cdcf09b5be8945fd040a0ca8f6",
+      "source_text_path": "analysis/v4/by_current/page-027.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 28,
+      "check_scope": "Moorbauernprogramm: weitere Beihilfe- und Veröffentlichungsbedingungen.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [
+        "BYC-OPEN-09"
+      ],
+      "coverage_limitations": [
+        "Die allgemeinen Rechts-, Antragsteller-, Flächen-, Vollzugs- und Sanktionsabschnitte sind textlich gelesen, aber nicht jeder Absatz ist als eigenständiger strukturierter Datensatz zugeordnet. Die gezielten Ergänzungen schließen konkrete Lücken; die vollständige mathematische Rekonstruktion sämtlicher Förderfähigkeits- und Vollzugsregeln wird nicht behauptet.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "910b96a364da58caede8e7590005934acef422a75ea9b7429eb5dcc5fd360025",
+      "source_text_path": "analysis/v4/by_current/page-028.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 29,
+      "check_scope": "Teichmaßnahmen K76/K77/VNP: KMU, Flächengrößenausnahmen, Gebietskulissen und Antragsteller.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [
+        "BYC-OPEN-01",
+        "BYC-OPEN-09"
+      ],
+      "coverage_limitations": [
+        "Gesonderte, in der Richtlinie referenzierte Einzelmerkblätter insbesondere zu K76/K77, I80/I82/I84/I86/I88 und T10 liegen dieser Sammlung nicht bei. Die Richtlinie allein erlaubt keine Zusicherung sämtlicher Detailauflagen oder der tatsächlichen T10-Staffelprämie.",
+        "Die allgemeinen Rechts-, Antragsteller-, Flächen-, Vollzugs- und Sanktionsabschnitte sind textlich gelesen, aber nicht jeder Absatz ist als eigenständiger strukturierter Datensatz zugeordnet. Die gezielten Ergänzungen schließen konkrete Lücken; die vollständige mathematische Rekonstruktion sämtlicher Förderfähigkeits- und Vollzugsregeln wird nicht behauptet.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "5adc08788de21062b8e20e9f48c4d365696b355eea7fd83393810bf5b22d1121",
+      "source_text_path": "analysis/v4/by_current/page-029.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 30,
+      "check_scope": "Teichmaßnahmen: fünf Jahre, Mindestfläche und Beihilfe-/Veröffentlichungsvorgaben.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [
+        "BYC-OPEN-09"
+      ],
+      "coverage_limitations": [
+        "Die allgemeinen Rechts-, Antragsteller-, Flächen-, Vollzugs- und Sanktionsabschnitte sind textlich gelesen, aber nicht jeder Absatz ist als eigenständiger strukturierter Datensatz zugeordnet. Die gezielten Ergänzungen schließen konkrete Lücken; die vollständige mathematische Rekonstruktion sämtlicher Förderfähigkeits- und Vollzugsregeln wird nicht behauptet.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "199a5230acdfa2102d39e0c298c59bb1070ffd7588c6fa5898a527088912dd61",
+      "source_text_path": "analysis/v4/by_current/page-030.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 31,
+      "check_scope": "I80: Erneuerung von Hecken/Feldgehölzen, Zeitfenster und Bewilligung; spezifisches Detailmerkblatt nicht enthalten.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [
+        "BYC-OPEN-01"
+      ],
+      "coverage_limitations": [
+        "Gesonderte, in der Richtlinie referenzierte Einzelmerkblätter insbesondere zu K76/K77, I80/I82/I84/I86/I88 und T10 liegen dieser Sammlung nicht bei. Die Richtlinie allein erlaubt keine Zusicherung sämtlicher Detailauflagen oder der tatsächlichen T10-Staffelprämie.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "73965c6018ea6b88ab8ec532d749947d3779eade789825c7135ff67396ea48e8",
+      "source_text_path": "analysis/v4/by_current/page-031.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 32,
+      "check_scope": "I80: Mindestfläche 0,01 ha, 3,80 EUR/m² einmalig, Erneuerungszeitraum und Pflegekonzept.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_no_targeted_correction",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [],
+      "coverage_limitations": [
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "168f6bf459aef4080ba227bb7f061c4705a72b0e21807527c9bc8e148bbd3597",
+      "source_text_path": "analysis/v4/by_current/page-032.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 33,
+      "check_scope": "I80: 30.06.-Antrag, 15.03.-Zahlungsantrag nach Erneuerung und Verfahrensangaben.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_no_targeted_correction",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [],
+      "coverage_limitations": [
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "b953562f24d11ad944efb6771c3ef78e84a7231fedaca029f03888f37d1bee8c",
+      "source_text_path": "analysis/v4/by_current/page-033.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 34,
+      "check_scope": "I80: Bindung, Nachweise und Vollzugs-/Veröffentlichungsangaben.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_no_targeted_correction",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [],
+      "coverage_limitations": [
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "c2cd887dc79ec77f763c8c81adb45408599b8c8a79f5da5ba7f2f1123b63191e",
+      "source_text_path": "analysis/v4/by_current/page-034.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 35,
+      "check_scope": "I82: K78/B57-Bäume, Fremdleistungen, Bewilligungszeit und fünfjährige Zweckbindung.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [
+        "BYC-OPEN-01"
+      ],
+      "coverage_limitations": [
+        "Gesonderte, in der Richtlinie referenzierte Einzelmerkblätter insbesondere zu K76/K77, I80/I82/I84/I86/I88 und T10 liegen dieser Sammlung nicht bei. Die Richtlinie allein erlaubt keine Zusicherung sämtlicher Detailauflagen oder der tatsächlichen T10-Staffelprämie.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "45eab978f9fdc1250440db71dfb4cbe5e62233eaf5c0cb220895ad1d62404b39",
+      "source_text_path": "analysis/v4/by_current/page-035.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 36,
+      "check_scope": "I82: 25/50/120 EUR je Baum nach Pflanzjahr; ein Pflegeschnitt 2023–2027, Digitalisierungs-/Doppelförderungsbezug und 16.10.-Antrag.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": true,
+      "status": "checked_no_targeted_correction",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation",
+        "rendered_page_visual_review"
+      ],
+      "findings": [],
+      "open_issue_ids": [],
+      "coverage_limitations": [
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "d529f8ea56d71c46ad2755b4613f463e22054d7b601ba42469e422968180d4bd",
+      "source_text_path": "analysis/v4/by_current/page-036.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 37,
+      "check_scope": "I82: Zahlungsantrag, zulässige Teilanträge und Belege.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_no_targeted_correction",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [],
+      "coverage_limitations": [
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "2f5e8434228d88925910e938eea562f14121b81e6e5e0609aeb4c692776f68bf",
+      "source_text_path": "analysis/v4/by_current/page-037.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 38,
+      "check_scope": "I82: behördliche Prüfung, Veröffentlichung und Aufzeichnungen.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_no_targeted_correction",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [],
+      "coverage_limitations": [
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "179872acfae64e0603ddc9617f4f8d06885fede2217ea5cb228cbac97686731b",
+      "source_text_path": "analysis/v4/by_current/page-038.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 39,
+      "check_scope": "I84: Agroforstanlage, förderfähige Ausgaben, ÖR3-Bezug sowie Bewilligungs- und Bindungszeit.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [
+        "BYC-OPEN-01"
+      ],
+      "coverage_limitations": [
+        "Gesonderte, in der Richtlinie referenzierte Einzelmerkblätter insbesondere zu K76/K77, I80/I82/I84/I86/I88 und T10 liegen dieser Sammlung nicht bei. Die Richtlinie allein erlaubt keine Zusicherung sämtlicher Detailauflagen oder der tatsächlichen T10-Staffelprämie.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "a26d8322ea0a21c5897eb9e1578f9e4f1d2c769dc246d450223f5e4ebe143a3d",
+      "source_text_path": "analysis/v4/by_current/page-039.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 40,
+      "check_scope": "I84: 65 % der Kosten; 1.566/4.138/5.271 EUR je ha Gehölzstreifen; 2.500-EUR-Minimum, 50.000-EUR-Cap und Ausschöpfung einmal in fünf Jahren.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": true,
+      "status": "checked_with_correction_patch",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation",
+        "rendered_page_visual_review"
+      ],
+      "findings": [
+        {
+          "requirement_id": "req-de657490bc312dd2",
+          "reason": "S. 40: 2.500 EUR Mindestbetrag, 50.000 EUR Zuschussobergrenze und höchstens eine Ausschöpfung je fünf Jahre ersetzt die sachfremde maximale Verpflichtungsdauer von fünf Jahren."
+        }
+      ],
+      "open_issue_ids": [],
+      "coverage_limitations": [
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "0ada6c5cd06fefd681b4e219026ecdba0ea0623cde059ec09ae701aeabc716f4",
+      "source_text_path": "analysis/v4/by_current/page-040.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 41,
+      "check_scope": "I84: Antrag bis 31.10.; Zahlungsantrag spätestens zwei Jahre nach Bewilligung.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_correction_patch",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [
+        {
+          "requirement_id": "req-6e1a9b7d9841bbf3",
+          "reason": "S. 41: „Spätestens zwei Jahre“ ist eine Höchstfrist (≤), keine Mindestdauer (≥); Fristbeginn ist die Bewilligung."
+        }
+      ],
+      "open_issue_ids": [],
+      "coverage_limitations": [
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "31ca8f73684e2cdec613cc7f4d7e655b1ac236bb860e2a15b4852d1f8c303ebd",
+      "source_text_path": "analysis/v4/by_current/page-041.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 42,
+      "check_scope": "I84: Abschluss des Verwaltungs-/Veröffentlichungsabschnitts.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_no_targeted_correction",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [],
+      "coverage_limitations": [
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "7c5b153acfbefcfe1f604e43bf9b9bf51664e7e09841c3dfa2c70f08d86be9c4",
+      "source_text_path": "analysis/v4/by_current/page-042.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 43,
+      "check_scope": "I86: kartierte Steil-/Terrassenrebfläche, Nutzung, frühere Förderung als Ausschluss und LWG-Sanierungskonzept.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [
+        {
+          "requirement_id": "req-2aa315fc91bac23d",
+          "reason": "S. 43–44: Die fünf Jahre sind ein Rückblick auf frühere Förderung, keine neue Zweckbindung. Kartierung und LWG-Konzept sind ausdrücklich erfasst; die weiteren Ausschlussgründe bleiben im vollständigen Quelltext."
+        }
+      ],
+      "open_issue_ids": [
+        "BYC-OPEN-01"
+      ],
+      "coverage_limitations": [
+        "Gesonderte, in der Richtlinie referenzierte Einzelmerkblätter insbesondere zu K76/K77, I80/I82/I84/I86/I88 und T10 liegen dieser Sammlung nicht bei. Die Richtlinie allein erlaubt keine Zusicherung sämtlicher Detailauflagen oder der tatsächlichen T10-Staffelprämie.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "474e7d235530860be18fbfd3e367ef6b84591783271f10c5a117e0b7f360f585",
+      "source_text_path": "analysis/v4/by_current/page-043.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 44,
+      "check_scope": "I86: weitere Ausschlüsse, Bewilligungs-/Zweckbindung; 100 EUR/m² Mauer plus 100 EUR/m Treppe, 500-EUR-Minimum.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_correction_patch",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [
+        {
+          "requirement_id": "req-2aa315fc91bac23d",
+          "reason": "S. 43–44: Die fünf Jahre sind ein Rückblick auf frühere Förderung, keine neue Zweckbindung. Kartierung und LWG-Konzept sind ausdrücklich erfasst; die weiteren Ausschlussgründe bleiben im vollständigen Quelltext."
+        }
+      ],
+      "open_issue_ids": [],
+      "coverage_limitations": [
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "1e32d1915104ff938257aba3e6782ed177849391a6e5578a2454db514ee0e100",
+      "source_text_path": "analysis/v4/by_current/page-044.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 45,
+      "check_scope": "I86: Antrag bis 30.06.; Zahlungsantrag spätestens zwei Jahre nach Bewilligung; Vollzugsangaben.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_correction_patch",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [
+        {
+          "requirement_id": "req-d39111b5514cc3e4",
+          "reason": "S. 45: „Spätestens zwei Jahre“ ist eine Höchstfrist (≤), keine Mindestdauer (≥); Fristbeginn ist die Bewilligung."
+        }
+      ],
+      "open_issue_ids": [],
+      "coverage_limitations": [
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "44e31a6974fc1a32e53c2c24e16c2ed7c534c8a4533854657d16cc2ec0f5fb46",
+      "source_text_path": "analysis/v4/by_current/page-045.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 46,
+      "check_scope": "I88: zulässige Struktur-/Landschaftselemente, Boden-/Gewässerschutz oder Habitatfunktion und Antragsberechtigung.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [
+        "BYC-OPEN-01"
+      ],
+      "coverage_limitations": [
+        "Gesonderte, in der Richtlinie referenzierte Einzelmerkblätter insbesondere zu K76/K77, I80/I82/I84/I86/I88 und T10 liegen dieser Sammlung nicht bei. Die Richtlinie allein erlaubt keine Zusicherung sämtlicher Detailauflagen oder der tatsächlichen T10-Staffelprämie.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "9dba66b0d2a3f20c380735a35dca17edfd923ee4fa37fcedeb808adb3fc09299",
+      "source_text_path": "analysis/v4/by_current/page-046.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 47,
+      "check_scope": "I88: Nutzungsrechte, geeignete Planung, Kostenquote 80 % und 500-EUR-Mindestinvestition.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_no_targeted_correction",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [],
+      "coverage_limitations": [
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "c8123ae2c6f49c1c21852737b42d3e1c3b04bd84019d951019d95481cbf27fd1",
+      "source_text_path": "analysis/v4/by_current/page-047.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 48,
+      "check_scope": "I88: laufende Antragstellung, Zahlungsantrag spätestens zwei Jahre nach Bewilligung und Nachweise.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_correction_patch",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [
+        {
+          "requirement_id": "req-be61ba31b1373c76",
+          "reason": "S. 48: „Spätestens zwei Jahre“ ist eine Höchstfrist (≤), keine Mindestdauer (≥); Fristbeginn ist die Bewilligung."
+        }
+      ],
+      "open_issue_ids": [],
+      "coverage_limitations": [
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "1dc39ff569c1209e68431bea4c6e36e79ba82efe53496252e90577e4bb7baf28",
+      "source_text_path": "analysis/v4/by_current/page-048.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 49,
+      "check_scope": "I88: Veröffentlichung, Aufzeichnungen und behördliche Pflichten.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_no_targeted_correction",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [],
+      "coverage_limitations": [
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "38b3cd4352eb0fde9a4ddda85dc79faec150b021ca2b4ce8fd6024b6d33e97c1",
+      "source_text_path": "analysis/v4/by_current/page-049.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 50,
+      "check_scope": "T10: Rinder, Bayern/KMU, Ausschlüsse, ein Kalenderjahr; keine unbelegte Weidedauer aus nicht mitgeliefertem Merkblatt erfunden.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [
+        "BYC-OPEN-01"
+      ],
+      "coverage_limitations": [
+        "Gesonderte, in der Richtlinie referenzierte Einzelmerkblätter insbesondere zu K76/K77, I80/I82/I84/I86/I88 und T10 liegen dieser Sammlung nicht bei. Die Richtlinie allein erlaubt keine Zusicherung sämtlicher Detailauflagen oder der tatsächlichen T10-Staffelprämie.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "d8b4ca8ba1d23227d25806ebe025116d0309faf7c905a4da470677ad81918e00",
+      "source_text_path": "analysis/v4/by_current/page-050.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 51,
+      "check_scope": "T10: höchstens 75 EUR/GV abhängig von Weidedauer, jährlicher Antrag und einjährige Maßnahme.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": true,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation",
+        "rendered_page_visual_review"
+      ],
+      "findings": [
+        {
+          "finding": "T10 maximal 75 EUR/GV als explizite cap-Zahlung modelliert; tatsächliche Staffelprämie bleibt mangels Detailmerkblatt unbekannt."
+        }
+      ],
+      "open_issue_ids": [
+        "BYC-OPEN-01"
+      ],
+      "coverage_limitations": [
+        "Gesonderte, in der Richtlinie referenzierte Einzelmerkblätter insbesondere zu K76/K77, I80/I82/I84/I86/I88 und T10 liegen dieser Sammlung nicht bei. Die Richtlinie allein erlaubt keine Zusicherung sämtlicher Detailauflagen oder der tatsächlichen T10-Staffelprämie.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "390e62848a28376c1b67a7c9b1faec2d37a9eef2ae831aad9e7042c4ea33d131",
+      "source_text_path": "analysis/v4/by_current/page-051.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 52,
+      "check_scope": "Inkraft-/Außerkrafttreten der Richtlinie; kein zusätzlicher Maßnahmenkatalog aus Datumsangaben konstruiert.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_no_targeted_correction",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [],
+      "coverage_limitations": [
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "9a4f8fb3745ce95a193a92a205aac9f65ad219925fbd5d7f680f8b8fbb34b582",
+      "source_text_path": "analysis/v4/by_current/page-052.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 53,
+      "check_scope": "Undatierte Öko-/aktuelles-VNP-Prämientabelle: 33 bestehende Kombinationsbeziehungen, O10-Anteile 314/284, reduzierte VNP-Weideprämien, Baum-/ha-Mischeinheiten.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": true,
+      "status": "checked_no_targeted_correction",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation",
+        "rendered_page_visual_review"
+      ],
+      "findings": [],
+      "open_issue_ids": [],
+      "coverage_limitations": [
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "f032338ec415c9a3959c830f3e788ec4088de53e6f82baf873599b5616ef58bc",
+      "source_text_path": "analysis/v4/by_current/page-053.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 54,
+      "check_scope": "Undatierte Öko-/Alt-VNP-Prämientabelle: H-/F-Codes und spezifische Kombinationstarife gelesen; derzeit keine eindeutig editionsgebundenen Relationen in den Daten.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": true,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation",
+        "rendered_page_visual_review"
+      ],
+      "findings": [],
+      "open_issue_ids": [
+        "BYC-OPEN-02"
+      ],
+      "coverage_limitations": [
+        "Alt-VNP/O10- und Alt-KULAP/neue-KULAP-Tabellen sind gelesen, aber noch nicht als eindeutig datierte eigene Beziehungsmenge erfasst. Historische Codes dürfen nicht ohne Fassungsklärung auf beliebige gleichnamige Altmaßnahmen zeigen.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "43a6d3badea67d62e96af995b0072ca3854f8fe615ec368e6c8611eb7e71eb91",
+      "source_text_path": "analysis/v4/by_current/page-054.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 55,
+      "check_scope": "VNP Äcker, Antragstellung 2025–2029: alle 91 ungerichteten Tabellenfelder und Codegruppen; G12/G13-EMZ-Schreibweise gegen Merkblatt S.75 geprüft.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": true,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation",
+        "rendered_page_visual_review",
+        "original_pdf_cell_symbol_verification"
+      ],
+      "findings": [
+        {
+          "finding": "91 explizite Zellzeichen innerhalb der tatsächlichen PDF-Quellbox mit Originaltext abgeglichen: alle Zeichen stimmen. Dies überprüft Glyphen, nicht die eigenständige Bedeutung aller Fußnoten."
+        }
+      ],
+      "open_issue_ids": [
+        "BYC-OPEN-06"
+      ],
+      "coverage_limitations": [
+        "G12/G13: Merkblatt Februar 2023 verwendet ≤6500 / ≥6501; die Tabelle 2025–2029 und die undatierte ÖR-Tabelle schreiben <6500 / >6501. Die Fassungen bleiben getrennt und die Abweichung ist auch an den neuen ÖR-Beziehungen sichtbar.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "8f99dc1908b51d4e65ac7ad40a55b49fe2e328f5199568827e4a6a9bd14e7b55",
+      "source_text_path": "analysis/v4/by_current/page-055.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 56,
+      "check_scope": "VNP Wiesen, Antragstellung 2025–2029: 595 Tabellenfelder, Gruppen G/D/E, alle neun Fußnoten, Habitatspalte und 1.021 daraus bestehende Paarbeziehungen.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": true,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation",
+        "rendered_page_visual_review",
+        "original_pdf_cell_symbol_verification"
+      ],
+      "findings": [
+        {
+          "finding": "28 aus Gruppenzellen zu weit expandierte Kombinationen durch Fußnoten eingeschränkt; 2 Quellkonflikte markiert; Q15/Q26-Plusbeziehungen mit konkreten Habitat-/EMZ-Voraussetzungen erläutert."
+        },
+        {
+          "finding": "595 explizite Zellzeichen innerhalb der tatsächlichen PDF-Quellbox mit Originaltext abgeglichen: alle Zeichen stimmen. Dies überprüft Glyphen, nicht die eigenständige Bedeutung aller Fußnoten."
+        }
+      ],
+      "open_issue_ids": [
+        "BYC-OPEN-04"
+      ],
+      "coverage_limitations": [
+        "Die Plusfelder Q13/Q34 und R07/Q34 stehen neben Fußnoten mit nicht überschneidenden zulässigen Grundleistungen. Als unresolved markiert; keine fachlich gesicherte reale Kombination behauptet.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "d0bcaecde3c704c913175386759d6f39ee5ea35d854f2ebaca656fc2d13cba35",
+      "source_text_path": "analysis/v4/by_current/page-056.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 57,
+      "check_scope": "VNP Weiden, Antragstellung 2025–2029: 21 Tabellenfelder, 42 expandierte Beziehungen sowie G/D32–K10-Ausnahme und deren bisher falsch datierte Quellenfassung.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": true,
+      "status": "checked_with_correction_patch",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation",
+        "rendered_page_visual_review",
+        "original_pdf_cell_symbol_verification"
+      ],
+      "findings": [
+        {
+          "finding": "Zwei G/D32–K10-Ausnahmen von unbelegter Fassung Februar 2023 auf den tatsächlichen Tabellenstand 2025–2029 korrigiert."
+        },
+        {
+          "finding": "21 explizite Zellzeichen innerhalb der tatsächlichen PDF-Quellbox mit Originaltext abgeglichen: alle Zeichen stimmen. Dies überprüft Glyphen, nicht die eigenständige Bedeutung aller Fußnoten."
+        }
+      ],
+      "open_issue_ids": [],
+      "coverage_limitations": [
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "01904c1b24f2f3b521c6aab65c357193dc99b07d8dd5cf14d4b6eca8f9c87a3f",
+      "source_text_path": "analysis/v4/by_current/page-057.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 58,
+      "check_scope": "VNP Teiche, Antragstellung 2025–2029: 55 Tabellenfelder, G41–G45, Q20/Q21/Q29 und R04–R06; Plusfelder und Ausnahmecharakter der Nebenbestimmungen.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": true,
+      "status": "checked_with_correction_patch",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation",
+        "rendered_page_visual_review",
+        "original_pdf_cell_symbol_verification"
+      ],
+      "findings": [
+        {
+          "finding": "55 explizite Zellzeichen innerhalb der tatsächlichen PDF-Quellbox mit Originaltext abgeglichen: alle Zeichen stimmen. Dies überprüft Glyphen, nicht die eigenständige Bedeutung aller Fußnoten."
+        }
+      ],
+      "open_issue_ids": [],
+      "coverage_limitations": [
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "6db1eb1f8df604d654675562e01b429a0cd54ea3847b66c6e0f61b87f9aca0d1",
+      "source_text_path": "analysis/v4/by_current/page-058.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 59,
+      "check_scope": "Merkblattstand Februar 2023, allgemeine Bedingungen, Gewässerrandstreifen und Voraussetzungen; Beginn eigenständiger älterer Fassung.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [
+        "BYC-OPEN-09"
+      ],
+      "coverage_limitations": [
+        "Die allgemeinen Rechts-, Antragsteller-, Flächen-, Vollzugs- und Sanktionsabschnitte sind textlich gelesen, aber nicht jeder Absatz ist als eigenständiger strukturierter Datensatz zugeordnet. Die gezielten Ergänzungen schließen konkrete Lücken; die vollständige mathematische Rekonstruktion sämtlicher Förderfähigkeits- und Vollzugsregeln wird nicht behauptet.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "bc748a2b7fd095d996882801d9107484250ec0c366aa97cc0a8be41ffb35360b",
+      "source_text_path": "analysis/v4/by_current/page-059.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 60,
+      "check_scope": "Gewässerrandstreifen, Flächendigitalisierung und Förderausschlüsse, Antrag 23.02., jährlicher Zahlungsantrag/Verspätung, Landschaftselement- und Almdefinitionen.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [
+        "BYC-OPEN-09"
+      ],
+      "coverage_limitations": [
+        "Die allgemeinen Rechts-, Antragsteller-, Flächen-, Vollzugs- und Sanktionsabschnitte sind textlich gelesen, aber nicht jeder Absatz ist als eigenständiger strukturierter Datensatz zugeordnet. Die gezielten Ergänzungen schließen konkrete Lücken; die vollständige mathematische Rekonstruktion sämtlicher Förderfähigkeits- und Vollzugsregeln wird nicht behauptet.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "94c90c7e198a13730cc268e4d9cf4dde45fa67c2fc557f23a70d804ff62367d0",
+      "source_text_path": "analysis/v4/by_current/page-060.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 61,
+      "check_scope": "Flächenänderung, Maßnahmenwechsel, GLÖZ8 und Doppel-/Teilidentität von Verpflichtungen.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [
+        "BYC-OPEN-09"
+      ],
+      "coverage_limitations": [
+        "Die allgemeinen Rechts-, Antragsteller-, Flächen-, Vollzugs- und Sanktionsabschnitte sind textlich gelesen, aber nicht jeder Absatz ist als eigenständiger strukturierter Datensatz zugeordnet. Die gezielten Ergänzungen schließen konkrete Lücken; die vollständige mathematische Rekonstruktion sämtlicher Förderfähigkeits- und Vollzugsregeln wird nicht behauptet.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "b1f20574b498cd1b5e00b65e4e82e096eb215ed160148e5cc10794e12cf81078",
+      "source_text_path": "analysis/v4/by_current/page-061.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 62,
+      "check_scope": "Wasserschutzzonen I/II/III, konkrete neun KULAP-Ausschlüsse, Naturschutzüberschneidung, Degression und Kontrollen.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": true,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation",
+        "rendered_page_visual_review"
+      ],
+      "findings": [
+        {
+          "requirement_id": "req-v4-588f4718946ae95e",
+          "reason": "Wasserschutzgebiete: S. 62 schließt genau neun genannte KULAP-Maßnahmen auf Flächen der WSG-Zonen I/II aus. Diese konkrete Quellregel fehlte bislang; nur den ausdrücklich genannten Maßnahmen zugeordnet."
+        }
+      ],
+      "open_issue_ids": [
+        "BYC-OPEN-09"
+      ],
+      "coverage_limitations": [
+        "Die allgemeinen Rechts-, Antragsteller-, Flächen-, Vollzugs- und Sanktionsabschnitte sind textlich gelesen, aber nicht jeder Absatz ist als eigenständiger strukturierter Datensatz zugeordnet. Die gezielten Ergänzungen schließen konkrete Lücken; die vollständige mathematische Rekonstruktion sämtlicher Förderfähigkeits- und Vollzugsregeln wird nicht behauptet.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "e7769fa0f317b3f4206708ec9bbcee3c1bccba87315ebc8d3b5d60785ea77f59",
+      "source_text_path": "analysis/v4/by_current/page-062.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 63,
+      "check_scope": "Unverzügliche Änderungsmitteilung / 15 Arbeitstage bei höherer Gewalt; Antragsteller-/Betriebsdefinitionen; O10-Kontrollvertrag, Ökobetrieb und HFF-abhängiger Mindestbesatz.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": true,
+      "status": "checked_with_correction_patch",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation",
+        "rendered_page_visual_review"
+      ],
+      "findings": [
+        {
+          "requirement_id": "req-039739de4a89edb4",
+          "reason": "S. 63: 23.02.2023 bezeichnet den rechtswirksamen Kontrollvertrag, nicht die Einreichung eines Förderantrags."
+        },
+        {
+          "requirement_id": "req-4ff34d2f360363c2",
+          "reason": "S. 63: Das betriebsweite Verbot umfasst sowohl Klärschlamm als auch Fäkalien während der ganzen Verpflichtung; der zweite Stoff fehlte im strukturierten Modell."
+        },
+        {
+          "requirement_id": "req-v4-6a3dabfd53f787e1",
+          "reason": "Mitteilungspflicht: S. 63 verlangt unverzügliche Änderungsmitteilung und Meldung höherer Gewalt innerhalb von 15 Arbeitstagen ab möglicher Mitteilung. Die fehlende Klausel ist den im Merkblatt enthaltenen laufenden AUKM zugeordnet, nicht den separat geregelten Investitionen/T10 oder Platzhaltern."
+        }
+      ],
+      "open_issue_ids": [],
+      "coverage_limitations": [
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "2da30a420a7f1b6501997bad863cd42c8389b7c2518a568e8177807c394b6d44",
+      "source_text_path": "analysis/v4/by_current/page-063.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 64,
+      "check_scope": "O10-Grund-/Umstellungsprämien, Umstellungsflächen >50 %, O12 40 EUR/ha mit 600-EUR-Cap; K10 Besatz/HFF und Düngeraufnahme/LF; K12/K14.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": true,
+      "status": "checked_with_correction_patch",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation",
+        "rendered_page_visual_review"
+      ],
+      "findings": [
+        {
+          "requirement_id": "req-9694dc80b4bd3945",
+          "reason": "S. 64: Zwei unterschiedliche Bezugsflächen erhalten eigene Fakten: Tierbesatz je HFF und aufgenommener Wirtschaftsdünger als GV-Äquivalent je LF."
+        },
+        {
+          "requirement_id": "req-3d342b5b6a8149b3",
+          "reason": "S. 64: Die >50-%-Bedingung gilt für Neueinsteiger; Umstellungsflächen sind nach den beiden nicht geförderten Vorjahren definiert. Keine unbedingte Flächenanforderung an jeden fortgeführten Ökobetrieb."
+        }
+      ],
+      "open_issue_ids": [],
+      "coverage_limitations": [
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "d2b66cf1d7f90de10cd1028ce864226e3302fc38ed6d42493d5a259f9fe5fa60",
+      "source_text_path": "analysis/v4/by_current/page-064.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 65,
+      "check_scope": "K14-Foto-/Flächenkorridor, K16/K17 Schnitttermine und Grenzen, K18 Mahd ODER Hüteschafhaltung, K20 Hangstufen.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_correction_patch",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [
+        {
+          "requirement_id": "req-7c4890de95aa7346",
+          "reason": "S. 65: Mindestens eine jährliche Pflege ist durch Mahd ODER Hüteschafhaltung möglich; ein unbedingter Mahdzwang wurde entfernt."
+        }
+      ],
+      "open_issue_ids": [],
+      "coverage_limitations": [
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "f03605d3a86f71a1016d0ab80c7845f4543cc70ee87282505cc2c7278ef2fe8c",
+      "source_text_path": "analysis/v4/by_current/page-065.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 66,
+      "check_scope": "K22-Almförderung und K30/K31: fünf Hauptfrüchte, 10–30 %, maximal 66 % Getreide und mindestens 10 % Leguminosen/alte Kulturen.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_no_targeted_correction",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [],
+      "coverage_limitations": [
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "82632597fe5b022bea4151ed4cb5743f0d98400c57b6cbdafe7a816d09362468",
+      "source_text_path": "analysis/v4/by_current/page-066.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 67,
+      "check_scope": "K32/K33: Blühkulturen, Hackfrucht-/Futterflächenanteile, NC-Definitionen, organischer Dünger und Prämiensätze.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_no_targeted_correction",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [],
+      "coverage_limitations": [
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "45afddee9d88d9018d38f224a127148157a45f29a9421730e311ecf75c5a32b2",
+      "source_text_path": "analysis/v4/by_current/page-067.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 68,
+      "check_scope": "K34-Futter-/Hackfruchtanteile; K40/K42 PSM-/Herbizidverzicht, Bezugszeit und Flächenkorridor.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_no_targeted_correction",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [],
+      "coverage_limitations": [
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "0d5a866dfa23bbe01af53375330760ece7f9d38cfb2634c63bfdcff6a56116e0",
+      "source_text_path": "analysis/v4/by_current/page-068.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 69,
+      "check_scope": "K44-Winterbegrünung und Flächencap; K46 Strip-/Direktsaat; K48 Saat-/Erhaltetermine und Ausschlüsse.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_correction_patch",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [
+        {
+          "requirement_id": "req-685477d116bba18b",
+          "reason": "S. 69: Winterbegrünung muss bis einschließlich 15.02. des Folgejahres erhalten bleiben. ≤ hätte einen vorzeitigen Endtermin als ausreichend erscheinen lassen."
+        }
+      ],
+      "open_issue_ids": [],
+      "coverage_limitations": [
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "8c74391d5d846919379a41bfbe3f41983085de63b4b048c103d4b6644296ca31",
+      "source_text_path": "analysis/v4/by_current/page-069.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 70,
+      "check_scope": "K50/K51 Streifenbreiten und 800-EUR-Sätze, K52 Wildpflanzen/Ernte-/Restanteil, K54 Trichogramma-Dosierung und alternative Lieferformen.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_correction_patch",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [
+        {
+          "requirement_id": "req-53aabefe04c7bf80",
+          "reason": "S. 70: 200.000 Nützlinge pro ha; zwei alternative Lieferformen mit 50 Rähmchen ODER 100 Kugeln/Kapseln pro ha. Bezugsflächen und betriebsweite Maisanwendung sind ausdrücklich erhalten."
+        }
+      ],
+      "open_issue_ids": [],
+      "coverage_limitations": [
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "3069c8f9ce224dff7593172eed97c610b9de64d61e84144d27a4aba75385ac6f",
+      "source_text_path": "analysis/v4/by_current/page-070.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 71,
+      "check_scope": "K54 Belege, K56 Blühfläche/Erweiterung/EMZ-Tarife, K58 Grünlandumwandlung und K60 Feldvogelinsel.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": true,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation",
+        "rendered_page_visual_review"
+      ],
+      "findings": [
+        {
+          "requirement_id": "req-88400fc3210a790a",
+          "reason": "S. 71: Regelfläche ≤3 ha, ausdrücklich mögliche Erweiterung und 10-%-Ackerflächenbezug getrennt erfasst; generische Doppelfakten entfernt. Die grammatische Reichweite der 10-%-Grenze auf den Regelfall ist nicht vollständig eindeutig. Der absolute Deckel von 10 ha bleibt in der separaten Auflage; keine unbedingte Drei-Hektar-Höchstgrenze behauptet."
+        }
+      ],
+      "open_issue_ids": [
+        "BYC-OPEN-05",
+        "BYC-OPEN-07"
+      ],
+      "coverage_limitations": [
+        "K56 enthält <3500 und 3501–4500 EMZ. Genau 3500 ist im gelieferten Original nicht ausdrücklich einer Prämienstufe zugeordnet; Grenze nicht erfunden.",
+        "Bei K56 sind Regelfläche bis 3 ha, Erweiterungsmöglichkeit, 10 % Ackerfläche und separater 10-ha-Deckel belegt. Die grammatische Reichweite der 10-%-Bedingung im Regelfall bleibt als reviewed_ambiguous dokumentiert.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "fe771cc26bbc692cd77635c7f9f62b79e5909ab28e40bdd616d63cbd122d286a",
+      "source_text_path": "analysis/v4/by_current/page-071.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 72,
+      "check_scope": "K61 Brache-/Maisjahrbezug; K70/K72 Herbizidverzicht; K74 Weinbauhangstufen; K76/K77 Teichgrößen-/Zusatzprämie; K78-Stammhöhe.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_no_targeted_correction",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [],
+      "open_issue_ids": [],
+      "coverage_limitations": [
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "e557789bd48dd1281c69171d84216016d09ea36b333057c913abda561b0f1361",
+      "source_text_path": "analysis/v4/by_current/page-072.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 73,
+      "check_scope": "K78 vollständige Baumartentabelle, erreichbare Kronengröße, 100 Bäume/ha und Ausschlüsse; K88 Verbindung I88; K99 zwei Größenvarianten; M10-Vorjahresnutzung.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": true,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation",
+        "rendered_page_visual_review"
+      ],
+      "findings": [
+        {
+          "requirement_id": "req-e3e81272f0d35918",
+          "reason": "S. 73: Zwei alternative K99-Größenkategorien mit den ausdrücklich angegebenen inklusiven Grenzen ersetzt vier unverbundene Doppelfakten."
+        },
+        {
+          "requirement_id": "req-9b903e460fa13827",
+          "reason": "S. 73: Die Drei-Meter-Angabe beschreibt die zu erreichende Kronengröße der geförderten Baumart. Ein generischer Doppelfakt ohne diesen Bezugsgegenstand wurde entfernt."
+        }
+      ],
+      "open_issue_ids": [
+        "BYC-OPEN-11"
+      ],
+      "coverage_limitations": [
+        "K99-Übersicht und Detailblatt verwenden die Grenznotation nicht vollständig einheitlich. Die Daten verwenden die expliziten Detailintervalle 0,0100–0,5000 und 0,5001–1,0000 ha auf S.73.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "c9b9b8db158cf19d149ed113c5ad1646629d7ceb4ecae74be016945cc24bfc39",
+      "source_text_path": "analysis/v4/by_current/page-073.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 74,
+      "check_scope": "M10 dauerhafte Grünlandumwandlung; VNP-Antragsberechtigung/Mindestfläche/Gebietskulissen; G11 Fruchtfolge und zweijährige/Einjahres-Ausnahmen innerhalb von fünf Jahren.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_correction_patch",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [
+        {
+          "requirement_id": "req-de98f0dcad5d3fde",
+          "reason": "S. 74: „Jeweils nur in einem Jahr“ beschränkt drei getrennte Anbaugruppen innerhalb einer fünfjährigen Verpflichtung; es verkürzt die Verpflichtung nicht auf ein Jahr."
+        },
+        {
+          "requirement_id": "req-3ed48fc3bd8e2084",
+          "reason": "S. 74: Zwei erlaubte Kleegras-/Leguminosenjahre gelten bei Fruchtfolgen ohne Körnerleguminosen; dies ist keine zweijährige Verpflichtungsdauer. Die ungeschlossene Klammer steht bereits im Original-PDF."
+        }
+      ],
+      "open_issue_ids": [],
+      "coverage_limitations": [
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "e4a91888387452c9fe422050dbbdfc222fe14c4b12a6391736c59f3d61e74267",
+      "source_text_path": "analysis/v4/by_current/page-074.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 75,
+      "check_scope": "G11/Mindestpflege und Ausschlüsse; G12/G13 EMZ-Grenzen und Ruhefenster; P11/P12; Q01 Reihenabstand.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [
+        {
+          "requirement_id": "req-9329de9a5aac1814",
+          "reason": "S. 75/78: Mindestpflege betrifft mindestens jedes zweite Verpflichtungsjahr je Teilfläche zur Einkommensgrundstützung. Mulchen und Mähen/Abfahren sind Alternativen; Datumsgrenze gilt im erforderlichen Pflegejahr und NC-583-Ausnahme bleibt ausdrücklich bedingt."
+        },
+        {
+          "requirement_id": "req-c607f023e0becebc",
+          "reason": "S. 75/78: Mindestpflege betrifft mindestens jedes zweite Verpflichtungsjahr je Teilfläche zur Einkommensgrundstützung. Mulchen und Mähen/Abfahren sind Alternativen; Datumsgrenze gilt im erforderlichen Pflegejahr und NC-583-Ausnahme bleibt ausdrücklich bedingt."
+        }
+      ],
+      "open_issue_ids": [
+        "BYC-OPEN-06"
+      ],
+      "coverage_limitations": [
+        "G12/G13: Merkblatt Februar 2023 verwendet ≤6500 / ≥6501; die Tabelle 2025–2029 und die undatierte ÖR-Tabelle schreiben <6500 / >6501. Die Fassungen bleiben getrennt und die Abweichung ist auch an den neuen ÖR-Beziehungen sichtbar.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "9aca8219b82ad059333e275e7fd1fa43ae6d6b2d85bccc1f11ac2643fcce79f9",
+      "source_text_path": "analysis/v4/by_current/page-075.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 76,
+      "check_scope": "Q03/Q04 Flächengrößen, Q05/Q23 Erhaltefristen und Alternativen, Q06/Q22 Pflegezeiten, Q07 Stammhöhenalternativen und Q24 Lerchenfenster.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_correction_patch",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [
+        {
+          "requirement_id": "req-e95fabf67c7a5877",
+          "reason": "S. 76/79/83: Stammhöhe 1,6 m ODER biotopkartierter Baum mit 1,4 m Stammhöhe und ≥ 30 cm Stammumfang in 1 m Höhe. Der Umfang ist kein unbedingtes Kriterium für alle Bäume."
+        },
+        {
+          "requirement_id": "req-e0b361251dcc1a1b",
+          "reason": "S. 76: Drei Fenster je ha und mindestens 100 m² je Fenster sind verschiedene Bezugsgrößen. Bodenbearbeitung nach 10.04. bezeichnet eine ausgeschlossene Kultur, keine verlangte späte Bodenbearbeitung."
+        },
+        {
+          "requirement_id": "req-37a64902adbd49aa",
+          "reason": "S. 76: Stoppel-/Feldfruchterhalt ist eine Mindest-Erhaltedauer. Bei der genannten Winterungs-/Gebietsausnahme gilt 14.09. desselben Jahres, sonst 15.02. des Folgejahres; alternative Zweige ersetzen widersprüchliche Einzeltermine."
+        },
+        {
+          "requirement_id": "req-0d7e9dd9d4145deb",
+          "reason": "S. 76: Stoppel-/Feldfruchterhalt ist eine Mindest-Erhaltedauer. Bei der genannten Winterungs-/Gebietsausnahme gilt 14.09. desselben Jahres, sonst 15.02. des Folgejahres; alternative Zweige ersetzen widersprüchliche Einzeltermine."
+        }
+      ],
+      "open_issue_ids": [],
+      "coverage_limitations": [
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "71e7d2a71636abce8b475732fb472c2baabdb3d21ed7c1c7ce55922ed9a64f10",
+      "source_text_path": "analysis/v4/by_current/page-076.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 77,
+      "check_scope": "G20/G18 Basis-Kombinationsbindung; jährliche Mähnutzung, freiwilliger Altgrasanteil und Problempflanzen-Ausnahme im G/D26-Ruhefenster.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_correction_patch",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [
+        {
+          "requirement_id": "req-70cc3c347b98ab6d",
+          "reason": "S. 77: 31.08. ist das Ende des G/D26-Ruhefensters in einer genehmigungspflichtigen Problempflanzenausnahme, kein allgemeiner spätester Schnittzeitpunkt."
+        }
+      ],
+      "open_issue_ids": [],
+      "coverage_limitations": [
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "304dfd6d8a7f9740ed3e2100705c4a4dd81d436e2d483976d248c345370e4fec",
+      "source_text_path": "analysis/v4/by_current/page-077.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 78,
+      "check_scope": "G/D/E-Schnittdaten/Prämien, EA/E zwei vollständige Mahdjahre von fünf, drei Ausnahmejahre, Meldung/Abfuhr/Mindestpflege, G29 und G/D30-Kennarten.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": true,
+      "status": "checked_with_correction_patch",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation",
+        "rendered_page_visual_review"
+      ],
+      "findings": [
+        {
+          "requirement_id": "req-99e9558d22cfd969",
+          "reason": "S. 78: Maximal drei Ausnahmejahre innerhalb von fünf Jahren sind keine dreijährige Verpflichtungsdauer. Mindestens zwei vollständige Mahdjahre sowie 100 % ohne bzw. 80–95 % mit Q34 sind getrennt und bedingt modelliert."
+        },
+        {
+          "requirement_id": "req-a8f37ba7354294a4",
+          "reason": "S. 78: Die zitierte 14.-März-Angabe ist hier eine Mahdmeldung an das AELF im Folgejahr; Antrag auf Terminverschiebung und Nichtzahlung für ungemähte Flächen sind ausdrücklich getrennt."
+        },
+        {
+          "requirement_id": "req-9e8b6096ba377c9e",
+          "reason": "S. 75/78: Mindestpflege betrifft mindestens jedes zweite Verpflichtungsjahr je Teilfläche zur Einkommensgrundstützung. Mulchen und Mähen/Abfahren sind Alternativen; Datumsgrenze gilt im erforderlichen Pflegejahr und NC-583-Ausnahme bleibt ausdrücklich bedingt."
+        },
+        {
+          "requirement_id": "req-52b19d7bfe38d076",
+          "reason": "S. 75/78: Mindestpflege betrifft mindestens jedes zweite Verpflichtungsjahr je Teilfläche zur Einkommensgrundstützung. Mulchen und Mähen/Abfahren sind Alternativen; Datumsgrenze gilt im erforderlichen Pflegejahr und NC-583-Ausnahme bleibt ausdrücklich bedingt."
+        },
+        {
+          "requirement_id": "req-271b8a4ef01fb8ba",
+          "reason": "S. 78: Diese Aussage legt die maßgebliche Kennartenliste fest und begrenzt das Vorkommen nicht auf genau sechs Arten. Der bestehende Mindestsechs-Arten-Fakt steht in der zugehörigen eigenen Auflage."
+        }
+      ],
+      "open_issue_ids": [],
+      "coverage_limitations": [
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "439ecb7a5591910971c44b87c156fa606dc5337354f6e704749cba2d89bbbbca",
+      "source_text_path": "analysis/v4/by_current/page-078.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 79,
+      "check_scope": "P21/P22/P23 Düngevarianten, G27 sowie G28/Q07 Streuobst, Biotop-Stammhöhenalternativen und Zuschlagsvoraussetzungen.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_correction_patch",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [
+        {
+          "requirement_id": "req-49daef808928cbf9",
+          "reason": "S. 76/79/83: Stammhöhe 1,6 m ODER biotopkartierter Baum mit 1,4 m Stammhöhe und ≥ 30 cm Stammumfang in 1 m Höhe. Der Umfang ist kein unbedingtes Kriterium für alle Bäume."
+        },
+        {
+          "requirement_id": "req-7b8aa7f669ea8ff0",
+          "reason": "S. 76/79/83: Stammhöhe 1,6 m ODER biotopkartierter Baum mit 1,4 m Stammhöhe und ≥ 30 cm Stammumfang in 1 m Höhe. Der Umfang ist kein unbedingtes Kriterium für alle Bäume."
+        }
+      ],
+      "open_issue_ids": [],
+      "coverage_limitations": [
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "eb95074d6dfcf24807ef50b5bf2e103f91d3a68a753235f4307d7433f6d6419c",
+      "source_text_path": "analysis/v4/by_current/page-079.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 80,
+      "check_scope": "Q08–Q12/Q25 Mäh-/Bergeverfahren und Prämien, Spezialschlepper-Hangtauglichkeit, Erfordernis bei jedem Schnitt und Foto-/Flächennachweise.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_correction_patch",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [
+        {
+          "requirement_id": "req-c780adb056005fbd",
+          "reason": "S. 80: 40 % bezeichnet die nachgewiesene Einsatzfähigkeit eines Spezialschleppers, nicht eine Mindestneigung der Förderfläche oder sämtlicher anderer zulässiger Maschinenbauarten."
+        }
+      ],
+      "open_issue_ids": [],
+      "coverage_limitations": [
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "1c41067fe14db625ad01b08afd0a368c41455d755899a4001dec094306744bed",
+      "source_text_path": "analysis/v4/by_current/page-080.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 81,
+      "check_scope": "Q13/Q14/Q34 Alternativen und Altgraslage, Q15 Feuchte, Q26 EMZ ≥4000, Q17/Q27 Ruhefenster.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_correction_patch",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [
+        {
+          "requirement_id": "req-ad61268c00cd2923",
+          "reason": "S. 81: „In einem Verpflichtungsjahr“ bestimmt die räumliche Konstanz des Streifens zwischen Schnitten; daraus folgt keine einjährige Verpflichtungsdauer."
+        },
+        {
+          "requirement_id": "req-bc0d894a0f7676f3",
+          "reason": "S. 81: „In einem Verpflichtungsjahr“ bestimmt die räumliche Konstanz des Streifens zwischen Schnitten; daraus folgt keine einjährige Verpflichtungsdauer."
+        }
+      ],
+      "open_issue_ids": [],
+      "coverage_limitations": [
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "39b1d2dfa1ca228fdbcf65e119b06ec9213dcbce38a4fffa4ec4f8038e4459ef",
+      "source_text_path": "analysis/v4/by_current/page-081.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 82,
+      "check_scope": "R02/R03/R07 Nebenbestimmungen, G/D31–G/D33 Beweidung, O10-Abzüge; Zufütterungsverbot 01.05.–30.09. und zustimmungsabhängige Ausnahmen.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": false,
+      "status": "checked_with_correction_patch",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation"
+      ],
+      "findings": [
+        {
+          "requirement_id": "req-b8c4e68de65b5e3b",
+          "reason": "S. 82: „Spätester 1. Schnitt 30 Tage nach …“ ist eine Höchstfrist; der zusätzliche Fakt „genau 30 Tage“ wurde entfernt."
+        },
+        {
+          "requirement_id": "req-6ad9b31b414f6fe6",
+          "reason": "S. 82: 01.05.–30.09. begrenzt das Zufütterungsverbot und ist keine vorgeschriebene Beweidungsdauer oder späteste Beweidung. Notzeit plus uNB-Zustimmung, Zustimmung außerhalb des Fensters und ausdrücklich ausgenommene Fütterungen bleiben getrennt."
+        },
+        {
+          "requirement_id": "req-64c556517dc79def",
+          "reason": "S. 82: 01.05.–30.09. begrenzt das Zufütterungsverbot und ist keine vorgeschriebene Beweidungsdauer oder späteste Beweidung. Notzeit plus uNB-Zustimmung, Zustimmung außerhalb des Fensters und ausdrücklich ausgenommene Fütterungen bleiben getrennt."
+        }
+      ],
+      "open_issue_ids": [],
+      "coverage_limitations": [
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "eef9b1403dc87df742a70487275132a901faea527b5daa4314a02f20c71bac1d",
+      "source_text_path": "analysis/v4/by_current/page-082.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 83,
+      "check_scope": "Weidezuschläge Q07/Q18/Q19/Q28; Teichfläche: Inseln ≤20 %, Dammkrone ≤4 m; KMU, Verlandung, Röhricht, Fütterung und Abfischfrist.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": true,
+      "status": "checked_with_correction_patch",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation",
+        "rendered_page_visual_review"
+      ],
+      "findings": [
+        {
+          "requirement_id": "req-43663d955f59c2a8",
+          "reason": "S. 83: Die 20-%-Grenze betrifft Inseln, nicht Verlandungszonen. Kronenbreite der Dämme ist ein eigener Längenfakt; falsche Verlandungs- und unspezifische Doppelfakten wurden entfernt."
+        },
+        {
+          "requirement_id": "req-afef3624cc0bf17f",
+          "reason": "S. 83–84: Röhrichtmahd ist abschnittweise vor dem 1. März ODER nach dem 30. September erlaubt. Alternative saisonale Erlaubnis ersetzt zwei scheinbar kumulative Mahdpflichten."
+        },
+        {
+          "requirement_id": "req-590e4907d0a3262b",
+          "reason": "S. 83: Abfischfrist ausdrücklich auf das Folgejahr bezogen; fünf Tage sind der Vorlauf der AELF-Anzeige und keine allgemeine Zeitspanne."
+        },
+        {
+          "requirement_id": "req-0676201099147813",
+          "reason": "S. 76/79/83: Stammhöhe 1,6 m ODER biotopkartierter Baum mit 1,4 m Stammhöhe und ≥ 30 cm Stammumfang in 1 m Höhe. Der Umfang ist kein unbedingtes Kriterium für alle Bäume."
+        },
+        {
+          "requirement_id": "req-674ce378f1fbfd03",
+          "reason": "S. 83: Q19 ist für Bewirtschaftungseinheiten ≤ 2 ha ODER erschwerte Beweidung vorgesehen; die Größenbegrenzung ist daher keine unbedingte Gesamtanforderung."
+        }
+      ],
+      "open_issue_ids": [],
+      "coverage_limitations": [
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "87c01369488a8208736a61b0b91e9a90c167b92722afe2200d6335d171fc462c",
+      "source_text_path": "analysis/v4/by_current/page-083.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 84,
+      "check_scope": "G41–G45 Prämien und Teichbedingungen; Q20/Q21/Q29; Wiederbespannung ≤7 Tage, fünf Tage Meldevorlauf, R04-Aussetzjahre; Konditionalität/Datenschutz. Nachtrag: Datenschutz-/Verarbeitungsabsatz vollständig mit Fortsetzung S.85 als Quellenkontext zugeordnet.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": true,
+      "status": "checked_with_qualified_followup",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation",
+        "rendered_page_visual_review",
+        "supplemental_source_overlay_review"
+      ],
+      "findings": [
+        {
+          "requirement_id": "req-43bfcf129563c969",
+          "reason": "S. 83–84: Röhrichtmahd ist abschnittweise vor dem 1. März ODER nach dem 30. September erlaubt. Alternative saisonale Erlaubnis ersetzt zwei scheinbar kumulative Mahdpflichten."
+        },
+        {
+          "requirement_id": "req-57b3141eac6d682c",
+          "reason": "S. 84: Beginn des Einstaus innerhalb von sieben Tagen bedeutet ≤ 7 Tage nach Ablassen. Ablassen ist nur mit vorheriger uNB-Zustimmung erlaubt; umgehendes Wiederbespannen bleibt eigene Pflicht."
+        },
+        {
+          "requirement_id": "req-7e8495d41dc5af6e",
+          "reason": "S. 84: Einstau beginnt spätestens am 1. März, Bespannung bleibt bis einschließlich 15. September bestehen, Wiedereinstau beginnt innerhalb von sieben Tagen. Die Datumsrichtungen wurden den jeweiligen Handlungen zugeordnet."
+        },
+        {
+          "requirement_id": "req-60ca18a899a261dc",
+          "reason": "S. 84, Kontext „Kombination mit folgenden unentgeltlichen Nebenbestimmungen möglich“: R04 erlaubt zwei Aussetzjahre von fünf. Eine unspezifische Dauer von fünf Jahren gab die eigentliche Ausnahme nicht wieder."
+        },
+        {
+          "finding": "Nachtrag: Datenschutz-/Verarbeitungsabsatz vollständig mit Fortsetzung S.85 als Quellenkontext zugeordnet.",
+          "stage": "by_current_available_sources_followup",
+          "applied": true
+        }
+      ],
+      "open_issue_ids": [],
+      "coverage_limitations": [
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "986d21122d53f01404bb4dcc89290cb0a2b694eabb21acffd5e88e9ee0aab30a",
+      "source_text_path": "analysis/v4/by_current/page-084.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT",
+      "supplemental_patch_applied": true
+    },
+    {
+      "doc": "doc-01",
+      "page": 85,
+      "check_scope": "Nachtrag: sämtliche verfügbaren Datenschutz-/Veröffentlichungsabsätze als Quellenkontext; Beginn des zusammenhängenden Sozialrechtsabsatzes zugeordnet. Originaler Verordnungsplatzhalter und ODER-Reichweite ausdrücklich dokumentiert.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": true,
+      "status": "checked_with_qualified_followup",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation",
+        "rendered_page_visual_review",
+        "supplemental_source_overlay_review"
+      ],
+      "findings": [
+        {
+          "finding": "Nachtrag: sämtliche verfügbaren Datenschutz-/Veröffentlichungsabsätze als Quellenkontext; Beginn des zusammenhängenden Sozialrechtsabsatzes zugeordnet. Originaler Verordnungsplatzhalter und ODER-Reichweite ausdrücklich dokumentiert.",
+          "stage": "by_current_available_sources_followup",
+          "applied": true
+        }
+      ],
+      "open_issue_ids": [
+        "BYC-OPEN-08",
+        "BYC-OPEN-12"
+      ],
+      "coverage_limitations": [
+        "Der vollständige Schwarzarbeits-/Sozialrechtsabsatz auf S.85–86 ist im Nachtrag eine zusammenhängende Antragsvoraussetzung mit sechs Fakten und ausdrücklich originalgetreuer ODER-Verknüpfung. review.status=reviewed_ambiguous betrifft die rechtliche Reichweite und nicht mitgelieferte Normen; kein vollautomatischer Rechtsentscheid. Datenschutz-/Veröffentlichungsabsätze sind als Quellenkontext zugeordnet.",
+        "Der Veröffentlichungstext enthält im Original den unvollständigen Platzhalter „VO (EU) Nr. )“. Als Quellenkontext unverfälscht erfasst; fehlende Verordnungsnummer nicht ergänzt.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "fb6c694a68a5fc16f0a3da33559b09069729c8abf50aa7af801c549226787567",
+      "source_text_path": "analysis/v4/by_current/page-085.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT",
+      "supplemental_patch_applied": true
+    },
+    {
+      "doc": "doc-01",
+      "page": 86,
+      "check_scope": "Nachtrag: vollständige Fortsetzung des Sozialrechtsabsatzes mit Quelle S.85 zusammengehalten; sechs Fakten, vier Straf-/Rückblickschwellen und originale ODER-Struktur, reviewed_ambiguous.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": true,
+      "status": "checked_with_qualified_followup",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation",
+        "rendered_page_visual_review",
+        "supplemental_source_overlay_review"
+      ],
+      "findings": [
+        {
+          "finding": "Nachtrag: vollständige Fortsetzung des Sozialrechtsabsatzes mit Quelle S.85 zusammengehalten; sechs Fakten, vier Straf-/Rückblickschwellen und originale ODER-Struktur, reviewed_ambiguous.",
+          "stage": "by_current_available_sources_followup",
+          "applied": true
+        }
+      ],
+      "open_issue_ids": [
+        "BYC-OPEN-08"
+      ],
+      "coverage_limitations": [
+        "Der vollständige Schwarzarbeits-/Sozialrechtsabsatz auf S.85–86 ist im Nachtrag eine zusammenhängende Antragsvoraussetzung mit sechs Fakten und ausdrücklich originalgetreuer ODER-Verknüpfung. review.status=reviewed_ambiguous betrifft die rechtliche Reichweite und nicht mitgelieferte Normen; kein vollautomatischer Rechtsentscheid. Datenschutz-/Veröffentlichungsabsätze sind als Quellenkontext zugeordnet.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "4ea68555a58831c1b7375a3e27d461629fb41e652b684372e20b956b7ceec61c",
+      "source_text_path": "analysis/v4/by_current/page-086.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT",
+      "supplemental_patch_applied": true
+    },
+    {
+      "doc": "doc-01",
+      "page": 87,
+      "check_scope": "Maßnahmenüberblick Dezember 2022: Codes aller Programmgruppen; M12/M14/M16/M18 noch nicht belegt; T10-Obergrenze.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": true,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation",
+        "rendered_page_visual_review"
+      ],
+      "findings": [],
+      "open_issue_ids": [
+        "BYC-OPEN-10"
+      ],
+      "coverage_limitations": [
+        "M12/M14/M16/M18 bleiben ausdrücklich nicht belegte Platzhalter. K24 ist nur im Kombinationsmaterial belegt; K75 erscheint nur in einer Gruppierung K75/K76. Daraus werden keine erfundenen Maßnahmendetails oder Förderbeträge abgeleitet.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "d1245e3bdb11f93f64ba0124d9e9e147c0c588f30075f403133a484d71cfd916",
+      "source_text_path": "analysis/v4/by_current/page-087.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 88,
+      "check_scope": "KULAP-Überblick September 2023: alle dortigen Prämienvarianten gegen Detaildaten; K56-EMZ-Lücke und K99-Grenzschreibweisen.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": true,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation",
+        "rendered_page_visual_review"
+      ],
+      "findings": [],
+      "open_issue_ids": [
+        "BYC-OPEN-05",
+        "BYC-OPEN-11"
+      ],
+      "coverage_limitations": [
+        "K56 enthält <3500 und 3501–4500 EMZ. Genau 3500 ist im gelieferten Original nicht ausdrücklich einer Prämienstufe zugeordnet; Grenze nicht erfunden.",
+        "K99-Übersicht und Detailblatt verwenden die Grenznotation nicht vollständig einheitlich. Die Daten verwenden die expliziten Detailintervalle 0,0100–0,5000 und 0,5001–1,0000 ha auf S.73.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "be7c4e28136206afce9de540b3b282fa915af311ff0bf2de7ab481f34145d948",
+      "source_text_path": "analysis/v4/by_current/page-088.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 89,
+      "check_scope": "VNP-Maßnahmenübersicht: alle Grund-/Zusatzleistungs-Codes, Schnittzeiten und Prämiensätze gegen S.74–84.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": true,
+      "status": "checked_no_targeted_correction",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation",
+        "rendered_page_visual_review"
+      ],
+      "findings": [],
+      "open_issue_ids": [],
+      "coverage_limitations": [
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "e1199936cc3400275bf599b3a32cdbc4c3d2c65031c74aaf04922cdcb7ff2dc6",
+      "source_text_path": "analysis/v4/by_current/page-089.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 90,
+      "check_scope": "Nachtrag: zehn partielle bundesweite ÖR-Referenzen aus realen Spaltenköpfen; 18 explizite Nutzungs-/ÖR-Zellen und 18 Beziehungen; Fußnote 2 schließt eine O10-Prämienaddition auf Brache aus.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": true,
+      "status": "checked_with_qualified_followup",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation",
+        "rendered_page_visual_review",
+        "supplemental_source_overlay_review"
+      ],
+      "findings": [
+        {
+          "finding": "Nachtrag: zehn partielle bundesweite ÖR-Referenzen aus realen Spaltenköpfen; 18 explizite Nutzungs-/ÖR-Zellen und 18 Beziehungen; Fußnote 2 schließt eine O10-Prämienaddition auf Brache aus.",
+          "stage": "by_current_available_sources_followup",
+          "applied": true
+        }
+      ],
+      "open_issue_ids": [
+        "BYC-OPEN-03"
+      ],
+      "coverage_limitations": [
+        "Der Nachtrag erfasst zehn ausdrücklich partielle bundesweite ÖR-Referenzen und alle 308 expliziten Zeichen auf S.90–92 und 95–96 als 370 Beziehungen. Vollständige ÖR-Bedingungen und Prämiensätze fehlen weiterhin; unbezifferte Abschläge bleiben unbekannt. Graue/leere Zellen werden wegen möglicher nutzungsabhängiger Fälle nicht in pauschale Verbote umgedeutet. Historische Zeilen bleiben ohne erfundene Ausgabenzuordnung externe Referenzen.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "f34a9002afdc7a82f01fd99f33de345e2da25de1986423a593b4a72cac864165",
+      "source_text_path": "analysis/v4/by_current/page-090.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT",
+      "supplemental_patch_applied": true
+    },
+    {
+      "doc": "doc-01",
+      "page": 91,
+      "check_scope": "Nachtrag: 144 explizite Zeichen, 150 Beziehungen nach K16/K17-Gruppenauflösung; Fußnote 1 und Nutzungsbezug erhalten; leere/ausgegraute Felder offen.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": true,
+      "status": "checked_with_qualified_followup",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation",
+        "rendered_page_visual_review",
+        "supplemental_source_overlay_review"
+      ],
+      "findings": [
+        {
+          "finding": "Nachtrag: 144 explizite Zeichen, 150 Beziehungen nach K16/K17-Gruppenauflösung; Fußnote 1 und Nutzungsbezug erhalten; leere/ausgegraute Felder offen.",
+          "stage": "by_current_available_sources_followup",
+          "applied": true
+        }
+      ],
+      "open_issue_ids": [
+        "BYC-OPEN-03",
+        "BYC-OPEN-10"
+      ],
+      "coverage_limitations": [
+        "Der Nachtrag erfasst zehn ausdrücklich partielle bundesweite ÖR-Referenzen und alle 308 expliziten Zeichen auf S.90–92 und 95–96 als 370 Beziehungen. Vollständige ÖR-Bedingungen und Prämiensätze fehlen weiterhin; unbezifferte Abschläge bleiben unbekannt. Graue/leere Zellen werden wegen möglicher nutzungsabhängiger Fälle nicht in pauschale Verbote umgedeutet. Historische Zeilen bleiben ohne erfundene Ausgabenzuordnung externe Referenzen.",
+        "M12/M14/M16/M18 bleiben ausdrücklich nicht belegte Platzhalter. K24 ist nur im Kombinationsmaterial belegt; K75 erscheint nur in einer Gruppierung K75/K76. Daraus werden keine erfundenen Maßnahmendetails oder Förderbeträge abgeleitet.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "d94ce11ddd5e111a7d020b012606db78a3b34956c0ed5d070f412a713f14fb83",
+      "source_text_path": "analysis/v4/by_current/page-091.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT",
+      "supplemental_patch_applied": true
+    },
+    {
+      "doc": "doc-01",
+      "page": 92,
+      "check_scope": "Nachtrag: zehn explizite B59-/ÖR-Zellen als zehn Beziehungen; undatierte historische Zeile als externer Zielbeleg ohne willkürlichen Link auf eine Alt-Ausgabe.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": true,
+      "status": "checked_with_qualified_followup",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation",
+        "rendered_page_visual_review",
+        "supplemental_source_overlay_review"
+      ],
+      "findings": [
+        {
+          "finding": "Nachtrag: zehn explizite B59-/ÖR-Zellen als zehn Beziehungen; undatierte historische Zeile als externer Zielbeleg ohne willkürlichen Link auf eine Alt-Ausgabe.",
+          "stage": "by_current_available_sources_followup",
+          "applied": true
+        }
+      ],
+      "open_issue_ids": [
+        "BYC-OPEN-03"
+      ],
+      "coverage_limitations": [
+        "Der Nachtrag erfasst zehn ausdrücklich partielle bundesweite ÖR-Referenzen und alle 308 expliziten Zeichen auf S.90–92 und 95–96 als 370 Beziehungen. Vollständige ÖR-Bedingungen und Prämiensätze fehlen weiterhin; unbezifferte Abschläge bleiben unbekannt. Graue/leere Zellen werden wegen möglicher nutzungsabhängiger Fälle nicht in pauschale Verbote umgedeutet. Historische Zeilen bleiben ohne erfundene Ausgabenzuordnung externe Referenzen.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "7ab30118f2d56eec811da70e6b39de017976f761a4d9f44f4661593cf456d4b0",
+      "source_text_path": "analysis/v4/by_current/page-092.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT",
+      "supplemental_patch_applied": true
+    },
+    {
+      "doc": "doc-01",
+      "page": 93,
+      "check_scope": "Aktuelle AUKM-Kombinationstabelle: 216 explizite Plus/Minus/D-Symbole, 233 expandierte Relationen; graue Zellen und Sonderlegende nicht als pauschales Verbot behandelt.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": true,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation",
+        "rendered_page_visual_review",
+        "original_pdf_cell_symbol_verification"
+      ],
+      "findings": [
+        {
+          "finding": "216 explizite Zellzeichen innerhalb der tatsächlichen PDF-Quellbox mit Originaltext abgeglichen: alle Zeichen stimmen. Dies überprüft Glyphen, nicht die eigenständige Bedeutung aller Fußnoten."
+        }
+      ],
+      "open_issue_ids": [
+        "BYC-OPEN-10"
+      ],
+      "coverage_limitations": [
+        "M12/M14/M16/M18 bleiben ausdrücklich nicht belegte Platzhalter. K24 ist nur im Kombinationsmaterial belegt; K75 erscheint nur in einer Gruppierung K75/K76. Daraus werden keine erfundenen Maßnahmendetails oder Förderbeträge abgeleitet.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "206b0a5cc25fded6f367f5b1286911237f60bf9cc0e764ad45956d568bb8cee9",
+      "source_text_path": "analysis/v4/by_current/page-093.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 94,
+      "check_scope": "Alt-KULAP B58/B59 × neue KULAP-Maßnahmen: undatierte historische Fassung, im derzeitigen Katalog nicht editionssicher als eigene Relationsmenge abgebildet.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": true,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation",
+        "rendered_page_visual_review"
+      ],
+      "findings": [],
+      "open_issue_ids": [
+        "BYC-OPEN-02"
+      ],
+      "coverage_limitations": [
+        "Alt-VNP/O10- und Alt-KULAP/neue-KULAP-Tabellen sind gelesen, aber noch nicht als eindeutig datierte eigene Beziehungsmenge erfasst. Historische Codes dürfen nicht ohne Fassungsklärung auf beliebige gleichnamige Altmaßnahmen zeigen.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "a15abc3829234c71e7e027d34f3f648c719fdee255ef992c047c79a3bbf9bef4",
+      "source_text_path": "analysis/v4/by_current/page-094.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 95,
+      "check_scope": "Nachtrag: 67 explizite Zeichen, 123 aktuelle VNP-/ÖR-Beziehungen nach exakt gedruckten G/D/E-Codegruppen; Kurzbeschreibungen und G12/G13-Fassungsabweichung erhalten.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": true,
+      "status": "checked_with_qualified_followup",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation",
+        "rendered_page_visual_review",
+        "supplemental_source_overlay_review"
+      ],
+      "findings": [
+        {
+          "finding": "Nachtrag: 67 explizite Zeichen, 123 aktuelle VNP-/ÖR-Beziehungen nach exakt gedruckten G/D/E-Codegruppen; Kurzbeschreibungen und G12/G13-Fassungsabweichung erhalten.",
+          "stage": "by_current_available_sources_followup",
+          "applied": true
+        }
+      ],
+      "open_issue_ids": [
+        "BYC-OPEN-03",
+        "BYC-OPEN-06"
+      ],
+      "coverage_limitations": [
+        "Der Nachtrag erfasst zehn ausdrücklich partielle bundesweite ÖR-Referenzen und alle 308 expliziten Zeichen auf S.90–92 und 95–96 als 370 Beziehungen. Vollständige ÖR-Bedingungen und Prämiensätze fehlen weiterhin; unbezifferte Abschläge bleiben unbekannt. Graue/leere Zellen werden wegen möglicher nutzungsabhängiger Fälle nicht in pauschale Verbote umgedeutet. Historische Zeilen bleiben ohne erfundene Ausgabenzuordnung externe Referenzen.",
+        "G12/G13: Merkblatt Februar 2023 verwendet ≤6500 / ≥6501; die Tabelle 2025–2029 und die undatierte ÖR-Tabelle schreiben <6500 / >6501. Die Fassungen bleiben getrennt und die Abweichung ist auch an den neuen ÖR-Beziehungen sichtbar.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "44008d58049f132d810d42d27402a985859e97438c14d0e4eb60afe3d44f123c",
+      "source_text_path": "analysis/v4/by_current/page-095.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT",
+      "supplemental_patch_applied": true
+    },
+    {
+      "doc": "doc-01",
+      "page": 96,
+      "check_scope": "Nachtrag: 69 explizite Zeichen, 69 Alt-VNP-/ÖR-Beziehungen mit unverändertem historischem Codegruppenbeleg; genaue Alt-Ausgabe weiterhin unbekannt.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": true,
+      "status": "checked_with_qualified_followup",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation",
+        "rendered_page_visual_review",
+        "supplemental_source_overlay_review"
+      ],
+      "findings": [
+        {
+          "finding": "Nachtrag: 69 explizite Zeichen, 69 Alt-VNP-/ÖR-Beziehungen mit unverändertem historischem Codegruppenbeleg; genaue Alt-Ausgabe weiterhin unbekannt.",
+          "stage": "by_current_available_sources_followup",
+          "applied": true
+        }
+      ],
+      "open_issue_ids": [
+        "BYC-OPEN-03"
+      ],
+      "coverage_limitations": [
+        "Der Nachtrag erfasst zehn ausdrücklich partielle bundesweite ÖR-Referenzen und alle 308 expliziten Zeichen auf S.90–92 und 95–96 als 370 Beziehungen. Vollständige ÖR-Bedingungen und Prämiensätze fehlen weiterhin; unbezifferte Abschläge bleiben unbekannt. Graue/leere Zellen werden wegen möglicher nutzungsabhängiger Fälle nicht in pauschale Verbote umgedeutet. Historische Zeilen bleiben ohne erfundene Ausgabenzuordnung externe Referenzen.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "8b7c1a1a838f61c406b0f19dcad3b75a3a66ba6c4944ae8df383272ca00e4558",
+      "source_text_path": "analysis/v4/by_current/page-096.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT",
+      "supplemental_patch_applied": true
+    },
+    {
+      "doc": "doc-01",
+      "page": 97,
+      "check_scope": "Sanktionsmatrix: Fördervoraussetzungen, prämienrelevante Verpflichtungen, allgemeine Auflagen; Prozentwerte sind Kürzungsfolgen und keine Agrarauflagen.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": true,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation",
+        "rendered_page_visual_review"
+      ],
+      "findings": [],
+      "open_issue_ids": [
+        "BYC-OPEN-09"
+      ],
+      "coverage_limitations": [
+        "Die allgemeinen Rechts-, Antragsteller-, Flächen-, Vollzugs- und Sanktionsabschnitte sind textlich gelesen, aber nicht jeder Absatz ist als eigenständiger strukturierter Datensatz zugeordnet. Die gezielten Ergänzungen schließen konkrete Lücken; die vollständige mathematische Rekonstruktion sämtlicher Förderfähigkeits- und Vollzugsregeln wird nicht behauptet.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "9ab0e45732d1bf3b6f5870323c6cdb99273bfb43befb327cf6db08cbba68573f",
+      "source_text_path": "analysis/v4/by_current/page-097.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    },
+    {
+      "doc": "doc-01",
+      "page": 98,
+      "check_scope": "Fortsetzung Sanktionen, Unterscheidung Wiederholung/Schwere und Auslegung; nicht als zusätzliche Maßnahmenprämiensätze modelliert.",
+      "page_numbering": "physical_1_based",
+      "method": "pdf_source_audit_v4",
+      "text_read": true,
+      "visual_review": true,
+      "status": "checked_with_open_gaps",
+      "review_method": [
+        "full_page_text_read",
+        "targeted_catalog_reconciliation",
+        "rendered_page_visual_review"
+      ],
+      "findings": [],
+      "open_issue_ids": [
+        "BYC-OPEN-09"
+      ],
+      "coverage_limitations": [
+        "Die allgemeinen Rechts-, Antragsteller-, Flächen-, Vollzugs- und Sanktionsabschnitte sind textlich gelesen, aber nicht jeder Absatz ist als eigenständiger strukturierter Datensatz zugeordnet. Die gezielten Ergänzungen schließen konkrete Lücken; die vollständige mathematische Rekonstruktion sämtlicher Förderfähigkeits- und Vollzugsregeln wird nicht behauptet.",
+        "Seitensichtung ist keine vollständige Einzelprüfung oder Fachfreigabe sämtlicher alter strukturierter Fakten."
+      ],
+      "source_text_sha256": "5cdf1501e44dcabea6fdb120ec4ace9a4fb4e1f669062e6205d9cf43599f4e82",
+      "source_text_path": "analysis/v4/by_current/page-098.txt",
+      "data_coverage_assessment": "Teilweise erfasst; Lesen der Seite ist keine Vollständigkeits- oder fachliche Freigabe aller vorhandenen und fehlenden Einzelfakten.",
+      "reviewed_at": "2026-10-07",
+      "reviewer": "ChatGPT"
+    }
+  ],
+  "statement_of_limit": "Alle 98 Seiten wurden gelesen; dies ist keine Behauptung, dass alle PDF-Informationen vollständig im Katalog stehen oder dass sämtliche alten Fakten nun einzeln semantisch freigegeben sind. Die Auflagenreviews betreffen nur die im Patch genannten Einträge.",
+  "followup": {
+    "stage": "by_current_available_sources_followup",
+    "applied": true,
+    "report": "by_current_followup_patch.json",
+    "visual_pages": [
+      84,
+      85,
+      86,
+      90,
+      91,
+      92,
+      95,
+      96
+    ],
+    "method": "Original PDF text and ink-trimmed line/cell bounds; all eight supplemental overlays visually inspected. Partial references and qualified relations, no missing rules or rates inferred."
+  }
+}

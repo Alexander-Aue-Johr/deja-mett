@@ -1,0 +1,4370 @@
+{
+  "reviewed_at": "2026-10-07",
+  "method": "pdf_source_audit_v4",
+  "measures": 79,
+  "payment_records": 227,
+  "numeric_discrepancies": 0,
+  "rows": [
+    {
+      "measure_id": "nw-2014-aum-a",
+      "title": "Anbau vielfältiger Kulturen im Ackerbau",
+      "code": "A",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 90,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "variant",
+          "amount": 65,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "variant",
+          "amount": 125,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "variant",
+          "amount": 90,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 20,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-10",
+          7
+        ]
+      ],
+      "payment_ids": [
+        "nw-2014-aum-a-pay-1",
+        "nw-2014-aum-a-pay-2",
+        "nw-2014-aum-a-pay-3",
+        "nw-2014-aum-a-pay-4",
+        "nw-2014-aum-a-pay-5"
+      ]
+    },
+    {
+      "measure_id": "nw-2014-aum-b",
+      "title": "Extensive Grünlandnutzung",
+      "code": "B",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 150,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-10",
+          9
+        ]
+      ],
+      "payment_ids": [
+        "nw-2014-aum-b-pay-1"
+      ]
+    },
+    {
+      "measure_id": "nw-2014-aum-c",
+      "title": "Anlage von Uferrand- oder Erosionsschutzstreifen",
+      "code": "C",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "variant",
+          "amount": 1100,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "variant",
+          "amount": 480,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 380,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-10",
+          12
+        ]
+      ],
+      "payment_ids": [
+        "nw-2014-aum-c-pay-1",
+        "nw-2014-aum-c-pay-2",
+        "nw-2014-aum-c-pay-3"
+      ]
+    },
+    {
+      "measure_id": "nw-2014-aum-d",
+      "title": "Anlage von Blüh- und Schonstreifen",
+      "code": "D",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 1200,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 380,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-10",
+          14
+        ],
+        [
+          "doc-10",
+          15
+        ]
+      ],
+      "payment_ids": [
+        "nw-2014-aum-d-pay-1",
+        "nw-2014-aum-d-pay-2"
+      ]
+    },
+    {
+      "measure_id": "nw-2014-aum-e",
+      "title": "Anbau von Zwischenfrüchten",
+      "code": "E",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 97,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "variant",
+          "amount": 58,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 75,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-10",
+          17
+        ],
+        [
+          "doc-10",
+          18
+        ]
+      ],
+      "payment_ids": [
+        "nw-2014-aum-e-pay-1",
+        "nw-2014-aum-e-pay-2",
+        "nw-2014-aum-e-pay-3"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-aum-a",
+      "title": "Anbau vielfältiger Kulturen mit großkörnigen Leguminosen",
+      "code": "A",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 55,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "variant",
+          "amount": 25,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-15",
+          6
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-aum-a-pay-1",
+        "nw-2023-aum-a-pay-2"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-aum-b",
+      "title": "Bewirtschaftung kleiner Ackerschläge",
+      "code": "B",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 35,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-15",
+          7
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-aum-b-pay-1"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-aum-c",
+      "title": "Anlage von Uferrandstreifen",
+      "code": "C",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 960,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": null,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-15",
+          9
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-aum-c-pay-1",
+        "nw-2023-aum-c-pay-2"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-aum-d",
+      "title": "Anlage von Erosionsschutzstreifen",
+      "code": "D",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 960,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": null,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-15",
+          11
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-aum-d-pay-1",
+        "nw-2023-aum-d-pay-2"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-aum-e",
+      "title": "Anlage mehrjähriger Buntbrachen",
+      "code": "E",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 1620,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-15",
+          14
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-aum-e-pay-1"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-aum-f",
+      "title": "Anbau von mehrjährigen Wildpflanzenmischungen",
+      "code": "F",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 460,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-15",
+          15
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-aum-f-pay-1"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-aum-g",
+      "title": "Getreideanbau mit weiter Reihe",
+      "code": "G",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 540,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-15",
+          17
+        ],
+        [
+          "doc-15",
+          18
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-aum-g-pay-1"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-aum-g-stoppel",
+      "title": "Zusatzoption Stoppelbrache nach Getreide mit weiter Reihe",
+      "code": null,
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "addon",
+          "amount": 70,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-15",
+          18
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-aum-g-stoppel-pay-1"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5010",
+      "title": "Extensive Nutzung von Äckern zum Schutz der Feldflora",
+      "code": "5010",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 1145,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "cap",
+          "amount": 2280,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          1
+        ],
+        [
+          "doc-18",
+          13
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5010-pay-1",
+        "nw-2023-vns-5010-pay-2"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5021",
+      "title": "Verpflichtung zur Untersaat bzw. Einsaat einer Zwischenfrucht (Feldhamsterschutz)",
+      "code": "5021",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 140,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "cap",
+          "amount": 2280,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          1
+        ],
+        [
+          "doc-16",
+          3
+        ],
+        [
+          "doc-18",
+          13
+        ],
+        [
+          "doc-18",
+          15
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5021-pay-1",
+        "nw-2023-vns-5021-pay-2"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5022",
+      "title": "Verzicht auf Tiefpflügen",
+      "code": "5022",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 30,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "cap",
+          "amount": 2280,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          1
+        ],
+        [
+          "doc-18",
+          13
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5022-pay-1",
+        "nw-2023-vns-5022-pay-2"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5022f",
+      "title": "Verzicht auf Tiefpflügen (Feldhamsterschutz)",
+      "code": "5022 F",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 30,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "cap",
+          "amount": 2280,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          1
+        ],
+        [
+          "doc-16",
+          3
+        ],
+        [
+          "doc-18",
+          13
+        ],
+        [
+          "doc-18",
+          15
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5022f-pay-1",
+        "nw-2023-vns-5022f-pay-2"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5024",
+      "title": "Stehen lassen von Getreidestoppeln (außer Mais)",
+      "code": "5024",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 250,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "cap",
+          "amount": 2280,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          1
+        ],
+        [
+          "doc-16",
+          2
+        ],
+        [
+          "doc-18",
+          13
+        ],
+        [
+          "doc-18",
+          14
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5024-pay-1",
+        "nw-2023-vns-5024-pay-2"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5024f",
+      "title": "Stehen lassen von Stoppeln in geeigneten Kulturen (Feldhamsterschutz)",
+      "code": "5024 F",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 185,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "cap",
+          "amount": 2280,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          1
+        ],
+        [
+          "doc-16",
+          3
+        ],
+        [
+          "doc-18",
+          13
+        ],
+        [
+          "doc-18",
+          15
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5024f-pay-1",
+        "nw-2023-vns-5024f-pay-2"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5025",
+      "title": "Ernteverzicht von Getreide",
+      "code": "5025",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 2240,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "cap",
+          "amount": 2280,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          1
+        ],
+        [
+          "doc-16",
+          2
+        ],
+        [
+          "doc-18",
+          13
+        ],
+        [
+          "doc-18",
+          14
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5025-pay-1",
+        "nw-2023-vns-5025-pay-2"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5025f",
+      "title": "Ernteverzicht von Getreide und Körnerleguminosen (Feldhamsterschutz)",
+      "code": "5025 F",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 2240,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "cap",
+          "amount": 2280,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          1
+        ],
+        [
+          "doc-16",
+          4
+        ],
+        [
+          "doc-18",
+          13
+        ],
+        [
+          "doc-18",
+          16
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5025f-pay-1",
+        "nw-2023-vns-5025f-pay-2"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5026",
+      "title": "Doppelter Saatreihenabstand im Wintergetreide",
+      "code": "5026",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 1100,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "cap",
+          "amount": 2280,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          1
+        ],
+        [
+          "doc-16",
+          2
+        ],
+        [
+          "doc-18",
+          13
+        ],
+        [
+          "doc-18",
+          14
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5026-pay-1",
+        "nw-2023-vns-5026-pay-2"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5027",
+      "title": "Doppelter Saatreihenabstand im Sommergetreide",
+      "code": "5027",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 1455,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "cap",
+          "amount": 2280,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          1
+        ],
+        [
+          "doc-16",
+          2
+        ],
+        [
+          "doc-18",
+          13
+        ],
+        [
+          "doc-18",
+          14
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5027-pay-1",
+        "nw-2023-vns-5027-pay-2"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5032",
+      "title": "Eingeschränkter Pflanzenschutz (Feldhamsterschutz)",
+      "code": "5032",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 280,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "cap",
+          "amount": 2280,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          1
+        ],
+        [
+          "doc-16",
+          4
+        ],
+        [
+          "doc-18",
+          13
+        ],
+        [
+          "doc-18",
+          16
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5032-pay-1",
+        "nw-2023-vns-5032-pay-2"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5033",
+      "title": "Verzicht auf Insektizide und Rodentizide",
+      "code": "5033",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 295,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "cap",
+          "amount": 2280,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          1
+        ],
+        [
+          "doc-16",
+          2
+        ],
+        [
+          "doc-18",
+          13
+        ],
+        [
+          "doc-18",
+          14
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5033-pay-1",
+        "nw-2023-vns-5033-pay-2"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5035",
+      "title": "Verzicht auf bestimmte organische Düngemittel (Feldhamsterschutz)",
+      "code": "5035",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 135,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "cap",
+          "amount": 2280,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          1
+        ],
+        [
+          "doc-16",
+          4
+        ],
+        [
+          "doc-18",
+          13
+        ],
+        [
+          "doc-18",
+          16
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5035-pay-1",
+        "nw-2023-vns-5035-pay-2"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5036",
+      "title": "Verzicht auf Rodentizide (Feldhamsterschutz)",
+      "code": "5036",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "addon",
+          "amount": 55,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "cap",
+          "amount": 2280,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          1
+        ],
+        [
+          "doc-16",
+          4
+        ],
+        [
+          "doc-18",
+          13
+        ],
+        [
+          "doc-18",
+          16
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5036-pay-1",
+        "nw-2023-vns-5036-pay-2"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5037",
+      "title": "Feldhamsterfreundliche Fruchtfolge",
+      "code": "5037",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 785,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "cap",
+          "amount": 2280,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          1
+        ],
+        [
+          "doc-16",
+          4
+        ],
+        [
+          "doc-18",
+          13
+        ],
+        [
+          "doc-18",
+          16
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5037-pay-1",
+        "nw-2023-vns-5037-pay-2"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5041",
+      "title": "Selbstbegrünte Ackerbrache",
+      "code": "5041",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 1600,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "cap",
+          "amount": 2280,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          1
+        ],
+        [
+          "doc-16",
+          2
+        ],
+        [
+          "doc-18",
+          13
+        ],
+        [
+          "doc-18",
+          14
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5041-pay-1",
+        "nw-2023-vns-5041-pay-2"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5042",
+      "title": "Angesäte Blüh- und Schutzstreifen oder -flächen",
+      "code": "5042",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "variant",
+          "amount": 1750,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "variant",
+          "amount": 1970,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "variant",
+          "amount": 1530,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "variant",
+          "amount": 2000,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "variant",
+          "amount": 2280,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "variant",
+          "amount": 1530,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "cap",
+          "amount": 2280,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          1
+        ],
+        [
+          "doc-16",
+          3
+        ],
+        [
+          "doc-18",
+          13
+        ],
+        [
+          "doc-18",
+          15
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5042-pay-1",
+        "nw-2023-vns-5042-pay-2",
+        "nw-2023-vns-5042-pay-3",
+        "nw-2023-vns-5042-pay-4",
+        "nw-2023-vns-5042-pay-5",
+        "nw-2023-vns-5042-pay-6",
+        "nw-2023-vns-5042-pay-7"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5042f",
+      "title": "Ackerbrache mit feldhamsterfördernder Einsaat",
+      "code": "5042 F",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "variant",
+          "amount": 1970,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "variant",
+          "amount": 1530,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "cap",
+          "amount": 2280,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          1
+        ],
+        [
+          "doc-16",
+          5
+        ],
+        [
+          "doc-18",
+          13
+        ],
+        [
+          "doc-18",
+          17
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5042f-pay-1",
+        "nw-2023-vns-5042f-pay-2",
+        "nw-2023-vns-5042f-pay-3"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5100",
+      "title": "Umwandlung von Acker in Grünland",
+      "code": "5100",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "variant",
+          "amount": 615,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "variant",
+          "amount": 440,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "variant",
+          "amount": 2040,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "variant",
+          "amount": 440,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          5
+        ],
+        [
+          "doc-18",
+          17
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5100-pay-1",
+        "nw-2023-vns-5100-pay-2",
+        "nw-2023-vns-5100-pay-3",
+        "nw-2023-vns-5100-pay-4"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5121",
+      "title": "Aushagerung ohne zeitliche Bewirtschaftungseinschränkung · Beweidung · bis 200 m",
+      "code": "5121",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 470,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 35,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 30,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          6
+        ],
+        [
+          "doc-18",
+          18
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5121-pay-1",
+        "nw-2023-vns-5121-pay-2",
+        "nw-2023-vns-5121-pay-3"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5122",
+      "title": "Aushagerung ohne zeitliche Bewirtschaftungseinschränkung · Mahd · bis 200 m",
+      "code": "5122",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 415,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 35,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 30,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          6
+        ],
+        [
+          "doc-18",
+          18
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5122-pay-1",
+        "nw-2023-vns-5122-pay-2",
+        "nw-2023-vns-5122-pay-3"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5123",
+      "title": "Aushagerung ohne zeitliche Bewirtschaftungseinschränkung · Beweidung · über 200 m",
+      "code": "5123",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 345,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 35,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 30,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          6
+        ],
+        [
+          "doc-18",
+          18
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5123-pay-1",
+        "nw-2023-vns-5123-pay-2",
+        "nw-2023-vns-5123-pay-3"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5124",
+      "title": "Aushagerung ohne zeitliche Bewirtschaftungseinschränkung · Mahd · über 200 m",
+      "code": "5124",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 355,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 35,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 30,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          6
+        ],
+        [
+          "doc-18",
+          18
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5124-pay-1",
+        "nw-2023-vns-5124-pay-2",
+        "nw-2023-vns-5124-pay-3"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5131",
+      "title": "Extensive Weidenutzung · Stufe 1 · 2 GVE · bis 200 m",
+      "code": "5131",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 675,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 35,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 45,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          6
+        ],
+        [
+          "doc-16",
+          7
+        ],
+        [
+          "doc-18",
+          18
+        ],
+        [
+          "doc-18",
+          19
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5131-pay-1",
+        "nw-2023-vns-5131-pay-2",
+        "nw-2023-vns-5131-pay-3"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5132",
+      "title": "Extensive Weidenutzung · Stufe 2 · 2 GVE · bis 200 m",
+      "code": "5132",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 710,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 35,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 45,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 30,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          6
+        ],
+        [
+          "doc-16",
+          7
+        ],
+        [
+          "doc-18",
+          18
+        ],
+        [
+          "doc-18",
+          19
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5132-pay-1",
+        "nw-2023-vns-5132-pay-2",
+        "nw-2023-vns-5132-pay-3",
+        "nw-2023-vns-5132-pay-4"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5133",
+      "title": "Extensive Weidenutzung · Stufe 1 · 2 GVE · 200–400 m",
+      "code": "5133",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 410,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 35,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 45,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          6
+        ],
+        [
+          "doc-16",
+          7
+        ],
+        [
+          "doc-18",
+          18
+        ],
+        [
+          "doc-18",
+          19
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5133-pay-1",
+        "nw-2023-vns-5133-pay-2",
+        "nw-2023-vns-5133-pay-3"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5134",
+      "title": "Extensive Weidenutzung · Stufe 2 · 2 GVE · 200–400 m",
+      "code": "5134",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 490,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 35,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 45,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 30,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          6
+        ],
+        [
+          "doc-16",
+          7
+        ],
+        [
+          "doc-18",
+          18
+        ],
+        [
+          "doc-18",
+          19
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5134-pay-1",
+        "nw-2023-vns-5134-pay-2",
+        "nw-2023-vns-5134-pay-3",
+        "nw-2023-vns-5134-pay-4"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5135",
+      "title": "Extensive Weidenutzung · Stufe 1 · 2 GVE · über 400 m",
+      "code": "5135",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 410,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 35,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 45,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          6
+        ],
+        [
+          "doc-16",
+          7
+        ],
+        [
+          "doc-18",
+          18
+        ],
+        [
+          "doc-18",
+          19
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5135-pay-1",
+        "nw-2023-vns-5135-pay-2",
+        "nw-2023-vns-5135-pay-3"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5136",
+      "title": "Extensive Weidenutzung · Stufe 2 · 2 GVE · über 400 m",
+      "code": "5136",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 490,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 35,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 45,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 30,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          6
+        ],
+        [
+          "doc-16",
+          7
+        ],
+        [
+          "doc-18",
+          18
+        ],
+        [
+          "doc-18",
+          19
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5136-pay-1",
+        "nw-2023-vns-5136-pay-2",
+        "nw-2023-vns-5136-pay-3",
+        "nw-2023-vns-5136-pay-4"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5141",
+      "title": "Extensive Weidenutzung · Stufe 1 · 4 GVE · bis 200 m",
+      "code": "5141",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 550,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 35,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 45,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          6
+        ],
+        [
+          "doc-16",
+          7
+        ],
+        [
+          "doc-18",
+          18
+        ],
+        [
+          "doc-18",
+          19
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5141-pay-1",
+        "nw-2023-vns-5141-pay-2",
+        "nw-2023-vns-5141-pay-3"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5142",
+      "title": "Extensive Weidenutzung · Stufe 2 · 4 GVE · bis 200 m",
+      "code": "5142",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 625,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 35,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 45,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 30,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          6
+        ],
+        [
+          "doc-16",
+          7
+        ],
+        [
+          "doc-18",
+          18
+        ],
+        [
+          "doc-18",
+          19
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5142-pay-1",
+        "nw-2023-vns-5142-pay-2",
+        "nw-2023-vns-5142-pay-3",
+        "nw-2023-vns-5142-pay-4"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5143",
+      "title": "Extensive Weidenutzung · Stufe 1 · 4 GVE · 200–400 m",
+      "code": "5143",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 370,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 35,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 45,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          6
+        ],
+        [
+          "doc-16",
+          7
+        ],
+        [
+          "doc-18",
+          18
+        ],
+        [
+          "doc-18",
+          19
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5143-pay-1",
+        "nw-2023-vns-5143-pay-2",
+        "nw-2023-vns-5143-pay-3"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5144",
+      "title": "Extensive Weidenutzung · Stufe 2 · 4 GVE · 200–400 m",
+      "code": "5144",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 445,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 35,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 45,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 30,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          6
+        ],
+        [
+          "doc-16",
+          7
+        ],
+        [
+          "doc-18",
+          18
+        ],
+        [
+          "doc-18",
+          19
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5144-pay-1",
+        "nw-2023-vns-5144-pay-2",
+        "nw-2023-vns-5144-pay-3",
+        "nw-2023-vns-5144-pay-4"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5145",
+      "title": "Extensive Weidenutzung · Stufe 1 · 4 GVE · über 400 m",
+      "code": "5145",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 370,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 35,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 45,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          6
+        ],
+        [
+          "doc-16",
+          7
+        ],
+        [
+          "doc-18",
+          18
+        ],
+        [
+          "doc-18",
+          19
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5145-pay-1",
+        "nw-2023-vns-5145-pay-2",
+        "nw-2023-vns-5145-pay-3"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5146",
+      "title": "Extensive Weidenutzung · Stufe 2 · 4 GVE · über 400 m",
+      "code": "5146",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 445,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 35,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 45,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 30,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          6
+        ],
+        [
+          "doc-16",
+          7
+        ],
+        [
+          "doc-18",
+          18
+        ],
+        [
+          "doc-18",
+          19
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5146-pay-1",
+        "nw-2023-vns-5146-pay-2",
+        "nw-2023-vns-5146-pay-3",
+        "nw-2023-vns-5146-pay-4"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5151",
+      "title": "Extensive Wiesennutzung · Stufe 1 · bis 200 m · erste Mahd ab 20.05.",
+      "code": "5151",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 550,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 235,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 35,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 45,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          7
+        ],
+        [
+          "doc-16",
+          8
+        ],
+        [
+          "doc-18",
+          19
+        ],
+        [
+          "doc-18",
+          20
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5151-pay-1",
+        "nw-2023-vns-5151-pay-2",
+        "nw-2023-vns-5151-pay-3",
+        "nw-2023-vns-5151-pay-4"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5152",
+      "title": "Extensive Wiesennutzung · Stufe 2 · bis 200 m · erste Mahd ab 20.05.",
+      "code": "5152",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 610,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 235,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 35,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 45,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 30,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          7
+        ],
+        [
+          "doc-16",
+          8
+        ],
+        [
+          "doc-18",
+          19
+        ],
+        [
+          "doc-18",
+          20
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5152-pay-1",
+        "nw-2023-vns-5152-pay-2",
+        "nw-2023-vns-5152-pay-3",
+        "nw-2023-vns-5152-pay-4",
+        "nw-2023-vns-5152-pay-5"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5153",
+      "title": "Extensive Wiesennutzung · Stufe 1 · bis 200 m · erste Mahd ab 01.06.",
+      "code": "5153",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 580,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 235,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 35,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 45,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          7
+        ],
+        [
+          "doc-16",
+          8
+        ],
+        [
+          "doc-18",
+          19
+        ],
+        [
+          "doc-18",
+          20
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5153-pay-1",
+        "nw-2023-vns-5153-pay-2",
+        "nw-2023-vns-5153-pay-3",
+        "nw-2023-vns-5153-pay-4"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5154",
+      "title": "Extensive Wiesennutzung · Stufe 2 · bis 200 m · erste Mahd ab 01.06.",
+      "code": "5154",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 650,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 235,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 35,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 45,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 30,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          7
+        ],
+        [
+          "doc-16",
+          8
+        ],
+        [
+          "doc-18",
+          19
+        ],
+        [
+          "doc-18",
+          20
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5154-pay-1",
+        "nw-2023-vns-5154-pay-2",
+        "nw-2023-vns-5154-pay-3",
+        "nw-2023-vns-5154-pay-4",
+        "nw-2023-vns-5154-pay-5"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5155",
+      "title": "Extensive Wiesennutzung · Stufe 1 · bis 200 m · erste Mahd ab 15.06.",
+      "code": "5155",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 610,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 235,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 35,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 45,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          7
+        ],
+        [
+          "doc-16",
+          8
+        ],
+        [
+          "doc-18",
+          19
+        ],
+        [
+          "doc-18",
+          20
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5155-pay-1",
+        "nw-2023-vns-5155-pay-2",
+        "nw-2023-vns-5155-pay-3",
+        "nw-2023-vns-5155-pay-4"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5156",
+      "title": "Extensive Wiesennutzung · Stufe 2 · bis 200 m · erste Mahd ab 15.06.",
+      "code": "5156",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 700,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 235,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 35,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 45,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 30,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          7
+        ],
+        [
+          "doc-16",
+          8
+        ],
+        [
+          "doc-18",
+          19
+        ],
+        [
+          "doc-18",
+          20
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5156-pay-1",
+        "nw-2023-vns-5156-pay-2",
+        "nw-2023-vns-5156-pay-3",
+        "nw-2023-vns-5156-pay-4",
+        "nw-2023-vns-5156-pay-5"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5157",
+      "title": "Extensive Wiesennutzung · Stufe 1 · 200–400 m · erste Mahd ab 01.06.",
+      "code": "5157",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 390,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 235,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 35,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 45,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          7
+        ],
+        [
+          "doc-16",
+          8
+        ],
+        [
+          "doc-18",
+          19
+        ],
+        [
+          "doc-18",
+          20
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5157-pay-1",
+        "nw-2023-vns-5157-pay-2",
+        "nw-2023-vns-5157-pay-3",
+        "nw-2023-vns-5157-pay-4"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5158",
+      "title": "Extensive Wiesennutzung · Stufe 2 · 200–400 m · erste Mahd ab 01.06.",
+      "code": "5158",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 450,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 235,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 35,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 45,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 30,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          7
+        ],
+        [
+          "doc-16",
+          8
+        ],
+        [
+          "doc-18",
+          19
+        ],
+        [
+          "doc-18",
+          20
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5158-pay-1",
+        "nw-2023-vns-5158-pay-2",
+        "nw-2023-vns-5158-pay-3",
+        "nw-2023-vns-5158-pay-4",
+        "nw-2023-vns-5158-pay-5"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5159",
+      "title": "Extensive Wiesennutzung · Stufe 1 · 200–400 m · erste Mahd ab 15.06.",
+      "code": "5159",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 410,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 235,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 35,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 45,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          7
+        ],
+        [
+          "doc-16",
+          8
+        ],
+        [
+          "doc-18",
+          19
+        ],
+        [
+          "doc-18",
+          20
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5159-pay-1",
+        "nw-2023-vns-5159-pay-2",
+        "nw-2023-vns-5159-pay-3",
+        "nw-2023-vns-5159-pay-4"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5160",
+      "title": "Extensive Wiesennutzung · Stufe 2 · 200–400 m · erste Mahd ab 15.06.",
+      "code": "5160",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 480,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 235,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 35,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 45,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 30,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          7
+        ],
+        [
+          "doc-16",
+          8
+        ],
+        [
+          "doc-18",
+          19
+        ],
+        [
+          "doc-18",
+          20
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5160-pay-1",
+        "nw-2023-vns-5160-pay-2",
+        "nw-2023-vns-5160-pay-3",
+        "nw-2023-vns-5160-pay-4",
+        "nw-2023-vns-5160-pay-5"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5161",
+      "title": "Extensive Wiesennutzung · Stufe 1 · 200–400 m · erste Mahd ab 01.07.",
+      "code": "5161",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 440,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 235,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 35,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 45,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          7
+        ],
+        [
+          "doc-16",
+          8
+        ],
+        [
+          "doc-18",
+          19
+        ],
+        [
+          "doc-18",
+          20
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5161-pay-1",
+        "nw-2023-vns-5161-pay-2",
+        "nw-2023-vns-5161-pay-3",
+        "nw-2023-vns-5161-pay-4"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5162",
+      "title": "Extensive Wiesennutzung · Stufe 2 · 200–400 m · erste Mahd ab 01.07.",
+      "code": "5162",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 520,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 235,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 35,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 45,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 30,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          7
+        ],
+        [
+          "doc-16",
+          8
+        ],
+        [
+          "doc-18",
+          19
+        ],
+        [
+          "doc-18",
+          20
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5162-pay-1",
+        "nw-2023-vns-5162-pay-2",
+        "nw-2023-vns-5162-pay-3",
+        "nw-2023-vns-5162-pay-4",
+        "nw-2023-vns-5162-pay-5"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5163",
+      "title": "Extensive Wiesennutzung · Stufe 1 · über 400 m · erste Mahd ab 15.06.",
+      "code": "5163",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 390,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 235,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 35,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 45,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          7
+        ],
+        [
+          "doc-16",
+          8
+        ],
+        [
+          "doc-18",
+          19
+        ],
+        [
+          "doc-18",
+          20
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5163-pay-1",
+        "nw-2023-vns-5163-pay-2",
+        "nw-2023-vns-5163-pay-3",
+        "nw-2023-vns-5163-pay-4"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5164",
+      "title": "Extensive Wiesennutzung · Stufe 2 · über 400 m · erste Mahd ab 15.06.",
+      "code": "5164",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 450,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 235,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 35,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 45,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 30,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          7
+        ],
+        [
+          "doc-16",
+          8
+        ],
+        [
+          "doc-18",
+          19
+        ],
+        [
+          "doc-18",
+          20
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5164-pay-1",
+        "nw-2023-vns-5164-pay-2",
+        "nw-2023-vns-5164-pay-3",
+        "nw-2023-vns-5164-pay-4",
+        "nw-2023-vns-5164-pay-5"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5165",
+      "title": "Extensive Wiesennutzung · Stufe 1 · über 400 m · erste Mahd ab 01.07.",
+      "code": "5165",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 410,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 235,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 35,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 45,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          7
+        ],
+        [
+          "doc-16",
+          8
+        ],
+        [
+          "doc-18",
+          19
+        ],
+        [
+          "doc-18",
+          20
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5165-pay-1",
+        "nw-2023-vns-5165-pay-2",
+        "nw-2023-vns-5165-pay-3",
+        "nw-2023-vns-5165-pay-4"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5166",
+      "title": "Extensive Wiesennutzung · Stufe 2 · über 400 m · erste Mahd ab 01.07.",
+      "code": "5166",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 480,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 235,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 35,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 45,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 30,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          7
+        ],
+        [
+          "doc-16",
+          8
+        ],
+        [
+          "doc-18",
+          19
+        ],
+        [
+          "doc-18",
+          20
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5166-pay-1",
+        "nw-2023-vns-5166-pay-2",
+        "nw-2023-vns-5166-pay-3",
+        "nw-2023-vns-5166-pay-4",
+        "nw-2023-vns-5166-pay-5"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5167",
+      "title": "Extensive Wiesennutzung · Stufe 1 · über 400 m · erste Mahd ab 15.07.",
+      "code": "5167",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 440,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 235,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 35,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 45,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          7
+        ],
+        [
+          "doc-16",
+          8
+        ],
+        [
+          "doc-18",
+          19
+        ],
+        [
+          "doc-18",
+          20
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5167-pay-1",
+        "nw-2023-vns-5167-pay-2",
+        "nw-2023-vns-5167-pay-3",
+        "nw-2023-vns-5167-pay-4"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5168",
+      "title": "Extensive Wiesennutzung · Stufe 2 · über 400 m · erste Mahd ab 15.07.",
+      "code": "5168",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 520,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 235,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 35,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 45,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 30,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          7
+        ],
+        [
+          "doc-16",
+          8
+        ],
+        [
+          "doc-18",
+          19
+        ],
+        [
+          "doc-18",
+          20
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5168-pay-1",
+        "nw-2023-vns-5168-pay-2",
+        "nw-2023-vns-5168-pay-3",
+        "nw-2023-vns-5168-pay-4",
+        "nw-2023-vns-5168-pay-5"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5169",
+      "title": "Zusätzliche Verschiebung des Mahdtermins zum Artenschutz",
+      "code": "5169",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "addon",
+          "amount": 60,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "cap",
+          "amount": 180,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          7
+        ],
+        [
+          "doc-18",
+          19
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5169-pay-1",
+        "nw-2023-vns-5169-pay-2"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5170",
+      "title": "Extensive ganzjährige Großbeweidungsprojekte",
+      "code": "5170",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 560,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 35,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          8
+        ],
+        [
+          "doc-18",
+          20
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5170-pay-1",
+        "nw-2023-vns-5170-pay-2"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5200",
+      "title": "Biotoppflege durch Beweidung",
+      "code": "5200",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 620,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 35,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          9
+        ],
+        [
+          "doc-18",
+          21
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5200-pay-1",
+        "nw-2023-vns-5200-pay-2"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5210",
+      "title": "Biotoppflege durch Mahd",
+      "code": "5210",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 595,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 35,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          9
+        ],
+        [
+          "doc-18",
+          21
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5210-pay-1",
+        "nw-2023-vns-5210-pay-2"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5301",
+      "title": "Pflege und Nachpflanzung bestehender Streuobstbestände",
+      "code": "5301",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "base",
+          "amount": 20,
+          "currency": "EUR",
+          "unit": "tree",
+          "period": "year"
+        },
+        {
+          "kind": "cap",
+          "amount": 1520,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          11
+        ],
+        [
+          "doc-18",
+          23
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5301-pay-1",
+        "nw-2023-vns-5301-pay-2"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5302",
+      "title": "Extensive Unternutzung von Streuobstbeständen",
+      "code": "5302",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "addon",
+          "amount": 260,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "deduction",
+          "amount": 35,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          11
+        ],
+        [
+          "doc-18",
+          23
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5302-pay-1",
+        "nw-2023-vns-5302-pay-2"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5400",
+      "title": "Pflege und Nachpflanzung bestehender Hecken",
+      "code": "5400",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "variant",
+          "amount": 0.6,
+          "currency": "EUR",
+          "unit": "m2",
+          "period": "year"
+        },
+        {
+          "kind": "variant",
+          "amount": 0.9,
+          "currency": "EUR",
+          "unit": "m2",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          12
+        ],
+        [
+          "doc-18",
+          24
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5400-pay-1",
+        "nw-2023-vns-5400-pay-2"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5500",
+      "title": "Einsatz von Ziegen aus naturschutzfachlichen Gründen",
+      "code": "5500",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "addon",
+          "amount": 70,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          9
+        ],
+        [
+          "doc-18",
+          21
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5500-pay-1"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5510",
+      "title": "Handarbeitsleistungen beim Mähen und/oder Bergen des Schnittgutes",
+      "code": "5510",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "addon",
+          "amount": 1290,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          9
+        ],
+        [
+          "doc-18",
+          21
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5510-pay-1"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5520",
+      "title": "Einsatz schonender Mähtechnik",
+      "code": "5520",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "addon",
+          "amount": 130,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          10
+        ],
+        [
+          "doc-18",
+          22
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5520-pay-1"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5530",
+      "title": "Beseitigung unerwünschten Gehölzaufwuchses zur Erhaltung von Grünlandbiotopen",
+      "code": "5530",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "addon",
+          "amount": 900,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          10
+        ],
+        [
+          "doc-18",
+          22
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5530-pay-1"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5550",
+      "title": "Zweite Mahd ab 15. September",
+      "code": "5550",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "addon",
+          "amount": 250,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          10
+        ],
+        [
+          "doc-18",
+          22
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5550-pay-1"
+      ]
+    },
+    {
+      "measure_id": "nw-2023-vns-5560",
+      "title": "Zusätzliche besondere Bewirtschaftungsauflagen oder -erschwernisse",
+      "code": "5560",
+      "status": "matched_supplied_pdf_edition",
+      "method": "pdf_source_audit_v4",
+      "checked_scope": [
+        "Maßnahmencode und Titel",
+        "Betrag",
+        "Einheit und Jahresbezug",
+        "Basis/Variante/Zuschlag/Abzug/Höchstbetrag",
+        "Variantenbedingungen am Quellenabschnitt"
+      ],
+      "expected_rates": [
+        {
+          "kind": "addon",
+          "amount": null,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        },
+        {
+          "kind": "cap",
+          "amount": 300,
+          "currency": "EUR",
+          "unit": "ha",
+          "period": "year"
+        }
+      ],
+      "source_pages": [
+        [
+          "doc-16",
+          10
+        ],
+        [
+          "doc-18",
+          22
+        ]
+      ],
+      "payment_ids": [
+        "nw-2023-vns-5560-pay-1",
+        "nw-2023-vns-5560-pay-2"
+      ]
+    }
+  ],
+  "limitations": [
+    "Die Editionen werden getrennt gehalten; keine Aktualisierung auf späteres Förderrecht.",
+    "ÖR-6-Abzüge ohne bezifferten Satz und die Einzelfallprämie 5560 bleiben null; keine erfundene Geldsumme.",
+    "Kombinierbarkeit allein beweist keine additive Gesamtprämie; Abzüge und Kappungen sind weiterhin gesondert zu beachten."
+  ]
+}

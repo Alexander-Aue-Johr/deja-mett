@@ -10,14 +10,14 @@
   "summary": "Tierwohl-Sommerweidehaltung.",
   "payments": [
     {
-      "label": "Sommerweideprämie",
-      "amount": null,
+      "label": "Obergrenze Sommerweideprämie",
+      "amount": 75,
       "currency": "EUR",
       "unit": "gv",
       "basis": "animal",
       "period": "year",
-      "kind": "base",
-      "conditions": "Abhängig von Anzahl GV und Dauer der Weidezeit; höchstens 75 EUR/GV. Details im nicht beigefügten Merkblatt.",
+      "kind": "cap",
+      "conditions": "Höchstens 75 EUR/GV im Förderjahr; tatsächliche Prämie abhängig von der Dauer der Weidezeit. Das referenzierte Detailmerkblatt ist nicht beigefügt.",
       "amount_max": 75,
       "id": "by-2023-t10-pay-1",
       "source_refs": [
