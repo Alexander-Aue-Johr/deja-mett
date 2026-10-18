@@ -4,9 +4,11 @@ Ein lokales Dashboard zum Erkunden, Vergleichen und Nachvollziehen von Agrarumwe
 
 Das Projekt enthält die Anwendung, die bearbeitbaren Daten, alle 18 Original-PDFs und den PDF-Viewer. Für den normalen Betrieb werden keine Pakete nachgeladen. Ein aktueller Desktop-Browser und Python 3.10 oder neuer genügen. Node.js ist ausschließlich für die mitgelieferten Entwicklertests erforderlich.
 
-Die Änderungen dieser Überarbeitung sind in [docs/AENDERUNGEN_V6.md](docs/AENDERUNGEN_V6.md) beschrieben. Die quellenbasierte Bereinigung älterer Auflagentexte und Dopplungen steht in [docs/DATENBEREINIGUNG_V6.md](docs/DATENBEREINIGUNG_V6.md). Der vollständige PDF-Seitenabgleich aus V5 bleibt in docs/DATENPRUEFUNG_V5.md (Git-Historie) erhalten.
+Die Änderungen dieser Überarbeitung stehen in [docs/AENDERUNGEN_V7.md](docs/AENDERUNGEN_V7.md). Die zusätzlichen Subject-Rollen und ihre Filterlogik erklärt [docs/BEZUEGE_UND_FILTER_V7.md](docs/BEZUEGE_UND_FILTER_V7.md). Die frühere quellenbasierte Bereinigung bleibt in docs/DATENBEREINIGUNG_V6.md (Git-Historie), der vollständige PDF-Seitenabgleich in docs/DATENPRUEFUNG_V5.md (Git-Historie) dokumentiert.
 
-**Version 6:** Wiederholte Klicks auf dieselbe PDF-Quelle behalten die vorhandene Ansicht, die gerenderten Seiten, den Zoom und die Markierungen. Die Markierungen entstehen für die Zielseite und nahe Seiten; weitere Seiten werden beim Blättern ergänzt. Alle Rechtecke einer ausgewählten mehrteiligen Quelle pulsieren gemeinsam. Ein bereits angezeigter identischer JSON-Datensatz behält seinen geöffneten Baum; laufende identische Ladeanforderungen werden geteilt.
+**Version 7:** Maßnahmen und Kombinationen verwenden dieselben erweiterten Filter. Neue Bedingungen beginnen mit **Alle Merkmale**. Anklickbare **UND/ODER**-Verknüpfungen und sichtbare Gruppen zeigen die Auswertung. Deutsche kontrollierte Begriffe fassen echte Synonyme zusammen; Bedeutung und vorangehende Auswahlfelder begrenzen die nachfolgenden Angebote auf tatsächlich passende Fakten. Gruppierte Bezüge führen bei Bedarf zu Tätigkeit, Gegenstand und dem genauen Originalwortlaut. Die ursprünglichen Auflagen bleiben vollständig erhalten.
+
+**Weiterhin aus Version 6 enthalten:** Wiederholte Klicks auf dieselbe PDF-Quelle behalten die vorhandene Ansicht, die gerenderten Seiten, den Zoom und die Markierungen. Die Markierungen entstehen für die Zielseite und nahe Seiten; weitere Seiten werden beim Blättern ergänzt. Alle Rechtecke einer ausgewählten mehrteiligen Quelle pulsieren gemeinsam. Ein bereits angezeigter identischer JSON-Datensatz behält seinen geöffneten Baum; laufende identische Ladeanforderungen werden geteilt.
 
 65 nachgewiesene doppelte oder vermischte Alteinträge sind durch ihre quellentreuen Nachfolger abgelöst. Sie erscheinen nicht mehr in aktiven Auflagenlisten, Suchtexten und Filterfacetten. 99 aktive Einträge wurden anhand der Originalquellen präzisiert. Die kanonischen Daten behalten alle **2.473 ursprünglichen Positionen**, davon **2.408 aktiv** und **65 als Datenhistorie**. Auf einer Nachfolgerauflage führt **Datenhistorie** zum archivierten Originaldatensatz im JSON. Eine redaktionelle Ablösung ist unabhängig davon, aus welcher Förderperiode eine Maßnahme stammt.
 
@@ -145,13 +147,13 @@ Die Strukturierung ist nicht für jeden Abschnitt vollständig. **Teilweise stru
 
 ### Semantisch nach Mengen, Tierarten und Zeiten suchen
 
-Unter **Mengen, Tiere, Zeiten & Tätigkeiten** lässt sich eine Bedingung aus Merkmal, Tierart, Einheit, Bezug, Bedeutung und optionalem Wert zusammensetzen. Mehrere Bedingungen werden mit UND verknüpft. Innerhalb einer Bedingung müssen Tierart, Zahlenwert und Einheit dieselbe erfasste Einzelauflage betreffen.
+Unter **Mengen, Tiere, Zeiten & Tätigkeiten** beginnt jede neue Bedingung ohne Einschränkung. Wähle zuerst die Bedeutung, dann Merkmal, Tierart, Einheit und den gruppierten Bezug. Bei Bedarf folgen Tätigkeit, Gegenstand und genauer Originalbezug. Nachfolgende Auswahlfelder bieten nur Werte aus passenden anwendbaren Fakten an. Innerhalb einer Bedingung müssen alle Angaben denselben Fakt betreffen. Mehrere Bedingungen werden über anklickbare **UND/ODER**-Schaltflächen verbunden; UND bindet stärker als ODER. Die sichtbaren Gruppen und eine Formel wie `1 ODER (2 UND 3)` zeigen die Auswertung. Leere Zeilen haben keine Filterwirkung. Übergeordnete Filter gelten außerhalb dieser Formel.
 
 Das ausdrücklich gewünschte Beispiel ist als Testfall umgesetzt:
 
 1. **Beispiel: 12 Tiere** anklicken, oder **Merkmal: Tierzahl**, **Einheit: Tiere / Stück**, **Wert: 12** wählen.
 2. Optional **Mutterschaf**, **Schaf** oder **Ziege** als Tierart wählen.
-3. Der bayerische Datensatz **A27, Fassung 2012**, wird aufgrund der belegten Jahresdurchschnittsbedingung „mindestens 10 Mutterschafe/-ziegen“ gefunden. Bei Wert 9 passt diese Einzelbedingung nicht.
+3. Ohne weitere einschränkende Filter, insbesondere bei Auswahl aller Förderperioden, wird der bayerische Datensatz **A27, Fassung 2012**, aufgrund der belegten Jahresdurchschnittsbedingung „mindestens 10 Mutterschafe/-ziegen“ gefunden. Bei Wert 9 passt diese Einzelbedingung nicht. Der Beispielknopf erhält die übrigen Filter; eine Auswahl von NW oder einer anderen Förderperiode kann diese Fassung deshalb ausschließen.
 
 Eine Tierart lässt sich auch ohne Zahlenwert suchen. Damit werden beispielsweise belegte Ziegenbezüge ohne erfundene Mindesttierzahl gefunden. Artenbezeichnungen und präzisere Labels, etwa Mutterschaf, bleiben unterscheidbar.
 
@@ -167,7 +169,7 @@ Flächenwerte können zwischen ha, ar und m² umgerechnet werden. Tiere, Bäume,
 
 Der Prämienfilter trennt Betrag, Bezugsgröße, Einheit und Zahlungszeitraum. Unter **Betragsart** sind Prämien/Varianten, Zusatzprämien, Förderhöchstbeträge sowie Kürzungen/Abzüge separat auswählbar. Grundprämien und Varianten werden von Zuschlägen, Kürzungen und Höchstbeträgen unterschieden. Ein Förderhöchstbetrag wird nicht als regulärer Prämiensatz behandelt. Zuschläge zu einer vorhandenen Grundprämie bilden keine irreführende Untergrenze der Gesamtprämie.
 
-Unter **Kombinationen** stehen eine Matrix und eine Regelliste zur Verfügung. Die Auswahlfelder folgen der Reihenfolge **Bundesland → Förderperiode → Programm**: Das Bundeslandfeld enthält die Länder mit Maßnahmen im Datenbestand; die Perioden stammen aus dem gewählten Bundesland und die Programme aus der Kombination von Bundesland und Periode. Für Nordrhein-Westfalen wird daher kein bayerisches KULAP-Programm angeboten. Ein Wechsel setzt ungültige untergeordnete Werte zurück und erhält weiterhin passende Werte.
+Unter **Kombinationen** stehen eine Matrix und eine Regelliste zur Verfügung. Der zusätzliche gemeinsame Filterbereich bietet Dokumentfassung, CAPRI/JRC, Prämien- und Prüfstatusfilter sowie dieselben semantischen UND/ODER-Bedingungen wie die Maßnahmenübersicht. Die Treffer begrenzen **beide Matrixachsen** und die Regelliste. Ausgefilterte Fokusmaßnahmen und Paare werden zurückgesetzt. Suche, Ansichtsart und sämtliche Filter bleiben in der URL erhalten. Die Auswahlfelder folgen der Reihenfolge **Bundesland → Förderperiode → Programm**: Das Bundeslandfeld enthält die Länder mit Maßnahmen im Datenbestand; die Perioden stammen aus dem gewählten Bundesland und die Programme aus der Kombination von Bundesland und Periode. Für Nordrhein-Westfalen wird daher kein bayerisches KULAP-Programm angeboten. Ein Wechsel setzt ungültige untergeordnete Werte zurück und erhält weiterhin passende Werte.
 
 Ein direkter Link zu einem noch leeren Bundesland zeigt einen entsprechenden Hinweis und deaktivierte untergeordnete Auswahlfelder. Die allgemeine Länderübersicht enthält weiterhin alle Bundesländer. Ein Suchtext kann innerhalb einer gültigen Auswahl auch zu einer leeren Trefferliste führen.
 
@@ -201,7 +203,7 @@ Die bearbeitbare Grundlage ist ein **normalisiertes JSON-Modell**. Jede Maßnahm
 | `data/relations.json` | Kombinationen, Erweiterungen, Anpassungen und historische Beziehungen |
 | `data/documents.json` | Originaldateien, Seitengrößen, Prüfsummen und Fassungsinformationen |
 | `data/regions.json`, `data/periods.json` | Erweiterbare Länder- und Periodenlisten |
-| `data/vocabularies.json` | Verwendete CAPRI-/JRC-Klassen mit Herkunft |
+| `data/vocabularies.json` | CAPRI-/JRC-Klassen mit Herkunft, deutsche Filterbegriffe und Aliase sowie getrennte Subject-Rollenvokabulare |
 | `schema/catalog.schema.json` | JSON-Schema des integrierten Katalogs |
 | `web/` | Dashboard, generierter Katalog, bytegleiche kanonische JSON-Kopien und unveränderte Original-PDFs |
 | `tools/` | Katalogaufbau, Validierung, statischer Export und optionale PDF-Indexierung |
@@ -250,25 +252,27 @@ node --test tests/*.test.mjs
 
 Die zusätzliche interaktive Browserprüfung konnte in der Erstellungssitzung wegen eines Verbindungsfehlers der Vorschau nicht abgeschlossen werden. Ein vollständig durchgeklickter End-to-End-Test oder eine bestätigte Bildschirmabnahme wird deshalb nicht behauptet. Datenvalidierung und Logiktests sind getrennt davon ausführbar. Der zugehörige Erfassungs- und Prüfbericht beschreibt den Prüfstand der mitgelieferten Fassung.
 
-Die Strukturierung und Klassifikation bleiben ein prüfbarer Arbeitsstand. Einzelne in den PDFs ausdrücklich referenzierte Spezialmerkblätter sind im Upload nicht enthalten; betroffene Maßnahmen tragen entsprechende Hinweise. Unterschiedliche Quellfassungen und ungeklärte Übertragungen von Gruppenregeln sind nicht stillschweigend vereinheitlicht. Die gezielte Bereinigung steht im [Datenbereinigungsbericht V6](docs/DATENBEREINIGUNG_V6.md); der letzte vollständige Seitenabgleich bleibt im Datenprüfbericht V5 (Git-Historie) erhalten.
+Die Strukturierung und Klassifikation bleiben ein prüfbarer Arbeitsstand. Einzelne in den PDFs ausdrücklich referenzierte Spezialmerkblätter sind im Upload nicht enthalten; betroffene Maßnahmen tragen entsprechende Hinweise. Unterschiedliche Quellfassungen und ungeklärte Übertragungen von Gruppenregeln sind nicht stillschweigend vereinheitlicht. Die gezielte Bereinigung steht im Datenbereinigungsbericht V6 (Git-Historie); der letzte vollständige Seitenabgleich bleibt im Datenprüfbericht V5 (Git-Historie) erhalten.
 
-### Zusätzliche V6-Prüfungen
+### Zusätzliche Prüfungen für V7
 
 ```bash
-# Die angewendeten Ablösungen und Quellenkorrekturen prüfen
+# Additive Subject-Anreicherung und unveränderten ursprünglichen V6-Inhalt prüfen
+python3 tools/enrich_subjects_v7.py --check
+
+# Die weiterhin aktiven V6-Ablösungen und Quellenkorrekturen prüfen
 python3 tools/reconcile_requirements_v6.py --check
 
-# Tatsächliche Darstellungsfunktionen und alle kanonischen JSON-Zeiger prüfen
-node tools/verify_ui_v6.mjs
+# Gemeinsame Filterengine und tatsächliche Darstellungsfunktionen prüfen
+node --test tests/v7-filter-contract.test.mjs tests/v7-filter-ui.test.mjs
 
-# Lokalen Starter, HTTP und Originaldateien prüfen
-python3 tools/verify_runtime_v6.py
-
-# Wiederholte PDF-Klicks mit dem unveränderten V5-Projekt vergleichen
-node tools/benchmark_pdf_viewer_v6.mjs --baseline /Pfad/zur/V5/deja-mett
+# Lokalen Starter, HTTP, neues Filtermodul und Originaldateien prüfen
+python3 tools/verify_runtime_v7.py
 ```
 
-Der PDF-Vergleich zählt entfallene Arbeitsschritte mit identischen Daten und kontrollierten DOM/PDF-Objekten. Er misst keine Browser-Framerate. Die Quellenprüfung und die durchgeführten Tests stehen in `docs/qa/release-v6.json` und `docs/audit_v6/`. Ein `--prepare` der alten Migration wird auf bereits migrierten V6-Daten ausdrücklich abgelehnt. Für normale Datenänderungen genügt der Katalogaufbau; frühere Extraktions- und Migrationsskripte sind dokumentierte Entwicklungswerkzeuge.
+Der V7-Prüfstand steht in `docs/qa/release-v7.json` und `docs/audit_v7/`. Vorherige Berichte behalten die Ergebnisse ihrer jeweiligen Version. Die V6-PDF-Optimierung und ihre Regressionstests bleiben enthalten; der alte Vergleich lässt sich mit `node tools/benchmark_pdf_viewer_v6.mjs --baseline /Pfad/zur/V5/deja-mett` reproduzieren. Er zählt Arbeitsschritte und misst keine Browser-Framerate.
+
+Die Anreicherung verändert keine vorhandenen Auflagentexte, fachlichen Werte, Regeln, Geltungsbereiche oder Prüfstatus. 507 aktive Einträge behalten ihre offene Einzelprüfung, 25 ihre Unsicherheitskennzeichnung. Für normale Datenpflege genügt der Katalogaufbau. Alte Extraktions- und Migrationswerkzeuge sind versionierte Entwicklungswerkzeuge; insbesondere schützt die V6-Migration ihren eingefrorenen Ausgangsbestand und wird nicht nochmals auf V7 angewendet.
 
 ## Drittkomponenten und Originalunterlagen
 

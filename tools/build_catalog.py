@@ -14,9 +14,11 @@ from pathlib import Path
 try:
     from .validate_applicability import validate_applicability
     from .validate_requirement_lifecycle import validate_requirement_lifecycle
+    from .validate_subject_model import validate_subject_model
 except ImportError:
     from validate_applicability import validate_applicability
     from validate_requirement_lifecycle import validate_requirement_lifecycle
+    from validate_subject_model import validate_subject_model
 
 ROOT = Path(__file__).resolve().parents[1]
 CANONICAL_TABLES = ['metadata','regions','periods','requirements','relations','annotations','documents','vocabularies']
@@ -60,7 +62,7 @@ def load_catalogue(root=ROOT):
     return data
 
 def validate(data, root=ROOT, verify_pdf=False):
-    problems = validate_applicability(data) + validate_requirement_lifecycle(data)
+    problems = validate_applicability(data) + validate_requirement_lifecycle(data) + validate_subject_model(data)
     def require(condition, message):
         if not condition: problems.append(message)
     def ids(items, label):

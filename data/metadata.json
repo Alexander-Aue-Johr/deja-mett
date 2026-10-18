@@ -43,7 +43,11 @@
     "Version 5: Eine vollständig zugeordnete Auflagenverknüpfung bedeutet weder vollständige Formalisierung des Texts noch automatische Förderfähigkeitsprüfung. Unverändert offene Einzelprüfungen behalten ihren bisherigen Status.",
     "Version 6: Quellentreue Nachfolger ersetzen 65 geprüfte ältere Zusammenfassungen oder Sammelauflagen. Die Alteinträge bleiben mit stabiler ID und JSON-Position als lifecycle.status=superseded erhalten und nehmen nicht an aktiven Listen und Filtern teil.",
     "Version 6: Überlappende Quellenrechtecke allein begründen keine Zusammenführung. Maßnahme, Fassung, Geltungsbereich, Varianten und Ausnahmen werden gesondert geprüft; Sammeltexte werden nur auf die tatsächlich passenden Nachfolger einer Maßnahme aufgelöst.",
-    "Version 6: Der PDF-Viewer behält beim erneuten Öffnen derselben Quelle die Seiten und Markierungen. Mehrteilige ausgewählte Quellen pulsieren gemeinsam. Das unveränderte Original-PDF wird nicht neu geschrieben."
+    "Version 6: Der PDF-Viewer behält beim erneuten Öffnen derselben Quelle die Seiten und Markierungen. Mehrteilige ausgewählte Quellen pulsieren gemeinsam. Das unveränderte Original-PDF wird nicht neu geschrieben.",
+    "Version 7: Maßnahmen und Kombinationen verwenden dieselben erweiterten Filter. In der Matrix gelten sie für beide Achsen; vorhandene Kombinationsregeln werden dadurch nicht geändert.",
+    "Version 7: Neue semantische Bedingungen beginnen ohne Einschränkung. UND/ODER-Schaltflächen und sichtbare Gruppen bilden eine Suche mit UND-Vorrang vor ODER; leere Zeilen haben keine Filterwirkung.",
+    "Version 7: Kanonische deutsche Filterbegriffe fassen echte Synonyme zusammen. Tier-Untergruppen, GV/RGV, Arbeitstage und Kalendertage bleiben unterschieden. Bedeutung und weitere vorangehende Felder begrenzen nachfolgende Auswahlwerte auf dieselben anwendbaren Fakten.",
+    "Version 7: subject.normalized und constraint.subject_model ergänzen einen typisierten Suchindex mit getrennten Rollen für Tätigkeit, Gegenstand, Eigenschaft, Bezugspunkt und klar benannte räumliche Zusatzangaben. Die bisherige Aussage und ihre numerischen Grenzen bleiben erhalten."
   ],
   "stats": {
     "measure_records": 458,
@@ -90,9 +94,18 @@
     "active_requirements": 2408,
     "superseded_requirements": 65,
     "v6_source_fidelity_records": 99,
-    "archived_applicability_assignments": 65
+    "archived_applicability_assignments": 65,
+    "normalized_subject_facts": 3570,
+    "normalized_subject_facets": 1329,
+    "original_subject_labels": 1939,
+    "subject_topic_groups": 37,
+    "subject_model_statuses": {
+      "decomposed": 1528,
+      "grouped": 1891,
+      "verbatim": 151
+    }
   },
-  "release_version": "6.0.0",
+  "release_version": "7.0.0",
   "source_audit": {
     "version": "5.0.0",
     "reviewed_at": "2026-10-08",
@@ -119,9 +132,6 @@
     "method": "source_reconciliation_v6",
     "reviewed_at": "2026-10-08",
     "status": "reviewed_with_documented_limits",
-    "report": "docs/DATENBEREINIGUNG_V6.md",
-    "decisions": "docs/audit_v6/data_decisions.json",
-    "manifest": "docs/audit_v6/data_reconciliation_manifest.json",
     "summary": {
       "source_requirement_records": 2473,
       "superseded_records": 65,
@@ -138,5 +148,14 @@
       "scope_source_evidence_records_updated": 26
     },
     "scope_note": "Gezielte Prüfung älterer Zusammenfassungen, Dopplungskandidaten und ihrer Nachfolger; keine neue vollständige fachliche Freigabe aller unveränderten Auflagen. Der vollständige PDF-Seitenabgleich bleibt unter source_audit als V5 erhalten."
+  },
+  "subject_index": {
+    "version": "1",
+    "release": "7.0.0",
+    "method": "additive_typed_subject_index_v7",
+    "report": "docs/BEZUEGE_UND_FILTER_V7.md",
+    "audit": "docs/audit_v7/subject_enrichment.json",
+    "original_v6_core_sha256": "62029c86bb52cbc19bd37dcaf712008fe568b3d0b56c51c42460d9786e9893e3",
+    "scope_note": "Suchgruppen und eindeutig zuordenbare Rollen ergänzen die ursprünglichen Subjects. Wortlaut, Faktenwerte, Regeln, Geltungsbereiche, Prüfstatus und PDF-Belege bleiben erhalten. Gruppierung ist keine neue fachliche Freigabe."
   }
 }

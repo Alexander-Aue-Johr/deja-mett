@@ -40,34 +40,37 @@
     "Version 5: Sämtliche 306 PDF-Seiten wurden erneut gelesen und die noch unmarkierten Textpositionen abgeglichen. Zusätzliche gemeinsame Richtlinienabschnitte, konkrete fehlende Maßnahmendetails und wiederholte Fundstellen sind mit engen Quellenrechtecken erfasst.",
     "Version 5: Historische VNP-Übersichten für 2012–2016 und KULAP-Übersichten ab 2018 liefern eigene partielle Ausgabereferenzen. Titel, Codes und dort ausdrücklich genannte Prämien werden nicht mit Auflagen einer anderen Ausgabe vermischt.",
     "Version 5: Nicht zuordenbare historische Codes und Matrixzellen zwischen externen, nicht angelegten Programmen bleiben im Seitenprotokoll als offene Quellenbereiche erhalten. Reine Gliederung, Herausgeber- und Seitenangaben bleiben als solche benannt.",
-    "Version 5: Eine vollständig zugeordnete Auflagenverknüpfung bedeutet weder vollständige Formalisierung des Texts noch automatische Förderfähigkeitsprüfung. Unverändert offene Einzelprüfungen behalten ihren bisherigen Status."
+    "Version 5: Eine vollständig zugeordnete Auflagenverknüpfung bedeutet weder vollständige Formalisierung des Texts noch automatische Förderfähigkeitsprüfung. Unverändert offene Einzelprüfungen behalten ihren bisherigen Status.",
+    "Version 6: Quellentreue Nachfolger ersetzen 65 geprüfte ältere Zusammenfassungen oder Sammelauflagen. Die Alteinträge bleiben mit stabiler ID und JSON-Position als lifecycle.status=superseded erhalten und nehmen nicht an aktiven Listen und Filtern teil.",
+    "Version 6: Überlappende Quellenrechtecke allein begründen keine Zusammenführung. Maßnahme, Fassung, Geltungsbereich, Varianten und Ausnahmen werden gesondert geprüft; Sammeltexte werden nur auf die tatsächlich passenden Nachfolger einer Maßnahme aufgelöst.",
+    "Version 6: Der PDF-Viewer behält beim erneuten Öffnen derselben Quelle die Seiten und Markierungen. Mehrteilige ausgewählte Quellen pulsieren gemeinsam. Das unveränderte Original-PDF wird nicht neu geschrieben."
   ],
   "stats": {
     "measure_records": 458,
     "live_records": 453,
     "unique_requirements": 2473,
-    "measure_requirement_links": 26648,
-    "annotations": 12064,
-    "active_annotations": 11963,
-    "historical_annotations": 101,
+    "measure_requirement_links": 26339,
+    "annotations": 12182,
+    "active_annotations": 11897,
+    "historical_annotations": 285,
     "relations": 9778,
     "unlocated_citations": 0,
-    "annotation_text_boxes": 38599,
-    "active_annotation_text_boxes": 38150,
-    "structured_requirements": 1891,
-    "structured_facts": 3725,
+    "annotation_text_boxes": 38844,
+    "active_annotation_text_boxes": 37769,
+    "structured_requirements": 1827,
+    "structured_facts": 3570,
     "structured_rules": 408,
-    "requirements_with_filter_facets": 798,
-    "filter_facets": 1482,
+    "requirements_with_filter_facets": 734,
+    "filter_facets": 1329,
     "source_context_records": 402,
-    "substantive_requirement_records": 2071,
+    "substantive_requirement_records": 2006,
     "reviewed_original_fact_free_requirements": 1191,
     "review_statuses": {
       "reviewed_ambiguous": 25,
       "reviewed_context": 323,
-      "reviewed_no_fact": 249,
-      "reviewed_structured": 1271,
-      "unreviewed": 605
+      "reviewed_no_fact": 248,
+      "reviewed_structured": 1305,
+      "unreviewed": 507
     },
     "v4_individually_reviewed_requirements": 279,
     "v5_individually_reviewed_requirements": 446,
@@ -78,14 +81,18 @@
       "program_group": 1
     },
     "applicability_groups": 443,
-    "applicability_assignments": 2486,
+    "applicability_assignments": 2426,
     "requirement_links_by_scope": {
-      "common": 23323,
-      "direct": 1658,
-      "parent": 1667
-    }
+      "common": 23096,
+      "direct": 1612,
+      "parent": 1631
+    },
+    "active_requirements": 2408,
+    "superseded_requirements": 65,
+    "v6_source_fidelity_records": 99,
+    "archived_applicability_assignments": 65
   },
-  "release_version": "5.0.0",
+  "release_version": "6.0.0",
   "source_audit": {
     "version": "5.0.0",
     "reviewed_at": "2026-10-08",
@@ -108,5 +115,30 @@
       "Strukturierte Fakten unterstützen die Suche; komplexe Rechtsfolgen, Ermessensentscheidungen und unklare Ausnahmen bleiben als Quelltext und Prüfentscheidung nachvollziehbar.",
       "Die bereitgestellten historischen Ausgaben belegen keinen gegenwärtigen Rechtsstand; CAPRI-/JRC-Zuordnungen bleiben fachliche Vorschläge."
     ]
+  },
+  "requirement_reconciliation": {
+    "version": "6.0.0",
+    "method": "source_reconciliation_v6",
+    "reviewed_at": "2026-10-08",
+    "status": "reviewed_with_documented_limits",
+    "report": "docs/DATENBEREINIGUNG_V6.md",
+    "decisions": "docs/audit_v6/data_decisions.json",
+    "manifest": "docs/audit_v6/data_reconciliation_manifest.json",
+    "summary": {
+      "source_requirement_records": 2473,
+      "superseded_records": 65,
+      "active_requirement_records": 2408,
+      "source_text_or_semantics_corrected": 99,
+      "measure_files_changed": 255,
+      "measure_requirement_links_before": 26648,
+      "measure_requirement_links_after": 26339,
+      "annotation_owners_retired": 2423,
+      "annotation_records_before": 12064,
+      "annotation_records_after": 12182,
+      "active_facts_before": 3725,
+      "active_facts_after": 3570,
+      "scope_source_evidence_records_updated": 26
+    },
+    "scope_note": "Gezielte Prüfung älterer Zusammenfassungen, Dopplungskandidaten und ihrer Nachfolger; keine neue vollständige fachliche Freigabe aller unveränderten Auflagen. Der vollständige PDF-Seitenabgleich bleibt unter source_audit als V5 erhalten."
   }
 }

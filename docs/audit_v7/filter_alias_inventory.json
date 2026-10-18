@@ -1,0 +1,749 @@
+{
+  "counting_note": "Counts include facts and their numeric facets as separate field occurrences, plus active measure/payment labels. They are not distinct measures.",
+  "values": {
+    "dimensions": [
+      {
+        "original_value": "action",
+        "field_occurrences": 1389,
+        "canonical_id": "action",
+        "german_label": "Tätigkeiten"
+      },
+      {
+        "original_value": "administrative_publication",
+        "field_occurrences": 2,
+        "canonical_id": "administrative_publication",
+        "german_label": "Veröffentlichung von Förderangaben"
+      },
+      {
+        "original_value": "animal_count",
+        "field_occurrences": 26,
+        "canonical_id": "animal_count",
+        "german_label": "Tierzahl"
+      },
+      {
+        "original_value": "application_count",
+        "field_occurrences": 2,
+        "canonical_id": "application_count",
+        "german_label": "Zahl der Anträge"
+      },
+      {
+        "original_value": "area",
+        "field_occurrences": 218,
+        "canonical_id": "area",
+        "german_label": "Fläche"
+      },
+      {
+        "original_value": "area_share",
+        "field_occurrences": 34,
+        "canonical_id": "area_share",
+        "german_label": "Flächenanteil"
+      },
+      {
+        "original_value": "calendar_year",
+        "field_occurrences": 6,
+        "canonical_id": "calendar_year",
+        "german_label": "Kalenderjahr eines Vorgangs"
+      },
+      {
+        "original_value": "canopy_share",
+        "field_occurrences": 2,
+        "canonical_id": "canopy_share",
+        "german_label": "Beschirmungsanteil"
+      },
+      {
+        "original_value": "category",
+        "field_occurrences": 852,
+        "canonical_id": "category",
+        "german_label": "Kategorien / Merkmale"
+      },
+      {
+        "original_value": "control_share",
+        "field_occurrences": 14,
+        "canonical_id": "control_share",
+        "german_label": "Kontrollanteil"
+      },
+      {
+        "original_value": "count",
+        "field_occurrences": 138,
+        "canonical_id": "count",
+        "german_label": "Anzahl"
+      },
+      {
+        "original_value": "crop_count",
+        "field_occurrences": 2,
+        "canonical_id": "crop_species_count",
+        "german_label": "Zahl der Hauptfruchtarten"
+      },
+      {
+        "original_value": "crop_species_count",
+        "field_occurrences": 2,
+        "canonical_id": "crop_species_count",
+        "german_label": "Zahl der Hauptfruchtarten"
+      },
+      {
+        "original_value": "date",
+        "field_occurrences": 818,
+        "canonical_id": "date",
+        "german_label": "Datum"
+      },
+      {
+        "original_value": "density",
+        "field_occurrences": 2,
+        "canonical_id": "density",
+        "german_label": "Dichte / Aufwand je Fläche"
+      },
+      {
+        "original_value": "distance",
+        "field_occurrences": 6,
+        "canonical_id": "distance",
+        "german_label": "Entfernung"
+      },
+      {
+        "original_value": "duration",
+        "field_occurrences": 274,
+        "canonical_id": "duration",
+        "german_label": "Dauer"
+      },
+      {
+        "original_value": "employee_count",
+        "field_occurrences": 2,
+        "canonical_id": "employee_count",
+        "german_label": "Beschäftigtenzahl"
+      },
+      {
+        "original_value": "feed_composition",
+        "field_occurrences": 6,
+        "canonical_id": "feed_composition",
+        "german_label": "Futterzusammensetzung"
+      },
+      {
+        "original_value": "fertilizer_composition",
+        "field_occurrences": 2,
+        "canonical_id": "fertilizer_composition",
+        "german_label": "Düngemittelzusammensetzung"
+      },
+      {
+        "original_value": "frequency",
+        "field_occurrences": 86,
+        "canonical_id": "frequency",
+        "german_label": "Häufigkeit"
+      },
+      {
+        "original_value": "funding_amount",
+        "field_occurrences": 4,
+        "canonical_id": "funding_amount",
+        "german_label": "Mindestförderbetrag"
+      },
+      {
+        "original_value": "grant_amount",
+        "field_occurrences": 22,
+        "canonical_id": "grant_amount",
+        "german_label": "Zuwendungsbetrag"
+      },
+      {
+        "original_value": "investment_amount",
+        "field_occurrences": 2,
+        "canonical_id": "investment_amount",
+        "german_label": "Investitionsbetrag"
+      },
+      {
+        "original_value": "legal_penalty_amount",
+        "field_occurrences": 2,
+        "canonical_id": "legal_penalty_amount",
+        "german_label": "Geldbußenschwelle für Förderausschluss"
+      },
+      {
+        "original_value": "legal_penalty_count",
+        "field_occurrences": 2,
+        "canonical_id": "legal_penalty_count",
+        "german_label": "Anzahl Tagessätze als Ausschlussgrenze"
+      },
+      {
+        "original_value": "legal_penalty_duration",
+        "field_occurrences": 2,
+        "canonical_id": "legal_penalty_duration",
+        "german_label": "Dauer einer Freiheitsstrafe als Ausschlussgrenze"
+      },
+      {
+        "original_value": "length",
+        "field_occurrences": 244,
+        "canonical_id": "length",
+        "german_label": "Länge / Breite"
+      },
+      {
+        "original_value": "livestock_units",
+        "field_occurrences": 28,
+        "canonical_id": "livestock_units",
+        "german_label": "Großvieheinheiten"
+      },
+      {
+        "original_value": "machine_capability",
+        "field_occurrences": 2,
+        "canonical_id": "machine_capability",
+        "german_label": "Technische Eignung der Maschine"
+      },
+      {
+        "original_value": "manure_equivalent_density",
+        "field_occurrences": 8,
+        "canonical_id": "manure_equivalent_density",
+        "german_label": "Wirtschaftsdünger je Fläche"
+      },
+      {
+        "original_value": "manure_reference_stocking",
+        "field_occurrences": 2,
+        "canonical_id": "manure_reference_stocking",
+        "german_label": "Tierbesatz als Bezug für Wirtschaftsdünger"
+      },
+      {
+        "original_value": "mass_per_area",
+        "field_occurrences": 6,
+        "canonical_id": "mass_per_area",
+        "german_label": "Menge je Fläche"
+      },
+      {
+        "original_value": "money",
+        "field_occurrences": 32,
+        "canonical_id": "money",
+        "german_label": "Geldbetrag"
+      },
+      {
+        "original_value": "nutrient_application",
+        "field_occurrences": 10,
+        "canonical_id": "nutrient_application",
+        "german_label": "Nährstoffausbringung"
+      },
+      {
+        "original_value": "organism_density",
+        "field_occurrences": 2,
+        "canonical_id": "organism_density",
+        "german_label": "Nützlinge je Fläche"
+      },
+      {
+        "original_value": "payment_amount",
+        "field_occurrences": 12,
+        "canonical_id": "payment_amount",
+        "german_label": "Prämienbetrag"
+      },
+      {
+        "original_value": "payment_area_band",
+        "field_occurrences": 12,
+        "canonical_id": "payment_area_band",
+        "german_label": "Flächenstaffel der Zahlung"
+      },
+      {
+        "original_value": "payment_deduction",
+        "field_occurrences": 10,
+        "canonical_id": "payment_deduction",
+        "german_label": "Prämienabzug"
+      },
+      {
+        "original_value": "payment_discrepancy",
+        "field_occurrences": 2,
+        "canonical_id": "payment_discrepancy",
+        "german_label": "Abweichung beim Zahlungsbetrag"
+      },
+      {
+        "original_value": "payment_rate",
+        "field_occurrences": 6,
+        "canonical_id": "payment_rate",
+        "german_label": "Fördersatz"
+      },
+      {
+        "original_value": "payment_reduction",
+        "field_occurrences": 14,
+        "canonical_id": "payment_reduction",
+        "german_label": "Kürzung der Zahlung"
+      },
+      {
+        "original_value": "payment_threshold",
+        "field_occurrences": 34,
+        "canonical_id": "payment_threshold",
+        "german_label": "Zahlungsgrenze"
+      },
+      {
+        "original_value": "percentage",
+        "field_occurrences": 398,
+        "canonical_id": "percentage",
+        "german_label": "Anteil"
+      },
+      {
+        "original_value": "planting_year",
+        "field_occurrences": 6,
+        "canonical_id": "planting_year",
+        "german_label": "Pflanzjahr"
+      },
+      {
+        "original_value": "quantity",
+        "field_occurrences": 46,
+        "canonical_id": "quantity",
+        "german_label": "Menge"
+      },
+      {
+        "original_value": "sanction_rate",
+        "field_occurrences": 12,
+        "canonical_id": "sanction_rate",
+        "german_label": "Sanktionssatz"
+      },
+      {
+        "original_value": "slope",
+        "field_occurrences": 8,
+        "canonical_id": "slope",
+        "german_label": "Hangneigung"
+      },
+      {
+        "original_value": "soil_quality",
+        "field_occurrences": 6,
+        "canonical_id": "soil_quality",
+        "german_label": "Ertragsmesszahl"
+      },
+      {
+        "original_value": "species_growth_capability",
+        "field_occurrences": 2,
+        "canonical_id": "species_growth_capability",
+        "german_label": "Wuchseigenschaft der Art"
+      },
+      {
+        "original_value": "stocking_density",
+        "field_occurrences": 66,
+        "canonical_id": "stocking_density",
+        "german_label": "Besatzdichte"
+      },
+      {
+        "original_value": "tree_density",
+        "field_occurrences": 10,
+        "canonical_id": "tree_density",
+        "german_label": "Baumdichte"
+      },
+      {
+        "original_value": "width",
+        "field_occurrences": 2,
+        "canonical_id": "width",
+        "german_label": "Streifenbreite"
+      },
+      {
+        "original_value": "width_ratio",
+        "field_occurrences": 2,
+        "canonical_id": "width_ratio",
+        "german_label": "Breitenverhältnis"
+      }
+    ],
+    "units": [
+      {
+        "original_value": "EMZ",
+        "field_occurrences": 6,
+        "canonical_id": "EMZ",
+        "german_label": "Ertragsmesszahl (EMZ)"
+      },
+      {
+        "original_value": "EUR",
+        "field_occurrences": 90,
+        "canonical_id": "EUR",
+        "german_label": "€"
+      },
+      {
+        "original_value": "EUR/ha",
+        "field_occurrences": 10,
+        "canonical_id": "EUR/ha",
+        "german_label": "€/ha"
+      },
+      {
+        "original_value": "EUR/ha/year",
+        "field_occurrences": 6,
+        "canonical_id": "EUR/ha/year",
+        "german_label": "€/ha/Jahr"
+      },
+      {
+        "original_value": "EUR/m2",
+        "field_occurrences": 2,
+        "canonical_id": "EUR/m2",
+        "german_label": "€/m²"
+      },
+      {
+        "original_value": "EUR/tree",
+        "field_occurrences": 6,
+        "canonical_id": "EUR/tree",
+        "german_label": "€/Baum"
+      },
+      {
+        "original_value": "EUR/year",
+        "field_occurrences": 10,
+        "canonical_id": "EUR/year",
+        "german_label": "€/Jahr"
+      },
+      {
+        "original_value": "ar",
+        "field_occurrences": 2,
+        "canonical_id": "ar",
+        "german_label": "ar"
+      },
+      {
+        "original_value": "calendar_year",
+        "field_occurrences": 4,
+        "canonical_id": "calendar_year",
+        "german_label": "Kalenderjahr"
+      },
+      {
+        "original_value": "cm",
+        "field_occurrences": 34,
+        "canonical_id": "cm",
+        "german_label": "cm"
+      },
+      {
+        "original_value": "count",
+        "field_occurrences": 144,
+        "canonical_id": "count",
+        "german_label": "Stück"
+      },
+      {
+        "original_value": "crop_species",
+        "field_occurrences": 2,
+        "canonical_id": "crop_species",
+        "german_label": "Kulturarten"
+      },
+      {
+        "original_value": "cut",
+        "field_occurrences": 2,
+        "canonical_id": "cut",
+        "german_label": "Schnitte"
+      },
+      {
+        "original_value": "daily_fine_unit",
+        "field_occurrences": 2,
+        "canonical_id": "daily_fine_unit",
+        "german_label": "Tagessätze"
+      },
+      {
+        "original_value": "date",
+        "field_occurrences": 810,
+        "canonical_id": "date",
+        "german_label": "Datum"
+      },
+      {
+        "original_value": "day",
+        "field_occurrences": 36,
+        "canonical_id": "day",
+        "german_label": "Tage"
+      },
+      {
+        "original_value": "event",
+        "field_occurrences": 28,
+        "canonical_id": "event",
+        "german_label": "Vorgänge"
+      },
+      {
+        "original_value": "factor",
+        "field_occurrences": 6,
+        "canonical_id": "factor",
+        "german_label": "Faktor"
+      },
+      {
+        "original_value": "gv",
+        "field_occurrences": 32,
+        "canonical_id": "gv",
+        "german_label": "GV"
+      },
+      {
+        "original_value": "gv/ha",
+        "field_occurrences": 54,
+        "canonical_id": "gv/ha",
+        "german_label": "GV/ha"
+      },
+      {
+        "original_value": "ha",
+        "field_occurrences": 858,
+        "canonical_id": "ha",
+        "german_label": "ha"
+      },
+      {
+        "original_value": "head",
+        "field_occurrences": 2,
+        "canonical_id": "head",
+        "german_label": "Tiere"
+      },
+      {
+        "original_value": "head/ha",
+        "field_occurrences": 24,
+        "canonical_id": "head/ha",
+        "german_label": "Tiere/ha"
+      },
+      {
+        "original_value": "kg/ha",
+        "field_occurrences": 6,
+        "canonical_id": "kg/ha",
+        "german_label": "kg/ha"
+      },
+      {
+        "original_value": "kg_N/ha/year",
+        "field_occurrences": 4,
+        "canonical_id": "kg_N/ha/year",
+        "german_label": "kg N/ha/Jahr"
+      },
+      {
+        "original_value": "kg_N/year",
+        "field_occurrences": 2,
+        "canonical_id": "kg_N/year",
+        "german_label": "kg N/Jahr"
+      },
+      {
+        "original_value": "kg_P2O5/ha/year",
+        "field_occurrences": 4,
+        "canonical_id": "kg_P2O5/ha/year",
+        "german_label": "kg P₂O₅/ha/Jahr"
+      },
+      {
+        "original_value": "km",
+        "field_occurrences": 4,
+        "canonical_id": "km",
+        "german_label": "km"
+      },
+      {
+        "original_value": "m",
+        "field_occurrences": 217,
+        "canonical_id": "m",
+        "german_label": "m"
+      },
+      {
+        "original_value": "m2",
+        "field_occurrences": 18,
+        "canonical_id": "m2",
+        "german_label": "m²"
+      },
+      {
+        "original_value": "m3",
+        "field_occurrences": 6,
+        "canonical_id": "m3",
+        "german_label": "m³"
+      },
+      {
+        "original_value": "month",
+        "field_occurrences": 10,
+        "canonical_id": "month",
+        "german_label": "Monate"
+      },
+      {
+        "original_value": "month_day",
+        "field_occurrences": 8,
+        "canonical_id": "month_day",
+        "german_label": "Kalendertag (ohne Jahr)"
+      },
+      {
+        "original_value": "operation",
+        "field_occurrences": 2,
+        "canonical_id": "operation",
+        "german_label": "Betrieb"
+      },
+      {
+        "original_value": "percent",
+        "field_occurrences": 532,
+        "canonical_id": "percent",
+        "german_label": "%"
+      },
+      {
+        "original_value": "period",
+        "field_occurrences": 2,
+        "canonical_id": "period",
+        "german_label": "Perioden"
+      },
+      {
+        "original_value": "person",
+        "field_occurrences": 2,
+        "canonical_id": "person",
+        "german_label": "Personen"
+      },
+      {
+        "original_value": "rgv/ha",
+        "field_occurrences": 22,
+        "canonical_id": "rgv/ha",
+        "german_label": "RGV/ha"
+      },
+      {
+        "original_value": "summer",
+        "field_occurrences": 2,
+        "canonical_id": "summer",
+        "german_label": "Sommer"
+      },
+      {
+        "original_value": "tree",
+        "field_occurrences": 32,
+        "canonical_id": "tree",
+        "german_label": "Bäume"
+      },
+      {
+        "original_value": "tree/ha",
+        "field_occurrences": 38,
+        "canonical_id": "tree/ha",
+        "german_label": "Bäume/ha"
+      },
+      {
+        "original_value": "working_day",
+        "field_occurrences": 10,
+        "canonical_id": "working_day",
+        "german_label": "Arbeitstage"
+      },
+      {
+        "original_value": "year",
+        "field_occurrences": 252,
+        "canonical_id": "year",
+        "german_label": "Jahre"
+      }
+    ],
+    "animals": [
+      {
+        "original_value": "Biene",
+        "field_occurrences": 1,
+        "canonical_id": "bee",
+        "german_label": "Biene"
+      },
+      {
+        "original_value": "Esel",
+        "field_occurrences": 4,
+        "canonical_id": "donkey",
+        "german_label": "Esel"
+      },
+      {
+        "original_value": "Fisch",
+        "field_occurrences": 11,
+        "canonical_id": "fish",
+        "german_label": "Fisch"
+      },
+      {
+        "original_value": "Kamelartige",
+        "field_occurrences": 2,
+        "canonical_id": "camel",
+        "german_label": "Kamelartige"
+      },
+      {
+        "original_value": "Karpfen",
+        "field_occurrences": 18,
+        "canonical_id": "carp",
+        "german_label": "Karpfen"
+      },
+      {
+        "original_value": "Mutterschaf",
+        "field_occurrences": 3,
+        "canonical_id": "mother_sheep",
+        "german_label": "Mutterschaf"
+      },
+      {
+        "original_value": "Mutterziege",
+        "field_occurrences": 3,
+        "canonical_id": "mother_goat",
+        "german_label": "Mutterziege"
+      },
+      {
+        "original_value": "Pferd",
+        "field_occurrences": 4,
+        "canonical_id": "horse",
+        "german_label": "Pferd"
+      },
+      {
+        "original_value": "Rind",
+        "field_occurrences": 13,
+        "canonical_id": "cattle",
+        "german_label": "Rind"
+      },
+      {
+        "original_value": "Rinder",
+        "field_occurrences": 1,
+        "canonical_id": "cattle",
+        "german_label": "Rind"
+      },
+      {
+        "original_value": "Schaf",
+        "field_occurrences": 14,
+        "canonical_id": "sheep",
+        "german_label": "Schaf"
+      },
+      {
+        "original_value": "Schleie",
+        "field_occurrences": 19,
+        "canonical_id": "tench",
+        "german_label": "Schleie"
+      },
+      {
+        "original_value": "Wasserbüffel",
+        "field_occurrences": 4,
+        "canonical_id": "water_buffalo",
+        "german_label": "Wasserbüffel"
+      },
+      {
+        "original_value": "Ziege",
+        "field_occurrences": 10,
+        "canonical_id": "goat",
+        "german_label": "Ziege"
+      },
+      {
+        "original_value": "bee",
+        "field_occurrences": 1,
+        "canonical_id": "bee",
+        "german_label": "Biene"
+      },
+      {
+        "original_value": "buffalo",
+        "field_occurrences": 2,
+        "canonical_id": "water_buffalo",
+        "german_label": "Wasserbüffel"
+      },
+      {
+        "original_value": "camel",
+        "field_occurrences": 2,
+        "canonical_id": "camel",
+        "german_label": "Kamelartige"
+      },
+      {
+        "original_value": "carp",
+        "field_occurrences": 18,
+        "canonical_id": "carp",
+        "german_label": "Karpfen"
+      },
+      {
+        "original_value": "cattle",
+        "field_occurrences": 16,
+        "canonical_id": "cattle",
+        "german_label": "Rind"
+      },
+      {
+        "original_value": "donkey",
+        "field_occurrences": 4,
+        "canonical_id": "donkey",
+        "german_label": "Esel"
+      },
+      {
+        "original_value": "fish",
+        "field_occurrences": 11,
+        "canonical_id": "fish",
+        "german_label": "Fisch"
+      },
+      {
+        "original_value": "goat",
+        "field_occurrences": 13,
+        "canonical_id": "goat",
+        "german_label": "Ziege"
+      },
+      {
+        "original_value": "horse",
+        "field_occurrences": 5,
+        "canonical_id": "horse",
+        "german_label": "Pferd"
+      },
+      {
+        "original_value": "sheep",
+        "field_occurrences": 15,
+        "canonical_id": "sheep",
+        "german_label": "Schaf"
+      },
+      {
+        "original_value": "tench",
+        "field_occurrences": 19,
+        "canonical_id": "tench",
+        "german_label": "Schleie"
+      },
+      {
+        "original_value": "water_buffalo",
+        "field_occurrences": 2,
+        "canonical_id": "water_buffalo",
+        "german_label": "Wasserbüffel"
+      }
+    ]
+  }
+}

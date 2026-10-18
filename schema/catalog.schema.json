@@ -111,7 +111,21 @@
         },
         "jrc": {
           "type": "array"
+        },
+        "subject_model": {
+          "$ref": "#/$defs/subject_vocabulary"
+        },
+        "filter_vocabulary": {
+          "$ref": "#/$defs/filter_vocabulary"
         }
+      },
+      "dependentRequired": {
+        "subject_model": [
+          "filter_vocabulary"
+        ],
+        "filter_vocabulary": [
+          "subject_model"
+        ]
       }
     },
     "release_version": {
@@ -237,6 +251,9 @@
         },
         "predicate_role": {
           "type": "string"
+        },
+        "subject_model": {
+          "$ref": "#/$defs/subject_normalization"
         }
       },
       "allOf": [
@@ -929,6 +946,9 @@
             },
             "label": {
               "type": "string"
+            },
+            "normalized": {
+              "$ref": "#/$defs/subject_normalization"
             }
           }
         },
@@ -2042,6 +2062,1398 @@
           "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
         }
       }
+    },
+    "subject_normalization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "status",
+        "topic"
+      ],
+      "description": "Additiver Suchindex mit getrennten Rollen. Original-ID, Originalbezeichnung, Kontext, Faktwert und Quellenbelege bleiben maßgeblich. Der Status beschreibt nur diese Zerlegung, keine fachliche Freigabe.",
+      "properties": {
+        "version": {
+          "const": "1"
+        },
+        "status": {
+          "enum": [
+            "decomposed",
+            "grouped",
+            "verbatim"
+          ]
+        },
+        "topic": {
+          "enum": [
+            "fertilisation",
+            "plant_protection",
+            "mowing",
+            "grazing",
+            "livestock_husbandry",
+            "pond_management",
+            "tree_management",
+            "hedge_management",
+            "soil_management",
+            "sowing",
+            "crop_management",
+            "grassland_management",
+            "fallow_management",
+            "harvest_management",
+            "habitat_conservation",
+            "water_management",
+            "spatial_distances",
+            "terrain",
+            "area_geometry",
+            "land_use",
+            "organic_farming",
+            "machinery",
+            "management_timing",
+            "commitment",
+            "eligibility",
+            "applications",
+            "documentation",
+            "approvals",
+            "payments",
+            "funding_combinations",
+            "controls",
+            "funding_reductions",
+            "legal_sanctions",
+            "legal_framework",
+            "temporal_details",
+            "quantitative_details",
+            "other"
+          ]
+        },
+        "display_label": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Nur eine Anzeigeübersetzung technischer Altbezeichner; das Original bleibt in subject.label."
+        },
+        "action": {
+          "enum": [
+            "fertilise",
+            "lime",
+            "apply_pesticides",
+            "mow",
+            "graze",
+            "sow",
+            "harvest",
+            "mulch",
+            "remove_cuttings",
+            "till",
+            "fallow",
+            "renew_grassland",
+            "stock_fish",
+            "feed_animals",
+            "maintain",
+            "plant",
+            "document",
+            "apply_for_funding",
+            "report",
+            "drain",
+            "irrigate",
+            "roll"
+          ],
+          "description": "Was wird getan? Ausschließlich Tätigkeits-IDs."
+        },
+        "object": {
+          "enum": [
+            "grass_strip",
+            "arable_land",
+            "grassland",
+            "permanent_grassland",
+            "meadow",
+            "pasture",
+            "land_parcel",
+            "holding",
+            "distance_zone",
+            "livestock",
+            "pond",
+            "fish_stock",
+            "orchard_tree",
+            "tree_stock",
+            "hedge",
+            "reed_bed",
+            "seed_mixture",
+            "soil",
+            "crop_stand",
+            "main_crop",
+            "fertiliser",
+            "plant_protection_product",
+            "funding_application",
+            "administrative_record",
+            "payment",
+            "machine",
+            "person",
+            "feed"
+          ],
+          "description": "Welcher Gegenstand wird beschrieben oder bewirtschaftet? Keine Tätigkeiten."
+        },
+        "property": {
+          "enum": [
+            "distance",
+            "slope",
+            "height",
+            "width",
+            "length_extent",
+            "area_size",
+            "share",
+            "count",
+            "stocking_density",
+            "density_per_area",
+            "amount",
+            "date",
+            "duration",
+            "frequency",
+            "mass",
+            "species_count",
+            "composition",
+            "soil_quality",
+            "growth_capability",
+            "technical_capability",
+            "circumference"
+          ],
+          "description": "Welche Eigenschaft wird gemessen? Der Wert steht im zugehörigen Fakt."
+        },
+        "reference": {
+          "enum": [
+            "bank_top",
+            "water_body",
+            "sea_level",
+            "ground_level"
+          ],
+          "description": "Von welchem Referenzpunkt wird aus gemessen?"
+        },
+        "aggregation": {
+          "const": "mean",
+          "description": "Mittelwert der Eigenschaft. Zeitbezüge bleiben im bestehenden temporal/scope-Modell."
+        },
+        "qualifiers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/subject_qualifier"
+          }
+        },
+        "exceptions": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "action": {
+                "enum": [
+                  "fertilise",
+                  "lime",
+                  "apply_pesticides",
+                  "mow",
+                  "graze",
+                  "sow",
+                  "harvest",
+                  "mulch",
+                  "remove_cuttings",
+                  "till",
+                  "fallow",
+                  "renew_grassland",
+                  "stock_fish",
+                  "feed_animals",
+                  "maintain",
+                  "plant",
+                  "document",
+                  "apply_for_funding",
+                  "report",
+                  "drain",
+                  "irrigate",
+                  "roll"
+                ]
+              }
+            }
+          },
+          "description": "Ausgenommene Tätigkeit; daraus wird kein eigener Verbotsfakt erzeugt."
+        }
+      },
+      "dependentRequired": {
+        "exceptions": [
+          "action"
+        ],
+        "aggregation": [
+          "property"
+        ]
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "verbatim"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "topic": {
+                "const": "other"
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "action"
+                  ]
+                },
+                {
+                  "required": [
+                    "object"
+                  ]
+                },
+                {
+                  "required": [
+                    "property"
+                  ]
+                },
+                {
+                  "required": [
+                    "reference"
+                  ]
+                },
+                {
+                  "required": [
+                    "aggregation"
+                  ]
+                },
+                {
+                  "required": [
+                    "qualifiers"
+                  ]
+                },
+                {
+                  "required": [
+                    "exceptions"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "decomposed"
+              }
+            }
+          },
+          "then": {
+            "anyOf": [
+              {
+                "required": [
+                  "action"
+                ]
+              },
+              {
+                "required": [
+                  "object"
+                ]
+              },
+              {
+                "required": [
+                  "property"
+                ]
+              },
+              {
+                "required": [
+                  "qualifiers"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "grouped"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "action"
+                  ]
+                },
+                {
+                  "required": [
+                    "object"
+                  ]
+                },
+                {
+                  "required": [
+                    "property"
+                  ]
+                },
+                {
+                  "required": [
+                    "reference"
+                  ]
+                },
+                {
+                  "required": [
+                    "aggregation"
+                  ]
+                },
+                {
+                  "required": [
+                    "qualifiers"
+                  ]
+                },
+                {
+                  "required": [
+                    "exceptions"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "qualifiers"
+            ],
+            "properties": {
+              "qualifiers": {
+                "contains": {
+                  "properties": {
+                    "role": {
+                      "const": "assessment_distance"
+                    }
+                  },
+                  "required": [
+                    "role"
+                  ]
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "property"
+            ],
+            "properties": {
+              "property": {
+                "const": "slope"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "action": {
+                "const": "fertilise"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exceptions": {
+                "items": {
+                  "properties": {
+                    "action": {
+                      "not": {
+                        "const": "fertilise"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "action": {
+                "const": "lime"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exceptions": {
+                "items": {
+                  "properties": {
+                    "action": {
+                      "not": {
+                        "const": "lime"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "action": {
+                "const": "apply_pesticides"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exceptions": {
+                "items": {
+                  "properties": {
+                    "action": {
+                      "not": {
+                        "const": "apply_pesticides"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "action": {
+                "const": "mow"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exceptions": {
+                "items": {
+                  "properties": {
+                    "action": {
+                      "not": {
+                        "const": "mow"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "action": {
+                "const": "graze"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exceptions": {
+                "items": {
+                  "properties": {
+                    "action": {
+                      "not": {
+                        "const": "graze"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "action": {
+                "const": "sow"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exceptions": {
+                "items": {
+                  "properties": {
+                    "action": {
+                      "not": {
+                        "const": "sow"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "action": {
+                "const": "harvest"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exceptions": {
+                "items": {
+                  "properties": {
+                    "action": {
+                      "not": {
+                        "const": "harvest"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "action": {
+                "const": "mulch"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exceptions": {
+                "items": {
+                  "properties": {
+                    "action": {
+                      "not": {
+                        "const": "mulch"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "action": {
+                "const": "remove_cuttings"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exceptions": {
+                "items": {
+                  "properties": {
+                    "action": {
+                      "not": {
+                        "const": "remove_cuttings"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "action": {
+                "const": "till"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exceptions": {
+                "items": {
+                  "properties": {
+                    "action": {
+                      "not": {
+                        "const": "till"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "action": {
+                "const": "fallow"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exceptions": {
+                "items": {
+                  "properties": {
+                    "action": {
+                      "not": {
+                        "const": "fallow"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "action": {
+                "const": "renew_grassland"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exceptions": {
+                "items": {
+                  "properties": {
+                    "action": {
+                      "not": {
+                        "const": "renew_grassland"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "action": {
+                "const": "stock_fish"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exceptions": {
+                "items": {
+                  "properties": {
+                    "action": {
+                      "not": {
+                        "const": "stock_fish"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "action": {
+                "const": "feed_animals"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exceptions": {
+                "items": {
+                  "properties": {
+                    "action": {
+                      "not": {
+                        "const": "feed_animals"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "action": {
+                "const": "maintain"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exceptions": {
+                "items": {
+                  "properties": {
+                    "action": {
+                      "not": {
+                        "const": "maintain"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "action": {
+                "const": "plant"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exceptions": {
+                "items": {
+                  "properties": {
+                    "action": {
+                      "not": {
+                        "const": "plant"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "action": {
+                "const": "document"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exceptions": {
+                "items": {
+                  "properties": {
+                    "action": {
+                      "not": {
+                        "const": "document"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "action": {
+                "const": "apply_for_funding"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exceptions": {
+                "items": {
+                  "properties": {
+                    "action": {
+                      "not": {
+                        "const": "apply_for_funding"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "action": {
+                "const": "report"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exceptions": {
+                "items": {
+                  "properties": {
+                    "action": {
+                      "not": {
+                        "const": "report"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "action": {
+                "const": "drain"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exceptions": {
+                "items": {
+                  "properties": {
+                    "action": {
+                      "not": {
+                        "const": "drain"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "action": {
+                "const": "irrigate"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exceptions": {
+                "items": {
+                  "properties": {
+                    "action": {
+                      "not": {
+                        "const": "irrigate"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "action": {
+                "const": "roll"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exceptions": {
+                "items": {
+                  "properties": {
+                    "action": {
+                      "not": {
+                        "const": "roll"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "subject_qualifier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role",
+        "operator",
+        "value",
+        "unit",
+        "reference"
+      ],
+      "properties": {
+        "role": {
+          "enum": [
+            "assessment_distance",
+            "measurement_height"
+          ]
+        },
+        "operator": {
+          "enum": [
+            "eq",
+            "lt",
+            "lte",
+            "gt",
+            "gte",
+            "between"
+          ]
+        },
+        "value": {
+          "type": "number",
+          "minimum": 0
+        },
+        "max_value": {
+          "type": "number",
+          "minimum": 0
+        },
+        "unit": {
+          "enum": [
+            "m",
+            "cm",
+            "mm"
+          ]
+        },
+        "reference": {
+          "enum": [
+            "bank_top",
+            "water_body",
+            "sea_level",
+            "ground_level"
+          ]
+        }
+      },
+      "description": "Zusätzlicher Messbereich oder Messort. Der Hauptwert des Fakts bleibt in fact.value/unit/operator; eine Messentfernung ist keine Hangneigung.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "operator": {
+                "const": "between"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "max_value"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "max_value"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "role": {
+                "const": "assessment_distance"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "reference": {
+                "enum": [
+                  "water_body",
+                  "bank_top"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "role": {
+                "const": "measurement_height"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "operator": {
+                "const": "eq"
+              },
+              "reference": {
+                "const": "ground_level"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "subject_vocabulary": {
+      "type": "object",
+      "required": [
+        "version",
+        "topics",
+        "actions",
+        "objects",
+        "properties",
+        "references"
+      ],
+      "properties": {
+        "version": {
+          "const": "1"
+        },
+        "topics": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "label"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "aliases": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "parents": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "actions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "label"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "aliases": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "parents": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "objects": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "label"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "aliases": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "parents": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "properties": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "label"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "aliases": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "parents": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "references": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "label"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "aliases": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "parents": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "filter_vocabulary": {
+      "type": "object",
+      "required": [
+        "dimensions",
+        "animals",
+        "units"
+      ],
+      "properties": {
+        "dimensions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "label"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "aliases": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "parents": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "animals": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "label"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "aliases": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "parents": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "units": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "label"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "aliases": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "parents": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "dependentRequired": {
@@ -2051,5 +3463,33 @@
     "canonicalFileIntegrity": [
       "canonicalFiles"
     ]
-  }
+  },
+  "allOf": [
+    {
+      "$comment": "V7 requires the additive subject and filter vocabularies.",
+      "if": {
+        "required": [
+          "release_version"
+        ],
+        "properties": {
+          "release_version": {
+            "pattern": "^(?:[7-9]|[1-9][0-9]+)\\."
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "vocabularies"
+        ],
+        "properties": {
+          "vocabularies": {
+            "required": [
+              "subject_model",
+              "filter_vocabulary"
+            ]
+          }
+        }
+      }
+    }
+  ]
 }

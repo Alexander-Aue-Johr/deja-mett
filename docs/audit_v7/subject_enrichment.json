@@ -1,0 +1,748 @@
+{
+  "version": "7.0.0",
+  "subject_model_version": "1",
+  "method": "additive_subject_index_v7",
+  "review_date": "2026-10-08",
+  "original_core_sha256": "62029c86bb52cbc19bd37dcaf712008fe568b3d0b56c51c42460d9786e9893e3",
+  "expected_v6_core_sha256": "62029c86bb52cbc19bd37dcaf712008fe568b3d0b56c51c42460d9786e9893e3",
+  "requirements": 2473,
+  "archived_requirements_untouched": 65,
+  "active_facts": 3570,
+  "active_constraints": 1329,
+  "distinct_original_subject_labels": 1939,
+  "topic_count_in_use": 37,
+  "statuses": {
+    "decomposed": 1528,
+    "grouped": 1891,
+    "verbatim": 151
+  },
+  "roles": {
+    "property": 1259,
+    "aggregation": 18,
+    "action": 315,
+    "object": 249,
+    "exceptions": 3,
+    "qualifiers": 5,
+    "reference": 47
+  },
+  "topics": [
+    {
+      "id": "controls",
+      "label": "Kontrollen und Prüfungen",
+      "facts": 32,
+      "distinct_original_subjects": 22
+    },
+    {
+      "id": "organic_farming",
+      "label": "Ökologischer Landbau",
+      "facts": 3,
+      "distinct_original_subjects": 1
+    },
+    {
+      "id": "livestock_husbandry",
+      "label": "Tierhaltung und Tierbesatz",
+      "facts": 121,
+      "distinct_original_subjects": 60
+    },
+    {
+      "id": "payments",
+      "label": "Prämien, Beträge und Ausgaben",
+      "facts": 148,
+      "distinct_original_subjects": 99
+    },
+    {
+      "id": "crop_management",
+      "label": "Kulturen und Fruchtfolge",
+      "facts": 178,
+      "distinct_original_subjects": 90
+    },
+    {
+      "id": "applications",
+      "label": "Anträge und Bewilligung",
+      "facts": 227,
+      "distinct_original_subjects": 153
+    },
+    {
+      "id": "area_geometry",
+      "label": "Flächen, Breiten und Längen",
+      "facts": 282,
+      "distinct_original_subjects": 152
+    },
+    {
+      "id": "fertilisation",
+      "label": "Düngung und Nährstoffe",
+      "facts": 178,
+      "distinct_original_subjects": 78
+    },
+    {
+      "id": "commitment",
+      "label": "Verpflichtung und Laufzeit",
+      "facts": 133,
+      "distinct_original_subjects": 95
+    },
+    {
+      "id": "documentation",
+      "label": "Nachweise, Meldungen und Aufzeichnungen",
+      "facts": 120,
+      "distinct_original_subjects": 77
+    },
+    {
+      "id": "eligibility",
+      "label": "Antragsberechtigung und Betrieb",
+      "facts": 71,
+      "distinct_original_subjects": 49
+    },
+    {
+      "id": "legal_framework",
+      "label": "Rechtsgrundlagen und Begriffsbestimmungen",
+      "facts": 23,
+      "distinct_original_subjects": 23
+    },
+    {
+      "id": "funding_reductions",
+      "label": "Kürzungen und Förderfolgen",
+      "facts": 123,
+      "distinct_original_subjects": 77
+    },
+    {
+      "id": "grassland_management",
+      "label": "Grünlanderhalt und Umbruch",
+      "facts": 39,
+      "distinct_original_subjects": 17
+    },
+    {
+      "id": "land_use",
+      "label": "Nutzungsarten und Flächenkulissen",
+      "facts": 155,
+      "distinct_original_subjects": 44
+    },
+    {
+      "id": "mowing",
+      "label": "Mahd und Schnitt",
+      "facts": 222,
+      "distinct_original_subjects": 84
+    },
+    {
+      "id": "other",
+      "label": "Weitere Originalbezüge",
+      "facts": 151,
+      "distinct_original_subjects": 128
+    },
+    {
+      "id": "management_timing",
+      "label": "Bewirtschaftungszeiten und Ruhezeiten",
+      "facts": 114,
+      "distinct_original_subjects": 21
+    },
+    {
+      "id": "plant_protection",
+      "label": "Pflanzenschutz",
+      "facts": 133,
+      "distinct_original_subjects": 43
+    },
+    {
+      "id": "grazing",
+      "label": "Beweidung",
+      "facts": 64,
+      "distinct_original_subjects": 38
+    },
+    {
+      "id": "soil_management",
+      "label": "Bodenbearbeitung und Bodenschutz",
+      "facts": 80,
+      "distinct_original_subjects": 35
+    },
+    {
+      "id": "quantitative_details",
+      "label": "Weitere Mengen und Anteile",
+      "facts": 30,
+      "distinct_original_subjects": 16
+    },
+    {
+      "id": "sowing",
+      "label": "Aussaat und Begrünung",
+      "facts": 160,
+      "distinct_original_subjects": 122
+    },
+    {
+      "id": "temporal_details",
+      "label": "Weitere Termine und Zeitangaben",
+      "facts": 43,
+      "distinct_original_subjects": 24
+    },
+    {
+      "id": "harvest_management",
+      "label": "Ernte und Aufwuchsverwertung",
+      "facts": 58,
+      "distinct_original_subjects": 30
+    },
+    {
+      "id": "approvals",
+      "label": "Beratung und Genehmigungen",
+      "facts": 89,
+      "distinct_original_subjects": 55
+    },
+    {
+      "id": "fallow_management",
+      "label": "Brache und Stilllegung",
+      "facts": 28,
+      "distinct_original_subjects": 26
+    },
+    {
+      "id": "funding_combinations",
+      "label": "Kombinationen und Grundleistungen",
+      "facts": 165,
+      "distinct_original_subjects": 57
+    },
+    {
+      "id": "tree_management",
+      "label": "Bäume und Streuobst",
+      "facts": 127,
+      "distinct_original_subjects": 45
+    },
+    {
+      "id": "habitat_conservation",
+      "label": "Lebensräume und Artenschutz",
+      "facts": 46,
+      "distinct_original_subjects": 29
+    },
+    {
+      "id": "spatial_distances",
+      "label": "Abstände und Abstandszonen",
+      "facts": 17,
+      "distinct_original_subjects": 14
+    },
+    {
+      "id": "machinery",
+      "label": "Technik und Geräte",
+      "facts": 10,
+      "distinct_original_subjects": 10
+    },
+    {
+      "id": "pond_management",
+      "label": "Teiche und Fischbesatz",
+      "facts": 126,
+      "distinct_original_subjects": 92
+    },
+    {
+      "id": "hedge_management",
+      "label": "Hecken und Gehölze",
+      "facts": 7,
+      "distinct_original_subjects": 7
+    },
+    {
+      "id": "water_management",
+      "label": "Gewässer und Wasserhaushalt",
+      "facts": 10,
+      "distinct_original_subjects": 10
+    },
+    {
+      "id": "terrain",
+      "label": "Hangneigung und Höhenlage",
+      "facts": 48,
+      "distinct_original_subjects": 7
+    },
+    {
+      "id": "legal_sanctions",
+      "label": "Strafrechtliche Ausschlussgrenzen",
+      "facts": 9,
+      "distinct_original_subjects": 9
+    }
+  ],
+  "examples": [
+    {
+      "requirement_id": "req-c1ae17c31eaead82",
+      "fact": {
+        "kind": "action",
+        "subject": {
+          "id": "review_9407f67c3c2d",
+          "label": "Wendende oder lockernde Bodenbearbeitung durchführen",
+          "normalized": {
+            "version": "1",
+            "status": "grouped",
+            "topic": "soil_management"
+          }
+        },
+        "operator": "prohibited",
+        "modality": "prohibition",
+        "context": "Bei Grünlanderneuerung ab dem zweiten Verpflichtungsjahr",
+        "scope": {
+          "basis": "Bei Grünlanderneuerung ab dem zweiten Verpflichtungsjahr"
+        },
+        "id": "fact-5020eaaabed6da26",
+        "evidence": {
+          "source_refs": [
+            "fact-a-67f11f8bb1d4debb"
+          ],
+          "source_span": {
+            "start": 0,
+            "end": 131
+          },
+          "quote": "Bei einer Grünlanderneuerung ab dem zweiten Verpflichtungsjahr ist auf eine wendende oder lockernde Bodenbearbeitung zu verzichten.",
+          "parent_source_refs": [
+            "a-36b99b89ca2df9a1"
+          ],
+          "alignment_coverage": 1.0,
+          "locator_status": "aligned_source_lines"
+        },
+        "extraction": {
+          "method": "reviewed_v3",
+          "confidence": "high"
+        }
+      }
+    },
+    {
+      "requirement_id": "req-870793faed93e5ca",
+      "fact": {
+        "kind": "action",
+        "subject": {
+          "id": "review_dec5b23324c9",
+          "label": "Ackerfläche brachlegen",
+          "normalized": {
+            "version": "1",
+            "status": "decomposed",
+            "topic": "fallow_management",
+            "action": "fallow",
+            "object": "arable_land"
+          }
+        },
+        "operator": "required",
+        "modality": "obligation",
+        "context": "Ackerfläche brachlegen",
+        "id": "fact-faa862b8bfbeda68",
+        "evidence": {
+          "source_refs": [
+            "fact-a-20d6513a83ae1da9"
+          ],
+          "source_span": {
+            "start": 0,
+            "end": 55
+          },
+          "quote": "[Äcker] Brachlegung mit anschließender Selbstbegrünung.",
+          "parent_source_refs": [
+            "a-6bf7b28f1ff6f75f"
+          ],
+          "alignment_coverage": 0.898,
+          "locator_status": "aligned_source_lines"
+        },
+        "extraction": {
+          "method": "reviewed_v3",
+          "confidence": "high"
+        }
+      }
+    },
+    {
+      "requirement_id": "req-65adc7d07620a03c",
+      "fact": {
+        "kind": "category",
+        "subject": {
+          "id": "review_1b4cd46dfa99",
+          "label": "Grundleistung mit spezieller Mähtechnik kombiniert",
+          "normalized": {
+            "version": "1",
+            "status": "grouped",
+            "topic": "funding_combinations"
+          }
+        },
+        "operator": "eq",
+        "modality": "condition",
+        "context": "Grundleistung mit spezieller Mähtechnik kombiniert",
+        "value": "Q08, Q09, Q10 oder Q11",
+        "id": "fact-f2c58ecc9071dea3",
+        "evidence": {
+          "source_refs": [
+            "fact-a-c6701ffc48dcb3d3"
+          ],
+          "source_span": {
+            "start": 0,
+            "end": 137
+          },
+          "quote": "[Wiesen] Sofern die Grundleistung mit spezieller Mähtechnik kombiniert wird (Q08 – Q11), ist diese auch für den Zusatzschnitt anzuwenden.",
+          "parent_source_refs": [
+            "a-bf6df8590c932acc"
+          ],
+          "alignment_coverage": 0.9464,
+          "locator_status": "aligned_source_lines"
+        },
+        "extraction": {
+          "method": "reviewed_v3",
+          "confidence": "high"
+        }
+      }
+    },
+    {
+      "requirement_id": "req-65adc7d07620a03c",
+      "fact": {
+        "kind": "action",
+        "subject": {
+          "id": "review_54d55a18fff7",
+          "label": "Spezielle Mähtechnik auch beim Zusatzschnitt verwenden",
+          "normalized": {
+            "version": "1",
+            "status": "grouped",
+            "topic": "mowing"
+          }
+        },
+        "operator": "required",
+        "modality": "obligation",
+        "context": "Bei Kombination der Grundleistung mit Q08–Q11",
+        "scope": {
+          "basis": "Bei Kombination der Grundleistung mit Q08–Q11"
+        },
+        "id": "fact-b864ff65318b16ff",
+        "evidence": {
+          "source_refs": [
+            "fact-a-56274f9a188fc817"
+          ],
+          "source_span": {
+            "start": 0,
+            "end": 137
+          },
+          "quote": "[Wiesen] Sofern die Grundleistung mit spezieller Mähtechnik kombiniert wird (Q08 – Q11), ist diese auch für den Zusatzschnitt anzuwenden.",
+          "parent_source_refs": [
+            "a-bf6df8590c932acc"
+          ],
+          "alignment_coverage": 0.9464,
+          "locator_status": "aligned_source_lines"
+        },
+        "extraction": {
+          "method": "reviewed_v3",
+          "confidence": "high"
+        }
+      }
+    },
+    {
+      "requirement_id": "req-8d0845fdf2c8214e",
+      "fact": {
+        "kind": "action",
+        "subject": {
+          "id": "review_dec5b23324c9",
+          "label": "Ackerfläche brachlegen",
+          "normalized": {
+            "version": "1",
+            "status": "decomposed",
+            "topic": "fallow_management",
+            "action": "fallow",
+            "object": "arable_land"
+          }
+        },
+        "operator": "required",
+        "modality": "obligation",
+        "context": "Ackerfläche brachlegen",
+        "id": "fact-91c42b7c0f26b745",
+        "evidence": {
+          "source_refs": [
+            "fact-a-2317b8e47a6865a7"
+          ],
+          "source_span": {
+            "start": 0,
+            "end": 138
+          },
+          "quote": "Brachlegung mit anschließender Selbstbegrünung auf Flächen, die im Vorjahr des ersten Verpflichtungsjahres als Ackerfläche genutzt wurden.",
+          "parent_source_refs": [
+            "a-3171deb317b18f52"
+          ],
+          "alignment_coverage": 1.0,
+          "locator_status": "aligned_source_lines"
+        },
+        "extraction": {
+          "method": "reviewed_v3",
+          "confidence": "high"
+        }
+      }
+    },
+    {
+      "requirement_id": "req-0e87ea58504ba904",
+      "fact": {
+        "id": "fact-2c7318accfed8f7f",
+        "kind": "action",
+        "subject": {
+          "id": "wendende_oder_lockernde_bodenbearbeitung_durchfuhren",
+          "label": "Wendende oder lockernde Bodenbearbeitung durchführen",
+          "normalized": {
+            "version": "1",
+            "status": "grouped",
+            "topic": "soil_management"
+          }
+        },
+        "operator": "prohibited",
+        "modality": "prohibition",
+        "context": "Wendende oder lockernde Bodenbearbeitung durchführen",
+        "evidence": {
+          "source_refs": [
+            "fact-a-e7cb300a586efa15"
+          ],
+          "source_span": {
+            "start": 0,
+            "end": 131
+          },
+          "quote": "Bei einer Grünlanderneuerung ab dem zweiten Verpflichtungsjahr ist auf eine wendende oder lockernde Bodenbearbeitung zu verzichten.",
+          "parent_source_refs": [
+            "a-3838b7465efd8c6d"
+          ],
+          "alignment_coverage": 1.0,
+          "locator_status": "aligned_source_lines"
+        },
+        "extraction": {
+          "method": "reviewed_v3",
+          "confidence": "high"
+        }
+      }
+    },
+    {
+      "requirement_id": "req-a864bb926562abef",
+      "fact": {
+        "id": "fact-2b2776feab673e59",
+        "kind": "action",
+        "subject": {
+          "id": "grunstreifen_dungen_ausser_kalkung",
+          "label": "Grünstreifen düngen, außer Kalkung",
+          "normalized": {
+            "version": "1",
+            "status": "decomposed",
+            "topic": "fertilisation",
+            "action": "fertilise",
+            "object": "grass_strip",
+            "exceptions": [
+              {
+                "action": "lime"
+              }
+            ]
+          }
+        },
+        "operator": "prohibited",
+        "modality": "prohibition",
+        "context": "Grünstreifen düngen, außer Kalkung",
+        "evidence": {
+          "source_refs": [
+            "fact-a-5541aaef5986690c"
+          ],
+          "source_span": {
+            "start": 0,
+            "end": 104
+          },
+          "quote": "Auf dem eingesäten bzw. beibehaltenen Grünstreifen ist jegliche Düngung (ausgenommen Kalkung) untersagt.",
+          "parent_source_refs": [
+            "a-7a0fe33e2beece40"
+          ],
+          "alignment_coverage": 1.0,
+          "locator_status": "aligned_source_lines"
+        },
+        "extraction": {
+          "method": "reviewed_v3",
+          "confidence": "high"
+        },
+        "scope": {
+          "entity": "measure_area",
+          "basis": "Eingesäter oder beibehaltener Grünstreifen"
+        }
+      }
+    },
+    {
+      "requirement_id": "req-v4-byh-2015-steep-slope-phosphate",
+      "fact": {
+        "kind": "quantity",
+        "subject": {
+          "id": "slope",
+          "label": "Durchschnittliche Hangneigung zum Gewässer innerhalb 20 m",
+          "normalized": {
+            "version": "1",
+            "status": "decomposed",
+            "topic": "terrain",
+            "property": "slope",
+            "reference": "water_body",
+            "aggregation": "mean",
+            "qualifiers": [
+              {
+                "role": "assessment_distance",
+                "operator": "lte",
+                "value": 20,
+                "unit": "m",
+                "reference": "water_body"
+              }
+            ]
+          }
+        },
+        "operator": "gt",
+        "modality": "condition",
+        "dimension": "slope",
+        "scope": {
+          "assessment_distance_m": 20,
+          "rule_scope": "historical_relevant_baseline",
+          "context_requirement_id": "req-1d96b735e467552e"
+        },
+        "value": 10,
+        "unit": "percent",
+        "id": "fact-v4-byh-8e49078c67c8a995",
+        "evidence": {
+          "source_refs": [
+            "fact-a-4fa53be896ef43f2"
+          ],
+          "source_span": {
+            "start": 0,
+            "end": 1155
+          },
+          "quote": "x Zusätzliche Vorgaben gelten bei der Ausbringung von Düngemitteln mit wesentlichem Phosphatgehalt auf stark geneigten Ackerflächen. Stark geneigte Ackerflächen sind solche, die innerhalb eines Abstands von 20 m zu Gewässern eine durchschnittliche Hangneigung von mehr als 10 % zum Gewässer aufweisen: o Innerhalb eines Abstands von 3 m zur Böschungsoberkante dürfen keine solchen Düngemittel aufgebracht werden; eine Injektion ist ebenfalls nicht zulässig. o Innerhalb eines Abstands von 3 m bis 10 m zur Böschungsoberkante sind diese Düngemittel durch Anwendung geeigneter Technik direkt in den Boden einzubringen (z. B. Gülleinjektion). o Innerhalb eines Abstands von 10 m bis 20 m zur Böschungsoberkante sind solche Düngemittel auf unbestellten Ackerflächen sofort einzuarbeiten. Auf bestellten Ackerflächen sind folgende Bedingungen einzuhalten: – Bei Reihenkulturen (Reihenabstand von 45 cm und mehr) sind diese Düngemittel sofort einzuarbeiten, sofern keine entwickelte Untersaat vorhanden ist. – Bei allen anderen Kulturen muss eine ausreichende Bestandsentwicklung vorliegen oder – die Fläche muss mit Mulch- oder Direktsaat bestellt worden sein.",
+          "parent_source_refs": [
+            "audit-v4-byh-a-8b74abb246e27177"
+          ],
+          "alignment_coverage": 1.0,
+          "locator_status": "aligned_source_lines"
+        },
+        "extraction": {
+          "method": "pdf_source_audit_v4",
+          "confidence": "high"
+        }
+      }
+    },
+    {
+      "requirement_id": "req-v4-byh-2015-steep-slope-phosphate",
+      "fact": {
+        "kind": "quantity",
+        "subject": {
+          "id": "near_band",
+          "label": "Abstand bis 3 m zur Böschungsoberkante",
+          "normalized": {
+            "version": "1",
+            "status": "decomposed",
+            "topic": "spatial_distances",
+            "property": "distance",
+            "reference": "bank_top"
+          }
+        },
+        "operator": "lt",
+        "modality": "condition",
+        "dimension": "length",
+        "value": 3,
+        "unit": "m",
+        "scope": {
+          "rule_scope": "historical_relevant_baseline",
+          "context_requirement_id": "req-1d96b735e467552e"
+        },
+        "id": "fact-v4-byh-d6618e17955ad883",
+        "evidence": {
+          "source_refs": [
+            "fact-a-2f094d343b20bce4"
+          ],
+          "source_span": {
+            "start": 0,
+            "end": 1155
+          },
+          "quote": "x Zusätzliche Vorgaben gelten bei der Ausbringung von Düngemitteln mit wesentlichem Phosphatgehalt auf stark geneigten Ackerflächen. Stark geneigte Ackerflächen sind solche, die innerhalb eines Abstands von 20 m zu Gewässern eine durchschnittliche Hangneigung von mehr als 10 % zum Gewässer aufweisen: o Innerhalb eines Abstands von 3 m zur Böschungsoberkante dürfen keine solchen Düngemittel aufgebracht werden; eine Injektion ist ebenfalls nicht zulässig. o Innerhalb eines Abstands von 3 m bis 10 m zur Böschungsoberkante sind diese Düngemittel durch Anwendung geeigneter Technik direkt in den Boden einzubringen (z. B. Gülleinjektion). o Innerhalb eines Abstands von 10 m bis 20 m zur Böschungsoberkante sind solche Düngemittel auf unbestellten Ackerflächen sofort einzuarbeiten. Auf bestellten Ackerflächen sind folgende Bedingungen einzuhalten: – Bei Reihenkulturen (Reihenabstand von 45 cm und mehr) sind diese Düngemittel sofort einzuarbeiten, sofern keine entwickelte Untersaat vorhanden ist. – Bei allen anderen Kulturen muss eine ausreichende Bestandsentwicklung vorliegen oder – die Fläche muss mit Mulch- oder Direktsaat bestellt worden sein.",
+          "parent_source_refs": [
+            "audit-v4-byh-a-8b74abb246e27177"
+          ],
+          "alignment_coverage": 1.0,
+          "locator_status": "aligned_source_lines"
+        },
+        "extraction": {
+          "method": "pdf_source_audit_v4",
+          "confidence": "high"
+        }
+      }
+    },
+    {
+      "requirement_id": "req-v4-byh-2015-steep-slope-phosphate",
+      "fact": {
+        "kind": "quantity",
+        "subject": {
+          "id": "middle_band",
+          "label": "Abstandszone 3 bis 10 m",
+          "normalized": {
+            "version": "1",
+            "status": "decomposed",
+            "topic": "spatial_distances",
+            "property": "distance",
+            "object": "distance_zone",
+            "reference": "bank_top"
+          }
+        },
+        "operator": "between",
+        "modality": "condition",
+        "max_value": 10,
+        "dimension": "length",
+        "value": 3,
+        "unit": "m",
+        "scope": {
+          "rule_scope": "historical_relevant_baseline",
+          "context_requirement_id": "req-1d96b735e467552e"
+        },
+        "id": "fact-v4-byh-e6a6351f39a9e69f",
+        "evidence": {
+          "source_refs": [
+            "fact-a-5be009915b11afe1"
+          ],
+          "source_span": {
+            "start": 0,
+            "end": 1155
+          },
+          "quote": "x Zusätzliche Vorgaben gelten bei der Ausbringung von Düngemitteln mit wesentlichem Phosphatgehalt auf stark geneigten Ackerflächen. Stark geneigte Ackerflächen sind solche, die innerhalb eines Abstands von 20 m zu Gewässern eine durchschnittliche Hangneigung von mehr als 10 % zum Gewässer aufweisen: o Innerhalb eines Abstands von 3 m zur Böschungsoberkante dürfen keine solchen Düngemittel aufgebracht werden; eine Injektion ist ebenfalls nicht zulässig. o Innerhalb eines Abstands von 3 m bis 10 m zur Böschungsoberkante sind diese Düngemittel durch Anwendung geeigneter Technik direkt in den Boden einzubringen (z. B. Gülleinjektion). o Innerhalb eines Abstands von 10 m bis 20 m zur Böschungsoberkante sind solche Düngemittel auf unbestellten Ackerflächen sofort einzuarbeiten. Auf bestellten Ackerflächen sind folgende Bedingungen einzuhalten: – Bei Reihenkulturen (Reihenabstand von 45 cm und mehr) sind diese Düngemittel sofort einzuarbeiten, sofern keine entwickelte Untersaat vorhanden ist. – Bei allen anderen Kulturen muss eine ausreichende Bestandsentwicklung vorliegen oder – die Fläche muss mit Mulch- oder Direktsaat bestellt worden sein.",
+          "parent_source_refs": [
+            "audit-v4-byh-a-8b74abb246e27177"
+          ],
+          "alignment_coverage": 1.0,
+          "locator_status": "aligned_source_lines"
+        },
+        "extraction": {
+          "method": "pdf_source_audit_v4",
+          "confidence": "high"
+        }
+      }
+    },
+    {
+      "requirement_id": "req-v4-byh-2015-steep-slope-phosphate",
+      "fact": {
+        "kind": "quantity",
+        "subject": {
+          "id": "outer_band",
+          "label": "Abstandszone 10 bis 20 m",
+          "normalized": {
+            "version": "1",
+            "status": "decomposed",
+            "topic": "spatial_distances",
+            "property": "distance",
+            "object": "distance_zone",
+            "reference": "bank_top"
+          }
+        },
+        "operator": "between",
+        "modality": "condition",
+        "max_value": 20,
+        "dimension": "length",
+        "value": 10,
+        "unit": "m",
+        "scope": {
+          "rule_scope": "historical_relevant_baseline",
+          "context_requirement_id": "req-1d96b735e467552e"
+        },
+        "id": "fact-v4-byh-8dad0930a44a47c5",
+        "evidence": {
+          "source_refs": [
+            "fact-a-c371c0b7dba4eb5d"
+          ],
+          "source_span": {
+            "start": 0,
+            "end": 1155
+          },
+          "quote": "x Zusätzliche Vorgaben gelten bei der Ausbringung von Düngemitteln mit wesentlichem Phosphatgehalt auf stark geneigten Ackerflächen. Stark geneigte Ackerflächen sind solche, die innerhalb eines Abstands von 20 m zu Gewässern eine durchschnittliche Hangneigung von mehr als 10 % zum Gewässer aufweisen: o Innerhalb eines Abstands von 3 m zur Böschungsoberkante dürfen keine solchen Düngemittel aufgebracht werden; eine Injektion ist ebenfalls nicht zulässig. o Innerhalb eines Abstands von 3 m bis 10 m zur Böschungsoberkante sind diese Düngemittel durch Anwendung geeigneter Technik direkt in den Boden einzubringen (z. B. Gülleinjektion). o Innerhalb eines Abstands von 10 m bis 20 m zur Böschungsoberkante sind solche Düngemittel auf unbestellten Ackerflächen sofort einzuarbeiten. Auf bestellten Ackerflächen sind folgende Bedingungen einzuhalten: – Bei Reihenkulturen (Reihenabstand von 45 cm und mehr) sind diese Düngemittel sofort einzuarbeiten, sofern keine entwickelte Untersaat vorhanden ist. – Bei allen anderen Kulturen muss eine ausreichende Bestandsentwicklung vorliegen oder – die Fläche muss mit Mulch- oder Direktsaat bestellt worden sein.",
+          "parent_source_refs": [
+            "audit-v4-byh-a-8b74abb246e27177"
+          ],
+          "alignment_coverage": 1.0,
+          "locator_status": "aligned_source_lines"
+        },
+        "extraction": {
+          "method": "pdf_source_audit_v4",
+          "confidence": "high"
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Topic assignments are retrieval indexes, not new legal predicates or source approvals.",
+    "Structured rules, original labels/IDs/context, comparisons, units, numeric values and source references are unchanged.",
+    "Complex conjunctions and conditional actions remain exact original subjects with topical grouping only.",
+    "The original near-band fact retains lt 3 m; its label says bis 3 m. V7 does not reinterpret that boundary.",
+    "Only explicit existing assessment-distance and measurement-height scopes become numeric qualifiers."
+  ]
+}

@@ -582,5 +582,1231 @@
       "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
       "definition_pdf_page": 53
     }
-  ]
+  ],
+  "subject_model": {
+    "version": "1",
+    "topics": [
+      {
+        "id": "fertilisation",
+        "label": "Düngung und Nährstoffe"
+      },
+      {
+        "id": "plant_protection",
+        "label": "Pflanzenschutz"
+      },
+      {
+        "id": "mowing",
+        "label": "Mahd und Schnitt"
+      },
+      {
+        "id": "grazing",
+        "label": "Beweidung"
+      },
+      {
+        "id": "livestock_husbandry",
+        "label": "Tierhaltung und Tierbesatz"
+      },
+      {
+        "id": "pond_management",
+        "label": "Teiche und Fischbesatz"
+      },
+      {
+        "id": "tree_management",
+        "label": "Bäume und Streuobst"
+      },
+      {
+        "id": "hedge_management",
+        "label": "Hecken und Gehölze"
+      },
+      {
+        "id": "soil_management",
+        "label": "Bodenbearbeitung und Bodenschutz"
+      },
+      {
+        "id": "sowing",
+        "label": "Aussaat und Begrünung"
+      },
+      {
+        "id": "crop_management",
+        "label": "Kulturen und Fruchtfolge"
+      },
+      {
+        "id": "grassland_management",
+        "label": "Grünlanderhalt und Umbruch"
+      },
+      {
+        "id": "fallow_management",
+        "label": "Brache und Stilllegung"
+      },
+      {
+        "id": "harvest_management",
+        "label": "Ernte und Aufwuchsverwertung"
+      },
+      {
+        "id": "habitat_conservation",
+        "label": "Lebensräume und Artenschutz"
+      },
+      {
+        "id": "water_management",
+        "label": "Gewässer und Wasserhaushalt"
+      },
+      {
+        "id": "spatial_distances",
+        "label": "Abstände und Abstandszonen"
+      },
+      {
+        "id": "terrain",
+        "label": "Hangneigung und Höhenlage"
+      },
+      {
+        "id": "area_geometry",
+        "label": "Flächen, Breiten und Längen"
+      },
+      {
+        "id": "land_use",
+        "label": "Nutzungsarten und Flächenkulissen"
+      },
+      {
+        "id": "organic_farming",
+        "label": "Ökologischer Landbau"
+      },
+      {
+        "id": "machinery",
+        "label": "Technik und Geräte"
+      },
+      {
+        "id": "management_timing",
+        "label": "Bewirtschaftungszeiten und Ruhezeiten"
+      },
+      {
+        "id": "commitment",
+        "label": "Verpflichtung und Laufzeit"
+      },
+      {
+        "id": "eligibility",
+        "label": "Antragsberechtigung und Betrieb"
+      },
+      {
+        "id": "applications",
+        "label": "Anträge und Bewilligung"
+      },
+      {
+        "id": "documentation",
+        "label": "Nachweise, Meldungen und Aufzeichnungen"
+      },
+      {
+        "id": "approvals",
+        "label": "Beratung und Genehmigungen"
+      },
+      {
+        "id": "payments",
+        "label": "Prämien, Beträge und Ausgaben"
+      },
+      {
+        "id": "funding_combinations",
+        "label": "Kombinationen und Grundleistungen"
+      },
+      {
+        "id": "controls",
+        "label": "Kontrollen und Prüfungen"
+      },
+      {
+        "id": "funding_reductions",
+        "label": "Kürzungen und Förderfolgen"
+      },
+      {
+        "id": "legal_sanctions",
+        "label": "Strafrechtliche Ausschlussgrenzen"
+      },
+      {
+        "id": "legal_framework",
+        "label": "Rechtsgrundlagen und Begriffsbestimmungen"
+      },
+      {
+        "id": "temporal_details",
+        "label": "Weitere Termine und Zeitangaben"
+      },
+      {
+        "id": "quantitative_details",
+        "label": "Weitere Mengen und Anteile"
+      },
+      {
+        "id": "other",
+        "label": "Weitere Originalbezüge"
+      }
+    ],
+    "actions": [
+      {
+        "id": "fertilise",
+        "label": "Düngen"
+      },
+      {
+        "id": "lime",
+        "label": "Kalken"
+      },
+      {
+        "id": "apply_pesticides",
+        "label": "Pflanzenschutzmittel einsetzen"
+      },
+      {
+        "id": "mow",
+        "label": "Mähen"
+      },
+      {
+        "id": "graze",
+        "label": "Beweiden"
+      },
+      {
+        "id": "sow",
+        "label": "Aussäen"
+      },
+      {
+        "id": "harvest",
+        "label": "Ernten"
+      },
+      {
+        "id": "mulch",
+        "label": "Mulchen"
+      },
+      {
+        "id": "remove_cuttings",
+        "label": "Mähgut abfahren"
+      },
+      {
+        "id": "till",
+        "label": "Boden bearbeiten"
+      },
+      {
+        "id": "fallow",
+        "label": "Brachlegen"
+      },
+      {
+        "id": "renew_grassland",
+        "label": "Grünland erneuern"
+      },
+      {
+        "id": "stock_fish",
+        "label": "Fische besetzen"
+      },
+      {
+        "id": "feed_animals",
+        "label": "Tiere zufüttern"
+      },
+      {
+        "id": "maintain",
+        "label": "Erhalten"
+      },
+      {
+        "id": "plant",
+        "label": "Pflanzen"
+      },
+      {
+        "id": "document",
+        "label": "Dokumentieren"
+      },
+      {
+        "id": "apply_for_funding",
+        "label": "Förderung beantragen"
+      },
+      {
+        "id": "report",
+        "label": "Melden"
+      },
+      {
+        "id": "drain",
+        "label": "Entwässern"
+      },
+      {
+        "id": "irrigate",
+        "label": "Bewässern"
+      },
+      {
+        "id": "roll",
+        "label": "Walzen"
+      }
+    ],
+    "objects": [
+      {
+        "id": "grass_strip",
+        "label": "Grünstreifen"
+      },
+      {
+        "id": "arable_land",
+        "label": "Ackerfläche"
+      },
+      {
+        "id": "grassland",
+        "label": "Grünland"
+      },
+      {
+        "id": "permanent_grassland",
+        "label": "Dauergrünland"
+      },
+      {
+        "id": "meadow",
+        "label": "Wiese"
+      },
+      {
+        "id": "pasture",
+        "label": "Weidefläche"
+      },
+      {
+        "id": "land_parcel",
+        "label": "Maßnahmenfläche / Feldstück"
+      },
+      {
+        "id": "holding",
+        "label": "Landwirtschaftlicher Betrieb"
+      },
+      {
+        "id": "distance_zone",
+        "label": "Abstandszone"
+      },
+      {
+        "id": "livestock",
+        "label": "Tierbestand"
+      },
+      {
+        "id": "pond",
+        "label": "Teich"
+      },
+      {
+        "id": "fish_stock",
+        "label": "Fischbestand"
+      },
+      {
+        "id": "orchard_tree",
+        "label": "Streuobstbaum"
+      },
+      {
+        "id": "tree_stock",
+        "label": "Baumbestand"
+      },
+      {
+        "id": "hedge",
+        "label": "Hecke / Gehölz"
+      },
+      {
+        "id": "reed_bed",
+        "label": "Röhricht"
+      },
+      {
+        "id": "seed_mixture",
+        "label": "Saatgutmischung"
+      },
+      {
+        "id": "soil",
+        "label": "Boden"
+      },
+      {
+        "id": "crop_stand",
+        "label": "Pflanzenbestand"
+      },
+      {
+        "id": "main_crop",
+        "label": "Hauptfruchtart"
+      },
+      {
+        "id": "fertiliser",
+        "label": "Düngemittel"
+      },
+      {
+        "id": "plant_protection_product",
+        "label": "Pflanzenschutzmittel"
+      },
+      {
+        "id": "funding_application",
+        "label": "Förderantrag"
+      },
+      {
+        "id": "administrative_record",
+        "label": "Aufzeichnung / Nachweis"
+      },
+      {
+        "id": "payment",
+        "label": "Zuwendung / Zahlung"
+      },
+      {
+        "id": "machine",
+        "label": "Maschine / Gerät"
+      },
+      {
+        "id": "person",
+        "label": "Person"
+      },
+      {
+        "id": "feed",
+        "label": "Futtermittel"
+      }
+    ],
+    "properties": [
+      {
+        "id": "distance",
+        "label": "Abstand"
+      },
+      {
+        "id": "slope",
+        "label": "Hangneigung"
+      },
+      {
+        "id": "height",
+        "label": "Höhe"
+      },
+      {
+        "id": "width",
+        "label": "Breite"
+      },
+      {
+        "id": "length_extent",
+        "label": "Länge"
+      },
+      {
+        "id": "area_size",
+        "label": "Flächengröße"
+      },
+      {
+        "id": "share",
+        "label": "Anteil"
+      },
+      {
+        "id": "count",
+        "label": "Anzahl"
+      },
+      {
+        "id": "stocking_density",
+        "label": "Besatzdichte"
+      },
+      {
+        "id": "density_per_area",
+        "label": "Anzahl je Fläche"
+      },
+      {
+        "id": "amount",
+        "label": "Geldbetrag"
+      },
+      {
+        "id": "date",
+        "label": "Zeitpunkt"
+      },
+      {
+        "id": "duration",
+        "label": "Dauer"
+      },
+      {
+        "id": "frequency",
+        "label": "Häufigkeit"
+      },
+      {
+        "id": "mass",
+        "label": "Masse"
+      },
+      {
+        "id": "species_count",
+        "label": "Artenzahl"
+      },
+      {
+        "id": "composition",
+        "label": "Zusammensetzung"
+      },
+      {
+        "id": "soil_quality",
+        "label": "Ertragsmesszahl"
+      },
+      {
+        "id": "growth_capability",
+        "label": "Wuchseigenschaft"
+      },
+      {
+        "id": "technical_capability",
+        "label": "Technische Eignung"
+      },
+      {
+        "id": "circumference",
+        "label": "Umfang"
+      }
+    ],
+    "references": [
+      {
+        "id": "bank_top",
+        "label": "Böschungsoberkante"
+      },
+      {
+        "id": "water_body",
+        "label": "Gewässer"
+      },
+      {
+        "id": "sea_level",
+        "label": "Meeresspiegel (NN)"
+      },
+      {
+        "id": "ground_level",
+        "label": "Bodenoberfläche"
+      }
+    ]
+  },
+  "filter_vocabulary": {
+    "dimensions": [
+      {
+        "id": "animal_count",
+        "label": "Tierzahl",
+        "aliases": []
+      },
+      {
+        "id": "livestock_units",
+        "label": "Großvieheinheiten",
+        "aliases": [
+          "animal_equivalent"
+        ]
+      },
+      {
+        "id": "area",
+        "label": "Fläche",
+        "aliases": []
+      },
+      {
+        "id": "stocking_density",
+        "label": "Besatzdichte",
+        "aliases": []
+      },
+      {
+        "id": "date",
+        "label": "Datum",
+        "aliases": []
+      },
+      {
+        "id": "duration",
+        "label": "Dauer",
+        "aliases": []
+      },
+      {
+        "id": "percentage",
+        "label": "Anteil",
+        "aliases": []
+      },
+      {
+        "id": "length",
+        "label": "Länge / Breite",
+        "aliases": []
+      },
+      {
+        "id": "count",
+        "label": "Anzahl",
+        "aliases": []
+      },
+      {
+        "id": "frequency",
+        "label": "Häufigkeit",
+        "aliases": []
+      },
+      {
+        "id": "nutrient",
+        "label": "Nährstoffmenge",
+        "aliases": []
+      },
+      {
+        "id": "mass",
+        "label": "Masse",
+        "aliases": []
+      },
+      {
+        "id": "volume",
+        "label": "Volumen",
+        "aliases": []
+      },
+      {
+        "id": "crop_species_count",
+        "label": "Zahl der Hauptfruchtarten",
+        "aliases": [
+          "crop_count"
+        ]
+      },
+      {
+        "id": "soil_quality",
+        "label": "Ertragsmesszahl",
+        "aliases": []
+      },
+      {
+        "id": "application_count",
+        "label": "Zahl der Anträge",
+        "aliases": []
+      },
+      {
+        "id": "funding_amount",
+        "label": "Mindestförderbetrag",
+        "aliases": []
+      },
+      {
+        "id": "investment_amount",
+        "label": "Investitionsbetrag",
+        "aliases": []
+      },
+      {
+        "id": "distance",
+        "label": "Entfernung",
+        "aliases": []
+      },
+      {
+        "id": "calendar_year",
+        "label": "Kalenderjahr eines Vorgangs",
+        "aliases": []
+      },
+      {
+        "id": "administrative_publication",
+        "label": "Veröffentlichung von Förderangaben",
+        "aliases": []
+      },
+      {
+        "id": "width_ratio",
+        "label": "Breitenverhältnis",
+        "aliases": []
+      },
+      {
+        "id": "area_share",
+        "label": "Flächenanteil",
+        "aliases": []
+      },
+      {
+        "id": "density",
+        "label": "Dichte / Aufwand je Fläche",
+        "aliases": []
+      },
+      {
+        "id": "grant_amount",
+        "label": "Zuwendungsbetrag",
+        "aliases": []
+      },
+      {
+        "id": "machine_capability",
+        "label": "Technische Eignung der Maschine",
+        "aliases": []
+      },
+      {
+        "id": "manure_equivalent_density",
+        "label": "Wirtschaftsdünger je Fläche",
+        "aliases": []
+      },
+      {
+        "id": "manure_reference_stocking",
+        "label": "Tierbesatz als Bezug für Wirtschaftsdünger",
+        "aliases": []
+      },
+      {
+        "id": "mass_per_area",
+        "label": "Menge je Fläche",
+        "aliases": []
+      },
+      {
+        "id": "organism_density",
+        "label": "Nützlinge je Fläche",
+        "aliases": []
+      },
+      {
+        "id": "payment_threshold",
+        "label": "Zahlungsgrenze",
+        "aliases": []
+      },
+      {
+        "id": "quantity",
+        "label": "Menge",
+        "aliases": []
+      },
+      {
+        "id": "species_growth_capability",
+        "label": "Wuchseigenschaft der Art",
+        "aliases": []
+      },
+      {
+        "id": "tree_density",
+        "label": "Baumdichte",
+        "aliases": []
+      },
+      {
+        "id": "employee_count",
+        "label": "Beschäftigtenzahl",
+        "aliases": []
+      },
+      {
+        "id": "feed_composition",
+        "label": "Futterzusammensetzung",
+        "aliases": []
+      },
+      {
+        "id": "fertilizer_composition",
+        "label": "Düngemittelzusammensetzung",
+        "aliases": []
+      },
+      {
+        "id": "money",
+        "label": "Geldbetrag",
+        "aliases": []
+      },
+      {
+        "id": "nutrient_application",
+        "label": "Nährstoffausbringung",
+        "aliases": []
+      },
+      {
+        "id": "payment_discrepancy",
+        "label": "Abweichung beim Zahlungsbetrag",
+        "aliases": []
+      },
+      {
+        "id": "payment_rate",
+        "label": "Fördersatz",
+        "aliases": []
+      },
+      {
+        "id": "payment_reduction",
+        "label": "Kürzung der Zahlung",
+        "aliases": []
+      },
+      {
+        "id": "slope",
+        "label": "Hangneigung",
+        "aliases": []
+      },
+      {
+        "id": "payment_area_band",
+        "label": "Flächenstaffel der Zahlung",
+        "aliases": []
+      },
+      {
+        "id": "payment_deduction",
+        "label": "Prämienabzug",
+        "aliases": []
+      },
+      {
+        "id": "planting_year",
+        "label": "Pflanzjahr",
+        "aliases": []
+      },
+      {
+        "id": "payment_amount",
+        "label": "Prämienbetrag",
+        "aliases": []
+      },
+      {
+        "id": "legal_penalty_amount",
+        "label": "Geldbußenschwelle für Förderausschluss",
+        "aliases": []
+      },
+      {
+        "id": "legal_penalty_duration",
+        "label": "Dauer einer Freiheitsstrafe als Ausschlussgrenze",
+        "aliases": []
+      },
+      {
+        "id": "legal_penalty_count",
+        "label": "Anzahl Tagessätze als Ausschlussgrenze",
+        "aliases": []
+      },
+      {
+        "id": "control_share",
+        "label": "Kontrollanteil",
+        "aliases": []
+      },
+      {
+        "id": "width",
+        "label": "Streifenbreite",
+        "aliases": []
+      },
+      {
+        "id": "canopy_share",
+        "label": "Beschirmungsanteil",
+        "aliases": []
+      },
+      {
+        "id": "sanction_rate",
+        "label": "Sanktionssatz",
+        "aliases": []
+      },
+      {
+        "id": "action",
+        "label": "Tätigkeiten",
+        "aliases": []
+      },
+      {
+        "id": "category",
+        "label": "Kategorien / Merkmale",
+        "aliases": []
+      }
+    ],
+    "animals": [
+      {
+        "id": "sheep",
+        "label": "Schaf",
+        "aliases": [
+          "Schaf",
+          "Schafe"
+        ],
+        "parents": []
+      },
+      {
+        "id": "mother_sheep",
+        "label": "Mutterschaf",
+        "aliases": [
+          "Mutterschaf",
+          "Mutterschafe",
+          "ewe",
+          "ewes"
+        ],
+        "parents": [
+          "sheep"
+        ]
+      },
+      {
+        "id": "goat",
+        "label": "Ziege",
+        "aliases": [
+          "Ziege",
+          "Ziegen"
+        ],
+        "parents": []
+      },
+      {
+        "id": "mother_goat",
+        "label": "Mutterziege",
+        "aliases": [
+          "Mutterziege",
+          "Mutterziegen"
+        ],
+        "parents": [
+          "goat"
+        ]
+      },
+      {
+        "id": "cattle",
+        "label": "Rind",
+        "aliases": [
+          "Rind",
+          "Rinder"
+        ],
+        "parents": []
+      },
+      {
+        "id": "dairy_cow",
+        "label": "Milchkuh",
+        "aliases": [
+          "Milchkuh",
+          "Milchkühe"
+        ],
+        "parents": [
+          "cattle"
+        ]
+      },
+      {
+        "id": "suckler_cow",
+        "label": "Mutterkuh",
+        "aliases": [
+          "Mutterkuh",
+          "Mutterkühe"
+        ],
+        "parents": [
+          "cattle"
+        ]
+      },
+      {
+        "id": "horse",
+        "label": "Pferd",
+        "aliases": [
+          "Pferd",
+          "Pferde"
+        ],
+        "parents": []
+      },
+      {
+        "id": "donkey",
+        "label": "Esel",
+        "aliases": [
+          "Esel"
+        ],
+        "parents": []
+      },
+      {
+        "id": "water_buffalo",
+        "label": "Wasserbüffel",
+        "aliases": [
+          "buffalo",
+          "Wasserbüffel",
+          "Wasserbueffel"
+        ],
+        "parents": []
+      },
+      {
+        "id": "camel",
+        "label": "Kamelartige",
+        "aliases": [
+          "Kamelartige",
+          "Kamelartigen"
+        ],
+        "parents": []
+      },
+      {
+        "id": "fish",
+        "label": "Fisch",
+        "aliases": [
+          "Fisch",
+          "Fische"
+        ],
+        "parents": []
+      },
+      {
+        "id": "carp",
+        "label": "Karpfen",
+        "aliases": [
+          "Karpfen"
+        ],
+        "parents": [
+          "fish"
+        ]
+      },
+      {
+        "id": "tench",
+        "label": "Schleie",
+        "aliases": [
+          "Schleie",
+          "Schleien"
+        ],
+        "parents": [
+          "fish"
+        ]
+      },
+      {
+        "id": "bee",
+        "label": "Biene",
+        "aliases": [
+          "Biene",
+          "Bienen"
+        ],
+        "parents": []
+      },
+      {
+        "id": "pig",
+        "label": "Schwein",
+        "aliases": [
+          "Schwein",
+          "Schweine"
+        ],
+        "parents": []
+      }
+    ],
+    "units": [
+      {
+        "id": "ha",
+        "label": "ha",
+        "aliases": []
+      },
+      {
+        "id": "ar",
+        "label": "ar",
+        "aliases": []
+      },
+      {
+        "id": "m2",
+        "label": "m²",
+        "aliases": [
+          "m²"
+        ]
+      },
+      {
+        "id": "head",
+        "label": "Tiere",
+        "aliases": [
+          "animal"
+        ]
+      },
+      {
+        "id": "rgv",
+        "label": "RGV",
+        "aliases": [
+          "RGV",
+          "RGVE",
+          "rgve"
+        ]
+      },
+      {
+        "id": "gv",
+        "label": "GV",
+        "aliases": [
+          "GV",
+          "GVE",
+          "gve"
+        ]
+      },
+      {
+        "id": "rgv/ha",
+        "label": "RGV/ha",
+        "aliases": [
+          "RGV/ha",
+          "RGVE/ha",
+          "rgve/ha"
+        ]
+      },
+      {
+        "id": "gv/ha",
+        "label": "GV/ha",
+        "aliases": [
+          "GV/ha",
+          "GVE/ha",
+          "gve/ha"
+        ]
+      },
+      {
+        "id": "tree",
+        "label": "Bäume",
+        "aliases": []
+      },
+      {
+        "id": "m",
+        "label": "m",
+        "aliases": []
+      },
+      {
+        "id": "cm",
+        "label": "cm",
+        "aliases": []
+      },
+      {
+        "id": "mm",
+        "label": "mm",
+        "aliases": []
+      },
+      {
+        "id": "km",
+        "label": "km",
+        "aliases": []
+      },
+      {
+        "id": "operation",
+        "label": "Betrieb",
+        "aliases": []
+      },
+      {
+        "id": "percent",
+        "label": "%",
+        "aliases": [
+          "%"
+        ]
+      },
+      {
+        "id": "cost",
+        "label": "Förderfähige Kosten",
+        "aliases": []
+      },
+      {
+        "id": "day",
+        "label": "Tage",
+        "aliases": []
+      },
+      {
+        "id": "week",
+        "label": "Wochen",
+        "aliases": []
+      },
+      {
+        "id": "month",
+        "label": "Monate",
+        "aliases": []
+      },
+      {
+        "id": "year",
+        "label": "Jahre",
+        "aliases": []
+      },
+      {
+        "id": "date",
+        "label": "Datum",
+        "aliases": []
+      },
+      {
+        "id": "count",
+        "label": "Stück",
+        "aliases": []
+      },
+      {
+        "id": "hour",
+        "label": "Stunden",
+        "aliases": []
+      },
+      {
+        "id": "minute",
+        "label": "Minuten",
+        "aliases": []
+      },
+      {
+        "id": "kg/ha",
+        "label": "kg/ha",
+        "aliases": []
+      },
+      {
+        "id": "kgN/ha",
+        "label": "kg N/ha",
+        "aliases": []
+      },
+      {
+        "id": "t/ha",
+        "label": "t/ha",
+        "aliases": []
+      },
+      {
+        "id": "m3",
+        "label": "m³",
+        "aliases": [
+          "m³"
+        ]
+      },
+      {
+        "id": "l",
+        "label": "Liter",
+        "aliases": []
+      },
+      {
+        "id": "tree/ha",
+        "label": "Bäume/ha",
+        "aliases": []
+      },
+      {
+        "id": "head/ha",
+        "label": "Tiere/ha",
+        "aliases": []
+      },
+      {
+        "id": "head/100m2",
+        "label": "Tiere/100 m²",
+        "aliases": []
+      },
+      {
+        "id": "kg",
+        "label": "kg",
+        "aliases": []
+      },
+      {
+        "id": "t",
+        "label": "t",
+        "aliases": []
+      },
+      {
+        "id": "kg/rgv",
+        "label": "kg/RGV",
+        "aliases": []
+      },
+      {
+        "id": "g/m2",
+        "label": "g/m²",
+        "aliases": []
+      },
+      {
+        "id": "kg/m3",
+        "label": "kg/m³",
+        "aliases": []
+      },
+      {
+        "id": "cut",
+        "label": "Schnitte",
+        "aliases": []
+      },
+      {
+        "id": "event",
+        "label": "Vorgänge",
+        "aliases": []
+      },
+      {
+        "id": "working_day",
+        "label": "Arbeitstage",
+        "aliases": []
+      },
+      {
+        "id": "EUR",
+        "label": "€",
+        "aliases": [
+          "€"
+        ]
+      },
+      {
+        "id": "EMZ",
+        "label": "Ertragsmesszahl (EMZ)",
+        "aliases": []
+      },
+      {
+        "id": "factor",
+        "label": "Faktor",
+        "aliases": []
+      },
+      {
+        "id": "period",
+        "label": "Perioden",
+        "aliases": []
+      },
+      {
+        "id": "summer",
+        "label": "Sommer",
+        "aliases": []
+      },
+      {
+        "id": "crop_species",
+        "label": "Kulturarten",
+        "aliases": []
+      },
+      {
+        "id": "person",
+        "label": "Personen",
+        "aliases": []
+      },
+      {
+        "id": "calendar_year",
+        "label": "Kalenderjahr",
+        "aliases": []
+      },
+      {
+        "id": "daily_fine_unit",
+        "label": "Tagessätze",
+        "aliases": []
+      },
+      {
+        "id": "kg_P2O5/ha/year",
+        "label": "kg P₂O₅/ha/Jahr",
+        "aliases": []
+      },
+      {
+        "id": "kg_N/ha/year",
+        "label": "kg N/ha/Jahr",
+        "aliases": []
+      },
+      {
+        "id": "kg_N/year",
+        "label": "kg N/Jahr",
+        "aliases": []
+      },
+      {
+        "id": "EUR/year",
+        "label": "€/Jahr",
+        "aliases": []
+      },
+      {
+        "id": "EUR/ha/year",
+        "label": "€/ha/Jahr",
+        "aliases": []
+      },
+      {
+        "id": "EUR/ha",
+        "label": "€/ha",
+        "aliases": []
+      },
+      {
+        "id": "EUR/m2",
+        "label": "€/m²",
+        "aliases": []
+      },
+      {
+        "id": "EUR/tree",
+        "label": "€/Baum",
+        "aliases": []
+      },
+      {
+        "id": "month_day",
+        "label": "Kalendertag (ohne Jahr)",
+        "aliases": []
+      }
+    ]
+  }
 }
