@@ -49,3 +49,21 @@ body.resizing-source-rows,body.resizing-source-rows *{cursor:row-resize!importan
 }
 @media(prefers-reduced-motion:reduce){.source-workspace *{scroll-behavior:auto!important}}
 @media print{.source-workspace-host{display:none!important}}
+
+/* Navigable, viewport-fixed guides for every source of the selected fact.
+   They sit outside the scrollable PDF pages, so they never require a canvas. */
+.pdf-viewport{position:relative;display:flex;flex:1 1 auto;min-width:0;min-height:0;overflow:hidden}
+.pdf-viewport>.pdf-scroll{flex:1 1 auto;min-width:0;min-height:0}
+.pdf-target-overlay{position:absolute;inset:0;z-index:10;pointer-events:none;overflow:hidden}
+.pdf-target-guide{position:absolute;z-index:1;pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;cursor:pointer;font-family:inherit;line-height:1.15;touch-action:manipulation}
+.pdf-target-guide-edge{transform:translate(-50%,-50%);width:35px;height:35px;border:1px solid #fff8de;border-radius:12px;background:#99610a;color:#fff;box-shadow:0 2px 8px #182d3d55,0 0 0 1px #9d6b2180}
+.pdf-target-guide-edge:hover{background:#744906;box-shadow:0 3px 13px #182d3d80,0 0 0 2px #ffce66}
+.pdf-target-guide-edge .pdf-target-arrow{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transform:rotate(var(--pdf-target-angle,0rad));transition:transform .08s linear}
+.pdf-target-count{position:absolute;top:-7px;right:-8px;min-width:19px;height:19px;padding:2px 4px;display:grid;place-items:center;border:1px solid #fff;background:#f4bb40;color:#46310b;border-radius:12px;font-size:10px;font-weight:800;line-height:1}
+.pdf-target-guide-label{max-width:calc(100% - 10px);min-height:22px;gap:5px;padding:4px 7px;border:1px solid #dfa933;border-radius:6px;background:#19384c;color:#fff;box-shadow:0 1px 5px #0d1c2980;font-size:11px;font-weight:650;white-space:nowrap}
+.pdf-target-guide-label:hover{background:#102a3b;border-color:#ffd275}
+.pdf-target-label-dot{width:7px;height:7px;flex:0 0 auto;border-radius:50%;background:#ffd16c;box-shadow:0 0 0 2px #ffd16c38}
+.pdf-target-label-page{font-weight:500;color:#e7c98a}
+.pdf-target-overlay .pdf-target-guide:focus-visible{outline:3px solid #1977ba;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.pdf-target-guide-edge .pdf-target-arrow{transition:none}}
+@media print{.pdf-target-overlay{display:none}}

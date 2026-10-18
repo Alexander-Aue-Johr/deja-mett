@@ -46,15 +46,6 @@ var/
 
 /docs/audit_*/*tests*.txt
 
-# Authored review sidecar: not a generated canonical copy
-!/web/data/
-/web/data/*
-!/web/data/canonical/
-/web/data/canonical/*
-!/web/data/canonical/review/
-/web/data/canonical/review/*
-!/web/data/canonical/review/assignment-review.json
-
 # Private import and history-rewrite evidence
 /docs/HISTORY_IMPORT.json
 /docs/HISTORY_VALIDATION.json

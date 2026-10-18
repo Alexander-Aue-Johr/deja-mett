@@ -18,15 +18,13 @@ import webbrowser
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit, unquote
 from tools.build_catalog import build, load_catalogue, validate
-from tools.review_feedback import FeedbackStore, ReviewFeedbackMixin
-import json
 
 ROOT = Path(__file__).resolve().parent
 for extension, media_type in [('.mjs', 'text/javascript'), ('.wasm', 'application/wasm'), ('.pdf', 'application/pdf')]:
     mimetypes.add_type(media_type, extension)
 
 
-class Handler(ReviewFeedbackMixin, http.server.SimpleHTTPRequestHandler):
+class Handler(http.server.SimpleHTTPRequestHandler):
     def guess_type(self, path):
         content_type = super().guess_type(path)
         if content_type.startswith('text/') or content_type in ['application/json', 'application/javascript', 'application/manifest+json', 'image/svg+xml']:
@@ -55,10 +53,15 @@ class Handler(ReviewFeedbackMixin, http.server.SimpleHTTPRequestHandler):
         if target.is_dir() and not any((target / name).is_file() for name in ('index.html', 'index.htm')):
             self.send_error(404, 'Directory listings are disabled')
             return None
+        # Release archives may preserve file timestamps and sizes. Revalidating
+        # cached modules by Last-Modified can then mix incompatible releases.
+        if target.suffix.lower() in {'.html', '.htm', '.js', '.mjs', '.css'}:
+            if 'If-Modified-Since' in self.headers:
+                del self.headers['If-Modified-Since']
         return super().send_head()
 
     def end_headers(self):
-        self.send_header('Cache-Control', 'no-cache')
+        self.send_header('Cache-Control', 'no-store')
         self.send_header('X-Content-Type-Options', 'nosniff')
         self.send_header('Referrer-Policy', 'no-referrer')
         super().end_headers()
@@ -165,25 +168,8 @@ def normalize_public_url(value):
     return urlunsplit((public.scheme, public.netloc, path, '', ''))
 
 
-def resolved_within(path, parent):
-    """Equivalent containment guard for Python >= 3.8, including symlinks."""
-    try:
-        Path(path).resolve().relative_to(Path(parent).resolve())
-        return True
-    except ValueError:
-        return False
 
 
-def feedback_cluster_registry(review):
-    # Flat groups remain as a stable import contract. Display groups may split a
-    # former cluster by preference. Carry its prior feedback into both subsets.
-    if review.get('preference_groups'):
-        clusters = [c for p in review['preference_groups'] for g in p['groups']
-                    for code in g['codes'] for c in code['clusters']]
-    else:
-        clusters = [c for g in review['groups'] for code in g['codes'] for c in code['clusters']]
-    aliases = {c['id']: c['legacy_id'] for c in clusters if c.get('legacy_id')}
-    return [c['id'] for c in clusters], aliases
 
 
 def main(argv=None):
@@ -197,7 +183,6 @@ def main(argv=None):
     parser.add_argument('--tls-cert', default=os.environ.get('DEJA_METT_TLS_CERT'), help='PEM-Zertifikat samt Zwischenzertifikaten (HTTPS)')
     parser.add_argument('--tls-key', default=os.environ.get('DEJA_METT_TLS_KEY'), help='Passender privater PEM-Schlüssel, außerhalb von web/')
     parser.add_argument('--public-url', default=os.environ.get('DEJA_METT_PUBLIC_URL'), help='Optionale Browseradresse mit dem Zertifikats-Hostnamen; ändert nicht die Bind-Adresse')
-    parser.add_argument('--feedback-file', default=os.environ.get('DEJA_METT_FEEDBACK_FILE'), help='Separate private JSON-Datei für Kommentare (Standard: var/review-comments.json)')
     args = parser.parse_args(argv)
     if not 0 <= args.port <= 65535:
         parser.error('--port muss zwischen 0 und 65535 liegen')
@@ -228,19 +213,6 @@ def main(argv=None):
     except (ValueError, OSError) as error:
         print('Start fehlgeschlagen: ' + str(error), file=sys.stderr)
         return 1
-    feedback_path = Path(args.feedback_file).expanduser().resolve() if args.feedback_file else ROOT / 'var' / 'review-comments.json'
-    for forbidden in (ROOT / 'web', ROOT / 'data'):
-        if resolved_within(feedback_path, forbidden):
-            server.server_close()
-            print('Kommentardatei muss außerhalb von web/ und data/ liegen.', file=sys.stderr)
-            return 1
-    review_path = ROOT / 'web/data/canonical/review/assignment-review.json'
-    if review_path.exists():
-        review = json.loads(review_path.read_text(encoding='utf-8'))
-        ids, aliases = feedback_cluster_registry(review)
-        server.feedback_store = FeedbackStore(feedback_path, ids, cluster_aliases=aliases)
-    public = urlsplit(args.public_url or '')
-    server.feedback_public_origin = urlunsplit((public.scheme, public.netloc, '', '', '')) if public.netloc else ''
     server.verbose = args.verbose
     port = server.server_address[1]
     browse_host = '127.0.0.1' if args.host in ('0.0.0.0', '::') else args.host
