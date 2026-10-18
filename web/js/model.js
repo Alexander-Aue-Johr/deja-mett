@@ -1,4 +1,6 @@
 /** Pure catalogue queries. Monetary bases and biological units remain distinct. */
+import {prepareRequirementScopes} from './requirement-scope.js';
+export {requirementScope,partitionRequirements,REQUIREMENT_SCOPE_LABELS,REQUIREMENT_SCOPE_ORDER,activateRequirementTab} from './requirement-scope.js';
 export {factText,structuredRuleText,requirementStructuredView,evaluateAst,astFactIds,ruleFactIds} from './semantics.js';
 export const DE = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 2 });
 export const UNIT_LABELS = { ha:'ha', ar:'ar', m2:'m²', head:'Tiere / Stück', animal:'Tier', rgv:'RGV', gv:'GV', 'rgv/ha':'RGV/ha', 'gv/ha':'GV/ha', tree:'Baum', m:'m', cm:'cm', mm:'mm', km:'km', operation:'Betrieb', percent:'%', cost:'förderfähige Kosten', day:'Tage', week:'Wochen', month:'Monate', year:'Jahre', date:'Datum', count:'Stück', hour:'Stunden', minute:'Minuten', 'kg/ha':'kg/ha', 'kgN/ha':'kg N/ha', 't/ha':'t/ha', m3:'m³', l:'Liter', 'tree/ha':'Bäume/ha', 'head/ha':'Tiere/ha', 'head/100m2':'Tiere/100 m²', kg:'kg', t:'t', 'kg/rgv':'kg/RGV', 'g/m2':'g/m²', 'kg/m3':'kg/m³', 'cut':'Schnitte', 'event':'Vorgänge', working_day:'Arbeitstage', EUR:'€', EMZ:'EMZ' };
@@ -111,13 +113,14 @@ export function filterMeasures(measures, f) {
 export function prepareCatalogue(data) {
  const requirementMap=new Map((data.requirements||[]).map(r=>[r.id,r]));
  const measures=data.measures.map(m=>({...m,requirements:m.requirements||(m.requirement_ids||[]).map(id=>requirementMap.get(id)).filter(Boolean),payments:m.payments||[],classifications:m.classifications||[],quality_notes:m.quality_notes||[]}));
+ const applicability=prepareRequirementScopes(data,measures);
  for(const m of measures) m._search=norm([m.title,m.code,m.program,m.summary,...m.requirements.map(r=>r.text),...m.payments.map(p=>p.label),...m.classifications.flatMap(c=>c.class_ids||[])].join(' '));
  const byId=new Map(measures.map(m=>[m.id,m]));
  const byDoc=new Map(data.documents.map(d=>[d.id,d]));
  const annotations=new Map(data.annotations.map(a=>[a.id,a]));
  const related=new Map(measures.map(m=>[m.id,[]]));
  for(const r of data.relations){ if(related.has(r.from))related.get(r.from).push(r);if(r.to!==r.from&&related.has(r.to))related.get(r.to).push(r); }
- return {...data,measures,byId,byDoc,annotationById:annotations,related};
+ return {...data,measures,byId,byDoc,annotationById:annotations,related,applicability};
 }
 export function relationCategory(catalogue,currentId,ownerId) {
  if(ownerId===currentId)return 'current';

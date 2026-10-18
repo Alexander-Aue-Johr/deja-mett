@@ -1,0 +1,23 @@
+{
+  "version": "5.0.0",
+  "reviewed_at": "2026-10-08",
+  "reviewer": "ChatGPT",
+  "method": "pdf_assignment_audit_v5",
+  "documents": 18,
+  "physical_pages": 306,
+  "pages_textually_reviewed": 306,
+  "pages_visually_reviewed": 70,
+  "verified_duplicate_pages": 14,
+  "coverage_note": "Alle physischen Seiten erneut gelesen; noch unmarkierte Textzeilen und Tabellenzellen gezielt abgeglichen. Quellenzuordnung, Geltungsbereich, Einzelprüfung und Formalisierungsgrad bleiben getrennte Aussagen. Nicht zugeordnete Editions-/externe Matrixreste sind im detaillierten Seitenprotokoll lokalisiert.",
+  "page_ledger": "docs/audit_v5/page_ledger.json",
+  "report": "docs/DATENPRUEFUNG_V5.md",
+  "applicability": "data/requirement_applicability.json",
+  "limits": [
+    "Offene historische bzw. externe Kombinationstabellenreste werden nicht durch unbelegte Zuordnungen zu vorhandenen Maßnahmen geschlossen.",
+    "Übersichts-Teilfassungen enthalten nur in ihrer jeweiligen Ausgabe belegte Angaben; fehlende Detailmerkblätter bleiben fehlende Eingaben.",
+    "Seitensichtung ist keine pauschale atomare Nachprüfung jedes unveränderten Altfakts oder jeder früheren Bounding Box.",
+    "Geometrische Markierungsabdeckung ist kein Nachweis semantischer oder rechtlicher Vollständigkeit.",
+    "Strukturierte Fakten unterstützen die Suche; komplexe Rechtsfolgen, Ermessensentscheidungen und unklare Ausnahmen bleiben als Quelltext und Prüfentscheidung nachvollziehbar.",
+    "Die bereitgestellten historischen Ausgaben belegen keinen gegenwärtigen Rechtsstand; CAPRI-/JRC-Zuordnungen bleiben fachliche Vorschläge."
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "by-2007-zw1-zw9-2012-2016",
+  "region": "BY",
+  "period_id": "p2007",
+  "edition": "20.12.2011 · Übersicht Verpflichtungszeitraum 2012–2016",
+  "program": "VNP/EA",
+  "code": "ZW1–ZW9",
+  "title": "Naturschonende standortspezifische Wiesenbewirtschaftung – Übersichtsgruppe",
+  "summary": "Naturschonende standortspezifische Wiesenbewirtschaftung – Übersichtsgruppe. Nur die ausdrücklich enthaltene Übersichtsfassung ist erfasst.",
+  "family_id": "by-overview-zw1-zw9",
+  "payments": [
+    {
+      "id": "by-2007-zw1-zw9-2012-2016-p1",
+      "label": "Förderspanne der gesamten Codegruppe",
+      "amount": null,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "unspecified",
+      "kind": "reference",
+      "conditions": "Übersichtsfassung; Zahlungszeitraum nicht ausdrücklich benannt.",
+      "source_refs": [
+        "audit-v5-byh-a-2a5549eea70f4fed"
+      ],
+      "display_text": "40–870 €/ha · Spanne der Codegruppe; Einzelraten nicht ausgewiesen"
+    }
+  ],
+  "classifications": [],
+  "classification_hints": {
+    "capri": [],
+    "jrc_practices": []
+  },
+  "source_documents": [
+    "doc-03"
+  ],
+  "title_source_refs": [
+    "audit-v5-byh-a-8db832f825b51a6c"
+  ],
+  "code_source_refs": [
+    "audit-v5-byh-a-8db832f825b51a6c"
+  ],
+  "summary_source_refs": [
+    "audit-v5-byh-a-8db832f825b51a6c"
+  ],
+  "requirement_ids": [
+    "req-v5-byh-overview-43-zw1-zw9",
+    "req-v5-byh-2012-overview-title",
+    "req-v5-byh-2012-overview-goals-meadows",
+    "req-v5-byh-2012-overview-addon-logic-meadows"
+  ],
+  "status": "recorded",
+  "record_scope": "edition_reference",
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Nur durch die beigefügte Maßnahmenübersicht dieser Ausgabe belegt. Das zugehörige vollständige Merkblatt fehlt; Auflagen, Klassifikationen und Kombinationsdetails anderer Fassungen wurden nicht übernommen.",
+    "Die Übersicht nennt die Einheit der Prämie, aber keinen ausdrücklichen Zahlungszeitraum. Der Periodenbezug bleibt deshalb unspecified.",
+    "Die Quelle benennt nur eine Codegruppe und deren gesamte Förderspanne, keine eindeutige Zuordnung zu einzelnen Codes. Keine Einzelvariante oder Einzelrate aus einer älteren Ausgabe ergänzt."
+  ],
+  "payment_information": {
+    "status": "range_only",
+    "amount_min": 40,
+    "amount_max": 870,
+    "currency": "EUR",
+    "unit": "ha",
+    "reason": "Einzelraten der in der Übersicht zusammengefassten Codes fehlen."
+  }
+}

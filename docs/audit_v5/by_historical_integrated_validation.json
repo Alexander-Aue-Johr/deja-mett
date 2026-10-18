@@ -1,0 +1,76 @@
+{
+  "method": "pdf_assignment_audit_v5",
+  "verification_mode": "recorded_integrated_state",
+  "status": "passed",
+  "canonical_files_written": [],
+  "checks": [
+    "Composed catalogue validates without errors",
+    "Historical applicability proposal validates without errors",
+    "Recorded application and all stable staged contents/link deltas agree after locator regeneration",
+    "doc-02 supplied PDF hash unchanged",
+    "doc-03 supplied PDF hash unchanged",
+    "doc-04 supplied PDF hash unchanged",
+    "Every historical measure/requirement link has exactly one evidence-backed scope",
+    "No measure parent was invented from combinability or repeated ownership",
+    "All 106 supplied historical pages have line/position review records",
+    "No unexplained residual source passage in the audited PDFs",
+    "Every unassigned editorial/layout line has a position and an individual reason",
+    "59 overview references remain explicitly partial edition records",
+    "No CAPRI/JRC classifications copied from another edition",
+    "Overview reference requirements use only their own supplied overview, not earlier detail leaflets",
+    "An unstated payment period is not invented in overview rates",
+    "Three grouped-code ranges are not misrepresented as exact per-code payments",
+    "2018 B20 rate 169 is independently sourced and retains its own edition record",
+    "56 cross-edition family links are transparent inferences, not documented legal equivalence",
+    "Actual 2015 directive cover expressly limits this excerpt to pond measures",
+    "New 2015 directive-excerpt sources are assigned only to the documented pond measures",
+    "Notification periods retain the historical 10/15-working-day difference",
+    "Company-type conditions preserve AND-with-negation vs OR",
+    "G11 sowing alternatives remain conditional on cereals",
+    "Cross-page line-end word splits join without cutting a clause",
+    "Known Wingdings obligation glyphs are repaired in new text",
+    "All 300 newly anchored mirror cells agree with existing relation symbols",
+    "Matrix completion adds evidence to 429 relations without duplicating combination edges"
+  ],
+  "check_count": 27,
+  "catalogue_errors": [],
+  "applicability_errors": [],
+  "patch_counts": {
+    "new_requirements": 276,
+    "new_annotations": 696,
+    "new_measures": 59,
+    "affected_existing_measures": 185,
+    "new_relations": 56,
+    "relations_with_additional_sources": 429,
+    "structured_facts": 207,
+    "structured_rules": 7
+  },
+  "scope": {
+    "requirements": 1233,
+    "groups": 262,
+    "measure_requirement_links": 13150,
+    "requirement_scopes": {
+      "direct": 678,
+      "common": 324,
+      "parent": 231
+    }
+  },
+  "source_review": {
+    "pages_read": 106,
+    "pages_visually_reviewed": 17,
+    "line_statuses": {
+      "reviewed_editorial_context": 184,
+      "layout_or_repeated_legend": 460,
+      "assigned_source": 7879
+    }
+  },
+  "matrix": {
+    "new_cell_anchors": 300,
+    "symbol_conflicts": 0
+  },
+  "limits": [
+    "Source assignment is checked separately from full atomic/legal formalisation.",
+    "Explicit editorial/layout exclusions remain visible in the exact line-position ledger.",
+    "Missing external annexes and other-edition details are not reconstructed."
+  ]
+}

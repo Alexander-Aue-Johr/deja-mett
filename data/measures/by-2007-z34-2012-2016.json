@@ -1,0 +1,71 @@
+{
+  "id": "by-2007-z34-2012-2016",
+  "region": "BY",
+  "period_id": "p2007",
+  "edition": "20.12.2011 · Übersicht Verpflichtungszeitraum 2012–2016",
+  "program": "VNP/EA",
+  "code": "Z34",
+  "title": "Erhalt von Streuobstweiden",
+  "summary": "Erhalt von Streuobstweiden. Nur die ausdrücklich enthaltene Übersichtsfassung ist erfasst.",
+  "family_id": "by-z34",
+  "payments": [
+    {
+      "id": "by-2007-z34-2012-2016-p1",
+      "label": "Fördersatz laut Übersicht",
+      "amount": 6,
+      "currency": "EUR",
+      "unit": "tree",
+      "basis": "tree",
+      "period": "unspecified",
+      "kind": "base",
+      "conditions": "Übersichtsfassung; Zahlungszeitraum nicht ausdrücklich benannt.",
+      "source_refs": [
+        "audit-v5-byh-a-12fb4d57ffa9fc97"
+      ]
+    },
+    {
+      "id": "by-2007-z34-2012-2016-p2",
+      "label": "Höchstbetrag je Hektar",
+      "amount": 600,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "unspecified",
+      "kind": "cap",
+      "conditions": "Übersichtsfassung; Zahlungszeitraum nicht ausdrücklich benannt.",
+      "source_refs": [
+        "audit-v5-byh-a-40dbc74d157e177d"
+      ]
+    }
+  ],
+  "classifications": [],
+  "classification_hints": {
+    "capri": [],
+    "jrc_practices": []
+  },
+  "source_documents": [
+    "doc-03"
+  ],
+  "title_source_refs": [
+    "audit-v5-byh-a-30a86d6eef878638"
+  ],
+  "code_source_refs": [
+    "audit-v5-byh-a-30a86d6eef878638"
+  ],
+  "summary_source_refs": [
+    "audit-v5-byh-a-30a86d6eef878638"
+  ],
+  "requirement_ids": [
+    "req-v5-byh-overview-43-z34",
+    "req-v5-byh-2012-overview-title",
+    "req-v5-byh-2012-overview-goals-pastures",
+    "req-v5-byh-2012-overview-addon-logic-pastures"
+  ],
+  "status": "recorded",
+  "record_scope": "edition_reference",
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Nur durch die beigefügte Maßnahmenübersicht dieser Ausgabe belegt. Das zugehörige vollständige Merkblatt fehlt; Auflagen, Klassifikationen und Kombinationsdetails anderer Fassungen wurden nicht übernommen.",
+    "Die Übersicht nennt die Einheit der Prämie, aber keinen ausdrücklichen Zahlungszeitraum. Der Periodenbezug bleibt deshalb unspecified."
+  ]
+}

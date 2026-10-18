@@ -1,5 +1,6 @@
 /** Stable, bidirectional addresses for dashboard fields and canonical JSON. */
 import {requirementStructuredView} from './semantics.js';
+import {requirementScope,activateRequirementTab} from './requirement-scope.js';
 
 const unique=xs=>[...new Set((xs||[]).filter(Boolean))];
 const key=(measureId,fieldId)=>`${measureId}\u0000${fieldId}`;
@@ -30,11 +31,14 @@ export function createDetailIndex(catalogue){
   (m.payments||[]).forEach((p,i)=>add(m.id,p.id,{file,pointer:`/payments/${i}`,kind:'payment',label:'Förderprämie: '+(p.label||'Variante'),claim:p.label,refs:p.source_refs,section:'premiums'}));
   for(const r of m.requirements||[]){
    const pointer='/'+reqIndex.get(r.id),reqFile='data/requirements.json',view=requirementStructuredView(r),context=r.role==='source_context';
-   add(m.id,r.id,{file:reqFile,pointer,kind:context?'source_context':'requirement',label:(context?'Quellenkontext: ':'Auflage: ')+r.text,claim:r.text,refs:r.source_refs,section:'requirements'});
-   if(r.review)add(m.id,'review:'+r.id,{file:reqFile,pointer:pointer+'/review',kind:'review',label:'Prüfstatus: '+(REVIEW_LABELS[reviewState(r)]||reviewState(r)),refs:[],section:'requirements',anchorField:r.id});
-   (r.structured?.facts||[]).forEach((f,i)=>add(m.id,f.id,{file:reqFile,pointer:pointer+`/structured/facts/${i}`,kind:'structured_fact',label:view.facts[i].label,claim:view.facts[i].label,refs:view.facts[i].source_refs?.length?view.facts[i].source_refs:r.source_refs,section:'requirements',requirementId:r.id}));
-   (r.structured?.rules||[]).forEach((rule,i)=>add(m.id,rule.id,{file:reqFile,pointer:pointer+`/structured/rules/${i}`,kind:'structured_rule',label:view.rules[i].label,refs:view.rules[i].source_refs?.length?view.rules[i].source_refs:r.source_refs,section:'requirements',requirementId:r.id}));
-   (r.constraints||[]).forEach((c,i)=>{if(!c.fact_id)add(m.id,`constraint:${r.id}:${i}`,{file:reqFile,pointer:pointer+`/constraints/${i}`,kind:'constraint',label:c.context||c.subject,refs:c.source_refs||r.source_refs,section:'requirements',requirementId:r.id,anchorField:r.id});});
+   const assignment=requirementScope(m,r);
+   const addRequirement=(fieldId,entry)=>add(m.id,fieldId,{section:'requirements',requirementId:r.id,requirementTab:assignment.scope,...entry});
+   if(assignment.index!=null)addRequirement('scope:'+r.id,{file:'data/requirement_applicability.json',pointer:`/assignments/${assignment.index}`,kind:'requirement_scope',label:'Geltungsbereich: '+(assignment.group?.label||assignment.label||assignment.scope),refs:assignment.source_refs||r.source_refs});
+   addRequirement(r.id,{file:reqFile,pointer,kind:context?'source_context':'requirement',label:(context?'Quellenkontext: ':'Auflage: ')+r.text,claim:r.text,refs:r.source_refs,section:'requirements'});
+   if(r.review)addRequirement('review:'+r.id,{file:reqFile,pointer:pointer+'/review',kind:'review',label:'Prüfstatus: '+(REVIEW_LABELS[reviewState(r)]||reviewState(r)),refs:[],section:'requirements',anchorField:r.id});
+   (r.structured?.facts||[]).forEach((f,i)=>addRequirement(f.id,{file:reqFile,pointer:pointer+`/structured/facts/${i}`,kind:'structured_fact',label:view.facts[i].label,claim:view.facts[i].label,refs:view.facts[i].source_refs?.length?view.facts[i].source_refs:r.source_refs,section:'requirements',requirementId:r.id}));
+   (r.structured?.rules||[]).forEach((rule,i)=>addRequirement(rule.id,{file:reqFile,pointer:pointer+`/structured/rules/${i}`,kind:'structured_rule',label:view.rules[i].label,refs:view.rules[i].source_refs?.length?view.rules[i].source_refs:r.source_refs,section:'requirements',requirementId:r.id}));
+   (r.constraints||[]).forEach((c,i)=>{if(!c.fact_id)addRequirement(`constraint:${r.id}:${i}`,{file:reqFile,pointer:pointer+`/constraints/${i}`,kind:'constraint',label:c.context||c.subject,refs:c.source_refs||r.source_refs,section:'requirements',requirementId:r.id,anchorField:r.id});});
   }
   (m.classifications||[]).forEach((c,i)=>{
    add(m.id,`classification-${c.scheme}`,{file,pointer:`/classifications/${i}`,kind:'classification',label:c.scheme.toUpperCase()+' · Zuordnung und Begründung',claim:c.rationale,refs:c.source_refs,section:'classifications'});
@@ -76,7 +80,10 @@ export function revealDashboardDetail(root,descriptor,{reducedMotion=false}={}){
  if(!target&&descriptor.requirementId)target=nodes.find(n=>n.dataset.detailAnchor===descriptor.requirementId);
  if(!target&&descriptor.section)target=root.querySelector('#'+descriptor.section);
  if(!target)return null;
- for(let parent=target.parentElement;parent&&parent!==root;parent=parent.parentElement)if(parent.tagName==='DETAILS')parent.open=true;
+ for(let parent=target.parentElement;parent&&parent!==root;parent=parent.parentElement){
+  if(parent.dataset?.requirementPanel)activateRequirementTab(root,parent.dataset.requirementPanel);
+  if(parent.tagName==='DETAILS')parent.open=true;
+ }
  target.scrollIntoView({block:'center',behavior:reducedMotion?'auto':'smooth'});
  target.classList.remove('detail-highlight');void target.offsetWidth;target.classList.add('detail-highlight');
  clearTimeout(target._detailHighlightTimer);target._detailHighlightTimer=setTimeout(()=>target.classList.remove('detail-highlight'),2400);

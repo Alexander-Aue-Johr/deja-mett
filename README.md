@@ -4,13 +4,13 @@ Ein lokales Dashboard zum Erkunden, Vergleichen und Nachvollziehen von Agrarumwe
 
 Das Projekt enthält die Anwendung, die bearbeitbaren Daten, alle 18 Original-PDFs und den PDF-Viewer. Für den normalen Betrieb werden keine Pakete nachgeladen. Ein aktueller Desktop-Browser und Python 3.10 oder neuer genügen. Node.js ist ausschließlich für die mitgelieferten Entwicklertests erforderlich.
 
-Die Änderungen dieser Überarbeitung sind in [docs/AENDERUNGEN_V4.md](docs/AENDERUNGEN_V4.md) beschrieben. Der PDF-Abgleich ist in [docs/DATENPRUEFUNG_V4.md](docs/DATENPRUEFUNG_V4.md) dokumentiert.
+Die Änderungen dieser Überarbeitung sind in [docs/AENDERUNGEN_V5.md](docs/AENDERUNGEN_V5.md) beschrieben. Der erneute Abgleich noch nicht zugeordneter PDF-Inhalte ist in [docs/DATENPRUEFUNG_V5.md](docs/DATENPRUEFUNG_V5.md) dokumentiert.
 
-**Version 4:** Die Sidebar verwendet das bereitgestellte Deja-METT-Bild mit einer nach unten wiederholbaren Schiefertextur. Der zusätzliche Fußzeilen-Slogan entfällt. Ein VS-Code-Starttask fragt den Port ab. Die 18 PDFs wurden erneut seitenweise mit dem Datenbestand abgeglichen; belegte Korrekturen und verbleibende Lücken sind im Prüfbericht nachvollziehbar.
+**Version 5:** Eigene, unmittelbar geerbte und gemeinsam geltende Auflagen stehen in getrennten Reitern. Der Geltungsbereich ist explizit im JSON gespeichert und unabhängig von Auflagentyp und Kombinierbarkeit. Ein PDF-Rücksprung öffnet den richtigen Reiter. Der Windows-Starttask findet einen vorhandenen Python-Interpreter automatisch. Die erneute PDF-Prüfung ergänzt vor allem zuvor unmarkierte gemeinsame Richtlinienabschnitte und fehlende Quellenfassungen. Das bereitgestellte Sidebarbild und die nach unten weiterlaufende Schiefertextur bleiben erhalten.
 
 Die Funktionen aus Version 3 bleiben enthalten: PDF-Markierungen führen zum konkreten Dashboarddetail zurück. PDF und gespeichertes JSON stehen in einem gemeinsam verstellbaren Quellenbereich zur Verfügung. Die Kopfzeile mit Bundesland, Periode und Maßnahme bleibt sichtbar.
 
-Der Bestand enthält **3.223 strukturierte Fakten und 366 Regeln** in 1.636 Absätzen. 682 Absätze besitzen numerische oder zeitliche Filterfacetten; Tätigkeiten und Kategorien lassen sich zusätzlich ohne Zahlenwert filtern. Sämtliche **1.191 in V3 zuvor faktfreien Einträge** wurden damals einzeln geprüft. Die V4-Quellenprüfung umfasst zusätzlich 279 gezielt geprüfte Auflagen-/Kontexteinträge. Einleitungen und Fortsetzungen sind gemeinsam belegt; reine Quellenüberschriften werden nicht als nummerierte Auflagen ausgegeben. Ein konkretes Beispiel zeigt weiterhin die [EA-Rekonstruktion ohne Quelltext](docs/examples/EA_rekonstruktion.txt) und ihre [strukturierten Ausgangsdaten](docs/examples/EA_ohne_quelltext.json).
+Der Bestand enthält **3.725 strukturierte Fakten und 408 Regeln** in 1.891 Absätzen. 798 Absätze besitzen numerische oder zeitliche Filterfacetten; Tätigkeiten und Kategorien lassen sich zusätzlich ohne Zahlenwert filtern. Sämtliche **1.191 in V3 zuvor faktfreien Einträge** wurden damals einzeln geprüft. Die V4-Quellenprüfung umfasste 279 gezielt geprüfte Auflagen-/Kontexteinträge. In V5 tragen 446 Einträge die neue individuelle Quellenprüfung; insgesamt wurden 433 neue Quellenabschnitte ergänzt. Geltungsbereiche sind für alle 26.648 vorhandenen Maßnahme-Auflage-Verbindungen ausdrücklich zugeordnet. Einleitungen und Fortsetzungen sind gemeinsam belegt; reine Quellenüberschriften werden nicht als nummerierte Auflagen ausgegeben. Ein konkretes Beispiel zeigt weiterhin die [EA-Rekonstruktion ohne Quelltext](docs/examples/EA_rekonstruktion.txt) und ihre [strukturierten Ausgangsdaten](docs/examples/EA_ohne_quelltext.json).
 
 ## Starten
 
@@ -23,8 +23,10 @@ Falls Python noch fehlt, zuerst Python 3.10 oder neuer installieren. Danach den 
 Alternativ im Projektordner:
 
 ```bash
-# Windows
-py -3 start.py
+# Windows (cmd.exe)
+START.bat
+# Windows (PowerShell)
+.\START.bat
 
 # macOS / Linux
 python3 start.py
@@ -51,15 +53,19 @@ Der Server ist standardmäßig nur auf dem eigenen Rechner erreichbar. Die Anwen
 
 Der Task baut und prüft den Katalog, startet das Dashboard und öffnet den Browser. Die tatsächliche Adresse steht im integrierten Terminal. Ist der gewünschte Port bereits belegt, versucht der Starter die nächsten 29 Ports. Zum Beenden im Task-Terminal **Strg+C** drücken; für einen anderen Port den Task danach erneut starten.
 
-Die Konfiguration liegt in [`.vscode/tasks.json`](.vscode/tasks.json). Unter Windows verwendet sie `py -3`, unter macOS und Linux `python3`. Eine VS-Code-Python-Erweiterung ist nicht erforderlich. Falls eine Python-Installation ausschließlich über `python` erreichbar ist, kann `command` dort entsprechend angepasst werden. Ungültige Portangaben werden vom Starter mit einer Fehlermeldung zurückgewiesen.
+Die Konfiguration liegt in [`.vscode/tasks.json`](.vscode/tasks.json). Unter Windows startet der Task die systemeigene `cmd.exe` über ihren absoluten Pfad und führt `START.bat` im Projektordner aus. Der Starter sucht einen funktionsfähigen Interpreter ab Python 3.10: zuerst in `.venv` und `venv`, dann über `py.exe`, `python.exe` und `python3.exe` im PATH und zuletzt in üblichen benutzerspezifischen Python-Verzeichnissen. Ein fehlender `py`-Launcher verhindert damit nicht mehr den Start. Unter macOS/Linux verwendet der Task weiterhin `python3`. Eine VS-Code-Python-Erweiterung ist nicht erforderlich.
+
+Der Port wird unter Windows als `DEJA_METT_PORT` übergeben und in Python validiert; er wird nicht als Shellbefehl ausgewertet. Ein ausdrückliches `--port` hat Vorrang. Ein bestimmter Python-Interpreter kann optional mit der Umgebungsvariable `DEJA_METT_PYTHON` ausgewählt werden; ein ungültiger expliziter Pfad führt zu einer verständlichen Fehlermeldung. Der verwendete Interpreter wird im Terminal angezeigt. Globale Terminalprofile werden nicht geändert.
+
+Für eine Installation an einem anderen Ort gibt es zusätzlich **Deja METT: Python-Pfad selbst angeben (Port wählen)**. Dieser zweite Task fragt nach dem vollständigen Pfad zu `python.exe` (ohne Anführungszeichen) und dem Port. Der normale Starttask benötigt diese zusätzliche Eingabe nicht.
 
 Die Portabfrage verwendet die offizielle [VS-Code-Eingabevariable `promptString`](https://code.visualstudio.com/docs/reference/variables-reference#_input-variables); der Start erfolgt als [Prozesstask mit Windows-Override](https://code.visualstudio.com/docs/debugtest/tasks#_operating-system-specific-properties).
 
 ## Enthaltener Datenstand
 
-Der aktuelle Bestand umfasst **18 PDF-Dateien mit 306 physischen Seiten** und **399 Maßnahmen-/Referenzdatensätze**. Davon erscheinen **394 Fassungen und Referenzen** im regulären Katalog; fünf in der Quelle unbesetzte oder unvollständig bezeichnete Einträge bleiben gesondert als Platzhalter gespeichert.
+Der aktuelle Bestand umfasst **18 PDF-Dateien mit 306 physischen Seiten** und **458 Maßnahmen-/Referenzdatensätze**. Davon erscheinen **453 Fassungen und Referenzen** im regulären Katalog; fünf in der Quelle unbesetzte oder unvollständig bezeichnete Einträge bleiben gesondert als Platzhalter gespeichert.
 
-Diese Zahl zählt Dokumentfassungen und eigenständige Maßnahmenbausteine. Neu enthalten sind zwei ausdrücklich partielle Teich-Datensätze zur Richtlinie ab 2022 sowie zehn bundesweite Ökoregelungsreferenzen aus den BY-Kombinationstabellen. Ein allgemeiner Programmteil oder eine Referenz ist im Dashboard kenntlich und entspricht keinem zusätzlich erfundenen vollständigen Förderprogramm. Doppelt beigefügte NRW-Anlagen liefern zusätzliche Fundstellen zu denselben Datensätzen.
+Diese Zahl zählt Dokumentfassungen und eigenständige Maßnahmenbausteine. V4 ergänzte zwei partielle Teich-Datensätze zur Richtlinie ab 2022 und zehn bundesweite Ökoregelungsreferenzen aus den BY-Kombinationstabellen. V5 ergänzt 59 ausdrücklich partielle Übersichtsfassungen zu VNP/EA 2012–2016 und KULAP ab 2018; weitere 14 bereits vorhandene Übersichtseinträge sind nun ebenfalls als solche gekennzeichnet. Ein allgemeiner Programmteil oder eine Referenz ist im Dashboard kenntlich und entspricht keinem zusätzlich erfundenen vollständigen Förderprogramm. Doppelt beigefügte NRW-Anlagen liefern zusätzliche Fundstellen zu denselben Datensätzen.
 
 Alle 16 Bundesländer sind angelegt. Daten sind derzeit für **Bayern (BY)** und **Nordrhein-Westfalen (NW)** vorhanden. Die Förderperioden **2007–2013**, **2014–2020 mit Übergang 2021/22** und **2023–2027** enthalten Datensätze. **2000–2006** ist als leere Periode vorbereitet. Weitere Perioden können als Datensätze ergänzt werden.
 
@@ -71,11 +77,13 @@ Ein Dokumentname bestimmt die Förderperiode nicht allein. Innerhalb der bayeris
 
 Die Startseite bietet Suche, Filter, Sortierung und eine paginierte Ergebnisliste. Ein Klick auf ein Bundesland oder eine Förderperiode öffnet dieselbe Maßnahmenübersicht mit dem entsprechenden Filter. Die übrigen Filter bleiben dort verfügbar. Auch leere Bundesländer und Perioden sind sichtbar. Die Auswahlwerte für Förderperiode, Programm und Dokumentfassung werden aus dem jeweils passenden Datenbestand gebildet; ein Wechsel des Bundeslandes setzt unpassende untergeordnete Werte zurück.
 
-Die Detailseite enthält Titel, ursprünglichen Code, Förderprämien und Varianten, Auflagen mit typisierten Bedingungen, CAPRI-/JRC-Zuordnungen, Kombinationsregeln, gerichtete Erweiterungen bzw. Anpassungen und weitere Fassungen derselben Maßnahmenfamilie. Allgemeine, gemeinsam geltende Auflagen sind eingeklappt, damit die maßnahmenspezifischen Angaben gut auffindbar bleiben.
+Die Detailseite enthält Titel, ursprünglichen Code, Förderprämien und Varianten, Auflagen mit typisierten Bedingungen, CAPRI-/JRC-Zuordnungen, Kombinationsregeln, gerichtete Erweiterungen bzw. Anpassungen und weitere Fassungen derselben Maßnahmenfamilie. Der Auflagenbereich beginnt mit dem Reiter **Diese Maßnahme**. **Direkter Parent** enthält Auflagen einer ausdrücklich vorausgesetzten Basismaßnahme oder des unmittelbar übergeordneten Quellenabschnitts; die Herkunft steht über der jeweiligen Gruppe. **Gemeinsame Auflagen** enthält programmweite und andere breit geltende Vorschriften in einer eigenen Liste. Falls eine Zuordnung ungeklärt bleibt, erscheint zusätzlich **Zuordnung prüfen**. Jede Verknüpfung steht genau einmal in einem dieser Bereiche.
+
+Die kleine Aktion **Zuordnung** zeigt Begründung, Quellenbeleg und den gespeicherten JSON-Eintrag zum Geltungsbereich. Ein bloßes „kombinierbar mit“ erzeugt keine Vererbung. Auch die Anzahl der Maßnahmen, die einen Text teilen, begründet für sich allein keine Parent-Zuordnung. Quellkontexte bleiben unnummeriert; jeder Reiter zählt seine materiellen Auflagen getrennt.
 
 ### Rücknavigation, JSON und geteilte Quellenansicht
 
-Ein Klick auf eine PDF-Markierung zeigt die zugehörigen Maßnahmen und **einzelnen Felder**. Ein Feld öffnet die richtige Maßnahme, klappt nötige Bereiche auf und scrollt zum konkreten Titel, Betrag, Auflagentext, Fakt, Klassifikationscode oder Beziehungsbeleg. Die Stelle wird kurz blau hervorgehoben. Innerhalb derselben Maßnahme bleibt die aktuelle PDF-Auswahl erhalten.
+Ein Klick auf eine PDF-Markierung zeigt die zugehörigen Maßnahmen und **einzelnen Felder**. Ein Feld öffnet die richtige Maßnahme, wechselt bei Bedarf zum passenden Auflagenreiter, klappt nötige Bereiche auf und scrollt zum konkreten Titel, Betrag, Auflagentext, Fakt, Klassifikationscode oder Beziehungsbeleg. Die Stelle wird kurz blau hervorgehoben. Innerhalb derselben Maßnahme bleibt die aktuelle PDF-Auswahl erhalten.
 
 Der zusätzliche **JSON**-Knopf zeigt die tatsächlich gespeicherte Angabe mit Dateipfad und JSON Pointer, etwa `data/requirements.json#/42/structured/facts/0`. Das ist die kanonische JSON-Datei und keine nachgebildete Dashboardansicht. Im JSON-Baum sind übergeordnete Objekte und benachbarte Einträge zugänglich; große Listen laden ihre Äste abschnittsweise. Die Ansicht ist lesend. Datenänderungen erfolgen weiterhin in den Dateien unter `data/`.
 
@@ -85,7 +93,7 @@ Die Brotkrumennavigation bleibt beim Scrollen am oberen Rand des Dashboards. Sie
 
 ### Auflagen und Prüfstatus
 
-Jeder geprüfte Absatz zeigt einen Status und seine konkrete Begründung. **Geprüft · Fakten zugeordnet**, **Geprüft · keine eigenständigen Fakten**, **Geprüft · Zuordnung unsicher** und **Geprüft · Quellenkontext** bleiben unterscheidbar. **Detailprüfung offen** kennzeichnet Einträge ohne dokumentierte Einzelprüfung. Die 608 Absätze ohne dokumentierte vollständige Einzelprüfung behalten diesen offenen Status. Die erneute PDF-Seitensichtung allein stuft sie nicht automatisch um.
+Jeder geprüfte Absatz zeigt einen Status und seine konkrete Begründung. **Geprüft · Fakten zugeordnet**, **Geprüft · keine eigenständigen Fakten**, **Geprüft · Zuordnung unsicher** und **Geprüft · Quellenkontext** bleiben unterscheidbar. **Detailprüfung offen** kennzeichnet Einträge ohne dokumentierte Einzelprüfung. Die 605 Absätze ohne dokumentierte vollständige Einzelprüfung behalten diesen offenen Status. Die erneute PDF-Seitensichtung allein stuft sie nicht automatisch um.
 
 Der Filter **Prüfstatus der Auflagen** findet Maßnahmen, die mindestens einen passenden Absatz enthalten. Die Kennzeichnung gilt für den einzelnen Absatz, nicht pauschal für die ganze Maßnahme. **Teilweise strukturiert** beschreibt unabhängig davon, ob die Fakten/Regeln den gesamten Inhalt wiedergeben. Auch ein einzeln geprüfter Absatz kann noch nicht vollständig formalisiert sein.
 
@@ -175,6 +183,7 @@ Die bearbeitbare Grundlage ist ein **normalisiertes JSON-Modell**. Jede Maßnahm
 | Pfad | Inhalt |
 | --- | --- |
 | `data/measures/` | Eine JSON-Datei pro Maßnahmenfassung |
+| `data/requirement_applicability.json` | Explizite direkte, Parent-, gemeinsame oder ungeklärte Zuordnung je Maßnahme-Auflage-Verknüpfung; Quellen- und Parentgruppen |
 | `data/requirements.json` | Zusammenhängende Auflagen, typisierte Bedingungen, strukturierte Fakten, logische Regeln und verbleibende Textbereiche |
 | `data/annotations.json` | PDF-Fundstellen, Bounding Boxes und zugeordnete Felder/Maßnahmen |
 | `data/relations.json` | Kombinationen, Erweiterungen, Anpassungen und historische Beziehungen |
@@ -229,7 +238,7 @@ node --test tests/*.test.mjs
 
 Die zusätzliche interaktive Browserprüfung konnte in der Erstellungssitzung wegen eines Verbindungsfehlers der Vorschau nicht abgeschlossen werden. Ein vollständig durchgeklickter End-to-End-Test oder eine bestätigte Bildschirmabnahme wird deshalb nicht behauptet. Datenvalidierung und Logiktests sind getrennt davon ausführbar. Der zugehörige Erfassungs- und Prüfbericht beschreibt den Prüfstand der mitgelieferten Fassung.
 
-Die Strukturierung und Klassifikation bleiben ein prüfbarer Arbeitsstand. Einzelne in den PDFs ausdrücklich referenzierte Spezialmerkblätter sind im Upload nicht enthalten; betroffene Maßnahmen tragen entsprechende Hinweise. Unterschiedliche Quellfassungen und ungeklärte Übertragungen von Gruppenregeln sind nicht stillschweigend vereinheitlicht. Details stehen im aktuellen [Datenprüfbericht V4](docs/DATENPRUEFUNG_V4.md); der frühere Erfassungsbericht bleibt im Projekt erhalten.
+Die Strukturierung und Klassifikation bleiben ein prüfbarer Arbeitsstand. Einzelne in den PDFs ausdrücklich referenzierte Spezialmerkblätter sind im Upload nicht enthalten; betroffene Maßnahmen tragen entsprechende Hinweise. Unterschiedliche Quellfassungen und ungeklärte Übertragungen von Gruppenregeln sind nicht stillschweigend vereinheitlicht. Details stehen im aktuellen [Datenprüfbericht V5](docs/DATENPRUEFUNG_V5.md); der frühere Erfassungsbericht bleibt im Projekt erhalten.
 
 ## Drittkomponenten und Originalunterlagen
 

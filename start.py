@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Start the local Deja METT. No third-party Python dependencies required."""
 import argparse
-import os
 import functools
 import http.server
 import mimetypes
+import os
 import socket
 import sys
 import threading
@@ -33,7 +33,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
 def main():
     parser=argparse.ArgumentParser(description='Deja METT lokal starten')
-    parser.add_argument('--port',type=int,default=os.environ.get('DEJA_METT_PORT') or 8765,help='Preferred port (default: 8765); the next available port is selected if busy')
+    parser.add_argument('--port',type=int,default=os.environ.get('DEJA_METT_PORT') or 8765,help='Preferred port (default: DEJA_METT_PORT or 8765); the next available port is selected if busy')
     parser.add_argument('--host',default='127.0.0.1',help='Bind address (default: local computer only)')
     parser.add_argument('--no-browser',action='store_true',help='Do not open the web browser automatically')
     parser.add_argument('--check',action='store_true',help='Validate catalogue and PDF checksums, then exit')

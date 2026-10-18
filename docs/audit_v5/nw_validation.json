@@ -1,0 +1,39 @@
+{
+  "method": "pdf_assignment_audit_v5",
+  "reviewed_at": "2026-10-08",
+  "patch_sha256": "e56438a578bb63443f7e4beeb9cde6f23fcdbd1c6e3602f2d483692451cf5267",
+  "isolated_apply": {
+    "version": "5.0.0",
+    "method": "pdf_assignment_audit_v5",
+    "patch_sha256": "e56438a578bb63443f7e4beeb9cde6f23fcdbd1c6e3602f2d483692451cf5267",
+    "files_written": 81,
+    "requirements_added": 51,
+    "requirements_updated": 51,
+    "annotations_added": 142,
+    "annotations_updated": 405,
+    "scope_integration": "Root merges docs/audit_v5/nw_scope_proposals.json into data/requirement_applicability.json; this applier intentionally does not replace the shared scope model."
+  },
+  "catalogue_validation_errors": [],
+  "applicability_validation_errors": [],
+  "targeted_checks": {
+    "complete_previous_clipped_clause": true,
+    "winter_exception_same_requirement": true,
+    "parent_links_source_owners": true,
+    "parent_links_fact_owners": true,
+    "matrix_arrows_present": true,
+    "all_scope_sources_stable": true,
+    "duplicate_source_boxes": true,
+    "idempotent_second_apply_no_changes": true,
+    "no_unclassified_normative_prose": true,
+    "all_102_pages_accounted": true,
+    "14_duplicate_pages_verified": true,
+    "37_pages_visually_checked": true
+  },
+  "visual_overlay_checks": [
+    "complete_tail: doc-10 p18 full body line before footer",
+    "winter_exception: doc-16 p6 rule and footnote6 simultaneously",
+    "duplicate_region: doc-18 p14 February28 beneath correct5025",
+    "matrix_arrow: doc-14 p1 complete detached arrow symbols"
+  ],
+  "canonical_files_modified_by_this_audit": false
+}

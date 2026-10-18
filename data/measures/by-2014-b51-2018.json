@@ -1,0 +1,73 @@
+{
+  "id": "by-2014-b51-2018",
+  "region": "BY",
+  "period_id": "p2014",
+  "edition": "10/2017 · KULAP-Maßnahmen ab 2018",
+  "program": "KULAP",
+  "code": "B51",
+  "title": "Mahd von Steilhangwiesen",
+  "summary": "Mahd von Steilhangwiesen. Nur die ausdrücklich enthaltene Übersichtsfassung ist erfasst.",
+  "family_id": "steep-meadow-mowing",
+  "payments": [
+    {
+      "id": "by-2014-b51-2018-p1",
+      "label": "Hangneigung 30–49 %",
+      "amount": 450,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "unspecified",
+      "kind": "variant",
+      "conditions": "Übersichtsfassung; Zahlungszeitraum nicht ausdrücklich benannt.",
+      "source_refs": [
+        "audit-v5-byh-a-caa16000144aa69a"
+      ]
+    },
+    {
+      "id": "by-2014-b51-2018-p2",
+      "label": "Hangneigung ab 50 %",
+      "amount": 650,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "unspecified",
+      "kind": "variant",
+      "conditions": "Übersichtsfassung; Zahlungszeitraum nicht ausdrücklich benannt.",
+      "source_refs": [
+        "audit-v5-byh-a-f4fb102c5dc51d23"
+      ]
+    }
+  ],
+  "classifications": [],
+  "classification_hints": {
+    "capri": [],
+    "jrc_practices": []
+  },
+  "source_documents": [
+    "doc-03"
+  ],
+  "title_source_refs": [
+    "audit-v5-byh-a-5c23ee0b0c7fa4b2"
+  ],
+  "code_source_refs": [
+    "audit-v5-byh-a-5c23ee0b0c7fa4b2"
+  ],
+  "summary_source_refs": [
+    "audit-v5-byh-a-5c23ee0b0c7fa4b2"
+  ],
+  "requirement_ids": [
+    "req-v5-byh-overview-44-b51",
+    "req-v5-byh-2018-overview-title",
+    "req-v5-byh-2018-b35-unused",
+    "req-v5-byh-2018-general-minimum",
+    "req-v5-byh-2018-sewage",
+    "req-v5-byh-2018-ecological-focus-area"
+  ],
+  "status": "recorded",
+  "record_scope": "edition_reference",
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Nur durch die beigefügte Maßnahmenübersicht dieser Ausgabe belegt. Das zugehörige vollständige Merkblatt fehlt; Auflagen, Klassifikationen und Kombinationsdetails anderer Fassungen wurden nicht übernommen.",
+    "Die Übersicht nennt die Einheit der Prämie, aber keinen ausdrücklichen Zahlungszeitraum. Der Periodenbezug bleibt deshalb unspecified."
+  ]
+}

@@ -143,6 +143,9 @@
     "source_audit": {
       "type": "object",
       "description": "Aggregat der dokumentierten physischen PDF-Seitenprüfung; vollständiges Seitenprotokoll unter docs/audit_v4/."
+    },
+    "requirement_applicability": {
+      "$ref": "#/$defs/requirement_applicability"
     }
   },
   "$defs": {
@@ -1587,7 +1590,7 @@
     },
     "canonical_path": {
       "type": "string",
-      "pattern": "^data/(?:metadata|regions|periods|requirements|relations|annotations|documents|vocabularies|measures/[a-z0-9][a-z0-9_-]*)\\.json$",
+      "pattern": "^data/(?:requirement_applicability|metadata|regions|periods|requirements|relations|annotations|documents|vocabularies|measures/[a-z0-9][a-z0-9_-]*)\\.json$",
       "description": "Kanonischer JSON-Pfad. Keine Browserprojektion, URL, absolute Adresse oder Pfadnavigation."
     },
     "canonical_file_integrity": {
@@ -1786,6 +1789,127 @@
         }
       },
       "description": "Unmittelbarer Text- und Quellenstand vor einer dokumentierten Bearbeitung. Seine Spannen beziehen sich auf original_text, nicht auf den aktuellen Auflagentext."
+    },
+    "requirement_applicability": {
+      "type": "object",
+      "description": "Expliziter Geltungsbereich je Maßnahme-Auflage-Verknüpfung. Vom semantischen kind und der Kombinierbarkeit unabhängig; keine automatische Elternvererbung.",
+      "required": [
+        "schema_version",
+        "status",
+        "groups",
+        "assignments"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "complete"
+          ]
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "kind",
+              "label",
+              "source_refs"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "source_parent",
+                  "measure_parent",
+                  "program",
+                  "cross_program",
+                  "shared_source",
+                  "measure",
+                  "unresolved"
+                ]
+              },
+              "label": {
+                "type": "string"
+              },
+              "source_refs": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "parent_measure_id": {
+                "type": "string"
+              },
+              "edition": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "assignments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "requirement_id",
+              "measure_ids",
+              "scope",
+              "reason",
+              "method",
+              "source_refs"
+            ],
+            "properties": {
+              "requirement_id": {
+                "type": "string"
+              },
+              "measure_ids": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "scope": {
+                "enum": [
+                  "direct",
+                  "parent",
+                  "common",
+                  "unresolved"
+                ]
+              },
+              "group_id": {
+                "type": "string"
+              },
+              "parent_measure_id": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "method": {
+                "type": "string"
+              },
+              "source_refs": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "dependentRequired": {

@@ -1,0 +1,70 @@
+{
+  "id": "by-2007-g28-2012-2016",
+  "region": "BY",
+  "period_id": "p2007",
+  "edition": "20.12.2011 · Übersicht Verpflichtungszeitraum 2012–2016",
+  "program": "VNP/EA",
+  "code": "G28",
+  "title": "Brachlegung in Biberlebensräumen",
+  "summary": "Brachlegung in Biberlebensräumen. Nur die ausdrücklich enthaltene Übersichtsfassung ist erfasst.",
+  "family_id": "vnp-meadow-fallow",
+  "payments": [
+    {
+      "id": "by-2007-g28-2012-2016-p1",
+      "label": "Wiesen, EMZ bis 3500",
+      "amount": 250,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "unspecified",
+      "kind": "variant",
+      "conditions": "Wiesen, EMZ bis 3500",
+      "source_refs": [
+        "audit-v5-byh-a-edf9e44b5bea6071"
+      ]
+    },
+    {
+      "id": "by-2007-g28-2012-2016-p2",
+      "label": "Wiesen, EMZ ab 3501",
+      "amount": 400,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "unspecified",
+      "kind": "variant",
+      "conditions": "Wiesen, EMZ ab 3501",
+      "source_refs": [
+        "audit-v5-byh-a-36aa28217521fdd9"
+      ]
+    }
+  ],
+  "classifications": [],
+  "classification_hints": {
+    "capri": [],
+    "jrc_practices": []
+  },
+  "source_documents": [
+    "doc-03"
+  ],
+  "title_source_refs": [
+    "audit-v5-byh-a-71537ed0d8fc4704"
+  ],
+  "code_source_refs": [
+    "audit-v5-byh-a-71537ed0d8fc4704"
+  ],
+  "summary_source_refs": [
+    "audit-v5-byh-a-71537ed0d8fc4704"
+  ],
+  "requirement_ids": [
+    "req-v5-byh-overview-43-g28",
+    "req-v5-byh-2012-overview-title",
+    "req-v5-byh-2012-overview-goals-meadows"
+  ],
+  "status": "recorded",
+  "record_scope": "edition_reference",
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Nur durch die beigefügte Maßnahmenübersicht dieser Ausgabe belegt. Das zugehörige vollständige Merkblatt fehlt; Auflagen, Klassifikationen und Kombinationsdetails anderer Fassungen wurden nicht übernommen.",
+    "Die Übersicht nennt die Einheit der Prämie, aber keinen ausdrücklichen Zahlungszeitraum. Der Periodenbezug bleibt deshalb unspecified."
+  ]
+}

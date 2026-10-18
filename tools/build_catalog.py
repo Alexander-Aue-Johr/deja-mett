@@ -11,13 +11,18 @@ import math
 import os
 import re
 from pathlib import Path
+try:
+    from .validate_applicability import validate_applicability
+except ImportError:
+    from validate_applicability import validate_applicability
 
 ROOT = Path(__file__).resolve().parents[1]
 CANONICAL_TABLES = ['metadata','regions','periods','requirements','relations','annotations','documents','vocabularies']
 
 def canonical_paths(root=ROOT):
     root=Path(root)
-    return [root/'data'/(name+'.json') for name in CANONICAL_TABLES]+sorted((root/'data/measures').glob('*.json'))
+    extra=[root/'data/requirement_applicability.json'] if (root/'data/requirement_applicability.json').exists() else []
+    return [root/'data'/(name+'.json') for name in CANONICAL_TABLES]+extra+sorted((root/'data/measures').glob('*.json'))
 
 def publish_canonical_files(root, data):
     """Publish byte-for-byte source JSON for a static, read-only inspector.
@@ -47,11 +52,13 @@ def load_catalogue(root=ROOT):
     data = read_json(base / 'metadata.json')
     for key in ['regions','periods','requirements','relations','annotations','documents','vocabularies']:
         data[key] = read_json(base / (key + '.json'))
+    if (base / 'requirement_applicability.json').exists():
+        data['requirement_applicability'] = read_json(base / 'requirement_applicability.json')
     data['measures'] = [read_json(p) for p in sorted((base / 'measures').glob('*.json'))]
     return data
 
 def validate(data, root=ROOT, verify_pdf=False):
-    problems = []
+    problems = validate_applicability(data)
     def require(condition, message):
         if not condition: problems.append(message)
     def ids(items, label):

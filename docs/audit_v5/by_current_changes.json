@@ -1,0 +1,1889 @@
+[
+  {
+    "requirement_id": "req-v5-byc-2a595d28c83385df",
+    "key": "i1-eligibility",
+    "pages": [
+      8
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-rl-common",
+    "measure_count": 120,
+    "role": null,
+    "fact_count": 6,
+    "rule_count": 1,
+    "review_status": "reviewed_structured",
+    "reason": "Gemeinsamer Empfängerkreis einschließlich ausdrücklich genannter Alternativen; die besonderen Teile der Richtlinie gehen bei abweichenden Empfängervoraussetzungen vor.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-017099e895597bb0",
+    "key": "i2-start-end",
+    "pages": [
+      8
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-rl-common",
+    "measure_count": 120,
+    "role": null,
+    "fact_count": 4,
+    "rule_count": 1,
+    "review_status": "reviewed_structured",
+    "reason": "Gemeinsamer Zeitrahmen: Verpflichtungsbeginn und Bewilligungsbeginn bei späterer Antragstellung sind ausdrücklich getrennt.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-3d4ae0a67580fca0",
+    "key": "i31-region",
+    "pages": [
+      8
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-rl-common",
+    "measure_count": 114,
+    "role": null,
+    "fact_count": 1,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Gemeinsame Lagevoraussetzung Bayern für flächenbezogene AUKM.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-a0629fccaa2eb8b4",
+    "key": "i33-commitment",
+    "pages": [
+      9
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-rl-common",
+    "measure_count": 120,
+    "role": null,
+    "fact_count": 1,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Die unterschriebene/elektronische Antragstellung bindet an die vollständigen maßgeblichen Merkblattauflagen; keine neue Einzelmaßnahme.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-0b7e93a40f2037a3",
+    "key": "i41-payment-form",
+    "pages": [
+      9
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-rl-common",
+    "measure_count": 120,
+    "role": "source_context",
+    "fact_count": 2,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Förderform und Zahlungsrhythmus als gemeinsamer Quellenkontext; kein unabhängig garantierter Auszahlungsbetrag.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-57e2850cc0e97b41",
+    "key": "i52-other-support",
+    "pages": [
+      10
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-rl-common",
+    "measure_count": 120,
+    "role": null,
+    "fact_count": 1,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Allgemeine Zulässigkeit weiterer Zahlungen mit fortgeltenden Zugangsvoraussetzungen.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-fd0cb2592bd4fb1e",
+    "key": "i53-full-overlap",
+    "pages": [
+      10,
+      11,
+      12
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-rl-common",
+    "measure_count": 120,
+    "role": null,
+    "fact_count": 0,
+    "rule_count": 0,
+    "review_status": "reviewed_ambiguous",
+    "reason": "Bisherige Kurzfassung durch den vollständigen zusammenhängenden Abschnitt I.5.3 ersetzt: Natura-2000-Ausnahme, öffentlich geförderter Ankauf/Pacht und private Beschränkungen bleiben erhalten. Externe Rechts- und Vertragsprüfung nötig; kein pauschaler Filter entscheidet Förderunschädlichkeit.",
+    "replaces_existing": true
+  },
+  {
+    "requirement_id": "req-v5-byc-b25bcf2c28e8f68b",
+    "key": "i54-program-combination",
+    "pages": [
+      12
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-rl-common",
+    "measure_count": 120,
+    "role": null,
+    "fact_count": 1,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Programmübergreifender Ausschluss mit ausdrücklich in den Kombinationstabellen geregelten Ausnahmen; nicht als universelles Paarverbot exportiert.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-11683141d6c90b89",
+    "key": "i55-no-double-funding",
+    "pages": [
+      12
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-rl-common",
+    "measure_count": 120,
+    "role": null,
+    "fact_count": 1,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Doppelförderungsverbot an Fläche UND prämienrelevante Verpflichtung gebunden.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-bb01b8d39e5e3007",
+    "key": "i56-conservation-combination",
+    "pages": [
+      12
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-rl-common",
+    "measure_count": 120,
+    "role": null,
+    "fact_count": 0,
+    "rule_count": 0,
+    "review_status": "reviewed_ambiguous",
+    "reason": "Zusätzliche Naturschutz-/Kompensationsmaßnahmen zulässig, sofern keine teilweise identische prämienrelevante Verpflichtung vorliegt; konkrete Gleichheit ist einzelfallabhängig.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-a608856d4a8c707b",
+    "key": "i62-followup-use",
+    "pages": [
+      13
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-rl-common",
+    "measure_count": 120,
+    "role": null,
+    "fact_count": 2,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Folgebewirtschaftung vollständig mit expliziter Dauerausnahme für M10 und G18; gemeinsamer Regelabschnitt.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-2aa6ea3ee2c9233e",
+    "key": "i63-switch",
+    "pages": [
+      13
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-rl-common",
+    "measure_count": 120,
+    "role": null,
+    "fact_count": 2,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Wechselregel und Pflicht zu neuer Verpflichtung; kein Schluss von Kombinierbarkeit auf Vererbung.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-83cae0726c3bed6f",
+    "key": "i64-added-area",
+    "pages": [
+      13
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-rl-common",
+    "measure_count": 120,
+    "role": null,
+    "fact_count": 2,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Zusammenhängender Abschnitt einschließlich beider Fußnoten: Ausnahmen und genaue Maßnahmenliste sind als Scope erhalten.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-2759efabf5329a5c",
+    "key": "i65-transfer",
+    "pages": [
+      14
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-rl-common",
+    "measure_count": 120,
+    "role": null,
+    "fact_count": 1,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Mitteilung und Rückforderungsfolgen bei Übergabe vollständig zusammengehalten; innerbetriebliche Umnutzung bleibt ausdrücklich ausgenommen.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-1ac247e32b71cb3c",
+    "key": "i66-reallocation",
+    "pages": [
+      14
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-rl-common",
+    "measure_count": 120,
+    "role": null,
+    "fact_count": 0,
+    "rule_count": 0,
+    "review_status": "reviewed_ambiguous",
+    "reason": "Bodenordnungsverfahren: Übertragung möglich, andernfalls Ende ohne Rückzahlung. Die Förderfähigkeit der Ersatzgrundstücke bleibt eine zu prüfende Bedingung.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-d8ce1ef91d67024c",
+    "key": "i671-discrepancies",
+    "pages": [
+      14
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-rl-common",
+    "measure_count": 120,
+    "role": "source_context",
+    "fact_count": 1,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Verwaltungskontext: 0,01 ha je Baum ist hier nur die Vergleichsgröße für Abweichungen, keine neue Baumprämie oder Mindestfläche.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-190025591e1c5630",
+    "key": "i672-sanction-decision",
+    "pages": [
+      15,
+      16
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-rl-common",
+    "measure_count": 120,
+    "role": "source_context",
+    "fact_count": 0,
+    "rule_count": 0,
+    "review_status": "reviewed_context",
+    "reason": "Vollständige fünfteilige Sanktionsregel als gemeinsamer Rechts-/Verfahrenskontext zugeordnet. Einzelentscheidungen benötigen Bewertung von Schwere, Ausmaß, Dauer und Häufigkeit; keine schematische automatische Rechtsentscheidung.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-b24303f91c50f43c",
+    "key": "i673-force-majeure",
+    "pages": [
+      16
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-rl-common",
+    "measure_count": 120,
+    "role": null,
+    "fact_count": 0,
+    "rule_count": 0,
+    "review_status": "reviewed_ambiguous",
+    "reason": "Höhere Gewalt: unterschiedliche Folgen für prämienrelevante Verpflichtungen sowie Voraussetzungen/sonstige Auflagen bleiben verbunden; kein pauschaler Kürzungssatz belegbar.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-c86e946bb5665bae",
+    "key": "i68-no-payment-claim",
+    "pages": [
+      16
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-rl-common",
+    "measure_count": 120,
+    "role": null,
+    "fact_count": 1,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Fehlender/zu später Zahlungsantrag: keine Zahlung und grundsätzlich Rückforderung, vorbehaltlich Anhörung. Terminverweis bleibt im vollständigen Quelltext.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-40841c65c124e2b1",
+    "key": "i69-synchronisation",
+    "pages": [
+      16,
+      17
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-rl-common",
+    "measure_count": 114,
+    "role": null,
+    "fact_count": 1,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Über Seitenumbruch fortlaufende Synchronisationsregel; die ausgeschlossenen Maßnahmen aus Fußnote 8 sind separat belegt und bleiben in demselben Quelltext.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-926456c82da27cc1",
+    "key": "i610-revision",
+    "pages": [
+      17
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-rl-common",
+    "measure_count": 120,
+    "role": null,
+    "fact_count": 1,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Revisionsklausel mit Ausstieg ohne Rückzahlung und möglicher neuer AUKM; T10 hat eine ausdrücklich gesonderte Einjahresregel.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-88a3d25c05043294",
+    "key": "i71-authority",
+    "pages": [
+      18
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-rl-common",
+    "measure_count": 120,
+    "role": "source_context",
+    "fact_count": 1,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Zuständigkeit als gemeinsamer Quellenkontext mit ausdrücklichen Ausnahmen I86/I88; Behördenkommunikation ist keine Bewirtschaftungsauflage.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-b56dc18ba4c3ceb1",
+    "key": "i721-online-application",
+    "pages": [
+      18
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-rl-common",
+    "measure_count": 120,
+    "role": null,
+    "fact_count": 1,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Gemeinsamer Antragsweg der Flächenmaßnahmen/Tierwohl; die spezifischen investiven Antragswege bleiben eigenständig.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-10beeca2bd4046d5",
+    "key": "i721-pond-enclosures",
+    "pages": [
+      18,
+      19
+    ],
+    "scope": "parent",
+    "group_id": "byc-v5-rl-pond",
+    "measure_count": 2,
+    "role": null,
+    "fact_count": 1,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Spezifische Antragsunterlagen G41/G43; vollständiger Satz über den Seitenwechsel hinweg.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-e1571f196964e430",
+    "key": "i722-annual-claim",
+    "pages": [
+      19
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-rl-common",
+    "measure_count": 114,
+    "role": null,
+    "fact_count": 2,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Jährliche Erklärungspflicht vollständig erfasst, einschließlich aller Tiere und Flächen sowie ANBest-P-Abgrenzung.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-b7643c32212867d1",
+    "key": "i731-authority-processing",
+    "pages": [
+      19
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-rl-common",
+    "measure_count": 120,
+    "role": "source_context",
+    "fact_count": 0,
+    "rule_count": 0,
+    "review_status": "reviewed_context",
+    "reason": "Prüfung/Bescheid-Nebenbestimmungen: Verwaltungsaufgabe der Behörde, kein zusätzlicher landwirtschaftlicher Arbeitsgang.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-b3ed38983a5449df",
+    "key": "i732-administration",
+    "pages": [
+      19,
+      20
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-rl-common",
+    "measure_count": 120,
+    "role": "source_context",
+    "fact_count": 1,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Datenverarbeitung und zentrale Auszahlung sind Behördenkontext; die fachlich relevante Durchschnittsbildung ist gesondert strukturiert.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-d0ff72cf45e0104e",
+    "key": "i74-controls",
+    "pages": [
+      20
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-rl-common",
+    "measure_count": 120,
+    "role": "source_context",
+    "fact_count": 0,
+    "rule_count": 0,
+    "review_status": "reviewed_context",
+    "reason": "Kontrollbefugnisse und Zuständigkeiten inklusive Probenahme aus Boden, Pflanzen und Erzeugnissen. Der Adressat ist die Kontrollverwaltung, nicht eine neue Pflegeauflage.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-a2e910fdbeebcca5",
+    "key": "i75-recovery-legal-basis",
+    "pages": [
+      20,
+      21
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-rl-common",
+    "measure_count": 120,
+    "role": "source_context",
+    "fact_count": 0,
+    "rule_count": 0,
+    "review_status": "reviewed_context",
+    "reason": "Rechtsgrundlagen für Rücknahme, Rückforderung, Verzinsung und Kosten vollständig als Rechtskontext zugeordnet.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-21a89adc13375f55",
+    "key": "ii-area-corridors",
+    "pages": [
+      22
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-rl-kulap",
+    "measure_count": 36,
+    "role": null,
+    "fact_count": 0,
+    "rule_count": 0,
+    "review_status": "reviewed_ambiguous",
+    "reason": "Programmbestimmung benennt spezielle Förderkulissen einzelner Codes und Abstimmung mit uNB; Details stehen in den jeweiligen Maßnahmequellen.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-7660f0e09a4ade35",
+    "key": "ii-set-aside",
+    "pages": [
+      23
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-rl-kulap",
+    "measure_count": 4,
+    "role": null,
+    "fact_count": 1,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Ausdrücklich genannte gemeinsame Ausnahme für vier Ackermaßnahmen, keine Vermischung mit einem Elterncode.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-9db818e9b14d76dd",
+    "key": "ii-o10-reductions",
+    "pages": [
+      23
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-rl-kulap",
+    "measure_count": 1,
+    "role": null,
+    "fact_count": 1,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "O10-spezifischer Hinweis aus allgemeinem Programmabschnitt; keine nicht bezifferte Kürzung erfunden.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-073257dc29e420fb",
+    "key": "iii-additional-beneficiaries",
+    "pages": [
+      24
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-rl-vnp",
+    "measure_count": 77,
+    "role": null,
+    "fact_count": 2,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Vollständiger VNP-Empfängerkreis einschließlich KMU-Beschränkung und Unternehmensausschlüssen. 0,1 ha ist die im gelieferten aktuellen Quellabschnitt tatsächlich gedruckte Grenze.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-3fe5c13b5c81299f",
+    "key": "iii-minimum-parcel",
+    "pages": [
+      25
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-rl-vnp",
+    "measure_count": 77,
+    "role": null,
+    "fact_count": 1,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Richtlinie: 0,05 ha je beantragtem Feldstück. Merkblatt S74 nennt dagegen die Flächensumme einer Grundleistung; verschiedene Bezugsobjekte bleiben kenntlich.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-f891667e4b792ddc",
+    "key": "iii-set-aside",
+    "pages": [
+      25
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-rl-vnp",
+    "measure_count": 77,
+    "role": null,
+    "fact_count": 1,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Ausnahme für die ausdrücklich aufgezählten VNP-Leistungen im gemeinsamen Programmabschnitt.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-0acf521a376af7bd",
+    "key": "iii-application-information",
+    "pages": [
+      25
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-rl-vnp",
+    "measure_count": 77,
+    "role": null,
+    "fact_count": 1,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Eingeschränkter Adressatenkreis steht im Quelltext und im strukturierten Scope; keine allgemeine KMU-Erklärung für jeden Antragsteller abgeleitet.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-d68a2a7fb36e679b",
+    "key": "iii-publication-records",
+    "pages": [
+      25,
+      26
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-rl-vnp",
+    "measure_count": 77,
+    "role": "source_context",
+    "fact_count": 2,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Behördenpflichten VNP: Veröffentlichung einzelner Beihilfen über 10.000 EUR und zehnjährige Aufbewahrung ab Gewährung; als Quellenkontext, nicht Bewirtschaftungsauflage.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-79e34120d9cde923",
+    "key": "iv-beneficiary",
+    "pages": [
+      27
+    ],
+    "scope": "parent",
+    "group_id": "byc-v5-rl-moor",
+    "measure_count": 5,
+    "role": null,
+    "fact_count": 0,
+    "rule_count": 0,
+    "review_status": "reviewed_no_fact",
+    "reason": "Spezifischer gemeinsamer Empfängerausschluss für Unternehmen in Schwierigkeiten bzw. offene EU-Rückforderung; externe Definitionen bleiben verlinkter Quellenkontext.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-8ae0773320a81a8a",
+    "key": "iv-land-rights",
+    "pages": [
+      27
+    ],
+    "scope": "parent",
+    "group_id": "byc-v5-rl-moor",
+    "measure_count": 5,
+    "role": null,
+    "fact_count": 3,
+    "rule_count": 1,
+    "review_status": "reviewed_structured",
+    "reason": "Moorbodenkulisse UND Eigentum oder schriftliche Berechtigung: ausdrückliche UND/ODER-Struktur des gemeinsamen Moor-Abschnitts.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-15b2003bd9eb4c83",
+    "key": "iv-application",
+    "pages": [
+      27
+    ],
+    "scope": "parent",
+    "group_id": "byc-v5-rl-moor",
+    "measure_count": 5,
+    "role": null,
+    "fact_count": 1,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Vollständiger Antragsdatenblock des Moorbauernprogramms, kein isolierter Einleitungssatz.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-2dd9c726e924b129",
+    "key": "iv-publication-records",
+    "pages": [
+      28
+    ],
+    "scope": "parent",
+    "group_id": "byc-v5-rl-moor",
+    "measure_count": 5,
+    "role": "source_context",
+    "fact_count": 2,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Behördenpflichten des Moorbauernprogramms; Aufbewahrung zehn Jahre ab Gewährung, Veröffentlichungsschwelle über 10.000 EUR.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-5dc0e698fc12f797",
+    "key": "v-recipients",
+    "pages": [
+      29
+    ],
+    "scope": "parent",
+    "group_id": "byc-v5-rl-pond",
+    "measure_count": 13,
+    "role": null,
+    "fact_count": 1,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Vollständiger gemeinsamer Teich-Empfängerkreis einschließlich unabhängig von der Flächengröße und beihilferechtlicher Ausschlüsse.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-19808e1701b78734",
+    "key": "v-period",
+    "pages": [
+      29
+    ],
+    "scope": "parent",
+    "group_id": "byc-v5-rl-pond",
+    "measure_count": 13,
+    "role": null,
+    "fact_count": 1,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Die gemeinsame Fünfjahresdauer ist unmittelbar im Teich-Kapitel belegt.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-4ee5767f3472637a",
+    "key": "v-application-data",
+    "pages": [
+      30
+    ],
+    "scope": "parent",
+    "group_id": "byc-v5-rl-pond",
+    "measure_count": 13,
+    "role": null,
+    "fact_count": 1,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Antragsunterlagen der Teichmaßnahmen vollständig zusammengefasst.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-c016099d28921726",
+    "key": "v-publication-records",
+    "pages": [
+      30
+    ],
+    "scope": "parent",
+    "group_id": "byc-v5-rl-pond",
+    "measure_count": 13,
+    "role": "source_context",
+    "fact_count": 2,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Teich-Verwaltung: zehn Jahre nach Außerkraftsetzung der Richtlinie aufbewahren; nicht mit zehn Jahren ab Gewährung gleichgesetzt.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-0445f5fe03ac0a8c",
+    "key": "i80-administrative-controls",
+    "pages": [
+      33
+    ],
+    "scope": "direct",
+    "group_id": "byc-v5-admin-i80",
+    "measure_count": 1,
+    "role": "source_context",
+    "fact_count": 2,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Spezifische Antragsabwicklung und Kontrollbefugnisse I80. Prozentwerte betreffen den Kontrollumfang der Behörde, nicht den betrieblichen Flächenanteil.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-a6c8f92030a10b39",
+    "key": "i80-publication-retention",
+    "pages": [
+      33,
+      34
+    ],
+    "scope": "direct",
+    "group_id": "byc-v5-admin-i80",
+    "measure_count": 1,
+    "role": "source_context",
+    "fact_count": 2,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "I80: Veröffentlichung und Aufbewahrung sind Pflichten der Bewilligungsstelle; Beginn der Zehnjahresfrist aus genau diesem Absatz erhalten.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-934537519d8a1418",
+    "key": "i82-administrative-controls",
+    "pages": [
+      37
+    ],
+    "scope": "direct",
+    "group_id": "byc-v5-admin-i82",
+    "measure_count": 1,
+    "role": "source_context",
+    "fact_count": 3,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Spezifische Antragsabwicklung und Kontrollbefugnisse I82. Prozentwerte betreffen den Kontrollumfang der Behörde, nicht den betrieblichen Flächenanteil.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-1a9d500dd316feb1",
+    "key": "i82-publication-retention",
+    "pages": [
+      37,
+      38
+    ],
+    "scope": "direct",
+    "group_id": "byc-v5-admin-i82",
+    "measure_count": 1,
+    "role": "source_context",
+    "fact_count": 2,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "I82: Veröffentlichung und Aufbewahrung sind Pflichten der Bewilligungsstelle; Beginn der Zehnjahresfrist aus genau diesem Absatz erhalten.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-e35d4880b264d5ca",
+    "key": "i84-administrative-controls",
+    "pages": [
+      41
+    ],
+    "scope": "direct",
+    "group_id": "byc-v5-admin-i84",
+    "measure_count": 1,
+    "role": "source_context",
+    "fact_count": 2,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Spezifische Antragsabwicklung und Kontrollbefugnisse I84. Prozentwerte betreffen den Kontrollumfang der Behörde, nicht den betrieblichen Flächenanteil.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-5342dad981116ab5",
+    "key": "i84-publication-retention",
+    "pages": [
+      41,
+      42
+    ],
+    "scope": "direct",
+    "group_id": "byc-v5-admin-i84",
+    "measure_count": 1,
+    "role": "source_context",
+    "fact_count": 2,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "I84: Veröffentlichung und Aufbewahrung sind Pflichten der Bewilligungsstelle; Beginn der Zehnjahresfrist aus genau diesem Absatz erhalten.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-e6a5d0d0e6249653",
+    "key": "i86-administrative-controls",
+    "pages": [
+      45
+    ],
+    "scope": "direct",
+    "group_id": "byc-v5-admin-i86",
+    "measure_count": 1,
+    "role": "source_context",
+    "fact_count": 2,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Spezifische Antragsabwicklung und Kontrollbefugnisse I86. Prozentwerte betreffen den Kontrollumfang der Behörde, nicht den betrieblichen Flächenanteil.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-fc3935f863a889a5",
+    "key": "i86-publication-retention",
+    "pages": [
+      45
+    ],
+    "scope": "direct",
+    "group_id": "byc-v5-admin-i86",
+    "measure_count": 1,
+    "role": "source_context",
+    "fact_count": 2,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "I86: Veröffentlichung und Aufbewahrung sind Pflichten der Bewilligungsstelle; Beginn der Zehnjahresfrist aus genau diesem Absatz erhalten.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-d83ffd6f29bfb4f1",
+    "key": "i88-administrative-controls",
+    "pages": [
+      49
+    ],
+    "scope": "direct",
+    "group_id": "byc-v5-admin-i88",
+    "measure_count": 1,
+    "role": "source_context",
+    "fact_count": 3,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Spezifische Antragsabwicklung und Kontrollbefugnisse I88. Prozentwerte betreffen den Kontrollumfang der Behörde, nicht den betrieblichen Flächenanteil.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-0eb30cf2b08306f6",
+    "key": "i88-publication-retention",
+    "pages": [
+      49
+    ],
+    "scope": "direct",
+    "group_id": "byc-v5-admin-i88",
+    "measure_count": 1,
+    "role": "source_context",
+    "fact_count": 2,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "I88: Veröffentlichung und Aufbewahrung sind Pflichten der Bewilligungsstelle; Beginn der Zehnjahresfrist aus genau diesem Absatz erhalten.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-42ee14b01217022f",
+    "key": "t10-no-revision",
+    "pages": [
+      51
+    ],
+    "scope": "direct",
+    "group_id": "byc-v5-t10-admin",
+    "measure_count": 1,
+    "role": "source_context",
+    "fact_count": 1,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Ausdrückliche Ausnahme vom gemeinsamen Abschnitt I.6.10; T10 hat keine mehrjährige Revisionsklausel.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-a1e9adae76523369",
+    "key": "t10-publication-records",
+    "pages": [
+      51
+    ],
+    "scope": "direct",
+    "group_id": "byc-v5-t10-admin",
+    "measure_count": 1,
+    "role": "source_context",
+    "fact_count": 2,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "T10: Veröffentlichung und zehnjährige Aufbewahrung ab Beihilfegewährung durch die Behörde.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-b62ddbdce2f49407",
+    "key": "budget-reservation",
+    "pages": [
+      3
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-rl-common",
+    "measure_count": 120,
+    "role": "source_context",
+    "fact_count": 1,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Haushaltsvorbehalt aus Richtlinie B als gemeinsamer Förderkontext vollständig zugeordnet.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-46218fc3933e4bca",
+    "key": "leaflet-start-application",
+    "pages": [
+      59
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-leaflet-common",
+    "measure_count": 114,
+    "role": null,
+    "fact_count": 2,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Merkblatt-Einleitung mit fünfjährigem Zeitraum 2023–2027 und ausschließlichem Online-Antrag.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-71696d4b7a9370ce",
+    "key": "leaflet-definition-obligations",
+    "pages": [
+      59
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-leaflet-common",
+    "measure_count": 114,
+    "role": "source_context",
+    "fact_count": 1,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Originaldefinitionen der Anforderungstypen und Sanktionsverweis als redaktioneller Quellenkontext; Überschriften werden nicht zu eigenen Arbeitsauflagen.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-bee9c3fcd4873f38",
+    "key": "leaflet-budget-and-revision",
+    "pages": [
+      59
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-leaflet-common",
+    "measure_count": 114,
+    "role": "source_context",
+    "fact_count": 0,
+    "rule_count": 0,
+    "review_status": "reviewed_context",
+    "reason": "Finanzierungsvorbehalt, mögliche Änderung von Fördersätzen und Revisionsklausel als vollständiger gemeinsamer Kontext; keine Garantie unveränderter Prämien.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-fbf5746cb04e6b04",
+    "key": "water-buffer-law",
+    "pages": [
+      59,
+      60
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-leaflet-common",
+    "measure_count": 114,
+    "role": null,
+    "fact_count": 7,
+    "rule_count": 1,
+    "review_status": "reviewed_structured",
+    "reason": "Zuvor unzugeordneter zusammenhängender Gewässerrandstreifen-Absatz über den Seitenwechsel: 20-m-Bewertungsbereich, mindestens 5 % Hangneigung, 5-m-Begrünung, Förderausschlüsse und Digitalisierung sind getrennt modelliert.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-86583ff648e0af47",
+    "key": "leaflet-calendar-period",
+    "pages": [
+      60
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-leaflet-common",
+    "measure_count": 114,
+    "role": null,
+    "fact_count": 3,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Kalendergenaue Fassung 2023–2027 des Merkblatts; Verlängerung bis 15.02.2028 auf K44/K48 beschränkt.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-5634056418303caa",
+    "key": "leaflet-application-deadline",
+    "pages": [
+      60
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-leaflet-common",
+    "measure_count": 114,
+    "role": null,
+    "fact_count": 2,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "23.02.2023 ist hier ausdrücklich der allgemeine Antragsendtermin; getrennt vom gleich datierten O10-Kontrollvertrag.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-002f4839a40d7d61",
+    "key": "leaflet-annual-claim-penalties",
+    "pages": [
+      60
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-leaflet-common",
+    "measure_count": 114,
+    "role": null,
+    "fact_count": 3,
+    "rule_count": 1,
+    "review_status": "reviewed_structured",
+    "reason": "Jährlicher Zahlungsantrag mit 1-%-Kürzung pro Kalendertag, Ausschluss nach 31.05. und Anhörungsvorbehalt als zusammengehöriger Absatz.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-446d3c34dbbab49c",
+    "key": "leaflet-digitize-plots-trees",
+    "pages": [
+      60
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-leaflet-common",
+    "measure_count": 114,
+    "role": null,
+    "fact_count": 3,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Vollständige graphische Antragspflichten für Flächen, Bäume und Förderausschlüsse; Bezug zu den ausdrücklich genannten Maßnahmentypen erhalten.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-fc981aa7c486dcfa",
+    "key": "leaflet-annual-registers",
+    "pages": [
+      60
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-leaflet-common",
+    "measure_count": 114,
+    "role": null,
+    "fact_count": 1,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Vollständigkeit von Tier-/Flächenverzeichnis und jeweils aktuelle NC; die im Merkblatt gedruckten Codes können sich ändern.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-9b48f9a21295b17f",
+    "key": "leaflet-vnp-coordination",
+    "pages": [
+      60
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-rl-vnp",
+    "measure_count": 77,
+    "role": null,
+    "fact_count": 2,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Gemeinsames Abstimmungsverfahren des VNP mit ausdrücklicher G41/G43-Ausnahme bei Übermittlung des Bewertungsblatts.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-1cd39cb035b2e135",
+    "key": "leaflet-landscape-elements",
+    "pages": [
+      60,
+      61
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-leaflet-common",
+    "measure_count": 114,
+    "role": null,
+    "fact_count": 7,
+    "rule_count": 1,
+    "review_status": "reviewed_structured",
+    "reason": "Förderfähige Fläche, Landschaftselemente und Beschirmung zusammenhängend erfasst. 500 m², 25 %, 10 m² je Baum, 40 % und 2.000 m² haben ausdrücklich verschiedene Bezugsobjekte; Wald-/Nutzungsänderungsvorbehalte bleiben im Quelltext.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-c51f3a64521b357f",
+    "key": "leaflet-area-additions",
+    "pages": [
+      61
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-leaflet-common",
+    "measure_count": 114,
+    "role": null,
+    "fact_count": 2,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Vollständige Merkblattfassung zu Flächenzugängen einschließlich der alternativen neuen Verpflichtung; keine verlorene Listenfortsetzung.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-efff6507c44166bd",
+    "key": "leaflet-transfer-reallocation",
+    "pages": [
+      61
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-leaflet-common",
+    "measure_count": 114,
+    "role": null,
+    "fact_count": 1,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Übertragung, innerbetriebliche Umnutzung und Bodenordnung sind mit ihren unterschiedlichen Rückforderungsfolgen vollständig zusammengeführt.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-90438f63b47c963f",
+    "key": "leaflet-switching",
+    "pages": [
+      61
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-leaflet-common",
+    "measure_count": 114,
+    "role": null,
+    "fact_count": 2,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Merkblatt enthält zusätzlich den ausdrücklichen Ausschluss laufender Altverpflichtungen vor 2023 von Höherextensivierung.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-3d17aaba2b4e042f",
+    "key": "leaflet-multiple-funding",
+    "pages": [
+      61
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-leaflet-common",
+    "measure_count": 114,
+    "role": null,
+    "fact_count": 2,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Gemeinsame Priorität der Ökoregelungen, GLÖZ8-Grundregel und K99-Ausnahme; konkrete Kombinationen bleiben eigenständige Beziehungen.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-b9ec62ba67d4c605",
+    "key": "leaflet-overlap-complete",
+    "pages": [
+      61,
+      62
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-leaflet-common",
+    "measure_count": 114,
+    "role": null,
+    "fact_count": 0,
+    "rule_count": 0,
+    "review_status": "reviewed_ambiguous",
+    "reason": "Vollständige Merkblattfassung aller Überschneidungsregeln, Rechtsquellen, WSG-Ausnahmen, Natura-2000-Ausnahme und Kompensationsmaßnahmen. Eigentümer-/Rechtsprüfung lässt sich nicht seriös auf ein pauschales Ja/Nein reduzieren.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-af145a5ca530751f",
+    "key": "leaflet-d-combination",
+    "pages": [
+      62
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-leaflet-common",
+    "measure_count": 114,
+    "role": "source_context",
+    "fact_count": 1,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Bedeutung des D-Symbols einschließlich Unabhängigkeit von der jeweiligen Zuwendungshöhe als gemeinsamer Kombinationskontext.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-378716b5be2a2a70",
+    "key": "leaflet-monitoring-correction",
+    "pages": [
+      62,
+      63
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-leaflet-common",
+    "measure_count": 114,
+    "role": "source_context",
+    "fact_count": 3,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Verfahrenskontext mit 30.09.-Korrekturfrist, ausdrücklich begrenzten Kontrollmethoden und Ausschluss nach Vor-Ort-Feststellung; kein allgemeines Recht zur nachträglichen Änderung.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-accb67421e3c37fb",
+    "key": "leaflet-b-applicants",
+    "pages": [
+      63
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-leaflet-b",
+    "measure_count": 37,
+    "role": null,
+    "fact_count": 4,
+    "rule_count": 1,
+    "review_status": "reviewed_structured",
+    "reason": "Vollständige Antragstellerliste des allgemeinen Abschnitts B statt verkürzter Zusammenfassung; Sonderkultur-NC, >50-%-Kriterium und alternativer SVLFG-Nachweis bleiben verbunden.",
+    "replaces_existing": true
+  },
+  {
+    "requirement_id": "req-v5-byc-358e5b7062b6361b",
+    "key": "leaflet-b-maintenance",
+    "pages": [
+      63
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-leaflet-b",
+    "measure_count": 37,
+    "role": null,
+    "fact_count": 1,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Zuvor unzugeordnete allgemeine Bewirtschaftungspflicht aus Abschnitt B.2.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-60bbc9b15a562bf7",
+    "key": "leaflet-b-average-stock",
+    "pages": [
+      63
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-leaflet-b",
+    "measure_count": 37,
+    "role": "source_context",
+    "fact_count": 1,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Allgemeine Berechnungsgrundlage für Viehbesatz statt individuellem Tierbesatzgrenzwert.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-21c7e7e3fe351163",
+    "key": "leaflet-vnp-applicants",
+    "pages": [
+      74
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-rl-vnp",
+    "measure_count": 66,
+    "role": null,
+    "fact_count": 4,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Vollständige allgemeine VNP-Antragsberechtigung, zwei Empfängergruppen, KMU-Beschränkung und Ausschlüsse. Einleitung und Aufzählungen bleiben gemeinsam; bisherige zusammenfassende Auflage behält ihre ID.",
+    "replaces_existing": true
+  },
+  {
+    "requirement_id": "req-389cae1f777e13fa",
+    "key": "leaflet-vnp-common-criteria",
+    "pages": [
+      74
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-rl-vnp",
+    "measure_count": 66,
+    "role": null,
+    "fact_count": 5,
+    "rule_count": 1,
+    "review_status": "reviewed_structured",
+    "reason": "Vollständige gemeinsame VNP-Förderkriterien mit zusammengehöriger Gebietskulissenliste. Mindestwert bezieht sich hier auf die Flächensumme einer Grundleistung, nicht auf eine einzelne Maßnahmenfläche.",
+    "replaces_existing": true
+  },
+  {
+    "requirement_id": "req-v5-byc-113b1291bca4d3e0",
+    "key": "k12-eligible-nc",
+    "pages": [
+      64
+    ],
+    "scope": "direct",
+    "group_id": "byc-v5-direct-k12-eligible-nc",
+    "measure_count": 1,
+    "role": null,
+    "fact_count": 1,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Zuvor unzugeordneter NC-Absatz der ausdrücklich benannten Maßnahme; historische NC-Fassung des Merkblatts, keine automatisch aktualisierte Codeliste.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-6cfb885f3924deba",
+    "key": "k14-eligible-nc",
+    "pages": [
+      65
+    ],
+    "scope": "direct",
+    "group_id": "byc-v5-direct-k14-eligible-nc",
+    "measure_count": 1,
+    "role": null,
+    "fact_count": 1,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Zuvor unzugeordneter NC-Absatz der ausdrücklich benannten Maßnahme; historische NC-Fassung des Merkblatts, keine automatisch aktualisierte Codeliste.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-cac1925ef36ac4ea",
+    "key": "k48-excluded-prior-nc",
+    "pages": [
+      69
+    ],
+    "scope": "direct",
+    "group_id": "byc-v5-direct-k48-excluded-prior-nc",
+    "measure_count": 1,
+    "role": null,
+    "fact_count": 1,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Zuvor unzugeordneter NC-Absatz der ausdrücklich benannten Maßnahme; historische NC-Fassung des Merkblatts, keine automatisch aktualisierte Codeliste.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-7a32f8fd34d7740a",
+    "key": "k51-report-nc",
+    "pages": [
+      70
+    ],
+    "scope": "direct",
+    "group_id": "byc-v5-direct-k51-report-nc",
+    "measure_count": 1,
+    "role": null,
+    "fact_count": 1,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Zuvor unzugeordneter NC-Absatz der ausdrücklich benannten Maßnahme; historische NC-Fassung des Merkblatts, keine automatisch aktualisierte Codeliste.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-1cbdf0ae8ab8553a",
+    "key": "k54-corn-area",
+    "pages": [
+      71
+    ],
+    "scope": "direct",
+    "group_id": "byc-v5-direct-k54-corn-area",
+    "measure_count": 1,
+    "role": null,
+    "fact_count": 1,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Zuvor unzugeordneter NC-Absatz der ausdrücklich benannten Maßnahme; historische NC-Fassung des Merkblatts, keine automatisch aktualisierte Codeliste.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-a0306451cc6cf345",
+    "key": "k58-eligible-nc",
+    "pages": [
+      71
+    ],
+    "scope": "direct",
+    "group_id": "byc-v5-direct-k58-eligible-nc",
+    "measure_count": 1,
+    "role": null,
+    "fact_count": 1,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Zuvor unzugeordneter NC-Absatz der ausdrücklich benannten Maßnahme; historische NC-Fassung des Merkblatts, keine automatisch aktualisierte Codeliste.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-ca5172acf1d81d8c",
+    "key": "pond-variant2-nc",
+    "pages": [
+      84
+    ],
+    "scope": "direct",
+    "group_id": "byc-v5-direct-pond-variant2-nc",
+    "measure_count": 2,
+    "role": null,
+    "fact_count": 1,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Zuvor unzugeordneter NC-Absatz der ausdrücklich benannten Maßnahme; historische NC-Fassung des Merkblatts, keine automatisch aktualisierte Codeliste.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-a600f445232808a0",
+    "key": "mowing-habitat-classification",
+    "pages": [
+      77
+    ],
+    "scope": "parent",
+    "group_id": "byc-v5-mowing-habitat-classification",
+    "measure_count": 17,
+    "role": "source_context",
+    "fact_count": 1,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Die Lebensraumliste gehört zum gemeinsamen unmittelbaren Abschnitt der Mähvarianten; Einstufung erfolgt durch die uNB.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-1df2bc2fa535db66",
+    "key": "leaflet-conditionality",
+    "pages": [
+      84
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-leaflet-common",
+    "measure_count": 114,
+    "role": null,
+    "fact_count": 1,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Vollständiger Konditionalitätsabsatz einschließlich Teilflächenbezug und Verweis auf gesonderte Broschüre; gemeinsamer Programmkontext.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-eb16e52872b85ba0",
+    "key": "guideline-validity",
+    "pages": [
+      52
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-rl-common",
+    "measure_count": 120,
+    "role": "source_context",
+    "fact_count": 2,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Fassung gilt für 2023 eingegangene Verpflichtungen; Ausnahme I.6.8 für Altverpflichtungen ist im vollständigen Quelltext enthalten. Keine Behauptung aktueller Rechtsgeltung außerhalb der gelieferten Fassung.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-688b62e7d4e2babe",
+    "key": "pond-zone-reference",
+    "pages": [
+      30
+    ],
+    "scope": "parent",
+    "group_id": "byc-v5-rl-pond",
+    "measure_count": 11,
+    "role": "source_context",
+    "fact_count": 1,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "VNP-spezifischer Gebietskulissenverweis im unmittelbaren Teichabschnitt; nicht auf K76/K77 übertragen, die andere Zugangsvoraussetzungen haben.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-8022cd721e5e233b",
+    "key": "i82-assessed-payment",
+    "pages": [
+      36
+    ],
+    "scope": "direct",
+    "group_id": "byc-v5-direct-i82",
+    "measure_count": 1,
+    "role": "source_context",
+    "fact_count": 1,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "I82: bislang nicht zugeordneter Verfahrensabsatz zur Abweichung von beantragten und ermittelten Bäumen/Ausgaben bzw. Tieren; keine neue Produktionsauflage.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-4d3659f8a951f610",
+    "key": "i84-assessed-payment",
+    "pages": [
+      40
+    ],
+    "scope": "direct",
+    "group_id": "byc-v5-direct-i84",
+    "measure_count": 1,
+    "role": "source_context",
+    "fact_count": 1,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "I84: bislang nicht zugeordneter Verfahrensabsatz zur Abweichung von beantragten und ermittelten Bäumen/Ausgaben bzw. Tieren; keine neue Produktionsauflage.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-72d1d71a522bc718",
+    "key": "i88-assessed-payment",
+    "pages": [
+      48
+    ],
+    "scope": "direct",
+    "group_id": "byc-v5-direct-i88",
+    "measure_count": 1,
+    "role": "source_context",
+    "fact_count": 1,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "I88: bislang nicht zugeordneter Verfahrensabsatz zur Abweichung von beantragten und ermittelten Bäumen/Ausgaben bzw. Tieren; keine neue Produktionsauflage.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-26a5298bef8dd5fb",
+    "key": "t10-assessed-payment",
+    "pages": [
+      51
+    ],
+    "scope": "direct",
+    "group_id": "byc-v5-direct-t10",
+    "measure_count": 1,
+    "role": "source_context",
+    "fact_count": 0,
+    "rule_count": 0,
+    "review_status": "reviewed_context",
+    "reason": "T10: bislang nicht zugeordneter Verfahrensabsatz zur Abweichung von beantragten und ermittelten Bäumen/Ausgaben bzw. Tieren; keine neue Produktionsauflage.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-2a8972c446c3e7bb",
+    "key": "i80-deminimis-status",
+    "pages": [
+      31
+    ],
+    "scope": "direct",
+    "group_id": "byc-v5-direct-i80",
+    "measure_count": 1,
+    "role": "source_context",
+    "fact_count": 0,
+    "rule_count": 0,
+    "review_status": "reviewed_context",
+    "reason": "I80: Antragsteller außerhalb landwirtschaftlicher Primärproduktion erhalten laut gelieferter Fassung De-minimis-Beihilfe Gewerbe; unvollständige SA-Notifizierungsnummer bleibt wörtlich erhalten, kein erfundener Status.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-b67900353fbe7f36",
+    "key": "i82-full-price-25",
+    "pages": [
+      36
+    ],
+    "scope": "direct",
+    "group_id": "byc-v5-direct-i82",
+    "measure_count": 1,
+    "role": null,
+    "fact_count": 2,
+    "rule_count": 1,
+    "review_status": "reviewed_structured",
+    "reason": "Reine Pflegepauschalen-Überschrift durch vollständige Aussage mit wiederholter Einleitung, Betrag, Bezugsbaum und Pflanzjahr ergänzt; voneinander getrennte Originalzeilen gemeinsam verlinkt.",
+    "replaces_existing": true
+  },
+  {
+    "requirement_id": "req-a66d054cb6248b68",
+    "key": "i82-full-price-50",
+    "pages": [
+      36
+    ],
+    "scope": "direct",
+    "group_id": "byc-v5-direct-i82",
+    "measure_count": 1,
+    "role": null,
+    "fact_count": 2,
+    "rule_count": 1,
+    "review_status": "reviewed_structured",
+    "reason": "Reine Pflegepauschalen-Überschrift durch vollständige Aussage mit wiederholter Einleitung, Betrag, Bezugsbaum und Pflanzjahr ergänzt; voneinander getrennte Originalzeilen gemeinsam verlinkt.",
+    "replaces_existing": true
+  },
+  {
+    "requirement_id": "req-646313e400a15d32",
+    "key": "i82-full-price-120",
+    "pages": [
+      36
+    ],
+    "scope": "direct",
+    "group_id": "byc-v5-direct-i82",
+    "measure_count": 1,
+    "role": null,
+    "fact_count": 2,
+    "rule_count": 1,
+    "review_status": "reviewed_structured",
+    "reason": "Reine Pflegepauschalen-Überschrift durch vollständige Aussage mit wiederholter Einleitung, Betrag, Bezugsbaum und Pflanzjahr ergänzt; voneinander getrennte Originalzeilen gemeinsam verlinkt.",
+    "replaces_existing": true
+  },
+  {
+    "requirement_id": "req-c5cc88d022b13925",
+    "key": "full-cost-source-req-c5cc88d022b13925",
+    "pages": [
+      40
+    ],
+    "scope": "direct",
+    "group_id": "byc-v5-direct-i84",
+    "measure_count": 1,
+    "role": null,
+    "fact_count": 1,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Bereits erfasster Kostenausschluss mit tatsächlich fehlender Detailgeometrie: Einleitung und konkrete Kostenzeile gemeinsam am Original verankert.",
+    "replaces_existing": true
+  },
+  {
+    "requirement_id": "req-7d9efc069f55a95d",
+    "key": "full-cost-source-req-7d9efc069f55a95d",
+    "pages": [
+      47
+    ],
+    "scope": "direct",
+    "group_id": "byc-v5-direct-i88",
+    "measure_count": 1,
+    "role": null,
+    "fact_count": 1,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Bereits erfasster Kostenausschluss mit tatsächlich fehlender Detailgeometrie: Einleitung und konkrete Kostenzeile gemeinsam am Original verankert.",
+    "replaces_existing": true
+  },
+  {
+    "requirement_id": "req-6f24d34a6ad9017b",
+    "key": "full-cost-source-req-6f24d34a6ad9017b",
+    "pages": [
+      47
+    ],
+    "scope": "direct",
+    "group_id": "byc-v5-direct-i88",
+    "measure_count": 1,
+    "role": null,
+    "fact_count": 1,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Bereits erfasster Kostenausschluss mit tatsächlich fehlender Detailgeometrie: Einleitung und konkrete Kostenzeile gemeinsam am Original verankert.",
+    "replaces_existing": true
+  },
+  {
+    "requirement_id": "req-5d8a9a40132cc72b",
+    "key": "degression-complete",
+    "pages": [
+      62
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-degression",
+    "measure_count": 11,
+    "role": "source_context",
+    "fact_count": 11,
+    "rule_count": 4,
+    "review_status": "reviewed_structured",
+    "reason": "Vollständige Merkblattstaffel ersetzt Kurzfassung. 10/20/40 % beziehen sich jeweils nur auf die Hektare der betreffenden Staffel; keine pauschale Kürzung der gesamten Betriebsfläche um den höchsten Satz. Ursprünglicher Richtlinienbeleg S22 bleibt in der Quellenhistorie.",
+    "replaces_existing": true
+  },
+  {
+    "requirement_id": "req-v5-byc-4e5d217c1ca0f0dd",
+    "key": "organic-conversion-duration",
+    "pages": [
+      64
+    ],
+    "scope": "direct",
+    "group_id": "byc-v5-direct-o10",
+    "measure_count": 1,
+    "role": null,
+    "fact_count": 7,
+    "rule_count": 3,
+    "review_status": "reviewed_structured",
+    "reason": "Umstellungsprämientabelle einschließlich der bislang nicht vollständig verknüpften Beschränkung auf die ersten zwei Verpflichtungsjahre; neue Prämien werden nicht erfunden, sondern mit der vorhandenen Tabelle abgeglichen.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-20c6f18c786ed19d",
+    "key": "leaflet-followup-use",
+    "pages": [
+      63
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-leaflet-common",
+    "measure_count": 114,
+    "role": "source_context",
+    "fact_count": 0,
+    "rule_count": 0,
+    "review_status": "reviewed_context",
+    "reason": "Gemeinsame Folgebewirtschaftung des Merkblatts mit ausdrücklichem Vorbehalt von EU-/Bundes-/Landesrecht und konkreten Maßnahmenbeschreibungen; M10/G18-Ausnahme bleibt in eigener genauer Richtlinienquelle.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-ab03ff671c850101",
+    "key": "vnp-arable-nc-definition",
+    "pages": [
+      74
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-vnp-arable-nc",
+    "measure_count": 3,
+    "role": "source_context",
+    "fact_count": 1,
+    "rule_count": 0,
+    "review_status": "reviewed_structured",
+    "reason": "Gemeinsame Quellendefinition der Ackerfläche anhand des jährlichen FNN, kein eigenständiger zusätzlicher Nutzungscode erfunden.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-ae873fa9bf3ea881",
+    "key": "o12-matrix-prerequisite",
+    "pages": [
+      90
+    ],
+    "scope": "direct",
+    "group_id": "byc-v5-direct-o12",
+    "measure_count": 1,
+    "role": "source_context",
+    "fact_count": 0,
+    "rule_count": 0,
+    "review_status": "reviewed_context",
+    "reason": "Bislang unmarkierte Anmerkung zur Öko-Förderung als Voraussetzung für Transaktionskosten. „Gewährt“ wird nicht als zwingend positiver Auszahlungsbetrag umgedeutet; vollständige O12-Bedingungen S64 bleiben maßgeblich.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-a88186e3e44f2d91",
+    "key": "kulap-vnp-table-footnote",
+    "pages": [
+      93
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-program-combination-table-context",
+    "measure_count": 116,
+    "role": "source_context",
+    "fact_count": 0,
+    "rule_count": 0,
+    "review_status": "reviewed_context",
+    "reason": "Gemeinsamer Tabellenhinweis zum grundsätzlich ausgeschlossenen Nebeneinander von KULAP/VNP und ausdrücklicher Ausnahme K10 mit G/D32; Kombinationstabellen bleiben für konkrete Paarungen separat verknüpft.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-5a1d7d666278013a",
+    "key": "sanction-stage-0",
+    "pages": [
+      97
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-sanctions",
+    "measure_count": 120,
+    "role": "source_context",
+    "fact_count": 7,
+    "rule_count": 1,
+    "review_status": "reviewed_structured",
+    "reason": "Sanktionsmatrix Stufe 0: einzeln transkribierte Spalte mit separaten PDF-Zellen. Die Kriterien sind Bewertungsdimensionen, keine automatische UND-Bedingung; die Gesamtbewertung richtet sich zusätzlich nach den Anmerkungen S98.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-0e5ed95bbe233751",
+    "key": "sanction-stage-I",
+    "pages": [
+      97
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-sanctions",
+    "measure_count": 120,
+    "role": "source_context",
+    "fact_count": 7,
+    "rule_count": 1,
+    "review_status": "reviewed_structured",
+    "reason": "Sanktionsmatrix Stufe I: einzeln transkribierte Spalte mit separaten PDF-Zellen. Die Kriterien sind Bewertungsdimensionen, keine automatische UND-Bedingung; die Gesamtbewertung richtet sich zusätzlich nach den Anmerkungen S98.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-d139a362c5f7bc22",
+    "key": "sanction-stage-II",
+    "pages": [
+      97
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-sanctions",
+    "measure_count": 120,
+    "role": "source_context",
+    "fact_count": 7,
+    "rule_count": 1,
+    "review_status": "reviewed_structured",
+    "reason": "Sanktionsmatrix Stufe II: einzeln transkribierte Spalte mit separaten PDF-Zellen. Die Kriterien sind Bewertungsdimensionen, keine automatische UND-Bedingung; die Gesamtbewertung richtet sich zusätzlich nach den Anmerkungen S98.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-dc7ad4a03dc5d979",
+    "key": "sanction-stage-III",
+    "pages": [
+      97
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-sanctions",
+    "measure_count": 120,
+    "role": "source_context",
+    "fact_count": 7,
+    "rule_count": 1,
+    "review_status": "reviewed_structured",
+    "reason": "Sanktionsmatrix Stufe III: einzeln transkribierte Spalte mit separaten PDF-Zellen. Die Kriterien sind Bewertungsdimensionen, keine automatische UND-Bedingung; die Gesamtbewertung richtet sich zusätzlich nach den Anmerkungen S98.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-247080a39ee2dba5",
+    "key": "sanction-stage-IV",
+    "pages": [
+      97
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-sanctions",
+    "measure_count": 120,
+    "role": "source_context",
+    "fact_count": 7,
+    "rule_count": 1,
+    "review_status": "reviewed_structured",
+    "reason": "Sanktionsmatrix Stufe IV: einzeln transkribierte Spalte mit separaten PDF-Zellen. Die Kriterien sind Bewertungsdimensionen, keine automatische UND-Bedingung; die Gesamtbewertung richtet sich zusätzlich nach den Anmerkungen S98.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-12a514f8c2e6b2f6",
+    "key": "sanction-stage-V",
+    "pages": [
+      97
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-sanctions",
+    "measure_count": 120,
+    "role": "source_context",
+    "fact_count": 7,
+    "rule_count": 1,
+    "review_status": "reviewed_structured",
+    "reason": "Sanktionsmatrix Stufe V: einzeln transkribierte Spalte mit separaten PDF-Zellen. Die Kriterien sind Bewertungsdimensionen, keine automatische UND-Bedingung; die Gesamtbewertung richtet sich zusätzlich nach den Anmerkungen S98.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-3c9ca59b94ccc257",
+    "key": "sanction-stage-VI",
+    "pages": [
+      97
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-sanctions",
+    "measure_count": 120,
+    "role": "source_context",
+    "fact_count": 7,
+    "rule_count": 1,
+    "review_status": "reviewed_structured",
+    "reason": "Sanktionsmatrix Stufe VI: einzeln transkribierte Spalte mit separaten PDF-Zellen. Die Kriterien sind Bewertungsdimensionen, keine automatische UND-Bedingung; die Gesamtbewertung richtet sich zusätzlich nach den Anmerkungen S98.",
+    "replaces_existing": false
+  },
+  {
+    "requirement_id": "req-v5-byc-09fe874fe68d0e7f",
+    "key": "sanction-notes",
+    "pages": [
+      98
+    ],
+    "scope": "common",
+    "group_id": "byc-v5-sanctions",
+    "measure_count": 120,
+    "role": "source_context",
+    "fact_count": 0,
+    "rule_count": 0,
+    "review_status": "reviewed_context",
+    "reason": "Vollständige Anmerkungen zur Sanktionsmatrix einschließlich Gesamtbewertung, Mehrfachverstößen, Vorjahreszahlungen und Wiederholung. Ohne fachliche Ermessensentscheidung kein hinreichend eindeutiger automatischer Einstufungsfilter.",
+    "replaces_existing": false
+  }
+]
