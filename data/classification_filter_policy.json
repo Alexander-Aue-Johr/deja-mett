@@ -1,0 +1,2328 @@
+{
+  "schema_version": "1.0.0",
+  "release": "10.0.0",
+  "minimum_category_results": 11,
+  "count_scope": "Selected category and other active filters, excluding all facets of this category.",
+  "combination_semantics": "OR within a facet, AND between facets, all selected facets supported by the same assertion evidence bundle.",
+  "active_legacy_filters": "Retained as removable saved constraints, even below the threshold or outside current facet policy.",
+  "exception_semantics": "documented: only explicitly structured exceptions; reviewed_none: explicitly reviewed without documented exceptions; absent/unreviewed never means none.",
+  "hierarchy": {
+    "jrc": {
+      "source": {
+        "url": "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC133862/JRC133862_01.pdf",
+        "title": "A classification scheme based on farming practices",
+        "year": 2024,
+        "identifier": "JRC133862",
+        "doi": "10.2760/33560",
+        "reviewed_tables": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11,
+          16
+        ],
+        "page_numbering": "Physical PDF pages, one-based"
+      },
+      "default_mode": "descendants",
+      "matching": "Transitive traversal of explicit parent edges, never textual prefix matching.",
+      "direct_assignment_note": "„Mit Unterkategorien“ durchsucht den JRC-Zweig. „Nur direkte Zuordnung“ verwendet ausschließlich den ausgewählten Code. Die gespeicherten Zuordnungen und ihre engeren fachlichen Definitionen bleiben unverändert.",
+      "specific_definition_notes": {
+        "jrc:F11X": "Die direkte Tier-2-Zuordnung ist ein vollständiges Düngeverbot im definierten Geltungsbereich. Das Mitfinden von F112 im Zweig bedeutet nicht, dass dessen reines Mineraldüngerverbot als Totalverbot gespeichert wird.",
+        "jrc:P21X": "Direkt steht P21X für das definierte allgemeine Pflanzenschutzmittelverbot; die Suche im Zweig umfasst die gesonderten Tier-3-Stoffgruppen."
+      },
+      "nodes": [
+        {
+          "id": "jrc:O1X",
+          "parent": null,
+          "tier": 1,
+          "source_pages": [
+            61
+          ],
+          "label": "Ökologischer Landbau",
+          "selectable": true
+        },
+        {
+          "id": "jrc:P1X",
+          "parent": null,
+          "tier": 1,
+          "source_pages": [
+            18
+          ],
+          "selectable": false
+        },
+        {
+          "id": "jrc:P11",
+          "parent": "jrc:P1X",
+          "tier": 2,
+          "source_pages": [
+            18
+          ],
+          "label": "Biologische Schädlingsbekämpfung",
+          "selectable": true
+        },
+        {
+          "id": "jrc:P2X",
+          "parent": null,
+          "tier": 1,
+          "source_pages": [
+            18,
+            19
+          ],
+          "selectable": false
+        },
+        {
+          "id": "jrc:P21X",
+          "parent": "jrc:P2X",
+          "tier": 2,
+          "source_pages": [
+            18,
+            19
+          ],
+          "label": "Verzicht auf Pflanzenschutzmittel außerhalb von Gewässerrändern",
+          "selectable": true
+        },
+        {
+          "id": "jrc:P211",
+          "parent": "jrc:P21X",
+          "tier": 3,
+          "source_pages": [
+            18
+          ],
+          "label": "Verzicht auf Herbizide",
+          "selectable": true
+        },
+        {
+          "id": "jrc:P212",
+          "parent": "jrc:P21X",
+          "tier": 3,
+          "source_pages": [
+            18
+          ],
+          "label": "Verzicht auf Fungizide und Bakterizide",
+          "selectable": true
+        },
+        {
+          "id": "jrc:P213",
+          "parent": "jrc:P21X",
+          "tier": 3,
+          "source_pages": [
+            18
+          ],
+          "label": "Verzicht auf Insektizide und Akarizide",
+          "selectable": true
+        },
+        {
+          "id": "jrc:P216",
+          "parent": "jrc:P21X",
+          "tier": 3,
+          "source_pages": [
+            19
+          ],
+          "label": "Verzicht auf sonstige Pflanzenschutzmittel",
+          "selectable": true
+        },
+        {
+          "id": "jrc:P23",
+          "parent": "jrc:P2X",
+          "tier": 2,
+          "source_pages": [
+            19
+          ],
+          "label": "Zeitliche oder sonstige Beschränkung des Pflanzenschutzes",
+          "selectable": true
+        },
+        {
+          "id": "jrc:F1X",
+          "parent": null,
+          "tier": 1,
+          "source_pages": [
+            20
+          ],
+          "selectable": false
+        },
+        {
+          "id": "jrc:F11X",
+          "parent": "jrc:F1X",
+          "tier": 2,
+          "source_pages": [
+            20
+          ],
+          "label": "Verzicht auf alle Düngemittel außerhalb von Gewässerrändern",
+          "selectable": true
+        },
+        {
+          "id": "jrc:F112",
+          "parent": "jrc:F11X",
+          "tier": 3,
+          "source_pages": [
+            20
+          ],
+          "label": "Verzicht auf Mineraldünger",
+          "selectable": true
+        },
+        {
+          "id": "jrc:F113",
+          "parent": "jrc:F11X",
+          "tier": 3,
+          "source_pages": [
+            20
+          ],
+          "label": "Verzicht auf die Ausbringung von Wirtschaftsdünger",
+          "selectable": true
+        },
+        {
+          "id": "jrc:F116",
+          "parent": "jrc:F11X",
+          "tier": 3,
+          "source_pages": [
+            20
+          ],
+          "label": "Verzicht auf Gülle",
+          "selectable": true
+        },
+        {
+          "id": "jrc:F2X",
+          "parent": null,
+          "tier": 1,
+          "source_pages": [
+            21
+          ],
+          "selectable": false
+        },
+        {
+          "id": "jrc:F21X",
+          "parent": "jrc:F2X",
+          "tier": 2,
+          "source_pages": [
+            21
+          ],
+          "label": "Düngeverfahren zur Verringerung der Ammoniakemissionen",
+          "selectable": true
+        },
+        {
+          "id": "jrc:S1X",
+          "parent": null,
+          "tier": 1,
+          "source_pages": [
+            28
+          ],
+          "label": "Vorgaben zur Bodenbearbeitung",
+          "selectable": true
+        },
+        {
+          "id": "jrc:S11",
+          "parent": "jrc:S1X",
+          "tier": 2,
+          "source_pages": [
+            28
+          ],
+          "label": "Reduzierte Bodenbearbeitung",
+          "selectable": true
+        },
+        {
+          "id": "jrc:S13",
+          "parent": "jrc:S1X",
+          "tier": 2,
+          "source_pages": [
+            28
+          ],
+          "label": "Zeitliche oder räumliche Beschränkung der Bodenbearbeitung",
+          "selectable": true
+        },
+        {
+          "id": "jrc:S2X",
+          "parent": null,
+          "tier": 1,
+          "source_pages": [
+            29
+          ],
+          "selectable": false
+        },
+        {
+          "id": "jrc:S22",
+          "parent": "jrc:S2X",
+          "tier": 2,
+          "source_pages": [
+            29
+          ],
+          "label": "Erhalt von Ernteresten oder Stoppeln auf dem Feld",
+          "selectable": true
+        },
+        {
+          "id": "jrc:S23X",
+          "parent": "jrc:S2X",
+          "tier": 2,
+          "source_pages": [
+            29
+          ],
+          "label": "Zwischenfrüchte zur Bodenbedeckung",
+          "selectable": true
+        },
+        {
+          "id": "jrc:S232",
+          "parent": "jrc:S23X",
+          "tier": 3,
+          "source_pages": [
+            29
+          ],
+          "label": "Winterbegrünung durch Zwischenfrüchte",
+          "selectable": true
+        },
+        {
+          "id": "jrc:R1X",
+          "parent": null,
+          "tier": 1,
+          "source_pages": [
+            31,
+            32
+          ],
+          "selectable": false
+        },
+        {
+          "id": "jrc:R11",
+          "parent": "jrc:R1X",
+          "tier": 2,
+          "source_pages": [
+            31
+          ],
+          "label": "Fruchtwechsel auf derselben Fläche über mehrere Jahre",
+          "selectable": true
+        },
+        {
+          "id": "jrc:R12X",
+          "parent": "jrc:R1X",
+          "tier": 2,
+          "source_pages": [
+            31
+          ],
+          "label": "Vorgeschriebener Anbau bestimmter Kulturen oder Kulturgruppen",
+          "selectable": true
+        },
+        {
+          "id": "jrc:R121",
+          "parent": "jrc:R12X",
+          "tier": 3,
+          "source_pages": [
+            31
+          ],
+          "label": "Anbau stickstoffbindender oder proteinreicher Kulturen",
+          "selectable": true
+        },
+        {
+          "id": "jrc:R122",
+          "parent": "jrc:R12X",
+          "tier": 3,
+          "source_pages": [
+            31
+          ],
+          "label": "Anbau blühender produktiver Kulturen",
+          "selectable": true
+        },
+        {
+          "id": "jrc:R13X",
+          "parent": "jrc:R1X",
+          "tier": 2,
+          "source_pages": [
+            31
+          ],
+          "label": "Ackerbrache",
+          "selectable": true
+        },
+        {
+          "id": "jrc:R14",
+          "parent": "jrc:R1X",
+          "tier": 2,
+          "source_pages": [
+            32
+          ],
+          "label": "Kulturartendiversifizierung im Betrieb",
+          "selectable": true
+        },
+        {
+          "id": "jrc:R18",
+          "parent": "jrc:R1X",
+          "tier": 2,
+          "source_pages": [
+            32
+          ],
+          "label": "Verzicht auf bestimmte Kulturarten",
+          "selectable": true
+        },
+        {
+          "id": "jrc:L1X",
+          "parent": null,
+          "tier": 1,
+          "source_pages": [
+            33,
+            35,
+            36,
+            38
+          ],
+          "label": "Landschaftselemente",
+          "selectable": true
+        },
+        {
+          "id": "jrc:L11X",
+          "parent": "jrc:L1X",
+          "tier": 2,
+          "source_pages": [
+            33
+          ],
+          "selectable": false
+        },
+        {
+          "id": "jrc:L112",
+          "parent": "jrc:L11X",
+          "tier": 3,
+          "source_pages": [
+            33
+          ],
+          "label": "Erhalt und Pflege von Hecken oder Gehölzstreifen",
+          "selectable": true
+        },
+        {
+          "id": "jrc:L12X",
+          "parent": "jrc:L1X",
+          "tier": 2,
+          "source_pages": [
+            35
+          ],
+          "selectable": false
+        },
+        {
+          "id": "jrc:L125",
+          "parent": "jrc:L12X",
+          "tier": 3,
+          "source_pages": [
+            35
+          ],
+          "label": "Anlage nichtproduktiver Pufferstreifen an Gewässern",
+          "selectable": true
+        },
+        {
+          "id": "jrc:L13X",
+          "parent": "jrc:L1X",
+          "tier": 2,
+          "source_pages": [
+            36
+          ],
+          "selectable": false
+        },
+        {
+          "id": "jrc:L132",
+          "parent": "jrc:L13X",
+          "tier": 3,
+          "source_pages": [
+            36
+          ],
+          "label": "Erhalt und Bewirtschaftung von Teichen",
+          "selectable": true
+        },
+        {
+          "id": "jrc:L17X",
+          "parent": "jrc:L1X",
+          "tier": 2,
+          "source_pages": [
+            38
+          ],
+          "selectable": false
+        },
+        {
+          "id": "jrc:L172",
+          "parent": "jrc:L17X",
+          "tier": 3,
+          "source_pages": [
+            38
+          ],
+          "label": "Erhalt und Pflege von Steinmauern",
+          "selectable": true
+        },
+        {
+          "id": "jrc:L2X",
+          "parent": null,
+          "tier": 1,
+          "source_pages": [
+            40
+          ],
+          "selectable": false
+        },
+        {
+          "id": "jrc:L21X",
+          "parent": "jrc:L2X",
+          "tier": 2,
+          "source_pages": [
+            40
+          ],
+          "label": "Gezielt angesäte nichtproduktive Flächen oder Streifen",
+          "selectable": true
+        },
+        {
+          "id": "jrc:L211",
+          "parent": "jrc:L21X",
+          "tier": 3,
+          "source_pages": [
+            40
+          ],
+          "label": "Angesäte nichtproduktive Blühflächen oder Blühstreifen",
+          "selectable": true
+        },
+        {
+          "id": "jrc:L22X",
+          "parent": "jrc:L2X",
+          "tier": 2,
+          "source_pages": [
+            40
+          ],
+          "selectable": false
+        },
+        {
+          "id": "jrc:L222",
+          "parent": "jrc:L22X",
+          "tier": 3,
+          "source_pages": [
+            40
+          ],
+          "label": "Pufferstreifen gegen Bodenerosion",
+          "selectable": true
+        },
+        {
+          "id": "jrc:L3X",
+          "parent": null,
+          "tier": 1,
+          "source_pages": [
+            41
+          ],
+          "label": "Agroforstsysteme",
+          "selectable": true
+        },
+        {
+          "id": "jrc:L4X",
+          "parent": null,
+          "tier": 1,
+          "source_pages": [
+            41,
+            42
+          ],
+          "selectable": false
+        },
+        {
+          "id": "jrc:L41",
+          "parent": "jrc:L4X",
+          "tier": 2,
+          "source_pages": [
+            41
+          ],
+          "label": "Erhalt traditioneller Obstbestände",
+          "selectable": true
+        },
+        {
+          "id": "jrc:L42",
+          "parent": "jrc:L4X",
+          "tier": 2,
+          "source_pages": [
+            42
+          ],
+          "label": "Erhalt traditioneller Weinbaulandschaften",
+          "selectable": true
+        },
+        {
+          "id": "jrc:L6X",
+          "parent": null,
+          "tier": 1,
+          "source_pages": [
+            43
+          ],
+          "selectable": false
+        },
+        {
+          "id": "jrc:L61",
+          "parent": "jrc:L6X",
+          "tier": 2,
+          "source_pages": [
+            43
+          ],
+          "label": "Aufteilung in kleinere Feldflächen",
+          "selectable": true
+        },
+        {
+          "id": "jrc:G1X",
+          "parent": null,
+          "tier": 1,
+          "source_pages": [
+            45,
+            46
+          ],
+          "selectable": false
+        },
+        {
+          "id": "jrc:G11",
+          "parent": "jrc:G1X",
+          "tier": 2,
+          "source_pages": [
+            45
+          ],
+          "label": "Verpflichtende Beweidung oder Mindestweidezeit",
+          "selectable": true
+        },
+        {
+          "id": "jrc:G12",
+          "parent": "jrc:G1X",
+          "tier": 2,
+          "source_pages": [
+            45
+          ],
+          "label": "Verzicht auf oder Einschränkung der Beweidung",
+          "selectable": true
+        },
+        {
+          "id": "jrc:G13X",
+          "parent": "jrc:G1X",
+          "tier": 2,
+          "source_pages": [
+            46
+          ],
+          "selectable": false
+        },
+        {
+          "id": "jrc:G132",
+          "parent": "jrc:G13X",
+          "tier": 3,
+          "source_pages": [
+            46
+          ],
+          "label": "Höchstbesatzdichte auf der Weidefläche",
+          "selectable": true
+        },
+        {
+          "id": "jrc:G14X",
+          "parent": "jrc:G1X",
+          "tier": 2,
+          "source_pages": [
+            46
+          ],
+          "selectable": false
+        },
+        {
+          "id": "jrc:G141",
+          "parent": "jrc:G14X",
+          "tier": 3,
+          "source_pages": [
+            46
+          ],
+          "label": "Behirtung",
+          "selectable": true
+        },
+        {
+          "id": "jrc:G2X",
+          "parent": null,
+          "tier": 1,
+          "source_pages": [
+            46,
+            47,
+            48
+          ],
+          "label": "Grünlandbewirtschaftung",
+          "selectable": true
+        },
+        {
+          "id": "jrc:G21",
+          "parent": "jrc:G2X",
+          "tier": 2,
+          "source_pages": [
+            46
+          ],
+          "label": "Mahdverpflichtung",
+          "selectable": true
+        },
+        {
+          "id": "jrc:G22X",
+          "parent": "jrc:G2X",
+          "tier": 2,
+          "source_pages": [
+            46,
+            47
+          ],
+          "selectable": false
+        },
+        {
+          "id": "jrc:G221",
+          "parent": "jrc:G22X",
+          "tier": 3,
+          "source_pages": [
+            46
+          ],
+          "label": "Zeitliche Mahdbeschränkung",
+          "selectable": true
+        },
+        {
+          "id": "jrc:G223",
+          "parent": "jrc:G22X",
+          "tier": 3,
+          "source_pages": [
+            47
+          ],
+          "label": "Sonstige Mahdauflagen einschließlich Technik und Altgrasanteilen",
+          "selectable": true
+        },
+        {
+          "id": "jrc:G23",
+          "parent": "jrc:G2X",
+          "tier": 2,
+          "source_pages": [
+            48
+          ],
+          "label": "Brache auf Grünland",
+          "selectable": true
+        },
+        {
+          "id": "jrc:G24",
+          "parent": "jrc:G2X",
+          "tier": 2,
+          "source_pages": [
+            48
+          ],
+          "label": "Grünlandnachsaat",
+          "selectable": true
+        },
+        {
+          "id": "jrc:G27",
+          "parent": "jrc:G2X",
+          "tier": 2,
+          "source_pages": [
+            48
+          ],
+          "label": "Umwandlung von Ackerland in Grünland",
+          "selectable": true
+        },
+        {
+          "id": "jrc:A8",
+          "parent": null,
+          "tier": 1,
+          "source_pages": [
+            49
+          ],
+          "label": "Viehbesatzvorgaben auf Betriebsebene",
+          "selectable": true
+        },
+        {
+          "id": "jrc:A1X",
+          "parent": null,
+          "tier": 1,
+          "source_pages": [
+            49
+          ],
+          "selectable": false
+        },
+        {
+          "id": "jrc:A11",
+          "parent": "jrc:A1X",
+          "tier": 2,
+          "source_pages": [
+            49
+          ],
+          "label": "Beschränkung des Silageeinsatzes",
+          "selectable": true
+        },
+        {
+          "id": "jrc:Z1X",
+          "parent": null,
+          "tier": 1,
+          "source_pages": [
+            52,
+            53
+          ],
+          "selectable": false
+        },
+        {
+          "id": "jrc:Z14",
+          "parent": "jrc:Z1X",
+          "tier": 2,
+          "source_pages": [
+            52
+          ],
+          "label": "Ernteverzicht als Nahrungsangebot für Wildtiere",
+          "selectable": true
+        },
+        {
+          "id": "jrc:Z16",
+          "parent": "jrc:Z1X",
+          "tier": 2,
+          "source_pages": [
+            52
+          ],
+          "label": "Zeitliche Bewirtschaftungsbeschränkungen zum Wildtierschutz",
+          "selectable": true
+        },
+        {
+          "id": "jrc:Z18",
+          "parent": "jrc:Z1X",
+          "tier": 2,
+          "source_pages": [
+            53
+          ],
+          "label": "Sonstige gezielte Bewirtschaftungsmaßnahmen für Wildtiere",
+          "selectable": true
+        },
+        {
+          "id": "jrc:Z2X",
+          "parent": null,
+          "tier": 1,
+          "source_pages": [
+            53
+          ],
+          "selectable": false
+        },
+        {
+          "id": "jrc:Z21",
+          "parent": "jrc:Z2X",
+          "tier": 2,
+          "source_pages": [
+            53
+          ],
+          "label": "Erhalt seltener oder lokaler Kulturpflanzen",
+          "selectable": true
+        },
+        {
+          "id": "jrc:Z23",
+          "parent": "jrc:Z2X",
+          "tier": 2,
+          "source_pages": [
+            53
+          ],
+          "label": "Erhalt wertvoller Grünlandarten",
+          "selectable": true
+        },
+        {
+          "id": "jrc:W1X",
+          "parent": null,
+          "tier": 1,
+          "source_pages": [
+            53
+          ],
+          "selectable": false
+        },
+        {
+          "id": "jrc:W11",
+          "parent": "jrc:W1X",
+          "tier": 2,
+          "source_pages": [
+            53
+          ],
+          "label": "Verzicht auf Pflanzenschutzmittel an Gewässern",
+          "selectable": true
+        }
+      ]
+    }
+  },
+  "categories": [
+    {
+      "scheme": "capri",
+      "class_id": "capri:regio_row:AGRI",
+      "code": "AGRI",
+      "label": "Landwirtschaftlich genutzte Fläche",
+      "facets": [
+        {
+          "key": "action",
+          "reason": "Konkrete Bewirtschaftungstätigkeit am Gegenstand dieser Kategorie."
+        }
+      ],
+      "reason": "Tierarten, Tätigkeiten und gegebenenfalls Verfahren beziehen sich auf den konkreten landwirtschaftlichen Gegenstand. Allgemeine Modalität, Regelstruktur, Termine und Ausnahmen bleiben in den allgemeinen Bedingungsfiltern.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "capri",
+      "class_id": "capri:regio_row:ARAB",
+      "code": "ARAB",
+      "label": "Ackerland",
+      "facets": [
+        {
+          "key": "action",
+          "reason": "Konkrete Bewirtschaftungstätigkeit am Gegenstand dieser Kategorie."
+        },
+        {
+          "key": "method",
+          "reason": "Belegte Technik der Aussaat oder Bodenbearbeitung.",
+          "allow_values": [
+            "method:direct_sowing",
+            "method:mulch_sowing",
+            "method:non_inversion_tillage",
+            "method:inversion_tillage",
+            "method:loosening_tillage",
+            "method:mechanical"
+          ]
+        }
+      ],
+      "reason": "Tierarten, Tätigkeiten und gegebenenfalls Verfahren beziehen sich auf den konkreten landwirtschaftlichen Gegenstand. Allgemeine Modalität, Regelstruktur, Termine und Ausnahmen bleiben in den allgemeinen Bedingungsfiltern.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "capri",
+      "class_id": "capri:landuse_aggregate:GRAS",
+      "code": "GRAS",
+      "label": "Grünland",
+      "facets": [
+        {
+          "key": "action",
+          "reason": "Konkrete Bewirtschaftungstätigkeit am Gegenstand dieser Kategorie."
+        },
+        {
+          "key": "method",
+          "reason": "Belegtes Verfahren der kategorienbezogenen Tätigkeit."
+        },
+        {
+          "key": "species",
+          "reason": "Im zugehörigen Beleg ausdrücklich bezeichnete Tierart."
+        }
+      ],
+      "reason": "Tierarten, Tätigkeiten und gegebenenfalls Verfahren beziehen sich auf den konkreten landwirtschaftlichen Gegenstand. Allgemeine Modalität, Regelstruktur, Termine und Ausnahmen bleiben in den allgemeinen Bedingungsfiltern.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "capri",
+      "class_id": "capri:regio_row:PERM",
+      "code": "PERM",
+      "label": "Dauerkulturen",
+      "facets": [
+        {
+          "key": "action",
+          "reason": "Konkrete Bewirtschaftungstätigkeit am Gegenstand dieser Kategorie."
+        },
+        {
+          "key": "method",
+          "reason": "Schnittverfahren des Baumbestands; Pflanzenschutzverfahren werden nicht als Obstart angezeigt.",
+          "allow_values": [
+            "method:text_000c4a3eda54"
+          ]
+        },
+        {
+          "key": "quantity",
+          "reason": "Baumanzahl, Bestandsdichte oder Abmessung des geförderten Baumbestands.",
+          "fact_units": [
+            "tree",
+            "tree/ha",
+            "m",
+            "cm"
+          ]
+        }
+      ],
+      "reason": "Tierarten, Tätigkeiten und gegebenenfalls Verfahren beziehen sich auf den konkreten landwirtschaftlichen Gegenstand. Allgemeine Modalität, Regelstruktur, Termine und Ausnahmen bleiben in den allgemeinen Bedingungsfiltern.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "capri",
+      "class_id": "capri:regio_row:VINE",
+      "code": "VINE",
+      "label": "Rebflächen",
+      "facets": [
+        {
+          "key": "action",
+          "reason": "Konkrete Bewirtschaftungstätigkeit am Gegenstand dieser Kategorie."
+        },
+        {
+          "key": "method",
+          "reason": "Belegtes Verfahren der kategorienbezogenen Tätigkeit."
+        }
+      ],
+      "reason": "Tierarten, Tätigkeiten und gegebenenfalls Verfahren beziehen sich auf den konkreten landwirtschaftlichen Gegenstand. Allgemeine Modalität, Regelstruktur, Termine und Ausnahmen bleiben in den allgemeinen Bedingungsfiltern.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "capri",
+      "class_id": "capri:regio_row:HOPS",
+      "code": "HOPS",
+      "label": "Hopfen",
+      "facets": [
+        {
+          "key": "action",
+          "reason": "Konkrete Bewirtschaftungstätigkeit am Gegenstand dieser Kategorie."
+        },
+        {
+          "key": "method",
+          "reason": "Belegtes Verfahren der kategorienbezogenen Tätigkeit."
+        }
+      ],
+      "reason": "Tierarten, Tätigkeiten und gegebenenfalls Verfahren beziehen sich auf den konkreten landwirtschaftlichen Gegenstand. Allgemeine Modalität, Regelstruktur, Termine und Ausnahmen bleiben in den allgemeinen Bedingungsfiltern.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "capri",
+      "class_id": "capri:regio_row:CERE",
+      "code": "CERE",
+      "label": "Getreide einschließlich Reis",
+      "facets": [
+        {
+          "key": "action",
+          "reason": "Konkrete Bewirtschaftungstätigkeit am Gegenstand dieser Kategorie."
+        },
+        {
+          "key": "quantity",
+          "reason": "Erfasster Kultur- oder Flächenanteil beziehungsweise Zahl der Kulturarten.",
+          "fact_units": [
+            "percent",
+            "crop_species"
+          ],
+          "label": "Anbauanteile / Kulturanzahl"
+        }
+      ],
+      "reason": "Tierarten, Tätigkeiten und gegebenenfalls Verfahren beziehen sich auf den konkreten landwirtschaftlichen Gegenstand. Allgemeine Modalität, Regelstruktur, Termine und Ausnahmen bleiben in den allgemeinen Bedingungsfiltern.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "capri",
+      "class_id": "capri:regio_row:ANIT",
+      "code": "ANIT",
+      "label": "Tierische Erzeugung insgesamt",
+      "facets": [
+        {
+          "key": "species",
+          "reason": "Im zugehörigen Beleg ausdrücklich bezeichnete Tierart."
+        },
+        {
+          "key": "action",
+          "reason": "Konkrete Bewirtschaftungstätigkeit am Gegenstand dieser Kategorie."
+        }
+      ],
+      "reason": "Tierarten, Tätigkeiten und gegebenenfalls Verfahren beziehen sich auf den konkreten landwirtschaftlichen Gegenstand. Allgemeine Modalität, Regelstruktur, Termine und Ausnahmen bleiben in den allgemeinen Bedingungsfiltern.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "capri",
+      "class_id": "capri:regio_row:CATT",
+      "code": "CATT",
+      "label": "Rinder",
+      "facets": [
+        {
+          "key": "action",
+          "reason": "Konkrete Bewirtschaftungstätigkeit am Gegenstand dieser Kategorie."
+        }
+      ],
+      "reason": "Tierarten, Tätigkeiten und gegebenenfalls Verfahren beziehen sich auf den konkreten landwirtschaftlichen Gegenstand. Allgemeine Modalität, Regelstruktur, Termine und Ausnahmen bleiben in den allgemeinen Bedingungsfiltern.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "capri",
+      "class_id": "capri:regio_row:SHEP",
+      "code": "SHEP",
+      "label": "Schafe",
+      "facets": [
+        {
+          "key": "species",
+          "reason": "Im zugehörigen Beleg ausdrücklich bezeichnete Tierart."
+        },
+        {
+          "key": "action",
+          "reason": "Konkrete Bewirtschaftungstätigkeit am Gegenstand dieser Kategorie."
+        }
+      ],
+      "reason": "Tierarten, Tätigkeiten und gegebenenfalls Verfahren beziehen sich auf den konkreten landwirtschaftlichen Gegenstand. Allgemeine Modalität, Regelstruktur, Termine und Ausnahmen bleiben in den allgemeinen Bedingungsfiltern.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "capri",
+      "class_id": "capri:regio_row:GOAT",
+      "code": "GOAT",
+      "label": "Ziegen",
+      "facets": [
+        {
+          "key": "species",
+          "reason": "Im zugehörigen Beleg ausdrücklich bezeichnete Tierart."
+        },
+        {
+          "key": "action",
+          "reason": "Konkrete Bewirtschaftungstätigkeit am Gegenstand dieser Kategorie."
+        }
+      ],
+      "reason": "Tierarten, Tätigkeiten und gegebenenfalls Verfahren beziehen sich auf den konkreten landwirtschaftlichen Gegenstand. Allgemeine Modalität, Regelstruktur, Termine und Ausnahmen bleiben in den allgemeinen Bedingungsfiltern.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "capri",
+      "class_id": "capri:regio_row:EUQI",
+      "code": "EUQI",
+      "label": "Pferdeartige einschließlich Esel",
+      "facets": [
+        {
+          "key": "species",
+          "reason": "Im zugehörigen Beleg ausdrücklich bezeichnete Tierart."
+        },
+        {
+          "key": "action",
+          "reason": "Konkrete Bewirtschaftungstätigkeit am Gegenstand dieser Kategorie."
+        }
+      ],
+      "reason": "Tierarten, Tätigkeiten und gegebenenfalls Verfahren beziehen sich auf den konkreten landwirtschaftlichen Gegenstand. Allgemeine Modalität, Regelstruktur, Termine und Ausnahmen bleiben in den allgemeinen Bedingungsfiltern.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "capri",
+      "class_id": "capri:regio_row:BUFF",
+      "code": "BUFF",
+      "label": "Büffel",
+      "facets": [
+        {
+          "key": "species",
+          "reason": "Im zugehörigen Beleg ausdrücklich bezeichnete Tierart."
+        },
+        {
+          "key": "action",
+          "reason": "Konkrete Bewirtschaftungstätigkeit am Gegenstand dieser Kategorie."
+        }
+      ],
+      "reason": "Tierarten, Tätigkeiten und gegebenenfalls Verfahren beziehen sich auf den konkreten landwirtschaftlichen Gegenstand. Allgemeine Modalität, Regelstruktur, Termine und Ausnahmen bleiben in den allgemeinen Bedingungsfiltern.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "capri",
+      "class_id": "capri:landuse:INLW",
+      "code": "INLW",
+      "label": "Binnengewässer",
+      "facets": [
+        {
+          "key": "action",
+          "reason": "Konkrete Bewirtschaftungstätigkeit am Gegenstand dieser Kategorie."
+        },
+        {
+          "key": "species",
+          "reason": "Im zugehörigen Beleg ausdrücklich bezeichnete Tierart."
+        }
+      ],
+      "reason": "Tierarten, Tätigkeiten und gegebenenfalls Verfahren beziehen sich auf den konkreten landwirtschaftlichen Gegenstand. Allgemeine Modalität, Regelstruktur, Termine und Ausnahmen bleiben in den allgemeinen Bedingungsfiltern.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:O1X",
+      "code": "O1X",
+      "label": "Ökologischer Landbau",
+      "facets": [
+        {
+          "key": "action",
+          "reason": "Konkrete Bewirtschaftungstätigkeit am Gegenstand dieser Kategorie."
+        }
+      ],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:P11",
+      "code": "P11",
+      "label": "Biologische Schädlingsbekämpfung",
+      "facets": [],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:P211",
+      "code": "P211",
+      "label": "Verzicht auf Herbizide",
+      "facets": [
+        {
+          "key": "exception",
+          "reason": "Geprüfte stoff- oder tätigkeitsbezogene Ausnahme im selben Verbotsfakt; fehlende Erfassung zählt nicht als keine Ausnahme.",
+          "reviewed_only": true,
+          "label": "Dokumentierte Ausnahmen"
+        }
+      ],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:P212",
+      "code": "P212",
+      "label": "Verzicht auf Fungizide und Bakterizide",
+      "facets": [
+        {
+          "key": "exception",
+          "reason": "Geprüfte stoff- oder tätigkeitsbezogene Ausnahme im selben Verbotsfakt; fehlende Erfassung zählt nicht als keine Ausnahme.",
+          "reviewed_only": true,
+          "label": "Dokumentierte Ausnahmen"
+        }
+      ],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:P213",
+      "code": "P213",
+      "label": "Verzicht auf Insektizide und Akarizide",
+      "facets": [
+        {
+          "key": "exception",
+          "reason": "Geprüfte stoff- oder tätigkeitsbezogene Ausnahme im selben Verbotsfakt; fehlende Erfassung zählt nicht als keine Ausnahme.",
+          "reviewed_only": true,
+          "label": "Dokumentierte Ausnahmen"
+        }
+      ],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:P216",
+      "code": "P216",
+      "label": "Verzicht auf sonstige Pflanzenschutzmittel",
+      "facets": [
+        {
+          "key": "exception",
+          "reason": "Geprüfte stoff- oder tätigkeitsbezogene Ausnahme im selben Verbotsfakt; fehlende Erfassung zählt nicht als keine Ausnahme.",
+          "reviewed_only": true,
+          "label": "Dokumentierte Ausnahmen"
+        }
+      ],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:P21X",
+      "code": "P21X",
+      "label": "Verzicht auf Pflanzenschutzmittel außerhalb von Gewässerrändern",
+      "facets": [
+        {
+          "key": "practice",
+          "reason": "Auswahl vorhandener Originalcodes innerhalb dieses JRC-Zweigs."
+        },
+        {
+          "key": "exception",
+          "reason": "Geprüfte stoff- oder tätigkeitsbezogene Ausnahme im selben Verbotsfakt; fehlende Erfassung zählt nicht als keine Ausnahme.",
+          "reviewed_only": true,
+          "label": "Dokumentierte Ausnahmen"
+        }
+      ],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:P23",
+      "code": "P23",
+      "label": "Zeitliche oder sonstige Beschränkung des Pflanzenschutzes",
+      "facets": [
+        {
+          "key": "temporal",
+          "reason": "Ein unmittelbar zur Tätigkeit gehörender erfasster Termin; keine Berechnungsfristen oder allgemeinen Jahresbezüge.",
+          "fact_kinds": [
+            "date"
+          ]
+        },
+        {
+          "key": "frequency",
+          "reason": "Erfasste Häufigkeit der bewerteten Tätigkeit; bloße jährliche Bezugsangaben werden nicht angeboten.",
+          "fact_kinds": [
+            "frequency"
+          ]
+        }
+      ],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:F11X",
+      "code": "F11X",
+      "label": "Verzicht auf alle Düngemittel außerhalb von Gewässerrändern",
+      "facets": [
+        {
+          "key": "practice",
+          "reason": "Auswahl vorhandener Originalcodes innerhalb dieses JRC-Zweigs."
+        },
+        {
+          "key": "material",
+          "reason": "Einzeln benannte Düngemittel im gemeinsamen Düngeverzicht.",
+          "reviewed_only": true
+        },
+        {
+          "key": "exception",
+          "reason": "Geprüfte stoff- oder tätigkeitsbezogene Ausnahme im selben Verbotsfakt; fehlende Erfassung zählt nicht als keine Ausnahme.",
+          "reviewed_only": true,
+          "label": "Dokumentierte Ausnahmen"
+        }
+      ],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:F112",
+      "code": "F112",
+      "label": "Verzicht auf Mineraldünger",
+      "facets": [
+        {
+          "key": "exception",
+          "reason": "Geprüfte stoff- oder tätigkeitsbezogene Ausnahme im selben Verbotsfakt; fehlende Erfassung zählt nicht als keine Ausnahme.",
+          "reviewed_only": true,
+          "label": "Dokumentierte Ausnahmen"
+        },
+        {
+          "key": "material",
+          "reason": "Einzeln benannte Düngemittel im gemeinsamen Düngeverzicht.",
+          "reviewed_only": true
+        }
+      ],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:F113",
+      "code": "F113",
+      "label": "Verzicht auf die Ausbringung von Wirtschaftsdünger",
+      "facets": [
+        {
+          "key": "exception",
+          "reason": "Geprüfte stoff- oder tätigkeitsbezogene Ausnahme im selben Verbotsfakt; fehlende Erfassung zählt nicht als keine Ausnahme.",
+          "reviewed_only": true,
+          "label": "Dokumentierte Ausnahmen"
+        },
+        {
+          "key": "material",
+          "reason": "Einzeln benannte Düngemittel im gemeinsamen Düngeverzicht.",
+          "reviewed_only": true
+        }
+      ],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:F116",
+      "code": "F116",
+      "label": "Verzicht auf Gülle",
+      "facets": [
+        {
+          "key": "exception",
+          "reason": "Geprüfte stoff- oder tätigkeitsbezogene Ausnahme im selben Verbotsfakt; fehlende Erfassung zählt nicht als keine Ausnahme.",
+          "reviewed_only": true,
+          "label": "Dokumentierte Ausnahmen"
+        }
+      ],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:F21X",
+      "code": "F21X",
+      "label": "Düngeverfahren zur Verringerung der Ammoniakemissionen",
+      "facets": [
+        {
+          "key": "method",
+          "reason": "Belegtes Verfahren der kategorienbezogenen Tätigkeit."
+        }
+      ],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:S1X",
+      "code": "S1X",
+      "label": "Vorgaben zur Bodenbearbeitung",
+      "facets": [
+        {
+          "key": "practice",
+          "reason": "Auswahl vorhandener Originalcodes innerhalb dieses JRC-Zweigs."
+        },
+        {
+          "key": "method",
+          "reason": "Belegtes Verfahren der kategorienbezogenen Tätigkeit."
+        }
+      ],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:S11",
+      "code": "S11",
+      "label": "Reduzierte Bodenbearbeitung",
+      "facets": [
+        {
+          "key": "method",
+          "reason": "Belegtes Verfahren der kategorienbezogenen Tätigkeit."
+        }
+      ],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:S13",
+      "code": "S13",
+      "label": "Zeitliche oder räumliche Beschränkung der Bodenbearbeitung",
+      "facets": [
+        {
+          "key": "temporal",
+          "reason": "Ein unmittelbar zur Tätigkeit gehörender erfasster Termin; keine Berechnungsfristen oder allgemeinen Jahresbezüge.",
+          "fact_kinds": [
+            "date"
+          ]
+        },
+        {
+          "key": "method",
+          "reason": "Belegtes Verfahren der kategorienbezogenen Tätigkeit."
+        }
+      ],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:S22",
+      "code": "S22",
+      "label": "Erhalt von Ernteresten oder Stoppeln auf dem Feld",
+      "facets": [
+        {
+          "key": "temporal",
+          "reason": "Ein unmittelbar zur Tätigkeit gehörender erfasster Termin; keine Berechnungsfristen oder allgemeinen Jahresbezüge.",
+          "fact_kinds": [
+            "date"
+          ]
+        }
+      ],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:S23X",
+      "code": "S23X",
+      "label": "Zwischenfrüchte zur Bodenbedeckung",
+      "facets": [
+        {
+          "key": "practice",
+          "reason": "Auswahl vorhandener Originalcodes innerhalb dieses JRC-Zweigs."
+        },
+        {
+          "key": "method",
+          "reason": "Belegtes Verfahren der kategorienbezogenen Tätigkeit."
+        }
+      ],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:S232",
+      "code": "S232",
+      "label": "Winterbegrünung durch Zwischenfrüchte",
+      "facets": [
+        {
+          "key": "method",
+          "reason": "Belegtes Verfahren der kategorienbezogenen Tätigkeit."
+        },
+        {
+          "key": "temporal",
+          "reason": "Ein unmittelbar zur Tätigkeit gehörender erfasster Termin; keine Berechnungsfristen oder allgemeinen Jahresbezüge.",
+          "fact_kinds": [
+            "date"
+          ]
+        }
+      ],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:R11",
+      "code": "R11",
+      "label": "Fruchtwechsel auf derselben Fläche über mehrere Jahre",
+      "facets": [],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:R12X",
+      "code": "R12X",
+      "label": "Vorgeschriebener Anbau bestimmter Kulturen oder Kulturgruppen",
+      "facets": [
+        {
+          "key": "practice",
+          "reason": "Auswahl vorhandener Originalcodes innerhalb dieses JRC-Zweigs."
+        },
+        {
+          "key": "quantity",
+          "reason": "Erfasster Kultur- oder Flächenanteil beziehungsweise Zahl der Kulturarten.",
+          "fact_units": [
+            "percent",
+            "crop_species"
+          ],
+          "label": "Anbauanteile / Kulturanzahl"
+        }
+      ],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:R121",
+      "code": "R121",
+      "label": "Anbau stickstoffbindender oder proteinreicher Kulturen",
+      "facets": [
+        {
+          "key": "quantity",
+          "reason": "Erfasster Kultur- oder Flächenanteil beziehungsweise Zahl der Kulturarten.",
+          "fact_units": [
+            "percent",
+            "crop_species"
+          ],
+          "label": "Anbauanteile / Kulturanzahl"
+        }
+      ],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:R122",
+      "code": "R122",
+      "label": "Anbau blühender produktiver Kulturen",
+      "facets": [],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:R13X",
+      "code": "R13X",
+      "label": "Ackerbrache",
+      "facets": [
+        {
+          "key": "action",
+          "reason": "Konkrete Bewirtschaftungstätigkeit am Gegenstand dieser Kategorie."
+        },
+        {
+          "key": "frequency",
+          "reason": "Erfasste Häufigkeit der bewerteten Tätigkeit; bloße jährliche Bezugsangaben werden nicht angeboten.",
+          "fact_kinds": [
+            "frequency"
+          ]
+        }
+      ],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:R14",
+      "code": "R14",
+      "label": "Kulturartendiversifizierung im Betrieb",
+      "facets": [
+        {
+          "key": "quantity",
+          "reason": "Erfasster Kultur- oder Flächenanteil beziehungsweise Zahl der Kulturarten.",
+          "fact_units": [
+            "percent",
+            "crop_species"
+          ],
+          "label": "Anbauanteile / Kulturanzahl"
+        }
+      ],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:R18",
+      "code": "R18",
+      "label": "Verzicht auf bestimmte Kulturarten",
+      "facets": [],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:L1X",
+      "code": "L1X",
+      "label": "Landschaftselemente",
+      "facets": [
+        {
+          "key": "practice",
+          "reason": "Auswahl vorhandener Originalcodes innerhalb dieses JRC-Zweigs."
+        },
+        {
+          "key": "action",
+          "reason": "Konkrete Bewirtschaftungstätigkeit am Gegenstand dieser Kategorie."
+        }
+      ],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:L112",
+      "code": "L112",
+      "label": "Erhalt und Pflege von Hecken oder Gehölzstreifen",
+      "facets": [
+        {
+          "key": "action",
+          "reason": "Konkrete Bewirtschaftungstätigkeit am Gegenstand dieser Kategorie."
+        }
+      ],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:L125",
+      "code": "L125",
+      "label": "Anlage nichtproduktiver Pufferstreifen an Gewässern",
+      "facets": [],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:L132",
+      "code": "L132",
+      "label": "Erhalt und Bewirtschaftung von Teichen",
+      "facets": [
+        {
+          "key": "action",
+          "reason": "Konkrete Bewirtschaftungstätigkeit am Gegenstand dieser Kategorie."
+        },
+        {
+          "key": "species",
+          "reason": "Im zugehörigen Beleg ausdrücklich bezeichnete Tierart."
+        },
+        {
+          "key": "quantity",
+          "reason": "Tierbesatz oder Besatzdichte der zugeordneten Haltung beziehungsweise Beweidung.",
+          "fact_units": [
+            "head",
+            "head/ha",
+            "head/100m2",
+            "rgv/ha",
+            "gv/ha",
+            "rgv",
+            "gv"
+          ]
+        }
+      ],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:L172",
+      "code": "L172",
+      "label": "Erhalt und Pflege von Steinmauern",
+      "facets": [],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:L21X",
+      "code": "L21X",
+      "label": "Gezielt angesäte nichtproduktive Flächen oder Streifen",
+      "facets": [
+        {
+          "key": "practice",
+          "reason": "Auswahl vorhandener Originalcodes innerhalb dieses JRC-Zweigs."
+        },
+        {
+          "key": "method",
+          "reason": "Belegtes Verfahren der kategorienbezogenen Tätigkeit."
+        }
+      ],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:L211",
+      "code": "L211",
+      "label": "Angesäte nichtproduktive Blühflächen oder Blühstreifen",
+      "facets": [
+        {
+          "key": "method",
+          "reason": "Belegtes Verfahren der kategorienbezogenen Tätigkeit."
+        }
+      ],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:L222",
+      "code": "L222",
+      "label": "Pufferstreifen gegen Bodenerosion",
+      "facets": [
+        {
+          "key": "action",
+          "reason": "Konkrete Bewirtschaftungstätigkeit am Gegenstand dieser Kategorie."
+        }
+      ],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:L3X",
+      "code": "L3X",
+      "label": "Agroforstsysteme",
+      "facets": [],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:L41",
+      "code": "L41",
+      "label": "Erhalt traditioneller Obstbestände",
+      "facets": [
+        {
+          "key": "action",
+          "reason": "Konkrete Bewirtschaftungstätigkeit am Gegenstand dieser Kategorie."
+        },
+        {
+          "key": "method",
+          "reason": "Dokumentierte Schnitttechnik der Obstbäume.",
+          "allow_values": [
+            "method:text_000c4a3eda54"
+          ]
+        },
+        {
+          "key": "quantity",
+          "reason": "Baumanzahl, Bestandsdichte oder Abmessung des geförderten Baumbestands.",
+          "fact_units": [
+            "tree",
+            "tree/ha",
+            "m",
+            "cm"
+          ]
+        }
+      ],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:L42",
+      "code": "L42",
+      "label": "Erhalt traditioneller Weinbaulandschaften",
+      "facets": [],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:L61",
+      "code": "L61",
+      "label": "Aufteilung in kleinere Feldflächen",
+      "facets": [],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:G11",
+      "code": "G11",
+      "label": "Verpflichtende Beweidung oder Mindestweidezeit",
+      "facets": [
+        {
+          "key": "species",
+          "reason": "Im zugehörigen Beleg ausdrücklich bezeichnete Tierart."
+        },
+        {
+          "key": "temporal",
+          "reason": "Ein unmittelbar zur Tätigkeit gehörender erfasster Termin; keine Berechnungsfristen oder allgemeinen Jahresbezüge.",
+          "fact_kinds": [
+            "date"
+          ]
+        },
+        {
+          "key": "quantity",
+          "reason": "Tierbesatz oder Besatzdichte der zugeordneten Haltung beziehungsweise Beweidung.",
+          "fact_units": [
+            "head",
+            "head/ha",
+            "head/100m2",
+            "rgv/ha",
+            "gv/ha",
+            "rgv",
+            "gv"
+          ]
+        }
+      ],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:G12",
+      "code": "G12",
+      "label": "Verzicht auf oder Einschränkung der Beweidung",
+      "facets": [
+        {
+          "key": "species",
+          "reason": "Im zugehörigen Beleg ausdrücklich bezeichnete Tierart."
+        },
+        {
+          "key": "temporal",
+          "reason": "Ein unmittelbar zur Tätigkeit gehörender erfasster Termin; keine Berechnungsfristen oder allgemeinen Jahresbezüge.",
+          "fact_kinds": [
+            "date"
+          ]
+        }
+      ],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:G132",
+      "code": "G132",
+      "label": "Höchstbesatzdichte auf der Weidefläche",
+      "facets": [
+        {
+          "key": "quantity",
+          "reason": "Tierbesatz oder Besatzdichte der zugeordneten Haltung beziehungsweise Beweidung.",
+          "fact_units": [
+            "head",
+            "head/ha",
+            "head/100m2",
+            "rgv/ha",
+            "gv/ha",
+            "rgv",
+            "gv"
+          ]
+        }
+      ],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:G141",
+      "code": "G141",
+      "label": "Behirtung",
+      "facets": [
+        {
+          "key": "species",
+          "reason": "Im zugehörigen Beleg ausdrücklich bezeichnete Tierart."
+        }
+      ],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:G21",
+      "code": "G21",
+      "label": "Mahdverpflichtung",
+      "facets": [
+        {
+          "key": "frequency",
+          "reason": "Erfasste Häufigkeit der bewerteten Tätigkeit; bloße jährliche Bezugsangaben werden nicht angeboten.",
+          "fact_kinds": [
+            "frequency"
+          ]
+        },
+        {
+          "key": "temporal",
+          "reason": "Ein unmittelbar zur Tätigkeit gehörender erfasster Termin; keine Berechnungsfristen oder allgemeinen Jahresbezüge.",
+          "fact_kinds": [
+            "date"
+          ]
+        }
+      ],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:G221",
+      "code": "G221",
+      "label": "Zeitliche Mahdbeschränkung",
+      "facets": [
+        {
+          "key": "temporal",
+          "reason": "Ein unmittelbar zur Tätigkeit gehörender erfasster Termin; keine Berechnungsfristen oder allgemeinen Jahresbezüge.",
+          "fact_kinds": [
+            "date"
+          ]
+        }
+      ],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:G223",
+      "code": "G223",
+      "label": "Sonstige Mahdauflagen einschließlich Technik und Altgrasanteilen",
+      "facets": [
+        {
+          "key": "method",
+          "reason": "Belegtes Verfahren der kategorienbezogenen Tätigkeit."
+        },
+        {
+          "key": "quantity",
+          "reason": "Erfasster ungemähter Altgras- oder Frühmahdanteil.",
+          "fact_units": [
+            "percent"
+          ],
+          "label": "Mahd- / Altgrasanteil"
+        }
+      ],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:G23",
+      "code": "G23",
+      "label": "Brache auf Grünland",
+      "facets": [],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:G27",
+      "code": "G27",
+      "label": "Umwandlung von Ackerland in Grünland",
+      "facets": [],
+      "reason": "Der kleine Zweig beschreibt die konkrete Umwandlung. Erneuerung bereits bestehenden Grünlands ist keine weitere Umwandlungsart; allgemeine Verbots- oder Bedingungsangaben werden nicht als neuer Kategorienfilter angeboten.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:A8",
+      "code": "A8",
+      "label": "Viehbesatzvorgaben auf Betriebsebene",
+      "facets": [
+        {
+          "key": "quantity",
+          "reason": "Tierbesatz oder Besatzdichte der zugeordneten Haltung beziehungsweise Beweidung.",
+          "fact_units": [
+            "head",
+            "head/ha",
+            "head/100m2",
+            "rgv/ha",
+            "gv/ha",
+            "rgv",
+            "gv"
+          ]
+        }
+      ],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:A11",
+      "code": "A11",
+      "label": "Beschränkung des Silageeinsatzes",
+      "facets": [],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:Z14",
+      "code": "Z14",
+      "label": "Ernteverzicht als Nahrungsangebot für Wildtiere",
+      "facets": [
+        {
+          "key": "temporal",
+          "reason": "Ein unmittelbar zur Tätigkeit gehörender erfasster Termin; keine Berechnungsfristen oder allgemeinen Jahresbezüge.",
+          "fact_kinds": [
+            "date"
+          ]
+        }
+      ],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:Z16",
+      "code": "Z16",
+      "label": "Zeitliche Bewirtschaftungsbeschränkungen zum Wildtierschutz",
+      "facets": [
+        {
+          "key": "action",
+          "reason": "Konkrete Bewirtschaftungstätigkeit am Gegenstand dieser Kategorie."
+        },
+        {
+          "key": "temporal",
+          "reason": "Ein unmittelbar zur Tätigkeit gehörender erfasster Termin; keine Berechnungsfristen oder allgemeinen Jahresbezüge.",
+          "fact_kinds": [
+            "date"
+          ]
+        }
+      ],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:Z18",
+      "code": "Z18",
+      "label": "Sonstige gezielte Bewirtschaftungsmaßnahmen für Wildtiere",
+      "facets": [],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:Z21",
+      "code": "Z21",
+      "label": "Erhalt seltener oder lokaler Kulturpflanzen",
+      "facets": [],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:Z23",
+      "code": "Z23",
+      "label": "Erhalt wertvoller Grünlandarten",
+      "facets": [],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:W11",
+      "code": "W11",
+      "label": "Verzicht auf Pflanzenschutzmittel an Gewässern",
+      "facets": [
+        {
+          "key": "exception",
+          "reason": "Geprüfte stoff- oder tätigkeitsbezogene Ausnahme im selben Verbotsfakt; fehlende Erfassung zählt nicht als keine Ausnahme.",
+          "reviewed_only": true,
+          "label": "Dokumentierte Ausnahmen"
+        }
+      ],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:G2X",
+      "code": "G2X",
+      "label": "Grünlandbewirtschaftung",
+      "facets": [
+        {
+          "key": "practice",
+          "reason": "Auswahl vorhandener Originalcodes innerhalb dieses JRC-Zweigs."
+        },
+        {
+          "key": "action",
+          "reason": "Konkrete Bewirtschaftungstätigkeit am Gegenstand dieser Kategorie."
+        },
+        {
+          "key": "method",
+          "reason": "Belegtes Verfahren der kategorienbezogenen Tätigkeit."
+        }
+      ],
+      "reason": "Die zugelassenen Facetten beschreiben ausschließlich den fachlichen Gegenstand dieser Praxis. Ohne passende erfasste Unterschiede wird kein weiterer Filter erzeugt.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:G24",
+      "code": "G24",
+      "label": "Grünlandnachsaat",
+      "facets": [
+        {
+          "key": "method",
+          "reason": "Belegtes Verfahren der kategorienbezogenen Tätigkeit."
+        }
+      ],
+      "reason": "Alle bisherigen Nachsaatbelege betreffen Verbote. Ein belegtes Nachsaatverfahren wäre fachlich geeignet; eine fehlende Verfahrensangabe oder gleiche Modalität erzeugt keine künstliche Unterteilung.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:ARAB",
+      "code": "ARAB",
+      "label": "Ackerland",
+      "facets": [
+        {
+          "key": "action",
+          "reason": "Konkrete Bewirtschaftungstätigkeit am Gegenstand dieser Kategorie."
+        },
+        {
+          "key": "method",
+          "reason": "Belegte Technik der Aussaat oder Bodenbearbeitung.",
+          "allow_values": [
+            "method:direct_sowing",
+            "method:mulch_sowing",
+            "method:non_inversion_tillage",
+            "method:inversion_tillage",
+            "method:loosening_tillage",
+            "method:mechanical"
+          ]
+        }
+      ],
+      "reason": "Tierarten, Tätigkeiten und gegebenenfalls Verfahren beziehen sich auf den konkreten landwirtschaftlichen Gegenstand. Allgemeine Modalität, Regelstruktur, Termine und Ausnahmen bleiben in den allgemeinen Bedingungsfiltern.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:GRAS",
+      "code": "GRAS",
+      "label": "Grünland",
+      "facets": [
+        {
+          "key": "action",
+          "reason": "Konkrete Bewirtschaftungstätigkeit am Gegenstand dieser Kategorie."
+        },
+        {
+          "key": "method",
+          "reason": "Belegtes Verfahren der kategorienbezogenen Tätigkeit."
+        },
+        {
+          "key": "species",
+          "reason": "Im zugehörigen Beleg ausdrücklich bezeichnete Tierart."
+        }
+      ],
+      "reason": "Tierarten, Tätigkeiten und gegebenenfalls Verfahren beziehen sich auf den konkreten landwirtschaftlichen Gegenstand. Allgemeine Modalität, Regelstruktur, Termine und Ausnahmen bleiben in den allgemeinen Bedingungsfiltern.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:ORCH",
+      "code": "ORCH",
+      "label": "Obstplantage",
+      "facets": [
+        {
+          "key": "action",
+          "reason": "Konkrete Bewirtschaftungstätigkeit am Gegenstand dieser Kategorie."
+        },
+        {
+          "key": "method",
+          "reason": "Schnittverfahren des Baumbestands; Pflanzenschutzverfahren werden nicht als Obstart angezeigt.",
+          "allow_values": [
+            "method:text_000c4a3eda54"
+          ]
+        },
+        {
+          "key": "quantity",
+          "reason": "Baumanzahl, Bestandsdichte oder Abmessung des geförderten Baumbestands.",
+          "fact_units": [
+            "tree",
+            "tree/ha",
+            "m",
+            "cm"
+          ]
+        }
+      ],
+      "reason": "Tierarten, Tätigkeiten und gegebenenfalls Verfahren beziehen sich auf den konkreten landwirtschaftlichen Gegenstand. Allgemeine Modalität, Regelstruktur, Termine und Ausnahmen bleiben in den allgemeinen Bedingungsfiltern.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:VINE",
+      "code": "VINE",
+      "label": "Weinbau",
+      "facets": [
+        {
+          "key": "action",
+          "reason": "Konkrete Bewirtschaftungstätigkeit am Gegenstand dieser Kategorie."
+        },
+        {
+          "key": "method",
+          "reason": "Belegtes Verfahren der kategorienbezogenen Tätigkeit."
+        }
+      ],
+      "reason": "Tierarten, Tätigkeiten und gegebenenfalls Verfahren beziehen sich auf den konkreten landwirtschaftlichen Gegenstand. Allgemeine Modalität, Regelstruktur, Termine und Ausnahmen bleiben in den allgemeinen Bedingungsfiltern.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:OLIV",
+      "code": "OLIV",
+      "label": "Olivenanbau",
+      "facets": [
+        {
+          "key": "action",
+          "reason": "Konkrete Bewirtschaftungstätigkeit am Gegenstand dieser Kategorie."
+        },
+        {
+          "key": "method",
+          "reason": "Belegtes Verfahren der kategorienbezogenen Tätigkeit."
+        }
+      ],
+      "reason": "Tierarten, Tätigkeiten und gegebenenfalls Verfahren beziehen sich auf den konkreten landwirtschaftlichen Gegenstand. Allgemeine Modalität, Regelstruktur, Termine und Ausnahmen bleiben in den allgemeinen Bedingungsfiltern.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:OPRM",
+      "code": "OPRM",
+      "label": "andere Dauerkultur",
+      "facets": [
+        {
+          "key": "action",
+          "reason": "Konkrete Bewirtschaftungstätigkeit am Gegenstand dieser Kategorie."
+        },
+        {
+          "key": "method",
+          "reason": "Belegtes Verfahren der kategorienbezogenen Tätigkeit."
+        }
+      ],
+      "reason": "Tierarten, Tätigkeiten und gegebenenfalls Verfahren beziehen sich auf den konkreten landwirtschaftlichen Gegenstand. Allgemeine Modalität, Regelstruktur, Termine und Ausnahmen bleiben in den allgemeinen Bedingungsfiltern.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:HORT",
+      "code": "HORT",
+      "label": "Gartenbau",
+      "facets": [
+        {
+          "key": "action",
+          "reason": "Konkrete Bewirtschaftungstätigkeit am Gegenstand dieser Kategorie."
+        },
+        {
+          "key": "method",
+          "reason": "Belegtes Verfahren der kategorienbezogenen Tätigkeit."
+        }
+      ],
+      "reason": "Tierarten, Tätigkeiten und gegebenenfalls Verfahren beziehen sich auf den konkreten landwirtschaftlichen Gegenstand. Allgemeine Modalität, Regelstruktur, Termine und Ausnahmen bleiben in den allgemeinen Bedingungsfiltern.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:DCOW",
+      "code": "DCOW",
+      "label": "Milchkühe",
+      "facets": [
+        {
+          "key": "species",
+          "reason": "Im zugehörigen Beleg ausdrücklich bezeichnete Tierart."
+        },
+        {
+          "key": "action",
+          "reason": "Konkrete Bewirtschaftungstätigkeit am Gegenstand dieser Kategorie."
+        }
+      ],
+      "reason": "Tierarten, Tätigkeiten und gegebenenfalls Verfahren beziehen sich auf den konkreten landwirtschaftlichen Gegenstand. Allgemeine Modalität, Regelstruktur, Termine und Ausnahmen bleiben in den allgemeinen Bedingungsfiltern.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:OCAT",
+      "code": "OCAT",
+      "label": "Andere Rinder",
+      "facets": [
+        {
+          "key": "species",
+          "reason": "Im zugehörigen Beleg ausdrücklich bezeichnete Tierart."
+        },
+        {
+          "key": "action",
+          "reason": "Konkrete Bewirtschaftungstätigkeit am Gegenstand dieser Kategorie."
+        }
+      ],
+      "reason": "Tierarten, Tätigkeiten und gegebenenfalls Verfahren beziehen sich auf den konkreten landwirtschaftlichen Gegenstand. Allgemeine Modalität, Regelstruktur, Termine und Ausnahmen bleiben in den allgemeinen Bedingungsfiltern.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:OANI",
+      "code": "OANI",
+      "label": "Andere Tiere",
+      "facets": [
+        {
+          "key": "species",
+          "reason": "Im zugehörigen Beleg ausdrücklich bezeichnete Tierart."
+        },
+        {
+          "key": "action",
+          "reason": "Konkrete Bewirtschaftungstätigkeit am Gegenstand dieser Kategorie."
+        }
+      ],
+      "reason": "Tierarten, Tätigkeiten und gegebenenfalls Verfahren beziehen sich auf den konkreten landwirtschaftlichen Gegenstand. Allgemeine Modalität, Regelstruktur, Termine und Ausnahmen bleiben in den allgemeinen Bedingungsfiltern.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:SHGT",
+      "code": "SHGT",
+      "label": "Schafe und Ziegen",
+      "facets": [
+        {
+          "key": "species",
+          "reason": "Im zugehörigen Beleg ausdrücklich bezeichnete Tierart."
+        },
+        {
+          "key": "action",
+          "reason": "Konkrete Bewirtschaftungstätigkeit am Gegenstand dieser Kategorie."
+        }
+      ],
+      "reason": "Tierarten, Tätigkeiten und gegebenenfalls Verfahren beziehen sich auf den konkreten landwirtschaftlichen Gegenstand. Allgemeine Modalität, Regelstruktur, Termine und Ausnahmen bleiben in den allgemeinen Bedingungsfiltern.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:PIGS",
+      "code": "PIGS",
+      "label": "Schweine",
+      "facets": [
+        {
+          "key": "species",
+          "reason": "Im zugehörigen Beleg ausdrücklich bezeichnete Tierart."
+        },
+        {
+          "key": "action",
+          "reason": "Konkrete Bewirtschaftungstätigkeit am Gegenstand dieser Kategorie."
+        }
+      ],
+      "reason": "Tierarten, Tätigkeiten und gegebenenfalls Verfahren beziehen sich auf den konkreten landwirtschaftlichen Gegenstand. Allgemeine Modalität, Regelstruktur, Termine und Ausnahmen bleiben in den allgemeinen Bedingungsfiltern.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:HENS",
+      "code": "HENS",
+      "label": "Legehennen",
+      "facets": [
+        {
+          "key": "species",
+          "reason": "Im zugehörigen Beleg ausdrücklich bezeichnete Tierart."
+        },
+        {
+          "key": "action",
+          "reason": "Konkrete Bewirtschaftungstätigkeit am Gegenstand dieser Kategorie."
+        }
+      ],
+      "reason": "Tierarten, Tätigkeiten und gegebenenfalls Verfahren beziehen sich auf den konkreten landwirtschaftlichen Gegenstand. Allgemeine Modalität, Regelstruktur, Termine und Ausnahmen bleiben in den allgemeinen Bedingungsfiltern.",
+      "review_status": "reviewed_category_relevance"
+    },
+    {
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:OPOU",
+      "code": "OPOU",
+      "label": "Anderes Geflügel",
+      "facets": [
+        {
+          "key": "species",
+          "reason": "Im zugehörigen Beleg ausdrücklich bezeichnete Tierart."
+        },
+        {
+          "key": "action",
+          "reason": "Konkrete Bewirtschaftungstätigkeit am Gegenstand dieser Kategorie."
+        }
+      ],
+      "reason": "Tierarten, Tätigkeiten und gegebenenfalls Verfahren beziehen sich auf den konkreten landwirtschaftlichen Gegenstand. Allgemeine Modalität, Regelstruktur, Termine und Ausnahmen bleiben in den allgemeinen Bedingungsfiltern.",
+      "review_status": "reviewed_category_relevance"
+    }
+  ]
+}

@@ -4,6 +4,9 @@ import copy
 
 def add_classification_schema(schema):
     result=copy.deepcopy(schema)
+    # A later additive extension belongs to its own version. Refreshing the V8
+    # fragment must not erase the explicitly reviewed V10 statement bundles.
+    bundle_extension=copy.deepcopy(result.get('$defs',{}).get('classification_assertions',{}).get('properties',{}).get('reviewed_fact_bundles'))
     refs={'type':'array','items':{'type':'string','minLength':1},'uniqueItems':True}
     nonempty_refs={**refs,'minItems':1}
     term={'type':'object','additionalProperties':False,'required':['id','label'],
@@ -35,6 +38,8 @@ def add_classification_schema(schema):
         'required':['schema_version','method','assertions'],
         'properties':{'schema_version':{'const':'1.0.0'},'method':{'type':'string','minLength':1},'scope_note':{'type':'string'},
                       'assertions':{'type':'array','items':{'$ref':'#/$defs/classification_assertion'}}}}
+    if bundle_extension is not None:
+        result['$defs']['classification_assertions']['properties']['reviewed_fact_bundles']=bundle_extension
     result['properties']['classification_assertions']={'$ref':'#/$defs/classification_assertions'}
     result['$defs']['classification']['properties']['scheme']['enum']=['capri','jrc','jrc_csp']
     vocabulary=result['properties']['vocabularies']['properties']
@@ -48,10 +53,13 @@ def add_classification_schema(schema):
     vocabulary['jrc_csp_metadata']={'type':'object','required':['scheme_id','sources','source_file','source_sha256'],
         'properties':{'scheme_id':{'type':'string'},'sources':{'type':'object','required':['code_list','methodology']},
                       'source_file':{'const':'docs/sources/jrc_csp.json'},'source_sha256':{'type':'string','pattern':'^[a-f0-9]{64}$'}}}
-    result['allOf']=[c for c in result.get('allOf',[]) if c.get('$comment')!='V8 requires the source-bound classification index.']
-    result['allOf'].append({'$comment':'V8 requires the source-bound classification index.',
+    requirement={'$comment':'V8 requires the source-bound classification index.',
         'if':{'required':['release_version'],'properties':{'release_version':{'pattern':r'^(?:[8-9]|[1-9][0-9]+)\.'}}},
-        'then':{'required':['classification_assertions'],'properties':{'vocabularies':{'required':['jrc_csp','jrc_csp_metadata']}}}})
+        'then':{'required':['classification_assertions'],'properties':{'vocabularies':{'required':['jrc_csp','jrc_csp_metadata']}}}}
+    conditions=result.setdefault('allOf',[])
+    position=next((i for i,c in enumerate(conditions) if c.get('$comment')==requirement['$comment']),None)
+    if position is None:conditions.append(requirement)
+    else:conditions[position]=requirement
     return result
 
 if __name__=='__main__':

@@ -76,7 +76,8 @@ function legalBasisText(fact) {
  return bases.length?'Rechtsbezug: '+bases.join(fact.legal_basis_logic==='any'?' oder ':' und '):'';
 }
 function factContent(fact,lookup=new Map()) {
- const subject=label(fact.subject)||label(fact.context)||'Angabe';
+ const subjects=asList(fact.subject?.items).map(label).filter(Boolean);
+ const subject=subjects.length?subjects.join(' und '):label(fact.subject)||label(fact.context)||'Angabe';
  let detail='';
  if(['required','prohibited','permitted'].includes(fact.operator))detail={required:'erforderlich',prohibited:'nicht zulässig',permitted:'zulässig'}[fact.operator];
  else if(typeof fact.value==='boolean')detail=fact.value?'liegt vor':'liegt nicht vor';
@@ -93,7 +94,8 @@ function factContent(fact,lookup=new Map()) {
  const target=label(action.target||fact.target),recipient=label(action.recipient||fact.recipient);
  const method=label(action.method||fact.method||fact.communication?.form),actor=label(action.actor||fact.actor);
  const affected=asList(fact.affects_fact_ids).map(id=>label(lookup.get(id)?.subject)).filter(Boolean);
- const modifiers=[target?'Gegenstand: '+target:'',recipient?'Empfänger: '+recipient:'',actor?'Zuständig: '+actor:'',method?'Form: '+({written:'schriftlich',oral:'mündlich'}[method]||method):'',affected.length?'betrifft: '+affected.join(' und '):'',temporalText(fact.temporal,lookup),scopeText(fact),fact.aggregation?concept(fact.aggregation):'',legalBasisText(fact)].filter(Boolean);
+ const exceptions=asList(fact.exceptions).map(exception=>[label(exception),exception.qualifier||'',exception.conditional?'[bedingt; siehe Auflagentext]':''].filter(Boolean).join(' '));
+ const modifiers=[target?'Gegenstand: '+target:'',recipient?'Empfänger: '+recipient:'',actor?'Zuständig: '+actor:'',method?'Form: '+({written:'schriftlich',oral:'mündlich'}[method]||method):'',affected.length?'betrifft: '+affected.join(' und '):'',temporalText(fact.temporal,lookup),scopeText(fact),fact.aggregation?concept(fact.aggregation):'',legalBasisText(fact),exceptions.length?'Ausnahmen: '+exceptions.join('; '):'',fact.conditional?'Zusätzliche Bedingung im Auflagentext':''].filter(Boolean);
  return subject+(detail?' – '+detail:'')+(modifiers.length?' ('+modifiers.join('; ')+')':'');
 }
 export function factText(fact,options={}) {const lookup=options.lookup||new Map((options.structured?.facts||[]).map(f=>[f.id,f]));return (options.includeModality===false?'':(roles[fact.modality]?roles[fact.modality]+': ':''))+factContent(fact,lookup);}
@@ -127,7 +129,7 @@ export function requirementStructuredView(requirement) {
  const byId=new Map(facts.map(f=>[f.id,f]));
  return {
   status:structured.status||'unstructured',partial:structured.status!=='curated'||(structured.residual_spans||[]).length>0||(structured.rules||[]).some(r=>r.status==='partial'||r.evaluation==='requires_context'),
-  facts:facts.map(f=>({...f,label:factText(f,{lookup:byId}),source_refs:f.evidence?.source_refs||requirement.source_refs||[]})),
+  facts:facts.map(f=>({...f,label:factText(f,{lookup:byId}),source_refs:[...new Set([...(f.evidence?.source_refs||requirement.source_refs||[]),...(f.evidence?.context_source_refs||[]),...(f.exceptions||[]).flatMap(exception=>exception.evidence?.source_refs||[])])]})),
   rules:(structured.rules||[]).map(r=>({...r,label:structuredRuleText(r,structured),source_refs:r.evidence?.source_refs?.length?r.evidence.source_refs:[...new Set(ruleFactIds(r).flatMap(id=>byId.get(id)?.evidence?.source_refs||[]))]})),
   residualCount:(structured.residual_spans||[]).length,
  };

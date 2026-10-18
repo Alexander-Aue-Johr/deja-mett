@@ -6,6 +6,8 @@ import vm from 'node:vm';
 import crypto from 'node:crypto';
 import * as model from '../../web/js/model.js';
 import * as locator from '../../web/js/detail-locator.js';
+import * as classificationConfig from '../../web/js/classification-model.js';
+import * as factSegments from '../../web/js/fact-segments.js';
 import * as csv from '../../web/js/csv-export.js';
 
 export async function createFilterHarness({baseURL = null, catalogue = null} = {}) {
@@ -22,7 +24,8 @@ export async function createFilterHarness({baseURL = null, catalogue = null} = {
   const source = baseURL ? (await get(new URL('js/app.js', baseURL))).toString('utf8') : localSource;
   if (baseURL && source !== localSource) throw new Error('HTTP app.js and imported project dependencies belong to different builds.');
   if (baseURL) {
-    for (const module of ['model.js', 'filter-model.js', 'classification-model.js']) {
+    for (const module of ['model.js', 'filter-model.js', 'classification-model.js', 'fact-segments.js',
+      'json-viewer.js', 'source-workspace.js', 'detail-locator.js', 'semantics.js', 'csv-export.js']) {
       const bytes = await get(new URL('js/' + module, baseURL));
       if (!bytes.equals(fs.readFileSync(new URL('../../web/js/' + module, import.meta.url)))) {
         throw new Error(`HTTP module differs from the imported original: ${module}`);
@@ -30,7 +33,11 @@ export async function createFilterHarness({baseURL = null, catalogue = null} = {
     }
     await get(new URL('data/canonical/requirements.json', baseURL));
   }
-  const listeners = new Map(), nodes = new Map(), historyURLs = [];
+  const listeners = new Map(), nodes = new Map(), historyURLs = [], sourceCalls = [], downloads = new Map();
+  class FixtureURL extends URL {
+    static createObjectURL(blob) {const url='blob:qa-download/'+(downloads.size+1);downloads.set(url,{blob,clicked:false});return url;}
+    static revokeObjectURL(url) {if(downloads.has(url))downloads.get(url).revoked=true;}
+  }
   function node(name) {
     if (!nodes.has(name)) {
       const classes = new Set();
@@ -45,7 +52,8 @@ export async function createFilterHarness({baseURL = null, catalogue = null} = {
         },
         querySelector() {return null;}, querySelectorAll() {return [];},
         focus() {}, scrollIntoView() {}, scrollTo() {}, setAttribute() {},
-        remove() {}, appendChild() {}, click() {},
+        contains(other) {return other?.qaHost===name;},
+        remove() {}, appendChild() {}, click() {if(name==='created-a'&&downloads.has(this.href))Object.assign(downloads.get(this.href),{clicked:true,filename:this.download});},
       });
     }
     return nodes.get(name);
@@ -53,16 +61,22 @@ export async function createFilterHarness({baseURL = null, catalogue = null} = {
   const browserLocation = {hash: '#measures'};
   let actualInput;
   const context = vm.createContext({
-    ...model, ...locator, ...csv, h: model.escapeHTML, URL, URLSearchParams, Blob, console,
+    ...model, ...locator, ...classificationConfig, ...factSegments, ...csv, h: model.escapeHTML, URL:FixtureURL, URLSearchParams, Blob, console,
     setTimeout() {return 1;}, clearTimeout() {}, requestAnimationFrame() {},
     matchMedia() {return {matches: true};},
-    SourceWorkspace: class {opened = false;},
+    SourceWorkspace: class {
+      opened=false;jsonVisible=false;
+      openJson(descriptor) {this.opened=true;this.jsonVisible=true;this.measureId=descriptor.measureId;this.descriptor=descriptor;sourceCalls.push({kind:'open-json',descriptor});return Promise.resolve(true);}
+      open(args) {this.opened=true;this.measureId=args.measureId;sourceCalls.push({kind:'open-pdf',args});return Promise.resolve(true);}
+      focusJsonField(descriptor) {sourceCalls.push({kind:'preview-json-field',descriptor});return false; /* Routing fixture only. Real viewer state is tested separately. */}
+      setMeasureContext(id) {this.measureId=id;}
+    },
     async fetch(url) {
       actualInput = baseURL ? JSON.parse((await get(url)).toString('utf8')) : structuredClone(catalogue);
       return {ok: true, status: 200, async json() {return actualInput;}};
     },
     document: {
-      baseURI: baseURL || 'http://qa.invalid/', title: '', getElementById: node,
+      baseURI: baseURL || 'http://qa.invalid/', title: '', getElementById: node, querySelectorAll() {return [];},
       body: node('body'), createElement(tag) {return node('created-' + tag);},
       querySelector(selector) {return ['.combo-filters', '.filter-panel', '[data-filter="edition"]'].includes(selector) ? node(selector) : null;},
     },
@@ -107,6 +121,42 @@ globalThis.qa = {
     };
     listeners.get('change')({target, type: 'change'});
   }
+  const decodeHTML=value=>String(value).replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
+  function attributes(markup) {
+    const result={};for(const match of markup.matchAll(/([\w:-]+)(?:="([^"]*)")?/g))result[match[1]]=decodeHTML(match[2]??'');return result;
+  }
+  function controlTarget(attrs) {
+    const dataset={};for(const [key,value] of Object.entries(attrs))if(key.startsWith('data-'))dataset[key.slice(5).replace(/-([a-z])/g,(_,c)=>c.toUpperCase())]=value;
+    return {attrs,dataset,qaHost:'app',value:attrs.value||'',type:attrs.type||'',tagName:Object.hasOwn(attrs,'input')?'INPUT':'BUTTON',checked:Object.hasOwn(attrs,'checked'),disabled:Object.hasOwn(attrs,'disabled'),
+      matches(selector){return [...selector.matchAll(/\[([^\]=]+)(?:="([^"]*)")?\]/g)].every(([,key,value])=>Object.hasOwn(attrs,key)&&(value===undefined||attrs[key]===value));},
+      closest(selector){return selector==='button'&&this.tagName==='BUTTON'||selector.startsWith('[')&&this.matches(selector)?this:null;},
+      contains(other){return other===this;},
+    };
+  }
+  function classificationControls(scheme,field=null) {
+    return [...context.qa.panel().matchAll(/<input\b[^>]*>/g)].map(match=>attributes(match[0]))
+      .filter(attrs=>field?attrs['data-class-scheme']===scheme&&attrs['data-class-facet']===field:attrs['data-class-hierarchy']===scheme);
+  }
+  function classificationCheckbox(scheme,field,value,checked=true) {
+    const attrs=classificationControls(scheme,field).find(attrs=>attrs.value===value);
+    if(!attrs)throw new Error(`The rendered checkbox ${scheme}/${field}/${value} is not offered.`);
+    if(checked&&Object.hasOwn(attrs,'disabled'))throw new Error(`The rendered checkbox ${scheme}/${field}/${value} is disabled.`);
+    const target=controlTarget(attrs);target.checked=checked;listeners.get('change')({target,type:'change'});
+  }
+  function classificationHierarchy(scheme,value) {
+    const attrs=classificationControls(scheme).find(attrs=>attrs.value===value);
+    if(!attrs)throw new Error(`The rendered hierarchy mode ${scheme}/${value} is not offered.`);
+    const target=controlTarget(attrs);target.checked=true;listeners.get('change')({target,type:'change'});
+  }
+  function factButtons(fieldId) {
+    return [...node('app').innerHTML.matchAll(/<button\b[^>]*data-fact-json-field="[^"]*"[^>]*>/g)]
+      .map(match=>attributes(match[0])).filter(attrs=>!fieldId||attrs['data-fact-json-field']===fieldId);
+  }
+  function factSegment(fieldId,pointer,event='click') {
+    const attrs=factButtons(fieldId).find(attrs=>attrs['data-fact-focus']===pointer);
+    if(!attrs)throw new Error(`The rendered fact segment ${fieldId} #${pointer} is not present.`);
+    const target=controlTarget(attrs);listeners.get(event)?.({target,preventDefault(){}});
+  }
   function availableValues(index, field) {
     const html = context.qa.ruleHTML(index);
     const select = html.match(new RegExp('<select\\b[^>]*data-rule="' + field + '"[^>]*>([\\s\\S]*?)<\\/select>'))?.[1] || '';
@@ -134,7 +184,11 @@ globalThis.qa = {
     ids: () => [...context.qa.resultIds()].sort(),
     comboIds: () => [...context.qa.comboIds()].sort(),
     panel: () => context.qa.panel(),
-    renderedIds, click, change, classificationFacet,
+    renderedIds, click, change, classificationFacet, classificationCheckbox, classificationHierarchy,
+    classificationControls, factButtons, factSegment,
+    html:name=>node(name||'app').innerHTML,
+    sourceCalls:()=>plain(sourceCalls),
+    async downloads(){return Promise.all([...downloads.entries()].map(async([url,item])=>({url,clicked:item.clicked,filename:item.filename,bytes:Buffer.from(await item.blob.arrayBuffer())})));},
     reset: () => click('action', 'reset-filters'),
     availableAnimals() {
       click('action', 'add-rule');

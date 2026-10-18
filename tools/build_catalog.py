@@ -16,18 +16,22 @@ try:
     from .validate_requirement_lifecycle import validate_requirement_lifecycle
     from .validate_subject_model import validate_subject_model
     from .validate_classification_assertions import validate_classification_assertions
+    from .validate_compact_facts import validate_compact_facts
+    from .validate_classification_filter_policy import validate_classification_filter_policy
 except ImportError:
     from validate_applicability import validate_applicability
     from validate_requirement_lifecycle import validate_requirement_lifecycle
     from validate_subject_model import validate_subject_model
     from validate_classification_assertions import validate_classification_assertions
+    from validate_compact_facts import validate_compact_facts
+    from validate_classification_filter_policy import validate_classification_filter_policy
 
 ROOT = Path(__file__).resolve().parents[1]
 CANONICAL_TABLES = ['metadata','regions','periods','requirements','relations','annotations','documents','vocabularies']
 
 def canonical_paths(root=ROOT):
     root=Path(root)
-    extra=[root/'data'/(name+'.json') for name in ['requirement_applicability','classification_assertions'] if (root/'data'/(name+'.json')).exists()]
+    extra=[root/'data'/(name+'.json') for name in ['requirement_applicability','classification_assertions','classification_filter_policy'] if (root/'data'/(name+'.json')).exists()]
     return [root/'data'/(name+'.json') for name in CANONICAL_TABLES]+extra+sorted((root/'data/measures').glob('*.json'))
 
 def publish_canonical_files(root, data):
@@ -62,11 +66,13 @@ def load_catalogue(root=ROOT):
         data['requirement_applicability'] = read_json(base / 'requirement_applicability.json')
     if (base / 'classification_assertions.json').exists():
         data['classification_assertions'] = read_json(base / 'classification_assertions.json')
+    if (base / 'classification_filter_policy.json').exists():
+        data['classification_filter_policy'] = read_json(base / 'classification_filter_policy.json')
     data['measures'] = [read_json(p) for p in sorted((base / 'measures').glob('*.json'))]
     return data
 
 def validate(data, root=ROOT, verify_pdf=False):
-    problems = validate_applicability(data) + validate_requirement_lifecycle(data) + validate_subject_model(data) + validate_classification_assertions(data)
+    problems = validate_applicability(data) + validate_requirement_lifecycle(data) + validate_subject_model(data) + validate_classification_assertions(data) + validate_compact_facts(data) + validate_classification_filter_policy(data)
     def require(condition, message):
         if not condition: problems.append(message)
     def ids(items, label):

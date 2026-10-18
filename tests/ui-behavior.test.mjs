@@ -7,13 +7,15 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import * as model from '../web/js/model.js';
 import * as locator from '../web/js/detail-locator.js';
+import * as classificationConfig from '../web/js/classification-model.js';
+import * as factSegments from '../web/js/fact-segments.js';
 
 const appSource=readFileSync(new URL('../web/js/app.js',import.meta.url),'utf8')
  .replace(/^import .*;\s*$/gm,'')
  .replace(/^boot\(\);\s*$/gm,'');
 const catalog=JSON.parse(readFileSync(new URL('../web/data/catalog.json',import.meta.url),'utf8'));
 const context=vm.createContext({
- ...model,...locator,h:model.escapeHTML,URLSearchParams,console,setTimeout,clearTimeout,
+ ...model,...locator,...classificationConfig,...factSegments,h:model.escapeHTML,URLSearchParams,console,setTimeout,clearTimeout,
  catalogInput:catalog,
  document:{getElementById:()=>({addEventListener(){}}),querySelector:()=>null},
  window:{addEventListener(){}},history:{replaceState(){}},
@@ -90,9 +92,11 @@ test('Auflagen bleiben vollständig; Faktchips verwenden den konkreten Faktbeleg
  assert.ok(html.includes(text));
  assert.match(html,/Strukturierte Bedeutung/);
  assert.match(html,/Teilweise strukturiert/);
- const chip=html.match(/<span class="constraint fact-click"[\s\S]*?<\/span>/)?.[0]||'';
- assert.ok(chip.includes(`data-sources="${b.id}"`));
- assert.match(chip,/Bedingung: /);
+ const chip=html.match(/<span class="constraint fact-segments"[\s\S]*?<\/span>/)?.[0]||'';
+ const pdf=html.match(/<button\b[^>]*class="fact-source-shortcut"[^>]*>/)?.[0]||'';
+ assert.ok(pdf.includes(`data-sources="${b.id}"`));
+ assert.match(chip,/Bedingung:/);
+ assert.ok(html.includes('Flächenanteil:') && html.includes('mehr als') && html.includes('20'));
  assert.ok(html.includes(`data-claim="${text}"`));
 });
 

@@ -172,21 +172,34 @@ def _reconstruct(root, relative, current, entry):
 
 def baseline_bytes(root, relative):
     """Return unchanged bytes or an exactly verified reverse replay of reviewed edits."""
-    root = Path(root)
-    current = _file(root, relative).read_bytes()
-    ledger = _ledger(root)
-    if ledger is None or relative not in ledger['files']:
-        return current
-    return _reconstruct(root, relative, current, ledger['files'][relative])
+    return baseline_files(root, [relative])[relative]
+
+
+def _reviewed_v9_files(root, relatives):
+    """A later review is unwound first; never accept V10 bytes as a V9 after-state."""
+    if (root / 'docs/audit_v10/corrections.json').exists():
+        try:
+            try:
+                from .review_ledger_v10 import baseline_files as v9_baseline_files
+            except ImportError:
+                from review_ledger_v10 import baseline_files as v9_baseline_files
+            return v9_baseline_files(root, relatives)
+        except ValueError as error:
+            # Also normalize the error class when this historical helper is run
+            # as __main__ and the V10 helper imports it by its module name.
+            raise ReviewLedgerError(str(error)) from error
+    return {relative: _file(root, relative).read_bytes() for relative in relatives}
 
 
 def baseline_files(root, relatives):
     """Batch exact replay using one ledger snapshot, without caching stale files."""
     root = Path(root)
     ledger = _ledger(root)
+    relatives = list(relatives)
+    current_files = _reviewed_v9_files(root, relatives)
     result = {}
     for relative in relatives:
-        current = _file(root, relative).read_bytes()
+        current = current_files[relative]
         result[relative] = (_reconstruct(root, relative, current, ledger['files'][relative])
                             if ledger is not None and relative in ledger['files'] else current)
     return result
@@ -199,8 +212,9 @@ def validate_ledger(root):
     if ledger is None:
         raise ReviewLedgerError(f'Missing {LEDGER_PATH}.')
     result = []
+    current_files = _reviewed_v9_files(root, ledger['files'])
     for relative, entry in ledger['files'].items():
-        current = _file(root, relative).read_bytes()
+        current = current_files[relative]
         baseline = _reconstruct(root, relative, current, entry)
         result.append({'file': relative, 'before_sha256': _sha(baseline),
                        'after_sha256': _sha(current), 'changes': len(entry['changes'])})

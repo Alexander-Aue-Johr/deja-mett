@@ -1,0 +1,33 @@
+/* Compact category-specific checkbox groups and visible hierarchy scope. */
+.class-facet,.classification-hierarchy{margin:12px 0 0;padding:0;border:0;min-width:0}
+.class-facet legend,.classification-hierarchy legend{font-size:12px;font-weight:650;color:#37516d;margin-bottom:6px;padding:0}
+.class-facet-options{display:flex;flex-direction:column;gap:3px;max-height:240px;overflow:auto;scrollbar-width:thin}
+.class-facet-option{display:flex;align-items:flex-start;gap:8px;padding:6px 8px;border-radius:5px;cursor:pointer;font-size:12px;line-height:1.5;border:1px solid transparent;color:#344e68;min-width:0}
+.class-facet-option:hover{background:#f0f6ff}
+.class-facet-option.selected{background:#e8f1ff;border-color:#c8dcf5}
+.class-facet-option input{width:14px;height:14px;margin:2px 0 0;flex:0 0 14px;accent-color:#2866b1;cursor:pointer}
+.class-facet-option span{flex:1;min-width:0;overflow-wrap:anywhere}
+.class-facet-option small{font-size:10px;color:#69819b;min-width:18px;text-align:right;font-variant-numeric:tabular-nums}
+.class-facet-option.unavailable:not(.selected){opacity:.6;cursor:default}
+.class-facet-option:focus-within{outline:2px solid #629cdf;outline-offset:1px}
+.class-facet-clear{margin:6px 0 0;padding:3px 0;border:0;background:none;color:#315f98;text-decoration:underline;text-underline-offset:3px;font-size:11px;cursor:pointer}
+.class-facet-retained{padding:8px;border:1px dashed #c5d3e3;border-radius:6px;background:#f8fafc}
+.class-facet-retained .help{margin:0 0 6px}
+.classification-hierarchy-options{display:flex;flex-direction:column;gap:3px;background:#f1f5fa;border:1px solid #d6e0ec;border-radius:7px;padding:4px}
+.classification-hierarchy-options label{display:flex;align-items:center;gap:7px;padding:6px;font-size:11px;border-radius:4px;cursor:pointer;color:#46617b}
+.classification-hierarchy-options label.selected{background:white;box-shadow:0 1px 3px #18345015;color:#174f92}
+.classification-hierarchy-options input{margin:0;width:13px;height:13px;accent-color:#2866b1}
+.classification-hierarchy-options span{flex:1}
+.classification-hierarchy-options small{font-variant-numeric:tabular-nums;color:#67819b}
+.classification-hierarchy .help{font-size:10px;line-height:1.5;margin:7px 0 0}
+.classification-hierarchy + .classification-facets-title{margin-top:15px}
+.measure-meta .class-code{font:500 10px/1.3 ui-monospace,"Cascadia Code",monospace;padding:3px 5px;border:1px solid #d5dfeb;border-radius:4px;white-space:nowrap}
+.measure-meta .class-code-capri{background:#f3f6fa;color:#536a81}
+.measure-meta .class-code-jrc{background:#eaf1ff;color:#315c9c;border-color:#cfddf3}
+.measure-meta .class-code-jrc_csp{background:#edf7fb;color:#376d86;border-color:#d1e5ed}
+.fact-chip-with-source{display:inline-flex;align-items:flex-start;max-width:100%;gap:3px;vertical-align:top}
+.fact-source-shortcut{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;width:25px;height:26px;padding:5px;margin:0;border:1px solid transparent;border-radius:5px;background:transparent;color:#6984a4;cursor:pointer}
+.fact-source-shortcut:hover{background:#e9f2ff;border-color:#c6d9f1;color:#205ca2}
+.fact-source-shortcut:focus-visible{outline:2px solid #629cdf;outline-offset:1px}
+.fact-source-shortcut .icon{width:13px;height:13px}
+@media(max-width:600px){.class-facet-options{max-height:210px}.class-facet-option{min-height:34px}.fact-source-shortcut{height:30px;width:27px}}

@@ -60,6 +60,10 @@ export class SourceWorkspace {
   this.jsonVisible=true;if(descriptor.measureId&&this.measureId!==descriptor.measureId)this.setMeasureContext(descriptor.measureId);
   this.updateLayout();return this.json.open(descriptor);
  }
+ focusJsonField(descriptor){
+  if(!this.opened||!this.jsonVisible)return false;
+  return this.json.focusField(descriptor);
+ }
  setVisible(kind,visible){
   if(!['pdf','json'].includes(kind))return;
   this.ensureOpen();this[kind+'Visible']=Boolean(visible);this.updateLayout();

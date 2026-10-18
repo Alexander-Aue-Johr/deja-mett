@@ -1,0 +1,1960 @@
+{
+  "method": "source_reviewed_classification_facets_v10",
+  "requirements_sha256": "888822c29f309e4f0451eb0a45caed0acaf26cde46fe428e00e8bab8126645db",
+  "source_list_sha256": "46833123716992863f5a11f2f256a40f396c1d2b63c4ce2c45c6e1c92758fb63",
+  "requirements_unchanged": true,
+  "existing_classifications_unchanged": true,
+  "original_capri_jrc_vocabulary_unchanged": true,
+  "source_list_codes": 14,
+  "assertions": 3975,
+  "by_scheme": {
+    "capri": 1624,
+    "jrc": 949,
+    "jrc_csp": 1402
+  },
+  "fact_bound_assertions": 3965,
+  "measure_assertion_links": 6926,
+  "csp_assigned_measures": 394,
+  "csp_unresolved_measures": 64,
+  "csp_measure_counts": {
+    "ARAB": 136,
+    "GRAS": 233,
+    "HORT": 8,
+    "SHGT": 19,
+    "OPRM": 3,
+    "ORCH": 21,
+    "VINE": 10,
+    "OANI": 23,
+    "OCAT": 4
+  },
+  "jrc_new_code_counts": {
+    "G24": {
+      "assertions": 3,
+      "measures": 19
+    },
+    "G2X": {
+      "assertions": 22,
+      "measures": 48
+    }
+  },
+  "facet_term_counts": {
+    "action": 26,
+    "method": 10,
+    "species": 12,
+    "object": 10,
+    "exception": 2
+  },
+  "skipped_action_fact_count": 171,
+  "skipped_action_facts": [
+    {
+      "requirement_id": "req-843c0111f5725e09",
+      "fact_id": "fact-0020622b754f7acd",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-1f025ee5820a69b7"
+      ]
+    },
+    {
+      "requirement_id": "req-3cdefbf2c0079855",
+      "fact_id": "fact-002dd977f5923adf",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-fa75600bbd3350aa"
+      ]
+    },
+    {
+      "requirement_id": "req-258bf22162b06080",
+      "fact_id": "fact-01984d1973274d1d",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-40082a4bf119ea7c"
+      ]
+    },
+    {
+      "requirement_id": "req-b2c67dff861c3ba0",
+      "fact_id": "fact-05edeb07c0da435c",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-48c4efce92a86f1a"
+      ]
+    },
+    {
+      "requirement_id": "req-e0799039b09f46d4",
+      "fact_id": "fact-0a0610c189a04d28",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-0527ef096329fd25"
+      ]
+    },
+    {
+      "requirement_id": "req-ffc6fed69becdbe8",
+      "fact_id": "fact-0d9dc1812eb0135a",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-11c643fc24b34253"
+      ]
+    },
+    {
+      "requirement_id": "req-7060f68a7de23d9a",
+      "fact_id": "fact-0ea5ed2f282f1278",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-788dfbf5014714a8"
+      ]
+    },
+    {
+      "requirement_id": "req-a8cce6e2e7a17941",
+      "fact_id": "fact-0fdc99b2f409574c",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-46ba0d4890bd13ad"
+      ]
+    },
+    {
+      "requirement_id": "req-df43424a632a7d42",
+      "fact_id": "fact-106be97bd8c894fe",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-2d7b99ed88259d84"
+      ]
+    },
+    {
+      "requirement_id": "req-50b01fa711695f6e",
+      "fact_id": "fact-10d18ea3825d79ac",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-1556602109813601"
+      ]
+    },
+    {
+      "requirement_id": "req-ed65928edb59e398",
+      "fact_id": "fact-118875d31626ae70",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-8cf8a97d84fe3322"
+      ]
+    },
+    {
+      "requirement_id": "req-df43424a632a7d42",
+      "fact_id": "fact-12326f2adfe38939",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-6283a7d7dbe7de62"
+      ]
+    },
+    {
+      "requirement_id": "req-13fc39a63641eb30",
+      "fact_id": "fact-12c0937458b25d4d",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-ce29b4624c795694"
+      ]
+    },
+    {
+      "requirement_id": "req-3d9151324baa5ea8",
+      "fact_id": "fact-150b31cb21a142e1",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-d93ab41eaf5981de"
+      ]
+    },
+    {
+      "requirement_id": "req-8bb99baf0425ee44",
+      "fact_id": "fact-15711c3a0bdab4b4",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-a68ce01c11919da4"
+      ]
+    },
+    {
+      "requirement_id": "req-b8489a1dcb3917e4",
+      "fact_id": "fact-1652cbb839c00c42",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-c71cff123f683f48"
+      ]
+    },
+    {
+      "requirement_id": "req-1a89b2feee51918a",
+      "fact_id": "fact-173556c39361e79a",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-871a430951fb0648"
+      ]
+    },
+    {
+      "requirement_id": "req-74d8c28c4b18ea49",
+      "fact_id": "fact-183d1e7b3ee1630b",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-e6f083b030876ef8"
+      ]
+    },
+    {
+      "requirement_id": "req-edbd916c50a35c93",
+      "fact_id": "fact-184839627c666184",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-047a093c7d563a3e"
+      ]
+    },
+    {
+      "requirement_id": "req-0786dfd2dc09fd3c",
+      "fact_id": "fact-1ab87783f381613c",
+      "reason": "Der Beleg erlaubt das Schließen von Schlitzen nach der Injektion, nicht pauschal die Wirtschaftsdüngerausbringung.",
+      "source_refs": [
+        "fact-a-4cb5f7d290819b9c"
+      ]
+    },
+    {
+      "requirement_id": "req-ded24da65b76c07d",
+      "fact_id": "fact-1b5affc6dfc2b392",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-c9630565751b1f6e"
+      ]
+    },
+    {
+      "requirement_id": "req-ebaa51a65318916a",
+      "fact_id": "fact-1ea3f30df5ec927e",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-fc7e92591ebc0e14"
+      ]
+    },
+    {
+      "requirement_id": "req-918976a053a51fa7",
+      "fact_id": "fact-1ec4ad91b320d5fd",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-f71c302ebee2e428"
+      ]
+    },
+    {
+      "requirement_id": "req-953d57c1385db4f4",
+      "fact_id": "fact-1f3979c2c6c11d15",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-99a8adbe5c263547"
+      ]
+    },
+    {
+      "requirement_id": "req-8fe970119df3aef3",
+      "fact_id": "fact-216db7b2eb535046",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-76576a7a77e72cf9"
+      ]
+    },
+    {
+      "requirement_id": "req-1d8ad5bb8d3e5477",
+      "fact_id": "fact-249b9cf94c0fb6a9",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-c0e2352965aa7eb9"
+      ]
+    },
+    {
+      "requirement_id": "req-cf0b4330547552f6",
+      "fact_id": "fact-24d646ce7ad53162",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-e65a4631a019eb49"
+      ]
+    },
+    {
+      "requirement_id": "req-bd899cc0eefd5dcb",
+      "fact_id": "fact-24f38554e996505a",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-794ef4fdab3fcfad"
+      ]
+    },
+    {
+      "requirement_id": "req-18536e2307a98519",
+      "fact_id": "fact-2556c8014719e28b",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "a-c188038030c2cb84",
+        "a-98443a1d869c9f76",
+        "a-a4fc9899dd3798c7",
+        "a-v5-nw-mirror-ab21ef64215cc9"
+      ]
+    },
+    {
+      "requirement_id": "req-8e74fc8a82759c04",
+      "fact_id": "fact-25881eeaa8ffdc06",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-005d8992b84d30d2"
+      ]
+    },
+    {
+      "requirement_id": "req-5d986dfcdf89a5fb",
+      "fact_id": "fact-25cd53ea790c286a",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-56341b83ce952bd7"
+      ]
+    },
+    {
+      "requirement_id": "req-444c26f07a00c518",
+      "fact_id": "fact-26afd57d7f353083",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-732abde7764cf5a7"
+      ]
+    },
+    {
+      "requirement_id": "req-9bee233df2bb6811",
+      "fact_id": "fact-2ac8006a74f56cef",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-3d7877bc4bd22b9a"
+      ]
+    },
+    {
+      "requirement_id": "req-420ba1283013f573",
+      "fact_id": "fact-2ac92fb0f1860f71",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-78a621da803b83d0"
+      ]
+    },
+    {
+      "requirement_id": "req-5b8cd84524ab76a9",
+      "fact_id": "fact-2de25e540e2471dc",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-36d99fcf15308ec7"
+      ]
+    },
+    {
+      "requirement_id": "req-a69a12c33484953f",
+      "fact_id": "fact-2f4486c662823743",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-b936d206caba2445"
+      ]
+    },
+    {
+      "requirement_id": "req-60e82fbb34b81464",
+      "fact_id": "fact-353eb7751b049e7e",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-f5de4d996062d120"
+      ]
+    },
+    {
+      "requirement_id": "req-0de4f941d4843dab",
+      "fact_id": "fact-36c9abc75a59c971",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-49a03008efdd8c2f"
+      ]
+    },
+    {
+      "requirement_id": "req-b8e1561f2bb78897",
+      "fact_id": "fact-37f21b697b73bf0d",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-32b9454ecfebf22c"
+      ]
+    },
+    {
+      "requirement_id": "req-7ac036a37b26ac4a",
+      "fact_id": "fact-388283179c9e03ea",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-02226361b209b525"
+      ]
+    },
+    {
+      "requirement_id": "req-00f462b1bf26ca19",
+      "fact_id": "fact-3a412a7b575dd377",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-66927c6f74f53544"
+      ]
+    },
+    {
+      "requirement_id": "req-2fa452060b75d11d",
+      "fact_id": "fact-3a8d7873932ae814",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-d120bd2e663b9028"
+      ]
+    },
+    {
+      "requirement_id": "req-cb4e851bf8e214d2",
+      "fact_id": "fact-3ba7d672cd65b558",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-5654ba514ae4158e"
+      ]
+    },
+    {
+      "requirement_id": "req-ee4060d341002805",
+      "fact_id": "fact-3bc01982bc6a6eb9",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-8ef0d3a0582fb679"
+      ]
+    },
+    {
+      "requirement_id": "req-9115858679912698",
+      "fact_id": "fact-3da67e35a281febc",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-6507b597d7d42c8c"
+      ]
+    },
+    {
+      "requirement_id": "req-04252f96b54d58bc",
+      "fact_id": "fact-424db22b97f419bc",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-c55d389db82da0e6"
+      ]
+    },
+    {
+      "requirement_id": "req-a2c6ee66bbdd64da",
+      "fact_id": "fact-44d1c8585a01284a",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-d533e313477c362a"
+      ]
+    },
+    {
+      "requirement_id": "req-df43424a632a7d42",
+      "fact_id": "fact-44e9d72d621379b3",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-6d15a37bf069530d"
+      ]
+    },
+    {
+      "requirement_id": "req-b61a607adbbbe84c",
+      "fact_id": "fact-452ac960b84cf844",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-fdc0357f9b226f73"
+      ]
+    },
+    {
+      "requirement_id": "req-8bb99baf0425ee44",
+      "fact_id": "fact-45e12ecd8696a9b1",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-10043ec412711017"
+      ]
+    },
+    {
+      "requirement_id": "req-7599c659fbff48ca",
+      "fact_id": "fact-47ed75d435c737a8",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-6d245df5d764a7c2"
+      ]
+    },
+    {
+      "requirement_id": "req-ad7cc0bb4cdd5027",
+      "fact_id": "fact-48bb9422053adf46",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-26f56527d1745ad5"
+      ]
+    },
+    {
+      "requirement_id": "req-59b0b4255afa6ab0",
+      "fact_id": "fact-48f9130d55b07135",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-d56ccd0707a32322"
+      ]
+    },
+    {
+      "requirement_id": "req-cf0b4330547552f6",
+      "fact_id": "fact-4ab1783af1c4cb0b",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-4eb7a1ff8db7271f"
+      ]
+    },
+    {
+      "requirement_id": "req-0d19430e653d112f",
+      "fact_id": "fact-4df60c0f70bb45f6",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-3bfedcb49b364c53"
+      ]
+    },
+    {
+      "requirement_id": "req-2e14337152a1c80b",
+      "fact_id": "fact-4e4b5218ba70afd6",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-775aa8c734a6316e"
+      ]
+    },
+    {
+      "requirement_id": "req-e4c4a4cc21f29b49",
+      "fact_id": "fact-51115a5b64b551e9",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-a3a4c3b2ab44a075"
+      ]
+    },
+    {
+      "requirement_id": "req-f95b1e3f59830da0",
+      "fact_id": "fact-516d5896c1576452",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-b1c62f7175c79e95"
+      ]
+    },
+    {
+      "requirement_id": "req-db43fdfa9f989da9",
+      "fact_id": "fact-520404ee3fbe4f3b",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-505bacd254fee581"
+      ]
+    },
+    {
+      "requirement_id": "req-63dc13b6b66c1d70",
+      "fact_id": "fact-52a1e0df8083055a",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-42fceba320848e2d"
+      ]
+    },
+    {
+      "requirement_id": "req-84ef43f54bfd1fba",
+      "fact_id": "fact-56764cecc12f9cb1",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-3fcf022dde9677ca"
+      ]
+    },
+    {
+      "requirement_id": "req-bd899cc0eefd5dcb",
+      "fact_id": "fact-57c06e576fc50024",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-633d4f7799ca1510"
+      ]
+    },
+    {
+      "requirement_id": "req-a69a12c33484953f",
+      "fact_id": "fact-592e46efd3e03f9e",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-39cfa3c46f641c2d"
+      ]
+    },
+    {
+      "requirement_id": "req-88a6539995dc1405",
+      "fact_id": "fact-5aec800173af9d52",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-c464ea7495f150a4"
+      ]
+    },
+    {
+      "requirement_id": "req-e39a193a81e1d1cb",
+      "fact_id": "fact-5b29f09599aae560",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-56eea2e56062a709"
+      ]
+    },
+    {
+      "requirement_id": "req-b8489a1dcb3917e4",
+      "fact_id": "fact-5b2cb5c39b8e6330",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-3458199713b5d057"
+      ]
+    },
+    {
+      "requirement_id": "req-1f5e999d4e4e0c53",
+      "fact_id": "fact-5e406496fa431bc9",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-6add1c2b83429500"
+      ]
+    },
+    {
+      "requirement_id": "req-ffc6fed69becdbe8",
+      "fact_id": "fact-5e98ac0a3d5abcee",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-1bbf44cadee702fe"
+      ]
+    },
+    {
+      "requirement_id": "req-e4df1190c43cbf72",
+      "fact_id": "fact-5fb96b4897f750b3",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-9a439c8e0dc34a6a"
+      ]
+    },
+    {
+      "requirement_id": "req-65b02f3038d7d582",
+      "fact_id": "fact-64823ec6bb17d0c9",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-e208ec43ebb2fa4a"
+      ]
+    },
+    {
+      "requirement_id": "req-7060f68a7de23d9a",
+      "fact_id": "fact-674e2a2f4a829a1d",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-a3517f559eb76a13"
+      ]
+    },
+    {
+      "requirement_id": "req-f436b67acbcae43b",
+      "fact_id": "fact-704b3de8e1022e25",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-4ef71e0f536b7e21"
+      ]
+    },
+    {
+      "requirement_id": "req-5f8d90b2337a50df",
+      "fact_id": "fact-72dd0ae9b6ae9bc7",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-1af904f97b233ad7"
+      ]
+    },
+    {
+      "requirement_id": "req-984598287692453c",
+      "fact_id": "fact-744ff42ab195827f",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-b1680dce6a333cb8"
+      ]
+    },
+    {
+      "requirement_id": "req-2fb4c35c681cd3df",
+      "fact_id": "fact-74afdf96f648fb77",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-e7944c2a18c06037"
+      ]
+    },
+    {
+      "requirement_id": "req-5021b3343adf2a26",
+      "fact_id": "fact-75dae57f4eb4056b",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-3ab054741b4a2077"
+      ]
+    },
+    {
+      "requirement_id": "req-58cf5a8333e46bd3",
+      "fact_id": "fact-7647545d0514f496",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-9e393a53bd2d87f5"
+      ]
+    },
+    {
+      "requirement_id": "req-1daa9884dd0f87b9",
+      "fact_id": "fact-77408429cec341ec",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-20120091b817acc9"
+      ]
+    },
+    {
+      "requirement_id": "req-00a80b17aa21032b",
+      "fact_id": "fact-7761d7adccdc5404",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-7345093d78027a67"
+      ]
+    },
+    {
+      "requirement_id": "req-bc342aa4b2fd4bec",
+      "fact_id": "fact-77fd6fa58c108a5e",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-bcf7c4851dac6cf3"
+      ]
+    },
+    {
+      "requirement_id": "req-50b01fa711695f6e",
+      "fact_id": "fact-7b00c82c631c7c02",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-f2fd5ddb389a4b8c"
+      ]
+    },
+    {
+      "requirement_id": "req-3cdefbf2c0079855",
+      "fact_id": "fact-7b9c20e48da32842",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-659f6e3a96d3e28a"
+      ]
+    },
+    {
+      "requirement_id": "req-d3250764203875b6",
+      "fact_id": "fact-7c831c9a7904c593",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-c563aada0fa9570d"
+      ]
+    },
+    {
+      "requirement_id": "req-1ac8ef3bf9b4a5e7",
+      "fact_id": "fact-7e9bcbafe8f984d6",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-fe4cb01cad419bfd"
+      ]
+    },
+    {
+      "requirement_id": "req-29150fe2673355b0",
+      "fact_id": "fact-7eb636c5bd3c7d11",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-81c1fba636db3123"
+      ]
+    },
+    {
+      "requirement_id": "req-8f45239e72c5b4a2",
+      "fact_id": "fact-7efc44d4b1fe9af3",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-aca1897869cd7aff"
+      ]
+    },
+    {
+      "requirement_id": "req-74d8c28c4b18ea49",
+      "fact_id": "fact-7f73300fa15888eb",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-b5ca068d7b894532"
+      ]
+    },
+    {
+      "requirement_id": "req-9cf35fd51ed44da1",
+      "fact_id": "fact-831804c7e94fc17c",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-fb8be8ff8f4be22c"
+      ]
+    },
+    {
+      "requirement_id": "req-c87ace137baef095",
+      "fact_id": "fact-854b9147f5150985",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-6c4df75c4a52bb75"
+      ]
+    },
+    {
+      "requirement_id": "req-3d9151324baa5ea8",
+      "fact_id": "fact-857148ac30efd697",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-c725f27c7c31c71c"
+      ]
+    },
+    {
+      "requirement_id": "req-7d52b4efbfc0b5be",
+      "fact_id": "fact-8609a9cc8503fb11",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-1dabc9537571c8f0"
+      ]
+    },
+    {
+      "requirement_id": "req-281c88d6427a6201",
+      "fact_id": "fact-879b24d6fda5f02e",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-7eb669c33cea6965"
+      ]
+    },
+    {
+      "requirement_id": "req-73f674c866884760",
+      "fact_id": "fact-8ee1420c5a79a6ca",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-87eb333631912c82"
+      ]
+    },
+    {
+      "requirement_id": "req-a104fd8d98f601a1",
+      "fact_id": "fact-929f7c8374d88d2c",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-03c32757601643a8"
+      ]
+    },
+    {
+      "requirement_id": "req-2c36167afed630a5",
+      "fact_id": "fact-946f75add2d3cd19",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-077a543f5abaaa74",
+        "fact-a-8e59eee4721a8b7a"
+      ]
+    },
+    {
+      "requirement_id": "req-9e2bd165232b8b8f",
+      "fact_id": "fact-95a217f920073a43",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-9e56b6c214fe05e9"
+      ]
+    },
+    {
+      "requirement_id": "req-88b11638c3f9990b",
+      "fact_id": "fact-996492ace6e4fb94",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-421773e6452e3835"
+      ]
+    },
+    {
+      "requirement_id": "req-2e14337152a1c80b",
+      "fact_id": "fact-9a01a58cdc139448",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-3d5dac2cb1b4423d"
+      ]
+    },
+    {
+      "requirement_id": "req-4c627c060a83c300",
+      "fact_id": "fact-9acf3af4be32022d",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-e8f602bfcf4d291b"
+      ]
+    },
+    {
+      "requirement_id": "req-9110690b99c0ec96",
+      "fact_id": "fact-9dcbf7e3c0dbc41a",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-a43c111733e239af"
+      ]
+    },
+    {
+      "requirement_id": "req-a183737afeea83ee",
+      "fact_id": "fact-a03f871dd54e20c3",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-832b6ecdf7e97ecf"
+      ]
+    },
+    {
+      "requirement_id": "req-a2c6ee66bbdd64da",
+      "fact_id": "fact-a10ad7aa93948372",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-2408393165d224a3"
+      ]
+    },
+    {
+      "requirement_id": "req-7ac036a37b26ac4a",
+      "fact_id": "fact-a2c22e6a08ee7eaf",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-6107d5919369d4ad"
+      ]
+    },
+    {
+      "requirement_id": "req-7cad321455113db5",
+      "fact_id": "fact-a4cbbcb04e87d6cf",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-858d7d8721699aff"
+      ]
+    },
+    {
+      "requirement_id": "req-05aa08805326c6da",
+      "fact_id": "fact-a4cee4ee9a09243c",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-4657b07aff154088"
+      ]
+    },
+    {
+      "requirement_id": "req-034a6794683d1812",
+      "fact_id": "fact-a5a89d43352e85e4",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-8b86e86a41393a96"
+      ]
+    },
+    {
+      "requirement_id": "req-cc42f3d5da1ce735",
+      "fact_id": "fact-a5ff3013fbae5b4b",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-33128140b5e94c2e"
+      ]
+    },
+    {
+      "requirement_id": "req-984598287692453c",
+      "fact_id": "fact-a68ed0a1a151423e",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-5ff0f999721daf51"
+      ]
+    },
+    {
+      "requirement_id": "req-2f9dd9239df36dc2",
+      "fact_id": "fact-a72b41b1c4c15696",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-38fe722e693950d8"
+      ]
+    },
+    {
+      "requirement_id": "req-9a7e474b6c248a65",
+      "fact_id": "fact-a763539c4ceb5de5",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-cea436187458fafc"
+      ]
+    },
+    {
+      "requirement_id": "req-eaf10e4c2aa4259f",
+      "fact_id": "fact-a7b5d5ab0ef6faf6",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-cd17297cda5043c9"
+      ]
+    },
+    {
+      "requirement_id": "req-984598287692453c",
+      "fact_id": "fact-acd02f6fe6b8f380",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-6d84d1a4bd33aa16"
+      ]
+    },
+    {
+      "requirement_id": "req-ee4060d341002805",
+      "fact_id": "fact-acf67c27c99fbd02",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-8d28270beffcc376"
+      ]
+    },
+    {
+      "requirement_id": "req-96aa6679149f46eb",
+      "fact_id": "fact-ad985601136553be",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-24655ecb3cbcc9a4"
+      ]
+    },
+    {
+      "requirement_id": "req-58f11853236ddb81",
+      "fact_id": "fact-adf7232480e2a784",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-0f3e491f3247e312"
+      ]
+    },
+    {
+      "requirement_id": "req-3e00fea16e4e69b9",
+      "fact_id": "fact-af5c1a490f732721",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-d12388be495ee22b"
+      ]
+    },
+    {
+      "requirement_id": "req-76476dd0f9a38205",
+      "fact_id": "fact-afb22f6d35516292",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-3dfd8cd5b39ba913"
+      ]
+    },
+    {
+      "requirement_id": "req-0a60ca0c4afefb44",
+      "fact_id": "fact-b207a215a771e263",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-4b76cccc92ab25e3"
+      ]
+    },
+    {
+      "requirement_id": "req-8ed9bc1ed58f60a5",
+      "fact_id": "fact-b2a8d3a7e7aaa350",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-89d213a8ea83592a"
+      ]
+    },
+    {
+      "requirement_id": "req-1f5e999d4e4e0c53",
+      "fact_id": "fact-b4f440caaa469ed2",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-bdba4c6ebb1832d1"
+      ]
+    },
+    {
+      "requirement_id": "req-07b1638aadc8ff78",
+      "fact_id": "fact-b52e3d6883c8b749",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-7f0ef0c5a707b6b2"
+      ]
+    },
+    {
+      "requirement_id": "req-b8e322ada52089cc",
+      "fact_id": "fact-b6fa6e8281968d2b",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-def2ba7dc4f5dcee"
+      ]
+    },
+    {
+      "requirement_id": "req-1067293476875935",
+      "fact_id": "fact-b9882c0beb8bb79b",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-083f3cb3eebb3500"
+      ]
+    },
+    {
+      "requirement_id": "req-1daa9884dd0f87b9",
+      "fact_id": "fact-bae3f74832d4b4fe",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-b16d17a7ffba02be"
+      ]
+    },
+    {
+      "requirement_id": "req-a70bd74df0f27a43",
+      "fact_id": "fact-bc02f4c2ce7d86bc",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-1b204e5ea69da800"
+      ]
+    },
+    {
+      "requirement_id": "req-41f7b8eaaf2e77dd",
+      "fact_id": "fact-beb01305bd8112f8",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-56661758ad37f285"
+      ]
+    },
+    {
+      "requirement_id": "req-e4c4a4cc21f29b49",
+      "fact_id": "fact-bf00caa842249ca3",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-5c19719c4bff5724"
+      ]
+    },
+    {
+      "requirement_id": "req-2cb1d20723324499",
+      "fact_id": "fact-c028136acf026424",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-86809308a536fd3c"
+      ]
+    },
+    {
+      "requirement_id": "req-34d6a572440bd44e",
+      "fact_id": "fact-c21d6c0186484829",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-cd8322cf139287c4"
+      ]
+    },
+    {
+      "requirement_id": "req-d2f1f8d0ebff1021",
+      "fact_id": "fact-c315c0f873c7a96b",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-d85a034d34f592d3"
+      ]
+    },
+    {
+      "requirement_id": "req-ff896b306df48a28",
+      "fact_id": "fact-c4c5d01d5f9db543",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-1041cc4325d29d97"
+      ]
+    },
+    {
+      "requirement_id": "req-a842d746b0cf6b56",
+      "fact_id": "fact-c4ec4c0524f31566",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-914552ca78d7583c"
+      ]
+    },
+    {
+      "requirement_id": "req-1429cef3f438fa53",
+      "fact_id": "fact-c827f3588872be83",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-58a982dc961794b2"
+      ]
+    },
+    {
+      "requirement_id": "req-2cb1d20723324499",
+      "fact_id": "fact-c8cc5523730cb00d",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-0195bd1b065369b5"
+      ]
+    },
+    {
+      "requirement_id": "req-4f6d6e14984fcc0e",
+      "fact_id": "fact-c9e26daacdd53ff8",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-bba31d3c223c5f27"
+      ]
+    },
+    {
+      "requirement_id": "req-52a746e835e813ae",
+      "fact_id": "fact-cca7e114bf76ee0e",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-097e54382591e2b1"
+      ]
+    },
+    {
+      "requirement_id": "req-ff896b306df48a28",
+      "fact_id": "fact-ce64206a4bea3ec3",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-b55562c4b954e151"
+      ]
+    },
+    {
+      "requirement_id": "req-f45e70ad9dcf9a30",
+      "fact_id": "fact-ced57eb2d0a080bf",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-63c562db287c1168"
+      ]
+    },
+    {
+      "requirement_id": "req-3c25376a73ed3e29",
+      "fact_id": "fact-cef207f33407f899",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-5ca40a0533a4b9cf"
+      ]
+    },
+    {
+      "requirement_id": "req-668dc0aeba5af5f6",
+      "fact_id": "fact-cf28480af08c2fde",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-9433a49652b20162"
+      ]
+    },
+    {
+      "requirement_id": "req-76faadfbe284245e",
+      "fact_id": "fact-d6999fb56683232b",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-ceafea6ada526e32"
+      ]
+    },
+    {
+      "requirement_id": "req-4a5f4e6c79c97ac8",
+      "fact_id": "fact-d6b1e9802aa96a09",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-5c02880ff542d4eb"
+      ]
+    },
+    {
+      "requirement_id": "req-c4cce8a56460b541",
+      "fact_id": "fact-d6dea9829ceb563b",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-ab3d6fb47cbbdedf"
+      ]
+    },
+    {
+      "requirement_id": "req-07b1638aadc8ff78",
+      "fact_id": "fact-d8c043224599d701",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-0ba10b1a80b6902a"
+      ]
+    },
+    {
+      "requirement_id": "req-8e74fc8a82759c04",
+      "fact_id": "fact-d96d0074a916fa9f",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-2dcf22115951b9dd"
+      ]
+    },
+    {
+      "requirement_id": "req-c07bf9c12b9a0579",
+      "fact_id": "fact-d980d5e7860590a4",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-38f6ded37c1009cd"
+      ]
+    },
+    {
+      "requirement_id": "req-a70bd74df0f27a43",
+      "fact_id": "fact-da92ce20b225ee04",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-bb0a783043bd46c2"
+      ]
+    },
+    {
+      "requirement_id": "req-afff6f9764a9a798",
+      "fact_id": "fact-dd4945ec904029b3",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-c4b5149713d6267f"
+      ]
+    },
+    {
+      "requirement_id": "req-5250b8ec671ce4ba",
+      "fact_id": "fact-dd6d22ec61baefa1",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-8c3f11f036b83e96"
+      ]
+    },
+    {
+      "requirement_id": "req-2927eb7c2cd01134",
+      "fact_id": "fact-ddf7a6614a500031",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-4ee499099dcb1862"
+      ]
+    },
+    {
+      "requirement_id": "req-1067293476875935",
+      "fact_id": "fact-de7daaf8eb687b55",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-b3bd66c9e27dbab5"
+      ]
+    },
+    {
+      "requirement_id": "req-54946e216d0928a5",
+      "fact_id": "fact-df0573a32fa278d8",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-cfbc60d8136e5b93"
+      ]
+    },
+    {
+      "requirement_id": "req-3892668aa4eb66ab",
+      "fact_id": "fact-dfe7f5fe30105980",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-f1c4696c795b5934"
+      ]
+    },
+    {
+      "requirement_id": "req-8af038fe6dc07fe1",
+      "fact_id": "fact-e03c771848fb8a7f",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-328e50e131158990"
+      ]
+    },
+    {
+      "requirement_id": "req-9bee233df2bb6811",
+      "fact_id": "fact-e18804b12f03180b",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-6b34555fa0aaefab"
+      ]
+    },
+    {
+      "requirement_id": "req-76b8ab5dd17dd248",
+      "fact_id": "fact-e28ec5847c75854c",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-a61b0191ede8902a"
+      ]
+    },
+    {
+      "requirement_id": "req-fd363d2859f8ebfa",
+      "fact_id": "fact-e437f3ea7a3564c1",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-cd0549e8b151d76f"
+      ]
+    },
+    {
+      "requirement_id": "req-b2c67dff861c3ba0",
+      "fact_id": "fact-e4e86fbdfb09b546",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-dfc75315ac76d13e"
+      ]
+    },
+    {
+      "requirement_id": "req-3e0f62d46bedc44d",
+      "fact_id": "fact-e581647f7d494dd6",
+      "reason": "Ein schon bestehendes Ausbringungsverbot ist Voraussetzung einer FNN-Kennzeichnung; der Beleg setzt kein neues Ausbringungsverbot.",
+      "source_refs": [
+        "fact-a-4494acc9e7966007"
+      ]
+    },
+    {
+      "requirement_id": "req-b8489a1dcb3917e4",
+      "fact_id": "fact-e6e66199d7c0cece",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-d91d8d5401c6de6b"
+      ]
+    },
+    {
+      "requirement_id": "req-843c0111f5725e09",
+      "fact_id": "fact-e94f6647c9752e30",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-49390be1fa2975c2"
+      ]
+    },
+    {
+      "requirement_id": "req-8adb98df6f626014",
+      "fact_id": "fact-e9e5bc4cbb337571",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-e0adfe7f3e956cb6"
+      ]
+    },
+    {
+      "requirement_id": "req-6d5873f5d4aa06e6",
+      "fact_id": "fact-eb94aff6696cb18a",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-c01bec3a47cc49e6"
+      ]
+    },
+    {
+      "requirement_id": "req-fdae96cca71b240f",
+      "fact_id": "fact-ebd90924e4540d5d",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-99896ebafeabc016"
+      ]
+    },
+    {
+      "requirement_id": "req-102e047b45ad2331",
+      "fact_id": "fact-ef5f3dfdb1dcc283",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-ca5df2e8d0f600fb"
+      ]
+    },
+    {
+      "requirement_id": "req-58d117dc46d01862",
+      "fact_id": "fact-ef8127e125288544",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-d69fa6128715988a"
+      ]
+    },
+    {
+      "requirement_id": "req-64d84effb4025d2b",
+      "fact_id": "fact-f369e933ef98725e",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-fc989efa7e9b356c"
+      ]
+    },
+    {
+      "requirement_id": "req-d837a506ee1388b8",
+      "fact_id": "fact-f3ab092518f7d191",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-abcfc85ac89bbf5a"
+      ]
+    },
+    {
+      "requirement_id": "req-5b278357ac981aac",
+      "fact_id": "fact-f461d72ff7a60d3e",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-78d81a319761eddc"
+      ]
+    },
+    {
+      "requirement_id": "req-308ec2c2f7d54827",
+      "fact_id": "fact-f502193da9e508cb",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-b8514b2c74b932f5"
+      ]
+    },
+    {
+      "requirement_id": "req-3c7b87f297dc1424",
+      "fact_id": "fact-fc05a133e8d90c39",
+      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
+      "source_refs": [
+        "fact-a-58d39fdbc228ad94"
+      ]
+    }
+  ],
+  "limitations": [
+    "Endliche Einzelprüfung der im Vorschlag aufgeführten Originalstellen, keine vollständige Neuprüfung aller 306 PDF-Seiten.",
+    "Ausnahmen stammen aus ausdrücklich geprüften Fakten; unreviewed und fehlende Angaben bedeuten nicht ausnahmefrei.",
+    "Bedingungen seltener Ausnahmen bleiben im Originaltext und sind durch conditional=true auffindbar.",
+    "JRC-Elternsuche erweitert Suchergebnisse, ohne gespeicherte direkte Klassifikationen zu verändern."
+  ],
+  "release": "10.0.0",
+  "source_review": "docs/audit_v10/data_review_proposal.json",
+  "reviewed_fact_bundles": 2,
+  "reviewed_source_requirements": 68,
+  "removed_assertion_ids": [
+    "cla-02e2c1e97f702edc",
+    "cla-1cc457d756dc4166",
+    "cla-23dbd8956344d02e",
+    "cla-3d7c22ceee0efc41",
+    "cla-bbedc1ab23e3be7e",
+    "cla-bfeebdaa5752bb7f",
+    "cla-f32dbf3bc6544553"
+  ],
+  "added_assertion_ids": [
+    "cla-006727a3f3ef90e3",
+    "cla-039f3d90d0b1bebd",
+    "cla-0423afebeae3516b",
+    "cla-04905d14076a1b8c",
+    "cla-04c6931682e0f079",
+    "cla-04ce402830820caa",
+    "cla-056fbb24fd40918a",
+    "cla-060ec7af5ab84565",
+    "cla-0666e0357287c7b3",
+    "cla-0680f268fb8d8cba",
+    "cla-07b10221e97f9915",
+    "cla-0814fc0d70365625",
+    "cla-081c0eda09748164",
+    "cla-08c9729861b10e50",
+    "cla-09385dd93ad366fa",
+    "cla-0a49c1c91331589a",
+    "cla-0aa01ce553290232",
+    "cla-0b6c1b15cb70c2eb",
+    "cla-0c5ad125e2238c4f",
+    "cla-0c7636687b49583b",
+    "cla-0cb197d2007a12cf",
+    "cla-0cfdd6aad16b0bc4",
+    "cla-0dfe497417113e8e",
+    "cla-0ee351f190831a16",
+    "cla-118fa2960165fabf",
+    "cla-14846aad561e8718",
+    "cla-14b8e17d55930e86",
+    "cla-152f707717db0494",
+    "cla-1771162d6aae5a75",
+    "cla-18a3b206aaba6e49",
+    "cla-1a1920d868df6866",
+    "cla-1c74225028bdc8fc",
+    "cla-1db46c17f6c7dcfa",
+    "cla-1f20c27eb080250b",
+    "cla-205df41377b7a878",
+    "cla-20e6fda382e07663",
+    "cla-2265b995de3a3c43",
+    "cla-22f07ece8ca6fbdb",
+    "cla-245c86e4dce8a3c9",
+    "cla-2734cfbd23f97fd5",
+    "cla-27b2fe48084702bf",
+    "cla-29f440d7e177cb5a",
+    "cla-2bfe0bccea7b3c96",
+    "cla-2e9e178c47c077f8",
+    "cla-2ee82ff059f6cc7c",
+    "cla-30044fe7a655f6fd",
+    "cla-32f7ba99f1567931",
+    "cla-340a8703675355f5",
+    "cla-350f1fcad126b713",
+    "cla-37094ce4b90a886c",
+    "cla-38e5a73b67a9476f",
+    "cla-3e458d4180c88535",
+    "cla-3ed77ae8a2abceff",
+    "cla-3f1776898b040dda",
+    "cla-412c08cd75ff7954",
+    "cla-41b5ba4653411a24",
+    "cla-4233ae35ed933e22",
+    "cla-4280a93e1f844df4",
+    "cla-43155b32a682b70e",
+    "cla-43a48029183d8575",
+    "cla-4554e5222bcc0c56",
+    "cla-45aca7e8dfb1eb37",
+    "cla-479fa0c1c4dc4a1f",
+    "cla-495a1eac206851a0",
+    "cla-49c20e15ba380649",
+    "cla-4cf24e58ae69a452",
+    "cla-4e89280c5ff0d053",
+    "cla-4ed885761ca0a1dc",
+    "cla-4f2e383ede031477",
+    "cla-4fd950e8efd96492",
+    "cla-4fe290f11b8ef8bb",
+    "cla-51b751114b70944d",
+    "cla-5433728a16c75d5a",
+    "cla-54daef30abbde0f4",
+    "cla-5544b31b07af4c2f",
+    "cla-565106aa61674ae2",
+    "cla-58de90f2d6d992a8",
+    "cla-59e8712a5fe7822b",
+    "cla-59f759b03a36703d",
+    "cla-5ada800811b22630",
+    "cla-5c959cc2f0a59c33",
+    "cla-5e7bf31cb5c87d7b",
+    "cla-5ec6c14e3fbc90e4",
+    "cla-611fae73f556831b",
+    "cla-615d969fd532beb5",
+    "cla-6222d4176a6ee748",
+    "cla-626b2b4e3eb198bf",
+    "cla-63dc1089626f7f41",
+    "cla-643162d5743179e7",
+    "cla-64608babc41c30f9",
+    "cla-67cab2850be1f32b",
+    "cla-67e5839ba52c1afe",
+    "cla-688e0510e2e21342",
+    "cla-694a3a57e9481be6",
+    "cla-6974161bf1e73f29",
+    "cla-6d3bff0e19e97668",
+    "cla-6e2d60870b60c640",
+    "cla-6f52f36cdac0c9e2",
+    "cla-6f78747002fb7ee4",
+    "cla-731c9a8858b9f7c7",
+    "cla-73e17795610ce224",
+    "cla-74555b5a82b350f5",
+    "cla-759102dba5298362",
+    "cla-75b31c28c09e364e",
+    "cla-75d04fb33cbf712d",
+    "cla-76745c332509865e",
+    "cla-7719a44ce0dad3c9",
+    "cla-77cb91e415694d61",
+    "cla-788a19932dcc0a60",
+    "cla-79fa1e1bc2a90f8d",
+    "cla-7a1a157607b03b35",
+    "cla-7ad86a9d0b6a2199",
+    "cla-7ec337f0f714a93c",
+    "cla-7ff2206218537cee",
+    "cla-8009d1596f6d9975",
+    "cla-804cf35594eed86f",
+    "cla-821c200a7350fc4f",
+    "cla-8330d28f2379d035",
+    "cla-84f4609c1cc8ef19",
+    "cla-84ff5eef1dc01501",
+    "cla-86760cdad75b8358",
+    "cla-87ef60eef1a136c2",
+    "cla-88431c1e57b0ce04",
+    "cla-89f30893b91a8488",
+    "cla-8a0110796e5bea23",
+    "cla-8cea9d24e62297ec",
+    "cla-8e0030afb237e3ed",
+    "cla-8e667314ee1450ea",
+    "cla-9009f307db2eb295",
+    "cla-90ada26cfc84dd3a",
+    "cla-9131ee6eff5a752c",
+    "cla-923a2a2a241d369c",
+    "cla-944e8c1c3d7c33f2",
+    "cla-9491b6c5eab49170",
+    "cla-9724e9f63e0e741b",
+    "cla-99a809295a75c40a",
+    "cla-9b59f304ab5b9406",
+    "cla-9bffa2505a97e8fc",
+    "cla-9e4c4471ddf5f477",
+    "cla-9f0a32215f3dfa93",
+    "cla-9f39aa74a47bcdd7",
+    "cla-a01f4c861e8713a5",
+    "cla-a10e121c38ea1a8b",
+    "cla-a130ae736daad39f",
+    "cla-a299ce0b76a1a534",
+    "cla-a32c28971c31aa25",
+    "cla-a34f44990f922d25",
+    "cla-a4a3f1e0db7ef691",
+    "cla-a56f73a280412c25",
+    "cla-a6f5bcce2205fe4d",
+    "cla-a718fd8837e84393",
+    "cla-a789ad4ca0240a98",
+    "cla-a7c5c95bc2f8d4b3",
+    "cla-a87cd87591a94c27",
+    "cla-aad353355fce29dc",
+    "cla-ab81122bbb854f2c",
+    "cla-abb3518c681e6d3f",
+    "cla-ac4163ae0167316a",
+    "cla-acf011a2d3b988cb",
+    "cla-ad6e9c5c9824e909",
+    "cla-ae42db54a58cf43b",
+    "cla-b101b15471fa74b3",
+    "cla-b12b1451fac28bfd",
+    "cla-b250e435a2b4d578",
+    "cla-b2b386677981b5a6",
+    "cla-b2fed5467f272c76",
+    "cla-b458249716bd42c4",
+    "cla-b4702790ebce302f",
+    "cla-b512286939d736aa",
+    "cla-b52b1508d5470045",
+    "cla-b81be0704e5e59c9",
+    "cla-b8e1ca86c34e5d95",
+    "cla-b9ab95fc7808b55e",
+    "cla-b9f14308ba1cb8e2",
+    "cla-bbe8f09ac97a6419",
+    "cla-bc98c65ea218bd63",
+    "cla-be17b0c83b3d6cb5",
+    "cla-be9a49cf83709826",
+    "cla-bfc6302df2eea955",
+    "cla-c06c1251dc5c15a5",
+    "cla-c0d927d9b113d2b8",
+    "cla-c21a2bf6848f58e3",
+    "cla-c4afde892d1141b1",
+    "cla-c73386c1daf7fe0f",
+    "cla-ca860a9d85e4b093",
+    "cla-cacefd0dd6a00303",
+    "cla-cb000e9f277daa88",
+    "cla-cba608cc2d8647ff",
+    "cla-cd45e1b8bb7d1251",
+    "cla-cf6f268dfab82d6c",
+    "cla-d059863e23004d38",
+    "cla-d073c71b342b3b2a",
+    "cla-d1493cdb97fc965b",
+    "cla-d21adcbbe38ae307",
+    "cla-d2d1ca3646d040b5",
+    "cla-d38825f21195907f",
+    "cla-d4a40f34b1a22cc9",
+    "cla-d7af5dfd74e45007",
+    "cla-d94b42848bf08abd",
+    "cla-db8a359b1484dd45",
+    "cla-dc4780da0d048d25",
+    "cla-dcd47141a0a15038",
+    "cla-dd7d12e0f79b043a",
+    "cla-dda133a1c9ade9bd",
+    "cla-de971274472aba3b",
+    "cla-dedc04b66cf70503",
+    "cla-e10263397831db5d",
+    "cla-e1ed77cb59bae031",
+    "cla-e39b1a2acc9fd5e2",
+    "cla-e40f45d31d678cac",
+    "cla-e4d20407aa5d30a4",
+    "cla-e6c029066d53e5be",
+    "cla-ea7cd75e6b50aab0",
+    "cla-eab728819e56a9f0",
+    "cla-eb160038a1926865",
+    "cla-eb94985dcc21b0e2",
+    "cla-ebcda405b8c72c62",
+    "cla-ebd1c6467c4d86cb",
+    "cla-ebf4adbd4ec16b22",
+    "cla-ec07b61058257520",
+    "cla-f09d743da42e3e2c",
+    "cla-f0f489bb40fe68df",
+    "cla-f1efa023ba7dcd86",
+    "cla-f49f5991820a7577",
+    "cla-f76fe4f20da19727",
+    "cla-f7749c0264849de8",
+    "cla-f83bb74010018ecc",
+    "cla-fa8c137dde507d72",
+    "cla-fadb675cc1366f8b",
+    "cla-fb10c864316fe4ae",
+    "cla-fdeb39cbd69a52d5",
+    "cla-fef8355cb4ffedc8",
+    "cla-ff10725ca7d92b2f"
+  ],
+  "changed_existing_assertion_ids": [
+    "cla-0166e0689e074b6c",
+    "cla-03c6b45c7f14b856",
+    "cla-05b08c04cb0f2e6b",
+    "cla-0601bd576dfaf30e",
+    "cla-085d550a6d91672b",
+    "cla-09690a95a69fd76b",
+    "cla-09e78419657046f7",
+    "cla-09f67f2094561703",
+    "cla-0a710999a3a697c0",
+    "cla-0abc1677f622354b",
+    "cla-0af15a8e0a957e10",
+    "cla-0b1685286f1c1db0",
+    "cla-0bf62a124e7da0e5",
+    "cla-0c97d0ec0625c12e",
+    "cla-0e05634f406d2061",
+    "cla-0e114ff23bbf2dd2",
+    "cla-0eb8e9a434c438d9",
+    "cla-0f17a66d55cd9f56",
+    "cla-0fcd63d4c3337cc9",
+    "cla-0fe49ee44c11052b",
+    "cla-100903b0b9550ae2",
+    "cla-114826e815dc9076",
+    "cla-12afaca6092f1aec",
+    "cla-1326f1269350a402",
+    "cla-13646706637f2a54",
+    "cla-143b96f47d0db994",
+    "cla-1460cad344c341b1",
+    "cla-14ae0a5b2c495333",
+    "cla-15df37ac812251b2",
+    "cla-16e869427a03932d",
+    "cla-170161733f4aeebd",
+    "cla-1794803458ac141b",
+    "cla-17b54034edfffdc8",
+    "cla-17e0913f803187b7",
+    "cla-181cf31a37ed31b2",
+    "cla-18f23414ff346200",
+    "cla-1944e5a2f1d3df39",
+    "cla-19653ac1d9303df8",
+    "cla-1a1e1c0af21ede12",
+    "cla-1a5d7344c92ee30d",
+    "cla-1af141087e3deb7d",
+    "cla-1c61588f8d0d5877",
+    "cla-1c662a6a9891f861",
+    "cla-1d40f4292c827e40",
+    "cla-1f40323123e36079",
+    "cla-1f5335a2fcfef84f",
+    "cla-1f780cd6580a4516",
+    "cla-21fa17eb419bdd4d",
+    "cla-226dc57a16fb8e63",
+    "cla-2602803997b48865",
+    "cla-26069189718eb567",
+    "cla-268572dd17d9f6c9",
+    "cla-26d8caf0831b86d5",
+    "cla-27c266d86ba52831",
+    "cla-28c63e75d4ad7071",
+    "cla-2af366a1c794e036",
+    "cla-2dfda3b421e71036",
+    "cla-30441f82a297b6d6",
+    "cla-30b148343c7fb455",
+    "cla-31780bccdfbea021",
+    "cla-337e29bec5e54412",
+    "cla-3400b6772271c650",
+    "cla-3427a1a46d03b12a",
+    "cla-34529f658d1aba50",
+    "cla-345dca80b6895c1b",
+    "cla-34d5920bc786223c",
+    "cla-355b791739684835",
+    "cla-36141b9fe6c1c03c",
+    "cla-391c753f1599b6f5",
+    "cla-3a8bf147ef4c29dd",
+    "cla-3c8a3ba9b31a663f",
+    "cla-3c8aebe5363de477",
+    "cla-3cda2d64d3fbce62",
+    "cla-3da1ccd27697dd35",
+    "cla-3ea114085857db5f",
+    "cla-41085297fefc0a34",
+    "cla-441729ca27a428bc",
+    "cla-441e88822503b192",
+    "cla-4770a41b11074a76",
+    "cla-4ad4fa66ba31a76e",
+    "cla-4b5d9dd4f6448a6c",
+    "cla-4c457222140830df",
+    "cla-4c5f837eaa22059f",
+    "cla-4ca6c5e5be842527",
+    "cla-4cb7793b9047bc8c",
+    "cla-4cc3bf2ca46a21b4",
+    "cla-4e9f7f6e5543ed68",
+    "cla-52b82a85e99a9b1b",
+    "cla-52dfeae17cec0ae6",
+    "cla-53b9cba32a557056",
+    "cla-53d0d40ea11a5e4b",
+    "cla-554049f2ee9ac8c1",
+    "cla-591d335af179b9f1",
+    "cla-5b04d5d463bd1734",
+    "cla-5db0f4aa974287a8",
+    "cla-5e2fac2f8634ab27",
+    "cla-608d51bd6fb08e47",
+    "cla-619443cdc42ca19b",
+    "cla-61f75c184966ecdd",
+    "cla-625f3b2f0af85d6e",
+    "cla-63d91d9978e08ddb",
+    "cla-649774da325fc521",
+    "cla-64a336710db5a4f6",
+    "cla-66d38daa79ef696b",
+    "cla-680cb5ce1bbf7df1",
+    "cla-68345d40ac3d1fc1",
+    "cla-687c9fbbcac42965",
+    "cla-6a7228b8aba411d1",
+    "cla-6bccd02e480b5c0e",
+    "cla-6c06e92597f44e85",
+    "cla-6c178dfa4a7d2778",
+    "cla-6c390dd6ac72b88b",
+    "cla-6ccf58f30e6a2549",
+    "cla-6dd47870121630c7",
+    "cla-6f17b511a5782eb0",
+    "cla-6f460355ba535bfa",
+    "cla-6f8b8547cb415b4e",
+    "cla-6fcc0f11cf54b681",
+    "cla-70dcb7232b333f30",
+    "cla-71b06124a9fede5b",
+    "cla-7332be8730a6b0b5",
+    "cla-7341c09c3c890017",
+    "cla-73b00998f1228436",
+    "cla-73f7f069a875a838",
+    "cla-75a213511eaf7dca",
+    "cla-76a7f2ef60b8551c",
+    "cla-76ba12ce7eeed94e",
+    "cla-781b63110175829b",
+    "cla-7904a6ff80b9edd8",
+    "cla-79dc661ef3f87bdc",
+    "cla-7a0e575ba6a25b5d",
+    "cla-7d3975b4bf12ddb7",
+    "cla-7ffdb5c36c386da3",
+    "cla-81059ab7c106338b",
+    "cla-811f8dfaf5218eb6",
+    "cla-84db4b1c5eae7d14",
+    "cla-851ebb6a1dc8ae50",
+    "cla-85efaf7e96d6efb6",
+    "cla-8850aafcd95411ae",
+    "cla-8b6ea948ceb6d07c",
+    "cla-8c6c065716eb53d9",
+    "cla-904f0d93049c9d17",
+    "cla-90558a01080a4f57",
+    "cla-9063b45fc82b6e18",
+    "cla-90ab3899526565ce",
+    "cla-91d164d6da7a3532",
+    "cla-923f2b9168fb3dbf",
+    "cla-92d0250a6b4cf05b",
+    "cla-947d74592fbcd6ee",
+    "cla-94d6317ee14750d8",
+    "cla-9559752ab27bbe2b",
+    "cla-967a2e1d4aa2e14d",
+    "cla-971c4782f4c4c7e9",
+    "cla-97276fbe5e09cbb0",
+    "cla-98540b6e5fe9797e",
+    "cla-993064b498a5db69",
+    "cla-9b3d98172da11cef",
+    "cla-9be6241bd4a55fe0",
+    "cla-9c9463ba9c0c1567",
+    "cla-9d0b2a3cb03c5de3",
+    "cla-9d78d982ab77389a",
+    "cla-9d9a1390aeeb5429",
+    "cla-9e1920eb2856d20b",
+    "cla-9e4a1646f68a8195",
+    "cla-9e81d8b62e8e9d27",
+    "cla-9ed72445cf53ea5b",
+    "cla-9f06829e160130d6",
+    "cla-9faea55e5703dbdc",
+    "cla-a041f0d699d418d9",
+    "cla-a0581288c189770e",
+    "cla-a0ea90be41dcffb4",
+    "cla-a258b602bdf258e3",
+    "cla-a28ca4926fe77ea0",
+    "cla-a5570e90ddb8ece3",
+    "cla-a597ba89f735b0ce",
+    "cla-a6570310e023365d",
+    "cla-a7b4ef3aeace4a1f",
+    "cla-a7cace4c52977f73",
+    "cla-a7d13aab83448b57",
+    "cla-a7f52eb50159e525",
+    "cla-a82e3d9927ca60e5",
+    "cla-a90e12afad642b06",
+    "cla-a9365dae3e70e0ed",
+    "cla-a972b6edfaeaa233",
+    "cla-aa15ee1243e83d04",
+    "cla-aa7d16df82d3617b",
+    "cla-aac85da7dd6689a2",
+    "cla-aca3c8e7b4059188",
+    "cla-ad6708410131b118",
+    "cla-aedb800462014f2a",
+    "cla-af5f4748a4dda93b",
+    "cla-af99f649bf6aa718",
+    "cla-b1143c467a1c6bb7",
+    "cla-b1ab4162f25f0266",
+    "cla-b23f077ec7f83502",
+    "cla-b377f762d274c2ba",
+    "cla-b3839766ae98f119",
+    "cla-b3b8e171ae16d06c",
+    "cla-b3d777a2f5ea9c03",
+    "cla-b56f3d01626c7b89",
+    "cla-b5d6161dd80a96d0",
+    "cla-b713158a436b4096",
+    "cla-b90751a1e21257b2",
+    "cla-ba4470536b496e3d",
+    "cla-ba9b1e7e5db3eba6",
+    "cla-baec7ba2cacc63d1",
+    "cla-bb3f611f0d85a366",
+    "cla-bc72ac3231991133",
+    "cla-bc8290b77658dbdc",
+    "cla-bc99d27df8f85bed",
+    "cla-bd57254c8a7f6c9e",
+    "cla-be8e6ba7f926086a",
+    "cla-bfb861d5c9eeadb6",
+    "cla-bfd733182de8b983",
+    "cla-c0108481360012f7",
+    "cla-c134d370c9765d9a",
+    "cla-c54883ea981d781a",
+    "cla-c5e44aeac152e8c1",
+    "cla-c8a611a128fb832d",
+    "cla-c9d18c6fcd1e279f",
+    "cla-cba8e2743f0e6ec0",
+    "cla-cc7c7883fa4f697c",
+    "cla-cc86c108d66b3477",
+    "cla-cd5301c8f1e047f7",
+    "cla-cf357bc878f28200",
+    "cla-d0016c45269afd0b",
+    "cla-d0e97dddc5564fa0",
+    "cla-d2ae7c3ea2e77168",
+    "cla-d3afa925ad8a293d",
+    "cla-d3dce7f8e5adad51",
+    "cla-d3f26065a70d8310",
+    "cla-d4c4bd57ceeef7ee",
+    "cla-d50be526b629a2be",
+    "cla-d544e53af4763107",
+    "cla-d5dcd8d7963113ed",
+    "cla-d6416fc2454d2420",
+    "cla-d747b97066f554ec",
+    "cla-d8cb74d77a93e681",
+    "cla-d90ed9664e348366",
+    "cla-dcb93c538b2bdb5e",
+    "cla-df2fe98d1ce6d7d5",
+    "cla-df6d8cb1dd12e507",
+    "cla-dfb58d374cf8c2b2",
+    "cla-e078f412f8b5b96b",
+    "cla-e07c880258235f68",
+    "cla-e0d57105303e7c98",
+    "cla-e20e9e292a514cd6",
+    "cla-e4e8956caa96cac8",
+    "cla-e6784d156cc79307",
+    "cla-e678ef5589517773",
+    "cla-e9e833a03e3ba710",
+    "cla-ea9bf7d791c29933",
+    "cla-ebd8b0f8c4b75fbf",
+    "cla-ec2d9ae3f914b644",
+    "cla-ee02b93a07c6989a",
+    "cla-eee3db5e0e9d91c1",
+    "cla-f00652e97dc55415",
+    "cla-f06eec194894e2bf",
+    "cla-f206946c8064efc1",
+    "cla-f299b2f31bf6a353",
+    "cla-f2ee5a9e41552f84",
+    "cla-f41c39e71e7510bc",
+    "cla-f43650e89ceeef08",
+    "cla-f48e7cf721d25c5a",
+    "cla-f75848f9962fae75",
+    "cla-f7678e983896e627",
+    "cla-f85b723faf768a49",
+    "cla-f863ac2d9975e7da",
+    "cla-fa78643219964c69",
+    "cla-fb0d84a2aab42111",
+    "cla-fbed6e2fc31e51c0",
+    "cla-fdc5a5f58da53ef8",
+    "cla-fdee8c07509804c2",
+    "cla-ff43ed7f97fa6837"
+  ],
+  "corrections": [
+    {
+      "fact_id": "fact-a408c57dde787dea",
+      "removed_class": "jrc:G27",
+      "retained_reference": "jrc:G2X",
+      "reason": "Erneuerung vorhandenen Grünlands belegt keine Umwandlung von Ackerland in Grünland."
+    }
+  ]
+}

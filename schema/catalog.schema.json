@@ -274,6 +274,30 @@
     },
     "classification_assertions": {
       "$ref": "#/$defs/classification_assertions"
+    },
+    "classification_filter_policy": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "minimum_category_results",
+        "hierarchy",
+        "categories"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "minimum_category_results": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "hierarchy": {
+          "type": "object"
+        },
+        "categories": {
+          "type": "array"
+        }
+      }
     }
   },
   "$defs": {
@@ -1022,6 +1046,10 @@
         "context_source_refs": {
           "$ref": "#/$defs/refs",
           "description": "Zusätzliche belegende Einleitungen oder Überschriften. Sie ergänzen die spezifischen Faktenanker und werden beim Quellenaufruf mitgeführt."
+        },
+        "requirement_id": {
+          "type": "string",
+          "description": "Nur bei einem ausdrücklich verknüpften Fremdbeleg: source_span bezieht sich auf den unveränderten Text dieser Auflage. Der PDF-Verweis muss zu ihr gehören."
         }
       }
     },
@@ -1064,6 +1092,14 @@
             },
             "normalized": {
               "$ref": "#/$defs/subject_normalization"
+            },
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "$ref": "#/$defs/statement_subject_item"
+              },
+              "description": "Konjunktive Gegenstände derselben Tätigkeit. Operator und Modalität des ganzen Faktes gelten für alle Einträge. Keine Alternativen und keine eigenständigen Regeln."
             }
           }
         },
@@ -1219,6 +1255,25 @@
               ]
             }
           }
+        },
+        "conditional": {
+          "type": "boolean",
+          "description": "Weitere Voraussetzung steht im Originaltext. Ihr Inhalt wird bewusst nicht als zusätzliche Regelstruktur modelliert."
+        },
+        "exception_status": {
+          "enum": [
+            "documented",
+            "reviewed_none",
+            "unreviewed"
+          ],
+          "description": "Fehlend oder unreviewed bedeutet nicht ausnahmefrei. reviewed_none erfordert eine konkrete Quellenprüfung."
+        },
+        "exceptions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/statement_exception"
+          },
+          "description": "Ausdrücklich belegte Ausnahmen mit lokalem Gegenstandsbezug."
         }
       },
       "allOf": [
@@ -1255,6 +1310,75 @@
             "required": [
               "max_value"
             ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "subject": {
+                "required": [
+                  "items"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "kind": {
+                "const": "action"
+              },
+              "operator": {
+                "enum": [
+                  "required",
+                  "prohibited",
+                  "permitted"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "exception_status"
+            ],
+            "properties": {
+              "exception_status": {
+                "const": "documented"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "exceptions"
+            ],
+            "properties": {
+              "exceptions": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "exception_status"
+            ],
+            "properties": {
+              "exception_status": {
+                "enum": [
+                  "reviewed_none",
+                  "unreviewed"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exceptions": {
+                "maxItems": 0
+              }
+            }
           }
         }
       ]
@@ -3885,6 +4009,112 @@
           "items": {
             "$ref": "#/$defs/classification_assertion"
           }
+        },
+        "reviewed_fact_bundles": {
+          "type": "array",
+          "description": "Explizit quellengeprüfte gemeinsame Verbote; keine automatische Verknüpfung bloß benachbarter Fakten.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "requirement_id",
+              "fact_ids",
+              "relation",
+              "scope",
+              "source_refs"
+            ],
+            "properties": {
+              "requirement_id": {
+                "type": "string"
+              },
+              "fact_ids": {
+                "type": "array",
+                "minItems": 2,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "relation": {
+                "const": "joint_prohibition"
+              },
+              "scope": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source_refs": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "statement_subject_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "normalized"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "normalized": {
+          "$ref": "#/$defs/subject_normalization"
+        }
+      }
+    },
+    "statement_exception": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "applies_to",
+        "conditional",
+        "evidence"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "qualifier": {
+          "type": "string",
+          "minLength": 1
+        },
+        "applies_to": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "IDs aus subject.items; beim atomaren Fakt dessen subject.id. Keine Maßnahmen- oder Auflagen-IDs."
+        },
+        "conditional": {
+          "type": "boolean"
+        },
+        "evidence": {
+          "$ref": "#/$defs/evidence"
         }
       }
     }
@@ -3948,6 +4178,24 @@
             ]
           }
         }
+      }
+    },
+    {
+      "$comment": "V10 requires the explicit classification facet policy.",
+      "if": {
+        "required": [
+          "release_version"
+        ],
+        "properties": {
+          "release_version": {
+            "pattern": "^(?:1[0-9]|[2-9][0-9]|[1-9][0-9]{2,})\\."
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "classification_filter_policy"
+        ]
       }
     }
   ]

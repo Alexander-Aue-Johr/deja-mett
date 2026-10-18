@@ -1,0 +1,50 @@
+{
+  "status": "passed",
+  "method": "actual_detail_render_and_pointer_review_v10",
+  "reviewed_at": "2026-10-08",
+  "canonical_descriptors": 165300,
+  "classification_assertion_pointers": 6926,
+  "active_scope_pointers": 26339,
+  "history_pointers": 314,
+  "pdf_reference_checks": 238146,
+  "rendered_measures": 458,
+  "rendered_detail_anchors": 140199,
+  "rendered_json_buttons": 164957,
+  "retired_measure_link_redirects": 314,
+  "h33": {
+    "measure_id": "by-2014-h33-2015",
+    "old_requirement_id": "req-de8697ea62044144",
+    "old_pointer": "/1305",
+    "current_requirement_id": "req-34b3acb45b33fb9d",
+    "current_pointer": "/1302",
+    "target_tab": "common",
+    "explicit_conflicting_tab_test": "direct",
+    "retired_text_excluded_from_search": true
+  },
+  "source_interpretation": {
+    "editorial_lifecycle_independent_of_funding_period": true,
+    "no_additional_full_source_audit": true
+  },
+  "limitations": [
+    "Actual render functions and DOM fixture were checked, not native browser layout, scrolling animation timing, or browser paint performance."
+  ],
+  "errors": [],
+  "reviewed_file_sha256": {
+    "web/js/classification-model.js": "0295f61f39cf27235678bc46a94a7be9ea84b5d1091da22abf5848c0e5630c95",
+    "web/js/csv-export.js": "a4a77ce0798bb600782738c5fb142ed0547e73e2e81fc333cdb0fbdf86df507e",
+    "tools/validate_classification_assertions.py": "ea0de5b61e248c1d7f5c0ec454d2e4b2ab86ca760db7b951ab95fc8f1df8aa19",
+    "web/js/filter-model.js": "ab2128f034314f51cd77a6f87f37e4f54107cd17fb59690d44ceddd4fc4f9660",
+    "web/js/requirement-lifecycle.js": "6e06b187ec79e42d1647e52a939d8b9e08b23f863f644991c70c60b4aae28142",
+    "web/js/model.js": "497924506437ffd4488c5a570b4baf74a94a0f4ab0c9131f34f713b8fd67c252",
+    "web/js/requirement-scope.js": "3ef90d1b3d6381e335d63875e5983ee24b922abf8314f4da2a1c6d7821d89090",
+    "web/js/detail-locator.js": "b7f7bd3c8d93fae4d965f4a3c62a8379884a4abb7b3f9c329a38b1e2d3411e97",
+    "web/js/app.js": "2cc02572cfc74d638b393ca719ad34af47c2c8d8897e469199320160029288c4",
+    "web/js/json-viewer.js": "1c29d8a961599e11cfe9f993c4a187bdf898e31ceffa435491d00dd109d85122",
+    "web/js/source-workspace.js": "3732e999cfac07bec567379021c504b119ebd500ae72cf8935c60103d1c4800f",
+    "tools/validate_requirement_lifecycle.py": "6d6e2c20f0eb710e028b8919847dd5b20af227867b89a1320e5606cfd3649d34",
+    "tools/validate_applicability.py": "640f23426208d122d4013ca679aad25f44fec5059ec31a855e80eb61d215bfd3",
+    "tools/validate_subject_model.py": "c89f4740f299148db3a760eab2f465fe69d0f9d461bad892e126c498570dac30"
+  },
+  "canonical_requirements_sha256": "888822c29f309e4f0451eb0a45caed0acaf26cde46fe428e00e8bab8126645db",
+  "release": "10.0.0"
+}

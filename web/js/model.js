@@ -1,13 +1,13 @@
 /** Pure catalogue queries. Monetary bases and biological units remain distinct. */
 import {prepareRequirementScopes} from './requirement-scope.js';
 import {createFilterEngine} from './filter-model.js';
-import {createClassificationEngine,CLASSIFICATION_SCHEMES,normalizeClassificationFacets} from './classification-model.js';
+import {createClassificationEngine,CLASSIFICATION_SCHEMES,CLASSIFICATION_FACET_LABELS,normalizeClassificationFacets,normalizeClassificationHierarchy} from './classification-model.js';
 import {factText} from './semantics.js';
 import {isActiveRequirement,prepareRequirementHistory} from './requirement-lifecycle.js';
 export {isActiveRequirement} from './requirement-lifecycle.js';
 export {requirementScope,partitionRequirements,REQUIREMENT_SCOPE_LABELS,REQUIREMENT_SCOPE_ORDER,activateRequirementTab} from './requirement-scope.js';
 export {factText,structuredRuleText,requirementStructuredView,evaluateAst,astFactIds,ruleFactIds} from './semantics.js';
-export {CLASSIFICATION_SCHEMES,normalizeClassificationFacets};
+export {CLASSIFICATION_SCHEMES,CLASSIFICATION_FACET_LABELS,normalizeClassificationFacets,normalizeClassificationHierarchy};
 export const DE = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 2 });
 export const UNIT_LABELS = { ha:'ha', ar:'ar', m2:'m²', head:'Tiere / Stück', animal:'Tier', rgv:'RGV', gv:'GV', 'rgv/ha':'RGV/ha', 'gv/ha':'GV/ha', tree:'Baum', m:'m', cm:'cm', mm:'mm', km:'km', operation:'Betrieb', percent:'%', cost:'förderfähige Kosten', day:'Tage', week:'Wochen', month:'Monate', year:'Jahre', date:'Datum', count:'Stück', hour:'Stunden', minute:'Minuten', 'kg/ha':'kg/ha', 'kgN/ha':'kg N/ha', 't/ha':'t/ha', m3:'m³', l:'Liter', 'tree/ha':'Bäume/ha', 'head/ha':'Tiere/ha', 'head/100m2':'Tiere/100 m²', kg:'kg', t:'t', 'kg/rgv':'kg/RGV', 'g/m2':'g/m²', 'kg/m3':'kg/m³', 'cut':'Schnitte', 'event':'Vorgänge', working_day:'Arbeitstage', EUR:'€', EMZ:'EMZ' };
 export const DIMENSIONS = { animal_count:'Tierzahl', animal_equivalent:'Großvieheinheiten', area:'Fläche', stocking_density:'Besatzdichte', date:'Datum', duration:'Dauer', percentage:'Anteil', length:'Länge / Breite', count:'Anzahl', frequency:'Häufigkeit', nutrient:'Nährstoffmenge', mass:'Masse', volume:'Volumen', crop_count:'Zahl der Hauptfruchtarten', crop_species_count:'Zahl der Hauptfruchtarten', soil_quality:'Ertragsmesszahl', application_count:'Zahl der Anträge', funding_amount:'Mindestförderbetrag', investment_amount:'Investitionsbetrag', distance:'Entfernung' };
@@ -73,7 +73,7 @@ export function valueSatisfies(c, input, unit=c.unit, mode='satisfies') {
 const semanticFilters=createFilterEngine({norm,valueSatisfies,constraintUnit,labels:{dimensions:DIMENSIONS,animals:ANIMALS,units:UNIT_LABELS}});
 const classificationFilters=createClassificationEngine({norm,factText,displayDate,filterMeasures,labels:{animals:ANIMALS,units:UNIT_LABELS}});
 export const {filterOptionLabel,createRule,normalizeRule,ruleIsActive,ruleExpressionSummary,ruleGroups,animalMatches,matchingRequirements,ruleOptions,sanitizeRule,normalizedSubjectParts}=semanticFilters;
-export const {classificationFacetOptions,classificationCodes,classificationEvidence}=classificationFilters;
+export const {classificationFacetOptions,classificationHierarchyOptions,classificationDefinitionOptions,classificationCodes,classificationEvidence}=classificationFilters;
 export function filterMeasures(measures, f) {
  const q=norm(f.q||'');
  const matchesRules=semanticFilters.compileRuleMatcher(f.rules||[]);

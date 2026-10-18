@@ -29,7 +29,9 @@ function synthetic({facts = [], assertions = [], measures = [], rules = []} = {}
   const req = {id: 'qa-req', text: 'Synthetic acceptance evidence, not a catalogue addition.', source_refs: ['qa-source'], constraints: [], structured: {facts, rules}};
   return model.prepareCatalogue({
     ...input, measures: measures.map(m => ({title: m.id, code: m.id, region: 'BY', period_id: 'p2023', program: 'QA', status: 'extracted', payments: [], classifications: [], requirement_ids: ['qa-req'], ...m})),
-    requirements: [req], requirement_applicability: undefined,
+    // These one-measure fixtures exercise the original evidence contract.
+    // V10's category-size/policy UI contract is tested separately in V10 tests.
+    requirements: [req], requirement_applicability: undefined,classification_filter_policy:undefined,
     classification_assertions: {schema_version: '1.0.0', assertions},
     documents: [{id: 'qa-doc', title: 'Synthetic source'}], annotations: [{id: 'qa-source', doc: 'qa-doc', page: 1, boxes: [[0,0,1,1]]}], relations: [],
   });
@@ -173,14 +175,14 @@ test('Classification facets compose with the unchanged premium, region and AND/O
   assert.equal(model.filterMeasures(live, {...state, payMin: '999999999'}).length, 0);
 });
 
-test('The normalization contract accepts only known systems and scalar facet fields without mutating input', () => {
-  const original = {jrc: {modality: 'prohibition', action: 'roll', unknown: 'x', object: ['bad']}, jrc_csp: {species: 'turkey'}, bogus: {action: 'roll'}};
+test('Known systems preserve legacy scalar selections as checkbox arrays without mutating input', () => {
+  const original = {jrc: {modality: 'prohibition', action: 'roll', unknown: 'x', object: {bad:true}}, jrc_csp: {species: 'turkey'}, bogus: {action: 'roll'}};
   const before = JSON.stringify(original);
   const normalized = model.normalizeClassificationFacets(original);
   assert.equal(JSON.stringify(original), before);
-  assert.equal(normalized.jrc.modality, 'prohibition');
-  assert.equal(normalized.jrc.action, 'roll');
-  assert.equal(normalized.jrc_csp.species, 'turkey');
+  assert.deepEqual(normalized.jrc.modality, ['prohibition']);
+  assert.deepEqual(normalized.jrc.action, ['roll']);
+  assert.deepEqual(normalized.jrc_csp.species, ['turkey']);
   assert.equal(normalized.jrc.unknown, undefined);
   assert.ok(!normalized.jrc.object);
   assert.equal(normalized.bogus, undefined);
@@ -214,8 +216,13 @@ test('Known old extraction mismatches do not become new classification assertion
 });
 
 test('The same Kalken exception is offered once and never turns into a fertilisation prohibition of Kalken itself', () => {
+  // Legacy source-term deduplication remains valid. V10 deliberately hides
+  // these irrelevant category facets, while saved restrictions stay usable.
+  const legacy=model.prepareCatalogue({...input,classification_filter_policy:undefined});
+  const legacyLive=legacy.measures.filter(m=>!['placeholder','external'].includes(m.status));
   for (const [scheme, code] of [['capri','capri:regio_row:ARAB'], ['jrc','jrc:L21X'], ['jrc','jrc:L222'], ['jrc_csp','jrc-csp:ARAB']]) {
-    const values = option(live, {[scheme]: code}, scheme, 'exception').filter(row => row.label === 'Kalken');
+    assert.equal(option(live, {[scheme]: code}, scheme, 'exception').length,0,'V10 does not offer an irrelevant exception facet');
+    const values = option(legacyLive, {[scheme]: code}, scheme, 'exception').filter(row => row.label === 'Kalken');
     assert.equal(values.length, 1, scheme + ':' + code);
     assert.ok(model.filterMeasures(live, {[scheme]: code, classFacets: {[scheme]: {exception: values[0].value}}}).length > 0);
   }

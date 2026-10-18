@@ -23,7 +23,7 @@ def validate_classification_assertions(data):
             errors.append('classification_assertions: ' + label)
     if not isinstance(model, dict):
         return ['classification_assertions: model must be an object']
-    check(set(model) <= {'schema_version','method','scope_note','assertions'}, 'unknown index properties')
+    check(set(model) <= {'schema_version','method','scope_note','assertions','reviewed_fact_bundles'}, 'unknown index properties')
     check(model.get('schema_version') == '1.0.0', 'unsupported schema version')
     check(isinstance(model.get('method'),str) and bool(model['method']), 'method missing')
     assertions=model.get('assertions')
@@ -51,6 +51,33 @@ def validate_classification_assertions(data):
     measures={m['id']:m for m in data.get('measures',[])}
     requirements={r['id']:r for r in data.get('requirements',[])}
     annotations={a['id']:a for a in data.get('annotations',[])}
+    bundle_companions = {}
+    bundles = model.get('reviewed_fact_bundles', [])
+    check(isinstance(bundles, list), 'reviewed_fact_bundles must be an array')
+    for bundle in bundles if isinstance(bundles, list) else []:
+        if not isinstance(bundle, dict):
+            check(False, 'reviewed fact bundle must be an object');continue
+        check(set(bundle) <= {'requirement_id','fact_ids','relation','scope','source_refs'}, 'unknown reviewed bundle property')
+        rid = bundle.get('requirement_id');req = requirements.get(rid)
+        fids = bundle.get('fact_ids', [])
+        valid = req is not None and isinstance(fids,list) and len(fids)>=2 and all(isinstance(fid,str) for fid in fids)
+        check(valid, 'reviewed bundle needs a known requirement and at least two facts')
+        if not valid:continue
+        check(len(fids)==len(set(fids)), 'duplicate reviewed bundle fact')
+        check(bundle.get('relation')=='joint_prohibition' and bool(bundle.get('scope')), 'reviewed bundle must document a joint prohibition')
+        bundle_sources=bundle.get('source_refs',[])
+        check(bool(bundle_sources) and all(ref in annotations for ref in bundle_sources), 'reviewed bundle source missing')
+        facts={f['id']:f for f in req.get('structured',{}).get('facts',[])}
+        for fid in fids:
+            fact=facts.get(fid,{})
+            check(fact.get('kind')=='action' and fact.get('modality')=='prohibition' and fact.get('operator')=='prohibited', 'reviewed bundle contains a different action modality')
+            check(fact.get('subject',{}).get('normalized',{}).get('topic')=='fertilisation', 'reviewed joint bundle must concern fertilisation')
+            check(fact.get('extraction',{}).get('method')=='source_review_v10', 'reviewed bundle fact lacks source review')
+            fact_evidence=fact.get('evidence',{})
+            check(bool(set(bundle_sources)&set(fact_evidence.get('source_refs',[])+fact_evidence.get('parent_source_refs',[]))), 'reviewed bundle source is not shared by its facts')
+            bundle_companions.setdefault((rid,fid),set()).update(set(fids)-{fid})
+        signatures=[{k:facts.get(fid,{}).get(k) for k in ['temporal','scope','applies_to']} for fid in fids]
+        check(all(signature==signatures[0] for signature in signatures), 'reviewed bundle changes time or applicability between facts')
     scopes={(mid,a['requirement_id']):a.get('scope') for a in data.get('requirement_applicability',{}).get('assignments',[]) if a.get('lifecycle',{}).get('status')!='superseded' for mid in a.get('measure_ids',[])}
     seen=set(); terms_seen={}; identities=set()
     def refs(value, label, nonempty=True):
@@ -94,7 +121,7 @@ def validate_classification_assertions(data):
             principal_sources=fact.get('evidence',{}).get('source_refs',[]) or req.get('source_refs',[])
             check(bool(set(principal_sources)&set(aids)),label+': principal fact evidence not included')
             check(a.get('rule_context')==rule_context(req,fid),label+': rule context omits or changes an AST occurrence')
-            check(set(facets)<=set(related_facts(req,fid)),label+': unrelated sibling fact used as a facet')
+            check(set(facets)<=(set(related_facts(req,fid))|bundle_companions.get((rid,fid),set())),label+': unrelated sibling fact used as a facet')
         else:
             check(a.get('rule_context')==[],label+': rule context without principal fact')
         for mid in mids:

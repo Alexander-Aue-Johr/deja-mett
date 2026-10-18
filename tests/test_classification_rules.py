@@ -22,6 +22,7 @@ def grazing_fact(**extra):
 
 class ClassificationGenerationV9Tests(unittest.TestCase):
 
+
     def test_typed_species_reads_all_supported_shapes_and_normalizes_aliases(self):
         fact = grazing_fact(
             animal_types=['goat', 'buffalo', 'camel', 'goat'],

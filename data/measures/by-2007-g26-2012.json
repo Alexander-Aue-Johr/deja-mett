@@ -144,22 +144,13 @@
     {
       "scheme": "jrc",
       "class_ids": [
-        "jrc:F112",
-        "jrc:F113"
+        "jrc:F11X"
       ],
       "status": "proposed",
-      "rationale": "Vorschlag für die belegte Verpflichtung: Verzicht auf Mineraldünger, Verzicht auf die Ausbringung von Wirtschaftsdünger. Der Düngungsverzicht betrifft Wiesenbewirtschaftung; die getrennten Klassen für Mineral- und Wirtschaftsdüngerausbringung erhalten mögliche Nachbeweidung.",
+      "rationale": "V10-Quellenprüfung: Der eigene Abschnitt verlangt ausdrücklich den Verzicht auf jegliche Düngung. Er benennt keine differenzierte Mineral-/Wirtschaftsdüngerregel und keine Düngeausnahme. Deshalb Zuordnung zur allgemeinen Praxis F11X; die zuvor aus dem Gesamtverbot abgeleiteten Blattcodes F112/F113 wurden entfernt. Suchanfragen an die Oberkategorie können Unterklassen separat einschließen.",
       "evidence_by_class": [
         {
-          "class_id": "jrc:F112",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-aab4b7abe1a294eb",
-            "a-b2b932fd66fb9c71"
-          ]
-        },
-        {
-          "class_id": "jrc:F113",
+          "class_id": "jrc:F11X",
           "evidence_selection": "targeted_source_clause",
           "source_refs": [
             "a-aab4b7abe1a294eb",
@@ -169,7 +160,7 @@
       ],
       "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
       "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
-      "method": "curated_source_review",
+      "method": "source_review_v10",
       "rule_kind": "family",
       "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
       "source_refs": [

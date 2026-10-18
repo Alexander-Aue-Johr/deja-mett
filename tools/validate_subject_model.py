@@ -174,6 +174,9 @@ def validate_subject_model(data):
         by_id = {f['id']: f for f in facts}
         for fact in facts:
             validate_model(fact.get('subject', {}).get('normalized'), rid + '/' + fact['id'])
+            for index, item in enumerate(fact.get('subject', {}).get('items', [])):
+                if isinstance(item, dict):
+                    validate_model(item.get('normalized'), rid + '/' + fact['id'] + '/subject/items/' + str(index))
             check_tokens(fact, rid + '/' + fact['id'])
         for index, constraint in enumerate(requirement.get('constraints', [])):
             path = rid + '/constraint/' + str(index)

@@ -1,0 +1,1898 @@
+{
+  "schema_version": "1.0.0",
+  "review_date": "2026-10-09",
+  "status": "passed",
+  "reviewer": "Independent V10 data-audit agent",
+  "scope": "Unabhängiger Vergleich des tatsächlich generierten V10-Indexes mit dem unveränderten V9-Upload; vollständige Index-Deltaprüfung sowie fachliche Nachprüfung der neuen JRC-Bezüge aus der endlichen Quellenprüfung.",
+  "inputs": {
+    "baseline_zip_name": "deja_mett_v9(1).zip",
+    "baseline_index_entry": "deja-mett/data/classification_assertions.json",
+    "baseline_index_sha256": "47d62822da7de7d48a1a3da08cfa083731dcc0a8dd5dc67f63e6bf21ee2faa78",
+    "current_index_sha256": "efbd2d679c2effc53f480ec695171b0a5d7dbbe7eeb5e3374865a2eb1fd8550d",
+    "requirements_sha256": "888822c29f309e4f0451eb0a45caed0acaf26cde46fe428e00e8bab8126645db",
+    "proposal_requirements_sha256": "888822c29f309e4f0451eb0a45caed0acaf26cde46fe428e00e8bab8126645db"
+  },
+  "counts": {
+    "baseline_assertions": 3749,
+    "current_assertions": 3975,
+    "added": 233,
+    "removed": 7,
+    "updated_same_id": 274,
+    "added_by_class": {
+      "capri:landuse_aggregate:GRAS": 73,
+      "capri:regio_row:ARAB": 24,
+      "capri:regio_row:CERE": 3,
+      "jrc-csp:ARAB": 24,
+      "jrc-csp:GRAS": 73,
+      "jrc:F112": 19,
+      "jrc:F113": 5,
+      "jrc:F11X": 3,
+      "jrc:G21": 2,
+      "jrc:G221": 6,
+      "jrc:W11": 1
+    }
+  },
+  "checks": [
+    {
+      "check": "stable_assertion_identity_has_source_only_changes",
+      "status": "passed",
+      "detail": {
+        "source_refs_only": 274,
+        "other_field_changes": 0
+      }
+    },
+    {
+      "check": "new_assertions_limited_to_reviewed_requirements",
+      "status": "passed",
+      "detail": {
+        "added": 233,
+        "outside_review": 0
+      }
+    },
+    {
+      "check": "source_changes_have_canonical_evidence",
+      "status": "passed",
+      "detail": {
+        "unchanged_requirements_context_enrichment": 254,
+        "reviewed_requirements_complete_source_replacement": 20,
+        "added_source_reference_occurrences": 526,
+        "replaced_atomic_reference_occurrences": 20
+      }
+    },
+    {
+      "check": "only_two_reviewed_primary_classifications_change",
+      "status": "passed",
+      "detail": [
+        {
+          "measure_id": "by-2007-z21-2012",
+          "before": {
+            "capri": [
+              "capri:landuse_aggregate:GRAS"
+            ],
+            "jrc": [
+              "jrc:F112",
+              "jrc:F113"
+            ],
+            "jrc_csp": [
+              "jrc-csp:GRAS"
+            ]
+          },
+          "after": {
+            "capri": [
+              "capri:landuse_aggregate:GRAS"
+            ],
+            "jrc": [
+              "jrc:F11X"
+            ],
+            "jrc_csp": [
+              "jrc-csp:GRAS"
+            ]
+          }
+        },
+        {
+          "measure_id": "by-2007-g26-2012",
+          "before": {
+            "capri": [
+              "capri:landuse_aggregate:GRAS"
+            ],
+            "jrc": [
+              "jrc:F112",
+              "jrc:F113"
+            ],
+            "jrc_csp": [
+              "jrc-csp:GRAS"
+            ]
+          },
+          "after": {
+            "capri": [
+              "capri:landuse_aggregate:GRAS"
+            ],
+            "jrc": [
+              "jrc:F11X"
+            ],
+            "jrc_csp": [
+              "jrc-csp:GRAS"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "check": "all_fact_references_exist_and_all_pdf_references_are_active",
+      "status": "passed",
+      "detail": {
+        "assertions": 3975,
+        "invalid_references": []
+      }
+    },
+    {
+      "check": "common_requirements_do_not_leak_into_practice_facets",
+      "status": "passed",
+      "detail": {
+        "measure_assertion_links_by_scope": {
+          "direct": 3477,
+          "parent": 3403
+        },
+        "unexpected": []
+      }
+    },
+    {
+      "check": "grassland_renewal_is_not_land_conversion",
+      "status": "passed",
+      "detail": {
+        "requirement_id": "req-0e87ea58504ba904",
+        "fact_id": "fact-a408c57dde787dea",
+        "current_classes": [
+          "capri:landuse_aggregate:GRAS",
+          "jrc-csp:GRAS",
+          "jrc:G2X"
+        ],
+        "source_refs": [
+          "a-3838b7465efd8c6d"
+        ],
+        "decision": "Grünlanderneuerung bleibt mit Bedingungsmodalität unter G2X; kein Acker-zu-Grünland-Bezug G27."
+      }
+    },
+    {
+      "check": "annual_mowing_frequency_excludes_special_EA_branches",
+      "status": "passed",
+      "detail": [
+        {
+          "requirement_id": "req-1f29bfab6b892e0e",
+          "frequency_fact_id": "fact-v10-24c31be6ca5e2c4a",
+          "allowed_codes": [
+            "F26",
+            "H21",
+            "H22",
+            "H23",
+            "H24",
+            "H25",
+            "H26"
+          ],
+          "indexed_codes": [
+            "F26",
+            "H21",
+            "H22",
+            "H23",
+            "H24",
+            "H25",
+            "H26"
+          ],
+          "measure_ids": [
+            "by-2014-f26-2015",
+            "by-2014-h21-2015",
+            "by-2014-h22-2015",
+            "by-2014-h23-2015",
+            "by-2014-h24-2015",
+            "by-2014-h25-2015",
+            "by-2014-h26-2015"
+          ],
+          "passes": true
+        },
+        {
+          "requirement_id": "req-a6f18ce66c35ebf0",
+          "frequency_fact_id": "fact-v10-3f18bc391418ccbe",
+          "allowed_codes": [
+            "G21",
+            "G22",
+            "G23",
+            "G24",
+            "G25"
+          ],
+          "indexed_codes": [
+            "G21",
+            "G22",
+            "G23",
+            "G24",
+            "G25"
+          ],
+          "measure_ids": [
+            "by-2007-g21-2012",
+            "by-2007-g22-2012",
+            "by-2007-g23-2012",
+            "by-2007-g24-2012",
+            "by-2007-g25-2012"
+          ],
+          "passes": true
+        }
+      ]
+    },
+    {
+      "check": "alternative_mowing_in_G27_remains_conditional",
+      "status": "passed",
+      "detail": {
+        "requirement_id": "req-3d420ad6cc069b4d",
+        "fact_ids": [
+          "fact-0172b243877ab7bc",
+          "fact-v10-1ca5435caa82db18"
+        ],
+        "decision": "Häufigkeit und Mähen/Abfuhr gelten bei Wahl der Mähnutzung; die Beweidungsalternative bleibt erhalten."
+      }
+    },
+    {
+      "check": "removed_assertions_have_explicit_replacement_or_correction",
+      "status": "passed",
+      "detail": [
+        {
+          "id": "cla-3d7c22ceee0efc41",
+          "class_id": "capri:landuse_aggregate:GRAS",
+          "requirement_id": "req-634c9ea0fdcd575e",
+          "fact_id": "fact-c2a320f79aa8db1f",
+          "replacement_ids": [
+            "cla-081c0eda09748164"
+          ],
+          "reason": "Derselbe kanonische Fakt bleibt indiziert; der ergänzte Tätigkeitsbegriff Düngen führt zur neuen Assertion-ID."
+        },
+        {
+          "id": "cla-bbedc1ab23e3be7e",
+          "class_id": "capri:landuse_aggregate:GRAS",
+          "requirement_id": "req-v5-byh-overview-43-z22",
+          "fact_id": "fact-v5-byh-1f529575d37f56ef",
+          "replacement_ids": [
+            "cla-76745c332509865e"
+          ],
+          "reason": "Derselbe kanonische Fakt bleibt indiziert; der ergänzte Tätigkeitsbegriff Düngen führt zur neuen Assertion-ID."
+        },
+        {
+          "id": "cla-f32dbf3bc6544553",
+          "class_id": "capri:regio_row:ARAB",
+          "requirement_id": "req-v5-byh-overview-43-z12",
+          "fact_id": "fact-v5-byh-52bf2ce36c4c2065",
+          "replacement_ids": [
+            "cla-51b751114b70944d"
+          ],
+          "reason": "Derselbe kanonische Fakt bleibt indiziert; der ergänzte Tätigkeitsbegriff Düngen führt zur neuen Assertion-ID."
+        },
+        {
+          "id": "cla-02e2c1e97f702edc",
+          "class_id": "jrc:G27",
+          "requirement_id": "req-0e87ea58504ba904",
+          "fact_id": "fact-a408c57dde787dea",
+          "replacement_ids": [],
+          "reason": "Falscher G27-Praxisbezug entfernt; G2X bleibt."
+        },
+        {
+          "id": "cla-1cc457d756dc4166",
+          "class_id": "jrc-csp:ARAB",
+          "requirement_id": "req-v5-byh-overview-43-z12",
+          "fact_id": "fact-v5-byh-52bf2ce36c4c2065",
+          "replacement_ids": [
+            "cla-b250e435a2b4d578"
+          ],
+          "reason": "Derselbe kanonische Fakt bleibt indiziert; der ergänzte Tätigkeitsbegriff Düngen führt zur neuen Assertion-ID."
+        },
+        {
+          "id": "cla-23dbd8956344d02e",
+          "class_id": "jrc-csp:GRAS",
+          "requirement_id": "req-634c9ea0fdcd575e",
+          "fact_id": "fact-c2a320f79aa8db1f",
+          "replacement_ids": [
+            "cla-87ef60eef1a136c2"
+          ],
+          "reason": "Derselbe kanonische Fakt bleibt indiziert; der ergänzte Tätigkeitsbegriff Düngen führt zur neuen Assertion-ID."
+        },
+        {
+          "id": "cla-bfeebdaa5752bb7f",
+          "class_id": "jrc-csp:GRAS",
+          "requirement_id": "req-v5-byh-overview-43-z22",
+          "fact_id": "fact-v5-byh-1f529575d37f56ef",
+          "replacement_ids": [
+            "cla-b9f14308ba1cb8e2"
+          ],
+          "reason": "Derselbe kanonische Fakt bleibt indiziert; der ergänzte Tätigkeitsbegriff Düngen führt zur neuen Assertion-ID."
+        }
+      ]
+    }
+  ],
+  "new_term_inventory": {
+    "capri:landuse_aggregate:GRAS": {
+      "action": [
+        "Beweiden",
+        "Düngen",
+        "Mulchen",
+        "Mähen",
+        "Mähgut abfahren",
+        "Pflanzenschutzmittel einsetzen"
+      ],
+      "method": [
+        "Chemisch"
+      ]
+    },
+    "capri:regio_row:ARAB": {
+      "action": [
+        "Boden bearbeiten",
+        "Düngen",
+        "Ernten",
+        "Pflanzenschutzmittel einsetzen"
+      ],
+      "method": [
+        "Chemisch"
+      ]
+    },
+    "capri:regio_row:CERE": {
+      "action": [
+        "Pflanzenschutzmittel einsetzen"
+      ],
+      "method": [
+        "Chemisch"
+      ]
+    },
+    "jrc-csp:ARAB": {
+      "action": [
+        "Boden bearbeiten",
+        "Düngen",
+        "Ernten",
+        "Pflanzenschutzmittel einsetzen"
+      ],
+      "method": [
+        "Chemisch"
+      ]
+    },
+    "jrc-csp:GRAS": {
+      "action": [
+        "Beweiden",
+        "Düngen",
+        "Mulchen",
+        "Mähen",
+        "Mähgut abfahren",
+        "Pflanzenschutzmittel einsetzen"
+      ],
+      "method": [
+        "Chemisch"
+      ]
+    },
+    "jrc:F112": {
+      "action": [
+        "Düngen"
+      ]
+    },
+    "jrc:F113": {
+      "action": [
+        "Düngen"
+      ]
+    },
+    "jrc:F11X": {
+      "action": [
+        "Düngen"
+      ]
+    },
+    "jrc:G21": {
+      "action": [
+        "Mähen",
+        "Mähgut abfahren"
+      ]
+    },
+    "jrc:G221": {
+      "action": [
+        "Mähen",
+        "Mähgut abfahren"
+      ]
+    },
+    "jrc:W11": {
+      "action": [
+        "Pflanzenschutzmittel einsetzen"
+      ],
+      "method": [
+        "Chemisch"
+      ]
+    }
+  },
+  "new_jrc_practice_reviews": [
+    {
+      "assertion_id": "cla-77cb91e415694d61",
+      "class_id": "jrc:F112",
+      "requirement_id": "req-0d6507a56ac72d23",
+      "fact_id": "fact-222ab2b1dfc27d03",
+      "measure_ids": [
+        "by-2007-z12-2012"
+      ],
+      "subject": {
+        "id": "fertiliser_application",
+        "label": "Düngemittel ausbringen",
+        "normalized": {
+          "version": "1",
+          "status": "decomposed",
+          "topic": "fertilisation",
+          "action": "fertilise"
+        },
+        "items": [
+          {
+            "id": "mineral_fertilizer",
+            "label": "Mineraldünger ausbringen",
+            "normalized": {
+              "version": "1",
+              "status": "decomposed",
+              "topic": "fertilisation",
+              "action": "fertilise"
+            }
+          },
+          {
+            "id": "organic_fertilizer",
+            "label": "Organische Düngemittel ausbringen",
+            "normalized": {
+              "version": "1",
+              "status": "decomposed",
+              "topic": "fertilisation",
+              "action": "fertilise"
+            }
+          }
+        ]
+      },
+      "operator": "prohibited",
+      "modality": "prohibition",
+      "conditional": false,
+      "exception_status": "documented",
+      "exception_labels": [
+        "Festmist"
+      ],
+      "source_refs": [
+        "a-c3a3047b8c50ea96"
+      ],
+      "decision": "Quellenbezug und Tätigkeit anhand des geprüften Auflagensatzes fachlich bestätigt; Modalität bleibt am kanonischen Fakt."
+    },
+    {
+      "assertion_id": "cla-1c74225028bdc8fc",
+      "class_id": "jrc:F112",
+      "requirement_id": "req-14a8fd200b8e8a42",
+      "fact_id": "fact-1e1b5c8dac5ec05c",
+      "measure_ids": [
+        "by-2014-n12-2015"
+      ],
+      "subject": {
+        "id": "fertiliser_application",
+        "label": "Düngemittel ausbringen",
+        "normalized": {
+          "version": "1",
+          "status": "decomposed",
+          "topic": "fertilisation",
+          "action": "fertilise"
+        },
+        "items": [
+          {
+            "id": "mineral_fertilizer",
+            "label": "Mineraldünger ausbringen",
+            "normalized": {
+              "version": "1",
+              "status": "decomposed",
+              "topic": "fertilisation",
+              "action": "fertilise"
+            }
+          },
+          {
+            "id": "organic_fertilizer",
+            "label": "Organische Düngemittel ausbringen",
+            "normalized": {
+              "version": "1",
+              "status": "decomposed",
+              "topic": "fertilisation",
+              "action": "fertilise"
+            }
+          }
+        ]
+      },
+      "operator": "prohibited",
+      "modality": "prohibition",
+      "conditional": false,
+      "exception_status": "documented",
+      "exception_labels": [
+        "Festmist",
+        "Pferchung auf dem Feldstück"
+      ],
+      "source_refs": [
+        "a-7bd4289e42e2e6ea"
+      ],
+      "decision": "Quellenbezug und Tätigkeit anhand des geprüften Auflagensatzes fachlich bestätigt; Modalität bleibt am kanonischen Fakt."
+    },
+    {
+      "assertion_id": "cla-2bfe0bccea7b3c96",
+      "class_id": "jrc:F112",
+      "requirement_id": "req-1bebfef624d66b3a",
+      "fact_id": "fact-3927a96087c1c306",
+      "measure_ids": [
+        "by-2007-z22-2012"
+      ],
+      "subject": {
+        "id": "mineral_fertilizer",
+        "label": "Mineraldünger ausbringen",
+        "normalized": {
+          "version": "1",
+          "status": "decomposed",
+          "topic": "fertilisation",
+          "action": "fertilise"
+        }
+      },
+      "operator": "prohibited",
+      "modality": "prohibition",
+      "conditional": false,
+      "exception_status": "reviewed_none",
+      "exception_labels": [],
+      "source_refs": [
+        "a-ee90ef9aeaf39805",
+        "fact-a-9511b3ad982d9fbc"
+      ],
+      "decision": "Quellenbezug und Tätigkeit anhand des geprüften Auflagensatzes fachlich bestätigt; Modalität bleibt am kanonischen Fakt."
+    },
+    {
+      "assertion_id": "cla-6f78747002fb7ee4",
+      "class_id": "jrc:F112",
+      "requirement_id": "req-1e68a141b0a25bba",
+      "fact_id": "fact-e6f134ae3929e46e",
+      "measure_ids": [
+        "by-2007-z12-2012"
+      ],
+      "subject": {
+        "id": "mineral_fertilizer",
+        "label": "Mineraldünger ausbringen",
+        "normalized": {
+          "version": "1",
+          "status": "decomposed",
+          "topic": "fertilisation",
+          "action": "fertilise"
+        }
+      },
+      "operator": "prohibited",
+      "modality": "prohibition",
+      "conditional": false,
+      "exception_status": "reviewed_none",
+      "exception_labels": [],
+      "source_refs": [
+        "a-6c0c8322fb99dca6",
+        "fact-a-1cf8026abd300a83"
+      ],
+      "decision": "Quellenbezug und Tätigkeit anhand des geprüften Auflagensatzes fachlich bestätigt; Modalität bleibt am kanonischen Fakt."
+    },
+    {
+      "assertion_id": "cla-bbe8f09ac97a6419",
+      "class_id": "jrc:F112",
+      "requirement_id": "req-3142a179c4600f99",
+      "fact_id": "fact-f5f1dd1f4df070be",
+      "measure_ids": [
+        "by-2014-n22-2015"
+      ],
+      "subject": {
+        "id": "fertiliser_application",
+        "label": "Düngemittel ausbringen",
+        "normalized": {
+          "version": "1",
+          "status": "decomposed",
+          "topic": "fertilisation",
+          "action": "fertilise"
+        },
+        "items": [
+          {
+            "id": "mineral_fertilizer",
+            "label": "Mineraldünger ausbringen",
+            "normalized": {
+              "version": "1",
+              "status": "decomposed",
+              "topic": "fertilisation",
+              "action": "fertilise"
+            }
+          },
+          {
+            "id": "organic_fertilizer",
+            "label": "Organische Düngemittel ausbringen",
+            "normalized": {
+              "version": "1",
+              "status": "decomposed",
+              "topic": "fertilisation",
+              "action": "fertilise"
+            }
+          }
+        ]
+      },
+      "operator": "prohibited",
+      "modality": "prohibition",
+      "conditional": false,
+      "exception_status": "documented",
+      "exception_labels": [
+        "Festmist"
+      ],
+      "source_refs": [
+        "a-de92b9059cab2c19"
+      ],
+      "decision": "Quellenbezug und Tätigkeit anhand des geprüften Auflagensatzes fachlich bestätigt; Modalität bleibt am kanonischen Fakt."
+    },
+    {
+      "assertion_id": "cla-89f30893b91a8488",
+      "class_id": "jrc:F112",
+      "requirement_id": "req-36e736995f369c25",
+      "fact_id": "fact-8df2b2354c6e3bb9",
+      "measure_ids": [
+        "by-2023-k18"
+      ],
+      "subject": {
+        "id": "fertilizer",
+        "label": "Düngemittel ausbringen",
+        "normalized": {
+          "version": "1",
+          "status": "decomposed",
+          "topic": "fertilisation",
+          "action": "fertilise"
+        }
+      },
+      "operator": "prohibited",
+      "modality": "prohibition",
+      "conditional": false,
+      "exception_status": "documented",
+      "exception_labels": [
+        "Kalkung"
+      ],
+      "source_refs": [
+        "a-7bf45fbe680f2d78"
+      ],
+      "decision": "Quellenbezug und Tätigkeit anhand des geprüften Auflagensatzes fachlich bestätigt; Modalität bleibt am kanonischen Fakt."
+    },
+    {
+      "assertion_id": "cla-5433728a16c75d5a",
+      "class_id": "jrc:F112",
+      "requirement_id": "req-37c05a03ffdec788",
+      "fact_id": "fact-23a1be33948d12a0",
+      "measure_ids": [
+        "by-2007-a24-2012"
+      ],
+      "subject": {
+        "id": "fertilizer",
+        "label": "Düngemittel ausbringen",
+        "normalized": {
+          "version": "1",
+          "status": "decomposed",
+          "topic": "fertilisation",
+          "action": "fertilise"
+        }
+      },
+      "operator": "prohibited",
+      "modality": "prohibition",
+      "conditional": false,
+      "exception_status": "documented",
+      "exception_labels": [
+        "Kalkung"
+      ],
+      "source_refs": [
+        "a-4ff550d3f2d167a5"
+      ],
+      "decision": "Quellenbezug und Tätigkeit anhand des geprüften Auflagensatzes fachlich bestätigt; Modalität bleibt am kanonischen Fakt."
+    },
+    {
+      "assertion_id": "cla-6974161bf1e73f29",
+      "class_id": "jrc:F112",
+      "requirement_id": "req-44afd10221c09f8b",
+      "fact_id": "fact-8612364811fa64a0",
+      "measure_ids": [
+        "by-2023-k10"
+      ],
+      "subject": {
+        "id": "mineral_fertilizer",
+        "label": "Mineraldünger ausbringen",
+        "normalized": {
+          "version": "1",
+          "status": "decomposed",
+          "topic": "fertilisation",
+          "action": "fertilise"
+        }
+      },
+      "operator": "prohibited",
+      "modality": "prohibition",
+      "conditional": false,
+      "exception_status": "documented",
+      "exception_labels": [
+        "Kalkung",
+        "Mineralische Ergänzungsdünger im ökologischen Landbau zugelassen"
+      ],
+      "source_refs": [
+        "a-04a8a5f57aca444b"
+      ],
+      "decision": "Quellenbezug und Tätigkeit anhand des geprüften Auflagensatzes fachlich bestätigt; Modalität bleibt am kanonischen Fakt."
+    },
+    {
+      "assertion_id": "cla-88431c1e57b0ce04",
+      "class_id": "jrc:F112",
+      "requirement_id": "req-5414312b81374f91",
+      "fact_id": "fact-0852ceb34aaff563",
+      "measure_ids": [
+        "by-2007-a22-2012",
+        "by-2007-a23-2012"
+      ],
+      "subject": {
+        "id": "mineral_fertilizer",
+        "label": "Mineraldünger ausbringen",
+        "normalized": {
+          "version": "1",
+          "status": "decomposed",
+          "topic": "fertilisation",
+          "action": "fertilise"
+        }
+      },
+      "operator": "prohibited",
+      "modality": "prohibition",
+      "conditional": false,
+      "exception_status": "documented",
+      "exception_labels": [
+        "Kalkung",
+        "Mineralische Ergänzungsdünger im ökologischen Landbau zugelassen"
+      ],
+      "source_refs": [
+        "a-a0f7e4dcb4f532c5"
+      ],
+      "decision": "Quellenbezug und Tätigkeit anhand des geprüften Auflagensatzes fachlich bestätigt; Modalität bleibt am kanonischen Fakt."
+    },
+    {
+      "assertion_id": "cla-1db46c17f6c7dcfa",
+      "class_id": "jrc:F112",
+      "requirement_id": "req-5b9661e2cce1a9fc",
+      "fact_id": "fact-ac373c933f551cd0",
+      "measure_ids": [
+        "by-2023-p12"
+      ],
+      "subject": {
+        "id": "fertiliser_application",
+        "label": "Düngemittel ausbringen",
+        "normalized": {
+          "version": "1",
+          "status": "decomposed",
+          "topic": "fertilisation",
+          "action": "fertilise"
+        },
+        "items": [
+          {
+            "id": "mineral_fertilizer",
+            "label": "Mineraldünger ausbringen",
+            "normalized": {
+              "version": "1",
+              "status": "decomposed",
+              "topic": "fertilisation",
+              "action": "fertilise"
+            }
+          },
+          {
+            "id": "organic_fertilizer",
+            "label": "Organische Düngemittel ausbringen",
+            "normalized": {
+              "version": "1",
+              "status": "decomposed",
+              "topic": "fertilisation",
+              "action": "fertilise"
+            }
+          }
+        ]
+      },
+      "operator": "prohibited",
+      "modality": "prohibition",
+      "conditional": false,
+      "exception_status": "documented",
+      "exception_labels": [
+        "Festmist von Huf- und Klauentieren",
+        "Pferchung auf dem Nutzungsschlag",
+        "Schwefeldüngung mit im Ökolandbau zugelassenem mineralischem Ergänzungsdünger"
+      ],
+      "source_refs": [
+        "a-b9f974ee051144a4",
+        "a-e8fad09a6305bdad"
+      ],
+      "decision": "Quellenbezug und Tätigkeit anhand des geprüften Auflagensatzes fachlich bestätigt; Modalität bleibt am kanonischen Fakt."
+    },
+    {
+      "assertion_id": "cla-4280a93e1f844df4",
+      "class_id": "jrc:F112",
+      "requirement_id": "req-7d9360599a140e7a",
+      "fact_id": "fact-241ef755bd355a2e",
+      "measure_ids": [
+        "by-2007-z22-2012"
+      ],
+      "subject": {
+        "id": "fertiliser_application",
+        "label": "Düngemittel ausbringen",
+        "normalized": {
+          "version": "1",
+          "status": "decomposed",
+          "topic": "fertilisation",
+          "action": "fertilise"
+        },
+        "items": [
+          {
+            "id": "mineral_fertilizer",
+            "label": "Mineraldünger ausbringen",
+            "normalized": {
+              "version": "1",
+              "status": "decomposed",
+              "topic": "fertilisation",
+              "action": "fertilise"
+            }
+          },
+          {
+            "id": "organic_fertilizer",
+            "label": "Organische Düngemittel ausbringen",
+            "normalized": {
+              "version": "1",
+              "status": "decomposed",
+              "topic": "fertilisation",
+              "action": "fertilise"
+            }
+          }
+        ]
+      },
+      "operator": "prohibited",
+      "modality": "prohibition",
+      "conditional": false,
+      "exception_status": "documented",
+      "exception_labels": [
+        "Festmist"
+      ],
+      "source_refs": [
+        "a-455689440cd21181"
+      ],
+      "decision": "Quellenbezug und Tätigkeit anhand des geprüften Auflagensatzes fachlich bestätigt; Modalität bleibt am kanonischen Fakt."
+    },
+    {
+      "assertion_id": "cla-2ee82ff059f6cc7c",
+      "class_id": "jrc:F112",
+      "requirement_id": "req-8547d81a9df80c3a",
+      "fact_id": "fact-b3d049a5c4658361",
+      "measure_ids": [
+        "by-2014-b22-2015",
+        "by-2014-b23-2015"
+      ],
+      "subject": {
+        "id": "mineral_fertilizer",
+        "label": "Mineraldünger ausbringen",
+        "normalized": {
+          "version": "1",
+          "status": "decomposed",
+          "topic": "fertilisation",
+          "action": "fertilise"
+        }
+      },
+      "operator": "prohibited",
+      "modality": "prohibition",
+      "conditional": false,
+      "exception_status": "documented",
+      "exception_labels": [
+        "Kalkung",
+        "Mineralische Ergänzungsdünger im ökologischen Landbau zugelassen"
+      ],
+      "source_refs": [
+        "a-68d11397641c16e7"
+      ],
+      "decision": "Quellenbezug und Tätigkeit anhand des geprüften Auflagensatzes fachlich bestätigt; Modalität bleibt am kanonischen Fakt."
+    },
+    {
+      "assertion_id": "cla-f7749c0264849de8",
+      "class_id": "jrc:F112",
+      "requirement_id": "req-85dad8f92ed95b86",
+      "fact_id": "fact-b652e6b41a2fbfdb",
+      "measure_ids": [
+        "by-2014-b30-2015"
+      ],
+      "subject": {
+        "id": "fertilizer",
+        "label": "Düngemittel ausbringen",
+        "normalized": {
+          "version": "1",
+          "status": "decomposed",
+          "topic": "fertilisation",
+          "action": "fertilise"
+        }
+      },
+      "operator": "prohibited",
+      "modality": "prohibition",
+      "conditional": false,
+      "exception_status": "documented",
+      "exception_labels": [
+        "Kalkung"
+      ],
+      "source_refs": [
+        "a-f652330d87491260"
+      ],
+      "decision": "Quellenbezug und Tätigkeit anhand des geprüften Auflagensatzes fachlich bestätigt; Modalität bleibt am kanonischen Fakt."
+    },
+    {
+      "assertion_id": "cla-7719a44ce0dad3c9",
+      "class_id": "jrc:F112",
+      "requirement_id": "req-9020741d4d3e7da7",
+      "fact_id": "fact-379760478b782ec7",
+      "measure_ids": [
+        "by-2023-p22"
+      ],
+      "subject": {
+        "id": "fertiliser_application",
+        "label": "Düngemittel ausbringen",
+        "normalized": {
+          "version": "1",
+          "status": "decomposed",
+          "topic": "fertilisation",
+          "action": "fertilise"
+        },
+        "items": [
+          {
+            "id": "mineral_fertilizer",
+            "label": "Mineraldünger ausbringen",
+            "normalized": {
+              "version": "1",
+              "status": "decomposed",
+              "topic": "fertilisation",
+              "action": "fertilise"
+            }
+          },
+          {
+            "id": "organic_fertilizer",
+            "label": "Organische Düngemittel ausbringen",
+            "normalized": {
+              "version": "1",
+              "status": "decomposed",
+              "topic": "fertilisation",
+              "action": "fertilise"
+            }
+          }
+        ]
+      },
+      "operator": "prohibited",
+      "modality": "prohibition",
+      "conditional": false,
+      "exception_status": "documented",
+      "exception_labels": [
+        "Festmist von Huf- und Klauentieren",
+        "Kalkung"
+      ],
+      "source_refs": [
+        "a-35a5f46952540681"
+      ],
+      "decision": "Quellenbezug und Tätigkeit anhand des geprüften Auflagensatzes fachlich bestätigt; Modalität bleibt am kanonischen Fakt."
+    },
+    {
+      "assertion_id": "cla-7ad86a9d0b6a2199",
+      "class_id": "jrc:F112",
+      "requirement_id": "req-bc3b300aafd72581",
+      "fact_id": "fact-6487c660dfdcc96c",
+      "measure_ids": [
+        "by-2014-n12-2015"
+      ],
+      "subject": {
+        "id": "fertiliser_application",
+        "label": "Düngemittel ausbringen",
+        "normalized": {
+          "version": "1",
+          "status": "decomposed",
+          "topic": "fertilisation",
+          "action": "fertilise"
+        },
+        "items": [
+          {
+            "id": "mineral_fertilizer",
+            "label": "Mineraldünger ausbringen",
+            "normalized": {
+              "version": "1",
+              "status": "decomposed",
+              "topic": "fertilisation",
+              "action": "fertilise"
+            }
+          },
+          {
+            "id": "organic_fertilizer",
+            "label": "Organische Düngemittel ausbringen",
+            "normalized": {
+              "version": "1",
+              "status": "decomposed",
+              "topic": "fertilisation",
+              "action": "fertilise"
+            }
+          }
+        ]
+      },
+      "operator": "prohibited",
+      "modality": "prohibition",
+      "conditional": false,
+      "exception_status": "documented",
+      "exception_labels": [
+        "Festmist"
+      ],
+      "source_refs": [
+        "a-a391cd4b1116120e"
+      ],
+      "decision": "Quellenbezug und Tätigkeit anhand des geprüften Auflagensatzes fachlich bestätigt; Modalität bleibt am kanonischen Fakt."
+    },
+    {
+      "assertion_id": "cla-a6f5bcce2205fe4d",
+      "class_id": "jrc:F112",
+      "requirement_id": "req-d02aaf1cdb97d626",
+      "fact_id": "fact-1e70e5d35029094c",
+      "measure_ids": [
+        "by-2023-p23"
+      ],
+      "subject": {
+        "id": "fertiliser_application",
+        "label": "Düngemittel ausbringen",
+        "normalized": {
+          "version": "1",
+          "status": "decomposed",
+          "topic": "fertilisation",
+          "action": "fertilise"
+        },
+        "items": [
+          {
+            "id": "mineral_fertilizer",
+            "label": "Mineraldünger ausbringen",
+            "normalized": {
+              "version": "1",
+              "status": "decomposed",
+              "topic": "fertilisation",
+              "action": "fertilise"
+            }
+          },
+          {
+            "id": "organic_fertilizer",
+            "label": "Organische Düngemittel ausbringen",
+            "normalized": {
+              "version": "1",
+              "status": "decomposed",
+              "topic": "fertilisation",
+              "action": "fertilise"
+            }
+          }
+        ]
+      },
+      "operator": "prohibited",
+      "modality": "prohibition",
+      "conditional": false,
+      "exception_status": "documented",
+      "exception_labels": [
+        "Kalkung"
+      ],
+      "source_refs": [
+        "a-bd4f16f4845a30d9"
+      ],
+      "decision": "Quellenbezug und Tätigkeit anhand des geprüften Auflagensatzes fachlich bestätigt; Modalität bleibt am kanonischen Fakt."
+    },
+    {
+      "assertion_id": "cla-de971274472aba3b",
+      "class_id": "jrc:F112",
+      "requirement_id": "req-e0897b8fcc09d1ef",
+      "fact_id": "fact-ffd34db900955d70",
+      "measure_ids": [
+        "by-2014-b20-2015",
+        "by-2014-b21-2015"
+      ],
+      "subject": {
+        "id": "mineral_fertilizer",
+        "label": "Mineraldünger ausbringen",
+        "normalized": {
+          "version": "1",
+          "status": "decomposed",
+          "topic": "fertilisation",
+          "action": "fertilise"
+        }
+      },
+      "operator": "prohibited",
+      "modality": "prohibition",
+      "conditional": false,
+      "exception_status": "documented",
+      "exception_labels": [
+        "Kalkung",
+        "Mineralische Ergänzungsdünger im ökologischen Landbau zugelassen"
+      ],
+      "source_refs": [
+        "a-4d61ca06f57507fc"
+      ],
+      "decision": "Quellenbezug und Tätigkeit anhand des geprüften Auflagensatzes fachlich bestätigt; Modalität bleibt am kanonischen Fakt."
+    },
+    {
+      "assertion_id": "cla-db8a359b1484dd45",
+      "class_id": "jrc:F112",
+      "requirement_id": "req-f02417514a4bc30e",
+      "fact_id": "fact-4c3d86690f885f73",
+      "measure_ids": [
+        "by-2014-n22-2015"
+      ],
+      "subject": {
+        "id": "fertiliser_application",
+        "label": "Düngemittel ausbringen",
+        "normalized": {
+          "version": "1",
+          "status": "decomposed",
+          "topic": "fertilisation",
+          "action": "fertilise"
+        },
+        "items": [
+          {
+            "id": "mineral_fertilizer",
+            "label": "Mineraldünger ausbringen",
+            "normalized": {
+              "version": "1",
+              "status": "decomposed",
+              "topic": "fertilisation",
+              "action": "fertilise"
+            }
+          },
+          {
+            "id": "organic_fertilizer",
+            "label": "Organische Düngemittel ausbringen",
+            "normalized": {
+              "version": "1",
+              "status": "decomposed",
+              "topic": "fertilisation",
+              "action": "fertilise"
+            }
+          }
+        ]
+      },
+      "operator": "prohibited",
+      "modality": "prohibition",
+      "conditional": false,
+      "exception_status": "documented",
+      "exception_labels": [
+        "Festmist",
+        "Kalkung"
+      ],
+      "source_refs": [
+        "a-82afaf9115ff836f"
+      ],
+      "decision": "Quellenbezug und Tätigkeit anhand des geprüften Auflagensatzes fachlich bestätigt; Modalität bleibt am kanonischen Fakt."
+    },
+    {
+      "assertion_id": "cla-ea7cd75e6b50aab0",
+      "class_id": "jrc:F112",
+      "requirement_id": "req-fff9d3813227e657",
+      "fact_id": "fact-4fa85705765d214a",
+      "measure_ids": [
+        "by-2023-p21"
+      ],
+      "subject": {
+        "id": "fertilizer",
+        "label": "Düngemittel ausbringen",
+        "normalized": {
+          "version": "1",
+          "status": "decomposed",
+          "topic": "fertilisation",
+          "action": "fertilise"
+        }
+      },
+      "operator": "prohibited",
+      "modality": "prohibition",
+      "conditional": false,
+      "exception_status": "documented",
+      "exception_labels": [
+        "Kalkung"
+      ],
+      "source_refs": [
+        "a-ef996baff0c34435"
+      ],
+      "decision": "Quellenbezug und Tätigkeit anhand des geprüften Auflagensatzes fachlich bestätigt; Modalität bleibt am kanonischen Fakt."
+    },
+    {
+      "assertion_id": "cla-0dfe497417113e8e",
+      "class_id": "jrc:F113",
+      "requirement_id": "req-36e736995f369c25",
+      "fact_id": "fact-8df2b2354c6e3bb9",
+      "measure_ids": [
+        "by-2023-k18"
+      ],
+      "subject": {
+        "id": "fertilizer",
+        "label": "Düngemittel ausbringen",
+        "normalized": {
+          "version": "1",
+          "status": "decomposed",
+          "topic": "fertilisation",
+          "action": "fertilise"
+        }
+      },
+      "operator": "prohibited",
+      "modality": "prohibition",
+      "conditional": false,
+      "exception_status": "documented",
+      "exception_labels": [
+        "Kalkung"
+      ],
+      "source_refs": [
+        "a-7bf45fbe680f2d78"
+      ],
+      "decision": "Quellenbezug und Tätigkeit anhand des geprüften Auflagensatzes fachlich bestätigt; Modalität bleibt am kanonischen Fakt."
+    },
+    {
+      "assertion_id": "cla-4cf24e58ae69a452",
+      "class_id": "jrc:F113",
+      "requirement_id": "req-37c05a03ffdec788",
+      "fact_id": "fact-23a1be33948d12a0",
+      "measure_ids": [
+        "by-2007-a24-2012"
+      ],
+      "subject": {
+        "id": "fertilizer",
+        "label": "Düngemittel ausbringen",
+        "normalized": {
+          "version": "1",
+          "status": "decomposed",
+          "topic": "fertilisation",
+          "action": "fertilise"
+        }
+      },
+      "operator": "prohibited",
+      "modality": "prohibition",
+      "conditional": false,
+      "exception_status": "documented",
+      "exception_labels": [
+        "Kalkung"
+      ],
+      "source_refs": [
+        "a-4ff550d3f2d167a5"
+      ],
+      "decision": "Quellenbezug und Tätigkeit anhand des geprüften Auflagensatzes fachlich bestätigt; Modalität bleibt am kanonischen Fakt."
+    },
+    {
+      "assertion_id": "cla-8cea9d24e62297ec",
+      "class_id": "jrc:F113",
+      "requirement_id": "req-85dad8f92ed95b86",
+      "fact_id": "fact-b652e6b41a2fbfdb",
+      "measure_ids": [
+        "by-2014-b30-2015"
+      ],
+      "subject": {
+        "id": "fertilizer",
+        "label": "Düngemittel ausbringen",
+        "normalized": {
+          "version": "1",
+          "status": "decomposed",
+          "topic": "fertilisation",
+          "action": "fertilise"
+        }
+      },
+      "operator": "prohibited",
+      "modality": "prohibition",
+      "conditional": false,
+      "exception_status": "documented",
+      "exception_labels": [
+        "Kalkung"
+      ],
+      "source_refs": [
+        "a-f652330d87491260"
+      ],
+      "decision": "Quellenbezug und Tätigkeit anhand des geprüften Auflagensatzes fachlich bestätigt; Modalität bleibt am kanonischen Fakt."
+    },
+    {
+      "assertion_id": "cla-804cf35594eed86f",
+      "class_id": "jrc:F113",
+      "requirement_id": "req-d02aaf1cdb97d626",
+      "fact_id": "fact-1e70e5d35029094c",
+      "measure_ids": [
+        "by-2023-p23"
+      ],
+      "subject": {
+        "id": "fertiliser_application",
+        "label": "Düngemittel ausbringen",
+        "normalized": {
+          "version": "1",
+          "status": "decomposed",
+          "topic": "fertilisation",
+          "action": "fertilise"
+        },
+        "items": [
+          {
+            "id": "mineral_fertilizer",
+            "label": "Mineraldünger ausbringen",
+            "normalized": {
+              "version": "1",
+              "status": "decomposed",
+              "topic": "fertilisation",
+              "action": "fertilise"
+            }
+          },
+          {
+            "id": "organic_fertilizer",
+            "label": "Organische Düngemittel ausbringen",
+            "normalized": {
+              "version": "1",
+              "status": "decomposed",
+              "topic": "fertilisation",
+              "action": "fertilise"
+            }
+          }
+        ]
+      },
+      "operator": "prohibited",
+      "modality": "prohibition",
+      "conditional": false,
+      "exception_status": "documented",
+      "exception_labels": [
+        "Kalkung"
+      ],
+      "source_refs": [
+        "a-bd4f16f4845a30d9"
+      ],
+      "decision": "Quellenbezug und Tätigkeit anhand des geprüften Auflagensatzes fachlich bestätigt; Modalität bleibt am kanonischen Fakt."
+    },
+    {
+      "assertion_id": "cla-6f52f36cdac0c9e2",
+      "class_id": "jrc:F113",
+      "requirement_id": "req-fff9d3813227e657",
+      "fact_id": "fact-4fa85705765d214a",
+      "measure_ids": [
+        "by-2023-p21"
+      ],
+      "subject": {
+        "id": "fertilizer",
+        "label": "Düngemittel ausbringen",
+        "normalized": {
+          "version": "1",
+          "status": "decomposed",
+          "topic": "fertilisation",
+          "action": "fertilise"
+        }
+      },
+      "operator": "prohibited",
+      "modality": "prohibition",
+      "conditional": false,
+      "exception_status": "documented",
+      "exception_labels": [
+        "Kalkung"
+      ],
+      "source_refs": [
+        "a-ef996baff0c34435"
+      ],
+      "decision": "Quellenbezug und Tätigkeit anhand des geprüften Auflagensatzes fachlich bestätigt; Modalität bleibt am kanonischen Fakt."
+    },
+    {
+      "assertion_id": "cla-688e0510e2e21342",
+      "class_id": "jrc:F11X",
+      "requirement_id": "req-2eb7b4ff514c664d",
+      "fact_id": "fact-3f808430be38d652",
+      "measure_ids": [
+        "by-2023-p11"
+      ],
+      "subject": {
+        "id": "fertilizer",
+        "label": "Düngemittel ausbringen",
+        "normalized": {
+          "version": "1",
+          "status": "decomposed",
+          "topic": "fertilisation",
+          "action": "fertilise"
+        }
+      },
+      "operator": "prohibited",
+      "modality": "prohibition",
+      "conditional": false,
+      "exception_status": "documented",
+      "exception_labels": [
+        "Schwefeldüngung mit im Ökolandbau zugelassenem mineralischem Ergänzungsdünger"
+      ],
+      "source_refs": [
+        "a-7b1603d1cad8e50a",
+        "a-ff7374ad281139e0"
+      ],
+      "decision": "Quellenbezug und Tätigkeit anhand des geprüften Auflagensatzes fachlich bestätigt; Modalität bleibt am kanonischen Fakt."
+    },
+    {
+      "assertion_id": "cla-73e17795610ce224",
+      "class_id": "jrc:F11X",
+      "requirement_id": "req-7bc51d14c04c2589",
+      "fact_id": "fact-8df7b213408aea09",
+      "measure_ids": [
+        "by-2007-z11-2012"
+      ],
+      "subject": {
+        "id": "fertilizer",
+        "label": "Düngemittel ausbringen",
+        "normalized": {
+          "version": "1",
+          "status": "decomposed",
+          "topic": "fertilisation",
+          "action": "fertilise"
+        }
+      },
+      "operator": "prohibited",
+      "modality": "prohibition",
+      "conditional": false,
+      "exception_status": "reviewed_none",
+      "exception_labels": [],
+      "source_refs": [
+        "fact-a-8ace38afbee3dbab"
+      ],
+      "decision": "Quellenbezug und Tätigkeit anhand des geprüften Auflagensatzes fachlich bestätigt; Modalität bleibt am kanonischen Fakt."
+    },
+    {
+      "assertion_id": "cla-b512286939d736aa",
+      "class_id": "jrc:F11X",
+      "requirement_id": "req-822c48df15d19822",
+      "fact_id": "fact-fbd0ed4d22aa3505",
+      "measure_ids": [
+        "by-2014-n11-2015"
+      ],
+      "subject": {
+        "id": "fertilizer",
+        "label": "Düngemittel ausbringen",
+        "normalized": {
+          "version": "1",
+          "status": "decomposed",
+          "topic": "fertilisation",
+          "action": "fertilise"
+        }
+      },
+      "operator": "prohibited",
+      "modality": "prohibition",
+      "conditional": false,
+      "exception_status": "reviewed_none",
+      "exception_labels": [],
+      "source_refs": [
+        "fact-a-bdfe1e7c31e25e34"
+      ],
+      "decision": "Quellenbezug und Tätigkeit anhand des geprüften Auflagensatzes fachlich bestätigt; Modalität bleibt am kanonischen Fakt."
+    },
+    {
+      "assertion_id": "cla-75d04fb33cbf712d",
+      "class_id": "jrc:G21",
+      "requirement_id": "req-1f29bfab6b892e0e",
+      "fact_id": "fact-v10-24c31be6ca5e2c4a",
+      "measure_ids": [
+        "by-2014-f26-2015",
+        "by-2014-h26-2015"
+      ],
+      "subject": {
+        "id": "mowing_frequency",
+        "label": "Mahd und Abfuhr je Verpflichtungsjahr",
+        "normalized": {
+          "version": "1",
+          "status": "decomposed",
+          "topic": "mowing",
+          "property": "frequency"
+        }
+      },
+      "operator": "gte",
+      "modality": "obligation",
+      "conditional": false,
+      "exception_status": "unreviewed",
+      "exception_labels": [],
+      "source_refs": [
+        "a-d1b9aad606a3cdf1"
+      ],
+      "decision": "Quellenbezug und Tätigkeit anhand des geprüften Auflagensatzes fachlich bestätigt; Modalität bleibt am kanonischen Fakt."
+    },
+    {
+      "assertion_id": "cla-615d969fd532beb5",
+      "class_id": "jrc:G21",
+      "requirement_id": "req-1f29bfab6b892e0e",
+      "fact_id": "fact-v10-cb7037cb24dbb3f0",
+      "measure_ids": [
+        "by-2014-f26-2015",
+        "by-2014-h26-2015"
+      ],
+      "subject": {
+        "id": "mowing_and_removal",
+        "label": "Mähen und Mähgut abfahren",
+        "normalized": {
+          "version": "1",
+          "status": "decomposed",
+          "topic": "mowing",
+          "action": "mow"
+        },
+        "items": [
+          {
+            "id": "mowing",
+            "label": "Mähen",
+            "normalized": {
+              "version": "1",
+              "status": "decomposed",
+              "topic": "mowing",
+              "action": "mow"
+            }
+          },
+          {
+            "id": "biomass_removal",
+            "label": "Mähgut abfahren",
+            "normalized": {
+              "version": "1",
+              "status": "decomposed",
+              "topic": "mowing",
+              "action": "remove_cuttings"
+            }
+          }
+        ]
+      },
+      "operator": "required",
+      "modality": "obligation",
+      "conditional": false,
+      "exception_status": "unreviewed",
+      "exception_labels": [],
+      "source_refs": [
+        "a-d1b9aad606a3cdf1"
+      ],
+      "decision": "Quellenbezug und Tätigkeit anhand des geprüften Auflagensatzes fachlich bestätigt; Modalität bleibt am kanonischen Fakt."
+    },
+    {
+      "assertion_id": "cla-ab81122bbb854f2c",
+      "class_id": "jrc:G221",
+      "requirement_id": "req-1f29bfab6b892e0e",
+      "fact_id": "fact-v10-24c31be6ca5e2c4a",
+      "measure_ids": [
+        "by-2014-f26-2015",
+        "by-2014-h21-2015",
+        "by-2014-h22-2015",
+        "by-2014-h23-2015",
+        "by-2014-h24-2015",
+        "by-2014-h25-2015",
+        "by-2014-h26-2015"
+      ],
+      "subject": {
+        "id": "mowing_frequency",
+        "label": "Mahd und Abfuhr je Verpflichtungsjahr",
+        "normalized": {
+          "version": "1",
+          "status": "decomposed",
+          "topic": "mowing",
+          "property": "frequency"
+        }
+      },
+      "operator": "gte",
+      "modality": "obligation",
+      "conditional": false,
+      "exception_status": "unreviewed",
+      "exception_labels": [],
+      "source_refs": [
+        "a-d1b9aad606a3cdf1"
+      ],
+      "decision": "Quellenbezug und Tätigkeit anhand des geprüften Auflagensatzes fachlich bestätigt; Modalität bleibt am kanonischen Fakt."
+    },
+    {
+      "assertion_id": "cla-32f7ba99f1567931",
+      "class_id": "jrc:G221",
+      "requirement_id": "req-1f29bfab6b892e0e",
+      "fact_id": "fact-v10-cb7037cb24dbb3f0",
+      "measure_ids": [
+        "by-2014-f22-2015",
+        "by-2014-f23-2015",
+        "by-2014-f24-2015",
+        "by-2014-f25-2015"
+      ],
+      "subject": {
+        "id": "mowing_and_removal",
+        "label": "Mähen und Mähgut abfahren",
+        "normalized": {
+          "version": "1",
+          "status": "decomposed",
+          "topic": "mowing",
+          "action": "mow"
+        },
+        "items": [
+          {
+            "id": "mowing",
+            "label": "Mähen",
+            "normalized": {
+              "version": "1",
+              "status": "decomposed",
+              "topic": "mowing",
+              "action": "mow"
+            }
+          },
+          {
+            "id": "biomass_removal",
+            "label": "Mähgut abfahren",
+            "normalized": {
+              "version": "1",
+              "status": "decomposed",
+              "topic": "mowing",
+              "action": "remove_cuttings"
+            }
+          }
+        ]
+      },
+      "operator": "required",
+      "modality": "obligation",
+      "conditional": false,
+      "exception_status": "unreviewed",
+      "exception_labels": [],
+      "source_refs": [
+        "a-d1b9aad606a3cdf1"
+      ],
+      "decision": "Quellenbezug und Tätigkeit anhand des geprüften Auflagensatzes fachlich bestätigt; Modalität bleibt am kanonischen Fakt."
+    },
+    {
+      "assertion_id": "cla-3e458d4180c88535",
+      "class_id": "jrc:G221",
+      "requirement_id": "req-1f29bfab6b892e0e",
+      "fact_id": "fact-v10-cb7037cb24dbb3f0",
+      "measure_ids": [
+        "by-2014-f26-2015",
+        "by-2014-h21-2015",
+        "by-2014-h22-2015",
+        "by-2014-h23-2015",
+        "by-2014-h24-2015",
+        "by-2014-h25-2015",
+        "by-2014-h26-2015"
+      ],
+      "subject": {
+        "id": "mowing_and_removal",
+        "label": "Mähen und Mähgut abfahren",
+        "normalized": {
+          "version": "1",
+          "status": "decomposed",
+          "topic": "mowing",
+          "action": "mow"
+        },
+        "items": [
+          {
+            "id": "mowing",
+            "label": "Mähen",
+            "normalized": {
+              "version": "1",
+              "status": "decomposed",
+              "topic": "mowing",
+              "action": "mow"
+            }
+          },
+          {
+            "id": "biomass_removal",
+            "label": "Mähgut abfahren",
+            "normalized": {
+              "version": "1",
+              "status": "decomposed",
+              "topic": "mowing",
+              "action": "remove_cuttings"
+            }
+          }
+        ]
+      },
+      "operator": "required",
+      "modality": "obligation",
+      "conditional": false,
+      "exception_status": "unreviewed",
+      "exception_labels": [],
+      "source_refs": [
+        "a-d1b9aad606a3cdf1"
+      ],
+      "decision": "Quellenbezug und Tätigkeit anhand des geprüften Auflagensatzes fachlich bestätigt; Modalität bleibt am kanonischen Fakt."
+    },
+    {
+      "assertion_id": "cla-8330d28f2379d035",
+      "class_id": "jrc:G221",
+      "requirement_id": "req-a6f18ce66c35ebf0",
+      "fact_id": "fact-9c0a58a4bc7f4919",
+      "measure_ids": [
+        "by-2007-g21-2012",
+        "by-2007-g22-2012",
+        "by-2007-g23-2012",
+        "by-2007-g24-2012",
+        "by-2007-g25-2012"
+      ],
+      "subject": {
+        "id": "mowing_and_removal",
+        "label": "Mähen und Mähgut abfahren",
+        "normalized": {
+          "version": "1",
+          "status": "decomposed",
+          "topic": "mowing",
+          "action": "mow"
+        },
+        "items": [
+          {
+            "id": "mowing",
+            "label": "Mähen",
+            "normalized": {
+              "version": "1",
+              "status": "decomposed",
+              "topic": "mowing",
+              "action": "mow"
+            }
+          },
+          {
+            "id": "biomass_removal",
+            "label": "Mähgut abfahren",
+            "normalized": {
+              "version": "1",
+              "status": "decomposed",
+              "topic": "mowing",
+              "action": "remove_cuttings"
+            }
+          }
+        ]
+      },
+      "operator": "required",
+      "modality": "obligation",
+      "conditional": false,
+      "exception_status": "unreviewed",
+      "exception_labels": [],
+      "source_refs": [
+        "a-fa466204471340c3"
+      ],
+      "decision": "Quellenbezug und Tätigkeit anhand des geprüften Auflagensatzes fachlich bestätigt; Modalität bleibt am kanonischen Fakt."
+    },
+    {
+      "assertion_id": "cla-e40f45d31d678cac",
+      "class_id": "jrc:G221",
+      "requirement_id": "req-a6f18ce66c35ebf0",
+      "fact_id": "fact-9c0a58a4bc7f4919",
+      "measure_ids": [
+        "by-2007-e22-2012",
+        "by-2007-e23-2012",
+        "by-2007-e24-2012",
+        "by-2007-e25-2012"
+      ],
+      "subject": {
+        "id": "mowing_and_removal",
+        "label": "Mähen und Mähgut abfahren",
+        "normalized": {
+          "version": "1",
+          "status": "decomposed",
+          "topic": "mowing",
+          "action": "mow"
+        },
+        "items": [
+          {
+            "id": "mowing",
+            "label": "Mähen",
+            "normalized": {
+              "version": "1",
+              "status": "decomposed",
+              "topic": "mowing",
+              "action": "mow"
+            }
+          },
+          {
+            "id": "biomass_removal",
+            "label": "Mähgut abfahren",
+            "normalized": {
+              "version": "1",
+              "status": "decomposed",
+              "topic": "mowing",
+              "action": "remove_cuttings"
+            }
+          }
+        ]
+      },
+      "operator": "required",
+      "modality": "obligation",
+      "conditional": false,
+      "exception_status": "unreviewed",
+      "exception_labels": [],
+      "source_refs": [
+        "a-fa466204471340c3"
+      ],
+      "decision": "Quellenbezug und Tätigkeit anhand des geprüften Auflagensatzes fachlich bestätigt; Modalität bleibt am kanonischen Fakt."
+    },
+    {
+      "assertion_id": "cla-08c9729861b10e50",
+      "class_id": "jrc:G221",
+      "requirement_id": "req-a6f18ce66c35ebf0",
+      "fact_id": "fact-v10-3f18bc391418ccbe",
+      "measure_ids": [
+        "by-2007-g21-2012",
+        "by-2007-g22-2012",
+        "by-2007-g23-2012",
+        "by-2007-g24-2012",
+        "by-2007-g25-2012"
+      ],
+      "subject": {
+        "id": "mowing_frequency",
+        "label": "Mahd und Abfuhr je Verpflichtungsjahr",
+        "normalized": {
+          "version": "1",
+          "status": "decomposed",
+          "topic": "mowing",
+          "property": "frequency"
+        }
+      },
+      "operator": "gte",
+      "modality": "obligation",
+      "conditional": false,
+      "exception_status": "unreviewed",
+      "exception_labels": [],
+      "source_refs": [
+        "a-fa466204471340c3"
+      ],
+      "decision": "Quellenbezug und Tätigkeit anhand des geprüften Auflagensatzes fachlich bestätigt; Modalität bleibt am kanonischen Fakt."
+    },
+    {
+      "assertion_id": "cla-dedc04b66cf70503",
+      "class_id": "jrc:W11",
+      "requirement_id": "req-7d6f2db537f04f0e",
+      "fact_id": "fact-v10-dfd741ce5967965d",
+      "measure_ids": [
+        "by-2007-a35-2012"
+      ],
+      "subject": {
+        "id": "blanket_pesticide_application",
+        "label": "Flächendeckenden chemischen Pflanzenschutz einsetzen",
+        "normalized": {
+          "version": "1",
+          "status": "decomposed",
+          "topic": "plant_protection",
+          "action": "apply_pesticides"
+        }
+      },
+      "operator": "prohibited",
+      "modality": "prohibition",
+      "conditional": false,
+      "exception_status": "documented",
+      "exception_labels": [
+        "Einzelpflanzenbehandlung"
+      ],
+      "source_refs": [
+        "a-c377fff109dfa055"
+      ],
+      "decision": "Quellenbezug und Tätigkeit anhand des geprüften Auflagensatzes fachlich bestätigt; Modalität bleibt am kanonischen Fakt."
+    }
+  ],
+  "manual_findings": [
+    {
+      "topic": "F112/F113 und allgemeine Düngeverbote",
+      "decision": "confirmed",
+      "detail": "Neu erzeugte Faktbezüge erweitern keine Hauptklassifikation auf Verdacht. F112/F113 werden nur für bereits entsprechend zugeordnete Maßnahmen erzeugt. Mineral-/Organik-Gruppen werden über subject.items getrennt gelesen. Generische, V10-geprüfte Verbotsfakten dürfen an bereits quellengeprüfte Hauptcodes anbinden; aus generischem Düngungstext entsteht keine neue spezifische Hauptzuordnung."
+    },
+    {
+      "topic": "Grenzen F11X",
+      "decision": "confirmed",
+      "detail": "Nur Z21 und G26 (2012) wechseln zu F11X. Kalkung, erlaubte Hüteschafbeweidung, Festmist sowie auf Verpflichtungsjahre 2–5 begrenzte Verbote werden als konkrete Einschränkungen behandelt; sie werden nicht allein aufgrund des Wortes jegliche zu einem vollständigen Düngeausschluss umklassifiziert."
+    },
+    {
+      "topic": "P22-Gruppenfakt",
+      "decision": "confirmed",
+      "requirement_id": "req-9020741d4d3e7da7",
+      "fact_id": "fact-379760478b782ec7",
+      "source_refs": [
+        "a-35a5f46952540681"
+      ],
+      "detail": "Mineral- und organische Dünger teilen ein Verbot. Festmist von Huf-/Klauentieren gehört zum organischen Gegenstand; Kalkung trägt conditional=true. Eine Ausnahme von einem Gegenstand wird nicht in eine eigenständige allgemeine Erlaubnis umgedeutet."
+    },
+    {
+      "topic": "F112-Ausnahmefacette",
+      "decision": "confirmed",
+      "detail": "Die endgültige Engine-Inventur enthält Festmist (4), Festmist von Huf-/Klauentieren (2), Kalkung (14), mineralische Ergänzungsdünger im Ökolandbau (7) und weitere belegte Einträge. Keine dokumentierten Ausnahmen trifft genau 2 geprüfte Z10/Z20-Übersichten. Alte Z12/Z22 erhalten durch die explizite mineralisch-organische Faktgruppe keine fälschliche Ohne-Ausnahme-Einstufung."
+    },
+    {
+      "topic": "Nachsaat und Umwandlung",
+      "decision": "confirmed",
+      "detail": "G24 behält Verbotsbezüge ohne erfundene Nachsaatverfahren. Der falsche Erneuerungsbezug unter G27 wurde entfernt; echte Acker-Grünland-Umwandlung und Rückumwandlungsverbot bleiben getrennte Praxisbezüge. G27 besitzt deshalb keine irreführende neue Tätigkeit Grünland erneuern."
+    },
+    {
+      "topic": "Neue Tätigkeitswerte",
+      "decision": "confirmed",
+      "detail": "Alle neu erzeugten JRC-Tätigkeitsbegriffe sind Düngen, Mähen, Mähgut abfahren und Pflanzenschutzmittel einsetzen. Chemisch bleibt ein Verfahren. Keine neue Tierart, keine aus Verboten abgeleitete Verpflichtung und keine Verwaltungsfrist als fachfremde Tätigkeit wurden durch die geprüfte Deltaerzeugung eingeführt."
+    },
+    {
+      "topic": "Änderungen außerhalb der 68 Auflagen",
+      "decision": "confirmed",
+      "detail": "254 Assertion-Updates ergänzen ausschließlich bereits im Datenbestand vorhandene Kontextbelege. Die zugrunde liegenden Fakten, Maßnahmenzuordnungen, Codes, Begriffe und Regelzweige bleiben unverändert. Bei 20 weiteren Assertion-Updates aus 7 geprüften Auflagen ersetzt die vollständig geprüfte Originalquelle einen früheren atomaren Teilbeleg; die Originalannotation selbst bleibt erhalten."
+    }
+  ],
+  "non_blocking_limits": [
+    {
+      "topic": "Gemeinsame Auflagen",
+      "detail": "Die korrigierten Hauptcodes von Z21/G26 sind über die Codefilter auffindbar. Ihr gemeinsamer Düngeabsatz hat jedoch unverändert scope=common. Er erzeugt deshalb keine direkten Praxisfacetten oder reviewed_none-Ausnahmefacetten. Die Trennung zwischen gemeinsamen Auflagen und maßnahmeneigenen/immediate-parent-Fakten bleibt absichtlich strikt."
+    },
+    {
+      "topic": "Rekonstruktionsgrenzen",
+      "detail": "conditional=true kennzeichnet Voraussetzungen, ohne seltene Sonderbedingungen vollständig zu strukturieren. Partial und unreviewed bleiben echte Grenzen, kein Beleg für das Fehlen weiterer Ausnahmen."
+    },
+    {
+      "topic": "Prüfumfang",
+      "detail": "Der gesamte erzeugte Index wurde auf Referenzen, Deltas und direkte/Eltern-Geltung geprüft. Die fachliche Quellenprüfung konzentriert sich auf die dokumentierten 68 Auflagen und ergänzende G24/G27-Stellen; sie ist keine neue Volllektüre aller Original-PDFs. Die übrigen häufigen Kategorien sind in classification_filter_review.json mit Beständen und angebotenen Werten dokumentiert."
+    },
+    {
+      "topic": "Laufzeitprüfung",
+      "detail": "Dieser Bericht bewertet Daten und generierten Index. Browserbedienung, JSON-Segmenthervorhebung und UI-Regressionen werden getrennt durch die jeweiligen Implementierungs- und Gesamtprüfungen belegt."
+    }
+  ],
+  "issues": [],
+  "related_reports": [
+    "data_review_report.json",
+    "classification_filter_review.json",
+    "independent_index_delta.json"
+  ]
+}

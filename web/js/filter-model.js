@@ -151,6 +151,23 @@ export function createFilterEngine({norm, valueSatisfies, constraintUnit, labels
       const linked=facets.filter(c=>c.fact_id===fact.id);
       if (linked.length) for (const facet of linked) { used.add(facet); records.push(makeRecord(req,fact,facet)); }
       else records.push(makeRecord(req,fact));
+      // A compound action applies independently to every explicitly named
+      // subject. The group remains canonical; these are search views of its
+      // members, not new facts or implicit cross-products with other actions.
+      for(const item of fact.subject?.items||[]){
+        if(!item?.id||!item.label)continue;
+        records.push(makeRecord(req,{...fact,subject:item,context:item.label}));
+      }
+      // A documented material exception is not promoted to an unconditional
+      // permission. Generic condition filters can still locate its own label.
+      if(fact.exception_status==='documented')for(const exception of fact.exceptions||[]){
+        if(!exception?.id||!exception.label)continue;
+        const label=[exception.label,exception.qualifier].filter(Boolean).join(' ');
+        records.push(makeRecord(req,{id:fact.id,kind:'category',modality:'exception',
+          subject:{id:exception.id,label,normalized:{topic:fact.subject?.normalized?.topic||'other'}},
+          context:label,conditional:exception.conditional===true,evidence:exception.evidence,
+          applies_to:fact.applies_to}));
+      }
     }
     for (const facet of facets) if (!used.has(facet)) records.push(makeRecord(req,null,facet));
     const animal=animalRecord(req,req); if (animal) records.push(animal);

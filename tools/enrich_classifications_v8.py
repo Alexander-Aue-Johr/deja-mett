@@ -535,7 +535,9 @@ def csp_classification(measure, reqs, scopes, annotations, *, species_resolver=f
 
 
 def build_extensions(root=ROOT, source_path=None, *, expected_requirements_sha256=REQUIREMENTS_V7_SHA256,
-                     species_resolver=fact_species, reviewed_fact_ids=frozenset(), csp_additions=None):
+                     species_resolver=fact_species, reviewed_fact_ids=frozenset(), csp_additions=None,
+                     fact_terms_builder=fact_terms, jrc_matcher=jrc_fact_matches,
+                     facet_fact_resolver=related_facts):
     root = Path(root); base=root/'data'
     req_bytes=(base/'requirements.json').read_bytes()
     requirements_sha256=hashlib.sha256(req_bytes).hexdigest()
@@ -570,10 +572,10 @@ def build_extensions(root=ROOT, source_path=None, *, expected_requirements_sha25
     skipped_facts={}
     def add(scheme,class_id,measure,requirement=None,fact=None,terms=None,refs=None,rationale=None):
         rid=requirement['id'] if requirement else None; fid=fact['id'] if fact else None
-        facets=related_facts(requirement,fid) if fact else []
+        facets=facet_fact_resolver(requirement,fid) if fact else []
         facets=[id_ for id_ in facets if fact_applies(next(f for f in requirement['structured']['facts'] if f['id']==id_),measure)]
         # Roles stay on source facts. Terms add retrieval concepts, never claims.
-        terms=terms if terms is not None else fact_terms(fact,requirement,vocabulary,species_resolver=species_resolver) if fact else {}
+        terms=terms if terms is not None else fact_terms_builder(fact,requirement,vocabulary,species_resolver=species_resolver) if fact else {}
         allowed_species=(CSP_SPECIES if scheme=='jrc_csp' else CAPRI_SPECIES if scheme=='capri' else {}).get(class_id.rsplit(':',1)[-1])
         if allowed_species is not None and terms.get('species'):
             terms=copy.deepcopy(terms)
@@ -625,13 +627,13 @@ def build_extensions(root=ROOT, source_path=None, *, expected_requirements_sha25
                     continue
                 for scheme,cid in classes:
                     code=cid.rsplit(':',1)[-1]
-                    matches=jrc_fact_matches(code,fact,req) if scheme=='jrc' else category_fact_matches(code,fact,req,scheme,species_resolver=species_resolver)
+                    matches=jrc_matcher(code,fact,req) if scheme=='jrc' else category_fact_matches(code,fact,req,scheme,species_resolver=species_resolver)
                     if matches:
                         add(scheme,cid,measure,req,fact,refs=classification_evidence(measure,scheme,cid),
                             rationale='Fachlich passender Einzelfakt im ausdrücklich direkten oder unmittelbaren Eltern-Kontext der Maßnahme; die ursprüngliche Modalität bleibt erhalten.')
                 if has_grass:
                     for code in ('G24','G2X'):
-                        if jrc_fact_matches(code,fact,req):
+                        if jrc_matcher(code,fact,req):
                             add('jrc','jrc:'+code,measure,req,fact,refs=classification_evidence(measure,'jrc_csp','jrc-csp:GRAS'),
                                 rationale='Bezug auf die offizielle JRC-Grünlandpraxis; auch ein Verbot oder eine Erlaubnis ist ein Praxisbezug und keine positive Hauptklassifikation.')
     items=sorted(assertions.values(),key=lambda a:(a['scheme'],a['class_id'],a.get('requirement_id',''),a.get('fact_id',''),a['id']))

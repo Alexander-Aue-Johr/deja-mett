@@ -5,6 +5,8 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import * as model from '../web/js/model.js';
 import * as locator from '../web/js/detail-locator.js';
+import * as classificationConfig from '../web/js/classification-model.js';
+import * as factSegments from '../web/js/fact-segments.js';
 
 const input = JSON.parse(fs.readFileSync(new URL('../web/data/catalog.json', import.meta.url), 'utf8'));
 input.vocabularies = JSON.parse(fs.readFileSync(new URL('../data/vocabularies.json', import.meta.url), 'utf8'));
@@ -27,9 +29,9 @@ function node(name) {
 const browserLocation = {hash: '#measures'};
 const historyURLs = [];
 const context = vm.createContext({
-  ...model, ...locator, h: model.escapeHTML, URLSearchParams, console,
+  ...model, ...locator, ...classificationConfig, ...factSegments, h: model.escapeHTML, URLSearchParams, console,
   setTimeout() {return 1;}, clearTimeout() {}, catalogInput: input,
-  document: {getElementById: node, querySelector(selector) {
+  document: {getElementById: node, querySelectorAll() {return [];}, querySelector(selector) {
     return ['.combo-filters', '.filter-panel', '[data-filter="edition"]'].includes(selector) ? node(selector) : null;
   }},
   window: {addEventListener() {}, scrollTo() {}}, location: browserLocation,

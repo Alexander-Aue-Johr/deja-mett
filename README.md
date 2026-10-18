@@ -4,9 +4,13 @@ Ein lokales Dashboard zum Erkunden, Vergleichen und Nachvollziehen von Agrarumwe
 
 Das Projekt enthält die Anwendung, die bearbeitbaren Daten, alle 18 Original-PDFs und den PDF-Viewer. Für den normalen Betrieb werden keine Pakete nachgeladen. Ein aktueller Desktop-Browser und Python 3.10 oder neuer genügen. Node.js ist ausschließlich für die mitgelieferten Entwicklertests erforderlich.
 
-Die Änderungen dieser Überarbeitung stehen in [docs/AENDERUNGEN_V9.md](docs/AENDERUNGEN_V9.md). Der durchsuchbare Filterabgleich mit Einzelfallbegründungen (Git-Historie) vergleicht Tier-/Auflagenfilter mit allen 14 JRC-CSP- und 14 CAPRI-Kategorien, einschließlich Vorher-/Nachher-Listen und Originalbelegen. Das Modell, die Bedienung und die Pflege der Klassifikationsfacetten erklärt weiterhin [docs/KLASSIFIKATIONEN_UND_FACETTEN_V8.md](docs/KLASSIFIKATIONEN_UND_FACETTEN_V8.md). Die Subject-Rollen aus V7 bleiben in [docs/BEZUEGE_UND_FILTER_V7.md](docs/BEZUEGE_UND_FILTER_V7.md), die quellenbasierte Bereinigung in docs/DATENBEREINIGUNG_V6.md (Git-Historie) und der vollständige PDF-Seitenabgleich in docs/DATENPRUEFUNG_V5.md (Git-Historie) dokumentiert.
+Die aktuelle Überarbeitung **V10** ist im durchsuchbaren Änderungs- und Prüfbericht (Git-Historie) dokumentiert. Er enthält alle 68 Auflagenkorrekturen, die Relevanzprüfung aller 85 Klassifikationskategorien, konkrete Filterergebnisse und Begründungen für unveränderte Zuordnungen. Der Filterabgleich V9 (Git-Historie), das [Klassifikationsmodell V8](docs/KLASSIFIKATIONEN_UND_FACETTEN_V8.md) und die früheren Quellenprüfungen bleiben als Historie erhalten.
 
-**Version 9:** **Tierart Ziege ODER Schaf** und **JRC-CSP SHGT** finden jetzt exakt dieselben **19 Maßnahmenfassungen**. Quellengeprüfte Ergänzungen schließen fehlende Tierattribute und Kategorien; 76 Fassungen erhalten insgesamt 145 zusätzliche CAPRI-/JRC-CSP-Zuordnungen. Vierzehn vorhandene Auflagensätze sind gezielt korrigiert, darunter die echte Alternative **Mahd ODER Hüteschafhaltung** bei A24/B30 und die auf B57/H28/W07 begrenzte Streuobst-Sanktionsdefinition. Die Auflagentexte, Original-PDFs, Quellengeometrie, IDs und Kombinationen bleiben erhalten. Begründete Unterschiede zwischen Tier-/Auflagenbezug und positivem Fördergegenstand werden nicht durch pauschale Umklassifizierung verdeckt.
+**Version 10:** Fakten erscheinen als zusammengehörige, dezent unterteilte Chips. Ein Klick auf ein Teilsegment öffnet den kanonischen Gesamtfakt im JSON und hebt genau dessen Teilfeld hervor. Hover und Tastaturfokus wechseln die Markierung im bereits geöffneten Fakt. Die zusätzlichen Klassifikationsfilter verwenden Checkboxen und fachlich passende Eigenschaften; die JRC-Suche schließt standardmäßig Unterkategorien ein und lässt sich auf direkte Zuordnungen begrenzen. Kleine Code-Tags zeigen die drei Klassifikationssysteme auch in der Ergebnisliste.
+
+**Datenprüfung V10:** 68 Auflagen wurden gezielt an ihren Originalbelegen überarbeitet; 29 fehlende Fakten ergänzt. 17 Fakten gruppieren gemeinsam geregelte Gegenstände, ohne deren Operator oder Modalität zu vervielfachen. Dokumentierte Ausnahmen, geprüfte Abschnitte ohne dokumentierte Ausnahme und ungeprüfte Angaben bleiben unterscheidbar. Seltene Sonderbedingungen stehen weiterhin im Quelltext und sind mit `conditional: true` auffindbar. 25 der 27 Kategorien mit mehr als zehn Treffern besitzen mindestens eine belegte Verfeinerung auf höchstens zehn Treffer; G24 und G27 erhalten keine künstliche Unterteilung.
+
+**Weiterhin aus Version 9:** **Tierart Ziege ODER Schaf** und **JRC-CSP SHGT** finden jetzt exakt dieselben **19 Maßnahmenfassungen**. Quellengeprüfte Ergänzungen schließen fehlende Tierattribute und Kategorien; 76 Fassungen erhalten insgesamt 145 zusätzliche CAPRI-/JRC-CSP-Zuordnungen. Vierzehn vorhandene Auflagensätze sind gezielt korrigiert, darunter die echte Alternative **Mahd ODER Hüteschafhaltung** bei A24/B30 und die auf B57/H28/W07 begrenzte Streuobst-Sanktionsdefinition. Die Auflagentexte, Original-PDFs, Quellengeometrie, IDs und Kombinationen bleiben erhalten. Begründete Unterschiede zwischen Tier-/Auflagenbezug und positivem Fördergegenstand werden nicht durch pauschale Umklassifizierung verdeckt.
 
 **Weiterhin aus Version 8 enthalten:** Drei getrennte Klassifikationssysteme – **CAPRI – Modellkategorien**, **JRC – Landwirtschaftliche Praktiken** und **JRC-CSP – Flächen- und Tierkategorien** – bieten zusätzliche beleggebundene Filter. Ein Praxisbezug behält seine Bedeutung als Verpflichtung, Verbot, Erlaubnis oder Bedingung. Die beigefügte CSP-Liste mit ihren 14 Codes und Quellen ist integriert. **CSV exportieren** gibt die gesamte gefilterte Maßnahmenauswahl mit kurzen Spalten und den drei Code-Spalten aus.
 
@@ -18,7 +22,7 @@ Die Änderungen dieser Überarbeitung stehen in [docs/AENDERUNGEN_V9.md](docs/AE
 
 Die Funktionen aus V5 bleiben enthalten: **Diese Maßnahme**, **Direkter Parent** und **Gemeinsame Auflagen** stehen in getrennten Reitern. PDF-Markierungen führen zum konkreten Dashboarddetail zurück und öffnen dessen Reiter. PDF und gespeichertes JSON stehen in einem gemeinsam verstellbaren Quellenbereich zur Verfügung. Die Kopfzeile mit Bundesland, Periode und Maßnahme bleibt sichtbar. Sidebarbild, Schiefertextur und der Windows-Starttask mit Portabfrage bleiben erhalten.
 
-Der aktive Bestand enthält **3.570 strukturierte Fakten und 410 Regeln** in **1.827 Auflagen-/Kontexteinträgen**. **734 Einträge** besitzen numerische oder zeitliche Filterfacetten; Tätigkeiten und Kategorien lassen sich zusätzlich ohne Zahlenwert filtern. **26.339 aktive Maßnahmen-Auflagen-Verbindungen** haben einen ausdrücklichen Geltungsbereich. Die gesunkene Zahl von Faktenobjekten beruht vor allem auf der Ablösung doppelter Zusammenfassungen und variantenübergreifender Sammeltexte. Die korrekten Einzelbedingungen stehen an ihren tatsächlich zugehörigen Varianten.
+Der aktive Bestand enthält **3.599 strukturierte Fakten und 410 Regeln** in **1.827 Auflagen-/Kontexteinträgen**. **734 Einträge** besitzen numerische oder zeitliche Filterfacetten; Tätigkeiten und Kategorien lassen sich zusätzlich ohne Zahlenwert filtern. **26.339 aktive Maßnahmen-Auflagen-Verbindungen** haben einen ausdrücklichen Geltungsbereich. Die gesunkene Zahl von Faktenobjekten beruht vor allem auf der Ablösung doppelter Zusammenfassungen und variantenübergreifender Sammeltexte. Die korrekten Einzelbedingungen stehen an ihren tatsächlich zugehörigen Varianten.
 
 Einleitungen und Fortsetzungen sind gemeinsam belegt; reine Quellenüberschriften werden nicht als nummerierte Auflagen ausgegeben. Ein konkretes Beispiel zeigt weiterhin die [EA-Rekonstruktion ohne Quelltext](docs/examples/EA_rekonstruktion.txt) und ihre [strukturierten Ausgangsdaten](docs/examples/EA_ohne_quelltext.json). Historische Prüfberichte behalten die Zählstände ihrer jeweiligen Version.
 
@@ -97,13 +101,25 @@ Ein Klick auf eine PDF-Markierung zeigt die zugehörigen Maßnahmen und **einzel
 
 Der zusätzliche **JSON**-Knopf zeigt die tatsächlich gespeicherte Angabe mit Dateipfad und JSON Pointer, etwa `data/requirements.json#/42/structured/facts/0`. Das ist die kanonische JSON-Datei und keine nachgebildete Dashboardansicht. Im JSON-Baum sind übergeordnete Objekte und benachbarte Einträge zugänglich; große Listen laden ihre Äste abschnittsweise. Die Ansicht ist lesend. Datenänderungen erfolgen weiterhin in den Dateien unter `data/`.
 
+Die Chips unterhalb eines Auflagentextes sind in adressierbare Teilfelder unterteilt, etwa **Getreideanteil: · höchstens · 66 · %**. Klick auf `%` öffnet den gesamten gespeicherten Fakt und markiert `unit: "percent"`; `66` markiert `value`, „höchstens“ den `operator`, „Getreideanteil“ das aufgeklappte `subject.label`. Bei geöffnetem JSON genügt Hover oder Tastaturfokus auf ein anderes Segment desselben Fakts. Das kleine PDF-Symbol neben dem Chip führt weiterhin zu dessen Originalfundstelle. Ockerfarbene Segmente kennzeichnen zusätzliche Bedingungen, die im Auflagentext nachzulesen sind.
+
 Oben im Quellenbereich lassen sich **PDF** und **JSON** unabhängig ein- oder ausblenden. Sind beide sichtbar, liegt die PDF oben und JSON unten. Den waagerechten Anfasser ziehen, um die Höhe zu verteilen; Pfeiltasten funktionieren bei fokussiertem Anfasser ebenfalls. Der äußere senkrechte Anfasser steuert weiterhin die Breite zwischen Dashboard und Quellenbereich. Einblenden, Ausblenden und Größenänderungen erhalten den jeweiligen Lesestand.
 
 Die Brotkrumennavigation bleibt beim Scrollen am oberen Rand des Dashboards. Sie zeigt Bundesland, Förderperiode, Maßnahmencode und Titel.
 
+### Klassifikationen und passende Unterfilter
+
+Die Hauptauswahl umfasst **CAPRI – Modellkategorien**, **JRC – Landwirtschaftliche Praktiken** und **JRC-CSP – Flächen- und Tierkategorien**. Die vorhandenen JRC-Einträge stehen in Baumreihenfolge. Bei Elternkategorien ist die erste Unterauswahl **Mit Unterkategorien** (Standard) oder **Nur direkte Zuordnung**. Dies verändert die Suche, nicht die gespeicherten fachlichen Zuordnungen. Beispielsweise liefert P21X sieben statt einer Maßnahmenfassung, wenn seine konkreten Unterkategorien einbezogen sind.
+
+Weitere Unterfilter erscheinen ab elf Treffern, wenn die Daten eine passende Unterscheidung tragen. OANI bietet ausschließlich Tierart und konkrete Tätigkeit. F112 bietet belegte Ausnahmen und gemeinsam geregelte Düngemittel. Zeitpunkte stehen nur bei zeitbezogenen Kategorien zur Verfügung. Ein Filter bleibt sichtbar, wenn seine eigene Auswahl das Ergebnis unter elf Treffer senkt. Gespeicherte ältere Einschränkungen bleiben auch dann entfernbar, wenn sie inzwischen nicht mehr regulär angeboten werden.
+
+Mehrere Häkchen **innerhalb eines Felds** gelten als **ODER**: Bei OANI können etwa Pferde und Kamelartige gemeinsam gewählt werden. **Zwischen Feldern** gilt **UND** innerhalb desselben belegten Zusammenhangs. Die ursprünglichen Bedingungs-, Prämien-, Tier-, Mengen- und Terminfilter bleiben vollständig erhalten und können damit kombiniert werden. „Keine dokumentierten Ausnahmen“ verlangt eine ausdrückliche Quellenprüfung; eine leere oder unvollständige Datenstruktur erfüllt diesen Filter nicht.
+
+Die Code-Tags zeigen Kurzformen ohne ausgeschriebenen Systemnamen. Der Tooltip nennt das System und die Bedeutung. Hauptzuordnungen und belegte Auflagenbezüge können beide erscheinen; ein Praxisbezug kann ausdrücklich ein Verbot darstellen.
+
 ### Auflagen und Prüfstatus
 
-Jeder geprüfte Absatz zeigt einen Status und seine konkrete Begründung. **Geprüft · Fakten zugeordnet**, **Geprüft · keine eigenständigen Fakten**, **Geprüft · Zuordnung unsicher** und **Geprüft · Quellenkontext** bleiben unterscheidbar. **Detailprüfung offen** kennzeichnet Einträge ohne dokumentierte Einzelprüfung. Die 507 aktiven Einträge ohne dokumentierte vollständige Einzelprüfung behalten diesen offenen Status. Die erneute PDF-Seitensichtung allein stuft sie nicht automatisch um.
+Jeder geprüfte Absatz zeigt einen Status und seine konkrete Begründung. **Geprüft · Fakten zugeordnet**, **Geprüft · keine eigenständigen Fakten**, **Geprüft · Zuordnung unsicher** und **Geprüft · Quellenkontext** bleiben unterscheidbar. **Detailprüfung offen** kennzeichnet Einträge ohne dokumentierte Einzelprüfung. Die 448 aktiven Einträge ohne dokumentierte vollständige Einzelprüfung behalten diesen offenen Status. Die erneute PDF-Seitensichtung allein stuft sie nicht automatisch um.
 
 Der Filter **Prüfstatus der Auflagen** findet Maßnahmen, die mindestens einen passenden Absatz enthalten. Die Kennzeichnung gilt für den einzelnen Absatz, nicht pauschal für die ganze Maßnahme. **Teilweise strukturiert** beschreibt unabhängig davon, ob die Fakten/Regeln den gesamten Inhalt wiedergeben. Auch ein einzeln geprüfter Absatz kann noch nicht vollständig formalisiert sein.
 
@@ -282,34 +298,42 @@ python3 -m unittest discover -s tests -p "test_*.py"
 node --test tests/*.test.mjs
 ```
 
-Die UI-Prüfungen verwenden die tatsächlichen Darstellungsfunktionen und Ereignishandler mit DOM-Fixtures; der Runtime-Prüfer startet den lokalen Python-Server tatsächlich. Die Ergebnisse und Ausführungsgrenzen der mitgelieferten Fassung stehen in docs/qa/release-v9.json (Git-Historie). Die Funktionsprüfungen ersetzen keine visuelle Browserabnahme oder einen tatsächlichen Windows-Lauf.
+Die UI-Prüfungen verwenden die tatsächlichen Darstellungsfunktionen und Ereignishandler mit DOM-Fixtures; der Runtime-Prüfer startet den lokalen Python-Server tatsächlich. Die Ergebnisse und Ausführungsgrenzen der mitgelieferten Fassung stehen in docs/qa/release-v10.json (Git-Historie). Die Funktionsprüfungen ersetzen keine visuelle Browserabnahme oder einen tatsächlichen Windows-Lauf.
 
 Die Strukturierung und Klassifikation bleiben ein prüfbarer Arbeitsstand. Einzelne in den PDFs ausdrücklich referenzierte Spezialmerkblätter sind im Upload nicht enthalten; betroffene Maßnahmen tragen entsprechende Hinweise. Unterschiedliche Quellfassungen und ungeklärte Übertragungen von Gruppenregeln sind nicht stillschweigend vereinheitlicht. Die gezielte Bereinigung steht im Datenbereinigungsbericht V6 (Git-Historie); der letzte vollständige Seitenabgleich bleibt im Datenprüfbericht V5 (Git-Historie) erhalten.
 
-### Zusätzliche Prüfungen für V9
+### Zusätzliche Prüfungen für V10
 
 ```bash
-# Exakten Änderungsnachweis und reproduzierbare aktuelle Klassifikationen prüfen
-python3 tools/reconcile_classifications_v9.py --check
+# Quellenkorrekturen und daraus erzeugte Klassifikationen reproduzieren
+python3 tools/review_data_v10.py --check
+python3 tools/enrich_classifications_v10.py --check
 
-# Katalog und SHA-256-Prüfsummen der Original-PDFs prüfen, ohne Dateien zu schreiben
+# Exakten V10→V9→V10-Änderungsnachweis prüfen
+python3 tools/review_ledger_v10.py --check
+
+# Katalog, neue Modellfelder und Original-PDF-Prüfsummen validieren
 python3 tools/build_catalog.py --check --verify-pdfs
 
-# Alle 28 Filtervergleiche mit denselben gespeicherten Auswahlen wiederholen
-node tools/compare_filter_catalogue_v9.mjs --after
+# Sämtliche Kategorien, Unterfilter und Ergebnis-IDs vergleichen
+node tools/audit_classification_filters_v10.mjs
 
-# Lokalen Starter, HTTP-Auslieferung und originale Filter-Ereignishandler prüfen
-python3 tools/run_filter_execution_v9.py --stage final
+# Anwendung wirklich starten; HTTP, Originalhandler und alle neuen Bedienelemente prüfen
+python3 tools/verify_runtime_v10.py
+python3 tools/run_v10_interactions.py
 
-# Tatsächliche Detail-Darstellungsfunktionen und sämtliche Quellen-/JSON-Verweise prüfen
-node tools/verify_ui_v9.mjs
+# Tatsächliche Detail-Darstellung und kanonische JSON-/Quellenanker prüfen
+node tools/verify_ui_v8.mjs --release 10.0.0 --report docs/audit_v10/all_detail_render_review.json
+
+# Vollständigen Offline-Bericht aus den Einzelprüfungen neu erstellen
+python3 tools/render_report_v10.py
 ```
 
-Die vollständigen Python- und JavaScript-Suites werden mit den oben genannten Befehlen ausgeführt. Der historische V8-Generator bleibt enthalten und wird gegen den exakt rekonstruierten V8-Stand getestet. Seine ursprünglichen Standardparameter sind ausdrücklich an V8 gebunden; die V9-Prüfung verwendet die dokumentierten Quellenkorrekturen und den aktuellen Eingabehash.
+Der V10-Prüfstand (Git-Historie) nennt Testumfang und Ausführungsgrenzen. Die Anwendung wurde über ihren realen Python-Starter und HTTP geprüft; die UI-Interaktionen verwenden die originalen Ereignishandler mit DOM-Fixtures. Eine visuelle Browserabnahme oder ein ausgeführter Windows-Lauf wird damit nicht behauptet.
 
-Der aktuelle Prüfstand steht in docs/qa/release-v9.json (Git-Historie). Der [V9-Korrekturbericht](docs/audit_v9/correction_summary.json) dokumentiert die aktuellen Ergänzungen; der [reversible Ledger](docs/audit_v9/corrections.json) enthält die exakten alten und neuen Daten. Die historischen V8-/V7-/V6-Berichte behalten die Ergebnisse ihrer jeweiligen Version. Die V6-PDF-Optimierung und ihre Regressionstests bleiben enthalten; der alte Vergleich lässt sich mit `node tools/benchmark_pdf_viewer_v6.mjs --baseline /Pfad/zur/V5/deja-mett` reproduzieren. Er zählt Arbeitsschritte und misst keine Browser-Framerate.
+Der [reversible V10-Änderungsnachweis](docs/audit_v10/corrections.json) rekonstruiert die exakten V9-Quelldateien. Die bestehende V9→V8-Kette und deren ursprüngliche Hash-Prüfungen bleiben wirksam. Die Test-Suite prüft beide historischen Generatoren auf den exakt rekonstruierten Ausgangsständen. Historische `--apply`-Migrationsskripte werden nicht direkt auf spätere Versionen angewendet.
 
-V9 korrigiert gezielt die dokumentierten Tierattribute, Alternativen, Quellenverweise und Geltungsbereiche. Die Auflagentexte und Original-PDFs bleiben erhalten; eine erneute vollständige PDF-Prüfung wird nicht behauptet. Für normale Datenpflege genügt der Katalogaufbau. Die Anreicherungs-, Extraktions- und Migrationswerkzeuge sind an ihren dokumentierten Ausgangsstand gebunden. Insbesondere wird die V6-Migration nicht erneut auf einen späteren Stand angewendet. Anpassungen der ursprünglichen Fakten müssen mit den davon abhängigen Belegverweisen und Ableitungsregeln abgestimmt werden. Der V9-Ledger ist der eingefrorene Nachweis dieser Ausgabe und muss für spätere bewusste Revisionen als Historie erhalten bleiben.
+Für normale Datenpflege genügt der Katalogaufbau. Die endlichen V10-Quellenkorrekturen und ihre Generatoren sind bewusst an den dokumentierten Eingabehash gebunden; spätere bewusste Überarbeitungen benötigen einen eigenen Änderungsnachweis. Die Original-PDFs, Auflagentexte, IDs, Quellenrechtecke, Förderprämien, Relationen und historischen Ausgaben bleiben erhalten. Die Quellenprüfung dieser Version ist gezielt, keine erneute Vollprüfung aller 306 Seiten. Der letzte vollständige Seitenabgleich bleibt im Datenprüfbericht V5 (Git-Historie) dokumentiert.
 
 ## Drittkomponenten und Originalunterlagen
 
