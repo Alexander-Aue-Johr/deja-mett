@@ -40,6 +40,14 @@ export function validateReview(review) {
   for(const i of c.case_indices){if(!Number.isInteger(i)||!review.cases[i])throw new Error('Ungültiger Maßnahmenverweis.');seen.add(i);}
  }
  if(seen.size!==review.cases.length)throw new Error('Nicht alle Abweichungen sind einem Cluster zugeordnet.');
+ if(review.preference_groups){
+  const displayed=new Set(), ids=new Set();
+  for(const p of review.preference_groups)for(const g of p.groups)for(const co of g.codes)for(const cl of co.clusters){
+   if(!/^[a-z0-9_-]{1,150}$/.test(cl.id)||ids.has(cl.id))throw new Error('Ungültige Anzeigegruppe.');ids.add(cl.id);
+   for(const i of cl.case_indices){if(!review.cases[i]||review.cases[i].assessment!==p.assessment)throw new Error('Bewertung und Gruppe passen nicht zusammen.');displayed.add(i);}
+  }
+  if(displayed.size!==review.cases.length)throw new Error('Nicht alle Bewertungen werden angezeigt.');
+ }
  return review;
 }
 /** Snapshot codes stay on the snapshot; they are never made current assignments. */

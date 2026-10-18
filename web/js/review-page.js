@@ -16,13 +16,14 @@ export class ReviewPage {
   if(this.review)return this.review;
   if(!this.pending)this.pending=(async()=>{
    const res=await fetch(new URL(REVIEW_URL,document.baseURI));if(!res.ok)throw new Error('Die Abgleichdatei ist nicht erreichbar. Bitte das vollständige Update installieren.');
-   this.review=validateReview(await res.json());this.viewer.json.canonicalFiles.add(REVIEW_FILE);return this.review;
+   this.review=validateReview(await res.json());this.viewer.json.canonicalFiles.add(REVIEW_FILE);
+   this.feedback.clusterAliases=Object.fromEntries((this.review.preference_groups||[]).flatMap(p=>p.groups.flatMap(g=>g.codes.flatMap(co=>co.clusters))).filter(c=>c.legacy_id).map(c=>[c.id,c.legacy_id]));return this.review;
   })().catch(err=>{this.pending=null;throw err;});
   return this.pending;
  }
  async render(){
   const generation=(this.generation||0)+1;this.generation=generation;
-  this.shell(this.heading('Zuordnungsabgleich','Excel-Bewertung, PDF-Evidenz und fachliche Rückmeldung.')+'<p role="status">Abgleich wird geladen …</p>','Zuordnungsabgleich');
+  this.shell(this.heading('Zuordnungsabgleich','Hand- und KI-Zuordnungen anhand der Quellen vergleichen.')+'<p role="status">Abgleich wird geladen …</p>','Zuordnungsabgleich');
   try{
    const review=await this.load();await this.feedback.load();
    if(generation!==this.generation||location.hash.split('?')[0]!=='#reconciliation')return;
@@ -58,41 +59,60 @@ export class ReviewPage {
   const s=this.feedback.editor(cluster.id),others=(this.feedback.remote[cluster.id]||[]).filter(c=>!c.mine&&c.comment);
   return `<div class="review-feedback" aria-label="Fachliche Rückmeldung zu ${h(cluster.title)}">
    <div class="review-current-comments">${others.map(c=>`<article class="review-comment"><header><b>${h(c.author)}</b> <time datetime="${h(c.updated_at)}">${h(timeText(c.updated_at))}</time></header><p>${h(c.comment)}</p></article>`).join('')}</div>
-   <div class="review-editor" data-review-editor="${cluster.id}"><label>Name<input type="text" maxlength="100" data-review-name value="${h(s.author)}" placeholder="Dein Name" autocomplete="name"></label><label>Kommentar<textarea rows="2" maxlength="10000" data-review-comment placeholder="Fachliche Einschätzung, Rückfrage oder abweichende Interpretation …">${h(s.comment)}</textarea></label></div>
+   <div class="review-editor" data-review-editor="${cluster.id}"><label>Name<input type="text" maxlength="100" data-review-name value="${h(s.author)}" placeholder="Dein Name" autocomplete="name"></label><label>Kommentar<textarea rows="2" maxlength="10000" data-review-comment placeholder="Deine Einschätzung oder Frage zu diesen Fällen …">${h(s.comment)}</textarea></label></div>
    <p class="review-save-error" data-review-error="${cluster.id}" role="alert" ${s.error?'':'hidden'}>${h(s.error)}</p><button type="button" class="btn small" data-review-retry="${cluster.id}" ${s.error?'':'hidden'}>Erneut speichern</button>
   </div>`;
  }
  clusterHTML(cluster){
-  return `<section class="review-cluster" id="${cluster.id}"><header class="review-cluster-head"><h4>${h(cluster.title)}</h4><span>${cluster.case_indices.length} Maßnahmenfassungen</span></header>
-  <p>${h(cluster.observation)}</p><div class="review-lenses"><span><b>Beziehung</b> ${h(cluster.relation)}</span><span><b>Evidenz</b> ${h(cluster.evidence)}</span><span><b>Geltung</b> ${h(cluster.scope)}</span></div>
+  return `<section class="review-cluster" id="${cluster.id}"><header class="review-cluster-head"><h5>${h(cluster.title)}</h5><span>${cluster.case_indices.length} Maßnahmenfassungen</span></header>
+  <p>${h(cluster.observation)}</p><div class="review-lenses"><span><b>Bezug</b> ${h(cluster.relation)}</span><span><b>Beleg</b> ${h(cluster.evidence)}</span><span><b>Gilt für</b> ${h(cluster.scope)}</span></div>
   <p class="review-question"><strong>Zur Diskussion:</strong> ${h(cluster.question)}</p><div class="review-cases">${cluster.case_indices.map(i=>this.caseHTML(i,cluster.id)).join('')}</div>${this.editorHTML(cluster)}</section>`;
  }
  adoptionHTML(a){
-  const status={corrected:'Tatsächlich korrigiert · Änderungsbeleg 10.3',already:'Bereits übereinstimmend',missing:'Übernahme fehlt',measure_missing:'Maßnahme nicht vorhanden',extra:'Empfehlung enthalten, weitere Codes vorhanden',matching_without_proof:'Übereinstimmung ohne Änderungsnachweis'};
+  const status={corrected:'In 10.3 übernommen',already:'Bereits übereinstimmend',missing:'Übernahme fehlt',measure_missing:'Maßnahme nicht vorhanden',extra:'Empfohlene und zusätzliche Codes vorhanden',matching_without_proof:'Übereinstimmung ohne Änderungsnachweis'};
   const tr=e=>`<tr><td><a href="#measure?id=${encodeURIComponent(e.case.measure_id)}"><b>${h(e.case.code)}</b> ${h(e.case.title)}</a><small>${h(e.case.edition)}</small></td><td>${h(fmt(e.expected))}${e.conditional.length?`<small>Bedingter Bezug: ${h(fmt(e.conditional))}</small>`:''}</td><td>${h(fmt(e.actual))}</td><td>${h(status[e.status])}${e.missing.length?`<br><strong>Fehlt: ${h(fmt(e.missing))}</strong>`:''}${e.extra.length?`<br>Zusätzlich: ${h(fmt(e.extra))}`:''}<small>Schon vorher: ${h(fmt(e.already))} · Hinzugefügt: ${h(fmt(e.added))}</small></td></tr>`;
-  return `<section id="review-adoptions" class="review-adoptions"><div class="review-section-head"><span class="review-kicker">Nur lesend · Abgleich mit dem geladenen Katalog</span><h2>Übernahme bestätigter Handzuordnungen</h2></div>
-   <p class="review-adoption-status ${a.missing.length||a.extra.length?'attention':'complete'}">${a.missing.length?`Bei ${a.missing.length} Maßnahmenfassungen fehlen bestätigte Codes.`:a.extra.length?'Alle bestätigten Codes sind vorhanden; zusätzliche Codes bedürfen eines Abgleichs.':'Alle bestätigten Handzuordnungen entsprechen der dokumentierten Empfehlung.'}</p>
-   <div class="review-summary-stats"><div><strong>${a.rows}</strong><span>bestätigte Excel-Einträge</span></div><div><strong>${a.measures}</strong><span>eindeutige Maßnahmenfassungen</span></div><div><strong>${a.corrected}</strong><span>mit nachgewiesener Korrektur</span></div><div><strong>${a.missing.length}</strong><span>fehlende Übernahmen</span></div></div>
-   <p>${a.already} Maßnahmenfassungen stimmten schon vorher vollständig überein; ${a.unproven} sind heute passend, aber ohne nachgewiesenen Änderungsverlauf. Auf Codeebene waren <strong>${a.existingCodes} Zuordnungen bereits vorhanden</strong> und <strong>${a.addedCodes} kamen hinzu</strong>. Geprüft werden die aktuellen gespeicherten Hauptzuordnungen, nicht aus Unterauflagen abgeleitete Suchtreffer.</p>
-   <p>Maßstab sind die <strong>bestätigten Empfehlungen</strong> aus der Excel-Bewertung und dem dokumentierten Übernahmepaket 10.3. Schreibweisen wie „GRASo“ bleiben im Original erhalten; die dokumentierte Übernahme verwendet GRAS mit gekennzeichnetem bedingtem Bezug. Der Änderungsbeleg wird gegen seine vorherigen und nachherigen Codes geprüft. Das ist eine Umsetzungsprüfung, keine erneute fachliche Freigabe.</p>
+  return `<section id="review-adoptions" class="review-adoptions"><div class="review-section-head"><h2>Übernahme bestätigter Handzuordnungen</h2></div>
+   <p class="review-adoption-status ${a.missing.length||a.extra.length?'attention':'complete'}">${a.missing.length?`Bei ${a.missing.length} Maßnahmenfassungen fehlen bestätigte Codes.`:a.extra.length?'Alle bestätigten Codes sind vorhanden; zusätzliche Codes sollten noch geprüft werden.':'Alle bestätigten Handzuordnungen entsprechen der dokumentierten Empfehlung.'}</p>
+   <div class="review-summary-stats"><div><strong>${a.rows}</strong><span>bestätigte Excel-Einträge</span></div><div><strong>${a.measures}</strong><span>eindeutige Maßnahmenfassungen</span></div><div><strong>${a.corrected}</strong><span>seit dem Vergleich korrigiert</span></div><div><strong>${a.missing.length}</strong><span>fehlende Übernahmen</span></div></div>
+   <p>${a.already} Maßnahmenfassungen stimmten schon vorher vollständig überein; ${a.unproven} weitere Fassungen stimmen heute überein, ohne dass ein früherer Korrektureintrag vorliegt. Auf Codeebene waren <strong>${a.existingCodes} Zuordnungen bereits vorhanden</strong> und <strong>${a.addedCodes} kamen hinzu</strong>. Verglichen werden die im Katalog gespeicherten Zuordnungen. Zusätzliche Treffer aus einzelnen Auflagen zählen hier nicht mit.</p>
+   <p>Hier ist zu sehen, welche empfohlenen Handzuordnungen bereits übernommen wurden. Die alte Excel-Liste bleibt daneben erhalten. Bei Schreibweisen wie „GRASo“ wurde GRAS mit einem Hinweis auf den bedingten Bezug gespeichert.</p>
    ${a.missing.length?`<h3>Fehlende Übernahmen</h3><div class="review-table-wrap"><table><thead><tr><th>Maßnahme</th><th>Bestätigt</th><th>Aktuell</th><th>Fehlt / Status</th></tr></thead><tbody>${a.missing.map(tr).join('')}</tbody></table></div>`:''}
    <details><summary>Alle ${a.measures} Maßnahmenfassungen mit Vorher-/Nachher-Status</summary><div class="review-table-wrap"><table><thead><tr><th>Maßnahme / Fassung</th><th>Bestätigte Codes</th><th>Aktueller Katalog</th><th>Übernahmestatus</th></tr></thead><tbody>${a.entries.map(tr).join('')}</tbody></table></div></details>
   </section>`;
  }
+ preferenceHTML(p){
+  return `<section class="review-preference ${p.id==='open'?'review-preference-open':''}" id="review-preference-${p.id}">
+   <header class="review-preference-head"><div><h2>${h(p.title)}</h2><p>${p.row_count} Excel-Einträge · ${p.case_count} Maßnahmenfassungen</p></div></header>
+   ${p.groups.map(g=>`<section class="review-group" id="review-group-${p.id}-${g.id}"><header class="review-group-head"><div><h3>${h(g.title)}</h3><p>${g.row_count} Excel-Einträge · ${g.measure_count} Maßnahmenfassungen</p></div></header>
+    ${g.codes.length?g.codes.map(co=>`<section class="review-code-group"><h4><span class="review-code-pill">${h(co.code)}</span> ${h(co.label||co.code)}${co.canonical?'':' <small>Schreibweise aus der Originaltabelle</small>'}</h4>${co.clusters.map(c=>this.clusterHTML(c)).join('')}</section>`).join(''):'<p class="review-group-empty">Keine Fälle in dieser Gruppe.</p>'}</section>`).join('')}
+   </section>`;
+ }
  html(review,audit){
-  return `<div class="review-page">${this.heading('Zuordnungsabgleich','JRC-CSP · Gemeinsam prüfen, was die Quellen tragen.')}
+  return `<div class="review-page">${this.heading('Zuordnungsabgleich','Hand- und KI-Zuordnungen anhand der Quellen vergleichen.')}
    <p class="review-scope">${REVIEW_SCOPE}</p>
-   <div class="review-summary-stats"><div><strong>${review.stats.mismatch_rows}</strong><span>Abweichungszeilen</span></div><div><strong>${review.stats.measures}</strong><span>Maßnahmenfassungen</span></div><div><strong>${review.stats.clusters}</strong><span>Code-/Begründungscluster</span></div></div>
-   <p>Die Gruppen bilden den <strong>damaligen Excel-Abgleich</strong> ab. „Katalog heute“ zeigt daneben den aktuellen Datenstand. Eine Zeile kann auf beiden Seiten fehlende Codes enthalten und daher in zwei Gruppen erscheinen; innerhalb einer Gruppe kann sie mehrere Codes betreffen. Identische Vergleichszeilen derselben Maßnahmenfassung sind gebündelt, ihre Excel-Zeilen bleiben sichtbar.</p>
-   <nav class="review-section-links" aria-label="Abschnitte des Zuordnungsabgleichs">${review.groups.map(g=>`<button type="button" data-review-scroll="review-group-${g.id}">${h(g.title)}</button>`).join('')}<button type="button" data-review-scroll="review-adoptions">Übernahmeprüfung</button><button type="button" data-review-scroll="review-methodology">Methodische Grenzen</button></nav>
-   <div class="review-guide"><strong>So sind die Belege zu lesen:</strong> Die PDF-Schaltflächen an Excel-Codes öffnen den Beleg der KI-Begründung, nicht automatisch einen Nachweis für jeden dort genannten Code. Ihre JSON-Schaltflächen zeigen den unveränderten Vergleichseintrag. Unter „Katalog heute“ führen dieselben Schaltflächen zur tatsächlich gespeicherten Klassifikationszuordnung. Die Taxonomie zeigt stets den heutigen Zuordnungskontext.</div>
+   <div class="review-summary-stats"><div><strong>${review.stats.mismatch_rows}</strong><span>Abweichungszeilen</span></div><div><strong>${review.stats.measures}</strong><span>Maßnahmenfassungen</span></div><div><strong>${review.stats.display_clusters||review.stats.clusters}</strong><span>kommentierbare Gruppen</span></div></div>
+   <p>Zuerst stehen die Fälle, bei denen die bisherige KI-Prüfung die KI-Zuordnung bevorzugt, dann die bevorzugten Handzuordnungen und die beidseitig zu korrigierenden Fälle. Darunter sind die fehlenden Codes und ähnliche Begründungen zusammengefasst. Noch nicht entscheidbare Fälle stehen separat unter „Noch offen“.</p>
+   <p>Die Gruppierung bezieht sich auf den <strong>damaligen Excel-Vergleich</strong>. „Katalog heute“ zeigt, was inzwischen gespeichert ist. Derselbe Fall kann mehrere Codes betreffen und deshalb an mehreren Stellen auftauchen. Gleiche Originalzeilen sind bei der jeweiligen Maßnahmenfassung zusammengefasst.</p>
+   <nav class="review-section-links" aria-label="Abschnitte des Zuordnungsabgleichs">${(review.preference_groups||[]).map(p=>`<button type="button" data-review-scroll="review-preference-${p.id}">${h(p.title)}</button>`).join('')}<button type="button" data-review-scroll="review-adoptions">Übernahmeprüfung</button><button type="button" data-review-scroll="review-methodology">Methodische Grenzen</button></nav>
+   <div class="review-guide">An den Codes öffnen die Symbole die Taxonomie, die zugehörige PDF-Stelle oder den gespeicherten JSON-Eintrag. Bei den alten Listen zeigt die PDF-Schaltfläche die Quelle der KI-Begründung; sie belegt nicht zwangsläufig jeden Code der Liste. Unter „Katalog heute“ sind die aktuellen Zuordnungen verlinkt.</div>
    <p class="review-import-note">Die Seitenzahlen beziehen sich auf die physische PDF-Seite. Die Vergleichsfälle enthalten ihre Bewertungen und Quellenbelege direkt.</p>
-   ${this.feedback.loadError?`<div class="review-api-warning" role="alert">${h(this.feedback.loadError)} Kommentare können hier erst nach Einrichtung des API-Backends gemeinsam gespeichert werden. Eingaben bleiben als lokale Entwürfe erhalten.</div>`:''}
-   ${review.groups.map((g,gi)=>`<section class="review-group" id="review-group-${g.id}"><header class="review-group-head"><span class="review-group-number">${gi+1}</span><div><h2>${h(g.title)}</h2><p>${g.row_count} Excel-Einträge · ${g.measure_count} Maßnahmenfassungen · ${g.codes.length} Vergleichscodes</p></div></header>${g.codes.map(co=>`<section class="review-code-group"><h3><span class="review-code-pill">${h(co.code)}</span> ${h(co.label||co.code)}${co.canonical?'':' <small>Originaltoken, keine eigene Taxonomieklasse</small>'}</h3>${co.clusters.map(c=>this.clusterHTML(c)).join('')}</section>`).join('')}</section>`).join('')}
+   ${this.feedback.loadError?`<div class="review-api-warning" role="alert">${h(this.feedback.loadError)} Dein Kommentarentwurf bleibt in diesem Browser erhalten. <button type="button" class="btn small" data-review-reconnect>Verbindung erneut prüfen</button></div>`:''}
+   ${(review.preference_groups||[]).map(p=>this.preferenceHTML(p)).join('')}
    ${this.adoptionHTML(audit)}${methodologyHTML(review)}
   </div>`;
  }
  async click(event){
+  if(event.target.closest('[data-review-reconnect]')){await this.render();return;}
+  const study=event.target.closest('[data-review-study]');
+  if(study&&this.review){
+   event.preventDefault();const index=Number(study.dataset.reviewStudyCase),c=this.review.consistency_analysis?.cases[index];if(!c)return;
+   const d={file:REVIEW_FILE,pointer:`/consistency_analysis/cases/${index}`,measureId:c.measure_id,fieldId:`review-study-${index}`,label:`Quellenvergleich: ${c.code}`,refs:c.source_refs,kind:'review_snapshot'};
+   if(study.dataset.reviewStudyCodeIndex!==undefined)d.focusPointer=d.pointer+'/hand_codes/'+Number(study.dataset.reviewStudyCodeIndex);
+   if(study.dataset.reviewStudy==='taxonomy')this.taxonomy.open({scheme:'jrc_csp',id:'jrc-csp:'+study.dataset.reviewStudyCode,measureId:c.measure_id,trigger:study});
+   else if(study.dataset.reviewStudy==='json')await this.viewer.openJson(d);
+   else if(c.source_refs.length)await this.viewer.open({measureId:c.measure_id,refs:c.source_refs,label:d.label,fieldId:d.fieldId,detail:d});
+   return;
+  }
   const jump=event.target.closest('[data-review-scroll]');if(jump){this.root.querySelector('#'+jump.dataset.reviewScroll)?.scrollIntoView({behavior:'smooth',block:'start'});return;}
   const b=event.target.closest('[data-review-action]');if(!b||!this.review)return;
   event.preventDefault();const index=Number(b.dataset.reviewCase),c=this.review.cases[index];if(!c)return;

@@ -6,16 +6,18 @@ import sys,json,tempfile,traceback
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'tools'))
 from qa_native_taxonomy_fixture import setup
 from review_feedback import FeedbackStore, FeedbackError
+sys.path.insert(0,str(ROOT))
+from start import feedback_cluster_registry
 from playwright.sync_api import sync_playwright
-OUT=ROOT/'docs/qa/native-v10_5';OUT.mkdir(parents=True,exist_ok=True)
-review=json.loads((ROOT/'web/data/canonical/review/assignment-review.json').read_text(encoding='utf-8'));ids=[c['id'] for g in review['groups'] for co in g['codes'] for c in co['clusters']]
+OUT=ROOT/'docs/qa/native-v10_6';OUT.mkdir(parents=True,exist_ok=True)
+review=json.loads((ROOT/'web/data/canonical/review/assignment-review.json').read_text(encoding='utf-8'));ids,aliases=feedback_cluster_registry(review)
 checks=[];errors=[]
 def run(name,fn):
  try:detail=fn();checks.append({'name':name,'passed':True,'detail':detail});print('PASS',name,flush=True)
  except Exception as e:checks.append({'name':name,'passed':False,'error':str(e),'trace':traceback.format_exc()});print('FAIL',name,str(e),flush=True);raise
  finally:(OUT/'checks.json').write_text(json.dumps({'environment':'Chromium renderer fixture, no browser navigation/network; real app modules and feedback store bridged locally. PDF transport is a test double. Real network API tested separately.','checks':checks,'page_errors':errors},ensure_ascii=False,indent=2))
 with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
- store=FeedbackStore(Path(tmp)/'comments.json',ids)
+ store=FeedbackStore(Path(tmp)/'comments.json',ids,aliases)
  def bridge(req):
   try:
    if req['method']=='POST':return {'status':200,'body':{'comment':store.save(req['body'])}}
@@ -23,7 +25,20 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
   except FeedbackError as e:return {'status':e.status,'body':{'error':e.message}}
  browser=pw.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox'])
  page=browser.new_page(viewport={'width':1510,'height':1040});page.on('pageerror',lambda e:errors.append(str(e)))
+ page.evaluate('()=>{window.actualNativeFetch=window.fetch;}')
  setup(page)
+ code=(ROOT/'web/js/review-feedback.js').read_text(encoding='utf-8').replace('export function','function').replace('export class','class')
+ page.add_script_tag(content='(()=>{'+code+'\nwindow.NativeTestReviewFeedback=ReviewFeedback;})();')
+ def native_fetch_context():
+  result=page.evaluate("""async()=>{
+    const raw=window.actualNativeFetch;
+    let broken='';try{await ({fetch:raw}).fetch('data:text/plain,native-ok');}catch(e){broken=e.message;}
+    const fixed=new window.NativeTestReviewFeedback({root:document.createElement('div'),notify(){},fetchImpl:raw});
+    const response=await fixed.fetch('data:text/plain,native-ok');
+    return {before:broken,after:await response.text()};
+  }""")
+  assert 'Illegal invocation' in result['before'];assert result['after']=='native-ok';return result
+ run('Native Window.fetch fails as old object method but succeeds through fixed binding',native_fetch_context)
  page.expose_function('fixtureFeedback',bridge)
  page.evaluate('''()=>{
   const vals=new Map();Object.defineProperty(window,'localStorage',{value:{getItem:k=>vals.get(k)||null,setItem:(k,v)=>vals.set(k,v),removeItem:k=>vals.delete(k)}});
@@ -40,11 +55,11 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
   page.locator('a.nav-item[href="#reconciliation"]').click();page.locator('.review-cluster').first.wait_for(timeout=40000)
   page.evaluate('fixFixtureBrand()')
  def first():
-  openpage();assert page.locator('.review-cluster').count()==108;assert page.locator('.review-case').count()==269
-  assert page.locator('[data-filter]').count()==0;assert page.locator('.review-api-warning').count()==0
+  openpage();assert page.locator('.review-cluster').count()==109;assert page.locator('.review-case').count()==269
+  assert page.locator('.review-preference').count()==4;assert page.locator('.review-preference .review-group').count()==12;assert page.locator('[data-filter]').count()==0;assert page.locator('.review-api-warning').count()==0
   page.screenshot(path=str(OUT/'01-zuordnungsabgleich.png'))
-  return {'clusters':108,'cards':269,'filters':0}
- run('Real route and nav display all three groups without filters',first)
+  return {'clusters':109,'cards':269,'filters':0}
+ run('Preference groups and three nested mismatch groups retain all cases without filters',first)
  def adoption():
   page.get_by_role('button',name='Übernahmeprüfung',exact=True).click();page.locator('#review-adoptions').scroll_into_view_if_needed()
   text=page.locator('#review-adoptions').inner_text();assert '47' in text and '37' in text and '75' in text and '38' in text;assert 'Alle bestätigten Handzuordnungen' in text
@@ -101,13 +116,36 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  def methods():
   page.get_by_role('button',name='Methodische Grenzen',exact=True).click();page.locator('#review-method-title').scroll_into_view_if_needed();page.screenshot(path=str(OUT/'06-methodik.png'))
   assert 'DCOW hat dadurch keine andere Definition' in page.locator('#review-methodology').inner_text()
-  assert 'Nachgewiesener Quellenfehler' in page.locator('#review-methodology').inner_text()
+  assert 'Streuwiesen' in page.locator('#review-methodology').inner_text();assert 'B40' in page.locator('#review-methodology').inner_text()
   route=page.evaluate('location.hash')
   page.locator('[data-review-scroll="review-source-capri"]').first.click()
   assert page.evaluate('location.hash')==route
   assert page.locator('#review-source-capri').count()==1
   return 'Definitions, inconsistency and recommendations visibly separated'
  run('Methodology section includes verified definitions and open discussion',methods)
+ def study_links():
+  page.locator('#review-finding-sheep-usage details > summary').click()
+  row=page.locator('#review-finding-sheep-usage tr').filter(has=page.locator('a[href="#measure?id=by-2014-b40-2015"]'))
+  row.locator('[data-review-study="json"]').first.click()
+  page.wait_for_function('document.querySelector(".json-selected")?.getAttribute("data-json-pointer").startsWith("/consistency_analysis/cases/")')
+  assert 'GRAS' in page.locator('.json-selected').inner_text()
+  page.locator('[data-source-ui="close"]').click()
+  row.locator('[data-review-study="taxonomy"]').click()
+  page.wait_for_selector('dialog[open] .taxonomy-node.selected');assert 'GRAS' in page.locator('.taxonomy-node.selected').inner_text()
+  page.locator('[data-tax-action="close"]').click()
+  page.evaluate('()=>{window.studySpy=[];window.pdfOld=fixture.viewer().open;fixture.viewer().open=x=>window.studySpy.push(x);}')
+  row.locator('[data-review-study="pdf"]').first.click()
+  payload=page.evaluate('studySpy.at(-1)');assert payload['measureId']=='by-2014-b40-2015';assert 'a-df6ebd35ba81bfcf' in payload['refs']
+  page.evaluate('()=>{fixture.viewer().open=window.pdfOld;}')
+  page.screenshot(path=str(OUT/'08-b40-quellen.png'))
+  return {'matched_spreadsheet_case':'B40','links':['actual spreadsheet JSON','taxonomy','existing PDF anchors']}
+ run('Discussion includes matched B40 case with working JSON, taxonomy and PDF navigation',study_links)
+ def tone():
+  text=page.locator('.review-page').inner_text()
+  for forbidden in ['Meeting','Jour fixe','Umsetzungsprüfung','fachliche Freigabe']:
+   assert forbidden not in text,forbidden
+  return 'No personal discussion references or rejected disclaimer in displayed page'
+ run('Displayed page tone including collapsed summaries',tone)
  def mobile():
   page.set_viewport_size({'width':630,'height':940});page.locator('.review-group').first.scroll_into_view_if_needed()
   b=page.locator('.review-cluster').first.bounding_box();assert b['width']<=630

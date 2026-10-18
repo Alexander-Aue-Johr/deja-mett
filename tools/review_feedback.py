@@ -7,6 +7,7 @@ they are not an institutional authentication system.
 from contextlib import contextmanager
 from datetime import datetime, timezone
 import hashlib
+import copy
 import json
 import os
 from pathlib import Path
@@ -24,9 +25,10 @@ class FeedbackError(Exception):
         super().__init__(message)
 
 class FeedbackStore:
-    def __init__(self, path, allowed_clusters):
+    def __init__(self, path, allowed_clusters, cluster_aliases=None):
         self.path = Path(path).resolve()
         self.allowed_clusters = frozenset(allowed_clusters)
+        self.cluster_aliases = dict(cluster_aliases or {})
         self.lock = threading.RLock()
 
     @contextmanager
@@ -56,6 +58,14 @@ class FeedbackStore:
             data = json.loads(self.path.read_text(encoding='utf-8'))
             if data.get('schema_version') != 1 or not isinstance(data.get('clusters'), dict):
                 raise ValueError('unknown schema')
+            # Existing feedback belongs to the former shared topic. Preserve its
+            # versions when displaying separately reviewed subsets. No overwrite
+            # of edits already made to either new cluster.
+            for new_id, old_id in self.cluster_aliases.items():
+                if new_id in self.allowed_clusters and new_id not in data['clusters'] and old_id in data['clusters']:
+                    data['clusters'][new_id] = copy.deepcopy(data['clusters'][old_id])
+                    for record in data['clusters'][new_id].values():
+                        record['inherited_from_cluster'] = old_id
             return data
         except (ValueError, UnicodeError) as exc:
             # Never replace a corrupt file with an empty one.
@@ -147,7 +157,7 @@ class ReviewFeedbackMixin:
             scheme = 'https' if getattr(self.server, 'tls_context', None) else 'http'
             own = scheme + '://' + self.headers.get('Host', '')
             if origin.rstrip('/') not in {public.rstrip('/'), own.rstrip('/')}:
-                raise FeedbackError(403, 'Unerwarteter Origin. Öffentliche Serveradresse prüfen.')
+                raise FeedbackError(403, 'Die öffentliche Dashboard-Adresse ist noch nicht hinterlegt. DEJA_METT_PUBLIC_URL beim Benutzerdienst setzen.')
 
     def do_GET(self):
         path = urlsplit(self.path).path

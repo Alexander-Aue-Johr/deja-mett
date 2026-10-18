@@ -22,3 +22,17 @@
 @media(prefers-reduced-motion:reduce){.review-page *{scroll-behavior:auto!important}}
 
 .review-inline-source{background:none;border:0;padding:0 3px;color:#1464a1;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+
+/* Preference → mismatch → CSP code → reason; still one page scroller. */
+.review-preference{margin:42px 0;scroll-margin-top:88px;border-top:3px solid #204e70}
+.review-preference-head{padding:22px 6px 10px}.review-preference-head h2{font-size:25px;margin:0}.review-preference-head p{font-size:13px;color:#5c7588;margin:6px 0}
+.review-preference-open{border-top-style:dashed;border-color:#c2b186}
+.review-preference .review-group{margin:24px 0 34px}.review-preference .review-group-head{background:#eaf2f9;color:#244b68;border:1px solid #d0dfeb;padding:13px 18px;border-radius:8px}
+.review-preference .review-group-head h3{margin:0;font-size:19px;color:#244b68}.review-preference .review-group-head p{color:#5c768b;margin:4px 0 0}
+.review-code-group>h4{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:22px 0 12px;font-size:16px}
+.review-cluster-head h5{font-size:16px;line-height:1.45;margin:0;color:#173d59}.review-group-empty{font-size:12px;color:#728595;margin:10px 18px}
+.review-finding{margin:20px 0;padding:18px;border:1px solid #d4e1eb;border-radius:10px;background:#fff;scroll-margin-top:90px}
+.review-finding header h4{font-size:17px;margin:0 0 8px}.review-finding-status{display:inline-block;padding:4px 8px;background:#eef3f7;border-radius:5px;font-size:11px;color:#586f81}
+.review-finding p{font-size:13px}.review-finding>details{font-size:12px}.review-finding .review-code-pill{display:inline-block;margin:2px;font-size:11px;padding:3px 6px}
+.review-finding td button{margin:3px;font-size:11px}.review-check-boundary{font-size:12px!important;color:#5a7284}
+@media(max-width:720px){.review-preference-head h2{font-size:21px}.review-preference .review-group-head h3{font-size:16px}.review-finding{padding:12px}.review-cluster-head h5{font-size:15px}}

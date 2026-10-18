@@ -16,7 +16,7 @@ import sys
 import threading
 import webbrowser
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, urlunsplit, unquote
 from tools.build_catalog import build, load_catalogue, validate
 from tools.review_feedback import FeedbackStore, ReviewFeedbackMixin
 import json
@@ -141,6 +141,51 @@ def bind_server(host, port, handler, tls_context=None, strict_port=False):
     raise OSError(errno.EADDRINUSE, 'Port belegt; bitte einen freien Port wählen.') from last_error
 
 
+def normalize_public_url(value):
+    """An explicitly configured origin plus optional existing reverse-proxy prefix.
+
+    Forwarded headers are deliberately NOT trusted for write authorization.
+    Supports Python 3.8 and does not change Apache or the listening address.
+    """
+    if not value:
+        return ''
+    public = urlsplit(value)
+    try:
+        public.port
+    except ValueError as exc:
+        raise ValueError('Ungültiger Port in --public-url.') from exc
+    if (public.scheme not in ('http', 'https') or not public.hostname or
+            public.username or public.password or public.query or public.fragment or
+            any(ord(c) < 33 for c in value) or '\\' in value):
+        raise ValueError('--public-url benötigt eine HTTP(S)-Adresse ohne Zugangsdaten, Query oder Fragment.')
+    decoded = unquote(public.path)
+    if any(part in ('.', '..') for part in decoded.split('/')) or decoded.startswith('//'):
+        raise ValueError('Ungültiger Unterpfad in --public-url.')
+    path = public.path.rstrip('/') + '/'
+    return urlunsplit((public.scheme, public.netloc, path, '', ''))
+
+
+def resolved_within(path, parent):
+    """Equivalent containment guard for Python >= 3.8, including symlinks."""
+    try:
+        Path(path).resolve().relative_to(Path(parent).resolve())
+        return True
+    except ValueError:
+        return False
+
+
+def feedback_cluster_registry(review):
+    # Flat groups remain as a stable import contract. Display groups may split a
+    # former cluster by preference. Carry its prior feedback into both subsets.
+    if review.get('preference_groups'):
+        clusters = [c for p in review['preference_groups'] for g in p['groups']
+                    for code in g['codes'] for c in code['clusters']]
+    else:
+        clusters = [c for g in review['groups'] for code in g['codes'] for c in code['clusters']]
+    aliases = {c['id']: c['legacy_id'] for c in clusters if c.get('legacy_id')}
+    return [c['id'] for c in clusters], aliases
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description='Deja METT über HTTP oder HTTPS starten')
     parser.add_argument('--port', type=int, default=os.environ.get('DEJA_METT_PORT') or 8765, help='Port (Standard: DEJA_METT_PORT oder 8765; 0 = automatisch)')
@@ -156,10 +201,10 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if not 0 <= args.port <= 65535:
         parser.error('--port muss zwischen 0 und 65535 liegen')
-    if args.public_url:
-        public = urlsplit(args.public_url)
-        if public.scheme not in ('http', 'https') or not public.hostname or public.username or public.password or public.query or public.fragment or public.path not in ('', '/'):
-            parser.error('--public-url muss eine HTTP(S)-Basisadresse ohne Zugangsdaten, Unterpfad, Query oder Fragment sein')
+    try:
+        args.public_url = normalize_public_url(args.public_url)
+    except ValueError as error:
+        parser.error(str(error))
     if args.check:
         errors = validate(load_catalogue(ROOT), ROOT, verify_pdf=True)
         if errors:
@@ -185,16 +230,17 @@ def main(argv=None):
         return 1
     feedback_path = Path(args.feedback_file).expanduser().resolve() if args.feedback_file else ROOT / 'var' / 'review-comments.json'
     for forbidden in (ROOT / 'web', ROOT / 'data'):
-        if feedback_path.is_relative_to(forbidden.resolve()):
+        if resolved_within(feedback_path, forbidden):
             server.server_close()
             print('Kommentardatei muss außerhalb von web/ und data/ liegen.', file=sys.stderr)
             return 1
     review_path = ROOT / 'web/data/canonical/review/assignment-review.json'
     if review_path.exists():
         review = json.loads(review_path.read_text(encoding='utf-8'))
-        ids = [c['id'] for g in review['groups'] for code in g['codes'] for c in code['clusters']]
-        server.feedback_store = FeedbackStore(feedback_path, ids)
-    server.feedback_public_origin = args.public_url or ''
+        ids, aliases = feedback_cluster_registry(review)
+        server.feedback_store = FeedbackStore(feedback_path, ids, cluster_aliases=aliases)
+    public = urlsplit(args.public_url or '')
+    server.feedback_public_origin = urlunsplit((public.scheme, public.netloc, '', '', '')) if public.netloc else ''
     server.verbose = args.verbose
     port = server.server_address[1]
     browse_host = '127.0.0.1' if args.host in ('0.0.0.0', '::') else args.host

@@ -6,10 +6,11 @@ function forget(key){try{localStorage.removeItem(PREFIX+key);}catch{}}
 function keyForBrowser(){
  let key=stored('writer','');if(!/^[a-f0-9]{64}$/.test(key)){key=Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('');remember('writer',key);}return key;
 }
+export function reviewEndpoint(baseURI){return new URL('api/review/comments',baseURI);}
 export class ReviewFeedback {
- constructor({root,notify,fetchImpl=fetch,delay=800}={}){
-  this.root=root;this.notify=notify;this.fetch=fetchImpl;this.delay=delay;this.key=keyForBrowser();
-  this.editors=new Map();this.remote={};this.loadError='';
+ constructor({root,notify,fetchImpl=(...args)=>globalThis.fetch(...args),delay=800}={}){
+  this.root=root;this.notify=notify;this.fetch=(...args)=>Reflect.apply(fetchImpl,globalThis,args);this.delay=delay;this.key=keyForBrowser();
+  this.editors=new Map();this.remote={};this.loadError='';this.clusterAliases={};
   root.addEventListener('input',e=>{
    const form=e.target.closest('[data-review-editor]');if(!form)return;
    const id=form.dataset.reviewEditor,state=this.editor(id);
@@ -29,18 +30,18 @@ export class ReviewFeedback {
  }
  async load(){
   try{
-   const res=await this.fetch(new URL('api/review/comments',document.baseURI),{headers:{'X-Review-Writer':this.key},cache:'no-store'});
-   if(!res.ok)throw new Error(`Kommentarservice nicht erreichbar (${res.status}). Bitte Server-/Proxy-Konfiguration prüfen.`);
+   const res=await this.fetch(reviewEndpoint(document.baseURI),{headers:{'X-Review-Writer':this.key},cache:'no-store'});
+   if(!res.ok){let reason='';try{reason=(await res.json()).error||'';}catch{}throw new Error(reason||`Kommentare sind gerade nicht erreichbar (HTTP ${res.status}).`);}
    const obj=await res.json();if(!obj.clusters)throw new Error('Ungültige Antwort des Kommentarservice.');
    this.remote=obj.clusters;this.loadError='';
    // Never overwrite unsent or in-flight local edits when revisiting the page.
    for(const [id,state] of this.editors)if(!state.dirty&&!state.saving){const mine=this.remote[id]?.find(x=>x.mine);if(mine){Object.assign(state,{author:mine.author,comment:mine.comment,revision:mine.revision});}}
-  }catch(error){this.loadError=error.message;}
+  }catch(error){this.loadError=error.message==='Failed to fetch'?'Die Verbindung zum Kommentarspeicher ist unterbrochen.':error.message;}
  }
  editor(id){
   if(this.editors.has(id))return this.editors.get(id);
   const mine=this.remote[id]?.find(c=>c.mine);
-  let draft=null;try{draft=JSON.parse(stored('draft.'+id,'null'));}catch{}
+  let draft=null;try{draft=JSON.parse(stored('draft.'+id,'null'));if(!draft&&this.clusterAliases[id])draft=JSON.parse(stored('draft.'+this.clusterAliases[id],'null'));}catch{}
   const s={author:mine?.author||stored('name',''),comment:mine?.comment||'',revision:mine?.revision||0,dirty:false,error:'',saving:false};
   if(draft&&typeof draft.author==='string'&&typeof draft.comment==='string'){
    Object.assign(s,{author:draft.author,comment:draft.comment,revision:draft.revision,dirty:true});
@@ -59,7 +60,7 @@ export class ReviewFeedback {
   state.saving=true;
   const sent={cluster_id:id,writer_key:this.key,author:state.author.trim(),comment:state.comment,revision:state.revision};
   try{
-   const res=await this.fetch(new URL('api/review/comments',document.baseURI),{
+   const res=await this.fetch(reviewEndpoint(document.baseURI),{
     method:'POST',headers:{'Content-Type':'application/json','X-Deja-Mett-Write':'1'},body:JSON.stringify(sent),keepalive});
    const obj=await res.json();if(!res.ok)throw new Error(obj.error||`Speichern fehlgeschlagen (${res.status}).`);
    const saved=obj.comment;if(!saved?.revision)throw new Error('Speicherung nicht bestätigt.');
