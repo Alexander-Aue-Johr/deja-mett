@@ -1,0 +1,123 @@
+/** Render structured obligations without relying on requirement text or evidence quotes. */
+const numberFormat = new Intl.NumberFormat('de-DE', {maximumFractionDigits: 5});
+const units = {ha:'ha',ar:'ar',m2:'m²',m3:'m³',m:'m',cm:'cm',mm:'mm',km:'km',head:'Tiere / Stück',animal:'Tiere',count:'Stück',tree:'Bäume',gv:'GV',rgv:'RGV',percent:'%',day:'Tage',week:'Wochen',month:'Monate',year:'Jahre',hour:'Stunden',minute:'Minuten',kg:'kg',t:'t','kg/ha':'kg/ha','kgN/ha':'kg N/ha','t/ha':'t/ha','gv/ha':'GV/ha','rgv/ha':'RGV/ha','head/ha':'Tiere/ha','tree/ha':'Bäume/ha',operation:'Betrieb',event:'Vorgänge',cut:'Schnitte'};
+const roles = {obligation:'Pflicht',prohibition:'Verbot',permission:'Erlaubnis',condition:'Voraussetzung',consequence:'Folge',definition:'Bezug',exception:'Ausnahme'};
+const ops = {gte:'mindestens',gt:'mehr als',lte:'höchstens',lt:'weniger als',eq:'genau',between:'zwischen',neq:'ungleich',in:'aus',not_in:'nicht aus'};
+const asList = value => value == null ? [] : Array.isArray(value) ? value : [value];
+const label = value => value == null ? '' : typeof value === 'object' ? value.label || value.name || value.id || '' : String(value);
+function date(value) {const s=String(value ?? ''),p=s.split('-');return /^\d{2}-\d{2}$/.test(s)?`${p[1]}.${p[0]}.`:/^\d{4}-\d{2}-\d{2}$/.test(s)?`${p[2]}.${p[1]}.${p[0]}`:s;}
+function amount(value) {return typeof value==='number'?numberFormat.format(value):asList(value).map(label).join(' / ');}
+function unitLabel(unit,value,dative=false) {return (value===1?{day:'Tag',week:'Woche',month:'Monat',year:'Jahr',hour:'Stunde',minute:'Minute',event:'Vorgang',cut:'Schnitt',tree:'Baum'}[unit]:dative?{day:'Tagen',month:'Monaten',year:'Jahren',event:'Vorgängen',cut:'Schnitten',tree:'Bäumen'}[unit]:null)||units[unit]||unit||'';}
+function quantity(value,unit,dative=false) {return [amount(value),unitLabel(unit,value,dative)].filter(Boolean).join(' ');}
+const conceptLabels = {entire_farm:'gesamter Betrieb',main_fodder_area:'Hauptfutterfläche',permanent_grassland:'Dauergrünland',agricultural_area:'landwirtschaftlich genutzte Fläche',entire_enrolled_plot:'gesamte Verpflichtungsfläche',unmown_enrolled_area:'nicht gemähte Förderfläche',entire_plot_area:'Gesamtfläche des Feldstücks',old_grass_strips_or_patches:'Altgrasstreifen und Altgrasflächen',affected_commitment_year:'im betreffenden Verpflichtungsjahr',commitment_year:'je Verpflichtungsjahr',sowing:'Aussaat',agreed_mowing_date:'vereinbarter Schnittzeitpunkt',preceding_action:'der vorherigen Tätigkeit',following_action:'der nachfolgenden Tätigkeit'};
+const concept = value => conceptLabels[value] || label(value);
+function temporalText(temporal={},lookup=new Map()) {
+ const result=[];
+ if(temporal.year_offset===1)result.push('im Folgejahr');
+ else if(temporal.year_offset===-1)result.push('im Vorjahr');
+ else if(typeof temporal.year_offset==='number'&&temporal.year_offset!==0)result.push(`${Math.abs(temporal.year_offset)} Jahre ${temporal.year_offset>0?'danach':'davor'}`);
+ if(temporal.recurrence)result.push({annual:'jährlich',yearly:'jährlich',monthly:'monatlich',daily:'täglich',once:'einmalig'}[temporal.recurrence]||label(temporal.recurrence));
+ if(temporal.period?.value!=null)result.push('innerhalb von '+quantity(temporal.period.value,temporal.period.unit,true));
+ if(temporal.within?.value!=null)result.push('innerhalb von '+quantity(temporal.within.value,temporal.within.unit,true));
+ else if(typeof temporal.within==='string')result.push(temporal.within);
+ if(temporal.anchor)result.push({commitment_period:'im Verpflichtungszeitraum',calendar_year:'im Kalenderjahr',following_year:'im Folgejahr',operation_year:'im Bewirtschaftungsjahr'}[temporal.anchor]||label(temporal.anchor));
+ if(temporal.period_reference)result.push(concept(temporal.period_reference));
+ if(temporal.relative_to)result.push(({before:'vor',after:'nach'}[temporal.direction]||'bezogen auf')+' '+concept(temporal.relative_to));
+ if(temporal.start_event)result.push('Beginn: '+concept(temporal.start_event));
+ if(temporal.end_event)result.push('Ende: '+concept(temporal.end_event));
+ if(temporal.wraps_year)result.push('über den Jahreswechsel');
+ if(temporal.relation==='exception_window')result.push('Zeitraum einer Ausnahme');
+ const actions=asList(temporal.related_action_ids).map(id=>label(lookup.get(id)?.subject)).filter(Boolean);
+ if(actions.length)result.push('Terminbezug: '+actions.join(' und '));
+ if(temporal.aggregation)result.push(label(temporal.aggregation));
+ return [...new Set(result)].join(' · ');
+}
+function scopeText(fact) {
+ const scope=fact.scope||{},parts=[];
+ if(scope.entity)parts.push({holding:'Betrieb',operation:'Betrieb',parcel:'Feldstück',field:'Feldstück',measure_area:'Maßnahmenfläche',funded_area:'Förderfläche',area:'Fläche'}[scope.entity]||label(scope.entity));
+ if(scope.basis)parts.push(label(scope.basis));
+ if(scope.coverage)parts.push({whole:'gesamte Fläche',full:'gesamte Fläche',partial:'Teilfläche'}[scope.coverage]||label(scope.coverage));
+ if(scope.holding)parts.push(concept(scope.holding));
+ if(scope.area)parts.push(concept(scope.area));
+ if(scope.area_basis)parts.push('Bezugsfläche: '+concept(scope.area_basis));
+ if(scope.excluded_area_type)parts.push('ausgenommen '+concept(scope.excluded_area_type));
+ if(scope.numerator&&scope.denominator)parts.push('Anteil: '+concept(scope.numerator)+' an '+concept(scope.denominator));
+ if(scope.measure_codes?.length)parts.push(scope.measure_codes.join(', '));
+ if(fact.applies_to?.measure_codes?.length)parts.push('gilt für '+fact.applies_to.measure_codes.join(', '));
+ if(fact.applies_to?.excluded_measure_codes?.length)parts.push('ausgenommen '+fact.applies_to.excluded_measure_codes.join(', '));
+ return [...new Set(parts.filter(Boolean))].join(' · ');
+}
+function legalBasisText(fact) {
+ const bases=asList(fact.legal_basis).map(b=>[
+  b.section!=null?'§ '+b.section:'',b.article!=null?'Art. '+b.article:'',b.paragraph!=null?'Abs. '+b.paragraph:'',b.sentence!=null?'Satz '+b.sentence:'',b.number!=null?'Nr. '+b.number:'',b.law||''
+ ].filter(Boolean).join(' '));
+ return bases.length?'Rechtsbezug: '+bases.join(fact.legal_basis_logic==='any'?' oder ':' und '):'';
+}
+function factContent(fact,lookup=new Map()) {
+ const subject=label(fact.subject)||label(fact.context)||'Angabe';
+ let detail='';
+ if(['required','prohibited','permitted'].includes(fact.operator))detail={required:'erforderlich',prohibited:'nicht zulässig',permitted:'zulässig'}[fact.operator];
+ else if(typeof fact.value==='boolean')detail=fact.value?'liegt vor':'liegt nicht vor';
+ else if(fact.value!=null){
+  const isDate=fact.kind==='date'||fact.dimension==='date'||fact.unit==='date';
+  const a=isDate?date(fact.value):fact.value_label?`${fact.value_label} (${amount(fact.value)})`:amount(fact.value),b=isDate?date(fact.max_value):amount(fact.max_value);
+  if(fact.operator==='between')detail=isDate?`vom ${a} bis ${b}`:`zwischen ${a} und ${b}`;
+  else detail=fact.kind==='category'&&fact.operator==='eq'?'':(isDate?{gte:'ab',gt:'nach',lte:'bis spätestens',lt:'vor',eq:'am'}[fact.operator]:ops[fact.operator])||ops[fact.operator]||'';
+  if(fact.operator!=='between')detail=[detail,a].filter(Boolean).join(' ');
+  if(!isDate&&fact.unit)detail+=' '+unitLabel(fact.unit,fact.operator==='between'?fact.max_value:fact.value);
+ }
+ const action=fact.action||{};
+ const target=label(action.target||fact.target),recipient=label(action.recipient||fact.recipient);
+ const method=label(action.method||fact.method||fact.communication?.form),actor=label(action.actor||fact.actor);
+ const affected=asList(fact.affects_fact_ids).map(id=>label(lookup.get(id)?.subject)).filter(Boolean);
+ const modifiers=[target?'Gegenstand: '+target:'',recipient?'Empfänger: '+recipient:'',actor?'Zuständig: '+actor:'',method?'Form: '+({written:'schriftlich',oral:'mündlich'}[method]||method):'',affected.length?'betrifft: '+affected.join(' und '):'',temporalText(fact.temporal,lookup),scopeText(fact),fact.aggregation?label(fact.aggregation):'',legalBasisText(fact)].filter(Boolean);
+ return subject+(detail?' – '+detail:'')+(modifiers.length?' ('+modifiers.join('; ')+')':'');
+}
+export function factText(fact,options={}) {const lookup=options.lookup||new Map((options.structured?.facts||[]).map(f=>[f.id,f]));return (options.includeModality===false?'':(roles[fact.modality]?roles[fact.modality]+': ':''))+factContent(fact,lookup);}
+export function astFactIds(node) {
+ if(!node||typeof node!=='object')return [];
+ if(node.op==='fact')return node.fact_id?[node.fact_id]:[];
+ if(node.op==='not')return astFactIds(node.arg);
+ return asList(node.args).flatMap(astFactIds);
+}
+export function ruleFactIds(rule) {return [...new Set(['condition','then','body','exception'].flatMap(k=>astFactIds(rule[k])).concat(asList(rule.args).flatMap(astFactIds)))];}
+export function structuredRuleText(rule,structured) {
+ const lookup=new Map((structured?.facts||[]).map(f=>[f.id,f]));
+ function render(node) {
+  if(!node)return '';
+  if(node.op==='fact')return lookup.has(node.fact_id)?factContent(lookup.get(node.fact_id),lookup):'Unaufgelöster Faktenverweis';
+  if(node.op==='not')return 'NICHT ('+render(node.arg)+')';
+  const children=asList(node.args).map(render).filter(Boolean);
+  return children.length>1?'('+children.join(node.op==='any'?' ODER ':' UND ')+')':children[0]||'';
+ }
+ let result;
+ if(rule.kind==='if')result=(rule.implication==='necessary_condition'?'Notwendige Bedingung: ':'')+'WENN '+render(rule.condition)+', DANN '+render(rule.then||rule.body)+'.';
+ else if(rule.kind==='unless')result=render(rule.body||rule.then)+'; AUSSER WENN '+render(rule.exception||rule.condition)+'.';
+ else if(rule.kind==='require')result='Es gilt: '+render(rule.body||rule.then||rule.condition)+'.';
+ else if(['all','any'].includes(rule.kind))result=(rule.kind==='all'?'Gemeinsam erforderlich: ':'Mindestens eine Alternative: ')+render(rule.body||{op:rule.kind,args:rule.args||[]})+'.';
+ else result=render(rule.body||rule.then||rule.condition)||'Regelstruktur noch unvollständig';
+ const unresolved=asList(rule.unresolved_context).map(v=>({authority_rescheduled_deadline:'ein im Einzelfall von der Behörde verschobener Ersatztermin',payment_in_permitted_exception_year:'die Zahlungsvoraussetzungen im zulässigen Ausnahmejahr'}[v]||label(v)));
+ return (rule.status==='partial'||rule.evaluation==='requires_context'?'Teilweise modelliert. ':'')+result+(unresolved.length?' Noch im Kontext zu klären: '+unresolved.join('; ')+'.':'');
+}
+export function requirementStructuredView(requirement) {
+ const structured=requirement.structured||{},facts=structured.facts||[];
+ const byId=new Map(facts.map(f=>[f.id,f]));
+ return {
+  status:structured.status||'unstructured',partial:structured.status!=='curated'||(structured.residual_spans||[]).length>0||(structured.rules||[]).some(r=>r.status==='partial'||r.evaluation==='requires_context'),
+  facts:facts.map(f=>({...f,label:factText(f,{lookup:byId}),source_refs:f.evidence?.source_refs||requirement.source_refs||[]})),
+  rules:(structured.rules||[]).map(r=>({...r,label:structuredRuleText(r,structured),source_refs:r.evidence?.source_refs?.length?r.evidence.source_refs:[...new Set(ruleFactIds(r).flatMap(id=>byId.get(id)?.evidence?.source_refs||[]))]})),
+  residualCount:(structured.residual_spans||[]).length,
+ };
+}
+
+/** Kleene three-valued AST evaluation. It evaluates supplied atom results, not grant eligibility. */
+export function evaluateAst(node,values={}) {
+ if(!node)return null;
+ if(node.op==='fact')return typeof values[node.fact_id]==='boolean'?values[node.fact_id]:null;
+ if(node.op==='not'){const v=evaluateAst(node.arg,values);return v==null?null:!v;}
+ const v=asList(node.args).map(n=>evaluateAst(n,values));
+ if(!v.length)return null;
+ if(node.op==='all')return v.includes(false)?false:v.includes(null)?null:true;
+ if(node.op==='any')return v.includes(true)?true:v.includes(null)?null:false;
+ return null;
+}

@@ -1,8 +1,26 @@
 # Erfassungsstand, Quellenabdeckung und Prüfung
 
-Stand der ersten Projektlieferung: 7. Oktober 2026.
+Stand der überarbeiteten Projektlieferung, Version 2.0.0: 7. Oktober 2026.
 
 Der Deja METT erschließt die bereitgestellte PDF-Auswahl aus Bayern und Nordrhein-Westfalen mit strukturierten Maßnahmenfassungen, Auflagen, Prämien, Beziehungen und Verweisen auf die Originalstellen. Die Daten sind technisch auf Konsistenz geprüft. **Diese strukturelle Prüfung ist keine vollständige fachliche Einzelprüfung aller Auslegungen, Klassifikationen und Förderbedingungen.**
+
+## Überarbeitung der Quellen und Auflagen
+
+| Kennzahl | Ausgangsstand | Version 2 |
+| --- | ---: | ---: |
+| Zusammenhängend abgelegte Auflagen | 2.011 Einträge, teilweise künstlich getrennt | 1.949 Einträge nach 39 geprüften Zusammenführungen |
+| Auflagen mit Mengen- oder Zeitfacetten | 365 | 584 |
+| Suchfacetten | 551 | 1.251 |
+| Strukturierte Fakten | noch keine gesonderte Faktenebene | 1.625 in 758 Auflagen |
+| Explizite logische Regeln | noch keine gesonderte Regelebene | 43 |
+
+Die 62 entfallenen Auflagen-IDs sind fortgesetzte Fragmente. Ihre Inhalte sind in den erhaltenen Absätzen und in `source_fragments` nachvollziehbar; sie wurden nicht inhaltlich gelöscht. Fünf zuvor ausgelassene Originalzeilen sind ergänzt. Der gemeldete EA-Absatz von Seite 37 in doc-04 bleibt einschließlich „Altgrasstreifen/-flächen“, zwei von fünf Verpflichtungsjahren und der 20-Prozent-Regel zusammen. [Reparaturaudit](SOURCE_REFINEMENT.json)
+
+Die 5.912 Grundannotation-IDs enthalten 12.524 eng am tatsächlichen Text ausgerichtete Rechtecke. Ihre gesamte markierte Rechtecksfläche ist gegenüber der vorherigen Geometrie um 45,54 Prozent kleiner; das ist eine Geometriekennzahl und keine inhaltliche Abdeckungsquote. B51, der EA-Absatz sowie die Codezeilen G/D32 und G/D33 wurden auf gerenderten Originalseiten visuell kontrolliert. Die mitgelieferten Vergleichsbilder liegen in docs/qa (Git-Historie).
+
+1.303 der 1.625 Fakten haben sicher zugeordnete eigene PDF-Zeilenanker. Für 322 Fakten bleibt die belegte übergeordnete Quellenstelle erhalten, weil der automatische Abgleich keine ausreichend sichere feinere Position ergibt. Daraus entstehen insgesamt 7.227 Annotation-IDs mit 14.901 Rechtecken. Identische Rechtecke werden im Viewer nur einmal gezeichnet; zugehörige Fakten, Quellen und Maßnahmen bleiben gemeinsam abrufbar. Faktenanker-Audit (Git-Historie)
+
+Die neue Ebene hält Mengen, Fristen, zeitliche und räumliche Bezüge, Tätigkeiten, Modalitäten und logische Verknüpfungen fest. Nicht modellierte Textanteile und Kontextlücken sind ausdrücklich markiert. Das EA-Beispiel hat 19 Fakten und acht Regeln; zwei Regeln bleiben wegen unbekannter Ersatzfristen beziehungsweise der Einordnung von Ausnahmejahren teilweise modelliert. [Extraktionsbericht](SEMANTIC_EXTRACTION.json) · [Datenvertrag](DATENMODELL.md#11-strukturierte-fakten-und-regeln-ab-version-2)
 
 ## 1. Was der Bestand umfasst
 
@@ -116,14 +134,16 @@ Die typisierten Merkmale decken wesentliche Zahlen- und Terminauflagen ab. Nicht
 | Original-PDFs und SHA-256-Prüfsummen | Bestanden | Die eingebundenen Originaldateien stimmen mit den im Quellenverzeichnis hinterlegten Prüfsummen überein. |
 | Verweise und Katalogstruktur | Bestanden | Die geprüften Maßnahmen-, Auflagen-, Prämien-, Klassifikations- und Quellenverweise sind auflösbar; Beziehungsziele und referenzierte Varianten werden kontrolliert. |
 | PDF-Seiten und Bounding Boxes | Bestanden | Die referenzierten physischen Seiten existieren; Rechtecke haben endliche Koordinaten, positive Ausdehnung und liegen innerhalb der gespeicherten Seitenmaße. |
-| Automatisierte Modelltests | Die mitgelieferten automatisierten Tests bestanden im dokumentierten Prüfstand. | Geprüft werden unter anderem der reale A27-Tierzahlfall, Tierartsuche ohne erfundene Anzahl, Einheitentrennung, Termine über den Jahreswechsel, Bindung von Tierart und Zahl an dieselbe Bedingung, Prämienobergrenzen, Varianten und Abzüge sowie leere Bundesländer und Perioden. Die Tests werden bei konkreten Regressionen ergänzt; maßgeblich ist der abschließende Lauf der ausgelieferten Fassung. |
+| Automatisierte Modell-, Struktur- und UI-Zustandstests | Die mitgelieferten automatisierten Tests bestanden im dokumentierten Prüfstand. | Zusätzlich zu Tierzahl, Einheiten, Prämien und Zeitfenstern werden Quellenzusammenführung, Modalität, Maßnahmengeltung, Logikrekonstruktion ohne Quelltext, Dropdown-Kaskaden, identische Rechtecke, schnelle Quellenwechsel und die Scrollposition des PDF-Panes geprüft. |
+| Tatsächlicher lokaler Start und HTTP-Auslieferung | Bestanden | `start.py` wurde als eigener Prozess gestartet; Dashboard, JavaScript-Module, CSS, Katalog und ein Original-PDF waren mit passenden Inhaltstypen über HTTP erreichbar. Dies prüft die Auslieferung, nicht das visuelle Rendering. |
 | Durchgängige Browserprüfung | **Nicht abgeschlossen** | Die Verbindung zur Browsersteuerung schlug in dieser Umgebung fehl. Eine erfolgreiche Ende-zu-Ende-Prüfung der fertigen Oberfläche ist damit hier nicht nachgewiesen. |
 | Vollständige unabhängige Fachprüfung | Offen | Die technische Validierung ersetzt keine vollständige Prüfung aller Originaltexte, Varianten, Ausnahmen, Klassifikationen und Quellenkonflikte durch fachkundige Prüfende. |
 
-Die Modelltests liegen in [tests/query.test.mjs](../tests/query.test.mjs); der Struktur-, Verweis- und PDF-Prüfer liegt in [tools/build_catalog.py](../tools/build_catalog.py). Aus dem Projektverzeichnis können sie erneut ausgeführt werden:
+Die Tests liegen unter [tests/](../tests/); der Struktur-, Verweis- und PDF-Prüfer liegt in [tools/build_catalog.py](../tools/build_catalog.py). Die genauen Ergebnisse sind in PRUEFERGEBNIS.json (Git-Historie) und [HTTP_SMOKE_TEST.json](HTTP_SMOKE_TEST.json) festgehalten. Aus dem Projektverzeichnis können die Prüfungen erneut ausgeführt werden:
 
 ```bash
 npm test
+python3 -m unittest discover -s tests -p 'test_*.py'
 python3 tools/build_catalog.py --check --verify-pdfs
 ```
 

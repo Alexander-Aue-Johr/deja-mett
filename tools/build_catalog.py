@@ -66,11 +66,67 @@ def validate(data, root=ROOT, verify_pdf=False):
                 require(evidence.get('class_id') in c.get('class_ids',[]),label+': evidence for unassigned classification')
     for req in data['requirements']:
         refs(req,req['id'])
+        structured=req.get('structured',{})
+        facts=structured.get('facts',[])
+        fact_ids=ids(facts,req['id']+' facts')
+        if structured:
+            require(structured.get('schema_version')=='2.0',req['id']+': unsupported structured version')
+            require(structured.get('status') in ['partial','curated'],req['id']+': invalid semantic coverage status')
+        def evidence(item,label):
+            e=item.get('evidence',{})
+            refs(e,label)
+            require(all(r in aids for r in e.get('parent_source_refs',[])),label+': unknown parent source reference')
+            span=e.get('source_span')
+            if span:
+                start,end=span.get('start'),span.get('end')
+                require(isinstance(start,int) and isinstance(end,int) and 0<=start<end<=len(req['text']),label+': invalid source text span')
+                if isinstance(start,int) and isinstance(end,int) and 0<=start<end<=len(req['text']):
+                    require(not e.get('quote') or e['quote']==req['text'][start:end],label+': evidence quote differs from text span')
+        def ast(node,label):
+            if not isinstance(node,dict):require(False,label+': missing AST node');return
+            op=node.get('op')
+            require(op in ['fact','all','any','not'],label+': unsupported AST operator')
+            if op=='fact':require(node.get('fact_id') in fact_ids,label+': unknown AST fact')
+            elif op=='not':ast(node.get('arg'),label)
+            elif op in ['all','any']:
+                require(bool(node.get('args')),label+': empty logical group')
+                for child in node.get('args',[]):ast(child,label)
+        rule_ids=ids(structured.get('rules',[]),req['id']+' rules')
+        for fact in facts:
+            label=req['id']+' '+fact['id'];evidence(fact,label)
+            require(fact.get('kind') in ['quantity','date','duration','frequency','action','category'],label+': unsupported fact kind')
+            require(isinstance(fact.get('subject'),dict) and bool(fact['subject'].get('label')),label+': subject label missing')
+            require(fact.get('modality') in ['obligation','prohibition','permission','condition','consequence','definition','exception'],label+': unknown modality')
+            require(fact.get('operator') in ['gte','gt','lte','lt','eq','neq','between','in','not_in','required','prohibited','permitted'],label+': unknown fact operator')
+            if fact.get('operator') in ['gte','gt','lte','lt','between']:
+                require(fact.get('value') is not None,label+': comparison without value')
+                require(bool(fact.get('unit')),label+': comparison without unit')
+            if fact.get('operator')=='between':require(fact.get('max_value') is not None,label+': range without upper bound')
+            require(all(i in fact_ids for i in fact.get('affects_fact_ids',[])),label+': unknown affected fact')
+            require(all(i in fact_ids for i in fact.get('temporal',{}).get('related_action_ids',[])),label+': unknown temporal action reference')
+        for rule in structured.get('rules',[]):
+            label=req['id']+' '+rule['id'];evidence(rule,label)
+            require(rule.get('kind') in ['if','unless','all','any','require'],label+': unknown rule kind')
+            fields=[k for k in ['condition','then','body','exception'] if rule.get(k)]
+            require(bool(fields) or bool(rule.get('args')),label+': rule has no AST')
+            for field in fields:ast(rule[field],label)
+            for node in rule.get('args',[]):ast(node,label)
+            if rule.get('kind')=='if':require(bool(rule.get('condition')) and bool(rule.get('then') or rule.get('body')),label+': implication missing condition or consequence')
+            if rule.get('kind')=='unless':require(bool(rule.get('body') or rule.get('then')) and bool(rule.get('exception') or rule.get('condition')),label+': exception missing body or exception')
         for c in req.get('constraints',[]):
             require(c.get('operator') in ['gte','gt','lte','lt','eq','between'],req['id']+': unsupported operator')
             require(bool(c.get('unit')),req['id']+': constraint unit missing')
             require(c.get('value') is not None,req['id']+': constraint value missing')
             if c.get('operator')=='between': require(c.get('max_value') is not None,req['id']+': interval upper bound missing')
+            if c.get('fact_id'):require(c['fact_id'] in fact_ids,req['id']+': constraint references unknown fact')
+            require(all(r in rule_ids for r in c.get('condition_rule_ids',[])),req['id']+': constraint references unknown semantic rule')
+            refs(c,req['id']+' constraint')
+        for segment in req.get('source_segments',[]):
+            refs(segment,req['id']+' source segment')
+            require(isinstance(segment.get('start'),int) and isinstance(segment.get('end'),int) and 0<=segment['start']<segment['end']<=len(req['text']),req['id']+': invalid source segment')
+        for span in structured.get('residual_spans',[]):
+            require(isinstance(span.get('start'),int) and isinstance(span.get('end'),int) and 0<=span['start']<span['end']<=len(req['text']),req['id']+': invalid residual text span')
+            require(bool(span.get('reason')),req['id']+': residual text span has no reason')
     for a in data['annotations']:
         label=a['id'];d=docs.get(a.get('doc'))
         require(d is not None,label+': unknown PDF')
@@ -83,6 +139,7 @@ def validate(data, root=ROOT, verify_pdf=False):
             require(len(b)==4 and all(isinstance(v,(int,float)) and math.isfinite(v) for v in b),label+': invalid rectangle')
             if len(b)==4:require(0<=b[0]<b[2]<=p['width']+.01 and 0<=b[1]<b[3]<=p['height']+.01,label+': rectangle outside page')
         require(all(o.get('measure_id') in mids for o in a.get('owners',[])),label+': unknown annotation owner')
+        require(all(r in aids for r in a.get('parent_source_refs',[])),label+': unknown parent annotation')
     for r in data['relations']:
         require(r.get('from') in mids,r['id']+': unknown origin')
         require(r.get('to') in mids or (r.get('to') is None and r.get('target_external')),r['id']+': unknown destination')

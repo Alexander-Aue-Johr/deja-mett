@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://deja-mett.local/schema/catalog.schema.json",
-  "title": "Deja METT catalogue schema 1.0",
+  "title": "Deja METT catalogue 1.0 with structured requirements 2.0",
   "type": "object",
   "required": [
     "schema_version",
@@ -185,6 +185,24 @@
         },
         "logic_group": {
           "type": "string"
+        },
+        "fact_id": {
+          "type": "string"
+        },
+        "modality": {
+          "type": "string"
+        },
+        "source_refs": {
+          "$ref": "#/$defs/refs"
+        },
+        "condition_rule_ids": {
+          "$ref": "#/$defs/refs"
+        },
+        "origin": {
+          "type": "string"
+        },
+        "predicate_role": {
+          "type": "string"
         }
       },
       "allOf": [
@@ -234,6 +252,31 @@
         },
         "animals": {
           "type": "array"
+        },
+        "structured": {
+          "$ref": "#/$defs/structured"
+        },
+        "source_segments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "start",
+              "end",
+              "source_refs"
+            ],
+            "properties": {
+              "start": {
+                "type": "integer"
+              },
+              "end": {
+                "type": "integer"
+              },
+              "source_refs": {
+                "$ref": "#/$defs/refs"
+              }
+            }
+          }
         }
       }
     },
@@ -491,6 +534,52 @@
               }
             }
           }
+        },
+        "text_runs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "text",
+              "box"
+            ],
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "box": {
+                "type": "array",
+                "minItems": 4,
+                "maxItems": 4,
+                "items": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            }
+          }
+        },
+        "original_boxes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "parent_source_refs": {
+          "$ref": "#/$defs/refs"
+        },
+        "origin": {
+          "type": "string"
+        },
+        "locator_status": {
+          "type": "string"
         }
       }
     },
@@ -665,6 +754,603 @@
               }
             }
           }
+        }
+      }
+    },
+    "source_span": {
+      "type": "object",
+      "required": [
+        "start",
+        "end"
+      ],
+      "properties": {
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "source_refs"
+      ],
+      "properties": {
+        "source_refs": {
+          "$ref": "#/$defs/refs"
+        },
+        "source_span": {
+          "$ref": "#/$defs/source_span"
+        },
+        "quote": {
+          "type": "string"
+        },
+        "locator_status": {
+          "type": "string"
+        },
+        "parent_source_refs": {
+          "$ref": "#/$defs/refs"
+        },
+        "alignment_coverage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "fact": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "subject",
+        "operator",
+        "modality",
+        "evidence"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "quantity",
+            "date",
+            "duration",
+            "frequency",
+            "action",
+            "category"
+          ]
+        },
+        "subject": {
+          "type": "object",
+          "required": [
+            "id",
+            "label"
+          ],
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "label": {
+              "type": "string"
+            }
+          }
+        },
+        "operator": {
+          "enum": [
+            "gte",
+            "gt",
+            "lte",
+            "lt",
+            "eq",
+            "neq",
+            "between",
+            "in",
+            "not_in",
+            "required",
+            "prohibited",
+            "permitted"
+          ]
+        },
+        "value": {
+          "type": [
+            "number",
+            "string",
+            "boolean",
+            "array",
+            "null"
+          ]
+        },
+        "max_value": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": "string"
+        },
+        "context": {
+          "type": "string"
+        },
+        "modality": {
+          "enum": [
+            "obligation",
+            "prohibition",
+            "permission",
+            "condition",
+            "consequence",
+            "definition",
+            "exception"
+          ]
+        },
+        "scope": {
+          "$ref": "#/$defs/scope"
+        },
+        "temporal": {
+          "$ref": "#/$defs/temporal"
+        },
+        "action": {
+          "type": "object"
+        },
+        "applies_to": {
+          "$ref": "#/$defs/applies_to"
+        },
+        "evidence": {
+          "$ref": "#/$defs/evidence"
+        },
+        "value_label": {
+          "type": "string"
+        },
+        "dimension": {
+          "type": "string"
+        },
+        "aggregation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "actor": {
+          "type": "object",
+          "required": [
+            "id",
+            "label"
+          ],
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "label": {
+              "type": "string"
+            }
+          }
+        },
+        "recipient": {
+          "type": "object",
+          "required": [
+            "id",
+            "label"
+          ],
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "label": {
+              "type": "string"
+            }
+          }
+        },
+        "communication": {
+          "type": "object",
+          "properties": {
+            "form": {
+              "type": "string"
+            }
+          }
+        },
+        "legal_basis": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/legal_basis"
+          }
+        },
+        "legal_basis_logic": {
+          "enum": [
+            "any",
+            "all"
+          ]
+        },
+        "affects_fact_ids": {
+          "$ref": "#/$defs/refs"
+        },
+        "predicate_role": {
+          "type": "string"
+        },
+        "animal_types": {
+          "$ref": "#/$defs/refs"
+        },
+        "animal_labels": {
+          "$ref": "#/$defs/refs"
+        },
+        "extraction": {
+          "type": "object",
+          "properties": {
+            "method": {
+              "type": "string"
+            },
+            "confidence": {
+              "type": [
+                "number",
+                "string"
+              ]
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "operator": {
+                "enum": [
+                  "gte",
+                  "gt",
+                  "lte",
+                  "lt",
+                  "between"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "value",
+              "unit"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operator": {
+                "const": "between"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "max_value"
+            ]
+          }
+        }
+      ]
+    },
+    "ast": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "op",
+            "fact_id"
+          ],
+          "properties": {
+            "op": {
+              "const": "fact"
+            },
+            "fact_id": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "op",
+            "args"
+          ],
+          "properties": {
+            "op": {
+              "enum": [
+                "all",
+                "any"
+              ]
+            },
+            "args": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/ast"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "op",
+            "arg"
+          ],
+          "properties": {
+            "op": {
+              "const": "not"
+            },
+            "arg": {
+              "$ref": "#/$defs/ast"
+            }
+          }
+        }
+      ]
+    },
+    "semantic_rule": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "if",
+            "unless",
+            "all",
+            "any",
+            "require"
+          ]
+        },
+        "condition": {
+          "$ref": "#/$defs/ast"
+        },
+        "then": {
+          "$ref": "#/$defs/ast"
+        },
+        "body": {
+          "$ref": "#/$defs/ast"
+        },
+        "exception": {
+          "$ref": "#/$defs/ast"
+        },
+        "args": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ast"
+          }
+        },
+        "evidence": {
+          "$ref": "#/$defs/evidence"
+        },
+        "implication": {
+          "enum": [
+            "necessary_condition"
+          ]
+        },
+        "status": {
+          "type": "string"
+        },
+        "evaluation": {
+          "type": "string"
+        }
+      }
+    },
+    "structured": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "status",
+        "facts",
+        "rules"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "2.0"
+        },
+        "status": {
+          "enum": [
+            "partial",
+            "curated"
+          ]
+        },
+        "facts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/fact"
+          }
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/semantic_rule"
+          }
+        },
+        "residual_spans": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "start",
+              "end",
+              "reason"
+            ],
+            "properties": {
+              "start": {
+                "type": "integer"
+              },
+              "end": {
+                "type": "integer"
+              },
+              "reason": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "coverage_note": {
+          "type": "string"
+        }
+      }
+    },
+    "duration_value": {
+      "type": "object",
+      "required": [
+        "value",
+        "unit"
+      ],
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string"
+        }
+      }
+    },
+    "temporal": {
+      "type": "object",
+      "properties": {
+        "recurrence": {
+          "type": "string"
+        },
+        "year_offset": {
+          "type": "integer"
+        },
+        "period": {
+          "$ref": "#/$defs/duration_value"
+        },
+        "within": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/duration_value"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "period_reference": {
+          "type": "string"
+        },
+        "related_action_ids": {
+          "$ref": "#/$defs/refs"
+        },
+        "relative_to": {
+          "type": "string"
+        },
+        "direction": {
+          "enum": [
+            "before",
+            "after"
+          ]
+        },
+        "wraps_year": {
+          "type": "boolean"
+        },
+        "relation": {
+          "type": "string"
+        },
+        "start_event": {
+          "type": "string"
+        },
+        "end_event": {
+          "type": "string"
+        },
+        "anchor": {
+          "type": "string"
+        },
+        "aggregation": {
+          "type": "string"
+        }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "holding": {
+          "type": "string"
+        },
+        "area": {
+          "type": "string"
+        },
+        "area_basis": {
+          "type": "string"
+        },
+        "excluded_area_type": {
+          "type": "string"
+        },
+        "numerator": {
+          "type": "string"
+        },
+        "denominator": {
+          "type": "string"
+        },
+        "entity": {
+          "type": "string"
+        },
+        "basis": {
+          "type": "string"
+        },
+        "coverage": {
+          "type": "string"
+        }
+      }
+    },
+    "applies_to": {
+      "type": "object",
+      "properties": {
+        "measure_codes": {
+          "$ref": "#/$defs/refs"
+        },
+        "excluded_measure_codes": {
+          "$ref": "#/$defs/refs"
+        }
+      }
+    },
+    "legal_basis": {
+      "type": "object",
+      "required": [
+        "law"
+      ],
+      "properties": {
+        "law": {
+          "type": "string"
+        },
+        "section": {
+          "type": [
+            "integer",
+            "string"
+          ]
+        },
+        "article": {
+          "type": [
+            "integer",
+            "string"
+          ]
+        },
+        "paragraph": {
+          "type": [
+            "integer",
+            "string"
+          ]
+        },
+        "sentence": {
+          "type": [
+            "integer",
+            "string"
+          ]
+        },
+        "number": {
+          "type": [
+            "integer",
+            "string"
+          ]
         }
       }
     }

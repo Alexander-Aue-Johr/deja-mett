@@ -1,0 +1,1136 @@
+{
+  "description": "Generiertes Beispiel der EA-Struktur ohne Auflagenquelltext und ohne Belegzitate. Die Quellen-IDs bleiben prüfbar. Kein zusätzlich zu importierender Katalogdatensatz.",
+  "source_requirement_id": "req-ae19716b07b1d99e",
+  "structured": {
+    "schema_version": "2.0",
+    "status": "curated",
+    "facts": [
+      {
+        "kind": "category",
+        "subject": {
+          "id": "meadow_habitat",
+          "label": "Wiesenlebensraum"
+        },
+        "operator": "eq",
+        "value": "C",
+        "value_label": "Nass- und Feuchtwiesen",
+        "modality": "condition",
+        "applies_to": {
+          "measure_codes": [
+            "F22",
+            "F23",
+            "F24",
+            "F25",
+            "F26"
+          ]
+        },
+        "context": "Wiesenlebensraum",
+        "id": "fact-78e0242e3ac43a67",
+        "evidence": {
+          "source_refs": [
+            "fact-a-a768055370a6578f"
+          ],
+          "source_span": {
+            "start": 31,
+            "end": 74
+          },
+          "parent_source_refs": [
+            "a-0d3488d574304666"
+          ],
+          "alignment_coverage": 1,
+          "locator_status": "aligned_source_lines"
+        },
+        "extraction": {
+          "method": "curated_source_rule",
+          "confidence": "high"
+        }
+      },
+      {
+        "kind": "category",
+        "subject": {
+          "id": "meadow_habitat",
+          "label": "Wiesenlebensraum"
+        },
+        "operator": "eq",
+        "value": "E",
+        "value_label": "Streuwiesen",
+        "modality": "condition",
+        "applies_to": {
+          "measure_codes": [
+            "F22",
+            "F23",
+            "F24",
+            "F25",
+            "F26"
+          ]
+        },
+        "context": "Wiesenlebensraum",
+        "id": "fact-ddc9930bef646b96",
+        "evidence": {
+          "source_refs": [
+            "fact-a-6645b6e2251b5a75"
+          ],
+          "source_span": {
+            "start": 80,
+            "end": 112
+          },
+          "parent_source_refs": [
+            "a-0d3488d574304666"
+          ],
+          "alignment_coverage": 1,
+          "locator_status": "aligned_source_lines"
+        },
+        "extraction": {
+          "method": "curated_source_rule",
+          "confidence": "high"
+        }
+      },
+      {
+        "kind": "category",
+        "subject": {
+          "id": "meadow_habitat",
+          "label": "Wiesenlebensraum"
+        },
+        "operator": "eq",
+        "value": "D",
+        "value_label": "Magerrasen und Heiden",
+        "modality": "condition",
+        "applies_to": {
+          "measure_codes": [
+            "F22",
+            "F23",
+            "F24",
+            "F25",
+            "F26"
+          ]
+        },
+        "context": "Wiesenlebensraum",
+        "id": "fact-f9b7410b9850991f",
+        "evidence": {
+          "source_refs": [
+            "fact-a-e2074b91f1b807dd"
+          ],
+          "source_span": {
+            "start": 123,
+            "end": 165
+          },
+          "parent_source_refs": [
+            "a-0d3488d574304666"
+          ],
+          "alignment_coverage": 1,
+          "locator_status": "aligned_source_lines"
+        },
+        "extraction": {
+          "method": "curated_source_rule",
+          "confidence": "high"
+        }
+      },
+      {
+        "kind": "category",
+        "subject": {
+          "id": "protected_biotope",
+          "label": "Gesetzlich geschützter Biotop"
+        },
+        "operator": "eq",
+        "value": true,
+        "modality": "condition",
+        "legal_basis": [
+          {
+            "law": "BNatSchG",
+            "section": 30,
+            "paragraph": 2
+          },
+          {
+            "law": "BayNatSchG",
+            "article": 23,
+            "paragraph": 1
+          }
+        ],
+        "legal_basis_logic": "any",
+        "applies_to": {
+          "measure_codes": [
+            "F22",
+            "F23",
+            "F24",
+            "F25",
+            "F26"
+          ]
+        },
+        "context": "Gesetzlich geschützter Biotop",
+        "id": "fact-bf1aa73dc34036ae",
+        "evidence": {
+          "source_refs": [
+            "fact-a-bda9a02551f0ad37"
+          ],
+          "source_span": {
+            "start": 167,
+            "end": 244
+          },
+          "parent_source_refs": [
+            "a-0d3488d574304666"
+          ],
+          "alignment_coverage": 1,
+          "locator_status": "aligned_source_lines"
+        },
+        "extraction": {
+          "method": "curated_source_rule",
+          "confidence": "high"
+        }
+      },
+      {
+        "kind": "category",
+        "subject": {
+          "id": "support_type",
+          "label": "Zuwendungsart"
+        },
+        "operator": "eq",
+        "value": "EA",
+        "value_label": "Erschwernisausgleich",
+        "modality": "definition",
+        "applies_to": {
+          "measure_codes": [
+            "F22",
+            "F23",
+            "F24",
+            "F25",
+            "F26"
+          ]
+        },
+        "context": "Zuwendungsart",
+        "id": "fact-ec7137c935ad3a49",
+        "evidence": {
+          "source_refs": [
+            "fact-a-bfedb216e7e30bc3"
+          ],
+          "source_span": {
+            "start": 246,
+            "end": 310
+          },
+          "parent_source_refs": [
+            "a-0d3488d574304666"
+          ],
+          "alignment_coverage": 1,
+          "locator_status": "aligned_source_lines"
+        },
+        "extraction": {
+          "method": "curated_source_rule",
+          "confidence": "high"
+        }
+      },
+      {
+        "kind": "action",
+        "subject": {
+          "id": "mowing",
+          "label": "Vollständig mähen"
+        },
+        "operator": "required",
+        "temporal": {
+          "recurrence": "annual",
+          "period": {
+            "value": 5,
+            "unit": "year"
+          }
+        },
+        "scope": {
+          "area": "entire_enrolled_plot",
+          "excluded_area_type": "old_grass_strips_or_patches"
+        },
+        "applies_to": {
+          "measure_codes": [
+            "F22",
+            "F23",
+            "F24",
+            "F25",
+            "F26"
+          ]
+        },
+        "context": "Vollständig mähen",
+        "modality": "obligation",
+        "id": "fact-0bb1e1387b96bf11",
+        "evidence": {
+          "source_refs": [
+            "fact-a-f7a39603d6ac0b12"
+          ],
+          "source_span": {
+            "start": 312,
+            "end": 411
+          },
+          "parent_source_refs": [
+            "a-0d3488d574304666"
+          ],
+          "alignment_coverage": 1,
+          "locator_status": "aligned_source_lines"
+        },
+        "extraction": {
+          "method": "curated_source_rule",
+          "confidence": "high"
+        }
+      },
+      {
+        "kind": "action",
+        "subject": {
+          "id": "biomass_removal",
+          "label": "Mähgut abfahren"
+        },
+        "operator": "required",
+        "temporal": {
+          "recurrence": "annual",
+          "period": {
+            "value": 5,
+            "unit": "year"
+          }
+        },
+        "applies_to": {
+          "measure_codes": [
+            "F22",
+            "F23",
+            "F24",
+            "F25",
+            "F26"
+          ]
+        },
+        "context": "Mähgut abfahren",
+        "modality": "obligation",
+        "id": "fact-25d3648a7a7b37e9",
+        "evidence": {
+          "source_refs": [
+            "fact-a-7c4a397251215445"
+          ],
+          "source_span": {
+            "start": 312,
+            "end": 411
+          },
+          "parent_source_refs": [
+            "a-0d3488d574304666"
+          ],
+          "alignment_coverage": 1,
+          "locator_status": "aligned_source_lines"
+        },
+        "extraction": {
+          "method": "curated_source_rule",
+          "confidence": "high"
+        }
+      },
+      {
+        "kind": "date",
+        "subject": {
+          "id": "mowing_removal_deadline",
+          "label": "Frist für Mahd und Mähgutabfuhr"
+        },
+        "operator": "lte",
+        "value": "03-14",
+        "unit": "date",
+        "temporal": {
+          "year_offset": 1,
+          "recurrence": "annual",
+          "related_action_ids": [
+            "fact-0bb1e1387b96bf11",
+            "fact-25d3648a7a7b37e9"
+          ]
+        },
+        "applies_to": {
+          "measure_codes": [
+            "F22",
+            "F23",
+            "F24",
+            "F25",
+            "F26"
+          ]
+        },
+        "context": "Frist für Mahd und Mähgutabfuhr",
+        "modality": "obligation",
+        "id": "fact-cba9ce6ddcc56d6b",
+        "evidence": {
+          "source_refs": [
+            "fact-a-9e2eb6b591c40bd2"
+          ],
+          "source_span": {
+            "start": 312,
+            "end": 411
+          },
+          "parent_source_refs": [
+            "a-0d3488d574304666"
+          ],
+          "alignment_coverage": 1,
+          "locator_status": "aligned_source_lines"
+        },
+        "extraction": {
+          "method": "curated_source_rule",
+          "confidence": "high"
+        }
+      },
+      {
+        "kind": "action",
+        "subject": {
+          "id": "reporting",
+          "label": "Mahd und Abfuhr melden"
+        },
+        "operator": "required",
+        "recipient": {
+          "id": "AELF",
+          "label": "Amt für Ernährung, Landwirtschaft und Forsten"
+        },
+        "communication": {
+          "form": "written"
+        },
+        "applies_to": {
+          "measure_codes": [
+            "F22",
+            "F23",
+            "F24",
+            "F25",
+            "F26"
+          ]
+        },
+        "context": "Mahd und Abfuhr melden",
+        "modality": "obligation",
+        "id": "fact-e449143d7f45746c",
+        "evidence": {
+          "source_refs": [
+            "fact-a-c78b54db6a119b01"
+          ],
+          "source_span": {
+            "start": 416,
+            "end": 537
+          },
+          "parent_source_refs": [
+            "a-0d3488d574304666"
+          ],
+          "alignment_coverage": 1,
+          "locator_status": "aligned_source_lines"
+        },
+        "extraction": {
+          "method": "curated_source_rule",
+          "confidence": "high"
+        }
+      },
+      {
+        "kind": "date",
+        "subject": {
+          "id": "reporting_deadline",
+          "label": "Meldetermin an das AELF"
+        },
+        "operator": "lte",
+        "value": "03-14",
+        "unit": "date",
+        "temporal": {
+          "year_offset": 1,
+          "recurrence": "annual",
+          "related_action_ids": [
+            "fact-e449143d7f45746c"
+          ]
+        },
+        "applies_to": {
+          "measure_codes": [
+            "F22",
+            "F23",
+            "F24",
+            "F25",
+            "F26"
+          ]
+        },
+        "context": "Meldetermin an das AELF",
+        "modality": "obligation",
+        "id": "fact-f92adaa2c66ba3e7",
+        "evidence": {
+          "source_refs": [
+            "fact-a-7c5c77e682092800"
+          ],
+          "source_span": {
+            "start": 416,
+            "end": 537
+          },
+          "parent_source_refs": [
+            "a-0d3488d574304666"
+          ],
+          "alignment_coverage": 1,
+          "locator_status": "aligned_source_lines"
+        },
+        "extraction": {
+          "method": "curated_source_rule",
+          "confidence": "high"
+        }
+      },
+      {
+        "kind": "action",
+        "subject": {
+          "id": "payment_eligibility",
+          "label": "Zuwendung ist möglich"
+        },
+        "operator": "permitted",
+        "modality": "consequence",
+        "applies_to": {
+          "measure_codes": [
+            "F22",
+            "F23",
+            "F24",
+            "F25",
+            "F26"
+          ]
+        },
+        "context": "Zuwendung ist möglich",
+        "id": "fact-68d9709acd47e325",
+        "evidence": {
+          "source_refs": [
+            "fact-a-e8a55631035b2889"
+          ],
+          "source_span": {
+            "start": 470,
+            "end": 505
+          },
+          "parent_source_refs": [
+            "a-0d3488d574304666"
+          ],
+          "alignment_coverage": 1,
+          "locator_status": "aligned_source_lines"
+        },
+        "extraction": {
+          "method": "curated_source_rule",
+          "confidence": "high"
+        }
+      },
+      {
+        "kind": "category",
+        "subject": {
+          "id": "measure_code",
+          "label": "Maßnahmecode"
+        },
+        "operator": "eq",
+        "value": "F26",
+        "modality": "condition",
+        "context": "Maßnahmecode",
+        "id": "fact-842b3298c41ed8c0",
+        "evidence": {
+          "source_refs": [
+            "fact-a-93cbd422ee0f4c44"
+          ],
+          "source_span": {
+            "start": 507,
+            "end": 536
+          },
+          "parent_source_refs": [
+            "a-0d3488d574304666"
+          ],
+          "alignment_coverage": 1,
+          "locator_status": "aligned_source_lines"
+        },
+        "extraction": {
+          "method": "curated_source_rule",
+          "confidence": "high"
+        }
+      },
+      {
+        "kind": "action",
+        "subject": {
+          "id": "deadline_extension",
+          "label": "Mahderfüllungstermin nach hinten verschieben"
+        },
+        "operator": "permitted",
+        "modality": "permission",
+        "actor": {
+          "id": "uNB",
+          "label": "Untere Naturschutzbehörde"
+        },
+        "affects_fact_ids": [
+          "fact-cba9ce6ddcc56d6b"
+        ],
+        "applies_to": {
+          "measure_codes": [
+            "F22",
+            "F23",
+            "F24",
+            "F25",
+            "F26"
+          ]
+        },
+        "context": "Mahderfüllungstermin nach hinten verschieben",
+        "id": "fact-0a5eb8c561063e80",
+        "evidence": {
+          "source_refs": [
+            "fact-a-d73b28567d13d8f9"
+          ],
+          "source_span": {
+            "start": 608,
+            "end": 690
+          },
+          "parent_source_refs": [
+            "a-0d3488d574304666"
+          ],
+          "alignment_coverage": 1,
+          "locator_status": "aligned_source_lines"
+        },
+        "extraction": {
+          "method": "curated_source_rule",
+          "confidence": "high"
+        }
+      },
+      {
+        "kind": "action",
+        "subject": {
+          "id": "deadline_extension_request",
+          "label": "Terminverschiebung beantragen"
+        },
+        "operator": "required",
+        "modality": "condition",
+        "applies_to": {
+          "measure_codes": [
+            "F22",
+            "F23",
+            "F24",
+            "F25",
+            "F26"
+          ]
+        },
+        "context": "Terminverschiebung beantragen",
+        "id": "fact-62c12d31b354c14b",
+        "evidence": {
+          "source_refs": [
+            "fact-a-cfd448de6caaa427"
+          ],
+          "source_span": {
+            "start": 608,
+            "end": 690
+          },
+          "parent_source_refs": [
+            "a-0d3488d574304666"
+          ],
+          "alignment_coverage": 1,
+          "locator_status": "aligned_source_lines"
+        },
+        "extraction": {
+          "method": "curated_source_rule",
+          "confidence": "high"
+        }
+      },
+      {
+        "kind": "category",
+        "subject": {
+          "id": "mowing_exception_year",
+          "label": "Jahr mit zulässiger Ausnahme von der vollständigen Mahd"
+        },
+        "operator": "eq",
+        "value": true,
+        "modality": "condition",
+        "temporal": {
+          "period_reference": "affected_commitment_year"
+        },
+        "applies_to": {
+          "measure_codes": [
+            "F22",
+            "F23",
+            "F24",
+            "F25",
+            "F26"
+          ]
+        },
+        "context": "Jahr mit zulässiger Ausnahme von der vollständigen Mahd",
+        "id": "fact-b6f53740d331860a",
+        "evidence": {
+          "source_refs": [
+            "fact-a-621f0f14d1f14579"
+          ],
+          "source_span": {
+            "start": 692,
+            "end": 838
+          },
+          "parent_source_refs": [
+            "a-0d3488d574304666"
+          ],
+          "alignment_coverage": 1,
+          "locator_status": "aligned_source_lines"
+        },
+        "extraction": {
+          "method": "curated_source_rule",
+          "confidence": "high"
+        }
+      },
+      {
+        "kind": "frequency",
+        "subject": {
+          "id": "mowing_exception_years",
+          "label": "Jahre mit Ausnahme von der jährlichen vollständigen Mahd"
+        },
+        "operator": "lte",
+        "value": 3,
+        "unit": "year",
+        "modality": "permission",
+        "temporal": {
+          "period": {
+            "value": 5,
+            "unit": "year"
+          },
+          "related_action_ids": [
+            "fact-0bb1e1387b96bf11"
+          ]
+        },
+        "applies_to": {
+          "measure_codes": [
+            "F22",
+            "F23",
+            "F24",
+            "F25",
+            "F26"
+          ]
+        },
+        "context": "Jahre mit Ausnahme von der jährlichen vollständigen Mahd",
+        "id": "fact-8bdfe1ae3e01cfed",
+        "evidence": {
+          "source_refs": [
+            "fact-a-778cdea758ef6ad0"
+          ],
+          "source_span": {
+            "start": 692,
+            "end": 838
+          },
+          "parent_source_refs": [
+            "a-0d3488d574304666"
+          ],
+          "alignment_coverage": 1,
+          "locator_status": "aligned_source_lines"
+        },
+        "extraction": {
+          "method": "curated_source_rule",
+          "confidence": "high"
+        }
+      },
+      {
+        "kind": "frequency",
+        "subject": {
+          "id": "complete_mowing_years",
+          "label": "Jahre mit vollständiger Mahd"
+        },
+        "operator": "gte",
+        "value": 2,
+        "unit": "year",
+        "temporal": {
+          "period": {
+            "value": 5,
+            "unit": "year"
+          },
+          "related_action_ids": [
+            "fact-0bb1e1387b96bf11"
+          ]
+        },
+        "scope": {
+          "area": "entire_enrolled_plot",
+          "excluded_area_type": "old_grass_strips_or_patches"
+        },
+        "applies_to": {
+          "measure_codes": [
+            "F22",
+            "F23",
+            "F24",
+            "F25",
+            "F26"
+          ]
+        },
+        "context": "Jahre mit vollständiger Mahd",
+        "modality": "obligation",
+        "id": "fact-ae1ca1ca333d8991",
+        "evidence": {
+          "source_refs": [
+            "fact-a-11c0071fd916833d"
+          ],
+          "source_span": {
+            "start": 840,
+            "end": 981
+          },
+          "parent_source_refs": [
+            "a-0d3488d574304666",
+            "a-68679166eb75fc99"
+          ],
+          "alignment_coverage": 1,
+          "locator_status": "aligned_source_lines"
+        },
+        "extraction": {
+          "method": "curated_source_rule",
+          "confidence": "high"
+        }
+      },
+      {
+        "kind": "action",
+        "subject": {
+          "id": "payment",
+          "label": "Zuwendung auszahlen"
+        },
+        "operator": "prohibited",
+        "modality": "consequence",
+        "temporal": {
+          "year_offset": 0,
+          "period_reference": "affected_commitment_year"
+        },
+        "scope": {
+          "area": "unmown_enrolled_area"
+        },
+        "applies_to": {
+          "measure_codes": [
+            "F22",
+            "F23",
+            "F24",
+            "F25",
+            "F26"
+          ]
+        },
+        "context": "Zuwendung auszahlen",
+        "id": "fact-0d269081b6ac3844",
+        "evidence": {
+          "source_refs": [
+            "fact-a-b3eeaa611ec9c712"
+          ],
+          "source_span": {
+            "start": 983,
+            "end": 1134
+          },
+          "parent_source_refs": [
+            "a-68679166eb75fc99"
+          ],
+          "alignment_coverage": 1,
+          "locator_status": "aligned_source_lines"
+        },
+        "extraction": {
+          "method": "curated_source_rule",
+          "confidence": "high"
+        }
+      },
+      {
+        "kind": "quantity",
+        "subject": {
+          "id": "unmown_area_share",
+          "label": "Ungemähter Förderflächenanteil am Feldstück"
+        },
+        "operator": "gt",
+        "dimension": "percentage",
+        "value": 20,
+        "unit": "percent",
+        "modality": "condition",
+        "scope": {
+          "numerator": "unmown_enrolled_area",
+          "denominator": "entire_plot_area"
+        },
+        "applies_to": {
+          "measure_codes": [
+            "F22",
+            "F23",
+            "F24",
+            "F25",
+            "F26"
+          ]
+        },
+        "context": "Ungemähter Förderflächenanteil am Feldstück",
+        "id": "fact-314bbf3e1899e12e",
+        "evidence": {
+          "source_refs": [
+            "fact-a-318bd37a402ec063"
+          ],
+          "source_span": {
+            "start": 983,
+            "end": 1134
+          },
+          "parent_source_refs": [
+            "a-68679166eb75fc99"
+          ],
+          "alignment_coverage": 1,
+          "locator_status": "aligned_source_lines"
+        },
+        "extraction": {
+          "method": "curated_source_rule",
+          "confidence": "high"
+        }
+      }
+    ],
+    "rules": [
+      {
+        "kind": "require",
+        "body": {
+          "op": "all",
+          "args": [
+            {
+              "op": "any",
+              "args": [
+                {
+                  "op": "fact",
+                  "fact_id": "fact-78e0242e3ac43a67"
+                },
+                {
+                  "op": "fact",
+                  "fact_id": "fact-ddc9930bef646b96"
+                },
+                {
+                  "op": "fact",
+                  "fact_id": "fact-f9b7410b9850991f"
+                }
+              ]
+            },
+            {
+              "op": "fact",
+              "fact_id": "fact-bf1aa73dc34036ae"
+            }
+          ]
+        },
+        "id": "rule-1fe2942d20d12f6f",
+        "evidence": {
+          "source_refs": [
+            "fact-a-a768055370a6578f",
+            "fact-a-6645b6e2251b5a75",
+            "fact-a-e2074b91f1b807dd",
+            "fact-a-bda9a02551f0ad37"
+          ],
+          "source_span": {
+            "start": 0,
+            "end": 312
+          }
+        }
+      },
+      {
+        "kind": "unless",
+        "body": {
+          "op": "all",
+          "args": [
+            {
+              "op": "fact",
+              "fact_id": "fact-e449143d7f45746c"
+            },
+            {
+              "op": "fact",
+              "fact_id": "fact-f92adaa2c66ba3e7"
+            }
+          ]
+        },
+        "exception": {
+          "op": "fact",
+          "fact_id": "fact-842b3298c41ed8c0"
+        },
+        "id": "rule-7fb8317a86679988",
+        "evidence": {
+          "source_refs": [
+            "fact-a-c78b54db6a119b01",
+            "fact-a-7c5c77e682092800",
+            "fact-a-93cbd422ee0f4c44"
+          ],
+          "source_span": {
+            "start": 416,
+            "end": 537
+          }
+        }
+      },
+      {
+        "kind": "if",
+        "condition": {
+          "op": "fact",
+          "fact_id": "fact-62c12d31b354c14b"
+        },
+        "then": {
+          "op": "fact",
+          "fact_id": "fact-0a5eb8c561063e80"
+        },
+        "id": "rule-4520c4c507bd24c0",
+        "evidence": {
+          "source_refs": [
+            "fact-a-cfd448de6caaa427",
+            "fact-a-d73b28567d13d8f9"
+          ],
+          "source_span": {
+            "start": 608,
+            "end": 690
+          }
+        }
+      },
+      {
+        "kind": "unless",
+        "body": {
+          "op": "all",
+          "args": [
+            {
+              "op": "fact",
+              "fact_id": "fact-0bb1e1387b96bf11"
+            },
+            {
+              "op": "fact",
+              "fact_id": "fact-25d3648a7a7b37e9"
+            },
+            {
+              "op": "fact",
+              "fact_id": "fact-cba9ce6ddcc56d6b"
+            }
+          ]
+        },
+        "exception": {
+          "op": "fact",
+          "fact_id": "fact-b6f53740d331860a"
+        },
+        "status": "partial",
+        "evaluation": "requires_context",
+        "unresolved_context": [
+          "authority_rescheduled_deadline"
+        ],
+        "id": "rule-dacdf4d85c796b2c",
+        "evidence": {
+          "source_refs": [
+            "fact-a-f7a39603d6ac0b12",
+            "fact-a-7c4a397251215445",
+            "fact-a-9e2eb6b591c40bd2",
+            "fact-a-621f0f14d1f14579"
+          ],
+          "source_span": {
+            "start": 312,
+            "end": 838
+          }
+        }
+      },
+      {
+        "kind": "require",
+        "body": {
+          "op": "fact",
+          "fact_id": "fact-8bdfe1ae3e01cfed"
+        },
+        "id": "rule-b0f08ea5bc4d8ea8",
+        "evidence": {
+          "source_refs": [
+            "fact-a-778cdea758ef6ad0"
+          ],
+          "source_span": {
+            "start": 692,
+            "end": 838
+          }
+        }
+      },
+      {
+        "kind": "require",
+        "body": {
+          "op": "fact",
+          "fact_id": "fact-ae1ca1ca333d8991"
+        },
+        "id": "rule-44cb1a8350435167",
+        "evidence": {
+          "source_refs": [
+            "fact-a-11c0071fd916833d"
+          ],
+          "source_span": {
+            "start": 840,
+            "end": 981
+          }
+        }
+      },
+      {
+        "kind": "if",
+        "condition": {
+          "op": "fact",
+          "fact_id": "fact-314bbf3e1899e12e"
+        },
+        "then": {
+          "op": "fact",
+          "fact_id": "fact-0d269081b6ac3844"
+        },
+        "id": "rule-cc131bade110ef44",
+        "evidence": {
+          "source_refs": [
+            "fact-a-318bd37a402ec063",
+            "fact-a-b3eeaa611ec9c712"
+          ],
+          "source_span": {
+            "start": 983,
+            "end": 1134
+          }
+        }
+      },
+      {
+        "kind": "if",
+        "condition": {
+          "op": "fact",
+          "fact_id": "fact-68d9709acd47e325"
+        },
+        "then": {
+          "op": "all",
+          "args": [
+            {
+              "op": "any",
+              "args": [
+                {
+                  "op": "fact",
+                  "fact_id": "fact-b6f53740d331860a"
+                },
+                {
+                  "op": "all",
+                  "args": [
+                    {
+                      "op": "fact",
+                      "fact_id": "fact-0bb1e1387b96bf11"
+                    },
+                    {
+                      "op": "fact",
+                      "fact_id": "fact-25d3648a7a7b37e9"
+                    },
+                    {
+                      "op": "fact",
+                      "fact_id": "fact-cba9ce6ddcc56d6b"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "any",
+              "args": [
+                {
+                  "op": "fact",
+                  "fact_id": "fact-842b3298c41ed8c0"
+                },
+                {
+                  "op": "all",
+                  "args": [
+                    {
+                      "op": "fact",
+                      "fact_id": "fact-e449143d7f45746c"
+                    },
+                    {
+                      "op": "fact",
+                      "fact_id": "fact-f92adaa2c66ba3e7"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "implication": "necessary_condition",
+        "status": "partial",
+        "evaluation": "requires_context",
+        "unresolved_context": [
+          "authority_rescheduled_deadline",
+          "payment_in_permitted_exception_year"
+        ],
+        "id": "rule-b3423b5f28a064c8",
+        "evidence": {
+          "source_refs": [
+            "fact-a-e8a55631035b2889",
+            "fact-a-621f0f14d1f14579",
+            "fact-a-f7a39603d6ac0b12",
+            "fact-a-7c4a397251215445",
+            "fact-a-9e2eb6b591c40bd2",
+            "fact-a-93cbd422ee0f4c44",
+            "fact-a-c78b54db6a119b01",
+            "fact-a-7c5c77e682092800"
+          ],
+          "source_span": {
+            "start": 312,
+            "end": 546
+          }
+        }
+      }
+    ],
+    "reconciled_prior_facts": 0,
+    "residual_spans": [
+      {
+        "start": 892,
+        "end": 933,
+        "reason": "Die Altgras-Ausnahme ist typisiert; ihre zuvor genannten Detailbedingungen bleiben ein Quellenverweis."
+      },
+      {
+        "start": 608,
+        "end": 690,
+        "reason": "Eine von der uNB verschobene Frist ist hier nicht beziffert; die notwendige Zahlungsbedingung ist deshalb als partiell gekennzeichnet."
+      }
+    ],
+    "coverage_note": "Atomare Teilrekonstruktion; nicht erfasste Ausnahmen und Verweise bleiben im Quellenbeleg maßgeblich. 'curated' kennzeichnet gezielt modellierte Regeln, keine rechtliche oder menschliche Freigabe."
+  }
+}

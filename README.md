@@ -4,6 +4,10 @@ Ein lokales Dashboard zum Erkunden, Vergleichen und Nachvollziehen von Agrarumwe
 
 Das Projekt enthält die Anwendung, die bearbeitbaren Daten, alle 18 Original-PDFs und den PDF-Viewer. Für den normalen Betrieb werden keine Pakete nachgeladen. Ein aktueller Desktop-Browser und Python 3.10 oder neuer genügen. Node.js ist ausschließlich für die mitgelieferten Entwicklertests erforderlich.
 
+Die Änderungen dieser Überarbeitung sind in [docs/AENDERUNGEN_V2.md](docs/AENDERUNGEN_V2.md) beschrieben. Der Startablauf bleibt unverändert.
+
+**Version 2:** präzisere PDF-Markierungen, zusammengeführte Auflagen, ein PDF-Pane neben dem Dashboard und abhängige Auswahlfelder für Kombinationen. Der Bestand enthält jetzt 1.625 strukturierte Fakten und 43 Regeln; 584 Auflagen besitzen Mengen- oder Zeitfacetten. Ein konkretes Beispiel zeigt die [EA-Rekonstruktion ohne Quelltext](docs/examples/EA_rekonstruktion.txt) und ihre [strukturierten Ausgangsdaten](docs/examples/EA_ohne_quelltext.json). Teilweise modellierte Inhalte bleiben gekennzeichnet.
+
 ## Starten
 
 1. Das ZIP **vollständig entpacken**. Nicht direkt im ZIP auf Dateien doppelklicken.
@@ -48,13 +52,17 @@ Ein Dokumentname bestimmt die Förderperiode nicht allein. Innerhalb der bayeris
 
 ### Maßnahmen, Länder und Perioden
 
-Die Startseite bietet Suche, Filter, Sortierung und eine paginierte Ergebnisliste. Ein Klick auf ein Bundesland oder eine Förderperiode öffnet dieselbe Maßnahmenübersicht mit dem entsprechenden Filter. Die übrigen Filter bleiben dort verfügbar. Auch leere Bundesländer und Perioden sind sichtbar.
+Die Startseite bietet Suche, Filter, Sortierung und eine paginierte Ergebnisliste. Ein Klick auf ein Bundesland oder eine Förderperiode öffnet dieselbe Maßnahmenübersicht mit dem entsprechenden Filter. Die übrigen Filter bleiben dort verfügbar. Auch leere Bundesländer und Perioden sind sichtbar. Die Auswahlwerte für Förderperiode, Programm und Dokumentfassung werden aus dem jeweils passenden Datenbestand gebildet; ein Wechsel des Bundeslandes setzt unpassende untergeordnete Werte zurück.
 
 Die Detailseite enthält Titel, ursprünglichen Code, Förderprämien und Varianten, Auflagen mit typisierten Bedingungen, CAPRI-/JRC-Zuordnungen, Kombinationsregeln, gerichtete Erweiterungen bzw. Anpassungen und weitere Fassungen derselben Maßnahmenfamilie. Allgemeine, gemeinsam geltende Auflagen sind eingeklappt, damit die maßnahmenspezifischen Angaben gut auffindbar bleiben.
 
 ### Von einer Angabe zur Originalquelle
 
-Titel, Codes, Auflagentexte, Mengen-/Zeitangaben, Prämien und Klassifikationsbelege lassen sich anklicken. Die Original-PDF öffnet sich in einer eigenen Ansicht, springt zur physischen PDF-Seite und positioniert die belegende Bounding Box im sichtbaren Bereich.
+Titel, Codes, Auflagentexte, Mengen-/Zeitangaben, Prämien und Klassifikationsbelege lassen sich anklicken. Die Original-PDF öffnet sich **rechts neben dem Dashboard** in einem eigenen Pane, springt zur physischen PDF-Seite und positioniert die belegende Bounding Box im sichtbaren Bereich. Die Detailseite bleibt gleichzeitig sichtbar und lässt sich unabhängig vom PDF scrollen.
+
+Der Trenner zwischen den Bereichen ist ziehbar. Mit fokussiertem Trenner ändern die Pfeiltasten die Breite; **Home** oder ein Doppelklick stellt gleiche Breite her. Das Dashboard passt seine Darstellung an den verbleibenden Platz an. Auf schmalen Geräten liegen die Bereiche untereinander. **PDF allein anzeigen** schaltet ausdrücklich in die Vollansicht; derselbe Knopf führt zurück zur geteilten Ansicht. Beim Schließen erhält das Dashboard wieder den gesamten Platz.
+
+Bei einer Breitenänderung wird jede PDF-Seite neu eingepasst. Die Markierungen bleiben an ihre PDF-Koordinaten gebunden. Die überarbeiteten Bounding Boxes liegen enger am Text und vermeiden zusätzlichen vertikalen Abstand. Tatsächlich gemeinsam belegte oder sich inhaltlich überschneidende Zuordnungen können sich weiterhin überlagern.
 
 | Farbe | Bedeutung relativ zur aktuell betrachteten Maßnahme |
 | --- | --- |
@@ -66,13 +74,23 @@ Titel, Codes, Auflagentexte, Mengen-/Zeitangaben, Prämien und Klassifikationsbe
 | Grau | Angaben anderer zugeordneter Maßnahmen |
 | Keine Markierung | Im Datenbestand noch nicht zugeordneter Bereich |
 
-Die Farben können einzeln ausgeblendet werden. Enthält eine Angabe mehrere Fundstellen, wechselt **Weitere Fundstelle** zwischen ihnen. **Zur Fundstelle** springt zum ersten Beleg im aktuell geöffneten Dokument. Zoom, Seitenwahl, breite Ansicht und ein Link zur unveränderten PDF sind vorhanden. Bei mehreren Zuordnungen zeigt ein Klick auf die Box die verknüpften Maßnahmen; ein weiterer Klick öffnet deren Detailseite.
+Die Farben können einzeln ausgeblendet werden. Enthält eine Angabe mehrere Fundstellen, wechselt **Weitere Fundstelle** zwischen ihnen. **Zur Fundstelle** springt zum ersten Beleg im aktuell geöffneten Dokument. Zoom, Seitenwahl, Vollansicht und ein Link zur unveränderten PDF sind vorhanden. Lange ausgewählte Quelltexte bleiben vollständig verfügbar und können innerhalb des Textbereichs gescrollt werden. Bei mehreren Zuordnungen zeigt ein Klick auf die Box die verknüpften Maßnahmen; ein weiterer Klick öffnet deren Detailseite.
 
 Eine Markierung bedeutet, dass eine Stelle zugeordnet wurde. Sie bescheinigt keine vollständige fachliche Prüfung des gesamten Absatzes. Gemeinsame Auflagen können mehrere Maßnahmen als Besitzer haben. Bei Überlagerungen hat die ausgewählte bzw. aktuelle Angabe Vorrang.
 
+### Zusammenhängende Auflagen und strukturierte Bedeutung
+
+Ein zusammenhängender Quellabschnitt bleibt als eine Auflage erhalten, auch wenn der Text im PDF über mehrere Zeilen, Spalten oder Seiten verteilt ist. Mehrere Fundstellen können zu derselben Auflage gehören. Ein Wort, ein Satz oder eine zusammengehörende Bedingung soll nicht allein wegen eines Layoutwechsels in getrennte Auflagen zerfallen. Die Originalbelege bleiben dabei erhalten.
+
+Unter dem vollständigen Auflagentext stehen die **filterbaren Fakten**. Ein Abschnitt kann mehrere Fakten liefern, etwa eine Frist, eine Mindestfläche und eine Höchstzahl von Ausnahmejahren. Ein Faktchip führt nach Möglichkeit zu seinem eigenen Beleg. Die Bedeutung einer Angabe wird kenntlich gemacht: Eine Voraussetzung, Ausnahme oder Folge wird nicht als unbedingte Verpflichtung bezeichnet.
+
+**Strukturierte Bedeutung** lässt sich unter den Chips aufklappen. Diese Ansicht wird aus den gespeicherten Fakten und Regeln erzeugt, ohne den Auflagenquelltext oder die Belegzitate als Darstellungstext zu verwenden. Sie kann quantitative Vergleiche, Zeitbezüge, Pflichten, Verbote, Erlaubnisse sowie WENN/DANN-, UND-, ODER- und Ausnahmeregeln wiedergeben. Die Regeln verknüpfen Fakten über IDs in einem logischen Ausdrucksbaum (AST).
+
+Die Strukturierung ist nicht für jeden Abschnitt vollständig. **Teilweise strukturiert** (`partial`) weist auf einen solchen Arbeitsstand hin; nicht modellierte Textanteile bleiben als Restbereiche (`residual_spans`) nachvollziehbar. **Strukturiert** (`curated`) bezeichnet einen gezielt modellierten Abschnitt. Dieser Status ist keine Freigabe der gesamten Maßnahme oder ihrer Förderfähigkeit. Die Originalauflage bleibt in beiden Fällen vollständig sichtbar. Datenfelder und Erweiterungsregeln sind in [docs/DATENMODELL.md](docs/DATENMODELL.md) erläutert.
+
 ### Semantisch nach Mengen, Tierarten und Zeiten suchen
 
-Unter **Mengen, Tiere & Zeiten** lässt sich eine Bedingung aus Merkmal, Tierart, Einheit, Bezug und optionalem Wert zusammensetzen. Mehrere Bedingungen werden mit UND verknüpft. Innerhalb einer Bedingung müssen Tierart, Zahlenwert und Einheit dieselbe erfasste Einzelauflage betreffen.
+Unter **Mengen, Tiere & Zeiten** lässt sich eine Bedingung aus Merkmal, Tierart, Einheit, Bezug, Bedeutung und optionalem Wert zusammensetzen. Mehrere Bedingungen werden mit UND verknüpft. Innerhalb einer Bedingung müssen Tierart, Zahlenwert und Einheit dieselbe erfasste Einzelauflage betreffen.
 
 Das ausdrücklich gewünschte Beispiel ist als Testfall umgesetzt:
 
@@ -84,6 +102,8 @@ Eine Tierart lässt sich auch ohne Zahlenwert suchen. Damit werden beispielsweis
 
 Standardmäßig wird geprüft, ob der eingegebene Wert die einzelne Quellenbedingung erfüllt: **12 ≥ 10**. Wer stattdessen nach dem in einer Auflage genannten Grenzwert suchen möchte, wählt einen der Modi **Grenzwert der Auflage = / ≥ / ≤ Eingabe**.
 
+Der optionale Filter **Bedeutung** unterscheidet **Pflicht**, **Verbot**, **Voraussetzung**, **Ausnahme**, **Folge** und **Erlaubnis**. Ohne Auswahl werden alle Bedeutungen berücksichtigt. So lässt sich zum Beispiel gezielt nach einer Bedingung für eine Ausnahme suchen, ohne deren Grenzwert als allgemeine Verpflichtung zu behandeln.
+
 Flächenwerte können zwischen ha, ar und m² umgerechnet werden. Tiere, Bäume, GV, RGV und Besatzdichten werden nicht ohne sachliche Grundlage ineinander umgerechnet. Bei regelmäßig wiederkehrenden Datumsbedingungen wird der Monat und Tag verglichen; ein Bezug wie **Schnittzeitpunkt** grenzt den Vorgang ein. Zeitfenster über den Jahreswechsel werden berücksichtigt.
 
 **Ein Filtertreffer betrifft eine erfasste Einzelbedingung.** Er ist keine vollständige Förderfähigkeitsprüfung eines Betriebs. Alternativen, Ausnahmen, Bezugsebenen und zusätzliche Bedingungen bleiben am Originalbeleg prüfbar. Noch nicht typisierte Angaben sind weiterhin über den Auflagentext suchbar.
@@ -92,7 +112,11 @@ Flächenwerte können zwischen ha, ar und m² umgerechnet werden. Tiere, Bäume,
 
 Der Prämienfilter trennt Betrag, Bezugsgröße, Einheit und Zahlungszeitraum. Grundprämien und Varianten werden von Zuschlägen, Kürzungen und Höchstbeträgen unterschieden. Ein Förderhöchstbetrag wird nicht als regulärer Prämiensatz behandelt. Zuschläge zu einer vorhandenen Grundprämie bilden keine irreführende Untergrenze der Gesamtprämie.
 
-Unter **Kombinationen** stehen für jedes Bundesland und jede Periode eine Matrix und eine Regelliste zur Verfügung. Zeilen- und Spaltentitel öffnen die Maßnahme. Eine Zelle zeigt die dazu erfassten Quellenregeln und, soweit belegbar, die resultierende Prämie der gewählten Varianten.
+Unter **Kombinationen** stehen eine Matrix und eine Regelliste zur Verfügung. Die Auswahlfelder folgen der Reihenfolge **Bundesland → Förderperiode → Programm**: Das Bundeslandfeld enthält die Länder mit Maßnahmen im Datenbestand; die Perioden stammen aus dem gewählten Bundesland und die Programme aus der Kombination von Bundesland und Periode. Für Nordrhein-Westfalen wird daher kein bayerisches KULAP-Programm angeboten. Ein Wechsel setzt ungültige untergeordnete Werte zurück und erhält weiterhin passende Werte.
+
+Ein direkter Link zu einem noch leeren Bundesland zeigt einen entsprechenden Hinweis und deaktivierte untergeordnete Auswahlfelder. Die allgemeine Länderübersicht enthält weiterhin alle Bundesländer. Ein Suchtext kann innerhalb einer gültigen Auswahl auch zu einer leeren Trefferliste führen.
+
+Zeilen- und Spaltentitel öffnen die Maßnahme. Eine Zelle zeigt die dazu erfassten Quellenregeln und, soweit belegbar, die resultierende Prämie der gewählten Varianten.
 
 Die Matrix unterscheidet **kombinierbar**, **bedingt / Kürzung / Quellenkonflikt**, **ausgeschlossen** und **nicht belegt**. Ein unbekanntes Paar wird nicht automatisch zugelassen. Abweichende Fassungen bleiben getrennt sichtbar.
 
@@ -116,7 +140,7 @@ Die bearbeitbare Grundlage ist ein **normalisiertes JSON-Modell**. Jede Maßnahm
 | Pfad | Inhalt |
 | --- | --- |
 | `data/measures/` | Eine JSON-Datei pro Maßnahmenfassung |
-| `data/requirements.json` | Gemeinsame und spezifische Auflagen mit typisierten Bedingungen |
+| `data/requirements.json` | Zusammenhängende Auflagen, typisierte Bedingungen, strukturierte Fakten, logische Regeln und verbleibende Textbereiche |
 | `data/annotations.json` | PDF-Fundstellen, Bounding Boxes und zugeordnete Felder/Maßnahmen |
 | `data/relations.json` | Kombinationen, Erweiterungen, Anpassungen und historische Beziehungen |
 | `data/documents.json` | Originaldateien, Seitengrößen, Prüfsummen und Fassungsinformationen |
@@ -125,8 +149,8 @@ Die bearbeitbare Grundlage ist ein **normalisiertes JSON-Modell**. Jede Maßnahm
 | `schema/catalog.schema.json` | JSON-Schema des integrierten Katalogs |
 | `web/` | Dashboard, generierter Katalog und unveränderte Original-PDFs |
 | `tools/` | Katalogaufbau, Validierung, statischer Export und optionale PDF-Indexierung |
-| `tests/` | Automatisierte Tests der fachlich kritischen Filter- und Prämienlogik |
-| `docs/` | Datenmodell, Erfassungsgrenzen und Prüfprotokoll |
+| `tests/` | Automatisierte Tests für Daten, Filter, Prämien, strukturierte Regeln und UI-Auswahlzustände |
+| `docs/` | Änderungen, Datenmodell, Erfassungsgrenzen und Prüfprotokoll |
 
 Für eine Ergänzung: PDF hinzufügen und registrieren, Maßnahmenfassung anlegen, Anforderungen und Prämien erfassen, genaue Quellenrechtecke hinterlegen, Beziehungen sowie Klassifikationsstatus setzen und den Validator ausführen. Eine Anleitung mit Datenbeispielen steht in [docs/DATENMODELL.md](docs/DATENMODELL.md).
 
@@ -154,17 +178,17 @@ Der enthaltene lokale Python-Server ist für die lokale Arbeit gedacht. Eine sp�
 
 ## Prüfung und Grenzen dieses Standes
 
-Katalogreferenzen, gültige Seiten und Rechtecke, Prämienreferenzen sowie die SHA-256-Prüfsummen aller Original-PDFs werden geprüft. Die 12 bestandenen automatisierten Tests decken insbesondere den 12-Tiere-Fall, Tierarten ohne Zahlenwert, Einheiten, wiederkehrende Termine, Prämienobergrenzen und quellengebundene Kombinationsberechnungen ab.
+Katalogreferenzen, gültige Seiten und Rechtecke, Prämienreferenzen sowie die SHA-256-Prüfsummen aller Original-PDFs werden geprüft. Die mitgelieferten automatisierten Tests decken insbesondere den 12-Tiere-Fall, Tierarten ohne Zahlenwert, Einheiten, wiederkehrende Termine, Prämienobergrenzen und quellengebundene Kombinationsberechnungen ab. Weitere Regressionstests prüfen die abhängigen Auswahlfelder, vollständige Auflagentexte und faktgenaue Quellenverweise. Die Tests für die UI-Auswahlzustände ersetzen keine visuelle Browserprüfung.
 
 ```bash
 # Python-Validierung ohne Fremdpakete
 python3 start.py --check
 
 # Optional: Entwicklertests mit Node.js 22 oder neuer
-node --test tests/query.test.mjs
+node --test tests/*.test.mjs
 ```
 
-Die zusätzliche interaktive Browserprüfung konnte in der Erstellungssitzung wegen eines Verbindungsfehlers der Vorschau nicht abgeschlossen werden. Ein vollständig durchgeklickter End-to-End-Test oder eine bestätigte Bildschirmabnahme wird deshalb nicht behauptet. Datenvalidierung und Logiktests sind getrennt davon ausführbar und bestanden.
+Die zusätzliche interaktive Browserprüfung konnte in der Erstellungssitzung wegen eines Verbindungsfehlers der Vorschau nicht abgeschlossen werden. Ein vollständig durchgeklickter End-to-End-Test oder eine bestätigte Bildschirmabnahme wird deshalb nicht behauptet. Datenvalidierung und Logiktests sind getrennt davon ausführbar. Der zugehörige Erfassungs- und Prüfbericht beschreibt den Prüfstand der mitgelieferten Fassung.
 
 Die Strukturierung und Klassifikation bleiben ein prüfbarer Arbeitsstand. Einzelne in den PDFs ausdrücklich referenzierte Spezialmerkblätter sind im Upload nicht enthalten; betroffene Maßnahmen tragen entsprechende Hinweise. Unterschiedliche Quellfassungen und ungeklärte Übertragungen von Gruppenregeln sind nicht stillschweigend vereinheitlicht. Details stehen in [docs/ERFASSUNG_UND_PRUEFUNG.md](docs/ERFASSUNG_UND_PRUEFUNG.md).
 

@@ -1,7 +1,8 @@
 /** Pure catalogue queries. Monetary bases and biological units remain distinct. */
+export {factText,structuredRuleText,requirementStructuredView,evaluateAst,astFactIds,ruleFactIds} from './semantics.js';
 export const DE = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 2 });
-export const UNIT_LABELS = { ha:'ha', ar:'ar', m2:'m²', head:'Tiere / Stück', animal:'Tier', rgv:'RGV', gv:'GV', 'rgv/ha':'RGV/ha', 'gv/ha':'GV/ha', tree:'Baum', m:'m', operation:'Betrieb', percent:'%', cost:'förderfähige Kosten', day:'Tage', month:'Monate', year:'Jahre', date:'Datum', count:'Stück', hour:'Stunden', 'kg/ha':'kg/ha', 'kgN/ha':'kg N/ha', 't/ha':'t/ha', m3:'m³', 'tree/ha':'Bäume/ha', 'head/ha':'Tiere/ha', 'head/100m2':'Tiere/100 m²', 'kg':'kg', 'kg/rgv':'kg/RGV' };
-export const DIMENSIONS = { animal_count:'Tierzahl', area:'Fläche', stocking_density:'Besatzdichte', date:'Datum', duration:'Dauer', percentage:'Anteil', length:'Länge / Breite', count:'Anzahl', frequency:'Häufigkeit', nutrient:'Nährstoffmenge' };
+export const UNIT_LABELS = { ha:'ha', ar:'ar', m2:'m²', head:'Tiere / Stück', animal:'Tier', rgv:'RGV', gv:'GV', 'rgv/ha':'RGV/ha', 'gv/ha':'GV/ha', tree:'Baum', m:'m', cm:'cm', mm:'mm', km:'km', operation:'Betrieb', percent:'%', cost:'förderfähige Kosten', day:'Tage', week:'Wochen', month:'Monate', year:'Jahre', date:'Datum', count:'Stück', hour:'Stunden', minute:'Minuten', 'kg/ha':'kg/ha', 'kgN/ha':'kg N/ha', 't/ha':'t/ha', m3:'m³', l:'Liter', 'tree/ha':'Bäume/ha', 'head/ha':'Tiere/ha', 'head/100m2':'Tiere/100 m²', kg:'kg', t:'t', 'kg/rgv':'kg/RGV', 'g/m2':'g/m²', 'kg/m3':'kg/m³', 'cut':'Schnitte', 'event':'Vorgänge' };
+export const DIMENSIONS = { animal_count:'Tierzahl', animal_equivalent:'Großvieheinheiten', area:'Fläche', stocking_density:'Besatzdichte', date:'Datum', duration:'Dauer', percentage:'Anteil', length:'Länge / Breite', count:'Anzahl', frequency:'Häufigkeit', nutrient:'Nährstoffmenge', mass:'Masse', volume:'Volumen' };
 export const ANIMALS = { sheep:'Schaf', goat:'Ziege', cattle:'Rind', cow:'Kuh', horse:'Pferd', pony:'Pony', pig:'Schwein', chicken:'Huhn', poultry:'Geflügel', goose:'Gans', duck:'Ente', turkey:'Pute', deer:'Wild / Gehegewild', donkey:'Esel', buffalo:'Wasserbüffel', bee:'Biene', fish:'Fisch', carp:'Karpfen', tench:'Schleie', water_buffalo:'Wasserbüffel' };
 export const REL_LABELS = { combinable:'Kombinierbar', incompatible:'Nicht kombinierbar', extends:'Ergänzung', modifies:'Anpassung', requires:'Voraussetzung', same_measure:'Weitere Förderperiode', successor:'Nachfolgende Maßnahme' };
 export function norm(value='') { return String(value).normalize('NFKD').replace(/[\u0300-\u036f\u00ad]/g,'').replace(/ß/g,'ss').toLowerCase().replace(/\s+/g,' ').trim(); }
@@ -13,8 +14,8 @@ export function isPayable(p) { return !['cap','deduction','reduction'].includes(
 export function mainPayments(measure) { const main=measure.payments.filter(p=>isPayable(p)&&p.kind!=='addon');return main.length?main:measure.payments.filter(isPayable); }
 export function paymentSummary(measure) { const pay=mainPayments(measure); if(!pay.length) return 'Prämie siehe Details'; const groups=new Map(); for(const p of pay) { const k=p.unit+'|'+p.period; if(!groups.has(k))groups.set(k,[]); groups.get(k).push(p); } return [...groups.values()].map(g=>paymentText({...g[0],amount:Math.min(...g.map(p=>p.amount)),amount_max:Math.max(...g.map(p=>p.amount_max??p.amount))})); }
 export function constraintText(c) { const ops={gte:'mindestens',gt:'mehr als',lte:'höchstens',lt:'weniger als',eq:'genau',between:'zwischen'}; const val=c.dimension==='date'?displayDate(c.value):DE.format(c.value); const mx=c.max_value==null?'':(c.dimension==='date'?displayDate(c.max_value):DE.format(c.max_value)); return `${c.subject||DIMENSIONS[c.dimension]||c.dimension}: ${ops[c.operator]||c.operator} ${val}${mx?' und '+mx:''} ${c.unit==='date'?'':UNIT_LABELS[c.unit]||c.unit||''}${c.aggregation?' · '+c.aggregation:''}`.trim(); }
-const areaFactors={ha:1,ar:0.01,m2:0.0001};
-export function convertUnit(value, from, to) { if(from===to) return value; if(['head','animal'].includes(from)&&['head','animal'].includes(to))return value; if(areaFactors[from]&&areaFactors[to])return value*areaFactors[from]/areaFactors[to]; return null; }
+const unitFamilies=[{ha:1,ar:0.01,m2:0.0001},{m:1,cm:.01,mm:.001,km:1000},{kg:1,t:1000},{m3:1,l:.001},{day:1,week:7,hour:1/24,minute:1/1440},{'kg/ha':1,'t/ha':1000,'g/m2':10}];
+export function convertUnit(value, from, to) { if(from===to) return value; if(['head','animal'].includes(from)&&['head','animal'].includes(to))return value;for(const factors of unitFamilies)if(factors[from]&&factors[to])return value*factors[from]/factors[to];return null; }
 function dateOrdinal(value) { if(!value)return null; const s=String(value); const p=s.split('-').map(Number); if(p.some(x=>!Number.isFinite(x)))return null; if(p.length===3) return Date.UTC(p[0],p[1]-1,p[2])/86400000; if(p.length===2) return p[0]*32+p[1]; return null; }
 export function valueSatisfies(c, input, unit=c.unit, mode='satisfies') {
   if(input==='' || input==null) return true;
@@ -26,23 +27,29 @@ export function valueSatisfies(c, input, unit=c.unit, mode='satisfies') {
   if(mode==='threshold_eq')return Math.abs(low-v)<eps;
   if(mode==='threshold_gte')return low>=v-eps;
   if(mode==='threshold_lte')return low<=v+eps;
-  switch(c.operator){case 'gte':return v>=low-eps;case 'gt':return v>low+eps;case 'lte':return v<=low+eps;case 'lt':return v<low-eps;case 'eq':return Math.abs(v-low)<eps;case 'between': return high!=null && (c.dimension==='date'&&high<low?v>=low||v<=high:v>=low-eps&&v<=high+eps);default:return false;}
+  let result;
+  switch(c.operator){case 'gte':result=v>=low-eps;break;case 'gt':result=v>low+eps;break;case 'lte':result=v<=low+eps;break;case 'lt':result=v<low-eps;break;case 'eq':result=Math.abs(v-low)<eps;break;case 'between':if(high==null)return false;result=c.dimension==='date'&&high<low?v>=low||v<=high:v>=low-eps&&v<=high+eps;break;default:return false;}
+  return c.predicate_role==='prohibited_window'?!result:result;
 }
 export function animalMatches(c, animal) { if(!animal)return true; const all=[...(c.animal_types||[]),...(c.animal_labels||[])].map(norm); const target=norm(animal); if(all.includes(target))return true; const parentOfLabel={mutterschaf:'sheep',mutterziege:'goat',milchkuh:'cattle',mutterkuh:'cattle',rind:'cattle',schaf:'sheep',ziege:'goat',pferd:'horse',schwein:'pig'}; if((c.animal_labels||[]).some(label=>parentOfLabel[norm(label)]===target))return true; return (c.animal_labels||[]).some(x=>norm(x)===target); }
 export function matchingRequirements(measure, rule) {
  const noValue=rule.value===''||rule.value==null;
- if(noValue&&rule.animal&&(!rule.dimension||rule.dimension==='animal_count')){
-  const matched=measure.requirements.filter(req=>(req.constraints||[]).some(c=>animalMatches(c,rule.animal))||(req.animals||[]).some(a=>a.id===rule.animal||norm(a.label)===norm(rule.animal)));
+ const fullCode=String(measure.code||''),codes=[...new Set(fullCode.match(/[A-Za-z]*\d+[A-Za-z]?/g)||[fullCode].filter(Boolean))];
+ const applies=fact=>{const allowed=fact?.applies_to?.measure_codes,excluded=fact?.applies_to?.excluded_measure_codes;return (!allowed?.length||allowed.includes(fullCode)||codes.some(c=>allowed.includes(c)))&&(!excluded?.length||!(excluded.includes(fullCode)||(codes.length&&codes.every(c=>excluded.includes(c)))));};
+ const roleMatches=(req,c)=>{const fact=(req.structured?.facts||[]).find(f=>f.id===c.fact_id);return applies(fact?.applies_to?fact:c)&&(!rule.modality||(c.modality||fact?.modality)===rule.modality);};
+ if(noValue&&rule.animal&&(!rule.dimension||rule.dimension==='animal_count')&&!rule.context&&!rule.modality&&(!rule.unit||['head','animal'].includes(rule.unit))){
+  const matched=measure.requirements.filter(req=>(req.constraints||[]).some(c=>animalMatches(c,rule.animal)&&roleMatches(req,c))||(req.animals||[]).some(a=>a.id===rule.animal||norm(a.label)===norm(rule.animal)));
   if(matched.length)return matched;
   if(animalMatches(measure,rule.animal))return [{id:measure.id+'-animal-facet',text:measure.title+' · Tierart im Quelltext: '+(ANIMALS[rule.animal]||rule.animal),source_refs:measure.animal_source_refs?.[rule.animal]||measure.title_source_refs||[]}];
   return [];
  }
  return measure.requirements.filter(req=>{ 
   const cs=req.constraints||[];
+  if(noValue&&!rule.dimension&&!rule.unit&&(req.structured?.facts||[]).some(f=>applies(f)&&(!rule.modality||f.modality===rule.modality)&&animalMatches(f,rule.animal)&&(!rule.context||norm(f.context||f.subject?.label).includes(norm(rule.context)))))return true;
   if(rule.value===''||rule.value==null){
-   if(rule.animal && !rule.dimension && !rule.context && !rule.unit) return cs.some(c=>animalMatches(c,rule.animal))||(req.animals||[]).some(a=>a.id===rule.animal||norm(a.label)===norm(rule.animal));
+   if(rule.animal && !rule.dimension && !rule.context && !rule.unit) return cs.some(c=>roleMatches(req,c)&&animalMatches(c,rule.animal))||(!rule.modality&&(req.animals||[]).some(a=>a.id===rule.animal||norm(a.label)===norm(rule.animal)));
   }
-  return cs.some(c=> (!rule.dimension||c.dimension===rule.dimension) && animalMatches(c,rule.animal) && (!rule.context||norm(c.context||c.subject).includes(norm(rule.context))) && (!rule.unit||convertUnit(1,rule.unit,c.unit)!=null) && valueSatisfies(c,rule.value,rule.unit||c.unit,rule.mode||'satisfies'));
+  return cs.some(c=>roleMatches(req,c) && (!rule.dimension||c.dimension===rule.dimension) && animalMatches(c,rule.animal) && (!rule.context||norm(c.context||c.subject).includes(norm(rule.context))) && (!rule.unit||convertUnit(1,rule.unit,c.unit)!=null) && valueSatisfies(c,rule.value,rule.unit||c.unit,rule.mode||'satisfies'));
  });
 }
 export function filterMeasures(measures, f) {

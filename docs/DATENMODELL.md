@@ -2,7 +2,7 @@
 
 Der Deja METT speichert Maßnahmen als nachvollziehbare Datensätze mit Verweisen auf die Original-PDFs. Der Wortlaut einer Auflage, ihre für Filter verwendeten Werte und ihre Fundstelle bleiben miteinander verbunden. Prämien, Varianten und Beziehungen erhalten eigene Belege. Dadurch lässt sich eine Angabe im Dashboard prüfen, ohne die gesamte PDF erneut durchsuchen zu müssen.
 
-Dieses Dokument beschreibt den Datenvertrag der Version `1.0.0` und das Verhalten der mitgelieferten Anwendung. Maßgeblich für die Struktur sind das [JSON-Schema](../schema/catalog.schema.json), für die Suche und Berechnung [model.js](../web/js/model.js) und für die technischen Prüfungen [build_catalog.py](../tools/build_catalog.py). Es beschreibt keine vollständige automatisierte Prüfung eines Förderantrags: Ein Suchtreffer bedeutet, dass eine erfasste einzelne Auflage zu den gewählten Suchbedingungen passt.
+Dieses Dokument beschreibt die Anwendungsversion `2.0.0`. Die grundlegende Katalogstruktur bleibt abwärtskompatibel bei `schema_version: "1.0.0"`; die erweiterte Auflagenstruktur hat eine eigene `structured.schema_version: "2.0"`. Maßgeblich sind das [JSON-Schema](../schema/catalog.schema.json), für die Suche und Berechnung [model.js](../web/js/model.js), für die Rekonstruktion [semantics.js](../web/js/semantics.js) und für die technischen Prüfungen [build_catalog.py](../tools/build_catalog.py). Ein Suchtreffer bedeutet, dass eine erfasste einzelne Bedingung zu den gewählten Suchbedingungen passt; die Anwendung trifft keine vollständige Förderentscheidung.
 
 ## 1. Kanonische Dateien und erzeugter Browserkatalog
 
@@ -80,7 +80,9 @@ Der folgende Datensatz zeigt die Tierzahlauflage der bayerischen Maßnahme A27:
 
 Die Maßnahme verweist auf diese ID zusammen mit ihren weiteren Auflagen. Eine Änderung eines gemeinsamen Auflagendatensatzes wirkt auf alle referenzierenden Maßnahmen. Bei inhaltlichen Abweichungen oder abweichender Geltung ist deshalb eine weitere Auflage mit eigener ID anzulegen.
 
-Besondere Sorgfalt erfordern allgemeine Abschnitte mit Ausnahmen für einzelne Maßnahmen. Der Text kann als Kontext zu mehreren Maßnahmen gehören. Eine darin nur für einen bestimmten Code geltende Viehbesatzgrenze darf jedoch nicht als typisierte Bedingung sämtlicher Maßnahmen wirksam werden. In diesem Fall bleibt der gemeinsame Kontext untypisiert; die konkrete Bedingung erhält eine gesonderte, passend zugeordnete Auflage. Entsprechendes gilt für Betragsgrenzen, Mindestflächen und zeitliche Ausnahmen.
+Besondere Sorgfalt erfordern allgemeine Abschnitte mit Ausnahmen für einzelne Maßnahmen. Der Text kann als Kontext zu mehreren Maßnahmen gehören. Eine darin nur für einen bestimmten Code geltende Viehbesatzgrenze darf jedoch nicht als Bedingung sämtlicher Maßnahmen wirksam werden. Seit Version 2 kann der Absatz zusammenbleiben: Die einzelnen Fakten erhalten `applies_to.measure_codes` beziehungsweise `excluded_measure_codes`. Der Suchfilter prüft diese Zuordnung am tatsächlichen Maßnahmencode. Bei zusammengesetzten Codes wird geprüft, ob mindestens ein enthaltener Code passt und nicht sämtliche enthaltenen Codes ausgeschlossen sind. Weiterhin sind separate Auflagen sinnvoll, wenn die Quellabschnitte selbst fachlich eigenständig sind.
+
+Zusammenhängende Quellabsätze werden nicht an einer festen Zeichenzahl getrennt. `source_segments` verbindet die Textpositionen des vollständigen Absatzes mit seinen ursprünglichen Fundstellen. `source_fragments` bewahrt bei reparierten Einträgen die vorherigen Teile einschließlich ihrer IDs und Texte. Ein solcher Absatz kann viele Fakten und mehrere logische Regeln tragen; die Anzahl der Fakten bestimmt nicht die Anzahl der Auflagen.
 
 ## 4. Typisierte Mengen, Tierarten und Zeitangaben
 
@@ -90,13 +92,14 @@ Jede Bedingung in `constraints` hat ein Merkmal (`dimension`), einen verständli
 
 | Merkmal | Typischer Inhalt | Beispiele für Einheiten |
 | --- | --- | --- |
-| `animal_count` | Anzahl oder Umfang eines Tierbestands | `head`, `animal`, gegebenenfalls ausdrücklich `gv` oder `rgv` |
+| `animal_count` | Stückzahl eines Tierbestands | `head`, `animal` |
+| `animal_equivalent` | Gewichteter Tierbestand ohne Flächenbezug | ausdrücklich `gv` oder `rgv` |
 | `area` | Mindestfläche oder maximale Fläche | `ha`, `ar`, `m2` |
 | `stocking_density` | Besatz bezogen auf eine Fläche | `gv/ha`, `rgv/ha`, `head/ha`, `head/100m2`, `tree/ha` |
 | `date` | Termin oder Zeitraum eines Vorgangs | `date` |
 | `duration` | Dauer einer Verpflichtung oder Tätigkeit | `day`, `month`, `year`, `hour` |
 | `percentage` | Anteil | `percent` |
-| `length` | Länge, Breite oder Abstand | `m` |
+| `length` | Länge, Breite oder Abstand | `mm`, `cm`, `m`, `km` |
 | `count` | Anzahl anderer Objekte | `count`, `tree` |
 | `frequency` | Häufigkeit einer Tätigkeit mit beschriebenem Bezug | passende Zähleinheit und `aggregation` |
 | `nutrient` | Stoffmenge oder flächenbezogene Ausbringungsmenge | `kg`, `kg/ha`, `kgN/ha`, `t/ha` |
@@ -141,9 +144,12 @@ Für Mengenfilter sind folgende Umrechnungen implementiert:
 
 - `ha`, `ar` und `m2` werden ineinander umgerechnet: 1 ha = 100 ar = 10.000 m².
 - `head` und `animal` werden als gleichwertige Tierzahleinheiten behandelt.
+- `mm`, `cm`, `m` und `km` werden über ihre metrischen Faktoren umgerechnet.
+- `kg` und `t`, `l` und `m3` sowie `kg/ha`, `t/ha` und `g/m2` haben jeweils eigene kompatible Umrechnungsgruppen.
+- `minute`, `hour`, `day` und `week` werden mit festen Faktoren umgerechnet. Eine Woche entspricht sieben Tagen.
 - Gleiche Einheiten können unmittelbar verglichen werden.
 
-Andere unterschiedliche Einheiten werden nicht automatisch umgerechnet. Insbesondere bleiben GV und RGV, Tiere und Großvieheinheiten, Bäume und Tiere sowie Bestandszahlen und Besatzdichten getrennt. `tree/ha` ist weder `tree` noch `head`; `gv/ha` ist nicht `rgv/ha`. Auch eine Umrechnung zwischen Kilogramm und Tonnen oder zwischen Zeitdauern erfolgt nicht automatisch. Neue Einheiten erfordern bewusst ergänzte Anzeige- und Vergleichsregeln in `model.js`, falls mehr als ein Vergleich identischer Einheiten gewünscht ist.
+Andere unterschiedliche Einheiten werden nicht automatisch umgerechnet. Insbesondere bleiben GV und RGV, Tiere und Großvieheinheiten, Bäume und Tiere sowie Bestandszahlen und Besatzdichten getrennt. `tree/ha` ist weder `tree` noch `head`; `gv/ha` ist nicht `rgv/ha`. Kalendermonate und Kalenderjahre werden wegen ihrer unterschiedlichen tatsächlichen Länge nicht in Tage umgerechnet. Neue Einheiten erfordern bewusst ergänzte Anzeige- und Vergleichsregeln in `model.js`.
 
 ### 4.5 Wiederkehrende und absolute Termine
 
@@ -353,7 +359,8 @@ Der Start baut den Katalog neu auf, prüft die PDF-Prüfsummen und öffnet einen
 Für die Entwicklungstests ist Node.js entsprechend [package.json](../package.json) erforderlich; für den normalen Python-Start nicht:
 
 ```sh
-node --test tests/query.test.mjs
+node --test tests/*.test.mjs
+python -m unittest discover -s tests -p 'test_*.py'
 ```
 
 Ein eigenständiger statischer Export kann in ein separates leeres Zielverzeichnis geschrieben werden:
@@ -371,3 +378,101 @@ Der mitgelieferte Validator prüft insbesondere eindeutige IDs, existierende Ma�
 Das JSON-Schema beschreibt zusätzlich den strukturellen Vertrag und kann mit einem geeigneten JSON-Schema-Werkzeug oder einer Editorintegration verwendet werden. Der mitgelieferte Python-Validator führt keine vollständige Prüfung sämtlicher Schema-Schlüsselwörter durch. Er ersetzt deshalb weder die Sichtprüfung einer Fundstelle noch die fachliche Kontrolle, dass ein Zahlenwert zur richtigen Maßnahme gehört, dass Varianten rechtlich zusammenpassen oder dass eine Klassifikation zutreffend ist.
 
 Für eine redaktionelle Prüfung sind die wirksamen Grenzen besonders aussagekräftig: beispielsweise 9, 10 und 12 Tiere bei einer Mindestzahl von 10; Termine unmittelbar vor und auf einer Schnittgrenze; dieselbe Fläche in ha und m²; getrennte GV-/RGV-Fälle; sowie eine zulässige und eine nicht gedeckte Prämienvariante derselben Kombination. Auf diese Weise werden tatsächliche Bedeutungsfehler sichtbar, die syntaktisch gültiges JSON allein nicht erkennen kann.
+
+Seit Version 2 prüft der Katalogbau außerdem Fakten- und Regel-IDs, alle AST-Faktverweise, zulässige Faktenarten und Modalitäten, erforderliche Vergleichswerte, die Verknüpfung der Suchfacetten sowie Textspannen und ihre Belegzitate. Das Zitat muss genau dem durch `source_span.start/end` beschriebenen Ausschnitt des vollständigen Auflagentextes entsprechen. Der Test der Rekonstruktion entfernt den Quelltext und alle Belegzitate des EA-Beispiels und prüft die weiterhin darstellbare Bedeutung.
+
+## 11. Strukturierte Fakten und Regeln ab Version 2
+
+### 11.1 Drei miteinander verbundene Ebenen
+
+Die vollständige Auflage bleibt die redaktionelle Einheit. In ihr liegen drei getrennte, über stabile IDs und Textpositionen verbundene Ebenen:
+
+| Ebene | Inhalt | Zweck |
+| --- | --- | --- |
+| `text`, `source_refs`, `source_segments` | Vollständiger Originalabsatz und seine PDF-Stellen | Nachprüfen und spätere fachliche Ergänzung |
+| `structured.facts`, `structured.rules` | Typisierte Aussagen und ihre Verknüpfung | Bedeutung ohne erneute Auswertung des Quelltextes darstellen |
+| `constraints` mit `fact_id` | Suchbare Projektionen der Mengen-, Zeit- und Tierfakten | Bestehende Filter weiterverwenden und präzise Quellen öffnen |
+
+`structured` besitzt `schema_version: "2.0"`, einen Erfassungsstatus, `facts`, `rules`, `residual_spans` und einen `coverage_note`. `partial` bedeutet teilweise strukturiert. `curated` bezeichnet einen gezielt modellierten Abschnitt; es ist keine fachliche Freigabe. Wenn noch Restspannen vorliegen, zeigt die Anwendung auch bei `curated` weiterhin **Teilweise strukturiert** an. So wird eine ausführliche Modellierung nicht versehentlich als vollständig dargestellt.
+
+Eine Restspanne nennt `start`, `end` und `reason`. Sie kann auf noch nicht modellierte Bedeutung, externe Voraussetzungen oder nicht auflösbare Rückverweise hinweisen. Quelltextabdeckung und semantische Vollständigkeit sind verschieden: Eine vollständig zitierte Textspanne beweist nicht, dass jede Bedingung darin bereits formalisiert ist.
+
+### 11.2 Vertrag eines Fakts
+
+| Feld | Bedeutung |
+| --- | --- |
+| `id` | Innerhalb der Auflage eindeutige, stabile Faktenkennung |
+| `kind` | `quantity`, `date`, `duration`, `frequency`, `action` oder `category` |
+| `subject: {id, label}` | Fachlicher Gegenstand, etwa ungemähter Flächenanteil oder Meldetermin |
+| `operator` | Vergleich oder Tätigkeit: etwa `gte`, `gt`, `between`, `required`, `prohibited`, `permitted` |
+| `value`, `max_value`, `unit`, `dimension` | Grenze, Spanne und Maßeinheit; Datum als `MM-DD` oder `YYYY-MM-DD` |
+| `value_label` | Lesbare Bezeichnung eines kategorialen Codes; der Code bleibt in `value` erhalten |
+| `modality` | `obligation`, `prohibition`, `permission`, `condition`, `consequence`, `definition` oder `exception` |
+| `context`, `aggregation` | Suchbarer Bezug und Angaben wie Jahresdurchschnitt |
+| `animal_types`, `animal_labels` | Normierte Tiergruppen und quellnahe Tierbezeichnungen |
+| `temporal` | Wiederholung, Jahresversatz, Bezugszeitraum, relative Tätigkeit oder Beginn/Ende durch ein Ereignis |
+| `scope` | Betrieb, Bezugsfläche, ausgeschlossene Flächenteile sowie Zähler und Nenner eines Anteils |
+| `applies_to` | Geltung für bestimmte Maßnahmencodes oder ausdrücklich ausgenommene Codes |
+| `actor`, `recipient`, `communication` | Zuständigkeit, Meldungsempfänger und beispielsweise Schriftform |
+| `legal_basis`, `legal_basis_logic` | Typisierte Rechtsverweise und deren UND-/ODER-Verknüpfung |
+| `affects_fact_ids` | Andere Fakten, deren Inhalt durch eine Handlung verändert wird, etwa die betroffene Frist |
+| `evidence` | Exakte Textspanne, wörtliches Zitat und PDF-Referenzen |
+| `extraction` | Extraktionsverfahren und Einschätzung seiner Verlässlichkeit |
+
+Die Felder `temporal.period: {value, unit}` und `temporal.recurrence` sind unabhängig. Beispielsweise bedeutet eine Mindesthäufigkeit von zwei Jahren innerhalb eines Fünfjahreszeitraums etwas anderes als zwei Schnitte jährlich. `year_offset: 1` bewahrt einen Termin im Folgejahr. `scope.numerator: "unmown_enrolled_area"` und `denominator: "entire_plot_area"` halten fest, dass 20 Prozent an der gesamten Feldstücksfläche gemessen werden.
+
+Codes, Zahlen und kurze Begriffe sind die inhaltlichen Bestandteile. `evidence.quote` dient nur als Beleg. Die Rekonstruktion in `web/js/semantics.js` verwendet weder `requirement.text` noch Belegzitate und fällt bei einer Modelllücke auch nicht heimlich auf diese Texte zurück.
+
+### 11.3 Logik wird ausdrücklich gespeichert
+
+Die Ausdrucksknoten sind:
+
+```json
+{"op": "fact", "fact_id": "fact-id"}
+{"op": "all", "args": [{"op": "fact", "fact_id": "a"}, {"op": "fact", "fact_id": "b"}]}
+{"op": "any", "args": [{"op": "fact", "fact_id": "a"}, {"op": "fact", "fact_id": "b"}]}
+{"op": "not", "arg": {"op": "fact", "fact_id": "a"}}
+```
+
+Darauf bauen Regeln mit `kind: "if"` und `condition`/`then`, `kind: "unless"` und `body`/`exception` oder `kind: "require"` mit `body` auf. Jede Regel hat eine eigene ID und einen Beleg. Eine Anordnung mehrerer Chips erzeugt noch keine UND-Verknüpfung; diese muss als Ausdruck hinterlegt sein.
+
+Eine notwendige Bedingung wie „nur dann ist eine Zuwendung möglich“ wird in Richtung **Zuwendung möglich ⇒ Bedingung erforderlich** gespeichert, gekennzeichnet durch `implication: "necessary_condition"`. Die Umkehrung wäre eine unzulässige Förderzusage. Eine Ausnahme muss außerdem in den zugehörigen Regelpfaden erhalten bleiben; eine parallel hinzugefügte unbedingte Pflicht darf sie nicht wieder aufheben. Unbekannte Inhalte, etwa eine im Einzelfall von der Behörde verschobene Ersatzfrist, erhalten keinen erfundenen Wert.
+
+`evaluateAst()` kann vorgegebene Wahrheitswerte einzelner Fakten mit UND, ODER und NICHT verknüpfen. Ein unbekannter Wert bleibt `null`: `wahr UND unbekannt` ist unbekannt, `falsch UND unbekannt` falsch, `wahr ODER unbekannt` wahr. Diese Hilfsfunktion berechnet weder Betriebsdaten noch Bewilligungen. Die Suchoberfläche prüft weiterhin die ausgewählten Einzelmerkmale und zeigt die zugehörigen Regeln zur Einordnung an.
+
+### 11.4 Suchfacetten und Verbotszeiträume
+
+Neue Facetten tragen `fact_id`; gegebenenfalls nennen `condition_rule_ids` die Regeln, in denen der Fakt verwendet wird. Zwei gleich hohe Zahlen mit verschiedenen Bezügen bleiben verschieden: Mahderfüllungsfrist und Meldetermin am 14.03. sind zwei Fakten und zwei suchbare Kontexte.
+
+Der Filter **Bedeutung** berücksichtigt die Modalität. Ohne Auswahl werden alle erfassten Rollen durchsucht. `applies_to` wird auch beim reinen Tierartfilter berücksichtigt, soweit dieser auf einen strukturierten Fakt zugreift. Ein bloßes, untypisiertes Tierwort belegt keine ausgewählte Pflicht oder Erlaubnis.
+
+Bei einem ausdrücklich **verbotenen** Zeitfenster steht `predicate_role: "prohibited_window"` am Fakt beziehungsweise seiner Facette. Im Erfüllungsmodus passt ein Nutzungstermin außerhalb des verbotenen Fensters. Im Grenzwertmodus wird weiterhin nach der tatsächlich im Text genannten Grenze gesucht. Eine Zahl mit Modalität „Verbot“ wird nicht pauschal negiert: Beispielsweise bleiben null erlaubte Anwendungen eine normale Mengengrenze. Ein erlaubter Zeitraum und ein verbotenes Zeitfenster dürfen nicht ihre Bedeutung tauschen.
+
+### 11.5 Quellengeometrie und Faktenanker
+
+Die PDF-Koordinaten bleiben in PDF-Punkten mit Ursprung links oben gespeichert. `boxes` kann viele enge Textrechtecke enthalten. `original_boxes` bewahrt bei verfeinerten Altannotationen den vorherigen Stand; `text_runs` verbindet jedes neue Rechteck mit dem zugehörigen tatsächlichen PDF-Text. Die Geometrie folgt den gedruckten Zeichen und Zeilen statt dem umspannenden Absatzrechteck.
+
+Für einen Fakt gleicht `tools/anchor_semantic_facts.py` den vollständigen Auflagentext mit den gespeicherten PDF-Textsegmenten ab. Es bestimmt danach über die exakte Textspanne die beteiligten Quellzeilen. Ein sicher zugeordnetes Ergebnis erhält `locator_status: "aligned_source_lines"` und eigene Quellenannotation-IDs. Bei unzureichender Übereinstimmung bleibt `locator_status: "parent_source"`: Der belegte Quellabschnitt wird geöffnet und die geringere Genauigkeit im Audit festgehalten. Es wird keine Position geschätzt.
+
+Die Fundstelle eines langen Absatzes darf über mehrere Seiten reichen. Eine Faktquelle darf kleiner als die gesamte Auflagenquelle sein. Beides bleibt auf dieselbe Auflage und ihre Maßnahmen zurückführbar. Die PDF-Farben richten sich weiterhin nach der ausgewählten Angabe und den Beziehungen zur aktuell geöffneten Maßnahme.
+
+### 11.6 Erneute Verarbeitung
+
+Die Bearbeitungsschritte sind getrennt und besitzen jeweils einen Prüfbericht in `docs/`. Ein normaler Start führt nur den Katalogbau aus und überschreibt keine redaktionelle Erfassung. Für eine bewusste Regeneration gilt diese Reihenfolge:
+
+```bash
+# Quellen zuerst prüfen; für die PDF-Geometrie wird PyMuPDF benötigt.
+python tools/refine_sources.py --dry-run
+python tools/refine_sources.py --apply
+
+# Struktur aus häufigen Mustern und gezielt erfassten Regeln ergänzen.
+python tools/structure_requirements.py --dry-run
+python tools/structure_requirements.py --apply
+
+# Fakten mit ihren PDF-Zeilen verbinden, dann den Browserkatalog bauen.
+python tools/anchor_semantic_facts.py --dry-run
+python tools/anchor_semantic_facts.py --apply
+python tools/build_catalog.py --verify-pdfs
+```
+
+Die Strukturierung bewahrt vorhandene Suchfacetten, ergänzt passende Muster und behandelt bewusst modellierte Absätze gesondert. Wiederholtes Anwenden erzeugt keinen stetig wachsenden Dublettenbestand. Bei künftig von Hand ergänzter Semantik muss entschieden werden, ob die Musterregeneration für diese Auflage weiterlaufen soll; eine inhaltlich abweichende manuelle Regel darf nicht ungeprüft mit einem automatisch erzeugten gleichnamigen Fakt zusammengeführt werden.
