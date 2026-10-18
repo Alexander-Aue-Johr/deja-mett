@@ -4,13 +4,17 @@ Ein lokales Dashboard zum Erkunden, Vergleichen und Nachvollziehen von Agrarumwe
 
 Das Projekt enthält die Anwendung, die bearbeitbaren Daten, alle 18 Original-PDFs und den PDF-Viewer. Für den normalen Betrieb werden keine Pakete nachgeladen. Ein aktueller Desktop-Browser und Python 3.10 oder neuer genügen. Node.js ist ausschließlich für die mitgelieferten Entwicklertests erforderlich.
 
-Die Änderungen dieser Überarbeitung sind in [docs/AENDERUNGEN_V5.md](docs/AENDERUNGEN_V5.md) beschrieben. Der erneute Abgleich noch nicht zugeordneter PDF-Inhalte ist in [docs/DATENPRUEFUNG_V5.md](docs/DATENPRUEFUNG_V5.md) dokumentiert.
+Die Änderungen dieser Überarbeitung sind in [docs/AENDERUNGEN_V6.md](docs/AENDERUNGEN_V6.md) beschrieben. Die quellenbasierte Bereinigung älterer Auflagentexte und Dopplungen steht in [docs/DATENBEREINIGUNG_V6.md](docs/DATENBEREINIGUNG_V6.md). Der vollständige PDF-Seitenabgleich aus V5 bleibt in docs/DATENPRUEFUNG_V5.md (Git-Historie) erhalten.
 
-**Version 5:** Eigene, unmittelbar geerbte und gemeinsam geltende Auflagen stehen in getrennten Reitern. Der Geltungsbereich ist explizit im JSON gespeichert und unabhängig von Auflagentyp und Kombinierbarkeit. Ein PDF-Rücksprung öffnet den richtigen Reiter. Der Windows-Starttask findet einen vorhandenen Python-Interpreter automatisch. Die erneute PDF-Prüfung ergänzt vor allem zuvor unmarkierte gemeinsame Richtlinienabschnitte und fehlende Quellenfassungen. Das bereitgestellte Sidebarbild und die nach unten weiterlaufende Schiefertextur bleiben erhalten.
+**Version 6:** Wiederholte Klicks auf dieselbe PDF-Quelle behalten die vorhandene Ansicht, die gerenderten Seiten, den Zoom und die Markierungen. Die Markierungen entstehen für die Zielseite und nahe Seiten; weitere Seiten werden beim Blättern ergänzt. Alle Rechtecke einer ausgewählten mehrteiligen Quelle pulsieren gemeinsam. Ein bereits angezeigter identischer JSON-Datensatz behält seinen geöffneten Baum; laufende identische Ladeanforderungen werden geteilt.
 
-Die Funktionen aus Version 3 bleiben enthalten: PDF-Markierungen führen zum konkreten Dashboarddetail zurück. PDF und gespeichertes JSON stehen in einem gemeinsam verstellbaren Quellenbereich zur Verfügung. Die Kopfzeile mit Bundesland, Periode und Maßnahme bleibt sichtbar.
+65 nachgewiesene doppelte oder vermischte Alteinträge sind durch ihre quellentreuen Nachfolger abgelöst. Sie erscheinen nicht mehr in aktiven Auflagenlisten, Suchtexten und Filterfacetten. 99 aktive Einträge wurden anhand der Originalquellen präzisiert. Die kanonischen Daten behalten alle **2.473 ursprünglichen Positionen**, davon **2.408 aktiv** und **65 als Datenhistorie**. Auf einer Nachfolgerauflage führt **Datenhistorie** zum archivierten Originaldatensatz im JSON. Eine redaktionelle Ablösung ist unabhängig davon, aus welcher Förderperiode eine Maßnahme stammt.
 
-Der Bestand enthält **3.725 strukturierte Fakten und 408 Regeln** in 1.891 Absätzen. 798 Absätze besitzen numerische oder zeitliche Filterfacetten; Tätigkeiten und Kategorien lassen sich zusätzlich ohne Zahlenwert filtern. Sämtliche **1.191 in V3 zuvor faktfreien Einträge** wurden damals einzeln geprüft. Die V4-Quellenprüfung umfasste 279 gezielt geprüfte Auflagen-/Kontexteinträge. In V5 tragen 446 Einträge die neue individuelle Quellenprüfung; insgesamt wurden 433 neue Quellenabschnitte ergänzt. Geltungsbereiche sind für alle 26.648 vorhandenen Maßnahme-Auflage-Verbindungen ausdrücklich zugeordnet. Einleitungen und Fortsetzungen sind gemeinsam belegt; reine Quellenüberschriften werden nicht als nummerierte Auflagen ausgegeben. Ein konkretes Beispiel zeigt weiterhin die [EA-Rekonstruktion ohne Quelltext](docs/examples/EA_rekonstruktion.txt) und ihre [strukturierten Ausgangsdaten](docs/examples/EA_ohne_quelltext.json).
+Die Funktionen aus V5 bleiben enthalten: **Diese Maßnahme**, **Direkter Parent** und **Gemeinsame Auflagen** stehen in getrennten Reitern. PDF-Markierungen führen zum konkreten Dashboarddetail zurück und öffnen dessen Reiter. PDF und gespeichertes JSON stehen in einem gemeinsam verstellbaren Quellenbereich zur Verfügung. Die Kopfzeile mit Bundesland, Periode und Maßnahme bleibt sichtbar. Sidebarbild, Schiefertextur und der Windows-Starttask mit Portabfrage bleiben erhalten.
+
+Der aktive Bestand enthält **3.570 strukturierte Fakten und 408 Regeln** in **1.827 Auflagen-/Kontexteinträgen**. **734 Einträge** besitzen numerische oder zeitliche Filterfacetten; Tätigkeiten und Kategorien lassen sich zusätzlich ohne Zahlenwert filtern. **26.339 aktive Maßnahmen-Auflagen-Verbindungen** haben einen ausdrücklichen Geltungsbereich. Die gesunkene Zahl von Faktenobjekten beruht vor allem auf der Ablösung doppelter Zusammenfassungen und variantenübergreifender Sammeltexte. Die korrekten Einzelbedingungen stehen an ihren tatsächlich zugehörigen Varianten.
+
+Einleitungen und Fortsetzungen sind gemeinsam belegt; reine Quellenüberschriften werden nicht als nummerierte Auflagen ausgegeben. Ein konkretes Beispiel zeigt weiterhin die [EA-Rekonstruktion ohne Quelltext](docs/examples/EA_rekonstruktion.txt) und ihre [strukturierten Ausgangsdaten](docs/examples/EA_ohne_quelltext.json). Historische Prüfberichte behalten die Zählstände ihrer jeweiligen Version.
 
 ## Starten
 
@@ -93,11 +97,19 @@ Die Brotkrumennavigation bleibt beim Scrollen am oberen Rand des Dashboards. Sie
 
 ### Auflagen und Prüfstatus
 
-Jeder geprüfte Absatz zeigt einen Status und seine konkrete Begründung. **Geprüft · Fakten zugeordnet**, **Geprüft · keine eigenständigen Fakten**, **Geprüft · Zuordnung unsicher** und **Geprüft · Quellenkontext** bleiben unterscheidbar. **Detailprüfung offen** kennzeichnet Einträge ohne dokumentierte Einzelprüfung. Die 605 Absätze ohne dokumentierte vollständige Einzelprüfung behalten diesen offenen Status. Die erneute PDF-Seitensichtung allein stuft sie nicht automatisch um.
+Jeder geprüfte Absatz zeigt einen Status und seine konkrete Begründung. **Geprüft · Fakten zugeordnet**, **Geprüft · keine eigenständigen Fakten**, **Geprüft · Zuordnung unsicher** und **Geprüft · Quellenkontext** bleiben unterscheidbar. **Detailprüfung offen** kennzeichnet Einträge ohne dokumentierte Einzelprüfung. Die 507 aktiven Einträge ohne dokumentierte vollständige Einzelprüfung behalten diesen offenen Status. Die erneute PDF-Seitensichtung allein stuft sie nicht automatisch um.
 
 Der Filter **Prüfstatus der Auflagen** findet Maßnahmen, die mindestens einen passenden Absatz enthalten. Die Kennzeichnung gilt für den einzelnen Absatz, nicht pauschal für die ganze Maßnahme. **Teilweise strukturiert** beschreibt unabhängig davon, ob die Fakten/Regeln den gesamten Inhalt wiedergeben. Auch ein einzeln geprüfter Absatz kann noch nicht vollständig formalisiert sein.
 
 Die wiederholte Einleitung „Antragsberechtigt sind: …“ beziehungsweise „Förderkriterium ist, dass …“ macht Einzelpunkte verständlich. Quellenknöpfe markieren Einleitung und Einzelpunkt gleichzeitig; Fakten behalten außerdem ihre genaueren eigenen Fundstellen. Reine Maßnahmentitel erscheinen als unnummerierter Quellenkontext.
+
+### Quellentreue und Datenhistorie
+
+Die aktive Auflage folgt dem Originalwortlaut. Wiederholte Einleitungen und Tabellenköpfe dürfen zur Verständlichkeit dazugehören, wenn sie ebenfalls belegt sind. Redaktionelle Hinweise gehören nicht als scheinbares Zitat in den Auflagentext. Geprüfte Abschriften sind mit `source_fidelity` gekennzeichnet; der fachliche Prüfstatus in `review` bleibt davon unabhängig.
+
+Frühere, ersetzte Zusammenfassungen bleiben unter `lifecycle.status: "superseded"` im JSON. `replaced_by` nennt die Nachfolger, `affected_measure_ids` die früheren Maßnahmenbesitzer und `evidence_source_refs` die Prüfbelege. **Datenhistorie** unter der aktuellen Auflage zeigt den Ablösungsgrund und öffnet auf Wunsch den archivierten Datensatz. Die alte Fassung wird nicht als weitere Auflage gezählt. Ein bestehender Dashboardlink auf eine abgelöste Auflagen-ID führt zu einem passenden aktiven Nachfolger und zeigt den Wechsel ausdrücklich an.
+
+Überlappende Bounding Boxes sind nur ein Prüfsignal. Verschiedene Maßnahmencodes, Förderfassungen, Varianten, Alternativen und Ausnahmen können eine gemeinsame Quelle haben und bleiben getrennt. Bei abgelösten Sammeltabellen erhält eine Maßnahme nur ihre tatsächlich passenden Nachfolger; die Schnitttermine anderer Varianten gelangen dadurch nicht mehr in ihre Filter.
 
 ### Von einer Angabe zur Originalquelle
 
@@ -105,7 +117,7 @@ Titel, Codes, Auflagentexte, Mengen-/Zeitangaben, Prämien und Klassifikationsbe
 
 Der Trenner zwischen den Bereichen ist ziehbar. Mit fokussiertem Trenner ändern die Pfeiltasten die Breite; **Home** oder ein Doppelklick stellt gleiche Breite her. Das Dashboard passt seine Darstellung an den verbleibenden Platz an. Auf schmalen Geräten liegen die Bereiche untereinander. **Quellenbereich maximieren** schaltet ausdrücklich in die Vollansicht; derselbe Knopf führt zurück zur geteilten Ansicht. Beim Schließen erhält das Dashboard wieder den gesamten Platz.
 
-Bei einer Breitenänderung wird jede PDF-Seite neu eingepasst. Die Markierungen bleiben an ihre PDF-Koordinaten gebunden. Die überarbeiteten Bounding Boxes liegen enger am Text und vermeiden zusätzlichen vertikalen Abstand. Tatsächlich gemeinsam belegte oder sich inhaltlich überschneidende Zuordnungen können sich weiterhin überlagern.
+Bei einer tatsächlichen Breitenänderung werden die Seiten neu eingepasst und die benötigten Seiten in passender Auflösung gerendert. Ein erneuter Quellenklick mit unveränderter Breite löst diesen Neuaufbau nicht aus. Die Markierungen bleiben an ihre PDF-Koordinaten gebunden. Die überarbeiteten Bounding Boxes liegen enger am Text und vermeiden zusätzlichen vertikalen Abstand. Tatsächlich gemeinsam belegte oder sich inhaltlich überschneidende Zuordnungen können sich weiterhin überlagern.
 
 | Farbe | Bedeutung relativ zur aktuell betrachteten Maßnahme |
 | --- | --- |
@@ -184,7 +196,7 @@ Die bearbeitbare Grundlage ist ein **normalisiertes JSON-Modell**. Jede Maßnahm
 | --- | --- |
 | `data/measures/` | Eine JSON-Datei pro Maßnahmenfassung |
 | `data/requirement_applicability.json` | Explizite direkte, Parent-, gemeinsame oder ungeklärte Zuordnung je Maßnahme-Auflage-Verknüpfung; Quellen- und Parentgruppen |
-| `data/requirements.json` | Zusammenhängende Auflagen, typisierte Bedingungen, strukturierte Fakten, logische Regeln und verbleibende Textbereiche |
+| `data/requirements.json` | Aktive und nachvollziehbar abgelöste Auflagen, Quellenabschriften, typisierte Bedingungen, strukturierte Fakten, Regeln und verbleibende Textbereiche |
 | `data/annotations.json` | PDF-Fundstellen, Bounding Boxes und zugeordnete Felder/Maßnahmen |
 | `data/relations.json` | Kombinationen, Erweiterungen, Anpassungen und historische Beziehungen |
 | `data/documents.json` | Originaldateien, Seitengrößen, Prüfsummen und Fassungsinformationen |
@@ -238,7 +250,25 @@ node --test tests/*.test.mjs
 
 Die zusätzliche interaktive Browserprüfung konnte in der Erstellungssitzung wegen eines Verbindungsfehlers der Vorschau nicht abgeschlossen werden. Ein vollständig durchgeklickter End-to-End-Test oder eine bestätigte Bildschirmabnahme wird deshalb nicht behauptet. Datenvalidierung und Logiktests sind getrennt davon ausführbar. Der zugehörige Erfassungs- und Prüfbericht beschreibt den Prüfstand der mitgelieferten Fassung.
 
-Die Strukturierung und Klassifikation bleiben ein prüfbarer Arbeitsstand. Einzelne in den PDFs ausdrücklich referenzierte Spezialmerkblätter sind im Upload nicht enthalten; betroffene Maßnahmen tragen entsprechende Hinweise. Unterschiedliche Quellfassungen und ungeklärte Übertragungen von Gruppenregeln sind nicht stillschweigend vereinheitlicht. Details stehen im aktuellen [Datenprüfbericht V5](docs/DATENPRUEFUNG_V5.md); der frühere Erfassungsbericht bleibt im Projekt erhalten.
+Die Strukturierung und Klassifikation bleiben ein prüfbarer Arbeitsstand. Einzelne in den PDFs ausdrücklich referenzierte Spezialmerkblätter sind im Upload nicht enthalten; betroffene Maßnahmen tragen entsprechende Hinweise. Unterschiedliche Quellfassungen und ungeklärte Übertragungen von Gruppenregeln sind nicht stillschweigend vereinheitlicht. Die gezielte Bereinigung steht im [Datenbereinigungsbericht V6](docs/DATENBEREINIGUNG_V6.md); der letzte vollständige Seitenabgleich bleibt im Datenprüfbericht V5 (Git-Historie) erhalten.
+
+### Zusätzliche V6-Prüfungen
+
+```bash
+# Die angewendeten Ablösungen und Quellenkorrekturen prüfen
+python3 tools/reconcile_requirements_v6.py --check
+
+# Tatsächliche Darstellungsfunktionen und alle kanonischen JSON-Zeiger prüfen
+node tools/verify_ui_v6.mjs
+
+# Lokalen Starter, HTTP und Originaldateien prüfen
+python3 tools/verify_runtime_v6.py
+
+# Wiederholte PDF-Klicks mit dem unveränderten V5-Projekt vergleichen
+node tools/benchmark_pdf_viewer_v6.mjs --baseline /Pfad/zur/V5/deja-mett
+```
+
+Der PDF-Vergleich zählt entfallene Arbeitsschritte mit identischen Daten und kontrollierten DOM/PDF-Objekten. Er misst keine Browser-Framerate. Die Quellenprüfung und die durchgeführten Tests stehen in `docs/qa/release-v6.json` und `docs/audit_v6/`. Ein `--prepare` der alten Migration wird auf bereits migrierten V6-Daten ausdrücklich abgelehnt. Für normale Datenänderungen genügt der Katalogaufbau; frühere Extraktions- und Migrationsskripte sind dokumentierte Entwicklungswerkzeuge.
 
 ## Drittkomponenten und Originalunterlagen
 

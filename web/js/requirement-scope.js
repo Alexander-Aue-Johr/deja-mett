@@ -1,4 +1,5 @@
 /** Source-grounded requirement applicability, independent of its semantic kind. */
+import {isActiveAssignment,isActiveRequirement} from './requirement-lifecycle.js';
 export const REQUIREMENT_SCOPE_LABELS = {
  direct:'Diese Maßnahme', parent:'Direkter Parent', common:'Gemeinsame Auflagen',
  unresolved:'Zuordnung prüfen',
@@ -10,6 +11,7 @@ export function prepareRequirementScopes(catalogue, measures) {
  const groups=new Map((model.groups||[]).map(g=>[g.id,g]));
  const byMeasure=new Map(measures.map(m=>[m.id,new Map()]));
  (model.assignments||[]).forEach((assignment,index)=>{
+  if(!isActiveAssignment(assignment))return;
   for(const mid of assignment.measure_ids||[]){
    const entries=byMeasure.get(mid);if(!entries)continue;
    if(entries.has(assignment.requirement_id))throw new Error(`Doppelte Auflagenzuordnung: ${mid} / ${assignment.requirement_id}`);
@@ -33,6 +35,7 @@ export function requirementScope(measure, requirement) {
 export function partitionRequirements(measure) {
  const result=Object.fromEntries(REQUIREMENT_SCOPE_ORDER.map(scope=>[scope,[]]));
  for(const requirement of measure.requirements||[]){
+  if(!isActiveRequirement(requirement))continue;
   const assignment=requirementScope(measure,requirement);
   const scope=REQUIREMENT_SCOPE_ORDER.includes(assignment.scope)?assignment.scope:'unresolved';
   result[scope].push({requirement,assignment});

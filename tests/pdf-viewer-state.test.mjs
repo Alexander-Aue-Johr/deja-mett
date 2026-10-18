@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
 import {escapeHTML,relationCategory} from '../web/js/model.js';
+import {PdfHighlightIndex,groupPageAnnotations,HIGHLIGHT_PRIORITY} from '../web/js/pdf-highlight-index.js';
 
 const source=readFileSync(new URL('../web/js/pdf-viewer.js',import.meta.url),'utf8')
  .replace(/^import .*;\s*$/gm,'')
@@ -19,7 +20,7 @@ function fixture(){
  const host=node({querySelector:s=>{const token=s.match(/^\[data-annotations~=["']([^"']+)["']\]$/)?.[1];return token?boxes().find(b=>b.dataset.annotations.split(' ').includes(token))||null:elements.get(s)||null;},querySelectorAll:s=>s==='.pdf-page'?pages:s==='.pdf-box'?boxes():[]});
  const dashboard=node({scrollTop:0});
  const document={activeElement:null,createElement:()=>node(),getElementById:id=>id==='source-host'?host:dashboard,addEventListener(){},body:{classList:{add(){},remove(){},toggle(){}},style:{setProperty(){}}}};
- const context=vm.createContext({h:escapeHTML,relationCategory,document,console,URL,setTimeout,clearTimeout,CSS:{escape:s=>s},window:{innerWidth:1440,scrollY:0,matchMedia:()=>({matches:true}),scrollTo(){}}});
+ const context=vm.createContext({h:escapeHTML,relationCategory,PdfHighlightIndex,groupPageAnnotations,HIGHLIGHT_PRIORITY,document,console,URL,setTimeout,clearTimeout,CSS:{escape:s=>s},window:{innerWidth:1440,scrollY:0,matchMedia:()=>({matches:true}),scrollTo(){}}});
  vm.runInContext(source+'\nglobalThis.Viewer=SourceViewer;',context);
  const documents=['a','b','c'].map(id=>({id,title:id,url:id+'.pdf',page_count:3,pages:[1,2,3].map(number=>({number,width:600,height:1000}))}));
  const annotations=[{id:'aa',doc:'a',page:1,boxes:[[10,100,200,110]],owners:[],quote:'a'}, {id:'bb',doc:'b',page:1,boxes:[[10,200,200,210]],owners:[],quote:'b'}, {id:'cc',doc:'b',page:2,boxes:[[10,300,200,310]],owners:[],quote:'c'}];
@@ -30,7 +31,7 @@ function fixture(){
 
 test('Nur die jüngste PDF-Ladeanforderung darf den aktiven Dokumentzustand übernehmen',async()=>{
  const {v}=fixture(),first=defer(),second=defer(),built=[];
- v.pdf=id=>id==='a'?first.promise:second.promise;
+ v.pdfDocument=null;v.pdf=id=>id==='a'?first.promise:second.promise;
  v.buildPages=()=>built.push(v.documentId);v.goPage=()=>{};
  const a=v.loadDocument('a',1),b=v.loadDocument('b',2);
  second.resolve({id:'pdf-b'});await b;
@@ -42,7 +43,7 @@ test('Nur die jüngste PDF-Ladeanforderung darf den aktiven Dokumentzustand übe
 test('Historische Quellengeometrie bleibt im JSON, erscheint aber nicht als aktive PDF-Zuordnung',async()=>{
  const {v,data,addPage}=fixture(),page=addPage(1,20,1000);
  const retired={id:'retired',doc:'a',page:1,boxes:[[10,90,210,160]],quote:'Überholter Quellabschnitt',owners:[],historical_only:true};
- data.annotations.push(retired);data.annotationById.set(retired.id,retired);
+ data.annotations.push(retired);data.annotationById.set(retired.id,retired);v.pdfDocument=null;
  v.pdf=async()=>({id:'pdf-a'});v.buildPages=()=>v.refreshHighlights();v.goPage=()=>{};
  await v.loadDocument('a',1);
  assert.ok(data.annotationById.has('retired'));

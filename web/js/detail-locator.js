@@ -35,6 +35,9 @@ export function createDetailIndex(catalogue){
    const addRequirement=(fieldId,entry)=>add(m.id,fieldId,{section:'requirements',requirementId:r.id,requirementTab:assignment.scope,...entry});
    if(assignment.index!=null)addRequirement('scope:'+r.id,{file:'data/requirement_applicability.json',pointer:`/assignments/${assignment.index}`,kind:'requirement_scope',label:'Geltungsbereich: '+(assignment.group?.label||assignment.label||assignment.scope),refs:assignment.source_refs||r.source_refs});
    addRequirement(r.id,{file:reqFile,pointer,kind:context?'source_context':'requirement',label:(context?'Quellenkontext: ':'Auflage: ')+r.text,claim:r.text,refs:r.source_refs,section:'requirements'});
+   for(const old of m.requirementHistory?.get(r.id)||[]){
+    addRequirement('history:'+old.id,{file:reqFile,pointer:'/'+reqIndex.get(old.id),kind:'requirement_history',label:'Abgelöster Datensatz: '+old.id,refs:[],anchorField:r.id,historyRequirementId:old.id});
+   }
    if(r.review)addRequirement('review:'+r.id,{file:reqFile,pointer:pointer+'/review',kind:'review',label:'Prüfstatus: '+(REVIEW_LABELS[reviewState(r)]||reviewState(r)),refs:[],section:'requirements',anchorField:r.id});
    (r.structured?.facts||[]).forEach((f,i)=>addRequirement(f.id,{file:reqFile,pointer:pointer+`/structured/facts/${i}`,kind:'structured_fact',label:view.facts[i].label,claim:view.facts[i].label,refs:view.facts[i].source_refs?.length?view.facts[i].source_refs:r.source_refs,section:'requirements',requirementId:r.id}));
    (r.structured?.rules||[]).forEach((rule,i)=>addRequirement(rule.id,{file:reqFile,pointer:pointer+`/structured/rules/${i}`,kind:'structured_rule',label:view.rules[i].label,refs:view.rules[i].source_refs?.length?view.rules[i].source_refs:r.source_refs,section:'requirements',requirementId:r.id}));
@@ -57,6 +60,11 @@ export function createDetailIndex(catalogue){
  };
  function resolve({measureId,fieldId,annotationIds,refs,kind,label,documentId}={}){
   if(fieldId&&entries.has(key(measureId,fieldId)))return entries.get(key(measureId,fieldId));
+  const replacements=catalogue.byId?.get(measureId)?.retiredRequirementTargets?.get(fieldId);
+  if(replacements?.length){
+   const target=entries.get(key(measureId,replacements[0]));
+   if(target)return {...target,redirectedFrom:fieldId,replacementIds:replacements.slice()};
+  }
   const sourceIds=unique(annotationIds||refs);
   const candidates=targets({measureId,annotationIds:sourceIds});
   if(label){const exact=candidates.find(e=>e.claim===label||e.label===label);if(exact)return exact;}

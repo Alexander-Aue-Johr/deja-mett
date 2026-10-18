@@ -58,3 +58,10 @@
 .requirement-source-group+.requirement-source-group{border-top:1px solid #d2dfe9}
 @media(max-width:640px){.requirement-tabs{padding:12px;gap:6px}.requirement-tabs [role=tab]{flex-basis:135px;font-size:12px}.requirement-scope-line{padding-left:15px;padding-right:15px}.requirement-scope-intro,.requirement-group-header{padding:14px 15px}}
 @media print{[data-requirement-panel][hidden]{display:block!important}.requirement-tabs{display:none}}
+/* Source revisions are a disclosure, never another numbered requirement. */
+.requirement-history{margin-top:14px;border-top:1px solid var(--line,#d4e2eb);padding-top:12px;color:var(--muted,#57708a);font-size:.88rem}
+.requirement-history summary{cursor:pointer;color:var(--blue,#175b91)}
+.requirement-history p{margin:10px 0;line-height:1.6}
+.requirement-history-entry{padding:4px 0 10px}
+.requirement-redirect{padding:15px 22px;background:#eaf4ff;color:#164e7a;line-height:1.6}
+.requirement-redirect a{display:block;margin-top:8px}

@@ -1,0 +1,379 @@
+{
+  "trace_file": "Trace-20261008T114715.json.gz",
+  "trace_sha256": "df960c0cd851e42d5e9b313ce4c56b8137c1f5735a803ce979d95fd114ebad22",
+  "event_count": 59669,
+  "screenshot_frames": 66,
+  "method": "Recorded EventDispatch durations and CPU sampling from supplied Chrome trace; inclusive sampling rows overlap and must not be summed. No fresh browser timing comparison.",
+  "click_durations_ms": [
+    520.122,
+    557.208,
+    548.142
+  ],
+  "screenshot_verified_workload": {
+    "frame_indexes_viewed": [
+      0,
+      40
+    ],
+    "relation_id": "rel-529c29012e2f28ca",
+    "from": "by-2023-d21",
+    "to": "by-2023-d19",
+    "document_id": "doc-01",
+    "physical_page": 56,
+    "document_pages": 98,
+    "description": "VNP-Kombinationstabelle 2025–2029 (Wiesen), D21 × D19"
+  },
+  "self_sampled_app_functions": [
+    {
+      "function": "applyVisibility",
+      "file": "pdf-viewer.js",
+      "line_zero_based": 98,
+      "sampled_ms": 238.011
+    },
+    {
+      "function": "goAnnotation",
+      "file": "pdf-viewer.js",
+      "line_zero_based": 111,
+      "sampled_ms": 225.067
+    },
+    {
+      "function": "(anonym)",
+      "file": "model.js",
+      "line_zero_based": 126,
+      "sampled_ms": 210.205
+    },
+    {
+      "function": "refreshHighlights",
+      "file": "pdf-viewer.js",
+      "line_zero_based": 75,
+      "sampled_ms": 185.309
+    },
+    {
+      "function": "buildPages",
+      "file": "pdf-viewer.js",
+      "line_zero_based": 61,
+      "sampled_ms": 144.069
+    },
+    {
+      "function": "relationCategory",
+      "file": "model.js",
+      "line_zero_based": 124,
+      "sampled_ms": 50.0
+    },
+    {
+      "function": "category",
+      "file": "pdf-viewer.js",
+      "line_zero_based": 74,
+      "sampled_ms": 32.861
+    },
+    {
+      "function": "(anonym)",
+      "file": "pdf-viewer.js",
+      "line_zero_based": 102,
+      "sampled_ms": 29.096
+    },
+    {
+      "function": "_next",
+      "file": "pdfjs/pdf.min.mjs",
+      "line_zero_based": 27,
+      "sampled_ms": 16.196
+    },
+    {
+      "function": "setFont",
+      "file": "pdfjs/pdf.min.mjs",
+      "line_zero_based": 24,
+      "sampled_ms": 9.438
+    },
+    {
+      "function": "(anonym)",
+      "file": "pdf-viewer.js",
+      "line_zero_based": 74,
+      "sampled_ms": 6.207
+    },
+    {
+      "function": "loadDocument",
+      "file": "pdf-viewer.js",
+      "line_zero_based": 51,
+      "sampled_ms": 5.972
+    },
+    {
+      "function": "showText",
+      "file": "pdfjs/pdf.min.mjs",
+      "line_zero_based": 24,
+      "sampled_ms": 5.652
+    },
+    {
+      "function": "resetCtxToDefault",
+      "file": "pdfjs/pdf.min.mjs",
+      "line_zero_based": 24,
+      "sampled_ms": 2.848
+    },
+    {
+      "function": "executeOperatorList",
+      "file": "pdfjs/pdf.min.mjs",
+      "line_zero_based": 24,
+      "sampled_ms": 1.755
+    },
+    {
+      "function": "(anonym)",
+      "file": "model.js",
+      "line_zero_based": 127,
+      "sampled_ms": 1.718
+    },
+    {
+      "function": "(anonym)",
+      "file": "model.js",
+      "line_zero_based": 128,
+      "sampled_ms": 1.196
+    },
+    {
+      "function": "fill",
+      "file": "pdfjs/pdf.min.mjs",
+      "line_zero_based": 24,
+      "sampled_ms": 1.138
+    },
+    {
+      "function": "beginText",
+      "file": "pdfjs/pdf.min.mjs",
+      "line_zero_based": 24,
+      "sampled_ms": 1.099
+    },
+    {
+      "function": "setSplitFraction",
+      "file": "source-workspace.js",
+      "line_zero_based": 91,
+      "sampled_ms": 0.808
+    },
+    {
+      "function": "renderPage",
+      "file": "pdf-viewer.js",
+      "line_zero_based": 69,
+      "sampled_ms": 0.803
+    },
+    {
+      "function": "restore",
+      "file": "pdfjs/pdf.min.mjs",
+      "line_zero_based": 24,
+      "sampled_ms": 0.684
+    },
+    {
+      "function": "getCurrentTransform",
+      "file": "pdfjs/pdf.min.mjs",
+      "line_zero_based": 24,
+      "sampled_ms": 0.658
+    },
+    {
+      "function": "(anonym)",
+      "file": "pdf-viewer.js",
+      "line_zero_based": 101,
+      "sampled_ms": 0.631
+    },
+    {
+      "function": "(anonym)",
+      "file": "model.js",
+      "line_zero_based": 129,
+      "sampled_ms": 0.619
+    }
+  ],
+  "inclusive_sampled_app_functions": [
+    {
+      "function": "loadDocument",
+      "file": "pdf-viewer.js",
+      "line_zero_based": 51,
+      "sampled_ms": 1306.768
+    },
+    {
+      "function": "buildPages",
+      "file": "pdf-viewer.js",
+      "line_zero_based": 61,
+      "sampled_ms": 1072.164
+    },
+    {
+      "function": "refreshHighlights",
+      "file": "pdf-viewer.js",
+      "line_zero_based": 75,
+      "sampled_ms": 923.069
+    },
+    {
+      "function": "category",
+      "file": "pdf-viewer.js",
+      "line_zero_based": 74,
+      "sampled_ms": 302.806
+    },
+    {
+      "function": "applyVisibility",
+      "file": "pdf-viewer.js",
+      "line_zero_based": 98,
+      "sampled_ms": 282.211
+    },
+    {
+      "function": "(anonym)",
+      "file": "pdf-viewer.js",
+      "line_zero_based": 74,
+      "sampled_ms": 269.945
+    },
+    {
+      "function": "relationCategory",
+      "file": "model.js",
+      "line_zero_based": 124,
+      "sampled_ms": 263.738
+    },
+    {
+      "function": "goAnnotation",
+      "file": "pdf-viewer.js",
+      "line_zero_based": 111,
+      "sampled_ms": 227.45
+    },
+    {
+      "function": "gotoSelected",
+      "file": "pdf-viewer.js",
+      "line_zero_based": 110,
+      "sampled_ms": 227.45
+    },
+    {
+      "function": "(anonym)",
+      "file": "model.js",
+      "line_zero_based": 126,
+      "sampled_ms": 210.205
+    },
+    {
+      "function": "_next",
+      "file": "pdfjs/pdf.min.mjs",
+      "line_zero_based": 27,
+      "sampled_ms": 93.787
+    },
+    {
+      "function": "(anonym)",
+      "file": "pdfjs/pdf.min.mjs",
+      "line_zero_based": 27,
+      "sampled_ms": 93.787
+    },
+    {
+      "function": "open",
+      "file": "source-workspace.js",
+      "line_zero_based": 41,
+      "sampled_ms": 70.007
+    },
+    {
+      "function": "(anonym)",
+      "file": "app.js",
+      "line_zero_based": 181,
+      "sampled_ms": 70.007
+    },
+    {
+      "function": "open",
+      "file": "pdf-viewer.js",
+      "line_zero_based": 9,
+      "sampled_ms": 69.199
+    },
+    {
+      "function": "renderShell",
+      "file": "pdf-viewer.js",
+      "line_zero_based": 17,
+      "sampled_ms": 62.045
+    },
+    {
+      "function": "showText",
+      "file": "pdfjs/pdf.min.mjs",
+      "line_zero_based": 24,
+      "sampled_ms": 55.811
+    },
+    {
+      "function": "(anonym)",
+      "file": "pdf-viewer.js",
+      "line_zero_based": 102,
+      "sampled_ms": 51.143
+    },
+    {
+      "function": "executeOperatorList",
+      "file": "pdfjs/pdf.min.mjs",
+      "line_zero_based": 24,
+      "sampled_ms": 16.146
+    },
+    {
+      "function": "setFont",
+      "file": "pdfjs/pdf.min.mjs",
+      "line_zero_based": 24,
+      "sampled_ms": 10.026
+    },
+    {
+      "function": "renderPage",
+      "file": "pdf-viewer.js",
+      "line_zero_based": 69,
+      "sampled_ms": 6.104
+    },
+    {
+      "function": "(anonym)",
+      "file": "pdfjs/pdf.min.mjs",
+      "line_zero_based": 24,
+      "sampled_ms": 4.966
+    },
+    {
+      "function": "constructPath",
+      "file": "pdfjs/pdf.min.mjs",
+      "line_zero_based": 24,
+      "sampled_ms": 4.051
+    },
+    {
+      "function": "_scheduleNext",
+      "file": "pdfjs/pdf.min.mjs",
+      "line_zero_based": 27,
+      "sampled_ms": 3.69
+    },
+    {
+      "function": "_continue",
+      "file": "pdfjs/pdf.min.mjs",
+      "line_zero_based": 27,
+      "sampled_ms": 3.69
+    }
+  ],
+  "navigation_style_layout_events": [
+    {
+      "event": "UpdateLayoutTree",
+      "duration_ms": 44.847,
+      "element_count": 7757,
+      "dirty_objects": null,
+      "total_objects": null
+    },
+    {
+      "event": "Layout",
+      "duration_ms": 28.237,
+      "element_count": null,
+      "dirty_objects": 7966,
+      "total_objects": 76991
+    },
+    {
+      "event": "UpdateLayoutTree",
+      "duration_ms": 47.889,
+      "element_count": 7757,
+      "dirty_objects": null,
+      "total_objects": null
+    },
+    {
+      "event": "Layout",
+      "duration_ms": 30.75,
+      "element_count": null,
+      "dirty_objects": 7966,
+      "total_objects": 76991
+    },
+    {
+      "event": "UpdateLayoutTree",
+      "duration_ms": 45.29,
+      "element_count": 7757,
+      "dirty_objects": null,
+      "total_objects": null
+    },
+    {
+      "event": "Layout",
+      "duration_ms": 26.488,
+      "element_count": null,
+      "dirty_objects": 7966,
+      "total_objects": 76991
+    }
+  ],
+  "limitations": [
+    "CPU profile uses samples rather than instrumentation of every call.",
+    "Trace contains browser extension work.",
+    "Host hardware and browser differ from the available executor; no claimed wall-clock speedup factor.",
+    "Screenshot frames are inspected locally; the original trace and screenshots are not copied into the release ZIP."
+  ]
+}

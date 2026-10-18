@@ -3,6 +3,7 @@ import { escapeHTML as h } from './model.js';
 const PAGE_SIZE=80;
 const isContainer=value=>value!==null&&typeof value==='object';
 const pointerDisplay=pointer=>pointer===''?'""':pointer;
+const sameDescriptor=(a,b)=>Boolean(a&&b)&&['file','pointer','measureId','fieldId','label'].every(key=>a[key]===b[key])&&a.refs.length===b.refs.length&&a.refs.every((ref,index)=>ref===b.refs[index]);
 
 /** RFC 6901, without the URI-fragment extension. Property access is own-only. */
 export function pointerTokens(pointer){
@@ -42,7 +43,17 @@ export class JsonViewer {
   this.host=host;this.canonicalFiles=new Set(canonicalFiles);this.onClose=onClose;this.onOpenPdf=onOpenPdf;
   this.fetchImpl=fetchImpl||((...args)=>fetch(...args));this.cache=new Map();this.generation=0;this.opened=false;this.nodeByPointer=new Map();
  }
- async open(descriptor){
+ open(descriptor){
+  const next={...descriptor,refs:[...(descriptor?.refs||descriptor?.annotationIds||[])]};
+  if(this.opened&&sameDescriptor(this.descriptor,next)){
+   if(this.root!==undefined){this.scheduleLocate();return Promise.resolve(true);}
+   if(this.pending)return this.pending.promise;
+  }
+  const pending={promise:null};this.pending=pending;
+  pending.promise=this.loadDescriptor(next).finally(()=>{if(this.pending===pending)this.pending=null;});
+  return pending.promise;
+ }
+ async loadDescriptor(descriptor){
   const generation=++this.generation;this.controller?.abort();this.controller=new AbortController();this.opened=true;
   this.descriptor={...descriptor,refs:[...(descriptor?.refs||descriptor?.annotationIds||[])]};this.root=undefined;
   this.renderShell();
@@ -144,5 +155,5 @@ export class JsonViewer {
   if(rowRect.top<scrollRect.top+12||rowRect.bottom>scrollRect.bottom-12)scroll.scrollTop+=rowRect.top-scrollRect.top-Math.min(64,scroll.clientHeight*.25);
   if(focus)row.focus({preventScroll:true});
  }
- close(){this.opened=false;this.generation++;this.controller?.abort();this.nodeByPointer.clear();this.root=undefined;this.host.innerHTML='';}
+ close(){this.opened=false;this.generation++;this.controller?.abort();this.pending=null;this.nodeByPointer.clear();this.root=undefined;this.host.innerHTML='';}
 }

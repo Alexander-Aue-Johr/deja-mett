@@ -8,8 +8,9 @@ GROUP_KINDS = {'source_parent', 'measure_parent', 'program', 'cross_program', 's
 def validate_applicability(data):
     model = data.get('requirement_applicability')
     release = str(data.get('release_version', '0.0.0'))
+    explicit_scopes_required = release.split('.')[0].isdigit() and int(release.split('.')[0]) >= 5
     if model is None:
-        return ['V5 catalogue: requirement_applicability missing'] if release.startswith('5.') else []
+        return ['catalogue: requirement_applicability missing'] if explicit_scopes_required else []
     errors = []
 
     def check(condition, message):
@@ -18,19 +19,24 @@ def validate_applicability(data):
 
     check(model.get('schema_version') == '1.0', 'unsupported schema version')
     check(model.get('status') in {'draft', 'complete'}, 'status missing')
-    if release.startswith('5.'):
-        check(model.get('status') == 'complete', 'every linked requirement needs an explicit scope before V5 can be built')
+    if explicit_scopes_required:
+        check(model.get('status') == 'complete', 'every linked requirement needs an explicit scope')
     measures = {m['id']: m for m in data['measures']}
     requirements = {r['id']: r for r in data['requirements']}
     annotations = {a['id']: a for a in data['annotations']}
     groups = {}
 
-    def refs(value, label):
+    def active(value):
+        return value.get('lifecycle', {}).get('status') != 'superseded'
+
+    active_group_ids = {a.get('group_id') for a in model.get('assignments', []) if active(a)}
+
+    def refs(value, label, allow_historical=False):
         ids = value.get('source_refs', [])
         check(isinstance(ids, list) and bool(ids), label + ': source evidence missing')
         for aid in ids:
             check(aid in annotations, label + ': unknown annotation ' + str(aid))
-            if aid in annotations:
+            if aid in annotations and not allow_historical:
                 check(not annotations[aid].get('historical_only'), label + ': historical-only evidence')
 
     for group in model.get('groups', []):
@@ -39,7 +45,7 @@ def validate_applicability(data):
         groups[gid] = group
         check(bool(group.get('label')), str(gid) + ': label missing')
         check(group.get('kind') in GROUP_KINDS, str(gid) + ': unknown group kind')
-        refs(group, str(gid))
+        refs(group, str(gid), allow_historical=gid not in active_group_ids)
         parent = group.get('parent_measure_id')
         if parent:
             check(parent in measures, str(gid) + ': unknown parent measure')
@@ -49,6 +55,12 @@ def validate_applicability(data):
         rid = assignment.get('requirement_id')
         label = str(rid)
         check(rid in requirements, label + ': unknown requirement')
+        if not active(assignment):
+            check(rid in requirements and not active(requirements[rid]), label + ': archived scope must refer to a superseded requirement')
+            refs(assignment, label, allow_historical=True)
+            check(bool(assignment.get('lifecycle', {}).get('reason')), label + ': archived scope reason missing')
+            continue
+        check(rid not in requirements or active(requirements[rid]), label + ': active scope for superseded requirement')
         check(assignment.get('scope') in SCOPES, label + ': invalid scope')
         check(bool(assignment.get('reason')), label + ': scope reason missing')
         check(bool(assignment.get('method')), label + ': method missing')

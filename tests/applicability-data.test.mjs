@@ -23,7 +23,7 @@ test('Der integrierte Katalog teilt jeden vorhandenen Auflagenlink genau einer L
   links+=ids.length;
  }
  assert.equal(links,raw.stats.measure_requirement_links);
- assert.equal(links,model.assignments.reduce((n,a)=>n+a.measure_ids.length,0));
+ assert.equal(links,model.assignments.filter(a=>a.lifecycle?.status!=='superseded').reduce((n,a)=>n+a.measure_ids.length,0));
 });
 
 for(const [childId,parentId,expectedCount] of [

@@ -1,0 +1,55 @@
+{
+  "status": "passed",
+  "method": "independent_read_only_lifecycle_ui_review_v6",
+  "reviewed_at": "2026-10-08",
+  "canonical_descriptors": 156958,
+  "active_scope_pointers": 26339,
+  "history_pointers": 314,
+  "pdf_reference_checks": 226694,
+  "rendered_measures": 458,
+  "rendered_detail_anchors": 132074,
+  "rendered_json_buttons": 156615,
+  "retired_measure_link_redirects": 314,
+  "h33": {
+    "measure_id": "by-2014-h33-2015",
+    "old_requirement_id": "req-de8697ea62044144",
+    "old_pointer": "/1305",
+    "current_requirement_id": "req-34b3acb45b33fb9d",
+    "current_pointer": "/1302",
+    "target_tab": "common",
+    "explicit_conflicting_tab_test": "direct",
+    "retired_text_excluded_from_search": true
+  },
+  "existing_tests": {
+    "node": 39,
+    "python": 8,
+    "status": "passed"
+  },
+  "json_and_workspace_review": {
+    "identical_pending_requests": "One shared promise and fetch; tested",
+    "identical_completed_requests": "Preserve tree and context; locate selection without rebuilding; tested",
+    "stale_response": "Generation checks prevent stale cache or UI overwrite; tested",
+    "cache_scope": "Exact canonical file whitelist; two-file LRU; tested",
+    "layout": "Unchanged visibility skips layout writes; resize observer remains independent; tested"
+  },
+  "source_interpretation": {
+    "editorial_lifecycle_independent_of_funding_period": true,
+    "no_additional_full_source_audit": true
+  },
+  "limitations": [
+    "Actual render functions and DOM fixture were checked, not native browser layout, scrolling animation timing, or browser paint performance."
+  ],
+  "errors": [],
+  "reviewed_file_sha256": {
+    "web/js/requirement-lifecycle.js": "6e06b187ec79e42d1647e52a939d8b9e08b23f863f644991c70c60b4aae28142",
+    "web/js/model.js": "13843342bf5b85cdda7fb21b5088de84a2267b7b26a09d8d3a69fdc6bf000aba",
+    "web/js/requirement-scope.js": "3ef90d1b3d6381e335d63875e5983ee24b922abf8314f4da2a1c6d7821d89090",
+    "web/js/detail-locator.js": "0d49a76edc74ed744869ff43a41384570e5843429e5194b2c0142fa938bcc3b0",
+    "web/js/app.js": "6a6926d78c66bc790240f9d4d7912d45951e4b0e29c3922f720731ba6a7d7a49",
+    "web/js/json-viewer.js": "ab163698e930625eb5b8c23b7973b569453edf96996202fd2ec7f3440e82ca09",
+    "web/js/source-workspace.js": "b656efb34b16b79fb6d5fac73e80c46075d434a636d4ad4be881313929e5b8d6",
+    "tools/validate_requirement_lifecycle.py": "6d6e2c20f0eb710e028b8919847dd5b20af227867b89a1320e5606cfd3649d34",
+    "tools/validate_applicability.py": "640f23426208d122d4013ca679aad25f44fec5059ec31a855e80eb61d215bfd3"
+  },
+  "canonical_requirements_sha256": "3c6bbd992cfc2b8611a2f52fdcdb5c765fb0c198809dd41fea57b690074fd180"
+}

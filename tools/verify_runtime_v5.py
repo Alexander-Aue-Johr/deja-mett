@@ -32,7 +32,7 @@ def task_command(task, workspace, port):
     return command + ['--no-browser']
 
 
-def verify(root=ROOT):
+def verify(root=ROOT, extra_static_files=()):
     root = Path(root).resolve()
     config = json.loads((root / '.vscode/tasks.json').read_text(encoding='utf-8'))
     task = next(t for t in config['tasks'] if t['label'] == 'Deja METT: Linux lokal starten (Port wählen)')
@@ -90,7 +90,7 @@ def verify(root=ROOT):
 
             for path in ['', 'styles.css', 'deja-mett.css', 'source-workspace.css',
                          'js/app.js', 'js/model.js', 'js/semantics.js', 'js/detail-locator.js', 'js/requirement-scope.js',
-                         'js/source-workspace.js', 'js/json-viewer.js']:
+                         'js/source-workspace.js', 'js/json-viewer.js', *extra_static_files]:
                 content, ctype = get(path)
                 assert 'charset=utf-8' in ctype.lower(), (path, ctype)
                 content.decode('utf-8')

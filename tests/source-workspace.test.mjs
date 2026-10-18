@@ -103,3 +103,38 @@ test('Überholte JSON-Ladeantworten können den neu gewählten Datensatz nicht �
  second.resolve({ok:true,json:async()=>[{id:'new'}]});assert.equal(await latest,true);
  first.resolve({ok:true,json:async()=>[{id:'old'}]});assert.equal(await old,false);assert.equal(j.rendered[0].id,'new');assert.equal(j.descriptor.file,'data/relations.json');
 });
+
+test('Drei identische JSON-Aufrufe teilen eine laufende Anfrage und behalten danach den aufgeklappten Baum',async t=>{
+ const before=globalThis.document;t.after(()=>{globalThis.document=before;});globalThis.document={baseURI:'https://atlas.example/'};
+ const response=defer(),host=node({querySelector:()=>node()});let fetches=0,shells=0,trees=0,locates=0;
+ class Probe extends JsonViewer{renderShell(){shells++;}renderTree(){trees++;}scheduleLocate(){locates++;}}
+ const j=new Probe(host,{canonicalFiles:['data/requirements.json'],fetchImpl:()=>{fetches++;return response.promise;}});
+ const descriptor={file:'data/requirements.json',pointer:'/0',measureId:'m',fieldId:'r',label:'Quellentext',refs:['a','prefix']};
+ const first=j.open(descriptor),second=j.open({...descriptor,refs:['a','prefix']}),third=j.open(descriptor);
+ assert.equal(first,second);assert.equal(second,third);assert.equal(fetches,1);assert.equal(shells,1);
+ response.resolve({ok:true,json:async()=>[{id:'r',text:'Quellentext'}]});assert.equal(await first,true);
+ j.contextPointer='';j.nodeByPointer.set('/0/custom-expanded-branch',{open:true});
+ assert.equal(await j.open(descriptor),true);
+ assert.equal(fetches,1);assert.equal(shells,1);assert.equal(trees,1);assert.equal(locates,2);
+ assert.equal(j.contextPointer,'');assert.ok(j.nodeByPointer.get('/0/custom-expanded-branch').open);
+});
+
+test('JSON der gleichen Datei mit anderem Feld oder Maßnahmekontext aktualisiert seine Auswahl',async t=>{
+ const before=globalThis.document;t.after(()=>{globalThis.document=before;});globalThis.document={baseURI:'https://atlas.example/'};
+ const host=node({querySelector:()=>node()});let fetches=0,shells=0;
+ class Probe extends JsonViewer{renderShell(){shells++;}renderTree(){}scheduleLocate(){}}
+ const j=new Probe(host,{canonicalFiles:['data/requirements.json'],fetchImpl:async()=>{fetches++;return {ok:true,json:async()=>[{id:'r0'},{id:'r1'}]};}});
+ await j.open({file:'data/requirements.json',pointer:'/0',measureId:'m1',fieldId:'r0'});
+ await j.open({file:'data/requirements.json',pointer:'/1',measureId:'m1',fieldId:'r1'});
+ await j.open({file:'data/requirements.json',pointer:'/1',measureId:'m2',fieldId:'r1'});
+ assert.equal(fetches,1);assert.equal(shells,3);assert.equal(j.descriptor.measureId,'m2');assert.equal(j.descriptor.pointer,'/1');
+});
+
+test('Ein unverändertes Quellenlayout schreibt beim erneuten Öffnen weder Pane-Geometrie noch Sichtbarkeit',async()=>{
+ const {w}=workspace();let layoutWrites=0;const oldSet=w.setSplitFraction.bind(w);w.setSplitFraction=value=>{layoutWrites++;return oldSet(value);};
+ await w.open({measureId:'m1',refs:['a12'],fieldId:'req-12'});
+ await w.open({measureId:'m1',refs:['a12'],fieldId:'req-12'});
+ assert.equal(layoutWrites,0);
+ w.setVisible('json',true);assert.equal(layoutWrites,1);
+ w.setVisible('json',true);assert.equal(layoutWrites,1);
+});

@@ -630,3 +630,29 @@ Bei `status: "complete"` muss jede tatsächliche Verknüpfung aus `measure.requi
 Die Browserprojektion hält alle zugeordneten Auflagen weiterhin für Suche und Filter bereit. Sie zeigt sie jedoch in getrennten Reitern. Ein Einzelfakt behält seinen JSON Pointer unter `data/requirements.json`; die Zuordnungsaktion verweist zusätzlich auf `data/requirement_applicability.json#/assignments/...`. PDF-Rücksprünge öffnen den Reiter des jeweiligen Feldes und danach eventuell geschlossene Details. Die Zuordnung wird nicht durch eine Kopie des Auflagentextes hergestellt.
 
 Die V5-Quellenprüfung erhält eigene Berichte unter `docs/audit_v5/`. Frühere Prüfungen und Originaltexte bleiben als Historie erhalten. Ein erneuter Quellenabgleich und eine Scope-Zuordnung ersetzen weder eine fehlende fachliche Einzelprüfung eines Altfakts noch eine fehlende Quelle. Neue Absätze tragen eigene Prüfbegründungen; unbekannte oder ausgabenabhängige Details werden nicht aus anderen Fassungen ergänzt.
+# Redaktionelle Ablösung und Quellenwortlaut ab V6
+
+`data/requirements.json` bleibt die kanonische Gesamtliste. Ein Datensatz ohne `lifecycle` gilt als aktiv. Eine geprüfte redaktionelle Ablösung wird mit `lifecycle.status = "superseded"` gespeichert. Ihre `replaced_by`-IDs, `reason`, `method`, `reviewed_at`, `evidence_source_refs` und `affected_measure_ids` beschreiben die Entscheidung. Bestehende Datensätze werden dabei weder aus dem Array entfernt noch umsortiert. IDs und JSON-Pointer bleiben stabil.
+
+Die Maßnahmen-Dateien verknüpfen ausschließlich aktive `requirement_ids`. Frühere Scope-Zeilen behalten ihre Position und erhalten ebenfalls `lifecycle.status = "superseded"`; sie zählen nicht mehr zu den aktiven Zuordnungen. Neue Verknüpfungen werden ausdrücklich angelegt. Der Validator verhindert aktive Links auf abgelöste Einträge, fehlende oder zyklische Nachfolger und einen Nachfolger, der zu keinem aktiven Ersatz des früheren Maßnahmenbesitzers führt.
+
+Ein früherer Sammeltext kann mehrere Nachfolger besitzen. Für die Anzeige und Weiterleitung werden nur die zur jeweiligen Maßnahme tatsächlich verknüpften Nachfolger verwendet. Daraus entsteht keine Vererbung alternativer Tabellenzeilen oder anderer Förderfassungen.
+
+`source_fidelity` speichert die geprüfte Textform:
+
+| Status | Bedeutung |
+| --- | --- |
+| `source_transcription` | Am Original überprüfter Quellenwortlaut. |
+| `contextual_transcription` | Zusammengehöriger Originaltext mit ebenfalls belegter Einleitung oder Fortsetzung. |
+| `table_transcription` | Belegte Tabellenzellen einschließlich notwendiger, belegter Zeilen-/Spaltenköpfe. |
+
+`source_fidelity`, der fachliche Prüfstatus `review` und der Formalisierungsgrad `structured.status` bleiben unabhängig. Eine präzise Abschrift klärt nicht automatisch alle fachlichen Alternativen oder Ausnahmen. Redaktionelle Erläuterungen werden außerhalb des Quellenwortlauts gespeichert.
+
+In der Browserprojektion bezeichnet `requirements` weiterhin die vollständige kanonische Liste. `activeRequirements` ist die aktive Auswahlliste. Die Anforderungen einer vorbereiteten Maßnahme, ihre Volltextsuche, Filterfacetten und PDF-Detailziele enthalten keine abgelösten Einträge. Die Datenhistorie einer Nachfolgerauflage besitzt gesonderte JSON-Deskriptoren mit `kind = "requirement_history"` und ohne aktive PDF-Quellenreferenzen.
+
+Bei Annotationen werden ausschließlich abgelöste Besitzer in `historical_owners` verschoben. Solange andere aktive Besitzer vorhanden sind, bleibt die Annotation aktiv. Ohne aktive Besitzer erhält sie `historical_only = true`. Die unveränderte PDF-Stelle kann weiterhin durch ihre aktive Nachfolgerannotation abgedeckt sein. `historical_only` und `lifecycle` bedeuten redaktionelle Historie; sie erklären eine historische Fördermaßnahme nicht für rechtlich unwirksam.
+
+Die überprüften Entscheidungen liegen unter `docs/audit_v6/`. `python3 tools/reconcile_requirements_v6.py --check` prüft den integrierten Stand. `--apply` verwendet ausschließlich das eingefrorene Manifest und seine Prüfsummen; es führt keine heuristische Massenzusammenführung aus. `--prepare` ist für den ursprünglichen V5-Ausgangsstand gedacht und verweigert einen bereits migrierten Bestand. Neue Quellen sollten zunächst über eine Kandidatenliste mit Fundstelle, Geltungsbereich und Inhaltsvergleich geprüft werden; ein abweichender Einleitungstext allein begründet keine neue Auflage.
+
+Der optionale Anker-Generator schützt abgelöste Anforderungen und die in V6 geprüften Quellenabschriften samt ihren belegten Annotationen. Der normale Start erzeugt nur den Browserkatalog und die bytegleichen kanonischen Lesekopien; er führt keine erneute Extraktion aus.
+

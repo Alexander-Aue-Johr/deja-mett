@@ -76,6 +76,9 @@ export class SourceWorkspace {
   }
  }
  updateLayout(){
+  const signature=String(this.pdfVisible)+'|'+String(this.jsonVisible);
+  if(signature===this.layoutSignature)return;
+  this.layoutSignature=signature;
   this.pdfSlot.hidden=!this.pdfVisible;this.jsonSlot.hidden=!this.jsonVisible;
   this.splitter.hidden=!(this.pdfVisible&&this.jsonVisible);
   const layout=this.pdfVisible?(this.jsonVisible?'both':'pdf'):(this.jsonVisible?'json':'empty');this.stages.dataset.layout=layout;
