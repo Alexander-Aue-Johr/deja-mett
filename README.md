@@ -71,4 +71,4 @@ Der Starter unterstützt auch direktes HTTPS mit `--tls-cert`, `--tls-key` und
 systemd-Beispiele unter `deploy/`. Details stehen in [HTTPS_LINUX.md](docs/HTTPS_LINUX.md).
 
 [Datenmodell](docs/DATENMODELL.md) · [Changelog](docs/CHANGELOG.md) ·
-Git-Historie bearbeiten (Git-Historie)
+[Git-Historie bearbeiten](docs/GIT_HISTORY.md)
