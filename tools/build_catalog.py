@@ -22,6 +22,7 @@ try:
     from .validate_source_references import validate_source_references, validate_annotation_reachability
     from .validate_current_data import validate_current_data
     from .catalog_projection import project_annotation_owners, validate_annotation_owners
+    from .relation_contexts import expand_relations, validate_relation_contexts
 except ImportError:
     from validate_applicability import validate_applicability
     from validate_requirement_lifecycle import validate_requirement_lifecycle
@@ -33,13 +34,14 @@ except ImportError:
     from validate_source_references import validate_source_references, validate_annotation_reachability
     from validate_current_data import validate_current_data
     from catalog_projection import project_annotation_owners, validate_annotation_owners
+    from relation_contexts import expand_relations, validate_relation_contexts
 
 ROOT = Path(__file__).resolve().parents[1]
 CANONICAL_TABLES = ['metadata','regions','periods','requirements','relations','annotations','documents','vocabularies']
 
 def canonical_paths(root=ROOT):
     root=Path(root)
-    extra=[root/'data'/(name+'.json') for name in ['requirement_applicability','classification_assertions','classification_filter_policy','changelog','taxonomies'] if (root/'data'/(name+'.json')).exists()]
+    extra=[root/'data'/(name+'.json') for name in ['requirement_applicability','classification_assertions','classification_filter_policy','changelog','taxonomies','relation_contexts'] if (root/'data'/(name+'.json')).exists()]
     return [root/'data'/(name+'.json') for name in CANONICAL_TABLES]+extra+sorted((root/'data/measures').glob('*.json'))
 
 def publish_canonical_files(root, data):
@@ -83,6 +85,10 @@ def load_catalogue(root=ROOT):
     if (base / 'taxonomies.json').exists():
         data['taxonomies'] = read_json(base / 'taxonomies.json')
     data['measures'] = [read_json(p) for p in sorted((base / 'measures').glob('*.json'))]
+    contexts = base / 'relation_contexts.json'
+    if contexts.exists():
+        data['relation_contexts'] = read_json(contexts)
+    data['relations'] = expand_relations(data['relations'], data.get('relation_contexts'))
     return project_annotation_owners(data)
 
 def validate(data, root=ROOT, verify_pdf=False):
@@ -95,7 +101,8 @@ def validate(data, root=ROOT, verify_pdf=False):
                   validate_classification_assertions, validate_compact_facts,
                   validate_classification_filter_policy, validate_developer_data,
                   validate_source_references, validate_annotation_reachability,
-                  validate_current_data, validate_annotation_owners)
+                  validate_current_data, validate_relation_contexts,
+                  validate_annotation_owners)
     problems = [error for validator in validators for error in validator(data)]
     def require(condition, message):
         if not condition: problems.append(message)

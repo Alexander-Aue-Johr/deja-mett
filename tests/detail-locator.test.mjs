@@ -56,6 +56,18 @@ test('Explizite Beziehungs-ID gewinnt auch bei identischem Text und identischen 
  assert.equal(chosen.pointer,'/1');assert.equal(chosen.fieldId,'rel-b');
 });
 
+test('Gemeinsame Beziehungsregeln bleiben als echte kanonische Objekte erreichbar',()=>{
+ const contextual=[...index.entries.values()].filter(d=>d.kind==='relation'&&d.relatedContext);
+ if(!raw.relation_contexts){assert.equal(contextual.length,0);return;}
+ assert.ok(contextual.length>1000);
+ for(const descriptor of contextual){
+  const edge=stored(descriptor),context=stored(descriptor.relatedContext);
+  assert.equal(context.id,edge.context_ref);
+  assert.equal(context.values.description,descriptor.claim);
+  assert.deepEqual(context.values.source_refs,descriptor.refs);
+ }
+});
+
 test('Quellenkontext bleibt eine eigene unnummerierte Kategorie in der Rücknavigation',()=>{
  const d=[...index.entries.values()].find(d=>d.kind==='source_context');assert.ok(d);
  assert.match(d.label,/^Quellenkontext: /);assert.equal(stored(d).role,'source_context');

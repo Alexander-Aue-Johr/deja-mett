@@ -18,6 +18,7 @@ export function createDetailIndex(catalogue){
  const entries=new Map(),bySource=new Map(),byMeasure=new Map(),factAliases=new Map();
  const reqIndex=new Map(catalogue.requirements.map((r,i)=>[r.id,i]));
  const relIndex=new Map(catalogue.relations.map((r,i)=>[r.id,i]));
+ const relationContextIndex=new Map((catalogue.relation_contexts?.contexts||[]).map((context,i)=>[context.id,i]));
  const add=(measureId,fieldId,entry)=>{
   const id=key(measureId,fieldId);if(entries.has(id))return entries.get(id);
   const value={measureId,fieldId,...entry,refs:unique(entry.refs)};
@@ -60,7 +61,9 @@ export function createDetailIndex(catalogue){
     refs:evidence.source_refs,section:'classifications',classificationScheme:evidence.scheme,classificationId:evidence.class_id});
   }
   for(const r of catalogue.related?.get(m.id)||[]){
-   add(m.id,r.id,{file:'data/relations.json',pointer:'/'+relIndex.get(r.id),kind:'relation',label:r.description,claim:r.description,refs:r.source_refs,section:['same_measure','successor'].includes(r.type)?'history':['extends','modifies'].includes(r.type)?'extensions':'combinations'});
+   const contextIndex=relationContextIndex.get(r.context_ref);
+   const relatedContext=contextIndex==null?null:{file:'data/relation_contexts.json',pointer:`/contexts/${contextIndex}`,kind:'relation_context',fieldId:'context:'+r.context_ref,measureId:m.id,label:'Gemeinsame Regel: '+r.description,refs:r.source_refs};
+   add(m.id,r.id,{file:'data/relations.json',pointer:'/'+relIndex.get(r.id),kind:'relation',label:r.description,claim:r.description,refs:r.source_refs,relatedContext,section:['same_measure','successor'].includes(r.type)?'history':['extends','modifies'].includes(r.type)?'extensions':'combinations'});
   }
   (m.animal_types||[]).forEach((animal,i)=>add(m.id,'animal-'+animal,{file,pointer:`/animal_types/${i}`,kind:'animal',label:'Tierbezug: '+animal,refs:m.animal_source_refs?.[animal]||[],section:'main'}));
  }

@@ -97,7 +97,7 @@ export class JsonViewer {
   this.host.innerHTML=`<section class="json-panel" aria-labelledby="json-heading">
    <div class="json-head"><div class="json-head-main"><strong id="json-heading">JSON-Datensatz</strong><small>${h(d.label||'Kanonische Quelldatei')}</small></div><span class="source-readonly">Nur lesen</span><button class="btn icon-only" data-json="close" aria-label="JSON ausblenden" title="JSON ausblenden">×</button></div>
    <div class="json-location"><div class="json-file-line"><span>Datei</span><code>${h(d.file||'')}</code><a class="json-file-link" data-json-file-link target="_blank" rel="noopener" title="Unveränderte JSON-Quelldatei öffnen">Datei öffnen ↗</a></div><div class="json-pointer-line"><span>JSON Pointer</span><code>${h(pointerDisplay(d.pointer??''))}</code></div><div class="json-pointer-line json-focus-line" data-json-focus-line${this.selectedPointer===d.pointer?' hidden':''}><span>Teilfeld</span><code data-json-focus-location>${h(this.selectedPointer===d.pointer?'':this.selectedPointer)}</code></div></div>
-   <div class="json-controls"><button class="btn small" data-json="locate" title="Die ausgewählte Angabe im JSON finden">Auswahl finden</button><button class="btn small" data-json="parent" disabled>Elternobjekt</button><button class="btn small" data-json="detail" disabled>Zum Detail</button>${hasRefs&&this.onOpenPdf?'<button class="btn small" data-json="pdf">PDF ansehen</button>':''}</div>
+   <div class="json-controls"><button class="btn small" data-json="locate" title="Die ausgewählte Angabe im JSON finden">Auswahl finden</button><button class="btn small" data-json="parent" disabled>Elternobjekt</button><button class="btn small" data-json="detail" disabled>Zum Detail</button>${d.relatedContext?'<button class="btn small" data-json="relation-context">Gemeinsame Regel anzeigen</button>':''}${d.returnRelation?'<button class="btn small" data-json="relation-edge">Zur Beziehung</button>':''}${hasRefs&&this.onOpenPdf?'<button class="btn small" data-json="pdf">PDF ansehen</button>':''}</div>
    <nav class="json-breadcrumbs" aria-label="Angezeigter JSON-Ausschnitt"></nav>
    <div class="json-tree-scroll" tabindex="0" aria-label="JSON-Datenbaum"><p class="source-loading" role="status">Originaldaten werden geladen …</p></div>
    <div class="json-foot">Farblich markiert: ausgewählte Angabe und gegebenenfalls ihr Teilfeld. Objekte und Listen lassen sich einzeln aufklappen.</div>
@@ -109,6 +109,8 @@ export class JsonViewer {
     if(b.dataset.json==='parent'&&this.root!==undefined){const parts=pointerTokens(this.contextPointer);parts.pop();this.showContext(jsonPointer(parts));}
     if(b.dataset.json==='detail'&&this.root!==undefined)this.showContext(this.initialContext);
     if(b.dataset.json==='pdf')this.onOpenPdf?.(this.descriptor);
+    if(b.dataset.json==='relation-context'&&this.descriptor.relatedContext)this.open({...this.descriptor.relatedContext,returnRelation:this.descriptor});
+    if(b.dataset.json==='relation-edge'&&this.descriptor.returnRelation)this.open(this.descriptor.returnRelation);
    }
    const crumb=e.target.closest('[data-json-context]');if(crumb&&this.root!==undefined)this.showContext(crumb.dataset.jsonContext);
   };

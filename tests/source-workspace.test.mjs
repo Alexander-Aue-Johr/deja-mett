@@ -83,6 +83,22 @@ test('JSON lädt ausschließlich kanonische Dateien aus der exakten Freigabelist
  for(const path of ['data/unlisted.json','https://other.example/private.json','../private.json',files[2],files[3]])assert.throws(()=>canonicalFileURL(path,files,'https://atlas.example/'));
 });
 
+test('JSON zeigt den echten Relationsverweis und erlaubt Hin- und Rücksprung zur gemeinsamen Regel',()=>{
+ const host=node({querySelector:()=>node()}),viewer=new JsonViewer(host);
+ const edge={file:'data/relations.json',pointer:'/1',fieldId:'r2',measureId:'m',refs:['a'],label:'Beziehung',
+  relatedContext:{file:'data/relation_contexts.json',pointer:'/contexts/0',fieldId:'context:c',measureId:'m',refs:['a'],label:'Gemeinsame Regel'}};
+ viewer.descriptor=edge;
+ viewer.open=descriptor=>{viewer.descriptor=descriptor;viewer.renderShell();};
+ viewer.renderShell();
+ assert.match(host.innerHTML,/Gemeinsame Regel anzeigen/);
+ host.onclick({target:{closest:selector=>selector==='[data-json]'?{dataset:{json:'relation-context'}}:null}});
+ assert.equal(viewer.descriptor.file,'data/relation_contexts.json');
+ assert.equal(viewer.descriptor.pointer,'/contexts/0');
+ assert.match(host.innerHTML,/Zur Beziehung/);
+ host.onclick({target:{closest:selector=>selector==='[data-json]'?{dataset:{json:'relation-edge'}}:null}});
+ assert.equal(viewer.descriptor,edge);
+});
+
 test('Große JSON-Listen materialisieren nur einen Abschnitt und den Pfad zur Auswahl',t=>{
  const before=globalThis.document;t.after(()=>{globalThis.document=before;});let created=0;globalThis.document={createElement:()=>{created++;return node();}};
  const owners=Array.from({length:120},(_,j)=>({field_id:'field-'+j,label:'<script>literal</script>'})),raw=Array.from({length:10000},(_,i)=>({id:'a-'+i,owners}));

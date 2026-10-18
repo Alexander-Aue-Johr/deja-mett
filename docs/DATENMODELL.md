@@ -17,13 +17,23 @@ Die bearbeitbaren Daten liegen in `data/`. Eine Maßnahme hat genau eine eigene 
 | [data/requirements.json](../data/requirements.json) | Gemeinsamer Bestand aller Auflagentexte einschließlich typisierter Bedingungen und Quellenverweise. |
 | [data/documents.json](../data/documents.json) | Originaldateien, Prüfsummen, physische Seiten und Seitengrößen sowie Hinweise auf unterschiedliche Dokumentfassungen. |
 | [data/annotations.json](../data/annotations.json) | Fundstellen mit Dokument, Seite, aktuellen Rechtecken, Zitat und Textzeilen. Die Gegenrichtung zu Maßnahmen und Details entsteht aus deren `source_refs` beim Build. |
-| [data/relations.json](../data/relations.json) | Beziehungen zwischen Maßnahmen, einschließlich Belegstatus, Geltungsbereich und gegebenenfalls Berechnungsregel. |
+| [data/relations.json](../data/relations.json) | Gerichtete Beziehungen mit stabiler ID, `from` und `to`. Wiederverwendete vollständige Regelpakete werden über `context_ref` eingebunden; eigenständige Regeln bleiben direkt am Eintrag. |
+| [data/relation_contexts.json](../data/relation_contexts.json) | Gemeinsame Regelpakete mit Belegstatus, Geltungsbereich, Quellen und gegebenenfalls Berechnungsregel. Nur exakt identische Pakete werden gemeinsam gespeichert. |
 | [data/vocabularies.json](../data/vocabularies.json) | Zugelassene Klassifikationscodes für die Systeme `capri` und `jrc`. |
 | [web/pdf/](../web/pdf/) | Die Original-PDFs, auf die `documents[].url` verweist. |
 | [web/data/catalog.json](../web/data/catalog.json) | Erzeugte Projektion aller kanonischen Daten für den Browser. Diese Datei wird beim Katalogbau ersetzt. |
 | [web/data/canonical/](../web/data/canonical/) | Beim Build erzeugte, byteidentische Kopien der freigegebenen kanonischen JSON-Dateien für den lesenden Quelleninspektor. |
 
 Änderungen gehören in die kanonischen Dateien. Eine direkte Änderung an `web/data/catalog.json` geht beim nächsten Start oder Katalogbau verloren. Der Aufbau benötigt keine Datenbank: `build_catalog.py` liest die Einzeldateien, prüft ihre Verknüpfungen und schreibt die Projektion atomar über eine temporäre Datei. Im Browser löst `prepareCatalogue()` die Auflagen-IDs auf und erstellt Such- und Nachschlageindizes.
+
+Bei Beziehungen löst der Build `context_ref` in eine vollständige Laufzeitkopie auf.
+Abweichende Quellen, Bedingungen oder Dokumentfassungen ergeben unterschiedliche
+Kontexte. Ein Verweis erlaubt keine überschreibenden Einzelwerte und keine
+weiteren verschachtelten Kontexte. Eine Änderung an einem Kontext gilt für alle
+darauf verweisenden Beziehungen; für eine einzelne Abweichung wird ein eigener
+Kontext oder ein vollständiger eigener Beziehungseintrag angelegt. Der JSON-Viewer
+zeigt den tatsächlichen kanonischen Verweis und öffnet über „Gemeinsame Regel
+anzeigen“ dessen gespeichertes Regelpaket.
 
 ### 1.1 Kanonische Quelldateien und Prüfsummen
 

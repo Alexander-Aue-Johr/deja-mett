@@ -53,6 +53,10 @@ PDF-Zuordnungen werden an den jeweiligen Angaben über `source_refs` gepflegt.
 Der Build erzeugt daraus die Rückverweise `annotations[].owners`; diese gehören
 nicht in die kanonische Fundstellendatei. Er berücksichtigt dabei den
 Geltungsbereich einzelner Fakten.
+Identische Regelpakete von Beziehungen stehen einmal in
+`data/relation_contexts.json`. `relations.json` verweist mit `context_ref` darauf;
+der Build ergänzt die vollständigen Laufzeitdaten. Die JSON-Ansicht führt vom
+Verweis direkt zur gemeinsam gespeicherten Regel.
 
 Abgelöste Auflagen, alte Fakten und Quellenrevisionen stehen in den früheren
 Git-Commits. Die kanonischen Dateien enthalten den aktuellen Bestand mit seinen
