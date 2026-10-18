@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Repair reviewed source continuations and refine PDF highlights without editing PDFs.
+"""Refine current PDF highlights and text runs without editing the original PDFs.
 
 Requires PyMuPDF for authoring only. The dashboard itself has no such dependency.
-Dry-run and apply are mutually exclusive. The reviewed repair manifest contains
-original text hashes; no arbitrary neighbouring requirements are automatically merged.
+Dry-run and apply are mutually exclusive. Reviewed current geometry stays intact.
+The former one-off source-continuation patches are available in Git.
 All positions are PDF points, top-left origin, on the original physical page.
 """
 from __future__ import annotations
@@ -11,7 +11,6 @@ from __future__ import annotations
 import argparse
 import collections
 import copy
-import hashlib
 import json
 import math
 from pathlib import Path
@@ -37,166 +36,9 @@ def stable_unique(values):
     return list(dict.fromkeys(values))
 
 
-def sha(text):
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()
-
-
 def normalized(text):
     return "".join(c for c in unicodedata.normalize("NFKD", text).casefold()
                    if c.isalnum() or c in ".,/%§€:+()[]")
-
-
-def text_repairs(root, requirements, annotations, measures, report):
-    manifest = read(root / "tools/source_repairs.json")
-    by_id = {r["id"]: r for r in requirements}
-    owners = collections.defaultdict(set)
-    for m in measures:
-        for rid in m["requirement_ids"]:
-            owners[rid].add(m["id"])
-    aliases, groups = {}, []
-    for group in manifest["merge_groups"]:
-        ids = group["ids"]
-        if not all(rid in by_id for rid in ids):
-            if ids[0] in by_id and set(ids[1:]) <= set(by_id[ids[0]].get("merged_requirement_ids", [])):
-                continue
-            raise ValueError(f"Repair inputs missing: {ids}")
-        parts = [by_id[rid] for rid in ids]
-        for part, expected in zip(parts, group["expected_sha256"]):
-            if sha(part["text"]) != expected:
-                raise ValueError(f"Text changed since reviewed repair: {part['id']}")
-        owner_sets = {tuple(sorted(owners[rid])) for rid in ids}
-        if len(owner_sets) > 1 and not group.get("allow_owner_union"):
-            raise ValueError(f"Different measure assignments require review: {ids}")
-        target = copy.deepcopy(parts[0])
-        target["source_fragments"] = [
-            {"original_requirement_id": p["id"], "text": p["text"],
-             "source_refs": p.get("source_refs", []), "kind": p.get("kind")}
-            for p in parts]
-        target["source_refs"] = stable_unique(s for p in parts for s in p.get("source_refs", []))
-        target["constraints"] = []
-        known_constraints = set()
-        for p in parts:
-            for c in p.get("constraints", []):
-                key = json.dumps(c, sort_keys=True, ensure_ascii=False)
-                if key not in known_constraints:
-                    known_constraints.add(key)
-                    target["constraints"].append(c)
-        text, segments = parts[0]["text"], []
-        segments.append({"start": 0, "end": len(text), "source_refs": parts[0].get("source_refs", []),
-                         "original_requirement_id": parts[0]["id"]})
-        for p, mode in zip(parts[1:], group["join_modes"]):
-            if mode == "dehyphenate":
-                if not text.endswith("-"):
-                    raise ValueError("Expected hyphenated source continuation")
-                text = text[:-1]
-                segments[-1]["end"] -= 1
-                sep = ""
-            elif mode == "concat":
-                sep = ""
-            elif mode == "newline":
-                sep = "\n"
-            else:
-                sep = " "
-            start = len(text) + len(sep)
-            text += sep + p["text"]
-            segments.append({"start": start, "end": len(text), "source_refs": p.get("source_refs", []),
-                             "original_requirement_id": p["id"]})
-        target.update(text=text, source_segments=segments, merged_requirement_ids=ids[1:],
-                      source_repair={"method": "reviewed_continuation", "version": VERSION,
-                                     "reason": group["reason"]})
-        by_id[ids[0]] = target
-        for rid in ids[1:]:
-            aliases[rid] = ids[0]
-            del by_id[rid]
-        groups.append({"retained_id": ids[0], "merged_ids": ids[1:], "source_refs": target["source_refs"],
-                       "before_lengths": [len(p["text"]) for p in parts], "after_length": len(text),
-                       "reason": group["reason"], "owner_union_reviewed": group.get("allow_owner_union", False)})
-
-    for m in measures:
-        m["requirement_ids"] = stable_unique(aliases.get(rid, rid) for rid in m["requirement_ids"])
-    # A merged shared requirement must own each of its fragments for every assigned measure.
-    owner_map = collections.defaultdict(set)
-    for m in measures:
-        for rid in m["requirement_ids"]:
-            owner_map[rid].add(m["id"])
-    ann_map = {a["id"]: a for a in annotations}
-    for a in annotations:
-        for o in a.get("owners", []):
-            old = o.get("field_id")
-            if old in aliases:
-                o["field_id"] = aliases[old]
-            if o.get("field_id") in by_id and o.get("kind") == "requirement":
-                o["label"] = by_id[o["field_id"]]["text"][:120]
-        unique = {}
-        for o in a.get("owners", []):
-            unique[(o["measure_id"], o["field_id"], o["kind"])] = o
-        a["owners"] = list(unique.values())
-    for g in groups:
-        r = by_id[g["retained_id"]]
-        for aid in r["source_refs"]:
-            a = ann_map[aid]
-            keys = {(o["measure_id"], o["field_id"], o["kind"]) for o in a["owners"]}
-            for mid in sorted(owner_map[r["id"]]):
-                key = (mid, r["id"], "requirement")
-                if key not in keys:
-                    a["owners"].append({"measure_id": mid, "field_id": r["id"], "kind": "requirement",
-                                        "label": r["text"][:120]})
-
-    completions = []
-    for fix in manifest.get("source_completions", []):
-        r = by_id[fix["target_id"]]
-        key = sha(json.dumps({k: fix[k] for k in ("doc", "page", "box", "quote")}, sort_keys=True))[:16]
-        aid = "a-source-completion-" + key
-        if aid in r.get("source_refs", []):
-            continue
-        a = {"id": aid, "doc": fix["doc"], "page": fix["page"], "boxes": [fix["box"]],
-             "quote": fix["quote"], "owners": [], "locator_status": "reviewed_source_completion"}
-        for mid in sorted(owner_map[r["id"]]):
-            a["owners"].append({"measure_id": mid, "field_id": r["id"], "kind": "requirement",
-                                "label": r["text"][:120]})
-        annotations.append(a)
-        ann_map[aid] = a
-        original_text = r["text"]
-        if "source_fragments" not in r:
-            r["source_fragments"] = [{"original_requirement_id": r["id"], "text": original_text,
-                                       "source_refs": list(r.get("source_refs", [])), "kind": r.get("kind")}]
-        old_refs = list(r.get("source_refs", []))
-        r["source_refs"] = stable_unique(old_refs + [aid])
-        if fix["operation"] == "replace":
-            r["text"] = fix["text"]
-            r["source_segments"] = [{"start": 0, "end": len(r["text"]), "source_refs": r["source_refs"]}]
-        elif fix["operation"] == "prepend":
-            delta = len(fix["text"]) + 1
-            segs = r.get("source_segments", [{"start": 0, "end": len(original_text), "source_refs": old_refs}])
-            r["source_segments"] = [{"start": 0, "end": len(fix["text"]), "source_refs": [aid]}] + [
-                {**s, "start": s["start"] + delta, "end": s["end"] + delta} for s in segs]
-            r["text"] = fix["text"] + " " + original_text
-        else:
-            r["source_segments"] = r.get("source_segments", [{"start": 0, "end": len(original_text), "source_refs": old_refs}])
-            r["source_segments"].append({"start": len(original_text) + 1,
-                                          "end": len(original_text) + 1 + len(fix["text"]), "source_refs": [aid]})
-            r["text"] = original_text + " " + fix["text"]
-        r["source_repair"] = {**r.get("source_repair", {}), "version": VERSION,
-                              "missing_source_lines_restored": True}
-        for aid0 in r["source_refs"]:
-            for o in ann_map[aid0]["owners"]:
-                if o["field_id"] == r["id"]:
-                    o["label"] = r["text"][:120]
-        completions.append({"requirement_id": r["id"], "annotation_id": aid, "doc": fix["doc"],
-                            "page": fix["page"], "restored_text": fix["quote"]})
-
-    out = [by_id[r["id"]] for r in requirements if r["id"] in by_id]
-    # Complete source spans also exist for unchanged records; this is the coordinate
-    # system used by semantic evidence spans. The original source text is preserved.
-    for r in out:
-        if "source_segments" not in r:
-            r["source_segments"] = [{"start": 0, "end": len(r["text"]), "source_refs": list(r.get("source_refs", []))}]
-    if groups or completions or "requirements" not in report:
-        report["requirements"] = {"before": len(requirements), "after": len(out), "merged_groups": len(groups),
-                                  "removed_artificial_chunks": len(aliases), "groups": groups,
-                                  "completed_omitted_source_lines": completions,
-                                  "ea_requirement_id": "req-ae19716b07b1d99e"}
-    return out
 
 
 def page_lines(page):
@@ -337,10 +179,10 @@ def geometry_repairs(root, annotations, report, scale):
         pix = page.get_pixmap(matrix=fitz.Matrix(scale, scale), colorspace=fitz.csGRAY, alpha=False)
         ink_cache = {}
         for a in anns:
-            if a.get("geometry_refinement", {}).get("version") == VERSION:
+            if a.get("text_runs") and a.get("locator_status") in {"refined_source_text", "aligned_source_lines"}:
                 counts["already_refined"] += 1
                 continue
-            original = copy.deepcopy(a.get("original_boxes", a["boxes"]))
+            original = copy.deepcopy(a["boxes"])
             all_runs, methods, scope_search_boxes = [], [], []
             for b in original:
                 chars = rect_chars(lines, b)
@@ -378,19 +220,11 @@ def geometry_repairs(root, annotations, report, scale):
                 exceptions.append({"id": a["id"], "doc": docid, "page": pageno,
                                    "reason": "No selectable text within original locator; original region retained.",
                                    "quote": a.get("quote", "")[:180]})
-                a["geometry_refinement"] = {"version": VERSION, "status": "region_retained_no_text"}
                 continue
             boxes = [x["box"] for x in unique_runs]
-            a["original_boxes"] = original
             a["boxes"] = boxes
             a["text_runs"] = unique_runs
             a["locator_status"] = "refined_source_text"
-            a["geometry_refinement"] = {"version": VERSION, "status": "refined",
-                                         "method": stable_unique(methods),
-                                         "bounds": "verified_literal_quote_near_original_region" if scope_search_boxes else "within_original_source_region",
-                                         "vertical_fit": "original_pdf_raster_ink"}
-            if scope_search_boxes:
-                a["geometry_refinement"]["scope_search_boxes"] = scope_search_boxes
             before = sum((b[2] - b[0]) * (b[3] - b[1]) for b in original)
             after = sum((b[2] - b[0]) * (b[3] - b[1]) for b in boxes)
             area_before += before
@@ -428,9 +262,7 @@ def validate(requirements, annotations, measures):
     for a in annotations:
         for b in a["boxes"]:
             assert len(b) == 4 and b[0] < b[2] and b[1] < b[3], a["id"]
-            if a.get("original_boxes"):
-                bounds = a["original_boxes"] + a.get("geometry_refinement", {}).get("scope_search_boxes", [])
-                assert any(b[0] >= q[0] - .002 and b[1] >= q[1] - .002 and b[2] <= q[2] + .002 and b[3] <= q[3] + .002 for q in bounds), a["id"]
+
 
 
 def main():
@@ -439,7 +271,6 @@ def main():
     mode.add_argument("--dry-run", action="store_true")
     mode.add_argument("--apply", action="store_true")
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
-    parser.add_argument("--phase", choices=("all", "text", "geometry"), default="all")
     parser.add_argument("--report", type=Path)
     parser.add_argument("--ink-scale", type=float, default=2)
     args = parser.parse_args()
@@ -450,28 +281,19 @@ def main():
     annotations = read(root / "data/annotations.json")
     files = sorted((root / "data/measures").glob("*.json"))
     measures = [read(f) for f in files]
-    report_path = args.report or root / "docs/SOURCE_REFINEMENT.json"
-    report = read(report_path) if report_path.exists() else {}
+    report_path = args.report
+    report = {}
     report.update(version=VERSION, mode="apply" if args.apply else "dry-run",
                   original_pdfs_modified=False,
                   source_geometry="PDF points, top-left origin, physical PDF page numbers")
-    if args.phase in ("all", "text"):
-        requirements = text_repairs(root, requirements, annotations, measures, report)
-    if args.phase in ("all", "geometry"):
-        geometry_repairs(root, annotations, report, args.ink_scale)
+    geometry_repairs(root, annotations, report, args.ink_scale)
     validate(requirements, annotations, measures)
     if args.apply:
-        if args.phase in ("all", "text"):
-            write(root / "data/requirements.json", requirements)
-            for path, m in zip(files, measures):
-                write(path, m)
         write(root / "data/annotations.json", annotations)
+    if report_path:
         write(report_path, report)
-    elif args.report:
-        write(report_path, report)
-    print(json.dumps({"mode": report["mode"], "phase": args.phase,
+    print(json.dumps({"mode": report["mode"],
                       "requirements": len(requirements), "annotations": len(annotations),
-                      "merges": report.get("requirements", {}).get("merged_groups", 0),
                       "geometry": {k: v for k, v in report.get("geometry", {}).items()
                                    if k not in ("changes", "exceptions", "policy")}}, ensure_ascii=False, indent=2))
 

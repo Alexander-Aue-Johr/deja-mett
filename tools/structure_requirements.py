@@ -965,7 +965,6 @@ class Extractor:
             "status": self.status,
             "facts": self.facts,
             "rules": self.rules,
-            "reconciled_prior_facts": self.deduplicated_facts,
             "residual_spans": residuals,
             "coverage_note": "Atomare Teilrekonstruktion; nicht erfasste Ausnahmen und Verweise bleiben im Quellenbeleg maßgeblich. 'curated' kennzeichnet gezielt modellierte Regeln, keine rechtliche oder menschliche Freigabe.",
         }
@@ -1041,7 +1040,8 @@ def transform(requirements):
     # later bulk extraction. Deliberate re-review is a separate, audited step.
     return [copy.deepcopy(req) if req.get('review',{}).get('method') in
             ['individual_text_review_v3','source_context_review_v3','pdf_source_audit_v4'] or
-            any(edit.get('version') in ['3.0.0','4.0.0'] for edit in req.get('source_revisions',[]))
+            req.get('source_fidelity',{}).get('status') in {'source_transcription','contextual_transcription','table_transcription'} or
+            req.get('structured',{}).get('status') == 'curated'
             else Extractor(copy.deepcopy(req)).run() for req in requirements]
 
 
@@ -1058,7 +1058,6 @@ def summary(before, after):
         "generated_facets": sum(sum(c.get("origin") == ORIGIN for c in r.get("constraints", [])) for r in after),
         "requirements_with_facts": sum(bool(r["structured"]["facts"]) for r in after),
         "facts": len(facts),
-        "reconciled_prior_facts": sum(r["structured"].get("reconciled_prior_facts", 0) for r in after),
         "reconciliation_rule": "Alt-/Neufakten nur bei gleicher Dimension, Einheit, Operation und Wert, kompatibler Modalität und Kontext, widerspruchsfreien Zusatzfeldern sowie eindeutiger überlappender Quellenstelle. Die präzisere Musterfassung bleibt erhalten; Facetten und AST-Verweise werden umgebogen.",
         "facet_identity": "Facetten folgen der abgeglichenen Faktidentität. Gleiche Zahlen mit unterschiedlichem Kontext bleiben getrennt, z. B. Mahdfrist und Meldetermin am selben Tag.",
         "facts_by_kind": dict(sorted(collections.Counter(f["kind"] for f in facts).items())),
@@ -1078,9 +1077,10 @@ def summary(before, after):
     }
 
 
-def validate(requirements):
+def validate(requirements, annotations=None):
     errors = []
     all_ids = set()
+    annotation_ids = None if annotations is None else {a['id'] for a in annotations}
     for req in requirements:
         obj = req["structured"]
         ids = {f["id"] for f in obj["facts"]}
@@ -1089,6 +1089,14 @@ def validate(requirements):
         if ids & all_ids:
             errors.append(req["id"] + ": fact IDs are not globally unique")
         all_ids |= ids
+        requirement_sources = set(req['source_refs'])
+        scoped_fact_sources = set()
+        for fact in obj['facts']:
+            evidence = fact.get('evidence', {})
+            parents = set(evidence.get('parent_source_refs', []))
+            sources = set(evidence.get('source_refs', []))
+            if sources <= requirement_sources or (parents and parents <= requirement_sources):
+                scoped_fact_sources.update(sources)
         for item in obj["facts"] + obj["rules"]:
             ev = item["evidence"]
             span = ev["source_span"]
@@ -1096,8 +1104,15 @@ def validate(requirements):
                 errors.append(req["id"] + ": invalid evidence span")
             if req["text"][span["start"]:span["end"]] != ev["quote"]:
                 errors.append(req["id"] + ": evidence quote differs from exact source span")
-            if not set(ev["source_refs"]) <= set(req["source_refs"]):
+            sources = set(ev["source_refs"])
+            parents = set(ev.get("parent_source_refs", []))
+            contexts = set(ev.get("context_source_refs", []))
+            # Aligned fact anchors are narrower than the requirement's source
+            # paragraph. Their explicitly stored parents retain that scope.
+            if not sources <= (requirement_sources | scoped_fact_sources) and not (parents and parents <= requirement_sources):
                 errors.append(req["id"] + ": evidence references unrelated source")
+            if annotation_ids is not None and not (sources | parents | contexts) <= annotation_ids:
+                errors.append(req["id"] + ": evidence references unknown annotation")
         def walk(node):
             if not isinstance(node, dict):
                 return
@@ -1127,7 +1142,8 @@ def main():
     target = args.root / "data/requirements.json"
     before = json.loads(target.read_text(encoding="utf-8"))
     after = transform(before)
-    errors = validate(after)
+    annotations = json.loads((args.root / "data/annotations.json").read_text(encoding="utf-8"))
+    errors = validate(after, annotations)
     if errors:
         raise SystemExit("\n".join(errors[:40]))
     report = summary(before, after)

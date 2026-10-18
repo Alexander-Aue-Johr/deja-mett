@@ -124,7 +124,7 @@ class StructureTests(unittest.TestCase):
         self.assertEqual(len(numeric), 1)
         self.assertEqual(numeric[0]["extraction"]["method"], "pattern")
         self.assertEqual(result["constraints"][0]["fact_id"], numeric[0]["id"])
-        self.assertEqual(result["structured"]["reconciled_prior_facts"], 1)
+        self.assertNotIn("reconciled_prior_facts", result["structured"])
         self.assertEqual(result, SEM.transform([result])[0])
 
     def test_different_contexts_or_scopes_are_not_reconciled(self):
@@ -142,6 +142,16 @@ class StructureTests(unittest.TestCase):
         second = SEM.transform([first])[0]
         self.assertEqual(first, second)
         self.assertFalse(SEM.validate([second]))
+
+    def test_narrow_fact_anchors_keep_explicit_source_scope_and_must_exist(self):
+        req = extract("Mindestens 10 Schafe sind zu halten.")
+        fact = req['structured']['facts'][0]
+        fact['evidence']['parent_source_refs'] = ['source-test']
+        fact['evidence']['source_refs'] = ['narrow-source']
+        self.assertEqual(SEM.validate([req], [{'id': 'source-test'}, {'id': 'narrow-source'}]), [])
+        self.assertTrue(any('unknown annotation' in e for e in SEM.validate([req], [{'id': 'source-test'}])))
+        fact['evidence']['parent_source_refs'] = ['unrelated']
+        self.assertTrue(any('unrelated source' in e for e in SEM.validate([req])))
 
 
 if __name__ == "__main__":
