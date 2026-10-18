@@ -2,11 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {convertUnit, valueSatisfies, matchingRequirements} from '../web/js/model.js';
+import {readCatalogue} from './helpers/catalogue.mjs';
 
 const dataUrl = new URL('../data/', import.meta.url);
 const readJson = name => JSON.parse(fs.readFileSync(new URL(name, dataUrl), 'utf8'));
 const requirements = readJson('requirements.json');
-const annotations = readJson('annotations.json');
+const annotations = readCatalogue().annotations;
 const documents = new Map(readJson('documents.json').map(d => [d.id, d]));
 const byRequirement = new Map(requirements.map(r => [r.id, r]));
 const byAnnotation = new Map(annotations.map(a => [a.id, a]));

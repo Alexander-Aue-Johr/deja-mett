@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, readdirSync} from 'node:fs';
+import {readCatalogue} from './helpers/catalogue.mjs';
 import {prepareCatalogue, filterMeasures, paymentSummary, isPayable, valueSatisfies, matchingRequirements, calculateCombination, convertUnit, UNIT_LABELS} from '../web/js/model.js';
 import {evaluateAst, factText} from '../web/js/semantics.js';
 
@@ -9,7 +10,7 @@ const read = p => JSON.parse(readFileSync(new URL('../'+p, import.meta.url), 'ut
 const requirements = read('data/requirements.json');
 const byReq = new Map(requirements.map(r=>[r.id,r]));
 const measures = readdirSync(new URL('../data/measures/',import.meta.url)).filter(p=>p.endsWith('.json')).map(p=>read('data/measures/'+p));
-const data = prepareCatalogue({requirements,measures,relations:read('data/relations.json'),annotations:read('data/annotations.json'),documents:read('data/documents.json')});
+const data = prepareCatalogue(readCatalogue());
 const facts = id => {const req=byReq.get(id);assert.ok(req,id);return req.structured.facts;};
 
 test('23 February is the control-contract deadline, not an application deadline',()=>{

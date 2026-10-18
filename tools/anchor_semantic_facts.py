@@ -61,13 +61,6 @@ def alignment(req,runs):
         for offset in range(block.size):mapped[block.a+offset]=source_runs[block.b+offset]
     return target_positions,mapped,len(mapped)/len(target)
 
-def owner_map(root):
-    owners=collections.defaultdict(list)
-    for p in sorted((root/'data/measures').glob('*.json')):
-        m=read(p)
-        for req_id in m.get('requirement_ids',[]):owners[req_id].append(m['id'])
-    return owners
-
 def source_refs_in(value):
     """Find nested source evidence without treating measure/fact IDs as sources."""
     refs=set()
@@ -86,12 +79,16 @@ def reviewed_source(req):
     fidelity=req.get('source_fidelity',{})
     return fidelity.get('status') in REVIEWED_SOURCE_FORMS and bool(fidelity.get('reviewed_at'))
 
-def preserved_annotation_ids(requirements,existing):
-    by_id={a['id']:a for a in existing};refs=set()
+def preserved_annotation_ids(requirements,existing,external_refs=()):
+    by_id={a['id']:a for a in existing};refs=set(external_refs)
     for req in requirements:
+        # A paragraph/prefix anchor is authored independently of generated
+        # fact locators; reanchoring a fact must not remove that source.
+        refs.update(req.get('source_refs',[]))
+        refs.update(source_refs_in(req.get('context_prefixes',[])))
         if req.get('lifecycle',{}).get('status')=='superseded' or reviewed_source(req):
             refs.update(source_refs_in(req))
-    # A preserved fact anchor may itself point to an older source anchor.
+    # Preserve the current source chain of every still-referenced anchor.
     pending=list(refs)
     while pending:
         aid=pending.pop()
@@ -102,10 +99,18 @@ def preserved_annotation_ids(requirements,existing):
 def make_anchors(root,apply=False):
     requirements=read(root/'data/requirements.json')
     existing=read(root/'data/annotations.json')
-    preserved_ids=preserved_annotation_ids(requirements,existing)
-    base=[a for a in existing if a.get('origin')!=ORIGIN or a['id'] in preserved_ids]
+    external_refs=set()
+    for path in sorted((root/'data').rglob('*.json')):
+        if path in {root/'data/requirements.json',root/'data/annotations.json'}:
+            continue
+        external_refs.update(source_refs_in(read(path)))
+    preserved_ids=preserved_annotation_ids(requirements,existing,external_refs)
+    # Reverse owners belong only to the generated browser catalogue, even if
+    # this tool was pointed at a legacy export containing a cached copy.
+    base=[{key:value for key,value in a.items() if key!='owners'}
+          for a in existing if a.get('origin')!=ORIGIN or a['id'] in preserved_ids]
     by_annotation={a['id']:a for a in base}
-    owners=owner_map(root);generated={}
+    generated={}
     report={'method':ORIGIN,'facts_total':0,'facts_with_specific_anchors':0,'facts_with_parent_source_only':0,'new_annotations':0,'fallbacks':[],
         'superseded_requirements_skipped':0,'superseded_facts_preserved':0,
         'reviewed_source_requirements_preserved':0,'reviewed_source_facts_preserved':0,
@@ -163,21 +168,17 @@ def make_anchors(root,apply=False):
                 boxes=[x['box'] for x in group]
                 aid='fact-a-'+hashlib.sha256(json.dumps([req['id'],fact['id'],doc,page,boxes],sort_keys=True).encode()).hexdigest()[:16]
                 item={'id':aid,'doc':doc,'page':page,'boxes':boxes,'quote':evidence.get('quote') or req['text'][start:end],
-                    'owners':[{'measure_id':mid,'field_id':fact['id'],'kind':'structured_fact','label':fact['subject']['label']} for mid in owners[req['id']]],
                     'locator_status':'aligned_source_lines','origin':ORIGIN,'parent_source_refs':list(dict.fromkeys(x['parent'] for x in group)),
                     'text_runs':[{'text':x['text'],'box':x['box']} for x in group]}
                 if aid in preserved_ids:
                     saved=by_annotation[aid]
-                    owner_keys=lambda a:{(o.get('measure_id'),o.get('field_id')) for o in a.get('owners',[])}
-                    if (not saved.get('historical_only') and
-                            all(saved.get(k)==item.get(k) for k in ['doc','page','boxes','quote']) and
-                            owner_keys(item)<=owner_keys(saved)):
-                        # Reuse a still-valid anchor; do not overwrite historical
-                        # metadata or produce a second row with the same ID.
+                    if all(saved.get(k)==item.get(k) for k in ['doc','page','boxes','quote']):
+                        # Reuse current evidence without requiring or retaining
+                        # a reverse-owner cache in the canonical record.
                         refs.append(aid)
                         continue
-                    # A historic locator remains immutable even if a corrected
-                    # unreviewed fact happens to hash to the old geometry.
+                    # Another current field can still reference this locator.
+                    # Give changed evidence a new ID instead of overwriting it.
                     aid='fact-a-'+hashlib.sha256(json.dumps(['active-reanchor-v6',req['id'],fact['id'],doc,page,boxes,item['quote']],sort_keys=True).encode()).hexdigest()[:16]
                     item['id']=aid
                 generated[aid]=item

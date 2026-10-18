@@ -19,8 +19,9 @@ try:
     from .validate_compact_facts import validate_compact_facts
     from .validate_classification_filter_policy import validate_classification_filter_policy
     from .validate_developer_data import validate_developer_data
-    from .validate_source_references import validate_source_references
+    from .validate_source_references import validate_source_references, validate_annotation_reachability
     from .validate_current_data import validate_current_data
+    from .catalog_projection import project_annotation_owners, validate_annotation_owners
 except ImportError:
     from validate_applicability import validate_applicability
     from validate_requirement_lifecycle import validate_requirement_lifecycle
@@ -29,8 +30,9 @@ except ImportError:
     from validate_compact_facts import validate_compact_facts
     from validate_classification_filter_policy import validate_classification_filter_policy
     from validate_developer_data import validate_developer_data
-    from validate_source_references import validate_source_references
+    from validate_source_references import validate_source_references, validate_annotation_reachability
     from validate_current_data import validate_current_data
+    from catalog_projection import project_annotation_owners, validate_annotation_owners
 
 ROOT = Path(__file__).resolve().parents[1]
 CANONICAL_TABLES = ['metadata','regions','periods','requirements','relations','annotations','documents','vocabularies']
@@ -68,6 +70,8 @@ def load_catalogue(root=ROOT):
     data = read_json(base / 'metadata.json')
     for key in ['regions','periods','requirements','relations','annotations','documents','vocabularies']:
         data[key] = read_json(base / (key + '.json'))
+    if any('owners' in annotation for annotation in data['annotations']):
+        raise ValueError('data/annotations.json: owners are a generated reverse index; edit source_refs instead.')
     if (base / 'requirement_applicability.json').exists():
         data['requirement_applicability'] = read_json(base / 'requirement_applicability.json')
     if (base / 'classification_assertions.json').exists():
@@ -79,14 +83,20 @@ def load_catalogue(root=ROOT):
     if (base / 'taxonomies.json').exists():
         data['taxonomies'] = read_json(base / 'taxonomies.json')
     data['measures'] = [read_json(p) for p in sorted((base / 'measures').glob('*.json'))]
-    return data
+    return project_annotation_owners(data)
 
 def validate(data, root=ROOT, verify_pdf=False):
     try:
         from .build_taxonomies import validate_taxonomies
     except ImportError:
         from build_taxonomies import validate_taxonomies
-    problems = validate_taxonomies(data) + validate_applicability(data) + validate_requirement_lifecycle(data) + validate_subject_model(data) + validate_classification_assertions(data) + validate_compact_facts(data) + validate_classification_filter_policy(data) + validate_developer_data(data) + validate_source_references(data) + validate_current_data(data)
+    validators = (validate_taxonomies, validate_applicability,
+                  validate_requirement_lifecycle, validate_subject_model,
+                  validate_classification_assertions, validate_compact_facts,
+                  validate_classification_filter_policy, validate_developer_data,
+                  validate_source_references, validate_annotation_reachability,
+                  validate_current_data, validate_annotation_owners)
+    problems = [error for validator in validators for error in validator(data)]
     def require(condition, message):
         if not condition: problems.append(message)
     def ids(items, label):
@@ -215,8 +225,7 @@ def validate(data, root=ROOT, verify_pdf=False):
             require(bool(span.get('reason')),req['id']+': residual text span has no reason')
     for a in data['annotations']:
         label=a['id'];d=docs.get(a.get('doc'))
-        require(bool(a.get('owners')) or a.get('historical_only') is True,label+': unowned annotation must be marked historical_only')
-        require(not a.get('historical_only') or not a.get('owners'),label+': historical-only annotation still has active owners')
+        require(isinstance(a.get('owners'),list),label+': generated annotation owners must be an array')
         require(d is not None,label+': unknown PDF')
         if not d:continue
         require(isinstance(a.get('page'),int) and 1<=a['page']<=d['page_count'],label+': invalid physical page')

@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import {makePdfFixture,deferred} from './helpers/pdf-fixture.mjs';
 import {PdfHighlightIndex} from '../web/js/pdf-highlight-index.js';
 import {relationCategory} from '../web/js/model.js';
+import {readCatalogue} from './helpers/catalogue.mjs';
 
 const source={measureId:'m1',refs:['prefix','body'],label:'Antragsberechtigt sind: Vollständiger Antragstext'};
 
@@ -76,13 +77,15 @@ test('Deckungsgleiche ausgewählte Belege pulsieren einmal und behalten beide Qu
  assert.equal(f.stats.pulses.length,1);assert.equal(f.stats.pulses[0].node.dataset.annotations,'prefix duplicate');
 });
 
-test('Die beiden gemeldeten Original-Datensätze animieren sämtliche 9 beziehungsweise 4 Quellrechtecke',async()=>{
- const read=name=>JSON.parse(readFileSync(new URL('../data/'+name+'.json',import.meta.url),'utf8'));
- const requirements=read('requirements'),annotations=read('annotations'),documents=read('documents');
+test('Mehrteilige Originalquellen animieren alle aktuellen Rechtecke einschließlich Einleitung',async()=>{
+ const {requirements,annotations,documents}=readCatalogue();
  const owners=[...new Set(annotations.flatMap(a=>(a.owners||[]).map(o=>o.measure_id)))];
  const data={annotations,documents,annotationById:new Map(annotations.map(a=>[a.id,a])),byDoc:new Map(documents.map(d=>[d.id,d])),byId:new Map(owners.map(id=>[id,{id,title:id}])),related:new Map()};
- for(const [requirementId,count] of [['req-7ba7aaaba5c38d8d',9],['req-v5-byh-2015-vnp-pasture-use',4]]){
+ for(const requirementId of ['req-7ba7aaaba5c38d8d','req-v5-byh-2015-vnp-pasture-use']){
   const requirement=requirements.find(r=>r.id===requirementId);assert.ok(requirement,requirementId);const f=makePdfFixture(data);
+  const expected=new Set(requirement.source_refs.flatMap(id=>{const a=data.annotationById.get(id);return a.boxes.map(box=>JSON.stringify([a.doc,a.page,box]));}));
+  const count=expected.size;
+  assert.ok(count>=2,'Mehrteilige Quellen behalten alle Textrechtecke');
   await f.viewer.open({measureId:'by-2014-h33-2015',refs:requirement.source_refs,label:requirement.text});await f.flush();
   assert.equal(f.stats.pulses.length,count,requirementId);assert.equal(new Set(f.stats.pulses.map(p=>p.node)).size,count);assert.equal(f.viewer.pageNo,requirementId==='req-7ba7aaaba5c38d8d'?35:39);
  }

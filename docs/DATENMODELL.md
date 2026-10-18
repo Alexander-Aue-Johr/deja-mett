@@ -16,7 +16,7 @@ Die bearbeitbaren Daten liegen in `data/`. Eine Maßnahme hat genau eine eigene 
 | [data/measures/](../data/measures/) | Pro Maßnahmenfassung eine Datei `<id>.json` mit Stammdaten, Auflagenverweisen, Prämien und Klassifikationen. |
 | [data/requirements.json](../data/requirements.json) | Gemeinsamer Bestand aller Auflagentexte einschließlich typisierter Bedingungen und Quellenverweise. |
 | [data/documents.json](../data/documents.json) | Originaldateien, Prüfsummen, physische Seiten und Seitengrößen sowie Hinweise auf unterschiedliche Dokumentfassungen. |
-| [data/annotations.json](../data/annotations.json) | Fundstellen mit Dokument, Seite, Rechtecken, Zitat und Zuordnungen zu Maßnahmenfeldern. |
+| [data/annotations.json](../data/annotations.json) | Fundstellen mit Dokument, Seite, aktuellen Rechtecken, Zitat und Textzeilen. Die Gegenrichtung zu Maßnahmen und Details entsteht aus deren `source_refs` beim Build. |
 | [data/relations.json](../data/relations.json) | Beziehungen zwischen Maßnahmen, einschließlich Belegstatus, Geltungsbereich und gegebenenfalls Berechnungsregel. |
 | [data/vocabularies.json](../data/vocabularies.json) | Zugelassene Klassifikationscodes für die Systeme `capri` und `jrc`. |
 | [web/pdf/](../web/pdf/) | Die Original-PDFs, auf die `documents[].url` verweist. |
@@ -139,11 +139,11 @@ Der initiale Review-Bericht REVIEW_V3.json (Git-Historie) bezieht sich auf die 1
 
 ### 3.2 Einleitungen, Einzelpunkte und nachvollziehbare Textrevisionen
 
-Ein Listenpunkt wie „die Antragsfläche in Bayern liegt“ trägt erst mit seiner Einleitung eine vollständige Bedeutung. Bei einer geprüften Zusammenführung wird die tatsächlich belegte Einleitung im aktuellen `text` wiederholt. `context_prefixes` dokumentiert ihren Wortlaut, ihre `source_refs`, die `original_requirement_id` sowie `relation: "introductory_context"`; optional kann eine `heading` hinzukommen. Der entsprechende Eintrag in `source_segments` hat `role: "context"`. Die übrigen Segmente ordnen den Einzelpunkt seinen eigenen Fundstellen zu.
+Ein Listenpunkt wie „die Antragsfläche in Bayern liegt“ trägt erst mit seiner Einleitung eine vollständige Bedeutung. Bei einer geprüften Zusammenführung wird die tatsächlich belegte Einleitung im aktuellen `text` wiederholt. `context_prefixes` dokumentiert ihren Wortlaut, ihre `source_refs`, sowie `relation: "introductory_context"`; optional kann eine `heading` hinzukommen. Der entsprechende Eintrag in `source_segments` hat `role: "context"`. Die übrigen Segmente ordnen den Einzelpunkt seinen eigenen Fundstellen zu.
 
 Vorherige Texte und Änderungsschritte stehen in Git. Im aktuellen Bestand beziehen sich `source_segments`, Fakten- und Regelbelege auf den heutigen `requirement.text`. Textspannen sind Zeichenpositionen als halb offenes Intervall `[start, end)`; sie sind keine UTF-8-Bytepositionen. `evidence.quote` muss genau dem aktuellen Ausschnitt entsprechen. Der ursprüngliche `review.input_sha256` bleibt als Bezug auf die dokumentierte Prüfung erhalten und wird nicht nachträglich zum Hash des umformatierten Textes geändert.
 
-Reine Einleitungen können nach der Verbindung aus `requirements` und den Maßnahmenverweisen entfernt werden. CONTEXT_REPAIRS_V3.json (Git-Historie) bewahrt unter `retired` ihre ursprünglichen IDs, Texte, Quellen, Reviews und Ziel-IDs. Deshalb muss eine `context_prefixes[].original_requirement_id` nicht mehr im aktiven Auflagenarray stehen. Erhaltener `role: "source_context"` wird als Quellenkontext angezeigt und zählt nicht als nummerierte Auflage. Die ursprünglichen PDF-Annotationen bleiben für weiterhin gültige Feldzuordnungen verfügbar; Eigentümerverweise werden auf die tatsächlich zugehörigen Zielangaben angepasst.
+Reine Einleitungen können nach der Verbindung aus `requirements` und den Maßnahmenverweisen entfernt werden. CONTEXT_REPAIRS_V3.json (Git-Historie) bewahrt unter `retired` ihre ursprünglichen IDs, Texte, Quellen, Reviews und Ziel-IDs. Alte Fragment-IDs werden im aktuellen Bestand nicht zus?tzlich mitgef?hrt. Erhaltener `role: "source_context"` wird als Quellenkontext angezeigt und zählt nicht als nummerierte Auflage. Die ursprünglichen PDF-Annotationen bleiben für weiterhin gültige Feldzuordnungen verfügbar; Eigentümerverweise werden auf die tatsächlich zugehörigen Zielangaben angepasst.
 
 ## 4. Typisierte Mengen, Tierarten und Zeitangaben
 
@@ -301,21 +301,13 @@ Das Rechenmodell behandelt einzelne Paare. Es summiert weder automatisch alle Au
   "doc": "doc-02",
   "page": 6,
   "boxes": [[297.58, 671.84, 533.3, 694.12]],
-  "quote": "Im Jahresdurchschnitt müssen mindestens 10 Mutterschafe/-ziegen im Betrieb gehalten werden.",
-  "owners": [
-    {
-      "measure_id": "by-2007-a27-2012",
-      "field_id": "req-e5e1b87917e61888",
-      "kind": "requirement",
-      "label": "Mindestbestand im Jahresdurchschnitt"
-    }
-  ]
+  "quote": "Im Jahresdurchschnitt müssen mindestens 10 Mutterschafe/-ziegen im Betrieb gehalten werden."
 }
 ```
 
-Das Beispiel ist für die Lesbarkeit gekürzt; insbesondere können tatsächliche PDF-Zeilenumbrüche und weitere Eigentümerzuordnungen im Originaldatensatz enthalten sein. `quote` dient der Nachvollziehbarkeit. Zur Positionierung verwendet die Anwendung die gespeicherten Rechtecke und führt keine erneute Textsuche aus.
+Das Beispiel ist für die Lesbarkeit gekürzt; insbesondere können tatsächliche PDF-Zeilenumbrüche und weitere Textrechtecke im Originaldatensatz enthalten sein. `quote` dient der Nachvollziehbarkeit. Zur Positionierung verwendet die Anwendung die gespeicherten Rechtecke und führt keine erneute Textsuche aus.
 
-`owners` ordnet die Fundstelle einem oder mehreren Maßnahmenfeldern zu. `field_id` kann etwa `title`, eine Auflagen-ID, eine Prämien-ID oder eine Beziehungs-ID sein. `kind` beschreibt die Art. Eine gemeinsame Tabellenzelle oder allgemeine Bedingung kann mehrere Zuordnungen besitzen. Beim Ergänzen eines Quellenverweises sind deshalb sowohl die Referenz am Feld als auch die passenden Zuordnungen in der Annotation zu pflegen.
+Der Katalogbau erzeugt `owners` aus den Quellenverweisen der aktuellen Angaben. `field_id` kann etwa `title`, eine Auflagen-ID, eine Prämien-ID oder eine Beziehungs-ID sein. `kind` beschreibt die Art. Eine gemeinsame Tabellenzelle oder allgemeine Bedingung kann mehrere Zuordnungen besitzen. Gepflegt werden ausschließlich die Quellenverweise an den Angaben und ihre fachlichen Geltungsbereiche; die Rückverweise stehen nur im erzeugten Browserkatalog. Elternverweise bewahren unterstützende Quellen, ohne dadurch weitere Maßnahmenzuordnungen zu erzeugen.
 
 Eine Angabe kann mehrere `source_refs` besitzen. Sie werden weder auf den ersten Treffer reduziert noch allein wegen gleicher Zitate zusammengelegt: Einleitung, Tabellenkopf, Einzelpunkt, Fußnote oder alternative Dokumentfassung können getrennte Belegstellen beitragen. Ob ihre Inhalte gemeinsam gelten oder alternative Fassungen darstellen, muss durch Text, Geltungsbereich und Regeln geklärt sein; mehrere Referenzen erzeugen keine automatische UND-Verpflichtung.
 
@@ -378,7 +370,7 @@ Die folgenden Schritte erfolgen im vollständig entpackten Projekt. Befehle werd
 
 1. **Quellumfang und Fassung bestimmen.** Bundesland, Förderperiode, Dokumentstand und gegebenenfalls getrennte Anlagen feststellen. Vorhandene Einträge in `regions.json` und `periods.json` verwenden oder ergänzen. Eine neue leere Periode benötigt noch keine künstlichen Maßnahmen-Datensätze.
 2. **Original-PDF ablegen.** Die unveränderte Datei unter `web/pdf/` mit stabiler Dokument-ID speichern. In `documents.json` Titel, Originalname, relative URL, SHA-256-Prüfsumme, Seitenzahl und die Geometrie jeder physischen Seite ergänzen. Seitenbereiche unterschiedlicher Fassungen beschreiben.
-3. **Fundstellen vorbereiten.** Text- und Zeilenrechtecke extrahieren, ihre Position im PDF prüfen und daraus gezielte Annotationen erstellen. Pro Fundstelle die passenden `owners` und pro Datenfeld die passenden `source_refs` pflegen.
+3. **Fundstellen vorbereiten.** Text- und Zeilenrechtecke extrahieren, ihre Position im PDF prüfen und daraus gezielte Annotationen erstellen. Die passenden `source_refs` an den Datenfeldern pflegen; der Katalogbau erzeugt die Gegenrichtung automatisch.
 4. **Maßnahmenfassung erfassen.** Eine neue Datei in `data/measures/` anlegen. Quellennahe Titel, Codes, Fassung, Programm und Prämienvarianten verwenden. Abweichende historische Fassungen erhalten eigene IDs. Bestehende gemeinsame Auflagen nur dann wiederverwenden, wenn Text und Geltung passen.
 5. **Auflagen typisieren.** Vollständigen Text erhalten; Mengen, Tierarten, Einheiten, Termine, Operatoren und Bezüge nur bei belegter Bedeutung strukturieren. Tierarten ohne Zahl als Tierartangaben erfassen. Numerische Ausnahmen nicht auf unbetroffene Maßnahmen übertragen.
 6. **Beziehungen und Klassifikationen ergänzen.** Richtung, Geltungsbereich, Belegstatus und Fassung festhalten. Variantenfreigaben und positive Kürzungsbeträge prüfen. Klassifikationscodes zunächst als begründeten Vorschlag kennzeichnen, sofern keine entsprechende Prüfung oder ausdrückliche Quellenangabe vorliegt.

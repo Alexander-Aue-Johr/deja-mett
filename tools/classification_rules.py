@@ -15,6 +15,9 @@ def fact_applies(fact, measure):
     full = str(measure.get('code', ''))
     codes = re.findall(r'[A-Za-z]*\d+[A-Za-z]?', full) or ([full] if full else [])
     model = fact.get('applies_to') or {}
+    include, exclude = model.get('measure_ids', []), model.get('excluded_measure_ids', [])
+    if (include and measure.get('id') not in include) or measure.get('id') in exclude:
+        return False
     yes, no = model.get('measure_codes', []), model.get('excluded_measure_codes', [])
     return (not yes or full in yes or any(c in yes for c in codes)) and not (no and (full in no or (codes and all(c in no for c in codes))))
 

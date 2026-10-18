@@ -49,6 +49,10 @@ python -m tools.build_taxonomies
 Der Katalog-Build liest die kanonischen JSON-Dateien und erzeugt Browserkatalog
 und JSON-Lesekopien unter `web/data/`. Diese Ausgaben werden nicht versioniert.
 Der Taxonomie-Build verwendet die mitgelieferten Quellentexte und Codelisten.
+PDF-Zuordnungen werden an den jeweiligen Angaben über `source_refs` gepflegt.
+Der Build erzeugt daraus die Rückverweise `annotations[].owners`; diese gehören
+nicht in die kanonische Fundstellendatei. Er berücksichtigt dabei den
+Geltungsbereich einzelner Fakten.
 
 Abgelöste Auflagen, alte Fakten und Quellenrevisionen stehen in den früheren
 Git-Commits. Die kanonischen Dateien enthalten den aktuellen Bestand mit seinen

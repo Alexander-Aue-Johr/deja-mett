@@ -3,7 +3,7 @@ import copy
 from pathlib import Path
 import unittest
 
-from tools.classification_rules import category_fact_matches, fact_indexable, fact_species, fact_terms, typed_fact_species
+from tools.classification_rules import category_fact_matches, fact_applies, fact_indexable, fact_species, fact_terms, typed_fact_species
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -70,6 +70,22 @@ class ClassificationGenerationV9Tests(unittest.TestCase):
         self.assertFalse(category_fact_matches('SHEP', fact, {}, 'capri', species_resolver=typed_fact_species))
         self.assertEqual([{'id': 'species:goat', 'label': 'Ziegen'}],
                          fact_terms(fact, {}, {}, species_resolver=typed_fact_species)['species'])
+
+    def test_fact_scope_checks_exact_ids_and_codes_together(self):
+        fact = {'applies_to': {'measure_ids': ['m1'], 'measure_codes': ['A1']}}
+        self.assertTrue(fact_applies(fact, {'id': 'm1', 'code': 'A1'}))
+        self.assertFalse(fact_applies(fact, {'id': 'm2', 'code': 'A1'}))
+        self.assertFalse(fact_applies(fact, {'id': 'm1', 'code': 'B2'}))
+        fact['applies_to']['excluded_measure_ids'] = ['m1']
+        self.assertFalse(fact_applies(fact, {'id': 'm1', 'code': 'A1'}))
+
+    def test_compound_measure_codes_keep_independent_variant_members(self):
+        measure = {'id': 'combined', 'code': 'A41/A42'}
+        self.assertTrue(fact_applies({'applies_to': {'measure_codes': ['A42']}}, measure))
+        self.assertTrue(fact_applies({'applies_to': {'excluded_measure_codes': ['A41']}}, measure))
+        self.assertFalse(fact_applies({'applies_to': {'excluded_measure_codes': ['A41', 'A42']}}, measure))
+        self.assertFalse(fact_applies({'applies_to': {'excluded_measure_codes': ['A41/A42']}}, measure))
+        self.assertFalse(fact_applies({'applies_to': {'excluded_measure_ids': ['combined']}}, measure))
 
 
 
