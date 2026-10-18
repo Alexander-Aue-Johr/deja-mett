@@ -1,0 +1,143 @@
+{
+  "id": "nw-2023-vns-5560",
+  "region": "NW",
+  "period_id": "p2023",
+  "edition": "Rahmenrichtlinien vom 12.12.2022, Anlage 1",
+  "program": "VNS",
+  "code": "5560",
+  "title": "Zusätzliche besondere Bewirtschaftungsauflagen oder -erschwernisse",
+  "family_id": "nw-vns-5560",
+  "summary": "Zusätzliche besondere Bewirtschaftungsauflagen oder -erschwernisse.",
+  "payments": [
+    {
+      "label": "Einzelfallbezogene zusätzliche Aufwandsentschädigung",
+      "amount": null,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "conditions": "Bemessung z. B. anhand zusätzlicher Lohn- und Maschinenkosten; höchstens 300 €/ha/Jahr",
+      "amount_max": 300,
+      "id": "nw-2023-vns-5560-pay-1",
+      "source_refs": [
+        "a-f2efbdc3c8b98e48",
+        "a-1d9d5dc06282a320"
+      ]
+    },
+    {
+      "label": "Maximaler jährlicher Zuschlag",
+      "amount": 300,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "cap",
+      "conditions": "",
+      "id": "nw-2023-vns-5560-pay-2",
+      "source_refs": [
+        "a-f2efbdc3c8b98e48",
+        "a-1d9d5dc06282a320"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "GRAS"
+    ],
+    "jrc_practices": [
+      "Zusätzliche Biotoppflege",
+      "Bewirtschaftungserschwernisse"
+    ]
+  },
+  "source_documents": [
+    "doc-16",
+    "doc-18"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [],
+  "package_group": "grass",
+  "requirement_ids": [
+    "req-76a9188d05940264",
+    "req-b3ce9a51fa03f85a",
+    "req-d419f20c02ca3f7f",
+    "req-806f81cfd28fd2e8",
+    "req-953acaad9b5a6c13",
+    "req-9577b68953d39cf5",
+    "req-bdb0aad493c9ba95",
+    "req-b9543cfaca68abc3",
+    "req-91b4e493cda3e8ef",
+    "req-a6c8a8d3ffd61450",
+    "req-9e37efaa1fbcb6ec",
+    "req-347d85141c60fd3a",
+    "req-8b277a27bd4bad0c",
+    "req-6a3bfe256dcaf31c",
+    "req-9472a5bd39cb977e",
+    "req-1146a0460b8b2151",
+    "req-44a1624ac1efa903",
+    "req-bbee89e4cb8cd7ff",
+    "req-7536798a7b5ddecc",
+    "req-95c237f97c07317d"
+  ],
+  "title_source_refs": [
+    "a-a2f8e6e4c2a43c5f",
+    "a-284b7bad18ebe91b"
+  ],
+  "code_source_refs": [
+    "a-975cbfb7acb1fbfe",
+    "a-74cf3a366dedadcf"
+  ],
+  "summary_source_refs": [
+    "a-a2f8e6e4c2a43c5f",
+    "a-284b7bad18ebe91b"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:landuse_aggregate:GRAS"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Grünland. Der Zusatzrahmen gilt für naturschutzgerechte Grünlandbewirtschaftung und Offenlandbiotoppflege. Verwendet wird der allgemeine LandUseAgg-Code GRAS; daraus wird kein rechtlicher Dauergrünlandstatus abgeleitet.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:landuse_aggregate:GRAS",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-2459754ac2abe49e",
+            "a-48d637879f0471a5",
+            "a-a2f8e6e4c2a43c5f",
+            "a-284b7bad18ebe91b"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "measure_id",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-2459754ac2abe49e",
+        "a-48d637879f0471a5",
+        "a-a2f8e6e4c2a43c5f",
+        "a-284b7bad18ebe91b"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [],
+      "status": "unresolved",
+      "rationale": "Die möglichen Leistungen reichen von Mähgutentsorgung bis zu zeitweisem Beweidungsverzicht; die tatsächlich bewilligte Einzelfallauflage ist nicht festgelegt und wird deshalb nicht pauschal klassifiziert.",
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "measure_id",
+      "source_refs": [
+        "a-a2f8e6e4c2a43c5f",
+        "a-284b7bad18ebe91b"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

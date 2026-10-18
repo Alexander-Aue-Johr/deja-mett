@@ -1,0 +1,156 @@
+{
+  "id": "by-2023-k18",
+  "region": "BY",
+  "period_id": "p2023",
+  "edition": "Merkblatt Februar 2023; Richtlinie 12.09.2023",
+  "program": "KULAP",
+  "code": "K18",
+  "title": "Extensive Grünlandnutzung in sensiblen Gebieten",
+  "family_id": "extensive-sensitive-grassland",
+  "summary": "Extensive Grünlandnutzung in sensiblen Gebieten.",
+  "payments": [
+    {
+      "label": "Grundprämie",
+      "amount": 350.0,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "",
+      "id": "by-2023-k18-pay-1",
+      "source_refs": [
+        "a-76a85a9b6b2d46dd",
+        "a-551425a58fdc6881"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "GRAS"
+    ],
+    "jrc_practices": [
+      "reduced pesticide use",
+      "reduced fertilisation",
+      "extensive grazing"
+    ]
+  },
+  "source_documents": [
+    "doc-01"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Typisierte Mengen-/Zeitwerte dienen dem Auffinden einzelner Auflagen; alternative Bedingungen und Ausnahmen sind im Originaltext zu prüfen."
+  ],
+  "animal_types": [
+    "sheep",
+    "cattle"
+  ],
+  "animal_labels": [
+    "Schaf",
+    "Rind"
+  ],
+  "requirement_ids": [
+    "req-62effade7cb713b0",
+    "req-36e736995f369c25",
+    "req-3eca7f6fe5d7412a",
+    "req-845025c92790d02f",
+    "req-76faadfbe284245e",
+    "req-7c4890de95aa7346",
+    "req-8fe970119df3aef3",
+    "req-8fe6f6104d17d921",
+    "req-0070ff7c5c29e3f3",
+    "req-1c88db43d5a00deb",
+    "req-4ff34d2f360363c2",
+    "req-2c6f58ed90213e83",
+    "req-accb67421e3c37fb",
+    "req-96279808135507c9",
+    "req-49d7b4d38d885c32",
+    "req-fd0cb2592bd4fb1e",
+    "req-82f59088cb86a6d1",
+    "req-437a4767db4457bb"
+  ],
+  "title_source_refs": [
+    "a-02437795208fe10f"
+  ],
+  "code_source_refs": [
+    "a-222e2231dc47945d"
+  ],
+  "summary_source_refs": [
+    "a-02437795208fe10f"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:landuse_aggregate:GRAS"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Grünland. Die Grünlandmaßnahme verlangt den Verzicht auf Düngerausbringung; wegen möglicher Beweidung werden Mineral- und Wirtschaftsdüngerausbringung getrennt eingeordnet. Verwendet wird der allgemeine LandUseAgg-Code GRAS; daraus wird kein rechtlicher Dauergrünlandstatus abgeleitet.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:landuse_aggregate:GRAS",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-02437795208fe10f"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-02437795208fe10f"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:F112",
+        "jrc:F113"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Verzicht auf Mineraldünger, Verzicht auf die Ausbringung von Wirtschaftsdünger. Die Grünlandmaßnahme verlangt den Verzicht auf Düngerausbringung; wegen möglicher Beweidung werden Mineral- und Wirtschaftsdüngerausbringung getrennt eingeordnet.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:F112",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-7bf45fbe680f2d78",
+            "a-02437795208fe10f"
+          ]
+        },
+        {
+          "class_id": "jrc:F113",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-7bf45fbe680f2d78",
+            "a-02437795208fe10f"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-7bf45fbe680f2d78",
+        "a-02437795208fe10f"
+      ]
+    }
+  ],
+  "animal_source_refs": {
+    "sheep": [
+      "a-5ede331477c1a0dc",
+      "a-31f0e05812087ac9",
+      "a-08b196399adaf86d"
+    ],
+    "cattle": [
+      "a-762a94584c387b55"
+    ]
+  },
+  "status": "recorded"
+}

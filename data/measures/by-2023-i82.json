@@ -1,0 +1,162 @@
+{
+  "id": "by-2023-i82",
+  "region": "BY",
+  "period_id": "p2023",
+  "edition": "Merkblatt Februar 2023; Richtlinie 12.09.2023",
+  "program": "KULAP",
+  "code": "I82",
+  "title": "Streuobstpflege",
+  "family_id": "by-i82",
+  "summary": "Streuobstpflege.",
+  "payments": [
+    {
+      "label": "Erziehungsschnitt – ab 2010 gepflanzt",
+      "amount": 25,
+      "currency": "EUR",
+      "unit": "tree",
+      "basis": "tree",
+      "period": "once",
+      "kind": "variant",
+      "conditions": "Je Baum ein Pflegeschnitt in der Förderperiode 2023–2027.",
+      "id": "by-2023-i82-pay-1",
+      "source_refs": [
+        "a-fb12054c8e138a5f"
+      ]
+    },
+    {
+      "label": "Entwicklungspflege – 2000 bis 2009 gepflanzt",
+      "amount": 50,
+      "currency": "EUR",
+      "unit": "tree",
+      "basis": "tree",
+      "period": "once",
+      "kind": "variant",
+      "conditions": "Je Baum ein Pflegeschnitt in der Förderperiode 2023–2027.",
+      "id": "by-2023-i82-pay-2",
+      "source_refs": [
+        "a-3be513f389cc8a44"
+      ]
+    },
+    {
+      "label": "Unterhaltungspflege – vor 2000 gepflanzt",
+      "amount": 120,
+      "currency": "EUR",
+      "unit": "tree",
+      "basis": "tree",
+      "period": "once",
+      "kind": "variant",
+      "conditions": "Je Baum ein Pflegeschnitt in der Förderperiode 2023–2027.",
+      "id": "by-2023-i82-pay-3",
+      "source_refs": [
+        "a-693052da090c2394"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "ORCH"
+    ],
+    "jrc_practices": [
+      "landscape elements"
+    ]
+  },
+  "source_documents": [
+    "doc-01"
+  ],
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Aus der vollständigen Richtlinie extrahiert; das zusätzliche, im Text referenzierte maßnahmenspezifische Merkblatt liegt im Upload nicht bei.",
+    "Typisierte Mengen-/Zeitwerte dienen dem Auffinden einzelner Auflagen; alternative Bedingungen und Ausnahmen sind im Originaltext zu prüfen."
+  ],
+  "animal_types": [],
+  "animal_labels": [],
+  "requirement_ids": [
+    "req-01f5d1e5e496ed0b",
+    "req-953d57c1385db4f4",
+    "req-623fec3d9a8286e2",
+    "req-f9ee1dda5dce6778",
+    "req-1a89b2feee51918a",
+    "req-fabbca76918e017c",
+    "req-b67900353fbe7f36",
+    "req-a66d054cb6248b68",
+    "req-646313e400a15d32",
+    "req-cb95e166e8603f11",
+    "req-dcc782ccb9878242",
+    "req-eff0e71b61cdd25a",
+    "req-b38038116fbc6f6b",
+    "req-bebaf98f53ff1f9c",
+    "req-0fb2dba192ae0160",
+    "req-bc9c5a75977f4a03",
+    "req-8a52b669eaa58dbb",
+    "req-56876114958f9076",
+    "req-202d7577f35b9688",
+    "req-bd1a161da78fbd45",
+    "req-49d7b4d38d885c32",
+    "req-fd0cb2592bd4fb1e"
+  ],
+  "title_source_refs": [
+    "a-b8c4dac818bbd06d"
+  ],
+  "code_source_refs": [
+    "a-b8c4dac818bbd06d"
+  ],
+  "summary_source_refs": [
+    "a-b8c4dac818bbd06d"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:regio_row:PERM"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Dauerkulturen. Die Leistung erhält beziehungsweise pflegt die belegten Streuobstbäume und damit traditionelle Obstbestände.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:regio_row:PERM",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-b8c4dac818bbd06d"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "current_code",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-b8c4dac818bbd06d"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:L41"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Erhalt traditioneller Obstbestände. Die Leistung erhält beziehungsweise pflegt die belegten Streuobstbäume und damit traditionelle Obstbestände.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:L41",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-b2aba93bc3a3a5ef",
+            "a-b8c4dac818bbd06d"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "current_code",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-b2aba93bc3a3a5ef",
+        "a-b8c4dac818bbd06d"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

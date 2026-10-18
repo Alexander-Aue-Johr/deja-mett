@@ -1,0 +1,24 @@
+{
+  "date": "2026-10-07",
+  "catalogue_validation": "passed",
+  "pdf_sha256_validation": "18 of 18 passed",
+  "source_reference_validation": "no unresolved references",
+  "bounding_boxes": "all within recorded physical page bounds",
+  "model_tests": {
+    "passed": 12,
+    "failed": 0,
+    "command": "node --test tests/query.test.mjs"
+  },
+  "javascript_syntax": "passed: app.js, model.js, pdf-viewer.js",
+  "interactive_browser_validation": "not completed: preview connection failed",
+  "independent_domain_review": "not completed; classifications and inferred relations remain proposals",
+  "statistics": {
+    "measure_records": 387,
+    "live_records": 382,
+    "unique_requirements": 2011,
+    "measure_requirement_links": 11777,
+    "annotations": 5907,
+    "relations": 9352,
+    "unlocated_citations": 0
+  }
+}

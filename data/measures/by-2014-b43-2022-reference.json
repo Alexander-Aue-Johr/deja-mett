@@ -1,0 +1,84 @@
+{
+  "id": "by-2014-b43-2022-reference",
+  "region": "BY",
+  "period_id": "p2014",
+  "edition": "23.12.2021 · Richtlinie ab 01.01.2022",
+  "program": "KULAP",
+  "code": "B43",
+  "title": "Vielfältige Fruchtfolge",
+  "family_id": "by-b43",
+  "summary": "Vielfältige Fruchtfolge.",
+  "payments": [
+    {
+      "label": "In vorliegender Quelle kein Förderbetrag",
+      "amount": null,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "",
+      "id": "by-2014-b43-2022-reference-p1",
+      "source_refs": [
+        "a-2c5bdef26722a369"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "ARAB"
+    ],
+    "jrc_practices": [
+      "Fruchtfolge"
+    ]
+  },
+  "source_documents": [
+    "doc-03"
+  ],
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Nur namentliche Erwähnung in der Richtlinie; Maßnahmenmerkblatt, genaue Auflagen und Förderbetrag sind in dieser Quellenausgabe nicht enthalten."
+  ],
+  "requirement_ids": [
+    "req-e1608aa3ac0430ac"
+  ],
+  "title_source_refs": [
+    "a-2c5bdef26722a369"
+  ],
+  "code_source_refs": [
+    "a-2c5bdef26722a369"
+  ],
+  "summary_source_refs": [
+    "a-2c5bdef26722a369"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [],
+      "status": "unresolved",
+      "rationale": "Die Maßnahmenfassung ist nur als Querverweis belegt; die konkrete Förderleistung und ihr Anwendungsbereich bedürfen der Originalfassung.",
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "source_refs": [
+        "a-2c5bdef26722a369"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [],
+      "status": "unresolved",
+      "rationale": "Die Maßnahmenfassung liegt nur als Querverweis vor; für eine belastbare Klassifikation werden ihre eigenen Auflagen benötigt.",
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "source_refs": [
+        "a-2c5bdef26722a369"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

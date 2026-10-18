@@ -1,0 +1,136 @@
+{
+  "id": "by-2023-i88",
+  "region": "BY",
+  "period_id": "p2023",
+  "edition": "Merkblatt Februar 2023; Richtlinie 12.09.2023",
+  "program": "KULAP",
+  "code": "I88",
+  "title": "Anlage von Struktur- und Landschaftselementen",
+  "family_id": "landscape-elements-investment",
+  "summary": "Anlage von Struktur- und Landschaftselementen.",
+  "payments": [
+    {
+      "label": "Anteilfinanzierung",
+      "amount": 80,
+      "currency": "EUR",
+      "unit": "percent",
+      "basis": "cost",
+      "period": "once",
+      "kind": "base",
+      "conditions": "80 % der zuwendungsfähigen Ausgaben; Mindestinvestitionsvolumen 500 EUR je Antragsteller.",
+      "id": "by-2023-i88-pay-1",
+      "source_refs": [
+        "a-c3cc9ea4d354ee48"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [],
+    "jrc_practices": [
+      "landscape elements"
+    ]
+  },
+  "source_documents": [
+    "doc-01"
+  ],
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Aus der vollständigen Richtlinie extrahiert; das zusätzliche, im Text referenzierte maßnahmenspezifische Merkblatt liegt im Upload nicht bei.",
+    "Typisierte Mengen-/Zeitwerte dienen dem Auffinden einzelner Auflagen; alternative Bedingungen und Ausnahmen sind im Originaltext zu prüfen."
+  ],
+  "animal_types": [],
+  "animal_labels": [],
+  "requirement_ids": [
+    "req-bf9681ea3f2a11ce",
+    "req-96d608e4ac15ca4b",
+    "req-440a8f92a3102193",
+    "req-f90366d3d874a018",
+    "req-cc09dfa8d21465a4",
+    "req-9aae69e4b9dfa2e4",
+    "req-a68d4803b830fce8",
+    "req-c7ea953b4c59ba87",
+    "req-d807538e1bfa4863",
+    "req-1ee258c0f18ed7cc",
+    "req-1b052686ba897dd7",
+    "req-598c282e9cfab693",
+    "req-d67c302b38fc1520",
+    "req-733bf1d3b59000f2",
+    "req-aa3f4876a0b88376",
+    "req-cc618193b375cf1a",
+    "req-4f461c1653d5a320",
+    "req-4269313131fa9a30",
+    "req-dcbcd0689700be2d",
+    "req-ccfb467514e81633",
+    "req-7d9efc069f55a95d",
+    "req-6f24d34a6ad9017b",
+    "req-dedc28e13c8505aa",
+    "req-b324a623a7558acb",
+    "req-887cfa0556114b6d",
+    "req-d0043345937f984a",
+    "req-01c0071cea56c52c",
+    "req-5c923918bafaf244",
+    "req-2fb2fb32433d0acb",
+    "req-84f34c601caae18a",
+    "req-fde976dc995eb84c",
+    "req-2b1b19d8fbd37051",
+    "req-a3bf8cc7ee2ffaac",
+    "req-6505b3d49232b233",
+    "req-be61ba31b1373c76",
+    "req-a3e3852e73a2d4f3",
+    "req-49d7b4d38d885c32",
+    "req-fd0cb2592bd4fb1e"
+  ],
+  "title_source_refs": [
+    "a-1cf5b54eece4d190"
+  ],
+  "code_source_refs": [
+    "a-1cf5b54eece4d190"
+  ],
+  "summary_source_refs": [
+    "a-1cf5b54eece4d190"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [],
+      "status": "unresolved",
+      "rationale": "Die positiv geförderte Nutzung ist ein Landschaftselement. Eine konkrete landwirtschaftliche Produktionsaktivität lässt sich daraus ohne Element- und Nutzungskonzept nicht bestimmen.",
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "source_refs": [
+        "a-1cf5b54eece4d190"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:L1X"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Landschaftselemente. Die Förderung stellt Flächen für Landschaftselemente bereit beziehungsweise finanziert deren Anlage; der konkrete Elementtyp bleibt offen.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:L1X",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-0589d8e5e43558d5",
+            "a-1cf5b54eece4d190"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-0589d8e5e43558d5",
+        "a-1cf5b54eece4d190"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

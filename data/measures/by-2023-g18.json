@@ -1,0 +1,137 @@
+{
+  "id": "by-2023-g18",
+  "region": "BY",
+  "period_id": "p2023",
+  "edition": "Merkblatt Februar 2023; Richtlinie 12.09.2023",
+  "program": "VNP",
+  "code": "G18",
+  "title": "Dauerhafte Umwandlung von Ackerland in Dauergrünland auf Moorstandorten",
+  "family_id": "by-g18",
+  "summary": "Dauerhafte Umwandlung von Ackerland in Dauergrünland auf Moorstandorten.",
+  "payments": [
+    {
+      "label": "Grundprämie",
+      "amount": 3300.0,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "und Rückforderung aller für die Fläche erfolgten Zahlungen während des fünfjährigen Verpflichtungseitraums.",
+      "id": "by-2023-g18-pay-1",
+      "source_refs": [
+        "a-1ac60f0027b23e33"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "ARAB",
+      "GRAS"
+    ],
+    "jrc_practices": [
+      "peatland management"
+    ]
+  },
+  "source_documents": [
+    "doc-01"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Typisierte Mengen-/Zeitwerte dienen dem Auffinden einzelner Auflagen; alternative Bedingungen und Ausnahmen sind im Originaltext zu prüfen."
+  ],
+  "animal_types": [],
+  "animal_labels": [],
+  "requirement_ids": [
+    "req-10b5bdacdb141211",
+    "req-a9f67685d3db08f8",
+    "req-3a78ce5fe72a4c3c",
+    "req-65b02f3038d7d582",
+    "req-5250b8ec671ce4ba",
+    "req-22534d19f55644e7",
+    "req-d9dda44bbf4944f2",
+    "req-ac95afae0da3be76",
+    "req-8a67102e3731fd85",
+    "req-d9937ee98e39b78d",
+    "req-21c7e7e3fe351163",
+    "req-389cae1f777e13fa",
+    "req-d5a252f8d2a9518a",
+    "req-49d7b4d38d885c32",
+    "req-fd0cb2592bd4fb1e",
+    "req-82f59088cb86a6d1",
+    "req-437a4767db4457bb"
+  ],
+  "title_source_refs": [
+    "a-b3087d903f41f321"
+  ],
+  "code_source_refs": [
+    "a-0590c7b6a5471d41"
+  ],
+  "summary_source_refs": [
+    "a-b3087d903f41f321"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:regio_row:ARAB",
+        "capri:landuse_aggregate:GRAS"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Ackerland, Grünland. Ackerland auf Moorstandorten wird dauerhaft in Dauergrünland umgewandelt; Wiedervernässung wird nicht aus dem Moorstandort allein abgeleitet. Verwendet wird der allgemeine LandUseAgg-Code GRAS; daraus wird kein rechtlicher Dauergrünlandstatus abgeleitet.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:regio_row:ARAB",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-b3087d903f41f321"
+          ]
+        },
+        {
+          "class_id": "capri:landuse_aggregate:GRAS",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-b3087d903f41f321"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "current_code",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-b3087d903f41f321"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:G27"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Umwandlung von Ackerland in Grünland. Ackerland auf Moorstandorten wird dauerhaft in Dauergrünland umgewandelt; Wiedervernässung wird nicht aus dem Moorstandort allein abgeleitet.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:G27",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-7107ba162eaeedf9",
+            "a-b3087d903f41f321"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "current_code",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-7107ba162eaeedf9",
+        "a-b3087d903f41f321"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

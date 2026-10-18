@@ -1,0 +1,108 @@
+{
+  "id": "by-2007-z10-2012-2016",
+  "region": "BY",
+  "period_id": "p2007",
+  "edition": "20.12.2011 · Übersicht Verpflichtungszeitraum 2012–2016",
+  "program": "VNP/EA",
+  "code": "Z10",
+  "title": "Verzicht auf Mineraldünger und Pflanzenschutz auf Äckern mit bereits bestehendem organischem Düngeverbot",
+  "family_id": "vnp-arable-mineral-renunciation",
+  "summary": "Verzicht auf Mineraldünger und Pflanzenschutz auf Äckern mit bereits bestehendem organischem Düngeverbot.",
+  "payments": [
+    {
+      "label": "Fördersatz laut Maßnahmenübersicht",
+      "amount": 310,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "conditions": "",
+      "id": "by-2007-z10-2012-2016-p1",
+      "source_refs": [
+        "a-ee9263a5293c41b3"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [],
+    "jrc_practices": [
+      "Düngungsbeschränkung"
+    ]
+  },
+  "source_documents": [
+    "doc-03"
+  ],
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Diese Variante ist nur in der angehängten Maßnahmenübersicht 2012–2016 belegt; das passende vollständige Merkblatt ist nicht enthalten. Die ältere Verlängerungsbeschreibung wird nicht als identische Auflagenfassung unterstellt."
+  ],
+  "requirement_ids": [
+    "req-5329966199f69c7a"
+  ],
+  "title_source_refs": [
+    "a-83d6efb5e5f3b47a"
+  ],
+  "code_source_refs": [
+    "a-216b66712690d4af"
+  ],
+  "summary_source_refs": [
+    "a-83d6efb5e5f3b47a"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:regio_row:ARAB"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Ackerland. Der ausdrücklich verlangte Mineraldüngerverzicht betrifft Ackerflächen; zulässiger Festmist wird nicht als vollständiges Verbot organischer Düngung umgedeutet.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:regio_row:ARAB",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-83d6efb5e5f3b47a"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-83d6efb5e5f3b47a"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:F112"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Verzicht auf Mineraldünger. Der ausdrücklich verlangte Mineraldüngerverzicht betrifft Ackerflächen; zulässiger Festmist wird nicht als vollständiges Verbot organischer Düngung umgedeutet.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:F112",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-ee9263a5293c41b3",
+            "a-83d6efb5e5f3b47a"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-ee9263a5293c41b3",
+        "a-83d6efb5e5f3b47a"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

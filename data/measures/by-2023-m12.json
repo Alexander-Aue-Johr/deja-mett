@@ -1,0 +1,94 @@
+{
+  "id": "by-2023-m12",
+  "region": "BY",
+  "period_id": "p2023",
+  "edition": "Maßnahmenübersicht Dezember 2022, ergänzt durch undatierte Kombinationstabelle",
+  "program": "Moorbauernprogramm",
+  "code": "M12",
+  "title": "Bewirtschaftung von wiedervernässtem Grünland bzw. Nassgrünland",
+  "family_id": "by-m12",
+  "summary": "In der Maßnahmenübersicht genannt; Inhalt und Prämie sind dort ausdrücklich noch nicht belegt.",
+  "payments": [
+    {
+      "label": "Noch nicht belegt",
+      "amount": null,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "Die Quelle kennzeichnet diese Maßnahme ausdrücklich als „Noch nicht belegt“.",
+      "id": "by-2023-m12-pay-1",
+      "source_refs": [
+        "a-a467995509273539"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "GRAS"
+    ],
+    "jrc_practices": [
+      "peatland management"
+    ]
+  },
+  "source_documents": [
+    "doc-01"
+  ],
+  "extraction_status": "partial",
+  "status": "placeholder",
+  "quality_notes": [
+    "Die Maßnahme ist nur als geplanter Fördergegenstand benannt; keine vollständigen Förderrichtlinien oder verlässliche Prämie im Upload.",
+    "Die undatierte Kombinationstabelle S.93 verwendet einen abweichenden Kurztitel: Nutzung von nassem Grünland."
+  ],
+  "animal_types": [],
+  "animal_labels": [],
+  "requirement_ids": [],
+  "title_source_refs": [
+    "a-d7c6c9acf5dbb5a4",
+    "a-b80bdfaa38710fad",
+    "a-9e44741f5858b424"
+  ],
+  "code_source_refs": [
+    "a-d7c6c9acf5dbb5a4"
+  ],
+  "summary_source_refs": [
+    "a-d7c6c9acf5dbb5a4",
+    "a-b80bdfaa38710fad",
+    "a-9e44741f5858b424",
+    "a-a467995509273539"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [],
+      "status": "unresolved",
+      "rationale": "Die Quelle enthält nur einen noch nicht belegten beziehungsweise unvollständigen Platzhalter; es wird keine aktive landwirtschaftliche Förderleistung klassifiziert.",
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "placeholder",
+      "source_refs": [
+        "a-d7c6c9acf5dbb5a4",
+        "a-b80bdfaa38710fad",
+        "a-9e44741f5858b424"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [],
+      "status": "unresolved",
+      "rationale": "Für diesen Platzhalter fehlen aktive konkrete Förderauflagen; eine JRC-Praxis wird nicht aus dem vorgesehenen Titel erfunden.",
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "placeholder",
+      "source_refs": [
+        "a-d7c6c9acf5dbb5a4",
+        "a-b80bdfaa38710fad",
+        "a-9e44741f5858b424"
+      ]
+    }
+  ],
+  "animal_source_refs": {}
+}

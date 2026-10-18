@@ -1,0 +1,145 @@
+{
+  "id": "nw-2023-vns-5302",
+  "region": "NW",
+  "period_id": "p2023",
+  "edition": "Rahmenrichtlinien vom 12.12.2022, Anlage 1",
+  "program": "VNS",
+  "code": "5302",
+  "title": "Extensive Unternutzung von Streuobstbeständen",
+  "family_id": "nw-vns-5302",
+  "summary": "Extensive Unternutzung von Streuobstbeständen.",
+  "payments": [
+    {
+      "label": "Zusätzliche extensive Unternutzung",
+      "amount": 260,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "conditions": "Nur in Verbindung mit Paket 5301",
+      "id": "nw-2023-vns-5302-pay-1",
+      "source_refs": [
+        "a-4eb920e347e5f865",
+        "a-f32c47aaa187c662"
+      ]
+    },
+    {
+      "label": "Abzug bei bereits geltendem Pflanzenschutzmittelverbot",
+      "amount": 35,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "deduction",
+      "conditions": "Gesetzliches oder untergesetzliches Verbot besteht bereits",
+      "id": "nw-2023-vns-5302-pay-2",
+      "source_refs": [
+        "a-70aecf73c6a4c5ec",
+        "a-230bec64dd6266cf"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "ORCH",
+      "GRAS"
+    ],
+    "jrc_practices": [
+      "Extensive Unternutzung",
+      "Streuobst",
+      "Düngungsverzicht",
+      "Pflanzenschutzmittelverzicht"
+    ]
+  },
+  "source_documents": [
+    "doc-16",
+    "doc-18"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [],
+  "package_group": "orchard",
+  "requirement_ids": [
+    "req-76a9188d05940264",
+    "req-b3ce9a51fa03f85a",
+    "req-d419f20c02ca3f7f",
+    "req-806f81cfd28fd2e8",
+    "req-953acaad9b5a6c13",
+    "req-9577b68953d39cf5",
+    "req-bdb0aad493c9ba95",
+    "req-b9543cfaca68abc3",
+    "req-91b4e493cda3e8ef",
+    "req-502f0b0ec1c95b94",
+    "req-32477fe197d3244e"
+  ],
+  "title_source_refs": [
+    "a-19c27375300a8dca",
+    "a-7fa7c4b9364abfd5"
+  ],
+  "code_source_refs": [
+    "a-19c27375300a8dca",
+    "a-7fa7c4b9364abfd5"
+  ],
+  "summary_source_refs": [
+    "a-19c27375300a8dca",
+    "a-7fa7c4b9364abfd5"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:regio_row:PERM"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Dauerkulturen. Die extensive Unternutzung ist ausdrücklich an bestehende Streuobstbestände gebunden; ohne nähere Angabe wird die Art der Unternutzung nicht zusätzlich als bestimmte Flächenkultur klassifiziert.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:regio_row:PERM",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-19c27375300a8dca",
+            "a-7fa7c4b9364abfd5"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "measure_id",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-19c27375300a8dca",
+        "a-7fa7c4b9364abfd5"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:L41"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Erhalt traditioneller Obstbestände. Die extensive Unternutzung ist ausdrücklich an bestehende Streuobstbestände gebunden; ohne nähere Angabe wird die Art der Unternutzung nicht zusätzlich als bestimmte Flächenkultur klassifiziert.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:L41",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-19c27375300a8dca",
+            "a-7fa7c4b9364abfd5"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "measure_id",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-19c27375300a8dca",
+        "a-7fa7c4b9364abfd5"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

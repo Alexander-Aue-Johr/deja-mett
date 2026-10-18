@@ -1,0 +1,160 @@
+{
+  "id": "by-2007-g26-2012",
+  "region": "BY",
+  "period_id": "p2007",
+  "edition": "20.12.2011 · Verlängerung 2007–2011 bis 2013",
+  "program": "VNP/EA",
+  "code": "G26",
+  "title": "Verzicht auf jegliche Düngung und chemische Pflanzenschutzmittel als Einzelmaßnahme",
+  "family_id": "vnp-meadow-input-renunciation",
+  "summary": "Verzicht auf jegliche Düngung und chemische Pflanzenschutzmittel als Einzelmaßnahme.",
+  "payments": [
+    {
+      "label": "Fördersatz",
+      "amount": 350,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "",
+      "id": "by-2007-g26-2012-p1",
+      "source_refs": [
+        "a-bcb706b789d27080",
+        "a-81a856f74750c22f"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [],
+    "jrc_practices": [
+      "Düngungsbeschränkung"
+    ]
+  },
+  "source_documents": [
+    "doc-02"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [],
+  "requirement_ids": [
+    "req-5f637a10c1272e86",
+    "req-b514f2231b2d41be",
+    "req-97ac654f4898e66a",
+    "req-d599b5990393f5e3",
+    "req-11f88d54f167a600",
+    "req-90ca0ffb03baebb7",
+    "req-d3fea71c02148d51",
+    "req-4473dd616954caf4",
+    "req-6743c23b928519e6",
+    "req-9f3ac7be8c296734",
+    "req-a29cce4be6801629",
+    "req-104fe76c14c6df3e",
+    "req-444fa9e296885c3f",
+    "req-c6cebd1c376d4b7f",
+    "req-2798a01ae565c27d",
+    "req-a885a43ac449b9eb",
+    "req-9d7fd8aa28f61a7f",
+    "req-34dcc541b55ba270",
+    "req-98ad8c780fad9afe",
+    "req-a314633f5788d69e",
+    "req-27c2c6c1aea99a21",
+    "req-527c75a619167384",
+    "req-a20994ca021eb46f",
+    "req-fe9dcac4f1bee00c",
+    "req-d2fc4bbf727d1e9f",
+    "req-a36a42fbef461692",
+    "req-3497828085094f07",
+    "req-bf2acd8d25960959",
+    "req-9375d303e81a2aed",
+    "req-7822bd04bc2b8443",
+    "req-7cc3c5cec2bbccd7",
+    "req-cdb32a0f70eacf79",
+    "req-7b1e84238b9051b0",
+    "req-07315e10cc8d2d97",
+    "req-ae2b1010c7a79468",
+    "req-3f3b5f927b06d625",
+    "req-9c75e80a2e3c6085",
+    "req-c0af26b4cd19e403",
+    "req-bc470821d5923b3a",
+    "req-7eab314885e33be9",
+    "req-e350212e366d5a4d"
+  ],
+  "title_source_refs": [
+    "a-b2b932fd66fb9c71"
+  ],
+  "code_source_refs": [
+    "a-2fc53c3fef72433c"
+  ],
+  "summary_source_refs": [
+    "a-b2b932fd66fb9c71"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:landuse_aggregate:GRAS"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Grünland. Der Düngungsverzicht betrifft Wiesenbewirtschaftung; die getrennten Klassen für Mineral- und Wirtschaftsdüngerausbringung erhalten mögliche Nachbeweidung. Verwendet wird der allgemeine LandUseAgg-Code GRAS; daraus wird kein rechtlicher Dauergrünlandstatus abgeleitet.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:landuse_aggregate:GRAS",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-03a10400dde54c8d",
+            "a-81a856f74750c22f",
+            "a-b2b932fd66fb9c71"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-03a10400dde54c8d",
+        "a-81a856f74750c22f",
+        "a-b2b932fd66fb9c71"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:F112",
+        "jrc:F113"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Verzicht auf Mineraldünger, Verzicht auf die Ausbringung von Wirtschaftsdünger. Der Düngungsverzicht betrifft Wiesenbewirtschaftung; die getrennten Klassen für Mineral- und Wirtschaftsdüngerausbringung erhalten mögliche Nachbeweidung.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:F112",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-aab4b7abe1a294eb",
+            "a-b2b932fd66fb9c71"
+          ]
+        },
+        {
+          "class_id": "jrc:F113",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-aab4b7abe1a294eb",
+            "a-b2b932fd66fb9c71"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-aab4b7abe1a294eb",
+        "a-b2b932fd66fb9c71"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

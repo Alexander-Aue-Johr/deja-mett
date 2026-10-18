@@ -1,0 +1,123 @@
+{
+  "id": "by-2023-q24",
+  "region": "BY",
+  "period_id": "p2023",
+  "edition": "Merkblatt Februar 2023; Richtlinie 12.09.2023",
+  "program": "VNP",
+  "code": "Q24",
+  "title": "Lerchenfenster",
+  "family_id": "by-q24",
+  "summary": "Lerchenfenster.",
+  "payments": [
+    {
+      "label": "Zusatzprämie",
+      "amount": 50.0,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "conditions": "",
+      "id": "by-2023-q24-pay-1",
+      "source_refs": [
+        "a-314674221a287206",
+        "a-2efa59aee199304f"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [],
+    "jrc_practices": [
+      "biodiversity habitat"
+    ]
+  },
+  "source_documents": [
+    "doc-01"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Typisierte Mengen-/Zeitwerte dienen dem Auffinden einzelner Auflagen; alternative Bedingungen und Ausnahmen sind im Originaltext zu prüfen."
+  ],
+  "animal_types": [],
+  "animal_labels": [],
+  "requirement_ids": [
+    "req-e0b361251dcc1a1b",
+    "req-7e247be7ea1a663f",
+    "req-de8d5354f36688d9",
+    "req-9d504c5f855aa625",
+    "req-21c7e7e3fe351163",
+    "req-389cae1f777e13fa",
+    "req-d5a252f8d2a9518a",
+    "req-49d7b4d38d885c32",
+    "req-fd0cb2592bd4fb1e",
+    "req-82f59088cb86a6d1",
+    "req-437a4767db4457bb"
+  ],
+  "title_source_refs": [
+    "a-18dfb686620829c8"
+  ],
+  "code_source_refs": [
+    "a-18dfb686620829c8"
+  ],
+  "summary_source_refs": [
+    "a-18dfb686620829c8"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:regio_row:ARAB"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Ackerland. Die Maßnahme verlangt Lerchenfenster als gezielte Habitatstruktur im Acker.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:regio_row:ARAB",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-09e91b0275d704df",
+            "a-18dfb686620829c8"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "current_code",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-09e91b0275d704df",
+        "a-18dfb686620829c8"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:Z18"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Sonstige gezielte Bewirtschaftungsmaßnahmen für Wildtiere. Die Maßnahme verlangt Lerchenfenster als gezielte Habitatstruktur im Acker.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:Z18",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-383e2c317e72326b",
+            "a-18dfb686620829c8"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "current_code",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-383e2c317e72326b",
+        "a-18dfb686620829c8"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

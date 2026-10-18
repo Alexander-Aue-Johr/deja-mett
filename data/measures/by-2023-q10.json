@@ -1,0 +1,126 @@
+{
+  "id": "by-2023-q10",
+  "region": "BY",
+  "period_id": "p2023",
+  "edition": "Merkblatt Februar 2023; Richtlinie 12.09.2023",
+  "program": "VNP",
+  "code": "Q10",
+  "title": "Verwendung von Motormähern",
+  "family_id": "by-q10",
+  "summary": "Verwendung von Motormähern.",
+  "payments": [
+    {
+      "label": "Zusatzprämie",
+      "amount": 290.0,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "conditions": "",
+      "id": "by-2023-q10-pay-1",
+      "source_refs": [
+        "a-20d52180f06f75b4",
+        "a-46e0801bb42399c0"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "GRAS"
+    ],
+    "jrc_practices": []
+  },
+  "source_documents": [
+    "doc-01"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Typisierte Mengen-/Zeitwerte dienen dem Auffinden einzelner Auflagen; alternative Bedingungen und Ausnahmen sind im Originaltext zu prüfen."
+  ],
+  "animal_types": [],
+  "animal_labels": [],
+  "requirement_ids": [
+    "req-c20cb327922d9102",
+    "req-39f8a318c6619d49",
+    "req-34ceedcffacf4794",
+    "req-73465525c29732c2",
+    "req-04252f96b54d58bc",
+    "req-21c7e7e3fe351163",
+    "req-389cae1f777e13fa",
+    "req-d5a252f8d2a9518a",
+    "req-98895023e2de1dbd",
+    "req-64222810c85e5843",
+    "req-49d7b4d38d885c32",
+    "req-fd0cb2592bd4fb1e",
+    "req-82f59088cb86a6d1",
+    "req-437a4767db4457bb"
+  ],
+  "title_source_refs": [
+    "a-11776877ef14bab1"
+  ],
+  "code_source_refs": [
+    "a-11776877ef14bab1"
+  ],
+  "summary_source_refs": [
+    "a-11776877ef14bab1"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:landuse_aggregate:GRAS"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Grünland. Die Zusatzleistung verlangt spezielle Mäh- oder Mähgutbergungstechnik beziehungsweise Handarbeit nach dem Schnitt. Verwendet wird der allgemeine LandUseAgg-Code GRAS; daraus wird kein rechtlicher Dauergrünlandstatus abgeleitet.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:landuse_aggregate:GRAS",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-e0c8f813e91f0c3b",
+            "a-11776877ef14bab1"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "current_code",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-e0c8f813e91f0c3b",
+        "a-11776877ef14bab1"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:G223"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Sonstige Mahdauflagen einschließlich Technik und Altgrasanteilen. Die Zusatzleistung verlangt spezielle Mäh- oder Mähgutbergungstechnik beziehungsweise Handarbeit nach dem Schnitt.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:G223",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-e0c8f813e91f0c3b",
+            "a-11776877ef14bab1"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "current_code",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-e0c8f813e91f0c3b",
+        "a-11776877ef14bab1"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

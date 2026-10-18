@@ -1,0 +1,134 @@
+{
+  "id": "by-2007-zw5-2012",
+  "region": "BY",
+  "period_id": "p2007",
+  "edition": "20.12.2011 · Verlängerung 2007–2011 bis 2013",
+  "program": "VNP/EA",
+  "code": "ZW5",
+  "title": "Naturschonende standortspezifische Wiesenbewirtschaftung – Erschwernisstufe 5",
+  "family_id": "by-zw5",
+  "summary": "Naturschonende standortspezifische Wiesenbewirtschaftung – Erschwernisstufe 5.",
+  "payments": [
+    {
+      "label": "Fördersatz",
+      "amount": 300,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "conditions": "",
+      "id": "by-2007-zw5-2012-p1",
+      "source_refs": [
+        "a-8b92d0b5235ff270",
+        "a-e6378c99c5317a16"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "GRAS"
+    ],
+    "jrc_practices": []
+  },
+  "source_documents": [
+    "doc-02"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [],
+  "requirement_ids": [
+    "req-ba7e21d453be66eb",
+    "req-ec8af4971f8df0db",
+    "req-a66a65720806533d",
+    "req-3ec1c426da385151",
+    "req-d0d8e04fc6c64e1c",
+    "req-11f88d54f167a600",
+    "req-90ca0ffb03baebb7",
+    "req-d3fea71c02148d51",
+    "req-4473dd616954caf4",
+    "req-6743c23b928519e6",
+    "req-9f3ac7be8c296734",
+    "req-a29cce4be6801629",
+    "req-104fe76c14c6df3e",
+    "req-444fa9e296885c3f",
+    "req-c6cebd1c376d4b7f",
+    "req-2798a01ae565c27d",
+    "req-a885a43ac449b9eb",
+    "req-9d7fd8aa28f61a7f",
+    "req-34dcc541b55ba270",
+    "req-98ad8c780fad9afe",
+    "req-a314633f5788d69e",
+    "req-27c2c6c1aea99a21",
+    "req-527c75a619167384",
+    "req-a20994ca021eb46f",
+    "req-fe9dcac4f1bee00c",
+    "req-d2fc4bbf727d1e9f",
+    "req-a36a42fbef461692",
+    "req-3497828085094f07",
+    "req-bf2acd8d25960959",
+    "req-9375d303e81a2aed",
+    "req-7822bd04bc2b8443",
+    "req-7cc3c5cec2bbccd7",
+    "req-cdb32a0f70eacf79",
+    "req-7b1e84238b9051b0",
+    "req-07315e10cc8d2d97",
+    "req-ae2b1010c7a79468",
+    "req-3f3b5f927b06d625",
+    "req-9c75e80a2e3c6085",
+    "req-c0af26b4cd19e403",
+    "req-bc470821d5923b3a",
+    "req-7eab314885e33be9",
+    "req-e350212e366d5a4d"
+  ],
+  "title_source_refs": [
+    "a-592e6bcaed096712"
+  ],
+  "code_source_refs": [
+    "a-8b92d0b5235ff270"
+  ],
+  "summary_source_refs": [
+    "a-592e6bcaed096712"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:landuse_aggregate:GRAS"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Grünland. Der ausgewiesene Lebensraum bestimmt den landwirtschaftlichen Anwendungsbereich dieser Zusatzleistung. Verwendet wird der allgemeine LandUseAgg-Code GRAS; daraus wird kein rechtlicher Dauergrünlandstatus abgeleitet.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:landuse_aggregate:GRAS",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-592e6bcaed096712"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-592e6bcaed096712"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [],
+      "status": "unresolved",
+      "rationale": "Die konkrete standortspezifische Auflage wird erst im individuellen Bewertungsblatt der Naturschutzbehörde festgelegt; eine Erschwernisstufe allein belegt keine bestimmte JRC-Praxis.",
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "source_refs": [
+        "a-592e6bcaed096712"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

@@ -1,0 +1,123 @@
+{
+  "id": "by-2023-q01",
+  "region": "BY",
+  "period_id": "p2023",
+  "edition": "Merkblatt Februar 2023; Richtlinie 12.09.2023",
+  "program": "VNP",
+  "code": "Q01",
+  "title": "Reduzierte Ansaatdichte (Reihenabstand mind. 20 cm)",
+  "family_id": "by-q01",
+  "summary": "Reduzierte Ansaatdichte (Reihenabstand mind. 20 cm).",
+  "payments": [
+    {
+      "label": "Zusatzprämie",
+      "amount": 90.0,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "conditions": "",
+      "id": "by-2023-q01-pay-1",
+      "source_refs": [
+        "a-e6b7c7acaf353a16",
+        "a-73455494f7e8ce31"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [],
+    "jrc_practices": [
+      "biodiversity habitat"
+    ]
+  },
+  "source_documents": [
+    "doc-01"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Typisierte Mengen-/Zeitwerte dienen dem Auffinden einzelner Auflagen; alternative Bedingungen und Ausnahmen sind im Originaltext zu prüfen."
+  ],
+  "animal_types": [],
+  "animal_labels": [],
+  "requirement_ids": [
+    "req-a60c87d239603f46",
+    "req-566aee621fd2291c",
+    "req-8a35a1afc295a35b",
+    "req-841c89e7a2ee102e",
+    "req-21c7e7e3fe351163",
+    "req-389cae1f777e13fa",
+    "req-d5a252f8d2a9518a",
+    "req-49d7b4d38d885c32",
+    "req-fd0cb2592bd4fb1e",
+    "req-82f59088cb86a6d1",
+    "req-437a4767db4457bb"
+  ],
+  "title_source_refs": [
+    "a-9375b8ce2a659f41"
+  ],
+  "code_source_refs": [
+    "a-f58adcfc84d41ec5"
+  ],
+  "summary_source_refs": [
+    "a-9375b8ce2a659f41"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:regio_row:ARAB"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Ackerland. Der verringerte Saatbesatz mit mindestens 20 Zentimetern Reihenabstand ist eine Artenschutzpraxis; er wird nicht als erhöhte Saatmenge eingeordnet.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:regio_row:ARAB",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-b98a3646d935540e",
+            "a-9375b8ce2a659f41"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "current_code",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-b98a3646d935540e",
+        "a-9375b8ce2a659f41"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:Z18"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Sonstige gezielte Bewirtschaftungsmaßnahmen für Wildtiere. Der verringerte Saatbesatz mit mindestens 20 Zentimetern Reihenabstand ist eine Artenschutzpraxis; er wird nicht als erhöhte Saatmenge eingeordnet.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:Z18",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-e2002e065a958739",
+            "a-9375b8ce2a659f41"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "current_code",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-e2002e065a958739",
+        "a-9375b8ce2a659f41"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

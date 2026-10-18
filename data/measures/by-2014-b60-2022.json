@@ -1,0 +1,127 @@
+{
+  "id": "by-2014-b60-2022",
+  "region": "BY",
+  "period_id": "p2014",
+  "edition": "23.12.2021 · Richtlinie ab 01.01.2022",
+  "program": "KULAP",
+  "code": "B60",
+  "title": "Sommerweidehaltung (Weideprämie)",
+  "family_id": "summer-grazing",
+  "summary": "Sommerweidehaltung (Weideprämie).",
+  "payments": [
+    {
+      "label": "Fördersatz im fehlenden Merkblatt B60",
+      "amount": null,
+      "currency": "EUR",
+      "unit": "gv",
+      "basis": "animal",
+      "period": "year",
+      "kind": "base",
+      "conditions": "",
+      "id": "by-2014-b60-2022-p1",
+      "source_refs": [
+        "a-1621d70b207eb229"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "GRAS"
+    ],
+    "jrc_practices": [
+      "Extensive Beweidung"
+    ]
+  },
+  "source_documents": [
+    "doc-03"
+  ],
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Richtlinientext vorhanden; das dazugehörige aktuelle Spezialmerkblatt fehlt in der Dateiauswahl. Keine Übernahme eines Fördersatzes allein aus einer älteren Anlage."
+  ],
+  "animal_types": [
+    "cattle"
+  ],
+  "animal_labels": [
+    "Rind"
+  ],
+  "requirement_ids": [
+    "req-a09a92790b49d20c",
+    "req-a06dad3c94508746",
+    "req-0c9ab274244f848d",
+    "req-53281da72e202f4c",
+    "req-8a8780c3acda6465"
+  ],
+  "title_source_refs": [
+    "a-4ad11be1168498a7"
+  ],
+  "code_source_refs": [
+    "a-15623a1454c18b28"
+  ],
+  "summary_source_refs": [
+    "a-4ad11be1168498a7"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:regio_row:CATT"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Rinder. Die Förderung unterstützt Sommerweidehaltung der in den positiven Förderbestimmungen benannten Rinder.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:regio_row:CATT",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-ead572abbf1fa624",
+            "a-7c34c33211fd9f12",
+            "a-4ad11be1168498a7"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-ead572abbf1fa624",
+        "a-7c34c33211fd9f12",
+        "a-4ad11be1168498a7"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:G11"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Verpflichtende Beweidung oder Mindestweidezeit. Die Förderung unterstützt Sommerweidehaltung der in den positiven Förderbestimmungen benannten Rinder.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:G11",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-4ad11be1168498a7"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-4ad11be1168498a7"
+      ]
+    }
+  ],
+  "animal_source_refs": {
+    "cattle": [
+      "a-ead572abbf1fa624",
+      "a-7c34c33211fd9f12"
+    ]
+  },
+  "status": "recorded"
+}

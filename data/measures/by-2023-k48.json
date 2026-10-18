@@ -1,0 +1,134 @@
+{
+  "id": "by-2023-k48",
+  "region": "BY",
+  "period_id": "p2023",
+  "edition": "Merkblatt Februar 2023; Richtlinie 12.09.2023",
+  "program": "KULAP",
+  "code": "K48",
+  "title": "Winterbegrünung mit wildtiergerechten Saaten",
+  "family_id": "winter-wildlife-cover",
+  "summary": "Winterbegrünung mit wildtiergerechten Saaten.",
+  "payments": [
+    {
+      "label": "Grundprämie",
+      "amount": 80.0,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "",
+      "id": "by-2023-k48-pay-1",
+      "source_refs": [
+        "a-f6c7431fe76a7f91",
+        "a-4d9f168a59da12fb"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "ARAB"
+    ],
+    "jrc_practices": [
+      "reduced pesticide use",
+      "cover crops"
+    ]
+  },
+  "source_documents": [
+    "doc-01"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Typisierte Mengen-/Zeitwerte dienen dem Auffinden einzelner Auflagen; alternative Bedingungen und Ausnahmen sind im Originaltext zu prüfen."
+  ],
+  "animal_types": [],
+  "animal_labels": [],
+  "requirement_ids": [
+    "req-2a3a0c2d301c4394",
+    "req-723fc3caa533d625",
+    "req-1ac8ef3bf9b4a5e7",
+    "req-e65cb3000040c9da",
+    "req-6db93e1cb46664ba",
+    "req-bd3ceb0435883583",
+    "req-aa41b4ce42831ed0",
+    "req-03838624645bc859",
+    "req-1894ff8e3a637547",
+    "req-c005b6235c6ba544",
+    "req-0f0aa4a603d54fe8",
+    "req-4ff34d2f360363c2",
+    "req-31a1022aa346f268",
+    "req-accb67421e3c37fb",
+    "req-96279808135507c9",
+    "req-49d7b4d38d885c32",
+    "req-fd0cb2592bd4fb1e",
+    "req-82f59088cb86a6d1",
+    "req-437a4767db4457bb"
+  ],
+  "title_source_refs": [
+    "a-c2636990f7d13f8f"
+  ],
+  "code_source_refs": [
+    "a-c2636990f7d13f8f"
+  ],
+  "summary_source_refs": [
+    "a-c2636990f7d13f8f"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:regio_row:ARAB"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Ackerland. Die belegte Praxis ist eine über Winter beizubehaltende Zwischenbegrünung auf Ackerflächen.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:regio_row:ARAB",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-a9134a5a1b9531f8",
+            "a-c2636990f7d13f8f"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-a9134a5a1b9531f8",
+        "a-c2636990f7d13f8f"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:S232"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Winterbegrünung durch Zwischenfrüchte. Die belegte Praxis ist eine über Winter beizubehaltende Zwischenbegrünung auf Ackerflächen.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:S232",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-ef00c53405a552f9",
+            "a-c2636990f7d13f8f"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-ef00c53405a552f9",
+        "a-c2636990f7d13f8f"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

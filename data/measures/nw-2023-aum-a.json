@@ -1,0 +1,161 @@
+{
+  "id": "nw-2023-aum-a",
+  "region": "NW",
+  "period_id": "p2023",
+  "edition": "Stand 24.04.2025; PDF-Fassung gültig bis 03.03.2026",
+  "program": "AUM",
+  "code": "A",
+  "title": "Anbau vielfältiger Kulturen mit großkörnigen Leguminosen",
+  "family_id": "nw-vielfaeltige-kulturen",
+  "summary": "Anbau vielfältiger Kulturen mit großkörnigen Leguminosen auf der gesamten Ackerfläche des Betriebes.",
+  "payments": [
+    {
+      "label": "Jährliche Flächenprämie",
+      "amount": 55,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "",
+      "id": "nw-2023-aum-a-pay-1",
+      "source_refs": [
+        "a-2c2d72068801e88f"
+      ]
+    },
+    {
+      "label": "Bei gleichzeitiger Ökoförderung",
+      "amount": 25,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Ökologische Produktionsverfahren",
+      "id": "nw-2023-aum-a-pay-2",
+      "source_refs": [
+        "a-2c2d72068801e88f"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "ARAB"
+    ],
+    "jrc_practices": [
+      "vielfältige Fruchtfolge",
+      "Leguminosenanbau"
+    ]
+  },
+  "source_documents": [
+    "doc-13",
+    "doc-15"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Die mitgelieferte PDF-Fassung nennt „Gültig bis: 03.03.2026“; sie wird als historischer Quellenstand dargestellt."
+  ],
+  "requirement_ids": [
+    "req-5584cabc237c9742",
+    "req-6b8fe6d4a1461165",
+    "req-bda3f638b683b641",
+    "req-2fe1e30aa3241d48",
+    "req-28116cd72d984005",
+    "req-b3a330e0bf7502c7",
+    "req-8484d7cc0b683199",
+    "req-71c22e3ab3c0e3fa",
+    "req-4216c06c209a8acb",
+    "req-720825fc81907c9a",
+    "req-af0f42bc76b09a33",
+    "req-47d567547874b815",
+    "req-caf95ef73ef049c5",
+    "req-bf4f92ea0178e825",
+    "req-bd03ea40b83bdee6",
+    "req-b610ac86e6d07025",
+    "req-3677e066f1293774",
+    "req-6cd6b6b52433bce0",
+    "req-b2e6b858c8d2fec4",
+    "req-beddd986a7bf2d1b",
+    "req-2c342f133b8f2af5",
+    "req-5eb54441f71b85c5",
+    "req-4e062bd426927105",
+    "req-b143508169efd92b"
+  ],
+  "title_source_refs": [
+    "a-23749c4420937b46"
+  ],
+  "code_source_refs": [
+    "a-23749c4420937b46"
+  ],
+  "summary_source_refs": [
+    "a-8d6da21f9746368d"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:regio_row:ARAB"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Ackerland. Vorgeschrieben sind jährliche Kulturartendiversifizierung im Ackerbau und ein Leguminosenanteil; ein Fruchtwechsel auf derselben Einzelfläche wird nicht daraus abgeleitet.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:regio_row:ARAB",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-6521c1a3beed125f",
+            "a-23749c4420937b46"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "measure_id",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-6521c1a3beed125f",
+        "a-23749c4420937b46"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:R14",
+        "jrc:R121"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Kulturartendiversifizierung im Betrieb, Anbau stickstoffbindender oder proteinreicher Kulturen. Vorgeschrieben sind jährliche Kulturartendiversifizierung im Ackerbau und ein Leguminosenanteil; ein Fruchtwechsel auf derselben Einzelfläche wird nicht daraus abgeleitet.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:R14",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-9439975ea35e0532",
+            "a-23749c4420937b46"
+          ]
+        },
+        {
+          "class_id": "jrc:R121",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-1d6a20bd1951b900",
+            "a-23749c4420937b46"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "measure_id",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-9439975ea35e0532",
+        "a-23749c4420937b46",
+        "a-1d6a20bd1951b900"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

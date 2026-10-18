@@ -1,0 +1,200 @@
+{
+  "id": "by-2023-g31",
+  "region": "BY",
+  "period_id": "p2023",
+  "edition": "Merkblatt Februar 2023; Richtlinie 12.09.2023",
+  "program": "VNP",
+  "code": "G31",
+  "title": "Beweidung durch Schafe, Rinder einschl. Wasserbüffel, Pferde einschl. Esel oder Kamelartige",
+  "family_id": "vnp-extensive-pasture",
+  "summary": "Beweidung durch Schafe, Rinder einschl. Wasserbüffel, Pferde einschl. Esel oder Kamelartige.",
+  "payments": [
+    {
+      "label": "Grundprämie",
+      "amount": 440,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "",
+      "id": "by-2023-g31-pay-1",
+      "source_refs": [
+        "a-cf3220644d4eaa38"
+      ]
+    },
+    {
+      "label": "VNP-Prämie bei Öko-Kombination",
+      "amount": 340,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Bei Kombination mit KULAP B10/O10; dies ist nur der VNP-Anteil, nicht die Gesamtprämie.",
+      "id": "by-2023-g31-pay-2",
+      "source_refs": [
+        "a-d2cc1a9a61949a6d"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "GRAS"
+    ],
+    "jrc_practices": [
+      "reduced pesticide use",
+      "reduced fertilisation",
+      "extensive grazing"
+    ]
+  },
+  "source_documents": [
+    "doc-01"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Typisierte Mengen-/Zeitwerte dienen dem Auffinden einzelner Auflagen; alternative Bedingungen und Ausnahmen sind im Originaltext zu prüfen."
+  ],
+  "animal_types": [
+    "sheep",
+    "cattle",
+    "horse",
+    "donkey",
+    "buffalo",
+    "camel"
+  ],
+  "animal_labels": [
+    "Schaf",
+    "Rind",
+    "Pferd",
+    "Esel",
+    "Wasserbüffel",
+    "Kamelartige"
+  ],
+  "requirement_ids": [
+    "req-6e8370d7831b5eb9",
+    "req-6ad9b31b414f6fe6",
+    "req-6add5cec4d6544d6",
+    "req-4f6d6e14984fcc0e",
+    "req-bc342aa4b2fd4bec",
+    "req-230f4ebbd265d6b4",
+    "req-7ad23d4fb4503267",
+    "req-e36ceda9592e0597",
+    "req-21c7e7e3fe351163",
+    "req-389cae1f777e13fa",
+    "req-d5a252f8d2a9518a",
+    "req-49d7b4d38d885c32",
+    "req-fd0cb2592bd4fb1e",
+    "req-82f59088cb86a6d1",
+    "req-437a4767db4457bb"
+  ],
+  "title_source_refs": [
+    "a-4e3ef5128c927e8b"
+  ],
+  "code_source_refs": [
+    "a-2bdb81ca1b60d625"
+  ],
+  "summary_source_refs": [
+    "a-4e3ef5128c927e8b"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:landuse_aggregate:GRAS",
+        "capri:regio_row:SHEP",
+        "capri:regio_row:CATT",
+        "capri:regio_row:BUFF",
+        "capri:regio_row:EUQI"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Grünland, Schafe, Rinder, Büffel, Pferdeartige einschließlich Esel. Die belegte Leistung ist extensive Beweidung; konkrete Tierarten werden nur aus der positiven Artenangabe der jeweiligen Maßnahmenfassung ergänzt. Verwendet wird der allgemeine LandUseAgg-Code GRAS; daraus wird kein rechtlicher Dauergrünlandstatus abgeleitet.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:landuse_aggregate:GRAS",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-42a06cfb9f3ccb05",
+            "a-4e3ef5128c927e8b"
+          ]
+        },
+        {
+          "class_id": "capri:regio_row:SHEP",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-4e3ef5128c927e8b"
+          ]
+        },
+        {
+          "class_id": "capri:regio_row:CATT",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-4e3ef5128c927e8b"
+          ]
+        },
+        {
+          "class_id": "capri:regio_row:BUFF",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-4e3ef5128c927e8b"
+          ]
+        },
+        {
+          "class_id": "capri:regio_row:EUQI",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-4e3ef5128c927e8b"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-42a06cfb9f3ccb05",
+        "a-4e3ef5128c927e8b"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:G11"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Verpflichtende Beweidung oder Mindestweidezeit. Die belegte Leistung ist extensive Beweidung; konkrete Tierarten werden nur aus der positiven Artenangabe der jeweiligen Maßnahmenfassung ergänzt.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:G11",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-b3471690db511f6f",
+            "a-4e3ef5128c927e8b"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-b3471690db511f6f",
+        "a-4e3ef5128c927e8b"
+      ]
+    }
+  ],
+  "animal_source_refs": {
+    "sheep": [
+      "a-b3471690db511f6f"
+    ],
+    "cattle": [
+      "a-b3471690db511f6f"
+    ],
+    "horse": [
+      "a-b3471690db511f6f"
+    ]
+  },
+  "status": "recorded"
+}

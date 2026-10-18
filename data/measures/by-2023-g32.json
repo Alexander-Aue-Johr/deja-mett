@@ -1,0 +1,145 @@
+{
+  "id": "by-2023-g32",
+  "region": "BY",
+  "period_id": "p2023",
+  "edition": "Merkblatt Februar 2023; Richtlinie 12.09.2023",
+  "program": "VNP",
+  "code": "G32",
+  "title": "Beweidung durch Rinder auf Almen/Alpen",
+  "family_id": "vnp-alpine-pasture",
+  "summary": "Beweidung durch Rinder auf Almen/Alpen.",
+  "payments": [
+    {
+      "label": "Grundprämie",
+      "amount": 180.0,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "",
+      "id": "by-2023-g32-pay-1",
+      "source_refs": [
+        "a-1ea9beaf3f52f8ea",
+        "a-c69ac0c168d0e62d"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "GRAS"
+    ],
+    "jrc_practices": [
+      "reduced pesticide use",
+      "reduced fertilisation",
+      "extensive grazing"
+    ]
+  },
+  "source_documents": [
+    "doc-01"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Typisierte Mengen-/Zeitwerte dienen dem Auffinden einzelner Auflagen; alternative Bedingungen und Ausnahmen sind im Originaltext zu prüfen."
+  ],
+  "animal_types": [
+    "cattle"
+  ],
+  "animal_labels": [
+    "Rind"
+  ],
+  "requirement_ids": [
+    "req-bc0fadae9df5fc00",
+    "req-31f218a059606851",
+    "req-0ccd26f42de072d2",
+    "req-fdae96cca71b240f",
+    "req-9115858679912698",
+    "req-bf18585ffb16e667",
+    "req-2b6ba4a71eaa8206",
+    "req-4d8d6c8e2bf59d10",
+    "req-21c7e7e3fe351163",
+    "req-389cae1f777e13fa",
+    "req-d5a252f8d2a9518a",
+    "req-49d7b4d38d885c32",
+    "req-fd0cb2592bd4fb1e",
+    "req-82f59088cb86a6d1",
+    "req-437a4767db4457bb"
+  ],
+  "title_source_refs": [
+    "a-193257898042c669"
+  ],
+  "code_source_refs": [
+    "a-193257898042c669"
+  ],
+  "summary_source_refs": [
+    "a-193257898042c669"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:landuse_aggregate:GRAS",
+        "capri:regio_row:CATT"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Grünland, Rinder. Die Maßnahme verlangt Rinderbeweidung auf Almen beziehungsweise Alpen. Verwendet wird der allgemeine LandUseAgg-Code GRAS; daraus wird kein rechtlicher Dauergrünlandstatus abgeleitet.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:landuse_aggregate:GRAS",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-193257898042c669"
+          ]
+        },
+        {
+          "class_id": "capri:regio_row:CATT",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-193257898042c669"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-193257898042c669"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:G11"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Verpflichtende Beweidung oder Mindestweidezeit. Die Maßnahme verlangt Rinderbeweidung auf Almen beziehungsweise Alpen.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:G11",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-dd62b78f28ab2513",
+            "a-193257898042c669"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-dd62b78f28ab2513",
+        "a-193257898042c669"
+      ]
+    }
+  ],
+  "animal_source_refs": {
+    "cattle": [
+      "a-dd62b78f28ab2513"
+    ]
+  },
+  "status": "recorded"
+}

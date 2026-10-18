@@ -1,0 +1,134 @@
+{
+  "id": "by-2023-k50",
+  "region": "BY",
+  "period_id": "p2023",
+  "edition": "Merkblatt Februar 2023; Richtlinie 12.09.2023",
+  "program": "KULAP",
+  "code": "K50",
+  "title": "Erosionsschutzstreifen",
+  "family_id": "by-k50",
+  "summary": "Erosionsschutzstreifen.",
+  "payments": [
+    {
+      "label": "Grundprämie",
+      "amount": 800.0,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "",
+      "id": "by-2023-k50-pay-1",
+      "source_refs": [
+        "a-1f5beaad3986d977",
+        "a-7214841ac214ed03"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [],
+    "jrc_practices": [
+      "reduced pesticide use",
+      "reduced fertilisation",
+      "buffer strips",
+      "biodiversity habitat"
+    ]
+  },
+  "source_documents": [
+    "doc-01"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Typisierte Mengen-/Zeitwerte dienen dem Auffinden einzelner Auflagen; alternative Bedingungen und Ausnahmen sind im Originaltext zu prüfen."
+  ],
+  "animal_types": [],
+  "animal_labels": [],
+  "requirement_ids": [
+    "req-b7c7946bfad03ca8",
+    "req-be7601a3179b31c4",
+    "req-6c0165cbcb59984d",
+    "req-03bba3930b7603d8",
+    "req-51deece30c6b6a28",
+    "req-d03dfa4d3b2c2675",
+    "req-1fbf1af6846443ca",
+    "req-1b94962bf0c1fbcf",
+    "req-ec05a72db160cf6a",
+    "req-c7642ee78310d907",
+    "req-1e0379ee0672bbeb",
+    "req-9f8a9c6785f90858",
+    "req-a57378c748bc72fc",
+    "req-4ff34d2f360363c2",
+    "req-2c6f58ed90213e83",
+    "req-accb67421e3c37fb",
+    "req-96279808135507c9",
+    "req-49d7b4d38d885c32",
+    "req-fd0cb2592bd4fb1e",
+    "req-82f59088cb86a6d1",
+    "req-437a4767db4457bb"
+  ],
+  "title_source_refs": [
+    "a-8e40e83241426c64"
+  ],
+  "code_source_refs": [
+    "a-8e40e83241426c64"
+  ],
+  "summary_source_refs": [
+    "a-8e40e83241426c64"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:regio_row:ARAB"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Ackerland. Auf Acker werden begrünte Streifen gegen Bodenerosion angelegt beziehungsweise erhalten.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:regio_row:ARAB",
+          "evidence_selection": "measure_title_and_context",
+          "source_refs": [
+            "a-8e40e83241426c64"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "current_code",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-8e40e83241426c64"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:L222"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Pufferstreifen gegen Bodenerosion. Auf Acker werden begrünte Streifen gegen Bodenerosion angelegt beziehungsweise erhalten.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:L222",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-7a8ce12127602720",
+            "a-8e40e83241426c64"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "current_code",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-7a8ce12127602720",
+        "a-8e40e83241426c64"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

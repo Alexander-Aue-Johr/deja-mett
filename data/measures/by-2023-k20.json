@@ -1,0 +1,137 @@
+{
+  "id": "by-2023-k20",
+  "region": "BY",
+  "period_id": "p2023",
+  "edition": "Merkblatt Februar 2023; Richtlinie 12.09.2023",
+  "program": "KULAP",
+  "code": "K20",
+  "title": "Mahd von Steilhangwiesen",
+  "family_id": "steep-meadow-mowing",
+  "summary": "Mahd von Steilhangwiesen.",
+  "payments": [
+    {
+      "label": "30–49 % Steigung",
+      "amount": 450,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "30–49 % Steigung",
+      "id": "by-2023-k20-pay-1",
+      "source_refs": [
+        "a-51f8d178c0d8afa1"
+      ]
+    },
+    {
+      "label": "ab 50 % Steigung",
+      "amount": 650,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "ab 50 % Steigung",
+      "id": "by-2023-k20-pay-2",
+      "source_refs": [
+        "a-d022aec1c79b0216"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "GRAS"
+    ],
+    "jrc_practices": [
+      "extensive grazing"
+    ]
+  },
+  "source_documents": [
+    "doc-01"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Typisierte Mengen-/Zeitwerte dienen dem Auffinden einzelner Auflagen; alternative Bedingungen und Ausnahmen sind im Originaltext zu prüfen."
+  ],
+  "animal_types": [],
+  "animal_labels": [],
+  "requirement_ids": [
+    "req-ed65928edb59e398",
+    "req-b4c5f73613c8ff76",
+    "req-f18acb84788be403",
+    "req-af33bc64f7ca4971",
+    "req-c55deee17ecf4197",
+    "req-a21972247e245701",
+    "req-4ff34d2f360363c2",
+    "req-2c6f58ed90213e83",
+    "req-accb67421e3c37fb",
+    "req-96279808135507c9",
+    "req-49d7b4d38d885c32",
+    "req-fd0cb2592bd4fb1e",
+    "req-82f59088cb86a6d1",
+    "req-437a4767db4457bb"
+  ],
+  "title_source_refs": [
+    "a-eba7a0138968ba97"
+  ],
+  "code_source_refs": [
+    "a-eba7a0138968ba97"
+  ],
+  "summary_source_refs": [
+    "a-eba7a0138968ba97"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:landuse_aggregate:GRAS"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Grünland. Die belegte Leistung ist die Mahd von Steilhangwiesen. Verwendet wird der allgemeine LandUseAgg-Code GRAS; daraus wird kein rechtlicher Dauergrünlandstatus abgeleitet.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:landuse_aggregate:GRAS",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-eba7a0138968ba97"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-eba7a0138968ba97"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:G21"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Mahdverpflichtung. Die belegte Leistung ist die Mahd von Steilhangwiesen.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:G21",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-eba7a0138968ba97"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-eba7a0138968ba97"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

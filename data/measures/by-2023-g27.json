@@ -1,0 +1,139 @@
+{
+  "id": "by-2023-g27",
+  "region": "BY",
+  "period_id": "p2023",
+  "edition": "Merkblatt Februar 2023; Richtlinie 12.09.2023",
+  "program": "VNP",
+  "code": "G27",
+  "title": "Verzicht auf jegliche Düngung – Einzelleistung (Wiesen)",
+  "family_id": "by-g27",
+  "summary": "Verzicht auf jegliche Düngung – Einzelleistung (Wiesen).",
+  "payments": [
+    {
+      "label": "Grundprämie",
+      "amount": 360.0,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "",
+      "id": "by-2023-g27-pay-1",
+      "source_refs": [
+        "a-487bdeccf6d55ed2",
+        "a-dfce488ab7c3e241"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "GRAS"
+    ],
+    "jrc_practices": [
+      "reduced pesticide use",
+      "reduced fertilisation",
+      "extensive grazing",
+      "landscape elements"
+    ]
+  },
+  "source_documents": [
+    "doc-01"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Typisierte Mengen-/Zeitwerte dienen dem Auffinden einzelner Auflagen; alternative Bedingungen und Ausnahmen sind im Originaltext zu prüfen.",
+    "Merkblatt S.79 nennt für Q07 zunächst A/B/F und schließt A anschließend aus. Die beigefügte Matrix 2025–2029 nennt B/F; Kombination im Lebensraum A ist anhand der Quelle nicht widerspruchsfrei feststellbar."
+  ],
+  "animal_types": [],
+  "animal_labels": [],
+  "requirement_ids": [
+    "req-4a5f4e6c79c97ac8",
+    "req-3d420ad6cc069b4d",
+    "req-e6d9c86428198559",
+    "req-ff11c2fb428efc28",
+    "req-5e472630f213a4e9",
+    "req-641dbe3170482f1a",
+    "req-bbc49145cd321b18",
+    "req-21c7e7e3fe351163",
+    "req-389cae1f777e13fa",
+    "req-d5a252f8d2a9518a",
+    "req-49d7b4d38d885c32",
+    "req-fd0cb2592bd4fb1e",
+    "req-82f59088cb86a6d1",
+    "req-437a4767db4457bb"
+  ],
+  "title_source_refs": [
+    "a-45226e2470b90b9c"
+  ],
+  "code_source_refs": [
+    "a-45226e2470b90b9c"
+  ],
+  "summary_source_refs": [
+    "a-45226e2470b90b9c"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:landuse_aggregate:GRAS"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Grünland. Die Wiesenleistung schließt Mineral- und Wirtschaftsdüngerausbringung aus; zulässige Beweidung bleibt durch getrennte Unterklassen möglich. Verwendet wird der allgemeine LandUseAgg-Code GRAS; daraus wird kein rechtlicher Dauergrünlandstatus abgeleitet.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:landuse_aggregate:GRAS",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-45226e2470b90b9c"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "current_code",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-45226e2470b90b9c"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:F112",
+        "jrc:F113"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Verzicht auf Mineraldünger, Verzicht auf die Ausbringung von Wirtschaftsdünger. Die Wiesenleistung schließt Mineral- und Wirtschaftsdüngerausbringung aus; zulässige Beweidung bleibt durch getrennte Unterklassen möglich.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:F112",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-133894b965127950",
+            "a-45226e2470b90b9c"
+          ]
+        },
+        {
+          "class_id": "jrc:F113",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-133894b965127950",
+            "a-45226e2470b90b9c"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "current_code",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-133894b965127950",
+        "a-45226e2470b90b9c"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

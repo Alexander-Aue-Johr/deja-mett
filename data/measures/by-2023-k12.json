@@ -1,0 +1,121 @@
+{
+  "id": "by-2023-k12",
+  "region": "BY",
+  "period_id": "p2023",
+  "edition": "Merkblatt Februar 2023; Richtlinie 12.09.2023",
+  "program": "KULAP",
+  "code": "K12",
+  "title": "Heumilch – Extensive Futtergewinnung",
+  "family_id": "hay-milk",
+  "summary": "Heumilch – Extensive Futtergewinnung.",
+  "payments": [
+    {
+      "label": "Grundprämie",
+      "amount": 100.0,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "",
+      "id": "by-2023-k12-pay-1",
+      "source_refs": [
+        "a-493c3af48c100b22",
+        "a-d39e85e4fc7b2a4f"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [],
+    "jrc_practices": []
+  },
+  "source_documents": [
+    "doc-01"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Typisierte Mengen-/Zeitwerte dienen dem Auffinden einzelner Auflagen; alternative Bedingungen und Ausnahmen sind im Originaltext zu prüfen.",
+    "Rechnerische Kombinationsergebnisse enthalten noch keine betriebsgrößenabhängige Degression."
+  ],
+  "animal_types": [],
+  "animal_labels": [],
+  "requirement_ids": [
+    "req-cc0808d7fce2db95",
+    "req-d3250764203875b6",
+    "req-4219b744762034fd",
+    "req-4ff34d2f360363c2",
+    "req-2c6f58ed90213e83",
+    "req-accb67421e3c37fb",
+    "req-96279808135507c9",
+    "req-49d7b4d38d885c32",
+    "req-fd0cb2592bd4fb1e",
+    "req-82f59088cb86a6d1",
+    "req-437a4767db4457bb",
+    "req-5d8a9a40132cc72b"
+  ],
+  "title_source_refs": [
+    "a-85853e41f3c31e43"
+  ],
+  "code_source_refs": [
+    "a-85853e41f3c31e43"
+  ],
+  "summary_source_refs": [
+    "a-85853e41f3c31e43"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:regio_row:ANIT"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Tierische Erzeugung insgesamt. Die ausdrücklich an Milcherzeugung gebundene Förderung verlangt den Verzicht auf Bereitung und Einsatz von Silage; ohne eindeutigen Nachweis wird daraus weder eine bestimmte Tierart noch eine bestimmte Flächenkultur abgeleitet.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:regio_row:ANIT",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-85853e41f3c31e43"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-85853e41f3c31e43"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:A11"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Beschränkung des Silageeinsatzes. Die ausdrücklich an Milcherzeugung gebundene Förderung verlangt den Verzicht auf Bereitung und Einsatz von Silage; ohne eindeutigen Nachweis wird daraus weder eine bestimmte Tierart noch eine bestimmte Flächenkultur abgeleitet.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:A11",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-105461211d867a30",
+            "a-85853e41f3c31e43"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-105461211d867a30",
+        "a-85853e41f3c31e43"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

@@ -1,0 +1,153 @@
+{
+  "id": "by-2014-b26-2018",
+  "region": "BY",
+  "period_id": "p2014",
+  "edition": "10/2017 · KULAP-Maßnahmen ab 2018",
+  "program": "KULAP",
+  "code": "B26",
+  "title": "Emissionsarme Wirtschaftsdüngerausbringung – überbetriebliche Ausbringung",
+  "family_id": "low-emission-manure",
+  "summary": "Emissionsarme Wirtschaftsdüngerausbringung – überbetriebliche Ausbringung.",
+  "payments": [
+    {
+      "label": "Bis 2019",
+      "amount": 1.5,
+      "currency": "EUR",
+      "unit": "m3",
+      "basis": "volume",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Injektions-/Schleppschuhverfahren; maximal 54 €/ha und Jahr.",
+      "id": "by-2014-b26-2018-p1",
+      "source_refs": [
+        "a-01a21514c87fa146"
+      ]
+    },
+    {
+      "label": "Ab 2020",
+      "amount": 1.35,
+      "currency": "EUR",
+      "unit": "m3",
+      "basis": "volume",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Maximal 48,60 €/ha und Jahr.",
+      "id": "by-2014-b26-2018-p2",
+      "source_refs": [
+        "a-424dba26eeb08287"
+      ]
+    },
+    {
+      "label": "Obergrenze bis 2019",
+      "amount": 54,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "cap",
+      "conditions": "",
+      "id": "by-2014-b26-2018-p3",
+      "source_refs": [
+        "a-8392997d06d293bf"
+      ]
+    },
+    {
+      "label": "Obergrenze ab 2020",
+      "amount": 48.6,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "cap",
+      "conditions": "",
+      "id": "by-2014-b26-2018-p4",
+      "source_refs": [
+        "a-a4739bd4adc4977a"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "ARAB",
+      "GRAS"
+    ],
+    "jrc_practices": [
+      "Düngungsbeschränkung"
+    ]
+  },
+  "source_documents": [
+    "doc-03"
+  ],
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Die angehängte Übersicht enthält Fördersätze, jedoch kein vollständiges maßnahmenspezifisches Merkblatt dieser Ausgabe. Detailregeln anderer Quellenversionen werden nicht ungekennzeichnet übernommen."
+  ],
+  "requirement_ids": [
+    "req-7de889cfdab94ddf"
+  ],
+  "title_source_refs": [
+    "a-1bcd0df916c10317"
+  ],
+  "code_source_refs": [
+    "a-0f4a52c922d71ff1"
+  ],
+  "summary_source_refs": [
+    "a-1bcd0df916c10317"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:regio_row:AGRI"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Landwirtschaftlich genutzte Fläche. Verlangt ist eine anerkannte emissionsarme Ausbringung flüssiger Wirtschaftsdünger; aus Herkunft oder verbotenen Empfängerflächen wird keine Tier- oder Kulturklasse abgeleitet.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:regio_row:AGRI",
+          "evidence_selection": "measure_title_and_context",
+          "source_refs": [
+            "a-1bcd0df916c10317"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-1bcd0df916c10317"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:F21X"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Düngeverfahren zur Verringerung der Ammoniakemissionen. Verlangt ist eine anerkannte emissionsarme Ausbringung flüssiger Wirtschaftsdünger; aus Herkunft oder verbotenen Empfängerflächen wird keine Tier- oder Kulturklasse abgeleitet.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:F21X",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-3b4ec1e1fb49a1cc",
+            "a-1bcd0df916c10317"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-3b4ec1e1fb49a1cc",
+        "a-1bcd0df916c10317"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

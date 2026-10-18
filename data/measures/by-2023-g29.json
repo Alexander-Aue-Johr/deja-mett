@@ -1,0 +1,128 @@
+{
+  "id": "by-2023-g29",
+  "region": "BY",
+  "period_id": "p2023",
+  "edition": "Merkblatt Februar 2023; Richtlinie 12.09.2023",
+  "program": "VNP",
+  "code": "G29",
+  "title": "Brachlegung von Wiesen aus Artenschutzgründen",
+  "family_id": "by-g29",
+  "summary": "Brachlegung von Wiesen aus Artenschutzgründen.",
+  "payments": [
+    {
+      "label": "Grundprämie",
+      "amount": 350.0,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "",
+      "id": "by-2023-g29-pay-1",
+      "source_refs": [
+        "a-572ca5a4f9037e00",
+        "a-8b17ab95fd8beb24"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "GRAS"
+    ],
+    "jrc_practices": [
+      "reduced pesticide use",
+      "biodiversity habitat",
+      "delayed mowing"
+    ]
+  },
+  "source_documents": [
+    "doc-01"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Typisierte Mengen-/Zeitwerte dienen dem Auffinden einzelner Auflagen; alternative Bedingungen und Ausnahmen sind im Originaltext zu prüfen."
+  ],
+  "animal_types": [],
+  "animal_labels": [],
+  "requirement_ids": [
+    "req-ac5c20a96551fe03",
+    "req-3c25376a73ed3e29",
+    "req-bd8a4cacc7c05589",
+    "req-52b19d7bfe38d076",
+    "req-905b94902722f4ca",
+    "req-2d9f90fdb8afc137",
+    "req-4e32a99f719547dd",
+    "req-21c7e7e3fe351163",
+    "req-389cae1f777e13fa",
+    "req-d5a252f8d2a9518a",
+    "req-49d7b4d38d885c32",
+    "req-fd0cb2592bd4fb1e",
+    "req-82f59088cb86a6d1",
+    "req-437a4767db4457bb"
+  ],
+  "title_source_refs": [
+    "a-42a548751799aecf"
+  ],
+  "code_source_refs": [
+    "a-cbfb0e0c80877145"
+  ],
+  "summary_source_refs": [
+    "a-42a548751799aecf"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:landuse_aggregate:GRAS"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Grünland. Die Maßnahme legt Wiesen aus Artenschutzgründen brach. Verwendet wird der allgemeine LandUseAgg-Code GRAS; daraus wird kein rechtlicher Dauergrünlandstatus abgeleitet.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:landuse_aggregate:GRAS",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-42a548751799aecf"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "current_code",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-42a548751799aecf"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:G23"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Brache auf Grünland. Die Maßnahme legt Wiesen aus Artenschutzgründen brach.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:G23",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-a3a2ecc1a5048f03",
+            "a-42a548751799aecf"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "current_code",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-a3a2ecc1a5048f03",
+        "a-42a548751799aecf"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

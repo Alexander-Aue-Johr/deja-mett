@@ -1,0 +1,192 @@
+{
+  "id": "nw-2023-vns-5100",
+  "region": "NW",
+  "period_id": "p2023",
+  "edition": "Rahmenrichtlinien vom 12.12.2022, Anlage 1",
+  "program": "VNS",
+  "code": "5100",
+  "title": "Umwandlung von Acker in Grünland",
+  "family_id": "nw-vns-5100",
+  "summary": "Umwandlung von Acker in Grünland.",
+  "payments": [
+    {
+      "label": "Selbstbegrünung oder Rahmenmischung · erstes Jahr",
+      "amount": 615,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "",
+      "id": "nw-2023-vns-5100-pay-1",
+      "source_refs": [
+        "a-7b31f274fc08c79b",
+        "a-33590ed22f358cb3"
+      ]
+    },
+    {
+      "label": "Selbstbegrünung oder Rahmenmischung · Folgejahre",
+      "amount": 440,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "",
+      "id": "nw-2023-vns-5100-pay-2",
+      "source_refs": [
+        "a-10821c1e5d6e407a",
+        "a-fb11d942c53e3142",
+        "a-57467b453162c8cc",
+        "a-ba1e746ce8273014"
+      ]
+    },
+    {
+      "label": "Mahgutübertragung oder gebietseigenes/Regiosaatgut · erstes Jahr",
+      "amount": 2040,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "",
+      "id": "nw-2023-vns-5100-pay-3",
+      "source_refs": [
+        "a-2880ecf581a98e7a",
+        "a-0416064431b32b5a"
+      ]
+    },
+    {
+      "label": "Mahgutübertragung oder gebietseigenes/Regiosaatgut · Folgejahre",
+      "amount": 440,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "",
+      "id": "nw-2023-vns-5100-pay-4",
+      "source_refs": [
+        "a-6cdb7a4c3b229c0e",
+        "a-35b8e41e70f8b169",
+        "a-0c8269d99ad8916f",
+        "a-ba1e746ce8273014"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "ARAB",
+      "GRAS"
+    ],
+    "jrc_practices": [
+      "Umwandlung Acker in Grünland",
+      "Grünlandextensivierung"
+    ]
+  },
+  "source_documents": [
+    "doc-16",
+    "doc-18"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [],
+  "package_group": "grass",
+  "requirement_ids": [
+    "req-76a9188d05940264",
+    "req-b3ce9a51fa03f85a",
+    "req-d419f20c02ca3f7f",
+    "req-806f81cfd28fd2e8",
+    "req-953acaad9b5a6c13",
+    "req-9577b68953d39cf5",
+    "req-bdb0aad493c9ba95",
+    "req-b9543cfaca68abc3",
+    "req-91b4e493cda3e8ef",
+    "req-a6c8a8d3ffd61450",
+    "req-9a96919dd3be899c",
+    "req-3612b32148bb2540",
+    "req-b230c4f147b236b8"
+  ],
+  "title_source_refs": [
+    "a-f70ce84de84fc91b",
+    "a-c794f28ca940b3db"
+  ],
+  "code_source_refs": [
+    "a-f70ce84de84fc91b",
+    "a-c794f28ca940b3db"
+  ],
+  "summary_source_refs": [
+    "a-f70ce84de84fc91b",
+    "a-c794f28ca940b3db"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:regio_row:ARAB",
+        "capri:landuse_aggregate:GRAS"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Ackerland, Grünland. Die Maßnahme wandelt Acker in Grünland um; CAPRI erfasst Ausgangs- und Zielnutzung. Verwendet wird der allgemeine LandUseAgg-Code GRAS; daraus wird kein rechtlicher Dauergrünlandstatus abgeleitet.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:regio_row:ARAB",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-f70ce84de84fc91b",
+            "a-c794f28ca940b3db"
+          ]
+        },
+        {
+          "class_id": "capri:landuse_aggregate:GRAS",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-f70ce84de84fc91b",
+            "a-c794f28ca940b3db"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "measure_id",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-f70ce84de84fc91b",
+        "a-c794f28ca940b3db"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:G27"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Umwandlung von Ackerland in Grünland. Die Maßnahme wandelt Acker in Grünland um; CAPRI erfasst Ausgangs- und Zielnutzung.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:G27",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-9b216557587ac556",
+            "a-c7e13400cc8e66cf",
+            "a-f70ce84de84fc91b",
+            "a-c794f28ca940b3db"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "measure_id",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-9b216557587ac556",
+        "a-c7e13400cc8e66cf",
+        "a-f70ce84de84fc91b",
+        "a-c794f28ca940b3db"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

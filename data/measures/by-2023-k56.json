@@ -1,0 +1,194 @@
+{
+  "id": "by-2023-k56",
+  "region": "BY",
+  "period_id": "p2023",
+  "edition": "Merkblatt Februar 2023; Richtlinie 12.09.2023",
+  "program": "KULAP",
+  "code": "K56",
+  "title": "Mehrjährige Blühflächen",
+  "family_id": "perennial-flower-areas",
+  "summary": "Mehrjährige Blühflächen.",
+  "payments": [
+    {
+      "label": "EMZ < 3.500",
+      "amount": 400,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "EMZ < 3.500",
+      "id": "by-2023-k56-pay-1",
+      "source_refs": [
+        "a-d4527c29b44babb4"
+      ]
+    },
+    {
+      "label": "EMZ 3.501–4.500",
+      "amount": 550,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "EMZ 3.501–4.500",
+      "id": "by-2023-k56-pay-2",
+      "source_refs": [
+        "a-5e82b6be916967b7"
+      ]
+    },
+    {
+      "label": "EMZ 4.501–5.500",
+      "amount": 700,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "EMZ 4.501–5.500",
+      "id": "by-2023-k56-pay-3",
+      "source_refs": [
+        "a-5ad0b7d3b18da6bc"
+      ]
+    },
+    {
+      "label": "EMZ 5.501–6.500",
+      "amount": 900,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "EMZ 5.501–6.500",
+      "id": "by-2023-k56-pay-4",
+      "source_refs": [
+        "a-13192596751b50ec"
+      ]
+    },
+    {
+      "label": "EMZ > 6.500",
+      "amount": 1100,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "EMZ > 6.500",
+      "id": "by-2023-k56-pay-5",
+      "source_refs": [
+        "a-ecca5f19cb5809a5"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "ARAB"
+    ],
+    "jrc_practices": [
+      "biodiversity habitat"
+    ]
+  },
+  "source_documents": [
+    "doc-01"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Typisierte Mengen-/Zeitwerte dienen dem Auffinden einzelner Auflagen; alternative Bedingungen und Ausnahmen sind im Originaltext zu prüfen."
+  ],
+  "animal_types": [
+    "bee"
+  ],
+  "animal_labels": [
+    "Biene"
+  ],
+  "requirement_ids": [
+    "req-1214c4b442e67fb4",
+    "req-55d9adc439c6111e",
+    "req-b9e1ae30fd3cbc51",
+    "req-88400fc3210a790a",
+    "req-496954944bfdd25e",
+    "req-8283a35480be3d2b",
+    "req-38e5095c434dc008",
+    "req-301ffe250df7b386",
+    "req-db4f07e487eae2d1",
+    "req-4ff34d2f360363c2",
+    "req-2c6f58ed90213e83",
+    "req-accb67421e3c37fb",
+    "req-96279808135507c9",
+    "req-49d7b4d38d885c32",
+    "req-fd0cb2592bd4fb1e",
+    "req-82f59088cb86a6d1",
+    "req-437a4767db4457bb"
+  ],
+  "title_source_refs": [
+    "a-7b8254bcf453dbaf"
+  ],
+  "code_source_refs": [
+    "a-7b8254bcf453dbaf"
+  ],
+  "summary_source_refs": [
+    "a-7b8254bcf453dbaf"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:regio_row:ARAB"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Ackerland. Die Förderung verlangt die Ansaat und Erhaltung nichtproduktiver Blühflächen auf Acker.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:regio_row:ARAB",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-e7deb5d995275b8b",
+            "a-7b8254bcf453dbaf"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-e7deb5d995275b8b",
+        "a-7b8254bcf453dbaf"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:L211"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Angesäte nichtproduktive Blühflächen oder Blühstreifen. Die Förderung verlangt die Ansaat und Erhaltung nichtproduktiver Blühflächen auf Acker.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:L211",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-4de1c5e3fc5a4f34",
+            "a-7b8254bcf453dbaf"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-4de1c5e3fc5a4f34",
+        "a-7b8254bcf453dbaf"
+      ]
+    }
+  ],
+  "animal_source_refs": {
+    "bee": [
+      "a-4de1c5e3fc5a4f34"
+    ]
+  },
+  "status": "recorded"
+}

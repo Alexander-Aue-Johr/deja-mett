@@ -1,0 +1,131 @@
+{
+  "id": "by-2023-k61",
+  "region": "BY",
+  "period_id": "p2023",
+  "edition": "Merkblatt Februar 2023; Richtlinie 12.09.2023",
+  "program": "KULAP",
+  "code": "K61",
+  "title": "Verspätete Aussaat",
+  "family_id": "by-k61",
+  "summary": "Verspätete Aussaat.",
+  "payments": [
+    {
+      "label": "Grundprämie",
+      "amount": 500.0,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "",
+      "id": "by-2023-k61-pay-1",
+      "source_refs": [
+        "a-4fd3dc3e5c0b50e5",
+        "a-f22fe9e993697d17"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "ARAB",
+      "GRAS"
+    ],
+    "jrc_practices": [
+      "biodiversity habitat",
+      "delayed mowing"
+    ]
+  },
+  "source_documents": [
+    "doc-01"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Typisierte Mengen-/Zeitwerte dienen dem Auffinden einzelner Auflagen; alternative Bedingungen und Ausnahmen sind im Originaltext zu prüfen."
+  ],
+  "animal_types": [],
+  "animal_labels": [],
+  "requirement_ids": [
+    "req-f702c6b1c18ac19a",
+    "req-a183737afeea83ee",
+    "req-2e14337152a1c80b",
+    "req-2a12114a895cb982",
+    "req-4675ab10576733c9",
+    "req-f907d5a5a79dd517",
+    "req-7381200b01628e11",
+    "req-4ff34d2f360363c2",
+    "req-2c6f58ed90213e83",
+    "req-accb67421e3c37fb",
+    "req-96279808135507c9",
+    "req-49d7b4d38d885c32",
+    "req-fd0cb2592bd4fb1e",
+    "req-82f59088cb86a6d1",
+    "req-437a4767db4457bb"
+  ],
+  "title_source_refs": [
+    "a-6909d47759b5be72"
+  ],
+  "code_source_refs": [
+    "a-6909d47759b5be72"
+  ],
+  "summary_source_refs": [
+    "a-6909d47759b5be72"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:regio_row:ARAB"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Ackerland. Eine Bewirtschaftungsruhe und verspätete Aussaat dienen dem Schutz bodenbrütender Feldvögel.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:regio_row:ARAB",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-cd4b03dd14ac09e2",
+            "a-6909d47759b5be72"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "current_code",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-cd4b03dd14ac09e2",
+        "a-6909d47759b5be72"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:Z16"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Zeitliche Bewirtschaftungsbeschränkungen zum Wildtierschutz. Eine Bewirtschaftungsruhe und verspätete Aussaat dienen dem Schutz bodenbrütender Feldvögel.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:Z16",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-6ac7c9d4cb6ddf95",
+            "a-6909d47759b5be72"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "current_code",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-6ac7c9d4cb6ddf95",
+        "a-6909d47759b5be72"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

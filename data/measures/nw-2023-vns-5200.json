@@ -1,0 +1,156 @@
+{
+  "id": "nw-2023-vns-5200",
+  "region": "NW",
+  "period_id": "p2023",
+  "edition": "Rahmenrichtlinien vom 12.12.2022, Anlage 1",
+  "program": "VNS",
+  "code": "5200",
+  "title": "Biotoppflege durch Beweidung",
+  "family_id": "nw-vns-5200",
+  "summary": "Biotoppflege durch Beweidung.",
+  "payments": [
+    {
+      "label": "Jährliche Biotoppflegeprämie",
+      "amount": 620,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "",
+      "id": "nw-2023-vns-5200-pay-1",
+      "source_refs": [
+        "a-237f2f9ffb671e63",
+        "a-086766256d36d044"
+      ]
+    },
+    {
+      "label": "Abzug bei bereits geltendem Pflanzenschutzmittelverbot",
+      "amount": 35,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "deduction",
+      "conditions": "Gesetzliches oder untergesetzliches Verbot besteht bereits",
+      "id": "nw-2023-vns-5200-pay-2",
+      "source_refs": [
+        "a-86478cfc9bfb7d3e",
+        "a-5a9600377924fffe"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "GRAS"
+    ],
+    "jrc_practices": [
+      "Offenlandbiotoppflege",
+      "Beweidung",
+      "Düngungsverzicht",
+      "Pflanzenschutzmittelverzicht"
+    ]
+  },
+  "source_documents": [
+    "doc-16",
+    "doc-18"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [],
+  "package_group": "grass",
+  "requirement_ids": [
+    "req-76a9188d05940264",
+    "req-b3ce9a51fa03f85a",
+    "req-d419f20c02ca3f7f",
+    "req-806f81cfd28fd2e8",
+    "req-953acaad9b5a6c13",
+    "req-9577b68953d39cf5",
+    "req-bdb0aad493c9ba95",
+    "req-b9543cfaca68abc3",
+    "req-91b4e493cda3e8ef",
+    "req-a6c8a8d3ffd61450",
+    "req-a2c6ee66bbdd64da",
+    "req-2fcb4cd90246476f",
+    "req-9082ae4c237c338d",
+    "req-ebe8f063b00c1bae",
+    "req-00f462b1bf26ca19"
+  ],
+  "title_source_refs": [
+    "a-d27a48cd112a9062",
+    "a-660c6c55ba2fe948"
+  ],
+  "code_source_refs": [
+    "a-d27a48cd112a9062",
+    "a-660c6c55ba2fe948"
+  ],
+  "summary_source_refs": [
+    "a-d27a48cd112a9062",
+    "a-660c6c55ba2fe948"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:landuse_aggregate:GRAS"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Grünland. Die konkrete Biotoppflegeleistung ist Beweidung. Verwendet wird der allgemeine LandUseAgg-Code GRAS; daraus wird kein rechtlicher Dauergrünlandstatus abgeleitet.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:landuse_aggregate:GRAS",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-357a89535b9d87fa",
+            "a-3d644638e9fb6074",
+            "a-d27a48cd112a9062",
+            "a-660c6c55ba2fe948"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "measure_id",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-357a89535b9d87fa",
+        "a-3d644638e9fb6074",
+        "a-d27a48cd112a9062",
+        "a-660c6c55ba2fe948"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:G11"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Verpflichtende Beweidung oder Mindestweidezeit. Die konkrete Biotoppflegeleistung ist Beweidung.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:G11",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-e7132194e71e372a",
+            "a-a52f79debbba3308",
+            "a-d27a48cd112a9062",
+            "a-660c6c55ba2fe948"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "measure_id",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-e7132194e71e372a",
+        "a-a52f79debbba3308",
+        "a-d27a48cd112a9062",
+        "a-660c6c55ba2fe948"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

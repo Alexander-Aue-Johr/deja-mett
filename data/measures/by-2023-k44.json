@@ -1,0 +1,127 @@
+{
+  "id": "by-2023-k44",
+  "region": "BY",
+  "period_id": "p2023",
+  "edition": "Merkblatt Februar 2023; Richtlinie 12.09.2023",
+  "program": "KULAP",
+  "code": "K44",
+  "title": "Verzicht auf Intensivkulturen",
+  "family_id": "renounce-intensive-crops",
+  "summary": "Verzicht auf Intensivkulturen.",
+  "payments": [
+    {
+      "label": "Grundprämie",
+      "amount": 250.0,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "",
+      "id": "by-2023-k44-pay-1",
+      "source_refs": [
+        "a-a58c7c2baa150754",
+        "a-f1398903da2c9518"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "ARAB"
+    ],
+    "jrc_practices": []
+  },
+  "source_documents": [
+    "doc-01"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Typisierte Mengen-/Zeitwerte dienen dem Auffinden einzelner Auflagen; alternative Bedingungen und Ausnahmen sind im Originaltext zu prüfen."
+  ],
+  "animal_types": [],
+  "animal_labels": [],
+  "requirement_ids": [
+    "req-50b119a9f28fc393",
+    "req-6c38eb0982aa7dbe",
+    "req-431319bdc6c45a67",
+    "req-685477d116bba18b",
+    "req-1f5defc2418d15e5",
+    "req-f354101ce9fc3ffa",
+    "req-a6a41bf72382fdda",
+    "req-4ff34d2f360363c2",
+    "req-31a1022aa346f268",
+    "req-accb67421e3c37fb",
+    "req-96279808135507c9",
+    "req-49d7b4d38d885c32",
+    "req-fd0cb2592bd4fb1e",
+    "req-82f59088cb86a6d1",
+    "req-437a4767db4457bb"
+  ],
+  "title_source_refs": [
+    "a-7c62dd443d2f55d7"
+  ],
+  "code_source_refs": [
+    "a-7c62dd443d2f55d7"
+  ],
+  "summary_source_refs": [
+    "a-7c62dd443d2f55d7"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:regio_row:ARAB"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Ackerland. Die Ackermaßnahme verpflichtet zum Verzicht auf die benannten Intensivkulturen; diese verbotenen Kulturen erscheinen nicht als positive CAPRI-Aktivitäten.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:regio_row:ARAB",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-6b2c717856496900",
+            "a-7c62dd443d2f55d7"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-6b2c717856496900",
+        "a-7c62dd443d2f55d7"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:R18"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Verzicht auf bestimmte Kulturarten. Die Ackermaßnahme verpflichtet zum Verzicht auf die benannten Intensivkulturen; diese verbotenen Kulturen erscheinen nicht als positive CAPRI-Aktivitäten.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:R18",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-a4427be39f5e0d1c",
+            "a-7c62dd443d2f55d7"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-a4427be39f5e0d1c",
+        "a-7c62dd443d2f55d7"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

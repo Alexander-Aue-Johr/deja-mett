@@ -1,0 +1,106 @@
+{
+  "id": "by-2014-b56-2018",
+  "region": "BY",
+  "period_id": "p2014",
+  "edition": "10/2017 · KULAP-Maßnahmen ab 2018",
+  "program": "KULAP",
+  "code": "B56",
+  "title": "Wiederaufbau von Steinmauern in Weinbausteillagen",
+  "family_id": "vineyard-stone-walls",
+  "summary": "Wiederaufbau von Steinmauern in Weinbausteillagen.",
+  "payments": [
+    {
+      "label": "Sichtbare sanierte Mauer",
+      "amount": 100,
+      "currency": "EUR",
+      "unit": "m2",
+      "basis": "area",
+      "period": "once",
+      "kind": "base",
+      "conditions": "",
+      "id": "by-2014-b56-2018-p1",
+      "source_refs": [
+        "a-01f3184cdeb26474"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "VINE"
+    ],
+    "jrc_practices": []
+  },
+  "source_documents": [
+    "doc-03"
+  ],
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Die angehängte Übersicht enthält Fördersätze, jedoch kein vollständiges maßnahmenspezifisches Merkblatt dieser Ausgabe. Detailregeln anderer Quellenversionen werden nicht ungekennzeichnet übernommen."
+  ],
+  "requirement_ids": [
+    "req-04513064ccd9d214"
+  ],
+  "title_source_refs": [
+    "a-1858afc7d22a4d1e"
+  ],
+  "code_source_refs": [
+    "a-3e78876770df892e"
+  ],
+  "summary_source_refs": [
+    "a-1858afc7d22a4d1e"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:regio_row:VINE"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Rebflächen. Die Maßnahme betrifft den Wiederaufbau traditioneller Steinmauern im Weinbau; deshalb wird die konkrete Landschaftselementpflege erfasst.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:regio_row:VINE",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-1858afc7d22a4d1e"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-1858afc7d22a4d1e"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:L172"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Erhalt und Pflege von Steinmauern. Die Maßnahme betrifft den Wiederaufbau traditioneller Steinmauern im Weinbau; deshalb wird die konkrete Landschaftselementpflege erfasst.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:L172",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-1858afc7d22a4d1e"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-1858afc7d22a4d1e"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

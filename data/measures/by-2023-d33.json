@@ -1,0 +1,159 @@
+{
+  "id": "by-2023-d33",
+  "region": "BY",
+  "period_id": "p2023",
+  "edition": "Merkblatt Februar 2023; Richtlinie 12.09.2023",
+  "program": "VNP",
+  "code": "D33",
+  "title": "Beweidung durch Ziegen (Erschwernisausgleich D)",
+  "family_id": "vnp-goat-pasture",
+  "summary": "Beweidung durch Ziegen (Erschwernisausgleich D).",
+  "payments": [
+    {
+      "label": "Grundprämie",
+      "amount": 590,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "",
+      "id": "by-2023-d33-pay-1",
+      "source_refs": [
+        "a-db1423a46809df58"
+      ]
+    },
+    {
+      "label": "VNP-Prämie bei Öko-Kombination",
+      "amount": 490,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Bei Kombination mit KULAP B10/O10; dies ist nur der VNP-Anteil, nicht die Gesamtprämie.",
+      "id": "by-2023-d33-pay-2",
+      "source_refs": [
+        "a-dbc3df35bff2f370"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "GRAS"
+    ],
+    "jrc_practices": [
+      "reduced pesticide use",
+      "reduced fertilisation",
+      "extensive grazing"
+    ]
+  },
+  "source_documents": [
+    "doc-01"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Typisierte Mengen-/Zeitwerte dienen dem Auffinden einzelner Auflagen; alternative Bedingungen und Ausnahmen sind im Originaltext zu prüfen."
+  ],
+  "animal_types": [
+    "goat"
+  ],
+  "animal_labels": [
+    "Ziege"
+  ],
+  "requirement_ids": [
+    "req-910a2690a550b0f5",
+    "req-64c556517dc79def",
+    "req-183ca74e213ec1c1",
+    "req-c07bf9c12b9a0579",
+    "req-dd63762b2e483d86",
+    "req-e9f4d35d4c75cf67",
+    "req-a3cf772a9db38684",
+    "req-21c7e7e3fe351163",
+    "req-389cae1f777e13fa",
+    "req-d5a252f8d2a9518a",
+    "req-49d7b4d38d885c32",
+    "req-fd0cb2592bd4fb1e",
+    "req-82f59088cb86a6d1",
+    "req-437a4767db4457bb"
+  ],
+  "title_source_refs": [
+    "a-5d27cd41c525bfbd"
+  ],
+  "code_source_refs": [
+    "a-5d27cd41c525bfbd"
+  ],
+  "summary_source_refs": [
+    "a-5d27cd41c525bfbd"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:landuse_aggregate:GRAS",
+        "capri:regio_row:GOAT"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Grünland, Ziegen. Die Maßnahme verlangt Beweidung durch Ziegen. Verwendet wird der allgemeine LandUseAgg-Code GRAS; daraus wird kein rechtlicher Dauergrünlandstatus abgeleitet.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:landuse_aggregate:GRAS",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-b9026bb6a3649499",
+            "a-5d27cd41c525bfbd"
+          ]
+        },
+        {
+          "class_id": "capri:regio_row:GOAT",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-5d27cd41c525bfbd"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-b9026bb6a3649499",
+        "a-5d27cd41c525bfbd"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:G11"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Verpflichtende Beweidung oder Mindestweidezeit. Die Maßnahme verlangt Beweidung durch Ziegen.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:G11",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-30135fb55ea65b25",
+            "a-5d27cd41c525bfbd"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-30135fb55ea65b25",
+        "a-5d27cd41c525bfbd"
+      ]
+    }
+  ],
+  "animal_source_refs": {
+    "goat": [
+      "a-30135fb55ea65b25"
+    ]
+  },
+  "status": "recorded"
+}

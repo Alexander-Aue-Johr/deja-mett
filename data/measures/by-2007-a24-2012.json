@@ -1,0 +1,169 @@
+{
+  "id": "by-2007-a24-2012",
+  "region": "BY",
+  "period_id": "p2007",
+  "edition": "20.12.2011 · Verlängerung 2007–2011 bis 2013",
+  "program": "KULAP",
+  "code": "A24",
+  "title": "Extensive Grünlandnutzung entlang von Gewässern und sonstigen sensiblen Gebieten",
+  "family_id": "extensive-sensitive-grassland",
+  "summary": "Extensive Grünlandnutzung entlang von Gewässern und sonstigen sensiblen Gebieten.",
+  "payments": [
+    {
+      "label": "Jährliche Förderung",
+      "amount": 350,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "",
+      "id": "by-2007-a24-2012-p1",
+      "source_refs": [
+        "a-96fb965866f19516",
+        "a-7c979a6307245f29"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "GRAS"
+    ],
+    "jrc_practices": []
+  },
+  "source_documents": [
+    "doc-02"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [],
+  "requirement_ids": [
+    "req-4b8b65b76ed33197",
+    "req-37c05a03ffdec788",
+    "req-7cad321455113db5",
+    "req-6f360f8ce4866db6",
+    "req-3cdc4e6d16f8ff17",
+    "req-d518ab29bccad3af",
+    "req-1db006e0bc072b43",
+    "req-dac6d0be7b449882",
+    "req-f52f458811e4c3b4",
+    "req-b3630a53331f312e",
+    "req-b6574fd78eddec6a",
+    "req-0eebb997fdfd3e37",
+    "req-2f55a8c005118c23",
+    "req-f3457dd2a3a52c7d",
+    "req-8fe8bcd39a8f5e9f",
+    "req-e5380536da38007b",
+    "req-489984d4f7a39497",
+    "req-111eb903ca727ddc",
+    "req-c1a5da5ef743cc3e",
+    "req-33670e35fd94d654",
+    "req-c78d2097f82a027d",
+    "req-46346eaaa6127f00",
+    "req-75e96c2018e29862",
+    "req-b374bb8f87491113",
+    "req-4cfb5f37cbb0d0ec",
+    "req-a4adfb0568f1f3ef",
+    "req-8f556cb4190b41b0",
+    "req-f32a72c93ba96d19",
+    "req-9eaa9da4d7db19c2",
+    "req-aac889f0148c9ed6",
+    "req-69681200101e4940",
+    "req-20e84e41990cc14e",
+    "req-98ad8c780fad9afe",
+    "req-a314633f5788d69e",
+    "req-27c2c6c1aea99a21",
+    "req-527c75a619167384",
+    "req-a20994ca021eb46f",
+    "req-fe9dcac4f1bee00c",
+    "req-d2fc4bbf727d1e9f",
+    "req-a36a42fbef461692",
+    "req-3497828085094f07",
+    "req-bf2acd8d25960959",
+    "req-9375d303e81a2aed",
+    "req-7822bd04bc2b8443",
+    "req-7cc3c5cec2bbccd7",
+    "req-cdb32a0f70eacf79",
+    "req-7b1e84238b9051b0",
+    "req-07315e10cc8d2d97",
+    "req-ae2b1010c7a79468",
+    "req-3f3b5f927b06d625",
+    "req-9c75e80a2e3c6085",
+    "req-c0af26b4cd19e403",
+    "req-bc470821d5923b3a",
+    "req-7eab314885e33be9"
+  ],
+  "title_source_refs": [
+    "a-0c707601ef4b3e56"
+  ],
+  "code_source_refs": [
+    "a-be04ec146aab9a1b"
+  ],
+  "summary_source_refs": [
+    "a-0c707601ef4b3e56"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:landuse_aggregate:GRAS"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Grünland. Die Grünlandmaßnahme verlangt den Verzicht auf Düngerausbringung; wegen möglicher Beweidung werden Mineral- und Wirtschaftsdüngerausbringung getrennt eingeordnet. Verwendet wird der allgemeine LandUseAgg-Code GRAS; daraus wird kein rechtlicher Dauergrünlandstatus abgeleitet.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:landuse_aggregate:GRAS",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-0c707601ef4b3e56"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-0c707601ef4b3e56"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:F112",
+        "jrc:F113"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Verzicht auf Mineraldünger, Verzicht auf die Ausbringung von Wirtschaftsdünger. Die Grünlandmaßnahme verlangt den Verzicht auf Düngerausbringung; wegen möglicher Beweidung werden Mineral- und Wirtschaftsdüngerausbringung getrennt eingeordnet.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:F112",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-4ff550d3f2d167a5",
+            "a-0c707601ef4b3e56"
+          ]
+        },
+        {
+          "class_id": "jrc:F113",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-4ff550d3f2d167a5",
+            "a-0c707601ef4b3e56"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-4ff550d3f2d167a5",
+        "a-0c707601ef4b3e56"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

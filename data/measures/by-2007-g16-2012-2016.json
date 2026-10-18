@@ -1,0 +1,111 @@
+{
+  "id": "by-2007-g16-2012-2016",
+  "region": "BY",
+  "period_id": "p2007",
+  "edition": "20.12.2011 · Übersicht Verpflichtungszeitraum 2012–2016",
+  "program": "VNP/EA",
+  "code": "G16",
+  "title": "Stoppelbrache als Einzelmaßnahme",
+  "family_id": "vnp-stubble",
+  "summary": "Stoppelbrache als Einzelmaßnahme.",
+  "payments": [
+    {
+      "label": "Fördersatz laut Maßnahmenübersicht",
+      "amount": 110,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "",
+      "id": "by-2007-g16-2012-2016-p1",
+      "source_refs": [
+        "a-fc81f515cfc1d83d"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "ARAB"
+    ],
+    "jrc_practices": [
+      "Stoppelbrache"
+    ]
+  },
+  "source_documents": [
+    "doc-03"
+  ],
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Diese Variante ist nur in der angehängten Maßnahmenübersicht 2012–2016 belegt; das passende vollständige Merkblatt ist nicht enthalten. Die ältere Verlängerungsbeschreibung wird nicht als identische Auflagenfassung unterstellt."
+  ],
+  "requirement_ids": [
+    "req-f950ca9285a675e6",
+    "req-41bbf4683db64f9e"
+  ],
+  "title_source_refs": [
+    "a-db38825d626d50e6"
+  ],
+  "code_source_refs": [
+    "a-f1e29f74cae8af5f"
+  ],
+  "summary_source_refs": [
+    "a-db38825d626d50e6"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:regio_row:ARAB"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Ackerland. Die Verpflichtung erhält Getreidestoppeln nach der Ernte auf dem Feld.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:regio_row:ARAB",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-db38825d626d50e6"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-db38825d626d50e6"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:S22"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Erhalt von Ernteresten oder Stoppeln auf dem Feld. Die Verpflichtung erhält Getreidestoppeln nach der Ernte auf dem Feld.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:S22",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-fc81f515cfc1d83d",
+            "a-db38825d626d50e6"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-fc81f515cfc1d83d",
+        "a-db38825d626d50e6"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

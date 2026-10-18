@@ -1,0 +1,84 @@
+{
+  "id": "by-2023-k24",
+  "region": "BY",
+  "period_id": "p2023",
+  "edition": "Nur in den beigefügten Kombinationstabellen aufgeführt",
+  "program": "KULAP",
+  "code": "K24",
+  "title": "Herbizidverzicht auf Wiesen und Weiden",
+  "family_id": "by-k24",
+  "summary": "Die Maßnahme wird in Kombinationstabellen genannt; eine Einzelbeschreibung und Prämie fehlen im Merkblatt.",
+  "payments": [
+    {
+      "label": "Nicht beziffert",
+      "amount": null,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "Kein sicher zuordenbarer Betrag in der bereitgestellten Quelle.",
+      "id": "by-2023-k24-pay-1",
+      "source_refs": [
+        "a-6de3ac06f2fa6183"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "GRAS"
+    ],
+    "jrc_practices": [
+      "reduced pesticide use"
+    ]
+  },
+  "source_documents": [
+    "doc-01"
+  ],
+  "extraction_status": "partial",
+  "status": "placeholder",
+  "quality_notes": [
+    "Nur tabellarischer Nachweis; keine vollständige Einzelbeschreibung in dieser PDF-Zusammenstellung."
+  ],
+  "animal_types": [],
+  "animal_labels": [],
+  "requirement_ids": [],
+  "title_source_refs": [
+    "a-6de3ac06f2fa6183"
+  ],
+  "code_source_refs": [
+    "a-f2e7c2c1926ed666"
+  ],
+  "summary_source_refs": [
+    "a-6de3ac06f2fa6183"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [],
+      "status": "unresolved",
+      "rationale": "Die Quelle enthält nur einen noch nicht belegten beziehungsweise unvollständigen Platzhalter; es wird keine aktive landwirtschaftliche Förderleistung klassifiziert.",
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "placeholder",
+      "source_refs": [
+        "a-6de3ac06f2fa6183"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [],
+      "status": "unresolved",
+      "rationale": "Für diesen Platzhalter fehlen aktive konkrete Förderauflagen; eine JRC-Praxis wird nicht aus dem vorgesehenen Titel erfunden.",
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "placeholder",
+      "source_refs": [
+        "a-6de3ac06f2fa6183"
+      ]
+    }
+  ],
+  "animal_source_refs": {}
+}

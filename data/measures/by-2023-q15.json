@@ -1,0 +1,107 @@
+{
+  "id": "by-2023-q15",
+  "region": "BY",
+  "period_id": "p2023",
+  "edition": "Merkblatt Februar 2023; Richtlinie 12.09.2023",
+  "program": "VNP",
+  "code": "Q15",
+  "title": "Feuchtezuschlag auf Feucht-, Nass- und Streuwiesen",
+  "family_id": "by-q15",
+  "summary": "Feuchtezuschlag auf Feucht-, Nass- und Streuwiesen.",
+  "payments": [
+    {
+      "label": "Zusatzprämie",
+      "amount": 80.0,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "conditions": "",
+      "id": "by-2023-q15-pay-1",
+      "source_refs": [
+        "a-e80d5e8c2b18da5c",
+        "a-d0b743f84712064b"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "GRAS"
+    ],
+    "jrc_practices": []
+  },
+  "source_documents": [
+    "doc-01"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Typisierte Mengen-/Zeitwerte dienen dem Auffinden einzelner Auflagen; alternative Bedingungen und Ausnahmen sind im Originaltext zu prüfen."
+  ],
+  "animal_types": [],
+  "animal_labels": [],
+  "requirement_ids": [
+    "req-a578899c86b7ef63",
+    "req-9742d62c5d05e15e",
+    "req-21c7e7e3fe351163",
+    "req-389cae1f777e13fa",
+    "req-d5a252f8d2a9518a",
+    "req-98895023e2de1dbd",
+    "req-64222810c85e5843",
+    "req-49d7b4d38d885c32",
+    "req-fd0cb2592bd4fb1e",
+    "req-82f59088cb86a6d1",
+    "req-437a4767db4457bb"
+  ],
+  "title_source_refs": [
+    "a-a8bf8a2fb7150b9e"
+  ],
+  "code_source_refs": [
+    "a-a43c640f878b3950"
+  ],
+  "summary_source_refs": [
+    "a-a8bf8a2fb7150b9e"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:landuse_aggregate:GRAS"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Grünland. Die Zuschläge beziehen sich auf die belegte Wiesenbewirtschaftung. Verwendet wird der allgemeine LandUseAgg-Code GRAS; daraus wird kein rechtlicher Dauergrünlandstatus abgeleitet.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:landuse_aggregate:GRAS",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-a8bf8a2fb7150b9e"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "current_code",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-a8bf8a2fb7150b9e"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [],
+      "status": "unresolved",
+      "rationale": "Feuchte beziehungsweise natürliche Ertragsstärke beschreibt den Standort und die Zuschlagshöhe, aber keine eigenständige zusätzliche JRC-Praxis.",
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "current_code",
+      "source_refs": [
+        "a-a8bf8a2fb7150b9e"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

@@ -1,0 +1,169 @@
+{
+  "id": "nw-2023-vns-5010",
+  "region": "NW",
+  "period_id": "p2023",
+  "edition": "Rahmenrichtlinien vom 12.12.2022, Anlage 1",
+  "program": "VNS",
+  "code": "5010",
+  "title": "Extensive Nutzung von Äckern zum Schutz der Feldflora",
+  "family_id": "nw-vns-5010",
+  "summary": "Extensive Nutzung von Äckern zum Schutz der Feldflora.",
+  "payments": [
+    {
+      "label": "Jährliche Ackerprämie",
+      "amount": 1145,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "",
+      "id": "nw-2023-vns-5010-pay-1",
+      "source_refs": [
+        "a-e7df97f1c42604bd",
+        "a-1d232b19761f3bf9"
+      ]
+    },
+    {
+      "label": "Förderhöchstbetrag der Maßnahmengruppe Acker",
+      "amount": 2280,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "cap",
+      "conditions": "Höchstbetrag pro Hektar und Jahr über die Maßnahmen der Gruppe; keine zusätzliche Prämie.",
+      "id": "nw-2023-vns-5010-pay-2",
+      "source_refs": [
+        "a-fbf88b61aefb4db9",
+        "a-5fc362670a8845fd"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "ARAB"
+    ],
+    "jrc_practices": [
+      "Schutz der Ackerflora",
+      "Pflanzenschutzmittelverzicht",
+      "Düngungsverzicht"
+    ]
+  },
+  "source_documents": [
+    "doc-16",
+    "doc-18"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [],
+  "package_group": "arable",
+  "requirement_ids": [
+    "req-76a9188d05940264",
+    "req-b3ce9a51fa03f85a",
+    "req-d419f20c02ca3f7f",
+    "req-806f81cfd28fd2e8",
+    "req-953acaad9b5a6c13",
+    "req-9577b68953d39cf5",
+    "req-bdb0aad493c9ba95",
+    "req-b9543cfaca68abc3",
+    "req-91b4e493cda3e8ef",
+    "req-d5f84c612e5bd5cc",
+    "req-0b77637ad95b546d",
+    "req-8b0cd5db712e0c7a",
+    "req-318c22a8208ae298",
+    "req-9caa87aa561d7d4d",
+    "req-e8abd2ea21c383a0",
+    "req-4e8b389c7a281523",
+    "req-52f581a655f22f6c",
+    "req-464960649a481059",
+    "req-edee4422d0a45550",
+    "req-1a5d002b1fac32b2"
+  ],
+  "title_source_refs": [
+    "a-e0cbb960b33b88ce",
+    "a-f0e87b2f756b408e"
+  ],
+  "code_source_refs": [
+    "a-e0cbb960b33b88ce",
+    "a-f0e87b2f756b408e"
+  ],
+  "summary_source_refs": [
+    "a-e0cbb960b33b88ce",
+    "a-f0e87b2f756b408e"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:regio_row:ARAB"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Ackerland. Die extensive Ackernutzung verzichtet auf Pflanzenschutz mit einer ausdrücklichen Ausnahme für fungizide Saatgutbeizen und verlangt in der Verpflichtung mehrfach Getreide oder sonstige zugelassene Kulturen; ein vollständiger Pflanzenschutzverzicht wird deshalb nicht behauptet.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:regio_row:ARAB",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-e0cbb960b33b88ce",
+            "a-f0e87b2f756b408e"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "measure_id",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-e0cbb960b33b88ce",
+        "a-f0e87b2f756b408e"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:P23",
+        "jrc:R12X"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Zeitliche oder sonstige Beschränkung des Pflanzenschutzes, Vorgeschriebener Anbau bestimmter Kulturen oder Kulturgruppen. Die extensive Ackernutzung verzichtet auf Pflanzenschutz mit einer ausdrücklichen Ausnahme für fungizide Saatgutbeizen und verlangt in der Verpflichtung mehrfach Getreide oder sonstige zugelassene Kulturen; ein vollständiger Pflanzenschutzverzicht wird deshalb nicht behauptet.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:P23",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-33c78e0988b953fb",
+            "a-78fda84c5c63e4fe",
+            "a-e0cbb960b33b88ce",
+            "a-f0e87b2f756b408e"
+          ]
+        },
+        {
+          "class_id": "jrc:R12X",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-12ba76ebe7905210",
+            "a-c6b45b7dc2ee473d",
+            "a-e0cbb960b33b88ce",
+            "a-f0e87b2f756b408e"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "measure_id",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-33c78e0988b953fb",
+        "a-78fda84c5c63e4fe",
+        "a-e0cbb960b33b88ce",
+        "a-f0e87b2f756b408e",
+        "a-12ba76ebe7905210",
+        "a-c6b45b7dc2ee473d"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

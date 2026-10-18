@@ -1,0 +1,195 @@
+{
+  "id": "by-2023-i84",
+  "region": "BY",
+  "period_id": "p2023",
+  "edition": "Merkblatt Februar 2023; Richtlinie 12.09.2023",
+  "program": "KULAP",
+  "code": "I84",
+  "title": "Einrichtung von Agroforstsystemen",
+  "family_id": "by-i84",
+  "summary": "Einrichtung von Agroforstsystemen.",
+  "payments": [
+    {
+      "label": "Anteilfinanzierung",
+      "amount": 65,
+      "currency": "EUR",
+      "unit": "percent",
+      "basis": "cost",
+      "period": "once",
+      "kind": "base",
+      "conditions": "65 % der zuwendungsfähigen Nettoausgaben.",
+      "id": "by-2023-i84-pay-1",
+      "source_refs": [
+        "a-0bb37e405ecb4184"
+      ]
+    },
+    {
+      "label": "Höchstbetrag – Kurzumtriebsplantagen",
+      "amount": 1566,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "once",
+      "kind": "cap",
+      "conditions": "Maximale Zuwendung je ha Gehölzstreifen; zusätzlich gilt 65 % Anteilfinanzierung.",
+      "id": "by-2023-i84-pay-2",
+      "source_refs": [
+        "a-cc602c8113268551"
+      ]
+    },
+    {
+      "label": "Höchstbetrag – Sträucher",
+      "amount": 4138,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "once",
+      "kind": "cap",
+      "conditions": "Maximale Zuwendung je ha Gehölzstreifen; zusätzlich gilt 65 % Anteilfinanzierung.",
+      "id": "by-2023-i84-pay-3",
+      "source_refs": [
+        "a-c73dc6b61f30ba82"
+      ]
+    },
+    {
+      "label": "Höchstbetrag – Nutz- und Wertholz",
+      "amount": 5271,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "once",
+      "kind": "cap",
+      "conditions": "Maximale Zuwendung je ha Gehölzstreifen; zusätzlich gilt 65 % Anteilfinanzierung.",
+      "id": "by-2023-i84-pay-4",
+      "source_refs": [
+        "a-b19c18841799667d"
+      ]
+    },
+    {
+      "label": "Maximalzuschuss",
+      "amount": 50000,
+      "currency": "EUR",
+      "unit": "operation",
+      "basis": "operation",
+      "period": "once",
+      "kind": "cap",
+      "conditions": "Höchstens einmal in fünf Jahren je Zuwendungsempfänger.",
+      "id": "by-2023-i84-pay-5",
+      "source_refs": [
+        "a-a0207c455789103c"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [],
+    "jrc_practices": [
+      "agroforestry"
+    ]
+  },
+  "source_documents": [
+    "doc-01"
+  ],
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Aus der vollständigen Richtlinie extrahiert; das zusätzliche, im Text referenzierte maßnahmenspezifische Merkblatt liegt im Upload nicht bei.",
+    "Typisierte Mengen-/Zeitwerte dienen dem Auffinden einzelner Auflagen; alternative Bedingungen und Ausnahmen sind im Originaltext zu prüfen."
+  ],
+  "animal_types": [],
+  "animal_labels": [],
+  "requirement_ids": [
+    "req-25e828e5157c7023",
+    "req-0ba2b650f24ab6fd",
+    "req-e1270c4e563f8596",
+    "req-a529053ac911d568",
+    "req-cb8713aab6bbd107",
+    "req-1b5de19780b4de1f",
+    "req-3c3223aa58ad892e",
+    "req-75b0f34ed702b26e",
+    "req-c5cc88d022b13925",
+    "req-8d0e91ecb768e897",
+    "req-90f4134baa5444e6",
+    "req-f9801f72f96b866d",
+    "req-369c38824ecee1ec",
+    "req-9281c3e7c94a33ad",
+    "req-eafef8488423037b",
+    "req-de657490bc312dd2",
+    "req-ff120334a132c17d",
+    "req-4c4bb1e0c9eafdf1",
+    "req-9c8ffcf5b1d0557e",
+    "req-5eaa7088815f84a5",
+    "req-ce17db8b185899cd",
+    "req-f382823457b6d7b5",
+    "req-b409e0796f9112c7",
+    "req-6e1a9b7d9841bbf3",
+    "req-c269e6d6bb1d68a8",
+    "req-49d7b4d38d885c32",
+    "req-fd0cb2592bd4fb1e"
+  ],
+  "title_source_refs": [
+    "a-399f6d03281318ba"
+  ],
+  "code_source_refs": [
+    "a-399f6d03281318ba"
+  ],
+  "summary_source_refs": [
+    "a-399f6d03281318ba"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:regio_row:AGRI"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Landwirtschaftlich genutzte Fläche. Die Investition legt Agroforstsysteme auf landwirtschaftlich genutzten Flächen an; die nicht näher belegte Kombination mit Acker oder Weide bleibt offen.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:regio_row:AGRI",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-198a8eccd5a078b9",
+            "a-399f6d03281318ba"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "current_code",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-198a8eccd5a078b9",
+        "a-399f6d03281318ba"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:L3X"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Agroforstsysteme. Die Investition legt Agroforstsysteme auf landwirtschaftlich genutzten Flächen an; die nicht näher belegte Kombination mit Acker oder Weide bleibt offen.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:L3X",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-54e99ad9c9352820",
+            "a-399f6d03281318ba"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "current_code",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-54e99ad9c9352820",
+        "a-399f6d03281318ba"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

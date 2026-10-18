@@ -1,0 +1,140 @@
+{
+  "id": "by-2023-t10",
+  "region": "BY",
+  "period_id": "p2023",
+  "edition": "Merkblatt Februar 2023; Richtlinie 12.09.2023",
+  "program": "Tierwohl",
+  "code": "T10",
+  "title": "Tierwohl-Sommerweidehaltung",
+  "family_id": "summer-grazing",
+  "summary": "Tierwohl-Sommerweidehaltung.",
+  "payments": [
+    {
+      "label": "Sommerweideprämie",
+      "amount": null,
+      "currency": "EUR",
+      "unit": "gv",
+      "basis": "animal",
+      "period": "year",
+      "kind": "base",
+      "conditions": "Abhängig von Anzahl GV und Dauer der Weidezeit; höchstens 75 EUR/GV. Details im nicht beigefügten Merkblatt.",
+      "amount_max": 75,
+      "id": "by-2023-t10-pay-1",
+      "source_refs": [
+        "a-fcbf7eb839d7a5ad"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "GRAS"
+    ],
+    "jrc_practices": [
+      "extensive grazing"
+    ]
+  },
+  "source_documents": [
+    "doc-01"
+  ],
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Aus der vollständigen Richtlinie extrahiert; das zusätzliche, im Text referenzierte maßnahmenspezifische Merkblatt liegt im Upload nicht bei.",
+    "Typisierte Mengen-/Zeitwerte dienen dem Auffinden einzelner Auflagen; alternative Bedingungen und Ausnahmen sind im Originaltext zu prüfen."
+  ],
+  "animal_types": [
+    "cattle"
+  ],
+  "animal_labels": [
+    "Rind"
+  ],
+  "requirement_ids": [
+    "req-737ed113376e7f86",
+    "req-fa36fa73474edf5b",
+    "req-52310cbdaca007ac",
+    "req-c80e8fefdf4c64b0",
+    "req-fff34421967d62f3",
+    "req-bc3701e21c2d1588",
+    "req-f8f43fea2be25f34",
+    "req-a7cc7425ecac2e48",
+    "req-0bd0de307c2f754c",
+    "req-2f28b329c3382a8d",
+    "req-e07dc307a24fdec6",
+    "req-a96ad9a00b81b50e",
+    "req-7741e252118ea587",
+    "req-478b5efbd749b3b7",
+    "req-3669230eaf0532b5",
+    "req-49d7b4d38d885c32",
+    "req-fd0cb2592bd4fb1e"
+  ],
+  "title_source_refs": [
+    "a-167b0fbfcc3d4913"
+  ],
+  "code_source_refs": [
+    "a-167b0fbfcc3d4913"
+  ],
+  "summary_source_refs": [
+    "a-167b0fbfcc3d4913"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:regio_row:CATT"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Rinder. Die Förderung unterstützt Sommerweidehaltung der in den positiven Förderbestimmungen benannten Rinder.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:regio_row:CATT",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-1003f583729b666d",
+            "a-167b0fbfcc3d4913"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-1003f583729b666d",
+        "a-167b0fbfcc3d4913"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:G11"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Verpflichtende Beweidung oder Mindestweidezeit. Die Förderung unterstützt Sommerweidehaltung der in den positiven Förderbestimmungen benannten Rinder.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:G11",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-4cb7dbacb31c8100",
+            "a-167b0fbfcc3d4913"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-4cb7dbacb31c8100",
+        "a-167b0fbfcc3d4913"
+      ]
+    }
+  ],
+  "animal_source_refs": {
+    "cattle": [
+      "a-1003f583729b666d"
+    ]
+  },
+  "status": "recorded"
+}

@@ -1,0 +1,133 @@
+{
+  "id": "by-2023-g19",
+  "region": "BY",
+  "period_id": "p2023",
+  "edition": "Merkblatt Februar 2023; Richtlinie 12.09.2023",
+  "program": "VNP",
+  "code": "G19",
+  "title": "Extensive Mähnutzung – Schnittzeitpunkt ab 15.07.",
+  "family_id": "by-g19",
+  "summary": "Extensive Mähnutzung – Schnittzeitpunkt ab 15.07..",
+  "payments": [
+    {
+      "label": "Grundprämie",
+      "amount": 420,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "Extensive Mähnutzung – Schnittzeitpunkt ab 15.07.",
+      "id": "by-2023-g19-pay-1",
+      "source_refs": [
+        "a-a06048cb76549092",
+        "a-f79541ac79725981"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "GRAS"
+    ],
+    "jrc_practices": [
+      "reduced pesticide use",
+      "reduced fertilisation",
+      "delayed mowing"
+    ]
+  },
+  "source_documents": [
+    "doc-01"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Typisierte Mengen-/Zeitwerte dienen dem Auffinden einzelner Auflagen; alternative Bedingungen und Ausnahmen sind im Originaltext zu prüfen."
+  ],
+  "animal_types": [],
+  "animal_labels": [],
+  "requirement_ids": [
+    "req-8c225f5b4a544bea",
+    "req-b5eb04a31e678957",
+    "req-9084e28498fae372",
+    "req-70cc3c347b98ab6d",
+    "req-1d8ad5bb8d3e5477",
+    "req-480f444f4a1b1c2d",
+    "req-8e0477933ed8da23",
+    "req-8e74fc8a82759c04",
+    "req-29bd1617d2c907ac",
+    "req-2f9389e8263ae9e2",
+    "req-cbd3b2e5f7a83135",
+    "req-a84c8ca6505872a8",
+    "req-f0beda01432c5619",
+    "req-83e3f14142e2fb3a",
+    "req-21c7e7e3fe351163",
+    "req-389cae1f777e13fa",
+    "req-d5a252f8d2a9518a",
+    "req-49d7b4d38d885c32",
+    "req-fd0cb2592bd4fb1e",
+    "req-82f59088cb86a6d1",
+    "req-437a4767db4457bb"
+  ],
+  "title_source_refs": [
+    "a-a06048cb76549092"
+  ],
+  "code_source_refs": [
+    "a-a06048cb76549092"
+  ],
+  "summary_source_refs": [
+    "a-a06048cb76549092"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:landuse_aggregate:GRAS"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Grünland. Der erste Wiesenschnitt darf frühestens am 15. Juli erfolgen. Verwendet wird der allgemeine LandUseAgg-Code GRAS; daraus wird kein rechtlicher Dauergrünlandstatus abgeleitet.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:landuse_aggregate:GRAS",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-a06048cb76549092"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "current_code",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-a06048cb76549092"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:G221"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Zeitliche Mahdbeschränkung. Der erste Wiesenschnitt darf frühestens am 15. Juli erfolgen.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:G221",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-a06048cb76549092"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "current_code",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-a06048cb76549092"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

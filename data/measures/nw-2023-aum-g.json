@@ -1,0 +1,162 @@
+{
+  "id": "nw-2023-aum-g",
+  "region": "NW",
+  "period_id": "p2023",
+  "edition": "Stand 24.04.2025; PDF-Fassung gültig bis 03.03.2026",
+  "program": "AUM",
+  "code": "G",
+  "title": "Getreideanbau mit weiter Reihe",
+  "family_id": "nw-weite-reihe",
+  "summary": "Getreideanbau mit weiter Reihe und optional Stoppelbrache",
+  "payments": [
+    {
+      "label": "Jährliche Flächenprämie",
+      "amount": 540,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "",
+      "id": "nw-2023-aum-g-pay-1",
+      "source_refs": [
+        "a-b1d3e0d95f04c621",
+        "a-e5e01adc60fb7e7d"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "ARAB"
+    ],
+    "jrc_practices": [
+      "weiter Saatreihenabstand",
+      "eingeschränkter Pflanzenschutz"
+    ]
+  },
+  "source_documents": [
+    "doc-13",
+    "doc-15"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Die mitgelieferte PDF-Fassung nennt „Gültig bis: 03.03.2026“; sie wird als historischer Quellenstand dargestellt."
+  ],
+  "requirement_ids": [
+    "req-5584cabc237c9742",
+    "req-6b8fe6d4a1461165",
+    "req-bda3f638b683b641",
+    "req-2fe1e30aa3241d48",
+    "req-28116cd72d984005",
+    "req-b3a330e0bf7502c7",
+    "req-8484d7cc0b683199",
+    "req-71c22e3ab3c0e3fa",
+    "req-4216c06c209a8acb",
+    "req-720825fc81907c9a",
+    "req-af0f42bc76b09a33",
+    "req-47d567547874b815",
+    "req-e82ffab299ac7a87",
+    "req-dee6b4ceb71e4704",
+    "req-7aced150981dcc5d",
+    "req-57e19f8c1abdc999",
+    "req-4263a1210ef74032",
+    "req-594118a63b8bc851",
+    "req-beddd986a7bf2d1b",
+    "req-1a746ae30d8d1fb2",
+    "req-5eb54441f71b85c5",
+    "req-fb2969c3e8774adc",
+    "req-b143508169efd92b"
+  ],
+  "title_source_refs": [
+    "a-052867cea3052a12"
+  ],
+  "code_source_refs": [
+    "a-052867cea3052a12"
+  ],
+  "summary_source_refs": [
+    "a-a7346be1e2711039"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:regio_row:ARAB",
+        "capri:regio_row:CERE"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Ackerland, Getreide einschließlich Reis. Getreide wird mit weitem Reihenabstand angebaut; zugleich sind Insektizide und Fungizide ausdrücklich ausgeschlossen.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:regio_row:ARAB",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-052867cea3052a12"
+          ]
+        },
+        {
+          "class_id": "capri:regio_row:CERE",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-052867cea3052a12"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "measure_id",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-052867cea3052a12"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:Z18",
+        "jrc:P212",
+        "jrc:P213"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Sonstige gezielte Bewirtschaftungsmaßnahmen für Wildtiere, Verzicht auf Fungizide und Bakterizide, Verzicht auf Insektizide und Akarizide. Getreide wird mit weitem Reihenabstand angebaut; zugleich sind Insektizide und Fungizide ausdrücklich ausgeschlossen.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:Z18",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-22580fe126c17b60",
+            "a-052867cea3052a12"
+          ]
+        },
+        {
+          "class_id": "jrc:P212",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-770633174c230382",
+            "a-052867cea3052a12"
+          ]
+        },
+        {
+          "class_id": "jrc:P213",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-770633174c230382",
+            "a-052867cea3052a12"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "measure_id",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-22580fe126c17b60",
+        "a-052867cea3052a12",
+        "a-770633174c230382"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

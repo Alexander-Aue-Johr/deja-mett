@@ -1,0 +1,137 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Deja METT: Windows lokal starten (Port wählen)",
+      "type": "process",
+      "command": "${env:SystemRoot}\\System32\\cmd.exe",
+      "args": [
+        "/d",
+        "/c",
+        "START.bat"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "DEJA_METT_PORT": "${input:dejaMettPort}",
+          "DEJA_METT_TASK": "1"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": true
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "problemMatcher": [],
+      "detail": "Windows-Entwicklungsserver über START.bat mit Port-Auswahl."
+    },
+    {
+      "label": "Deja METT: Linux lokal starten (Port wählen)",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "-u",
+        "${workspaceFolder}/start.py",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "${input:dejaMettPort}",
+        "--no-browser",
+        "--strict-port"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": true
+      },
+      "runOptions": {
+        "instanceLimit": 1,
+        "reevaluateOnRerun": true
+      },
+      "problemMatcher": [],
+      "detail": "Temporärer Linux-/SSH-Entwicklungsserver. Nur lokal erreichbar. Für Port 8765 vorher systemd stoppen oder anderen Port wählen."
+    },
+    {
+      "label": "Deja METT: Server starten",
+      "type": "shell",
+      "command": "systemctl --user start deja-mett",
+      "windows": {
+        "command": "echo Dieser Task erfordert Linux Remote SSH"
+      },
+      "problemMatcher": [],
+      "detail": "Startet den systemd-Benutzerdienst unabhängig von VS Code."
+    },
+    {
+      "label": "Deja METT: Server stoppen",
+      "type": "shell",
+      "command": "systemctl --user stop deja-mett",
+      "windows": {
+        "command": "echo Dieser Task erfordert Linux Remote SSH"
+      },
+      "problemMatcher": [],
+      "detail": "Stoppt den dauerhaft laufenden Webserver."
+    },
+    {
+      "label": "Deja METT: Server neustarten",
+      "type": "shell",
+      "command": "systemctl --user restart deja-mett",
+      "windows": {
+        "command": "echo Dieser Task erfordert Linux Remote SSH"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": [],
+      "detail": "Startet den Server neu und baut den Maßnahmenkatalog erneut auf. Standardtask für Strg+Shift+B."
+    },
+    {
+      "label": "Deja METT: Serverstatus",
+      "type": "shell",
+      "command": "systemctl --user status deja-mett --no-pager",
+      "windows": {
+        "command": "echo Dieser Task erfordert Linux Remote SSH"
+      },
+      "presentation": {
+        "reveal": "always",
+        "focus": false,
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": [],
+      "detail": "Zeigt den aktuellen Status und die PID des systemd-Dienstes."
+    },
+    {
+      "label": "Deja METT: Serverlogs",
+      "type": "shell",
+      "command": "journalctl --user -u deja-mett -n 50 --no-pager",
+      "windows": {
+        "command": "echo Dieser Task erfordert Linux Remote SSH"
+      },
+      "presentation": {
+        "reveal": "always",
+        "focus": false,
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": [],
+      "detail": "Zeigt die letzten 50 Logeinträge des Webservers."
+    }
+  ],
+  "inputs": [
+    {
+      "id": "dejaMettPort",
+      "type": "promptString",
+      "description": "Port für den lokalen Entwicklungsserver",
+      "default": "8766"
+    }
+  ]
+}

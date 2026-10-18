@@ -1,0 +1,133 @@
+{
+  "id": "by-2023-g20",
+  "region": "BY",
+  "period_id": "p2023",
+  "edition": "Merkblatt Februar 2023; Richtlinie 12.09.2023",
+  "program": "VNP",
+  "code": "G20",
+  "title": "Umwandlung von Ackerland in Grünland",
+  "family_id": "vnp-arable-to-meadow",
+  "summary": "Umwandlung von Ackerland in Grünland.",
+  "payments": [
+    {
+      "label": "Grundprämie",
+      "amount": 400.0,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "",
+      "id": "by-2023-g20-pay-1",
+      "source_refs": [
+        "a-fac531f810bb39e1",
+        "a-340d67c0ce569fdd"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "ARAB",
+      "GRAS"
+    ],
+    "jrc_practices": []
+  },
+  "source_documents": [
+    "doc-01"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Typisierte Mengen-/Zeitwerte dienen dem Auffinden einzelner Auflagen; alternative Bedingungen und Ausnahmen sind im Originaltext zu prüfen."
+  ],
+  "animal_types": [],
+  "animal_labels": [],
+  "requirement_ids": [
+    "req-95d3f80d938ff06a",
+    "req-308ec2c2f7d54827",
+    "req-e4df1190c43cbf72",
+    "req-214500bda966929e",
+    "req-adb501702c94864a",
+    "req-cfe52caae35a179b",
+    "req-5385155e811238b4",
+    "req-666d31a443fb6013",
+    "req-c35662c0c5baffd5",
+    "req-21c7e7e3fe351163",
+    "req-389cae1f777e13fa",
+    "req-d5a252f8d2a9518a",
+    "req-49d7b4d38d885c32",
+    "req-fd0cb2592bd4fb1e",
+    "req-82f59088cb86a6d1",
+    "req-437a4767db4457bb"
+  ],
+  "title_source_refs": [
+    "a-edb58ad397b4633b"
+  ],
+  "code_source_refs": [
+    "a-edb58ad397b4633b"
+  ],
+  "summary_source_refs": [
+    "a-edb58ad397b4633b"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:regio_row:ARAB",
+        "capri:landuse_aggregate:GRAS"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Ackerland, Grünland. Belegt ist die Umwandlung von Acker in Grünland; die CAPRI-Zuordnung beschreibt Ausgangs- und Zielnutzung dieser Umwandlung. Verwendet wird der allgemeine LandUseAgg-Code GRAS; daraus wird kein rechtlicher Dauergrünlandstatus abgeleitet.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:regio_row:ARAB",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-edb58ad397b4633b"
+          ]
+        },
+        {
+          "class_id": "capri:landuse_aggregate:GRAS",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-edb58ad397b4633b"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-edb58ad397b4633b"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:G27"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Umwandlung von Ackerland in Grünland. Belegt ist die Umwandlung von Acker in Grünland; die CAPRI-Zuordnung beschreibt Ausgangs- und Zielnutzung dieser Umwandlung.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:G27",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-edb58ad397b4633b"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-edb58ad397b4633b"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

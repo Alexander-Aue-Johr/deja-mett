@@ -1,0 +1,132 @@
+{
+  "id": "by-2023-g45",
+  "region": "BY",
+  "period_id": "p2023",
+  "edition": "Merkblatt Februar 2023; Richtlinie 12.09.2023",
+  "program": "VNP",
+  "code": "G45",
+  "title": "Vollständiger Nutzungsverzicht in Teichen",
+  "family_id": "by-g45",
+  "summary": "Vollständiger Nutzungsverzicht in Teichen.",
+  "payments": [
+    {
+      "label": "Grundprämie",
+      "amount": 720.0,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "",
+      "id": "by-2023-g45-pay-1",
+      "source_refs": [
+        "a-0bb651ecefbdb416",
+        "a-1ac4634f7f7e4d43"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [],
+    "jrc_practices": [
+      "reduced fertilisation"
+    ]
+  },
+  "source_documents": [
+    "doc-01"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Typisierte Mengen-/Zeitwerte dienen dem Auffinden einzelner Auflagen; alternative Bedingungen und Ausnahmen sind im Originaltext zu prüfen."
+  ],
+  "animal_types": [
+    "fish"
+  ],
+  "animal_labels": [
+    "Fisch"
+  ],
+  "requirement_ids": [
+    "req-261787782c6b183d",
+    "req-f436b67acbcae43b",
+    "req-0dc7b9fafc9db500",
+    "req-43bfcf129563c969",
+    "req-57b3141eac6d682c",
+    "req-240f905defe296a8",
+    "req-7d62f1f39f1ba6a6",
+    "req-d5a252f8d2a9518a",
+    "req-12ef3449befb4c87",
+    "req-43663d955f59c2a8",
+    "req-49d7b4d38d885c32",
+    "req-fd0cb2592bd4fb1e",
+    "req-82f59088cb86a6d1",
+    "req-437a4767db4457bb"
+  ],
+  "title_source_refs": [
+    "a-be6134a8c6e28f97"
+  ],
+  "code_source_refs": [
+    "a-be6134a8c6e28f97"
+  ],
+  "summary_source_refs": [
+    "a-be6134a8c6e28f97"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:landuse:INLW"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Binnengewässer. Die belegten Nutzungs-, Besatz-, Wasserstands- oder Abfischungsregeln betreffen die naturschutzbezogene Bewirtschaftung von Teichen.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:landuse:INLW",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-be6134a8c6e28f97"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "current_code",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-be6134a8c6e28f97"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:L132"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Erhalt und Bewirtschaftung von Teichen. Die belegten Nutzungs-, Besatz-, Wasserstands- oder Abfischungsregeln betreffen die naturschutzbezogene Bewirtschaftung von Teichen.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:L132",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-79933c968e1b5e82",
+            "a-be6134a8c6e28f97"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "current_code",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-79933c968e1b5e82",
+        "a-be6134a8c6e28f97"
+      ]
+    }
+  ],
+  "animal_source_refs": {
+    "fish": [
+      "a-b8413109495d724e"
+    ]
+  },
+  "status": "recorded"
+}

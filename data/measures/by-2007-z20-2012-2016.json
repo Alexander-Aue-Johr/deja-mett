@@ -1,0 +1,110 @@
+{
+  "id": "by-2007-z20-2012-2016",
+  "region": "BY",
+  "period_id": "p2007",
+  "edition": "20.12.2011 · Übersicht Verpflichtungszeitraum 2012–2016",
+  "program": "VNP/EA",
+  "code": "Z20",
+  "title": "Verzicht auf Mineraldünger und Pflanzenschutz auf Wiesen mit bereits bestehendem organischem Düngeverbot",
+  "family_id": "vnp-meadow-mineral-renunciation",
+  "summary": "Verzicht auf Mineraldünger und Pflanzenschutz auf Wiesen mit bereits bestehendem organischem Düngeverbot.",
+  "payments": [
+    {
+      "label": "Fördersatz laut Maßnahmenübersicht",
+      "amount": 240,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "conditions": "",
+      "id": "by-2007-z20-2012-2016-p1",
+      "source_refs": [
+        "a-b031bbcec39f6b5f"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "GRAS"
+    ],
+    "jrc_practices": [
+      "Düngungsbeschränkung"
+    ]
+  },
+  "source_documents": [
+    "doc-03"
+  ],
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Diese Variante ist nur in der angehängten Maßnahmenübersicht 2012–2016 belegt; das passende vollständige Merkblatt ist nicht enthalten. Die ältere Verlängerungsbeschreibung wird nicht als identische Auflagenfassung unterstellt."
+  ],
+  "requirement_ids": [
+    "req-f25ea74fb1a7608d"
+  ],
+  "title_source_refs": [
+    "a-97c9a2f26dbb8115"
+  ],
+  "code_source_refs": [
+    "a-d29eb79f8d42187e"
+  ],
+  "summary_source_refs": [
+    "a-97c9a2f26dbb8115"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:landuse_aggregate:GRAS"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Grünland. Die Wiesenauflage schließt mineralische Düngung aus; zugelassene organische Düngung beziehungsweise bereits bestehende Verbote werden nicht erweitert. Verwendet wird der allgemeine LandUseAgg-Code GRAS; daraus wird kein rechtlicher Dauergrünlandstatus abgeleitet.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:landuse_aggregate:GRAS",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-97c9a2f26dbb8115"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-97c9a2f26dbb8115"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:F112"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Verzicht auf Mineraldünger. Die Wiesenauflage schließt mineralische Düngung aus; zugelassene organische Düngung beziehungsweise bereits bestehende Verbote werden nicht erweitert.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:F112",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-b031bbcec39f6b5f",
+            "a-97c9a2f26dbb8115"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-b031bbcec39f6b5f",
+        "a-97c9a2f26dbb8115"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

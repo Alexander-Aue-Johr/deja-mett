@@ -1,0 +1,108 @@
+/** Pure catalogue queries. Monetary bases and biological units remain distinct. */
+export const DE = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 2 });
+export const UNIT_LABELS = { ha:'ha', ar:'ar', m2:'m²', head:'Tiere / Stück', animal:'Tier', rgv:'RGV', gv:'GV', 'rgv/ha':'RGV/ha', 'gv/ha':'GV/ha', tree:'Baum', m:'m', operation:'Betrieb', percent:'%', cost:'förderfähige Kosten', day:'Tage', month:'Monate', year:'Jahre', date:'Datum', count:'Stück', hour:'Stunden', 'kg/ha':'kg/ha', 'kgN/ha':'kg N/ha', 't/ha':'t/ha', m3:'m³', 'tree/ha':'Bäume/ha', 'head/ha':'Tiere/ha', 'head/100m2':'Tiere/100 m²', 'kg':'kg', 'kg/rgv':'kg/RGV' };
+export const DIMENSIONS = { animal_count:'Tierzahl', area:'Fläche', stocking_density:'Besatzdichte', date:'Datum', duration:'Dauer', percentage:'Anteil', length:'Länge / Breite', count:'Anzahl', frequency:'Häufigkeit', nutrient:'Nährstoffmenge' };
+export const ANIMALS = { sheep:'Schaf', goat:'Ziege', cattle:'Rind', cow:'Kuh', horse:'Pferd', pony:'Pony', pig:'Schwein', chicken:'Huhn', poultry:'Geflügel', goose:'Gans', duck:'Ente', turkey:'Pute', deer:'Wild / Gehegewild', donkey:'Esel', buffalo:'Wasserbüffel', bee:'Biene', fish:'Fisch', carp:'Karpfen', tench:'Schleie', water_buffalo:'Wasserbüffel' };
+export const REL_LABELS = { combinable:'Kombinierbar', incompatible:'Nicht kombinierbar', extends:'Ergänzung', modifies:'Anpassung', requires:'Voraussetzung', same_measure:'Weitere Förderperiode', successor:'Nachfolgende Maßnahme' };
+export function norm(value='') { return String(value).normalize('NFKD').replace(/[\u0300-\u036f\u00ad]/g,'').replace(/ß/g,'ss').toLowerCase().replace(/\s+/g,' ').trim(); }
+export function num(value) { if (value === '' || value == null) return null; const n = Number(String(value).replace(',','.')); return Number.isFinite(n) ? n : null; }
+export function escapeHTML(value) { return String(value ?? '').replace(/[&<>"']/g, x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x])); }
+export function displayDate(value) { if (!value) return ''; const p=String(value).split('-'); return p.length===2?`${p[1]}.${p[0]}.`:p.length===3?`${p[2]}.${p[1]}.${p[0]}`:String(value); }
+export function paymentText(p) { if(p.amount==null) return p.amount_max!=null?'Bis zu '+DE.format(p.amount_max)+' € / '+(UNIT_LABELS[p.unit]||p.unit)+(p.period==='year'?' / Jahr':'')+' · Einzelfallbetrag':p.display_text || 'Betrag nicht beziffert'; const range=p.amount_max!=null && p.amount_max!==p.amount?`–${DE.format(p.amount_max)}`:''; if(p.unit==='percent'||p.unit==='cost') return `${DE.format(p.amount)}${range} % der förderfähigen Kosten`; return `${DE.format(p.amount)}${range} € / ${UNIT_LABELS[p.unit]||p.unit||'Einheit'}${p.period==='year'?' / Jahr':p.period==='once'?' · einmalig':''}`; }
+export function isPayable(p) { return !['cap','deduction','reduction'].includes(p.kind) && p.amount!=null; }
+export function mainPayments(measure) { const main=measure.payments.filter(p=>isPayable(p)&&p.kind!=='addon');return main.length?main:measure.payments.filter(isPayable); }
+export function paymentSummary(measure) { const pay=mainPayments(measure); if(!pay.length) return 'Prämie siehe Details'; const groups=new Map(); for(const p of pay) { const k=p.unit+'|'+p.period; if(!groups.has(k))groups.set(k,[]); groups.get(k).push(p); } return [...groups.values()].map(g=>paymentText({...g[0],amount:Math.min(...g.map(p=>p.amount)),amount_max:Math.max(...g.map(p=>p.amount_max??p.amount))})); }
+export function constraintText(c) { const ops={gte:'mindestens',gt:'mehr als',lte:'höchstens',lt:'weniger als',eq:'genau',between:'zwischen'}; const val=c.dimension==='date'?displayDate(c.value):DE.format(c.value); const mx=c.max_value==null?'':(c.dimension==='date'?displayDate(c.max_value):DE.format(c.max_value)); return `${c.subject||DIMENSIONS[c.dimension]||c.dimension}: ${ops[c.operator]||c.operator} ${val}${mx?' und '+mx:''} ${c.unit==='date'?'':UNIT_LABELS[c.unit]||c.unit||''}${c.aggregation?' · '+c.aggregation:''}`.trim(); }
+const areaFactors={ha:1,ar:0.01,m2:0.0001};
+export function convertUnit(value, from, to) { if(from===to) return value; if(['head','animal'].includes(from)&&['head','animal'].includes(to))return value; if(areaFactors[from]&&areaFactors[to])return value*areaFactors[from]/areaFactors[to]; return null; }
+function dateOrdinal(value) { if(!value)return null; const s=String(value); const p=s.split('-').map(Number); if(p.some(x=>!Number.isFinite(x)))return null; if(p.length===3) return Date.UTC(p[0],p[1]-1,p[2])/86400000; if(p.length===2) return p[0]*32+p[1]; return null; }
+export function valueSatisfies(c, input, unit=c.unit, mode='satisfies') {
+  if(input==='' || input==null) return true;
+  let v, low, high;
+  if(c.dimension==='date') { const recurring=String(c.value).length===5; const i=recurring&&String(input).length===10?String(input).slice(5):input; if(!recurring&&String(i).length!==10)return false; v=dateOrdinal(i);low=dateOrdinal(c.value);high=dateOrdinal(c.max_value); }
+  else { const numeric=num(input);if(numeric==null)return false;v=convertUnit(numeric,unit||c.unit,c.unit);low=num(c.value);high=num(c.max_value); }
+  if(v==null || low==null)return false;
+  const eps=1e-8;
+  if(mode==='threshold_eq')return Math.abs(low-v)<eps;
+  if(mode==='threshold_gte')return low>=v-eps;
+  if(mode==='threshold_lte')return low<=v+eps;
+  switch(c.operator){case 'gte':return v>=low-eps;case 'gt':return v>low+eps;case 'lte':return v<=low+eps;case 'lt':return v<low-eps;case 'eq':return Math.abs(v-low)<eps;case 'between': return high!=null && (c.dimension==='date'&&high<low?v>=low||v<=high:v>=low-eps&&v<=high+eps);default:return false;}
+}
+export function animalMatches(c, animal) { if(!animal)return true; const all=[...(c.animal_types||[]),...(c.animal_labels||[])].map(norm); const target=norm(animal); if(all.includes(target))return true; const parentOfLabel={mutterschaf:'sheep',mutterziege:'goat',milchkuh:'cattle',mutterkuh:'cattle',rind:'cattle',schaf:'sheep',ziege:'goat',pferd:'horse',schwein:'pig'}; if((c.animal_labels||[]).some(label=>parentOfLabel[norm(label)]===target))return true; return (c.animal_labels||[]).some(x=>norm(x)===target); }
+export function matchingRequirements(measure, rule) {
+ const noValue=rule.value===''||rule.value==null;
+ if(noValue&&rule.animal&&(!rule.dimension||rule.dimension==='animal_count')){
+  const matched=measure.requirements.filter(req=>(req.constraints||[]).some(c=>animalMatches(c,rule.animal))||(req.animals||[]).some(a=>a.id===rule.animal||norm(a.label)===norm(rule.animal)));
+  if(matched.length)return matched;
+  if(animalMatches(measure,rule.animal))return [{id:measure.id+'-animal-facet',text:measure.title+' · Tierart im Quelltext: '+(ANIMALS[rule.animal]||rule.animal),source_refs:measure.animal_source_refs?.[rule.animal]||measure.title_source_refs||[]}];
+  return [];
+ }
+ return measure.requirements.filter(req=>{ 
+  const cs=req.constraints||[];
+  if(rule.value===''||rule.value==null){
+   if(rule.animal && !rule.dimension && !rule.context && !rule.unit) return cs.some(c=>animalMatches(c,rule.animal))||(req.animals||[]).some(a=>a.id===rule.animal||norm(a.label)===norm(rule.animal));
+  }
+  return cs.some(c=> (!rule.dimension||c.dimension===rule.dimension) && animalMatches(c,rule.animal) && (!rule.context||norm(c.context||c.subject).includes(norm(rule.context))) && (!rule.unit||convertUnit(1,rule.unit,c.unit)!=null) && valueSatisfies(c,rule.value,rule.unit||c.unit,rule.mode||'satisfies'));
+ });
+}
+export function filterMeasures(measures, f) {
+ const q=norm(f.q||'');
+ return measures.filter(m=>{
+  if(f.region && m.region!==f.region)return false;
+  if(f.period && m.period_id!==f.period)return false;
+  if(f.program && m.program!==f.program)return false;
+  if(f.edition && m.edition!==f.edition)return false;
+  if(q && !m._search.includes(q))return false;
+  if(f.capri && !m.classifications.some(c=>c.scheme==='capri'&&(c.class_ids||[]).includes(f.capri)&&(!f.classStatus||c.status===f.classStatus)))return false;
+  if(f.jrc && !m.classifications.some(c=>c.scheme==='jrc'&&(c.class_ids||[]).includes(f.jrc)&&(!f.classStatus||c.status===f.classStatus)))return false;
+  if(f.classStatus && !m.classifications.some(c=>c.status===f.classStatus))return false;
+  const hasPaymentFilter=f.payBasis||f.payUnit||f.payPeriod||num(f.payMin)!=null||num(f.payMax)!=null;
+  if(hasPaymentFilter && !mainPayments(m).some(p=>{
+   if(!isPayable(p))return false;
+   if(f.payBasis&&p.basis!==f.payBasis)return false;
+   if(f.payUnit&&p.unit!==f.payUnit)return false;
+   if(f.payPeriod&&p.period!==f.payPeriod)return false;
+   const lo=num(f.payMin),hi=num(f.payMax);return (lo==null||(p.amount_max??p.amount)>=lo) && (hi==null||p.amount<=hi);
+  }))return false;
+  if((f.rules||[]).some(rule=>!matchingRequirements(m,rule).length))return false;
+  return true;
+ });
+}
+export function prepareCatalogue(data) {
+ const requirementMap=new Map((data.requirements||[]).map(r=>[r.id,r]));
+ const measures=data.measures.map(m=>({...m,requirements:m.requirements||(m.requirement_ids||[]).map(id=>requirementMap.get(id)).filter(Boolean),payments:m.payments||[],classifications:m.classifications||[],quality_notes:m.quality_notes||[]}));
+ for(const m of measures) m._search=norm([m.title,m.code,m.program,m.summary,...m.requirements.map(r=>r.text),...m.payments.map(p=>p.label),...m.classifications.flatMap(c=>c.class_ids||[])].join(' '));
+ const byId=new Map(measures.map(m=>[m.id,m]));
+ const byDoc=new Map(data.documents.map(d=>[d.id,d]));
+ const annotations=new Map(data.annotations.map(a=>[a.id,a]));
+ const related=new Map(measures.map(m=>[m.id,[]]));
+ for(const r of data.relations){ if(related.has(r.from))related.get(r.from).push(r);if(r.to!==r.from&&related.has(r.to))related.get(r.to).push(r); }
+ return {...data,measures,byId,byDoc,annotationById:annotations,related};
+}
+export function relationCategory(catalogue,currentId,ownerId) {
+ if(ownerId===currentId)return 'current';
+ const rs=(catalogue.related.get(currentId)||[]).filter(r=>r.from===ownerId||r.to===ownerId).filter(r=>r.status==='documented');
+ if(rs.some(r=>['extends','modifies'].includes(r.type)&&r.to===currentId))return 'extends';
+ if(rs.some(r=>['extends','modifies'].includes(r.type)&&r.from===currentId))return 'base';
+ if(rs.some(r=>r.type==='combinable')&&!rs.some(r=>r.type==='incompatible'))return 'compatible';
+ return 'other';
+}
+/** Never infer a legal total solely from a compatible pair. */
+export function calculateCombination(relation, pa, pb) {
+ if(relation.type==='incompatible')return {kind:'blocked',label:'Auf dieser Bezugsfläche ausgeschlossen'};
+ const c=relation.combination;
+ if(relation.status!=='documented')return {kind:'unknown',label:'Noch nicht bestätigte Paarregel – keine gesicherte Gesamtprämie'};
+ if(!c || c.mode==='not_determined')return {kind:'unknown',label:'Gesamtprämie in der Quelle nicht beziffert'};
+ if(c.mode==='explicit_total' && c.total!=null && relation.status==='documented')return {kind:'value',amount:c.total,unit:c.unit,period:c.period,label:paymentText({amount:c.total,unit:c.unit,period:c.period})};
+ if(!pa||!pb||pa.amount==null||pb.amount==null)return {kind:'unknown',label:'Zwei bezifferte Varianten auswählen'};
+ if(pa.unit!==pb.unit||pa.period!==pb.period||pa.currency!==pb.currency)return {kind:'unknown',label:'Unterschiedliche Prämienbasen – kein addierbarer Gesamtbetrag'};
+ if(pa.amount_max!=null&&pa.amount_max!==pa.amount||pb.amount_max!=null&&pb.amount_max!==pb.amount)return {kind:'unknown',label:'Betragsspanne – kein eindeutiger Gesamtbetrag'};
+ if(c.payment_ids && (!c.payment_ids.includes(pa.id)||!c.payment_ids.includes(pb.id)))return {kind:'unknown',label:'Diese Varianten sind durch die Kombinationsregel nicht gedeckt'};
+ if(c.mode==='higher_only'||c.mode==='only_higher'||c.mode==='max'){const total=Math.max(pa.amount,pb.amount);return {kind:'value',amount:total,unit:pa.unit,period:pa.period,label:paymentText({...pa,amount:total})};}
+ if(c.mode==='sum'||c.mode==='deduction'){
+  if(c.mode==='deduction'&&c.adjustment==null)return {kind:'unknown',label:'Abzug ist in der Quelle nicht beziffert'};
+  const total=pa.amount+pb.amount-(c.mode==='deduction'?Math.abs(c.adjustment):0);
+  return {kind:'value',amount:total,unit:pa.unit,period:pa.period,label:paymentText({...pa,amount:total})};
+ }
+ return {kind:'unknown',label:'Gesamtprämie nicht bestimmt'};
+}

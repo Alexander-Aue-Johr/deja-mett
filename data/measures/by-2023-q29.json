@@ -1,0 +1,103 @@
+{
+  "id": "by-2023-q29",
+  "region": "BY",
+  "period_id": "p2023",
+  "edition": "Merkblatt Februar 2023; Richtlinie 12.09.2023",
+  "program": "VNP",
+  "code": "Q29",
+  "title": "Kleinflächenzuschlag für Teiche unter 0,5 ha",
+  "family_id": "by-q29",
+  "summary": "Kleinflächenzuschlag für Teiche unter 0,5 ha.",
+  "payments": [
+    {
+      "label": "Zusatzprämie",
+      "amount": 60.0,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "conditions": "",
+      "id": "by-2023-q29-pay-1",
+      "source_refs": [
+        "a-779e4048a945620f",
+        "a-d502009367ae1b69"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [],
+    "jrc_practices": []
+  },
+  "source_documents": [
+    "doc-01"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Typisierte Mengen-/Zeitwerte dienen dem Auffinden einzelner Auflagen; alternative Bedingungen und Ausnahmen sind im Originaltext zu prüfen."
+  ],
+  "animal_types": [],
+  "animal_labels": [],
+  "requirement_ids": [
+    "req-12b2f854cccb4bac",
+    "req-2b1fbddf43238858",
+    "req-d5a252f8d2a9518a",
+    "req-12ef3449befb4c87",
+    "req-43663d955f59c2a8",
+    "req-49d7b4d38d885c32",
+    "req-fd0cb2592bd4fb1e",
+    "req-82f59088cb86a6d1",
+    "req-437a4767db4457bb"
+  ],
+  "title_source_refs": [
+    "a-22c2b792c61b01f6"
+  ],
+  "code_source_refs": [
+    "a-22c2b792c61b01f6"
+  ],
+  "summary_source_refs": [
+    "a-22c2b792c61b01f6"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:landuse:INLW"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Binnengewässer. Der Zuschlag betrifft kleine Teichflächen und damit Binnengewässer.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:landuse:INLW",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-22c2b792c61b01f6"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "current_code",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-22c2b792c61b01f6"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [],
+      "status": "unresolved",
+      "rationale": "Die Größe des Teichs ist ein Erschwerniskriterium, aber keine zusätzliche eigenständige Bewirtschaftungspraxis.",
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "current_code",
+      "source_refs": [
+        "a-22c2b792c61b01f6"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

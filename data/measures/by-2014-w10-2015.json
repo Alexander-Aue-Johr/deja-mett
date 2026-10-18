@@ -1,0 +1,157 @@
+{
+  "id": "by-2014-w10-2015",
+  "region": "BY",
+  "period_id": "p2014",
+  "edition": "Dezember 2014 · Verpflichtungsbeginn 2015",
+  "program": "VNP",
+  "code": "W10",
+  "title": "Verwendung von Motormähern",
+  "family_id": "by-w10",
+  "summary": "Verwendung von Motormähern.",
+  "payments": [
+    {
+      "label": "Fördersatz",
+      "amount": 270,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "conditions": "",
+      "id": "by-2014-w10-2015-p1",
+      "source_refs": [
+        "a-43235e89fe541d2c",
+        "a-dc4a98d3572c3019"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [],
+    "jrc_practices": []
+  },
+  "source_documents": [
+    "doc-04"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [],
+  "requirement_ids": [
+    "req-e8b533145e716dea",
+    "req-5ee7367474fe44ba",
+    "req-620b1ef83667fc70",
+    "req-cd0ec7c92ea64525",
+    "req-b8e38b4f28027987",
+    "req-7ba7aaaba5c38d8d",
+    "req-f51fd22f103d395c",
+    "req-34b3acb45b33fb9d",
+    "req-89b1dc470133d096",
+    "req-c2d6186fa1d3bb1c",
+    "req-964c9cda4ca010b0",
+    "req-1d96b735e467552e",
+    "req-0e231f1eb55b0109",
+    "req-79288eabbb742d36",
+    "req-b2a84458ffe583c3",
+    "req-cd546a4a8496ba2d",
+    "req-1119910dd217783b",
+    "req-6e848de821e37170",
+    "req-de727a06f4786aa1",
+    "req-60422d92e59c6d83",
+    "req-563244b78ca24daa",
+    "req-19f96e069bd5e116",
+    "req-3fffd0285ebc828c",
+    "req-563d18fd4469910f",
+    "req-9ab4b709a9b910de",
+    "req-744a55283b2ea5d5",
+    "req-f8581be34a9722b8",
+    "req-1a08f92fba0dc2b8",
+    "req-0e298c6f5a2a1372",
+    "req-f8da0a8af1235b76",
+    "req-7c8d55c55e2b84b0",
+    "req-f0eb66b5bdb833e9",
+    "req-915e16505454d221",
+    "req-b29ed79f50c00a1a",
+    "req-0a8b3ebdd9a3806a",
+    "req-165851dface4e831",
+    "req-8de3244482d2b648",
+    "req-4584204161e5cfa6",
+    "req-ddcf1d0d8c2e58d1",
+    "req-0ec34cd1df7981f6",
+    "req-cd2d77098bf8c2ed",
+    "req-1d1057624c303b5f",
+    "req-d05c2249ccdb6271",
+    "req-325d349d2d6d5744",
+    "req-21aaa8f1e672eaa7",
+    "req-742496df2965f8bd",
+    "req-91eca7215b5653b7",
+    "req-0a37d29559cf1a1a",
+    "req-fa4880b20d90c439",
+    "req-d3f8fd35d5dfccd8",
+    "req-0b0aa2dde0e3ca89",
+    "req-50a0399e74fd4a03",
+    "req-de8697ea62044144"
+  ],
+  "title_source_refs": [
+    "a-e164e57d2d1a5b3e"
+  ],
+  "code_source_refs": [
+    "a-ae8096bca05cbc1b"
+  ],
+  "summary_source_refs": [
+    "a-e164e57d2d1a5b3e"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:landuse_aggregate:GRAS"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Grünland. Die Zusatzauflage schreibt eine bestimmte schonende Mäh- beziehungsweise Mähgutbehandlungstechnik vor. Verwendet wird der allgemeine LandUseAgg-Code GRAS; daraus wird kein rechtlicher Dauergrünlandstatus abgeleitet.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:landuse_aggregate:GRAS",
+          "evidence_selection": "measure_title_and_context",
+          "source_refs": [
+            "a-e164e57d2d1a5b3e"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-e164e57d2d1a5b3e"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:G223"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Sonstige Mahdauflagen einschließlich Technik und Altgrasanteilen. Die Zusatzauflage schreibt eine bestimmte schonende Mäh- beziehungsweise Mähgutbehandlungstechnik vor.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:G223",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-ae8096bca05cbc1b",
+            "a-e164e57d2d1a5b3e"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-ae8096bca05cbc1b",
+        "a-e164e57d2d1a5b3e"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

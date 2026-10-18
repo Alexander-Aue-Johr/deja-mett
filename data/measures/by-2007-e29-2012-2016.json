@@ -1,0 +1,119 @@
+{
+  "id": "by-2007-e29-2012-2016",
+  "region": "BY",
+  "period_id": "p2007",
+  "edition": "20.12.2011 · Übersicht Verpflichtungszeitraum 2012–2016",
+  "program": "VNP/EA",
+  "code": "E29",
+  "title": "Extensive Mähnutzung – Mahd bis 15.06., Bewirtschaftungsruhe bis 15.09. (Erschwernisausgleich)",
+  "family_id": "vnp-mowing-early",
+  "summary": "Extensive Mähnutzung – Mahd bis 15.06., Bewirtschaftungsruhe bis 15.09. (Erschwernisausgleich).",
+  "payments": [
+    {
+      "label": "Fördersatz laut Maßnahmenübersicht",
+      "amount": 220,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "",
+      "id": "by-2007-e29-2012-2016-p1",
+      "source_refs": [
+        "a-a18b021a14544082"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [],
+    "jrc_practices": [
+      "Mahdmanagement",
+      "Mahdmanagement"
+    ]
+  },
+  "source_documents": [
+    "doc-03"
+  ],
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Diese Variante ist nur in der angehängten Maßnahmenübersicht 2012–2016 belegt; das passende vollständige Merkblatt ist nicht enthalten. Die ältere Verlängerungsbeschreibung wird nicht als identische Auflagenfassung unterstellt."
+  ],
+  "requirement_ids": [
+    "req-60af4cd3ce17bd8c",
+    "req-0372665f05380729"
+  ],
+  "title_source_refs": [
+    "a-28c49b55fc7e7b8c"
+  ],
+  "code_source_refs": [
+    "a-5821057b9c3f4ffb"
+  ],
+  "summary_source_refs": [
+    "a-28c49b55fc7e7b8c"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:landuse_aggregate:GRAS"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Grünland. Vorgeschrieben sind ein früher erster Schnitt und eine anschließende Ruhephase; erfasst werden Mahdpflicht und zeitliche Beschränkung weiterer Mahd. Verwendet wird der allgemeine LandUseAgg-Code GRAS; daraus wird kein rechtlicher Dauergrünlandstatus abgeleitet.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:landuse_aggregate:GRAS",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-28c49b55fc7e7b8c"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-28c49b55fc7e7b8c"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:G21",
+        "jrc:G221"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Mahdverpflichtung, Zeitliche Mahdbeschränkung. Vorgeschrieben sind ein früher erster Schnitt und eine anschließende Ruhephase; erfasst werden Mahdpflicht und zeitliche Beschränkung weiterer Mahd.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:G21",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-a18b021a14544082",
+            "a-28c49b55fc7e7b8c"
+          ]
+        },
+        {
+          "class_id": "jrc:G221",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-a18b021a14544082",
+            "a-28c49b55fc7e7b8c"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-a18b021a14544082",
+        "a-28c49b55fc7e7b8c"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

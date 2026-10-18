@@ -1,0 +1,128 @@
+{
+  "id": "by-2023-k60",
+  "region": "BY",
+  "period_id": "p2023",
+  "edition": "Merkblatt Februar 2023; Richtlinie 12.09.2023",
+  "program": "KULAP",
+  "code": "K60",
+  "title": "Feldvogelinseln",
+  "family_id": "by-k60",
+  "summary": "Feldvogelinseln.",
+  "payments": [
+    {
+      "label": "Grundprämie",
+      "amount": 680.0,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "",
+      "id": "by-2023-k60-pay-1",
+      "source_refs": [
+        "a-08a474973d3f8886",
+        "a-c5d0a4cf46cb7e39"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "GRAS"
+    ],
+    "jrc_practices": [
+      "biodiversity habitat",
+      "delayed mowing"
+    ]
+  },
+  "source_documents": [
+    "doc-01"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Typisierte Mengen-/Zeitwerte dienen dem Auffinden einzelner Auflagen; alternative Bedingungen und Ausnahmen sind im Originaltext zu prüfen."
+  ],
+  "animal_types": [],
+  "animal_labels": [],
+  "requirement_ids": [
+    "req-65a345a01f885b95",
+    "req-c063f5dc7bfab728",
+    "req-281c88d6427a6201",
+    "req-e4c4a4cc21f29b49",
+    "req-e46b8f79dff0275b",
+    "req-b432397c9b0c7a26",
+    "req-9e9c20a35b763a2e",
+    "req-7eb2883bc162dff1",
+    "req-176f7010fc3ada7f",
+    "req-4ff34d2f360363c2",
+    "req-2c6f58ed90213e83",
+    "req-accb67421e3c37fb",
+    "req-96279808135507c9",
+    "req-49d7b4d38d885c32",
+    "req-fd0cb2592bd4fb1e",
+    "req-82f59088cb86a6d1",
+    "req-437a4767db4457bb"
+  ],
+  "title_source_refs": [
+    "a-d8c20e48dfeeb830"
+  ],
+  "code_source_refs": [
+    "a-d8c20e48dfeeb830"
+  ],
+  "summary_source_refs": [
+    "a-d8c20e48dfeeb830"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:regio_row:ARAB"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Ackerland. Die Ackermaßnahme schafft Feldvogelinseln als konkrete Artenschutzstruktur.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:regio_row:ARAB",
+          "evidence_selection": "measure_title_and_context",
+          "source_refs": [
+            "a-d8c20e48dfeeb830"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "current_code",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-d8c20e48dfeeb830"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:Z18"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Sonstige gezielte Bewirtschaftungsmaßnahmen für Wildtiere. Die Ackermaßnahme schafft Feldvogelinseln als konkrete Artenschutzstruktur.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:Z18",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-d8c20e48dfeeb830"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "current_code",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-d8c20e48dfeeb830"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

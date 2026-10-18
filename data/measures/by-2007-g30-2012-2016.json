@@ -1,0 +1,118 @@
+{
+  "id": "by-2007-g30-2012-2016",
+  "region": "BY",
+  "period_id": "p2007",
+  "edition": "20.12.2011 · Übersicht Verpflichtungszeitraum 2012–2016",
+  "program": "VNP/EA",
+  "code": "G30",
+  "title": "Umwandlung von Ackerland in Weiden",
+  "family_id": "vnp-arable-to-pasture",
+  "summary": "Umwandlung von Ackerland in Weiden.",
+  "payments": [
+    {
+      "label": "Fördersatz laut Maßnahmenübersicht",
+      "amount": 400,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "",
+      "id": "by-2007-g30-2012-2016-p1",
+      "source_refs": [
+        "a-f1875a7a1f7c4cee"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "ARAB"
+    ],
+    "jrc_practices": [
+      "Extensive Beweidung"
+    ]
+  },
+  "source_documents": [
+    "doc-03"
+  ],
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Diese Variante ist nur in der angehängten Maßnahmenübersicht 2012–2016 belegt; das passende vollständige Merkblatt ist nicht enthalten. Die ältere Verlängerungsbeschreibung wird nicht als identische Auflagenfassung unterstellt."
+  ],
+  "requirement_ids": [
+    "req-7e6dfe4c6cb0bb81"
+  ],
+  "title_source_refs": [
+    "a-82225fb913fff3ba"
+  ],
+  "code_source_refs": [
+    "a-4d3dfc26fcb04ecf"
+  ],
+  "summary_source_refs": [
+    "a-82225fb913fff3ba"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:regio_row:ARAB",
+        "capri:landuse_aggregate:GRAS"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Ackerland, Grünland. Belegt ist die Umwandlung von Acker in Grünland; die CAPRI-Zuordnung beschreibt Ausgangs- und Zielnutzung dieser Umwandlung. Verwendet wird der allgemeine LandUseAgg-Code GRAS; daraus wird kein rechtlicher Dauergrünlandstatus abgeleitet.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:regio_row:ARAB",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-82225fb913fff3ba"
+          ]
+        },
+        {
+          "class_id": "capri:landuse_aggregate:GRAS",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-82225fb913fff3ba"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-82225fb913fff3ba"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:G27"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Umwandlung von Ackerland in Grünland. Belegt ist die Umwandlung von Acker in Grünland; die CAPRI-Zuordnung beschreibt Ausgangs- und Zielnutzung dieser Umwandlung.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:G27",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-f1875a7a1f7c4cee",
+            "a-82225fb913fff3ba"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-f1875a7a1f7c4cee",
+        "a-82225fb913fff3ba"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

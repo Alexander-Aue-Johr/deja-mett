@@ -1,0 +1,181 @@
+{
+  "id": "nw-2023-vns-5122",
+  "region": "NW",
+  "period_id": "p2023",
+  "edition": "Rahmenrichtlinien vom 12.12.2022, Anlage 1",
+  "program": "VNS",
+  "code": "5122",
+  "title": "Aushagerung ohne zeitliche Bewirtschaftungseinschränkung · Mahd · bis 200 m",
+  "family_id": "nw-vns-5122",
+  "summary": "Aushagerung ohne zeitliche Bewirtschaftungseinschränkung · Mahd · bis 200 m.",
+  "payments": [
+    {
+      "label": "Mahd · bis 200 m",
+      "amount": 415,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "",
+      "id": "nw-2023-vns-5122-pay-1",
+      "source_refs": [
+        "a-fd56a916adf1c010",
+        "a-7003f84662b1f15c",
+        "a-89a5b51f2a0c6843",
+        "a-6cfd3fae43ac4c7d"
+      ]
+    },
+    {
+      "label": "Abzug bei bereits geltendem Pflanzenschutzmittelverbot",
+      "amount": 35,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "deduction",
+      "conditions": "Gesetzliches oder untergesetzliches Verbot besteht bereits",
+      "id": "nw-2023-vns-5122-pay-2",
+      "source_refs": [
+        "a-b5bd887b2902be1f",
+        "a-24f058936bbdd918"
+      ]
+    },
+    {
+      "label": "Abzug bei bereits geltendem Nachsaatverbot",
+      "amount": 30,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "deduction",
+      "conditions": "Gesetzliches oder untergesetzliches Verbot besteht bereits",
+      "id": "nw-2023-vns-5122-pay-3",
+      "source_refs": [
+        "a-3bb537877d2b2966",
+        "a-53369d3c8c4a939e"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "GRAS"
+    ],
+    "jrc_practices": [
+      "Aushagerung",
+      "Grünlandextensivierung",
+      "Düngungsverzicht",
+      "Pflanzenschutzmittelverzicht"
+    ]
+  },
+  "source_documents": [
+    "doc-16",
+    "doc-18"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [],
+  "package_group": "grass",
+  "requirement_ids": [
+    "req-76a9188d05940264",
+    "req-b3ce9a51fa03f85a",
+    "req-d419f20c02ca3f7f",
+    "req-806f81cfd28fd2e8",
+    "req-953acaad9b5a6c13",
+    "req-9577b68953d39cf5",
+    "req-bdb0aad493c9ba95",
+    "req-b9543cfaca68abc3",
+    "req-91b4e493cda3e8ef",
+    "req-a6c8a8d3ffd61450",
+    "req-7060f68a7de23d9a",
+    "req-73059b7e71ea2cd7",
+    "req-e5cebe522eb7cee5",
+    "req-770efeb27f256193",
+    "req-a5396baf22933944"
+  ],
+  "title_source_refs": [
+    "a-d8f3aff36d34645f",
+    "a-72ea02ce872513f7",
+    "a-89a5b51f2a0c6843",
+    "a-6cfd3fae43ac4c7d"
+  ],
+  "code_source_refs": [
+    "a-89a5b51f2a0c6843",
+    "a-6cfd3fae43ac4c7d"
+  ],
+  "summary_source_refs": [
+    "a-d8f3aff36d34645f",
+    "a-72ea02ce872513f7",
+    "a-89a5b51f2a0c6843",
+    "a-6cfd3fae43ac4c7d"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:landuse_aggregate:GRAS"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Grünland. Die Aushagerungsvariante verlangt Mahd; ein frühester Schnitttermin wird hier ausdrücklich nicht unterstellt. Verwendet wird der allgemeine LandUseAgg-Code GRAS; daraus wird kein rechtlicher Dauergrünlandstatus abgeleitet.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:landuse_aggregate:GRAS",
+          "evidence_selection": "measure_title_and_context",
+          "source_refs": [
+            "a-d8f3aff36d34645f",
+            "a-72ea02ce872513f7",
+            "a-89a5b51f2a0c6843",
+            "a-6cfd3fae43ac4c7d"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "measure_id",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-d8f3aff36d34645f",
+        "a-72ea02ce872513f7",
+        "a-89a5b51f2a0c6843",
+        "a-6cfd3fae43ac4c7d"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:G21"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Mahdverpflichtung. Die Aushagerungsvariante verlangt Mahd; ein frühester Schnitttermin wird hier ausdrücklich nicht unterstellt.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:G21",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-65d4fb9f5e7b724b",
+            "a-af8f1c92b3f312c3",
+            "a-bc70c91c772fa20b",
+            "a-78591334b9969024",
+            "a-d8f3aff36d34645f",
+            "a-72ea02ce872513f7"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "measure_id",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-65d4fb9f5e7b724b",
+        "a-af8f1c92b3f312c3",
+        "a-bc70c91c772fa20b",
+        "a-78591334b9969024",
+        "a-d8f3aff36d34645f",
+        "a-72ea02ce872513f7"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

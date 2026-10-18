@@ -1,0 +1,110 @@
+{
+  "id": "by-2023-q19",
+  "region": "BY",
+  "period_id": "p2023",
+  "edition": "Merkblatt Februar 2023; Richtlinie 12.09.2023",
+  "program": "VNP",
+  "code": "Q19",
+  "title": "Bewirtschaftungseinheit max. 2,0000 ha oder erschwerte Beweidung",
+  "family_id": "by-q19",
+  "summary": "Bewirtschaftungseinheit max. 2,0000 ha oder erschwerte Beweidung.",
+  "payments": [
+    {
+      "label": "Zusatzprämie",
+      "amount": 100.0,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "conditions": "",
+      "id": "by-2023-q19-pay-1",
+      "source_refs": [
+        "a-e7e624b9dd73e6fa",
+        "a-154aef67c7cd2b85"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "GRAS"
+    ],
+    "jrc_practices": [
+      "extensive grazing"
+    ]
+  },
+  "source_documents": [
+    "doc-01"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Typisierte Mengen-/Zeitwerte dienen dem Auffinden einzelner Auflagen; alternative Bedingungen und Ausnahmen sind im Originaltext zu prüfen."
+  ],
+  "animal_types": [],
+  "animal_labels": [],
+  "requirement_ids": [
+    "req-674ce378f1fbfd03",
+    "req-c3880a9237b7c384",
+    "req-dd30b7ec88ff72ea",
+    "req-21c7e7e3fe351163",
+    "req-389cae1f777e13fa",
+    "req-d5a252f8d2a9518a",
+    "req-49d7b4d38d885c32",
+    "req-fd0cb2592bd4fb1e",
+    "req-82f59088cb86a6d1",
+    "req-437a4767db4457bb"
+  ],
+  "title_source_refs": [
+    "a-47b9f823fcbc58e5"
+  ],
+  "code_source_refs": [
+    "a-c9d3a317db1cc934"
+  ],
+  "summary_source_refs": [
+    "a-47b9f823fcbc58e5"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:landuse_aggregate:GRAS"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Grünland. Die Zusatzleistung bezieht sich auf die ausgewiesene Weidenutzung. Verwendet wird der allgemeine LandUseAgg-Code GRAS; daraus wird kein rechtlicher Dauergrünlandstatus abgeleitet.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:landuse_aggregate:GRAS",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-5e9f87e895c7bc0c",
+            "a-47b9f823fcbc58e5"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "current_code",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-5e9f87e895c7bc0c",
+        "a-47b9f823fcbc58e5"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [],
+      "status": "unresolved",
+      "rationale": "Kleine Fläche, erschwerte Erreichbarkeit oder fehlende Erschließung ist ein Zuschlagskriterium; die Quelle belegt keine davon getrennte konkrete Bewirtschaftungspraxis.",
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "current_code",
+      "source_refs": [
+        "a-47b9f823fcbc58e5"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

@@ -1,0 +1,147 @@
+{
+  "id": "nw-2023-vns-5021",
+  "region": "NW",
+  "period_id": "p2023",
+  "edition": "Rahmenrichtlinien vom 12.12.2022, Anlage 1",
+  "program": "VNS",
+  "code": "5021",
+  "title": "Verpflichtung zur Untersaat bzw. Einsaat einer Zwischenfrucht (Feldhamsterschutz)",
+  "family_id": "nw-vns-5021",
+  "summary": "Verpflichtung zur Untersaat bzw. Einsaat einer Zwischenfrucht (Feldhamsterschutz).",
+  "payments": [
+    {
+      "label": "Jährliche Ackerprämie",
+      "amount": 140,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "",
+      "id": "nw-2023-vns-5021-pay-1",
+      "source_refs": [
+        "a-42be021abc355e6a",
+        "a-6278744c87eea1a1"
+      ]
+    },
+    {
+      "label": "Förderhöchstbetrag der Maßnahmengruppe Acker",
+      "amount": 2280,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "cap",
+      "conditions": "Höchstbetrag pro Hektar und Jahr über die Maßnahmen der Gruppe; keine zusätzliche Prämie.",
+      "id": "nw-2023-vns-5021-pay-2",
+      "source_refs": [
+        "a-fbf88b61aefb4db9",
+        "a-5fc362670a8845fd"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "ARAB"
+    ],
+    "jrc_practices": [
+      "Feldhamsterschutz",
+      "Zwischenfrucht",
+      "Untersaat"
+    ]
+  },
+  "source_documents": [
+    "doc-16",
+    "doc-18"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [],
+  "package_group": "arable",
+  "requirement_ids": [
+    "req-76a9188d05940264",
+    "req-b3ce9a51fa03f85a",
+    "req-d419f20c02ca3f7f",
+    "req-806f81cfd28fd2e8",
+    "req-953acaad9b5a6c13",
+    "req-9577b68953d39cf5",
+    "req-bdb0aad493c9ba95",
+    "req-b9543cfaca68abc3",
+    "req-91b4e493cda3e8ef",
+    "req-d5f84c612e5bd5cc",
+    "req-b70b483d9fdb19bd"
+  ],
+  "title_source_refs": [
+    "a-d23beeb60b3bf1ef",
+    "a-5e95759be40782df"
+  ],
+  "code_source_refs": [
+    "a-d23beeb60b3bf1ef",
+    "a-5e95759be40782df"
+  ],
+  "summary_source_refs": [
+    "a-d23beeb60b3bf1ef",
+    "a-5e95759be40782df"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:regio_row:ARAB"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Ackerland. Die Hamsterschutzauflage verlangt eine Untersaat oder eingesäte Zwischenfrucht mit vorgegebenem Erhaltungstermin.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:regio_row:ARAB",
+          "evidence_selection": "measure_title_and_context",
+          "source_refs": [
+            "a-d23beeb60b3bf1ef",
+            "a-5e95759be40782df"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "measure_id",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-d23beeb60b3bf1ef",
+        "a-5e95759be40782df"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:S23X"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Zwischenfrüchte zur Bodenbedeckung. Die Hamsterschutzauflage verlangt eine Untersaat oder eingesäte Zwischenfrucht mit vorgegebenem Erhaltungstermin.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:S23X",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-a14e44cc1ce49f99",
+            "a-c5aa243a946dc4f1",
+            "a-d23beeb60b3bf1ef",
+            "a-5e95759be40782df"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "measure_id",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-a14e44cc1ce49f99",
+        "a-c5aa243a946dc4f1",
+        "a-d23beeb60b3bf1ef",
+        "a-5e95759be40782df"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

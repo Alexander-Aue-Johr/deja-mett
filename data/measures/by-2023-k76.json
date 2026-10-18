@@ -1,0 +1,132 @@
+{
+  "id": "by-2023-k76",
+  "region": "BY",
+  "period_id": "p2023",
+  "edition": "Merkblatt Februar 2023; Richtlinie 12.09.2023",
+  "program": "KULAP",
+  "code": "K76",
+  "title": "Extensive Teichwirtschaft",
+  "family_id": "extensive-aquaculture",
+  "summary": "Extensive Teichwirtschaft.",
+  "payments": [
+    {
+      "label": "Teichfläche bis 0,5000 ha",
+      "amount": 440,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Teichfläche bis 0,5000 ha",
+      "id": "by-2023-k76-pay-1",
+      "source_refs": [
+        "a-0dfb1fa42361c50c"
+      ]
+    },
+    {
+      "label": "Teichfläche größer 0,5000 ha",
+      "amount": 380,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Teichfläche größer 0,5000 ha",
+      "id": "by-2023-k76-pay-2",
+      "source_refs": [
+        "a-5798c8452cf3fafb"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [],
+    "jrc_practices": []
+  },
+  "source_documents": [
+    "doc-01"
+  ],
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Das ausdrücklich referenzierte gesonderte Merkblatt „K76/K77 – Extensive Teichwirtschaft“ ist im bereitgestellten PDF nicht enthalten; Richtlinie und Überblick allein liefern nicht alle Auflagen.",
+    "Typisierte Mengen-/Zeitwerte dienen dem Auffinden einzelner Auflagen; alternative Bedingungen und Ausnahmen sind im Originaltext zu prüfen."
+  ],
+  "animal_types": [],
+  "animal_labels": [],
+  "requirement_ids": [
+    "req-e1be112fe76ccc32",
+    "req-b821183744eb431d",
+    "req-4ff34d2f360363c2",
+    "req-2c6f58ed90213e83",
+    "req-accb67421e3c37fb",
+    "req-96279808135507c9",
+    "req-49d7b4d38d885c32",
+    "req-fd0cb2592bd4fb1e",
+    "req-82f59088cb86a6d1",
+    "req-437a4767db4457bb"
+  ],
+  "title_source_refs": [
+    "a-2ec200120378d9a8"
+  ],
+  "code_source_refs": [
+    "a-2ec200120378d9a8"
+  ],
+  "summary_source_refs": [
+    "a-2ec200120378d9a8"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:landuse:INLW"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Binnengewässer. Gegenstand ist die naturschutzbezogene Nutzung beziehungsweise Pflege von Teichen; CAPRI INLW beschreibt die Binnengewässerfläche, keine erfundene Fischproduktionsaktivität.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:landuse:INLW",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-2ec200120378d9a8"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-2ec200120378d9a8"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:L132"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Erhalt und Bewirtschaftung von Teichen. Gegenstand ist die naturschutzbezogene Nutzung beziehungsweise Pflege von Teichen; CAPRI INLW beschreibt die Binnengewässerfläche, keine erfundene Fischproduktionsaktivität.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:L132",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-6fe76460d03263b7",
+            "a-2ec200120378d9a8"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-6fe76460d03263b7",
+        "a-2ec200120378d9a8"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

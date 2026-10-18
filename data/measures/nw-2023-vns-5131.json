@@ -1,0 +1,197 @@
+{
+  "id": "nw-2023-vns-5131",
+  "region": "NW",
+  "period_id": "p2023",
+  "edition": "Rahmenrichtlinien vom 12.12.2022, Anlage 1",
+  "program": "VNS",
+  "code": "5131",
+  "title": "Extensive Weidenutzung · Stufe 1 · 2 GVE · bis 200 m",
+  "family_id": "nw-vns-5131",
+  "summary": "Extensive Weidenutzung · Stufe 1 · 2 GVE · bis 200 m.",
+  "payments": [
+    {
+      "label": "Extensivierungsstufe 1 · 2 GVE · bis 200 m",
+      "amount": 675,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "",
+      "id": "nw-2023-vns-5131-pay-1",
+      "source_refs": [
+        "a-7ca89bb00c56c160",
+        "a-9059995367fdd8ff",
+        "a-72ba076b1c9e7198",
+        "a-8afd82d99472314d"
+      ]
+    },
+    {
+      "label": "Abzug bei bereits geltendem Pflanzenschutzmittelverbot",
+      "amount": 35,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "deduction",
+      "conditions": "Gesetzliches oder untergesetzliches Verbot besteht bereits",
+      "id": "nw-2023-vns-5131-pay-2",
+      "source_refs": [
+        "a-242a1114abcf4400",
+        "a-5c4c3c97a81d7771"
+      ]
+    },
+    {
+      "label": "Abzug bei bereits bestehender Einschränkung der Frühjahrsbearbeitung",
+      "amount": 45,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "deduction",
+      "conditions": "Gesetzliche oder untergesetzliche Einschränkung besteht bereits",
+      "id": "nw-2023-vns-5131-pay-3",
+      "source_refs": [
+        "a-e6e55509af8d9d1f",
+        "a-157c1c828ee5576d"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "GRAS"
+    ],
+    "jrc_practices": [
+      "Extensive Weidenutzung",
+      "Viehbesatzbegrenzung",
+      "Düngungsbeschränkung",
+      "Pflanzenschutzmittelverzicht"
+    ]
+  },
+  "source_documents": [
+    "doc-16",
+    "doc-18"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Die Tabellenüberschrift nennt 2 bzw. 4 GVE als Besatzdichte ohne ausgeschriebenen Hektarnerner; gv/ha ist aus dem Besatzdichtekontext und der ausdrücklich gesonderten Kleinstflächenregel erschlossen."
+  ],
+  "package_group": "grass",
+  "requirement_ids": [
+    "req-76a9188d05940264",
+    "req-b3ce9a51fa03f85a",
+    "req-d419f20c02ca3f7f",
+    "req-806f81cfd28fd2e8",
+    "req-953acaad9b5a6c13",
+    "req-9577b68953d39cf5",
+    "req-bdb0aad493c9ba95",
+    "req-b9543cfaca68abc3",
+    "req-91b4e493cda3e8ef",
+    "req-a6c8a8d3ffd61450",
+    "req-9189d4e889c063dd",
+    "req-c6fc39bf1f6381d5",
+    "req-965bed1ea10aef70",
+    "req-6250a964db0fdb02",
+    "req-0e883b95c84da11e",
+    "req-451d4356151b54a8",
+    "req-6ab23ee808423ed8",
+    "req-63e05cb1340486eb",
+    "req-6909b176ec2ca601",
+    "req-e31b297e1f850f20"
+  ],
+  "title_source_refs": [
+    "a-6a9f238cc5124d24",
+    "a-6d01653788ee0a83",
+    "a-72ba076b1c9e7198",
+    "a-8afd82d99472314d"
+  ],
+  "code_source_refs": [
+    "a-72ba076b1c9e7198",
+    "a-8afd82d99472314d"
+  ],
+  "summary_source_refs": [
+    "a-6a9f238cc5124d24",
+    "a-6d01653788ee0a83",
+    "a-72ba076b1c9e7198",
+    "a-8afd82d99472314d"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:landuse_aggregate:GRAS"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Grünland. Die extensive Weidevariante verbindet Beweidungspflicht mit einer zeitweise begrenzten Besatzdichte auf der jeweiligen Fläche; diese Flächenvorgabe ist keine betriebliche A8-Vorgabe. Verwendet wird der allgemeine LandUseAgg-Code GRAS; daraus wird kein rechtlicher Dauergrünlandstatus abgeleitet.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:landuse_aggregate:GRAS",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-6a9f238cc5124d24",
+            "a-6d01653788ee0a83",
+            "a-72ba076b1c9e7198",
+            "a-8afd82d99472314d"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "measure_id",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-6a9f238cc5124d24",
+        "a-6d01653788ee0a83",
+        "a-72ba076b1c9e7198",
+        "a-8afd82d99472314d"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:G11",
+        "jrc:G132"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Verpflichtende Beweidung oder Mindestweidezeit, Höchstbesatzdichte auf der Weidefläche. Die extensive Weidevariante verbindet Beweidungspflicht mit einer zeitweise begrenzten Besatzdichte auf der jeweiligen Fläche; diese Flächenvorgabe ist keine betriebliche A8-Vorgabe.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:G11",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-262642475b852854",
+            "a-0f09711160e10fce",
+            "a-6a9f238cc5124d24",
+            "a-6d01653788ee0a83"
+          ]
+        },
+        {
+          "class_id": "jrc:G132",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-dafa8f866789bb32",
+            "a-309bcf5812b9443f",
+            "a-6a9f238cc5124d24",
+            "a-6d01653788ee0a83"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "measure_id",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-262642475b852854",
+        "a-0f09711160e10fce",
+        "a-6a9f238cc5124d24",
+        "a-6d01653788ee0a83",
+        "a-dafa8f866789bb32",
+        "a-309bcf5812b9443f"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

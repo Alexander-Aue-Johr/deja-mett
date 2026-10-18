@@ -1,0 +1,126 @@
+{
+  "id": "by-2023-k42",
+  "region": "BY",
+  "period_id": "p2023",
+  "edition": "Merkblatt Februar 2023; Richtlinie 12.09.2023",
+  "program": "KULAP",
+  "code": "K42",
+  "title": "Verzicht auf chemisch-synthetische Pflanzenschutzmittel bei Wintergetreide/ Winterraps",
+  "family_id": "by-k42",
+  "summary": "Verzicht auf chemisch-synthetische Pflanzenschutzmittel bei Wintergetreide/ Winterraps.",
+  "payments": [
+    {
+      "label": "Grundprämie",
+      "amount": 200.0,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "",
+      "id": "by-2023-k42-pay-1",
+      "source_refs": [
+        "a-94fbea177f5732ef",
+        "a-cb51ec9d90f5aea2"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "ARAB"
+    ],
+    "jrc_practices": [
+      "reduced pesticide use"
+    ]
+  },
+  "source_documents": [
+    "doc-01"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Typisierte Mengen-/Zeitwerte dienen dem Auffinden einzelner Auflagen; alternative Bedingungen und Ausnahmen sind im Originaltext zu prüfen."
+  ],
+  "animal_types": [],
+  "animal_labels": [],
+  "requirement_ids": [
+    "req-258bf22162b06080",
+    "req-3f70981b37e4a2d0",
+    "req-0a16e989ae1d0b75",
+    "req-5b278357ac981aac",
+    "req-59701f773298bde1",
+    "req-f1ed2b148e05bb1b",
+    "req-4ff34d2f360363c2",
+    "req-2c6f58ed90213e83",
+    "req-accb67421e3c37fb",
+    "req-96279808135507c9",
+    "req-49d7b4d38d885c32",
+    "req-fd0cb2592bd4fb1e",
+    "req-82f59088cb86a6d1",
+    "req-437a4767db4457bb"
+  ],
+  "title_source_refs": [
+    "a-f75c485235108338"
+  ],
+  "code_source_refs": [
+    "a-61cb3a56faf9a1c6"
+  ],
+  "summary_source_refs": [
+    "a-f75c485235108338"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:regio_row:ARAB"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Ackerland. Der Anbau von Wintergetreide oder Winterraps erfolgt mit dem ausdrücklichen Verzicht auf chemisch-synthetische Pflanzenschutzmittel.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:regio_row:ARAB",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-f75c485235108338"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "current_code",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-f75c485235108338"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:P21X"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Verzicht auf Pflanzenschutzmittel außerhalb von Gewässerrändern. Der Anbau von Wintergetreide oder Winterraps erfolgt mit dem ausdrücklichen Verzicht auf chemisch-synthetische Pflanzenschutzmittel.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:P21X",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-5debd9e0d255ffdd",
+            "a-f75c485235108338"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "current_code",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-5debd9e0d255ffdd",
+        "a-f75c485235108338"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

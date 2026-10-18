@@ -1,0 +1,131 @@
+{
+  "id": "by-2023-p23",
+  "region": "BY",
+  "period_id": "p2023",
+  "edition": "Merkblatt Februar 2023; Richtlinie 12.09.2023",
+  "program": "VNP",
+  "code": "P23",
+  "title": "Erhaltungsdüngung im ersten der fünf Verpflichtungsjahre aus naturschutzfachlichen Gründen zulässig; in den übrigen Jahren Verzicht auf jegliche Düngung und chemische Pflanzenschutzmittel",
+  "family_id": "by-p23",
+  "summary": "Erhaltungsdüngung im ersten der fünf Verpflichtungsjahre aus naturschutzfachlichen Gründen zulässig; in den übrigen Jahren Verzicht auf jegliche Düngung und chemische Pflanzenschutzmittel.",
+  "payments": [
+    {
+      "label": "Zusatzprämie",
+      "amount": 120.0,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "conditions": "",
+      "id": "by-2023-p23-pay-1",
+      "source_refs": [
+        "a-0ba6dc654bc3eb3f",
+        "a-4cbe89a10f4ed85b"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [],
+    "jrc_practices": [
+      "reduced pesticide use",
+      "reduced fertilisation"
+    ]
+  },
+  "source_documents": [
+    "doc-01"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Typisierte Mengen-/Zeitwerte dienen dem Auffinden einzelner Auflagen; alternative Bedingungen und Ausnahmen sind im Originaltext zu prüfen."
+  ],
+  "animal_types": [],
+  "animal_labels": [],
+  "requirement_ids": [
+    "req-9282de1515fa1c41",
+    "req-d02aaf1cdb97d626",
+    "req-9e1f066b5ca66cc5",
+    "req-24bf2099b37f968f",
+    "req-46aada3f4e791a3b",
+    "req-21c7e7e3fe351163",
+    "req-389cae1f777e13fa",
+    "req-d5a252f8d2a9518a",
+    "req-49d7b4d38d885c32",
+    "req-fd0cb2592bd4fb1e",
+    "req-82f59088cb86a6d1",
+    "req-437a4767db4457bb"
+  ],
+  "title_source_refs": [
+    "a-9528c2853002208f"
+  ],
+  "code_source_refs": [
+    "a-67c7cd086c0017bc"
+  ],
+  "summary_source_refs": [
+    "a-9528c2853002208f"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:landuse_aggregate:GRAS"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Grünland. Die Einordnung betrifft den belegten Düngungsverzicht in den Verpflichtungsjahren zwei bis fünf; die Erhaltungsdüngung im ersten Jahr bleibt als Ausnahme bestehen. Verwendet wird der allgemeine LandUseAgg-Code GRAS; daraus wird kein rechtlicher Dauergrünlandstatus abgeleitet.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:landuse_aggregate:GRAS",
+          "evidence_selection": "measure_title_and_context",
+          "source_refs": [
+            "a-9528c2853002208f"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "current_code",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-9528c2853002208f"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:F112",
+        "jrc:F113"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Verzicht auf Mineraldünger, Verzicht auf die Ausbringung von Wirtschaftsdünger. Die Einordnung betrifft den belegten Düngungsverzicht in den Verpflichtungsjahren zwei bis fünf; die Erhaltungsdüngung im ersten Jahr bleibt als Ausnahme bestehen.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:F112",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-bd4f16f4845a30d9",
+            "a-9528c2853002208f"
+          ]
+        },
+        {
+          "class_id": "jrc:F113",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-9528c2853002208f"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "current_code",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-bd4f16f4845a30d9",
+        "a-9528c2853002208f"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

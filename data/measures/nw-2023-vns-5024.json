@@ -1,0 +1,149 @@
+{
+  "id": "nw-2023-vns-5024",
+  "region": "NW",
+  "period_id": "p2023",
+  "edition": "Rahmenrichtlinien vom 12.12.2022, Anlage 1",
+  "program": "VNS",
+  "code": "5024",
+  "title": "Stehen lassen von Getreidestoppeln (außer Mais)",
+  "family_id": "nw-vns-5024",
+  "summary": "Stehen lassen von Getreidestoppeln (außer Mais).",
+  "payments": [
+    {
+      "label": "Jährliche Ackerprämie",
+      "amount": 250,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "",
+      "id": "nw-2023-vns-5024-pay-1",
+      "source_refs": [
+        "a-24cf0fe8093be852",
+        "a-db009808932bd088"
+      ]
+    },
+    {
+      "label": "Förderhöchstbetrag der Maßnahmengruppe Acker",
+      "amount": 2280,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "cap",
+      "conditions": "Höchstbetrag pro Hektar und Jahr über die Maßnahmen der Gruppe; keine zusätzliche Prämie.",
+      "id": "nw-2023-vns-5024-pay-2",
+      "source_refs": [
+        "a-fbf88b61aefb4db9",
+        "a-5fc362670a8845fd"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "ARAB"
+    ],
+    "jrc_practices": [
+      "Stoppelerhalt",
+      "Überwinternde Stoppelbrache",
+      "Herbizidverzicht"
+    ]
+  },
+  "source_documents": [
+    "doc-16",
+    "doc-18"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [],
+  "package_group": "arable",
+  "requirement_ids": [
+    "req-76a9188d05940264",
+    "req-b3ce9a51fa03f85a",
+    "req-d419f20c02ca3f7f",
+    "req-806f81cfd28fd2e8",
+    "req-953acaad9b5a6c13",
+    "req-9577b68953d39cf5",
+    "req-bdb0aad493c9ba95",
+    "req-b9543cfaca68abc3",
+    "req-91b4e493cda3e8ef",
+    "req-d5f84c612e5bd5cc",
+    "req-5bcf21f53c64a4b8",
+    "req-3e00fea16e4e69b9",
+    "req-224110e8f78501ca"
+  ],
+  "title_source_refs": [
+    "a-10a0cefe07297afe",
+    "a-0e591c5111e1b02d"
+  ],
+  "code_source_refs": [
+    "a-10a0cefe07297afe",
+    "a-0e591c5111e1b02d"
+  ],
+  "summary_source_refs": [
+    "a-10a0cefe07297afe",
+    "a-0e591c5111e1b02d"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:regio_row:ARAB"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Ackerland. Die Verpflichtung erhält Stoppeln nach der Ernte als Bodendeckung beziehungsweise Wildtierlebensraum.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:regio_row:ARAB",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-10a0cefe07297afe",
+            "a-0e591c5111e1b02d"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "measure_id",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-10a0cefe07297afe",
+        "a-0e591c5111e1b02d"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:S22"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Erhalt von Ernteresten oder Stoppeln auf dem Feld. Die Verpflichtung erhält Stoppeln nach der Ernte als Bodendeckung beziehungsweise Wildtierlebensraum.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:S22",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-b96049b4dad6d328",
+            "a-7142e3f87687da5d",
+            "a-10a0cefe07297afe",
+            "a-0e591c5111e1b02d"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "measure_id",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-b96049b4dad6d328",
+        "a-7142e3f87687da5d",
+        "a-10a0cefe07297afe",
+        "a-0e591c5111e1b02d"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

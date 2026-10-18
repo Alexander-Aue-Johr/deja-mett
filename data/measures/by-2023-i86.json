@@ -1,0 +1,148 @@
+{
+  "id": "by-2023-i86",
+  "region": "BY",
+  "period_id": "p2023",
+  "edition": "Merkblatt Februar 2023; Richtlinie 12.09.2023",
+  "program": "KULAP",
+  "code": "I86",
+  "title": "Wiederaufbau von Steinmauern in Weinbausteillagen",
+  "family_id": "vineyard-stone-walls",
+  "summary": "Wiederaufbau von Steinmauern in Weinbausteillagen.",
+  "payments": [
+    {
+      "label": "Saniertes sichtbares Mauerwerk",
+      "amount": 100,
+      "currency": "EUR",
+      "unit": "m2",
+      "basis": "area",
+      "period": "once",
+      "kind": "base",
+      "conditions": "",
+      "id": "by-2023-i86-pay-1",
+      "source_refs": [
+        "a-1ec4fd72b50d94b7"
+      ]
+    },
+    {
+      "label": "Treppe",
+      "amount": 100,
+      "currency": "EUR",
+      "unit": "m",
+      "basis": "length",
+      "period": "once",
+      "kind": "addon",
+      "conditions": "Je laufender Meter Treppe zusätzlich.",
+      "id": "by-2023-i86-pay-2",
+      "source_refs": [
+        "a-0fe968eccc29670f"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "VINE"
+    ],
+    "jrc_practices": [
+      "landscape elements"
+    ]
+  },
+  "source_documents": [
+    "doc-01"
+  ],
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Aus der vollständigen Richtlinie extrahiert; das zusätzliche, im Text referenzierte maßnahmenspezifische Merkblatt liegt im Upload nicht bei.",
+    "Typisierte Mengen-/Zeitwerte dienen dem Auffinden einzelner Auflagen; alternative Bedingungen und Ausnahmen sind im Originaltext zu prüfen."
+  ],
+  "animal_types": [],
+  "animal_labels": [],
+  "requirement_ids": [
+    "req-6b4acbec8037dfe3",
+    "req-56dfb7e2e6f10fc6",
+    "req-5c157918850369f5",
+    "req-d596591fca2fcf68",
+    "req-d60ea73c54167bdd",
+    "req-2aa315fc91bac23d",
+    "req-5a801f2a0a661513",
+    "req-b3535eea75bd4b75",
+    "req-a408b99ebe284094",
+    "req-24136bc223d025fa",
+    "req-a0f91dfa66ae809a",
+    "req-8ca9819bb0ffac44",
+    "req-4e8142e1fe954d66",
+    "req-6d4e586af789dc97",
+    "req-e646a0d5e1000826",
+    "req-543fb50ea71084ee",
+    "req-2475ce27e4ed9436",
+    "req-0e6e0d02103a594e",
+    "req-e62380455a63f4ad",
+    "req-d39111b5514cc3e4",
+    "req-49d7b4d38d885c32",
+    "req-fd0cb2592bd4fb1e"
+  ],
+  "title_source_refs": [
+    "a-9547a21654e75227"
+  ],
+  "code_source_refs": [
+    "a-9547a21654e75227"
+  ],
+  "summary_source_refs": [
+    "a-9547a21654e75227"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:regio_row:VINE"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Rebflächen. Die Maßnahme betrifft den Wiederaufbau traditioneller Steinmauern im Weinbau; deshalb wird die konkrete Landschaftselementpflege erfasst.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:regio_row:VINE",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-9547a21654e75227"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-9547a21654e75227"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:L172"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Erhalt und Pflege von Steinmauern. Die Maßnahme betrifft den Wiederaufbau traditioneller Steinmauern im Weinbau; deshalb wird die konkrete Landschaftselementpflege erfasst.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:L172",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-cb2a7779879e4c95",
+            "a-9547a21654e75227"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-cb2a7779879e4c95",
+        "a-9547a21654e75227"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

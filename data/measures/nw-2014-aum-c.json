@@ -1,0 +1,195 @@
+{
+  "id": "nw-2014-aum-c",
+  "region": "NW",
+  "period_id": "p2014",
+  "edition": "Konsolidiert bis 12.11.2021",
+  "program": "AUM",
+  "code": "C",
+  "title": "Anlage von Uferrand- oder Erosionsschutzstreifen",
+  "family_id": "nw-ufer-erosionsschutzstreifen",
+  "summary": "Anlage von Uferrand- oder Erosionsschutzstreifen.",
+  "payments": [
+    {
+      "label": "Ufer- und Erosionsschutzstreifen auf Ackerland",
+      "amount": 1100,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "",
+      "id": "nw-2014-aum-c-pay-1",
+      "source_refs": [
+        "a-c5bba2b68ca79193"
+      ]
+    },
+    {
+      "label": "Uferrandstreifen auf Grünland in Projektgebieten",
+      "amount": 480,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "",
+      "id": "nw-2014-aum-c-pay-2",
+      "source_refs": [
+        "a-c5bba2b68ca79193"
+      ]
+    },
+    {
+      "label": "Abzug bei ökologischer Vorrangfläche",
+      "amount": 380,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "deduction",
+      "conditions": "Streifen als ökologische Vorrangfläche ausgewiesen",
+      "id": "nw-2014-aum-c-pay-3",
+      "source_refs": [
+        "a-c5bba2b68ca79193"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "ARAB",
+      "GRAS"
+    ],
+    "jrc_practices": [
+      "Uferrandstreifen",
+      "Erosionsschutz",
+      "Düngungsverzicht",
+      "Pflanzenschutzmittelverzicht"
+    ]
+  },
+  "source_documents": [
+    "doc-08",
+    "doc-10"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [],
+  "requirement_ids": [
+    "req-337996f5b76b200f",
+    "req-4daae6b6a2ec2f94",
+    "req-2fabda027622e91f",
+    "req-ab6ae1173f084ae7",
+    "req-a70a1f11d5dd5de1",
+    "req-9dc5c2608c398324",
+    "req-372668683719b9bf",
+    "req-a449657ac37967e3",
+    "req-2051905da049b8ac",
+    "req-686c5f0d3b87b7aa",
+    "req-8d2b0ec84ae4c158",
+    "req-ac09407c99411dd2",
+    "req-748cad9007033a20",
+    "req-0dbf4957dcbdbe05",
+    "req-a1ff7866e11944ca",
+    "req-b8e2378891224eff",
+    "req-e55c76ed40db291d",
+    "req-ee6ed41ccfff2051",
+    "req-e17944c0fbdc2360",
+    "req-c28d8b4605fae160",
+    "req-4a90cbeb3312a75e",
+    "req-26c254b10fa3b168",
+    "req-579135728c3dc04c",
+    "req-a505baeb787b0894",
+    "req-465fe09bdc98cf7a",
+    "req-58cf5a8333e46bd3",
+    "req-898c774b48b52d47",
+    "req-07781824559b0f61",
+    "req-74bd01f575c89edf",
+    "req-cb44749207782b2e",
+    "req-0af76751d2ddc406",
+    "req-e38c4b5158cad38c",
+    "req-90dfe88edae488fe"
+  ],
+  "title_source_refs": [
+    "a-189c2be229651dfd"
+  ],
+  "code_source_refs": [
+    "a-189c2be229651dfd"
+  ],
+  "summary_source_refs": [
+    "a-13d2594d77b06d60"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:regio_row:ARAB",
+        "capri:landuse_aggregate:GRAS"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Ackerland, Grünland. Die Fördervarianten legen Ufer- oder Erosionsschutzstreifen auf Acker beziehungsweise bestehendem Grünland an; die beiden JRC-Klassen beziehen sich auf Erosionsschutz und den belegten Pflanzenschutzverzicht an Gewässern. Verwendet wird der allgemeine LandUseAgg-Code GRAS; daraus wird kein rechtlicher Dauergrünlandstatus abgeleitet.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:regio_row:ARAB",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-dfb161142c1a4788",
+            "a-189c2be229651dfd"
+          ]
+        },
+        {
+          "class_id": "capri:landuse_aggregate:GRAS",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-4c9976c20e82b433",
+            "a-189c2be229651dfd"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "measure_id",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-dfb161142c1a4788",
+        "a-189c2be229651dfd",
+        "a-4c9976c20e82b433"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:L222",
+        "jrc:W11"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Pufferstreifen gegen Bodenerosion, Verzicht auf Pflanzenschutzmittel an Gewässern. Die Fördervarianten legen Ufer- oder Erosionsschutzstreifen auf Acker beziehungsweise bestehendem Grünland an; die beiden JRC-Klassen beziehen sich auf Erosionsschutz und den belegten Pflanzenschutzverzicht an Gewässern.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:L222",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-35b304e6f155eaf3",
+            "a-189c2be229651dfd"
+          ]
+        },
+        {
+          "class_id": "jrc:W11",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-0157ee71805f2741",
+            "a-189c2be229651dfd"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "measure_id",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-35b304e6f155eaf3",
+        "a-189c2be229651dfd",
+        "a-0157ee71805f2741"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

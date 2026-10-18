@@ -1,0 +1,16 @@
+@charset "UTF-8";
+:root{--bg:#f4f7fa;--ink:#253746;--muted:#637789;--line:#dbe4ec;--accent:#145f9d;--accent-soft:#e8f2fb;--green:#1c639b;--green-dark:#184c74;--green-light:#e5f1fb;--sidebar-bg:#282f36}
+.sidebar{background:#111315 url("assets/slate-texture.png") center top / 350px auto repeat;color:#f0eee7;border-right:1px solid #19232c}
+.brand{display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:0 10px 24px;text-decoration:none}
+
+
+.sidebar .nav-label{color:#bcc5ca;font-size:.68rem;line-height:1.3;margin:15px 24px 7px;text-shadow:0 1px 3px #000}.sidebar .nav-item{color:#f2f0e8;min-height:42px;padding:10px 12px;font-size:.85rem;gap:10px;margin:2px 0;background:#0b11154d;text-shadow:0 1px 3px #000}.sidebar .nav-item:hover{background:#314655b3;color:#fff}.sidebar .nav-item.active{background:#315d7dcc;color:#f8fcff;border-color:#79b4dc33;box-shadow:inset 3px 0 #9accec}
+.sidebar .nav-item .count{background:#ffffff10;color:#d4e4ef}
+/* Keep the uploaded picture byte-for-byte. Only its empty lower slate is
+   clipped by this viewport; a matching repeatable texture continues below. */
+#app>.sidebar{padding:0 0 18px;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#74838d #101416;overscroll-behavior:contain}
+.sidebar>.sidebar-brand{display:block;flex:0 0 auto;width:100%;padding:0;margin:0;text-align:center;line-height:0}
+.sidebar-brand-art{display:block;width:min(100%,220px,26dvh);aspect-ratio:682 / 1440;overflow:hidden;margin:0 auto;mask-image:linear-gradient(to bottom,#000 0%,#000 96%,transparent 100%)}
+.sidebar-brand-image{display:block;width:100%;max-width:100%;height:auto;margin:0}
+.sidebar>nav{flex:0 0 auto;padding:0 12px}.sidebar>.nav-label{flex:0 0 auto}
+.pdf-box.current{background:#3173ca33;border-color:#3173ca88}.swatch.current{background:#3173ca}.pdf-box.compatible{background:#0799b933;border-color:#0799b988}.swatch.compatible{background:#0799b9}.pdf-box.extends{background:#875cc533;border-color:#875cc588}.swatch.extends{background:#875cc5}.pdf-box.base{background:#cc4b9333;border-color:#cc4b9388}.swatch.base{background:#cc4b93}

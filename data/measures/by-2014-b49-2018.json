@@ -1,0 +1,94 @@
+{
+  "id": "by-2014-b49-2018",
+  "region": "BY",
+  "period_id": "p2014",
+  "edition": "10/2017 · KULAP-Maßnahmen ab 2018",
+  "program": "KULAP",
+  "code": "B49",
+  "title": "Erneuerung von Hecken und Feldgehölzen",
+  "family_id": "hedge-renewal",
+  "summary": "Erneuerung von Hecken und Feldgehölzen.",
+  "payments": [
+    {
+      "label": "Erneuerte Hecke/Feldgehölz",
+      "amount": 2.7,
+      "currency": "EUR",
+      "unit": "m2",
+      "basis": "area",
+      "period": "once",
+      "kind": "base",
+      "conditions": "",
+      "id": "by-2014-b49-2018-p1",
+      "source_refs": [
+        "a-2d86a4c720205f62"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [],
+    "jrc_practices": [
+      "Erhalt von Hecken"
+    ]
+  },
+  "source_documents": [
+    "doc-03"
+  ],
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Die angehängte Übersicht enthält Fördersätze, jedoch kein vollständiges maßnahmenspezifisches Merkblatt dieser Ausgabe. Detailregeln anderer Quellenversionen werden nicht ungekennzeichnet übernommen."
+  ],
+  "requirement_ids": [
+    "req-59eb641bcf6b1cb8"
+  ],
+  "title_source_refs": [
+    "a-2d86a4c720205f62"
+  ],
+  "code_source_refs": [
+    "a-7b461cc806cecb4d"
+  ],
+  "summary_source_refs": [
+    "a-2d86a4c720205f62"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [],
+      "status": "unresolved",
+      "rationale": "Für die Heckenpflege ist keine bestimmte landwirtschaftliche Produktionsaktivität oder Kultur belegt; benachbarte Nutzungen werden nicht aus bloßen Erwähnungen zugeordnet.",
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "source_refs": [
+        "a-2d86a4c720205f62"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:L112"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Erhalt und Pflege von Hecken oder Gehölzstreifen. Die belegte Verpflichtung ist Pflege beziehungsweise Erneuerung von Hecken und Feldgehölzen.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:L112",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-2d86a4c720205f62"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-2d86a4c720205f62"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

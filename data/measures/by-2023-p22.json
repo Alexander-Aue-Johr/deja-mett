@@ -1,0 +1,121 @@
+{
+  "id": "by-2023-p22",
+  "region": "BY",
+  "period_id": "p2023",
+  "edition": "Merkblatt Februar 2023; Richtlinie 12.09.2023",
+  "program": "VNP",
+  "code": "P22",
+  "title": "Verzicht auf Mineraldüngung, organische Düngemittel (außer Festmist von Huf- und Klauentieren) und chemische Pflanzenschutzmittel",
+  "family_id": "by-p22",
+  "summary": "Verzicht auf Mineraldüngung, organische Düngemittel (außer Festmist von Huf- und Klauentieren) und chemische Pflanzenschutzmittel.",
+  "payments": [
+    {
+      "label": "Zusatzprämie",
+      "amount": 120.0,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "conditions": "",
+      "id": "by-2023-p22-pay-1",
+      "source_refs": [
+        "a-8b2afaa780d0a265",
+        "a-0c04d4e0a4c21a32"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [],
+    "jrc_practices": [
+      "reduced pesticide use",
+      "reduced fertilisation"
+    ]
+  },
+  "source_documents": [
+    "doc-01"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Typisierte Mengen-/Zeitwerte dienen dem Auffinden einzelner Auflagen; alternative Bedingungen und Ausnahmen sind im Originaltext zu prüfen."
+  ],
+  "animal_types": [],
+  "animal_labels": [],
+  "requirement_ids": [
+    "req-9020741d4d3e7da7",
+    "req-ff89c490c39063e6",
+    "req-29635cc43a22c700",
+    "req-21c7e7e3fe351163",
+    "req-389cae1f777e13fa",
+    "req-d5a252f8d2a9518a",
+    "req-49d7b4d38d885c32",
+    "req-fd0cb2592bd4fb1e",
+    "req-82f59088cb86a6d1",
+    "req-437a4767db4457bb"
+  ],
+  "title_source_refs": [
+    "a-38166e14a50fdb56"
+  ],
+  "code_source_refs": [
+    "a-105ac755a0c5e5f3"
+  ],
+  "summary_source_refs": [
+    "a-38166e14a50fdb56"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:landuse_aggregate:GRAS"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Grünland. Der Mineraldüngerverzicht ist belegt, während Festmist bestimmter Tiergruppen zulässig bleibt. Verwendet wird der allgemeine LandUseAgg-Code GRAS; daraus wird kein rechtlicher Dauergrünlandstatus abgeleitet.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:landuse_aggregate:GRAS",
+          "evidence_selection": "measure_title_and_context",
+          "source_refs": [
+            "a-38166e14a50fdb56"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "current_code",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-38166e14a50fdb56"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:F112"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Verzicht auf Mineraldünger. Der Mineraldüngerverzicht ist belegt, während Festmist bestimmter Tiergruppen zulässig bleibt.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:F112",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-35a5f46952540681",
+            "a-38166e14a50fdb56"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "current_code",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-35a5f46952540681",
+        "a-38166e14a50fdb56"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

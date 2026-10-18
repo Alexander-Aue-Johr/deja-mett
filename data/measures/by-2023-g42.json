@@ -1,0 +1,135 @@
+{
+  "id": "by-2023-g42",
+  "region": "BY",
+  "period_id": "p2023",
+  "edition": "Merkblatt Februar 2023; Richtlinie 12.09.2023",
+  "program": "VNP",
+  "code": "G42",
+  "title": "Ökologisch wertvolle Teiche – bis 25 % Verlandungszone, Variante 2 ohne Zufütterung und Besatzvorgaben",
+  "family_id": "by-g42",
+  "summary": "Ökologisch wertvolle Teiche – bis 25 % Verlandungszone, Variante 2 ohne Zufütterung und Besatzvorgaben.",
+  "payments": [
+    {
+      "label": "Stufe A, Variante 2",
+      "amount": 640,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "",
+      "id": "by-2023-g42-pay-1",
+      "source_refs": [
+        "a-859fa2ab6afa1f42",
+        "a-cc1679801bbdf06b"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [],
+    "jrc_practices": [
+      "reduced fertilisation"
+    ]
+  },
+  "source_documents": [
+    "doc-01"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Typisierte Mengen-/Zeitwerte dienen dem Auffinden einzelner Auflagen; alternative Bedingungen und Ausnahmen sind im Originaltext zu prüfen."
+  ],
+  "animal_types": [
+    "fish"
+  ],
+  "animal_labels": [
+    "Fisch"
+  ],
+  "requirement_ids": [
+    "req-18339077049ceb57",
+    "req-f29cdb10e61addd7",
+    "req-bc39e45a08a01f10",
+    "req-855667b9b1b65c42",
+    "req-087c8679bb73724e",
+    "req-afef3624cc0bf17f",
+    "req-d895b6e80e52ac72",
+    "req-41b2bd7f0145b8e1",
+    "req-f25e6b4df4d5ad3c",
+    "req-acdbbcde1af6f1a0",
+    "req-d5a252f8d2a9518a",
+    "req-12ef3449befb4c87",
+    "req-43663d955f59c2a8",
+    "req-49d7b4d38d885c32",
+    "req-fd0cb2592bd4fb1e",
+    "req-82f59088cb86a6d1",
+    "req-437a4767db4457bb"
+  ],
+  "title_source_refs": [
+    "a-421d9dba29ae181d"
+  ],
+  "code_source_refs": [
+    "a-9f11da4459bd90b7"
+  ],
+  "summary_source_refs": [
+    "a-421d9dba29ae181d"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:landuse:INLW"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Binnengewässer. Die belegten Nutzungs-, Besatz-, Wasserstands- oder Abfischungsregeln betreffen die naturschutzbezogene Bewirtschaftung von Teichen.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:landuse:INLW",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-421d9dba29ae181d"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "current_code",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-421d9dba29ae181d"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:L132"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Erhalt und Bewirtschaftung von Teichen. Die belegten Nutzungs-, Besatz-, Wasserstands- oder Abfischungsregeln betreffen die naturschutzbezogene Bewirtschaftung von Teichen.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:L132",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-bd206d098b8573e5",
+            "a-421d9dba29ae181d"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "current_code",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-bd206d098b8573e5",
+        "a-421d9dba29ae181d"
+      ]
+    }
+  ],
+  "animal_source_refs": {
+    "fish": [
+      "a-ab01f4c6b69a0121"
+    ]
+  },
+  "status": "recorded"
+}

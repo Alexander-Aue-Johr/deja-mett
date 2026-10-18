@@ -1,0 +1,151 @@
+{
+  "id": "nw-2023-vns-5025f",
+  "region": "NW",
+  "period_id": "p2023",
+  "edition": "Rahmenrichtlinien vom 12.12.2022, Anlage 1",
+  "program": "VNS",
+  "code": "5025 F",
+  "title": "Ernteverzicht von Getreide und Körnerleguminosen (Feldhamsterschutz)",
+  "family_id": "nw-vns-5025f",
+  "summary": "Ernteverzicht von Getreide und Körnerleguminosen (Feldhamsterschutz).",
+  "payments": [
+    {
+      "label": "Jährliche Ackerprämie",
+      "amount": 2240,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "",
+      "id": "nw-2023-vns-5025f-pay-1",
+      "source_refs": [
+        "a-6912980b7596a786",
+        "a-f4d689ae91a111b1"
+      ]
+    },
+    {
+      "label": "Förderhöchstbetrag der Maßnahmengruppe Acker",
+      "amount": 2280,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "cap",
+      "conditions": "Höchstbetrag pro Hektar und Jahr über die Maßnahmen der Gruppe; keine zusätzliche Prämie.",
+      "id": "nw-2023-vns-5025f-pay-2",
+      "source_refs": [
+        "a-fbf88b61aefb4db9",
+        "a-5fc362670a8845fd"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "ARAB"
+    ],
+    "jrc_practices": [
+      "Feldhamsterschutz",
+      "Ernteverzicht"
+    ]
+  },
+  "source_documents": [
+    "doc-16",
+    "doc-18"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [],
+  "package_group": "arable",
+  "requirement_ids": [
+    "req-76a9188d05940264",
+    "req-b3ce9a51fa03f85a",
+    "req-d419f20c02ca3f7f",
+    "req-806f81cfd28fd2e8",
+    "req-953acaad9b5a6c13",
+    "req-9577b68953d39cf5",
+    "req-bdb0aad493c9ba95",
+    "req-b9543cfaca68abc3",
+    "req-91b4e493cda3e8ef",
+    "req-d5f84c612e5bd5cc",
+    "req-8303d5e65edbb63d"
+  ],
+  "title_source_refs": [
+    "a-1b812fa0af06702d",
+    "a-ef4f7e75d4b4f397"
+  ],
+  "code_source_refs": [
+    "a-1b812fa0af06702d",
+    "a-ef4f7e75d4b4f397"
+  ],
+  "summary_source_refs": [
+    "a-1b812fa0af06702d",
+    "a-ef4f7e75d4b4f397"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:regio_row:ARAB",
+        "capri:regio_row:CERE"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Ackerland, Getreide einschließlich Reis. Der ausdrücklich verlangte Ernteverzicht lässt Getreide beziehungsweise geeignete Körnerleguminosen für Wildtiere stehen.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:regio_row:ARAB",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-1b812fa0af06702d",
+            "a-ef4f7e75d4b4f397"
+          ]
+        },
+        {
+          "class_id": "capri:regio_row:CERE",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-1b812fa0af06702d",
+            "a-ef4f7e75d4b4f397"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "measure_id",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-1b812fa0af06702d",
+        "a-ef4f7e75d4b4f397"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:Z14"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Ernteverzicht als Nahrungsangebot für Wildtiere. Der ausdrücklich verlangte Ernteverzicht lässt Getreide beziehungsweise geeignete Körnerleguminosen für Wildtiere stehen.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:Z14",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-1b812fa0af06702d",
+            "a-ef4f7e75d4b4f397"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "measure_id",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-1b812fa0af06702d",
+        "a-ef4f7e75d4b4f397"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

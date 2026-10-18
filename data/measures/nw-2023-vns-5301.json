@@ -1,0 +1,149 @@
+{
+  "id": "nw-2023-vns-5301",
+  "region": "NW",
+  "period_id": "p2023",
+  "edition": "Rahmenrichtlinien vom 12.12.2022, Anlage 1",
+  "program": "VNS",
+  "code": "5301",
+  "title": "Pflege und Nachpflanzung bestehender Streuobstbestände",
+  "family_id": "nw-vns-5301",
+  "summary": "Pflege und Nachpflanzung bestehender Streuobstbestände.",
+  "payments": [
+    {
+      "label": "Pflege und Nachpflanzung pro Obstbaum",
+      "amount": 20,
+      "currency": "EUR",
+      "unit": "tree",
+      "basis": "tree",
+      "period": "year",
+      "kind": "base",
+      "conditions": "",
+      "id": "nw-2023-vns-5301-pay-1",
+      "source_refs": [
+        "a-6aa5737b4c2b06f8",
+        "a-397047286b4551f3"
+      ]
+    },
+    {
+      "label": "Maximaler Betrag pro Hektar",
+      "amount": 1520,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "cap",
+      "conditions": "",
+      "id": "nw-2023-vns-5301-pay-2",
+      "source_refs": [
+        "a-aee551b10fac436b",
+        "a-9f2e765ccaa53983"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "ORCH",
+      "GRAS"
+    ],
+    "jrc_practices": [
+      "Streuobstpflege",
+      "Nachpflanzung",
+      "Baumpflege"
+    ]
+  },
+  "source_documents": [
+    "doc-16",
+    "doc-18"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [],
+  "package_group": "orchard",
+  "requirement_ids": [
+    "req-76a9188d05940264",
+    "req-b3ce9a51fa03f85a",
+    "req-d419f20c02ca3f7f",
+    "req-806f81cfd28fd2e8",
+    "req-953acaad9b5a6c13",
+    "req-9577b68953d39cf5",
+    "req-bdb0aad493c9ba95",
+    "req-b9543cfaca68abc3",
+    "req-91b4e493cda3e8ef",
+    "req-bfc378ff4c41bf4e",
+    "req-5ee47cf116771433",
+    "req-a82e345323cd5e22",
+    "req-2eca1b4e0e878741",
+    "req-32ebf9df6c74c70f",
+    "req-64e432fb6adc97be",
+    "req-e94b1b8aef32101c"
+  ],
+  "title_source_refs": [
+    "a-23b0bd61987082b5",
+    "a-562592810d3ed179"
+  ],
+  "code_source_refs": [
+    "a-23b0bd61987082b5",
+    "a-562592810d3ed179"
+  ],
+  "summary_source_refs": [
+    "a-23b0bd61987082b5",
+    "a-562592810d3ed179"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:regio_row:PERM"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Dauerkulturen. Die Maßnahme pflegt und ergänzt bestehende traditionelle Streuobstbestände.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:regio_row:PERM",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-23b0bd61987082b5",
+            "a-562592810d3ed179"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "measure_id",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-23b0bd61987082b5",
+        "a-562592810d3ed179"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:L41"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Erhalt traditioneller Obstbestände. Die Maßnahme pflegt und ergänzt bestehende traditionelle Streuobstbestände.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:L41",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-23b0bd61987082b5",
+            "a-562592810d3ed179"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "measure_id",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-23b0bd61987082b5",
+        "a-562592810d3ed179"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

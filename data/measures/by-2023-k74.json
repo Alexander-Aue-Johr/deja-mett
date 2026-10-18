@@ -1,0 +1,164 @@
+{
+  "id": "by-2023-k74",
+  "region": "BY",
+  "period_id": "p2023",
+  "edition": "Merkblatt Februar 2023; Richtlinie 12.09.2023",
+  "program": "KULAP",
+  "code": "K74",
+  "title": "Weinbau in Steil- und Terrassenlagen",
+  "family_id": "steep-vineyards",
+  "summary": "Weinbau in Steil- und Terrassenlagen.",
+  "payments": [
+    {
+      "label": "Nicht direktzugfähige Kleinterrasse",
+      "amount": 4000,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Nicht direktzugfähige Kleinterrasse",
+      "id": "by-2023-k74-pay-1",
+      "source_refs": [
+        "a-2e3a9749591be44b"
+      ]
+    },
+    {
+      "label": "Klassischer Seilzug/erschlossene Kleinterrassen",
+      "amount": 2500,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Klassischer Seilzug/erschlossene Kleinterrassen",
+      "id": "by-2023-k74-pay-2",
+      "source_refs": [
+        "a-6a7285c55f639e6e"
+      ]
+    },
+    {
+      "label": "Erschwerter Direktzug ab 47 % Hangneigung",
+      "amount": 1500,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Erschwerter Direktzug ab 47 % Hangneigung",
+      "id": "by-2023-k74-pay-3",
+      "source_refs": [
+        "a-e6a6822cdbeff1b2"
+      ]
+    },
+    {
+      "label": "Erschwerter Direktzug ab 40 % Hangneigung",
+      "amount": 1000,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Erschwerter Direktzug ab 40 % Hangneigung",
+      "id": "by-2023-k74-pay-4",
+      "source_refs": [
+        "a-07369d16c7238678"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "VINE"
+    ],
+    "jrc_practices": []
+  },
+  "source_documents": [
+    "doc-01"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Typisierte Mengen-/Zeitwerte dienen dem Auffinden einzelner Auflagen; alternative Bedingungen und Ausnahmen sind im Originaltext zu prüfen."
+  ],
+  "animal_types": [],
+  "animal_labels": [],
+  "requirement_ids": [
+    "req-2a7f410c56f364fa",
+    "req-2734afe229323180",
+    "req-3692578516e46476",
+    "req-0731cd7d84b39b4c",
+    "req-edabb639459f2aab",
+    "req-4ff34d2f360363c2",
+    "req-2c6f58ed90213e83",
+    "req-accb67421e3c37fb",
+    "req-96279808135507c9",
+    "req-49d7b4d38d885c32",
+    "req-fd0cb2592bd4fb1e",
+    "req-82f59088cb86a6d1",
+    "req-437a4767db4457bb"
+  ],
+  "title_source_refs": [
+    "a-7fb39e1caa557b7e"
+  ],
+  "code_source_refs": [
+    "a-7fb39e1caa557b7e"
+  ],
+  "summary_source_refs": [
+    "a-7fb39e1caa557b7e"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:regio_row:VINE"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Rebflächen. Die Maßnahme erhält Weinbau in traditionellen Steil- und Terrassenlagen.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:regio_row:VINE",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-7fb39e1caa557b7e"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-7fb39e1caa557b7e"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:L42"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Erhalt traditioneller Weinbaulandschaften. Die Maßnahme erhält Weinbau in traditionellen Steil- und Terrassenlagen.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:L42",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-cd9ee0b2b975bafa",
+            "a-7fb39e1caa557b7e"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-cd9ee0b2b975bafa",
+        "a-7fb39e1caa557b7e"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

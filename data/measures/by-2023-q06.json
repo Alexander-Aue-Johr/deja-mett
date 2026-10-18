@@ -1,0 +1,119 @@
+{
+  "id": "by-2023-q06",
+  "region": "BY",
+  "period_id": "p2023",
+  "edition": "Merkblatt Februar 2023; Richtlinie 12.09.2023",
+  "program": "VNP",
+  "code": "Q06",
+  "title": "Jährlicher Bewirtschaftungsgang zur Bodenbearbeitung (z. B. Grubbern) zwischen dem 01.09. und dem 31.10.",
+  "family_id": "by-q06",
+  "summary": "Jährlicher Bewirtschaftungsgang zur Bodenbearbeitung (z. B. Grubbern) zwischen dem 01.09. und dem 31.10..",
+  "payments": [
+    {
+      "label": "Zusatzprämie",
+      "amount": 30.0,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "conditions": "",
+      "id": "by-2023-q06-pay-1",
+      "source_refs": [
+        "a-e5dea4e4944fe538",
+        "a-8242e65454cc21db"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [],
+    "jrc_practices": []
+  },
+  "source_documents": [
+    "doc-01"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Typisierte Mengen-/Zeitwerte dienen dem Auffinden einzelner Auflagen; alternative Bedingungen und Ausnahmen sind im Originaltext zu prüfen."
+  ],
+  "animal_types": [],
+  "animal_labels": [],
+  "requirement_ids": [
+    "req-2d5dff4d50f86e30",
+    "req-9f2e6253a6023da8",
+    "req-21c7e7e3fe351163",
+    "req-389cae1f777e13fa",
+    "req-d5a252f8d2a9518a",
+    "req-49d7b4d38d885c32",
+    "req-fd0cb2592bd4fb1e",
+    "req-82f59088cb86a6d1",
+    "req-437a4767db4457bb"
+  ],
+  "title_source_refs": [
+    "a-86dd709ab3a11d0a"
+  ],
+  "code_source_refs": [
+    "a-fe61535482832f12"
+  ],
+  "summary_source_refs": [
+    "a-86dd709ab3a11d0a"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:regio_row:ARAB"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Ackerland. Die jährliche Bodenbearbeitung wird auf ein ausdrücklich definiertes Herbst- beziehungsweise Frühjahrsfenster festgelegt.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:regio_row:ARAB",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-46373177a0bbeb89",
+            "a-86dd709ab3a11d0a"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "current_code",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-46373177a0bbeb89",
+        "a-86dd709ab3a11d0a"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:S13"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Zeitliche oder räumliche Beschränkung der Bodenbearbeitung. Die jährliche Bodenbearbeitung wird auf ein ausdrücklich definiertes Herbst- beziehungsweise Frühjahrsfenster festgelegt.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:S13",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-3cbbc5da308d69f0",
+            "a-86dd709ab3a11d0a"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "current_code",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-3cbbc5da308d69f0",
+        "a-86dd709ab3a11d0a"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

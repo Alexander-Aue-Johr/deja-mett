@@ -1,0 +1,140 @@
+{
+  "id": "nw-2014-aum-b",
+  "region": "NW",
+  "period_id": "p2014",
+  "edition": "Konsolidiert bis 12.11.2021",
+  "program": "AUM",
+  "code": "B",
+  "title": "Extensive Grünlandnutzung",
+  "family_id": "nw-extensivgruenland",
+  "summary": "Extensive Bewirtschaftung des gesamten Dauergrünlandes des Betriebes.",
+  "payments": [
+    {
+      "label": "Dauergrünland",
+      "amount": 150,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "",
+      "id": "nw-2014-aum-b-pay-1",
+      "source_refs": [
+        "a-e6cfcd69ac257db9"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "GRAS"
+    ],
+    "jrc_practices": [
+      "Grünlandextensivierung",
+      "Viehbesatzbegrenzung",
+      "Verzicht auf mineralische Stickstoffdünger"
+    ]
+  },
+  "source_documents": [
+    "doc-05",
+    "doc-08",
+    "doc-10"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [],
+  "requirement_ids": [
+    "req-337996f5b76b200f",
+    "req-4daae6b6a2ec2f94",
+    "req-2fabda027622e91f",
+    "req-ab6ae1173f084ae7",
+    "req-a70a1f11d5dd5de1",
+    "req-9dc5c2608c398324",
+    "req-372668683719b9bf",
+    "req-a449657ac37967e3",
+    "req-2051905da049b8ac",
+    "req-686c5f0d3b87b7aa",
+    "req-8d2b0ec84ae4c158",
+    "req-ac09407c99411dd2",
+    "req-748cad9007033a20",
+    "req-0dbf4957dcbdbe05",
+    "req-fb980ebc5837aee3",
+    "req-a0c9b24c2d6ef33f",
+    "req-dce6476c218e70f7",
+    "req-760d6417918a2317",
+    "req-634c9ea0fdcd575e",
+    "req-d13c2bf9eb3f90b2",
+    "req-d3900ffcbdd302f2",
+    "req-83906200b9a5e593",
+    "req-b20abf1bda06002e",
+    "req-bec6a55f67bf74c4",
+    "req-cb44749207782b2e",
+    "req-8c999abc051b29c6",
+    "req-0af76751d2ddc406",
+    "req-27b040e2d077c890",
+    "req-90dfe88edae488fe"
+  ],
+  "title_source_refs": [
+    "a-af4094f5c135e5a0"
+  ],
+  "code_source_refs": [
+    "a-af4094f5c135e5a0"
+  ],
+  "summary_source_refs": [
+    "a-4bde5f9a8b5d60b7"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:landuse_aggregate:GRAS"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Grünland. Die extensive Dauergrünlandnutzung ist mit jährlichen Mindest- und Höchstviehbesätzen auf Gesamtbetriebsebene verbunden. Verwendet wird der allgemeine LandUseAgg-Code GRAS; daraus wird kein rechtlicher Dauergrünlandstatus abgeleitet.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:landuse_aggregate:GRAS",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-af4094f5c135e5a0"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "measure_id",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-af4094f5c135e5a0"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:A8"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Viehbesatzvorgaben auf Betriebsebene. Die extensive Dauergrünlandnutzung ist mit jährlichen Mindest- und Höchstviehbesätzen auf Gesamtbetriebsebene verbunden.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:A8",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-9f7aa81b3d39b909",
+            "a-af4094f5c135e5a0"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "measure_id",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-9f7aa81b3d39b909",
+        "a-af4094f5c135e5a0"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

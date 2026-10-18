@@ -1,0 +1,174 @@
+{
+  "id": "by-2014-b23-2015",
+  "region": "BY",
+  "period_id": "p2014",
+  "edition": "Dezember 2014 · Verpflichtungsbeginn 2015",
+  "program": "KULAP",
+  "code": "B23",
+  "title": "Extensive Grünlandnutzung auf Almen und Alpen – bis 1,76 GV/ha HFF",
+  "family_id": "extensive-alpine-grassland",
+  "summary": "Extensive Grünlandnutzung auf Almen und Alpen – bis 1,76 GV/ha HFF.",
+  "payments": [
+    {
+      "label": "Almen/Alpen",
+      "amount": 55,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "",
+      "id": "by-2014-b23-2015-p1",
+      "source_refs": [
+        "a-228438104bfb3e8a"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "GRAS"
+    ],
+    "jrc_practices": []
+  },
+  "source_documents": [
+    "doc-04"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [],
+  "requirement_ids": [
+    "req-6aee59260774f524",
+    "req-8547d81a9df80c3a",
+    "req-8d52ab6d565880ec",
+    "req-1cabff6c9ff43e06",
+    "req-fc6677c902ab3471",
+    "req-e39a193a81e1d1cb",
+    "req-60630b48b00d934f",
+    "req-77a61aaad10369fa",
+    "req-e4a3c3abcd2351ea",
+    "req-a96ecf1b4c5b6a5c",
+    "req-c61d8c17b88d680d",
+    "req-d65f98dddb82a634",
+    "req-89f5cc09c0665484",
+    "req-b6e7350a4762de16",
+    "req-7f0a0e3517978f72",
+    "req-09b1e106d5b24dc4",
+    "req-d7717ada331bdead",
+    "req-7b95b9af37568d0a",
+    "req-1d96b735e467552e",
+    "req-0e231f1eb55b0109",
+    "req-79288eabbb742d36",
+    "req-b2a84458ffe583c3",
+    "req-5d48550ff6fe89eb",
+    "req-1119910dd217783b",
+    "req-6e848de821e37170",
+    "req-de727a06f4786aa1",
+    "req-60422d92e59c6d83",
+    "req-563244b78ca24daa",
+    "req-19f96e069bd5e116",
+    "req-3fffd0285ebc828c",
+    "req-563d18fd4469910f",
+    "req-9ab4b709a9b910de",
+    "req-744a55283b2ea5d5",
+    "req-f8581be34a9722b8",
+    "req-1a08f92fba0dc2b8",
+    "req-0e298c6f5a2a1372",
+    "req-f8da0a8af1235b76",
+    "req-7c8d55c55e2b84b0",
+    "req-f0eb66b5bdb833e9",
+    "req-915e16505454d221",
+    "req-b29ed79f50c00a1a",
+    "req-0a8b3ebdd9a3806a",
+    "req-165851dface4e831",
+    "req-8de3244482d2b648",
+    "req-4584204161e5cfa6",
+    "req-ddcf1d0d8c2e58d1",
+    "req-0ec34cd1df7981f6",
+    "req-cd2d77098bf8c2ed",
+    "req-1d1057624c303b5f",
+    "req-d05c2249ccdb6271",
+    "req-325d349d2d6d5744",
+    "req-21aaa8f1e672eaa7",
+    "req-742496df2965f8bd",
+    "req-91eca7215b5653b7",
+    "req-0a37d29559cf1a1a",
+    "req-fa4880b20d90c439",
+    "req-d3f8fd35d5dfccd8",
+    "req-0b0aa2dde0e3ca89",
+    "req-50a0399e74fd4a03"
+  ],
+  "title_source_refs": [
+    "a-cebb60fb8ffde850"
+  ],
+  "code_source_refs": [
+    "a-94ad34ddd7c73978"
+  ],
+  "summary_source_refs": [
+    "a-cebb60fb8ffde850"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:landuse_aggregate:GRAS"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Grünland. Die Auflagen verbinden extensive Grünlandbewirtschaftung mit Mineraldüngerverzicht und Viehbesatzvorgaben auf Betriebsebene. Verwendet wird der allgemeine LandUseAgg-Code GRAS; daraus wird kein rechtlicher Dauergrünlandstatus abgeleitet.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:landuse_aggregate:GRAS",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-cebb60fb8ffde850"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-cebb60fb8ffde850"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:F112",
+        "jrc:A8"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Verzicht auf Mineraldünger, Viehbesatzvorgaben auf Betriebsebene. Die Auflagen verbinden extensive Grünlandbewirtschaftung mit Mineraldüngerverzicht und Viehbesatzvorgaben auf Betriebsebene.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:F112",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-68d11397641c16e7",
+            "a-cebb60fb8ffde850"
+          ]
+        },
+        {
+          "class_id": "jrc:A8",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-474e20c3e5190bf9",
+            "a-cebb60fb8ffde850"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-68d11397641c16e7",
+        "a-cebb60fb8ffde850",
+        "a-474e20c3e5190bf9"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

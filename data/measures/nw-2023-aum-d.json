@@ -1,0 +1,155 @@
+{
+  "id": "nw-2023-aum-d",
+  "region": "NW",
+  "period_id": "p2023",
+  "edition": "Stand 24.04.2025; PDF-Fassung gültig bis 03.03.2026",
+  "program": "AUM",
+  "code": "D",
+  "title": "Anlage von Erosionsschutzstreifen",
+  "family_id": "nw-erosionsschutzstreifen",
+  "summary": "Anlage von Erosionsschutzstreifen.",
+  "payments": [
+    {
+      "label": "Jährliche Flächenprämie",
+      "amount": 960,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "",
+      "id": "nw-2023-aum-d-pay-1",
+      "source_refs": [
+        "a-b00545e418e36c6a"
+      ]
+    },
+    {
+      "label": "Abzug bei gleichzeitiger Öko-Regelung 6",
+      "amount": null,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "deduction",
+      "conditions": "Geplanter Einheitsbetrag der ÖR 6 wird im jeweiligen Jahr abgezogen; Betrag in dieser Richtlinie nicht beziffert",
+      "id": "nw-2023-aum-d-pay-2",
+      "source_refs": [
+        "a-b00545e418e36c6a"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "ARAB"
+    ],
+    "jrc_practices": [
+      "Erosionsschutz",
+      "Begrünung",
+      "Düngungsverzicht",
+      "Pflanzenschutzmittelverzicht"
+    ]
+  },
+  "source_documents": [
+    "doc-13",
+    "doc-15"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Die mitgelieferte PDF-Fassung nennt „Gültig bis: 03.03.2026“; sie wird als historischer Quellenstand dargestellt."
+  ],
+  "requirement_ids": [
+    "req-5584cabc237c9742",
+    "req-6b8fe6d4a1461165",
+    "req-bda3f638b683b641",
+    "req-2fe1e30aa3241d48",
+    "req-28116cd72d984005",
+    "req-b3a330e0bf7502c7",
+    "req-8484d7cc0b683199",
+    "req-71c22e3ab3c0e3fa",
+    "req-4216c06c209a8acb",
+    "req-720825fc81907c9a",
+    "req-af0f42bc76b09a33",
+    "req-47d567547874b815",
+    "req-1586ade446fae4ba",
+    "req-7cb02ab929a46ca9",
+    "req-cc5013e1381d288b",
+    "req-23799cb288504bd5",
+    "req-d8fec88daa2d6ef8",
+    "req-2c3079a8fc3d1dc4",
+    "req-ec7682a1e769d58e",
+    "req-cc42f3d5da1ce735",
+    "req-68879b0869901c72",
+    "req-beddd986a7bf2d1b",
+    "req-f7845fde986d3bd0",
+    "req-5eb54441f71b85c5",
+    "req-9d999b1b57ffbb80",
+    "req-b143508169efd92b"
+  ],
+  "title_source_refs": [
+    "a-d8bbb00d7b993c81"
+  ],
+  "code_source_refs": [
+    "a-d8bbb00d7b993c81"
+  ],
+  "summary_source_refs": [
+    "a-095c0399b23fa882"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:regio_row:ARAB"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Ackerland. Die Maßnahme legt begrünte Erosionsschutzstreifen auf Acker an.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:regio_row:ARAB",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-9a6cea380042e8e4",
+            "a-d8bbb00d7b993c81"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "measure_id",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-9a6cea380042e8e4",
+        "a-d8bbb00d7b993c81"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:L222"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Pufferstreifen gegen Bodenerosion. Die Maßnahme legt begrünte Erosionsschutzstreifen auf Acker an.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:L222",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-3e939de4629c910b",
+            "a-d8bbb00d7b993c81"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "measure_id",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-3e939de4629c910b",
+        "a-d8bbb00d7b993c81"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

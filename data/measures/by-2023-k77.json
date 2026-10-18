@@ -1,0 +1,121 @@
+{
+  "id": "by-2023-k77",
+  "region": "BY",
+  "period_id": "p2023",
+  "edition": "Merkblatt Februar 2023; Richtlinie 12.09.2023",
+  "program": "KULAP",
+  "code": "K77",
+  "title": "Extensive Teichwirtschaft mit Amphibienschutz",
+  "family_id": "by-k77",
+  "summary": "Extensive Teichwirtschaft mit Amphibienschutz.",
+  "payments": [
+    {
+      "label": "Zusatzprämie",
+      "amount": 90.0,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "conditions": "",
+      "id": "by-2023-k77-pay-1",
+      "source_refs": [
+        "a-260ba70fc91dcfb4",
+        "a-23e78ddad0239bd2"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [],
+    "jrc_practices": []
+  },
+  "source_documents": [
+    "doc-01"
+  ],
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Das ausdrücklich referenzierte gesonderte Merkblatt „K76/K77 – Extensive Teichwirtschaft“ ist im bereitgestellten PDF nicht enthalten; Richtlinie und Überblick allein liefern nicht alle Auflagen.",
+    "Typisierte Mengen-/Zeitwerte dienen dem Auffinden einzelner Auflagen; alternative Bedingungen und Ausnahmen sind im Originaltext zu prüfen."
+  ],
+  "animal_types": [],
+  "animal_labels": [],
+  "requirement_ids": [
+    "req-c76268900977329f",
+    "req-5108e36333ce813a",
+    "req-f984a5611e849873",
+    "req-4208090d1192fd38",
+    "req-4ff34d2f360363c2",
+    "req-2c6f58ed90213e83",
+    "req-accb67421e3c37fb",
+    "req-96279808135507c9",
+    "req-49d7b4d38d885c32",
+    "req-fd0cb2592bd4fb1e",
+    "req-82f59088cb86a6d1",
+    "req-437a4767db4457bb"
+  ],
+  "title_source_refs": [
+    "a-280badcb7d6adf3e"
+  ],
+  "code_source_refs": [
+    "a-280badcb7d6adf3e"
+  ],
+  "summary_source_refs": [
+    "a-280badcb7d6adf3e"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:landuse:INLW"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Binnengewässer. Der Fördergegenstand ist eine extensive Teichbewirtschaftung mit Amphibienschutz; konkrete Zusatzdetails fehlen im gesondert genannten Merkblatt.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:landuse:INLW",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-280badcb7d6adf3e"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "current_code",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-280badcb7d6adf3e"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:L132"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Erhalt und Bewirtschaftung von Teichen. Der Fördergegenstand ist eine extensive Teichbewirtschaftung mit Amphibienschutz; konkrete Zusatzdetails fehlen im gesondert genannten Merkblatt.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:L132",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-f7fb6621c5d0c886",
+            "a-280badcb7d6adf3e"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "current_code",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-f7fb6621c5d0c886",
+        "a-280badcb7d6adf3e"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

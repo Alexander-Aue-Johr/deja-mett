@@ -1,0 +1,123 @@
+{
+  "id": "by-2023-k14",
+  "region": "BY",
+  "period_id": "p2023",
+  "edition": "Merkblatt Februar 2023; Richtlinie 12.09.2023",
+  "program": "KULAP",
+  "code": "K14",
+  "title": "Insektenschonende Mahd",
+  "family_id": "by-k14",
+  "summary": "Insektenschonende Mahd.",
+  "payments": [
+    {
+      "label": "Grundprämie",
+      "amount": 60.0,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "",
+      "id": "by-2023-k14-pay-1",
+      "source_refs": [
+        "a-ab647b73d55cd425",
+        "a-1c34febcf2b23fbc"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [],
+    "jrc_practices": []
+  },
+  "source_documents": [
+    "doc-01"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Typisierte Mengen-/Zeitwerte dienen dem Auffinden einzelner Auflagen; alternative Bedingungen und Ausnahmen sind im Originaltext zu prüfen."
+  ],
+  "animal_types": [],
+  "animal_labels": [],
+  "requirement_ids": [
+    "req-0f9009298436dbdb",
+    "req-60e82fbb34b81464",
+    "req-3a2c03e1b51d5bfa",
+    "req-c34e7bc859aebf9f",
+    "req-dbc56915028c6c45",
+    "req-918976a053a51fa7",
+    "req-18bb820bd0265d24",
+    "req-4ff34d2f360363c2",
+    "req-2c6f58ed90213e83",
+    "req-accb67421e3c37fb",
+    "req-96279808135507c9",
+    "req-49d7b4d38d885c32",
+    "req-fd0cb2592bd4fb1e",
+    "req-82f59088cb86a6d1",
+    "req-437a4767db4457bb"
+  ],
+  "title_source_refs": [
+    "a-b78973967ece816d"
+  ],
+  "code_source_refs": [
+    "a-b78973967ece816d"
+  ],
+  "summary_source_refs": [
+    "a-b78973967ece816d"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:landuse_aggregate:GRAS"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Grünland. Für die insektenschonende Mahd ist eine bestimmte Mähtechnik vorgeschrieben. Verwendet wird der allgemeine LandUseAgg-Code GRAS; daraus wird kein rechtlicher Dauergrünlandstatus abgeleitet.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:landuse_aggregate:GRAS",
+          "evidence_selection": "measure_title_and_context",
+          "source_refs": [
+            "a-b78973967ece816d"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "current_code",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-b78973967ece816d"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:G223"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Sonstige Mahdauflagen einschließlich Technik und Altgrasanteilen. Für die insektenschonende Mahd ist eine bestimmte Mähtechnik vorgeschrieben.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:G223",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-a9d8247a36e6bbff",
+            "a-b78973967ece816d"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "current_code",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-a9d8247a36e6bbff",
+        "a-b78973967ece816d"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

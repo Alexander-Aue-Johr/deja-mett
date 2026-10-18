@@ -1,0 +1,202 @@
+{
+  "id": "nw-2014-aum-a",
+  "region": "NW",
+  "period_id": "p2014",
+  "edition": "Konsolidiert bis 12.11.2021",
+  "program": "AUM",
+  "code": "A",
+  "title": "Anbau vielfältiger Kulturen im Ackerbau",
+  "family_id": "nw-vielfaeltige-kulturen",
+  "summary": "Anbau vielfältiger Kulturen im Ackerbau.",
+  "payments": [
+    {
+      "label": "Regelförderung",
+      "amount": 90,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "",
+      "id": "nw-2014-aum-a-pay-1",
+      "source_refs": [
+        "a-ecf154ebf3961eed"
+      ]
+    },
+    {
+      "label": "Bei gleichzeitiger Ökoförderung",
+      "amount": 65,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Ökologische Produktionsverfahren",
+      "id": "nw-2014-aum-a-pay-2",
+      "source_refs": [
+        "a-ecf154ebf3961eed"
+      ]
+    },
+    {
+      "label": "Mindestens 10 % großkörnige Leguminosen",
+      "amount": 125,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Mindestens 10 % großkörnige Leguminosen",
+      "id": "nw-2014-aum-a-pay-3",
+      "source_refs": [
+        "a-ecf154ebf3961eed"
+      ]
+    },
+    {
+      "label": "Mindestens 10 % großkörnige Leguminosen und Ökoförderung",
+      "amount": 90,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Mindestens 10 % großkörnige Leguminosen; gleichzeitig ökologische Produktionsverfahren",
+      "id": "nw-2014-aum-a-pay-4",
+      "source_refs": [
+        "a-ecf154ebf3961eed"
+      ]
+    },
+    {
+      "label": "Abzug bei ökologischer Vorrangfläche mit Leguminosen",
+      "amount": 20,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "deduction",
+      "conditions": "Leguminosenfläche ist ökologische Vorrangfläche",
+      "id": "nw-2014-aum-a-pay-5",
+      "source_refs": [
+        "a-ecf154ebf3961eed"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "ARAB"
+    ],
+    "jrc_practices": [
+      "vielfältige Fruchtfolge",
+      "Leguminosenanbau"
+    ]
+  },
+  "source_documents": [
+    "doc-08",
+    "doc-10"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [],
+  "requirement_ids": [
+    "req-337996f5b76b200f",
+    "req-4daae6b6a2ec2f94",
+    "req-2fabda027622e91f",
+    "req-ab6ae1173f084ae7",
+    "req-a70a1f11d5dd5de1",
+    "req-9dc5c2608c398324",
+    "req-372668683719b9bf",
+    "req-a449657ac37967e3",
+    "req-2051905da049b8ac",
+    "req-686c5f0d3b87b7aa",
+    "req-8d2b0ec84ae4c158",
+    "req-ac09407c99411dd2",
+    "req-748cad9007033a20",
+    "req-0dbf4957dcbdbe05",
+    "req-74ece950828fcd2f",
+    "req-78ea4408d2f77706",
+    "req-23bbf370d5c1d226",
+    "req-8a9af7c77b639c2b",
+    "req-3d66ff4f2c40ebd1",
+    "req-0c45b8f35787db4e",
+    "req-b20abf1bda06002e",
+    "req-ee59a2b1d1e4851f",
+    "req-84086072a0dd76a9",
+    "req-cb44749207782b2e",
+    "req-0af76751d2ddc406",
+    "req-8abf0ddcf4ef1b0f",
+    "req-90dfe88edae488fe"
+  ],
+  "title_source_refs": [
+    "a-13abe798f1128206"
+  ],
+  "code_source_refs": [
+    "a-13abe798f1128206"
+  ],
+  "summary_source_refs": [
+    "a-7585ef83e5c67021"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:regio_row:ARAB"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Ackerland. Vorgeschrieben sind jährliche Kulturartendiversifizierung im Ackerbau und ein Leguminosenanteil; ein Fruchtwechsel auf derselben Einzelfläche wird nicht daraus abgeleitet.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:regio_row:ARAB",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-13abe798f1128206"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "measure_id",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-13abe798f1128206"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:R14",
+        "jrc:R121"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Kulturartendiversifizierung im Betrieb, Anbau stickstoffbindender oder proteinreicher Kulturen. Vorgeschrieben sind jährliche Kulturartendiversifizierung im Ackerbau und ein Leguminosenanteil; ein Fruchtwechsel auf derselben Einzelfläche wird nicht daraus abgeleitet.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:R14",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-a628c3539b45be13",
+            "a-13abe798f1128206"
+          ]
+        },
+        {
+          "class_id": "jrc:R121",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-d5f76a8aac03c17b",
+            "a-13abe798f1128206"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "measure_id",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-a628c3539b45be13",
+        "a-13abe798f1128206",
+        "a-d5f76a8aac03c17b"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

@@ -1,0 +1,148 @@
+{
+  "id": "by-2007-z45-2012",
+  "region": "BY",
+  "period_id": "p2007",
+  "edition": "20.12.2011 · Verlängerung 2007–2011 bis 2013",
+  "program": "VNP/EA",
+  "code": "Z45",
+  "title": "Erhalt und Entwicklung von Amphibien- und Libellenlebensräumen",
+  "family_id": "vnp-pond-filling",
+  "summary": "Erhalt und Entwicklung von Amphibien- und Libellenlebensräumen.",
+  "payments": [
+    {
+      "label": "Fördersatz",
+      "amount": 75,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "conditions": "",
+      "id": "by-2007-z45-2012-p1",
+      "source_refs": [
+        "a-1c4f1ea28f5e49f9",
+        "a-6e6e40b68c3ca0eb"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [],
+    "jrc_practices": []
+  },
+  "source_documents": [
+    "doc-02"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [],
+  "requirement_ids": [
+    "req-b33424bfc62b0c3b",
+    "req-e60642ebbdc96589",
+    "req-34d6a572440bd44e",
+    "req-3c7b87f297dc1424",
+    "req-0f46025e67bf6e4a",
+    "req-11f88d54f167a600",
+    "req-90ca0ffb03baebb7",
+    "req-d3fea71c02148d51",
+    "req-4473dd616954caf4",
+    "req-6743c23b928519e6",
+    "req-9f3ac7be8c296734",
+    "req-a29cce4be6801629",
+    "req-104fe76c14c6df3e",
+    "req-444fa9e296885c3f",
+    "req-c6cebd1c376d4b7f",
+    "req-2798a01ae565c27d",
+    "req-a885a43ac449b9eb",
+    "req-9d7fd8aa28f61a7f",
+    "req-34dcc541b55ba270",
+    "req-98ad8c780fad9afe",
+    "req-a314633f5788d69e",
+    "req-27c2c6c1aea99a21",
+    "req-527c75a619167384",
+    "req-a20994ca021eb46f",
+    "req-fe9dcac4f1bee00c",
+    "req-d2fc4bbf727d1e9f",
+    "req-a36a42fbef461692",
+    "req-3497828085094f07",
+    "req-bf2acd8d25960959",
+    "req-9375d303e81a2aed",
+    "req-7822bd04bc2b8443",
+    "req-7cc3c5cec2bbccd7",
+    "req-cdb32a0f70eacf79",
+    "req-7b1e84238b9051b0",
+    "req-07315e10cc8d2d97",
+    "req-ae2b1010c7a79468",
+    "req-3f3b5f927b06d625",
+    "req-9c75e80a2e3c6085",
+    "req-c0af26b4cd19e403",
+    "req-bc470821d5923b3a",
+    "req-7eab314885e33be9",
+    "req-e350212e366d5a4d"
+  ],
+  "title_source_refs": [
+    "a-a6d9b5d176ea2db7"
+  ],
+  "code_source_refs": [
+    "a-fe45eb600f042e60"
+  ],
+  "summary_source_refs": [
+    "a-a6d9b5d176ea2db7"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:landuse:INLW"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Binnengewässer. Gegenstand ist die naturschutzbezogene Nutzung beziehungsweise Pflege von Teichen; CAPRI INLW beschreibt die Binnengewässerfläche, keine erfundene Fischproduktionsaktivität.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:landuse:INLW",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-065759ea15e50e8f",
+            "a-a6d9b5d176ea2db7"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-065759ea15e50e8f",
+        "a-a6d9b5d176ea2db7"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:L132"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Erhalt und Bewirtschaftung von Teichen. Gegenstand ist die naturschutzbezogene Nutzung beziehungsweise Pflege von Teichen; CAPRI INLW beschreibt die Binnengewässerfläche, keine erfundene Fischproduktionsaktivität.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:L132",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-065759ea15e50e8f",
+            "a-a6d9b5d176ea2db7"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-065759ea15e50e8f",
+        "a-a6d9b5d176ea2db7"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

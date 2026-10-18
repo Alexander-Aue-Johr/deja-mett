@@ -1,0 +1,137 @@
+{
+  "id": "nw-2023-vns-5400",
+  "region": "NW",
+  "period_id": "p2023",
+  "edition": "Rahmenrichtlinien vom 12.12.2022, Anlage 1",
+  "program": "VNS",
+  "code": "5400",
+  "title": "Pflege und Nachpflanzung bestehender Hecken",
+  "family_id": "nw-vns-5400",
+  "summary": "Pflege und Nachpflanzung bestehender Hecken.",
+  "payments": [
+    {
+      "label": "Prämienstufe 1 · Standardaufwand",
+      "amount": 0.6,
+      "currency": "EUR",
+      "unit": "m2",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Ortsübliche Heckenpflege",
+      "id": "nw-2023-vns-5400-pay-1",
+      "source_refs": [
+        "a-b8d124938684ab2d",
+        "a-8c76b23dbcfdea3a"
+      ]
+    },
+    {
+      "label": "Prämienstufe 2 · Erhöhter Aufwand",
+      "amount": 0.9,
+      "currency": "EUR",
+      "unit": "m2",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Erhöhter Pflegeaufwand oder Schwierigkeitsgrad",
+      "id": "nw-2023-vns-5400-pay-2",
+      "source_refs": [
+        "a-7cf508cab3f0ec4e",
+        "a-1e0563fcbc8365d3"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [],
+    "jrc_practices": [
+      "Heckenpflege",
+      "Nachpflanzung",
+      "Erhalt von Landschaftselementen"
+    ]
+  },
+  "source_documents": [
+    "doc-16",
+    "doc-18"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [],
+  "package_group": "hedges",
+  "requirement_ids": [
+    "req-76a9188d05940264",
+    "req-b3ce9a51fa03f85a",
+    "req-d419f20c02ca3f7f",
+    "req-806f81cfd28fd2e8",
+    "req-953acaad9b5a6c13",
+    "req-9577b68953d39cf5",
+    "req-bdb0aad493c9ba95",
+    "req-b9543cfaca68abc3",
+    "req-91b4e493cda3e8ef",
+    "req-ac64a979a933b44f",
+    "req-60065e25a0a06fa6",
+    "req-a1b70c0fc82020ed",
+    "req-56b049dc5b6c8f65",
+    "req-f04ac51375ea6a72",
+    "req-db5cef773ad043c1",
+    "req-37647146226bfd15"
+  ],
+  "title_source_refs": [
+    "a-ecf75355d65afe30",
+    "a-e2ad611a310782d3"
+  ],
+  "code_source_refs": [
+    "a-ecf75355d65afe30",
+    "a-e2ad611a310782d3"
+  ],
+  "summary_source_refs": [
+    "a-ecf75355d65afe30",
+    "a-e2ad611a310782d3"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [],
+      "status": "unresolved",
+      "rationale": "Die Pflege eines nichtproduktiven Gehölzelements belegt keine bestimmte landwirtschaftliche Kultur oder Tierhaltungsaktivität.",
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "measure_id",
+      "source_refs": [
+        "a-ecf75355d65afe30",
+        "a-e2ad611a310782d3"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:L112"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Erhalt und Pflege von Hecken oder Gehölzstreifen. Die Maßnahme verlangt Pflege und Nachpflanzung bestehender Hecken.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:L112",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-bab2d583197006ab",
+            "a-34ca790ad948a3d1",
+            "a-ecf75355d65afe30",
+            "a-e2ad611a310782d3"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "measure_id",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-bab2d583197006ab",
+        "a-34ca790ad948a3d1",
+        "a-ecf75355d65afe30",
+        "a-e2ad611a310782d3"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

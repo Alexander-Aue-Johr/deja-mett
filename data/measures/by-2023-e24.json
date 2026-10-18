@@ -1,0 +1,138 @@
+{
+  "id": "by-2023-e24",
+  "region": "BY",
+  "period_id": "p2023",
+  "edition": "Merkblatt Februar 2023; Richtlinie 12.09.2023",
+  "program": "VNP",
+  "code": "E24",
+  "title": "Extensive Mähnutzung – Schnittzeitpunkt ab 01.08. (Erschwernisausgleich E)",
+  "family_id": "vnp-mowing-08-01",
+  "summary": "Extensive Mähnutzung – Schnittzeitpunkt ab 01.08. (Erschwernisausgleich E).",
+  "payments": [
+    {
+      "label": "Grundprämie",
+      "amount": 430,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "Extensive Mähnutzung – Schnittzeitpunkt ab 01.08. (Erschwernisausgleich E)",
+      "id": "by-2023-e24-pay-1",
+      "source_refs": [
+        "a-390a3dbfe37b6975"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "GRAS"
+    ],
+    "jrc_practices": [
+      "reduced pesticide use",
+      "reduced fertilisation",
+      "delayed mowing"
+    ]
+  },
+  "source_documents": [
+    "doc-01"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Typisierte Mengen-/Zeitwerte dienen dem Auffinden einzelner Auflagen; alternative Bedingungen und Ausnahmen sind im Originaltext zu prüfen."
+  ],
+  "animal_types": [],
+  "animal_labels": [],
+  "requirement_ids": [
+    "req-99e9558d22cfd969",
+    "req-5e91c4e6aeebfd9f",
+    "req-4c8fa9fa554027e0",
+    "req-eaf10e4c2aa4259f",
+    "req-ce22f0535b913b01",
+    "req-83513db74ebf7af7",
+    "req-9bee233df2bb6811",
+    "req-a8f37ba7354294a4",
+    "req-9e8b6096ba377c9e",
+    "req-e5a2672c1e4d5e89",
+    "req-68158c98ab26ac98",
+    "req-a4f62007b94878c8",
+    "req-28c96285d413809b",
+    "req-b49d70d13e0e00ca",
+    "req-21c7e7e3fe351163",
+    "req-389cae1f777e13fa",
+    "req-d5a252f8d2a9518a",
+    "req-49d7b4d38d885c32",
+    "req-fd0cb2592bd4fb1e",
+    "req-82f59088cb86a6d1",
+    "req-437a4767db4457bb"
+  ],
+  "title_source_refs": [
+    "a-b8c6347a59e46d5d",
+    "a-ed7455066616e44f"
+  ],
+  "code_source_refs": [
+    "a-b8c6347a59e46d5d"
+  ],
+  "summary_source_refs": [
+    "a-b8c6347a59e46d5d",
+    "a-ed7455066616e44f"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:landuse_aggregate:GRAS"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Grünland. Die extensive Mähnutzung ist an einen frühesten Schnitttermin gebunden; dies ist eine zeitliche Mahdbeschränkung. Verwendet wird der allgemeine LandUseAgg-Code GRAS; daraus wird kein rechtlicher Dauergrünlandstatus abgeleitet.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:landuse_aggregate:GRAS",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-b8c6347a59e46d5d",
+            "a-ed7455066616e44f"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-b8c6347a59e46d5d",
+        "a-ed7455066616e44f"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:G221"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Zeitliche Mahdbeschränkung. Die extensive Mähnutzung ist an einen frühesten Schnitttermin gebunden; dies ist eine zeitliche Mahdbeschränkung.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:G221",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-b8c6347a59e46d5d",
+            "a-ed7455066616e44f"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-b8c6347a59e46d5d",
+        "a-ed7455066616e44f"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

@@ -1,0 +1,117 @@
+{
+  "id": "by-2007-g20-2012-2016",
+  "region": "BY",
+  "period_id": "p2007",
+  "edition": "20.12.2011 · Übersicht Verpflichtungszeitraum 2012–2016",
+  "program": "VNP/EA",
+  "code": "G20",
+  "title": "Umwandlung von Ackerland in Wiesen",
+  "family_id": "vnp-arable-to-meadow",
+  "summary": "Umwandlung von Ackerland in Wiesen.",
+  "payments": [
+    {
+      "label": "Fördersatz laut Maßnahmenübersicht",
+      "amount": 400,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "",
+      "id": "by-2007-g20-2012-2016-p1",
+      "source_refs": [
+        "a-809ef89f81b68018"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "GRAS",
+      "ARAB"
+    ],
+    "jrc_practices": []
+  },
+  "source_documents": [
+    "doc-03"
+  ],
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Diese Variante ist nur in der angehängten Maßnahmenübersicht 2012–2016 belegt; das passende vollständige Merkblatt ist nicht enthalten. Die ältere Verlängerungsbeschreibung wird nicht als identische Auflagenfassung unterstellt."
+  ],
+  "requirement_ids": [
+    "req-a3a30b3b5f232d00"
+  ],
+  "title_source_refs": [
+    "a-83e08d8e724de407"
+  ],
+  "code_source_refs": [
+    "a-fac9e281e56b18b1"
+  ],
+  "summary_source_refs": [
+    "a-83e08d8e724de407"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:regio_row:ARAB",
+        "capri:landuse_aggregate:GRAS"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Ackerland, Grünland. Belegt ist die Umwandlung von Acker in Grünland; die CAPRI-Zuordnung beschreibt Ausgangs- und Zielnutzung dieser Umwandlung. Verwendet wird der allgemeine LandUseAgg-Code GRAS; daraus wird kein rechtlicher Dauergrünlandstatus abgeleitet.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:regio_row:ARAB",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-83e08d8e724de407"
+          ]
+        },
+        {
+          "class_id": "capri:landuse_aggregate:GRAS",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-83e08d8e724de407"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-83e08d8e724de407"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:G27"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Umwandlung von Ackerland in Grünland. Belegt ist die Umwandlung von Acker in Grünland; die CAPRI-Zuordnung beschreibt Ausgangs- und Zielnutzung dieser Umwandlung.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:G27",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-809ef89f81b68018",
+            "a-83e08d8e724de407"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-809ef89f81b68018",
+        "a-83e08d8e724de407"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

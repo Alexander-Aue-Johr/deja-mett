@@ -1,0 +1,102 @@
+{
+  "id": "by-2014-b59-investiv-2022",
+  "region": "BY",
+  "period_id": "p2014",
+  "edition": "23.12.2021 · Richtlinie ab 01.01.2022",
+  "program": "KULAP",
+  "code": "B59 (investiv)",
+  "title": "Anlage von Struktur- und Landschaftselementen",
+  "family_id": "landscape-elements-investment",
+  "summary": "Anlage von Struktur- und Landschaftselementen.",
+  "payments": [
+    {
+      "label": "Anteil an zuwendungsfähigen Ausgaben",
+      "amount": 80,
+      "currency": "EUR",
+      "unit": "percent",
+      "basis": "cost",
+      "period": "once",
+      "kind": "base",
+      "conditions": "80 Prozent; Mindestinvestitionsvolumen 500 Euro.",
+      "id": "by-2014-b59-investiv-2022-p1",
+      "source_refs": [
+        "a-ed4a60b0f7667bdb"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [],
+    "jrc_practices": []
+  },
+  "source_documents": [
+    "doc-03"
+  ],
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Richtlinientext vorhanden; das dazugehörige aktuelle Spezialmerkblatt fehlt in der Dateiauswahl. Keine Übernahme eines Fördersatzes allein aus einer älteren Anlage."
+  ],
+  "requirement_ids": [
+    "req-b6edd285873f5d93",
+    "req-e729e2eb3a2c9d84",
+    "req-569200c320ba85dc",
+    "req-4f7c9fbd92b967e1",
+    "req-e9a5529267ef6260"
+  ],
+  "title_source_refs": [
+    "a-557072767dd09969"
+  ],
+  "code_source_refs": [
+    "a-557072767dd09969"
+  ],
+  "summary_source_refs": [
+    "a-557072767dd09969"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [],
+      "status": "unresolved",
+      "rationale": "Die positiv geförderte Nutzung ist ein Landschaftselement. Eine konkrete landwirtschaftliche Produktionsaktivität lässt sich daraus ohne Element- und Nutzungskonzept nicht bestimmen.",
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "source_refs": [
+        "a-557072767dd09969"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:L1X"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Landschaftselemente. Die Förderung stellt Flächen für Landschaftselemente bereit beziehungsweise finanziert deren Anlage; der konkrete Elementtyp bleibt offen.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:L1X",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-39f0cb2a9df14f0e",
+            "a-eb7267ffe0ca513e",
+            "a-ff0ae0b464455782",
+            "a-557072767dd09969"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-39f0cb2a9df14f0e",
+        "a-eb7267ffe0ca513e",
+        "a-ff0ae0b464455782",
+        "a-557072767dd09969"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

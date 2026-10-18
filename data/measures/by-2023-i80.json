@@ -1,0 +1,117 @@
+{
+  "id": "by-2023-i80",
+  "region": "BY",
+  "period_id": "p2023",
+  "edition": "Merkblatt Februar 2023; Richtlinie 12.09.2023",
+  "program": "KULAP",
+  "code": "I80",
+  "title": "Erneuerung von Hecken und Feldgehölzen",
+  "family_id": "hedge-renewal",
+  "summary": "Erneuerung von Hecken und Feldgehölzen.",
+  "payments": [
+    {
+      "label": "Erneuerung von Hecken/Feldgehölzen",
+      "amount": 3.8,
+      "currency": "EUR",
+      "unit": "m2",
+      "basis": "area",
+      "period": "once",
+      "kind": "base",
+      "conditions": "Einmalig je m² erneuerter Fläche einschließlich Konzepterstellung.",
+      "id": "by-2023-i80-pay-1",
+      "source_refs": [
+        "a-961b6b33a64f17d7"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [],
+    "jrc_practices": [
+      "landscape elements"
+    ]
+  },
+  "source_documents": [
+    "doc-01"
+  ],
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Aus der vollständigen Richtlinie extrahiert; das zusätzliche, im Text referenzierte maßnahmenspezifische Merkblatt liegt im Upload nicht bei.",
+    "Typisierte Mengen-/Zeitwerte dienen dem Auffinden einzelner Auflagen; alternative Bedingungen und Ausnahmen sind im Originaltext zu prüfen."
+  ],
+  "animal_types": [],
+  "animal_labels": [],
+  "requirement_ids": [
+    "req-95aaa66752d82bc6",
+    "req-1ced8661fc541237",
+    "req-2c81b763ba97c519",
+    "req-2aa8df304b3374ab",
+    "req-92f50e9767c1e401",
+    "req-d2d2f12b68cba2d6",
+    "req-6d0a7bff5e02cb20",
+    "req-7ae1ca5ed267476e",
+    "req-a00838f23103f89c",
+    "req-c069337d7ab2d623",
+    "req-ed093fd6c11fbe34",
+    "req-92040c3aa8df09d2",
+    "req-09b51a37dcfcd46d",
+    "req-7b2c25680a33dfd0",
+    "req-1fd74e6fa07484f1",
+    "req-b7b523ab5a5eb8b0",
+    "req-fb97caf52f2d9910",
+    "req-49d7b4d38d885c32",
+    "req-fd0cb2592bd4fb1e"
+  ],
+  "title_source_refs": [
+    "a-ba9070e03154b12c"
+  ],
+  "code_source_refs": [
+    "a-ba9070e03154b12c"
+  ],
+  "summary_source_refs": [
+    "a-ba9070e03154b12c"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [],
+      "status": "unresolved",
+      "rationale": "Für die Heckenpflege ist keine bestimmte landwirtschaftliche Produktionsaktivität oder Kultur belegt; benachbarte Nutzungen werden nicht aus bloßen Erwähnungen zugeordnet.",
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "source_refs": [
+        "a-ba9070e03154b12c"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:L112"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Erhalt und Pflege von Hecken oder Gehölzstreifen. Die belegte Verpflichtung ist Pflege beziehungsweise Erneuerung von Hecken und Feldgehölzen.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:L112",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-468ccd89639ebf42",
+            "a-ba9070e03154b12c"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-468ccd89639ebf42",
+        "a-ba9070e03154b12c"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

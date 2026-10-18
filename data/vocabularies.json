@@ -1,0 +1,586 @@
+{
+  "capri": [
+    {
+      "id": "capri:regio_row:AGRI",
+      "code": "AGRI",
+      "label": "Landwirtschaftlich genutzte Fläche",
+      "original_label": "Utilized agricultural area",
+      "url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "namespace": "regio_row",
+      "table": 1
+    },
+    {
+      "id": "capri:regio_row:ARAB",
+      "code": "ARAB",
+      "label": "Ackerland",
+      "original_label": "Arable land",
+      "url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "namespace": "regio_row",
+      "table": 1
+    },
+    {
+      "id": "capri:landuse_aggregate:GRAS",
+      "code": "GRAS",
+      "label": "Grünland",
+      "original_label": "Grassland",
+      "url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "namespace": "landuse_aggregate",
+      "table": 8
+    },
+    {
+      "id": "capri:regio_row:PERM",
+      "code": "PERM",
+      "label": "Dauerkulturen",
+      "original_label": "Permanent crops",
+      "url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "namespace": "regio_row",
+      "table": 1
+    },
+    {
+      "id": "capri:regio_row:VINE",
+      "code": "VINE",
+      "label": "Rebflächen",
+      "original_label": "Vineyards",
+      "url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "namespace": "regio_row",
+      "table": 1
+    },
+    {
+      "id": "capri:regio_row:HOPS",
+      "code": "HOPS",
+      "label": "Hopfen",
+      "original_label": "Hops",
+      "url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "namespace": "regio_row",
+      "table": 1
+    },
+    {
+      "id": "capri:regio_row:CERE",
+      "code": "CERE",
+      "label": "Getreide einschließlich Reis",
+      "original_label": "Cereals (including rice)",
+      "url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "namespace": "regio_row",
+      "table": 1
+    },
+    {
+      "id": "capri:regio_row:ANIT",
+      "code": "ANIT",
+      "label": "Tierische Erzeugung insgesamt",
+      "original_label": "Total animal production",
+      "url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "namespace": "regio_row",
+      "table": 1
+    },
+    {
+      "id": "capri:regio_row:CATT",
+      "code": "CATT",
+      "label": "Rinder",
+      "original_label": "Cattle (total)",
+      "url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "namespace": "regio_row",
+      "table": 1
+    },
+    {
+      "id": "capri:regio_row:SHEP",
+      "code": "SHEP",
+      "label": "Schafe",
+      "original_label": "Sheep total",
+      "url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "namespace": "regio_row",
+      "table": 1
+    },
+    {
+      "id": "capri:regio_row:GOAT",
+      "code": "GOAT",
+      "label": "Ziegen",
+      "original_label": "Goats (total)",
+      "url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "namespace": "regio_row",
+      "table": 1
+    },
+    {
+      "id": "capri:regio_row:EUQI",
+      "code": "EUQI",
+      "label": "Pferdeartige einschließlich Esel",
+      "original_label": "Equidae (total)",
+      "url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "namespace": "regio_row",
+      "table": 1
+    },
+    {
+      "id": "capri:regio_row:BUFF",
+      "code": "BUFF",
+      "label": "Büffel",
+      "original_label": "Total buffaloes",
+      "url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "namespace": "regio_row",
+      "table": 1
+    },
+    {
+      "id": "capri:landuse:INLW",
+      "code": "INLW",
+      "label": "Binnengewässer",
+      "original_label": "Inland waters",
+      "url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "namespace": "landuse",
+      "table": 7
+    }
+  ],
+  "jrc": [
+    {
+      "id": "jrc:O1X",
+      "code": "O1X",
+      "label": "Ökologischer Landbau",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 61
+    },
+    {
+      "id": "jrc:P11",
+      "code": "P11",
+      "label": "Biologische Schädlingsbekämpfung",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 18
+    },
+    {
+      "id": "jrc:P211",
+      "code": "P211",
+      "label": "Verzicht auf Herbizide",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 18
+    },
+    {
+      "id": "jrc:P212",
+      "code": "P212",
+      "label": "Verzicht auf Fungizide und Bakterizide",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 18
+    },
+    {
+      "id": "jrc:P213",
+      "code": "P213",
+      "label": "Verzicht auf Insektizide und Akarizide",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 18
+    },
+    {
+      "id": "jrc:P216",
+      "code": "P216",
+      "label": "Verzicht auf sonstige Pflanzenschutzmittel",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 19
+    },
+    {
+      "id": "jrc:P21X",
+      "code": "P21X",
+      "label": "Verzicht auf Pflanzenschutzmittel außerhalb von Gewässerrändern",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 18
+    },
+    {
+      "id": "jrc:P23",
+      "code": "P23",
+      "label": "Zeitliche oder sonstige Beschränkung des Pflanzenschutzes",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 19
+    },
+    {
+      "id": "jrc:F11X",
+      "code": "F11X",
+      "label": "Verzicht auf alle Düngemittel außerhalb von Gewässerrändern",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 20
+    },
+    {
+      "id": "jrc:F112",
+      "code": "F112",
+      "label": "Verzicht auf Mineraldünger",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 20
+    },
+    {
+      "id": "jrc:F113",
+      "code": "F113",
+      "label": "Verzicht auf die Ausbringung von Wirtschaftsdünger",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 20
+    },
+    {
+      "id": "jrc:F116",
+      "code": "F116",
+      "label": "Verzicht auf Gülle",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 20
+    },
+    {
+      "id": "jrc:F21X",
+      "code": "F21X",
+      "label": "Düngeverfahren zur Verringerung der Ammoniakemissionen",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 21
+    },
+    {
+      "id": "jrc:S1X",
+      "code": "S1X",
+      "label": "Vorgaben zur Bodenbearbeitung",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 28
+    },
+    {
+      "id": "jrc:S11",
+      "code": "S11",
+      "label": "Reduzierte Bodenbearbeitung",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 28
+    },
+    {
+      "id": "jrc:S13",
+      "code": "S13",
+      "label": "Zeitliche oder räumliche Beschränkung der Bodenbearbeitung",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 28
+    },
+    {
+      "id": "jrc:S22",
+      "code": "S22",
+      "label": "Erhalt von Ernteresten oder Stoppeln auf dem Feld",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 29
+    },
+    {
+      "id": "jrc:S23X",
+      "code": "S23X",
+      "label": "Zwischenfrüchte zur Bodenbedeckung",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 29
+    },
+    {
+      "id": "jrc:S232",
+      "code": "S232",
+      "label": "Winterbegrünung durch Zwischenfrüchte",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 29
+    },
+    {
+      "id": "jrc:R11",
+      "code": "R11",
+      "label": "Fruchtwechsel auf derselben Fläche über mehrere Jahre",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 31
+    },
+    {
+      "id": "jrc:R12X",
+      "code": "R12X",
+      "label": "Vorgeschriebener Anbau bestimmter Kulturen oder Kulturgruppen",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 31
+    },
+    {
+      "id": "jrc:R121",
+      "code": "R121",
+      "label": "Anbau stickstoffbindender oder proteinreicher Kulturen",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 31
+    },
+    {
+      "id": "jrc:R122",
+      "code": "R122",
+      "label": "Anbau blühender produktiver Kulturen",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 31
+    },
+    {
+      "id": "jrc:R13X",
+      "code": "R13X",
+      "label": "Ackerbrache",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 31
+    },
+    {
+      "id": "jrc:R14",
+      "code": "R14",
+      "label": "Kulturartendiversifizierung im Betrieb",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 32
+    },
+    {
+      "id": "jrc:R18",
+      "code": "R18",
+      "label": "Verzicht auf bestimmte Kulturarten",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 32
+    },
+    {
+      "id": "jrc:L1X",
+      "code": "L1X",
+      "label": "Landschaftselemente",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 33
+    },
+    {
+      "id": "jrc:L112",
+      "code": "L112",
+      "label": "Erhalt und Pflege von Hecken oder Gehölzstreifen",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 33
+    },
+    {
+      "id": "jrc:L125",
+      "code": "L125",
+      "label": "Anlage nichtproduktiver Pufferstreifen an Gewässern",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 35
+    },
+    {
+      "id": "jrc:L132",
+      "code": "L132",
+      "label": "Erhalt und Bewirtschaftung von Teichen",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 36
+    },
+    {
+      "id": "jrc:L172",
+      "code": "L172",
+      "label": "Erhalt und Pflege von Steinmauern",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 38
+    },
+    {
+      "id": "jrc:L21X",
+      "code": "L21X",
+      "label": "Gezielt angesäte nichtproduktive Flächen oder Streifen",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 40
+    },
+    {
+      "id": "jrc:L211",
+      "code": "L211",
+      "label": "Angesäte nichtproduktive Blühflächen oder Blühstreifen",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 40
+    },
+    {
+      "id": "jrc:L222",
+      "code": "L222",
+      "label": "Pufferstreifen gegen Bodenerosion",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 40
+    },
+    {
+      "id": "jrc:L3X",
+      "code": "L3X",
+      "label": "Agroforstsysteme",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 41
+    },
+    {
+      "id": "jrc:L41",
+      "code": "L41",
+      "label": "Erhalt traditioneller Obstbestände",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 41
+    },
+    {
+      "id": "jrc:L42",
+      "code": "L42",
+      "label": "Erhalt traditioneller Weinbaulandschaften",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 42
+    },
+    {
+      "id": "jrc:L61",
+      "code": "L61",
+      "label": "Aufteilung in kleinere Feldflächen",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 43
+    },
+    {
+      "id": "jrc:G11",
+      "code": "G11",
+      "label": "Verpflichtende Beweidung oder Mindestweidezeit",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 45
+    },
+    {
+      "id": "jrc:G12",
+      "code": "G12",
+      "label": "Verzicht auf oder Einschränkung der Beweidung",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 45
+    },
+    {
+      "id": "jrc:G132",
+      "code": "G132",
+      "label": "Höchstbesatzdichte auf der Weidefläche",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 46
+    },
+    {
+      "id": "jrc:G141",
+      "code": "G141",
+      "label": "Behirtung",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 46
+    },
+    {
+      "id": "jrc:G21",
+      "code": "G21",
+      "label": "Mahdverpflichtung",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 46
+    },
+    {
+      "id": "jrc:G221",
+      "code": "G221",
+      "label": "Zeitliche Mahdbeschränkung",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 46
+    },
+    {
+      "id": "jrc:G223",
+      "code": "G223",
+      "label": "Sonstige Mahdauflagen einschließlich Technik und Altgrasanteilen",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 47
+    },
+    {
+      "id": "jrc:G23",
+      "code": "G23",
+      "label": "Brache auf Grünland",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 48
+    },
+    {
+      "id": "jrc:G27",
+      "code": "G27",
+      "label": "Umwandlung von Ackerland in Grünland",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 48
+    },
+    {
+      "id": "jrc:A8",
+      "code": "A8",
+      "label": "Viehbesatzvorgaben auf Betriebsebene",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 49
+    },
+    {
+      "id": "jrc:A11",
+      "code": "A11",
+      "label": "Beschränkung des Silageeinsatzes",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 49
+    },
+    {
+      "id": "jrc:Z14",
+      "code": "Z14",
+      "label": "Ernteverzicht als Nahrungsangebot für Wildtiere",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 52
+    },
+    {
+      "id": "jrc:Z16",
+      "code": "Z16",
+      "label": "Zeitliche Bewirtschaftungsbeschränkungen zum Wildtierschutz",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 52
+    },
+    {
+      "id": "jrc:Z18",
+      "code": "Z18",
+      "label": "Sonstige gezielte Bewirtschaftungsmaßnahmen für Wildtiere",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 53
+    },
+    {
+      "id": "jrc:Z21",
+      "code": "Z21",
+      "label": "Erhalt seltener oder lokaler Kulturpflanzen",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 53
+    },
+    {
+      "id": "jrc:Z23",
+      "code": "Z23",
+      "label": "Erhalt wertvoller Grünlandarten",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 53
+    },
+    {
+      "id": "jrc:W11",
+      "code": "W11",
+      "label": "Verzicht auf Pflanzenschutzmittel an Gewässern",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "definition_pdf_page": 53
+    }
+  ]
+}

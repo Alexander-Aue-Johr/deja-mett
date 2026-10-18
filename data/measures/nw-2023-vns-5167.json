@@ -1,0 +1,215 @@
+{
+  "id": "nw-2023-vns-5167",
+  "region": "NW",
+  "period_id": "p2023",
+  "edition": "Rahmenrichtlinien vom 12.12.2022, Anlage 1",
+  "program": "VNS",
+  "code": "5167",
+  "title": "Extensive Wiesennutzung · Stufe 1 · über 400 m · erste Mahd ab 15.07.",
+  "family_id": "nw-vns-5167",
+  "summary": "Extensive Wiesennutzung · Stufe 1 · über 400 m · erste Mahd ab 15.07..",
+  "payments": [
+    {
+      "label": "Extensivierungsstufe 1 · erste Mahd 15.07.",
+      "amount": 440,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "",
+      "id": "nw-2023-vns-5167-pay-1",
+      "source_refs": [
+        "a-dfccd310b7f73277",
+        "a-be9911430acdc768",
+        "a-abb11392476987d9",
+        "a-6f32eeae7847e19f",
+        "a-272217a6c6a308c4",
+        "a-c693aac83c908242"
+      ]
+    },
+    {
+      "label": "Abzug bei gesetzlicher Begrenzung auf zweimalige Mahd",
+      "amount": 235,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "deduction",
+      "conditions": "Vegetationskundlich bedeutsame Fläche mit bereits geltender Einschränkung auf zwei Mahden",
+      "id": "nw-2023-vns-5167-pay-2",
+      "source_refs": [
+        "a-12ae0966a51590ec",
+        "a-9b33c8c0b29d1fad"
+      ]
+    },
+    {
+      "label": "Abzug bei bereits geltendem Pflanzenschutzmittelverbot",
+      "amount": 35,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "deduction",
+      "conditions": "Gesetzliches oder untergesetzliches Verbot besteht bereits",
+      "id": "nw-2023-vns-5167-pay-3",
+      "source_refs": [
+        "a-9c2af88f49574bcd",
+        "a-9599abf2e73bb597"
+      ]
+    },
+    {
+      "label": "Abzug bei bereits bestehender Einschränkung der Frühjahrsbearbeitung",
+      "amount": 45,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "deduction",
+      "conditions": "Gesetzliche oder untergesetzliche Einschränkung besteht bereits",
+      "id": "nw-2023-vns-5167-pay-4",
+      "source_refs": [
+        "a-0889ead6aa920d26",
+        "a-c9643e5d010be817"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "GRAS"
+    ],
+    "jrc_practices": [
+      "Extensive Wiesennutzung",
+      "Später Schnittzeitpunkt",
+      "Düngungsbeschränkung",
+      "Pflanzenschutzmittelverzicht"
+    ]
+  },
+  "source_documents": [
+    "doc-16",
+    "doc-18"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [],
+  "package_group": "grass",
+  "requirement_ids": [
+    "req-76a9188d05940264",
+    "req-b3ce9a51fa03f85a",
+    "req-d419f20c02ca3f7f",
+    "req-806f81cfd28fd2e8",
+    "req-953acaad9b5a6c13",
+    "req-9577b68953d39cf5",
+    "req-bdb0aad493c9ba95",
+    "req-b9543cfaca68abc3",
+    "req-91b4e493cda3e8ef",
+    "req-a6c8a8d3ffd61450",
+    "req-f0ef79e3f1d84ab7",
+    "req-1872a67df90f3ccb",
+    "req-1f6a38ca5bf998df",
+    "req-8fa593a54e6f9a18",
+    "req-4a8bd8a14108154b",
+    "req-dff6d066265f2bbe",
+    "req-3f38ac1469512699",
+    "req-f11b7c067deadd15",
+    "req-9c6b3fefe3b996e2"
+  ],
+  "title_source_refs": [
+    "a-730aa5e69248d54b",
+    "a-6b25d5f016ba24c8",
+    "a-abb11392476987d9",
+    "a-6f32eeae7847e19f"
+  ],
+  "code_source_refs": [
+    "a-abb11392476987d9",
+    "a-6f32eeae7847e19f"
+  ],
+  "summary_source_refs": [
+    "a-730aa5e69248d54b",
+    "a-6b25d5f016ba24c8",
+    "a-abb11392476987d9",
+    "a-6f32eeae7847e19f"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:landuse_aggregate:GRAS"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Grünland. Die extensive Wiesenvariante verlangt Mahd und legt den frühesten ersten Schnitt nach Höhenlage fest. Verwendet wird der allgemeine LandUseAgg-Code GRAS; daraus wird kein rechtlicher Dauergrünlandstatus abgeleitet.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:landuse_aggregate:GRAS",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-730aa5e69248d54b",
+            "a-6b25d5f016ba24c8",
+            "a-abb11392476987d9",
+            "a-6f32eeae7847e19f"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "measure_id",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-730aa5e69248d54b",
+        "a-6b25d5f016ba24c8",
+        "a-abb11392476987d9",
+        "a-6f32eeae7847e19f"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:G21",
+        "jrc:G221"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Mahdverpflichtung, Zeitliche Mahdbeschränkung. Die extensive Wiesenvariante verlangt Mahd und legt den frühesten ersten Schnitt nach Höhenlage fest.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:G21",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-1984e9e811ad6f7f",
+            "a-ac37803ab5bf3419",
+            "a-730aa5e69248d54b",
+            "a-6b25d5f016ba24c8"
+          ]
+        },
+        {
+          "class_id": "jrc:G221",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-a2be801790337997",
+            "a-8e4f54cda240cde1",
+            "a-86f29e5c39122c63",
+            "a-359e77246ae22a06",
+            "a-730aa5e69248d54b",
+            "a-6b25d5f016ba24c8"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "measure_id",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-1984e9e811ad6f7f",
+        "a-ac37803ab5bf3419",
+        "a-730aa5e69248d54b",
+        "a-6b25d5f016ba24c8",
+        "a-a2be801790337997",
+        "a-8e4f54cda240cde1",
+        "a-86f29e5c39122c63",
+        "a-359e77246ae22a06"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

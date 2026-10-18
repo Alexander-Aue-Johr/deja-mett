@@ -1,0 +1,169 @@
+{
+  "id": "by-2014-b47-2015",
+  "region": "BY",
+  "period_id": "p2014",
+  "edition": "Dezember 2014 · Verpflichtungsbeginn 2015",
+  "program": "KULAP",
+  "code": "B47",
+  "title": "Jährlich wechselnde Blühflächen",
+  "family_id": "annual-flower-areas",
+  "summary": "Jährlich wechselnde Blühflächen.",
+  "payments": [
+    {
+      "label": "Jährlicher Fördersatz",
+      "amount": 600,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "",
+      "id": "by-2014-b47-2015-p1",
+      "source_refs": [
+        "a-8efc29eeae1c76cc"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [],
+    "jrc_practices": [
+      "Blühflächen"
+    ]
+  },
+  "source_documents": [
+    "doc-04"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [],
+  "requirement_ids": [
+    "req-e25add8c0c876dab",
+    "req-ca5058f5d7b77e2b",
+    "req-f1d9f9ced04ef7f2",
+    "req-d39322fcb99d1ea3",
+    "req-429afb2f6cab1b3a",
+    "req-815941e995ba0751",
+    "req-f1327a432df04fd9",
+    "req-cf7470f8f9ab162d",
+    "req-8181ab34cbf7bac5",
+    "req-db892ca569231804",
+    "req-e6028b6486a76907",
+    "req-e4a3c3abcd2351ea",
+    "req-a96ecf1b4c5b6a5c",
+    "req-c61d8c17b88d680d",
+    "req-d65f98dddb82a634",
+    "req-89f5cc09c0665484",
+    "req-b6e7350a4762de16",
+    "req-7f0a0e3517978f72",
+    "req-09b1e106d5b24dc4",
+    "req-d7717ada331bdead",
+    "req-7b95b9af37568d0a",
+    "req-1d96b735e467552e",
+    "req-0e231f1eb55b0109",
+    "req-79288eabbb742d36",
+    "req-b2a84458ffe583c3",
+    "req-2614dd1ce4fc14bb",
+    "req-1119910dd217783b",
+    "req-6e848de821e37170",
+    "req-de727a06f4786aa1",
+    "req-60422d92e59c6d83",
+    "req-563244b78ca24daa",
+    "req-19f96e069bd5e116",
+    "req-3fffd0285ebc828c",
+    "req-563d18fd4469910f",
+    "req-9ab4b709a9b910de",
+    "req-744a55283b2ea5d5",
+    "req-f8581be34a9722b8",
+    "req-1a08f92fba0dc2b8",
+    "req-0e298c6f5a2a1372",
+    "req-f8da0a8af1235b76",
+    "req-7c8d55c55e2b84b0",
+    "req-f0eb66b5bdb833e9",
+    "req-915e16505454d221",
+    "req-b29ed79f50c00a1a",
+    "req-0a8b3ebdd9a3806a",
+    "req-165851dface4e831",
+    "req-8de3244482d2b648",
+    "req-4584204161e5cfa6",
+    "req-ddcf1d0d8c2e58d1",
+    "req-0ec34cd1df7981f6",
+    "req-cd2d77098bf8c2ed",
+    "req-1d1057624c303b5f",
+    "req-d05c2249ccdb6271",
+    "req-325d349d2d6d5744",
+    "req-21aaa8f1e672eaa7",
+    "req-742496df2965f8bd",
+    "req-91eca7215b5653b7",
+    "req-0a37d29559cf1a1a",
+    "req-fa4880b20d90c439",
+    "req-d3f8fd35d5dfccd8",
+    "req-0b0aa2dde0e3ca89",
+    "req-50a0399e74fd4a03"
+  ],
+  "title_source_refs": [
+    "a-e1b4f443cf31a011"
+  ],
+  "code_source_refs": [
+    "a-19d7e5700e6da9fd"
+  ],
+  "summary_source_refs": [
+    "a-e1b4f443cf31a011"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:regio_row:ARAB"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Ackerland. Die Förderung verlangt die Ansaat und Erhaltung nichtproduktiver Blühflächen auf Acker.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:regio_row:ARAB",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-e298a00abff0d671",
+            "a-e1b4f443cf31a011"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-e298a00abff0d671",
+        "a-e1b4f443cf31a011"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:L211"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Angesäte nichtproduktive Blühflächen oder Blühstreifen. Die Förderung verlangt die Ansaat und Erhaltung nichtproduktiver Blühflächen auf Acker.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:L211",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-c47d6bfc31c23421",
+            "a-e1b4f443cf31a011"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-c47d6bfc31c23421",
+        "a-e1b4f443cf31a011"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

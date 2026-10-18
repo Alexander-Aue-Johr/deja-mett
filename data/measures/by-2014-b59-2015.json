@@ -1,0 +1,98 @@
+{
+  "id": "by-2014-b59-2015",
+  "region": "BY",
+  "period_id": "p2014",
+  "edition": "Dezember 2014 · Verpflichtungsbeginn 2015",
+  "program": "KULAP",
+  "code": "B59",
+  "title": "Struktur- und Landschaftselemente",
+  "family_id": "landscape-elements-area",
+  "summary": "Struktur- und Landschaftselemente.",
+  "payments": [
+    {
+      "label": "Kein Betrag in dieser Quellenausgabe",
+      "amount": null,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "",
+      "id": "by-2014-b59-2015-p1",
+      "source_refs": [
+        "a-1e9ba2abac8d9d75",
+        "a-14a4d813682df68c"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [],
+    "jrc_practices": []
+  },
+  "source_documents": [
+    "doc-04"
+  ],
+  "extraction_status": "partial",
+  "quality_notes": [
+    "In diesem Dokument nur in der Kombinationstabelle enthalten; keine Prämie oder Detailauflagen für die Ausgabe 2015–2019 mitgeliefert."
+  ],
+  "requirement_ids": [
+    "req-0e3c581bd5300101"
+  ],
+  "title_source_refs": [
+    "a-1e9ba2abac8d9d75",
+    "a-14a4d813682df68c"
+  ],
+  "code_source_refs": [
+    "a-14a4d813682df68c"
+  ],
+  "summary_source_refs": [
+    "a-1e9ba2abac8d9d75",
+    "a-14a4d813682df68c"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [],
+      "status": "unresolved",
+      "rationale": "Die positiv geförderte Nutzung ist ein Landschaftselement. Eine konkrete landwirtschaftliche Produktionsaktivität lässt sich daraus ohne Element- und Nutzungskonzept nicht bestimmen.",
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "source_refs": [
+        "a-1e9ba2abac8d9d75",
+        "a-14a4d813682df68c"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:L1X"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Landschaftselemente. Die Förderung stellt Flächen für Landschaftselemente bereit beziehungsweise finanziert deren Anlage; der konkrete Elementtyp bleibt offen.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:L1X",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-1e9ba2abac8d9d75",
+            "a-14a4d813682df68c"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-1e9ba2abac8d9d75",
+        "a-14a4d813682df68c"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

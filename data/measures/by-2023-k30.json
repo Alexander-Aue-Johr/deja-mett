@@ -1,0 +1,143 @@
+{
+  "id": "by-2023-k30",
+  "region": "BY",
+  "period_id": "p2023",
+  "edition": "Merkblatt Februar 2023; Richtlinie 12.09.2023",
+  "program": "KULAP",
+  "code": "K30",
+  "title": "Vielfältige Fruchtfolge mit großkörnigen Leguminosen",
+  "family_id": "diverse-grain-legume-rotation",
+  "summary": "Vielfältige Fruchtfolge mit großkörnigen Leguminosen.",
+  "payments": [
+    {
+      "label": "Grundprämie",
+      "amount": 60.0,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "",
+      "id": "by-2023-k30-pay-1",
+      "source_refs": [
+        "a-6cf1091ab6c4ef5e",
+        "a-a59cd7a18095d174"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "ARAB"
+    ],
+    "jrc_practices": [
+      "crop diversification"
+    ]
+  },
+  "source_documents": [
+    "doc-01"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Typisierte Mengen-/Zeitwerte dienen dem Auffinden einzelner Auflagen; alternative Bedingungen und Ausnahmen sind im Originaltext zu prüfen.",
+    "Rechnerische Kombinationsergebnisse enthalten noch keine betriebsgrößenabhängige Degression."
+  ],
+  "animal_types": [],
+  "animal_labels": [],
+  "requirement_ids": [
+    "req-a172a9d16116cfad",
+    "req-f783a6f8445898ce",
+    "req-92a71c34c0f1840a",
+    "req-681432e32312eab1",
+    "req-db1ea768dc8cc078",
+    "req-e573ad4dea6b6582",
+    "req-28418e0f60f834ff",
+    "req-d863c934db84cbf1",
+    "req-402b2b71c4c100fc",
+    "req-b10fbfd022ce1704",
+    "req-de04fb08bceeaada",
+    "req-4ff34d2f360363c2",
+    "req-2c6f58ed90213e83",
+    "req-accb67421e3c37fb",
+    "req-96279808135507c9",
+    "req-49d7b4d38d885c32",
+    "req-fd0cb2592bd4fb1e",
+    "req-82f59088cb86a6d1",
+    "req-437a4767db4457bb",
+    "req-5d8a9a40132cc72b"
+  ],
+  "title_source_refs": [
+    "a-2cdf8929cdbed7d3"
+  ],
+  "code_source_refs": [
+    "a-1eb6c4560b31595b"
+  ],
+  "summary_source_refs": [
+    "a-2cdf8929cdbed7d3"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:regio_row:ARAB"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Ackerland. Vorgeschrieben sind mehrere Hauptkulturen mit jährlichen betrieblichen Flächenanteilen und Leguminosen; dies ist Kulturartendiversifizierung, nicht bereits ein belegter jährlicher Fruchtwechsel auf jeder Einzelfläche.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:regio_row:ARAB",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-2cdf8929cdbed7d3"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-2cdf8929cdbed7d3"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:R14",
+        "jrc:R121"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Kulturartendiversifizierung im Betrieb, Anbau stickstoffbindender oder proteinreicher Kulturen. Vorgeschrieben sind mehrere Hauptkulturen mit jährlichen betrieblichen Flächenanteilen und Leguminosen; dies ist Kulturartendiversifizierung, nicht bereits ein belegter jährlicher Fruchtwechsel auf jeder Einzelfläche.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:R14",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-4e774c098d0a5678",
+            "a-2cdf8929cdbed7d3"
+          ]
+        },
+        {
+          "class_id": "jrc:R121",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-3247831190c6882b",
+            "a-2cdf8929cdbed7d3"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "family",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-4e774c098d0a5678",
+        "a-2cdf8929cdbed7d3",
+        "a-3247831190c6882b"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}

@@ -1,0 +1,170 @@
+{
+  "id": "nw-2023-vns-5042f",
+  "region": "NW",
+  "period_id": "p2023",
+  "edition": "Rahmenrichtlinien vom 12.12.2022, Anlage 1",
+  "program": "VNS",
+  "code": "5042 F",
+  "title": "Ackerbrache mit feldhamsterfördernder Einsaat",
+  "family_id": "nw-vns-5042f",
+  "summary": "Ackerbrache mit feldhamsterfördernder Einsaat.",
+  "payments": [
+    {
+      "label": "Jahr der Einsaat",
+      "amount": 1970,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "",
+      "id": "nw-2023-vns-5042f-pay-1",
+      "source_refs": [
+        "a-d2eb9ca61c8f1920",
+        "a-38cdf3e1f70cf841"
+      ]
+    },
+    {
+      "label": "Folgejahre",
+      "amount": 1530,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "",
+      "id": "nw-2023-vns-5042f-pay-2",
+      "source_refs": [
+        "a-b07cf7eea7345d30",
+        "a-a8621191804f793f",
+        "a-f793b2bf086b43e1",
+        "a-f786e6ed668c73a1"
+      ]
+    },
+    {
+      "label": "Förderhöchstbetrag der Maßnahmengruppe Acker",
+      "amount": 2280,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "cap",
+      "conditions": "Höchstbetrag pro Hektar und Jahr über die Maßnahmen der Gruppe; keine zusätzliche Prämie.",
+      "id": "nw-2023-vns-5042f-pay-3",
+      "source_refs": [
+        "a-fbf88b61aefb4db9",
+        "a-5fc362670a8845fd"
+      ]
+    }
+  ],
+  "classification_hints": {
+    "capri": [
+      "ARAB"
+    ],
+    "jrc_practices": [
+      "Feldhamsterschutz",
+      "Ackerbrache",
+      "Klee",
+      "Luzerne",
+      "Düngungsverzicht",
+      "Pflanzenschutzmittelverzicht"
+    ]
+  },
+  "source_documents": [
+    "doc-16",
+    "doc-18"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [],
+  "package_group": "arable",
+  "requirement_ids": [
+    "req-76a9188d05940264",
+    "req-b3ce9a51fa03f85a",
+    "req-d419f20c02ca3f7f",
+    "req-806f81cfd28fd2e8",
+    "req-953acaad9b5a6c13",
+    "req-9577b68953d39cf5",
+    "req-bdb0aad493c9ba95",
+    "req-b9543cfaca68abc3",
+    "req-91b4e493cda3e8ef",
+    "req-d5f84c612e5bd5cc",
+    "req-adc600a19e68a2cf",
+    "req-7e35dd9fbbd3774d",
+    "req-1daa9884dd0f87b9",
+    "req-e4ea54b58e5e4a76"
+  ],
+  "title_source_refs": [
+    "a-6f4c38d95c1ea9c3",
+    "a-cae9a7cefbc21268"
+  ],
+  "code_source_refs": [
+    "a-6f4c38d95c1ea9c3",
+    "a-cae9a7cefbc21268"
+  ],
+  "summary_source_refs": [
+    "a-6f4c38d95c1ea9c3",
+    "a-cae9a7cefbc21268"
+  ],
+  "classifications": [
+    {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:regio_row:ARAB"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Ackerland. Die Ackerbrache wird gezielt mit Klee, Kleegras oder Luzerne eingesät, ohne Nutzung des Aufwuchses; die nichtproduktive Ansaat ist belegt.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:regio_row:ARAB",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-6f4c38d95c1ea9c3",
+            "a-cae9a7cefbc21268"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "curated_source_review",
+      "rule_kind": "measure_id",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-6f4c38d95c1ea9c3",
+        "a-cae9a7cefbc21268"
+      ]
+    },
+    {
+      "scheme": "jrc",
+      "class_ids": [
+        "jrc:L21X"
+      ],
+      "status": "proposed",
+      "rationale": "Vorschlag für die belegte Verpflichtung: Gezielt angesäte nichtproduktive Flächen oder Streifen. Die Ackerbrache wird gezielt mit Klee, Kleegras oder Luzerne eingesät, ohne Nutzung des Aufwuchses; die nichtproduktive Ansaat ist belegt.",
+      "evidence_by_class": [
+        {
+          "class_id": "jrc:L21X",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-6a26e3a9e0244aa1",
+            "a-ac9d3633ab4223a8",
+            "a-6f4c38d95c1ea9c3",
+            "a-cae9a7cefbc21268"
+          ]
+        }
+      ],
+      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
+      "method": "curated_source_review",
+      "rule_kind": "measure_id",
+      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
+      "source_refs": [
+        "a-6a26e3a9e0244aa1",
+        "a-ac9d3633ab4223a8",
+        "a-6f4c38d95c1ea9c3",
+        "a-cae9a7cefbc21268"
+      ]
+    }
+  ],
+  "animal_source_refs": {},
+  "status": "recorded"
+}
