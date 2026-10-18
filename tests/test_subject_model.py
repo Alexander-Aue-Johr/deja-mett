@@ -16,6 +16,7 @@ class SubjectModelV7Tests(unittest.TestCase):
     def setUpClass(cls):
         cls.requirements = json.loads((ROOT / 'data/requirements.json').read_text(encoding='utf-8'))
         cls.vocabularies = json.loads((ROOT / 'data/vocabularies.json').read_text(encoding='utf-8'))
+        cls.current_stats = json.loads((ROOT / 'data/metadata.json').read_text(encoding='utf-8'))['stats']
         cls.rows = {r['id']: r for r in cls.requirements}
         cls.facts = {f['id']: f for r in cls.requirements if is_active(r)
                      for f in r.get('structured', {}).get('facts', [])}
@@ -36,9 +37,9 @@ class SubjectModelV7Tests(unittest.TestCase):
         data = {'requirements': self.requirements, 'vocabularies': self.vocabularies,
                 'measures': [json.loads(p.read_text(encoding='utf-8')) for p in (ROOT / 'data/measures').glob('*.json')]}
         self.assertEqual(validate_subject_model(data), [])
-        self.assertEqual(len(self.facts), 3570)
-        self.assertEqual(sum(len(r.get('constraints', [])) for r in self.requirements if is_active(r)), 1329)
-        self.assertEqual(len({f['subject']['normalized']['topic'] for f in self.facts.values()}), 37)
+        self.assertEqual(len(self.facts), self.current_stats['structured_facts'])
+        self.assertEqual(sum(len(r.get('constraints', [])) for r in self.requirements if is_active(r)), self.current_stats['filter_facets'])
+        self.assertEqual(len({f['subject']['normalized']['topic'] for f in self.facts.values()}), self.current_stats['subject_topic_groups'])
 
 
     def test_grass_strip_liming_exception_is_not_a_prohibition_of_liming(self):

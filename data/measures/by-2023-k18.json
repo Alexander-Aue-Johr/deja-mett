@@ -149,10 +149,11 @@
     {
       "scheme": "capri",
       "class_ids": [
-        "capri:landuse_aggregate:GRAS"
+        "capri:landuse_aggregate:GRAS",
+        "capri:regio_row:SHEP"
       ],
       "status": "proposed",
-      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Grünland. Die Grünlandmaßnahme verlangt den Verzicht auf Düngerausbringung; wegen möglicher Beweidung werden Mineral- und Wirtschaftsdüngerausbringung getrennt eingeordnet. Verwendet wird der allgemeine LandUseAgg-Code GRAS; daraus wird kein rechtlicher Dauergrünlandstatus abgeleitet.",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Grünland. Die Grünlandmaßnahme verlangt den Verzicht auf Düngerausbringung; wegen möglicher Beweidung werden Mineral- und Wirtschaftsdüngerausbringung getrennt eingeordnet. Verwendet wird der allgemeine LandUseAgg-Code GRAS; daraus wird kein rechtlicher Dauergrünlandstatus abgeleitet. V9: Die Quelle erlaubt Hüteschafhaltung ausdrücklich, bei A24/B30/K18 als Alternative zur Mahd. SHEP/SHGT fehlen, obwohl der entsprechende Schafbezug zutreffend durch den Tierfilter gefunden wird. Modalität Erlaubnis bzw. alternative Erfüllung bewahren.",
       "evidence_by_class": [
         {
           "class_id": "capri:landuse_aggregate:GRAS",
@@ -160,6 +161,14 @@
           "source_refs": [
             "a-02437795208fe10f"
           ]
+        },
+        {
+          "class_id": "capri:regio_row:SHEP",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-d6780947743d64c6"
+          ],
+          "rationale": "Die Quelle erlaubt Hüteschafhaltung ausdrücklich, bei A24/B30/K18 als Alternative zur Mahd. SHEP/SHGT fehlen, obwohl der entsprechende Schafbezug zutreffend durch den Tierfilter gefunden wird. Modalität Erlaubnis bzw. alternative Erfüllung bewahren."
         }
       ],
       "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
@@ -168,7 +177,8 @@
       "rule_kind": "family",
       "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
       "source_refs": [
-        "a-02437795208fe10f"
+        "a-02437795208fe10f",
+        "a-d6780947743d64c6"
       ]
     },
     {
@@ -210,12 +220,14 @@
     {
       "scheme": "jrc_csp",
       "class_ids": [
-        "jrc-csp:GRAS"
+        "jrc-csp:GRAS",
+        "jrc-csp:SHGT"
       ],
       "status": "proposed",
       "rationale": "Vorschlag aus ausdrücklich belegten Flächen- oder Tierkategorien. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet.",
       "source_refs": [
-        "a-02437795208fe10f"
+        "a-02437795208fe10f",
+        "a-d6780947743d64c6"
       ],
       "evidence_by_class": [
         {
@@ -225,6 +237,14 @@
           ],
           "evidence_selection": "explicit_category_source",
           "rationale": "Belegter Anwendungsbereich der vorhandenen CAPRI-Zuordnung, in die JRC-CSP-Kategorie übertragen."
+        },
+        {
+          "class_id": "jrc-csp:SHGT",
+          "source_refs": [
+            "a-d6780947743d64c6"
+          ],
+          "evidence_selection": "explicit_category_source",
+          "rationale": "Belegter Anwendungsbereich der vorhandenen CAPRI-Zuordnung, in die JRC-CSP-Kategorie übertragen. Die Quelle erlaubt Hüteschafhaltung ausdrücklich, bei A24/B30/K18 als Alternative zur Mahd. SHEP/SHGT fehlen, obwohl der entsprechende Schafbezug zutreffend durch den Tierfilter gefunden wird. Modalität Erlaubnis bzw. alternative Erfüllung bewahren."
         }
       ],
       "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",

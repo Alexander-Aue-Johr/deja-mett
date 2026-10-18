@@ -154,10 +154,11 @@
     {
       "scheme": "capri",
       "class_ids": [
-        "capri:regio_row:ARAB"
+        "capri:regio_row:ARAB",
+        "capri:regio_row:CERE"
       ],
       "status": "proposed",
-      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Ackerland. Die extensive Ackernutzung enthält Beschränkungen bestimmter Kulturen und eine Bewirtschaftungsruhe zum Arten- beziehungsweise Feldvogelschutz; verbotene Kulturen werden nicht als CAPRI-Aktivitäten eingetragen.",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Ackerland. Die extensive Ackernutzung enthält Beschränkungen bestimmter Kulturen und eine Bewirtschaftungsruhe zum Arten- beziehungsweise Feldvogelschutz; verbotene Kulturen werden nicht als CAPRI-Aktivitäten eingetragen. V9: Mindestens zwei Winterungen (Getreide) im Verpflichtungszeitraum sind ausdrücklich vorgeschrieben; der Kulturbezug geht über eine optionale Obergrenze oder allgemeine Erwähnung hinaus.",
       "evidence_by_class": [
         {
           "class_id": "capri:regio_row:ARAB",
@@ -165,6 +166,14 @@
           "source_refs": [
             "a-d42993a340cf813b"
           ]
+        },
+        {
+          "class_id": "capri:regio_row:CERE",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-67ccc36364e1c7d4"
+          ],
+          "rationale": "Mindestens zwei Winterungen (Getreide) im Verpflichtungszeitraum sind ausdrücklich vorgeschrieben; der Kulturbezug geht über eine optionale Obergrenze oder allgemeine Erwähnung hinaus."
         }
       ],
       "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
@@ -173,7 +182,8 @@
       "rule_kind": "family",
       "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
       "source_refs": [
-        "a-d42993a340cf813b"
+        "a-d42993a340cf813b",
+        "a-67ccc36364e1c7d4"
       ]
     },
     {
@@ -223,12 +233,14 @@
       "status": "proposed",
       "rationale": "Vorschlag aus ausdrücklich belegten Flächen- oder Tierkategorien. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet.",
       "source_refs": [
+        "a-67ccc36364e1c7d4",
         "a-d42993a340cf813b"
       ],
       "evidence_by_class": [
         {
           "class_id": "jrc-csp:ARAB",
           "source_refs": [
+            "a-67ccc36364e1c7d4",
             "a-d42993a340cf813b"
           ],
           "evidence_selection": "explicit_category_source",

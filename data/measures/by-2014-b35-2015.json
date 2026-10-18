@@ -152,10 +152,11 @@
     {
       "scheme": "capri",
       "class_ids": [
-        "capri:regio_row:ARAB"
+        "capri:regio_row:ARAB",
+        "capri:regio_row:PERM"
       ],
       "status": "proposed",
-      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Ackerland. Die belegte Praxis ist eine über Winter beizubehaltende Zwischenbegrünung auf Ackerflächen.",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Ackerland. Die belegte Praxis ist eine über Winter beizubehaltende Zwischenbegrünung auf Ackerflächen. V9: Die Winterbegrünung ist ausdrücklich auch in Dauerkulturen förderfähig. Die konkrete Dauerkultur bleibt offen; deshalb keine ungesicherte Aufteilung in JRC-CSP ORCH/VINE/OLIV/OPRM.",
       "evidence_by_class": [
         {
           "class_id": "capri:regio_row:ARAB",
@@ -164,6 +165,14 @@
             "a-04c74c9fc335681a",
             "a-4e15c8ecba2149b8"
           ]
+        },
+        {
+          "class_id": "capri:regio_row:PERM",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-7ceb654d11eac058"
+          ],
+          "rationale": "Die Winterbegrünung ist ausdrücklich auch in Dauerkulturen förderfähig. Die konkrete Dauerkultur bleibt offen; deshalb keine ungesicherte Aufteilung in JRC-CSP ORCH/VINE/OLIV/OPRM."
         }
       ],
       "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
@@ -173,7 +182,8 @@
       "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
       "source_refs": [
         "a-04c74c9fc335681a",
-        "a-4e15c8ecba2149b8"
+        "a-4e15c8ecba2149b8",
+        "a-7ceb654d11eac058"
       ]
     },
     {
@@ -209,7 +219,7 @@
         "jrc-csp:ARAB"
       ],
       "status": "proposed",
-      "rationale": "Vorschlag aus ausdrücklich belegten Flächen- oder Tierkategorien. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet.",
+      "rationale": "Vorschlag aus ausdrücklich belegten Flächen- oder Tierkategorien. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet. Dauerkulturen sind belegt, ihre konkrete JRC-CSP-Untergruppe ist nicht eindeutig benannt.",
       "source_refs": [
         "a-04c74c9fc335681a",
         "a-4e15c8ecba2149b8"
@@ -228,7 +238,10 @@
       "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
       "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
       "method": "source_bound_classification_index_v8",
-      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit."
+      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit.",
+      "unresolved_details": [
+        "Dauerkulturen sind belegt, ihre konkrete JRC-CSP-Untergruppe ist nicht eindeutig benannt."
+      ]
     }
   ],
   "animal_source_refs": {},

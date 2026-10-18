@@ -4,9 +4,11 @@ Ein lokales Dashboard zum Erkunden, Vergleichen und Nachvollziehen von Agrarumwe
 
 Das Projekt enthält die Anwendung, die bearbeitbaren Daten, alle 18 Original-PDFs und den PDF-Viewer. Für den normalen Betrieb werden keine Pakete nachgeladen. Ein aktueller Desktop-Browser und Python 3.10 oder neuer genügen. Node.js ist ausschließlich für die mitgelieferten Entwicklertests erforderlich.
 
-Die Änderungen dieser Überarbeitung stehen in [docs/AENDERUNGEN_V8.md](docs/AENDERUNGEN_V8.md). Das Modell, die Bedienung und die Pflege der neuen Klassifikationsfacetten erklärt [docs/KLASSIFIKATIONEN_UND_FACETTEN_V8.md](docs/KLASSIFIKATIONEN_UND_FACETTEN_V8.md). Die Subject-Rollen aus V7 bleiben in [docs/BEZUEGE_UND_FILTER_V7.md](docs/BEZUEGE_UND_FILTER_V7.md), die quellenbasierte Bereinigung in docs/DATENBEREINIGUNG_V6.md (Git-Historie) und der vollständige PDF-Seitenabgleich in docs/DATENPRUEFUNG_V5.md (Git-Historie) dokumentiert.
+Die Änderungen dieser Überarbeitung stehen in [docs/AENDERUNGEN_V9.md](docs/AENDERUNGEN_V9.md). Der durchsuchbare Filterabgleich mit Einzelfallbegründungen (Git-Historie) vergleicht Tier-/Auflagenfilter mit allen 14 JRC-CSP- und 14 CAPRI-Kategorien, einschließlich Vorher-/Nachher-Listen und Originalbelegen. Das Modell, die Bedienung und die Pflege der Klassifikationsfacetten erklärt weiterhin [docs/KLASSIFIKATIONEN_UND_FACETTEN_V8.md](docs/KLASSIFIKATIONEN_UND_FACETTEN_V8.md). Die Subject-Rollen aus V7 bleiben in [docs/BEZUEGE_UND_FILTER_V7.md](docs/BEZUEGE_UND_FILTER_V7.md), die quellenbasierte Bereinigung in docs/DATENBEREINIGUNG_V6.md (Git-Historie) und der vollständige PDF-Seitenabgleich in docs/DATENPRUEFUNG_V5.md (Git-Historie) dokumentiert.
 
-**Version 8:** Drei getrennte Klassifikationssysteme – **CAPRI – Modellkategorien**, **JRC – Landwirtschaftliche Praktiken** und **JRC-CSP – Flächen- und Tierkategorien** – erhalten zusätzliche beleggebundene Filter. Ein Praxisbezug behält seine Bedeutung als Verpflichtung, Verbot, Erlaubnis oder Bedingung. Die beigefügte CSP-Liste mit ihren 14 Codes und Quellen ist integriert. **CSV exportieren** gibt die gesamte gefilterte Maßnahmenauswahl mit kurzen Spalten und den drei Code-Spalten aus.
+**Version 9:** **Tierart Ziege ODER Schaf** und **JRC-CSP SHGT** finden jetzt exakt dieselben **19 Maßnahmenfassungen**. Quellengeprüfte Ergänzungen schließen fehlende Tierattribute und Kategorien; 76 Fassungen erhalten insgesamt 145 zusätzliche CAPRI-/JRC-CSP-Zuordnungen. Vierzehn vorhandene Auflagensätze sind gezielt korrigiert, darunter die echte Alternative **Mahd ODER Hüteschafhaltung** bei A24/B30 und die auf B57/H28/W07 begrenzte Streuobst-Sanktionsdefinition. Die Auflagentexte, Original-PDFs, Quellengeometrie, IDs und Kombinationen bleiben erhalten. Begründete Unterschiede zwischen Tier-/Auflagenbezug und positivem Fördergegenstand werden nicht durch pauschale Umklassifizierung verdeckt.
+
+**Weiterhin aus Version 8 enthalten:** Drei getrennte Klassifikationssysteme – **CAPRI – Modellkategorien**, **JRC – Landwirtschaftliche Praktiken** und **JRC-CSP – Flächen- und Tierkategorien** – bieten zusätzliche beleggebundene Filter. Ein Praxisbezug behält seine Bedeutung als Verpflichtung, Verbot, Erlaubnis oder Bedingung. Die beigefügte CSP-Liste mit ihren 14 Codes und Quellen ist integriert. **CSV exportieren** gibt die gesamte gefilterte Maßnahmenauswahl mit kurzen Spalten und den drei Code-Spalten aus.
 
 **Weiterhin aus Version 7 enthalten:** Maßnahmen und Kombinationen verwenden dieselben erweiterten Filter. Neue Bedingungen beginnen mit **Alle Merkmale**. Anklickbare **UND/ODER**-Verknüpfungen und sichtbare Gruppen zeigen die Auswertung. Deutsche kontrollierte Begriffe fassen echte Synonyme zusammen; Bedeutung und vorangehende Auswahlfelder begrenzen die nachfolgenden Angebote auf tatsächlich passende Fakten. Gruppierte Bezüge führen bei Bedarf zu Tätigkeit, Gegenstand und dem genauen Originalwortlaut. Die ursprünglichen Auflagen bleiben vollständig erhalten.
 
@@ -16,7 +18,7 @@ Die Änderungen dieser Überarbeitung stehen in [docs/AENDERUNGEN_V8.md](docs/AE
 
 Die Funktionen aus V5 bleiben enthalten: **Diese Maßnahme**, **Direkter Parent** und **Gemeinsame Auflagen** stehen in getrennten Reitern. PDF-Markierungen führen zum konkreten Dashboarddetail zurück und öffnen dessen Reiter. PDF und gespeichertes JSON stehen in einem gemeinsam verstellbaren Quellenbereich zur Verfügung. Die Kopfzeile mit Bundesland, Periode und Maßnahme bleibt sichtbar. Sidebarbild, Schiefertextur und der Windows-Starttask mit Portabfrage bleiben erhalten.
 
-Der aktive Bestand enthält **3.570 strukturierte Fakten und 408 Regeln** in **1.827 Auflagen-/Kontexteinträgen**. **734 Einträge** besitzen numerische oder zeitliche Filterfacetten; Tätigkeiten und Kategorien lassen sich zusätzlich ohne Zahlenwert filtern. **26.339 aktive Maßnahmen-Auflagen-Verbindungen** haben einen ausdrücklichen Geltungsbereich. Die gesunkene Zahl von Faktenobjekten beruht vor allem auf der Ablösung doppelter Zusammenfassungen und variantenübergreifender Sammeltexte. Die korrekten Einzelbedingungen stehen an ihren tatsächlich zugehörigen Varianten.
+Der aktive Bestand enthält **3.570 strukturierte Fakten und 410 Regeln** in **1.827 Auflagen-/Kontexteinträgen**. **734 Einträge** besitzen numerische oder zeitliche Filterfacetten; Tätigkeiten und Kategorien lassen sich zusätzlich ohne Zahlenwert filtern. **26.339 aktive Maßnahmen-Auflagen-Verbindungen** haben einen ausdrücklichen Geltungsbereich. Die gesunkene Zahl von Faktenobjekten beruht vor allem auf der Ablösung doppelter Zusammenfassungen und variantenübergreifender Sammeltexte. Die korrekten Einzelbedingungen stehen an ihren tatsächlich zugehörigen Varianten.
 
 Einleitungen und Fortsetzungen sind gemeinsam belegt; reine Quellenüberschriften werden nicht als nummerierte Auflagen ausgegeben. Ein konkretes Beispiel zeigt weiterhin die [EA-Rekonstruktion ohne Quelltext](docs/examples/EA_rekonstruktion.txt) und ihre [strukturierten Ausgangsdaten](docs/examples/EA_ohne_quelltext.json). Historische Prüfberichte behalten die Zählstände ihrer jeweiligen Version.
 
@@ -280,31 +282,34 @@ python3 -m unittest discover -s tests -p "test_*.py"
 node --test tests/*.test.mjs
 ```
 
-Die UI-Prüfungen verwenden die tatsächlichen Darstellungsfunktionen und Ereignishandler mit DOM-Fixtures; der Runtime-Prüfer startet den lokalen Python-Server tatsächlich. Die Ergebnisse und Ausführungsgrenzen der mitgelieferten Fassung stehen in docs/qa/release-v8.json (Git-Historie). Die Funktionsprüfungen ersetzen keine visuelle Browserabnahme oder einen tatsächlichen Windows-Lauf.
+Die UI-Prüfungen verwenden die tatsächlichen Darstellungsfunktionen und Ereignishandler mit DOM-Fixtures; der Runtime-Prüfer startet den lokalen Python-Server tatsächlich. Die Ergebnisse und Ausführungsgrenzen der mitgelieferten Fassung stehen in docs/qa/release-v9.json (Git-Historie). Die Funktionsprüfungen ersetzen keine visuelle Browserabnahme oder einen tatsächlichen Windows-Lauf.
 
 Die Strukturierung und Klassifikation bleiben ein prüfbarer Arbeitsstand. Einzelne in den PDFs ausdrücklich referenzierte Spezialmerkblätter sind im Upload nicht enthalten; betroffene Maßnahmen tragen entsprechende Hinweise. Unterschiedliche Quellfassungen und ungeklärte Übertragungen von Gruppenregeln sind nicht stillschweigend vereinheitlicht. Die gezielte Bereinigung steht im Datenbereinigungsbericht V6 (Git-Historie); der letzte vollständige Seitenabgleich bleibt im Datenprüfbericht V5 (Git-Historie) erhalten.
 
-### Zusätzliche Prüfungen für V8
+### Zusätzliche Prüfungen für V9
 
 ```bash
-# Klassifikationsanreicherung und unveränderte ursprüngliche Auflagendaten prüfen
-python3 tools/enrich_classifications_v8.py --check
+# Exakten Änderungsnachweis und reproduzierbare aktuelle Klassifikationen prüfen
+python3 tools/reconcile_classifications_v9.py --check
 
 # Katalog und SHA-256-Prüfsummen der Original-PDFs prüfen, ohne Dateien zu schreiben
 python3 tools/build_catalog.py --check --verify-pdfs
 
-# Lokalen Starter und tatsächliche HTTP-Auslieferung prüfen
-python3 tools/verify_runtime_v8.py
+# Alle 28 Filtervergleiche mit denselben gespeicherten Auswahlen wiederholen
+node tools/compare_filter_catalogue_v9.mjs --after
+
+# Lokalen Starter, HTTP-Auslieferung und originale Filter-Ereignishandler prüfen
+python3 tools/run_filter_execution_v9.py --stage final
 
 # Tatsächliche Detail-Darstellungsfunktionen und sämtliche Quellen-/JSON-Verweise prüfen
-node tools/verify_ui_v8.mjs
+node tools/verify_ui_v9.mjs
 ```
 
-Die vollständigen Python- und JavaScript-Suites werden mit den oben genannten Befehlen ausgeführt. Die Werkzeuge sind unter [enrich_classifications_v8.py](tools/enrich_classifications_v8.py), [build_catalog.py](tools/build_catalog.py), [verify_runtime_v8.py](tools/verify_runtime_v8.py) und [verify_ui_v8.mjs](tools/verify_ui_v8.mjs) enthalten.
+Die vollständigen Python- und JavaScript-Suites werden mit den oben genannten Befehlen ausgeführt. Der historische V8-Generator bleibt enthalten und wird gegen den exakt rekonstruierten V8-Stand getestet. Seine ursprünglichen Standardparameter sind ausdrücklich an V8 gebunden; die V9-Prüfung verwendet die dokumentierten Quellenkorrekturen und den aktuellen Eingabehash.
 
-Der aktuelle Prüfstand steht in docs/qa/release-v8.json (Git-Historie). Der [V8-Anreicherungsbericht](docs/audit_v8/classification_enrichment.json) dokumentiert die aktuellen Zuordnungszahlen, den unveränderten Ausgangsbestand und ausdrücklich ausgelassene unsichere Fälle. Die historischen V7-/V6-Berichte behalten die Ergebnisse ihrer jeweiligen Version. Die V6-PDF-Optimierung und ihre Regressionstests bleiben enthalten; der alte Vergleich lässt sich mit `node tools/benchmark_pdf_viewer_v6.mjs --baseline /Pfad/zur/V5/deja-mett` reproduzieren. Er zählt Arbeitsschritte und misst keine Browser-Framerate.
+Der aktuelle Prüfstand steht in docs/qa/release-v9.json (Git-Historie). Der [V9-Korrekturbericht](docs/audit_v9/correction_summary.json) dokumentiert die aktuellen Ergänzungen; der [reversible Ledger](docs/audit_v9/corrections.json) enthält die exakten alten und neuen Daten. Die historischen V8-/V7-/V6-Berichte behalten die Ergebnisse ihrer jeweiligen Version. Die V6-PDF-Optimierung und ihre Regressionstests bleiben enthalten; der alte Vergleich lässt sich mit `node tools/benchmark_pdf_viewer_v6.mjs --baseline /Pfad/zur/V5/deja-mett` reproduzieren. Er zählt Arbeitsschritte und misst keine Browser-Framerate.
 
-V8 verändert keine vorhandenen Auflagentexte, fachlichen Werte, Regeln, Geltungsbereiche oder Prüfstatus und beansprucht keine erneute vollständige PDF-Prüfung. Für normale Datenpflege genügt der Katalogaufbau. Die Anreicherungs-, Extraktions- und Migrationswerkzeuge sind an ihren dokumentierten Ausgangsstand gebunden. Insbesondere wird die V6-Migration nicht erneut auf einen späteren Stand angewendet. Anpassungen der ursprünglichen Fakten müssen mit den davon abhängigen Belegverweisen und Ableitungsregeln abgestimmt werden.
+V9 korrigiert gezielt die dokumentierten Tierattribute, Alternativen, Quellenverweise und Geltungsbereiche. Die Auflagentexte und Original-PDFs bleiben erhalten; eine erneute vollständige PDF-Prüfung wird nicht behauptet. Für normale Datenpflege genügt der Katalogaufbau. Die Anreicherungs-, Extraktions- und Migrationswerkzeuge sind an ihren dokumentierten Ausgangsstand gebunden. Insbesondere wird die V6-Migration nicht erneut auf einen späteren Stand angewendet. Anpassungen der ursprünglichen Fakten müssen mit den davon abhängigen Belegverweisen und Ableitungsregeln abgestimmt werden. Der V9-Ledger ist der eingefrorene Nachweis dieser Ausgabe und muss für spätere bewusste Revisionen als Historie erhalten bleiben.
 
 ## Drittkomponenten und Originalunterlagen
 

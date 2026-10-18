@@ -235,7 +235,9 @@
       "scheme": "jrc_csp",
       "class_ids": [
         "jrc-csp:ARAB",
+        "jrc-csp:HORT",
         "jrc-csp:OPRM",
+        "jrc-csp:ORCH",
         "jrc-csp:VINE"
       ],
       "status": "proposed",
@@ -257,6 +259,14 @@
           "rationale": "Belegter Anwendungsbereich der vorhandenen CAPRI-Zuordnung, in die JRC-CSP-Kategorie übertragen."
         },
         {
+          "class_id": "jrc-csp:HORT",
+          "source_refs": [
+            "a-5e70eb2ff1e1a150"
+          ],
+          "evidence_selection": "explicit_category_source",
+          "rationale": "Die Förderfähigkeitsklausel nennt Feldgemüse und Erwerbsobst ausdrücklich. ORCH bezeichnet hier Erwerbsobst; der ausdrückliche Ausschluss von Streuobst bleibt erhalten."
+        },
+        {
           "class_id": "jrc-csp:OPRM",
           "source_refs": [
             "a-8efbe7c6da1ec075",
@@ -264,6 +274,14 @@
           ],
           "evidence_selection": "explicit_category_source",
           "rationale": "Belegter Anwendungsbereich der vorhandenen CAPRI-Zuordnung, in die JRC-CSP-Kategorie übertragen."
+        },
+        {
+          "class_id": "jrc-csp:ORCH",
+          "source_refs": [
+            "a-5e70eb2ff1e1a150"
+          ],
+          "evidence_selection": "explicit_category_source",
+          "rationale": "Die Förderfähigkeitsklausel nennt Feldgemüse und Erwerbsobst ausdrücklich. ORCH bezeichnet hier Erwerbsobst; der ausdrückliche Ausschluss von Streuobst bleibt erhalten."
         },
         {
           "class_id": "jrc-csp:VINE",

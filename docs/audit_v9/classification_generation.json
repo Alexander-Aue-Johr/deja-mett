@@ -1,31 +1,31 @@
 {
-  "method": "source_bound_classification_index_v8",
-  "requirements_sha256": "8811dec4e1baa7bc4088cc1ddff9144418f200339979f8ea0d2b8fdc4726470a",
+  "method": "source_reviewed_filter_reconciliation_v9",
+  "requirements_sha256": "a692c0a98c5b5b2d76b7f5084c9590192fe426340688adbb4ddaf3cf3ad25481",
   "source_list_sha256": "46833123716992863f5a11f2f256a40f396c1d2b63c4ce2c45c6e1c92758fb63",
-  "requirements_unchanged": true,
-  "existing_classifications_unchanged": true,
+  "requirements_unchanged": false,
+  "existing_classifications_unchanged": false,
   "original_capri_jrc_vocabulary_unchanged": true,
   "source_list_codes": 14,
-  "assertions": 3473,
+  "assertions": 3749,
   "by_scheme": {
-    "capri": 1360,
+    "capri": 1527,
     "jrc": 914,
-    "jrc_csp": 1199
+    "jrc_csp": 1308
   },
-  "fact_bound_assertions": 3464,
-  "measure_assertion_links": 6191,
-  "csp_assigned_measures": 351,
-  "csp_unresolved_measures": 107,
+  "fact_bound_assertions": 3739,
+  "measure_assertion_links": 6494,
+  "csp_assigned_measures": 394,
+  "csp_unresolved_measures": 64,
   "csp_measure_counts": {
-    "ARAB": 121,
-    "GRAS": 205,
-    "HORT": 4,
-    "SHGT": 13,
-    "OPRM": 2,
-    "VINE": 8,
-    "ORCH": 19,
-    "OANI": 20,
-    "OCAT": 2
+    "ARAB": 136,
+    "GRAS": 233,
+    "HORT": 8,
+    "SHGT": 19,
+    "OPRM": 3,
+    "ORCH": 21,
+    "VINE": 10,
+    "OANI": 23,
+    "OCAT": 4
   },
   "jrc_new_code_counts": {
     "G24": {
@@ -40,11 +40,11 @@
   "facet_term_counts": {
     "action": 25,
     "method": 10,
-    "species": 11,
+    "species": 12,
     "object": 10,
     "exception": 2
   },
-  "skipped_action_fact_count": 243,
+  "skipped_action_fact_count": 236,
   "skipped_action_facts": [
     {
       "requirement_id": "req-843c0111f5725e09",
@@ -108,14 +108,6 @@
       "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
       "source_refs": [
         "fact-a-0527ef096329fd25"
-      ]
-    },
-    {
-      "requirement_id": "req-1db006e0bc072b43",
-      "fact_id": "fact-0b38ac7488a5551c",
-      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
-      "source_refs": [
-        "fact-a-a75086fbbb906e6e"
       ]
     },
     {
@@ -562,14 +554,6 @@
       ]
     },
     {
-      "requirement_id": "req-1db006e0bc072b43",
-      "fact_id": "fact-3fa1d9e8f401e698",
-      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
-      "source_refs": [
-        "fact-a-54346841bafbbb74"
-      ]
-    },
-    {
       "requirement_id": "req-1bebfef624d66b3a",
       "fact_id": "fact-41ceb88583b8d370",
       "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
@@ -871,14 +855,6 @@
       "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
       "source_refs": [
         "fact-a-4ef71e0f536b7e21"
-      ]
-    },
-    {
-      "requirement_id": "req-1db006e0bc072b43",
-      "fact_id": "fact-707022327e4476b9",
-      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
-      "source_refs": [
-        "fact-a-e8577942666a6fe5"
       ]
     },
     {
@@ -1307,14 +1283,6 @@
       ]
     },
     {
-      "requirement_id": "req-096719a670b79a0b",
-      "fact_id": "fact-a9a3e0df2e27ea55",
-      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
-      "source_refs": [
-        "fact-a-897d896ebc33369d"
-      ]
-    },
-    {
       "requirement_id": "req-5b9661e2cce1a9fc",
       "fact_id": "fact-ac373c933f551cd0",
       "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
@@ -1480,14 +1448,6 @@
       "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
       "source_refs": [
         "fact-a-bbcb04051b9b1814"
-      ]
-    },
-    {
-      "requirement_id": "req-096719a670b79a0b",
-      "fact_id": "fact-bdc0497bff25a8d6",
-      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
-      "source_refs": [
-        "fact-a-cdceb4c0af23d09c"
       ]
     },
     {
@@ -1827,14 +1787,6 @@
       ]
     },
     {
-      "requirement_id": "req-1db006e0bc072b43",
-      "fact_id": "fact-e75a6bd25e0a6b93",
-      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
-      "source_refs": [
-        "fact-a-0c4df29a4cc099bd"
-      ]
-    },
-    {
       "requirement_id": "req-22205ec85b8ba58b",
       "fact_id": "fact-e7a297280afa559b",
       "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
@@ -1896,14 +1848,6 @@
       "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
       "source_refs": [
         "fact-a-d69fa6128715988a"
-      ]
-    },
-    {
-      "requirement_id": "req-096719a670b79a0b",
-      "fact_id": "fact-f03141af117d9513",
-      "reason": "Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.",
-      "source_refs": [
-        "fact-a-6d5e59d5b438ee89"
       ]
     },
     {
@@ -1996,11 +1940,9 @@
     }
   ],
   "limitations": [
-    "Keine Neuprüfung oder Veränderung von Auflagentexten, Mengen, Zeitgrenzen, Original-PDFs oder historischen Revisionen.",
-    "Ungeprüfte ältere Pattern-Aktionsfakten erhalten ohne konkrete Einzelprüfung keine neue facettierte Klassifikationsaussage.",
-    "Gemeinsame Antragsteller-, Sanktions- und Baseline-Texte werden nicht als maßnahmenspezifische Praxis verwendet.",
-    "Die vorliegenden Walzen-Fakten betreffen Acker-Zwischenfrüchte oder Leguminosen und werden nicht als Grünland-Walzen eingeordnet.",
-    "Keine belegte Geflügelhaltung im Bestand; Geflügelmist und GV/RGV begründen keine Geflügelklasse.",
-    "Generische Rinder werden nicht ohne weitere Belege auf Milchkühe oder sonstige Rinder aufgeteilt."
-  ]
+    "Gezielte Originalquellenprüfung zu den dokumentierten Filterunterschieden; keine neue vollständige Prüfung aller 306 PDF-Seiten.",
+    "Klassifikationen beschreiben belegte Anwendungsbereiche; Tierverbote und allgemeine Auflagenbezüge müssen keine positive Kategorie begründen.",
+    "Historische Übersichtsfassungen bleiben partielle Quellen; fehlende Detailauflagen werden nicht aus anderen Ausgaben kopiert."
+  ],
+  "change_ledger": "docs/audit_v9/corrections.json"
 }

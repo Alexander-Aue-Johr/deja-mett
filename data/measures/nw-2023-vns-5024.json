@@ -122,10 +122,11 @@
     {
       "scheme": "capri",
       "class_ids": [
-        "capri:regio_row:ARAB"
+        "capri:regio_row:ARAB",
+        "capri:regio_row:CERE"
       ],
       "status": "proposed",
-      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Ackerland. Die Verpflichtung erhält Stoppeln nach der Ernte als Bodendeckung beziehungsweise Wildtierlebensraum.",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Ackerland. Die Verpflichtung erhält Stoppeln nach der Ernte als Bodendeckung beziehungsweise Wildtierlebensraum. V9: Die Erhaltung von Getreidestoppeln ist der unmittelbare Fördergegenstand; CERE fehlte gegenüber den parallel klassifizierten Getreide-Ernteverzichts- und Reihenabstandsmaßnahmen.",
       "evidence_by_class": [
         {
           "class_id": "capri:regio_row:ARAB",
@@ -134,6 +135,17 @@
             "a-10a0cefe07297afe",
             "a-0e591c5111e1b02d"
           ]
+        },
+        {
+          "class_id": "capri:regio_row:CERE",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-10a0cefe07297afe",
+            "a-0e591c5111e1b02d",
+            "a-9ffadb6ad9f66abc",
+            "a-41d727981ff4aa95"
+          ],
+          "rationale": "Die Erhaltung von Getreidestoppeln ist der unmittelbare Fördergegenstand; CERE fehlte gegenüber den parallel klassifizierten Getreide-Ernteverzichts- und Reihenabstandsmaßnahmen."
         }
       ],
       "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
@@ -143,7 +155,9 @@
       "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
       "source_refs": [
         "a-10a0cefe07297afe",
-        "a-0e591c5111e1b02d"
+        "a-0e591c5111e1b02d",
+        "a-9ffadb6ad9f66abc",
+        "a-41d727981ff4aa95"
       ]
     },
     {
@@ -188,7 +202,9 @@
         "a-0e591c5111e1b02d",
         "a-10a0cefe07297afe",
         "a-24cf0fe8093be852",
+        "a-41d727981ff4aa95",
         "a-5fc362670a8845fd",
+        "a-9ffadb6ad9f66abc",
         "a-db009808932bd088",
         "a-fbf88b61aefb4db9"
       ],
@@ -199,7 +215,9 @@
             "a-0e591c5111e1b02d",
             "a-10a0cefe07297afe",
             "a-24cf0fe8093be852",
+            "a-41d727981ff4aa95",
             "a-5fc362670a8845fd",
+            "a-9ffadb6ad9f66abc",
             "a-db009808932bd088",
             "a-fbf88b61aefb4db9"
           ],

@@ -22,7 +22,7 @@ class ClassificationAssertionsV8Tests(unittest.TestCase):
         cls.vocab=read('data/vocabularies.json');cls.index=read('data/classification_assertions.json')
         cls.requirement_map={r['id']:r for r in cls.requirements}
         cls.measure_map={m['id']:m for m in cls.measures}
-        cls.data={'release_version':'8.0.0','requirements':cls.requirements,'measures':cls.measures,'vocabularies':cls.vocab,
+        cls.data={'release_version':read('data/metadata.json')['release_version'],'requirements':cls.requirements,'measures':cls.measures,'vocabularies':cls.vocab,
                   'annotations':read('data/annotations.json'),'requirement_applicability':read('data/requirement_applicability.json'),
                   'classification_assertions':cls.index}
 

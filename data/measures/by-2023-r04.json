@@ -188,20 +188,32 @@
     },
     {
       "scheme": "jrc_csp",
-      "class_ids": [],
-      "status": "unresolved",
-      "rationale": "Noch keine hinreichend konkrete Kategorie aus den vorhandenen Belegen ableitbar. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet. Eine Teichfläche allein begründet keine positive Zuordnung zu einer Tierkategorie.",
-      "source_refs": [
-        "a-a35f582eef01ca38"
+      "class_ids": [
+        "jrc-csp:OANI"
       ],
-      "evidence_by_class": [],
+      "status": "proposed",
+      "rationale": "Vorschlag aus ausdrücklich belegten Flächen- oder Tierkategorien. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet.",
+      "source_refs": [
+        "a-94029a56150b5bbc",
+        "a-a2b011a5ac86b8ad",
+        "fact-a-60559f95dec0ca66"
+      ],
+      "evidence_by_class": [
+        {
+          "class_id": "jrc-csp:OANI",
+          "source_refs": [
+            "a-94029a56150b5bbc",
+            "a-a2b011a5ac86b8ad",
+            "fact-a-60559f95dec0ca66"
+          ],
+          "evidence_selection": "explicit_category_source",
+          "rationale": "Die Nebenbestimmung betrifft das Abfischen des bewirtschafteten Bestands und ist in derselben Ausgabe ausdrücklich nur mit G41/G43 kombinierbar. OANI/Fisch ist damit ein konkreter Bewirtschaftungsbezug. Datum bzw. Aussetzfrequenz bewahren; keine Übernahme beliebiger Auflagen der kombinierbaren Maßnahmen. Konkrete Tierart in einer maßnahmenbezogenen Haltungs-, Besatz- oder Nutzungsvorgabe."
+        }
+      ],
       "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
       "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
       "method": "source_bound_classification_index_v8",
-      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit.",
-      "unresolved_details": [
-        "Eine Teichfläche allein begründet keine positive Zuordnung zu einer Tierkategorie."
-      ]
+      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit."
     }
   ],
   "animal_source_refs": {

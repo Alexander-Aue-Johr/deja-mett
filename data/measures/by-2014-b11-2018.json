@@ -26,6 +26,32 @@
   ],
   "classifications": [
     {
+      "scheme": "capri",
+      "class_ids": [
+        "capri:regio_row:AGRI"
+      ],
+      "status": "proposed",
+      "rationale": "V9: Die eigene 2018-Fassung ist auf doc-03 S.44 durch Titel, zugehörigen Flächentyp beziehungsweise Prämienzeile belegt. Die bisher fehlende Kategorie wird editionsgenau ergänzt; Detailregeln aus 2015 werden nicht übertragen.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:regio_row:AGRI",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "audit-v5-byh-a-59fd8db7eddce041"
+          ],
+          "rationale": "Die eigene 2018-Fassung ist auf doc-03 S.44 durch Titel, zugehörigen Flächentyp beziehungsweise Prämienzeile belegt. Die bisher fehlende Kategorie wird editionsgenau ergänzt; Detailregeln aus 2015 werden nicht übertragen."
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "source_reviewed_filter_reconciliation_v9",
+      "rule_kind": "source_category",
+      "scope": "Belegter Fördergegenstand oder ausdrücklich benannte Fördervariante der eigenen Ausgabe; keine neue Bewirtschaftungsverpflichtung.",
+      "source_refs": [
+        "audit-v5-byh-a-59fd8db7eddce041"
+      ]
+    },
+    {
       "scheme": "jrc_csp",
       "class_ids": [],
       "status": "unresolved",

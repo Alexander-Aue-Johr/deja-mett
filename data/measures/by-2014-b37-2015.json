@@ -145,10 +145,13 @@
     {
       "scheme": "capri",
       "class_ids": [
-        "capri:regio_row:ARAB"
+        "capri:regio_row:ARAB",
+        "capri:regio_row:HOPS",
+        "capri:regio_row:VINE",
+        "capri:regio_row:PERM"
       ],
       "status": "proposed",
-      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Ackerland. Vorgeschrieben sind Mulchsaat beziehungsweise nichtwendende Bodenbearbeitung und vorbereitende Zwischenfrüchte; Ernterestmulch wird nicht als von außen zugeführtes Mulchmaterial klassifiziert.",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Ackerland. Vorgeschrieben sind Mulchsaat beziehungsweise nichtwendende Bodenbearbeitung und vorbereitende Zwischenfrüchte; Ernterestmulch wird nicht als von außen zugeführtes Mulchmaterial klassifiziert. V9: B37 umfasst neben Reihenkulturen ausdrücklich Mulchverfahren in Hopfen, Wein und Erwerbsobst; die Zusatzregel auf der Folgeseite ist nur B37 zugeordnet.",
       "evidence_by_class": [
         {
           "class_id": "capri:regio_row:ARAB",
@@ -156,6 +159,30 @@
           "source_refs": [
             "a-f9edd54b7ee399c7"
           ]
+        },
+        {
+          "class_id": "capri:regio_row:HOPS",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-bf96e732494436f5"
+          ],
+          "rationale": "B37 umfasst neben Reihenkulturen ausdrücklich Mulchverfahren in Hopfen, Wein und Erwerbsobst; die Zusatzregel auf der Folgeseite ist nur B37 zugeordnet."
+        },
+        {
+          "class_id": "capri:regio_row:VINE",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-bf96e732494436f5"
+          ],
+          "rationale": "B37 umfasst neben Reihenkulturen ausdrücklich Mulchverfahren in Hopfen, Wein und Erwerbsobst; die Zusatzregel auf der Folgeseite ist nur B37 zugeordnet."
+        },
+        {
+          "class_id": "capri:regio_row:PERM",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-bf96e732494436f5"
+          ],
+          "rationale": "B37 umfasst neben Reihenkulturen ausdrücklich Mulchverfahren in Hopfen, Wein und Erwerbsobst; die Zusatzregel auf der Folgeseite ist nur B37 zugeordnet."
         }
       ],
       "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
@@ -164,7 +191,8 @@
       "rule_kind": "family",
       "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
       "source_refs": [
-        "a-f9edd54b7ee399c7"
+        "a-f9edd54b7ee399c7",
+        "a-bf96e732494436f5"
       ]
     },
     {
@@ -207,11 +235,16 @@
     {
       "scheme": "jrc_csp",
       "class_ids": [
-        "jrc-csp:ARAB"
+        "jrc-csp:ARAB",
+        "jrc-csp:HORT",
+        "jrc-csp:OPRM",
+        "jrc-csp:ORCH",
+        "jrc-csp:VINE"
       ],
       "status": "proposed",
       "rationale": "Vorschlag aus ausdrücklich belegten Flächen- oder Tierkategorien. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet.",
       "source_refs": [
+        "a-bf96e732494436f5",
         "a-f9edd54b7ee399c7"
       ],
       "evidence_by_class": [
@@ -222,6 +255,38 @@
           ],
           "evidence_selection": "explicit_category_source",
           "rationale": "Belegter Anwendungsbereich der vorhandenen CAPRI-Zuordnung, in die JRC-CSP-Kategorie übertragen."
+        },
+        {
+          "class_id": "jrc-csp:HORT",
+          "source_refs": [
+            "a-bf96e732494436f5"
+          ],
+          "evidence_selection": "explicit_category_source",
+          "rationale": "B37 umfasst ausdrücklich Feldgemüse sowie Hopfen, Wein und Erwerbsobst. Streuobst ist ausgeschlossen. Keine Übertragung der Dauerkulturvarianten auf B38."
+        },
+        {
+          "class_id": "jrc-csp:OPRM",
+          "source_refs": [
+            "a-bf96e732494436f5"
+          ],
+          "evidence_selection": "explicit_category_source",
+          "rationale": "B37 umfasst ausdrücklich Feldgemüse sowie Hopfen, Wein und Erwerbsobst. Streuobst ist ausgeschlossen. Keine Übertragung der Dauerkulturvarianten auf B38. Belegter Anwendungsbereich der vorhandenen CAPRI-Zuordnung, in die JRC-CSP-Kategorie übertragen."
+        },
+        {
+          "class_id": "jrc-csp:ORCH",
+          "source_refs": [
+            "a-bf96e732494436f5"
+          ],
+          "evidence_selection": "explicit_category_source",
+          "rationale": "B37 umfasst ausdrücklich Feldgemüse sowie Hopfen, Wein und Erwerbsobst. Streuobst ist ausgeschlossen. Keine Übertragung der Dauerkulturvarianten auf B38."
+        },
+        {
+          "class_id": "jrc-csp:VINE",
+          "source_refs": [
+            "a-bf96e732494436f5"
+          ],
+          "evidence_selection": "explicit_category_source",
+          "rationale": "B37 umfasst ausdrücklich Feldgemüse sowie Hopfen, Wein und Erwerbsobst. Streuobst ist ausgeschlossen. Keine Übertragung der Dauerkulturvarianten auf B38. Belegter Anwendungsbereich der vorhandenen CAPRI-Zuordnung, in die JRC-CSP-Kategorie übertragen."
         }
       ],
       "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",

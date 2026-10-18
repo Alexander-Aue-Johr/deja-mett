@@ -208,11 +208,13 @@
     {
       "scheme": "jrc_csp",
       "class_ids": [
-        "jrc-csp:ARAB"
+        "jrc-csp:ARAB",
+        "jrc-csp:HORT"
       ],
       "status": "proposed",
       "rationale": "Vorschlag aus ausdrücklich belegten Flächen- oder Tierkategorien. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet.",
       "source_refs": [
+        "a-bf96e732494436f5",
         "a-f9edd54b7ee399c7"
       ],
       "evidence_by_class": [
@@ -223,6 +225,14 @@
           ],
           "evidence_selection": "explicit_category_source",
           "rationale": "Belegter Anwendungsbereich der vorhandenen CAPRI-Zuordnung, in die JRC-CSP-Kategorie übertragen."
+        },
+        {
+          "class_id": "jrc-csp:HORT",
+          "source_refs": [
+            "a-bf96e732494436f5"
+          ],
+          "evidence_selection": "explicit_category_source",
+          "rationale": "Streifen-/Direktsaat fördert auch die ausdrücklich genannte Reihenkultur Feldgemüse. Der zweite Satzteil zu Mulchverfahren in Dauerkulturen betrifft B37 und wird nicht übernommen."
         }
       ],
       "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",

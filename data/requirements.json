@@ -5211,7 +5211,10 @@
           "extraction": {
             "method": "reviewed_v3",
             "confidence": "high"
-          }
+          },
+          "animal_types": [
+            "sheep"
+          ]
         }
       ],
       "rules": [],
@@ -5226,11 +5229,12 @@
     },
     "review": {
       "status": "reviewed_structured",
-      "method": "individual_text_review_v3",
+      "method": "source_reviewed_filter_reconciliation_v9",
       "reviewer": "ChatGPT",
-      "reviewed_at": "2026-10-07",
-      "reason": "Die Zeile grenzt die förderfähigen Nutzungsarten ausdrücklich ein; Nutzungsnummern bleiben kategoriale NC-Bezeichnungen und erzeugen keine numerischen Schwellen.",
-      "input_sha256": "9e3ec97d9f4751e47c56125b8bbc707d9795ff69e508491ceb8047c6b8ba3e3a"
+      "reviewed_at": "2026-10-08",
+      "reason": "Das alte Schaf-Suchattribut zeigt auf den Absatz zur gesamten Dauergrünlandfläche, in dem keine Schafe vorkommen. Der passende Beleg ist die eigene Auflage mit förderfähigen Sommerweiden für Wanderschafe. Nur den Quellenverweis berichtigen und die Tierart am vorhandenen kategorialen Fakt ergänzen; dessen Voraussetzung bleibt erhalten.",
+      "input_sha256": "9e3ec97d9f4751e47c56125b8bbc707d9795ff69e508491ceb8047c6b8ba3e3a",
+      "scope": "Gezielte Prüfung der dokumentierten Tierattribute, Geltungsbereiche oder Alternativen an der eigenen Originalquelle. Keine pauschale Vollständigkeits- oder Förderfähigkeitsfreigabe."
     }
   },
   {
@@ -58706,7 +58710,15 @@
           "extraction": {
             "method": "reviewed_v3",
             "confidence": "high"
-          }
+          },
+          "animal_types": [
+            "sheep",
+            "cattle",
+            "water_buffalo",
+            "horse",
+            "donkey",
+            "camel"
+          ]
         },
         {
           "kind": "category",
@@ -58747,7 +58759,15 @@
           "extraction": {
             "method": "reviewed_v3",
             "confidence": "high"
-          }
+          },
+          "animal_types": [
+            "sheep",
+            "cattle",
+            "water_buffalo",
+            "horse",
+            "donkey",
+            "camel"
+          ]
         }
       ],
       "rules": [
@@ -58792,11 +58812,12 @@
     },
     "review": {
       "status": "reviewed_structured",
-      "method": "individual_text_review_v3",
+      "method": "source_reviewed_filter_reconciliation_v9",
       "reviewer": "ChatGPT",
-      "reviewed_at": "2026-10-07",
-      "reason": "Die Beweidung wird auf konkret benannte Tierartengruppen bezogen; die Tiere werden als Alternativen und nicht als Stückzahlen modelliert.",
-      "input_sha256": "c99d2ab4d38f6364a142eac0ba0c136a77a75b239f372e312995aaeea2d9ab4a"
+      "reviewed_at": "2026-10-08",
+      "reason": "Beide Ergebnislisten stimmen für Pferde/Wasserbüffel bereits überein. Die geprüfte Tierartenliste enthält zusätzlich Esel und Kamelartige, doch die V8-Klassifikationsfacetten übernahmen aus EUQI nur Pferde. Dieselben zulässigen Tiergruppen am bestehenden Faktenpaar strukturieren, camel im Suchvokabular zu camelid im Klassifikationsvokabular normalisieren. OANI bleibt bestehen; keine erfundene CAPRI-Kamelklasse.",
+      "input_sha256": "c99d2ab4d38f6364a142eac0ba0c136a77a75b239f372e312995aaeea2d9ab4a",
+      "scope": "Gezielte Prüfung der dokumentierten Tierattribute, Geltungsbereiche oder Alternativen an der eigenen Originalquelle. Keine pauschale Vollständigkeits- oder Förderfähigkeitsfreigabe."
     }
   },
   {
@@ -69675,7 +69696,10 @@
           "status": "decomposed",
           "topic": "pond_management",
           "property": "frequency"
-        }
+        },
+        "animal_types": [
+          "fish"
+        ]
       }
     ],
     "kind": "management",
@@ -69741,7 +69765,10 @@
           },
           "value": 2,
           "unit": "year",
-          "dimension": "frequency"
+          "dimension": "frequency",
+          "animal_types": [
+            "fish"
+          ]
         }
       ],
       "rules": [],
@@ -69750,12 +69777,12 @@
     },
     "review": {
       "status": "reviewed_structured",
-      "method": "pdf_source_audit_v4",
-      "reviewed_at": "2026-10-07",
+      "method": "source_reviewed_filter_reconciliation_v9",
       "reviewer": "ChatGPT",
-      "reason": "S. 84, Kontext „Kombination mit folgenden unentgeltlichen Nebenbestimmungen möglich“: R04 erlaubt zwei Aussetzjahre von fünf. Eine unspezifische Dauer von fünf Jahren gab die eigentliche Ausnahme nicht wieder.",
+      "reviewed_at": "2026-10-08",
+      "reason": "Die Nebenbestimmung betrifft das Abfischen des bewirtschafteten Bestands und ist in derselben Ausgabe ausdrücklich nur mit G41/G43 kombinierbar. OANI/Fisch ist damit ein konkreter Bewirtschaftungsbezug. Datum bzw. Aussetzfrequenz bewahren; keine Übernahme beliebiger Auflagen der kombinierbaren Maßnahmen.",
       "input_sha256": "e78eafafa610bc6280166f8a1afefe57f42cadbc405fcf17eb48d3966a3ea246",
-      "scope": "Gezielte Einzelprüfung; keine vollständige fachliche Freigabe sämtlicher Quellverweise."
+      "scope": "Gezielte Prüfung der dokumentierten Tierattribute, Geltungsbereiche oder Alternativen an der eigenen Originalquelle. Keine pauschale Vollständigkeits- oder Förderfähigkeitsfreigabe."
     },
     "source_revisions": [
       {
@@ -69977,7 +70004,10 @@
           "extraction": {
             "method": "reviewed_v3",
             "confidence": "high"
-          }
+          },
+          "animal_types": [
+            "fish"
+          ]
         }
       ],
       "rules": [],
@@ -69992,11 +70022,12 @@
     },
     "review": {
       "status": "reviewed_structured",
-      "method": "individual_text_review_v3",
+      "method": "source_reviewed_filter_reconciliation_v9",
       "reviewer": "ChatGPT",
-      "reviewed_at": "2026-10-07",
-      "reason": "Angelfischerei ist ausdrücklich unzulässig.",
-      "input_sha256": "7e49fe90c9915aee5bb4cfa9180d9e1abf7399655bb6be8dd29ea06534e16d55"
+      "reviewed_at": "2026-10-08",
+      "reason": "Der vorhandene geprüfte Fakt verbietet Angelfischerei ausdrücklich. Die Maßnahme war über das allgemeine Fisch-Suchattribut auffindbar, der gleiche Bezug fehlte aber am Verbotsfakt. animal_types am identischen Fakt ergänzen, damit Tierart Fisch UND Bedeutung Verbot zutrifft. Das Verbot begründet weiterhin keine positive OANI-Haltungszuordnung.",
+      "input_sha256": "7e49fe90c9915aee5bb4cfa9180d9e1abf7399655bb6be8dd29ea06534e16d55",
+      "scope": "Gezielte Prüfung der dokumentierten Tierattribute, Geltungsbereiche oder Alternativen an der eigenen Originalquelle. Keine pauschale Vollständigkeits- oder Förderfähigkeitsfreigabe."
     }
   },
   {
@@ -70004,7 +70035,7 @@
     "constraints": [
       {
         "dimension": "date",
-        "subject": "Abfischen bis 31.12.",
+        "subject": "Abfischen bis 31.12",
         "operator": "lte",
         "value": "12-31",
         "unit": "date",
@@ -70018,7 +70049,11 @@
           "status": "decomposed",
           "topic": "pond_management",
           "property": "date"
-        }
+        },
+        "modality": "obligation",
+        "animal_types": [
+          "fish"
+        ]
       }
     ],
     "kind": "management",
@@ -70076,13 +70111,25 @@
           "extraction": {
             "method": "prior_extraction",
             "confidence": "prior"
-          }
+          },
+          "animal_types": [
+            "fish"
+          ]
         }
       ],
       "rules": [],
       "reconciled_prior_facts": 0,
       "residual_spans": [],
       "coverage_note": "Atomare Teilrekonstruktion; nicht erfasste Ausnahmen und Verweise bleiben im Quellenbeleg maßgeblich. 'curated' kennzeichnet gezielt modellierte Regeln, keine rechtliche oder menschliche Freigabe."
+    },
+    "review": {
+      "status": "reviewed_structured",
+      "method": "source_reviewed_filter_reconciliation_v9",
+      "reviewer": "ChatGPT",
+      "reviewed_at": "2026-10-08",
+      "reason": "Die Nebenbestimmung betrifft das Abfischen des bewirtschafteten Bestands und ist in derselben Ausgabe ausdrücklich nur mit G41/G43 kombinierbar. OANI/Fisch ist damit ein konkreter Bewirtschaftungsbezug. Datum bzw. Aussetzfrequenz bewahren; keine Übernahme beliebiger Auflagen der kombinierbaren Maßnahmen.",
+      "input_sha256": "f6511d5af4ca10c01217882653b0997c970de204bcbe4412fd026e6343579ead",
+      "scope": "Gezielte Prüfung der dokumentierten Tierattribute, Geltungsbereiche oder Alternativen an der eigenen Originalquelle. Keine pauschale Vollständigkeits- oder Förderfähigkeitsfreigabe."
     }
   },
   {
@@ -99720,11 +99767,11 @@
     "constraints": [
       {
         "dimension": "frequency",
-        "subject": "Mähen: Häufigkeit",
+        "subject": "Mahd oder Hüteschafhaltung je Jahr",
         "operator": "gte",
         "value": 1,
         "unit": "count",
-        "context": "Mähen: Häufigkeit",
+        "context": "Jährliche Hauptnutzung durch Mahd oder Hüteschafhaltung",
         "origin": "structured_v2",
         "fact_id": "fact-3ec6ae59a3632691",
         "modality": "obligation",
@@ -99736,23 +99783,27 @@
             "value": 1,
             "unit": "year"
           },
-          "recurrence": "annual"
+          "recurrence": "annual",
+          "within": "Vegetationsperiode",
+          "related_action_ids": [
+            "fact-3fa1d9e8f401e698",
+            "fact-e75a6bd25e0a6b93"
+          ]
         },
         "subject_model": {
           "version": "1",
           "status": "decomposed",
           "topic": "mowing",
-          "action": "mow",
           "property": "frequency"
         }
       },
       {
         "dimension": "date",
-        "subject": "Schnittzeitpunkt",
+        "subject": "Hauptnutzung bis spätestens 15.11.",
         "operator": "lte",
         "value": "11-15",
         "unit": "date",
-        "context": "Schnittzeitpunkt",
+        "context": "Hauptnutzung durch Mahd oder Hüteschafhaltung",
         "origin": "structured_v2",
         "fact_id": "fact-23e028f51d45af3a",
         "modality": "obligation",
@@ -99760,12 +99811,16 @@
           "fact-a-8b578703e41fb316"
         ],
         "temporal": {
-          "recurrence": "annual"
+          "recurrence": "annual",
+          "related_action_ids": [
+            "fact-3fa1d9e8f401e698",
+            "fact-e75a6bd25e0a6b93"
+          ]
         },
         "subject_model": {
           "version": "1",
           "status": "decomposed",
-          "topic": "mowing",
+          "topic": "management_timing",
           "property": "date"
         }
       }
@@ -99837,7 +99892,7 @@
             }
           },
           "operator": "required",
-          "modality": "obligation",
+          "modality": "condition",
           "temporal": {
             "recurrence": "annual"
           },
@@ -99883,7 +99938,7 @@
             }
           },
           "operator": "required",
-          "modality": "obligation",
+          "modality": "condition",
           "temporal": {
             "recurrence": "annual"
           },
@@ -99913,13 +99968,12 @@
         {
           "kind": "frequency",
           "subject": {
-            "id": "mowing_frequency",
-            "label": "Mähen: Häufigkeit",
+            "id": "grassland_maintenance_frequency",
+            "label": "Mahd oder Hüteschafhaltung je Jahr",
             "normalized": {
               "version": "1",
               "status": "decomposed",
               "topic": "mowing",
-              "action": "mow",
               "property": "frequency"
             }
           },
@@ -99932,9 +99986,14 @@
               "value": 1,
               "unit": "year"
             },
-            "recurrence": "annual"
+            "recurrence": "annual",
+            "within": "Vegetationsperiode",
+            "related_action_ids": [
+              "fact-3fa1d9e8f401e698",
+              "fact-e75a6bd25e0a6b93"
+            ]
           },
-          "context": "Mähen: Häufigkeit",
+          "context": "Jährliche Hauptnutzung durch Mahd oder Hüteschafhaltung",
           "modality": "obligation",
           "id": "fact-3ec6ae59a3632691",
           "evidence": {
@@ -99960,12 +100019,12 @@
         {
           "kind": "date",
           "subject": {
-            "id": "mowing_date",
-            "label": "Schnittzeitpunkt",
+            "id": "grassland_main_use_date",
+            "label": "Hauptnutzung bis spätestens 15.11.",
             "normalized": {
               "version": "1",
               "status": "decomposed",
-              "topic": "mowing",
+              "topic": "management_timing",
               "property": "date"
             }
           },
@@ -99974,9 +100033,13 @@
           "value": "11-15",
           "unit": "date",
           "temporal": {
-            "recurrence": "annual"
+            "recurrence": "annual",
+            "related_action_ids": [
+              "fact-3fa1d9e8f401e698",
+              "fact-e75a6bd25e0a6b93"
+            ]
           },
-          "context": "Schnittzeitpunkt",
+          "context": "Hauptnutzung durch Mahd oder Hüteschafhaltung",
           "modality": "obligation",
           "id": "fact-23e028f51d45af3a",
           "evidence": {
@@ -100078,10 +100141,68 @@
           }
         }
       ],
-      "rules": [],
+      "rules": [
+        {
+          "id": "rule-v9-animal-alternative-1db006e0bc072b43",
+          "kind": "require",
+          "status": "curated",
+          "body": {
+            "op": "all",
+            "args": [
+              {
+                "op": "any",
+                "args": [
+                  {
+                    "op": "fact",
+                    "fact_id": "fact-3fa1d9e8f401e698"
+                  },
+                  {
+                    "op": "fact",
+                    "fact_id": "fact-e75a6bd25e0a6b93"
+                  }
+                ]
+              },
+              {
+                "op": "fact",
+                "fact_id": "fact-3ec6ae59a3632691"
+              },
+              {
+                "op": "fact",
+                "fact_id": "fact-23e028f51d45af3a"
+              }
+            ]
+          },
+          "evidence": {
+            "source_refs": [
+              "fact-a-54346841bafbbb74",
+              "fact-a-0c4df29a4cc099bd",
+              "fact-a-c61df27b150662e2",
+              "fact-a-8b578703e41fb316"
+            ],
+            "quote": "Die Grünlandflächen sind jährlich mindestens einmal während der Vegetationsperiode (Hauptnutzung bis spätestens 15.11.) zu mähen oder durch Hüteschafhaltung zu beweiden.",
+            "source_span": {
+              "start": 0,
+              "end": 169
+            },
+            "parent_source_refs": [
+              "a-8143b808ef048e0d",
+              "a-cf19ae098db0dcf3"
+            ]
+          }
+        }
+      ],
       "reconciled_prior_facts": 0,
       "residual_spans": [],
       "coverage_note": "Atomare Teilrekonstruktion; nicht erfasste Ausnahmen und Verweise bleiben im Quellenbeleg maßgeblich. 'curated' kennzeichnet gezielt modellierte Regeln, keine rechtliche oder menschliche Freigabe."
+    },
+    "review": {
+      "status": "reviewed_structured",
+      "method": "source_reviewed_filter_reconciliation_v9",
+      "reviewer": "ChatGPT",
+      "reviewed_at": "2026-10-08",
+      "reason": "„Zu mähen oder durch Hüteschafhaltung zu beweiden“ ist eine ODER-Pflicht. Bisher wurden zwei unbedingte Tätigkeits-Pflichten gespeichert, ohne ODER-Regel. Vorbild ist die bereits korrekt modellierte K18-Auflage. Ein jährlicher Hauptnutzungstermin gilt für beide Alternativen. Rinder- und Mulchverbote bleiben unverändert.",
+      "input_sha256": "28251fbc124f03c2d578dcd29d7e27bd040b9822c57ea9feb61b86f50648fd4a",
+      "scope": "Gezielte Prüfung der dokumentierten Tierattribute, Geltungsbereiche oder Alternativen an der eigenen Originalquelle. Keine pauschale Vollständigkeits- oder Förderfähigkeitsfreigabe."
     }
   },
   {
@@ -123989,7 +124110,10 @@
           "extraction": {
             "method": "reviewed_v3",
             "confidence": "high"
-          }
+          },
+          "animal_types": [
+            "fish"
+          ]
         }
       ],
       "rules": [],
@@ -124004,11 +124128,12 @@
     },
     "review": {
       "status": "reviewed_structured",
-      "method": "individual_text_review_v3",
+      "method": "source_reviewed_filter_reconciliation_v9",
       "reviewer": "ChatGPT",
-      "reviewed_at": "2026-10-07",
-      "reason": "Fischbesatz ist nur im zur Erreichung der Naturschutzziele notwendigen Umfang erlaubt; keine nicht genannte Besatzdichte wird ergänzt.",
-      "input_sha256": "da93588044f2014dfc6d87ac9e99fb4922acea84cbb50ab1a858cc1622478346"
+      "reviewed_at": "2026-10-08",
+      "reason": "Der vorhandene, geprüfte Originalfakt benennt Fischbesatz ausdrücklich. OANI erkennt die fachliche Kategorie bereits; die Tierart fehlt jedoch im für den normalen Tierfilter vorgesehenen Datenfeld. animal_types am identischen Fakt ergänzen. Bedingte Erlaubnis und Naturschutzziel bleiben unverändert.",
+      "input_sha256": "da93588044f2014dfc6d87ac9e99fb4922acea84cbb50ab1a858cc1622478346",
+      "scope": "Gezielte Prüfung der dokumentierten Tierattribute, Geltungsbereiche oder Alternativen an der eigenen Originalquelle. Keine pauschale Vollständigkeits- oder Förderfähigkeitsfreigabe."
     }
   },
   {
@@ -138135,11 +138260,11 @@
     "constraints": [
       {
         "dimension": "frequency",
-        "subject": "Mähen: Häufigkeit",
+        "subject": "Mahd oder Hüteschafhaltung je Jahr",
         "operator": "gte",
         "value": 1,
         "unit": "count",
-        "context": "Mähen: Häufigkeit",
+        "context": "Jährliche Hauptnutzung durch Mahd oder Hüteschafhaltung",
         "origin": "structured_v2",
         "fact_id": "fact-00a488478fa7e380",
         "modality": "obligation",
@@ -138151,23 +138276,27 @@
             "value": 1,
             "unit": "year"
           },
-          "recurrence": "annual"
+          "recurrence": "annual",
+          "within": "Vegetationsperiode",
+          "related_action_ids": [
+            "fact-bdc0497bff25a8d6",
+            "fact-f03141af117d9513"
+          ]
         },
         "subject_model": {
           "version": "1",
           "status": "decomposed",
           "topic": "mowing",
-          "action": "mow",
           "property": "frequency"
         }
       },
       {
         "dimension": "date",
-        "subject": "Schnittzeitpunkt",
+        "subject": "Hauptnutzung bis spätestens 15.11.",
         "operator": "lte",
         "value": "11-15",
         "unit": "date",
-        "context": "Schnittzeitpunkt",
+        "context": "Hauptnutzung durch Mahd oder Hüteschafhaltung",
         "origin": "structured_v2",
         "fact_id": "fact-9621fceef2028b7b",
         "modality": "obligation",
@@ -138175,12 +138304,16 @@
           "fact-a-d3054010ec50d2fa"
         ],
         "temporal": {
-          "recurrence": "annual"
+          "recurrence": "annual",
+          "related_action_ids": [
+            "fact-bdc0497bff25a8d6",
+            "fact-f03141af117d9513"
+          ]
         },
         "subject_model": {
           "version": "1",
           "status": "decomposed",
-          "topic": "mowing",
+          "topic": "management_timing",
           "property": "date"
         }
       }
@@ -138216,7 +138349,7 @@
             }
           },
           "operator": "required",
-          "modality": "obligation",
+          "modality": "condition",
           "temporal": {
             "recurrence": "annual"
           },
@@ -138261,7 +138394,7 @@
             }
           },
           "operator": "required",
-          "modality": "obligation",
+          "modality": "condition",
           "temporal": {
             "recurrence": "annual"
           },
@@ -138290,13 +138423,12 @@
         {
           "kind": "frequency",
           "subject": {
-            "id": "mowing_frequency",
-            "label": "Mähen: Häufigkeit",
+            "id": "grassland_maintenance_frequency",
+            "label": "Mahd oder Hüteschafhaltung je Jahr",
             "normalized": {
               "version": "1",
               "status": "decomposed",
               "topic": "mowing",
-              "action": "mow",
               "property": "frequency"
             }
           },
@@ -138309,9 +138441,14 @@
               "value": 1,
               "unit": "year"
             },
-            "recurrence": "annual"
+            "recurrence": "annual",
+            "within": "Vegetationsperiode",
+            "related_action_ids": [
+              "fact-bdc0497bff25a8d6",
+              "fact-f03141af117d9513"
+            ]
           },
-          "context": "Mähen: Häufigkeit",
+          "context": "Jährliche Hauptnutzung durch Mahd oder Hüteschafhaltung",
           "modality": "obligation",
           "id": "fact-00a488478fa7e380",
           "evidence": {
@@ -138337,12 +138474,12 @@
         {
           "kind": "date",
           "subject": {
-            "id": "mowing_date",
-            "label": "Schnittzeitpunkt",
+            "id": "grassland_main_use_date",
+            "label": "Hauptnutzung bis spätestens 15.11.",
             "normalized": {
               "version": "1",
               "status": "decomposed",
-              "topic": "mowing",
+              "topic": "management_timing",
               "property": "date"
             }
           },
@@ -138351,9 +138488,13 @@
           "value": "11-15",
           "unit": "date",
           "temporal": {
-            "recurrence": "annual"
+            "recurrence": "annual",
+            "related_action_ids": [
+              "fact-bdc0497bff25a8d6",
+              "fact-f03141af117d9513"
+            ]
           },
-          "context": "Schnittzeitpunkt",
+          "context": "Hauptnutzung durch Mahd oder Hüteschafhaltung",
           "modality": "obligation",
           "id": "fact-9621fceef2028b7b",
           "evidence": {
@@ -138419,10 +138560,67 @@
           }
         }
       ],
-      "rules": [],
+      "rules": [
+        {
+          "id": "rule-v9-animal-alternative-096719a670b79a0b",
+          "kind": "require",
+          "status": "curated",
+          "body": {
+            "op": "all",
+            "args": [
+              {
+                "op": "any",
+                "args": [
+                  {
+                    "op": "fact",
+                    "fact_id": "fact-bdc0497bff25a8d6"
+                  },
+                  {
+                    "op": "fact",
+                    "fact_id": "fact-f03141af117d9513"
+                  }
+                ]
+              },
+              {
+                "op": "fact",
+                "fact_id": "fact-00a488478fa7e380"
+              },
+              {
+                "op": "fact",
+                "fact_id": "fact-9621fceef2028b7b"
+              }
+            ]
+          },
+          "evidence": {
+            "source_refs": [
+              "fact-a-cdceb4c0af23d09c",
+              "fact-a-6d5e59d5b438ee89",
+              "fact-a-56f4582a9181ad7b",
+              "fact-a-d3054010ec50d2fa"
+            ],
+            "quote": "Die Grünlandflächen sind jährlich mind. einmal während der Vegetationsperiode (Hauptnutzung bis spätestens 15.11.) zu mähen oder durch Hüteschafhaltung zu beweiden.",
+            "source_span": {
+              "start": 0,
+              "end": 164
+            },
+            "parent_source_refs": [
+              "a-2756655193389913"
+            ]
+          }
+        }
+      ],
       "reconciled_prior_facts": 0,
       "residual_spans": [],
       "coverage_note": "Atomare Teilrekonstruktion; nicht erfasste Ausnahmen und Verweise bleiben im Quellenbeleg maßgeblich. 'curated' kennzeichnet gezielt modellierte Regeln, keine rechtliche oder menschliche Freigabe."
+    },
+    "review": {
+      "status": "reviewed_structured",
+      "method": "source_reviewed_filter_reconciliation_v9",
+      "reviewer": "ChatGPT",
+      "reviewed_at": "2026-10-08",
+      "reason": "„Zu mähen oder durch Hüteschafhaltung zu beweiden“ ist eine ODER-Pflicht. Bisher wurden zwei unbedingte Tätigkeits-Pflichten gespeichert, ohne ODER-Regel. Vorbild ist die bereits korrekt modellierte K18-Auflage. Ein jährlicher Hauptnutzungstermin gilt für beide Alternativen. Rinder- und Mulchverbote bleiben unverändert.",
+      "input_sha256": "d522fd2054a549635825eb9bc501146d463669a83809a3b3e8f27eedd36fa273",
+      "scope": "Gezielte Prüfung der dokumentierten Tierattribute, Geltungsbereiche oder Alternativen an der eigenen Originalquelle. Keine pauschale Vollständigkeits- oder Förderfähigkeitsfreigabe."
     }
   },
   {
@@ -185456,7 +185654,10 @@
           "extraction": {
             "method": "reviewed_v3",
             "confidence": "high"
-          }
+          },
+          "animal_types": [
+            "fish"
+          ]
         },
         {
           "id": "fact-0bcaaa658bc0880c",
@@ -185492,7 +185693,10 @@
             "method": "reviewed_v3",
             "confidence": "high"
           },
-          "value": true
+          "value": true,
+          "animal_types": [
+            "fish"
+          ]
         }
       ],
       "rules": [
@@ -185533,11 +185737,12 @@
     },
     "review": {
       "status": "reviewed_structured",
-      "method": "individual_text_review_v3",
+      "method": "source_reviewed_filter_reconciliation_v9",
       "reviewer": "ChatGPT",
-      "reviewed_at": "2026-10-07",
-      "reason": "Fischbesatz ist nur naturschutzzieldienlich zulässig; keine allgemeine Besatzfreiheit und kein numerischer Mindest- oder Höchstbestand.",
-      "input_sha256": "b8ed32fb81a84559d242827d3719d4cc9c1a53641c8dff952bae45ce6d797656"
+      "reviewed_at": "2026-10-08",
+      "reason": "Der vorhandene, geprüfte Originalfakt benennt Fischbesatz ausdrücklich. OANI erkennt die fachliche Kategorie bereits; die Tierart fehlt jedoch im für den normalen Tierfilter vorgesehenen Datenfeld. animal_types am identischen Fakt ergänzen. Bedingte Erlaubnis und Naturschutzziel bleiben unverändert.",
+      "input_sha256": "b8ed32fb81a84559d242827d3719d4cc9c1a53641c8dff952bae45ce6d797656",
+      "scope": "Gezielte Prüfung der dokumentierten Tierattribute, Geltungsbereiche oder Alternativen an der eigenen Originalquelle. Keine pauschale Vollständigkeits- oder Förderfähigkeitsfreigabe."
     }
   },
   {
@@ -187820,12 +188025,18 @@
               "a-0647139cfa0f1af4"
             ],
             "alignment_coverage": 1.0,
-            "locator_status": "aligned_source_lines"
+            "locator_status": "aligned_source_lines",
+            "context_source_refs": [
+              "a-0720255c983fb14b"
+            ]
           },
           "extraction": {
             "method": "reviewed_v3",
             "confidence": "high"
-          }
+          },
+          "animal_types": [
+            "fish"
+          ]
         }
       ],
       "rules": [],
@@ -187840,11 +188051,12 @@
     },
     "review": {
       "status": "reviewed_structured",
-      "method": "individual_text_review_v3",
+      "method": "source_reviewed_filter_reconciliation_v9",
       "reviewer": "ChatGPT",
-      "reviewed_at": "2026-10-07",
-      "reason": "Einzeln geprüft: Verbot zu „Teich düngen“ ist im Wortlaut belegt; Modalität und Geltungsbereich werden erhalten.",
-      "input_sha256": "55056f7a4b6b8137a02553985d4c7a2e3b79237de9b26096bf2352ff976988eb"
+      "reviewed_at": "2026-10-08",
+      "reason": "Das Fütterungsverbot steht im unmittelbaren, ausschließlich H45 zugeordneten Abschnitt zum vollständigen Nutzungsverzicht in Teichen. Der vorhandene geprüfte Fakt bezeichnet bereits „Fische füttern“, hatte aber kein strukturiertes Tierattribut. fish und der konkrete Abschnittsbeleg werden ergänzt, damit Tierart Fisch UND Verbot UND Bezug Fische füttern genau diesen Fakt findet. Das einzelne Verbotszitat wiederholt die Tierart nicht; die Zuordnung beruht ausdrücklich auf diesem unmittelbaren Teichkontext. Die bestehende Nichtzuordnung zu positivem OANI bleibt erhalten.",
+      "input_sha256": "55056f7a4b6b8137a02553985d4c7a2e3b79237de9b26096bf2352ff976988eb",
+      "scope": "Gezielte Prüfung der dokumentierten Tierattribute, Geltungsbereiche oder Alternativen an der eigenen Originalquelle. Keine pauschale Vollständigkeits- oder Förderfähigkeitsfreigabe."
     }
   },
   {
@@ -318143,7 +318355,7 @@
         "context": "Flächenäquivalent eines Baumes bei Streuobst-Sanktionsberechnung",
         "origin": "pdf_assignment_audit_v5",
         "fact_id": "fact-v5-byh-bab1164fb51101cf",
-        "modality": "obligation",
+        "modality": "definition",
         "source_refs": [
           "fact-a-68c81afadfb40b32"
         ],
@@ -318156,6 +318368,13 @@
           "topic": "funding_reductions",
           "property": "area_size",
           "object": "orchard_tree"
+        },
+        "applies_to": {
+          "measure_codes": [
+            "B57",
+            "H28",
+            "W07"
+          ]
         }
       }
     ],
@@ -318177,7 +318396,7 @@
             }
           },
           "operator": "eq",
-          "modality": "obligation",
+          "modality": "definition",
           "dimension": "area",
           "scope": {
             "basis": "ein beantragter Streuobstbaum bei B57/H28/W07; nur Sanktionsberechnung"
@@ -318203,6 +318422,13 @@
           "extraction": {
             "method": "pdf_assignment_audit_v5",
             "confidence": "high"
+          },
+          "applies_to": {
+            "measure_codes": [
+              "B57",
+              "H28",
+              "W07"
+            ]
           }
         }
       ],
@@ -318218,11 +318444,12 @@
     },
     "review": {
       "status": "reviewed_structured",
-      "method": "pdf_assignment_audit_v5",
+      "method": "source_reviewed_filter_reconciliation_v9",
       "reviewer": "ChatGPT",
       "reviewed_at": "2026-10-08",
-      "reason": "Quellenabschnitt vollständig und editionssicher zugeordnet. Dokument-/Verfahrenskontext; keine eigenständige Bewirtschaftungsauflage.",
-      "input_sha256": "191198c21f4fcac48dc99efd22f6c2ae68a644d2bda37364a032587d3c75529d"
+      "reason": "Das Flächenäquivalent ist laut Original nur eine Sanktionsberechnung für B57/H28/W07. Die freie scope.basis wurde beim Filtern nicht als Geltungsbegrenzung ausgewertet; dadurch traf Streuobstbaum zehn sachfremde Maßnahmen. Außerdem ist 0,01 ha eine Definition und keine Mindestfläche oder Bewirtschaftungspflicht.",
+      "input_sha256": "191198c21f4fcac48dc99efd22f6c2ae68a644d2bda37364a032587d3c75529d",
+      "scope": "Gezielte Prüfung der dokumentierten Tierattribute, Geltungsbereiche oder Alternativen an der eigenen Originalquelle. Keine pauschale Vollständigkeits- oder Förderfähigkeitsfreigabe."
     },
     "role": "source_context"
   },
@@ -327584,7 +327811,10 @@
           "extraction": {
             "method": "pdf_assignment_audit_v5",
             "confidence": "high"
-          }
+          },
+          "animal_types": [
+            "fish"
+          ]
         }
       ],
       "rules": [],
@@ -327599,11 +327829,12 @@
     },
     "review": {
       "status": "reviewed_structured",
-      "method": "pdf_assignment_audit_v5",
+      "method": "source_reviewed_filter_reconciliation_v9",
       "reviewer": "ChatGPT",
       "reviewed_at": "2026-10-08",
-      "reason": "Vollständige zusammengehörige Tabellenangabe der eigenen Ausgabe; keine Übernahme älterer Auflagen. Aus der fehlenden Detailbeschreibung kann keine vollständige Zulässigkeitsprüfung abgeleitet werden.",
-      "input_sha256": "b516bff2a0732598cbc28a598b81631a8361942d14900d3ef394d44bf5f6bf9e"
+      "reason": "Der vorhandene, geprüfte Originalfakt benennt Fischbesatz ausdrücklich. OANI erkennt die fachliche Kategorie bereits; die Tierart fehlt jedoch im für den normalen Tierfilter vorgesehenen Datenfeld. animal_types am identischen Fakt ergänzen. Bedingte Erlaubnis und Naturschutzziel bleiben unverändert.",
+      "input_sha256": "b516bff2a0732598cbc28a598b81631a8361942d14900d3ef394d44bf5f6bf9e",
+      "scope": "Gezielte Prüfung der dokumentierten Tierattribute, Geltungsbereiche oder Alternativen an der eigenen Originalquelle. Keine pauschale Vollständigkeits- oder Förderfähigkeitsfreigabe."
     }
   },
   {
@@ -327720,7 +327951,10 @@
           "extraction": {
             "method": "pdf_assignment_audit_v5",
             "confidence": "high"
-          }
+          },
+          "animal_types": [
+            "fish"
+          ]
         }
       ],
       "rules": [],
@@ -327735,11 +327969,12 @@
     },
     "review": {
       "status": "reviewed_structured",
-      "method": "pdf_assignment_audit_v5",
+      "method": "source_reviewed_filter_reconciliation_v9",
       "reviewer": "ChatGPT",
       "reviewed_at": "2026-10-08",
-      "reason": "Vollständige zusammengehörige Tabellenangabe der eigenen Ausgabe; keine Übernahme älterer Auflagen. Aus der fehlenden Detailbeschreibung kann keine vollständige Zulässigkeitsprüfung abgeleitet werden.",
-      "input_sha256": "242be3e87f2a64256cb19306ceaae8e9edfd191494fb2bfab32320644246a37d"
+      "reason": "Der vorhandene, geprüfte Originalfakt benennt Fischbesatz ausdrücklich. OANI erkennt die fachliche Kategorie bereits; die Tierart fehlt jedoch im für den normalen Tierfilter vorgesehenen Datenfeld. animal_types am identischen Fakt ergänzen. Bedingte Erlaubnis und Naturschutzziel bleiben unverändert.",
+      "input_sha256": "242be3e87f2a64256cb19306ceaae8e9edfd191494fb2bfab32320644246a37d",
+      "scope": "Gezielte Prüfung der dokumentierten Tierattribute, Geltungsbereiche oder Alternativen an der eigenen Originalquelle. Keine pauschale Vollständigkeits- oder Förderfähigkeitsfreigabe."
     }
   },
   {
@@ -327854,7 +328089,10 @@
           "extraction": {
             "method": "pdf_assignment_audit_v5",
             "confidence": "high"
-          }
+          },
+          "animal_types": [
+            "fish"
+          ]
         }
       ],
       "rules": [],
@@ -327869,11 +328107,12 @@
     },
     "review": {
       "status": "reviewed_structured",
-      "method": "pdf_assignment_audit_v5",
+      "method": "source_reviewed_filter_reconciliation_v9",
       "reviewer": "ChatGPT",
       "reviewed_at": "2026-10-08",
-      "reason": "Vollständige zusammengehörige Tabellenangabe der eigenen Ausgabe; keine Übernahme älterer Auflagen. Aus der fehlenden Detailbeschreibung kann keine vollständige Zulässigkeitsprüfung abgeleitet werden.",
-      "input_sha256": "f2c2b7f95ad140498f73713c8d29a6a1eeb6303ed1717608ced92de1fd6718c9"
+      "reason": "Der vorhandene, geprüfte Originalfakt benennt Fischbesatz ausdrücklich. OANI erkennt die fachliche Kategorie bereits; die Tierart fehlt jedoch im für den normalen Tierfilter vorgesehenen Datenfeld. animal_types am identischen Fakt ergänzen. Bedingte Erlaubnis und Naturschutzziel bleiben unverändert.",
+      "input_sha256": "f2c2b7f95ad140498f73713c8d29a6a1eeb6303ed1717608ced92de1fd6718c9",
+      "scope": "Gezielte Prüfung der dokumentierten Tierattribute, Geltungsbereiche oder Alternativen an der eigenen Originalquelle. Keine pauschale Vollständigkeits- oder Förderfähigkeitsfreigabe."
     }
   },
   {

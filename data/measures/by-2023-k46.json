@@ -205,7 +205,8 @@
     {
       "scheme": "jrc_csp",
       "class_ids": [
-        "jrc-csp:ARAB"
+        "jrc-csp:ARAB",
+        "jrc-csp:HORT"
       ],
       "status": "proposed",
       "rationale": "Vorschlag aus ausdrücklich belegten Flächen- oder Tierkategorien. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet.",
@@ -222,6 +223,14 @@
           ],
           "evidence_selection": "explicit_category_source",
           "rationale": "Belegter Anwendungsbereich der vorhandenen CAPRI-Zuordnung, in die JRC-CSP-Kategorie übertragen."
+        },
+        {
+          "class_id": "jrc-csp:HORT",
+          "source_refs": [
+            "a-816e989d43b450a9"
+          ],
+          "evidence_selection": "explicit_category_source",
+          "rationale": "Feldgemüse ist ausdrücklich eine förderfähige Reihenkultur für Streifen-/Direktsaat. Das ist eine Fördervariante und keine allgemeine Antragsteller-Ausnahme."
         }
       ],
       "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",

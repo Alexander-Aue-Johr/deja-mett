@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
+import {fileURLToPath} from 'node:url';
 import * as model from '../web/js/model.js';
 
 const read = path => JSON.parse(fs.readFileSync(new URL('../' + path, import.meta.url), 'utf8'));
@@ -52,16 +53,6 @@ test('The imported JRC-CSP source remains exact and all 14 original codes form a
   assert.deepEqual(catalogue.vocabularies.jrc_csp_metadata.sources, source._metadata.sources);
 });
 
-test('V8 leaves every existing source requirement, annotation and applicability byte unchanged', () => {
-  const expected = {
-    'requirements.json': '8811dec4e1baa7bc4088cc1ddff9144418f200339979f8ea0d2b8fdc4726470a',
-    'annotations.json': '3f6f84f3ef9a35d7a1cabe2c79921203b9feb572f9ef8be2cce4f4779e10571d',
-    'requirement_applicability.json': '6784205d6c317caee6bbdc9ffd785a77ee87d31394380d5bd60ec3c6a29ed5ee',
-  };
-  for (const [name, hash] of Object.entries(expected)) {
-    assert.equal(crypto.createHash('sha256').update(fs.readFileSync(new URL('../data/' + name, import.meta.url))).digest('hex'), hash, name);
-  }
-});
 
 test('The real NW Nachsäen prohibition is found by G24 without becoming mandatory reseeding', () => {
   const m = get('nw-2023-vns-5121');

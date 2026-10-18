@@ -110,6 +110,43 @@ def fact_species(fact, requirement):
             values.update(species_from_text(' '.join(c.get('animal_labels', []))))
     return sorted(values)
 
+def typed_fact_species(fact, requirement):
+    """V9 opt-in: read typed species on this fact, never a sibling's animals.
+
+    The legacy resolver is deliberately retained as the V8 default. Source
+    quotes and broad requirement/measure animal lists are not additional
+    extraction inputs here: an exception or prohibition elsewhere must not
+    lend this fact an animal category.
+    """
+    values = set(fact_species(fact, requirement))
+    aliases = {'buffalo': 'water_buffalo', 'camel': 'camelid'}
+
+    def collect(value):
+        if isinstance(value, str):
+            value = value.strip()
+            canonical = aliases.get(value, value)
+            if canonical in SPECIES_LABELS:
+                values.add(canonical)
+            values.update(species_from_text(value))
+        elif isinstance(value, dict):
+            for key in ('id', 'label'):
+                collect(value.get(key))
+        elif isinstance(value, (list, tuple)):
+            for item in value:
+                collect(item)
+
+    def typed_fields(record):
+        for key in ('animal_types', 'animal_labels', 'animals'):
+            collect(record.get(key))
+
+    typed_fields(fact)
+    for key in ('organism', 'species', 'animal_type'):
+        collect((fact.get('scope') or {}).get(key))
+    for constraint in requirement.get('constraints', []):
+        if fact.get('id') is not None and constraint.get('fact_id') == fact['id']:
+            typed_fields(constraint)
+    return sorted(values)
+
 def term(kind, id_, label):
     return {'id': kind + ':' + id_, 'label': label}
 
@@ -148,7 +185,7 @@ ACTION_PATTERNS = [
     ('organic_management',r'^ökologisch bewirtschaften$'),
 ]
 
-def fact_terms(fact, requirement, vocabulary):
+def fact_terms(fact, requirement, vocabulary, *, species_resolver=fact_species):
     label = fact.get('subject', {}).get('label', '')
     profile = fact.get('subject', {}).get('normalized', {})
     result = {}
@@ -165,7 +202,7 @@ def fact_terms(fact, requirement, vocabulary):
     objects = {row['id']: row['label'] for row in vocabulary.get('subject_model', {}).get('objects', [])}
     if profile.get('object') in objects:
         result['object'] = [term('object', profile['object'], objects[profile['object']])]
-    species = fact_species(fact, requirement)
+    species = species_resolver(fact, requirement)
     if species:
         result['species'] = [term('species', key, SPECIES_LABELS[key]) for key in species]
     methods = []
@@ -223,9 +260,9 @@ CSP_SPECIES = {'SHGT': {'sheep','mother_sheep','goat','mother_goat'}, 'DCOW': {'
 
 CAPRI_SPECIES = {'CATT':{'cattle','dairy_cow','suckler_cow'},'SHEP':{'sheep','mother_sheep'},'GOAT':{'goat','mother_goat'},'BUFF':{'water_buffalo'},'EUQI':{'horse','donkey'},'ANIT':set(SPECIES_LABELS)}
 
-def category_fact_matches(code, fact, requirement, scheme):
+def category_fact_matches(code, fact, requirement, scheme, *, species_resolver=fact_species):
     label = fact['subject']['label'].lower(); profile = fact['subject'].get('normalized', {})
-    topic = profile.get('topic'); species = set(fact_species(fact, requirement))
+    topic = profile.get('topic'); species = set(species_resolver(fact, requirement))
     if re.search(r'förderfolge|rückforder|sanktion|prämien|zuwendung|zahlungs|auszahl|antrags|antragsteller', label):
         return False
     allowed_species = (CSP_SPECIES if scheme == 'jrc_csp' else CAPRI_SPECIES).get(code)
@@ -264,10 +301,10 @@ EXCLUDED_FACTS = {
     'fact-e581647f7d494dd6': 'Ein schon bestehendes Ausbringungsverbot ist Voraussetzung einer FNN-Kennzeichnung; der Beleg setzt kein neues Ausbringungsverbot.',
 }
 
-def fact_indexable(fact, requirement):
+def fact_indexable(fact, requirement, *, reviewed_fact_ids=frozenset()):
     if fact.get('id') in EXCLUDED_FACTS:
         return False, EXCLUDED_FACTS[fact['id']]
     reviewed=requirement.get('review',{}).get('status') in {'reviewed_structured','reviewed_ambiguous'}
-    if fact.get('kind')=='action' and fact.get('extraction',{}).get('method')=='pattern' and not reviewed and fact.get('id') not in REVIEWED_PATTERN_ACTIONS:
+    if fact.get('kind')=='action' and fact.get('extraction',{}).get('method')=='pattern' and not reviewed and fact.get('id') not in REVIEWED_PATTERN_ACTIONS and fact.get('id') not in reviewed_fact_ids:
         return False, 'Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.'
     return True, ''

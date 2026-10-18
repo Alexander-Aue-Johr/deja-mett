@@ -144,10 +144,11 @@
     {
       "scheme": "capri",
       "class_ids": [
-        "capri:landuse_aggregate:GRAS"
+        "capri:landuse_aggregate:GRAS",
+        "capri:regio_row:SHEP"
       ],
       "status": "proposed",
-      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Grünland. Die extensive Grünlandbewirtschaftung verlangt Mineraldüngerverzicht und einen maximalen jährlichen betrieblichen Viehbesatz je Hauptfutterfläche. Verwendet wird der allgemeine LandUseAgg-Code GRAS; daraus wird kein rechtlicher Dauergrünlandstatus abgeleitet.",
+      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Grünland. Die extensive Grünlandbewirtschaftung verlangt Mineraldüngerverzicht und einen maximalen jährlichen betrieblichen Viehbesatz je Hauptfutterfläche. Verwendet wird der allgemeine LandUseAgg-Code GRAS; daraus wird kein rechtlicher Dauergrünlandstatus abgeleitet. V9: Die Quelle nennt förderfähige Sommerweiden für Wanderschafe ausdrücklich als zulässige Flächenvariante. Die Zuordnung bezeichnet den belegten Anwendungsbereich; sie behauptet keinen verpflichtenden Schafbestand.",
       "evidence_by_class": [
         {
           "class_id": "capri:landuse_aggregate:GRAS",
@@ -155,6 +156,14 @@
           "source_refs": [
             "a-63f13afc48acf589"
           ]
+        },
+        {
+          "class_id": "capri:regio_row:SHEP",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "a-559a53d678dc6248"
+          ],
+          "rationale": "Die Quelle nennt förderfähige Sommerweiden für Wanderschafe ausdrücklich als zulässige Flächenvariante. Die Zuordnung bezeichnet den belegten Anwendungsbereich; sie behauptet keinen verpflichtenden Schafbestand."
         }
       ],
       "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
@@ -163,7 +172,8 @@
       "rule_kind": "current_code",
       "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
       "source_refs": [
-        "a-63f13afc48acf589"
+        "a-63f13afc48acf589",
+        "a-559a53d678dc6248"
       ]
     },
     {
@@ -206,11 +216,13 @@
     {
       "scheme": "jrc_csp",
       "class_ids": [
-        "jrc-csp:GRAS"
+        "jrc-csp:GRAS",
+        "jrc-csp:SHGT"
       ],
       "status": "proposed",
       "rationale": "Vorschlag aus ausdrücklich belegten Flächen- oder Tierkategorien. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet.",
       "source_refs": [
+        "a-559a53d678dc6248",
         "a-63f13afc48acf589"
       ],
       "evidence_by_class": [
@@ -221,6 +233,14 @@
           ],
           "evidence_selection": "explicit_category_source",
           "rationale": "Belegter Anwendungsbereich der vorhandenen CAPRI-Zuordnung, in die JRC-CSP-Kategorie übertragen."
+        },
+        {
+          "class_id": "jrc-csp:SHGT",
+          "source_refs": [
+            "a-559a53d678dc6248"
+          ],
+          "evidence_selection": "explicit_category_source",
+          "rationale": "Belegter Anwendungsbereich der vorhandenen CAPRI-Zuordnung, in die JRC-CSP-Kategorie übertragen. Die Quelle nennt förderfähige Sommerweiden für Wanderschafe ausdrücklich als zulässige Flächenvariante. Die Zuordnung bezeichnet den belegten Anwendungsbereich; sie behauptet keinen verpflichtenden Schafbestand."
         }
       ],
       "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
@@ -231,7 +251,7 @@
   ],
   "animal_source_refs": {
     "sheep": [
-      "a-359a1bc5576ffc0b"
+      "a-559a53d678dc6248"
     ]
   },
   "status": "recorded"

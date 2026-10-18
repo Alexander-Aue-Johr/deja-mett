@@ -165,6 +165,44 @@ def fact_species(fact, requirement):
     return sorted(values)
 
 
+def typed_fact_species(fact, requirement):
+    """V9 opt-in: read typed species on this fact, never a sibling's animals.
+
+    The legacy resolver is deliberately retained as the V8 default. Source
+    quotes and broad requirement/measure animal lists are not additional
+    extraction inputs here: an exception or prohibition elsewhere must not
+    lend this fact an animal category.
+    """
+    values = set(fact_species(fact, requirement))
+    aliases = {'buffalo': 'water_buffalo', 'camel': 'camelid'}
+
+    def collect(value):
+        if isinstance(value, str):
+            value = value.strip()
+            canonical = aliases.get(value, value)
+            if canonical in SPECIES_LABELS:
+                values.add(canonical)
+            values.update(species_from_text(value))
+        elif isinstance(value, dict):
+            for key in ('id', 'label'):
+                collect(value.get(key))
+        elif isinstance(value, (list, tuple)):
+            for item in value:
+                collect(item)
+
+    def typed_fields(record):
+        for key in ('animal_types', 'animal_labels', 'animals'):
+            collect(record.get(key))
+
+    typed_fields(fact)
+    for key in ('organism', 'species', 'animal_type'):
+        collect((fact.get('scope') or {}).get(key))
+    for constraint in requirement.get('constraints', []):
+        if fact.get('id') is not None and constraint.get('fact_id') == fact['id']:
+            typed_fields(constraint)
+    return sorted(values)
+
+
 def term(kind, id_, label):
     return {'id': kind + ':' + id_, 'label': label}
 
@@ -205,7 +243,7 @@ ACTION_PATTERNS = [
 ]
 
 
-def fact_terms(fact, requirement, vocabulary):
+def fact_terms(fact, requirement, vocabulary, *, species_resolver=fact_species):
     label = fact.get('subject', {}).get('label', '')
     profile = fact.get('subject', {}).get('normalized', {})
     result = {}
@@ -222,7 +260,7 @@ def fact_terms(fact, requirement, vocabulary):
     objects = {row['id']: row['label'] for row in vocabulary.get('subject_model', {}).get('objects', [])}
     if profile.get('object') in objects:
         result['object'] = [term('object', profile['object'], objects[profile['object']])]
-    species = fact_species(fact, requirement)
+    species = species_resolver(fact, requirement)
     if species:
         result['species'] = [term('species', key, SPECIES_LABELS[key]) for key in species]
     methods = []
@@ -279,9 +317,9 @@ CSP_SPECIES = {'SHGT': {'sheep','mother_sheep','goat','mother_goat'}, 'DCOW': {'
 CAPRI_SPECIES = {'CATT':{'cattle','dairy_cow','suckler_cow'},'SHEP':{'sheep','mother_sheep'},'GOAT':{'goat','mother_goat'},'BUFF':{'water_buffalo'},'EUQI':{'horse','donkey'},'ANIT':set(SPECIES_LABELS)}
 
 
-def category_fact_matches(code, fact, requirement, scheme):
+def category_fact_matches(code, fact, requirement, scheme, *, species_resolver=fact_species):
     label = fact['subject']['label'].lower(); profile = fact['subject'].get('normalized', {})
-    topic = profile.get('topic'); species = set(fact_species(fact, requirement))
+    topic = profile.get('topic'); species = set(species_resolver(fact, requirement))
     if re.search(r'förderfolge|rückforder|sanktion|prämien|zuwendung|zahlungs|auszahl|antrags|antragsteller', label):
         return False
     allowed_species = (CSP_SPECIES if scheme == 'jrc_csp' else CAPRI_SPECIES).get(code)
@@ -390,11 +428,11 @@ EXCLUDED_FACTS = {
 }
 
 
-def fact_indexable(fact, requirement):
+def fact_indexable(fact, requirement, *, reviewed_fact_ids=frozenset()):
     if fact.get('id') in EXCLUDED_FACTS:
         return False, EXCLUDED_FACTS[fact['id']]
     reviewed=requirement.get('review',{}).get('status') in {'reviewed_structured','reviewed_ambiguous'}
-    if fact.get('kind')=='action' and fact.get('extraction',{}).get('method')=='pattern' and not reviewed and fact.get('id') not in REVIEWED_PATTERN_ACTIONS:
+    if fact.get('kind')=='action' and fact.get('extraction',{}).get('method')=='pattern' and not reviewed and fact.get('id') not in REVIEWED_PATTERN_ACTIONS and fact.get('id') not in reviewed_fact_ids:
         return False, 'Ungeprüfter älterer Pattern-Aktionsfakt: keine neue Modalitätsbehauptung ohne konkrete Einzelprüfung des Tätigkeitsbezugs.'
     return True, ''
 
@@ -409,7 +447,8 @@ def classification_evidence(measure, scheme, class_id):
     return []
 
 
-def csp_classification(measure, reqs, scopes, annotations):
+def csp_classification(measure, reqs, scopes, annotations, *, species_resolver=fact_species,
+                       reviewed_fact_ids=frozenset(), csp_additions=None):
     """Conservative category crosswalk; source-list aliases are not rules."""
     by_code = collections.defaultdict(set); species_by_code = collections.defaultdict(set)
     reasons = collections.defaultdict(set)
@@ -437,12 +476,12 @@ def csp_classification(measure, reqs, scopes, annotations):
         if not active(req) or scopes.get((measure['id'],rid)) not in {'direct','parent'}:
             continue
         for fact in req.get('structured',{}).get('facts',[]):
-            if not fact_applies(fact,measure) or not fact_indexable(fact,req)[0] or fact.get('modality') not in {'obligation','permission','definition'}:
+            if not fact_applies(fact,measure) or not fact_indexable(fact,req,reviewed_fact_ids=reviewed_fact_ids)[0] or fact.get('modality') not in {'obligation','permission','definition'}:
                 continue
             topic = fact.get('subject',{}).get('normalized',{}).get('topic')
             if topic not in {'livestock_husbandry','grazing','pond_management'}:
                 continue
-            species = set(fact_species(fact,req))
+            species = set(species_resolver(fact,req))
             for code, allowed in CSP_SPECIES.items():
                 found = species & allowed
                 if found:
@@ -455,6 +494,19 @@ def csp_classification(measure, reqs, scopes, annotations):
         for code, pattern in [('ARAB',r'acker'),('GRAS',r'grünland'),('HORT',r'gemüse|gärtner|gartenbau'),('VINE',r'wein|reb'),('ORCH',r'obst')]:
             if re.search(pattern,label,re.I):
                 add(code,payment.get('source_refs',[]),'Die Fördervariante benennt diese konkrete Flächennutzung.')
+    # Optional, individually reviewed category evidence supplied by a later
+    # migration. These are applicability assignments, not activity obligations.
+    for entry in (csp_additions or {}).get(measure['id'], []):
+        code = entry['code']
+        if code not in CSP_CODES:
+            raise ValueError('Unknown reviewed JRC-CSP addition: '+str(code))
+        species = [{'buffalo':'water_buffalo','camel':'camelid'}.get(v,v)
+                   for v in entry.get('species', [])]
+        if any(v not in SPECIES_LABELS for v in species):
+            raise ValueError('Unknown species in reviewed JRC-CSP addition: '+str(code))
+        if species and any(v not in CSP_SPECIES.get(code, set()) for v in species):
+            raise ValueError('Species outside reviewed JRC-CSP category: '+str(code))
+        add(code, entry.get('source_refs', []), entry['reason'], species)
     class_ids = ['jrc-csp:'+c for c in sorted(by_code)]
     unresolved = []
     if 'CATT' in capri_codes and not ({'DCOW','OCAT'} & set(by_code)):
@@ -482,11 +534,16 @@ def csp_classification(measure, reqs, scopes, annotations):
     return classification, species_by_code
 
 
-def build_extensions(root=ROOT, source_path=None):
+def build_extensions(root=ROOT, source_path=None, *, expected_requirements_sha256=REQUIREMENTS_V7_SHA256,
+                     species_resolver=fact_species, reviewed_fact_ids=frozenset(), csp_additions=None):
     root = Path(root); base=root/'data'
     req_bytes=(base/'requirements.json').read_bytes()
-    if hashlib.sha256(req_bytes).hexdigest() != REQUIREMENTS_V7_SHA256:
-        raise ValueError('V7 requirements changed: refusing to regenerate a source-frozen classification migration')
+    requirements_sha256=hashlib.sha256(req_bytes).hexdigest()
+    if requirements_sha256 != expected_requirements_sha256:
+        if expected_requirements_sha256 == REQUIREMENTS_V7_SHA256:
+            raise ValueError('V7 requirements changed: refusing to regenerate a source-frozen classification migration')
+        raise ValueError('Requirements differ from the explicitly reviewed SHA256: refusing classification generation')
+    reviewed_fact_ids=frozenset(reviewed_fact_ids)
     req_list=load(base/'requirements.json'); reqs={r['id']:r for r in req_list}
     vocabulary=original_vocabulary(load(base/'vocabularies.json'))
     measures=[original_measure(load(p)) for p in sorted((base/'measures').glob('*.json'))]
@@ -516,7 +573,7 @@ def build_extensions(root=ROOT, source_path=None):
         facets=related_facts(requirement,fid) if fact else []
         facets=[id_ for id_ in facets if fact_applies(next(f for f in requirement['structured']['facts'] if f['id']==id_),measure)]
         # Roles stay on source facts. Terms add retrieval concepts, never claims.
-        terms=terms if terms is not None else fact_terms(fact,requirement,vocabulary) if fact else {}
+        terms=terms if terms is not None else fact_terms(fact,requirement,vocabulary,species_resolver=species_resolver) if fact else {}
         allowed_species=(CSP_SPECIES if scheme=='jrc_csp' else CAPRI_SPECIES if scheme=='capri' else {}).get(class_id.rsplit(':',1)[-1])
         if allowed_species is not None and terms.get('species'):
             terms=copy.deepcopy(terms)
@@ -544,7 +601,8 @@ def build_extensions(root=ROOT, source_path=None):
                     evidence += linked.get('evidence',{}).get('source_refs',[])
         item['source_refs'] += [a for a in evidence if a in anns and not anns[a].get('historical_only')]
     for measure in measures:
-        csp,species=csp_classification(measure,reqs,scopes,anns)
+        csp,species=csp_classification(measure,reqs,scopes,anns,species_resolver=species_resolver,
+                                       reviewed_fact_ids=reviewed_fact_ids,csp_additions=csp_additions)
         measure['classifications'].append(csp)
         for code, values in species.items():
             if values:
@@ -561,13 +619,13 @@ def build_extensions(root=ROOT, source_path=None):
             for fact in req.get('structured',{}).get('facts',[]):
                 if not fact_applies(fact,measure):
                     continue
-                indexable,reason=fact_indexable(fact,req)
+                indexable,reason=fact_indexable(fact,req,reviewed_fact_ids=reviewed_fact_ids)
                 if not indexable:
                     skipped_facts[fact['id']]={'requirement_id':rid,'fact_id':fact['id'],'reason':reason,'source_refs':fact.get('evidence',{}).get('source_refs',[])}
                     continue
                 for scheme,cid in classes:
                     code=cid.rsplit(':',1)[-1]
-                    matches=jrc_fact_matches(code,fact,req) if scheme=='jrc' else category_fact_matches(code,fact,req,scheme)
+                    matches=jrc_fact_matches(code,fact,req) if scheme=='jrc' else category_fact_matches(code,fact,req,scheme,species_resolver=species_resolver)
                     if matches:
                         add(scheme,cid,measure,req,fact,refs=classification_evidence(measure,scheme,cid),
                             rationale='Fachlich passender Einzelfakt im ausdrücklich direkten oder unmittelbaren Eltern-Kontext der Maßnahme; die ursprüngliche Modalität bleibt erhalten.')
@@ -584,7 +642,7 @@ def build_extensions(root=ROOT, source_path=None):
     model={'schema_version':'1.0.0','method':METHOD,
            'scope_note':'Quellengebundene Auflagenbezüge ergänzen die Hauptklassifikationen. Die Codes und ursprünglichen Fakten werden nicht umgedeutet; Modalität und Logik ergeben sich aus dem referenzierten Fakt und Regelkontext.',
            'assertions':items}
-    report={'method':METHOD,'requirements_sha256':REQUIREMENTS_V7_SHA256,'source_list_sha256':hashlib.sha256(source_bytes).hexdigest(),
+    report={'method':METHOD,'requirements_sha256':requirements_sha256,'source_list_sha256':hashlib.sha256(source_bytes).hexdigest(),
             'requirements_unchanged':True,'existing_classifications_unchanged':True,'original_capri_jrc_vocabulary_unchanged':True,
             'source_list_codes':len(rows),'assertions':len(items),'by_scheme':dict(collections.Counter(x['scheme'] for x in items)),
             'fact_bound_assertions':sum('fact_id' in x for x in items),

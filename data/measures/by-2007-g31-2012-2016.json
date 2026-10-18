@@ -26,18 +26,115 @@
   ],
   "classifications": [
     {
-      "scheme": "jrc_csp",
-      "class_ids": [],
-      "status": "unresolved",
-      "rationale": "Noch keine hinreichend konkrete Kategorie aus den vorhandenen Belegen ableitbar. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet.",
+      "scheme": "capri",
+      "class_ids": [
+        "capri:landuse_aggregate:GRAS",
+        "capri:regio_row:SHEP",
+        "capri:regio_row:GOAT",
+        "capri:regio_row:CATT",
+        "capri:regio_row:EUQI"
+      ],
+      "status": "proposed",
+      "rationale": "V9: Die eigene Ausgabe benennt Schafe, Ziegen, Rinder oder Pferde ausdrücklich. Vorhandenes fact.animal_types wurde vom V8-Generator übergangen. Grünland und die konkret belegten Tiergruppen ergänzen; keine Vermischung mit der separaten Ausgabe 2012.",
+      "evidence_by_class": [
+        {
+          "class_id": "capri:landuse_aggregate:GRAS",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "audit-v5-byh-a-bba64e7edd7c97ce"
+          ],
+          "rationale": "Die eigene Ausgabe benennt Schafe, Ziegen, Rinder oder Pferde ausdrücklich. Vorhandenes fact.animal_types wurde vom V8-Generator übergangen. Grünland und die konkret belegten Tiergruppen ergänzen; keine Vermischung mit der separaten Ausgabe 2012."
+        },
+        {
+          "class_id": "capri:regio_row:SHEP",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "audit-v5-byh-a-bba64e7edd7c97ce"
+          ],
+          "rationale": "Die eigene Ausgabe benennt Schafe, Ziegen, Rinder oder Pferde ausdrücklich. Vorhandenes fact.animal_types wurde vom V8-Generator übergangen. Grünland und die konkret belegten Tiergruppen ergänzen; keine Vermischung mit der separaten Ausgabe 2012."
+        },
+        {
+          "class_id": "capri:regio_row:GOAT",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "audit-v5-byh-a-bba64e7edd7c97ce"
+          ],
+          "rationale": "Die eigene Ausgabe benennt Schafe, Ziegen, Rinder oder Pferde ausdrücklich. Vorhandenes fact.animal_types wurde vom V8-Generator übergangen. Grünland und die konkret belegten Tiergruppen ergänzen; keine Vermischung mit der separaten Ausgabe 2012."
+        },
+        {
+          "class_id": "capri:regio_row:CATT",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "audit-v5-byh-a-bba64e7edd7c97ce"
+          ],
+          "rationale": "Die eigene Ausgabe benennt Schafe, Ziegen, Rinder oder Pferde ausdrücklich. Vorhandenes fact.animal_types wurde vom V8-Generator übergangen. Grünland und die konkret belegten Tiergruppen ergänzen; keine Vermischung mit der separaten Ausgabe 2012."
+        },
+        {
+          "class_id": "capri:regio_row:EUQI",
+          "evidence_selection": "targeted_source_clause",
+          "source_refs": [
+            "audit-v5-byh-a-bba64e7edd7c97ce"
+          ],
+          "rationale": "Die eigene Ausgabe benennt Schafe, Ziegen, Rinder oder Pferde ausdrücklich. Vorhandenes fact.animal_types wurde vom V8-Generator übergangen. Grünland und die konkret belegten Tiergruppen ergänzen; keine Vermischung mit der separaten Ausgabe 2012."
+        }
+      ],
+      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
+      "method": "source_reviewed_filter_reconciliation_v9",
+      "rule_kind": "source_category",
+      "scope": "Belegter Fördergegenstand oder ausdrücklich benannte Fördervariante der eigenen Ausgabe; keine neue Bewirtschaftungsverpflichtung.",
       "source_refs": [
         "audit-v5-byh-a-bba64e7edd7c97ce"
+      ]
+    },
+    {
+      "scheme": "jrc_csp",
+      "class_ids": [
+        "jrc-csp:GRAS",
+        "jrc-csp:OANI",
+        "jrc-csp:SHGT"
       ],
-      "evidence_by_class": [],
+      "status": "proposed",
+      "rationale": "Vorschlag aus ausdrücklich belegten Flächen- oder Tierkategorien. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet. Rinder sind belegt; eine Unterscheidung zwischen Milchkühen und anderen Rindern ist nicht belegt.",
+      "source_refs": [
+        "audit-v5-byh-a-bba64e7edd7c97ce",
+        "fact-a-5aea8b24f6f8deb8"
+      ],
+      "evidence_by_class": [
+        {
+          "class_id": "jrc-csp:GRAS",
+          "source_refs": [
+            "audit-v5-byh-a-bba64e7edd7c97ce"
+          ],
+          "evidence_selection": "explicit_category_source",
+          "rationale": "Belegter Anwendungsbereich der vorhandenen CAPRI-Zuordnung, in die JRC-CSP-Kategorie übertragen. Die editionsgenaue Übersicht 2012–2016 auf doc-03 S.43 belegt durch eigene Tabellenzeile und Biotopspalte die Kategorie. Die leere Klassifikation war eine Erfassungslücke; es werden keine Detailauflagen einer anderen Fassung übernommen. Die eigene Ausgabe benennt Schafe, Ziegen, Rinder oder Pferde ausdrücklich. Vorhandenes fact.animal_types wurde vom V8-Generator übergangen. Grünland und die konkret belegten Tiergruppen ergänzen; keine Vermischung mit der separaten Ausgabe 2012."
+        },
+        {
+          "class_id": "jrc-csp:OANI",
+          "source_refs": [
+            "audit-v5-byh-a-bba64e7edd7c97ce",
+            "fact-a-5aea8b24f6f8deb8"
+          ],
+          "evidence_selection": "explicit_category_source",
+          "rationale": "Belegter Anwendungsbereich der vorhandenen CAPRI-Zuordnung, in die JRC-CSP-Kategorie übertragen. Die eigene Ausgabe benennt Schafe, Ziegen, Rinder oder Pferde ausdrücklich. Vorhandenes fact.animal_types wurde vom V8-Generator übergangen. Grünland und die konkret belegten Tiergruppen ergänzen; keine Vermischung mit der separaten Ausgabe 2012. Konkrete Tierart in einer maßnahmenbezogenen Haltungs-, Besatz- oder Nutzungsvorgabe."
+        },
+        {
+          "class_id": "jrc-csp:SHGT",
+          "source_refs": [
+            "audit-v5-byh-a-bba64e7edd7c97ce",
+            "fact-a-5aea8b24f6f8deb8"
+          ],
+          "evidence_selection": "explicit_category_source",
+          "rationale": "Belegter Anwendungsbereich der vorhandenen CAPRI-Zuordnung, in die JRC-CSP-Kategorie übertragen. Die eigene Ausgabe benennt Schafe, Ziegen, Rinder oder Pferde ausdrücklich. Vorhandenes fact.animal_types wurde vom V8-Generator übergangen. Grünland und die konkret belegten Tiergruppen ergänzen; keine Vermischung mit der separaten Ausgabe 2012. Konkrete Tierart in einer maßnahmenbezogenen Haltungs-, Besatz- oder Nutzungsvorgabe."
+        }
+      ],
       "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
       "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
       "method": "source_bound_classification_index_v8",
-      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit."
+      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit.",
+      "unresolved_details": [
+        "Rinder sind belegt; eine Unterscheidung zwischen Milchkühen und anderen Rindern ist nicht belegt."
+      ]
     }
   ],
   "classification_hints": {
