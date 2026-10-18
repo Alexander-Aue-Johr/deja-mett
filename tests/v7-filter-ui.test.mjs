@@ -1,3 +1,4 @@
+import {hierarchyGlyph,TaxonomyDialogFixture} from './helpers/taxonomy-fixture.mjs';
 /** Actual app producers/handlers with a tiny DOM fixture; no browser layout simulation. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -28,7 +29,7 @@ function node(name) {
 }
 const browserLocation = {hash: '#measures'};
 const historyURLs = [];
-const context = vm.createContext({
+const context = vm.createContext({hierarchyGlyph,TaxonomyDialog:TaxonomyDialogFixture,
   ...model, ...locator, ...classificationConfig, ...factSegments, h: model.escapeHTML, URLSearchParams, console,
   setTimeout() {return 1;}, clearTimeout() {}, catalogInput: input,
   document: {getElementById: node, querySelectorAll() {return [];}, querySelector(selector) {

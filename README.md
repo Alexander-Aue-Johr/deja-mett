@@ -4,7 +4,15 @@ Ein lokales Dashboard zum Erkunden, Vergleichen und Nachvollziehen von Agrarumwe
 
 Das Projekt enthält die Anwendung, die bearbeitbaren Daten, alle 18 Original-PDFs und den PDF-Viewer. Für den normalen Betrieb werden keine Pakete nachgeladen. Ein aktueller Desktop-Browser und Python 3.10 oder neuer genügen. Node.js ist ausschließlich für die mitgelieferten Entwicklertests erforderlich.
 
-## Aktueller Wartungsstand 10.3.0 (Maßnahmenversion 0.10)
+## Aktueller Wartungsstand 10.4.0 (Maßnahmenversion 0.10)
+
+Die kurzen und langen Klassifikationslabels besitzen jetzt **Taxonomie-, PDF- und JSON-Schaltflächen**. Ein frei verschieb-/zoombares modales Taxonomiediagramm zeigt die aktive Klasse pulsierend und weitere Zuordnungen derselben Maßnahme blau. Ein Klick auf einen weiteren zugeordneten Knoten führt zur belegten Auflage. Beschreibungs- und Informationsmodus zeigen Originalquellenangaben, explizite CAPRI-Querverweise und eure CSP-Aliase.
+
+Die Klassifikationsauswahl enthält **alle bestätigten eingebundenen Definitionen** mit kontextabhängigen Trefferzahlen; Nulltreffer sind grau. **Suchen nach Alles / Code / Titel / Auflagentext** trennt die Textbereiche in Maßnahmen und Kombinationen. Zuordnungen, Auflagen, PDFs und die Maßnahmenversion 0.10 bleiben unverändert.
+
+**Wichtige Quellenabgrenzung:** JRC verwendet die Original-Tabellenhierarchie; ein nicht sicher abrufbarer Wasser-Zwischenknoten ist ausdrücklich ungeprüft und nicht auswählbar. CAPRI bleibt nach Tabellen/Namensräumen organisiert, keine erfundene gemeinsame Klassenontologie. JRC-CSP-Beschreibungen werden nicht erfunden. [Änderungen, Quellen und Prüfumfang](docs/AENDERUNGEN_V10_4.html), [Textfassung](docs/AENDERUNGEN_V10_4.md), [Lizenzen](docs/sources/TAXONOMY_LICENSES.md).
+
+### Erhaltener Wartungsstand 10.3.0
 
 46 freigegebene JRC-CSP-Entscheidungen aus 61 CSV-Zeilen sind editionsgenau übernommen. Fünf Quellenabschnitte zeigen jetzt die konkrete Hüteschafhaltung samt Tierart bereits im Fakt; drei falsche A32-Ableitungen sind korrigiert. CAPRI/JRC-Zuordnungen bleiben unverändert. Der Start erfolgt weiterhin direkt ins Dashboard ohne Splash.
 
@@ -12,7 +20,7 @@ Das Projekt enthält die Anwendung, die bearbeitbaren Daten, alle 18 Original-PD
 
 **HTTPS:** Direktes TLS im Starter und zwei nginx-Vorlagen sind vorbereitet. Zertifikate/Schlüssel, DNS und Zugriffsrechte müssen auf dem Server eingerichtet werden. Für dauerhaften Mehrbenutzerbetrieb wird die statische nginx-Site empfohlen; die Anwendung selbst benötigt keine Python-API. Details: [HTTPS_LINUX.md](docs/HTTPS_LINUX.md).
 
-**Bericht:** [Alle freigegebenen Änderungen und Quellen](docs/AENDERUNGEN_V10_3.html). Die Softwareversion lautet `10.3.0`; alle Maßnahmendaten behalten bewusst `"version": "0.10"`.
+**Bericht:** Alle freigegebenen Änderungen und Quellen (Git-Historie). Die aktuelle Softwareversion lautet `10.4.0`; alle Maßnahmendaten behalten bewusst `"version": "0.10"`.
 
 Die frühere Überarbeitung **V10** ist im durchsuchbaren Änderungs- und Prüfbericht (Git-Historie) dokumentiert. Er enthält alle 68 Auflagenkorrekturen, die Relevanzprüfung aller 85 Klassifikationskategorien, konkrete Filterergebnisse und Begründungen für unveränderte Zuordnungen. Der Filterabgleich V9 (Git-Historie), das [Klassifikationsmodell V8](docs/KLASSIFIKATIONEN_UND_FACETTEN_V8.md) und die früheren Quellenprüfungen bleiben als Historie erhalten.
 

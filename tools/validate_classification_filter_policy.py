@@ -22,7 +22,10 @@ def validate_classification_filter_policy(data):
     allowed = {'modality','action','method','species','object','temporal','quantity','frequency','exception','logic','material','practice'}
     for row in rows:
         if not isinstance(row, dict):continue
-        require(bool(row.get('reason')) and row.get('review_status') == 'reviewed_category_relevance', 'documented relevance review missing')
+        status=row.get('review_status')
+        require(bool(row.get('reason')) and status in ['reviewed_category_relevance','no_facets_unreviewed_taxonomy'], 'documented relevance review missing')
+        if status=='no_facets_unreviewed_taxonomy':
+            require(not row.get('facets'), 'unreviewed taxonomy entry must not create unreviewed facets')
         facets = row.get('facets', [])
         require(isinstance(facets, list), str(row.get('class_id')) + ': facets must be a list')
         used = set()

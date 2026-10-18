@@ -33,7 +33,7 @@ CANONICAL_TABLES = ['metadata','regions','periods','requirements','relations','a
 
 def canonical_paths(root=ROOT):
     root=Path(root)
-    extra=[root/'data'/(name+'.json') for name in ['requirement_applicability','classification_assertions','classification_filter_policy','changelog'] if (root/'data'/(name+'.json')).exists()]
+    extra=[root/'data'/(name+'.json') for name in ['requirement_applicability','classification_assertions','classification_filter_policy','changelog','taxonomies'] if (root/'data'/(name+'.json')).exists()]
     return [root/'data'/(name+'.json') for name in CANONICAL_TABLES]+extra+sorted((root/'data/measures').glob('*.json'))
 
 def publish_canonical_files(root, data):
@@ -72,11 +72,17 @@ def load_catalogue(root=ROOT):
         data['classification_filter_policy'] = read_json(base / 'classification_filter_policy.json')
     if (base / 'changelog.json').exists():
         data['changelog'] = read_json(base / 'changelog.json')
+    if (base / 'taxonomies.json').exists():
+        data['taxonomies'] = read_json(base / 'taxonomies.json')
     data['measures'] = [read_json(p) for p in sorted((base / 'measures').glob('*.json'))]
     return data
 
 def validate(data, root=ROOT, verify_pdf=False):
-    problems = validate_applicability(data) + validate_requirement_lifecycle(data) + validate_subject_model(data) + validate_classification_assertions(data) + validate_compact_facts(data) + validate_classification_filter_policy(data) + validate_developer_data(data)
+    try:
+        from .build_taxonomies import validate_taxonomies
+    except ImportError:
+        from build_taxonomies import validate_taxonomies
+    problems = validate_taxonomies(data) + validate_applicability(data) + validate_requirement_lifecycle(data) + validate_subject_model(data) + validate_classification_assertions(data) + validate_compact_facts(data) + validate_classification_filter_policy(data) + validate_developer_data(data)
     def require(condition, message):
         if not condition: problems.append(message)
     def ids(items, label):

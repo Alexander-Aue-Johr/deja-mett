@@ -22,9 +22,16 @@ def baseline_files(root, relatives):
     ledger=json.loads(p.read_text(encoding='utf-8')) if p.is_file() else None
     if ledger and (ledger.get('schema_version')!='1.0.0' or ledger.get('release')!='10.3.0'):
         raise ReviewLedgerError('Invalid 10.3 receipt')
+    latest=None
+    if (root/'docs/audit_v10_4/corrections.json').is_file():
+        try:
+            from .review_ledger_v10_4 import baseline_files as later_baseline
+        except ImportError:
+            from review_ledger_v10_4 import baseline_files as later_baseline
+        latest=later_baseline(root,relatives)
     out={}
     for relative in relatives:
-        current=strict._file(root,relative).read_bytes()
+        current=latest[relative] if latest is not None else strict._file(root,relative).read_bytes()
         if ledger and relative in ledger['files']:
             current=strict._reconstruct(root,relative,current,ledger['files'][relative])
         elif ledger and relative in ledger['unchanged_files'] and sha(current)!=ledger['unchanged_files'][relative]:

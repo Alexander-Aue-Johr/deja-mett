@@ -2,7 +2,7 @@
 
 ## Wartungsnachtrag 10.3.0 zur Katalogversion 0.10
 
-Freigegebene JRC-CSP-Korrekturen aus 61 Vergleichszeilen für 46 Maßnahmenfassungen übernommen (90 Codes ergänzt). Sichtbare Tierartsegmente und konkrete Hüteschafhaltung in fünf Auflagen; A32-Zeit-/Nutzungsdeutungen korrigiert. Linux-/SSH-Task und HTTPS-Task mit Portabfrage, direkter TLS-Start, statische nginx-Site und Proxy-/systemd-Alternativen. Original-PDFs, Auflagentexte und CAPRI-/JRC-Kategorien erhalten. [Details](AENDERUNGEN_V10_3.html) und [HTTPS-Einrichtung](HTTPS_LINUX.md).
+Freigegebene JRC-CSP-Korrekturen aus 61 Vergleichszeilen für 46 Maßnahmenfassungen übernommen (90 Codes ergänzt). Sichtbare Tierartsegmente und konkrete Hüteschafhaltung in fünf Auflagen; A32-Zeit-/Nutzungsdeutungen korrigiert. Linux-/SSH-Task und HTTPS-Task mit Portabfrage, direkter TLS-Start, statische nginx-Site und Proxy-/systemd-Alternativen. Original-PDFs, Auflagentexte und CAPRI-/JRC-Kategorien erhalten. Details (Git-Historie) und [HTTPS-Einrichtung](HTTPS_LINUX.md).
 
 
 Die Entwicklung des Maßnahmenkatalogs von 0.1 bis 0.10.
@@ -191,3 +191,8 @@ Die erste Fassung des damaligen Förderatlas erschließt die bereitgestellten Ma
 - Fortsetzung und ausdrücklich benannte Ausgangsfunktionen (Git-Historie)
 
 Für die erste Fassung ist kein eigener V1-Änderungsbericht erhalten. Die Zusammenfassung stützt sich auf den ursprünglichen gemeinsamen Funktionsauftrag und die im V2-Bericht dokumentierten Ausgangsfunktionen.
+
+
+## Nachtrag 10.4.0 zur Katalogversion 0.10
+
+Klassifikationschips mit drei Quellen-/Taxonomieschaltflächen, modales vollständiges Taxonomieregister, Zoomen und Pannen, zugeordnete Knoten und Auflagennavigation. Kontextuelle Trefferzahlen und alle bestätigten Kategorien, inklusive deaktivierter Nulltreffer. Getrennte Suchbereiche Alles, Code, Titel und Auflagentext. Keine Änderungen an Maßnahmenzuordnungen oder Quellenboxen. Details und Quellenunsicherheiten: [AENDERUNGEN_V10_4.md](AENDERUNGEN_V10_4.md).

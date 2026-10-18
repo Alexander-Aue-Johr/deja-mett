@@ -3,8 +3,8 @@
 server {
     listen 443 ssl;
     server_name mett.example.org;
-    ssl_certificate     /etc/deja-mett/tls/fullchain.pem;
-    ssl_certificate_key /etc/deja-mett/tls/privkey.pem;
+    ssl_certificate     "/etc/deja-mett/tls/fullchain.pem";
+    ssl_certificate_key "/etc/deja-mett/tls/privkey.pem";
     ssl_protocols TLSv1.2 TLSv1.3;
     ssl_session_cache shared:DejaMettSSL:10m;
     add_header X-Content-Type-Options nosniff always;

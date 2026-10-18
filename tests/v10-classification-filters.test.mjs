@@ -59,16 +59,16 @@ test('CAPRI aggregate codes are not inferred from specific codes',()=>{
   assert.deepEqual(ids(M.filterMeasures(c.measures,{capri:'capri:regio_row:ANIT'})),['aggregate']);
 });
 
-test('The JRC dropdown lists actual available codes in hierarchy order and skips unselectable intermediate nodes',()=>{
+test('The JRC dropdown lists full published codes in hierarchy order',()=>{
   const defs=M.classificationDefinitionOptions(live,'jrc'),find=id=>defs.find(row=>row.id===id);
   assert.equal(defs.length,raw.vocabularies.jrc.length);
   assert.ok(defs.indexOf(find('jrc:P21X'))<defs.indexOf(find('jrc:P211')));
   assert.equal(find('jrc:P211').parent_id,'jrc:P21X');assert.equal(find('jrc:P211').depth,find('jrc:P21X').depth+1);
-  assert.equal(find('jrc:G221').parent_id,'jrc:G2X');assert.equal(find('jrc:G221').official_parent_id,'jrc:G22X');
-  assert.equal(find('jrc:G22X'),undefined);
+  assert.equal(find('jrc:G221').parent_id,'jrc:G22X');assert.equal(find('jrc:G221').official_parent_id,'jrc:G22X');
+  assert.ok(find('jrc:G22X')); // V10.4 includes the complete published vocabulary.
 });
 
-test('All 85 category policies exist, hierarchy edges are acyclic and tier-correct',()=>{
+test('All catalogue category policies exist, hierarchy edges are acyclic and tier-correct',()=>{
   const p=raw.classification_filter_policy;
   assert.equal(p.minimum_category_results,11);
   const definitions=M.CLASSIFICATION_SCHEMES.flatMap(s=>raw.vocabularies[s.id].map(d=>s.id+'|'+d.id));

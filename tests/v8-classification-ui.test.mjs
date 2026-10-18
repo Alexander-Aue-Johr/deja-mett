@@ -1,3 +1,4 @@
+import {hierarchyGlyph,TaxonomyDialogFixture} from './helpers/taxonomy-fixture.mjs';
 /** Original app rendering/event handlers, with the V10 checkbox and hierarchy
  * contract. DOM fixture; this does not claim native visual browser coverage. */
 import test from 'node:test';
@@ -30,7 +31,7 @@ function node(name) {
   return nodes.get(name);
 }
 const browserLocation = {hash: '#measures'};
-const context = vm.createContext({
+const context = vm.createContext({hierarchyGlyph,TaxonomyDialog:TaxonomyDialogFixture,
   ...model, ...locator, ...csv, ...factSegments, h: model.escapeHTML, URLSearchParams, Blob, console,
   measuresToCSV(rows, catalogue) {csvCalls.push(rows.map(m => m.id)); return csv.measuresToCSV(rows, catalogue);},
   URL: {createObjectURL(blob) {blobs.push(blob); return 'blob:qa-' + blobs.length;}, revokeObjectURL() {}},

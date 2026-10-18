@@ -75,7 +75,7 @@ export function valueSatisfies(c, input, unit=c.unit, mode='satisfies') {
 const semanticFilters=createFilterEngine({norm,valueSatisfies,constraintUnit,labels:{dimensions:DIMENSIONS,animals:ANIMALS,units:UNIT_LABELS}});
 const classificationFilters=createClassificationEngine({norm,factText,displayDate,filterMeasures,labels:{animals:ANIMALS,units:UNIT_LABELS}});
 export const {filterOptionLabel,createRule,normalizeRule,ruleIsActive,ruleExpressionSummary,ruleGroups,animalMatches,matchingRequirements,ruleOptions,sanitizeRule,normalizedSubjectParts}=semanticFilters;
-export const {classificationFacetOptions,classificationHierarchyOptions,classificationDefinitionOptions,classificationCodes,classificationEvidence}=classificationFilters;
+export const {classificationFacetOptions,classificationHierarchyOptions,classificationDefinitionOptions,classificationCountOptions,classificationCodes,classificationEvidence}=classificationFilters;
 export function developerFilterOptions(measures,filters) {return buildDeveloperFilterOptions(measures,filters,filterMeasures);}
 export function filterMeasures(measures, f) {
  const q=norm(f.q||'');
@@ -88,7 +88,7 @@ export function filterMeasures(measures, f) {
   if(f.edition && m.edition!==f.edition)return false;
   if(!measureMatchesDeveloperFilters(m,f))return false;
   if(f.reviewStatus && !m.requirements.some(r=>(r.review?.status||'unreviewed')===f.reviewStatus))return false;
-  if(q && !m._search.includes(q))return false;
+  if(q){const fields={code:m._searchCode??norm(m.code),title:m._searchTitle??norm(m.title),requirements:m._searchRequirements??norm((m.requirements||[]).map(r=>r.text).join(' '))};const haystack=Object.hasOwn(fields,f.searchMode)?fields[f.searchMode]:m._search||'';if(!haystack.includes(q))return false;}
   if(!matchesClasses(m))return false;
   const hasPaymentFilter=f.payKind||f.payBasis||f.payUnit||f.payPeriod||num(f.payMin)!=null||num(f.payMax)!=null;
   const paymentCandidates=f.payKind==='cap'?m.payments.filter(p=>p.kind==='cap'):f.payKind==='addon'?m.payments.filter(p=>p.kind==='addon'):f.payKind==='deduction'?m.payments.filter(p=>['deduction','reduction'].includes(p.kind)):mainPayments(m);
@@ -111,6 +111,7 @@ export function prepareCatalogue(data) {
  const requirementHistory=prepareRequirementHistory(data.requirements||[],measures);
  const applicability=prepareRequirementScopes(data,measures);
  classificationFilters.prepare(data,measures);
+ for(const m of measures){m._searchCode=norm(m.code||'');m._searchTitle=norm(m.title||'');m._searchRequirements=norm(m.requirements.map(r=>r.text).join(' '));}
  for(const m of measures) m._search=norm([m.title,m.code,m.program,m.summary,...m.requirements.map(r=>r.text),...m.payments.map(p=>p.label),...m.classifications.flatMap(c=>c.class_ids||[]),...CLASSIFICATION_SCHEMES.flatMap(s=>classificationCodes(m,s.id))].join(' '));
  const byId=new Map(measures.map(m=>[m.id,m]));
  const byDoc=new Map(data.documents.map(d=>[d.id,d]));

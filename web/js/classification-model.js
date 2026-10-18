@@ -214,6 +214,9 @@ export function createClassificationEngine({norm,factText,displayDate,filterMeas
       if(typeof node.id!=='string'||!node.id.startsWith('jrc:'))continue;
       if(node.parent&&typeof node.parent==='string')parents.set(node.id,node.parent);
     }
+    for(const node of data.taxonomies?.schemes?.jrc?.nodes||[]){
+      if(node.parent_id)parents.set(node.id,node.parent_id);
+    }
     const context={definitions,policy,parents};
     const roleLabels={};
     for(const group of ['actions','objects'])roleLabels[group]=new Map((data.vocabularies?.subject_model?.[group]||[]).map(v=>[v.id,v.label]));
@@ -294,7 +297,7 @@ export function createClassificationEngine({norm,factText,displayDate,filterMeas
     const mode=normalizeClassificationHierarchy(state.classHierarchy).jrc;
     const options=[['descendants','Mit Unterkategorien'],['direct','Nur direkte Zuordnung']].map(([value,label])=>({value,label,
       count:filterMeasures(measures,{...state,classHierarchy:{jrc:value}}).length}));
-    const note=context.policy.hierarchy.jrc.direct_assignment_note||'Die Suche im Kategorienzweig ändert keine gespeicherten Zuordnungen.';
+    const note=context.policy?.hierarchy?.jrc?.direct_assignment_note||'Die Suche im Kategorienzweig ändert keine gespeicherten Zuordnungen.';
     return {mode,options,note,descendants};
   }
 
@@ -322,6 +325,26 @@ export function createClassificationEngine({norm,factText,displayDate,filterMeas
     }
     visit(null,0);
     return result;
+  }
+
+  /** Counts keep other active filters, but remove the category/facets being
+   * enumerated. One pass over measures; a measure is never counted twice. */
+  function classificationCountOptions(measures,state={},scheme){
+    if(!measures.length)return [];
+    const facets={...normalizeClassificationFacets(state.classFacets)};delete facets[scheme];
+    const scope=filterMeasures(measures,{...state,[scheme]:'',classFacets:facets});
+    const context=contextFor(measures[0]),counts=new Map();
+    const descend=scheme==='jrc'&&normalizeClassificationHierarchy(state.classHierarchy).jrc!=='direct';
+    for(const measure of scope){
+      const ids=new Set();
+      for(const record of recordsFor(measure)){
+        if(record.scheme!==scheme||state.classStatus&&record.status!==state.classStatus)continue;
+        ids.add(record.class_id);
+        if(descend){let p=context.parents.get(record.class_id);const seen=new Set();while(p&&!seen.has(p)){seen.add(p);ids.add(p);p=context.parents.get(p);}}
+      }
+      for(const id of ids)counts.set(id,(counts.get(id)||0)+1);
+    }
+    return classificationDefinitionOptions(measures,scheme).map(d=>({...d,count:counts.get(d.id)||0,disabled:!counts.get(d.id)}));
   }
 
   function classificationFacetOptions(measures,state={},scheme) {
@@ -377,5 +400,5 @@ export function createClassificationEngine({norm,factText,displayDate,filterMeas
   function classificationEvidence(measure,scheme,classId='') {
     return (measure._classificationEvidence||[]).filter(r=>(!scheme||r.scheme===scheme)&&(!classId||matchesExact(r,classId)));
   }
-  return {prepare,compileMatcher,classificationFacetOptions,classificationHierarchyOptions,classificationDefinitionOptions,classificationCodes,classificationEvidence};
+  return {prepare,compileMatcher,classificationFacetOptions,classificationHierarchyOptions,classificationDefinitionOptions,classificationCountOptions,classificationCodes,classificationEvidence};
 }

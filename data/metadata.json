@@ -140,7 +140,7 @@
     "v10_1_duplicate_groups": 159,
     "v10_1_changed_requirements": 123
   },
-  "release_version": "10.3.0",
+  "release_version": "10.4.0",
   "source_audit": {
     "version": "5.0.0",
     "reviewed_at": "2026-10-08",
@@ -197,8 +197,6 @@
     "release": "10.3.0",
     "method": "source_reviewed_v10_1_with_user_approved_csp_review_v10_3",
     "file": "data/classification_assertions.json",
-    "report": "docs/AENDERUNGEN_V10_3.html",
-    "audit": "docs/audit_v10_3/applied_review.json",
     "source_list": "docs/sources/jrc_csp.json",
     "source_list_sha256": "46833123716992863f5a11f2f256a40f396c1d2b63c4ce2c45c6e1c92758fb63",
     "original_requirements_sha256": "8811dec4e1baa7bc4088cc1ddff9144418f200339979f8ea0d2b8fdc4726470a",
@@ -234,9 +232,14 @@
     "scope_note": "Prüfung der Mehrfach-Faktlisten mit getrenntem Inventar für aktuelle Daten, abgelöste Auflagen und historische Vorherstände. Zusammengeführte Originalfakten bleiben in structured.fact_history erhalten und werden nicht als aktuelle Fakten gefiltert."
   },
   "approved_csp_review": {
-    "file": "docs/audit_v10_3/applied_review.json",
     "measure_records": 46,
     "added_codes": 90,
     "removed_codes": 0
+  },
+  "taxonomy_registry": {
+    "schema_version": "1.0",
+    "file": "data/taxonomies.json",
+    "source_checked": "2026-10-15",
+    "note": "Definitionen ergänzt, vorhandene Maßnahmenzuordnungen unverändert. Quellenunsicherheiten stehen explizit am jeweiligen Knoten."
   }
 }

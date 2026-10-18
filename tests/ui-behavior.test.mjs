@@ -1,3 +1,4 @@
+import {hierarchyGlyph,TaxonomyDialogFixture} from './helpers/taxonomy-fixture.mjs';
 /** Regression tests for the actual UI state and HTML producers.
  * The small document stub does not simulate browser layout; visual QA remains separate.
  */
@@ -14,7 +15,7 @@ const appSource=readFileSync(new URL('../web/js/app.js',import.meta.url),'utf8')
  .replace(/^import .*;\s*$/gm,'')
  .replace(/^boot\(\);\s*$/gm,'');
 const catalog=JSON.parse(readFileSync(new URL('../web/data/catalog.json',import.meta.url),'utf8'));
-const context=vm.createContext({
+const context=vm.createContext({hierarchyGlyph,TaxonomyDialog:TaxonomyDialogFixture,
  ...model,...locator,...classificationConfig,...factSegments,h:model.escapeHTML,URLSearchParams,console,setTimeout,clearTimeout,
  catalogInput:catalog,
  document:{getElementById:()=>({addEventListener(){}}),querySelector:()=>null},

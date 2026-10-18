@@ -1,4 +1,5 @@
-import { DE, UNIT_LABELS, DIMENSIONS, ANIMALS, REL_LABELS, norm, num, escapeHTML as h, paymentText, paymentSummary, constraintText, filterMeasures, prepareCatalogue, matchingRequirements, calculateCombination, isPayable, requirementStructuredView, requirementScope, partitionRequirements, REQUIREMENT_SCOPE_LABELS, REQUIREMENT_SCOPE_ORDER, activateRequirementTab, createRule, normalizeRule, ruleOptions, sanitizeRule, ruleExpressionSummary, ruleIsActive, normalizedSubjectParts, filterOptionLabel, CLASSIFICATION_SCHEMES, normalizeClassificationFacets, classificationFacetOptions, classificationHierarchyOptions, classificationDefinitionOptions, classificationCodes, classificationEvidence, DEVELOPER_FILTER_KEYS, developerFilterDefaults, normalizeDeveloperFilters, developerFilterOptions, coverageNoteLabel, matchingDeveloperRequirements } from './model.js';
+import { DE, UNIT_LABELS, DIMENSIONS, ANIMALS, REL_LABELS, norm, num, escapeHTML as h, paymentText, paymentSummary, constraintText, filterMeasures, prepareCatalogue, matchingRequirements, calculateCombination, isPayable, requirementStructuredView, requirementScope, partitionRequirements, REQUIREMENT_SCOPE_LABELS, REQUIREMENT_SCOPE_ORDER, activateRequirementTab, createRule, normalizeRule, ruleOptions, sanitizeRule, ruleExpressionSummary, ruleIsActive, normalizedSubjectParts, filterOptionLabel, CLASSIFICATION_SCHEMES, normalizeClassificationFacets, classificationFacetOptions, classificationHierarchyOptions, classificationDefinitionOptions, classificationCountOptions, classificationCodes, classificationEvidence, DEVELOPER_FILTER_KEYS, developerFilterDefaults, normalizeDeveloperFilters, developerFilterOptions, coverageNoteLabel, matchingDeveloperRequirements } from './model.js';
+import { TaxonomyDialog, hierarchyGlyph } from './taxonomy-dialog.js';
 import { SourceWorkspace } from './source-workspace.js';
 import { createDetailIndex, revealDashboardDetail, REVIEW_LABELS, reviewState } from './detail-locator.js';
 import { measuresToCSV } from './csv-export.js';
@@ -11,9 +12,9 @@ const DEVELOPER_MODE_STORAGE_KEY='deja-mett.developer-mode';
 function readDeveloperMode(){try{return globalThis.localStorage?.getItem(DEVELOPER_MODE_STORAGE_KEY)==='1';}catch{return false;}}
 function rememberDeveloperMode(){try{globalThis.localStorage?.setItem(DEVELOPER_MODE_STORAGE_KEY,developerMode?'1':'0');}catch{/* The current session remains usable when local storage is unavailable. */}}
 let developerMode=readDeveloperMode(),developerOptionSnapshot={},developerSearch={devSubject:'',devCoverageNote:''};
-let data,viewer,detailIndex,route={name:'measures',params:new URLSearchParams()},filters={},page=1,sort='title',combo={region:'BY',period:'p2023',program:'',q:'',view:'matrix',measure:''},comboSelection=null;
+let data,viewer,detailIndex,taxonomyDialog,route={name:'measures',params:new URLSearchParams()},filters={},page=1,sort='title',combo={region:'BY',period:'p2023',program:'',q:'',view:'matrix',measure:''},comboSelection=null;
 const PAGE_SIZE=18;
-const defaults=()=>({q:'',region:'',period:'',program:'',edition:'',capri:'',jrc:'',jrc_csp:'',classFacets:{},classHierarchy:{jrc:'descendants'},classStatus:'',payKind:'',payBasis:'',payUnit:'',payPeriod:'',payMin:'',payMax:'',reviewStatus:'',rules:[],...developerFilterDefaults(),developerMode});
+const defaults=()=>({q:'',searchMode:'all',region:'',period:'',program:'',edition:'',capri:'',jrc:'',jrc_csp:'',classFacets:{},classHierarchy:{jrc:'descendants'},classStatus:'',payKind:'',payBasis:'',payUnit:'',payPeriod:'',payMin:'',payMax:'',reviewStatus:'',rules:[],...developerFilterDefaults(),developerMode});
 const recordScopeLabels={program_group:'Allgemeiner Programmteil',edition_reference:'Teilfassung',measure_edition_reference:'Teilfassung',external_program_reference:'Bundesweite Ökoregelung · BY-Quellenbezug'};
 function recordScopeTag(m){const label=recordScopeLabels[m.record_scope];return label?`<span class="tag note">${h(label)}</span>`:'';}
 const statusLabel={proposed:'Vorschlag',unresolved:'Offen','mapped-verified':'Geprüft','mapped-uncertain':'Unsicher','mapped-added':'Ergänzt','not_applicable':'Nicht anwendbar','source':'In Quelle angegeben'};
@@ -22,7 +23,7 @@ function unique(values){return [...new Set(values.filter(x=>x!==''&&x!=null))].s
 const regionName=id=>data.regions.find(r=>r.id===id)?.name||id;
 const periodName=id=>data.periods.find(p=>p.id===id)?.label||id;
 const allLive=()=>data.measures.filter(m=>m.status!=='placeholder'&&m.status!=='external');
-function options(list,current,empty='Alle'){return `<option value="">${h(empty)}</option>`+list.map(item=>{const value=typeof item==='object'?item.value:item;const label=typeof item==='object'?item.label:item;return `<option value="${h(value)}" ${String(current)===String(value)?'selected':''}>${h(label)}</option>`;}).join('');}
+function options(list,current,empty='Alle'){return `<option value="">${h(empty)}</option>`+list.map(item=>{const value=typeof item==='object'?item.value:item;const label=typeof item==='object'?item.label:item;return `<option value="${h(value)}" ${String(current)===String(value)?'selected':''} ${typeof item==='object'&&item.disabled?'disabled':''}>${h(label)}</option>`;}).join('');}
 function selectField(label,name,list,current,empty='Alle',attr='data-filter'){return `<label class="field"><span>${h(label)}</span><select ${attr}="${h(name)}">${options(list,current,empty)}</select></label>`;}
 function inputField(label,name,value,placeholder='',attr='data-filter',type='text'){return `<label class="field"><span>${h(label)}</span><input type="${type}" ${attr}="${h(name)}" value="${h(value)}" placeholder="${h(placeholder)}" ${type==='text'?'inputmode="decimal"':''}></label>`;}
 function path(name,params={}){const p=new URLSearchParams();for(const [k,v]of Object.entries(params))if(v)p.set(k,v);return '#'+name+(p.size?'?'+p:'');}
@@ -44,6 +45,33 @@ function navigateToDetail(measureId,target={}){
  const next=path('measure',{id:measureId,field:descriptor?.fieldId||target.fieldId});
  if(location.hash===next)revealDashboardDetail(app,descriptor,{reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches});else location.hash=next;
 }
+const taxonomyTargetCache=new Map();
+function taxonomyTargets(measureId,scheme){
+ const key=measureId+'\0'+scheme;if(taxonomyTargetCache.has(key))return taxonomyTargetCache.get(key);
+ const m=data.byId.get(measureId),out=new Map();if(!m)return out;
+ function add(classId,fieldId,dashboardId=''){
+  const descriptor=detailIndex.get(measureId,fieldId);if(!descriptor)return;
+  const related=dashboardId?detailIndex.get(measureId,dashboardId):detailIndex.targets({measureId,annotationIds:descriptor.refs}).find(d=>['structured_fact','requirement','source_context'].includes(d.kind));
+  const target={...descriptor,dashboardTarget:related||descriptor};
+  if(!out.has(classId))out.set(classId,[]);if(!out.get(classId).some(t=>t.fieldId===fieldId))out.get(classId).push(target);
+ }
+ // The explicit assertion knows the requirement/fact. Prefer it for navigation.
+ for(const e of classificationEvidence(m,scheme))add(e.class_id,e.fieldId,e.fact_id||e.requirement_id);
+ for(const c of m.classifications||[])if(c.scheme===scheme)for(const id of c.class_ids||[])add(id,'classification-'+id);
+ taxonomyTargetCache.set(key,out);return out;
+}
+function classificationChip(scheme,id,m,{long=false,fieldId='',anchor=false}={}){
+ const definition=classificationDefinition(scheme,id),code=definition?.code||id.split(':').at(-1),label=code+(long&&definition?' · '+definition.label:'');
+ const main=detailIndex?.get(m.id,'classification-'+id),entry=fieldId?detailIndex?.get(m.id,fieldId):main||taxonomyTargets(m.id,scheme).get(id)?.[0];
+ const field=entry?.fieldId||fieldId,attrs=`data-class-scheme="${h(scheme)}" data-class-id="${h(id)}" data-measure="${h(m.id)}" data-class-field="${h(field||'')}"`;
+ const name=CLASSIFICATION_SCHEMES.find(s=>s.id===scheme)?.label||scheme;
+ return `<span class="classification-chip scheme-${h(scheme)} ${long?'long':'compact'}" ${anchor?`data-detail-anchor="${h(field)}"`:''} title="${h(name+' · '+code+' · '+(definition?.label||''))}"><button type="button" class="classification-caption" data-class-action="pdf" ${attrs} ${entry?.refs?.length?'':'disabled'} aria-label="${h(code)} – zugrunde liegende Auflage im PDF ansehen">${h(label)}</button><button type="button" data-class-action="taxonomy" ${attrs} aria-label="Taxonomie zu ${h(code)} öffnen" title="Taxonomie und Hierarchie">${hierarchyGlyph}</button><button type="button" data-class-action="pdf" ${attrs} ${entry?.refs?.length?'':'disabled'} aria-label="${h(code)} – zugrunde liegende Auflage im PDF ansehen" title="Zugrunde liegende Auflage im PDF ansehen">${icon('file')}</button><button type="button" data-class-action="json" ${attrs} ${entry?'':'disabled'} aria-label="${h(code)} – Klassifikationszuordnung im JSON ansehen" title="Klassifikationszuordnung im JSON"><span class="json-glyph" aria-hidden="true">{ }</span></button></span>`;
+}
+function searchScopeHTML(state=activeFilters()){
+ const current=['code','title','requirements'].includes(state.searchMode)?state.searchMode:'all';
+ return `<div class="search-scope-control"><span>Suchen nach</span><div class="search-scope-segments" role="group" aria-label="Suchbereich">${[['all','Alles'],['code','Code'],['title','Titel'],['requirements','Auflagentext']].map(([id,label])=>`<button type="button" data-search-mode="${id}" aria-pressed="${current===id}">${label}</button>`).join('')}</div></div>`;
+}
+function refreshSearchScope(){const state=activeFilters();for(const b of app.querySelectorAll('[data-search-mode]'))b.setAttribute('aria-pressed',String(b.dataset.searchMode===(state.searchMode||'all')));const input=app.querySelector('[data-filter="q"],[data-combo="q"]');if(input)input.placeholder={all:'Titel, Code, Auflagen und weitere Angaben',code:'Nur Maßnahmencode durchsuchen',title:'Nur Maßnahmentitel durchsuchen',requirements:'Nur Text der anwendbaren Auflagen durchsuchen'}[state.searchMode||'all'];}
 function nav(name,label,i,count=''){const active=route.name===name||(route.name==='measure'&&name==='measures');return `<a class="nav-item${active?' active':''}" href="#${name}" ${active?'aria-current="page"':''}>${icon(i)}<span>${label}</span>${count!==''?`<span class="count">${h(count)}</span>`:''}</a>`;}
 function developerToggleHTML(){return `<button type="button" class="developer-mode-toggle${developerMode?' active':''}" role="switch" aria-checked="${developerMode}" data-action="toggle-developer-mode" title="Zusätzliche Filter für Katalogversion, Subject-ID und Coverage-Notiz"><span class="developer-mode-track" aria-hidden="true"><span></span></span><span>Entwicklermodus</span></button>`;}
 function setDeveloperMode(enabled){
@@ -66,6 +94,7 @@ function readFilters(params=route.params){
   if(k==='rules'){try{const r=JSON.parse(params.get('rules')||'[]');f.rules=Array.isArray(r)?r.filter(x=>x&&typeof x==='object').slice(0,20).map(normalizeRule):[];}catch{f.rules=[];}}
   else if(k==='classFacets'){try{f.classFacets=normalizeClassificationFacets(JSON.parse(params.get(k)||'{}'));}catch{f.classFacets={};}}
   else if(k==='classHierarchy'){try{f.classHierarchy=normalizeClassificationHierarchy(JSON.parse(params.get(k)||'{}'));}catch{f.classHierarchy=normalizeClassificationHierarchy({});}}
+  else if(k==='searchMode')f.searchMode=['code','title','requirements'].includes(params.get(k))?params.get(k):'all';
   else if(k==='developerMode')f.developerMode=params.has(k)?['1','true'].includes(params.get(k)):developerMode;
   else f[k]=params.get(k)||'';
  }
@@ -85,7 +114,7 @@ function filterParams(state){
    if(Object.keys(selected).length)p.set(key,JSON.stringify(selected));
   }
   else if(key==='classHierarchy'){const hierarchy=normalizeClassificationHierarchy(value);if(state.jrc&&hierarchy.jrc==='direct')p.set(key,JSON.stringify(hierarchy));}
-  else if(value)p.set(key,value);
+  else if(value&&(key!=='searchMode'||value!=='all'))p.set(key,value);
  }
  return p;
 }
@@ -114,13 +143,19 @@ function classificationFacetsHTML(scheme,state=activeFilters()){
  return `<div class="classification-facets" data-class-facets="${h(scheme)}">${hierarchy}${fields.length?`<p class="classification-facets-title">Auswahl für <strong>${h(classificationCode(scheme,state[scheme]))}</strong> verfeinern</p>${fields.map(field=>classificationFacetHTML(scheme,field,selected[field.key]||[],state)).join('')}<p class="help classification-facet-help">Mehrere Häkchen in einem Feld gelten als ODER. Verschiedene Felder müssen gemeinsam belegt sein.</p>`:''}</div>`;
 }
 function classificationFiltersHTML(state=activeFilters()){
- return CLASSIFICATION_SCHEMES.map(({id,label,shortLabel})=>`${selectField(label,id,classificationDefinitionOptions(allLive(),id).map(c=>({value:c.id,label:(c.depth?'  '.repeat(c.depth)+'↳ ':'')+(c.code||c.id)+' · '+c.label})),state[id],`Alle ${shortLabel}-Codes`)}${classificationFacetsHTML(id,state)}`).join('');
+ return CLASSIFICATION_SCHEMES.map(({id,label,shortLabel})=>{
+  const defs=classificationCountOptions(allLive(),state,id),selected=defs.find(d=>d.id===state[id]||d.code===state[id]);
+  const rows=defs.map(d=>`<button type="button" role="option" data-select-class="${h(id)}" data-class-value="${h(d.id)}" data-class-search="${h(norm(d.code+' '+d.label+' '+(d.original_label||'')+' '+(d.namespace||'')))}" aria-selected="${selected?.id===d.id}" ${d.disabled?'disabled':''}><span class="classification-option-text" style="padding-left:${Math.min(d.depth||0,4)*9}px"><strong>${h(d.code)}</strong> · ${h(d.label)}${d.namespace?`<small class="class-namespace">${h(d.namespace)}</small>`:''}</span><span class="classification-count" aria-label="${d.count} Maßnahmen">${DE.format(d.count)}</span></button>`).join('');
+  // Hidden native control keeps form/automation compatibility; the visible
+  // listbox provides true right-aligned counts and disabled zero-result rows.
+  return `<div class="classification-picker" data-class-picker="${h(id)}"><div class="classification-picker-head"><span id="picker-label-${h(id)}">${h(label)}</span><button type="button" data-open-taxonomy="${h(id)}" title="Vollständige Taxonomie ansehen" aria-label="Vollständige ${h(shortLabel)}-Taxonomie ansehen">${hierarchyGlyph}</button></div><select class="classification-native" data-filter="${h(id)}" tabindex="-1" aria-hidden="true">${options(defs.map(d=>({value:d.id,label:d.code+' · '+d.label+' ('+d.count+')',disabled:d.disabled})),state[id],`Alle ${shortLabel}-Codes`)}</select><details><summary aria-labelledby="picker-label-${h(id)}"><span>${selected?h(selected.code+' · '+selected.label):`Alle ${h(shortLabel)}-Codes`}</span>${selected?`<span class="classification-count">${selected.count}</span>`:''}</summary><input class="class-search" type="search" data-search-class="${h(id)}" aria-label="${h(shortLabel)}-Klassifikationen durchsuchen" placeholder="Code oder Label finden …"><div class="classification-options" role="listbox" aria-labelledby="picker-label-${h(id)}"><button type="button" role="option" data-select-class="${h(id)}" data-class-value="" aria-selected="${!state[id]}"><span class="classification-option-text">Alle ${h(shortLabel)}-Codes</span></button>${rows}</div></details></div>${classificationFacetsHTML(id,state)}`;
+ }).join('');
 }
 function refreshClassificationFilters(focus=null){
  const el=document.getElementById('classification-filters');if(el)el.innerHTML=classificationFiltersHTML();
  if(focus){
   const selector=focus.hierarchy?`[data-class-hierarchy="${focus.scheme}"]`:focus.field?`[data-class-scheme="${focus.scheme}"][data-class-facet="${focus.field}"]`:`[data-filter="${focus.scheme}"]`;
-  const candidates=[...document.querySelectorAll(selector)],target=candidates.find(node=>focus.value!=null&&node.value===focus.value)||candidates[0];target?.focus({preventScroll:true});
+  const candidates=[...document.querySelectorAll(selector)],target=candidates.find(node=>focus.value!=null&&node.value===focus.value)||candidates[0];(target?.classList?.contains('classification-native')?app.querySelector(`[data-class-picker="${focus.scheme}"] summary`):target)?.focus({preventScroll:true});
  }
 }
 function ruleScopeMeasures(state=activeFilters()){
@@ -303,7 +338,7 @@ function filtersHTML(mode=route.name){
  const base=isCombo?'':`${selectField('Bundesland','region',data.regions.map(r=>({value:r.id,label:r.name})),f.region,'Alle Bundesländer')}${selectField('Förderperiode','period',facets.periods,f.period,'Alle verfügbaren Förderperioden')}${selectField('Programm','program',facets.programs,f.program,'Alle verfügbaren Programme')}`;
  return `<aside class="filter-panel collapsed" aria-label="Maßnahmen filtern"><h2><span>${icon('filter')} Filter</span><button class="link-button" data-action="reset-filters">Zurücksetzen</button><button class="btn small mobile-filter-toggle" data-action="toggle-filters" aria-expanded="false">Öffnen</button></h2><div class="filter-content">${base}${selectField('Dokumentfassung','edition',facets.editions,f.edition,'Alle verfügbaren Fassungen')}<div id="developer-filters">${developerFiltersHTML(f)}</div><details class="filter-section" open><summary>Klassifikationen</summary><div id="classification-filters">${classificationFiltersHTML(f)}</div>${selectField('Zuordnungsstatus','classStatus',Object.entries(statusLabel).map(([value,label])=>({value,label})),f.classStatus,'Jeder Status')}</details><details class="filter-section" ${f.payKind||f.payBasis||f.payUnit||f.payPeriod||f.payMin||f.payMax?'open':''}><summary>Förderprämie</summary>${selectField('Betragsart','payKind',[{value:'addon',label:'Zusatzprämien'},{value:'cap',label:'Förderhöchstbeträge'},{value:'deduction',label:'Kürzungen / Abzüge'}],f.payKind,'Prämien und Varianten')}${selectField('Prämienbasis','payBasis',[{value:'area',label:'Fläche'},{value:'animal',label:'Tiere / Großvieheinheiten'},{value:'tree',label:'Bäume'},{value:'length',label:'Länge'},{value:'volume',label:'Volumen'},{value:'operation',label:'Betrieb'},{value:'cost',label:'Kostenanteil'}],f.payBasis,'Alle Bezugsgrößen')}${selectField('Einheit der Basis','payUnit',unique(allLive().flatMap(m=>m.payments.map(p=>p.unit))).map(v=>({value:v,label:UNIT_LABELS[v]||v})),f.payUnit,'Alle Einheiten')}${selectField('Zahlungszeitraum','payPeriod',[{value:'year',label:'Jährlich'},{value:'once',label:'Einmalig'}],f.payPeriod,'Alle Zeiträume')}<div class="field-pair">${inputField('Ab','payMin',f.payMin,'0')}${inputField('Bis','payMax',f.payMax,'offen')}</div><p class="help">Ein Betrag der gewählten Art muss in die Spanne passen. Höchstbeträge, Zusatzprämien und Abzüge sind separat auswählbar; sie sind keine garantierte Gesamtprämie.</p></details>${selectField('Prüfstatus der Auflagen','reviewStatus',Object.entries(REVIEW_LABELS).map(([value,label])=>({value,label})),f.reviewStatus,'Alle Prüfstände')}<details class="filter-section" open><summary>Mengen, Tiere, Zeiten & Tätigkeiten <span class="tag" data-rule-count>${(f.rules||[]).length}</span></summary><p class="help">12 Tiere passen zu „mindestens 10“. Bedeutung und Merkmal grenzen die folgenden Auswahlfelder ein. Alle Angaben einer Bedingung müssen gemeinsam belegt sein.</p><p class="help">Die Bausteine zwischen Bedingungen lassen sich zwischen <strong>UND</strong> und <strong>ODER</strong> umschalten. UND gilt innerhalb einer Gruppe; ODER verbindet die Alternativen.</p><div id="semantic-rules">${semanticRulesHTML(f)}</div><button class="btn small" data-action="add-rule">${icon('plus')} Bedingung hinzufügen</button><button class="link-button" style="display:block;margin-top:14px" data-action="example">Beispiel: 12 Tiere</button></details></div></aside>`;
 }
-function renderMeasures(){filters=readFilters();normalizeMeasureFilters();page=1;shell(heading('Maßnahmen erkunden','Förderbedingungen vergleichen und jede Angabe bis zur Originalquelle nachvollziehen.',`<a class="btn" href="#combinations">${icon('link')} Kombinationen</a>`)+stats()+`<div class="catalogue-layout">${filtersHTML()}<section class="catalogue-content" aria-label="Gefundene Maßnahmen"><div class="search-row"><div class="search-input">${icon('search')}<input id="measure-search" type="search" data-filter="q" value="${h(filters.q)}" placeholder="Titel, Maßnahmencode oder Text einer Auflage suchen" aria-label="Maßnahmen durchsuchen"></div></div><div id="catalogue-results" aria-live="polite"></div></section></div>`,'Maßnahmen');updateMeasureFacets();writeFilters();renderResults();}
+function renderMeasures(){filters=readFilters();normalizeMeasureFilters();page=1;shell(heading('Maßnahmen erkunden','Förderbedingungen vergleichen und jede Angabe bis zur Originalquelle nachvollziehen.',`<a class="btn" href="#combinations">${icon('link')} Kombinationen</a>`)+stats()+`<div class="catalogue-layout">${filtersHTML()}<section class="catalogue-content" aria-label="Gefundene Maßnahmen"><div class="search-row"><div class="search-input">${icon('search')}<input id="measure-search" type="search" data-filter="q" value="${h(filters.q)}" placeholder="Titel, Maßnahmencode oder Text einer Auflage suchen" aria-label="Maßnahmen durchsuchen"></div></div>${searchScopeHTML(filters)}<div id="catalogue-results" aria-live="polite"></div></section></div>`,'Maßnahmen');updateMeasureFacets();writeFilters();renderResults();}
 function filterChips(state=filters){
  const labels={q:'Suche',region:'Bundesland',period:'Förderperiode',program:'Programm',edition:'Fassung',capri:'CAPRI',jrc:'JRC',jrc_csp:'JRC-CSP',classStatus:'Zuordnung',payKind:'Betragsart',payBasis:'Prämienbasis',payUnit:'Einheit',payPeriod:'Zahlungszeitraum',payMin:'Prämie ab',payMax:'Prämie bis',reviewStatus:'Prüfstatus'};
  const chips=Object.entries(state).filter(([k,v])=>labels[k]&&v).map(([k,value])=>{
@@ -329,7 +364,7 @@ function filterChips(state=filters){
 function measureClassificationTags(measure){
  return CLASSIFICATION_SCHEMES.map(scheme=>{
   const ids=[...new Set([...(measure.classifications||[]).filter(row=>row.scheme===scheme.id).flatMap(row=>row.class_ids||[]),...(measure._classificationEvidence||[]).filter(row=>row.scheme===scheme.id).map(row=>row.class_id)])];
-  return ids.map(id=>{const entry=classificationDefinition(scheme.id,id),code=entry?.code||String(id).split(':').at(-1),description=scheme.label+' · '+code+(entry?.label?' · '+entry.label:'');return `<span class="tag class-code class-code-${h(scheme.id)}" title="${h(description)}" aria-label="${h(description)}">${h(code)}</span>`;}).join('');
+  return ids.map(id=>{const entry=classificationDefinition(scheme.id,id),code=entry?.code||String(id).split(':').at(-1),description=scheme.label+' · '+code+(entry?.label?' · '+entry.label:'');return classificationChip(scheme.id,id,measure);}).join('');
  }).join('')+(developerMode&&measure.version?`<span class="tag catalogue-version-tag" title="Bearbeitungsstand dieses Maßnahmendatensatzes">Katalog ${h(measure.version)}</span>`:'');
 }
 function csvExportButton(count){
@@ -357,14 +392,14 @@ function relationHTML(r,m){const other=data.byId.get(r.from===m.id?r.to:r.from);
 function classificationAssignmentHTML(c,m){
  return `<div class="class-item" data-detail-anchor="classification-${h(c.scheme)}"><div class="class-top"><strong>Hauptzuordnung</strong><span class="tag ${['unresolved','proposed','mapped-uncertain'].includes(c.status)?'note':''}">${h(statusLabel[c.status]||c.status)}</span></div><div class="class-codes">${(c.class_ids||[]).length?c.class_ids.map(id=>{
   const def=classificationDefinition(c.scheme,id),label=classificationCode(c.scheme,id)+(def?' · '+def.label:''),fieldId='classification-'+id,refs=c.evidence_by_class?.find(e=>e.class_id===id)?.source_refs||c.source_refs;
-  return `<button class="class-code" data-detail-anchor="${h(fieldId)}" ${sourceFactAttrs(refs,m.id,label+' · '+c.rationale,fieldId)} title="${h(def?.label||id)}">${h(label)}</button>${jsonButton(m.id,fieldId)}`;
+  return classificationChip(c.scheme,id,m,{long:true,fieldId,anchor:true});
  }).join(''):'<span class="muted">Noch kein belastbarer Code zugeordnet</span>'}</div><p class="fact-click" role="button" tabindex="0" ${sourceFactAttrs(c.source_refs,m.id,c.rationale,'classification-'+c.scheme)}>${h(c.rationale)}</p><div class="relation-meta">${sourceButton(c.source_refs||[],'Zugrunde liegende Auflage',m.id,c.rationale,'classification-'+c.scheme)}${c.taxonomy_url?`<a class="inline-note" href="${h(c.taxonomy_url)}" target="_blank" rel="noopener">Taxonomie / Codeliste</a>`:''}</div></div>`;
 }
 function classificationAssertionHTML(entry,m){
  const fieldId=entry.fieldId||'classification-assertion:'+entry.id,claim=entry.claim||entry.label||entry.code;
  const facets=(entry.facets||[]).filter(field=>field.values?.length);
  const requirement=entry.requirement_id&&(m.requirements||[]).find(r=>r.id===entry.requirement_id),assignment=requirement&&requirementScope(m,requirement);
- return `<div class="classification-assertion" data-detail-anchor="${h(fieldId)}"><div class="classification-assertion-head"><strong class="fact-click" role="button" tabindex="0" ${sourceFactAttrs(entry.source_refs,m.id,claim,fieldId)}>${h(claim)}</strong>${entry.status?`<span class="tag ${['proposed','mapped-uncertain','unresolved'].includes(entry.status)?'note':''}">${h(statusLabel[entry.status]||entry.status)}</span>`:''}</div>${assignment?`<p class="classification-assertion-scope">${h(REQUIREMENT_SCOPE_LABELS[assignment.scope]||'Geltungsbereich prüfen')}${assignment.group?.label?' · '+h(assignment.group.label):''}</p>`:''}${facets.length?`<dl class="classification-facet-values">${facets.map(field=>`<div><dt>${h(field.label||classificationFacetLabels[field.key]||field.key)}</dt><dd>${field.values.map(value=>`<span>${h(value.label||value.value)}</span>`).join('')}</dd></div>`).join('')}</dl>`:''}<div class="relation-meta">${sourceButton(entry.source_refs||[],'Quelle',m.id,claim,fieldId)}${entry.requirement_id?`<a class="inline-note" href="${path('measure',{id:m.id,field:entry.fact_id||entry.requirement_id})}">Zur zugehörigen Auflage</a>`:''}</div></div>`;
+ return `<div class="classification-assertion" data-detail-anchor="${h(fieldId)}"><div class="classification-assertion-head">${classificationChip(entry.scheme,entry.class_id,m,{long:true,fieldId})}<strong class="fact-click" role="button" tabindex="0" ${sourceFactAttrs(entry.source_refs,m.id,claim,fieldId)}>${h(claim)}</strong>${entry.status?`<span class="tag ${['proposed','mapped-uncertain','unresolved'].includes(entry.status)?'note':''}">${h(statusLabel[entry.status]||entry.status)}</span>`:''}</div>${assignment?`<p class="classification-assertion-scope">${h(REQUIREMENT_SCOPE_LABELS[assignment.scope]||'Geltungsbereich prüfen')}${assignment.group?.label?' · '+h(assignment.group.label):''}</p>`:''}${facets.length?`<dl class="classification-facet-values">${facets.map(field=>`<div><dt>${h(field.label||classificationFacetLabels[field.key]||field.key)}</dt><dd>${field.values.map(value=>`<span>${h(value.label||value.value)}</span>`).join('')}</dd></div>`).join('')}</dl>`:''}<div class="relation-meta">${sourceButton(entry.source_refs||[],'Quelle',m.id,claim,fieldId)}${entry.requirement_id?`<a class="inline-note" href="${path('measure',{id:m.id,field:entry.fact_id||entry.requirement_id})}">Zur zugehörigen Auflage</a>`:''}</div></div>`;
 }
 function classificationsHTML(m){
  return `<section class="section-card" id="classifications"><h2>${icon('filter')} Klassifikationen</h2><div class="section-body"><p class="inline-note">Hauptzuordnungen und facettierte Auflagenbezüge sind gesondert aufgeführt. Ein Praxiscode im Auflagenbezug benennt das Thema; Verpflichtung, Verbot, Erlaubnis und Ausnahmen stehen am einzelnen Beleg. „Vorschlag“ kennzeichnet eine abgeleitete, noch nicht fachlich freigegebene Zuordnung.</p><div class="classification-list">${CLASSIFICATION_SCHEMES.map(scheme=>{
@@ -372,7 +407,7 @@ function classificationsHTML(m){
   for(const entry of evidence){const key=entry.class_id||entry.code;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(entry);}
   return `<section class="classification-scheme" data-classification-system="${h(scheme.id)}"><h3>${h(scheme.label)}</h3>${assignments.map(c=>classificationAssignmentHTML(c,m)).join('')}${evidence.length?`<div class="classification-evidence"><h4>${scheme.id==='jrc_csp'?'Belegte Flächen- und Tierbezüge':'Facettierte Auflagenbezüge'}</h4>${[...groups].map(([id,entries])=>{
    const def=classificationDefinition(scheme.id,id),code=entries[0].code||classificationCode(scheme.id,id);
-   return `<details class="classification-code-evidence"><summary><span class="class-code">${h(code)}${def?' · '+h(def.label):''}</span><span class="classification-evidence-count">${entries.length} ${entries.length===1?'Belegzusammenhang':'Belegzusammenhänge'}</span></summary>${entries.map(entry=>classificationAssertionHTML(entry,m)).join('')}</details>`;
+   return `<details class="classification-code-evidence"><summary>${classificationChip(scheme.id,id,m,{long:true,fieldId:entries[0].fieldId})}<span class="classification-evidence-count">${entries.length} ${entries.length===1?'Belegzusammenhang':'Belegzusammenhänge'}</span></summary>${entries.map(entry=>classificationAssertionHTML(entry,m)).join('')}</details>`;
   }).join('')}</div>`:!assignments.length?'<p class="muted">Für diese Maßnahme ist noch kein belastbarer Bezug zugeordnet.</p>':''}</section>`;
  }).join('')}</div></div></section>`;
 }
@@ -413,7 +448,7 @@ function comboField(label,name,list,current,empty,allowAll=false){
 }
 function comboFiltersHTML(){
  const f=comboFacets(),missing=combo.region&&!f.inRegion.length;
- return `${comboField('Bundesland','region',f.regions,combo.region,missing?regionName(combo.region)+' · keine Daten':'Bundesland wählen')}${comboField('Förderperiode','period',f.periods,combo.period,f.periods.length?'Periode wählen':'Keine Förderperiode verfügbar')}${comboField('Programm','program',f.programs,combo.program,f.programs.length?'Alle verfügbaren Programme':'Keine Programme verfügbar',true)}<label class="field"><span>Maßnahmen durchsuchen</span><input type="search" data-combo="q" value="${h(combo.q)}" placeholder="Titel, Code oder Auflage" ${!f.inRegion.length?'disabled':''}></label>`;
+ return `${comboField('Bundesland','region',f.regions,combo.region,missing?regionName(combo.region)+' · keine Daten':'Bundesland wählen')}${comboField('Förderperiode','period',f.periods,combo.period,f.periods.length?'Periode wählen':'Keine Förderperiode verfügbar')}${comboField('Programm','program',f.programs,combo.program,f.programs.length?'Alle verfügbaren Programme':'Keine Programme verfügbar',true)}<label class="field"><span>Maßnahmen durchsuchen</span><input type="search" data-combo="q" value="${h(combo.q)}" placeholder="Titel, Code oder Auflage" ${!f.inRegion.length?'disabled':''}></label>${searchScopeHTML(combo)}`;
 }
 function writeCombo(){const p=filterParams(combo);if(combo.measure)p.set('measure',combo.measure);if(comboSelection?.length===2)p.set('pair',comboSelection.join(','));if(combo.view==='list')p.set('view','list');route={name:'combinations',params:p};history.replaceState(null,'','#combinations'+(p.size?'?'+p:''));}
 function updateComboFacets(){const el=document.querySelector('.combo-filters');if(el)el.innerHTML=comboFiltersHTML();}
@@ -470,6 +505,18 @@ function render(){
  }
 }
 app.addEventListener('click',e=>{
+ const classButton=e.target.closest('[data-class-action]');
+ if(classButton){e.preventDefault();e.stopPropagation();if(classButton.disabled)return;
+  const {classAction:action,classScheme:scheme,classId:id,measure:measureId,classField:fieldId}=classButton.dataset;
+  if(action==='taxonomy'){taxonomyDialog.open({scheme,id,measureId,fieldId,trigger:classButton});return;}
+  const descriptor=detailIndex.get(measureId,fieldId);if(!descriptor)return;
+  if(action==='json')viewer.openJson(descriptor);
+  else viewer.open({measureId,refs:descriptor.refs,label:descriptor.claim||descriptor.label,fieldId,detail:descriptor});return;
+ }
+ const taxonomy=e.target.closest('[data-open-taxonomy]');if(taxonomy){e.preventDefault();const scheme=taxonomy.dataset.openTaxonomy;taxonomyDialog.open({scheme,id:activeFilters()[scheme]||data.taxonomies.schemes[scheme].root,trigger:taxonomy});return;}
+ const selection=e.target.closest('[data-select-class]');if(selection){e.preventDefault();if(selection.disabled)return;const scheme=selection.dataset.selectClass,state=activeFilters();state[scheme]=selection.dataset.classValue;state.classFacets={...normalizeClassificationFacets(state.classFacets),[scheme]:{}};applyFilterUpdate({refreshRules:true,classFocus:{scheme}});return;}
+ const searchMode=e.target.closest('[data-search-mode]');if(searchMode){const state=activeFilters();state.searchMode=searchMode.dataset.searchMode;refreshSearchScope();applyFilterUpdate({refreshRules:true});return;}
+
  const requirementTab=e.target.closest('[data-requirement-tab]');if(requirementTab){const scope=requirementTab.dataset.requirementTab;if(activateRequirementTab(app,scope)){route.params.set('tab',scope);route.params.delete('field');history.replaceState(null,'',path(route.name,Object.fromEntries(route.params)));}return;}
  const factPart=e.target.closest('[data-fact-json-field]');if(factPart){const descriptor=resolveDetail(factPart.dataset.measure,factPart.dataset.factJsonField);if(descriptor)viewer.openJson({...descriptor,focusPointer:factPart.dataset.factFocus});return;}
  const json=e.target.closest('[data-json-field]');if(json){const descriptor=resolveDetail(json.dataset.measure,json.dataset.jsonField);if(descriptor)viewer.openJson(descriptor);return;}
@@ -493,6 +540,14 @@ app.addEventListener('click',e=>{
  if(action==='clear-combo-focus'){combo.measure='';writeCombo();renderComboBody();}
 });
 app.addEventListener('keydown',e=>{
+ const picker=e.target.closest('[data-class-picker]');
+ if(picker&&['ArrowDown','ArrowUp','Home','End','Escape'].includes(e.key)){
+  const details=picker.querySelector('details');if(e.key==='Escape'){details.open=false;details.querySelector('summary').focus();return;}
+  if(!details.open)details.open=true;
+  const opts=[...picker.querySelectorAll('[data-select-class]')].filter(b=>!b.disabled&&!b.hidden),at=opts.indexOf(e.target);
+  if(opts.length){e.preventDefault();const next=e.key==='Home'?0:e.key==='End'?opts.length-1:(at+(e.key==='ArrowUp'?-1:1)+opts.length)%opts.length;opts[next].focus();}return;
+ }
+
  const tab=e.target.closest('[data-requirement-tab]');
  if(tab&&['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
   const tabs=[...app.querySelectorAll('[data-requirement-tab]')],at=tabs.indexOf(tab);
@@ -503,6 +558,7 @@ app.addEventListener('keydown',e=>{
 });
 function updateInput(e){
  const el=e.target;
+ if(el.matches('[data-search-class]')){const q=norm(el.value);for(const row of el.closest('[data-class-picker]').querySelectorAll('[data-class-search]'))row.hidden=!row.dataset.classSearch.includes(q);return;}
  if(el.matches('[data-developer-search]')){searchDeveloperOptions(el);return;}
  if(el.matches('[data-class-hierarchy]')){
   if(el.type==='radio'&&!el.checked)return;
@@ -550,5 +606,5 @@ function updateInput(e){
 app.addEventListener('input',e=>{if(e.target.tagName==='INPUT'&&!['checkbox','radio'].includes(e.target.type))updateInput(e);});app.addEventListener('change',e=>{if(e.target.tagName==='SELECT'||['date','checkbox','radio'].includes(e.target.type))updateInput(e);});
 bindFactSegmentPreview(app,{resolveDetail,focusJsonField:descriptor=>viewer?.focusJsonField(descriptor)});
 window.addEventListener('hashchange',()=>{render();});
-async function boot(){try{const res=await fetch(new URL('data/catalog.json',document.baseURI));if(!res.ok)throw new Error(`Katalog nicht erreichbar (${res.status})`);data=prepareCatalogue(await res.json());detailIndex=createDetailIndex(data);viewer=new SourceWorkspace(data,navigateToDetail,{resolveJson:input=>detailIndex.resolve(input),resolveTargets:input=>detailIndex.targets(input),canonicalFiles:data.canonicalFiles});render();}catch(error){console.error(error);app.innerHTML=`<main class="startup-error"><h1>Deja METT konnte nicht starten</h1><div class="error-banner"><p>${h(error.message)}</p><p>Bitte das ZIP vollständig entpacken und <strong>START.bat</strong> (Windows) oder <strong>python start.py</strong> ausführen. Das Skript baut den Katalog aus den Einzeldateien und öffnet das Dashboard.</p></div></main>`;}}
+async function boot(){try{const res=await fetch(new URL('data/catalog.json',document.baseURI));if(!res.ok)throw new Error(`Katalog nicht erreichbar (${res.status})`);data=prepareCatalogue(await res.json());detailIndex=createDetailIndex(data);viewer=new SourceWorkspace(data,navigateToDetail,{resolveJson:input=>detailIndex.resolve(input),resolveTargets:input=>detailIndex.targets(input),canonicalFiles:data.canonicalFiles});taxonomyDialog=new TaxonomyDialog(data,{assignments:taxonomyTargets,navigate:navigateToDetail,openPdf:descriptor=>viewer.open({measureId:descriptor.measureId,refs:descriptor.refs,label:descriptor.claim||descriptor.label,fieldId:descriptor.fieldId,detail:descriptor}),openJson:descriptor=>viewer.openJson(descriptor)});render();}catch(error){console.error(error);app.innerHTML=`<main class="startup-error"><h1>Deja METT konnte nicht starten</h1><div class="error-banner"><p>${h(error.message)}</p><p>Bitte das ZIP vollständig entpacken und <strong>START.bat</strong> (Windows) oder <strong>python start.py</strong> ausführen. Das Skript baut den Katalog aus den Einzeldateien und öffnet das Dashboard.</p></div></main>`;}}
 boot();

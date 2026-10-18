@@ -1,3 +1,4 @@
+import {hierarchyGlyph,TaxonomyDialogFixture} from './taxonomy-fixture.mjs';
 /** Execute the original app boot and events with an explicit minimal DOM fixture.
  * This exercises application logic and HTML generation, not native browser layout.
  */
@@ -60,7 +61,7 @@ export async function createFilterHarness({baseURL = null, catalogue = null, sto
   }
   const browserLocation = {hash: initialHash};
   let actualInput;
-  const context = vm.createContext({
+  const context = vm.createContext({hierarchyGlyph,TaxonomyDialog:TaxonomyDialogFixture,
     ...model, ...locator, ...classificationConfig, ...factSegments, ...csv, h: model.escapeHTML, URL:FixtureURL, URLSearchParams, Blob, console,
     localStorage: {getItem(key) {return storage.get(key) ?? null;},setItem(key,value) {storage.set(key,String(value));}},
     setTimeout() {return 1;}, clearTimeout() {}, requestAnimationFrame() {},
