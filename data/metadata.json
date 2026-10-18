@@ -74,10 +74,10 @@
     "annotation_text_boxes": 38844,
     "active_annotation_text_boxes": 37769,
     "structured_requirements": 1827,
-    "structured_facts": 3599,
+    "structured_facts": 3432,
     "structured_rules": 410,
     "requirements_with_filter_facets": 734,
-    "filter_facets": 1329,
+    "filter_facets": 1162,
     "source_context_records": 402,
     "substantive_requirement_records": 2006,
     "reviewed_original_fact_free_requirements": 1191,
@@ -107,24 +107,24 @@
     "superseded_requirements": 65,
     "v6_source_fidelity_records": 99,
     "archived_applicability_assignments": 65,
-    "normalized_subject_facts": 3599,
-    "normalized_subject_facets": 1329,
-    "original_subject_labels": 1946,
+    "normalized_subject_facts": 3432,
+    "normalized_subject_facets": 1162,
+    "original_subject_labels": 1935,
     "subject_topic_groups": 37,
     "subject_model_statuses": {
-      "decomposed": 1559,
-      "grouped": 1889,
+      "decomposed": 1390,
+      "grouped": 1891,
       "verbatim": 151
     },
-    "classification_assertions": 3975,
+    "classification_assertions": 3719,
     "classification_assertions_by_scheme": {
-      "capri": 1624,
-      "jrc": 949,
-      "jrc_csp": 1402
+      "capri": 1528,
+      "jrc": 873,
+      "jrc_csp": 1318
     },
-    "fact_bound_classification_assertions": 3965,
-    "classification_source_facts": 1456,
-    "classification_measure_links": 6926,
+    "fact_bound_classification_assertions": 3709,
+    "classification_source_facts": 1365,
+    "classification_measure_links": 6632,
     "measures_with_classification_evidence": 371,
     "jrc_csp_codes": 14,
     "jrc_csp_assigned_measures": 394,
@@ -132,9 +132,12 @@
     "v10_reviewed_requirements": 68,
     "v10_added_facts": 29,
     "v10_grouped_action_facts": 17,
-    "v10_conditional_exceptions": 37
+    "v10_conditional_exceptions": 37,
+    "v10_1_retired_duplicate_facts": 167,
+    "v10_1_duplicate_groups": 159,
+    "v10_1_changed_requirements": 123
   },
-  "release_version": "10.0.0",
+  "release_version": "10.1.0",
   "source_audit": {
     "version": "5.0.0",
     "reviewed_at": "2026-10-08",
@@ -188,15 +191,16 @@
   },
   "classification_index": {
     "version": "1.0.0",
-    "release": "10.0.0",
-    "method": "source_reviewed_classification_facets_v10",
+    "release": "10.1.0",
+    "method": "source_reviewed_fact_reconciliation_v10_1",
     "file": "data/classification_assertions.json",
-    "audit": "docs/audit_v10/classification_generation.json",
+    "report": "docs/audit_v10_1/duplicate_review.md",
+    "audit": "docs/audit_v10_1/classification_generation.json",
     "source_list": "docs/sources/jrc_csp.json",
     "source_list_sha256": "46833123716992863f5a11f2f256a40f396c1d2b63c4ce2c45c6e1c92758fb63",
     "original_requirements_sha256": "8811dec4e1baa7bc4088cc1ddff9144418f200339979f8ea0d2b8fdc4726470a",
-    "scope_note": "Quellengebundene Praxisbezüge und kompakte, geprüfte Ausnahmen. Hierarchische JRC-Suche ändert keine direkte Zuordnung; Unterfilter folgen einer dokumentierten Relevanzprüfung.",
-    "requirements_sha256": "888822c29f309e4f0451eb0a45caed0acaf26cde46fe428e00e8bab8126645db"
+    "scope_note": "Nach der dokumentierten Faktenbereinigung aus aktiven Fakten neu erzeugter Belegindex. Alte Fakt-IDs werden auf ihren erhaltenen Nachfolger aufgelöst; die primären Klassifikationscodes der Maßnahmen bleiben erhalten.",
+    "requirements_sha256": "8f56979228e66863712da215d5f63df1d95e8414eef189289c742c70b18240c4"
   },
   "filter_reconciliation": {
     "release": "9.0.0",
@@ -208,8 +212,25 @@
     "release": "10.0.0",
     "reviewed_at": "2026-10-09",
     "policy": "data/classification_filter_policy.json",
-    "ledger": "docs/audit_v10/corrections.json",
-    "data_review": "docs/audit_v10/data_review_proposal.json",
     "baseline_archive_sha256": "8e61e817a254538ac7e3bfe5589c79d0a405ee56b1fda2af3c142ee2309b004e"
+  },
+  "catalog_version": "0.10",
+  "fact_reconciliation": {
+    "release": "10.1.0",
+    "catalog_version": "0.10",
+    "method": "source_reviewed_fact_reconciliation_v10_1",
+    "report": "docs/audit_v10_1/duplicate_review.md",
+    "decisions": "docs/audit_v10_1/duplicate_review_proposal.json",
+    "ledger": "docs/audit_v10_1/corrections.json",
+    "requirements_sha256": "8f56979228e66863712da215d5f63df1d95e8414eef189289c742c70b18240c4",
+    "summary": {
+      "requirements_changed": 123,
+      "duplicate_groups": 159,
+      "facts_retired": 167,
+      "independent_quality_corrections": 13,
+      "active_facts_before": 3599,
+      "active_facts_after": 3432
+    },
+    "scope_note": "Prüfung der Mehrfach-Faktlisten mit getrenntem Inventar für aktuelle Daten, abgelöste Auflagen und historische Vorherstände. Zusammengeführte Originalfakten bleiben in structured.fact_history erhalten und werden nicht als aktuelle Fakten gefiltert."
   }
 }

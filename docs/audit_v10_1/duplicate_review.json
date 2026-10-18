@@ -1,0 +1,3089 @@
+{
+  "status": "passed",
+  "applied": true,
+  "source_release": "10.0.0",
+  "catalogue_version": "0.10",
+  "baseline_requirements_sha256": "888822c29f309e4f0451eb0a45caed0acaf26cde46fe428e00e8bab8126645db",
+  "current_requirements_sha256": "8f56979228e66863712da215d5f63df1d95e8414eef189289c742c70b18240c4",
+  "summary": {
+    "requirements_changed": 123,
+    "duplicate_groups": 159,
+    "facts_retired": 167,
+    "independent_quality_corrections": 13,
+    "active_facts_before": 3599,
+    "active_facts_after": 3432
+  },
+  "inventory_counts": {
+    "historical_audit_or_support": {
+      "json_files": 192,
+      "facts_arrays": 1788,
+      "facts": 3730,
+      "multi_fact_arrays": 882,
+      "pairs": 5451
+    },
+    "canonical_live": {
+      "json_files": 470
+    },
+    "active_requirements": {
+      "facts_arrays": 2408,
+      "facts": 3599,
+      "multi_fact_arrays": 801,
+      "pairs": 4151
+    },
+    "embedded_requirement_history": {
+      "facts_arrays": 233,
+      "facts": 613,
+      "multi_fact_arrays": 148,
+      "pairs": 950
+    },
+    "archived_requirements": {
+      "facts_arrays": 65,
+      "facts": 163,
+      "multi_fact_arrays": 48,
+      "pairs": 191
+    },
+    "frozen_import": {
+      "json_files": 2,
+      "facts_arrays": 1191,
+      "facts": 1120,
+      "multi_fact_arrays": 204,
+      "pairs": 551
+    },
+    "runtime_projection": {
+      "json_files": 471,
+      "facts_arrays": 5412,
+      "facts": 8750,
+      "multi_fact_arrays": 1994,
+      "pairs": 10584
+    }
+  },
+  "pair_counts": {
+    "active": {
+      "distinct_predicate_or_logic_role": 2930,
+      "distinct_subject": 841,
+      "distinct_scope": 77,
+      "reviewed_duplicate_merged": 175,
+      "distinct_fact_kind": 43,
+      "distinct_value_or_context": 50,
+      "reviewed_distinct_roles_corrected": 35
+    },
+    "archived": {
+      "historical_preserved": 191
+    }
+  },
+  "checks": {
+    "requirements_order_and_ids_preserved": true,
+    "original_texts_preserved": true,
+    "requirement_sources_preserved": true,
+    "source_boxes_untouched": true,
+    "archived_requirements_untouched": true,
+    "removed_facts_losslessly_archived": true,
+    "surviving_evidence_contains_original_sources": true,
+    "typed_references_resolve": true,
+    "exact_baseline_replay": true
+  },
+  "decisions": [
+    {
+      "requirement_index": 42,
+      "requirement_id": "req-6b971d5b237f0813",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-0df24175966f33ef",
+          "retired_fact_ids": [
+            "fact-8808fb9f0eef6776"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Der früheste zulässige Nutzungsbeginn und das Verbot vor demselben Datum sind zwei Darstellungen derselben Regel. Die quellentreue Verbotsfassung mit usage_date und prohibited_window bleibt erhalten.",
+          "correction_kind": "duplicate_and_semantic_correction",
+          "subject_id": "usage_date"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 47,
+      "requirement_id": "req-6e68c8dc486a2536",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-04d9b60119ec0296",
+          "retired_fact_ids": [
+            "fact-1e1369dbb741f6aa"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Der früheste zulässige Nutzungsbeginn und das Verbot vor demselben Datum sind zwei Darstellungen derselben Regel. Die quellentreue Verbotsfassung mit usage_date und prohibited_window bleibt erhalten.",
+          "correction_kind": "duplicate_and_semantic_correction",
+          "subject_id": "usage_date"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 73,
+      "requirement_id": "req-f783a6f8445898ce",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-b09ed5bee12ef643",
+          "retired_fact_ids": [
+            "fact-eacfba37ccca4d6e",
+            "fact-978a0394437afe56"
+          ],
+          "original_indices": [
+            0,
+            1,
+            2
+          ],
+          "reason": "Die vollständige Spanne 10–30 % war zusätzlich als Unter- und Obergrenze eingetragen. Sie wird einmal mit main_crop_share und operator between erfasst; beide Grenzen bleiben enthalten.",
+          "correction_kind": "duplicate",
+          "subject_id": "main_crop_share"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 84,
+      "requirement_id": "req-ba9bfcbfbe11e813",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-216a73400b42b5e4",
+          "retired_fact_ids": [
+            "fact-a03291f7c7179a02",
+            "fact-a7b1cd709de66ce8"
+          ],
+          "original_indices": [
+            0,
+            1,
+            2
+          ],
+          "reason": "Die vollständige Spanne 10–30 % war zusätzlich als Unter- und Obergrenze eingetragen. Sie wird einmal mit main_crop_share und operator between erfasst; beide Grenzen bleiben enthalten.",
+          "correction_kind": "duplicate",
+          "subject_id": "main_crop_share"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 96,
+      "requirement_id": "req-8447fc6f83c43816",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-62441f15c322f12a",
+          "retired_fact_ids": [
+            "fact-709012e5da591728",
+            "fact-45f8ebcafce2a3b7"
+          ],
+          "original_indices": [
+            0,
+            1,
+            2
+          ],
+          "reason": "Die vollständige Spanne 10–30 % war zusätzlich als Unter- und Obergrenze eingetragen. Sie wird einmal mit main_crop_share und operator between erfasst; beide Grenzen bleiben enthalten.",
+          "correction_kind": "duplicate",
+          "subject_id": "main_crop_share"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 107,
+      "requirement_id": "req-d909a950aabf9713",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-8acd21fecd685755",
+          "retired_fact_ids": [
+            "fact-0309fc3593e311de",
+            "fact-5d35755dbd92fe1d"
+          ],
+          "original_indices": [
+            0,
+            1,
+            2
+          ],
+          "reason": "Die vollständige Spanne 10–30 % war zusätzlich als Unter- und Obergrenze eingetragen. Sie wird einmal mit main_crop_share und operator between erfasst; beide Grenzen bleiben enthalten.",
+          "correction_kind": "duplicate",
+          "subject_id": "main_crop_share"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 109,
+      "requirement_id": "req-caa5ad6bb6544d39",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-c7719f2d64e6026b",
+          "retired_fact_ids": [
+            "fact-f14ac80d73938fa6"
+          ],
+          "original_indices": [
+            0,
+            1
+          ],
+          "reason": "Das allgemeine Prozentmuster wiederholt denselben Grenzwert ohne seinen fachlichen Gegenstand. Das präzisere bereits vorhandene Subject mit Kultur-/Flächenbezug bleibt erhalten.",
+          "correction_kind": "duplicate",
+          "subject_id": "gemeinsamer_anteil_kartoffeln_mais_zuckerr_ben_an_der_ackerfl_che"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 121,
+      "requirement_id": "req-8a641e2d5782d06e",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-7aed96973d797898",
+          "retired_fact_ids": [
+            "fact-26ca7e6c8f9ccdb9",
+            "fact-0f93016672fa61c8"
+          ],
+          "original_indices": [
+            0,
+            1,
+            2
+          ],
+          "reason": "Die vollständige Spanne 10–30 % war zusätzlich als Unter- und Obergrenze eingetragen. Sie wird einmal mit main_crop_share und operator between erfasst; beide Grenzen bleiben enthalten.",
+          "correction_kind": "duplicate",
+          "subject_id": "main_crop_share"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 123,
+      "requirement_id": "req-932ea047b2ca0915",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-d5ba08e4ca8fb490",
+          "retired_fact_ids": [
+            "fact-88522cbd54df69a4"
+          ],
+          "original_indices": [
+            0,
+            1
+          ],
+          "reason": "Das allgemeine Prozentmuster wiederholt denselben Grenzwert ohne seinen fachlichen Gegenstand. Das präzisere bereits vorhandene Subject mit Kultur-/Flächenbezug bleibt erhalten.",
+          "correction_kind": "duplicate",
+          "subject_id": "gemeinsamer_anteil_kartoffeln_mais_zuckerr_ben_an_der_ackerfl_che"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 166,
+      "requirement_id": "req-aa41b4ce42831ed0",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-518d9aa2d47acea5",
+          "retired_fact_ids": [
+            "fact-7484511d70bd1819"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Dieselbe belegte Aussage wurde aus früherer Extraktion und erneut aus einem Textmuster erfasst. Der vorhandene fachlich passende strukturierte Subject-Begriff bleibt einmal erhalten; die PDF-Belege werden vereinigt. Die Frist betrifft Nutzung, Bearbeitung, Einarbeitung und Mulchen; die bloße Bezeichnung Bodenbearbeitung war zu eng.",
+          "correction_kind": "duplicate_and_semantic_correction",
+          "subject_id": "management_date"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 204,
+      "requirement_id": "req-22b44a9a9b4bff37",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-06229f3161365e3a",
+          "retired_fact_ids": [
+            "fact-fb52b711a276a081"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Dieselbe belegte Aussage wurde aus früherer Extraktion und erneut aus einem Textmuster erfasst. Der vorhandene fachlich passende strukturierte Subject-Begriff bleibt einmal erhalten; die PDF-Belege werden vereinigt.",
+          "correction_kind": "duplicate",
+          "subject_id": "reporting_date"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 210,
+      "requirement_id": "req-496954944bfdd25e",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-00b7384c05bae5c5",
+          "retired_fact_ids": [
+            "fact-e85bbfb1b02df64a"
+          ],
+          "original_indices": [
+            0,
+            1
+          ],
+          "reason": "Die Förderobergrenze und das allgemeine Flächenmuster sind derselbe Höchstbetrag in ha. eligible_area wird mit dem belegten Bezug je Maßnahme und Betrieb verwendet.",
+          "correction_kind": "duplicate",
+          "subject_id": "eligible_area"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 223,
+      "requirement_id": "req-c063f5dc7bfab728",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-ce7bfcd0fe9cea8b",
+          "retired_fact_ids": [
+            "fact-3fb06b1f22928309"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Dieselbe belegte Aussage wurde aus früherer Extraktion und erneut aus einem Textmuster erfasst. Der vorhandene fachlich passende strukturierte Subject-Begriff bleibt einmal erhalten; die PDF-Belege werden vereinigt.",
+          "correction_kind": "duplicate",
+          "subject_id": "area"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 224,
+      "requirement_id": "req-281c88d6427a6201",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-e52b3d0760bbeba1",
+          "retired_fact_ids": [
+            "fact-9de7d927a4a4abdb"
+          ],
+          "original_indices": [
+            2,
+            1
+          ],
+          "reason": "Das isolierte Ende der Bewirtschaftungsruhe wiederholt die vollständig belegte Zeitspanne. Die vollständige Verbotszeitspanne bleibt erhalten; die gesonderte Tätigkeit ist eine andere Aussageart.",
+          "correction_kind": "duplicate_and_semantic_correction",
+          "subject_id": "management_rest"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 226,
+      "requirement_id": "req-e46b8f79dff0275b",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-b2e1a56dfc5930b4",
+          "retired_fact_ids": [
+            "fact-ade07caab995d8f9"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Dieselbe belegte Aussage wurde aus früherer Extraktion und erneut aus einem Textmuster erfasst. Der vorhandene fachlich passende strukturierte Subject-Begriff bleibt einmal erhalten; die PDF-Belege werden vereinigt.",
+          "correction_kind": "duplicate",
+          "subject_id": "tillage_date"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 232,
+      "requirement_id": "req-a183737afeea83ee",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-1843eab05cf675ea",
+          "retired_fact_ids": [
+            "fact-356a05658f13b8ff"
+          ],
+          "original_indices": [
+            2,
+            1
+          ],
+          "reason": "Das isolierte Ende der Bewirtschaftungsruhe wiederholt die vollständig belegte Zeitspanne. Die vollständige Verbotszeitspanne bleibt erhalten; die gesonderte Tätigkeit ist eine andere Aussageart.",
+          "correction_kind": "duplicate_and_semantic_correction",
+          "subject_id": "management_rest"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 234,
+      "requirement_id": "req-2a12114a895cb982",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-f1ca645834e39ebd",
+          "retired_fact_ids": [
+            "fact-e3226b64594ec310"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Dieselbe belegte Aussage wurde aus früherer Extraktion und erneut aus einem Textmuster erfasst. Der vorhandene fachlich passende strukturierte Subject-Begriff bleibt einmal erhalten; die PDF-Belege werden vereinigt.",
+          "correction_kind": "duplicate",
+          "subject_id": "tillage_date"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 235,
+      "requirement_id": "req-4675ab10576733c9",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-1a268e3197ad3649",
+          "retired_fact_ids": [
+            "fact-ae5cc162001a5131"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Dieselbe belegte Aussage wurde aus früherer Extraktion und erneut aus einem Textmuster erfasst. Der vorhandene fachlich passende strukturierte Subject-Begriff bleibt einmal erhalten; die PDF-Belege werden vereinigt.",
+          "correction_kind": "duplicate",
+          "subject_id": "sowing_date"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 253,
+      "requirement_id": "req-27d2a6e811b282ca",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-44f9033af42bf8d9",
+          "retired_fact_ids": [
+            "fact-7c36b991a46ebc33"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Dieselbe belegte Aussage wurde aus früherer Extraktion und erneut aus einem Textmuster erfasst. Der vorhandene fachlich passende strukturierte Subject-Begriff bleibt einmal erhalten; die PDF-Belege werden vereinigt.",
+          "correction_kind": "duplicate",
+          "subject_id": "trunk_height"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 261,
+      "requirement_id": "req-46aa1741d23a4dee",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-ca26d84065af4388",
+          "retired_fact_ids": [
+            "fact-02fef5c0e26a5eec"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Die Baumzahl war einmal ohne den Nenner ha und nochmals korrekt als Bäume/ha erfasst. Derselbe Förderhöchstbestand bleibt mit tree_count und tree/ha erhalten.",
+          "correction_kind": "duplicate_and_unit_correction",
+          "subject_id": "tree_count"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 283,
+      "requirement_id": "req-dac2ea91cea7e4f3",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-69d56d94493de65a",
+          "retired_fact_ids": [
+            "fact-37ee5c1770b46dbe",
+            "fact-c5746b2631b306e5"
+          ],
+          "original_indices": [
+            3,
+            0,
+            2
+          ],
+          "reason": "Zwei unbedingte Einzelgrenzen wiederholen die Bewirtschaftungsruhe bei Winterungen. Der Zeitraum gilt für Winterungen; die alternative Zeitangabe nach Frühjahrssaat bleibt im Quellentext. Die spätere Unkraut-Ausnahme macht die Regelzeit nicht selbst zur Ausnahme.",
+          "correction_kind": "duplicate_and_semantic_correction",
+          "subject_id": "management_rest"
+        },
+        {
+          "survivor_fact_id": "fact-9e24571f372bc263",
+          "retired_fact_ids": [
+            "fact-7c6f93c182ee00d4"
+          ],
+          "original_indices": [
+            4,
+            1
+          ],
+          "reason": "Das Ende 31.08. gehört allein zum Brachejahr und ist kein zweites allgemeines Ende derselben Bewirtschaftungsruhe. Die doppelte Erfassung wird zusammengefasst, der Brachejahr-Bezug bleibt ausdrücklich getrennt.",
+          "correction_kind": "duplicate_and_semantic_correction",
+          "subject_id": "management_rest"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 288,
+      "requirement_id": "req-2c36167afed630a5",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-501cc92e44a430b1",
+          "retired_fact_ids": [
+            "fact-0767c43940ad307e"
+          ],
+          "original_indices": [
+            2,
+            1
+          ],
+          "reason": "Die gleichlautende Frist beschreibt das erlaubte Mulchen nach dem 31.08., keine eigenständige Bodenbearbeitungspflicht. Die Begrenzung wird einmal mit vorhandenem Subject mulching und Terminrolle erhalten.",
+          "correction_kind": "duplicate_and_semantic_correction",
+          "subject_id": "mulching"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 294,
+      "requirement_id": "req-7628f51a820e0c31",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-e05c9958b4386aed",
+          "retired_fact_ids": [
+            "fact-03664a31031b74e4"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Die gleichlautende Frist beschreibt das erlaubte Mulchen nach dem 31.08., keine eigenständige Bodenbearbeitungspflicht. Die Begrenzung wird einmal mit vorhandenem Subject mulching und Terminrolle erhalten.",
+          "correction_kind": "duplicate_and_semantic_correction",
+          "subject_id": "mulching"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 302,
+      "requirement_id": "req-8ee9baf816cd170e",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-5830b67b116dd4ee",
+          "retired_fact_ids": [
+            "fact-411fe32f08763221"
+          ],
+          "original_indices": [
+            3,
+            0
+          ],
+          "reason": "Die gleichlautende Frist beschreibt das erlaubte Mulchen nach dem 31.08., keine eigenständige Bodenbearbeitungspflicht. Die Begrenzung wird einmal mit vorhandenem Subject mulching und Terminrolle erhalten.",
+          "correction_kind": "duplicate_and_semantic_correction",
+          "subject_id": "mulching"
+        },
+        {
+          "survivor_fact_id": "fact-f82d1f128e8033cd",
+          "retired_fact_ids": [
+            "fact-900120bda11087e2"
+          ],
+          "original_indices": [
+            2,
+            1
+          ],
+          "reason": "Die isolierte Endgrenze wiederholt die vollständige Bewirtschaftungsruhe vom 16.03. bis einschließlich 31.08. Der eigenständige Mulchtermin nach der Ruhe bleibt getrennt.",
+          "correction_kind": "duplicate_and_semantic_correction",
+          "subject_id": "management_rest"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 317,
+      "requirement_id": "req-a60c87d239603f46",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-a74a1b13272ccf03",
+          "retired_fact_ids": [
+            "fact-24655d3460aaca8d"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Dieselbe belegte Aussage wurde aus früherer Extraktion und erneut aus einem Textmuster erfasst. Der vorhandene fachlich passende strukturierte Subject-Begriff bleibt einmal erhalten; die PDF-Belege werden vereinigt.",
+          "correction_kind": "duplicate",
+          "subject_id": "row_spacing"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 321,
+      "requirement_id": "req-ae8295e55536f4e7",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-9b1bd6b5ee92bc96",
+          "retired_fact_ids": [
+            "fact-80b47e4e0187dd4f"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Dieselbe belegte Aussage wurde aus früherer Extraktion und erneut aus einem Textmuster erfasst. Der vorhandene fachlich passende strukturierte Subject-Begriff bleibt einmal erhalten; die PDF-Belege werden vereinigt.",
+          "correction_kind": "duplicate",
+          "subject_id": "management_unit_area"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 323,
+      "requirement_id": "req-61c1183c6988c072",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-4de4efc82b21b219",
+          "retired_fact_ids": [
+            "fact-b6a80a8b877384b3"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Dieselbe belegte Aussage wurde aus früherer Extraktion und erneut aus einem Textmuster erfasst. Der vorhandene fachlich passende strukturierte Subject-Begriff bleibt einmal erhalten; die PDF-Belege werden vereinigt.",
+          "correction_kind": "duplicate",
+          "subject_id": "management_unit_area"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 325,
+      "requirement_id": "req-88e928457449a172",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-a9f1a7fd133289d0",
+          "retired_fact_ids": [
+            "fact-084008fa71f3e13e"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Dieselbe belegte Aussage wurde aus früherer Extraktion und erneut aus einem Textmuster erfasst. Der vorhandene fachlich passende strukturierte Subject-Begriff bleibt einmal erhalten; die PDF-Belege werden vereinigt.",
+          "correction_kind": "duplicate",
+          "subject_id": "management_unit_area"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 327,
+      "requirement_id": "req-51cfce85e49f4d77",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-0802148f3d1cdf43",
+          "retired_fact_ids": [
+            "fact-98b8cdba9c151f87"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Dieselbe belegte Aussage wurde aus früherer Extraktion und erneut aus einem Textmuster erfasst. Der vorhandene fachlich passende strukturierte Subject-Begriff bleibt einmal erhalten; die PDF-Belege werden vereinigt.",
+          "correction_kind": "duplicate",
+          "subject_id": "management_unit_area"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 335,
+      "requirement_id": "req-92dcb865e8b80d31",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-01274a22f498364f",
+          "retired_fact_ids": [
+            "fact-b88f1fcf9d8db422"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Dieselbe belegte Aussage wurde aus früherer Extraktion und erneut aus einem Textmuster erfasst. Der vorhandene fachlich passende strukturierte Subject-Begriff bleibt einmal erhalten; die PDF-Belege werden vereinigt.",
+          "correction_kind": "duplicate",
+          "subject_id": "tillage_date"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 340,
+      "requirement_id": "req-91d6242a9ff97344",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-23c27bf71359b559",
+          "retired_fact_ids": [
+            "fact-c552b94a5ff73690"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Die Baumzahl war einmal ohne den Nenner ha und nochmals korrekt als Bäume/ha erfasst. Derselbe Förderhöchstbestand bleibt mit tree_count und tree/ha erhalten.",
+          "correction_kind": "duplicate_and_unit_correction",
+          "subject_id": "tree_count"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 346,
+      "requirement_id": "req-48a8c07bebd68112",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-9a9c0218ba62729b",
+          "retired_fact_ids": [
+            "fact-2cba60b7828ee528"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Die Baumzahl war einmal ohne den Nenner ha und nochmals korrekt als Bäume/ha erfasst. Derselbe Förderhöchstbestand bleibt mit tree_count und tree/ha erhalten.",
+          "correction_kind": "duplicate_and_unit_correction",
+          "subject_id": "tree_count"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 352,
+      "requirement_id": "req-7e2a19b8afab168d",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-9a2acab05e4c93b1",
+          "retired_fact_ids": [
+            "fact-3d05aac3d4db013b"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Die Baumzahl war einmal ohne den Nenner ha und nochmals korrekt als Bäume/ha erfasst. Derselbe Förderhöchstbestand bleibt mit tree_count und tree/ha erhalten.",
+          "correction_kind": "duplicate_and_unit_correction",
+          "subject_id": "tree_count"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 359,
+      "requirement_id": "req-7e247be7ea1a663f",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-114abdbd7b3c758c",
+          "retired_fact_ids": [
+            "fact-5f97fd9f4253f4af"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Dieselbe belegte Aussage wurde aus früherer Extraktion und erneut aus einem Textmuster erfasst. Der vorhandene fachlich passende strukturierte Subject-Begriff bleibt einmal erhalten; die PDF-Belege werden vereinigt.",
+          "correction_kind": "duplicate",
+          "subject_id": "tillage_date"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 365,
+      "requirement_id": "req-214500bda966929e",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-2a20213a9950ed6f",
+          "retired_fact_ids": [
+            "fact-f5f0f320b2f24358"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Dieselbe belegte Aussage wurde aus früherer Extraktion und erneut aus einem Textmuster erfasst. Der vorhandene fachlich passende strukturierte Subject-Begriff bleibt einmal erhalten; die PDF-Belege werden vereinigt.",
+          "correction_kind": "duplicate",
+          "subject_id": "commitment_period"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 366,
+      "requirement_id": "req-adb501702c94864a",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-6a0523207e7dd0eb",
+          "retired_fact_ids": [
+            "fact-df2a92f907beeea7"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Dieselbe belegte Aussage wurde aus früherer Extraktion und erneut aus einem Textmuster erfasst. Der vorhandene fachlich passende strukturierte Subject-Begriff bleibt einmal erhalten; die PDF-Belege werden vereinigt.",
+          "correction_kind": "duplicate",
+          "subject_id": "management_date"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 376,
+      "requirement_id": "req-22534d19f55644e7",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-9df0926ae935f7d2",
+          "retired_fact_ids": [
+            "fact-6535db369c9e3078"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Dieselbe belegte Aussage wurde aus früherer Extraktion und erneut aus einem Textmuster erfasst. Der vorhandene fachlich passende strukturierte Subject-Begriff bleibt einmal erhalten; die PDF-Belege werden vereinigt.",
+          "correction_kind": "duplicate",
+          "subject_id": "commitment_period"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 382,
+      "requirement_id": "req-3c25376a73ed3e29",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-602228aee5def15e",
+          "retired_fact_ids": [
+            "fact-3f19a8603da2cc9e"
+          ],
+          "original_indices": [
+            2,
+            1
+          ],
+          "reason": "Das isolierte Ende der Bewirtschaftungsruhe wiederholt die vollständig belegte Zeitspanne. Die vollständige Verbotszeitspanne bleibt erhalten; die gesonderte Tätigkeit ist eine andere Aussageart.",
+          "correction_kind": "duplicate_and_semantic_correction",
+          "subject_id": "management_rest"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 388,
+      "requirement_id": "req-4555e53b8effba05",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-bfb9f43d90b4aaff",
+          "retired_fact_ids": [
+            "fact-f70f5b7c911a2cc1"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Dieselbe belegte Aussage wurde aus früherer Extraktion und erneut aus einem Textmuster erfasst. Der vorhandene fachlich passende strukturierte Subject-Begriff bleibt einmal erhalten; die PDF-Belege werden vereinigt.",
+          "correction_kind": "duplicate",
+          "subject_id": "indicator_species"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 391,
+      "requirement_id": "req-b2c67dff861c3ba0",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-dfc2fd27d20275ca",
+          "retired_fact_ids": [
+            "fact-fcc24229aff2cc6a"
+          ],
+          "original_indices": [
+            3,
+            2
+          ],
+          "reason": "Der Schnittzeitpunkt und der allgemeine Bewirtschaftungstermin beziehen sich auf dieselbe Hauptnutzung aus Mahd und Abfuhr. Ein Termin bleibt, mit beiden bereits getrennt erfassten Tätigkeiten verknüpft.",
+          "correction_kind": "duplicate",
+          "subject_id": "management_date"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 401,
+      "requirement_id": "req-5e472630f213a4e9",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-5d3a83eb8d2909ee",
+          "retired_fact_ids": [
+            "fact-b20bbccdf2c1b619"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Dieselbe belegte Aussage wurde aus früherer Extraktion und erneut aus einem Textmuster erfasst. Der vorhandene fachlich passende strukturierte Subject-Begriff bleibt einmal erhalten; die PDF-Belege werden vereinigt.",
+          "correction_kind": "duplicate",
+          "subject_id": "management_date"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 415,
+      "requirement_id": "req-40817286ab40985c",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-b57b4695020ff038",
+          "retired_fact_ids": [
+            "fact-36056f9ccf3367a0"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Die Baumzahl war einmal ohne den Nenner ha und nochmals korrekt als Bäume/ha erfasst. Derselbe Förderhöchstbestand bleibt mit tree_count und tree/ha erhalten.",
+          "correction_kind": "duplicate_and_unit_correction",
+          "subject_id": "tree_count"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 453,
+      "requirement_id": "req-d1a51c63dc405a08",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-b305422cbfc1b7a0",
+          "retired_fact_ids": [
+            "fact-45b20e2b8b3cbb60"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Dieselbe belegte Aussage wurde aus früherer Extraktion und erneut aus einem Textmuster erfasst. Der vorhandene fachlich passende strukturierte Subject-Begriff bleibt einmal erhalten; die PDF-Belege werden vereinigt.",
+          "correction_kind": "duplicate",
+          "subject_id": "grass_strip_share"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 457,
+      "requirement_id": "req-e6fba1b23e103030",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-c332dfad4655b450",
+          "retired_fact_ids": [
+            "fact-b9fe401c8945fa29"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Dieselbe belegte Aussage wurde aus früherer Extraktion und erneut aus einem Textmuster erfasst. Der vorhandene fachlich passende strukturierte Subject-Begriff bleibt einmal erhalten; die PDF-Belege werden vereinigt.",
+          "correction_kind": "duplicate",
+          "subject_id": "grass_strip_share"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 465,
+      "requirement_id": "req-06bed4d6aa246ffe",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-9111cc18e444fdc9",
+          "retired_fact_ids": [
+            "fact-b379faeb093bfd08"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Das Ausgangsdatum gehört zum Beginn der Bewirtschaftungsruhe, nicht zu einem eigenständigen Schnitttermin. Die vollständigere Fassung mit dem vereinbarten Schnitt als Endereignis bleibt einmal erhalten.",
+          "correction_kind": "duplicate_and_semantic_correction",
+          "subject_id": "management_rest"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 468,
+      "requirement_id": "req-0dafed66cefae10c",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-077f6d8441f28bf0",
+          "retired_fact_ids": [
+            "fact-f5cc9325d180ca30"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Das Ausgangsdatum gehört zum Beginn der Bewirtschaftungsruhe, nicht zu einem eigenständigen Schnitttermin. Die vollständigere Fassung mit dem vereinbarten Schnitt als Endereignis bleibt einmal erhalten.",
+          "correction_kind": "duplicate_and_semantic_correction",
+          "subject_id": "management_rest"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 474,
+      "requirement_id": "req-1a13a171bf1a80ca",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-9488e63b46287936",
+          "retired_fact_ids": [
+            "fact-25197fbf9e8c5614"
+          ],
+          "original_indices": [
+            0,
+            1
+          ],
+          "reason": "Das allgemeine Prozentmuster wiederholt denselben Grenzwert ohne seinen fachlichen Gegenstand. Das präzisere bereits vorhandene Subject mit Kultur-/Flächenbezug bleibt erhalten.",
+          "correction_kind": "duplicate",
+          "subject_id": "fr_hmahdstreifen_bzw_fl_chen_auf_max_20_der_fl_che"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 519,
+      "requirement_id": "req-2395e5c44e0d10f3",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-fa8a12a194885d7d",
+          "retired_fact_ids": [
+            "fact-e7be023b00836639"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Dieselbe belegte Aussage wurde aus früherer Extraktion und erneut aus einem Textmuster erfasst. Der vorhandene fachlich passende strukturierte Subject-Begriff bleibt einmal erhalten; die PDF-Belege werden vereinigt.",
+          "correction_kind": "duplicate",
+          "subject_id": "siltation_share"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 520,
+      "requirement_id": "req-12ef3449befb4c87",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-2592195638f14bf5",
+          "retired_fact_ids": [
+            "fact-7c9bd7adc94d23c4"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Dieselbe belegte Aussage wurde aus früherer Extraktion und erneut aus einem Textmuster erfasst. Der vorhandene fachlich passende strukturierte Subject-Begriff bleibt einmal erhalten; die PDF-Belege werden vereinigt.",
+          "correction_kind": "duplicate",
+          "subject_id": "plot_area"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 524,
+      "requirement_id": "req-acdbbcde1af6f1a0",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-c268927da90152ab",
+          "retired_fact_ids": [
+            "fact-8b681dbb2a3c1a20"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Dieselbe belegte Aussage wurde aus früherer Extraktion und erneut aus einem Textmuster erfasst. Der vorhandene fachlich passende strukturierte Subject-Begriff bleibt einmal erhalten; die PDF-Belege werden vereinigt.",
+          "correction_kind": "duplicate",
+          "subject_id": "siltation_share"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 525,
+      "requirement_id": "req-c4fca7f613221755",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-bbe391a96ae1d48c",
+          "retired_fact_ids": [
+            "fact-50796a36c03771aa"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Dieselbe belegte Aussage wurde aus früherer Extraktion und erneut aus einem Textmuster erfasst. Der vorhandene fachlich passende strukturierte Subject-Begriff bleibt einmal erhalten; die PDF-Belege werden vereinigt.",
+          "correction_kind": "duplicate",
+          "subject_id": "siltation_share"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 526,
+      "requirement_id": "req-3996e321711be54c",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-f4f930a0ae82306a",
+          "retired_fact_ids": [
+            "fact-9cd68a73a0b7f851"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Dieselbe belegte Aussage wurde aus früherer Extraktion und erneut aus einem Textmuster erfasst. Der vorhandene fachlich passende strukturierte Subject-Begriff bleibt einmal erhalten; die PDF-Belege werden vereinigt.",
+          "correction_kind": "duplicate",
+          "subject_id": "siltation_share"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 538,
+      "requirement_id": "req-12b2f854cccb4bac",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-d6d8f9304cf49f7a",
+          "retired_fact_ids": [
+            "fact-252d4a60b9d18eea"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Das allgemeine Flächenmuster und die ausgeschriebene Teichgröße sind identisch. Die vorhandene Flächengrößenstruktur bleibt einmal mit explizitem Teichbezug erhalten.",
+          "correction_kind": "duplicate",
+          "subject_id": "area"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 552,
+      "requirement_id": "req-8e74fc8a82759c04",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-97690cae9d0bc091",
+          "retired_fact_ids": [
+            "fact-29f1f351837a21cf"
+          ],
+          "original_indices": [
+            3,
+            2
+          ],
+          "reason": "Der Schnittzeitpunkt und der allgemeine Bewirtschaftungstermin beziehen sich auf dieselbe Hauptnutzung aus Mahd und Abfuhr. Ein Termin bleibt, mit beiden bereits getrennt erfassten Tätigkeiten verknüpft.",
+          "correction_kind": "duplicate",
+          "subject_id": "management_date"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 564,
+      "requirement_id": "req-ca04abaf4e4a1ee4",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-17cf280b97eba1e0",
+          "retired_fact_ids": [
+            "fact-70016dcdf604d4ee"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Die Datumsangabe 14.06. wurde zweimal für dieselbe vollständige Mahd und Abfuhr erfasst. Das kanonische Termin-Subject bleibt mit dem vollständigen Tätigkeitsbezug erhalten.",
+          "correction_kind": "duplicate",
+          "subject_id": "mowing_date"
+        },
+        {
+          "survivor_fact_id": "fact-4061df48f98808c4",
+          "retired_fact_ids": [
+            "fact-69f3965b1de87cbf"
+          ],
+          "original_indices": [
+            4,
+            3
+          ],
+          "reason": "Dieselbe Bewirtschaftungsruhe war als Pflichtdatum und als Verbotszeitraum doppelt erfasst. Die zeitlich vollständige Verbotsfassung bleibt; ein Mahdtermin ist hiervon unabhängig.",
+          "correction_kind": "duplicate_and_semantic_correction",
+          "subject_id": "management_rest"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 586,
+      "requirement_id": "req-92f50e9767c1e401",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-3338ddf09abfbd98",
+          "retired_fact_ids": [
+            "fact-dcab39c4285c52fb"
+          ],
+          "original_indices": [
+            2,
+            0
+          ],
+          "reason": "Zweckbindung/Erhaltung und das allgemeine Dauermuster beschreiben dieselben mindestens fünf Jahre nach der letzten Erneuerungsperiode. Der separate fünfjährige Bewilligungszeitraum bleibt unberührt.",
+          "correction_kind": "duplicate",
+          "subject_id": "retention_period"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 588,
+      "requirement_id": "req-6d0a7bff5e02cb20",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-c334c4979941d1eb",
+          "retired_fact_ids": [
+            "fact-1bf5689ddcaa939b"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Die Vorhabenfläche für Hecken/Feldgehölze und das allgemeine Flächenmuster belegen dieselbe Mindestgröße. Das bereits vorhandene Subject project_area bezeichnet diese Fläche passend.",
+          "correction_kind": "duplicate",
+          "subject_id": "project_area"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 599,
+      "requirement_id": "req-953d57c1385db4f4",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-77f59bb0e7685346",
+          "retired_fact_ids": [
+            "fact-b2400499d9d39991"
+          ],
+          "original_indices": [
+            3,
+            2
+          ],
+          "reason": "Die fünfjährige Erhaltung des gepflegten Streuobstbaums war zweifach erfasst. Der zweijährige Bewilligungszeitraum und der eigene Beginn der Zweckbindung bleiben getrennt.",
+          "correction_kind": "duplicate",
+          "subject_id": "retention_period"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 618,
+      "requirement_id": "req-0ba2b650f24ab6fd",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-df793047993b8be4",
+          "retired_fact_ids": [
+            "fact-bab4fe6b43d2f160"
+          ],
+          "original_indices": [
+            2,
+            1
+          ],
+          "reason": "Die Quelle nennt exakt fünf Jahre Zweckbindung ab Auszahlung. Das zusätzliche mindestens war eine ungenaue Altextraktion derselben Frist; retention_period mit eq bleibt.",
+          "correction_kind": "duplicate_and_operator_correction",
+          "subject_id": "retention_period"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 643,
+      "requirement_id": "req-d596591fca2fcf68",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-66ee1c53693f5728",
+          "retired_fact_ids": [
+            "fact-3fd039b1d5b53865"
+          ],
+          "original_indices": [
+            2,
+            1
+          ],
+          "reason": "Die geförderte Steinmauer ist ab Auszahlung mindestens fünf Jahre zu erhalten. Derselbe Zeitraum war unter zwei Subjects doppelt erfasst.",
+          "correction_kind": "duplicate",
+          "subject_id": "retention_period"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 657,
+      "requirement_id": "req-96d608e4ac15ca4b",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-4493d3344e054b2e",
+          "retired_fact_ids": [
+            "fact-374ebb60e07209be"
+          ],
+          "original_indices": [
+            2,
+            1
+          ],
+          "reason": "Die Quelle nennt exakt fünf Jahre Zweckbindung ab Auszahlung. Das zusätzliche mindestens war eine ungenaue Altextraktion derselben Frist; retention_period mit eq bleibt.",
+          "correction_kind": "duplicate_and_operator_correction",
+          "subject_id": "retention_period"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 735,
+      "requirement_id": "req-7b1e84238b9051b0",
+      "groups": [],
+      "quality_corrections": [
+        {
+          "fact_id": "fact-ad02c14bc1f8f176",
+          "reason": "Dieser Absatz erläutert anhand zweier verschiedener Verbote die förderschädliche Teilidentität. Es ist ein Beispiel einer Definition, keine zusätzliche Düngeverpflichtung jeder zugeordneten Maßnahme. Beide Vergleichsgegenstände bleiben getrennt."
+        },
+        {
+          "fact_id": "fact-dab1cd1674029567",
+          "reason": "Dieser Absatz erläutert anhand zweier verschiedener Verbote die förderschädliche Teilidentität. Es ist ein Beispiel einer Definition, keine zusätzliche Düngeverpflichtung jeder zugeordneten Maßnahme. Beide Vergleichsgegenstände bleiben getrennt."
+        }
+      ]
+    },
+    {
+      "requirement_index": 914,
+      "requirement_id": "req-ad7cc0bb4cdd5027",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-b3b053082fce9e47",
+          "retired_fact_ids": [
+            "fact-41797a5ffefed4aa"
+          ],
+          "original_indices": [
+            2,
+            1
+          ],
+          "reason": "Zwei Darstellungen desselben Bewirtschaftungsruhe-Zeitraums werden zu einem vollständigen Verbotsfenster vereinigt.",
+          "correction_kind": "duplicate_and_semantic_correction",
+          "subject_id": "management_rest"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 953,
+      "requirement_id": "req-88a6539995dc1405",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-07332bb5da74c8eb",
+          "retired_fact_ids": [
+            "fact-b7c7d5eef3a4e172"
+          ],
+          "original_indices": [
+            2,
+            1
+          ],
+          "reason": "Zwei Darstellungen desselben Bewirtschaftungsruhe-Zeitraums werden zu einem vollständigen Verbotsfenster vereinigt.",
+          "correction_kind": "duplicate_and_semantic_correction",
+          "subject_id": "management_rest"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1128,
+      "requirement_id": "req-f45e70ad9dcf9a30",
+      "groups": [],
+      "quality_corrections": [
+        {
+          "fact_id": "fact-1bc670a73f8f219f",
+          "reason": "Eigenständige Maximalbreite der Variante Feldrand; gleich große Varianten sind keine Dubletten. Der Tabellen-/Aufzählungsbezug und das einheitliche höchstens werden explizit erfasst."
+        },
+        {
+          "fact_id": "fact-09219d136cf655f7",
+          "reason": "Eigenständige Maximalbreite der Variante Pufferstreifen; gleich große Varianten sind keine Dubletten. Der Tabellen-/Aufzählungsbezug und das einheitliche höchstens werden explizit erfasst."
+        },
+        {
+          "fact_id": "fact-881860ef6aaf63b4",
+          "reason": "Eigenständige Maximalbreite der Variante Ackerstreifen an Waldrändern; gleich große Varianten sind keine Dubletten. Der Tabellen-/Aufzählungsbezug und das einheitliche höchstens werden explizit erfasst."
+        }
+      ]
+    },
+    {
+      "requirement_index": 1145,
+      "requirement_id": "req-ff896b306df48a28",
+      "groups": [],
+      "quality_corrections": [
+        {
+          "fact_id": "fact-1d90f9b419ab3a5a",
+          "reason": "Höchstens 60 % für den Anteil jeder einzelnen Art an der Saatmischung; dieser Gegenstand unterscheidet sich vom Gesamtanteil aller Gräser."
+        },
+        {
+          "fact_id": "fact-a4ee83c073f665d7",
+          "reason": "Die Quelle sagt nicht über 60 % Gräser. gt war falsch; die Grenze lautet lte. Alle Gräser zusammen und jede Einzelart sind verschiedene Bezugsgrößen und bleiben zwei Fakten."
+        }
+      ]
+    },
+    {
+      "requirement_index": 1232,
+      "requirement_id": "req-8181ab34cbf7bac5",
+      "groups": [],
+      "quality_corrections": [
+        {
+          "fact_id": "fact-28a5b8c4a71c80fb",
+          "reason": "Eigenständige Maximalbreite der Variante Feldrand; gleich große Varianten sind keine Dubletten. Der Tabellen-/Aufzählungsbezug und das einheitliche höchstens werden explizit erfasst."
+        },
+        {
+          "fact_id": "fact-25d98186da798c37",
+          "reason": "Eigenständige Maximalbreite der Variante Pufferstreifen; gleich große Varianten sind keine Dubletten. Der Tabellen-/Aufzählungsbezug und das einheitliche höchstens werden explizit erfasst."
+        },
+        {
+          "fact_id": "fact-34e2fd3c18282a90",
+          "reason": "Eigenständige Maximalbreite der Variante Ackerstreifen an Waldrändern; gleich große Varianten sind keine Dubletten. Der Tabellen-/Aufzählungsbezug und das einheitliche höchstens werden explizit erfasst."
+        }
+      ]
+    },
+    {
+      "requirement_index": 1243,
+      "requirement_id": "req-5338c08d6ca9830a",
+      "groups": [],
+      "quality_corrections": [
+        {
+          "fact_id": "fact-ba5f460a9fba3e3b",
+          "reason": "Eigenständige Maximalbreite der Variante Feldrand; gleich große Varianten sind keine Dubletten. Der Tabellen-/Aufzählungsbezug und das einheitliche höchstens werden explizit erfasst."
+        },
+        {
+          "fact_id": "fact-dcfe824965abd23c",
+          "reason": "Eigenständige Maximalbreite der Variante Pufferstreifen; gleich große Varianten sind keine Dubletten. Der Tabellen-/Aufzählungsbezug und das einheitliche höchstens werden explizit erfasst."
+        },
+        {
+          "fact_id": "fact-d777c90266434501",
+          "reason": "Eigenständige Maximalbreite der Variante Ackerstreifen an Waldrändern; gleich große Varianten sind keine Dubletten. Der Tabellen-/Aufzählungsbezug und das einheitliche höchstens werden explizit erfasst."
+        }
+      ]
+    },
+    {
+      "requirement_index": 1585,
+      "requirement_id": "req-ac09407c99411dd2",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-9f0798be58bcc7f4",
+          "retired_fact_ids": [
+            "fact-9dce8fbbde182791"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Beide Fakten bezeichnen dieselbe Mindestdauer der Agrarumweltverpflichtung. Der nicht im Absatz belegte Hinweis auf Übergangsregeln wird nicht im Subject fortgeschrieben.",
+          "correction_kind": "duplicate_and_semantic_correction",
+          "subject_id": "commitment_period"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1587,
+      "requirement_id": "req-0dbf4957dcbdbe05",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-144984299d447ac6",
+          "retired_fact_ids": [
+            "fact-7fc1c1f3ffe937e7"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Dieselbe belegte Aussage wurde aus früherer Extraktion und erneut aus einem Textmuster erfasst. Der vorhandene fachlich passende strukturierte Subject-Begriff bleibt einmal erhalten; die PDF-Belege werden vereinigt.",
+          "correction_kind": "duplicate",
+          "subject_id": "plot_area"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1588,
+      "requirement_id": "req-74ece950828fcd2f",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-fe0b0af076c7f95e",
+          "retired_fact_ids": [
+            "fact-88601572912669e2",
+            "fact-7ced2eabe3b1b942"
+          ],
+          "original_indices": [
+            1,
+            2,
+            3
+          ],
+          "reason": "Die vollständige Spanne je Hauptfruchtart wurde zusätzlich als zwei Einzelgrenzen erfasst. Ein main_crop_share-Fakt enthält beide Grenzen und den jährlichen Bezug.",
+          "correction_kind": "duplicate",
+          "subject_id": "main_crop_share"
+        },
+        {
+          "survivor_fact_id": "fact-3103bfe5d10d47db",
+          "retired_fact_ids": [
+            "fact-3d0053ea283107a7"
+          ],
+          "original_indices": [
+            4,
+            5
+          ],
+          "reason": "40 % beziehen sich auf die mit leguminosenhaltigen Raufuttergemengen belegte Ackerfläche, nicht auf den Leguminosenanteil innerhalb eines Gemenges. Das fachlich passende vorhandene Futterkultur-Subject erhält den Flächenbezug und das Thema crop_management statt livestock_husbandry.",
+          "correction_kind": "duplicate_and_semantic_correction",
+          "subject_id": "fodder_main_crop_share"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1590,
+      "requirement_id": "req-23bbf370d5c1d226",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-74b9fbb4d9cf7466",
+          "retired_fact_ids": [
+            "fact-845377f406716e45"
+          ],
+          "original_indices": [
+            0,
+            1
+          ],
+          "reason": "Das allgemeine Prozentmuster wiederholt denselben Grenzwert ohne seinen fachlichen Gegenstand. Das präzisere bereits vorhandene Subject mit Kultur-/Flächenbezug bleibt erhalten.",
+          "correction_kind": "duplicate",
+          "subject_id": "gem_se_und_gartengew_chse"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1591,
+      "requirement_id": "req-8a9af7c77b639c2b",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-83edb8e551d262b5",
+          "retired_fact_ids": [
+            "fact-3acde6d4266b9bef"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Derselbe Anbauflächenanteil war unter allgemeinem und konkretem Leguminosenbegriff doppelt erfasst. legume_share bleibt mit dem belegten Kultur-/Prämienbezug erhalten.",
+          "correction_kind": "duplicate",
+          "subject_id": "legume_share"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1595,
+      "requirement_id": "req-ee59a2b1d1e4851f",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-1d84ee6b5da62fd0",
+          "retired_fact_ids": [
+            "fact-de877e273e4d7822"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Derselbe Anbauflächenanteil war unter allgemeinem und konkretem Leguminosenbegriff doppelt erfasst. legume_share bleibt mit dem belegten Kultur-/Prämienbezug erhalten.",
+          "correction_kind": "duplicate",
+          "subject_id": "legume_share"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1601,
+      "requirement_id": "req-fb980ebc5837aee3",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-2265013440dcb744",
+          "retired_fact_ids": [
+            "fact-7441289077f66217"
+          ],
+          "original_indices": [
+            0,
+            1
+          ],
+          "reason": "Der jährliche durchschnittliche Raufutterfresserbesatz ist zweimal mit derselben Spanne erfasst. Die bereits ausführlich modellierte Fassung mit Jahresdurchschnitt und Dauergrünlandbezug bleibt.",
+          "correction_kind": "duplicate",
+          "subject_id": "annual_stocking_density"
+        },
+        {
+          "survivor_fact_id": "fact-fa512a0c3018951e",
+          "retired_fact_ids": [
+            "fact-c9297155a34e70f9"
+          ],
+          "original_indices": [
+            4,
+            2
+          ],
+          "reason": "Die höchstens 50 Unterschreitungstage im Verpflichtungsjahr wurden doppelt erfasst. Die Fassung stocking_shortfall_days bleibt mit der vorhandenen Bedingungsregel verknüpft; der tägliche Unterschreitungsschwellenwert bleibt getrennt.",
+          "correction_kind": "duplicate",
+          "subject_id": "stocking_shortfall_days"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1608,
+      "requirement_id": "req-83906200b9a5e593",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-f433dbdcfe03175c",
+          "retired_fact_ids": [
+            "fact-370b972a36b8d9b9"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Die jährliche Mindestnutzung des Dauergrünlands und das Häufigkeitsmuster sind derselbe Sachverhalt.",
+          "correction_kind": "duplicate",
+          "subject_id": "annual_management_frequency"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1628,
+      "requirement_id": "req-3ba6b8e91c54364e",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-dad3b7e0f2950791",
+          "retired_fact_ids": [
+            "fact-d7b1d89fa659a5ba"
+          ],
+          "original_indices": [
+            1,
+            2
+          ],
+          "reason": "Die Obergrenze 0,25 ha je Blüh-/Schonfläche und das allgemeine Flächenmuster belegen dieselbe Aussage. Die Alternative Streifenbreite bleibt gesondert erhalten.",
+          "correction_kind": "duplicate",
+          "subject_id": "bl_h_oder_schonfl_che_je_schlag"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1636,
+      "requirement_id": "req-3992f1180c692e6a",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-3e799ed3278711fe",
+          "retired_fact_ids": [
+            "fact-0e67e9a987da40d9"
+          ],
+          "original_indices": [
+            0,
+            1
+          ],
+          "reason": "Das allgemeine Prozentmuster wiederholt denselben Grenzwert ohne seinen fachlichen Gegenstand. Das präzisere bereits vorhandene Subject mit Kultur-/Flächenbezug bleibt erhalten.",
+          "correction_kind": "duplicate",
+          "subject_id": "f_rderanteil_an_acker_und_dauerkulturfl_che"
+        },
+        {
+          "survivor_fact_id": "fact-14dea6acbe3c0a3d",
+          "retired_fact_ids": [
+            "fact-5889710793b58e51"
+          ],
+          "original_indices": [
+            2,
+            3
+          ],
+          "reason": "Der Anteil von Blühflächen am Bezugsschlag und das generische Prozentmuster erfassen dieselbe 20-%-Grenze; der andere 10-%-Anteil hat einen anderen Nenner und bleibt eigenständig.",
+          "correction_kind": "duplicate",
+          "subject_id": "bl_hanteil_am_bezugsschlag"
+        },
+        {
+          "survivor_fact_id": "fact-02ddd9b77e139c61",
+          "retired_fact_ids": [
+            "fact-8f6e766cb4244342"
+          ],
+          "original_indices": [
+            4,
+            5
+          ],
+          "reason": "Die Einzelgrößenobergrenze der Blüh-/Schonfläche wurde zusätzlich ohne Gegenstand als allgemeine Fläche erfasst. Der konkrete Flächenbezug bleibt erhalten.",
+          "correction_kind": "duplicate",
+          "subject_id": "einzelne_bl_h_oder_schonfl_che"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1640,
+      "requirement_id": "req-a227bd5a31f529f6",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-47e5b1a8b5e40813",
+          "retired_fact_ids": [
+            "fact-f7ec798ee25fd683"
+          ],
+          "original_indices": [
+            1,
+            3
+          ],
+          "reason": "Die 15–70 % Zwischenfrüchte in Saatmischung A wurden zusätzlich als allgemeines Prozentmuster erfasst. Der konkrete Saatmischungsbezug bleibt.",
+          "correction_kind": "duplicate",
+          "subject_id": "zwischenfruchtanteil_saatmischung_a"
+        },
+        {
+          "survivor_fact_id": "fact-aff672de147fdb51",
+          "retired_fact_ids": [
+            "fact-cef3e415c0d27ccf"
+          ],
+          "original_indices": [
+            2,
+            5
+          ],
+          "reason": "Die 5–60 % Leguminosen in Saatmischung A wurden doppelt erfasst. Das genaue Subject bleibt; der bisher falsch auf die Zwischenfruchtzeile zeigende Textspan wird zur tatsächlich benannten Leguminosenzeile berichtigt.",
+          "correction_kind": "duplicate_and_evidence_correction",
+          "subject_id": "leguminosenanteil_saatmischung_a"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1641,
+      "requirement_id": "req-cda041684b357fec",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-74b79b32526fbcdf",
+          "retired_fact_ids": [
+            "fact-34d85e032d68c6c9"
+          ],
+          "original_indices": [
+            2,
+            3
+          ],
+          "reason": "Der artspezifische Anteil der Saatmischung B wurde zusätzlich unter einem allgemeinen Anteil-Subject erfasst. Einjährige und mehrjährige Leguminosen sowie Gräser und Zwischenfrüchte bleiben verschiedene Gegenstände.",
+          "correction_kind": "duplicate",
+          "subject_id": "gr_seranteil_saatmischung_b"
+        },
+        {
+          "survivor_fact_id": "fact-ec0d612f44c56867",
+          "retired_fact_ids": [
+            "fact-c09b843a61f6f995"
+          ],
+          "original_indices": [
+            4,
+            6
+          ],
+          "reason": "Der artspezifische Anteil der Saatmischung B wurde zusätzlich unter einem allgemeinen Anteil-Subject erfasst. Einjährige und mehrjährige Leguminosen sowie Gräser und Zwischenfrüchte bleiben verschiedene Gegenstände.",
+          "correction_kind": "duplicate",
+          "subject_id": "zwischenfruchtanteil_saatmischung_b"
+        },
+        {
+          "survivor_fact_id": "fact-c2c7d3041de8c0b1",
+          "retired_fact_ids": [
+            "fact-152f9e951e616fc0"
+          ],
+          "original_indices": [
+            9,
+            10
+          ],
+          "reason": "Der artspezifische Anteil der Saatmischung B wurde zusätzlich unter einem allgemeinen Anteil-Subject erfasst. Einjährige und mehrjährige Leguminosen sowie Gräser und Zwischenfrüchte bleiben verschiedene Gegenstände.",
+          "correction_kind": "duplicate",
+          "subject_id": "mehrj_hrige_leguminosen_saatmischung_b"
+        },
+        {
+          "survivor_fact_id": "fact-24e6e6de39492ba4",
+          "retired_fact_ids": [
+            "fact-7709ac49cfd4f1c0"
+          ],
+          "original_indices": [
+            8,
+            7
+          ],
+          "reason": "Die Obergrenze 20 % für einjährige Leguminosen und die Spanne 0–20 % sind dieselbe nichtnegative Saatmischungsgrenze. Die vollständige ausgewiesene Spanne erhält den spezifischen einjährigen Leguminosenbezug.",
+          "correction_kind": "duplicate",
+          "subject_id": "einj_hrige_leguminosen_saatmischung_b"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1642,
+      "requirement_id": "req-0aabd2e6d4dd7d00",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-a5805821c45a2b75",
+          "retired_fact_ids": [
+            "fact-b0ebd901ca921341"
+          ],
+          "original_indices": [
+            2,
+            3
+          ],
+          "reason": "Das erste 0–30-%-Muster in der Quelle gehört zu Buchweizen und wiederholt dessen Obergrenze. Der gleich hohe gemeinsame Anteil von Waldstaudenroggen und Hafer ist ein anderer Gegenstand und bleibt erhalten.",
+          "correction_kind": "duplicate",
+          "subject_id": "buchweizenanteil_der_saatmischung"
+        },
+        {
+          "survivor_fact_id": "fact-7e609449cd654fa8",
+          "retired_fact_ids": [
+            "fact-2844c79d9daf7288"
+          ],
+          "original_indices": [
+            1,
+            4
+          ],
+          "reason": "Die ausgeschriebene Futterkohl-Obergrenze und das 0–3-%-Muster sind dieselbe Saatmischungsgrenze.",
+          "correction_kind": "duplicate",
+          "subject_id": "futterkohlanteil_der_saatmischung"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1646,
+      "requirement_id": "req-db31019e424313f4",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-30675b800a13a3dd",
+          "retired_fact_ids": [
+            "fact-08103ee22638d578"
+          ],
+          "original_indices": [
+            0,
+            1
+          ],
+          "reason": "Das allgemeine Prozentmuster wiederholt denselben Grenzwert ohne seinen fachlichen Gegenstand. Das präzisere bereits vorhandene Subject mit Kultur-/Flächenbezug bleibt erhalten.",
+          "correction_kind": "duplicate",
+          "subject_id": "zwischenfruchtanteil_an_der_ackerfl_che_in_der_f_rderkulisse"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1657,
+      "requirement_id": "req-dc41de4ac2c69d35",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-7c80e138cf4fa2ae",
+          "retired_fact_ids": [
+            "fact-0059de550e31111a"
+          ],
+          "original_indices": [
+            0,
+            1
+          ],
+          "reason": "Das allgemeine Prozentmuster wiederholt denselben Grenzwert ohne seinen fachlichen Gegenstand. Das präzisere bereits vorhandene Subject mit Kultur-/Flächenbezug bleibt erhalten.",
+          "correction_kind": "duplicate",
+          "subject_id": "maximal_bewilligter_zwischenfruchtanteil_an_der_ackerfl_che_der_kulisse"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1673,
+      "requirement_id": "req-caf95ef73ef049c5",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-b1231702a1ddf218",
+          "retired_fact_ids": [
+            "fact-1ccbd547ea02bac5",
+            "fact-f98ec1415bbacb57"
+          ],
+          "original_indices": [
+            1,
+            2,
+            3
+          ],
+          "reason": "Die vollständige Spanne je Hauptfruchtart wurde zusätzlich als zwei Einzelgrenzen erfasst. Ein main_crop_share-Fakt enthält beide Grenzen und den jährlichen Bezug.",
+          "correction_kind": "duplicate",
+          "subject_id": "main_crop_share"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1675,
+      "requirement_id": "req-bd03ea40b83bdee6",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-43e138894a99a7fc",
+          "retired_fact_ids": [
+            "fact-b64e74558f3e868a"
+          ],
+          "original_indices": [
+            0,
+            1
+          ],
+          "reason": "Das allgemeine Prozentmuster wiederholt denselben Grenzwert ohne seinen fachlichen Gegenstand. Das präzisere bereits vorhandene Subject mit Kultur-/Flächenbezug bleibt erhalten.",
+          "correction_kind": "duplicate",
+          "subject_id": "gem_se_und_gartengew_chse"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1676,
+      "requirement_id": "req-b610ac86e6d07025",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-01bcdc1549f74ae9",
+          "retired_fact_ids": [
+            "fact-f1373e0acd5d067f"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Derselbe Anbauflächenanteil war unter allgemeinem und konkretem Leguminosenbegriff doppelt erfasst. legume_share bleibt mit dem belegten Kultur-/Prämienbezug erhalten.",
+          "correction_kind": "duplicate",
+          "subject_id": "legume_share"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1680,
+      "requirement_id": "req-beddd986a7bf2d1b",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-914878f07440ff2b",
+          "retired_fact_ids": [
+            "fact-51a9bba15b99f268"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Dieselbe belegte Aussage wurde aus früherer Extraktion und erneut aus einem Textmuster erfasst. Der vorhandene fachlich passende strukturierte Subject-Begriff bleibt einmal erhalten; die PDF-Belege werden vereinigt.",
+          "correction_kind": "duplicate",
+          "subject_id": "plot_area"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1697,
+      "requirement_id": "req-d9cbc793555850bf",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-98d23f7421da3de0",
+          "retired_fact_ids": [
+            "fact-6ac34e90bb475179"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Dieselbe belegte Aussage wurde aus früherer Extraktion und erneut aus einem Textmuster erfasst. Der vorhandene fachlich passende strukturierte Subject-Begriff bleibt einmal erhalten; die PDF-Belege werden vereinigt.",
+          "correction_kind": "duplicate",
+          "subject_id": "plot_area"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1720,
+      "requirement_id": "req-03fb73e8bc4cd332",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-ffc8dc471a99f723",
+          "retired_fact_ids": [
+            "fact-ecb10fc96af94660"
+          ],
+          "original_indices": [
+            0,
+            1
+          ],
+          "reason": "Das allgemeine Prozentmuster wiederholt denselben Grenzwert ohne seinen fachlichen Gegenstand. Das präzisere bereits vorhandene Subject mit Kultur-/Flächenbezug bleibt erhalten.",
+          "correction_kind": "duplicate",
+          "subject_id": "f_rderanteil_an_der_acker_und_dauerkulturfl_che"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1723,
+      "requirement_id": "req-e47d51b717da3a83",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-1914a14a34202dfa",
+          "retired_fact_ids": [
+            "fact-00817f79284db6de"
+          ],
+          "original_indices": [
+            0,
+            2
+          ],
+          "reason": "Das generische Zahlenmuster wiederholt den artspezifischen Saatgut-/Gewichtsanteil derselben Quellenstelle. Das vorhandene konkrete Subject bleibt; andere Arten und Mindestartenzahlen werden nicht zusammengefasst.",
+          "correction_kind": "duplicate",
+          "subject_id": "rohrglanzgras_saatgut"
+        },
+        {
+          "survivor_fact_id": "fact-9fa0bc5c597608cd",
+          "retired_fact_ids": [
+            "fact-8495a48e960c45ae"
+          ],
+          "original_indices": [
+            3,
+            4
+          ],
+          "reason": "Das generische Zahlenmuster wiederholt den artspezifischen Saatgut-/Gewichtsanteil derselben Quellenstelle. Das vorhandene konkrete Subject bleibt; andere Arten und Mindestartenzahlen werden nicht zusammengefasst.",
+          "correction_kind": "duplicate",
+          "subject_id": "brige_aufgef_hrte_gr_ser_saatgut"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1724,
+      "requirement_id": "req-900cdd1c428637a5",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-1050471d690794e8",
+          "retired_fact_ids": [
+            "fact-113d19468a622d42"
+          ],
+          "original_indices": [
+            0,
+            3
+          ],
+          "reason": "Das generische Zahlenmuster wiederholt den artspezifischen Saatgut-/Gewichtsanteil derselben Quellenstelle. Das vorhandene konkrete Subject bleibt; andere Arten und Mindestartenzahlen werden nicht zusammengefasst.",
+          "correction_kind": "duplicate",
+          "subject_id": "zwischenfr_chte_in_buntbrachenmischung"
+        },
+        {
+          "survivor_fact_id": "fact-7430d277eee93d4a",
+          "retired_fact_ids": [
+            "fact-14a7039aadb80d8c"
+          ],
+          "original_indices": [
+            5,
+            6
+          ],
+          "reason": "Das generische Zahlenmuster wiederholt den artspezifischen Saatgut-/Gewichtsanteil derselben Quellenstelle. Das vorhandene konkrete Subject bleibt; andere Arten und Mindestartenzahlen werden nicht zusammengefasst.",
+          "correction_kind": "duplicate",
+          "subject_id": "borretsch_saatgut"
+        },
+        {
+          "survivor_fact_id": "fact-a178f6f66831c08c",
+          "retired_fact_ids": [
+            "fact-d27408bf9a86a143"
+          ],
+          "original_indices": [
+            2,
+            7
+          ],
+          "reason": "Das generische Zahlenmuster wiederholt den artspezifischen Saatgut-/Gewichtsanteil derselben Quellenstelle. Das vorhandene konkrete Subject bleibt; andere Arten und Mindestartenzahlen werden nicht zusammengefasst.",
+          "correction_kind": "duplicate",
+          "subject_id": "buchweizen_saatgut"
+        },
+        {
+          "survivor_fact_id": "fact-22b843f60f89e6f7",
+          "retired_fact_ids": [
+            "fact-5330e91c4dda4fb5"
+          ],
+          "original_indices": [
+            4,
+            8
+          ],
+          "reason": "Das generische Zahlenmuster wiederholt den artspezifischen Saatgut-/Gewichtsanteil derselben Quellenstelle. Das vorhandene konkrete Subject bleibt; andere Arten und Mindestartenzahlen werden nicht zusammengefasst.",
+          "correction_kind": "duplicate",
+          "subject_id": "phacelia_saatgut"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1725,
+      "requirement_id": "req-87ca855d1fd87743",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-46376f383610679e",
+          "retired_fact_ids": [
+            "fact-58624955f0e23fba"
+          ],
+          "original_indices": [
+            0,
+            3
+          ],
+          "reason": "Das generische Zahlenmuster wiederholt den artspezifischen Saatgut-/Gewichtsanteil derselben Quellenstelle. Das vorhandene konkrete Subject bleibt; andere Arten und Mindestartenzahlen werden nicht zusammengefasst.",
+          "correction_kind": "duplicate",
+          "subject_id": "futterkohl_saatgut"
+        },
+        {
+          "survivor_fact_id": "fact-b3a0661beff5dce1",
+          "retired_fact_ids": [
+            "fact-739ba3ac8b139dd6"
+          ],
+          "original_indices": [
+            2,
+            4
+          ],
+          "reason": "Das generische Zahlenmuster wiederholt den artspezifischen Saatgut-/Gewichtsanteil derselben Quellenstelle. Das vorhandene konkrete Subject bleibt; andere Arten und Mindestartenzahlen werden nicht zusammengefasst.",
+          "correction_kind": "duplicate",
+          "subject_id": "gelbsenf_saatgut"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1727,
+      "requirement_id": "req-545f928bc7cb49a7",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-c5f95dbedae846ba",
+          "retired_fact_ids": [
+            "fact-7fdc33fc4634536e"
+          ],
+          "original_indices": [
+            0,
+            2
+          ],
+          "reason": "Das generische Zahlenmuster wiederholt den artspezifischen Saatgut-/Gewichtsanteil derselben Quellenstelle. Das vorhandene konkrete Subject bleibt; andere Arten und Mindestartenzahlen werden nicht zusammengefasst.",
+          "correction_kind": "duplicate",
+          "subject_id": "mehrj_hrige_leguminosen_saatgut"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1728,
+      "requirement_id": "req-6f468ff7f571f4f4",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-7ffb9912c2da07b2",
+          "retired_fact_ids": [
+            "fact-9932995f6dedf2dc"
+          ],
+          "original_indices": [
+            1,
+            2
+          ],
+          "reason": "Das generische Zahlenmuster wiederholt den artspezifischen Saatgut-/Gewichtsanteil derselben Quellenstelle. Das vorhandene konkrete Subject bleibt; andere Arten und Mindestartenzahlen werden nicht zusammengefasst.",
+          "correction_kind": "duplicate",
+          "subject_id": "waldstaudenroggen_saatgut"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1738,
+      "requirement_id": "req-6c8eec6ff506d07e",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-68907de686666bed",
+          "retired_fact_ids": [
+            "fact-99039cf8e6bd4f5f"
+          ],
+          "original_indices": [
+            2,
+            3
+          ],
+          "reason": "Das generische Zahlenmuster wiederholt den artspezifischen Saatgut-/Gewichtsanteil derselben Quellenstelle. Das vorhandene konkrete Subject bleibt; andere Arten und Mindestartenzahlen werden nicht zusammengefasst.",
+          "correction_kind": "duplicate",
+          "subject_id": "gewichtsanteil_jeder_einzelnen_art"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1758,
+      "requirement_id": "req-bdb0aad493c9ba95",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-e0c3c5b48071a8c0",
+          "retired_fact_ids": [
+            "fact-a63add6f81a99874"
+          ],
+          "original_indices": [
+            0,
+            1
+          ],
+          "reason": "Der 30. Juni bezeichnet die Grundantragsfrist vor Verpflichtungsbeginn. Die gleiche Datumsangabe unter Verpflichtungsbeginn/-ende war ein falsch benanntes Duplikat; die konkrete Antragsfrist bleibt.",
+          "correction_kind": "duplicate_and_semantic_correction",
+          "subject_id": "grundantragsfrist_vor_verpflichtungsbeginn"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1759,
+      "requirement_id": "req-b9543cfaca68abc3",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-f0340393731e437d",
+          "retired_fact_ids": [
+            "fact-c508795b6c33cb96"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Beide Datumsfakten meinen den Beginn der Verpflichtung am 1. Januar des ersten Verpflichtungsjahres. Die zusätzliche jährliche Wiederholung eines Vertragsbeginns war unpassend.",
+          "correction_kind": "duplicate_and_semantic_correction",
+          "subject_id": "commitment_date"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1760,
+      "requirement_id": "req-91b4e493cda3e8ef",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-0d53c3dcc80816cb",
+          "retired_fact_ids": [
+            "fact-d82d9e64983a0106"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Dieselbe belegte Aussage wurde aus früherer Extraktion und erneut aus einem Textmuster erfasst. Der vorhandene fachlich passende strukturierte Subject-Begriff bleibt einmal erhalten; die PDF-Belege werden vereinigt.",
+          "correction_kind": "duplicate",
+          "subject_id": "plot_area"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1772,
+      "requirement_id": "req-4727af3c4732a864",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-4c6bbeb3f2544412",
+          "retired_fact_ids": [
+            "fact-b34c765c7032bf47"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Dieselbe belegte Aussage wurde aus früherer Extraktion und erneut aus einem Textmuster erfasst. Der vorhandene fachlich passende strukturierte Subject-Begriff bleibt einmal erhalten; die PDF-Belege werden vereinigt.",
+          "correction_kind": "duplicate",
+          "subject_id": "cultivation_depth"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1777,
+      "requirement_id": "req-b8b2ec8ee2fe6569",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-add652c16a9e5bec",
+          "retired_fact_ids": [
+            "fact-2a550cb7089f9205"
+          ],
+          "original_indices": [
+            0,
+            1
+          ],
+          "reason": "Die Teilschlaggröße im Regelfall und das allgemeine Flächenmuster sind identisch. Der Teilschlag-/Regelfallbezug bleibt erhalten.",
+          "correction_kind": "duplicate",
+          "subject_id": "teilschlaggr_e_regelfall"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1792,
+      "requirement_id": "req-84fa35255447d7cc",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-db5a5c80d411b441",
+          "retired_fact_ids": [
+            "fact-f3daccf0194c543e"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Dieselbe belegte Aussage wurde aus früherer Extraktion und erneut aus einem Textmuster erfasst. Der vorhandene fachlich passende strukturierte Subject-Begriff bleibt einmal erhalten; die PDF-Belege werden vereinigt.",
+          "correction_kind": "duplicate",
+          "subject_id": "cultivation_depth"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1851,
+      "requirement_id": "req-c4ea840149a45093",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-2a87b904cb4ad797",
+          "retired_fact_ids": [
+            "fact-b128ebb11d569bdc"
+          ],
+          "original_indices": [
+            2,
+            1
+          ],
+          "reason": "Der höhen- und paketspezifische erste Mahdtermin wurde zweimal aus derselben Tabellenzelle erfasst. mowing_date bleibt mit dem ausdrücklichen Ereignis erste Mahd erhalten.",
+          "correction_kind": "duplicate",
+          "subject_id": "mowing_date"
+        },
+        {
+          "survivor_fact_id": "fact-b6eb26dae8b4920c",
+          "retired_fact_ids": [
+            "fact-f81aff383912ad43"
+          ],
+          "original_indices": [
+            3,
+            4
+          ],
+          "reason": "Die Frühjahrsfrist wurde unter Abschluss Frühjahrsbearbeitung und Bodenbearbeitung doppelt erfasst. Laut Tabellenhinweis betrifft sie Pflege- und Düngemaßnahmen; deshalb bleibt der breitere vorhandene Fristbegriff, nicht die zu enge Bodenbearbeitungskategorie.",
+          "correction_kind": "duplicate_and_semantic_correction",
+          "subject_id": "abschluss_fr_hjahrsbearbeitung"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1852,
+      "requirement_id": "req-038839d8d7b2ed4c",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-8c13c45455fb67fd",
+          "retired_fact_ids": [
+            "fact-a574987f1f49ffc4"
+          ],
+          "original_indices": [
+            2,
+            1
+          ],
+          "reason": "Der höhen- und paketspezifische erste Mahdtermin wurde zweimal aus derselben Tabellenzelle erfasst. mowing_date bleibt mit dem ausdrücklichen Ereignis erste Mahd erhalten.",
+          "correction_kind": "duplicate",
+          "subject_id": "mowing_date"
+        },
+        {
+          "survivor_fact_id": "fact-8738d7ba89596bc2",
+          "retired_fact_ids": [
+            "fact-972d4cbba9b9520c"
+          ],
+          "original_indices": [
+            3,
+            4
+          ],
+          "reason": "Die Frühjahrsfrist wurde unter Abschluss Frühjahrsbearbeitung und Bodenbearbeitung doppelt erfasst. Laut Tabellenhinweis betrifft sie Pflege- und Düngemaßnahmen; deshalb bleibt der breitere vorhandene Fristbegriff, nicht die zu enge Bodenbearbeitungskategorie.",
+          "correction_kind": "duplicate_and_semantic_correction",
+          "subject_id": "abschluss_fr_hjahrsbearbeitung"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1853,
+      "requirement_id": "req-a8014330ed50a4fd",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-831d5e27bdf5b6d5",
+          "retired_fact_ids": [
+            "fact-f38a0c3fd0273453"
+          ],
+          "original_indices": [
+            2,
+            1
+          ],
+          "reason": "Der höhen- und paketspezifische erste Mahdtermin wurde zweimal aus derselben Tabellenzelle erfasst. mowing_date bleibt mit dem ausdrücklichen Ereignis erste Mahd erhalten.",
+          "correction_kind": "duplicate",
+          "subject_id": "mowing_date"
+        },
+        {
+          "survivor_fact_id": "fact-4ed051056d7d9ea5",
+          "retired_fact_ids": [
+            "fact-93cf50cd93e63ddb"
+          ],
+          "original_indices": [
+            3,
+            4
+          ],
+          "reason": "Die Frühjahrsfrist wurde unter Abschluss Frühjahrsbearbeitung und Bodenbearbeitung doppelt erfasst. Laut Tabellenhinweis betrifft sie Pflege- und Düngemaßnahmen; deshalb bleibt der breitere vorhandene Fristbegriff, nicht die zu enge Bodenbearbeitungskategorie.",
+          "correction_kind": "duplicate_and_semantic_correction",
+          "subject_id": "abschluss_fr_hjahrsbearbeitung"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1855,
+      "requirement_id": "req-ce531938dfc6b4ac",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-b27ae6be7a8ec2af",
+          "retired_fact_ids": [
+            "fact-331092689ecaf6ea"
+          ],
+          "original_indices": [
+            2,
+            1
+          ],
+          "reason": "Der höhen- und paketspezifische erste Mahdtermin wurde zweimal aus derselben Tabellenzelle erfasst. mowing_date bleibt mit dem ausdrücklichen Ereignis erste Mahd erhalten.",
+          "correction_kind": "duplicate",
+          "subject_id": "mowing_date"
+        },
+        {
+          "survivor_fact_id": "fact-3afe00ea32a04a8e",
+          "retired_fact_ids": [
+            "fact-fada46ae84d021b2"
+          ],
+          "original_indices": [
+            3,
+            4
+          ],
+          "reason": "Die Frühjahrsfrist wurde unter Abschluss Frühjahrsbearbeitung und Bodenbearbeitung doppelt erfasst. Laut Tabellenhinweis betrifft sie Pflege- und Düngemaßnahmen; deshalb bleibt der breitere vorhandene Fristbegriff, nicht die zu enge Bodenbearbeitungskategorie.",
+          "correction_kind": "duplicate_and_semantic_correction",
+          "subject_id": "abschluss_fr_hjahrsbearbeitung"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1856,
+      "requirement_id": "req-d6487e640c08fd07",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-de5485638c069848",
+          "retired_fact_ids": [
+            "fact-44f90890eb8bd04f"
+          ],
+          "original_indices": [
+            2,
+            1
+          ],
+          "reason": "Der höhen- und paketspezifische erste Mahdtermin wurde zweimal aus derselben Tabellenzelle erfasst. mowing_date bleibt mit dem ausdrücklichen Ereignis erste Mahd erhalten.",
+          "correction_kind": "duplicate",
+          "subject_id": "mowing_date"
+        },
+        {
+          "survivor_fact_id": "fact-111fa97c1d7de2a1",
+          "retired_fact_ids": [
+            "fact-b3bcb20b24bab2bc"
+          ],
+          "original_indices": [
+            3,
+            4
+          ],
+          "reason": "Die Frühjahrsfrist wurde unter Abschluss Frühjahrsbearbeitung und Bodenbearbeitung doppelt erfasst. Laut Tabellenhinweis betrifft sie Pflege- und Düngemaßnahmen; deshalb bleibt der breitere vorhandene Fristbegriff, nicht die zu enge Bodenbearbeitungskategorie.",
+          "correction_kind": "duplicate_and_semantic_correction",
+          "subject_id": "abschluss_fr_hjahrsbearbeitung"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1857,
+      "requirement_id": "req-2f446491ac348150",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-bf17672ebcfa9c99",
+          "retired_fact_ids": [
+            "fact-c760e4e1b71a4e3f"
+          ],
+          "original_indices": [
+            2,
+            1
+          ],
+          "reason": "Der höhen- und paketspezifische erste Mahdtermin wurde zweimal aus derselben Tabellenzelle erfasst. mowing_date bleibt mit dem ausdrücklichen Ereignis erste Mahd erhalten.",
+          "correction_kind": "duplicate",
+          "subject_id": "mowing_date"
+        },
+        {
+          "survivor_fact_id": "fact-89c811d5d36cb119",
+          "retired_fact_ids": [
+            "fact-f5a7745bcb5cda31"
+          ],
+          "original_indices": [
+            3,
+            4
+          ],
+          "reason": "Die Frühjahrsfrist wurde unter Abschluss Frühjahrsbearbeitung und Bodenbearbeitung doppelt erfasst. Laut Tabellenhinweis betrifft sie Pflege- und Düngemaßnahmen; deshalb bleibt der breitere vorhandene Fristbegriff, nicht die zu enge Bodenbearbeitungskategorie.",
+          "correction_kind": "duplicate_and_semantic_correction",
+          "subject_id": "abschluss_fr_hjahrsbearbeitung"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1858,
+      "requirement_id": "req-04dff0856424b497",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-38526c3bcd392c90",
+          "retired_fact_ids": [
+            "fact-9c09ea0da7fa9055"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Die Höhenstufe 200–400 m wurde aus Tabellenzeile und Muster doppelt übernommen. elevation bleibt; die Höhenbedingung ist vom Mahdtermin und dem Pflegeende unabhängig.",
+          "correction_kind": "duplicate",
+          "subject_id": "elevation"
+        },
+        {
+          "survivor_fact_id": "fact-765200ea368abe09",
+          "retired_fact_ids": [
+            "fact-da27d52a3c31a7b9"
+          ],
+          "original_indices": [
+            3,
+            2
+          ],
+          "reason": "Der höhen- und paketspezifische erste Mahdtermin wurde zweimal aus derselben Tabellenzelle erfasst. mowing_date bleibt mit dem ausdrücklichen Ereignis erste Mahd erhalten.",
+          "correction_kind": "duplicate",
+          "subject_id": "mowing_date"
+        },
+        {
+          "survivor_fact_id": "fact-fe604c8d58c9a213",
+          "retired_fact_ids": [
+            "fact-d64bd1680a84e311"
+          ],
+          "original_indices": [
+            4,
+            5
+          ],
+          "reason": "Die Frühjahrsfrist wurde unter Abschluss Frühjahrsbearbeitung und Bodenbearbeitung doppelt erfasst. Laut Tabellenhinweis betrifft sie Pflege- und Düngemaßnahmen; deshalb bleibt der breitere vorhandene Fristbegriff, nicht die zu enge Bodenbearbeitungskategorie.",
+          "correction_kind": "duplicate_and_semantic_correction",
+          "subject_id": "abschluss_fr_hjahrsbearbeitung"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1859,
+      "requirement_id": "req-3124b8c872257c32",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-b4e45fe64aa5e844",
+          "retired_fact_ids": [
+            "fact-6631e70b62d3d5f5"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Die Höhenstufe 200–400 m wurde aus Tabellenzeile und Muster doppelt übernommen. elevation bleibt; die Höhenbedingung ist vom Mahdtermin und dem Pflegeende unabhängig.",
+          "correction_kind": "duplicate",
+          "subject_id": "elevation"
+        },
+        {
+          "survivor_fact_id": "fact-501fe547bab2969c",
+          "retired_fact_ids": [
+            "fact-89c82ce0e2c1fde4"
+          ],
+          "original_indices": [
+            3,
+            2
+          ],
+          "reason": "Der höhen- und paketspezifische erste Mahdtermin wurde zweimal aus derselben Tabellenzelle erfasst. mowing_date bleibt mit dem ausdrücklichen Ereignis erste Mahd erhalten.",
+          "correction_kind": "duplicate",
+          "subject_id": "mowing_date"
+        },
+        {
+          "survivor_fact_id": "fact-c8c3732f9bfac9eb",
+          "retired_fact_ids": [
+            "fact-c3e81fabde469b5d"
+          ],
+          "original_indices": [
+            4,
+            5
+          ],
+          "reason": "Die Frühjahrsfrist wurde unter Abschluss Frühjahrsbearbeitung und Bodenbearbeitung doppelt erfasst. Laut Tabellenhinweis betrifft sie Pflege- und Düngemaßnahmen; deshalb bleibt der breitere vorhandene Fristbegriff, nicht die zu enge Bodenbearbeitungskategorie.",
+          "correction_kind": "duplicate_and_semantic_correction",
+          "subject_id": "abschluss_fr_hjahrsbearbeitung"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1860,
+      "requirement_id": "req-995e9acef697bdfe",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-42ec1bf42271fd3e",
+          "retired_fact_ids": [
+            "fact-a79a9620d2b20f49"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Die Höhenstufe 200–400 m wurde aus Tabellenzeile und Muster doppelt übernommen. elevation bleibt; die Höhenbedingung ist vom Mahdtermin und dem Pflegeende unabhängig.",
+          "correction_kind": "duplicate",
+          "subject_id": "elevation"
+        },
+        {
+          "survivor_fact_id": "fact-e3298bddbfd0579e",
+          "retired_fact_ids": [
+            "fact-0ba7ca4a7e570c23"
+          ],
+          "original_indices": [
+            3,
+            2
+          ],
+          "reason": "Der höhen- und paketspezifische erste Mahdtermin wurde zweimal aus derselben Tabellenzelle erfasst. mowing_date bleibt mit dem ausdrücklichen Ereignis erste Mahd erhalten.",
+          "correction_kind": "duplicate",
+          "subject_id": "mowing_date"
+        },
+        {
+          "survivor_fact_id": "fact-7e965a0ae774b61b",
+          "retired_fact_ids": [
+            "fact-2615c6df019fe4b8"
+          ],
+          "original_indices": [
+            4,
+            5
+          ],
+          "reason": "Die Frühjahrsfrist wurde unter Abschluss Frühjahrsbearbeitung und Bodenbearbeitung doppelt erfasst. Laut Tabellenhinweis betrifft sie Pflege- und Düngemaßnahmen; deshalb bleibt der breitere vorhandene Fristbegriff, nicht die zu enge Bodenbearbeitungskategorie.",
+          "correction_kind": "duplicate_and_semantic_correction",
+          "subject_id": "abschluss_fr_hjahrsbearbeitung"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1861,
+      "requirement_id": "req-4a59a8f822a2cc79",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-dc47e0fe9742d962",
+          "retired_fact_ids": [
+            "fact-2615702dc600bcc9"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Die Höhenstufe 200–400 m wurde aus Tabellenzeile und Muster doppelt übernommen. elevation bleibt; die Höhenbedingung ist vom Mahdtermin und dem Pflegeende unabhängig.",
+          "correction_kind": "duplicate",
+          "subject_id": "elevation"
+        },
+        {
+          "survivor_fact_id": "fact-59434419d5c41e5a",
+          "retired_fact_ids": [
+            "fact-c4504db37ffb0737"
+          ],
+          "original_indices": [
+            3,
+            2
+          ],
+          "reason": "Der höhen- und paketspezifische erste Mahdtermin wurde zweimal aus derselben Tabellenzelle erfasst. mowing_date bleibt mit dem ausdrücklichen Ereignis erste Mahd erhalten.",
+          "correction_kind": "duplicate",
+          "subject_id": "mowing_date"
+        },
+        {
+          "survivor_fact_id": "fact-036288e7bd06f719",
+          "retired_fact_ids": [
+            "fact-d8661c41c77b97d0"
+          ],
+          "original_indices": [
+            4,
+            5
+          ],
+          "reason": "Die Frühjahrsfrist wurde unter Abschluss Frühjahrsbearbeitung und Bodenbearbeitung doppelt erfasst. Laut Tabellenhinweis betrifft sie Pflege- und Düngemaßnahmen; deshalb bleibt der breitere vorhandene Fristbegriff, nicht die zu enge Bodenbearbeitungskategorie.",
+          "correction_kind": "duplicate_and_semantic_correction",
+          "subject_id": "abschluss_fr_hjahrsbearbeitung"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1862,
+      "requirement_id": "req-a098e04619dc892f",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-b8c856c191e531fa",
+          "retired_fact_ids": [
+            "fact-7e1af5cc14d87d29"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Die Höhenstufe 200–400 m wurde aus Tabellenzeile und Muster doppelt übernommen. elevation bleibt; die Höhenbedingung ist vom Mahdtermin und dem Pflegeende unabhängig.",
+          "correction_kind": "duplicate",
+          "subject_id": "elevation"
+        },
+        {
+          "survivor_fact_id": "fact-a335c9918932de3a",
+          "retired_fact_ids": [
+            "fact-aa156d602637087b"
+          ],
+          "original_indices": [
+            3,
+            2
+          ],
+          "reason": "Der höhen- und paketspezifische erste Mahdtermin wurde zweimal aus derselben Tabellenzelle erfasst. mowing_date bleibt mit dem ausdrücklichen Ereignis erste Mahd erhalten.",
+          "correction_kind": "duplicate",
+          "subject_id": "mowing_date"
+        },
+        {
+          "survivor_fact_id": "fact-348aa422612e2886",
+          "retired_fact_ids": [
+            "fact-c4cdff9b0304268e"
+          ],
+          "original_indices": [
+            4,
+            5
+          ],
+          "reason": "Die Frühjahrsfrist wurde unter Abschluss Frühjahrsbearbeitung und Bodenbearbeitung doppelt erfasst. Laut Tabellenhinweis betrifft sie Pflege- und Düngemaßnahmen; deshalb bleibt der breitere vorhandene Fristbegriff, nicht die zu enge Bodenbearbeitungskategorie.",
+          "correction_kind": "duplicate_and_semantic_correction",
+          "subject_id": "abschluss_fr_hjahrsbearbeitung"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1863,
+      "requirement_id": "req-5b5cc5f973440af3",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-15ae29918cdbada0",
+          "retired_fact_ids": [
+            "fact-d98aabf15e141a40"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Die Höhenstufe 200–400 m wurde aus Tabellenzeile und Muster doppelt übernommen. elevation bleibt; die Höhenbedingung ist vom Mahdtermin und dem Pflegeende unabhängig.",
+          "correction_kind": "duplicate",
+          "subject_id": "elevation"
+        },
+        {
+          "survivor_fact_id": "fact-a0c4eb7b9fca99c3",
+          "retired_fact_ids": [
+            "fact-b4205ecfa9b40882"
+          ],
+          "original_indices": [
+            3,
+            2
+          ],
+          "reason": "Der höhen- und paketspezifische erste Mahdtermin wurde zweimal aus derselben Tabellenzelle erfasst. mowing_date bleibt mit dem ausdrücklichen Ereignis erste Mahd erhalten.",
+          "correction_kind": "duplicate",
+          "subject_id": "mowing_date"
+        },
+        {
+          "survivor_fact_id": "fact-3464b5fe71e93cd6",
+          "retired_fact_ids": [
+            "fact-eba63c48da1f360c"
+          ],
+          "original_indices": [
+            4,
+            5
+          ],
+          "reason": "Die Frühjahrsfrist wurde unter Abschluss Frühjahrsbearbeitung und Bodenbearbeitung doppelt erfasst. Laut Tabellenhinweis betrifft sie Pflege- und Düngemaßnahmen; deshalb bleibt der breitere vorhandene Fristbegriff, nicht die zu enge Bodenbearbeitungskategorie.",
+          "correction_kind": "duplicate_and_semantic_correction",
+          "subject_id": "abschluss_fr_hjahrsbearbeitung"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1864,
+      "requirement_id": "req-1cf42fc54a4febb7",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-64c91284195d1798",
+          "retired_fact_ids": [
+            "fact-2f88f98b49265789"
+          ],
+          "original_indices": [
+            2,
+            1
+          ],
+          "reason": "Der höhen- und paketspezifische erste Mahdtermin wurde zweimal aus derselben Tabellenzelle erfasst. mowing_date bleibt mit dem ausdrücklichen Ereignis erste Mahd erhalten.",
+          "correction_kind": "duplicate",
+          "subject_id": "mowing_date"
+        },
+        {
+          "survivor_fact_id": "fact-9064f9902c1345a0",
+          "retired_fact_ids": [
+            "fact-1b89291692b823f1"
+          ],
+          "original_indices": [
+            3,
+            4
+          ],
+          "reason": "Die Frühjahrsfrist wurde unter Abschluss Frühjahrsbearbeitung und Bodenbearbeitung doppelt erfasst. Laut Tabellenhinweis betrifft sie Pflege- und Düngemaßnahmen; deshalb bleibt der breitere vorhandene Fristbegriff, nicht die zu enge Bodenbearbeitungskategorie.",
+          "correction_kind": "duplicate_and_semantic_correction",
+          "subject_id": "abschluss_fr_hjahrsbearbeitung"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1865,
+      "requirement_id": "req-af100154057a11d1",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-07865b90f3fd69c6",
+          "retired_fact_ids": [
+            "fact-90d5e9651554a4ae"
+          ],
+          "original_indices": [
+            2,
+            1
+          ],
+          "reason": "Der höhen- und paketspezifische erste Mahdtermin wurde zweimal aus derselben Tabellenzelle erfasst. mowing_date bleibt mit dem ausdrücklichen Ereignis erste Mahd erhalten.",
+          "correction_kind": "duplicate",
+          "subject_id": "mowing_date"
+        },
+        {
+          "survivor_fact_id": "fact-700ff34f260d6942",
+          "retired_fact_ids": [
+            "fact-612d42c0de76072c"
+          ],
+          "original_indices": [
+            3,
+            4
+          ],
+          "reason": "Die Frühjahrsfrist wurde unter Abschluss Frühjahrsbearbeitung und Bodenbearbeitung doppelt erfasst. Laut Tabellenhinweis betrifft sie Pflege- und Düngemaßnahmen; deshalb bleibt der breitere vorhandene Fristbegriff, nicht die zu enge Bodenbearbeitungskategorie.",
+          "correction_kind": "duplicate_and_semantic_correction",
+          "subject_id": "abschluss_fr_hjahrsbearbeitung"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1866,
+      "requirement_id": "req-9c6b3fefe3b996e2",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-8dcd2490aea2f7f2",
+          "retired_fact_ids": [
+            "fact-158674aa98589fb4"
+          ],
+          "original_indices": [
+            2,
+            1
+          ],
+          "reason": "Der höhen- und paketspezifische erste Mahdtermin wurde zweimal aus derselben Tabellenzelle erfasst. mowing_date bleibt mit dem ausdrücklichen Ereignis erste Mahd erhalten.",
+          "correction_kind": "duplicate",
+          "subject_id": "mowing_date"
+        },
+        {
+          "survivor_fact_id": "fact-1cb7fa2b30d42940",
+          "retired_fact_ids": [
+            "fact-05ba7441f47671d9"
+          ],
+          "original_indices": [
+            3,
+            4
+          ],
+          "reason": "Die Frühjahrsfrist wurde unter Abschluss Frühjahrsbearbeitung und Bodenbearbeitung doppelt erfasst. Laut Tabellenhinweis betrifft sie Pflege- und Düngemaßnahmen; deshalb bleibt der breitere vorhandene Fristbegriff, nicht die zu enge Bodenbearbeitungskategorie.",
+          "correction_kind": "duplicate_and_semantic_correction",
+          "subject_id": "abschluss_fr_hjahrsbearbeitung"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1867,
+      "requirement_id": "req-b26c42688b8e17f1",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-cd3298963c3298b8",
+          "retired_fact_ids": [
+            "fact-c97ccdf6640b8289"
+          ],
+          "original_indices": [
+            2,
+            1
+          ],
+          "reason": "Der höhen- und paketspezifische erste Mahdtermin wurde zweimal aus derselben Tabellenzelle erfasst. mowing_date bleibt mit dem ausdrücklichen Ereignis erste Mahd erhalten.",
+          "correction_kind": "duplicate",
+          "subject_id": "mowing_date"
+        },
+        {
+          "survivor_fact_id": "fact-69992688e936e760",
+          "retired_fact_ids": [
+            "fact-49d0831c36136a20"
+          ],
+          "original_indices": [
+            3,
+            4
+          ],
+          "reason": "Die Frühjahrsfrist wurde unter Abschluss Frühjahrsbearbeitung und Bodenbearbeitung doppelt erfasst. Laut Tabellenhinweis betrifft sie Pflege- und Düngemaßnahmen; deshalb bleibt der breitere vorhandene Fristbegriff, nicht die zu enge Bodenbearbeitungskategorie.",
+          "correction_kind": "duplicate_and_semantic_correction",
+          "subject_id": "abschluss_fr_hjahrsbearbeitung"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1868,
+      "requirement_id": "req-d5bcc1031c3c6bea",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-a4880428f5c2490c",
+          "retired_fact_ids": [
+            "fact-8c9ec9a3df8d8d5e"
+          ],
+          "original_indices": [
+            2,
+            1
+          ],
+          "reason": "Der höhen- und paketspezifische erste Mahdtermin wurde zweimal aus derselben Tabellenzelle erfasst. mowing_date bleibt mit dem ausdrücklichen Ereignis erste Mahd erhalten.",
+          "correction_kind": "duplicate",
+          "subject_id": "mowing_date"
+        },
+        {
+          "survivor_fact_id": "fact-eeac27f9a9478dc1",
+          "retired_fact_ids": [
+            "fact-a6b4be815f5542e9"
+          ],
+          "original_indices": [
+            3,
+            4
+          ],
+          "reason": "Die Frühjahrsfrist wurde unter Abschluss Frühjahrsbearbeitung und Bodenbearbeitung doppelt erfasst. Laut Tabellenhinweis betrifft sie Pflege- und Düngemaßnahmen; deshalb bleibt der breitere vorhandene Fristbegriff, nicht die zu enge Bodenbearbeitungskategorie.",
+          "correction_kind": "duplicate_and_semantic_correction",
+          "subject_id": "abschluss_fr_hjahrsbearbeitung"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1869,
+      "requirement_id": "req-e4645cc64f6ff12f",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-96bc1e0346aaab5b",
+          "retired_fact_ids": [
+            "fact-6ced7c148531779a"
+          ],
+          "original_indices": [
+            2,
+            1
+          ],
+          "reason": "Der höhen- und paketspezifische erste Mahdtermin wurde zweimal aus derselben Tabellenzelle erfasst. mowing_date bleibt mit dem ausdrücklichen Ereignis erste Mahd erhalten.",
+          "correction_kind": "duplicate",
+          "subject_id": "mowing_date"
+        },
+        {
+          "survivor_fact_id": "fact-ab525bfb490d9eb1",
+          "retired_fact_ids": [
+            "fact-8fe758df566cbc42"
+          ],
+          "original_indices": [
+            3,
+            4
+          ],
+          "reason": "Die Frühjahrsfrist wurde unter Abschluss Frühjahrsbearbeitung und Bodenbearbeitung doppelt erfasst. Laut Tabellenhinweis betrifft sie Pflege- und Düngemaßnahmen; deshalb bleibt der breitere vorhandene Fristbegriff, nicht die zu enge Bodenbearbeitungskategorie.",
+          "correction_kind": "duplicate_and_semantic_correction",
+          "subject_id": "abschluss_fr_hjahrsbearbeitung"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1871,
+      "requirement_id": "req-f51589bf9210a2cc",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-1ea99c0e537d9a93",
+          "retired_fact_ids": [
+            "fact-171d063a238570ed"
+          ],
+          "original_indices": [
+            0,
+            1
+          ],
+          "reason": "Das allgemeine Flächenmuster wiederholt die mindestens 10 ha durchgängige Beweidungsfläche. Der spezielle Durchgängigkeits-/Beweidungsbezug bleibt erhalten.",
+          "correction_kind": "duplicate",
+          "subject_id": "durchg_ngige_beweidungsfl_che"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1872,
+      "requirement_id": "req-e4f513dc0b79f889",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-1735812e4d0a346f",
+          "retired_fact_ids": [
+            "fact-fe9de534dd8ec508"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Beweidungsdichte und Besatzdichte sind hier dieselbe maximale GVE/ha-Grenze. stocking_density bleibt mit dem expliziten Beweidungsbezug.",
+          "correction_kind": "duplicate",
+          "subject_id": "stocking_density"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1893,
+      "requirement_id": "req-8d9d214cffd1f434",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-67adfbb913ce0a3b",
+          "retired_fact_ids": [
+            "fact-72895c2ee4ea77c6"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Die zweite Mahd ab 15.09. war zweimal erfasst. mowing_date bleibt mit dem ausdrücklichen Ereignis zweite Mahd erhalten; erste und zweite Mahd werden nicht gleichgesetzt.",
+          "correction_kind": "duplicate",
+          "subject_id": "mowing_date"
+        }
+      ],
+      "quality_corrections": []
+    },
+    {
+      "requirement_index": 1902,
+      "requirement_id": "req-bfc378ff4c41bf4e",
+      "groups": [
+        {
+          "survivor_fact_id": "fact-353de7e753fded98",
+          "retired_fact_ids": [
+            "fact-2e6005a966288180"
+          ],
+          "original_indices": [
+            1,
+            0
+          ],
+          "reason": "Der Mindestobstbaumbestand und das Baumzahlmuster sind dieselbe Dichte von 35 Bäumen/ha. tree_count bleibt mit der originalen Dichte-Einheit und dem Obstbaumbezug.",
+          "correction_kind": "duplicate",
+          "subject_id": "tree_count"
+        }
+      ],
+      "quality_corrections": []
+    }
+  ],
+  "limits": [
+    "Paarprüfung innerhalb derselben facts-Liste. Gleiche Aussagen in verschiedenen Förderperioden oder Auflagen werden nicht global verschmolzen.",
+    "Historische Import-/Auditdaten und bereits abgelöste Auflagen behalten ihre ursprüngliche Darstellung.",
+    "Versionslose numerische JSON-Pointer können nach dem Kompaktieren nicht global umgedeutet werden. IDs, Originalindizes und Ursprungsobjekte sind erhalten; aktuelle Navigation ermittelt neue Pointer aus Fakt-IDs.",
+    "Dies ist eine Dubletten-/Abgrenzungsprüfung, keine vollständige Formalisierung aller noch unstrukturierten oder mehrdeutigen Auflagen."
+  ]
+}

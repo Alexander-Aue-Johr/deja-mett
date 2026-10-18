@@ -271,8 +271,30 @@ def _load(root):
     return ledger
 
 
-def _reverse_one(root, relative, ledger):
-    current = previous._file(root, relative).read_bytes()
+def _reviewed_v10_files(root, relatives):
+    """Unwind a later maintenance receipt before applying the unchanged V10 guard."""
+    if (root / 'docs/audit_v10_1/corrections.json').exists():
+        try:
+            from .review_ledger_v10_1 import baseline_files as v10_baseline_files
+        except ImportError:
+            from review_ledger_v10_1 import baseline_files as v10_baseline_files
+        return v10_baseline_files(root, relatives)
+    return {relative: previous._file(root, relative).read_bytes() for relative in relatives}
+
+
+def _reviewed_v10_canonical_paths(root):
+    if (root / 'docs/audit_v10_1/corrections.json').exists():
+        try:
+            from .review_ledger_v10_1 import baseline_canonical_paths
+        except ImportError:
+            from review_ledger_v10_1 import baseline_canonical_paths
+        return baseline_canonical_paths(root)
+    return canonical_files(root)
+
+
+def _reverse_one(root, relative, ledger, current=None):
+    if current is None:
+        current = _reviewed_v10_files(root, [relative])[relative]
     if relative in ledger['added_files']:
         _added_bytes(relative, current, ledger['added_files'][relative])
         raise ReviewLedgerError(f'{relative}: this file was added in V10 and has no V9 baseline bytes.')
@@ -296,9 +318,11 @@ def baseline_bytes(root, relative):
 def baseline_files(root, relatives):
     root = Path(root)
     ledger = _load(root)
+    relatives = list(relatives)
+    current = _reviewed_v10_files(root, relatives)
     if ledger is None:
-        return {relative: previous._file(root, relative).read_bytes() for relative in relatives}
-    return {relative: _reverse_one(root, relative, ledger) for relative in relatives}
+        return current
+    return {relative: _reverse_one(root, relative, ledger, current[relative]) for relative in relatives}
 
 
 def _added_bytes(relative, current, entry):
@@ -328,7 +352,7 @@ def _validate(root, ledger):
     baseline_set = set(ledger['baseline_canonical_files'])
     if len(baseline_set) != len(ledger['baseline_canonical_files']):
         raise ReviewLedgerError('Duplicate baseline canonical paths.')
-    if set(canonical_files(root)) != baseline_set | set(added):
+    if set(_reviewed_v10_canonical_paths(root)) != baseline_set | set(added):
         raise ReviewLedgerError('The current canonical file set differs from the V10 review (unlogged file).')
     if not set(added) <= ADDITIVE_FILES:
         raise ReviewLedgerError('Unexpected additive file in V10 review.')
@@ -336,9 +360,10 @@ def _validate(root, ledger):
     if {relative for relative in tracked_before if canonical_path(relative)} != baseline_set:
         raise ReviewLedgerError('The V10 review does not cover every baseline canonical file exactly once.')
     before, after, results = {}, {}, []
+    reviewed_files = _reviewed_v10_files(root, sorted(tracked_before | set(added)))
     for relative in sorted(tracked_before):
-        current = previous._file(root, relative).read_bytes()
-        old = _reverse_one(root, relative, ledger)
+        current = reviewed_files[relative]
+        old = _reverse_one(root, relative, ledger, current)
         if relative in files:
             reconstructed = _forward_bytes(root, relative, old, files[relative])
             if reconstructed != current:
@@ -347,7 +372,7 @@ def _validate(root, ledger):
                             'before_sha256': sha(old), 'after_sha256': sha(current), 'roundtrip': 'identical'})
         before[relative], after[relative] = old, current
     for relative, entry in added.items():
-        after[relative] = _added_bytes(relative, previous._file(root, relative).read_bytes(), entry)
+        after[relative] = _added_bytes(relative, reviewed_files[relative], entry)
     invariants = preservation_report(before, after)
     if not previous._equal(invariants, ledger['preservation']):
         raise ReviewLedgerError('The recorded source/ID preservation counts do not match the replayed data.')

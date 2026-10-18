@@ -298,6 +298,83 @@
           "type": "array"
         }
       }
+    },
+    "catalog_version": {
+      "type": "string",
+      "pattern": "^(?:0|[1-9]\\d*)\\.(?:0|[1-9]\\d*)$",
+      "description": "Katalog-Datenversion als Text, z.B. 0.10; unabhängig von Förderperiode und Dokumentfassung."
+    },
+    "changelog": {
+      "type": "object",
+      "required": [
+        "current_version",
+        "version_scheme",
+        "entries"
+      ],
+      "properties": {
+        "current_version": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9]\\d*)\\.(?:0|[1-9]\\d*)$",
+          "description": "Katalog-Datenversion als Text, z.B. 0.10; unabhängig von Förderperiode und Dokumentfassung."
+        },
+        "version_scheme": {
+          "const": "catalog"
+        },
+        "entries": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "version",
+              "title",
+              "summary",
+              "changes",
+              "evidence"
+            ],
+            "properties": {
+              "version": {
+                "type": "string",
+                "pattern": "^(?:0|[1-9]\\d*)\\.(?:0|[1-9]\\d*)$",
+                "description": "Katalog-Datenversion als Text, z.B. 0.10; unabhängig von Förderperiode und Dokumentfassung."
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "summary": {
+                "type": "string",
+                "minLength": 1
+              },
+              "changes": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "path",
+                    "label"
+                  ],
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "$defs": {
@@ -676,6 +753,11 @@
         "geographic_scope": {
           "type": "string",
           "description": "Fachlicher Geltungsbereich, z. B. federal. region benennt bei einer externen Programmreferenz den Bundeslandkontext der vorliegenden Quelle."
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9]\\d*)\\.(?:0|[1-9]\\d*)$",
+          "description": "Katalog-Datenversion als Text, z.B. 0.10; unabhängig von Förderperiode und Dokumentfassung."
         }
       }
     },
@@ -1546,6 +1628,46 @@
         },
         "coverage_note": {
           "type": "string"
+        },
+        "fact_history": {
+          "type": "array",
+          "description": "Zusammengeführte Fakten als inaktive Herkunftsbelege; nicht Teil der aktiven facts und Filter.",
+          "items": {
+            "type": "object",
+            "required": [
+              "original_index",
+              "replacement_fact_id",
+              "original_fact",
+              "reason",
+              "version",
+              "source_release"
+            ],
+            "properties": {
+              "original_index": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "replacement_fact_id": {
+                "type": "string"
+              },
+              "original_fact": {
+                "$ref": "#/$defs/fact"
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              },
+              "version": {
+                "type": "string",
+                "pattern": "^(?:0|[1-9]\\d*)\\.(?:0|[1-9]\\d*)$",
+                "description": "Katalog-Datenversion als Text, z.B. 0.10; unabhängig von Förderperiode und Dokumentfassung."
+              },
+              "source_release": {
+                "type": "string",
+                "pattern": "^\\d+\\.\\d+\\.\\d+$"
+              }
+            }
+          }
         }
       }
     },
@@ -1855,7 +1977,7 @@
     },
     "canonical_path": {
       "type": "string",
-      "pattern": "^data/(?:requirement_applicability|metadata|regions|periods|requirements|relations|annotations|documents|vocabularies|measures/[a-z0-9][a-z0-9_-]*)\\.json$",
+      "pattern": "^data/(?:requirement_applicability|classification_assertions|classification_filter_policy|changelog|metadata|regions|periods|requirements|relations|annotations|documents|vocabularies|measures/[a-z0-9][a-z0-9_-]*)\\.json$",
       "description": "Kanonischer JSON-Pfad. Keine Browserprojektion, URL, absolute Adresse oder Pfadnavigation."
     },
     "canonical_file_integrity": {
@@ -4196,6 +4318,27 @@
         "required": [
           "classification_filter_policy"
         ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "catalog_version"
+        ]
+      },
+      "then": {
+        "required": [
+          "changelog"
+        ],
+        "properties": {
+          "measures": {
+            "items": {
+              "required": [
+                "version"
+              ]
+            }
+          }
+        }
       }
     }
   ]

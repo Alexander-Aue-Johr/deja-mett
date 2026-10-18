@@ -4,6 +4,8 @@ import {createFilterEngine} from './filter-model.js';
 import {createClassificationEngine,CLASSIFICATION_SCHEMES,CLASSIFICATION_FACET_LABELS,normalizeClassificationFacets,normalizeClassificationHierarchy} from './classification-model.js';
 import {factText} from './semantics.js';
 import {isActiveRequirement,prepareRequirementHistory} from './requirement-lifecycle.js';
+import {measureMatchesDeveloperFilters,buildDeveloperFilterOptions} from './developer-filters.js';
+export {DEVELOPER_FILTER_KEYS,developerFilterDefaults,normalizeDeveloperFilters,coverageNoteValue,coverageNoteLabel,matchingDeveloperRequirements} from './developer-filters.js';
 export {isActiveRequirement} from './requirement-lifecycle.js';
 export {requirementScope,partitionRequirements,REQUIREMENT_SCOPE_LABELS,REQUIREMENT_SCOPE_ORDER,activateRequirementTab} from './requirement-scope.js';
 export {factText,structuredRuleText,requirementStructuredView,evaluateAst,astFactIds,ruleFactIds} from './semantics.js';
@@ -74,6 +76,7 @@ const semanticFilters=createFilterEngine({norm,valueSatisfies,constraintUnit,lab
 const classificationFilters=createClassificationEngine({norm,factText,displayDate,filterMeasures,labels:{animals:ANIMALS,units:UNIT_LABELS}});
 export const {filterOptionLabel,createRule,normalizeRule,ruleIsActive,ruleExpressionSummary,ruleGroups,animalMatches,matchingRequirements,ruleOptions,sanitizeRule,normalizedSubjectParts}=semanticFilters;
 export const {classificationFacetOptions,classificationHierarchyOptions,classificationDefinitionOptions,classificationCodes,classificationEvidence}=classificationFilters;
+export function developerFilterOptions(measures,filters) {return buildDeveloperFilterOptions(measures,filters,filterMeasures);}
 export function filterMeasures(measures, f) {
  const q=norm(f.q||'');
  const matchesRules=semanticFilters.compileRuleMatcher(f.rules||[]);
@@ -83,6 +86,7 @@ export function filterMeasures(measures, f) {
   if(f.period && m.period_id!==f.period)return false;
   if(f.program && m.program!==f.program)return false;
   if(f.edition && m.edition!==f.edition)return false;
+  if(!measureMatchesDeveloperFilters(m,f))return false;
   if(f.reviewStatus && !m.requirements.some(r=>(r.review?.status||'unreviewed')===f.reviewStatus))return false;
   if(q && !m._search.includes(q))return false;
   if(!matchesClasses(m))return false;

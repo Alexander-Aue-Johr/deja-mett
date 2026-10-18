@@ -6,6 +6,8 @@ Das Projekt enthält die Anwendung, die bearbeitbaren Daten, alle 18 Original-PD
 
 Die aktuelle Überarbeitung **V10** ist im durchsuchbaren Änderungs- und Prüfbericht (Git-Historie) dokumentiert. Er enthält alle 68 Auflagenkorrekturen, die Relevanzprüfung aller 85 Klassifikationskategorien, konkrete Filterergebnisse und Begründungen für unveränderte Zuordnungen. Der Filterabgleich V9 (Git-Historie), das [Klassifikationsmodell V8](docs/KLASSIFIKATIONEN_UND_FACETTEN_V8.md) und die früheren Quellenprüfungen bleiben als Historie erhalten.
 
+**Nachtrag zur Katalogversion 0.10:** Alle Maßnahmen erhalten `"version": "0.10"`. Die neue **Changelog**-Seite zeigt die Entwicklung von **0.1 bis 0.10**; der schaltbare **Entwicklermodus** ergänzt Filter für Maßnahmenversion, Subject-Kennung und `coverage_note`. Die [Änderungsübersicht des Nachtrags](docs/AENDERUNGEN_V10_1.md) erklärt Bedienung und Datenentscheidungen. Mehrfach-Faktlisten werden im [Dublettenbericht](docs/audit_v10_1/duplicate_review.md) mit ihren begründeten Zusammenführungen dokumentiert. Die [lesbare Versionshistorie](docs/CHANGELOG.md) bleibt auch außerhalb der Anwendung zugänglich.
+
 **Version 10:** Fakten erscheinen als zusammengehörige, dezent unterteilte Chips. Ein Klick auf ein Teilsegment öffnet den kanonischen Gesamtfakt im JSON und hebt genau dessen Teilfeld hervor. Hover und Tastaturfokus wechseln die Markierung im bereits geöffneten Fakt. Die zusätzlichen Klassifikationsfilter verwenden Checkboxen und fachlich passende Eigenschaften; die JRC-Suche schließt standardmäßig Unterkategorien ein und lässt sich auf direkte Zuordnungen begrenzen. Kleine Code-Tags zeigen die drei Klassifikationssysteme auch in der Ergebnisliste.
 
 **Datenprüfung V10:** 68 Auflagen wurden gezielt an ihren Originalbelegen überarbeitet; 29 fehlende Fakten ergänzt. 17 Fakten gruppieren gemeinsam geregelte Gegenstände, ohne deren Operator oder Modalität zu vervielfachen. Dokumentierte Ausnahmen, geprüfte Abschnitte ohne dokumentierte Ausnahme und ungeprüfte Angaben bleiben unterscheidbar. Seltene Sonderbedingungen stehen weiterhin im Quelltext und sind mit `conditional: true` auffindbar. 25 der 27 Kategorien mit mehr als zehn Treffern besitzen mindestens eine belegte Verfeinerung auf höchstens zehn Treffer; G24 und G27 erhalten keine künstliche Unterteilung.
@@ -22,7 +24,7 @@ Die aktuelle Überarbeitung **V10** ist im durchsuchbaren Änderungs- und Prüfb
 
 Die Funktionen aus V5 bleiben enthalten: **Diese Maßnahme**, **Direkter Parent** und **Gemeinsame Auflagen** stehen in getrennten Reitern. PDF-Markierungen führen zum konkreten Dashboarddetail zurück und öffnen dessen Reiter. PDF und gespeichertes JSON stehen in einem gemeinsam verstellbaren Quellenbereich zur Verfügung. Die Kopfzeile mit Bundesland, Periode und Maßnahme bleibt sichtbar. Sidebarbild, Schiefertextur und der Windows-Starttask mit Portabfrage bleiben erhalten.
 
-Der aktive Bestand enthält **3.599 strukturierte Fakten und 410 Regeln** in **1.827 Auflagen-/Kontexteinträgen**. **734 Einträge** besitzen numerische oder zeitliche Filterfacetten; Tätigkeiten und Kategorien lassen sich zusätzlich ohne Zahlenwert filtern. **26.339 aktive Maßnahmen-Auflagen-Verbindungen** haben einen ausdrücklichen Geltungsbereich. Die gesunkene Zahl von Faktenobjekten beruht vor allem auf der Ablösung doppelter Zusammenfassungen und variantenübergreifender Sammeltexte. Die korrekten Einzelbedingungen stehen an ihren tatsächlich zugehörigen Varianten.
+Der aktive Bestand enthält **3.432 strukturierte Fakten und 410 Regeln** in **1.827 Auflagen-/Kontexteinträgen**. **734 Einträge** besitzen numerische oder zeitliche Filterfacetten; Tätigkeiten und Kategorien lassen sich zusätzlich ohne Zahlenwert filtern. **26.339 aktive Maßnahmen-Auflagen-Verbindungen** haben einen ausdrücklichen Geltungsbereich. Im Nachtrag zu 0.10 wurden **167 redundante Fakten in 159 Gruppen** zusammengeführt. Die Originaleinträge sind mit ihrer jeweiligen Nachfolger-ID in `structured.fact_history` erhalten; eigenständige Bedingungen mit unterschiedlichen Gegenständen oder Geltungsbereichen bleiben getrennt.
 
 Einleitungen und Fortsetzungen sind gemeinsam belegt; reine Quellenüberschriften werden nicht als nummerierte Auflagen ausgegeben. Ein konkretes Beispiel zeigt weiterhin die [EA-Rekonstruktion ohne Quelltext](docs/examples/EA_rekonstruktion.txt) und ihre [strukturierten Ausgangsdaten](docs/examples/EA_ohne_quelltext.json). Historische Prüfberichte behalten die Zählstände ihrer jeweiligen Version.
 
@@ -94,6 +96,18 @@ Die Startseite bietet Suche, Filter, Sortierung und eine paginierte Ergebnislist
 Die Detailseite enthält Titel, ursprünglichen Code, Förderprämien und Varianten, Auflagen mit typisierten Bedingungen, Zuordnungen zu CAPRI, JRC und JRC-CSP samt beleggebundenen Klassifikationsfacetten, Kombinationsregeln, gerichtete Erweiterungen bzw. Anpassungen und weitere Fassungen derselben Maßnahmenfamilie. Der Auflagenbereich beginnt mit dem Reiter **Diese Maßnahme**. **Direkter Parent** enthält Auflagen einer ausdrücklich vorausgesetzten Basismaßnahme oder des unmittelbar übergeordneten Quellenabschnitts; die Herkunft steht über der jeweiligen Gruppe. **Gemeinsame Auflagen** enthält programmweite und andere breit geltende Vorschriften in einer eigenen Liste. Falls eine Zuordnung ungeklärt bleibt, erscheint zusätzlich **Zuordnung prüfen**. Jede Verknüpfung steht genau einmal in einem dieser Bereiche.
 
 Die kleine Aktion **Zuordnung** zeigt Begründung, Quellenbeleg und den gespeicherten JSON-Eintrag zum Geltungsbereich. Ein bloßes „kombinierbar mit“ erzeugt keine Vererbung. Auch die Anzahl der Maßnahmen, die einen Text teilen, begründet für sich allein keine Parent-Zuordnung. Quellkontexte bleiben unnummeriert; jeder Reiter zählt seine materiellen Auflagen getrennt.
+
+### Changelog und Entwicklermodus
+
+**Changelog** öffnet die zehn Katalogversionen **0.1 bis 0.10** mit einer kurzen Zusammenfassung und den jeweiligen Änderungen. Die Einträge entsprechen den früher als V1 bis V10 bezeichneten Projektständen. Der aktuelle Nachtrag steht gesondert in Version 0.10. Die erhaltenen Detailberichte erläutern die historischen Prüfungen; ihre damaligen Zählstände gelten für die jeweilige Fassung.
+
+Der Schalter **Entwicklermodus** ergänzt die Filter um technische Angaben zur Datenpflege:
+
+- **Maßnahmenversion** sucht nach dem gespeicherten Feld `version`. Alle bestehenden Maßnahmen tragen zunächst den Textwert `0.10`.
+- **Subject-Kennung** erschließt die gespeicherten Subject-IDs, beispielsweise `plot_area`, zusätzlich zu den fachlich gruppierten Bezügen der normalen Filter.
+- **Abdeckungshinweis** erschließt den gespeicherten Text in `structured.coverage_note` einer Auflage. So lassen sich etwa Maßnahmen mit einer bestimmten dokumentierten Teilrekonstruktion finden.
+
+Die Katalogversion bezeichnet den Bearbeitungsstand der Daten. Förderperiode und Dokumentfassung beschreiben weiterhin den fachlichen und zeitlichen Quellenbezug der Maßnahme. Die Versionswerte werden als Zeichenketten gespeichert, damit `0.10` von `0.1` unterscheidbar bleibt.
 
 ### Rücknavigation, JSON und geteilte Quellenansicht
 
@@ -242,7 +256,8 @@ Die bearbeitbare Grundlage ist ein **normalisiertes JSON-Modell**. Jede Maßnahm
 
 | Pfad | Inhalt |
 | --- | --- |
-| `data/measures/` | Eine JSON-Datei pro Maßnahmenfassung |
+| `data/measures/` | Eine JSON-Datei pro Maßnahmenfassung, einschließlich ihrer Katalogversion `version` |
+| `data/changelog.json` | Katalogversionen 0.1 bis 0.10 mit Zusammenfassungen, Änderungen und Belegen |
 | `data/requirement_applicability.json` | Explizite direkte, Parent-, gemeinsame oder ungeklärte Zuordnung je Maßnahme-Auflage-Verknüpfung; Quellen- und Parentgruppen |
 | `data/requirements.json` | Aktive und nachvollziehbar abgelöste Auflagen, Quellenabschriften, typisierte Bedingungen, strukturierte Fakten, Regeln und verbleibende Textbereiche |
 | `data/classification_assertions.json` | Zusätzliche Klassifikationsbezüge mit Referenzen auf kanonische Fakten und Regeln; kurze Suchbegriffe in festen Rollen |
@@ -298,40 +313,35 @@ python3 -m unittest discover -s tests -p "test_*.py"
 node --test tests/*.test.mjs
 ```
 
-Die UI-Prüfungen verwenden die tatsächlichen Darstellungsfunktionen und Ereignishandler mit DOM-Fixtures; der Runtime-Prüfer startet den lokalen Python-Server tatsächlich. Die Ergebnisse und Ausführungsgrenzen der mitgelieferten Fassung stehen in docs/qa/release-v10.json (Git-Historie). Die Funktionsprüfungen ersetzen keine visuelle Browserabnahme oder einen tatsächlichen Windows-Lauf.
+Die UI-Prüfungen verwenden die tatsächlichen Darstellungsfunktionen und Ereignishandler mit DOM-Fixtures; der Runtime-Prüfer startet den lokalen Python-Server tatsächlich. Die Ergebnisse und Ausführungsgrenzen der mitgelieferten Fassung stehen in docs/qa/release-v10_1.json (Git-Historie). Die Funktionsprüfungen ersetzen keine visuelle Browserabnahme oder einen tatsächlichen Windows-Lauf.
 
 Die Strukturierung und Klassifikation bleiben ein prüfbarer Arbeitsstand. Einzelne in den PDFs ausdrücklich referenzierte Spezialmerkblätter sind im Upload nicht enthalten; betroffene Maßnahmen tragen entsprechende Hinweise. Unterschiedliche Quellfassungen und ungeklärte Übertragungen von Gruppenregeln sind nicht stillschweigend vereinheitlicht. Die gezielte Bereinigung steht im Datenbereinigungsbericht V6 (Git-Historie); der letzte vollständige Seitenabgleich bleibt im Datenprüfbericht V5 (Git-Historie) erhalten.
 
-### Zusätzliche Prüfungen für V10
+### Zusätzliche Prüfungen für den Nachtrag zu 0.10
 
 ```bash
-# Quellenkorrekturen und daraus erzeugte Klassifikationen reproduzieren
-python3 tools/review_data_v10.py --check
-python3 tools/enrich_classifications_v10.py --check
+# Versionsfelder, bereinigte Klassifikationsbelege und Statistik prüfen
+python3 tools/version_measures_v10_1.py --check
+python3 tools/enrich_classifications_v10_1.py --check
+python3 tools/finalize_v10_1.py --check
 
-# Exakten V10→V9→V10-Änderungsnachweis prüfen
-python3 tools/review_ledger_v10.py --check
+# Den Wartungsstand exakt auf seinen V10-Ausgangsstand zurückführen
+python3 tools/review_ledger_v10_1.py --check
 
 # Katalog, neue Modellfelder und Original-PDF-Prüfsummen validieren
 python3 tools/build_catalog.py --check --verify-pdfs
 
-# Sämtliche Kategorien, Unterfilter und Ergebnis-IDs vergleichen
-node tools/audit_classification_filters_v10.mjs
-
 # Anwendung wirklich starten; HTTP, Originalhandler und alle neuen Bedienelemente prüfen
-python3 tools/verify_runtime_v10.py
-python3 tools/run_v10_interactions.py
+python3 tools/verify_runtime_v10_1.py
+python3 tools/run_v10_1_interactions.py
 
 # Tatsächliche Detail-Darstellung und kanonische JSON-/Quellenanker prüfen
-node tools/verify_ui_v8.mjs --release 10.0.0 --report docs/audit_v10/all_detail_render_review.json
-
-# Vollständigen Offline-Bericht aus den Einzelprüfungen neu erstellen
-python3 tools/render_report_v10.py
+node tools/verify_ui_v8.mjs --release 10.1.0 --review-date 2026-10-09 --report docs/audit_v10_1/all_detail_render_review.json
 ```
 
-Der V10-Prüfstand (Git-Historie) nennt Testumfang und Ausführungsgrenzen. Die Anwendung wurde über ihren realen Python-Starter und HTTP geprüft; die UI-Interaktionen verwenden die originalen Ereignishandler mit DOM-Fixtures. Eine visuelle Browserabnahme oder ein ausgeführter Windows-Lauf wird damit nicht behauptet.
+Die Runtime-Prüfer nacheinander ausführen, da jeder den Katalog aufbaut und einen Server startet. Der aktuelle Prüfstand (Git-Historie) nennt Testumfang und Ausführungsgrenzen. Der ursprüngliche V10-Prüfstand (Git-Historie) und die früheren Auditdateien bleiben als historische Belege erhalten.
 
-Der [reversible V10-Änderungsnachweis](docs/audit_v10/corrections.json) rekonstruiert die exakten V9-Quelldateien. Die bestehende V9→V8-Kette und deren ursprüngliche Hash-Prüfungen bleiben wirksam. Die Test-Suite prüft beide historischen Generatoren auf den exakt rekonstruierten Ausgangsständen. Historische `--apply`-Migrationsskripte werden nicht direkt auf spätere Versionen angewendet.
+Der [Wartungs-Änderungsnachweis](docs/audit_v10_1/corrections.json) rekonstruiert die exakten V10-Quelldateien. Der V10-Änderungsnachweis (Git-Historie) führt weiter zu V9; die bestehende V9→V8-Kette und ihre ursprünglichen Hash-Prüfungen bleiben wirksam. Die Test-Suite prüft die historischen Generatoren auf den exakt rekonstruierten Ausgangsständen. Historische `--apply`-Migrationsskripte werden nicht direkt auf spätere Versionen angewendet.
 
 Für normale Datenpflege genügt der Katalogaufbau. Die endlichen V10-Quellenkorrekturen und ihre Generatoren sind bewusst an den dokumentierten Eingabehash gebunden; spätere bewusste Überarbeitungen benötigen einen eigenen Änderungsnachweis. Die Original-PDFs, Auflagentexte, IDs, Quellenrechtecke, Förderprämien, Relationen und historischen Ausgaben bleiben erhalten. Die Quellenprüfung dieser Version ist gezielt, keine erneute Vollprüfung aller 306 Seiten. Der letzte vollständige Seitenabgleich bleibt im Datenprüfbericht V5 (Git-Historie) dokumentiert.
 

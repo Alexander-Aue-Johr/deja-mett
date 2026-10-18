@@ -1,0 +1,67 @@
+/* Developer tools deliberately use the existing enamel-blue colour family. */
+.developer-mode-toggle{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;padding:7px 9px;background:#f7f9fc;border:1px solid #d5dfe9;border-radius:8px;color:#4f6174;font-family:inherit;font-size:11px;font-weight:600;line-height:1.3;cursor:pointer;white-space:nowrap}
+.developer-mode-toggle.active{background:#e8f1ff;border-color:#a9c6eb;color:#225789}
+.developer-mode-toggle:hover{border-color:#82aad8;background:#eef5ff}
+.developer-mode-toggle:focus-visible{outline:2px solid #527fb5;outline-offset:3px}
+.developer-mode-track{width:27px;height:16px;padding:2px;box-sizing:border-box;border-radius:12px;background:#afbccb;display:block;transition:background .15s}
+.developer-mode-track>span{display:block;width:12px;height:12px;border-radius:50%;background:white;box-shadow:0 1px 2px #0002;transition:transform .15s}
+.developer-mode-toggle.active .developer-mode-track{background:#2f67a9}
+.developer-mode-toggle.active .developer-mode-track>span{transform:translateX(11px)}
+#developer-filters{grid-column:1/-1;min-width:0}
+#developer-filters:empty{display:none}
+.developer-filter-section{border:1px solid #c9daed;border-radius:8px;background:#f8fbff;padding:10px;margin:12px -3px 16px}
+.developer-filter-section>summary{color:#275d94}
+.developer-filter-section .field{margin:11px 0}
+.developer-filter-section input[type=search]{background:white;padding:8px;width:100%;font-size:12px;box-sizing:border-box;border:1px solid #cad7e5;border-radius:5px}
+.developer-subject-field select{width:100%;max-width:100%;min-width:0;font-family:ui-monospace,"Cascadia Code",monospace;font-size:11px;background:white;overflow:auto;height:auto;padding:4px}
+.developer-subject-field option{padding:5px}
+.developer-coverage-picker{margin-top:16px;min-width:0;padding-top:12px;border-top:1px solid #dbe5f0}
+.developer-coverage-picker>summary{font-size:12px;line-height:1.4;cursor:pointer;color:#345a82;overflow-wrap:anywhere}
+.developer-coverage-picker>summary>span{font-weight:650}
+.developer-coverage-picker>summary>strong{display:block;margin:5px 0;font-weight:400;font-size:11px;color:#586d83}
+.developer-selected-note{padding:8px;background:#eaf2ff;color:#345674;border-radius:5px;font-size:11px;line-height:1.5;overflow-wrap:anywhere;margin:9px 0}
+.developer-note-options{border:0;padding:0;margin:0;max-height:360px;overflow:auto;scrollbar-width:thin;min-width:0}
+.developer-note-option{display:flex;align-items:flex-start;gap:7px;padding:9px 6px;margin:3px 0;border:1px solid transparent;border-radius:5px;cursor:pointer;font-size:11px;line-height:1.5;color:#3d5772}
+.developer-note-option:hover{background:#edf4ff}
+.developer-note-option.selected{background:#e7f0ff;border-color:#c6d8ed}
+.developer-note-option input{margin:3px 0 0;flex:0 0 13px;width:13px;height:13px;accent-color:#2866b1}
+.developer-note-option>span{flex:1;min-width:0;overflow-wrap:anywhere}
+.developer-note-option small{color:#6f859b;font-size:10px}
+.developer-note-option em{display:block;color:#89663c;font-style:normal;font-size:10px;margin-top:5px}
+.developer-note-option[hidden]{display:none}
+.developer-note-option:focus-within{outline:2px solid #82a8d6;outline-offset:-1px}
+.developer-chip,.catalogue-version-tag{background:#f0effa!important;border-color:#d4cee8!important;color:#605581!important}
+.changelog-current-version{display:flex;gap:7px;align-items:center;font-size:12px;white-space:nowrap;color:#567089;background:#edf4fc;border:1px solid #d1dfef;border-radius:8px;padding:10px 13px}
+.changelog-current-version strong{font:650 17px/1.3 ui-monospace,"Cascadia Code",monospace;color:#255b99}
+.changelog-mode-panel{display:flex;align-items:center;justify-content:space-between;gap:25px;margin-bottom:22px;padding:20px 23px;border:1px solid #d1dfed;border-radius:10px;background:#f5f9fe}
+.changelog-mode-panel h2{font-size:15px;margin:0 0 7px;color:#294e78}
+.changelog-mode-panel p{margin:0;color:#566e85;font-size:13px;line-height:1.6;max-width:760px}
+.changelog-mode-panel .help{font-size:11px;margin-top:7px}
+.changelog-history-note{font-size:12px;line-height:1.7;color:#61758a;margin:0 0 26px;max-width:1100px}
+.changelog-layout{display:grid;grid-template-columns:120px minmax(0,1fr);gap:25px;align-items:start}
+.changelog-version-nav{display:flex;flex-direction:column;gap:6px;position:sticky;top:90px}
+.changelog-version-nav a{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:10px 12px;background:#f6f8fb;border:1px solid #dfe6ef;border-radius:6px;color:#536e86;font:550 13px/1.2 ui-monospace,"Cascadia Code",monospace;text-decoration:none}
+.changelog-version-nav a:hover{background:#eef5ff;border-color:#adc8e7}
+.changelog-version-nav a[aria-current]{background:#e7f0ff;color:#235c9e;border-color:#b6cfef}
+.changelog-version-nav a span{font:500 9px/1.3 system-ui,sans-serif;color:#6384a7}
+.changelog-entry{scroll-margin-top:95px;overflow:hidden;margin-bottom:24px}
+.changelog-entry.current{border-color:#bed1e9}
+.changelog-entry>header{display:flex;align-items:center;gap:14px;padding:19px 22px;border-bottom:1px solid #e0e7ef;flex-wrap:wrap;background:#fbfcfe}
+.changelog-entry>header h2{margin:0;padding:0;border:0;font-size:17px;line-height:1.4;flex:1;min-width:180px}
+.changelog-version{color:#356695;background:#e9f1fb;border:1px solid #ccdcef;border-radius:6px;padding:8px 11px;font:600 17px/1.3 ui-monospace,"Cascadia Code",monospace}
+.changelog-entry .section-body>p,.changelog-addendum>p{font-size:13px;color:#526b81;line-height:1.7}
+.changelog-changes{padding-left:21px;margin:13px 0 18px}
+.changelog-changes li{margin:9px 0;color:#425c73;font-size:13px;line-height:1.65}
+.changelog-addendum{margin:0 0 24px;padding:17px 20px;background:#f1f7ff;border:1px solid #d0e0f3;border-radius:8px}
+.changelog-addendum h3{color:#2c5d90;font-size:14px;margin:0 0 8px}
+.changelog-evidence{border-top:1px solid #e0e7ef;padding-top:12px;font-size:11px;color:#61758c}
+.changelog-evidence summary{cursor:pointer;line-height:1.5}
+.changelog-evidence ul{padding-left:17px}
+.changelog-evidence li{padding:5px 0;overflow-wrap:anywhere}
+.changelog-evidence li span{display:block;margin-bottom:4px}
+.changelog-evidence code{font-size:10px;color:#5e7193}
+.changelog-evidence p{font-size:11px;line-height:1.6}
+@container atlas (max-width:1100px){.topbar .data-badge{display:none}}
+@container atlas (max-width:740px){.developer-mode-toggle{font-size:10px;gap:6px;padding:6px}.changelog-mode-panel{align-items:flex-start;flex-direction:column;gap:15px}.changelog-layout{grid-template-columns:minmax(0,1fr);gap:17px}.changelog-version-nav{position:static;flex-direction:row;flex-wrap:wrap}.changelog-version-nav a{padding:8px 10px}.changelog-entry>header{padding:16px;gap:10px}.changelog-entry .section-body{padding:16px}.changelog-addendum{padding:14px}}
+@media(max-width:740px){.topbar .data-badge{display:none}.developer-mode-toggle{font-size:10px;gap:6px;padding:6px}.changelog-mode-panel{align-items:flex-start;flex-direction:column;gap:15px}.changelog-layout{grid-template-columns:minmax(0,1fr);gap:17px}.changelog-version-nav{position:static;flex-direction:row;flex-wrap:wrap}.changelog-version-nav a{padding:8px 10px}}
+@media print{.developer-mode-toggle,.changelog-mode-panel,.changelog-version-nav{display:none}.changelog-layout{display:block}.changelog-entry{break-inside:avoid}}

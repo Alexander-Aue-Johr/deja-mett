@@ -10,7 +10,7 @@ import * as classificationConfig from '../../web/js/classification-model.js';
 import * as factSegments from '../../web/js/fact-segments.js';
 import * as csv from '../../web/js/csv-export.js';
 
-export async function createFilterHarness({baseURL = null, catalogue = null} = {}) {
+export async function createFilterHarness({baseURL = null, catalogue = null, storage = new Map(), initialHash = '#measures'} = {}) {
   const localSource = fs.readFileSync(new URL('../../web/js/app.js', import.meta.url), 'utf8');
   const delivered = [];
   async function get(url) {
@@ -24,7 +24,7 @@ export async function createFilterHarness({baseURL = null, catalogue = null} = {
   const source = baseURL ? (await get(new URL('js/app.js', baseURL))).toString('utf8') : localSource;
   if (baseURL && source !== localSource) throw new Error('HTTP app.js and imported project dependencies belong to different builds.');
   if (baseURL) {
-    for (const module of ['model.js', 'filter-model.js', 'classification-model.js', 'fact-segments.js',
+    for (const module of ['model.js', 'filter-model.js', 'developer-filters.js', 'classification-model.js', 'fact-segments.js',
       'json-viewer.js', 'source-workspace.js', 'detail-locator.js', 'semantics.js', 'csv-export.js']) {
       const bytes = await get(new URL('js/' + module, baseURL));
       if (!bytes.equals(fs.readFileSync(new URL('../../web/js/' + module, import.meta.url)))) {
@@ -58,10 +58,11 @@ export async function createFilterHarness({baseURL = null, catalogue = null} = {
     }
     return nodes.get(name);
   }
-  const browserLocation = {hash: '#measures'};
+  const browserLocation = {hash: initialHash};
   let actualInput;
   const context = vm.createContext({
     ...model, ...locator, ...classificationConfig, ...factSegments, ...csv, h: model.escapeHTML, URL:FixtureURL, URLSearchParams, Blob, console,
+    localStorage: {getItem(key) {return storage.get(key) ?? null;},setItem(key,value) {storage.set(key,String(value));}},
     setTimeout() {return 1;}, clearTimeout() {}, requestAnimationFrame() {},
     matchMedia() {return {matches: true};},
     SourceWorkspace: class {
@@ -93,6 +94,7 @@ globalThis.qa = {
   resultIds() {return filterMeasures(allLive(),activeFilters()).map(m=>m.id).sort();},
   comboIds() {return comboMeasures().map(m=>m.id).sort();},
   panel() {return filtersHTML(route.name);},
+  developerMode() {return developerMode;},
   ruleHTML(index) {return ruleHTML(activeFilters().rules[index],index);},
   readFilters,
 };`, context);
@@ -148,6 +150,21 @@ globalThis.qa = {
     if(!attrs)throw new Error(`The rendered hierarchy mode ${scheme}/${value} is not offered.`);
     const target=controlTarget(attrs);target.checked=true;listeners.get('change')({target,type:'change'});
   }
+  function developerCoverage(value) {
+    const attrs=[...context.qa.panel().matchAll(/<input\b[^>]*>/g)].map(match=>attributes(match[0]))
+      .find(attrs=>attrs['data-filter']==='devCoverageNote'&&attrs.value===value);
+    if(!attrs)throw new Error('The requested coverage note is not offered by the original UI.');
+    const target=controlTarget(attrs);target.checked=true;listeners.get('change')({target,type:'change'});
+  }
+  function searchDeveloperSubject(value) {
+    context.qa.panel(); // Populate the same cached facet choices used by the rendered picker.
+    const select={innerHTML:''};
+    const picker={querySelector(selector){return selector==='[data-filter="devSubject"]'?select:null;}};
+    const target={dataset:{developerSearch:'devSubject'},value,tagName:'INPUT',type:'search',
+      matches(selector){return selector==='[data-developer-search]';},closest(selector){return selector==='[data-developer-picker]'?picker:null;}};
+    listeners.get('input')({target,type:'input'});
+    return select.innerHTML;
+  }
   function factButtons(fieldId) {
     return [...node('app').innerHTML.matchAll(/<button\b[^>]*data-fact-json-field="[^"]*"[^>]*>/g)]
       .map(match=>attributes(match[0])).filter(attrs=>!fieldId||attrs['data-fact-json-field']===fieldId);
@@ -178,6 +195,8 @@ globalThis.qa = {
   return {
     catalogue: context.qa.catalogue(), input: actualInput, delivered, historyURLs,
     state: () => plain(context.qa.state()),
+    developerMode: () => context.qa.developerMode(),
+    storage,
     hash: () => browserLocation.hash,
     setRoute: (name, params = '') => context.qa.setRoute(name, params),
     readFilters: params => plain(context.qa.readFilters(new URLSearchParams(params))),
@@ -185,7 +204,7 @@ globalThis.qa = {
     comboIds: () => [...context.qa.comboIds()].sort(),
     panel: () => context.qa.panel(),
     renderedIds, click, change, classificationFacet, classificationCheckbox, classificationHierarchy,
-    classificationControls, factButtons, factSegment,
+    classificationControls, factButtons, factSegment, developerCoverage, searchDeveloperSubject,
     html:name=>node(name||'app').innerHTML,
     sourceCalls:()=>plain(sourceCalls),
     async downloads(){return Promise.all([...downloads.entries()].map(async([url,item])=>({url,clicked:item.clicked,filename:item.filename,bytes:Buffer.from(await item.blob.arrayBuffer())})));},

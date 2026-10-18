@@ -16,11 +16,11 @@ import re
 
 if __package__:
     from .enrich_classifications_v8 import (build_extensions, typed_fact_species,
-        fact_terms, jrc_fact_matches, related_facts, write)
+        fact_terms, jrc_fact_matches, category_fact_matches, related_facts, write)
     from .build_catalog import load_catalogue, validate
 else:
     from enrich_classifications_v8 import (build_extensions, typed_fact_species,
-        fact_terms, jrc_fact_matches, related_facts, write)
+        fact_terms, jrc_fact_matches, category_fact_matches, related_facts, write)
     from build_catalog import load_catalogue, validate
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -96,6 +96,25 @@ def generate(root=ROOT):
     for row in proposal['measures']:
         if not exact(read(root/row['path']), row['after']):
             raise ValueError('Reviewed primary classification changed: '+row['path'])
+    return generate_reviewed_index(root, requirements, proposal)
+
+
+def generate_reviewed_index(root, requirements, proposal, *, extra_reviewed_fact_ids=(),
+                            fact_redirects=None, method=METHOD, release='10.0.0',
+                            source_review='docs/audit_v10/data_review_proposal.json',
+                            jrc_matcher=jrc_match_v10, category_matcher=category_fact_matches):
+    """Shared index kernel for callers that validated their exact review inputs.
+
+    generate() above remains the strict V10 entry point. The V10.1 entry point
+    independently verifies its finite changes against the original V10 bytes
+    before calling this kernel; it never changes V10's documented after-state.
+    """
+    root = Path(root)
+    current_hash = hashlib.sha256((root/'data/requirements.json').read_bytes()).hexdigest()
+    if not exact(read(root/'data/requirements.json'), requirements):
+        raise ValueError('Index inputs differ from current canonical requirements.')
+    by_req = {r['id']: r for r in requirements}
+    fact_redirects = fact_redirects or {}
     options = copy.deepcopy(read(root/'docs/audit_v9/review_plan.json')['generation'])
     options['expected_requirements_sha256'] = current_hash
     options['reviewed_fact_ids'] = sorted(set(options['reviewed_fact_ids']) | {
@@ -103,7 +122,14 @@ def generate(root=ROOT):
         for fact in row['after'].get('structured', {}).get('facts', [])
         if fact.get('extraction', {}).get('method') == 'source_review_v10'
     })
-    bundles = copy.deepcopy(proposal.get('classification_fact_bundles', []))
+    options['reviewed_fact_ids'] = sorted({fact_redirects.get(fid, fid) for fid in
+                                         [*options['reviewed_fact_ids'], *extra_reviewed_fact_ids]})
+    bundles = []
+    for original in proposal.get('classification_fact_bundles', []):
+        bundle = copy.deepcopy(original)
+        bundle['fact_ids'] = list(dict.fromkeys(fact_redirects.get(fid, fid) for fid in bundle['fact_ids']))
+        if len(bundle['fact_ids']) > 1:
+            bundles.append(bundle)
     companions = {}
     for bundle in bundles:
         for fact_id in bundle['fact_ids']:
@@ -114,10 +140,10 @@ def generate(root=ROOT):
 
     vocabulary, measures, index, report = build_extensions(
         root, species_resolver=typed_fact_species, **options,
-        fact_terms_builder=fact_terms_v10, jrc_matcher=jrc_match_v10,
-        facet_fact_resolver=resolve_facets,
+        fact_terms_builder=fact_terms_v10, jrc_matcher=jrc_matcher,
+        facet_fact_resolver=resolve_facets, category_matcher=category_matcher,
     )
-    index['method'] = METHOD
+    index['method'] = method
     index['reviewed_fact_bundles'] = bundles
     for assertion in index['assertions']:
         req = by_req.get(assertion.get('requirement_id'))
@@ -140,8 +166,8 @@ def generate(root=ROOT):
     before_by_id = {a['id']: a for a in before}
     after_by_id = {a['id']: a for a in index['assertions']}
     report.update({
-        'release': '10.0.0', 'method': METHOD,
-        'source_review': 'docs/audit_v10/data_review_proposal.json',
+        'release': release, 'method': method,
+        'source_review': source_review,
         'requirements_sha256': current_hash, 'reviewed_fact_bundles': len(bundles),
         'reviewed_source_requirements': len(proposal['requirements']),
         'removed_assertion_ids': sorted(set(before_by_id)-set(after_by_id)),

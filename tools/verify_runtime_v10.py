@@ -74,7 +74,8 @@ def running_application(root, *, port=0, command=None, timeout=90):
             process.kill(); process.wait()
 
 
-def verify(root=ROOT):
+def verify(root=ROOT, *, expected_release='10.0.0', extra_static=(), extra_stylesheets=(),
+           validate_catalogue=None):
     root = Path(root).resolve()
     config = json.loads((root / '.vscode/tasks.json').read_text(encoding='utf-8'))
     task = next(t for t in config['tasks'] if t['label'] == 'Deja METT: Linux lokal starten (Port wählen)')
@@ -107,19 +108,20 @@ def verify(root=ROOT):
                                    'matches_local_bytes': expected is not None})
                     return content, ctype
 
-            for relative in STATIC_FILES:
+            for relative in dict.fromkeys((*STATIC_FILES, *extra_static)):
                 content, ctype = get(relative, (root / 'web' / relative).read_bytes())
                 assert 'charset=utf-8' in ctype.lower(), (relative, ctype)
                 content.decode('utf-8')
             index = (root / 'web/index.html').read_text(encoding='utf-8')
-            for stylesheet in ('fact-segments.css', 'classification-controls.css'):
+            for stylesheet in ('fact-segments.css', 'classification-controls.css', *extra_stylesheets):
                 assert f'href="{stylesheet}"' in index
             picture, ctype = get('assets/deja-mett-sidebar.png', (root / 'web/assets/deja-mett-sidebar.png').read_bytes())
             assert ctype == 'image/png' and hashlib.sha256(picture).hexdigest() == V9_SIDEBAR_SHA
             texture, ctype = get('assets/slate-texture.png', (root / 'web/assets/slate-texture.png').read_bytes())
             assert ctype == 'image/png'
             catalogue = json.loads(get('data/catalog.json', (root / 'web/data/catalog.json').read_bytes())[0])
-            assert catalogue['release_version'] == '10.0.0'
+            assert catalogue['release_version'] == expected_release
+            extension_checks = validate_catalogue(catalogue, root) if validate_catalogue else None
             files = catalogue['canonicalFiles']
             assert 'data/classification_filter_policy.json' in files
             assert len(files) == len(catalogue['canonicalFileIntegrity'])
@@ -154,6 +156,8 @@ def verify(root=ROOT):
               'limitations': ['Real Linux process and HTTP delivery; Windows task override checked as configuration only.',
                               'Environment port handoff used by START.bat executed with the real Python starter.',
                               'No native browser, VS Code input-dialog automation or visual PDF/layout certification.']}
+    if extension_checks is not None:
+        report['extension_checks'] = extension_checks
     return report
 
 

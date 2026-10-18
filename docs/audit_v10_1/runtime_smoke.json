@@ -1,0 +1,330 @@
+{
+  "release": "10.1.0",
+  "result": "passed",
+  "task_configuration": ".vscode/tasks.json",
+  "configured_port_applied": true,
+  "workspace_path_with_spaces": true,
+  "invalid_ports_rejected": [
+    "kein-port",
+    "65536",
+    "-1"
+  ],
+  "environment_port": {
+    "configured_environment_port_applied": true,
+    "invalid_values_rejected": [
+      "kein-port",
+      "-1",
+      "65536",
+      "12 & echo invalid"
+    ],
+    "cli_port_overrides_environment": true,
+    "scope": "Actual Python starter with the environment handoff used by START.bat; this is not execution of cmd.exe or VS Code on Windows."
+  },
+  "canonical_files_byte_verified": 470,
+  "new_fact_modules_styles_and_policy_http_byte_verified": true,
+  "original_sidebar_bytes_verified": true,
+  "pdf_hashes": "All original PDFs verified by actual starter; doc-01 also retrieved byte-for-byte over HTTP.",
+  "requirements_sha256": "8f56979228e66863712da215d5f63df1d95e8414eef189289c742c70b18240c4",
+  "http_checks": [
+    {
+      "path": "index.html",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 1520,
+      "sha256": "b930edf3a406067948b08aa1a41f320c1adf1ba162105d61d33ae4a9159634a7",
+      "matches_local_bytes": true
+    },
+    {
+      "path": "styles.css",
+      "status": 200,
+      "content_type": "text/css; charset=utf-8",
+      "bytes": 38086,
+      "sha256": "44006c28a307a3f7fa2ab66483528058aa42a5db66d259aca76027caae25d696",
+      "matches_local_bytes": true
+    },
+    {
+      "path": "deja-mett.css",
+      "status": 200,
+      "content_type": "text/css; charset=utf-8",
+      "bytes": 15792,
+      "sha256": "ee5e3e7b311a8dead2c707ce0bff9d5ee975077855fba53bb6ee48a79a5369c9",
+      "matches_local_bytes": true
+    },
+    {
+      "path": "source-workspace.css",
+      "status": 200,
+      "content_type": "text/css; charset=utf-8",
+      "bytes": 14346,
+      "sha256": "87b4f34b206276e3cc6faa4dbef5bff8fda9ce81864d74da548ca40241d81ccc",
+      "matches_local_bytes": true
+    },
+    {
+      "path": "fact-segments.css",
+      "status": 200,
+      "content_type": "text/css; charset=utf-8",
+      "bytes": 2001,
+      "sha256": "e194be2adb8cfd406f57d1d9606d8297b912f68b91c1ef64b0333026d24bca64",
+      "matches_local_bytes": true
+    },
+    {
+      "path": "classification-controls.css",
+      "status": 200,
+      "content_type": "text/css; charset=utf-8",
+      "bytes": 3411,
+      "sha256": "6b1c8f9fab8504343ed299156d06126f67d3ec9094eefd3dae38d461c5abc9ae",
+      "matches_local_bytes": true
+    },
+    {
+      "path": "js/app.js",
+      "status": 200,
+      "content_type": "text/javascript; charset=utf-8",
+      "bytes": 105595,
+      "sha256": "f22cbe3fd8d82a0999a1623cd9efc4a53a534e443af556d078e4d4e8c1518c28",
+      "matches_local_bytes": true
+    },
+    {
+      "path": "js/model.js",
+      "status": 200,
+      "content_type": "text/javascript; charset=utf-8",
+      "bytes": 16625,
+      "sha256": "92dd0e2d3bf8cf13cad9b5bf9dbe5b8ef9243c61ad8cc911d55ab83fc4ade813",
+      "matches_local_bytes": true
+    },
+    {
+      "path": "js/semantics.js",
+      "status": 200,
+      "content_type": "text/javascript; charset=utf-8",
+      "bytes": 17193,
+      "sha256": "a94224e9d53a7b96e7248c6d002eea3611fc241e5723f03224ee7363f0f7b386",
+      "matches_local_bytes": true
+    },
+    {
+      "path": "js/detail-locator.js",
+      "status": 200,
+      "content_type": "text/javascript; charset=utf-8",
+      "bytes": 9842,
+      "sha256": "215b8949f76ebd24953331bdb34dd2080a3aad309100455f46ba32cb912ab9f5",
+      "matches_local_bytes": true
+    },
+    {
+      "path": "js/requirement-scope.js",
+      "status": 200,
+      "content_type": "text/javascript; charset=utf-8",
+      "bytes": 3065,
+      "sha256": "3ef90d1b3d6381e335d63875e5983ee24b922abf8314f4da2a1c6d7821d89090",
+      "matches_local_bytes": true
+    },
+    {
+      "path": "js/requirement-lifecycle.js",
+      "status": 200,
+      "content_type": "text/javascript; charset=utf-8",
+      "bytes": 1556,
+      "sha256": "6e06b187ec79e42d1647e52a939d8b9e08b23f863f644991c70c60b4aae28142",
+      "matches_local_bytes": true
+    },
+    {
+      "path": "js/source-workspace.js",
+      "status": 200,
+      "content_type": "text/javascript; charset=utf-8",
+      "bytes": 12783,
+      "sha256": "3732e999cfac07bec567379021c504b119ebd500ae72cf8935c60103d1c4800f",
+      "matches_local_bytes": true
+    },
+    {
+      "path": "js/json-viewer.js",
+      "status": 200,
+      "content_type": "text/javascript; charset=utf-8",
+      "bytes": 18269,
+      "sha256": "1c29d8a961599e11cfe9f993c4a187bdf898e31ceffa435491d00dd109d85122",
+      "matches_local_bytes": true
+    },
+    {
+      "path": "js/fact-segments.js",
+      "status": 200,
+      "content_type": "text/javascript; charset=utf-8",
+      "bytes": 14256,
+      "sha256": "9b4f25343bd37c3a6354250180a0d9b40c716f72021bea74bde625c40132f7dd",
+      "matches_local_bytes": true
+    },
+    {
+      "path": "js/pdf-viewer.js",
+      "status": 200,
+      "content_type": "text/javascript; charset=utf-8",
+      "bytes": 35402,
+      "sha256": "511a1d6cd1f4d2e6b3bd82107714d114766bf6e0cc0ec7f1641821e8b293c833",
+      "matches_local_bytes": true
+    },
+    {
+      "path": "js/pdf-highlight-index.js",
+      "status": 200,
+      "content_type": "text/javascript; charset=utf-8",
+      "bytes": 3701,
+      "sha256": "b359b83875a211f7ad843462dd20920390fdf6d1d162b3c964dfcc8a7bde1a1b",
+      "matches_local_bytes": true
+    },
+    {
+      "path": "js/filter-model.js",
+      "status": 200,
+      "content_type": "text/javascript; charset=utf-8",
+      "bytes": 17829,
+      "sha256": "ab2128f034314f51cd77a6f87f37e4f54107cd17fb59690d44ceddd4fc4f9660",
+      "matches_local_bytes": true
+    },
+    {
+      "path": "js/classification-model.js",
+      "status": 200,
+      "content_type": "text/javascript; charset=utf-8",
+      "bytes": 24728,
+      "sha256": "0295f61f39cf27235678bc46a94a7be9ea84b5d1091da22abf5848c0e5630c95",
+      "matches_local_bytes": true
+    },
+    {
+      "path": "js/csv-export.js",
+      "status": 200,
+      "content_type": "text/javascript; charset=utf-8",
+      "bytes": 1965,
+      "sha256": "a4a77ce0798bb600782738c5fb142ed0547e73e2e81fc333cdb0fbdf86df507e",
+      "matches_local_bytes": true
+    },
+    {
+      "path": "data/canonical/classification_filter_policy.json",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 78899,
+      "sha256": "7f78f1d631ed254ebcb5c9dbd66a7173171ccbe11ee714e99c798941a28ff379",
+      "matches_local_bytes": true
+    },
+    {
+      "path": "developer-controls.css",
+      "status": 200,
+      "content_type": "text/css; charset=utf-8",
+      "bytes": 7374,
+      "sha256": "fa8eba14dfa2bddd08579772ace429877ec5b07620d80808f5a8c4aa4cc4394d",
+      "matches_local_bytes": true
+    },
+    {
+      "path": "js/developer-filters.js",
+      "status": 200,
+      "content_type": "text/javascript; charset=utf-8",
+      "bytes": 5303,
+      "sha256": "fb3449dbb8a9da28f66c6b5b4eaf2d85625c6e958120fd1a9b8ab8ee2f5ab31f",
+      "matches_local_bytes": true
+    },
+    {
+      "path": "data/canonical/changelog.json",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 17947,
+      "sha256": "ec31c1624b2153c07a85c5a7d15a407879090fa27db2ef5fb70ec53b36462ce1",
+      "matches_local_bytes": true
+    },
+    {
+      "path": "assets/deja-mett-sidebar.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 871686,
+      "sha256": "e98b58afb3d46cc145f67e190c7fd928edaf18f93109c2514823f6e03a363049",
+      "matches_local_bytes": true
+    },
+    {
+      "path": "assets/slate-texture.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 3368757,
+      "sha256": "d1cd300efa6211b79dc5f569eca9f1005300c73525fb43192090154aa83597a7",
+      "matches_local_bytes": true
+    },
+    {
+      "path": "data/catalog.json",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 69915869,
+      "sha256": "dce544b81729b24e744e51653edf9fc30f9a94cee9c6cb9051bdafaf5e0f1277",
+      "matches_local_bytes": true
+    },
+    {
+      "path": "data/canonical/requirements.json",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 13121232,
+      "sha256": "8f56979228e66863712da215d5f63df1d95e8414eef189289c742c70b18240c4",
+      "matches_local_bytes": true
+    },
+    {
+      "path": "data/canonical/annotations.json",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 62493808,
+      "sha256": "3f6f84f3ef9a35d7a1cabe2c79921203b9feb572f9ef8be2cce4f4779e10571d",
+      "matches_local_bytes": true
+    },
+    {
+      "path": "data/canonical/classification_assertions.json",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 2972916,
+      "sha256": "5ebb8de2c3f47cd6b1b9ca035b135386528788cea12ff6511f63206f7d6b9425",
+      "matches_local_bytes": true
+    },
+    {
+      "path": "data/canonical/metadata.json",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 22357,
+      "sha256": "8f5e6eacb7e9fe0df83762901d6a817cc287c8bb5aa3c2532093e0b1da1d582c",
+      "matches_local_bytes": true
+    },
+    {
+      "path": "data/canonical/requirement_applicability.json",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 2594219,
+      "sha256": "6784205d6c317caee6bbdc9ffd785a77ee87d31394380d5bd60ec3c6a29ed5ee",
+      "matches_local_bytes": true
+    },
+    {
+      "path": "data/canonical/measures/by-2023-p22.json",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 7637,
+      "sha256": "8f94a3cec6d1bb3502a4567fdf4f633fd2687008ad60e7faae3a035905043f50",
+      "matches_local_bytes": true
+    },
+    {
+      "path": "pdf/doc-01.pdf",
+      "status": 200,
+      "content_type": "application/pdf",
+      "bytes": 1911186,
+      "sha256": "43836954fb254c0ab40324a41b4143424375b273fe6aef415e760eaf326c1c8d",
+      "matches_local_bytes": true
+    }
+  ],
+  "limitations": [
+    "Real Linux process and HTTP delivery; Windows task override checked as configuration only.",
+    "Environment port handoff used by START.bat executed with the real Python starter.",
+    "No native browser, VS Code input-dialog automation or visual PDF/layout certification."
+  ],
+  "catalogue_version_checks": {
+    "catalogue_version": "0.10",
+    "all_measure_versions_are_exact_strings": true,
+    "runtime_measure_count": 458,
+    "canonical_measure_count": 458,
+    "historical_changelog_versions": [
+      "0.1",
+      "0.2",
+      "0.3",
+      "0.4",
+      "0.5",
+      "0.6",
+      "0.7",
+      "0.8",
+      "0.9",
+      "0.10"
+    ],
+    "changelog_entry_count": 10,
+    "current_addendum_is_separate": true,
+    "published_changelog_matches_canonical_object": true,
+    "synthetic_versions_in_runtime_catalogue": false
+  },
+  "developer_assets_and_changelog_http_byte_verified": true
+}

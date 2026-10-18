@@ -537,7 +537,7 @@ def csp_classification(measure, reqs, scopes, annotations, *, species_resolver=f
 def build_extensions(root=ROOT, source_path=None, *, expected_requirements_sha256=REQUIREMENTS_V7_SHA256,
                      species_resolver=fact_species, reviewed_fact_ids=frozenset(), csp_additions=None,
                      fact_terms_builder=fact_terms, jrc_matcher=jrc_fact_matches,
-                     facet_fact_resolver=related_facts):
+                     facet_fact_resolver=related_facts, category_matcher=category_fact_matches):
     root = Path(root); base=root/'data'
     req_bytes=(base/'requirements.json').read_bytes()
     requirements_sha256=hashlib.sha256(req_bytes).hexdigest()
@@ -627,7 +627,7 @@ def build_extensions(root=ROOT, source_path=None, *, expected_requirements_sha25
                     continue
                 for scheme,cid in classes:
                     code=cid.rsplit(':',1)[-1]
-                    matches=jrc_matcher(code,fact,req) if scheme=='jrc' else category_fact_matches(code,fact,req,scheme,species_resolver=species_resolver)
+                    matches=jrc_matcher(code,fact,req) if scheme=='jrc' else category_matcher(code,fact,req,scheme,species_resolver=species_resolver)
                     if matches:
                         add(scheme,cid,measure,req,fact,refs=classification_evidence(measure,scheme,cid),
                             rationale='Fachlich passender Einzelfakt im ausdrücklich direkten oder unmittelbaren Eltern-Kontext der Maßnahme; die ursprüngliche Modalität bleibt erhalten.')

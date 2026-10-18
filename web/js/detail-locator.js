@@ -15,7 +15,7 @@ export const REVIEW_LABELS={
 export function reviewState(requirement){return requirement.review?.status||'unreviewed';}
 
 export function createDetailIndex(catalogue){
- const entries=new Map(),bySource=new Map(),byMeasure=new Map();
+ const entries=new Map(),bySource=new Map(),byMeasure=new Map(),factAliases=new Map();
  const reqIndex=new Map(catalogue.requirements.map((r,i)=>[r.id,i]));
  const relIndex=new Map(catalogue.relations.map((r,i)=>[r.id,i]));
  const add=(measureId,fieldId,entry)=>{
@@ -41,6 +41,12 @@ export function createDetailIndex(catalogue){
    }
    if(r.review)addRequirement('review:'+r.id,{file:reqFile,pointer:pointer+'/review',kind:'review',label:'Prüfstatus: '+(REVIEW_LABELS[reviewState(r)]||reviewState(r)),refs:[],section:'requirements',anchorField:r.id});
    (r.structured?.facts||[]).forEach((f,i)=>addRequirement(f.id,{file:reqFile,pointer:pointer+`/structured/facts/${i}`,kind:'structured_fact',label:view.facts[i].label,claim:view.facts[i].label,refs:view.facts[i].source_refs?.length?view.facts[i].source_refs:r.source_refs,section:'requirements',requirementId:r.id}));
+   (r.structured?.fact_history||[]).forEach((record,i)=>{
+    const oldId=record.original_fact?.id,target=entries.get(key(m.id,record.replacement_fact_id));
+    if(!oldId||!target)return;
+    factAliases.set(key(m.id,oldId),{...target,redirectedFrom:oldId,replacementIds:[target.fieldId]});
+    addRequirement('fact-history:'+oldId,{file:reqFile,pointer:pointer+`/structured/fact_history/${i}`,kind:'fact_history',label:'Zusammengeführter Fakt: '+oldId,refs:[],anchorField:target.fieldId});
+   });
    (r.structured?.rules||[]).forEach((rule,i)=>addRequirement(rule.id,{file:reqFile,pointer:pointer+`/structured/rules/${i}`,kind:'structured_rule',label:view.rules[i].label,refs:view.rules[i].source_refs?.length?view.rules[i].source_refs:r.source_refs,section:'requirements',requirementId:r.id}));
    (r.constraints||[]).forEach((c,i)=>{if(!c.fact_id)addRequirement(`constraint:${r.id}:${i}`,{file:reqFile,pointer:pointer+`/constraints/${i}`,kind:'constraint',label:c.context||c.subject,refs:c.source_refs||r.source_refs,section:'requirements',requirementId:r.id,anchorField:r.id});});
   }
@@ -66,6 +72,7 @@ export function createDetailIndex(catalogue){
  };
  function resolve({measureId,fieldId,annotationIds,refs,kind,label,documentId}={}){
   if(fieldId&&entries.has(key(measureId,fieldId)))return entries.get(key(measureId,fieldId));
+  if(fieldId&&factAliases.has(key(measureId,fieldId)))return factAliases.get(key(measureId,fieldId));
   const replacements=catalogue.byId?.get(measureId)?.retiredRequirementTargets?.get(fieldId);
   if(replacements?.length){
    const target=entries.get(key(measureId,replacements[0]));
@@ -82,7 +89,7 @@ export function createDetailIndex(catalogue){
   if(di>=0)return {file:'data/documents.json',pointer:'/'+di,fieldId:docId,kind:'document',label:catalogue.documents[di].title,refs:sourceIds};
   return null;
  }
- return {entries,byMeasure,targets,resolve,get:(mid,fid)=>entries.get(key(mid,fid))};
+ return {entries,byMeasure,targets,resolve,get:(mid,fid)=>entries.get(key(mid,fid))||factAliases.get(key(mid,fid))};
 }
 
 /** Opens every disclosure ancestor, scrolls in the real dashboard, then pulses. */
