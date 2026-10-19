@@ -1,227 +1,315 @@
-import {escapeHTML as h} from './model.js';
-import {buildDepthLayers,layerForNode,layoutDepthLayer,navigateDepthNode,stepDepthLayer} from './taxonomy-depth-model.js';
+import * as THREE from '../vendor/three/three.module.min.js';
+import {buildAtlas,occurrenceForDefinition,pathForOccurrence,navigateAtlas,relatedRelations,atlasRelationParticipants,atlasRelationText,relationOccurrences} from './taxonomy-atlas-model.js';
+import {AtlasScene} from './taxonomy-atlas-scene.js';
+import {AtlasCameraRig,ATLAS_CAMERA_FOV} from './taxonomy-atlas-camera.js';
+import {AtlasLabels} from './taxonomy-atlas-labels.js';
 
-const MAX_PLANES=5;
-const DEPTH_GAP=620;
-const DURATION=420;
-const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
-const defaultCamera=()=>({k:.86,x:0,y:0,yaw:-12,pitch:4});
+const DEGREES=180/Math.PI;
+const captions={
+ subclass_of:['Unterkategorie','Subcategory'],member_of:['Gruppenmitgliedschaft','Group membership'],
+ component_of:['Bestandteil eines Aggregats','Aggregate component'],mapped_to:['Dokumentierte Zuordnung','Documented mapping'],
+ mapping:['Gemeinsame Zuordnungszeile','Shared mapping row'],same_code:['Gleiches Kürzel ≠ gleiche Definition','Same code ≠ same definition'],
+ produces:['Dokumentiertes Erzeugnis','Documented product'],uses:['Dokumentierte Vorleistung','Documented input'],
+ occurrence:['Dieselbe qualifizierte Definition','Same qualified definition'],
+};
 
-/** A small set of real CSS 3D planes. Dragging only changes the camera matrix. */
+/**
+ * Dashboard adapter for a genuine WebGL atlas. It owns no taxonomy definitions.
+ * Closing releases the renderer; opening rebuilds from deterministic source data.
+ */
 export class TaxonomyDepthView{
- constructor(viewport,{nodeHTML,label,code,onSelect,onCamera}={}){
-  this.viewport=viewport;this.callbacks={nodeHTML,label,code,onSelect,onCamera};
-  this.host=document.createElement('div');this.host.className='taxonomy-depth-scene';this.host.hidden=true;
-  this.host.innerHTML='<div class="taxonomy-depth-camera"></div>';
-  this.cameraElement=this.host.firstElementChild;viewport.append(this.host);
-  this.camera=defaultCamera();this.planes=new Map();this.history=new Map();
+ constructor(viewport,callbacks={}){
+  this.viewport=viewport;this.callbacks=callbacks;this.host=document.createElement('div');
+  this.host.className='taxonomy-atlas-scene';this.host.hidden=true;
+  Object.assign(this.host.style,{position:'absolute',inset:'0',overflow:'hidden'});viewport.append(this.host);
+  this.history=new Map();this.trail=[];this.mode='work';this.comparisonIds=[];this.quality='balanced';this.visible=true;
   this.motion=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
-  this.onMotionChange=()=>{if(this.motion?.matches)this.stopAnimation();};
+  this.onMotionChange=()=>{if(this.motion?.matches)this.rig?.cancel();this.requestRender();};
   this.motion?.addEventListener?.('change',this.onMotionChange);
+  this.onVisibilityChange=()=>{if(document.hidden)this.pause();else this.requestRender();};
+  document.addEventListener('visibilitychange',this.onVisibilityChange);
+  this.observer=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>this.resize()):null;this.observer?.observe(viewport);
+  this.intersection=typeof IntersectionObserver!=='undefined'?new IntersectionObserver(entries=>{
+   this.visible=entries.some(entry=>entry.isIntersecting);if(this.visible)this.requestRender();else this.pause();
+  }):null;this.intersection?.observe(this.host);
+  this.abort=new AbortController();const options={signal:this.abort.signal};
+  this.host.addEventListener('pointerdown',event=>{this.pointerStart={id:event.pointerId,x:event.clientX,y:event.clientY,button:event.button,rotate:event.altKey||event.shiftKey};},options);
+  this.host.addEventListener('pointermove',event=>{if(this.pointerStart&&this.pointerStart.id===event.pointerId&&Math.hypot(event.clientX-this.pointerStart.x,event.clientY-this.pointerStart.y)>4)this.pointerStart.moved=true;},options);
+  this.host.addEventListener('click',event=>this.click(event),options);
  }
-
+ get camera(){return this.rig?.state||{k:1,x:0,y:0,targetX:0,targetY:0,targetZ:0,distance:1000,yaw:0,pitch:0};}
+ get layout(){return this.atlas?.layouts.get(this.current?.id);}
+ get language(){return this.callbacks.getLanguage?.()||'de';}
+ viewportSize(){
+  // Pointer coordinates, CSS labels and projection share fractional CSS pixels.
+  // WebGLRenderer alone rounds the actual GPU drawing buffer to device pixels.
+  const bounds=this.viewport.getBoundingClientRect();
+  return {width:Math.max(1,bounds.width),height:Math.max(1,bounds.height)};
+ }
  setIndex(index,selected){
-  this.stopAnimation();this.index=index;this.layers=buildDepthLayers(index);
-  this.current=layerForNode(this.layers,index,selected)||this.layers[0];
-  this.selected=this.current?.nodeIds.includes(selected)?selected:this.current?.rootId;
-  this.history=new Map();this.planes.clear();this.cameraElement.replaceChildren();this.camera=defaultCamera();
+  this.stopAnimation();this.index=index;this.atlas=buildAtlas(index);this.layers=this.atlas.panels;
+  this.history.clear();this.trail=[];this.comparisonIds=[];this.mode='work';this.followedRelationId=null;
+  const occurrence=occurrenceForDefinition(this.atlas,selected)||this.atlas.occurrences.values().next().value;
+  this.selected=index?.nodes.has(selected)?selected:occurrence?.definitionId;
+  this.selectedOccurrenceId=occurrence?.id||null;this.current=this.atlas.panelsById.get(occurrence?.panelId)||this.layers[0];
+  this.needsSceneRebuild=true;if(this.graphics){this.graphics.setAtlas(this.atlas);this.needsSceneRebuild=false;this.labels.clear();}
  }
+ ensureGraphics(){
+  if(this.graphics)return;
+  this.graphics=new AtlasScene(this.host,{quality:this.quality,onContextLost:error=>{this.pause();this.callbacks.onError?.(error);}});
+  this.rig=new AtlasCameraRig({...this.viewportSize(),onChange:value=>{this.labelsDirty=true;this.callbacks.onCamera?.(value);}});
+  this.labels=new AtlasLabels(this.host,{
+   label:node=>this.callbacks.label?.(node)||node?.label||'',code:node=>this.callbacks.code?.(node)||node?.code||'',language:()=>this.language,
+   onOccurrence:id=>this.chooseOccurrence(id),onPanel:id=>this.goToLayer(id),onBridge:(id,target)=>this.followRelation(id,target),
+   onParent:id=>{this.labels.clearParents();this.chooseOccurrence(id);},
+  });
+  this.graphics.setAtlas(this.atlas);this.needsSceneRebuild=false;this.planes=this.graphics.panels;
+  this.locator=document.createElement('button');this.locator.type='button';this.locator.className='taxonomy-atlas-locator';this.locator.dataset.atlasLocator='true';
+  this.locator.innerHTML='<span class="atlas-locator-caption"></span>';
+  Object.assign(this.locator.style,{position:'absolute',left:'13px',bottom:'13px',width:'200px',height:'141px',zIndex:'130',border:'1px solid #506e80',borderRadius:'7px',background:'transparent',color:'#bacdd9',textAlign:'left',padding:'7px 9px',display:'flex',alignItems:'flex-start',fontSize:'9px',letterSpacing:'.06em',cursor:'pointer',boxShadow:'0 6px 18px #0005'});
+  this.host.append(this.locator);
 
- show(selected){
-  this.host.hidden=false;
-  const layer=layerForNode(this.layers,this.index,selected)||this.current;
-  if(layer)this.current=layer;
-  this.selected=this.current?.nodeIds.includes(selected)?selected:this.history.get(this.current?.id)||this.current?.rootId;
-  if(!this.current)return;
-  this.render();this.focus();
-  return this.selected;
+  const bounds=this.graphics.worldBounds;
+  this.rig.setBounds({minX:bounds.min.x-1800,maxX:bounds.max.x+1800,minY:bounds.min.y-1800,maxY:bounds.max.y+1800,
+   minZ:bounds.min.z-1400,maxZ:bounds.max.z+1400,minDistance:10,maxDistance:Math.max(14000,bounds.getSize(new THREE.Vector3()).length()*3)});
+  this.resize();
  }
-
- hide(){this.stopAnimation();this.host.hidden=true;}
-
- stopAnimation(){
-  clearTimeout(this.cleanupTimer);this.cleanupTimer=null;
+ show(selected=this.selected){
+  this.host.hidden=false;this.visible=true;
+  if(!this.atlas?.panels.length)return this.selected;
+  this.ensureGraphics();
+  if(selected!==this.selected){const occurrence=occurrenceForDefinition(this.atlas,selected,this.current?.id);if(occurrence){this.selected=selected;this.selectedOccurrenceId=occurrence.id;this.current=this.atlas.panelsById.get(occurrence.panelId);}}
+  this.mode='work';this.comparisonIds=[];this.render();
+  if(this.selected===this.index.tree.root){this.overview({animate:false,history:false});}
+  else this.focus({animate:false});return this.selected;
+ }
+ hide(){
+  this.host.hidden=true;this.pause();this.pointerStart=null;this.labels?.dispose();this.labels=null;
+  this.graphics?.dispose();this.graphics=null;this.rig=null;this.locator?.remove();this.locator=null;this.planes=new Map();
+ }
+ pause(){
   if(this.animationFrame)cancelAnimationFrame(this.animationFrame);this.animationFrame=null;
-  for(const entry of this.planes.values())entry.el.classList.remove('animating');
-  this.cameraElement.classList.remove('animating');
-  if(this.current&&!this.host.hidden)this.prune();
+  clearTimeout(this.pulseTimer);this.pulseTimer=null;this.rig?.cancel();
  }
-
- activePlane(){return this.planes.get(this.current?.id);}
- get layout(){return this.activePlane()?.layout;}
-
- makePlane(layer){
-  const el=document.createElement('div');el.className='taxonomy-depth-plane';el.dataset.depthLayer=layer.id;
-  const section=this.index.nodes.get(layer.sectionId),root=this.index.nodes.get(layer.rootId);
-  const caption=[section&&section.id!==root?.id?this.callbacks.label(section):'',this.callbacks.code?.(root)||root?.code,this.callbacks.label(root)].filter(Boolean).join(' · ');
-  el.innerHTML=`<div class="taxonomy-depth-paper" aria-hidden="true"></div><div class="taxonomy-depth-plane-caption" aria-hidden="true">${h(caption)}</div><svg class="taxonomy-edges" aria-hidden="true"></svg><div class="taxonomy-depth-groups" aria-hidden="true"></div><div class="taxonomy-nodes">${layer.nodeIds.map(id=>this.callbacks.nodeHTML(this.index.nodes.get(id))).join('')}</div>`;
-  this.cameraElement.append(el);
-  const nodes=el.querySelector('.taxonomy-nodes');
-  const heights=new Map([...nodes.children].map(node=>[node.dataset.taxNode,node.offsetHeight]));
-  const maxColumns=this.viewport.clientWidth<1000?3:4;
-  const layout=layoutDepthLayer(this.index,layer,heights,{width:320,focusId:layer.nodeIds.includes(this.selected)?this.selected:null,maxColumns});
-  for(const node of nodes.children){
-   const box=layout.boxes.get(node.dataset.taxNode);if(!box)continue;
-   node.style.left=box.x+'px';node.style.top=box.y+'px';node.style.width=box.w+'px';
+ stopAnimation(){this.pause();}
+ activePlane(){return this.graphics?.panels.get(this.current?.id);}
+ snapshot(){return {selected:this.selected,occurrenceId:this.selectedOccurrenceId,panelId:this.current?.id,camera:this.rig?.snapshot(),mode:this.mode,comparisonIds:[...this.comparisonIds],comparisonRelationId:this.comparisonRelationId,comparisonIdentity:this.comparisonIdentity,followedRelationId:this.followedRelationId};}
+ remember(){if(this.restoring)return;this.trail.push(this.snapshot());if(this.trail.length>40)this.trail.shift();}
+ getSelectionContext(){
+  const records=relatedRelations(this.atlas,this.selected),occurrences=this.atlas?.definitionOccurrences.get(this.selected)||[];
+  return {occurrenceId:this.selectedOccurrenceId,path:this.selected===this.index?.tree.root?[]:pathForOccurrence(this.atlas,this.selectedOccurrenceId),
+   otherOccurrences:occurrences.filter(id=>id!==this.selectedOccurrenceId).map(id=>this.atlas.occurrences.get(id)),
+   relations:records.filter(record=>!record.participants),mappings:records.filter(record=>record.participants),
+   panel:this.current,mode:this.mode,canGoBack:!!this.trail.length,followedRelationId:this.followedRelationId,
+   origin:this.trail.at(-1)||null,comparisonIds:[...this.comparisonIds]};
+ }
+ publish(){this.callbacks.onState?.(this.getSelectionContext());}
+ render({rebuild=false}={}){
+  if(this.host.hidden||!this.atlas)return;
+  this.ensureGraphics();
+  if(this.needsSceneRebuild){this.graphics.setAtlas(this.atlas);this.labels.clear();this.needsSceneRebuild=false;}
+  // Language and information changes update DOM labels, never scene positions.
+  if(rebuild)this.labelsDirty=true;
+  this.refreshFocus();this.requestRender();this.publish();
+ }
+ refreshFocus(){
+  if(!this.graphics)return;
+  const contextOnly=this.selected===this.index.tree.root;
+  const path=contextOnly?[]:pathForOccurrence(this.atlas,this.selectedOccurrenceId),peerIds=contextOnly?[]:(this.atlas.definitionOccurrences.get(this.selected)||[]).filter(id=>id!==this.selectedOccurrenceId);
+  this.pathIds=path.map(occurrence=>occurrence.id);
+  this.graphics.setFocus({selectedOccurrenceId:contextOnly?null:this.selectedOccurrenceId,selectedId:this.selected,currentPanelId:this.current?.id,
+   pathIds:this.pathIds,peerIds,comparisonIds:this.comparisonIds,mode:this.mode,isAssigned:id=>!!this.callbacks.isAssigned?.(id)});
+  this.graphics.setBridges(this.bridgeSpecifications());this.labelsDirty=true;
+ }
+ bridgeSpecifications(){
+  if(this.mode==='overview')return [];
+  const specifications=[],records=relatedRelations(this.atlas,this.selected);
+  const en=this.language==='en';
+  if(this.mode==='compare'&&this.comparisonIdentity){
+   return this.comparisonIds.filter(id=>id!==this.selectedOccurrenceId).map(id=>({
+    id:`occurrence:${id}`,from:this.selectedOccurrenceId,to:id,type:'occurrence',directed:false,targetId:this.selected,
+    targetOccurrenceId:id,caption:captions.occurrence[en?1:0],explanation:`${this.selected}\n${en?'One definition, separate documented membership paths':'Eine Definition, unterschiedliche belegte Mitgliedschaftspfade'}`,
+   }));
   }
-  el.style.width=layout.width+'px';el.style.height=layout.height+'px';
-  const svg=el.querySelector('svg.taxonomy-edges');svg.setAttribute('width',layout.width);svg.setAttribute('height',layout.height);
-  const capri=layer.kind==='capri-table';
-  // CAPRI's table containment is encoded by labelled group frames; drawing
-  // crossing tree edges through a card grid would suggest a false hierarchy.
-  svg.innerHTML=capri?'':layout.edges.map(edge=>{
-   if(layer.kind==='jrc-section'&&edge.from===layer.rootId)return '';
-   const a=layout.boxes.get(edge.from),b=layout.boxes.get(edge.to);if(!a||!b)return '';
-   const x=a.x+a.w,y=a.y+a.h/2,x2=b.x,y2=b.y+b.h/2,mid=(x+x2)/2;
-   return `<path class="${edge.kind==='subclass'?'':'organisational'}" d="M${x} ${y}C${mid} ${y} ${mid} ${y2} ${x2} ${y2}"/>`;
-  }).join('');
-  if(capri)el.querySelector('.taxonomy-depth-groups').innerHTML=layout.groups.map(group=>`<div class="taxonomy-depth-group" style="left:${group.x-9}px;top:${group.y-9}px;width:${group.w+18}px;height:${group.h+18}px"></div>`).join('');
-  const entry={el,layer,layout,nodes,slot:null};this.planes.set(layer.id,entry);return entry;
- }
-
- visibleLayers(){
-  if(!this.current)return [];
-  return Array.from({length:Math.min(MAX_PLANES,this.layers.length)},(_,slot)=>stepDepthLayer(this.layers,this.current.id,slot));
- }
-
- render({rebuild=false,animate=false,direction=0}={}){
-  clearTimeout(this.cleanupTimer);
-  if(this.animationFrame)cancelAnimationFrame(this.animationFrame);this.animationFrame=null;
-  if(rebuild){this.planes.clear();this.cameraElement.replaceChildren();}
-  const visible=this.visibleLayers(),ids=new Set(visible.map(layer=>layer.id));
-  // A held key must not retain every visited plane until the user pauses.
-  // Keep at most the previous foreground as an outgoing animation.
-  for(const [id,entry]of this.planes)if(!ids.has(id)&&!entry.el.classList.contains('is-active')){entry.el.remove();this.planes.delete(id);}
-  const motion=animate&&!this.motion?.matches&&!this.host.hidden;
-  for(let slot=0;slot<visible.length;slot++){
-   const layer=visible[slot];let entry=this.planes.get(layer.id);
-   if(!entry){
-    entry=this.makePlane(layer);
-    this.place(entry,slot+(motion&&direction>0?1:0));
-    if(motion)entry.el.style.opacity='0';
+  for(const relation of records){
+   if(this.mode==='compare'&&this.comparisonRelationId&&relation.id!==this.comparisonRelationId)continue;
+   const participants=relationOccurrences(this.atlas,relation,{selectedOccurrenceId:this.selectedOccurrenceId,preferredPanelId:this.current?.id});
+   if(participants.length<2)continue;
+   // Local hierarchy branches are already drawn exactly once in their chapter.
+   if(participants.every(occurrence=>occurrence.panelId===this.current?.id)&&!relation.participants&&this.mode!=='compare')continue;
+   const other=participants.find(occurrence=>occurrence.definitionId!==this.selected);if(!other)continue;
+   const caption=(captions[relation.type]||captions.mapping)[en?1:0];
+   const sourceNames=(relation.source_refs||[]).map(ref=>this.atlas.sources[ref]?.title||ref).join(' · ');
+   const definitionCaption=id=>{const node=this.index.nodes.get(id);return `${this.callbacks.code?.(node)||node?.code||id} [${node?.namespace||this.atlas.scheme}]`;};
+   // Explain the named endpoints, never silently reversing a membership when
+   // the selected object happens to be its group/aggregate endpoint.
+   const statement=relation.participants?`${participants.map(value=>definitionCaption(value.definitionId)).join(' · ')}: ${atlasRelationText(relation,this.language)}`
+    :`${definitionCaption(relation.from)} — ${definitionCaption(relation.to)}\n${en?'Statement about the first definition':'Aussage über die erste Definition'}: ${atlasRelationText(relation,this.language)}`;
+   const base={id:relation.id,type:relation.type,caption,explanation:`${statement}${relation.context?'\n'+(typeof relation.context==='string'?relation.context:JSON.stringify(relation.context)):''}${sourceNames?'\n'+sourceNames:''}`,
+    targetId:other.definitionId,sourceRefs:relation.source_refs||[],relation};
+   if(relation.participants){
+    specifications.push({...base,participants:participants.map(value=>value.id),from:this.selectedOccurrenceId,to:other.id,directed:false});
+   }else{
+    const from=participants.find(value=>value.definitionId===relation.from),to=participants.find(value=>value.definitionId===relation.to);
+    if(from&&to)specifications.push({...base,from:from.id,to:to.id,
+     directed:relation.type!=='same_code'&&['forward','directed','source_to_target'].includes(relation.direction)});
    }
-   entry.el.classList.toggle('is-active',slot===0);
-   entry.el.setAttribute('aria-hidden',String(slot!==0));
-   // Inactive duplicate scene previews never add hundreds of tab stops.
-   entry.el.inert=slot!==0;
-   for(const node of entry.nodes.children){
-    const selected=node.dataset.taxNode===this.selected;
-    node.classList.toggle('selected',selected);node.setAttribute('aria-pressed',String(selected));
-    node.tabIndex=slot===0&&selected?0:-1;
-   }
-   entry.nextSlot=slot;
+   if(specifications.length>=8)break;
   }
-  for(const [id,entry]of this.planes){
-   if(ids.has(id))continue;
-   entry.el.inert=true;entry.el.setAttribute('aria-hidden','true');entry.el.classList.remove('is-active');
-   if(motion){entry.el.classList.add('animating');this.place(entry,direction>0?-1:MAX_PLANES);entry.el.style.opacity='0';}
-   else{entry.el.remove();this.planes.delete(id);}
+  // Repeated occurrences share exact identity; this is display linkage only.
+  if(this.mode==='compare'&&!specifications.length){
+   for(const id of this.comparisonIds){const occurrence=this.atlas.occurrences.get(id);if(occurrence?.definitionId===this.selected&&id!==this.selectedOccurrenceId)
+    specifications.push({id:`occurrence:${id}`,from:this.selectedOccurrenceId,to:id,type:'occurrence',directed:false,targetId:this.selected,
+     targetOccurrenceId:id,caption:captions.occurrence[en?1:0],explanation:this.selected});}
   }
-  const apply=()=>{
-   for(const layer of visible){
-    const entry=this.planes.get(layer.id);if(!entry)continue;
-    entry.el.classList.toggle('animating',motion);this.place(entry,entry.nextSlot);
-   }
-   this.animationFrame=null;
-  };
-  if(motion){
-   // Establish starting styles once per layer transition, never during pan.
-   void this.host.offsetWidth;this.animationFrame=requestAnimationFrame(apply);
-   this.cleanupTimer=setTimeout(()=>{this.prune();for(const entry of this.planes.values())entry.el.classList.remove('animating');this.cameraElement.classList.remove('animating');},DURATION+60);
-  }else apply();
-  this.transform();
+  return specifications;
  }
-
- place(entry,slot){
-  entry.slot=slot;
-  const {width,height}=entry.layout;
-  entry.el.style.transform=`translate3d(${-width/2}px, ${-height/2}px, ${-slot*DEPTH_GAP}px)`;
-  entry.el.style.opacity=slot<0?'0':String(slot===0?1:Math.max(.08,.42-slot*.075));
-  entry.el.style.setProperty('--depth-slot',String(Math.max(0,slot)));
+ select(id,{occurrenceId=null,center=true,animate=true,history=true}={}){
+  const occurrence=occurrenceForDefinition(this.atlas,id,this.current?.id,occurrenceId);if(!occurrence)return this.selected;
+  const changed=this.selected!==id||this.selectedOccurrenceId!==occurrence.id;
+  if(changed&&history)this.remember();
+  if(this.current)this.history.set(this.current.id,this.selectedOccurrenceId);
+  this.current=this.atlas.panelsById.get(occurrence.panelId);this.selected=id;this.selectedOccurrenceId=occurrence.id;
+  this.mode='work';this.comparisonIds=[];this.comparisonRelationId=null;this.followedRelationId=null;this.labels?.clearParents();
+  this.render();if(center)this.focus({animate});return this.selected;
  }
-
- prune(){
-  const visible=new Set(this.visibleLayers().map(layer=>layer.id));
-  for(const [id,entry]of this.planes)if(!visible.has(id)){entry.el.remove();this.planes.delete(id);}
+ chooseOccurrence(occurrenceId,{navigate=true,history=true}={}){
+  const occurrence=this.atlas.occurrences.get(occurrenceId);if(!occurrence)return;
+  this.callbacks.onSelect?.(occurrence.definitionId,{occurrenceId,navigate,center:true,history});
  }
-
- select(id,{center=true,animate=true}={}){
-  const next=layerForNode(this.layers,this.index,id);if(!next)return;
-  const old=this.current,previousSelection=this.selected;
-  if(old)this.history.set(old.id,this.selected);
-  this.current=next;this.selected=next.nodeIds.includes(id)?id:this.history.get(next.id)||next.rootId;
-  const changed=old?.id!==next.id;
-  if(!changed&&previousSelection!==this.selected&&next.kind==='jrc-section'){
-   // Re-align only the active ancestry after selection. Cached background
-   // planes, and all geometry during a drag, remain untouched.
-   const active=this.planes.get(next.id);active?.el.remove();this.planes.delete(next.id);
-  }
-  const direction=old&&stepDepthLayer(this.layers,old.id,1)?.id===next.id?1:-1;
-  this.render({animate:changed&&animate,direction});
-  if(center)this.focus({animate:changed&&animate});
-  return this.selected;
- }
-
- cycle(delta){
-  const next=stepDepthLayer(this.layers,this.current?.id,delta);if(!next)return;
-  this.callbacks.onSelect?.(this.history.get(next.id)||next.rootId,{navigate:false,center:true});
- }
-
  goToLayer(id){
-  const next=this.layers.find(layer=>layer.id===id);if(!next)return;
-  this.callbacks.onSelect?.(this.history.get(next.id)||next.rootId,{navigate:false,center:true});
+  const next=this.atlas?.panelsById.get(id);if(!next)return;
+  const occurrence=this.atlas.occurrences.get(this.history.get(id)||next.rootOccurrenceId);
+  if(occurrence)this.chooseOccurrence(occurrence.id,{navigate:false});
  }
-
+ cycle(delta){
+  if(!this.layers?.length)return;const start=Math.max(0,this.layers.findIndex(layer=>layer.id===this.current?.id));
+  const next=this.layers[((start+Math.trunc(delta))%this.layers.length+this.layers.length)%this.layers.length];this.goToLayer(next.id);
+ }
  navigate(key){
-  if(!this.layout)return;
-  const next=navigateDepthNode(this.index,this.current,this.layout,this.selected,key);
-  if(next&&next!==this.selected)this.callbacks.onSelect?.(next,{navigate:true,center:true});
+  const next=navigateAtlas(this.atlas,this.selectedOccurrenceId,key);
+  if(next.parentOptions?.length>1){this.labels.showParents(next.parentOptions,this.atlas);return {parentChooser:true};}
+  if(next.occurrenceId&&next.occurrenceId!==this.selectedOccurrenceId)this.chooseOccurrence(next.occurrenceId);
  }
-
- transform(){
-  const v=this.camera;
-  this.cameraElement.style.transform=`translate3d(${v.x}px,${v.y}px,0) scale(${v.k}) rotateX(${v.pitch}deg) rotateY(${v.yaw}deg)`;
-  this.callbacks.onCamera?.(v);
+ focus({animate=true,reset=false}={}){
+  if(this.host.hidden)return;this.ensureGraphics();
+  if(this.selected===this.index.tree.root){this.overview({animate:animate&&!reset,history:false});return;}
+  const card=this.graphics.occurrences.get(this.selectedOccurrenceId);if(!card)return;
+  if(this.mode!=='work'){this.mode='work';this.comparisonIds=[];this.comparisonRelationId=null;this.refreshFocus();this.publish();}
+  const entry=card.entry,{width,height}=this.viewportSize();
+  this.rig.setScale(entry.scale);
+  const minimumCardPixels=Math.min(280,width*.68),availableWidth=Math.max(100,width-64);
+  let left=card.box.x,right=card.box.x+card.box.w;
+  // Include as much of the real ancestry spine as fits with readable cards.
+  // A distant parent's Y position never causes a huge vertical zoom-out.
+  const ancestry=pathForOccurrence(this.atlas,card.id).slice(0,-1).reverse();
+  for(const occurrence of ancestry){
+   if(occurrence.structuralHeader)continue;
+   const nextLeft=Math.min(left,occurrence.x),nextRight=Math.max(right,occurrence.x+occurrence.w);
+   if((nextRight-nextLeft)*minimumCardPixels/card.box.w>availableWidth)break;
+   left=nextLeft;right=nextRight;
+  }
+  const preferredPixels=Math.min(330,Math.max(minimumCardPixels,width*.34));
+  const desiredPixels=Math.min(preferredPixels,availableWidth*card.box.w/(right-left));
+  const distance=height/(2*Math.tan(ATLAS_CAMERA_FOV/DEGREES/2))*(card.box.w*entry.scale)/Math.max(100,desiredPixels);
+  const target=entry.group.localToWorld(new THREE.Vector3((left+right)/2-entry.layout.width/2,entry.layout.height/2-card.box.y-card.box.h/2,1));
+  this.rig.set({targetX:target.x,targetY:target.y,targetZ:target.z,distance,yaw:entry.rotationY*DEGREES,pitch:2.5},
+   {animate:animate&&!reset,reducedMotion:!!this.motion?.matches});this.requestRender();
  }
-
- drag(start,dx,dy,rotate=false){
-  this.cameraElement.classList.remove('animating');
-  this.camera=rotate?{...start,yaw:clamp(start.yaw+dx*.25,-72,72),pitch:clamp(start.pitch-dy*.22,-60,60)}:{...start,x:start.x+dx,y:start.y+dy};
-  this.transform();
+ fit({animate=true}={}){
+  const entry=this.activePlane();if(!entry)return;
+  this.mode='work';this.comparisonIds=[];this.comparisonRelationId=null;this.refreshFocus();this.rig.setScale(entry.scale);
+  this.rig.frame(entry.origin,{width:entry.width+100,height:entry.height+140,yaw:entry.rotationY*DEGREES,pitch:0,
+   animate,reducedMotion:!!this.motion?.matches,fill:.8});this.requestRender();this.publish();
  }
-
- zoom(factor,pointer){
-  const v=this.camera,k=clamp(v.k*factor,.12,2.25),ratio=k/v.k;
-  const p=pointer||{x:this.viewport.clientWidth/2,y:this.viewport.clientHeight/2};
-  const x=p.x-this.viewport.clientWidth/2,y=p.y-this.viewport.clientHeight/2;
-  this.camera={...v,k,x:x-(x-v.x)*ratio,y:y-(y-v.y)*ratio};
-  this.cameraElement.classList.remove('animating');this.transform();
+ overview({animate=true,history=true}={}){
+  if(!this.graphics)return;if(history)this.remember();this.mode='overview';this.comparisonIds=[];this.comparisonRelationId=null;
+  this.refreshFocus();const bounds=this.graphics.worldBounds,size=bounds.getSize(new THREE.Vector3()),target=bounds.getCenter(new THREE.Vector3());target.y+=70;
+  this.rig.setScale(this.activePlane()?.scale||1);
+  this.rig.frame(target,{width:size.x+200,height:size.y+350,yaw:-10,pitch:16,animate,reducedMotion:!!this.motion?.matches,fill:.83});
+  this.requestRender();this.publish();
  }
-
- focus({animate=false,reset=false}={}){
-  const layout=this.layout,box=layout?.boxes.get(this.selected);if(!box)return;
-  if(reset)this.camera=defaultCamera();
-  const x=box.x+box.w/2-layout.width/2,y=box.y+box.h/2-layout.height/2;
-  const yaw=this.camera.yaw*Math.PI/180,pitch=this.camera.pitch*Math.PI/180;
-  const rotatedX=x*Math.cos(yaw),rotatedY=y*Math.cos(pitch)+x*Math.sin(yaw)*Math.sin(pitch);
-  if(this.selected===this.current.rootId){
-   const k=Math.min(this.camera.k,Math.max(.3,(this.viewport.clientWidth-110)/layout.width));
-   if(this.current.kind==='capri-table'||this.current.kind==='jrc-section'){
-    const rotatedZ=y*Math.sin(pitch)-x*Math.sin(yaw)*Math.cos(pitch);
-    const perspective=this.viewport.clientWidth<=700?1200:1400;
-    const targetY=-this.viewport.clientHeight/2+Math.min(90,this.viewport.clientHeight*.24);
-    this.camera={...this.camera,k,x:0,y:targetY*(1-k*rotatedZ/perspective)-rotatedY*k};
-   }else this.camera={...this.camera,k,x:0,y:-rotatedY*k};
-  }else this.camera={...this.camera,x:-rotatedX*this.camera.k,y:-rotatedY*this.camera.k};
-  this.cameraElement.classList.toggle('animating',animate&&!this.motion?.matches);
-  this.transform();
+ compare(targetId,{relationId=null,occurrenceId=null,animate=true}={}){
+  if(!this.graphics)return;
+  const relation=this.atlas.relationsById.get(relationId),definitionIds=relation?atlasRelationParticipants(relation):[this.selected,targetId];
+  const candidates=relation?relationOccurrences(this.atlas,relation,{selectedOccurrenceId:this.selectedOccurrenceId,preferredPanelId:this.current?.id})
+   :definitionIds.map(id=>occurrenceForDefinition(this.atlas,id,id===this.selected?this.current?.id:null,id===targetId?occurrenceId:id===this.selected?this.selectedOccurrenceId:null)).filter(Boolean);
+  if(!candidates.length)return;
+  this.remember();this.mode='compare';this.comparisonRelationId=relationId;this.comparisonIdentity=!relationId&&targetId===this.selected&&occurrenceId&&occurrenceId!==this.selectedOccurrenceId;this.comparisonIds=[...new Set([this.selectedOccurrenceId,...candidates.map(value=>value.id)])];
+  this.refreshFocus();const bounds=new THREE.Box3();
+  for(const id of this.comparisonIds){for(const corner of this.graphics.cardCorners(id))bounds.expandByPoint(corner);}
+  const size=bounds.getSize(new THREE.Vector3()),target=bounds.getCenter(new THREE.Vector3());
+  this.rig.frame(target,{width:Math.max(650,size.x+400),height:Math.max(340,size.y+300)+size.z*.3,
+   yaw:0,pitch:5,animate,reducedMotion:!!this.motion?.matches,fill:.75});this.requestRender();this.publish();
  }
-
- fit(){
-  const layout=this.layout;if(!layout)return;
-  // Fit only the active plane; fitting the whole taxonomy recreates the tiny
-  // unreadable labels which the depth navigation is intended to avoid.
-  const k=clamp(Math.min((this.viewport.clientWidth-100)/layout.width,(this.viewport.clientHeight-80)/layout.height),.12,1);
-  this.camera={k,x:0,y:0,yaw:0,pitch:0};this.cameraElement.classList.remove('animating');this.transform();
+ followRelation(relationId,targetId=null){
+  const display=this.graphics?.bridges.find(bridge=>bridge.id===relationId),relation=this.atlas.relationsById.get(relationId);
+  const destination=targetId||display?.targetId||atlasRelationParticipants(relation).find(id=>id!==this.selected);if(!destination)return;
+  const occurrence=relation?relationOccurrences(this.atlas,relation,{selectedOccurrenceId:this.selectedOccurrenceId,preferredPanelId:this.current?.id}).find(value=>value.definitionId===destination):null;
+  this.callbacks.onSelect?.(destination,{occurrenceId:display?.targetOccurrenceId||occurrence?.id||null,navigate:false,center:true,history:true});
+  this.followedRelationId=relationId;this.publish();
+ }
+ back(){
+  const state=this.trail.pop();if(!state)return;
+  this.restoring=true;
+  this.callbacks.onSelect?.(state.selected,{occurrenceId:state.occurrenceId,navigate:false,center:false,history:false});
+  this.selected=state.selected;this.selectedOccurrenceId=state.occurrenceId;this.current=this.atlas.panelsById.get(state.panelId);
+  this.mode=state.mode;this.comparisonIds=state.comparisonIds;this.comparisonRelationId=state.comparisonRelationId;this.comparisonIdentity=state.comparisonIdentity;this.followedRelationId=state.followedRelationId;this.restoring=false;
+  this.refreshFocus();this.rig.setScale(this.activePlane()?.scale||1);if(state.camera)this.rig.restore(state.camera,{animate:true,reducedMotion:!!this.motion?.matches});this.requestRender();this.publish();
+ }
+ reset(){this.focus({reset:true,animate:false});}
+ interrupt(){this.rig?.cancel();this.requestRender();}
+ drag(start,dx,dy,rotate=false){if(!this.rig)return;this.rig.drag(start,dx,dy,rotate);this.requestRender();}
+ zoom(factor,pointer){if(!this.rig)return;const hit=pointer?this.graphics.pick(pointer,this.rig.camera,this.graphics.width,this.graphics.height):null;this.rig.zoom(factor,pointer,hit?.point);this.requestRender();}
+ transform(){this.rig?.apply();this.requestRender();}
+ resize(){
+  if(!this.graphics||this.host.hidden)return;
+  const {width,height}=this.viewportSize();
+  this.graphics.resize(width,height);this.rig.resize(width,height);this.requestRender();
+ }
+ setQuality(quality){this.quality=quality;this.graphics?.setQuality(quality);this.requestRender();}
+ click(event){
+  const start=this.pointerStart;this.pointerStart=null;
+  if(event.detail!==0&&start&&(start.moved||start.rotate||start.button!==0))return;
+  if(event.target.closest('[data-atlas-locator]')){
+   const bounds=this.viewport.getBoundingClientRect(),panel=event.detail===0?null:this.graphics.pickLocator({x:event.clientX-bounds.left,y:event.clientY-bounds.top});
+   if(panel)this.goToLayer(panel);else this.overview();event.preventDefault();event.stopPropagation();return;
+  }
+  if(this.labels?.handleClick(event)){event.preventDefault();event.stopPropagation();return;}
+  if(event.target!==this.graphics?.renderer.domElement)return;
+  const rect=this.viewport.getBoundingClientRect(),point={x:event.clientX-rect.left,y:event.clientY-rect.top};
+  const hit=this.graphics.pick(point,this.rig.camera,rect.width,rect.height);
+  if(hit?.kind==='card')this.chooseOccurrence(hit.occurrenceId);
+  else if(hit?.kind==='panel')this.goToLayer(hit.panelId);
+  event.stopPropagation();
+ }
+ requestRender({labels=true}={}){
+  this.dirty=true;if(labels)this.labelsDirty=true;clearTimeout(this.pulseTimer);this.pulseTimer=null;
+  if(this.host.hidden||document.hidden||!this.visible||!this.graphics||this.animationFrame)return;
+  this.animationFrame=requestAnimationFrame(time=>this.draw(time));
+ }
+ draw(time){
+  this.animationFrame=null;if(this.host.hidden||document.hidden||!this.visible||!this.graphics||this.graphics.lost)return;
+  const wasAnimating=!!this.rig.transition,animating=this.rig.tick(time);
+  const pulse=!this.motion?.matches&&this.mode!=='overview'&&this.quality!=='low';
+  if(pulse)this.graphics.pulse(time);
+  if(this.dirty||wasAnimating||pulse){
+   this.graphics.render(this.rig.camera);
+   const locatorRect=this.graphics.locatorRect();
+   if(this.locator){
+    this.locator.hidden=!locatorRect;this.locator.style.display=locatorRect?'flex':'none';
+    this.locator.querySelector('span').textContent=`${this.language==='en'?'ATLAS LOCATION':'ATLASLAGE'} · ${String((this.current?.index||0)+1).padStart(2,'0')} / ${this.layers.length}`;
+    this.locator.setAttribute('aria-label',this.language==='en'?'Atlas location. Click a chapter or press Enter for overview.':'Atlaslage. Kapitel anklicken oder mit Eingabe den Überblick öffnen.');
+   }
+   if(this.labelsDirty||wasAnimating){this.labels.update(this.graphics,this.rig.camera,{width:this.graphics.width,height:this.graphics.height,
+    selectedOccurrenceId:this.selectedOccurrenceId,currentPanelId:this.current?.id,mode:this.mode,pathIds:this.pathIds,comparisonIds:this.comparisonIds,locatorRect:locatorRect?{left:13,right:214,top:this.graphics.height-154,bottom:this.graphics.height-13}:null});this.labelsDirty=false;}
+   this.dirty=false;
+  }
+  if(animating)this.animationFrame=requestAnimationFrame(next=>this.draw(next));
+  else if(pulse)this.pulseTimer=setTimeout(()=>this.requestRender({labels:false}),65);
+ }
+ dispose(){
+  this.hide();this.abort.abort();this.observer?.disconnect();this.intersection?.disconnect();
+  this.motion?.removeEventListener?.('change',this.onMotionChange);document.removeEventListener('visibilitychange',this.onVisibilityChange);this.host.remove();
  }
 }

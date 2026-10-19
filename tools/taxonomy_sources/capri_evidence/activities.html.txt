@@ -1,0 +1,792 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+ "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en"
+ lang="en" dir="ltr">
+<head>
+
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <title>
+capri:concept:activities[CAPRI]
+  </title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="capri,concept,activities"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CAPRI"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/doku.php?id=capri:concept:activities&amp;do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=capri:concept"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/doku.php?do=export_xhtml&amp;id=capri:concept:activities"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/doku.php?do=export_raw&amp;id=capri:concept:activities"/>
+<link rel="canonical" href="https://www.capri-model.org/doku.php?id=capri:concept:activities"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=dokucms&amp;tseed=65a23f64602462dddc9e86fd6e26081d"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='capri:concept';var JSINFO = {"id":"capri:concept:activities","namespace":"capri:concept","ACT":"show","useHeadingNavigation":0,"useHeadingContent":0};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=dokucms&amp;tseed=65a23f64602462dddc9e86fd6e26081d" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+<link rel="shortcut icon" href="/lib/tpl/dokucms/images/favicon.ico" />
+<link rel="apple-touch-icon" href="/lib/tpl/dokucms/images/apple-touch-icon.png" />
+
+<!--[if lt IE 7]>
+   <style type="text/css">
+      div.page { width: 55em !important; }
+   </style>
+<![endif]-->
+</head>
+<script language="javascript" src="/misc/encode.js"></script>
+
+<!-- SmartMenus 6 config and script core files -->
+
+<script type="text/javascript" src="/dokuwiki/misc/c_config.js"></script>
+
+<script type="text/javascript" src="/dokuwiki/misc/c_smartmenus.js"></script>
+
+
+
+<body bgcolor="#DCEBFA" link="#000066" alink="#0066cc" vlink="#000066" onload="randomPicture()">
+
+<div class="dokuwiki">
+  <div class="stylehead">
+     <div class="topnav">
+
+
+<script language="JavaScript" type="text/JavaScript">
+             <!--
+             // W. Jansen web-toolbox.net
+             // Tausch �ber ID, bis 99 Bilder
+             // deklaration der Variablen
+             var BildNummer = 0;    // BildNummer f�r Wechsel-Sequenz
+             var AnzahlBilder;      // Anzahl der anzuzeigenden bilder
+             var Dateiendung        // gif oder jpg
+             var Datenquelle        // z.B. "images/pic" ohne nummer.dateiendung
+             // :::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+             // ab hier �nderungen eintragen
+             AnzahlBilder = 27;                    // Anzahl der anzuzeigenden bilder
+             Datenquelle = "http://www.capri-model.org/images/capri_pic_"    // pfad und bildname ohne Nummer, zB images/pic
+             Dateiendung = ".jpg"                 // Dateiendung der anzuzeigenden Bilder
+             // ab hier nichts �ndern
+             // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+             // pre-load
+             function randomPicture()
+             {
+                BildNummer1=Math.floor(Math.random()*(AnzahlBilder+1));
+                if ( BildNummer1 < 10 )
+                   document.getElementById("Bild01").src = Datenquelle + "0" + BildNummer1 + Dateiendung;
+                else
+                   document.getElementById("Bild01").src = Datenquelle + BildNummer1 + Dateiendung;
+                if ( BildNummer1 < 10 )
+                   document.getElementById("Bild01").alt = Datenquelle + "0" + BildNummer1 + Dateiendung;
+                else
+                   document.getElementById("Bild01").alt = Datenquelle + BildNummer1 + Dateiendung;
+                BildNummer2 = BildNummer1;
+                while ( BildNummer2 == BildNummer1 )
+                   BildNummer2=Math.floor(Math.random()*AnzahlBilder);
+                if ( BildNummer2 < 10 )
+                   document.getElementById("Bild02").src = Datenquelle + "0" + BildNummer2 + Dateiendung;
+                else
+                   document.getElementById("Bild02").src = Datenquelle + BildNummer2 + Dateiendung;
+                if ( BildNummer2 < 10 )
+                   document.getElementById("Bild02").alt = Datenquelle + "0" + BildNummer2 + Dateiendung;
+                else
+                   document.getElementById("Bild02").alt = Datenquelle + BildNummer2 + Dateiendung;
+                BildNummer3 = BildNummer2;
+                while ( (BildNummer3 == BildNummer1) ||  (BildNummer3 == BildNummer2))
+                   BildNummer3=Math.floor(Math.random()*AnzahlBilder);
+                if ( BildNummer3 < 10 )
+                   document.getElementById("Bild03").src = Datenquelle + "0" + BildNummer3 + Dateiendung;
+                else
+                   document.getElementById("Bild03").src = Datenquelle + BildNummer3 + Dateiendung;
+                if ( BildNummer3 < 10 )
+                   document.getElementById("Bild03").alt = Datenquelle + "0" + BildNummer3 + Dateiendung;
+                else
+                   document.getElementById("Bild03").alt = Datenquelle + BildNummer3 + Dateiendung;
+             }
+             -->
+             </script>
+           <TABLE width="100%" cellpadding=0 cellspacing=0 border=0 id="topnav">
+               <TR>
+               <TD width="20%">
+                   <div align="left" style="padding-left: 20px"><font color="white" size=6><I>CAPRI</I></font></div>
+               </TD>
+               <TD align="left">
+
+                  <div id="InstName">
+
+                     
+
+                        <A class=plain href="/dokuwiki/doku.php">
+
+                           <h2>CAPRI Modelling System</h2>
+
+                           <h4>Common Agricultural Policy Regionalised Impact Modelling System</h4>
+
+                        </A>
+
+                    
+
+                  </div>
+
+
+
+                  <div class="noPrint">
+
+                     <div id="skip">
+
+                        <a href="#skip2" accesskey="s" title="Skip the following navigation."><img src="/images/blankpixel.gif" alt="Skip the following navigation" width="1" height="1"></a>
+
+                     </div>
+
+                  </div>
+
+
+
+                  <div id="topnav"><!-- Start Top-Navigation -->
+
+                     
+
+                         <Ul>
+
+                         <Font size=2>
+
+                         <li><A HREF="/dokuwiki/doku.php">Home</A></li>
+
+                         <li><A HREF="/dokuwiki/doku.php?id=capri:contact">Contact</A></li>
+
+                         <li><A HREF="/dokuwiki/doku.php?id=capri:search">Search</A></li>
+
+                         <li><A HREF="/dokuwiki/doku.php?id=capri:sitemap">Sitemap</A></li>
+
+                         </Font>
+
+                         </UL>
+
+                    
+
+                  </div><!-- Ende Top-Navigation -->
+
+               </TD>
+
+               <TD align="right">
+               <img id="Bild01" src="images/capri_pic_01.jpg" style="border:none; margin:0px; height=80px" height="80px" alt="images/capri_pic_01.jpg">
+               <img id="Bild02" src="images/capri_pic_02.jpg" style="border:none; margin:0px; height=80px" height="80px" alt="images/capri_pic_02.jpg">
+               <img id="Bild03" src="images/capri_pic_03.jpg" style="border:none; margin:0px; height=80px" height="80px" alt="images/capri_pic_03.jpg" >
+               </TD>
+               </TR>
+               </TABLE>
+      </div>
+    <div class="breadcrumbs">
+<span class="bchead">You are here: </span><span class="home"><bdi><a href="/doku.php?id=start" class="wikilink1" title="start" data-wiki-id="start">start</a></bdi></span> » <bdi><a href="/doku.php?id=capri:start" class="wikilink1" title="capri:start" data-wiki-id="capri:start">capri</a></bdi> » <bdi><a href="/doku.php?id=capri:concept:start" class="wikilink2" title="capri:concept:start" rel="nofollow" data-wiki-id="capri:concept:start">concept</a></bdi> » <bdi><a href="/doku.php?id=capri:concept:activities" class="wikilink1" title="capri:concept:activities" data-wiki-id="capri:concept:activities">activities</a></bdi>    </div>
+  </div>
+  <div class="wrap">
+     <div class="sidebar">
+<div class="sidebar_box">
+
+<h1 class="sectionedit1" id="overview">Overview</h1>
+<div class="level1">
+<ul>
+<li class="level1"><div class="li"> <a href="/doku.php?id=start" class="wikilink1" title="start" data-wiki-id="start">General information</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/doku.php?id=capri:concept:supply" class="wikilink1" title="capri:concept:supply" data-wiki-id="capri:concept:supply"> - Supply Module</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/doku.php?id=capri:concept:market" class="wikilink1" title="capri:concept:market" data-wiki-id="capri:concept:market"> - Market model</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/doku.php?id=capri:concept:refrun" class="wikilink1" title="capri:concept:refrun" data-wiki-id="capri:concept:refrun"> - Reference Run</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/doku.php?id=capri:concept:spatialdownscaling" class="wikilink1" title="capri:concept:spatialdownscaling" data-wiki-id="capri:concept:spatialdownscaling"> - Spatial Downscaling</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/doku.php?id=capri:gui:gui" class="wikilink1" title="capri:gui:gui" data-wiki-id="capri:gui:gui"> - Graphical User Interface</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/doku.php?id=capri:project" class="wikilink1" title="capri:project" data-wiki-id="capri:project"> - Projects and Funding</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/doku.php?id=capri:faq_e" class="wikilink1" title="capri:faq_e" data-wiki-id="capri:faq_e"> - Frequently asked questions</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/doku.php?id=capri:team" class="wikilink1" title="capri:team" data-wiki-id="capri:team">Network</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/doku.php?id=capri:upcoming" class="wikilink1" title="capri:upcoming" data-wiki-id="capri:upcoming"> - Upcoming</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/doku.php?id=capri:capri_talks" class="wikilink1" title="capri:capri_talks" data-wiki-id="capri:capri_talks"> - The CAPRI mailing list</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/doku.php?id=capri:capri_pub" class="wikilink1" title="capri:capri_pub" data-wiki-id="capri:capri_pub">Publications</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/doku.php?id=capri:ts:trainingmaterial" class="wikilink1" title="capri:ts:trainingmaterial" data-wiki-id="capri:ts:trainingmaterial">Training Material</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="https://bw-pages.thuenen.de/capri/course" class="urlextern" title="https://bw-pages.thuenen.de/capri/course" rel="ugc nofollow"> - CAPRI Course 2026</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/doku.php?id=capri:docs" class="wikilink1" title="capri:docs" data-wiki-id="capri:docs"> - Technical documents</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="https://bw-pages.thuenen.de/capri/capri/" class="urlextern" title="https://bw-pages.thuenen.de/capri/capri/" rel="ugc nofollow"> - CAPRI wiki</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="https://www.capri-model.org/dokuwiki_help/doku.php?id=getting_started_with_capri" class="urlextern" title="https://www.capri-model.org/dokuwiki_help/doku.php?id=getting_started_with_capri" rel="ugc nofollow"> - Stable Releases of CAPRI</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="https://cloud.capri-model.org/index.php/login" class="urlextern" title="https://cloud.capri-model.org/index.php/login" rel="ugc nofollow"> - Link Cloud</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="https://git-bw.thuenen.de" class="urlextern" title="https://git-bw.thuenen.de" rel="ugc nofollow"> - Link GIT</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/doku.php?id=capri:data-privacy" class="wikilink1" title="capri:data-privacy" data-wiki-id="capri:data-privacy">Privacy Statement</a></div>
+</li>
+</ul>
+
+<p>
+<a href="/lib/exe/detail.php?id=sidebar&amp;media=newspaper.png" class="media" title="newspaper.png"><img src="/lib/exe/fetch.php?w=50&amp;tok=586e63&amp;media=newspaper.png" class="media" loading="lazy" alt="" width="50" /></a>
+</p>
+<ul>
+<li class="level1"><div class="li"> <strong>CAPRI Developer Seminar 2027 in Berlin</strong> The Capri Developer Seminar 2027 will take place on the 4th-5th March in Berlin on the Campus Nord of the Humboldt University as an after-event of the annual meeting of the Act4CAP27 project (last update: 19/08/26)</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Overview&quot;,&quot;hid&quot;:&quot;overview&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-1348&quot;} -->
+<h2 class="sectionedit2" id="older_news">older News:</h2>
+<div class="level2">
+<ul>
+<li class="level1"><div class="li"> <strong>CAPRI Course 2025</strong> We are excited to announce that this year’s Introduction to and Application of the Partial Equilibrium Model CAPRI in Market and Policy Analysis 2025: Applied Data Analysis (132099) will be offered as a full-semester course as part of the Agricultural Economics Master’s program at Humboldt University of Berlin. The course will run from April 17 to July 17, taking place every Thursday from 12:00 to 16:00 in a hybrid format. The course is also open to all interested external participants and is organized by the Thünen Institute, with support from members of the CAPRI consortium. The training session consists of three major components: Introduction to the GAMS modeling language; General introduction to the CAPRI modeling system; Hands-on analysis and in-depth exploration of specific model sections. To participate, please register <a href="https://moodle.hu-berlin.de/enrol/index.php?id=132099" class="urlextern" title="https://moodle.hu-berlin.de/enrol/index.php?id=132099" rel="ugc nofollow">here</a>. For detailed course content, please visit the course <a href="https://www.capri-model.org/ts/dokuwiki/doku.php?id=start#presentation_of_selected_studies_with_capri_sixth_day05_june_2025_1200-1600" class="urlextern" title="https://www.capri-model.org/ts/dokuwiki/doku.php?id=start#presentation_of_selected_studies_with_capri_sixth_day05_june_2025_1200-1600" rel="ugc nofollow">webpage</a>. We look forward to your participation!</div>
+</li>
+</ul>
+<ul>
+<li class="level1"><div class="li"> <strong>CAPRI Developer Seminar 2025</strong> The Capri Developer Seminar 2025 took place on the 11th-12th March in Berlin on the Campus Nord of the Humboldt University. Many thanks for the fascinating discussions and exchanges at a professional, institutional, and personal level! (last update: 13/03/25)</div>
+</li>
+</ul>
+<ul>
+<li class="level1"><div class="li"> <strong> Successful PhD Defense: Dr. Ferike Thom <a href="https://www.thuenen.de/en/institutes/farm-economics/news-and-service/detail-news/erfolgreiche-promotion-dr-ferike-thom-ueberzeugt-mit-herausragender-disputation" class="urlextern" title="https://www.thuenen.de/en/institutes/farm-economics/news-and-service/detail-news/erfolgreiche-promotion-dr-ferike-thom-ueberzeugt-mit-herausragender-disputation" rel="ugc nofollow">...</a>
+ </strong></div>
+</li>
+</ul>
+<ul>
+<li class="level1"><div class="li"> <strong>Introductory CAPRI Training Session and GAMS Tutorial Announcement</strong> We are thrilled to announce that this year&#039;s Introductory CAPRI Training Session will take place from 23 to 26 September 2024. In addition, we are offering a voluntary GAMS tutorial for those with no prior experience with the GAMS modeling language, scheduled from 27 to 30 August 2024. To participate in the course, please register <a href="https://moodle.hu-berlin.de/course/view.php?id=127228" class="urlextern" title="https://moodle.hu-berlin.de/course/view.php?id=127228" rel="ugc nofollow">here</a>. Please note that completing a self-study tutorial is a prerequisite for participating in the course. We look forward to your participation!</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;older News:&quot;,&quot;hid&quot;:&quot;older_news&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;1349-3680&quot;} -->
+<h1 class="sectionedit3" id="impressum">Impressum</h1>
+<div class="level1">
+
+<p>
+Inhaltlich Verantwortlicher 10 Absatz 3 MDStV:  
+<a href="https://www.thuenen.de/de/fachinstitute/betriebswirtschaft/personal/wissenschaftliches-personal/gocht-alexander-dr" class="urlextern" title="https://www.thuenen.de/de/fachinstitute/betriebswirtschaft/personal/wissenschaftliches-personal/gocht-alexander-dr" rel="ugc nofollow">Alexander Gocht</a>, Bundesallee 50, D-38116 Braunschweig und
+<a href="http://www.eurocare-bonn.de/team/witzke/witzke.htm" class="urlextern" title="http://www.eurocare-bonn.de/team/witzke/witzke.htm" rel="ugc nofollow">Heinz-Peter Witzke</a>, Nussallee 21, D-53115 Bonn
+Haftungshinweis
+Trotz sorgfältiger inhaltlicher Kontrolle übernehmen wir keine Haftung für die Inhalte externer Links. Für den Inhalt der verlinkten Seiten sind ausschließlich deren Betreiber verantwortlich.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Impressum&quot;,&quot;hid&quot;:&quot;impressum&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;3681-&quot;} -->
+</div>
+   </div>
+     <div class="page">
+
+<p>
+<div>
+
+ <div id="content"><!-- Start Inhalt -->
+
+         <div class=rightwindow>
+<div class=Section1>
+<H2>List of activities</H2>
+<table>
+ <thead>
+  <tr>
+   <td width=205 valign=top style='width:153.5pt;border:solid windowtext 1.0pt;
+   padding:0cm 3.5pt 0cm 3.5pt'>
+   <p ><b>Group</b></p>
+   </td>
+
+   <td width=282 valign=top style='width:211.5pt;border:solid windowtext 1.0pt;
+
+   border-left:none;padding:0cm 3.5pt 0cm 3.5pt'>
+
+   <p ><b>Activity</b></p>
+
+   </td>
+
+   <td width=127 valign=top style='width:95.5pt;border:solid windowtext 1.0pt;
+
+   border-left:none;padding:0cm 3.5pt 0cm 3.5pt'>
+
+   <p ><b>Code</b></p>
+
+   </td>
+
+  </tr>
+
+ </thead>
+
+ <tr style='height:52.2pt'>
+
+  <td width=205 valign=top style='width:153.5pt;border:solid windowtext 1.0pt;
+
+  border-top:none;padding:0cm 3.5pt 0cm 3.5pt;height:52.2pt'>
+
+  <p ><b>Cereals</b></p>
+
+  </td>
+
+  <td width=282 valign=top style='width:211.5pt;border-top:none;border-left:
+
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+
+  padding:0cm 3.5pt 0cm 3.5pt;height:52.2pt'>
+
+  <p ><span lang=EN-GB>Soft wheat<br>
+
+  Durum wheat<br>
+
+  Rye and Meslin<br>
+
+  Barley<br>
+
+  Oats<br>
+
+  Paddy rice<br>
+
+  Maize<br>
+
+  Other cereals</span></p>
+
+  </td>
+
+  <td width=127 valign=top style='width:95.5pt;border-top:none;border-left:
+
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+
+  padding:0cm 3.5pt 0cm 3.5pt;height:52.2pt'>
+
+  <p ><span lang=EN-GB>SWHE<br>
+
+  DWHE<br>
+
+  RYEM<br>
+
+  BARL<br>
+
+  OATS<br>
+
+  PARI<br>
+
+  MAIZ<br>
+
+  OCER</span></p>
+
+  </td>
+
+ </tr>
+
+ <tr style='height:52.1pt'>
+
+  <td width=205 valign=top style='width:153.5pt;border:solid windowtext 1.0pt;
+
+  border-top:none;padding:0cm 3.5pt 0cm 3.5pt;height:52.1pt'>
+
+  <p ><b>Oilseeds</b></p>
+
+  </td>
+
+  <td width=282 valign=top style='width:211.5pt;border-top:none;border-left:
+
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+
+  padding:0cm 3.5pt 0cm 3.5pt;height:52.1pt'>
+
+  <p ><span lang=EN-GB>Rapeseed<br>
+
+  Sunflower<br>
+
+  Soya<br>
+
+  Olives for oil<br>
+
+  Other oilseeds</span></p>
+
+  </td>
+
+  <td width=127 valign=top style='width:95.5pt;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 3.5pt 0cm 3.5pt;height:52.1pt'>
+  <p ><span lang=EN-GB>RAPE<br>SUNF<br>SOYA<br>OLIV<br>OOIL</span></p></td>
+ </tr>
+ <tr style='height:52.1pt'>
+  <td width=205 valign=top style='width:153.5pt;border:solid windowtext 1.0pt;border-top:none;padding:0cm 3.5pt 0cm 3.5pt;height:52.1pt'>
+
+  <p ><b>Other annual crops</b></p>
+  </td>
+  <td width=282 valign=top style='width:211.5pt;border-top:none;border-left:  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;  padding:0cm 3.5pt 0cm 3.5pt;height:52.1pt'>
+
+  <p ><span lang=EN-GB>Pulses<br>
+
+  Potatoes<br>
+
+  Sugar beet<br>
+
+  Flax and hemp<br>
+
+  Tobacco<br>
+
+  Other industrial crops</span></p>
+
+  </td>
+
+  <td width=127 valign=top style='width:95.5pt;border-top:none;border-left:
+
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+
+  padding:0cm 3.5pt 0cm 3.5pt;height:52.1pt'>
+
+  <p ><span lang=FR>PULS<br>
+
+  POTA<br>
+
+  SUGB<br>
+
+  TEXT<br>
+
+  TOBA<br>
+
+  OIND</span></p>
+
+  </td>
+
+ </tr>
+
+ <tr style='height:52.1pt'>
+
+  <td width=205 valign=top style='width:153.5pt;border:solid windowtext 1.0pt;
+
+  border-top:none;padding:0cm 3.5pt 0cm 3.5pt;height:52.1pt'>
+
+  <p ><b>Vegetables<br>
+
+  Fruits<br>
+
+  Other perennials</b></p>
+
+  </td>
+
+  <td width=282 valign=top style='width:211.5pt;border-top:none;border-left:
+
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+
+  padding:0cm 3.5pt 0cm 3.5pt;height:52.1pt'>
+
+  <p ><span lang=EN-GB>Tomatoes<br>
+
+  Other vegetables<br>
+
+  Apples, pear &amp; peaches<br>
+
+  Citrus fruits<br>
+
+  Other fruits<br>
+
+  Table grapes<br>
+
+  Table olives<br>
+
+  Table wine<br>
+
+  Nurseries<br>
+
+  Flowers<br>
+
+  Other marketable crops</span></p>
+
+  </td>
+
+  <td width=127 valign=top style='width:95.5pt;border-top:none;border-left:
+
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+
+  padding:0cm 3.5pt 0cm 3.5pt;height:52.1pt'>
+
+  <p ><span lang=EN-GB>TOMA<br>
+
+  OVEG<br>
+
+  APPL<br>
+
+  CITR<br>
+
+  OFRU<br>
+
+  TAGR<br>
+
+  TABO<br>
+
+  TWIN<br>
+
+  NURS<br>
+
+  FLOW<br>
+
+  OCRO</span></p>
+
+  </td>
+
+ </tr>
+
+ <tr>
+
+  <td width=205 valign=top style='width:153.5pt;border:solid windowtext 1.0pt;
+
+  border-top:none;padding:0cm 3.5pt 0cm 3.5pt'>
+
+  <p ><b>Fodder production</b></p>
+
+  </td>
+
+  <td width=282 valign=top style='width:211.5pt;border-top:none;border-left:
+
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+
+  padding:0cm 3.5pt 0cm 3.5pt'>
+
+  <p >Fodder maize<br>
+
+  Fodder root crops<br>
+
+  Other fodder on arable land<br>
+
+  Graze and grazing</p>
+
+  </td>
+
+  <td width=127 valign=top style='width:95.5pt;border-top:none;border-left:
+
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+
+  padding:0cm 3.5pt 0cm 3.5pt'>
+
+  <p >MAIF<br>
+
+  ROOF<br>
+
+  OFAR<br>
+
+  GRAS</p>
+
+  </td>
+
+ </tr>
+
+ <tr>
+
+  <td width=205 valign=top style='width:153.5pt;border:solid windowtext 1.0pt;
+
+  border-top:none;padding:0cm 3.5pt 0cm 3.5pt'>
+
+  <p ><b>Fallow land and set-aside</b></p>
+
+  </td>
+
+  <td width=282 valign=top style='width:211.5pt;border-top:none;border-left:
+
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+
+  padding:0cm 3.5pt 0cm 3.5pt'>
+
+  <p >Set-aside idling<br>
+
+  Non food production on set-aside<br>
+
+  Fallow land</p>
+
+  </td>
+
+  <td width=127 valign=top style='width:95.5pt;border-top:none;border-left:
+
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+
+  padding:0cm 3.5pt 0cm 3.5pt'>
+
+  <p >SETA<br>
+
+  NONF<br>
+
+  FALL</p>
+
+  </td>
+
+ </tr>
+
+ <tr>
+
+  <td width=205 valign=top style='width:153.5pt;border:solid windowtext 1.0pt;
+
+  border-top:none;padding:0cm 3.5pt 0cm 3.5pt'>
+
+  <p ><b>Cattle</b></p>
+
+  </td>
+
+  <td width=282 valign=top style='width:211.5pt;border-top:none;border-left:
+
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+
+  padding:0cm 3.5pt 0cm 3.5pt'>
+
+  <p >Dairy cows<br>
+
+  Sucker cows<br>
+
+  Male adult cattle fattening<br>
+
+  Heifers fattening<br>
+
+  Heifers raising<br>
+
+  Fattening of male calves<br>
+
+  Fattening of female calves<br>
+
+  Raising of male calves<br>
+
+  Raising of female calves</p>
+
+  </td>
+
+  <td width=127 valign=top style='width:95.5pt;border-top:none;border-left:
+
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+
+  padding:0cm 3.5pt 0cm 3.5pt'>
+
+  <p >DCOW<br>
+
+  SCOW<br>
+
+  BULF<br>
+
+  HEIF<br>
+
+  HEIR<br>
+
+  CAMF<br>
+
+  CAFF<br>
+
+  CAMR<br>
+
+  CAFR</p>
+
+  </td>
+
+ </tr>
+
+ <tr>
+
+  <td width=205 valign=top align=left style='width:153.5pt;border:solid windowtext 1.0pt;
+
+  border-top:none;padding:0cm 3.5pt 0cm 3.5pt'>
+
+  <p ><b>Pigs, poultry and other animals</b></p>
+
+  </td>
+
+  <td width=282 valign=top style='width:211.5pt;border-top:none;border-left:
+
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+
+  padding:0cm 3.5pt 0cm 3.5pt;text-align:left;'>
+
+  <p >Pig fattening<br>
+
+  Pig breeding<br>
+
+  Poultry fattening<br>
+
+  Laying hens<br>
+
+  Sheep and goat fattening<br>
+
+  Sheep and goat for milk<br>
+
+  Other animals</p>
+
+  </td>
+
+  <td width=127 valign=top style='width:95.5pt;border-top:none;border-left:
+
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+
+  padding:0cm 3.5pt 0cm 3.5pt'>
+
+  <p >PIGF<br>
+
+  SOWS<br>
+
+  POUF<br>
+
+  HENS<br>
+
+  SHGF<br>
+
+  SHGM<br>
+
+  OANI</p>
+
+  </td>
+
+ </tr>
+
+</table>
+
+
+
+</div>
+
+
+
+<font size=1>Last Updated:Tuesday, October 28, 2008
+
+</font>
+
+         </div><!-- Ende RightWindow -->
+
+      </div><!-- Ende content -->
+
+
+
+
+
+
+
+
+
+
+</div>
+</p>
+
+   </div>
+  </div>
+
+  <div class="stylefoot">
+     <div class="homelink">
+     <a href="http://wiki.splitbrain.org/wiki:dokuwiki" title="Driven by DokuWiki"><img src="/lib/tpl/dokucms/images/button-dw.png" width="80" height="15" alt="Driven by DokuWiki" /></a>
+      <a href="/feed.php" title="Recent changes RSS feed"><img src="/lib/tpl/dokucms/images/button-rss.png" width="80" height="15" alt="Recent changes RSS feed" /></a>
+      </div>
+
+    <div class="meta">
+Last modified:: 2023/06/02 09:00  </div>
+
+    <div class="bar" id="bar__bottom">
+       <div class="bar-left" id="bar__bottomleft">
+<form class="button btn_admin" method="get" action="/doku.php"><div class="no"><input type="hidden" name="do" value="admin" /><input type="hidden" name="id" value="capri:concept:activities" /><button type="submit" title="Admin">Admin</button></div></form><form class="button btn_login" method="get" action="/doku.php"><div class="no"><input type="hidden" name="do" value="login" /><input type="hidden" name="sectok" value="" /><input type="hidden" name="id" value="capri:concept:activities" /><button type="submit" title="Log In">Log In</button></div></form>&nbsp;         &nbsp;
+       </div>
+       <div class="bar-right" id="bar__bottomright">
+<form action="/doku.php?id=start" method="get" role="search" class="search doku_form" id="dw__search" accept-charset="utf-8"><input type="hidden" name="do" value="search" /><input type="hidden" name="id" value="capri:concept:activities" /><div class="no"><input name="q" type="text" class="edit" title="[F]" accesskey="f" placeholder="Search" autocomplete="on" id="qsearch__in" value="" /><button value="1" type="submit" title="Search">Search</button><div id="qsearch__out" class="ajax_qsearch JSpopup"></div></div></form><form class="button btn_source" method="post" action="/doku.php"><div class="no"><input type="hidden" name="do" value="edit" /><input type="hidden" name="id" value="capri:concept:activities" /><button type="submit" accesskey="v" title="Show pagesource [V]">Show pagesource</button></div></form>&nbsp;
+      </div>
+      <div class="clearer"></div>
+    </div>
+
+  </div>
+<div class="license">Except where otherwise noted, content on this wiki is licensed under the following license: <bdi><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en" rel="license" class="urlextern">CC Attribution-Share Alike 4.0 International</a></bdi></div>
+</div>
+
+<div class="no"><img src="/lib/exe/taskrunner.php?id=capri%3Aconcept%3Aactivities&amp;1792368421" width="2" height="1" alt="" /></div>
+</body>
+</html>

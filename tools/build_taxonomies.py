@@ -1,15 +1,18 @@
 """Build the offline taxonomy registry from versioned, licensed source transcriptions.
 
 No network and no changes to measure classifications. Rerunnable/idempotent.
-JRC edges use table tiers; CAPRI table/group edges are organisational only.
+JRC edges use table tiers; CAPRI 2D parents are source organisation, while the
+separate evidence graph records typed semantic relationships for the atlas.
 """
 from __future__ import annotations
 import hashlib, json, re
 from pathlib import Path
 try:
     from .taxonomy_sources.capri_annex_data import get_tables, MEMBERS, SOURCE as CAPRI_URL
+    from .taxonomy_sources.capri_graph import build_capri_graph, validate_capri_graph, publish_capri_evidence, EVIDENCE_DIR
 except ImportError:
     from taxonomy_sources.capri_annex_data import get_tables, MEMBERS, SOURCE as CAPRI_URL
+    from taxonomy_sources.capri_graph import build_capri_graph, validate_capri_graph, publish_capri_evidence, EVIDENCE_DIR
 ROOT=Path(__file__).resolve().parents[1]
 JRC_URL='https://publications.jrc.ec.europa.eu/repository/bitstream/JRC133862/JRC133862_01.pdf'
 LABELS={'capri':'CAPRI – Modellkategorien','jrc':'JRC – Landwirtschaftliche Praktiken','jrc_csp':'JRC-CSP – Flächen- und Tierkategorien'}
@@ -75,6 +78,7 @@ def validate_taxonomies(data):
     if not registry:return [] # Compatibility with earlier projects/fixtures.
     errors=[]
     for scheme,tree in registry['schemes'].items():
+        if scheme=='capri':errors.extend(validate_capri_graph(tree))
         errors.extend(label_errors(tree,scheme))
         nodes=tree['nodes']; ids={n['id'] for n in nodes}; byid={n['id']:n for n in nodes}
         if len(ids)!=len(nodes):errors.append(scheme+': duplicate taxonomy node')
@@ -105,7 +109,7 @@ def build(root=ROOT):
     csp=json.loads(source.read_text(encoding='utf-8-sig'))
     sources={
       'jrc2024':{'title':'A classification scheme based on farming practices','authors':['Vincenzo Angileri','Irene Guerrero','Franz Weiss'],'year':2024,'report_id':'JRC133862','doi':'10.2760/33560','url':JRC_URL,'license':'CC BY 4.0','attribution':'© European Union, 2024. Angileri, V., Guerrero, I., Weiss, F.','retrieved':'2026-10-15','changes':'Tabellen in JSON überführt; Zeilenumbrüche normalisiert. Englische Definitionsauszüge, bestehende deutsche Projektlabels gesondert erhalten. Keine amtliche deutsche Übersetzung.'},
-      'capri_annex':{'title':'CAPRI Online Manual – Annex: Code lists, Tables 1–9','url':CAPRI_URL,'license':'CC0 1.0 Universal','source_last_modified':'2022-11-07','retrieved':'2026-10-15','changes':'Tabellen/ausdrückliche Gruppen als getrennte Namensräume. Kein behaupteter CAPRI-Klassenbaum. Querverweise der Tabelle 3 und Mengenmitglieder der Tabelle 6 werden als Metadaten gezeigt.'},
+      'capri_annex':{'title':'CAPRI Online Manual – Annex: Code lists, Tables 1–9','url':CAPRI_URL,'license':'CC0 1.0 Universal','source_last_modified':'2022-11-07','retrieved':'2026-10-19','changes':'Tabellen/ausdrückliche Gruppen als getrennte Namensräume. Der zusätzliche Atlasgraph belegt Beziehungen einzeln anhand Tabellen, Originalabbildungen und Datenbankkapitel. Originale Zuordnungszeilen bleiben mehrstellig; Gruppen, Aggregationen, Mappings und bloße Kürzelgleichheit bleiben getrennt. Definitionen und Maßnahmenzuordnungen werden nicht zusammengeführt.'},
       'csp_institute':{'title':csp['_metadata']['title'],'url':csp['_metadata']['sources']['code_list']['download_page'],'origin':'Vom Nutzer/Institut bereitgestellte Codeliste und Aliase','file':str(source.relative_to(root)),'sha256':hashlib.sha256(source.read_bytes()).hexdigest(),'metadata':csp['_metadata'],'changes':'Keine zusätzlichen Beschreibungen und keine automatische Klassifikation aus Aliasen.'}}
     result={'schema_version':'1.0','sources':sources,'schemes':{},'label_catalog':{'file':LABEL_CATALOG,'sha256':hashlib.sha256(label_path.read_bytes()).hexdigest(),'languages':list(LANGUAGES),'origin':'local_editorial_translations','official_translation':False,'note':label_catalog['note']}}
     for scheme in LABELS:
@@ -167,6 +171,14 @@ def build(root=ROOT):
             id='jrc-csp:'+code
             tree['nodes'].append({'id':id,'code':code,'label':item['dt'],'original_label':item['en'],'label_origin':'institution','description':None,'aliases':item.get('dt_alias',[]),'action_aliases':item.get('dt_handlung',[]),'kind':'class','parent_id':parent,'edge_kind':'organisation','source':'csp_institute','order':len(tree['nodes'])})
     apply_bilingual_labels(result,vocab,label_catalog)
+    # Relation definitions use only qualified IDs already present above. Keep
+    # the layout/camera/occurrence model out of the published scientific graph.
+    # Like capri_annex_data.py, bundled evidence remains usable when build(root)
+    # is called on an isolated test/output tree with no copied tool modules.
+    evidence_dir=root/'tools/taxonomy_sources/capri_evidence'
+    if not evidence_dir.exists():evidence_dir=EVIDENCE_DIR
+    result['schemes']['capri']['graph']=build_capri_graph(result['schemes']['capri'],evidence_dir)
+    result['schemes']['capri']['note']='CAPRI besitzt mehrere fachliche Dimensionen. Die 2D-Eltern organisieren die unveränderten Quellentabellen. Der räumliche Atlas benutzt einen getrennten, quellenbelegten Graphen: Gruppenmitgliedschaft, Flächenbestandteil, gerichtete Zuordnung, Input/Output und bloße Kürzelgleichheit bleiben unterschiedliche Beziehungen. Die Perspektiven sind Ansichten und keine zusätzlichen CAPRI-Klassen. Gleichnamige qualifizierte Definitionen werden nicht zusammengeführt.'
     errors=validate_taxonomies({'taxonomies':result,'vocabularies':vocab})
     if errors:raise ValueError('\n'.join(errors))
     # Older V10 allowed only its 85 populated definitions. Expand the filter
@@ -185,6 +197,7 @@ def build(root=ROOT):
         policy['hierarchy']['jrc']['source_note']='Vollständige Tabellenhierarchie ergänzt. Technische Zwischen-/Abschnittsknoten sind keine wählbaren Klassen.'
         write(policy_path,policy)
     write(root/'data/taxonomies.json',result);write(root/'data/vocabularies.json',vocab)
+    publish_capri_evidence(root,result['schemes']['capri']['graph'],evidence_dir)
     print(json.dumps({s:{'nodes':len(t['nodes']),'classes':sum(n['kind']=='class' for n in t['nodes'])}for s,t in result['schemes'].items()},indent=2))
     return result
 if __name__=='__main__':build()

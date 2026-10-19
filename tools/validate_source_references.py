@@ -1,15 +1,31 @@
 """Check all authored PDF references, including nested facts and exceptions."""
 
 
+def _taxonomy_definition_evidence(path, key):
+    """The CAPRI graph has its own source registry, not PDF annotations.
+
+    Scope this exception to the exact authored schema path. A measure or fact
+    with a nested field named ``graph``/``taxonomies`` must still be validated.
+    The graph validator checks these four collections' source refs and IDs.
+    Explicit PDF-annotation fields elsewhere in the graph remain PDF refs.
+    """
+    return (key == 'source_refs' and len(path) == 6
+            and path[:4] == ('taxonomies', 'schemes', 'capri', 'graph')
+            and path[4] in {'relations', 'mappings', 'notes', 'unresolved'}
+            and isinstance(path[5], int))
+
+
 def reachable_annotations(data):
     """Reach current evidence and its parent chains, ignoring reverse caches."""
     annotations = {a['id']: a for a in data.get('annotations', [])}
     identifiers = set(annotations)
 
-    def find(value):
+    def find(value, path=()):
         if isinstance(value, dict):
             found = set()
             for key, child in value.items():
+                if _taxonomy_definition_evidence(path, key):
+                    continue
                 if key.endswith('source_refs'):
                     bundles = child.values() if key == 'animal_source_refs' and isinstance(child, dict) else [child]
                     for refs in bundles:
@@ -19,17 +35,17 @@ def reachable_annotations(data):
                     if isinstance(child, str) and child in identifiers:
                         found.add(child)
                 elif key != 'owners':
-                    found.update(find(child))
+                    found.update(find(child, path + (key,)))
             return found
         if isinstance(value, list):
-            return set().union(*(find(child) for child in value))
+            return set().union(*(find(child, path + (i,)) for i, child in enumerate(value)))
         return set()
 
     reached = find({key: value for key, value in data.items() if key != 'annotations'})
     pending = list(reached)
     while pending:
         identifier = pending.pop()
-        for parent in find(annotations[identifier]) - reached:
+        for parent in find(annotations[identifier], ('annotations', identifier)) - reached:
             reached.add(parent)
             pending.append(parent)
     return reached
@@ -60,17 +76,20 @@ def validate_source_references(data):
     def walk(value, path):
         if isinstance(value, dict):
             for key, child in value.items():
-                child_path = path + '/' + str(key)
+                child_path = path + (key,)
+                label = 'catalogue/' + '/'.join(map(str, child_path))
+                if _taxonomy_definition_evidence(path, key):
+                    continue
                 if key.endswith('source_refs'):
-                    references(child, child_path, allow_map=key == 'animal_source_refs')
+                    references(child, label, allow_map=key == 'animal_source_refs')
                 elif key in {'source_annotation_id', 'original_annotation_id'}:
                     if not isinstance(child, str) or child not in annotations:
-                        errors.append(child_path + ': unknown PDF annotation ' + str(child))
+                        errors.append(label + ': unknown PDF annotation ' + str(child))
                 else:
                     walk(child, child_path)
         elif isinstance(value, list):
             for i, child in enumerate(value):
-                walk(child, path + '/' + str(i))
+                walk(child, path + (i,))
 
-    walk(data, 'catalogue')
+    walk(data, ())
     return errors

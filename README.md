@@ -33,17 +33,25 @@ Filter unterscheiden belegte Bedeutungen und Eigenschaften einer Aussage.
 Die Flaggen **DE | EN** schalten die Klassenbezeichnungen in Filtern und
 Taxonomiefenstern um. Die Wahl wird je Klassifikationssystem gespeichert;
 die Suche findet Bezeichnungen in beiden Sprachen. Für JRC und CAPRI gibt es
-zusätzlich **2D | 3D**. JRC verteilt die 18 Abschnitte (Sections) auf
-zyklisch durchblätterbare Tiefenebenen; Tier 1–3 stehen jeweils in X/Y. CAPRI zeigt je Tabelle bzw. Namensraum
-eine eigene Ebene mit kompakt angeordneten Gruppen und Kategorien. Gleich
-lautende CAPRI-Kürzel sind über ihre jeweiligen Definitionen miteinander
-verlinkt. JRC-CSP bleibt in 2D.
+zusätzlich **2D | 3D**. Der wissenschaftliche Atlas verwendet echtes
+Three.js mit WebGL: JRC zeigt die vollständigen Sections als räumliche
+Kapitel mit ihren ursprünglichen Hierarchiestufen. CAPRI verbindet sechs
+ausdrücklich redaktionelle Perspektiven über belegte Gruppenmitgliedschaften,
+Flächenaggregate, Zuordnungen und Beziehungen zwischen Aktivitäten, Erzeugnissen
+und Inputs. Mehrere Vorkommen derselben Definition bleiben von eigenständigen
+Definitionen mit gleichem Kürzel getrennt. JRC-CSP bleibt in 2D.
 
 Im 3D-Diagramm verschiebt Ziehen mit der linken Maustaste die Ansicht; das
-Mausrad zoomt. Alt + Ziehen oder die rechte/mittlere Maustaste drehen die
-Ansicht. Pfeiltasten wählen benachbarte Klassen; Strg + Pfeil hoch/runter
-wechselt zyklisch die Ebene. **Bedienung & Orientierung** im Fenster erklärt
-alle Tasten. [Aufbau, Labels und Bedienung](docs/TAXONOMIE_ANSICHT.md).
+Mausrad zoomt zum Mauszeiger. Alt + Ziehen oder die rechte/mittlere Maustaste
+drehen die Szene. **Aktive Klasse**, **Bereich einpassen**, **Überblick** und
+**Zurück** verbinden lesbare Arbeitsausschnitte mit der räumlichen Orientierung.
+Pfeiltasten folgen den Klassenpfaden; bei mehreren belegten Eltern erscheint
+eine Auswahl. Strg + Pfeil hoch/runter wechselt zyklisch den Bereich.
+**Bedienung & Orientierung** erklärt auch die Touchgesten und den Verlauf.
+Three.js 0.180.0 und die CAPRI-Quellenbelege liegen lokal im Projekt; bei
+fehlendem WebGL steht die vollständige 2D-Ansicht bereit.
+[Aufbau, Labels und Bedienung](docs/TAXONOMIE_ANSICHT.md) ·
+[CAPRI-Quellen und fachliche Abgrenzungen](docs/sources/CAPRI_ATLAS_QUELLEN.md).
 
 PDF und JSON stehen neben der Maßnahmenseite. Angaben öffnen ihre markierte
 PDF-Stelle; Faktsegmente verweisen auf das genaue JSON-Feld. Eigene, direkt

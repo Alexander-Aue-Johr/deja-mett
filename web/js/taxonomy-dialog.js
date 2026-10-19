@@ -2,7 +2,7 @@ import {escapeHTML as h} from './model.js';
 import {taxonomyIndex,layoutTaxonomy,zoomTransform,fitTransform,safeSourceURL} from './taxonomy-model.js';
 import {taxonomyLabel,taxonomySearchText,taxonomyLanguageToggle,getTaxonomyLanguage,setTaxonomyLanguage} from './taxonomy-labels.js';
 import {sameCodePeers} from './taxonomy-depth-model.js';
-import {TaxonomyDepthView} from './taxonomy-depth-view.js';
+import {capriRelationsHTML,sourceEvidenceHTML,RELATION_GRAMMAR} from './taxonomy-atlas-details.js';
 
 const modes=[['labels','Codes & Labels'],['descriptions','Mit Beschreibungen'],['all','Alle Informationen']];
 const glyph='<svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4M6 16v-4h12v4"/></svg>';
@@ -18,53 +18,79 @@ export class TaxonomyDialog{
  constructor(data,{assignments,navigate,resolve,openPdf,openJson,languageChanged}={}){
   this.data=data;this.callbacks={assignments,navigate,resolve,openPdf,openJson,languageChanged};
   this.mode='labels';this.language='de';this.dimension='2d';this.view={k:1,x:0,y:0};this.renderNumber=0;
+  this.depth=null;this.depthPromise=null;this.dimensionRequest=0;this.pointers=new Map();this.abort=new AbortController();
   this.el=document.createElement('dialog');this.el.className='taxonomy-dialog';this.el.setAttribute('aria-labelledby','taxonomy-title');document.body.append(this.el);
   this.el.innerHTML=`
-   <header class="taxonomy-header"><div><span class="eyebrow">Taxonomie erkunden</span><h2 id="taxonomy-title"></h2><div class="taxonomy-measure"></div></div><button type="button" data-tax-action="close" class="taxonomy-close" aria-label="Taxonomiefenster schließen">×</button></header>
+   <header class="taxonomy-header"><div><span class="eyebrow">DEJA METT <span aria-hidden="true">/</span> WISSENSCHAFTLICHER ATLAS</span><h2 id="taxonomy-title"></h2><div class="taxonomy-measure"></div></div><button type="button" data-tax-action="close" class="taxonomy-close" aria-label="Taxonomiefenster schließen">×</button></header>
    <div class="taxonomy-toolbar">
     <div class="taxonomy-modes" role="group" aria-label="Informationsumfang">${modes.map(([id,label])=>`<button type="button" data-tax-mode="${id}" aria-pressed="${id==='labels'}">${label}</button>`).join('')}</div>
     <div class="taxonomy-language-container"></div>
     <div class="taxonomy-dimensions" role="group" aria-label="Räumliche Darstellung"><button type="button" data-tax-dimension="2d" aria-pressed="true">2D</button><button type="button" data-tax-dimension="3d" aria-pressed="false">3D</button></div>
     <label class="taxonomy-find-label"><span class="sr-only">Code oder Label im Diagramm finden</span><input type="search" class="taxonomy-find" placeholder="Code / Label · Deutsch & English …"></label><button type="button" data-tax-action="find">Finden</button><span class="taxonomy-search-status" role="status"></span>
-    <div class="taxonomy-zoom"><button type="button" data-tax-action="minus" aria-label="Verkleinern">−</button><output>100 %</output><button type="button" data-tax-action="plus" aria-label="Vergrößern">+</button><button type="button" data-tax-action="focus">Aktive Klasse</button><button type="button" data-tax-action="fit">Alles einpassen</button><button type="button" data-tax-action="reset" title="Kamera wieder von vorn ausrichten">Ansicht zurücksetzen</button></div>
+    <div class="taxonomy-zoom"><button type="button" data-tax-action="back" title="Vorherigen Ausschnitt und Pfad wiederherstellen" disabled>↶ Zurück</button><button type="button" data-tax-action="minus" aria-label="Verkleinern">−</button><output>100 %</output><button type="button" data-tax-action="plus" aria-label="Vergrößern">+</button><button type="button" data-tax-action="focus">Aktive Klasse</button><button type="button" data-tax-action="fit">Alles einpassen</button><button type="button" data-tax-action="overview">Überblick</button><button type="button" data-tax-action="reset" title="Kamera wieder von vorn ausrichten">Ansicht zurücksetzen</button></div>
    </div>
+   <div class="taxonomy-render-status" role="status" hidden></div>
    <div class="taxonomy-depth-nav" hidden></div>
-   <div class="taxonomy-legend"><span class="taxonomy-key selected">Aktive Klasse</span><span class="taxonomy-key assigned">Dieser Maßnahme ebenfalls zugeordnet</span><span class="taxonomy-hint"></span></div>
-   <div class="taxonomy-viewport" tabindex="0" role="region" aria-label="Zoombares Taxonomiediagramm" aria-describedby="taxonomy-controls-help"><div class="taxonomy-stage"><svg class="taxonomy-edges" aria-hidden="true"></svg><div class="taxonomy-nodes"></div></div></div>
+   <div class="taxonomy-legend"><span class="taxonomy-key selected">Aktive Klasse</span><span class="taxonomy-key assigned">Dieser Maßnahme ebenfalls zugeordnet</span><span class="taxonomy-key occurrence" hidden>Gleiche Definition · weiteres Vorkommen</span><span class="taxonomy-hint"></span></div>
+   <div class="taxonomy-workspace"><div class="taxonomy-viewport" tabindex="0" role="region" aria-label="Zoombares Taxonomiediagramm" aria-describedby="taxonomy-controls-help"><div class="taxonomy-stage"><svg class="taxonomy-edges" aria-hidden="true"></svg><div class="taxonomy-nodes"></div></div><div class="atlas-loading" hidden>Atlas wird geöffnet …</div></div><section class="taxonomy-selection" aria-label="Ausgewählte Definition und Quellen" aria-live="polite"></section></div>
    <details class="taxonomy-help"><summary>Bedienung & Orientierung</summary><div id="taxonomy-controls-help"></div></details>
-   <section class="taxonomy-selection" aria-live="polite"></section>
    <details class="taxonomy-provenance"><summary>Herkunft und Lesart des Diagramms</summary><div></div></details>`;
   this.viewport=this.el.querySelector('.taxonomy-viewport');this.stage=this.el.querySelector('.taxonomy-stage');this.footer=this.el.querySelector('.taxonomy-selection');
-  this.depth=new TaxonomyDepthView(this.viewport,{nodeHTML:n=>this.nodeHTML(n),label:n=>this.label(n),code:n=>this.code(n),onSelect:(id,options)=>this.select(id,options),onCamera:v=>this.zoomOutput(v.k)});
+  this.viewport.addEventListener('click',e=>{if(this.suppressClick){e.preventDefault();e.stopImmediatePropagation();}},true);
   this.el.addEventListener('cancel',()=>this.afterClose());
+  this.el.addEventListener('close',()=>{if(this.el.open)return;this.depth?.hide();});
   this.el.addEventListener('click',e=>this.click(e));
   this.el.addEventListener('change',e=>{
-   if(e.target.matches('[data-tax-layer-select]')){this.depth.goToLayer(e.target.value);this.viewport.focus({preventScroll:true});}
+   if(e.target.matches('[data-tax-layer-select]')){this.depth?.goToLayer(e.target.value);this.viewport.focus({preventScroll:true});}
+   else if(e.target.matches('[data-tax-quality]')){this.quality=e.target.value;this.depth?.setQuality?.(this.quality);}
+   else if(e.target.matches('[data-tax-assigned-select]')){if(e.target.value)this.select(e.target.value,{navigate:false});}
    else if(e.target.matches('.taxonomy-evidence')){const target=this.currentTargets?.[Number(e.target.value)];if(target)this.assignmentField=target.fieldId;}
   });
   this.el.querySelector('.taxonomy-find').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();this.find();}});
   this.viewport.addEventListener('wheel',e=>{
    e.preventDefault();const r=this.viewport.getBoundingClientRect(),pointer={x:e.clientX-r.left,y:e.clientY-r.top};
    const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?r.height:1),factor=Math.exp(-Math.max(-600,Math.min(600,delta))*.0015);
-   if(this.dimension==='3d')this.depth.zoom(factor,pointer);
+   if(this.dimension==='3d')this.depth?.zoom(factor,pointer);
    else{this.view=zoomTransform(this.view,pointer,factor);this.transform();}
   },{passive:false});
   this.viewport.addEventListener('pointerdown',e=>{
+   if(e.pointerType==='touch'){
+    this.pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(this.pointers.size===2){
+     const [a,b]=[...this.pointers.values()];this.touchGesture={distance:Math.hypot(a.x-b.x,a.y-b.y),x:(a.x+b.x)/2,y:(a.y+b.y)/2};
+     this.drag=null;this.suppressClick=true;e.target.setPointerCapture?.(e.pointerId);e.preventDefault();return;
+    }
+   }
    if(e.target.closest('a,input,select')||(this.dimension==='2d'&&e.button!==0)||![0,1,2].includes(e.button))return;
-   const rotate=this.dimension==='3d'&&(e.button!==0||e.altKey||e.shiftKey);
+   if(this.dimension==='3d'&&!this.depth)return;
+   const rotate=this.dimension==='3d'&&(e.button!==0||e.altKey||e.shiftKey||(e.pointerType==='touch'&&this.touchRotate));
+   this.depth?.interrupt?.();
    if(e.button!==0||rotate)e.preventDefault();
    this.drag={id:e.pointerId,x:e.clientX,y:e.clientY,view:{...(this.dimension==='3d'?this.depth.camera:this.view)},moved:false,rotate};
    // Capture on the target preserves a genuine node click when no drag occurs.
    e.target.setPointerCapture?.(e.pointerId);this.viewport.classList.add(rotate?'rotating':'grabbing');
   });
   this.viewport.addEventListener('pointermove',e=>{
+   if(e.pointerType==='touch'&&this.pointers.has(e.pointerId)){
+    this.pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(this.pointers.size===2&&this.touchGesture){
+     const [a,b]=[...this.pointers.values()],distance=Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)),x=(a.x+b.x)/2,y=(a.y+b.y)/2,old=this.touchGesture,r=this.viewport.getBoundingClientRect();
+     if(this.dimension==='3d'){
+      this.depth?.zoom(distance/Math.max(1,old.distance),{x:x-r.left,y:y-r.top});
+      this.depth?.drag({...this.depth.camera},x-old.x,y-old.y,false);
+     }else{this.view=zoomTransform(this.view,{x:x-r.left,y:y-r.top},distance/Math.max(1,old.distance));this.view.x+=x-old.x;this.view.y+=y-old.y;this.transform();}
+     this.touchGesture={distance,x,y};e.preventDefault();return;
+    }
+   }
    const d=this.drag;if(!d||e.pointerId!==d.id)return;
    const dx=e.clientX-d.x,dy=e.clientY-d.y;if(Math.hypot(dx,dy)>4)d.moved=true;
    if(!d.moved)return;
-   if(this.dimension==='3d')this.depth.drag(d.view,dx,dy,d.rotate);
+   if(this.dimension==='3d')this.depth?.drag(d.view,dx,dy,d.rotate);
    else{this.view={...d.view,x:d.view.x+dx,y:d.view.y+dy};this.transform();}
   });
-  const end=()=>{
+  const end=e=>{
+   this.pointers.delete(e.pointerId);
+   if(this.touchGesture){if(this.pointers.size<2)this.touchGesture=null;this.suppressClick=true;setTimeout(()=>{this.suppressClick=false;},50);}
    if(!this.drag)return;this.suppressClick=this.drag.moved||this.drag.rotate;this.drag=null;
    this.viewport.classList.remove('grabbing','rotating');
    if(this.suppressClick){this.viewport.focus({preventScroll:true});setTimeout(()=>{this.suppressClick=false;},0);}
@@ -74,13 +100,46 @@ export class TaxonomyDialog{
   this.viewport.addEventListener('keydown',e=>this.keydown(e));
   this.resizeObserver=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>{
    if(!this.el.open)return;
-   if(this.dimension==='3d')this.depth.focus();else if(this.layout)this.focus();
+   if(this.dimension==='3d')this.depth?.resize?.();else if(this.layout)this.focus();
   }):null;
   this.resizeObserver?.observe(this.viewport);
  }
 
  label(node){return taxonomyLabel(node,this.language);}
- code(node){return this.language==='en'&&node.kind==='group'&&/^Tabelle \d/.test(node.code||'')?node.code.replace('Tabelle','Table'):node.code||'';}
+ code(node){return this.language==='en'&&node?.kind==='group'&&/^Tabelle \d/.test(node.code||'')?node.code.replace('Tabelle','Table'):node?.code||'';}
+
+ async ensureDepth(){
+  if(this.depth)return this.depth;
+  if(!this.depthPromise)this.depthPromise=import('./taxonomy-depth-view.js').then(({TaxonomyDepthView})=>{
+   if(this.destroyed)throw new Error('Taxonomiefenster bereits geschlossen.');
+   return this.depth=new TaxonomyDepthView(this.viewport,{
+    nodeHTML:n=>this.nodeHTML(n),label:n=>this.label(n),code:n=>this.code(n),
+    isAssigned:id=>this.assigned?.has(typeof id==='string'?id:id?.id),
+    getLanguage:()=>this.language,getInformationMode:()=>this.mode,
+    onSelect:(id,options)=>{this.select(id,options);this.viewport.focus({preventScroll:true});},onCamera:v=>this.zoomOutput(v.k),
+    onState:()=>this.syncDepthState(),onError:error=>this.depthError(error),
+   });
+  }).catch(error=>{this.depthPromise=null;throw error;});
+  return this.depthPromise;
+ }
+
+ syncDepthState(){
+  if(this.dimension!=='3d'||!this.el.open||!this.depth?.current)return;
+  const context=this.depth.getSelectionContext?.();
+  this.el.querySelector('[data-tax-action="back"]').disabled=!context?.canGoBack;
+  this.el.querySelector('[data-tax-action="overview"]').setAttribute('aria-pressed',String(context?.mode==='overview'));
+  this.el.dataset.atlasView=context?.mode||'work';
+  this.updateDepthNav();this.selection();
+ }
+
+ depthError(error){
+  if(this.dimension!=='3d')return;
+  this.depth?.dispose?.();this.depth=null;this.depthPromise=null;this.depthIndex=null;
+  this.setDimension('2d',{persist:false});
+  const status=this.el.querySelector('.taxonomy-render-status');status.hidden=false;
+  status.textContent='Die 3D-Grafik ist hier nicht verfügbar. Die vollständige 2D-Taxonomie und alle Quellenaktionen bleiben nutzbar.';
+  this.lastDepthError=error?.message||String(error);
+ }
 
  open({scheme,id,measureId,fieldId,trigger}={}){
   this.index=taxonomyIndex(this.data.taxonomies,scheme);if(!this.index)throw new Error('Taxonomie ist nicht im Katalog vorhanden.');
@@ -94,7 +153,8 @@ export class TaxonomyDialog{
   const source=this.index.source,url=safeSourceURL(source?.url);
   this.el.querySelector('.taxonomy-provenance > div').innerHTML=`<p>${h(this.index.tree.note||'')}</p><p>Die Sprachwahl betrifft die Klassenbezeichnungen. Deutsche Projektübersetzungen und englische Quellenbezeichnungen sind getrennt gespeichert. Längere Originalbeschreibungen werden mit ihrer Quellsprache angezeigt.</p><p>${url?`<a href="${h(url)}" target="_blank" rel="noopener noreferrer">${h(source?.title||'Originalquelle')}</a>`:''}${source?.license?' · '+h(source.license):''}</p><p>${h(source?.attribution||source?.origin||'')} ${h(source?.changes||'')}</p>`;
   this.el.querySelector('.taxonomy-find').value='';this.el.querySelector('.taxonomy-search-status').textContent='';
-  this.depth.setIndex(this.index,this.selected);
+  this.depthIndex=null;this.touchRotate=false;this.lastDepthError=null;
+  this.el.querySelector('.taxonomy-render-status').hidden=true;
   if(!this.el.open)this.el.showModal();
   this.setDimension(readDimension(scheme),{persist:false});
   this.el.querySelector('[data-tax-action="close"]').focus({preventScroll:true});
@@ -102,7 +162,7 @@ export class TaxonomyDialog{
 
  close(){this.el.close();this.afterClose();}
  afterClose(){
-  this.depth.hide();this.drag=null;this.viewport.classList.remove('grabbing','rotating');
+  this.dimensionRequest++;this.depth?.hide();this.drag=null;this.pointers.clear();this.touchGesture=null;this.viewport.classList.remove('grabbing','rotating');
   if(this.lastNavigation)this.callbacks.navigate?.(this.measureId,this.lastNavigation);
   if(this.trigger?.isConnected)this.trigger.focus({preventScroll:true});
  }
@@ -114,20 +174,32 @@ export class TaxonomyDialog{
   for(const b of this.el.querySelectorAll('[data-tax-dimension]'))b.setAttribute('aria-pressed',String(b.dataset.taxDimension===this.dimension));
   for(const b of this.el.querySelectorAll('[data-tax-mode]'))b.setAttribute('aria-pressed',String(b.dataset.taxMode===this.mode));
   this.el.querySelector('.taxonomy-dimensions').hidden=this.scheme==='jrc_csp';
-  this.el.querySelector('[data-tax-action="fit"]').textContent=this.dimension==='3d'?'Ebene einpassen':'Alles einpassen';
-  this.el.querySelector('[data-tax-action="reset"]').hidden=this.dimension!=='3d';
-  this.el.querySelector('.taxonomy-hint').textContent=this.dimension==='3d'?'Ziehen: Verschieben · Mausrad: Zoom · Alt + Ziehen: Drehen · Strg + ↑/↓: Ebene wechseln':'Ziehen: Verschieben · Mausrad: Zoom · Pfeiltasten: Klassen wählen';
-  this.el.querySelector('#taxonomy-controls-help').innerHTML=this.dimension==='3d'?`<p><strong>Linke Maustaste + Ziehen</strong> verschiebt die Ansicht, das <strong>Mausrad</strong> zoomt. <strong>Alt + Ziehen</strong>, <strong>Umschalt + Ziehen</strong> oder Ziehen mit der <strong>rechten/mittleren Maustaste</strong> dreht die Ansicht.</p><p>Nach einem Klick ins Diagramm: <strong>↑ / ↓</strong> wählen benachbarte Klassen, <strong>← / →</strong> führen zum übergeordneten Knoten bzw. zu einem Kind. Bei CAPRI folgen die Pfeile zunächst den Karten im Raster. <strong>Strg + ↑ / ↓</strong> wechselt zyklisch zur nächsten/vorherigen Ebene. <strong>Home</strong> zentriert die Auswahl, <strong>R</strong> setzt die Kamera zurück, <strong>Esc</strong> schließt das Fenster.</p><p>${this.scheme==='jrc'?'Eine Tiefenebene enthält einen vollständigen Abschnitt (Section), etwa Bodenbewirtschaftung SX. Seine Klassen der Stufen 1, 2 und 3 stehen in drei Spalten auf dieser Ebene. Die nächsten Ebenen werden im Hintergrund ausgeblendet.':'Jede Tiefenebene zeigt eine eigene CAPRI-Tabelle bzw. einen Namensraum. Umrahmungen zeigen die dokumentierten Gruppen. Bei mehrfach vorkommenden Kürzeln führen die Verweise unter dem Diagramm zu den jeweiligen Definitionen.'}</p>`:'<p><strong>Ziehen</strong> verschiebt das Diagramm, das <strong>Mausrad</strong> zoomt um den Mauszeiger. <strong>↑ / ↓</strong> wählen Geschwisterklassen, <strong>←</strong> den übergeordneten Knoten und <strong>→</strong> ein Kind. Mit <strong>Umschalt + Pfeiltasten</strong> lässt sich die Ansicht verschieben. <strong>Home</strong> zentriert die Auswahl, <strong>Esc</strong> schließt das Fenster.</p>';
+  this.el.querySelector('[data-tax-action="fit"]').textContent=this.dimension==='3d'?'Bereich einpassen':'Alles einpassen';
+  for(const action of ['reset','overview','back'])this.el.querySelector(`[data-tax-action="${action}"]`).hidden=this.dimension!=='3d';
+  this.el.querySelector('.taxonomy-key.occurrence').hidden=this.dimension!=='3d'||this.scheme!=='capri';
+  this.el.querySelector('.taxonomy-hint').textContent=this.dimension==='3d'?'Ziehen: Verschieben · Mausrad: Zoom · Alt + Ziehen: Drehen':'Ziehen: Verschieben · Mausrad: Zoom · Pfeiltasten: Klassen wählen';
+  this.el.querySelector('#taxonomy-controls-help').innerHTML=this.dimension==='3d'?`<p><strong>Ziehen</strong> verschiebt die Ansicht. Das <strong>Mausrad</strong> zoomt zum Mauszeiger. <strong>Alt + Ziehen</strong>, <strong>Umschalt + Ziehen</strong> oder die <strong>rechte/mittlere Maustaste</strong> drehen die Szene. <strong>Touch:</strong> ein Finger verschiebt, zwei Finger verschieben und zoomen. Der Schalter „Touch drehen“ aktiviert die Drehung mit einem Finger.</p><p>Im Diagramm: <strong>↑ / ↓</strong> wählen benachbarte Klassen, <strong>← / →</strong> folgen dem aktuellen Eltern- bzw. Kinderpfad. Weitere belegte Eltern werden zur Auswahl angeboten. <strong>Strg + ↑ / ↓</strong> wechselt zyklisch den Bereich. <strong>Home</strong> zeigt die aktive Klasse, <strong>O</strong> den Überblick, <strong>R</strong> setzt die Kamera zurück, <strong>Alt + ←</strong> stellt den vorigen Ausschnitt wieder her. <strong>Esc</strong> schließt das Fenster.</p><p>${this.scheme==='jrc'?'Ein räumliches Kapitel entspricht einem vollständigen JRC-Abschnitt. Die ursprünglichen Hierarchiestufen stehen in Spalten. Der hervorgehobene Pfad folgt ausschließlich den bestehenden Eltern-Kind-Beziehungen.':'Beschriftete Perspektiven ordnen den Atlas und sind keine zusätzlichen CAPRI-Klassen. ∈ steht für Gruppenmitgliedschaft, Σ für einen Aggregatbestandteil, ⇢ für eine dokumentierte Zuordnung und ≋ für bloß gleiche Kürzel. Jede Beziehung hat einen eigenen Quellenbeleg.'}</p><p>Überblick und Arbeitsansicht verwenden dieselben Positionen. Entfernte Beschriftungen werden verdichtet; vollständige Labels und Quellen bleiben in der Auswahl verfügbar. Bei reduzierter Bewegung entfallen Kamerafahrten und Puls.</p>`:'<p><strong>Ziehen</strong> verschiebt das Diagramm, das <strong>Mausrad</strong> zoomt um den Mauszeiger. <strong>↑ / ↓</strong> wählen Geschwisterklassen, <strong>←</strong> den übergeordneten Knoten und <strong>→</strong> ein Kind. Mit <strong>Umschalt + Pfeiltasten</strong> lässt sich die Ansicht verschieben. <strong>Home</strong> zentriert die Auswahl, <strong>Esc</strong> schließt das Fenster.</p>';
  }
 
- setDimension(dimension,{persist=true}={}){
+ async setDimension(dimension,{persist=true}={}){
+  const request=++this.dimensionRequest;
   this.dimension=this.scheme==='jrc_csp'?'2d':dimension==='3d'?'3d':'2d';
   if(persist&&this.scheme!=='jrc_csp')try{globalThis.localStorage?.setItem(dimensionKey(this.scheme),this.dimension);}catch{/* Keep this session's choice. */}
-  const depth=this.dimension==='3d';this.viewport.classList.toggle('is-depth',depth);this.stage.hidden=depth;
+  const depth=this.dimension==='3d';this.viewport.classList.toggle('is-depth',depth);this.el.classList.toggle('atlas-active',depth);this.stage.hidden=depth;
   this.el.querySelector('.taxonomy-depth-nav').hidden=!depth;
-  if(depth){this.selected=this.depth.show(this.selected)||this.selected;this.updateDepthNav();this.selection();}
-  else{this.depth.hide();this.render2D();}
   this.syncControls();
+  const loading=this.el.querySelector('.atlas-loading');loading.hidden=!depth;
+  if(depth){
+   try{
+    const view=await this.ensureDepth();
+    if(request!==this.dimensionRequest||!this.el.open)return;
+    if(this.depthIndex!==this.index){view.setIndex(this.index,this.selected);this.depthIndex=this.index;}
+    const selected=view.show(this.selected);
+    if(request!==this.dimensionRequest||this.dimension!=='3d')return;
+    this.selected=selected||this.selected;this.updateDepthNav();this.selection();this.syncDepthState();
+   }catch(error){if(request===this.dimensionRequest)this.depthError(error);}
+   finally{if(request===this.dimensionRequest)loading.hidden=true;}
+  }else{loading.hidden=true;this.depth?.hide();this.render2D();}
  }
 
  setLanguage(language){
@@ -155,7 +227,7 @@ export class TaxonomyDialog{
 
  renderNodes(){
   this.renderNumber++;
-  if(this.dimension==='3d'){this.depth.render({rebuild:true});this.depth.focus();this.updateDepthNav();this.selection();}
+  if(this.dimension==='3d'){this.depth?.render({rebuild:true});this.updateDepthNav();this.selection();}
   else this.render2D();
  }
 
@@ -177,29 +249,58 @@ export class TaxonomyDialog{
  }
 
  updateDepthNav(){
-  if(this.dimension!=='3d'||!this.depth.current)return;
-  const {current,layers}=this.depth,section=this.index.nodes.get(current.sectionId),root=this.index.nodes.get(current.rootId),at=layers.findIndex(layer=>layer.id===current.id);
+  if(this.dimension!=='3d'||!this.depth?.current)return;
+  const {current,layers}=this.depth,root=this.index.nodes.get(current.rootId),at=layers.findIndex(layer=>layer.id===current.id);
+  const panelLabel=layer=>layer.labels?.[this.language]||this.label(this.index.nodes.get(layer.rootId))||layer.label||layer.id;
   let options='';
   for(const layer of layers){
-   const node=this.index.nodes.get(layer.rootId);
-   options+=`<option value="${h(layer.id)}" ${layer.id===current.id?'selected':''}>${h([this.code(node),this.label(node),layer.namespace].filter(Boolean).join(' · '))} (${layer.nodeIds.filter(id=>this.index.nodes.get(id)?.kind==='class').length})</option>`;
+   options+=`<option value="${h(layer.id)}" ${layer.id===current.id?'selected':''}>${h(panelLabel(layer))} (${layer.classCount??layer.nodeIds.filter(id=>this.index.nodes.get(id)?.kind==='class').length})</option>`;
   }
-  this.el.querySelector('.taxonomy-depth-nav').innerHTML=`<div class="taxonomy-depth-context"><span class="taxonomy-depth-badge">${this.scheme==='jrc'?'SECTION':'CAPRI · TABELLE '+h(current.table||'')}</span><span lang="${this.language}">${h(this.scheme==='jrc'?'Tier 1 · Tier 2 · Tier 3':current.namespace||'')}</span><strong lang="${this.language}">${h([this.code(root),this.label(root)].filter(Boolean).join(' · '))}</strong></div><div class="taxonomy-depth-navigation"><button type="button" data-tax-action="previous-layer" title="Vorherige Ebene · Strg + Pfeil nach unten" aria-label="Vorherige Tiefenebene">↓</button><label><span class="sr-only">${this.scheme==='jrc'?'JRC-Abschnitt (Section)':'CAPRI-Tabelle'} auswählen</span><select data-tax-layer-select lang="${this.language}">${options}</select></label><output aria-label="Position in der zyklischen Ebenenfolge">${at+1} / ${layers.length} <span aria-hidden="true">↻</span></output><button type="button" data-tax-action="next-layer" title="Nächste Ebene · Strg + Pfeil nach oben" aria-label="Nächste Tiefenebene">↑</button></div>`;
+  this.el.querySelector('.taxonomy-depth-nav').innerHTML=`<div class="taxonomy-depth-context"><span class="taxonomy-depth-badge">${this.scheme==='jrc'?'SECTION · '+h(this.code(root)):'FACHLICHE PERSPEKTIVE'}</span><span>${this.scheme==='jrc'?'Ursprüngliche Hierarchiestufen':'Ansicht des Atlas · keine zusätzliche CAPRI-Klasse'}</span><strong lang="${this.language}">${h(panelLabel(current))}</strong></div><div class="taxonomy-depth-navigation"><button type="button" data-tax-action="previous-layer" title="Vorheriger Bereich · Strg + Pfeil nach unten" aria-label="Vorheriger Bereich">←</button><label><span class="sr-only">${this.scheme==='jrc'?'JRC-Abschnitt (Section)':'CAPRI-Perspektive'} auswählen</span><select data-tax-layer-select lang="${this.language}">${options}</select></label><output aria-label="Position in der zyklischen Bereichsfolge">${at+1} / ${layers.length} <span aria-hidden="true">↻</span></output><button type="button" data-tax-action="next-layer" title="Nächster Bereich · Strg + Pfeil nach oben" aria-label="Nächster Bereich">→</button></div><div class="atlas-view-options"><button type="button" data-tax-action="touch-rotate" aria-pressed="${!!this.touchRotate}">Touch drehen</button><label><span class="sr-only">Grafikqualität</span><select data-tax-quality aria-label="Grafikqualität"><option value="low" ${this.quality==='low'?'selected':''}>Sparsam</option><option value="balanced" ${!this.quality||this.quality==='balanced'?'selected':''}>Ausgewogen</option><option value="high" ${this.quality==='high'?'selected':''}>Hohe Qualität</option></select></label></div>`;
  }
 
  selection(){
-  const n=this.index.nodes.get(this.selected);if(!n)return;
+  const n=this.index?.nodes.get(this.selected);if(!n)return;
   const matches=this.assigned.get(this.selected)||[];this.currentTargets=matches;
-  const source=this.data.taxonomies.sources[n.source||this.index.tree.source];let url=safeSourceURL(source?.url);if(n.pages?.length&&url.includes('.pdf'))url+='#page='+n.pages[0];
-  const peers=this.scheme==='capri'?sameCodePeers(this.index,this.selected):[];
-  const peerHTML=peers.length?`<div class="taxonomy-peers"><span>Dasselbe Kürzel in anderen Tabellen <small>· Jede Verknüpfung zeigt die dortige Definition.</small></span><div>${peers.map(peer=>`<button type="button" data-tax-peer="${h(peer.id)}" title="${h(peer.id)}"><small>${h(this.label(this.index.nodes.get('capri:table:'+peer.namespace))||peer.namespace)}</small><span lang="${this.language}"><b>${h(peer.code)}</b> · ${h(this.label(peer))}</span>${this.assigned.has(peer.id)?'<i aria-label="Dieser Maßnahme zugeordnet">●</i>':''}</button>`).join('')}</div></div>`:'';
-  this.footer.innerHTML=`<div class="taxonomy-selected-title"><strong lang="${this.language}">${h([this.code(n),this.label(n)].filter(Boolean).join(' · '))}</strong>${n.namespace?`<code class="taxonomy-namespace">${h(n.namespace)}</code>`:''}<span>${matches.length?`${matches.length} belegte Zuordnung${matches.length===1?'':'en'} in dieser Maßnahme`:n.kind==='class'?'Dieser Maßnahme nicht zugeordnet':'Ordnungs-/Abschnittsknoten'}</span></div><div class="taxonomy-evidence-controls">${matches.length?`<label><span>Beleg</span><select class="taxonomy-evidence">${matches.map((d,i)=>`<option value="${i}" ${d.fieldId===this.assignmentField?'selected':''}>${h(d.label||d.fieldId)}</option>`).join('')}</select></label><button type="button" data-tax-action="requirement">Zur Auflage</button><button type="button" data-tax-action="pdf">PDF</button><button type="button" data-tax-action="json">{ } JSON</button>`:''}${url?`<a href="${h(url)}" target="_blank" rel="noopener noreferrer">Originaldokumentation ↗</a>`:''}</div>${peerHTML}${n.source_note?`<p class="tax-warning">${h(n.source_note)}</p>`:''}${n.label_note?`<p class="tax-warning">${h(n.label_note)}</p>`:''}`;
+  const source=this.data.taxonomies.sources[n.source||this.index.tree.source];let url=safeSourceURL(source?.url);
+  if(n.pages?.length&&url.includes('.pdf'))url+='#page='+n.pages[0];
+  const depth=this.dimension==='3d',context=depth?this.depth?.getSelectionContext?.():null;
+  const graph=this.index.tree.graph,peers=this.scheme==='capri'?sameCodePeers(this.index,this.selected):[];
+  const originNode=this.index.nodes.get(context?.origin?.selected),originPanel=this.depth?.atlas?.panelsById?.get(context?.origin?.panelId);
+  const followed=context?.followedRelationId&&(graph?.relations?.find(r=>r.id===context.followedRelationId)||graph?.mappings?.find(r=>r.id===context.followedRelationId));
+  const originHTML=followed&&originNode?`<aside class="atlas-origin-trail" aria-label="Herkunft des verfolgten Pfads"><span>${h(RELATION_GRAMMAR[followed.type]?.symbol||'↗')} ${h(RELATION_GRAMMAR[followed.type]?.label||'Dokumentierte Beziehung')} verfolgt</span><strong>Von ${h(originNode.code||this.label(originNode))}${originPanel?' · '+h(originPanel.labels?.[this.language]||originPanel.id):''}</strong><button type="button" data-tax-action="back">↶ Herkunft und Ausschnitt wiederherstellen</button></aside>`:'';
+  const path=(context?.path||[]).map(item=>typeof item==='string'?this.depth?.atlas?.occurrences.get(item):item).filter(Boolean);
+  const definition=item=>this.index.nodes.get(item.definitionId||item.definition_id||item.id);
+  const pathHTML=path.length?`<nav class="atlas-breadcrumb" aria-label="Aktueller fachlicher Pfad">${path.map(item=>{
+   const node=definition(item);if(!node)return '';
+   return `<button type="button" data-tax-occurrence="${h(item.id||item.occurrenceId)}" data-tax-definition="${h(node.id)}" title="${h(this.label(node))}">${h(node.code||this.label(node))}</button>`;
+  }).join('<span aria-hidden="true">›</span>')}</nav>`:'';
+  const occurrences=(context?.otherOccurrences||[]).map(item=>typeof item==='string'?this.depth?.atlas?.occurrences.get(item):item).filter(Boolean);
+  const otherHTML=occurrences.length?`<details class="atlas-other-occurrences" open><summary>◇ Gleiche Definition · ${occurrences.length} weitere Vorkommen</summary><p>Alle folgenden Karten verweisen auf dieselbe qualifizierte Klassen-ID.</p><div>${occurrences.map(item=>{
+   const panel=this.depth?.atlas?.panels?.find(p=>p.id===item.panelId),parent=definition(this.depth?.atlas?.occurrences?.get(item.parentOccurrenceId)||{});
+   return `<button type="button" data-tax-occurrence="${h(item.id||item.occurrenceId)}" data-tax-definition="${h(n.id)}">◇ ${h(panel?.labels?.[this.language]||panel?.label||item.panelId)}${parent?' · '+h(parent.code||this.label(parent)):''}</button><button type="button" class="atlas-compare-action" data-tax-compare="${h(n.id)}" data-tax-compare-occurrence="${h(item.id||item.occurrenceId)}">Vorkommen zusammen ansehen</button>`;
+  }).join('')}</div></details>`:'';
+  const peerHTML=peers.length?`<details class="taxonomy-peers"><summary>≋ Gleiches Kürzel · eigenständige Definitionen (${peers.length})</summary><p>Namensgleichheit behauptet keine Gleichwertigkeit. Maßnahmenzuordnungen gelten ausschließlich für ihre qualifizierte Klasse.</p><div>${peers.map(peer=>`<button type="button" data-tax-peer="${h(peer.id)}" title="${h(peer.id)}"><small>${h(peer.namespace)} · Tabelle ${h(peer.table)}</small><span lang="${this.language}"><b>${h(peer.code)}</b> · ${h(this.label(peer))}</span>${this.assigned.has(peer.id)?'<i aria-label="Dieser Maßnahme zugeordnet">●</i>':''}</button>${depth?`<button type="button" class="atlas-compare-action" data-tax-compare="${h(peer.id)}" data-tax-relation="${h(graph?.relations?.find(r=>r.type==='same_code'&&((r.from===n.id&&r.to===peer.id)||(r.to===n.id&&r.from===peer.id)))?.id||'')}">Definitionen vergleichen · ≋ Namensgleichheit</button>`:''}`).join('')}</div></details>`:'';
+  const assignedOptions=[...this.assigned.keys()].filter(id=>id!==this.selected&&this.index.nodes.has(id));
+  const assignedHTML=assignedOptions.length?`<label class="atlas-assigned-picker"><span>Weitere Klassen dieser Maßnahme</span><select data-tax-assigned-select><option value="">${assignedOptions.length} weitere Zuordnungen …</option>${assignedOptions.map(id=>{const node=this.index.nodes.get(id);return `<option value="${h(id)}">● ${h(node.code+' · '+this.label(node))}${node.namespace?' · '+h(node.namespace):''}</option>`;}).join('')}</select></label>`:'';
+  const description=this.mode!=='labels'?n.description?`<div class="atlas-description" lang="${h(n.description_language||'en')}"><span class="tax-meta-label">Originalbeschreibung · ${n.description_language==='de'?'Deutsch':'Englisch'}</span><p>${h(n.description)}</p></div>`:'<p class="tax-no-description">Kein gesonderter Beschreibungstext in der eingebundenen Quelle.</p>':'';
+  const all=this.mode==='all'?`<div class="atlas-definition-metadata">${n.original_label?`<p><span class="tax-meta-label">Originalbezeichnung</span>${h(n.original_label)}</p>`:''}${n.aliases?.length?`<p><span class="tax-meta-label">Aliase · Institut</span>${h(n.aliases.join(' · '))}</p>`:''}${n.action_aliases?.length?`<p><span class="tax-meta-label">Tätigkeitswörter · Institut</span>${h(n.action_aliases.join(' · '))}</p>`:''}${n.members?.length?`<p><span class="tax-meta-label">Dokumentierte Mengenmitglieder</span>${h(n.members.join(', '))}</p>`:''}${n.regio_crosswalk?.length?`<p><span class="tax-meta-label">REGIO-Querverweise</span>${h(n.regio_crosswalk.join(', '))}</p>`:''}${n.pages?.length?`<p><span class="tax-meta-label">Physische PDF-Seiten</span>${h(n.pages.join(', '))}</p>`:''}</div>`:'';
+  const notes=(graph?.notes||[]).filter(note=>(note.definition_ids||note.definitions||[]).includes?.(n.id));
+  const notesHTML=notes.map(note=>`<aside class="atlas-source-note"><strong>Quellenhinweis</strong><p>${h(note.text||note.note||note.message||'')}</p>${sourceEvidenceHTML(graph,note)}</aside>`).join('');
+  const previousScroll=this.footer.scrollTop,sameSelection=this.footer.dataset.selectedId===this.selected;
+  const openDetails=[...this.footer.querySelectorAll("details")].map(details=>details.open);
+  const definitionEvidence=this.scheme==='capri'&&n.table&&graph?.sources?.['annex-table'+n.table]?sourceEvidenceHTML(graph,{source_refs:['annex-table'+n.table],source_locator:`Table ${n.table}: ${n.namespace||''} / ${n.code}`}):'';
+  this.footer.innerHTML=`<div class="atlas-inspector-kicker">${context?.mode==='overview'?'Auswahl im Atlas':'Aktive Auswahl'}${context?.mode==='compare'?' · Vergleich':''}</div>${pathHTML}<div class="taxonomy-selected-title"><strong lang="${this.language}"><span class="atlas-selected-symbol" aria-hidden="true">◆</span> ${h([this.code(n),this.label(n)].filter(Boolean).join(' · '))}</strong>${n.namespace?`<code class="taxonomy-namespace">${h(n.namespace)}</code>`:''}<span>${n.kind==='unverified_group'?'Ungeprüfter Zwischenknoten':n.kind==='class'?'Klasse':'Struktur- oder Abschnittsknoten'}</span></div><code class="atlas-qualified-id" title="Stabile qualifizierte Definition">${h(n.id)}</code>${description}${all}${n.source_note?`<p class="tax-warning">${h(n.source_note)}</p>`:''}${n.label_note?`<p class="tax-warning">${h(n.label_note)}</p>`:''}${notesHTML}<section class="atlas-assignment"><h3>Zuordnung zur Maßnahme</h3><p>${matches.length?`${matches.length} belegte Zuordnung${matches.length===1?'':'en'} in dieser Maßnahme`:n.kind==='class'?'Dieser Maßnahme nicht zugeordnet.':'Dieser Strukturknoten ist keine Maßnahmenzuordnung.'}</p><div class="taxonomy-evidence-controls">${matches.length?`<label><span>Beleg</span><select class="taxonomy-evidence">${matches.map((d,i)=>`<option value="${i}" ${d.fieldId===this.assignmentField?'selected':''}>${h(d.label||d.fieldId)}</option>`).join('')}</select></label><button type="button" data-tax-action="requirement">Zur Auflage</button><button type="button" data-tax-action="pdf">PDF-Beleg</button><button type="button" data-tax-action="json">{ } JSON</button>`:''}</div>${assignedHTML}</section><section class="atlas-definition-source"><h3>Quelle der Taxonomiedefinition</h3>${url?`<a href="${h(url)}" target="_blank" rel="noopener noreferrer">${h(source?.title||'Originaldokumentation')} ↗</a>`:''}${n.pages?.length?`<small>PDF-Seite ${h(n.pages.join(', '))}</small>`:''}${definitionEvidence}</section>${otherHTML}${this.scheme==='capri'?`<section class="atlas-relationship-section"><h3>Belegte Beziehungen</h3>${capriRelationsHTML(this.index,this.selected,{label:node=>this.label(node),interactive:depth})}</section>`:''}${peerHTML}`;
+  if(originHTML)this.footer.insertAdjacentHTML('afterbegin',originHTML);
+  this.footer.dataset.selectedId=this.selected;
+  if(sameSelection)[...this.footer.querySelectorAll("details")].forEach((details,i)=>{if(openDetails[i]!==undefined)details.open=openDetails[i];});
+  this.footer.scrollTop=sameSelection?previousScroll:0;
  }
 
- select(id,{navigate=true,center=true}={}){
+ select(id,{navigate=true,center=true,occurrenceId,animate=true,history=true}={}){
   if(!this.index.nodes.has(id))return;
   this.selected=id;
-  if(this.dimension==='3d'){this.selected=this.depth.select(id,{center})||id;this.updateDepthNav();}
+  if(this.dimension==='3d'){this.selected=this.depth?.select(id,{center,occurrenceId,animate,history})||id;this.updateDepthNav();}
   else{
    for(const el of this.stage.querySelectorAll('[data-tax-node]')){const yes=el.dataset.taxNode===id;el.classList.toggle('selected',yes);el.setAttribute('aria-pressed',String(yes));el.tabIndex=yes?0:-1;}
    this.positionNodes();if(center)this.focus();
@@ -208,23 +309,24 @@ export class TaxonomyDialog{
  }
  navigateTarget(target){const detail=target.dashboardTarget||target;this.lastNavigation=detail;this.callbacks.navigate?.(this.measureId,detail);}
  focus(){
-  if(this.dimension==='3d'){this.depth.focus();return;}
+  if(this.dimension==='3d'){this.depth?.focus({animate:true});return;}
   const box=this.layout?.boxes.get(this.selected);if(!box)return;
   const rect=this.viewport.getBoundingClientRect(),k=Math.min(.9,Math.max(.4,(rect.height-40)/box.h));
   this.view={k,x:rect.width/2-(box.x+box.w/2)*k,y:rect.height/2-(box.y+box.h/2)*k};this.transform();
  }
- fit(){if(this.dimension==='3d'){this.depth.fit();return;}const r=this.viewport.getBoundingClientRect();this.view=fitTransform({x:0,y:0,w:this.layout.width,h:this.layout.height},{w:r.width,h:r.height});this.transform();}
- zoom(factor){if(this.dimension==='3d'){this.depth.zoom(factor);return;}const r=this.viewport.getBoundingClientRect();this.view=zoomTransform(this.view,{x:r.width/2,y:r.height/2},factor);this.transform();}
+ fit(){if(this.dimension==='3d'){this.depth?.fit();return;}const r=this.viewport.getBoundingClientRect();this.view=fitTransform({x:0,y:0,w:this.layout.width,h:this.layout.height},{w:r.width,h:r.height});this.transform();}
+ zoom(factor){if(this.dimension==='3d'){this.depth?.zoom(factor);return;}const r=this.viewport.getBoundingClientRect();this.view=zoomTransform(this.view,{x:r.width/2,y:r.height/2},factor);this.transform();}
  zoomOutput(k){this.el.querySelector('.taxonomy-zoom output').textContent=(k<.01?(k*100).toFixed(1).replace('.',','):Math.round(k*100))+' %';}
  transform(){const {k,x,y}=this.view;this.stage.style.transform=`translate(${x}px, ${y}px) scale(${k})`;this.zoomOutput(k);}
 
  keydown(e){
   if(e.target.closest('input,select,textarea,a'))return;
+  if(this.dimension==='3d'&&e.altKey&&e.key==='ArrowLeft'){e.preventDefault();this.depth?.back();return;}
   if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){
    e.preventDefault();
    if(this.dimension==='3d'){
-    if((e.ctrlKey||e.metaKey)&&['ArrowUp','ArrowDown'].includes(e.key))this.depth.cycle(e.key==='ArrowUp'?1:-1);
-    else this.depth.navigate(e.key);
+    if((e.ctrlKey||e.metaKey)&&['ArrowUp','ArrowDown'].includes(e.key))this.depth?.cycle(e.key==='ArrowUp'?1:-1);
+    else if(this.depth?.navigate(e.key)?.parentChooser)return;
    }else if(e.shiftKey){this.view.x+=e.key==='ArrowLeft'?70:e.key==='ArrowRight'?-70:0;this.view.y+=e.key==='ArrowUp'?70:e.key==='ArrowDown'?-70:0;this.transform();}
    else{
     const node=this.index.nodes.get(this.selected),kids=this.index.children.get(this.selected)||[],siblings=this.index.children.get(node.parent_id)||[],at=siblings.indexOf(this.selected);
@@ -234,7 +336,8 @@ export class TaxonomyDialog{
    this.viewport.focus({preventScroll:true});
   }else if(['+','=','-'].includes(e.key)){e.preventDefault();this.zoom(e.key==='-'?.8:1.25);}
   else if(e.key==='Home'){e.preventDefault();this.focus();}
-  else if(this.dimension==='3d'&&e.key.toLowerCase()==='r'&&!e.ctrlKey&&!e.metaKey){e.preventDefault();this.depth.focus({reset:true});}
+  else if(this.dimension==='3d'&&e.key.toLowerCase()==='r'&&!e.ctrlKey&&!e.metaKey){e.preventDefault();this.depth?.focus({reset:true,animate:true});}
+  else if(this.dimension==='3d'&&e.key.toLowerCase()==='o'&&!e.ctrlKey&&!e.metaKey){e.preventDefault();this.depth?.overview();}
  }
 
  find(){
@@ -253,18 +356,29 @@ export class TaxonomyDialog{
   const language=e.target.closest('[data-tax-language]');if(language){this.setLanguage(language.dataset.taxLanguage);return;}
   const dimension=e.target.closest('[data-tax-dimension]');if(dimension){this.setDimension(dimension.dataset.taxDimension);return;}
   const mode=e.target.closest('[data-tax-mode]');if(mode){this.mode=mode.dataset.taxMode;this.syncControls();this.renderNodes();return;}
+  const occurrence=e.target.closest('[data-tax-occurrence]');if(occurrence){this.select(occurrence.dataset.taxDefinition,{occurrenceId:occurrence.dataset.taxOccurrence,navigate:false});this.viewport.focus({preventScroll:true});return;}
+  const compare=e.target.closest('[data-tax-compare]');if(compare){this.depth?.compare(compare.dataset.taxCompare,{relationId:compare.dataset.taxRelation,occurrenceId:compare.dataset.taxCompareOccurrence});return;}
+  const follow=e.target.closest('[data-tax-follow]');if(follow){this.depth?.followRelation(follow.dataset.taxRelation,follow.dataset.taxFollow);this.viewport.focus({preventScroll:true});return;}
   const peer=e.target.closest('[data-tax-peer]');if(peer){this.select(peer.dataset.taxPeer,{navigate:false});this.viewport.focus({preventScroll:true});return;}
   const node=e.target.closest('[data-tax-node]');if(node){this.select(node.dataset.taxNode);this.viewport.focus({preventScroll:true});return;}
   if(e.target===this.viewport)this.viewport.focus({preventScroll:true});
   const action=e.target.closest('[data-tax-action]')?.dataset.taxAction;
   if(action==='close')this.close();else if(action==='focus')this.focus();else if(action==='fit')this.fit();else if(action==='plus')this.zoom(1.25);else if(action==='minus')this.zoom(.8);else if(action==='find')this.find();
-  else if(action==='reset')this.depth.focus({reset:true});
-  else if(action==='previous-layer'||action==='next-layer'){this.depth.cycle(action==='next-layer'?1:-1);this.viewport.focus({preventScroll:true});}
+  else if(action==='reset')this.depth?.focus({reset:true,animate:true});
+  else if(action==='overview')this.depth?.overview();
+  else if(action==='back')this.depth?.back();
+  else if(action==='touch-rotate'){this.touchRotate=!this.touchRotate;e.target.closest('button').setAttribute('aria-pressed',String(this.touchRotate));}
+  else if(action==='previous-layer'||action==='next-layer'){this.depth?.cycle(action==='next-layer'?1:-1);this.viewport.focus({preventScroll:true});}
   else if(['requirement','pdf','json'].includes(action)){
    const target=this.currentTargets[Number(this.el.querySelector('.taxonomy-evidence')?.value)||0];if(!target)return;
    if(action==='requirement')this.navigateTarget(target);
    else if(action==='pdf'){this.callbacks.openPdf?.(target);this.close();}
    else{this.callbacks.openJson?.(target);this.close();}
   }
+ }
+
+ destroy(){
+  this.destroyed=true;this.dimensionRequest++;this.resizeObserver?.disconnect();this.abort.abort();
+  this.depth?.dispose?.();this.depth=null;this.pointers.clear();this.el.remove();
  }
 }
