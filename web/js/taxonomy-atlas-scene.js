@@ -5,7 +5,6 @@ import {connectionColors,connectionCurve,connectionRibbon,fartherEndpoint} from 
 const COLORS={background:0x101e2b,card:0x294052,structural:0x203748,assigned:0x285981,
  selected:0x765333,path:0x476078,peer:0x486572,edge:0x6c8698,ochre:0xf2bb65,blue:0x70b5ed};
 const TYPES={subclass_of:'hierarchy',subclass:'hierarchy',member_of:'membership',component_of:'aggregate',mapping:'mapping',mapped_to:'mapping',same_code:'same_code'};
-const rad=n=>n*Math.PI/180;
 const keyOf=(width,height)=>`${Math.round(width)}:${Math.round(height)}`;
 
 function roundedShape(width,height,radius=8){
@@ -71,8 +70,8 @@ export class AtlasScene{
   for(const [i,panel]of atlas.panels.entries()){
    const layout=atlas.layouts.get(panel.id);if(!layout)continue;
    const col=i%columns,row=Math.floor(i/columns),scale=Math.min(1,1280/Math.max(1,layout.width),920/Math.max(1,layout.height));
-   const origin=new THREE.Vector3((col-(columns-1)/2)*1700,((rows-1)/2-row)*1320,-col*280-row*100);
-   const rotationY=rad((col-(columns-1)/2)*-3);
+   const origin=new THREE.Vector3((col-(columns-1)/2)*1700,((rows-1)/2-row)*1320,0);
+   const rotationY=0;
    const group=new THREE.Group();group.position.copy(origin);group.rotation.y=rotationY;group.scale.setScalar(scale);this.world.add(group);
    const details=new THREE.Group();group.add(details);
    const backdropWidth=Math.max(layout.width,540/scale),backdropHeight=Math.max(layout.height,480/scale);

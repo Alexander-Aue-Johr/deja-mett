@@ -10,6 +10,14 @@ import {
 
 const registry=JSON.parse(readFileSync(new URL('../data/taxonomies.json',import.meta.url),'utf8'));
 
+test('all classification chapter surfaces share one unrotated depth plane',()=>{
+ for(const scheme of ['jrc','capri','eurostat_animals']){
+  const atlas=buildAtlas(taxonomyIndex(registry,scheme));
+  assert.ok(atlas.panels.length>1);
+  for(const panel of atlas.panels){assert.equal(panel.origin.z,0,panel.id);assert.equal(panel.rotationY,0,panel.id);}
+ }
+});
+
 function serialGeometry(atlas){
  return atlas.panels.map(panel=>({id:panel.id,origin:panel.origin,rotationY:panel.rotationY,
   boxes:[...atlas.layouts.get(panel.id).boxes.values()].map(box=>({id:box.id,definitionId:box.definitionId,

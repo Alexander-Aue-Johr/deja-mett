@@ -172,8 +172,8 @@ export function buildAtlas(index,{width=320,gapX=88,gapY=26,padding=48}={}){
  const ys=[];let y=0;for(const h of heights){ys.push(y+h/2);y+=h+480;}
  atlas.panels.forEach((panel,i)=>{
   const column=i%columns,row=Math.floor(i/columns);
-  panel.origin={x:xs[column]-(x-460)/2,y:(y-480)/2-ys[row],z:-column*170-row*100};
-  panel.rotationY=(column-(columns-1)/2)*-.045;
+  panel.origin={x:xs[column]-(x-460)/2,y:(y-480)/2-ys[row],z:0};
+  panel.rotationY=0;
  });
  return atlas;
 }
