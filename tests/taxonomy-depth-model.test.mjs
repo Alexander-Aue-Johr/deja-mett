@@ -191,7 +191,7 @@ test('JRC arrows follow tiers and the active ancestry remains aligned',()=>{
  assert.equal(navigateDepthNode(jrc,layer,layout,layer.rootId,'ArrowLeft'),layer.rootId);
 });
 
-test('JRC section headings remain above the forest while the three tiers use only three X columns',()=>{
+test('JRC section parents stay left of Tier 1 while the three official tiers keep their columns',()=>{
  for(const layer of jrcLayers){
   const heights=new Map(layer.nodeIds.map((id,i)=>[id,80+(i%4)*50]));
   const layout=layoutDepthLayer(jrc,layer,heights,{focusId:layer.nodeIds.at(-1)});
@@ -206,6 +206,9 @@ test('JRC section headings remain above the forest while the three tiers use onl
    while(parent!==layer.rootId){expectedTier++;parent=jrc.nodes.get(parent).parent_id;}
    assert.equal(b.tier,expectedTier,b.id+' keeps its original tier within the section');
    assert.equal(b.column,expectedTier-1);
+   assert.ok(heading.x+heading.w<b.x,b.id+' stays right of its section parent');
+   const parentBox=layout.boxes.get(b.parent_id);
+   if(parentBox)assert.ok(parentBox.x<b.x,b.id+' has its parent in a column to the left');
    assert.ok(b.column>=0&&b.column<=2,'all existing JRC classes use three columns');
    assert.ok(b.y>=heading.y+heading.h+36,b.id+' is below the fixed section header');
   }

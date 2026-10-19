@@ -80,8 +80,8 @@ export function sameCodePeers(index,id){
 
 /**
  * Cards have a fixed width and their measured, variable heights. JRC keeps all
- * three tiers in columns, with the section heading above the forest rather
- * than in a fourth column. CAPRI presents source groups as compact card grids.
+ * three tiers in columns, with the section parent in its own column to the left.
+ * CAPRI presents source groups as compact card grids.
  * groupColumns can arrange complete CAPRI groups side by side (default: 1).
  */
 export function layoutDepthLayer(index,layer,heights=new Map(),{
@@ -121,7 +121,8 @@ export function layoutDepthLayer(index,layer,heights=new Map(),{
   }
   function place(id,depth,top){
    const {size,span}=sizes.get(id),row=rows.get(depth)||0;rows.set(depth,row+1);
-   box(id,padding+depth*(width+gapX),top+(size-cardHeight(id))/2,depth,row,
+   const columnOffset=layer.kind==='jrc-section'?1:0;
+   box(id,padding+(depth+columnOffset)*(width+gapX),top+(size-cardHeight(id))/2,depth,row,
     {tier:layer.kind==='jrc-section'?depth+1:null});
    slots.set(id,{top,size});let y=top+(size-span)/2;
    for(const child of children(id)){place(child,depth+1,y);y+=sizes.get(child).size+gapY;}
