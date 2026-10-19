@@ -37,7 +37,8 @@ export function animalBounds(object){
 
 /** Single scene; no renderer, sound, locomotion or taxonomic interpretation. */
 export class AtlasAnimalModels{
- constructor(graphics,{onChange,onError}={}){
+ constructor(graphics,{onChange,onError,index}={}){
+  this.index=index;
   this.graphics=graphics;this.onChange=onChange;this.onError=onError;this.instances=new Map();this.pending=new Set();
   this.revision=0;this.animations=true;this.enabled=true;this.disposed=false;this.lastTime=null;
   this.platformGeometry=new THREE.CylinderGeometry(64,68,5,32);
@@ -55,13 +56,13 @@ export class AtlasAnimalModels{
   const nearby=[...this.graphics.occurrences.values()].filter(card=>card.id!==selectedOccurrenceId&&card.panelId===currentPanelId&&isAssigned(card.definitionId))
    .sort((a,b)=>a.local.distanceToSquared(active?.local||new THREE.Vector3())-b.local.distanceToSquared(active?.local||new THREE.Vector3()));
   const candidates=[active,...nearby]
-   .filter(card=>card&&card.panelId===currentPanelId&&animalIllustration(card.definitionId));
+   .filter(card=>card&&card.panelId===currentPanelId&&animalIllustration(card.definitionId,this.index));
   const unique=new Set(),selected=candidates.filter(card=>{if(unique.has(card.definitionId))return false;unique.add(card.definitionId);return true;}).slice(0,ANIMAL_MODEL_LIMIT);
   const wanted=new Set(selected.map(card=>card.id));
   for(const [id,instance]of this.instances)if(!wanted.has(id)){this.release(instance);this.instances.delete(id);}
   await Promise.allSettled(selected.map(async card=>{
    if(this.instances.has(card.id))return;
-   const descriptor=animalIllustration(card.definitionId);this.pending.add(card.id);
+   const descriptor=animalIllustration(card.definitionId,this.index);this.pending.add(card.id);
    try{
     const source=await loadAnimalSource(descriptor);
     if(this.disposed||revision!==this.revision||!this.enabled)return;

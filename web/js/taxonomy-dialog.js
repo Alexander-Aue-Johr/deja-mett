@@ -234,7 +234,7 @@ export class TaxonomyDialog{
  nodeHTML(n,occurrence=null){
   const label=this.label(n),metadata=this.mode==='all',selected=n.id===this.selected,assigned=this.assigned.has(n.id),parts=[];
   const animal=this.scheme==='eurostat_animals',count=animal?this.callbacks.counts?.(this.scheme,n.id):null;
-  const illustration=animal&&this.animalPreferences.models?animalIllustration(n.id):null;
+  const illustration=animal&&this.animalPreferences.models?animalIllustration(n.id,this.index):null;
   if(this.mode!=='labels'&&n.description)parts.push(`<div class="tax-description" lang="${h(n.description_language||'en')}"><span class="tax-meta-label" lang="de">Originalbeschreibung · ${n.description_language==='de'?'Deutsch':'Englisch'}${n.description_kind==='source_excerpt'?' · Auszug':''}</span>${h(n.description)}</div>`);
   if(this.mode!=='labels'&&n.kind==='class'&&!n.description)parts.push('<div class="tax-no-description">Kein gesonderter Beschreibungstext in der eingebundenen Quelle.</div>');
   if(metadata){
@@ -374,7 +374,7 @@ export class TaxonomyDialog{
    const target=matches.find(item=>item.fieldId===this.assignmentField)||matches[0],count=this.callbacks.counts?.(this.scheme,n.id);
    const targetContext=target?.contextText||target?.context,animalContext=target?.animalContext||{};
    const qualification=target?.qualifier||animalContext.qualification;
-   const illustration=animalIllustration(n.id);
+   const illustration=animalIllustration(n.id,this.index);
    const contextHTML=target?`<aside class="animal-assertion-context"><strong>${h(animalContext.mention||target.label||'Belegter Tierbezug')}</strong>${targetContext?`<p>${h(typeof targetContext==='string'?targetContext:JSON.stringify(targetContext))}</p>`:''}${qualification?`<p>${h(qualification)}</p>`:''}</aside>`:'';
    this.footer.querySelector('.atlas-assignment').insertAdjacentHTML('beforeend',contextHTML);
    if(n.kind==='class'&&Number.isFinite(count))this.footer.querySelector('.taxonomy-selected-title').insertAdjacentHTML('afterend',`<p class="animal-class-total">${count} ${this.language==='en'?'measures with direct class assignment':'Maßnahmen mit direkter Klassenzuordnung'} · ${h(this.index.tree.taxonomy_version||this.index.tree.version||'')}</p>`);

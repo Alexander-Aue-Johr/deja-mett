@@ -22,8 +22,9 @@ denselben GLBs erzeugt.
 
 Alle vier Dateien besitzen ein Skelett und getrennte Clips `idle`, `attack`,
 `dead` und `walk`. Die Oberfläche spielt ausschließlich `idle`. Ihre Zuordnung
-zu Klassen steht in `web/js/animal-illustrations.js`; Gruppen oder spezifische
-Unterklassen erhalten nicht automatisch dasselbe Modell.
+zu Klassen steht in `web/js/animal-illustrations.js`. Unterklassen ohne eigenes
+Modell übernehmen die Illustration der nächsten belegten Oberklasse.
+Gruppenzugehörigkeiten und statistische Bestandteile übertragen kein Modell.
 
 `taxonomy-animal-models.js` lädt die lokalen GLBs bei Bedarf und verwendet
 den vorhandenen Atlas-Renderer. Höchstens drei sichtbare Modelle bewegen sich

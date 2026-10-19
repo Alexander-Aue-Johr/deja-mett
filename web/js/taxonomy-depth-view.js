@@ -140,7 +140,7 @@ export class TaxonomyDepthView{
    if(!this.animals){
     const {AtlasAnimalModels}=await import('./taxonomy-animal-models.js');
     if(request!==this.animalRequest||this.host.hidden||graphics!==this.graphics)return;
-    this.animals=new AtlasAnimalModels(graphics,{onChange:()=>this.requestRender({labels:false}),onError:(error,descriptor)=>this.callbacks.onAnimalError?.(error,descriptor)});
+    this.animals=new AtlasAnimalModels(graphics,{index:this.index,onChange:()=>this.requestRender({labels:false}),onError:(error,descriptor)=>this.callbacks.onAnimalError?.(error,descriptor)});
    }
    this.animals.setOptions({...this.animalPreferences,reducedMotion:!!this.motion?.matches});
    await this.animals.sync({selectedOccurrenceId:this.selectedOccurrenceId,currentPanelId:this.current?.id,
@@ -225,7 +225,7 @@ export class TaxonomyDepthView{
   const entry=card.entry,{width,height}=this.viewportSize();
   this.rig.setScale(entry.scale);
   const minimumCardPixels=Math.min(280,width*.68),availableWidth=Math.max(100,width-64);
-  const modelBay=this.atlas.scheme==='eurostat_animals'&&this.animalPreferences.models&&animalIllustration(card.definitionId)?180:0;
+  const modelBay=this.atlas.scheme==='eurostat_animals'&&this.animalPreferences.models&&animalIllustration(card.definitionId,this.index)?180:0;
   let left=card.box.x,right=card.box.x+card.box.w+modelBay;
   // Include as much of the real ancestry spine as fits with readable cards.
   // A distant parent's Y position never causes a huge vertical zoom-out.
