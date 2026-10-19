@@ -28,7 +28,9 @@ test('new camera input immediately replaces the current transition at its render
  const first=rig.transition;rig.tick(first.start+250);const midpoint=rig.snapshot();
  rig.set({targetX:-200,distance:700},{animate:true});
  assert.notEqual(rig.transition,first);close(rig.transition.from.targetX,midpoint.targetX);
- rig.tick(rig.transition.start+500);assert.equal(rig.transition,null);close(rig.state.targetX,-200);
+ // Move past the endpoint: subtracting fractional performance timestamps can
+ // leave an exact-duration sample infinitesimally short of completion.
+ rig.tick(rig.transition.start+rig.transition.duration+1);assert.equal(rig.transition,null);close(rig.state.targetX,-200);
 });
 
 test('reduced motion is immediate and dragging is absolute from the gesture start',()=>{
