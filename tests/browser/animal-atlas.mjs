@@ -140,6 +140,25 @@ const state=()=>page.evaluate(()=>({id:__atlas.selected,measureId:__atlas.measur
   assert.ok(found,'No substituted test data: K10 must exist with both actual assertion classes');await openAnimal('eurostat:animals:A4100',found.id);await dimension('2d');assert.ok(await page.locator('.animal-assertion-context').innerText().then(s=>s.length>40));assert.ok(await page.locator('[data-tax-action="pdf"]').isVisible());assert.ok(await page.locator('[data-tax-action="json"]').isVisible());await screenshot('eurostat-animals-2d-k10');
   await dimension('3d');await waitModel();await screenshot('eurostat-animals-3d-k10');await page.locator('[data-tax-action="overview"]').click();await settled();await screenshot('eurostat-animals-3d-overview');return found;
  });
+ await check('CAPRI direct bands expose alternative parents and navigate to their far endpoint',async()=>{
+  await page.evaluate(()=>__atlas.open({scheme:'capri',id:'capri:supply_activity:CITR'}));await settled();
+  assert.ok(await page.evaluate(()=>__atlas.depth.graphics.bridges.some(b=>b.id.startsWith('parent-path:')&&b.targetId.endsWith(':FRU'))));
+  const point=await page.evaluate(()=>{
+   const d=__atlas.depth,g=d.graphics,r=d.host.getBoundingClientRect();
+   for(const bridge of g.bridges)for(const segment of bridge.segments)for(const p of segment.points.slice(5,-5)){
+    const q=g.project(p,d.rig.camera,g.width,g.height);
+    if(!q.visible||q.x<20||q.y<20||q.x>g.width-20||q.y>g.height-20)continue;
+    if(document.elementFromPoint(r.x+q.x,r.y+q.y)!==g.renderer.domElement||g.pick(q,d.rig.camera,g.width,g.height)?.kind==='card')continue;
+    const hit=g.bridgeAt(q,d.rig.camera,g.width,g.height);
+    if(hit&&hit.targetOccurrenceId!==d.selectedOccurrenceId)return {x:r.x+q.x,y:r.y+q.y,target:hit.targetOccurrenceId};
+   }
+   return null;
+  });
+  assert.ok(point,'An unobstructed band must be available');await page.mouse.move(point.x,point.y);
+  await page.waitForFunction(()=>!!document.querySelector('.atlas-bridge-tooltip:not([hidden])'));
+  await page.mouse.click(point.x,point.y);await page.waitForFunction(target=>__atlas.depth.selectedOccurrenceId===target,point.target);await settled();
+  assert.ok(await page.evaluate(()=>__atlas.depth.graphics.bridges.every(b=>!b.participants)));
+ });
  await check('No external runtime downloads are needed for taxonomy, labels, models or licenses',async()=>{assert.deepEqual(report.externalRequests,[]);return {localModelRequests:observed.filter(url=>/\/animals\/.*\.(glb|png)$/.test(url)),externalRequests:0}});
  await check('No uncaught JavaScript errors were raised by the tested dashboard',async()=>{assert.deepEqual(report.pageErrors,[])});
 }

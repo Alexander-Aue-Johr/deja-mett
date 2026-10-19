@@ -1,5 +1,6 @@
 import * as THREE from '../vendor/three/three.module.min.js';
 import {segmentDistance} from './atlas-label-layout.js';
+import {connectionColors,connectionCurve,connectionRibbon,fartherEndpoint} from './atlas-connections.js';
 
 const COLORS={background:0x101e2b,card:0x294052,structural:0x203748,assigned:0x285981,
  selected:0x765333,path:0x476078,peer:0x486572,edge:0x6c8698,ochre:0xf2bb65,blue:0x70b5ed};
@@ -150,17 +151,18 @@ export class AtlasScene{
   const buckets=new Map();
   for(const edge of entry.layout.edges||[]){
    const from=entry.layout.boxes.get(edge.from),to=entry.layout.boxes.get(edge.to);if(!from||!to)continue;
-   const kind=relationKind(edge.type||edge.kind),positions=buckets.get(kind)||[];
+   const kind=edge.type||edge.kind||'subclass_of',positions=buckets.get(kind)||[];
    const a=this.localPoint(entry,from,1),b=this.localPoint(entry,to,-1),middle=(a.x+b.x)/2;
    const curve=new THREE.CubicBezierCurve3(a,new THREE.Vector3(middle,a.y,-2),new THREE.Vector3(middle,b.y,-2),b);
-   const pts=curve.getPoints(14);for(let i=1;i<pts.length;i++)positions.push(...pts[i-1].toArray(),...pts[i].toArray());
+   positions.push(curve.getPoints(20));
    buckets.set(kind,positions);entry.edgeMap.set(edge.id||`${edge.from}:${edge.to}`,{edge,curve});
   }
   for(const [kind,positions]of buckets){
-   const geometry=this.geometry(new THREE.BufferGeometry());geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
-   const dashed=['membership','same_code','organisation'].includes(kind);
-   const material=this.material(dashed?new THREE.LineDashedMaterial({color:COLORS.edge,transparent:true,opacity:.4,dashSize:kind==='same_code'?3:8,gapSize:6}):new THREE.LineBasicMaterial({color:COLORS.edge,transparent:true,opacity:kind==='aggregate'?.6:.45}));
-   const object=new THREE.LineSegments(geometry,material);if(dashed)object.computeLineDistances();entry.details.add(object);entry.edgeObjects.push(object);
+   const ribbon=connectionRibbon(positions,connectionColors[kind]||COLORS.edge);
+   this.geometry(ribbon.geometry);this.material(ribbon.material);this.material(ribbon.innerMaterial);
+   ribbon.material.uniforms.width.value=5;ribbon.material.uniforms.opacity.value=.16;
+   ribbon.innerMaterial.uniforms.width.value=1.4;ribbon.innerMaterial.uniforms.opacity.value=.55;
+   entry.details.add(ribbon.band,ribbon.inner);entry.edgeObjects.push(ribbon);
   }
  }
  buildGroups(entry){
@@ -248,50 +250,39 @@ export class AtlasScene{
   }
  }
  setBridges(specifications=[]){
-  this.clearTransient(this.bridgeGroup);this.bridges=[];this.hoveredBridge=null;
+  this.clearTransient(this.bridgeGroup);this.bridges=[];this.hoveredBridge=null;this.hoverKey=null;
+  this.localHoverGroup=new THREE.Group();this.bridgeGroup.add(this.localHoverGroup);this.localHover=[];
   for(const specification of specifications){
    const segments=[];
-   const {id,from,to,type='mapping',directed=false}=specification;
-   const kind=relationKind(type),color=kind==='same_code'?0x91a0a9:kind==='aggregate'?0xe2bd82:0x88c1e7;
-   const participants=(specification.participants||[]).map(oid=>({oid,point:this.worldPoint(oid)})).filter(value=>value.point);
-   const drawCurve=(a,b,{arrow=directed,lift=null}={})=>{
-    const span=a.distanceTo(b),rise=lift??Math.max(85,Math.min(550,span*.22));
-    const along=new THREE.Vector3().subVectors(b,a).multiplyScalar(.25),liftVector=new THREE.Vector3(0,0,rise);
-    const curve=new THREE.CubicBezierCurve3(a,a.clone().add(along).add(liftVector),b.clone().sub(along).add(liftVector),b);
-    const points=curve.getPoints(72),geometry=new THREE.BufferGeometry().setFromPoints(points);
-    const dashed=['same_code','membership','mapping'].includes(kind);
-    const material=dashed?new THREE.LineDashedMaterial({color,transparent:true,opacity:kind==='same_code'?.5:.9,dashSize:kind==='same_code'?9:22,gapSize:kind==='same_code'?18:10}):new THREE.LineBasicMaterial({color,transparent:true,opacity:.86});
-    const line=new THREE.Line(geometry,material);if(dashed)line.computeLineDistances();line.userData={kind:'bridge',relationId:id};this.bridgeGroup.add(line);
-    const halo=new THREE.Mesh(new THREE.TubeGeometry(curve,72,.18,6,false),
-     new THREE.MeshBasicMaterial({color,transparent:true,opacity:.08,depthWrite:false}));
-    this.bridgeGroup.add(halo);
+   const {from,to,type='mapping',directed=false}=specification;
+   const color=connectionColors[type]||0x88c1e7;
+   const drawCurve=(a,b,{arrow=directed}={})=>{
+    const span=a.distanceTo(b),curve=connectionCurve(a,b);
+    const points=curve.getPoints(72);
+    const ribbon=connectionRibbon(points,color),halo=ribbon.band;
+    this.bridgeGroup.add(ribbon.band,ribbon.inner);
     if(arrow){
      const tangent=curve.getTangent(.84),position=curve.getPoint(.84),cone=new THREE.Mesh(new THREE.ConeGeometry(Math.min(10,span*.009),Math.min(26,span*.022),5),new THREE.MeshBasicMaterial({color}));
      cone.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),tangent);cone.position.copy(position);this.bridgeGroup.add(cone);
     }
-    const segment={curve,line,halo,points,color,opacity:material.opacity};segments.push(segment);return segment;
+    const segment={curve,line:ribbon.inner,halo,points,color,ribbon};segments.push(segment);return segment;
    };
-   if(participants.length>1){
-    // A mapping row is a single contextual hub. Legs have no asserted direction
-    // and never fabricate pairwise equivalence or a chain between table columns.
-    const hub=participants.reduce((sum,value)=>sum.add(value.point),new THREE.Vector3()).divideScalar(participants.length);
-    hub.z=Math.max(...participants.map(value=>value.point.z))+Math.min(650,Math.max(130,participants[0].point.distanceTo(participants.at(-1).point)*.18));
-    const lines=participants.map(value=>Object.assign(drawCurve(this.cardBoundaryPoint(value.oid,hub),hub,{arrow:false,lift:25}),{occurrenceId:value.oid}));
-    const marker=new THREE.Mesh(new THREE.OctahedronGeometry(15,0),new THREE.MeshStandardMaterial({color,roughness:.45,metalness:.35,emissive:color,emissiveIntensity:.2}));
-    marker.position.copy(hub);this.bridgeGroup.add(marker);
-    this.bridges.push({...specification,position:hub,curve:lines[0].curve,line:lines[0].line,lines:lines.map(value=>value.line),segments});
-   }else{
-    const fromCenter=this.worldPoint(from),toCenter=this.worldPoint(to);if(!fromCenter||!toCenter||from===to)continue;
-    const a=this.cardBoundaryPoint(from,toCenter),b=this.cardBoundaryPoint(to,fromCenter);
-    const {curve,line}=drawCurve(a,b);this.bridges.push({...specification,curve,position:curve.getPoint(.5),line,segments});
-   }
+   const fromCenter=this.worldPoint(from),toCenter=this.worldPoint(to);if(!fromCenter||!toCenter||from===to)continue;
+   const a=this.cardBoundaryPoint(from,toCenter),b=this.cardBoundaryPoint(to,fromCenter);
+   const {curve,line}=drawCurve(a,b);this.bridges.push({...specification,curve,position:curve.getPoint(.5),line,segments});
   }
  }
 
  bridgeAt(pointer,camera,width,height){
   let nearest=null,distance=10;
   const hit=this.pick(pointer,camera,width,height);
-  for(const bridge of this.bridges||[])for(const segment of bridge.segments){
+  const entry=this.panels.get(hit?.panelId);
+  if(entry&&!entry.localConnections)entry.localConnections=[...entry.edgeMap].map(([id,{edge,curve}])=>({
+   id:`local:${id}`,from:edge.from,to:edge.to,type:edge.type||edge.kind,caption:'Übergeordneter Pfad',
+   segments:[{points:curve.getPoints(24).map(point=>entry.group.localToWorld(point))}],local:true,
+  }));
+  const connections=[...(this.bridges||[]),...(entry?.localConnections||[])];
+  for(const bridge of connections)for(const segment of bridge.segments){
    const projected=segment.points.map(point=>this.project(point,camera,width,height));
    for(let i=1;i<projected.length;i++){
     if(!projected[i-1].visible||!projected[i].visible)continue;
@@ -299,22 +290,47 @@ export class AtlasScene{
     if(candidate>=distance)continue;
     const world=segment.points[i];
     if(hit&&hit.distance+3<camera.position.distanceTo(world))continue;
-    distance=candidate;nearest={bridge,segment};
+    const from=this.project(this.worldPoint(bridge.from),camera,width,height),to=this.project(this.worldPoint(bridge.to),camera,width,height);
+    const endpoint=fartherEndpoint(pointer,from,to);
+    distance=candidate;nearest={bridge,segment,targetOccurrenceId:bridge[endpoint],direction:endpoint==='to'?1:-1};
    }
   }
   return nearest;
  }
- highlightBridge(id){
-  if(this.hoveredBridge===id)return false;
-  this.hoveredBridge=id;
+ highlightBridge(id,direction=1,occurrenceId=null){
+  const key=`${id||''}:${direction}:${occurrenceId||''}`;
+  if(this.hoverKey===key)return false;
+  this.hoverKey=key;this.hoveredBridge=id;this.hoveredOccurrence=occurrenceId;
+  this.clearTransient(this.localHoverGroup);this.localHover=[];
+  const card=this.occurrences.get(occurrenceId);
+  if(card)for(const {edge,curve}of card.entry.edgeMap.values()){
+   if(edge.from!==occurrenceId&&edge.to!==occurrenceId)continue;
+   const points=curve.getPoints(48).map(point=>card.entry.group.localToWorld(point));
+   const ribbon=connectionRibbon(points,connectionColors[edge.type||edge.kind]||0x81d3b2);
+   this.localHoverGroup.add(ribbon.band,ribbon.inner);this.localHover.push({ribbon,flow:edge.from===occurrenceId?1:-1});
+  }
+  if(id?.startsWith('local:')){
+   const link=[...this.panels.values()].flatMap(entry=>entry.localConnections||[]).find(link=>link.id===id);
+   if(link){const ribbon=connectionRibbon(link.segments[0].points,connectionColors[link.type]||0x81d3b2);
+    this.localHoverGroup.add(ribbon.band,ribbon.inner);this.localHover.push({ribbon,flow:direction});}
+  }
   for(const bridge of this.bridges||[])for(const segment of bridge.segments){
-   const active=bridge.id===id;
-   segment.line.material.color.setHex(active?0xffd68f:segment.color);
-   segment.line.material.opacity=active?1:segment.opacity;
-   segment.halo.material.color.setHex(active?0xf6c779:segment.color);
-   segment.halo.material.opacity=active?.22:.08;
+   const active=bridge.id===id||!!occurrenceId&&[bridge.from,bridge.to].includes(occurrenceId);
+   segment.flow=active?(occurrenceId?(bridge.from===occurrenceId?1:-1):direction):0;
+   segment.ribbon.material.uniforms.opacity.value=active?.5:.24;
   }
   return true;
+ }
+ animateConnections(time,animate=true){
+  let moving=false;
+  for(const entry of this.panels.values())for(const ribbon of entry.edgeObjects)
+   for(const material of [ribbon.material,ribbon.innerMaterial])material.uniforms.resolution.value.set(this.width,this.height);
+  for(const segment of [...(this.bridges||[]).flatMap(bridge=>bridge.segments),...(this.localHover||[])]){
+   for(const material of [segment.ribbon.material,segment.ribbon.innerMaterial])material.uniforms.resolution.value.set(this.width,this.height);
+   segment.ribbon.innerMaterial.uniforms.offset.value=animate&&segment.flow?-time*.045*segment.flow:0;
+   moving||=animate&&!!segment.flow;
+  }
+  return moving;
  }
 
  pulse(time){for(const {material,base}of this.pulseMaterials||[])material.opacity=base*(.8+.2*Math.sin(time/700));}

@@ -1,5 +1,5 @@
 import * as THREE from '../vendor/three/three.module.min.js';
-import {buildAtlas,occurrenceForDefinition,pathForOccurrence,navigateAtlas,relatedRelations,atlasRelationParticipants,atlasRelationText,relationOccurrences} from './taxonomy-atlas-model.js';
+import {buildAtlas,occurrenceForDefinition,pathForOccurrence,parentOptionsForOccurrence,navigateAtlas,relatedRelations,atlasRelationParticipants,atlasRelationText,relationOccurrences} from './taxonomy-atlas-model.js';
 import {AtlasScene} from './taxonomy-atlas-scene.js';
 import {AtlasCameraRig,ATLAS_CAMERA_FOV} from './taxonomy-atlas-camera.js';
 import {AtlasLabels} from './taxonomy-atlas-labels.js';
@@ -41,13 +41,18 @@ export class TaxonomyDepthView{
   this.host.addEventListener('pointermove',event=>{
    if(!event.buttons)this.pointerStart=null;
    if(this.pointerStart&&this.pointerStart.id===event.pointerId&&Math.hypot(event.clientX-this.pointerStart.x,event.clientY-this.pointerStart.y)>4)this.pointerStart.moved=true;
-   if(this.pointerStart?.moved||event.target!==this.graphics?.renderer.domElement){this.clearBridgeHover();return;}
+   if(this.pointerStart?.moved){this.clearBridgeHover();return;}
+   const label=event.target.closest('[data-occurrence-id]');
+   if(label){this.labels.hideBridgeTooltip();if(this.graphics.highlightBridge(null,1,label.dataset.occurrenceId))this.requestRender({labels:false});return;}
+   if(event.target!==this.graphics?.renderer.domElement){this.clearBridgeHover();return;}
    const rect=this.host.getBoundingClientRect();this.hoverPointer={x:event.clientX-rect.left,y:event.clientY-rect.top};
    if(!this.hoverFrame)this.hoverFrame=requestAnimationFrame(()=>{
     this.hoverFrame=null;if(this.host.hidden||!this.graphics||!this.rig)return;
+    const card=this.graphics.pick(this.hoverPointer,this.rig.camera,this.graphics.width,this.graphics.height);
+    if(card?.kind==='card'){this.labels.hideBridgeTooltip();if(this.graphics.highlightBridge(null,1,card.occurrenceId))this.requestRender({labels:false});return;}
     const hit=this.graphics.bridgeAt(this.hoverPointer,this.rig.camera,this.graphics.width,this.graphics.height);
     this.labels.showBridgeTooltip(hit,this.hoverPointer);
-    if(this.graphics.highlightBridge(hit?.bridge.id||null))this.requestRender({labels:false});
+    if(this.graphics.highlightBridge(hit?.bridge.id||null,hit?.direction||1))this.requestRender({labels:false});
    });
   },options);
   this.host.addEventListener('pointerleave',()=>this.clearBridgeHover(),options);
@@ -180,6 +185,11 @@ export class TaxonomyDepthView{
   if(this.mode==='overview')return [];
   const specifications=[],records=relatedRelations(this.atlas,this.selected);
   const en=this.language==='en';
+  for(const parent of parentOptionsForOccurrence(this.atlas,this.selectedOccurrenceId).filter(value=>!value.current)){
+   specifications.push({id:`parent-path:${parent.occurrenceId}`,from:this.selectedOccurrenceId,to:parent.occurrenceId,
+    type:'member_of',caption:en?'Alternative parent path':'Weiterer Elternpfad',targetId:parent.definitionId,
+    targetOccurrenceId:parent.occurrenceId,explanation:en?'Documented parent membership':'Belegte übergeordnete Mitgliedschaft'});
+  }
   if(this.mode==='compare'&&this.comparisonIdentity){
    return this.comparisonIds.filter(id=>id!==this.selectedOccurrenceId).map(id=>({
     id:`occurrence:${id}`,from:this.selectedOccurrenceId,to:id,type:'occurrence',directed:false,targetId:this.selected,
@@ -203,13 +213,15 @@ export class TaxonomyDepthView{
    const base={id:relation.id,type:relation.type,caption,explanation:`${statement}${relation.context?'\n'+(typeof relation.context==='string'?relation.context:JSON.stringify(relation.context)):''}${sourceNames?'\n'+sourceNames:''}`,
     targetId:other.definitionId,sourceRefs:relation.source_refs||[],relation};
    if(relation.participants){
-    specifications.push({...base,participants:participants.map(value=>value.id),from:this.selectedOccurrenceId,to:other.id,directed:false});
+    for(const target of participants.filter(value=>value.id!==this.selectedOccurrenceId))
+     specifications.push({...base,id:`${relation.id}:${target.id}`,from:this.selectedOccurrenceId,to:target.id,
+      targetId:target.definitionId,targetOccurrenceId:target.id,directed:false,
+      caption:en?'Shared mapping context':'Gemeinsamer Zuordnungskontext'});
    }else{
     const from=participants.find(value=>value.definitionId===relation.from),to=participants.find(value=>value.definitionId===relation.to);
     if(from&&to)specifications.push({...base,from:from.id,to:to.id,
      directed:relation.type!=='same_code'&&['forward','directed','source_to_target'].includes(relation.direction)});
    }
-   if(specifications.length>=8)break;
   }
   // Repeated occurrences share exact identity; this is display linkage only.
   if(this.mode==='compare'&&!specifications.length){
@@ -336,7 +348,11 @@ export class TaxonomyDepthView{
   const rect=this.viewport.getBoundingClientRect(),point={x:event.clientX-rect.left,y:event.clientY-rect.top};
   const hit=this.graphics.pick(point,this.rig.camera,rect.width,rect.height);
   if(hit?.kind==='card')this.chooseOccurrence(hit.occurrenceId);
-  else if(hit?.kind==='panel')this.goToLayer(hit.panelId);
+  else{
+   const connection=this.graphics.bridgeAt(point,this.rig.camera,rect.width,rect.height);
+   if(connection)this.chooseOccurrence(connection.targetOccurrenceId);
+   else if(hit?.kind==='panel')this.goToLayer(hit.panelId);
+  }
   event.stopPropagation();
  }
  requestRender({labels=true}={}){
@@ -355,9 +371,10 @@ export class TaxonomyDepthView{
   const wasAnimating=!!this.rig.transition,animating=this.rig.tick(time);
   if(wasAnimating||this.labelsDirty)this.animalViewportDirty=true;
   const animalAnimating=this.animals?.tick(time,this.rig.camera)||false;
+  const connectionAnimating=this.graphics.animateConnections(time,!this.motion?.matches);
   const pulse=!this.motion?.matches&&this.mode!=='overview'&&this.quality!=='low';
   if(pulse)this.graphics.pulse(time);
-  if(this.dirty||wasAnimating||pulse||animalAnimating){
+  if(this.dirty||wasAnimating||pulse||animalAnimating||connectionAnimating){
    this.graphics.render(this.rig.camera);
    const locatorRect=this.graphics.locatorRect();
    if(this.locator){
@@ -371,7 +388,7 @@ export class TaxonomyDepthView{
    this.dirty=false;
   }
   if(animating)this.animationFrame=requestAnimationFrame(next=>this.draw(next));
-  else if(animalAnimating||pulse)this.pulseTimer=setTimeout(()=>this.requestRender({labels:false}),animalAnimating?33:65);
+  else if(animalAnimating||pulse||connectionAnimating)this.pulseTimer=setTimeout(()=>this.requestRender({labels:false}),animalAnimating||connectionAnimating?33:65);
  }
  dispose(){
   this.hide();this.abort.abort();this.observer?.disconnect();this.intersection?.disconnect();

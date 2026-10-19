@@ -239,6 +239,7 @@ export class AtlasLabels{
   if(!this.scene)return;
   const {bridge,segment}=hit,scene=this.scene;
   let ids=bridge.participants||[bridge.from,bridge.to];
+  if(hit.targetOccurrenceId)ids=[hit.targetOccurrenceId];
   if(segment.occurrenceId&&segment.occurrenceId!==scene.selectedOccurrenceId)ids=[segment.occurrenceId];
   const targets=ids.filter(id=>id!==scene.selectedOccurrenceId).map(id=>scene.occurrences.get(id)).filter(Boolean);
   if(!this.tooltip){
@@ -246,6 +247,7 @@ export class AtlasLabels{
    this.layer.append(this.tooltip);
   }
   const title=text('strong','',bridge.caption||bridge.type),children=[title];
+  children.push(text('small','',this.language==='en'?'Moving dashes indicate the navigation destination.':'Der Strichlauf zeigt das Navigationsziel.'));
   for(const target of targets.slice(0,3)){
    const panel=scene.atlas.panelsById.get(target.panelId),node=scene.atlas.index.nodes.get(target.definitionId);
    children.push(text('span','atlas-bridge-destination',panel?.labels?.[this.language]||panel?.labels?.de||''));

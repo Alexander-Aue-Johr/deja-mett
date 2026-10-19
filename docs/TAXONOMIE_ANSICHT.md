@@ -153,7 +153,7 @@ Pfad zusätzlich zur Definitions-ID.
 | `member_of` | **∈**, gestrichelte Verbindungen und gemeinsame Gruppenräume: „ist Mitglied dieser Gruppe“ |
 | `component_of` | **Σ**, verzweigende Zusammensetzung: „ist Bestandteil dieses Aggregats“ |
 | `mapped_to` | **⇢**, gerichtete Brücke: „wird dieser Kategorie zugeordnet“ |
-| Mehrstellige Mappingzeile | **⇢**, ein gemeinsamer Verbindungsknoten mit den beteiligten Rollen; keine Eltern-Kind-Kette zwischen den Zielspalten |
+| Mehrstellige Mappingzeile | Direkte Bögen von der betrachteten Klasse zu den weiteren Teilnehmern, mit gemeinsamem Quellenkontext; keine Gleichsetzung der Teilnehmer |
 | `produces` / `uses` | **→** beziehungsweise **↦**, beschriftete Beziehungen im ausdrücklich angegebenen Modellkontext |
 | `same_code` | **≋**, zurückhaltende, ungerichtete Verbindung und eigener Hinweis: „verwendet dasselbe Kürzel; Bedeutung separat prüfen“ |
 | Weitere Vorkommen derselben Definition | Eigener Vorkommenshinweis und bei Vergleich eine ungerichtete Darstellungsverbindung; die Definitions-ID bleibt identisch |
@@ -167,11 +167,14 @@ Hover und Auswahl nennen den Zusammenhang und seine konkreten Endpunkte.
 Der Quellenbeleg nennt die Originalseite, die Fundstelle, den verfügbaren
 Dokumentationsstand und Hinweise auf Unklarheiten. Eine gerichtete Brücke
 wird nur für eine entsprechend dokumentierte Richtung verwendet. Es gibt
-keinen wandernden Effekt, der bei einer ungerichteten Beziehung eine
-fachliche Richtung suggeriert.
+eine gestrichelte Innenlinie auf einem breiteren Band. Beim Hover läuft sie
+zum weiter entfernten Ende, beim Kartenhover von der Karte weg. Diese Bewegung
+zeigt das Navigationsziel, keine zusätzliche fachliche Richtung. Ein Klick auf
+das Band aktiviert das weiter entfernte Ende. Alternative belegte Elternpfade
+sind ebenfalls als direkte Bögen sichtbar.
 
 Im Überblick erscheinen keine einzelnen CAPRI-Querverbindungen. Die
-Arbeitsansicht zeigt eine begrenzte Auswahl relevanter Brücken; der
+Arbeitsansicht zeigt die zur aktiven Klasse gehörenden Brücken; der
 Detailbereich bietet sämtliche zur Definition hinterlegten Beziehungen.
 Ein bewusst geöffneter Vergleich zeigt die Teilnehmer des gewählten
 Beziehungsdatensatzes. Mappingzeilen behalten dabei ihren gemeinsamen
