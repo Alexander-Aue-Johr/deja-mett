@@ -356,6 +356,58 @@ class ClassificationContextTests(unittest.TestCase):
             'id': 'unrelated', 'evidence': {'quote': 'Nicht zugeordnet: NC 777.'}})
         self.assertNotIn('777', record(data)['land_use_codes'])
 
+    def test_nc_tokens_follow_the_bound_part_fact_not_the_whole_pdf_paragraph(self):
+        data = sample()
+        data['annotations'][0]['quote'] = (
+            'Sommerweiden für Wanderschafe (NC 460). '
+            'Andere Nutzungen: NC 441, 451–455. Hopfen: NC 856.')
+        fact = data['requirements'][0]['structured']['facts'][0]
+        fact['evidence']['quote'] = 'Sommerweiden für Wanderschafe (NC 460).'
+        self.assertEqual(['460'], record(data)['land_use_codes'])
+        # A reviewed sheep subfact without an individual code binding must not
+        # acquire every code from the surrounding collective list.
+        fact['evidence']['quote'] = 'Sommerweiden für Wanderschafe'
+        self.assertEqual([], record(data)['land_use_codes'])
+
+    def test_nc_projection_uses_an_exact_fact_span_when_no_quote_is_stored(self):
+        data = sample()
+        text = 'Grünland ist hier nicht anrechenbar. Bei Hopfentechnik nur NC 856.'
+        data['requirements'][0]['text'] = text
+        data['annotations'][0]['quote'] = text
+        fact = data['requirements'][0]['structured']['facts'][0]
+        fact['evidence'].pop('quote')
+        fact['evidence']['source_span'] = {'start': 0, 'end': text.index(' Bei')}
+        self.assertEqual([], record(data)['land_use_codes'])
+        fact['evidence']['source_span'] = {'start': text.index('Bei'), 'end': len(text)}
+        self.assertEqual(['856'], record(data)['land_use_codes'])
+
+    def test_nc_subfact_can_share_the_original_list_prefix_without_other_options(self):
+        data = sample()
+        text = 'Förderfähig sind NC 441–443, 451, 452 und 460; Prämie 450 EUR.'
+        data['requirements'][0]['text'] = text
+        data['annotations'][0]['quote'] = text
+        fact = data['requirements'][0]['structured']['facts'][0]
+        quote = '451, 452'
+        fact['evidence'].update(quote=quote, source_span={
+            'start': text.index(quote), 'end': text.index(quote) + len(quote)})
+        self.assertEqual(['451', '452'], record(data)['land_use_codes'])
+        self.assertNotIn('441–443', record(data)['land_use_codes'])
+        self.assertNotIn('460', record(data)['land_use_codes'])
+        # A stale or imprecise location must not lend its prefix to the quote.
+        fact['evidence']['source_span']['start'] -= 1
+        self.assertEqual([], record(data)['land_use_codes'])
+
+    def test_numbers_and_partial_nc_ranges_do_not_become_independent_codes(self):
+        data = sample()
+        text = 'NC 441–443; Prämie 450 EUR.'
+        data['requirements'][0]['text'] = text
+        data['annotations'][0]['quote'] = text
+        fact = data['requirements'][0]['structured']['facts'][0]
+        for quote in ['443', '450']:
+            fact['evidence'].update(quote=quote, source_span={
+                'start': text.index(quote), 'end': text.index(quote) + len(quote)})
+            self.assertEqual([], record(data)['land_use_codes'])
+
     def test_duplicate_class_uses_own_evidence_without_display_affecting_membership(self):
         data = sample()
         common = copy.deepcopy(data['classification_assertions']['assertions'][0])

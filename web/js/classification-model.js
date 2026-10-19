@@ -127,7 +127,7 @@ export function createClassificationEngine({norm,factText,displayDate,filterMeas
 
   function makeRecord(assertion,index,requirement,facts,definitions,roleLabels,animalAliases,derivedTerms={}) {
     const main=facts[0]||null,lookup=new Map((requirement?.structured?.facts||facts).map(f=>[f.id,f]));
-    const values=new Map(),origins=new Map(),contexts=assertion.rule_context||[];
+    const values=new Map(),origins=new Map(),valueAliases=new Map(),contexts=assertion.rule_context||[];
     function add(key,value,label=value,origin=null){
       if(!FACET_LABELS[key]||!value||!label)return;
       if(!values.has(key))values.set(key,new Map());
@@ -187,7 +187,17 @@ export function createClassificationEngine({norm,factText,displayDate,filterMeas
         if(!item?.id||!item.label)continue;
         const qualifier=typeof item.qualifier==='string'?item.qualifier.trim():'';
         const label=[item.label,qualifier].filter(Boolean).join(' ');
-        add('exception','exception:documented:'+item.id,label,{reviewed:true,conditional:item.conditional===true,kind:'documented_exception'});
+        // K51 records the same liming exception in both representations on
+        // this fact. Neither a neighbouring fact nor a label resemblance is
+        // sufficient to join exceptions. Keep old URLs local to this record.
+        const sameLiming=!qualifier&&['lime','liming'].includes(item.id)&&
+          (fact.subject?.normalized?.exceptions||[]).some(exception=>exception.action==='lime');
+        const value=sameLiming?'exception:lime':'exception:documented:'+item.id;
+        add('exception',value,label,{reviewed:true,conditional:item.conditional===true,kind:'documented_exception'});
+        if(sameLiming){
+          if(!valueAliases.has('exception'))valueAliases.set('exception',new Map());
+          for(const id of ['lime','liming'])valueAliases.get('exception').set('exception:documented:'+id,value);
+        }
       }
     }
     if(exceptionFacts.length&&exceptionFacts.every(fact=>fact.exception_status==='reviewed_none'&&!(fact.exceptions||[]).length)){
@@ -210,7 +220,7 @@ export function createClassificationEngine({norm,factText,displayDate,filterMeas
       code:def?.code||classCode(assertion.class_id),label:def?.label||assertion.class_id,
       relation:assertion.relation,status:assertion.status||'proposed',requirement_id:assertion.requirement_id,
       fact_id:assertion.fact_id,source_refs:unique(assertion.source_refs||[]),claim,
-      assertion_index:index,_values:values,_origins:origins,_assertion:assertion,
+      assertion_index:index,_values:values,_origins:origins,_valueAliases:valueAliases,_assertion:assertion,
       facets:Object.keys(FACET_LABELS).filter(key=>key!=='practice'&&values.has(key)).map(key=>({key,label:FACET_LABELS[key],values:sortValues([...values.get(key).values()])})),
     };
   }
@@ -295,7 +305,9 @@ export function createClassificationEngine({norm,factText,displayDate,filterMeas
     // Legacy callers can still query a measure without preparing a catalogue.
     return (measure.classifications||[]).flatMap(a=>(a.class_ids||[]).map(id=>({scheme:a.scheme,class_id:id,code:classCode(id),status:a.status,_values:new Map()})));
   }
-  const valuesMatch=(record,facets,ignore='')=>Object.entries(facets||{}).every(([key,values])=>key===ignore||!list(values).length||list(values).some(value=>record._values.get(key)?.has(value)));
+  const facetValue=(record,key,value)=>record._values.get(key)?.get(value)||
+    record._values.get(key)?.get(record._valueAliases?.get(key)?.get(value));
+  const valuesMatch=(record,facets,ignore='')=>Object.entries(facets||{}).every(([key,values])=>key===ignore||!list(values).length||list(values).some(value=>facetValue(record,key,value)));
   const openCandidate=record=>!!record._assertion?.context&&record.context?.mapping_status==='open';
   const searchableContext=(record,state,scheme,selected={},ignore='')=>
     (ignore==='contextMapping'||!selectedClass(state,scheme)||!openCandidate(record)||selected.contextMapping?.includes('open'))&&
@@ -432,22 +444,57 @@ export function createClassificationEngine({norm,factText,displayDate,filterMeas
       if(!normal&&!active.length)continue;
       const label=rule?.label||FACET_LABELS[key];
       const options=new Map();
-      for(const {measure,record}of candidates){
-        if(!searchableContext(record,state,scheme,selected,key))continue;
-        if(!valuesMatch(record,selected,key))continue;
+      const facetCandidates=candidates.filter(({record})=>
+        searchableContext(record,state,scheme,selected,key)&&valuesMatch(record,selected,key));
+      // Collapse selected aliases only when they resolve to the same value on
+      // exactly the same statements. An alias with additional documentation on
+      // another fact has a different binding and remains a separate option.
+      const selectionGroups=new Map(),representative=new Map();
+      if(key==='exception'&&active.length>1&&facetCandidates.some(({record})=>
+        active.some(value=>record._valueAliases?.get(key)?.has(value)))){
+        const byBinding=new Map();
+        for(const value of active){
+          const bindings=facetCandidates.flatMap(({record},index)=>{
+            const item=facetValue(record,key,value);return item?[[index,item.value]]:[];
+          });
+          const signature=bindings.length?JSON.stringify(bindings):value;
+          if(!byBinding.has(signature))byBinding.set(signature,{bindings,values:[]});
+          byBinding.get(signature).values.push(value);
+        }
+        for(const {bindings,values}of byBinding.values()){
+          const value=values.find(token=>bindings.length&&bindings.every(([,id])=>id===token))||values[0];
+          selectionGroups.set(value,values);
+          for(const token of values)representative.set(token,value);
+        }
+      }
+      const displayedActive=unique(active.map(value=>representative.get(value)||value));
+      // Render a saved alias under its original token so the existing checkbox
+      // can remove it. Its count still includes only records that recognise
+      // that alias, never every occurrence of the canonical exception value.
+      const activeAliases=new Map();
+      for(const value of displayedActive)for(const {record}of facetCandidates){
+        const canonical=record._valueAliases?.get(key)?.get(value);
+        if(canonical&&!displayedActive.includes(canonical)&&!activeAliases.has(canonical))activeAliases.set(canonical,value);
+      }
+      for(const {measure,record}of facetCandidates){
         for(const item of record._values.get(key)?.values()||[]){
-          if(!active.includes(item.value)&&(!normal||!optionAllowed(rule,record,key,item)))continue;
-          if(!options.has(item.value))options.set(item.value,{...item,measures:new Set()});
-          options.get(item.value).measures.add(measure.id||measure);
+          const value=activeAliases.get(item.value)||item.value;
+          if(value!==item.value&&facetValue(record,key,value)?.value!==item.value)continue;
+          if(!displayedActive.includes(value)&&(!normal||!optionAllowed(rule,record,key,item)))continue;
+          if(!options.has(value))options.set(value,{...item,value,measures:new Set()});
+          options.get(value).measures.add(measure.id||measure);
         }
       }
       // A saved selection stays visible and removable even if another filter
       // currently removes all its matches. It never gains new irrelevant peers.
-      for(const value of active)if(!options.has(value)){
-        const item=candidates.map(row=>row.record._values.get(key)?.get(value)).find(Boolean)||{value,label:value};
-        options.set(value,{...item,measures:new Set()});
+      for(const value of displayedActive){
+        const item=options.get(value)||candidates.map(row=>facetValue(row.record,key,value)).find(Boolean)||{value,label:value};
+        const matching=facetCandidates.filter(({record})=>facetValue(record,key,value));
+        options.set(value,{...item,value,measures:new Set(matching.map(({measure})=>measure.id||measure))});
       }
-      const choices=sortValues([...options.values()].map(({measures,...item})=>({...item,count:measures.size,selected:active.includes(item.value),unavailable:measures.size===0})));
+      const choices=sortValues([...options.values()].map(({measures,...item})=>({...item,count:measures.size,
+        selected:displayedActive.includes(item.value),unavailable:measures.size===0,
+        ...(selectionGroups.get(item.value)?.length>1?{selectedValues:selectionGroups.get(item.value)}:{})})));
       // A single value that describes every candidate adds no narrowing power.
       // Active values are exempt so a refinement can always be undone.
       // An all-open category has no established matches. Its one open value

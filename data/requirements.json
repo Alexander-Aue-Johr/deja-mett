@@ -3296,6 +3296,40 @@
             "method": "reviewed_v3",
             "confidence": "high"
           }
+        },
+        {
+          "id": "fact-review-d996057f1ed75845",
+          "kind": "category",
+          "subject": {
+            "id": "land_use_reference",
+            "label": "Geregelte Dauergrünlandfläche",
+            "normalized": {
+              "version": "1",
+              "status": "grouped",
+              "topic": "land_use"
+            }
+          },
+          "operator": "eq",
+          "modality": "condition",
+          "value": "Dauergrünlandfläche",
+          "evidence": {
+            "source_refs": [
+              "fact-a-b5e491c1b4ad89e0"
+            ],
+            "parent_source_refs": [
+              "a-359a1bc5576ffc0b"
+            ],
+            "quote": "Dauergrünlandfläche",
+            "source_span": {
+              "start": 29,
+              "end": 48
+            },
+            "locator_status": "aligned_source_lines"
+          },
+          "extraction": {
+            "method": "individual_source_review",
+            "confidence": "high"
+          }
         }
       ],
       "rules": [],
@@ -3817,6 +3851,44 @@
           },
           "extraction": {
             "method": "reviewed_v3",
+            "confidence": "high"
+          },
+          "animal_types": [
+            "sheep"
+          ]
+        },
+        {
+          "id": "fact-review-k10-wanderschaf-option",
+          "kind": "category",
+          "subject": {
+            "id": "review_k10_wanderschaf_option",
+            "label": "Förderfähige Sommerweiden für Wanderschafe",
+            "normalized": {
+              "version": "1",
+              "status": "grouped",
+              "topic": "land_use"
+            }
+          },
+          "operator": "eq",
+          "modality": "condition",
+          "value": "Sommerweiden für Wanderschafe",
+          "context": "Eine der ausdrücklich förderfähigen Nutzungsarten; die im Gesamtabsatz genannten NC werden nicht einzeln den Nutzungsarten zugeordnet.",
+          "evidence": {
+            "source_refs": [
+              "fact-a-8060d5f32ff8a65a"
+            ],
+            "source_span": {
+              "start": 66,
+              "end": 95
+            },
+            "quote": "Sommerweiden für Wanderschafe",
+            "parent_source_refs": [
+              "a-559a53d678dc6248"
+            ],
+            "locator_status": "aligned_source_lines"
+          },
+          "extraction": {
+            "method": "individual_source_review",
             "confidence": "high"
           },
           "animal_types": [
@@ -5003,6 +5075,74 @@
             "method": "reviewed_v3",
             "confidence": "high"
           }
+        },
+        {
+          "id": "fact-review-2979e1fd8831526f",
+          "kind": "category",
+          "subject": {
+            "id": "land_use_reference",
+            "label": "Temporäre Gras-/Ackerfutteroption 441/442",
+            "normalized": {
+              "version": "1",
+              "status": "grouped",
+              "topic": "land_use"
+            }
+          },
+          "operator": "eq",
+          "modality": "condition",
+          "value": "441, 442",
+          "evidence": {
+            "source_refs": [
+              "fact-a-17f4a378c6c8d8f1"
+            ],
+            "parent_source_refs": [
+              "a-118547d1c18ffcbc"
+            ],
+            "quote": "441, 442",
+            "source_span": {
+              "start": 99,
+              "end": 107
+            },
+            "locator_status": "aligned_source_lines"
+          },
+          "extraction": {
+            "method": "individual_source_review",
+            "confidence": "high"
+          }
+        },
+        {
+          "id": "fact-review-5bc486c8a5a1d09d",
+          "kind": "category",
+          "subject": {
+            "id": "land_use_reference",
+            "label": "Dauergrünland-Nutzungsoption 451/452",
+            "normalized": {
+              "version": "1",
+              "status": "grouped",
+              "topic": "land_use"
+            }
+          },
+          "operator": "eq",
+          "modality": "condition",
+          "value": "451, 452",
+          "evidence": {
+            "source_refs": [
+              "fact-a-17f4a378c6c8d8f1"
+            ],
+            "parent_source_refs": [
+              "a-118547d1c18ffcbc"
+            ],
+            "quote": "451, 452",
+            "source_span": {
+              "start": 109,
+              "end": 117
+            },
+            "locator_status": "aligned_source_lines"
+          },
+          "extraction": {
+            "method": "individual_source_review",
+            "confidence": "high"
+          }
         }
       ],
       "rules": [],
@@ -5350,6 +5490,74 @@
           },
           "extraction": {
             "method": "reviewed_v3",
+            "confidence": "high"
+          }
+        },
+        {
+          "id": "fact-review-da2f24e009f72075",
+          "kind": "category",
+          "subject": {
+            "id": "land_use_reference",
+            "label": "Temporäre Gras-/Ackerfutteroption 441/442",
+            "normalized": {
+              "version": "1",
+              "status": "grouped",
+              "topic": "land_use"
+            }
+          },
+          "operator": "eq",
+          "modality": "condition",
+          "value": "441, 442",
+          "evidence": {
+            "source_refs": [
+              "fact-a-0f6ef350454ab2ce"
+            ],
+            "parent_source_refs": [
+              "a-2fb2b7133dd05717"
+            ],
+            "quote": "441, 442",
+            "source_span": {
+              "start": 99,
+              "end": 107
+            },
+            "locator_status": "aligned_source_lines"
+          },
+          "extraction": {
+            "method": "individual_source_review",
+            "confidence": "high"
+          }
+        },
+        {
+          "id": "fact-review-83e58a7ded9336e2",
+          "kind": "category",
+          "subject": {
+            "id": "land_use_reference",
+            "label": "Dauergrünland-Nutzungsoption 451/452",
+            "normalized": {
+              "version": "1",
+              "status": "grouped",
+              "topic": "land_use"
+            }
+          },
+          "operator": "eq",
+          "modality": "condition",
+          "value": "451, 452",
+          "evidence": {
+            "source_refs": [
+              "fact-a-0f6ef350454ab2ce"
+            ],
+            "parent_source_refs": [
+              "a-2fb2b7133dd05717"
+            ],
+            "quote": "451, 452",
+            "source_span": {
+              "start": 109,
+              "end": 117
+            },
+            "locator_status": "aligned_source_lines"
+          },
+          "extraction": {
+            "method": "individual_source_review",
             "confidence": "high"
           }
         }
@@ -6262,6 +6470,74 @@
           },
           "extraction": {
             "method": "reviewed_v3",
+            "confidence": "high"
+          }
+        },
+        {
+          "id": "fact-review-085550db4d85e614",
+          "kind": "category",
+          "subject": {
+            "id": "land_use_reference",
+            "label": "Temporäre Gras-/Ackerfutteroption 441–443",
+            "normalized": {
+              "version": "1",
+              "status": "grouped",
+              "topic": "land_use"
+            }
+          },
+          "operator": "eq",
+          "modality": "condition",
+          "value": "441 – 443",
+          "evidence": {
+            "source_refs": [
+              "fact-a-5f557d4d0bfc8f56"
+            ],
+            "parent_source_refs": [
+              "a-c8070236170d2090"
+            ],
+            "quote": "441 – 443",
+            "source_span": {
+              "start": 85,
+              "end": 94
+            },
+            "locator_status": "aligned_source_lines"
+          },
+          "extraction": {
+            "method": "individual_source_review",
+            "confidence": "high"
+          }
+        },
+        {
+          "id": "fact-review-423ba68df9fd2a19",
+          "kind": "category",
+          "subject": {
+            "id": "land_use_reference",
+            "label": "Förderfähiger Wiesenzweig ohne ausdrückliche Permanenzdefinition",
+            "normalized": {
+              "version": "1",
+              "status": "grouped",
+              "topic": "land_use"
+            }
+          },
+          "operator": "eq",
+          "modality": "condition",
+          "value": "Wiesen",
+          "evidence": {
+            "source_refs": [
+              "fact-a-5f557d4d0bfc8f56"
+            ],
+            "parent_source_refs": [
+              "a-c8070236170d2090"
+            ],
+            "quote": "Wiesen",
+            "source_span": {
+              "start": 17,
+              "end": 23
+            },
+            "locator_status": "aligned_source_lines"
+          },
+          "extraction": {
+            "method": "individual_source_review",
             "confidence": "high"
           }
         }
@@ -42597,6 +42873,74 @@
             "method": "reviewed_v3",
             "confidence": "high"
           }
+        },
+        {
+          "id": "fact-review-0dccd6a61288b357",
+          "kind": "category",
+          "subject": {
+            "id": "land_use_reference",
+            "label": "Temporäre Gras-/Ackerfutteroption 441/442/443",
+            "normalized": {
+              "version": "1",
+              "status": "grouped",
+              "topic": "land_use"
+            }
+          },
+          "operator": "eq",
+          "modality": "condition",
+          "value": "441, 442, 443",
+          "evidence": {
+            "source_refs": [
+              "fact-a-eed2c271830500ff"
+            ],
+            "parent_source_refs": [
+              "a-1e2f81dbb9cb1db7"
+            ],
+            "quote": "441, 442, 443",
+            "source_span": {
+              "start": 16,
+              "end": 29
+            },
+            "locator_status": "aligned_source_lines"
+          },
+          "extraction": {
+            "method": "individual_source_review",
+            "confidence": "high"
+          }
+        },
+        {
+          "id": "fact-review-fdb48f35a4d952ac",
+          "kind": "category",
+          "subject": {
+            "id": "land_use_reference",
+            "label": "Dauergrünland-Nutzungsoption 451/452",
+            "normalized": {
+              "version": "1",
+              "status": "grouped",
+              "topic": "land_use"
+            }
+          },
+          "operator": "eq",
+          "modality": "condition",
+          "value": "451, 452",
+          "evidence": {
+            "source_refs": [
+              "fact-a-eed2c271830500ff"
+            ],
+            "parent_source_refs": [
+              "a-1e2f81dbb9cb1db7"
+            ],
+            "quote": "451, 452",
+            "source_span": {
+              "start": 31,
+              "end": 39
+            },
+            "locator_status": "aligned_source_lines"
+          },
+          "extraction": {
+            "method": "individual_source_review",
+            "confidence": "high"
+          }
         }
       ],
       "rules": [],
@@ -51304,6 +51648,40 @@
             "method": "reviewed_v3",
             "confidence": "high"
           }
+        },
+        {
+          "id": "fact-review-96effa28f845e2c4",
+          "kind": "category",
+          "subject": {
+            "id": "land_use_reference",
+            "label": "Temporäre Gras-/Ackerfutteroption 442/443",
+            "normalized": {
+              "version": "1",
+              "status": "grouped",
+              "topic": "land_use"
+            }
+          },
+          "operator": "eq",
+          "modality": "condition",
+          "value": "442, 443",
+          "evidence": {
+            "source_refs": [
+              "fact-a-5783ef638cd3faf2"
+            ],
+            "parent_source_refs": [
+              "a-00946979a72e2f81"
+            ],
+            "quote": "442, 443",
+            "source_span": {
+              "start": 16,
+              "end": 24
+            },
+            "locator_status": "aligned_source_lines"
+          },
+          "extraction": {
+            "method": "individual_source_review",
+            "confidence": "high"
+          }
         }
       ],
       "rules": [],
@@ -53414,6 +53792,40 @@
           },
           "extraction": {
             "method": "reviewed_v3",
+            "confidence": "high"
+          }
+        },
+        {
+          "id": "fact-review-4dfc123a5e89c8d5",
+          "kind": "category",
+          "subject": {
+            "id": "land_use_reference",
+            "label": "Temporäre Gras-/Ackerfutteroption 442/443",
+            "normalized": {
+              "version": "1",
+              "status": "grouped",
+              "topic": "land_use"
+            }
+          },
+          "operator": "eq",
+          "modality": "condition",
+          "value": "442, 443",
+          "evidence": {
+            "source_refs": [
+              "fact-a-6af0dc9e09d51faa"
+            ],
+            "parent_source_refs": [
+              "a-739f7d2b160344aa"
+            ],
+            "quote": "442, 443",
+            "source_span": {
+              "start": 16,
+              "end": 24
+            },
+            "locator_status": "aligned_source_lines"
+          },
+          "extraction": {
+            "method": "individual_source_review",
             "confidence": "high"
           }
         }
@@ -60604,6 +61016,74 @@
             "method": "reviewed_v3",
             "confidence": "high"
           }
+        },
+        {
+          "id": "fact-review-de3ba4e0b4ffb2b3",
+          "kind": "category",
+          "subject": {
+            "id": "land_use_reference",
+            "label": "Dauergrünland-Nutzungsoption 451/452",
+            "normalized": {
+              "version": "1",
+              "status": "grouped",
+              "topic": "land_use"
+            }
+          },
+          "operator": "eq",
+          "modality": "condition",
+          "value": "451, 452",
+          "evidence": {
+            "source_refs": [
+              "fact-a-d53a07224f96b2d9"
+            ],
+            "parent_source_refs": [
+              "a-4eefcadda6850210"
+            ],
+            "quote": "451, 452",
+            "source_span": {
+              "start": 27,
+              "end": 35
+            },
+            "locator_status": "aligned_source_lines"
+          },
+          "extraction": {
+            "method": "individual_source_review",
+            "confidence": "high"
+          }
+        },
+        {
+          "id": "fact-review-8a2a0ca80855e28f",
+          "kind": "category",
+          "subject": {
+            "id": "land_use_reference",
+            "label": "Temporäre Gras-/Ackerfutteroption 441/442",
+            "normalized": {
+              "version": "1",
+              "status": "grouped",
+              "topic": "land_use"
+            }
+          },
+          "operator": "eq",
+          "modality": "condition",
+          "value": "441, 442",
+          "evidence": {
+            "source_refs": [
+              "fact-a-d53a07224f96b2d9"
+            ],
+            "parent_source_refs": [
+              "a-4eefcadda6850210"
+            ],
+            "quote": "441, 442",
+            "source_span": {
+              "start": 17,
+              "end": 25
+            },
+            "locator_status": "aligned_source_lines"
+          },
+          "extraction": {
+            "method": "individual_source_review",
+            "confidence": "high"
+          }
         }
       ],
       "rules": [],
@@ -63659,6 +64139,40 @@
           },
           "extraction": {
             "method": "reviewed_v3",
+            "confidence": "high"
+          }
+        },
+        {
+          "id": "fact-review-6c45ec7fed9d0524",
+          "kind": "category",
+          "subject": {
+            "id": "land_use_reference",
+            "label": "Dauergrünland-Nutzungsoption 451/452",
+            "normalized": {
+              "version": "1",
+              "status": "grouped",
+              "topic": "land_use"
+            }
+          },
+          "operator": "eq",
+          "modality": "condition",
+          "value": "451, 452",
+          "evidence": {
+            "source_refs": [
+              "fact-a-0b1d4449355f3661"
+            ],
+            "parent_source_refs": [
+              "a-ca0df11bc8819396"
+            ],
+            "quote": "451, 452",
+            "source_span": {
+              "start": 17,
+              "end": 25
+            },
+            "locator_status": "aligned_source_lines"
+          },
+          "extraction": {
+            "method": "individual_source_review",
             "confidence": "high"
           }
         }
@@ -81794,6 +82308,40 @@
           },
           "extraction": {
             "method": "reviewed_v3",
+            "confidence": "high"
+          }
+        },
+        {
+          "id": "fact-review-a22-a23-permanent-grassland",
+          "kind": "category",
+          "subject": {
+            "id": "land_use_reference",
+            "label": "Geregelte Dauergrünlandfläche",
+            "normalized": {
+              "version": "1",
+              "status": "grouped",
+              "topic": "land_use"
+            }
+          },
+          "operator": "eq",
+          "modality": "condition",
+          "value": "Dauergrünlandfläche",
+          "evidence": {
+            "source_refs": [
+              "fact-a-72c41cdb338ccdbb"
+            ],
+            "parent_source_refs": [
+              "a-4223711b309a5ffd"
+            ],
+            "quote": "Dauergrünlandfläche",
+            "source_span": {
+              "start": 95,
+              "end": 114
+            },
+            "locator_status": "aligned_source_lines"
+          },
+          "extraction": {
+            "method": "individual_source_review",
             "confidence": "high"
           }
         }
@@ -113739,6 +114287,37 @@
             "confidence": "high"
           },
           "value": "Streuwiese"
+        },
+        {
+          "id": "fact-source-9d105a3e21465c73",
+          "kind": "category",
+          "subject": {
+            "id": "eligible_migratory_sheep_summer_pasture",
+            "label": "Förderfähige Sommerweide für Wanderschafe",
+            "normalized": {
+              "version": "1",
+              "status": "grouped",
+              "topic": "land_use"
+            }
+          },
+          "operator": "eq",
+          "modality": "definition",
+          "context": "Förderfähige Sommerweide für Wanderschafe",
+          "value": "Sommerweiden für Wanderschafe",
+          "evidence": {
+            "source_refs": [
+              "a-460f846150df124d"
+            ],
+            "source_span": {
+              "start": 95,
+              "end": 124
+            },
+            "quote": "Sommerweiden für Wanderschafe"
+          },
+          "extraction": {
+            "method": "reviewed_v3",
+            "confidence": "high"
+          }
         }
       ],
       "rules": [],
@@ -115158,7 +115737,71 @@
     "structured": {
       "schema_version": "2.0",
       "status": "partial",
-      "facts": [],
+      "facts": [
+        {
+          "id": "fact-source-39e9a9c83929a75b",
+          "kind": "category",
+          "subject": {
+            "id": "grassland_unsuitable_equipment_calculation",
+            "label": "Grünlandbeispiel bei ungeeigneter Ausbringtechnik",
+            "normalized": {
+              "version": "1",
+              "status": "grouped",
+              "topic": "land_use"
+            }
+          },
+          "operator": "eq",
+          "modality": "condition",
+          "context": "Grünlandbeispiel bei ungeeigneter Ausbringtechnik",
+          "value": "Grünland",
+          "evidence": {
+            "source_refs": [
+              "a-1c4e2ba41e3ce766",
+              "a-3b504d9caa3f7e17"
+            ],
+            "source_span": {
+              "start": 0,
+              "end": 277
+            },
+            "quote": "Wird Gerätetechnik eingesetzt (z. B. Güllegrubber), die für bestimmte Kulturen (z. B. Grünland) nicht geeignet ist, können diese Flächen bei der Berechnung des Förderbetrags für den mit dieser Gerätetechnik ausgebrachten flüssigen Wirtschaftsdünger nicht berücksichtigt werden."
+          },
+          "extraction": {
+            "method": "reviewed_v3",
+            "confidence": "high"
+          }
+        },
+        {
+          "id": "fact-source-a0ee2df6e4ada2bc",
+          "kind": "category",
+          "subject": {
+            "id": "hop_equipment_eligible_land_code",
+            "label": "Förderfläche bei spezieller Hopfentechnik",
+            "normalized": {
+              "version": "1",
+              "status": "grouped",
+              "topic": "land_use"
+            }
+          },
+          "operator": "eq",
+          "modality": "condition",
+          "context": "Förderfläche bei spezieller Hopfentechnik",
+          "value": "856",
+          "evidence": {
+            "source_refs": [
+              "a-3b504d9caa3f7e17"
+            ],
+            "source_span": {
+              "start": 278,
+              "end": 370
+            },
+            "quote": "Ebenso wird bei Gerätetechnik speziell für Hopfen nur die Fläche mit NC: 856 berücksichtigt."
+          },
+          "extraction": {
+            "method": "reviewed_v3",
+            "confidence": "high"
+          }
+        }
+      ],
       "rules": [],
       "residual_spans": [
         {
@@ -115170,11 +115813,11 @@
       "coverage_note": "Einzeln am vorliegenden Text geprüft. Fakten und Regeln bilden die ausdrücklich modellierten Aussagen ab; die Prüfbegründung beschreibt nicht modellierte oder unsichere Anteile. Einzelprüfung bedeutet keine vollständige fachliche Freigabe."
     },
     "review": {
-      "status": "reviewed_no_fact",
-      "method": "individual_text_review_v3",
+      "status": "reviewed_structured",
+      "method": "original_pdf_statement_review",
       "reviewer": "ChatGPT",
-      "reviewed_at": "2026-10-07",
-      "reason": "Berechnung der berücksichtigungsfähigen Förderfläche je eingesetzter Ausbringtechnik; kein Einsatzgebot und keine Bewirtschaftungsschwelle.",
+      "reviewed_at": "2026-10-19",
+      "reason": "Doc-04 S.29: Zwei voneinander getrennte Berechnungsfälle als Teilfakten gebunden: ungeeignetes Grünlandbeispiel sowie ausschließlich Hopfenfläche NC856. Originalwortlaut und Berechnungsbedingungen bleiben erhalten.",
       "input_sha256": "7c34eddf25bd0c56aac7184623428c8e05eaf9318b738e3db46507037bf2a1b0"
     }
   },
@@ -124585,8 +125228,39 @@
             "Mähweiden",
             "Weiden",
             "Hutungen",
-            "Sommerweiden für Wanderschafe (NC 451–454, 460)"
+            "Sommerweiden für Wanderschafe"
           ]
+        },
+        {
+          "id": "fact-source-04c30c0b4fd887b2",
+          "kind": "category",
+          "subject": {
+            "id": "eligible_migratory_sheep_summer_pasture",
+            "label": "Förderfähige Sommerweide für Wanderschafe",
+            "normalized": {
+              "version": "1",
+              "status": "grouped",
+              "topic": "land_use"
+            }
+          },
+          "operator": "eq",
+          "modality": "definition",
+          "context": "Förderfähige Sommerweide für Wanderschafe",
+          "value": "Sommerweiden für Wanderschafe",
+          "evidence": {
+            "source_refs": [
+              "a-df6ebd35ba81bfcf"
+            ],
+            "source_span": {
+              "start": 61,
+              "end": 90
+            },
+            "quote": "Sommerweiden für Wanderschafe"
+          },
+          "extraction": {
+            "method": "reviewed_v3",
+            "confidence": "high"
+          }
         }
       ],
       "rules": [],
@@ -129994,6 +130668,71 @@
             "421–428",
             "441"
           ]
+        },
+        {
+          "id": "fact-source-1b52544dc78853e6",
+          "kind": "category",
+          "subject": {
+            "id": "eligible_permanent_grassland_feed",
+            "label": "Förderfähiges Dauergrünland als Futterfläche",
+            "normalized": {
+              "version": "1",
+              "status": "grouped",
+              "topic": "land_use"
+            }
+          },
+          "operator": "eq",
+          "modality": "definition",
+          "context": "Förderfähiges Dauergrünland als Futterfläche",
+          "value": "451–453",
+          "evidence": {
+            "source_refs": [
+              "a-b8a60d16a2f99b45"
+            ],
+            "source_span": {
+              "start": 17,
+              "end": 48
+            },
+            "quote": "Grünlandflächen (NC: 451 – 453)"
+          },
+          "extraction": {
+            "method": "reviewed_v3",
+            "confidence": "high"
+          }
+        },
+        {
+          "id": "fact-source-3c46b2a4c273c23a",
+          "kind": "category",
+          "subject": {
+            "id": "eligible_arable_fodder",
+            "label": "Förderfähiger Ackerfutterbau",
+            "normalized": {
+              "version": "1",
+              "status": "grouped",
+              "topic": "land_use"
+            }
+          },
+          "operator": "eq",
+          "modality": "definition",
+          "context": "Förderfähiger Ackerfutterbau",
+          "value": [
+            "421–428",
+            "441"
+          ],
+          "evidence": {
+            "source_refs": [
+              "a-b8a60d16a2f99b45"
+            ],
+            "source_span": {
+              "start": 55,
+              "end": 97
+            },
+            "quote": "Ackerfutter mit den NC: 421 – 428 und 441."
+          },
+          "extraction": {
+            "method": "reviewed_v3",
+            "confidence": "high"
+          }
         }
       ],
       "rules": [],
@@ -159898,7 +160637,8 @@
     "kind": "management",
     "id": "req-b6edd285873f5d93",
     "source_refs": [
-      "audit-v4-byh-a-22898facd7218ae4"
+      "audit-v4-byh-a-22898facd7218ae4",
+      "a-39f0cb2a9df14f0e"
     ],
     "source_segments": [
       {
@@ -190404,9 +191144,7 @@
     "id": "req-d5f84c612e5bd5cc",
     "source_refs": [
       "a-7fa0cc7a68775f30",
-      "a-6855a0caa84c9d76",
-      "a-v5-nw-fbf5b19637a6c3b7",
-      "a-v5-nw-7253f683e277015e"
+      "a-6855a0caa84c9d76"
     ],
     "source_segments": [
       {
@@ -195967,9 +196705,7 @@
     "id": "req-a6c8a8d3ffd61450",
     "source_refs": [
       "a-fee6fde7c0c9b21c",
-      "a-5b581420bc3e8ed5",
-      "a-v5-nw-a0d94e5a85251366",
-      "a-v5-nw-76fc0ea739aacc71"
+      "a-5b581420bc3e8ed5"
     ],
     "source_segments": [
       {
@@ -218974,9 +219710,7 @@
     "text": "Verpflichtungen der Ackerextensivierung 8.9.1 Es werden keine Zuwendungen im Jahr der Feststellung gewährt sowie Zuwendungen für die Vergangenheit der laufenden Bewilligungsperiode zurückgefordert bei mindestens dreimaligem Verstoß gegen Verpflichtungen nach 8.9.2 bis 8.9.4 innerhalb des Bewilligungszeitraums. 8.9.2 Es werden keine Zuwendungen im Jahr der Feststellung gewährt bei Verstößen gegen Verpflichtungen zu Düngung und Pflanzenschutz. 8.9.3 Die Zuwendung wird im Jahr der Feststellung um mindestens 50 Prozent gekürzt bei Verstößen gegen Verpflichtungen zur Bodenbearbeitung, Unkrautregulierung, Einsaat. 8.9.4 Die Zuwendung wird im Jahr der Feststellung um mindestens 25 Prozent gekürzt bei Verstößen gegen das Verbot von Ablagerungen oder die Höhe der Stoppeln. 8.9.5 Die Zuwendung wird im Jahr der Feststellung um bis zu 25 Prozent gekürzt bei Verstößen gegen weitere Verpflichtungen, die sich aus der Anlage 1 ergeben. Die Höhe der Kürzung wird im Einzelfall nach Schwere und Ausmaß festgelegt. 8.9.6 Wird der Verstoß gegen eine Verpflichtung durch die Zuwendungsempfänger selbst angezeigt bevor Kenntnis über anstehende Prüfungen besteht, kann die in 8.9.2 bis 8.9.5 jeweils festgelegte Kürzung um 50 Prozent reduziert werden, soweit dies die Schwere des Verstoßes zulässt.",
     "source_refs": [
       "a-acdf15cabd229b7d",
-      "a-8bb3f8116c6a41c8",
-      "a-v5-nw-fbf5b19637a6c3b7",
-      "a-v5-nw-7253f683e277015e"
+      "a-8bb3f8116c6a41c8"
     ],
     "source_segments": [
       {
@@ -219023,9 +219757,7 @@
     "text": "Verpflichtungen der Grünlandextensivierung 8.10.1 Es werden keine Zuwendungen im Jahr der Feststellung gewährt sowie Zuwendungen für die Vergangenheit zurückgefordert bei a) Verstoß gegen das Umwandlungsverbot, b) Verstoß gegen Verpflichtungen des Verzichts auf oder der Einschränkung von Düngung und Pflanzenschutz auf gemäß § 30 Bundesnaturschutzgesetz beziehungsweise § 42 LNatSchG geschützten Biotopen, c) Verstoß gegen Verpflichtungen des Verzichts auf Pflegeumbruch auf gemäß § 30 Bundesnaturschutzgesetz beziehungsweise § 42 LNatSchG geschützten Biotopen oder d) mindestens dreimaligem Verstoß gegen naturschutzfachlich relevante Verpflichtungen innerhalb des Bewilligungszeitraums. 8.10.2 Es werden keine Zuwendungen im Jahr der Feststellung gewährt bei a) Verstoß gegen Verpflichtungen des Verzichts auf oder der Einschränkung von Düngung und Pflanzenschutz auf allen anderen Flächen als den in Nummer 8.10.1 Buchstabe b genannten, b) Verstoß gegen die Verpflichtung zum Verzicht auf Pflegeumbruch auf allen anderen Flächen als den in Nummer 8.10.1 Buchstabe c genannten, c) Verstoß gegen die Verpflichtung zum Verzicht auf Nachsaat, d) Verstoß gegen mehrere weitere Verpflichtungen im Feststellungsjahr oder e) Verstoß gegen Verpflichtungen zur Regelung der Pflege beziehungsweise der Mahdtermine auf gemäß § 30 Bundesnaturschutzgesetz beziehungsweise § 42 LNatSchG geschützten Biotopen. 8.10.3 Die Zuwendung wird im Jahr der Feststellung um 50 Prozent gekürzt bei a) Verstoß gegen Verpflichtungen zur Regelung der Beweidung oder Besatzdichte oder b) Verstoß gegen Verpflichtungen zur Regelung der Pflege beziehungsweise der Mahdtermine auf allen anderen Flächen als den in Nummer 8.10.2 Buchstabe e genannten. 8.10.4 Die Zuwendung wird im Jahr der Feststellung um bis zu 25 Prozent gekürzt bei Verstößen gegen weitere Verpflichtungen, die sich aus der Anlage 1 ergeben. Die Höhe der Kürzung wird im Einzelfall nach Schwere und Ausmaß festgelegt. 8.10.5 Die Zuwendung wird im Jahr der Feststellung um 10 Prozent gekürzt bei Verstoß gegen Zusatzpakete zusätzlich zur Nichtgewährung der Prämie für das Zusatzpaket. 8.10.6 Wird der Verstoß gegen eine Verpflichtung durch die Zuwendungsempfänger selbst angezeigt bevor Kenntnis über anstehende Prüfungen besteht, kann die in den Nummern 8.10.2 bis 8.10.4 Buchstabe a und b jeweils festgelegte Kürzung um 50 Prozent reduziert werden, soweit dies die Schwere des Verstoßes zulässt. Im Fall von Nummer 8.10.5 entfällt die Kürzung um 10 Prozent des Basispaketes.",
     "source_refs": [
       "a-d3718c6e9aff8e5a",
-      "a-d1bc3f6f1e41f80d",
-      "a-v5-nw-a0d94e5a85251366",
-      "a-v5-nw-76fc0ea739aacc71"
+      "a-d1bc3f6f1e41f80d"
     ],
     "source_segments": [
       {
@@ -235007,7 +235739,9 @@
     "text": "Zur zielgerichteten Umsetzung der Anforderungen der Wasserrahmenrichtlinie an den Schutz der Ressourcen Boden und Wasser – ist für die Förderung eine durch das zuständige Amt für Ländliche Entwicklung (ALE) eingerichtete bzw. geförderte fachliche Projektbegleitung erforderlich, – muss das geförderte Struktur- und Landschaftselement • auf einer landwirtschaftlich genutzten oder nutzbaren Fläche und in einem durch das ALE festgelegten Projektgebiet boden:ständig liegen sowie • im Rahmen eines Projekts boden:ständig entwickelt worden sein.",
     "kind": "eligibility",
     "source_refs": [
-      "audit-v4-byh-a-48bd80cf607a71da"
+      "audit-v4-byh-a-48bd80cf607a71da",
+      "a-eb7267ffe0ca513e",
+      "a-ff0ae0b464455782"
     ],
     "source_segments": [
       {
@@ -275312,6 +276046,74 @@
             "427",
             "428"
           ]
+        },
+        {
+          "id": "fact-review-d8dbd26b2e8fc80c",
+          "kind": "category",
+          "subject": {
+            "id": "land_use_reference",
+            "label": "Förderfähiger Ackerfutterzweig",
+            "normalized": {
+              "version": "1",
+              "status": "grouped",
+              "topic": "land_use"
+            }
+          },
+          "operator": "eq",
+          "modality": "condition",
+          "value": "Ackerfutter mit den NC 421 – 428",
+          "evidence": {
+            "source_refs": [
+              "fact-a-176ec22afaae0e70"
+            ],
+            "parent_source_refs": [
+              "a-v5-byc-cf38e8ab3941884c"
+            ],
+            "quote": "Ackerfutter mit den NC 421 – 428",
+            "source_span": {
+              "start": 65,
+              "end": 97
+            },
+            "locator_status": "aligned_source_lines"
+          },
+          "extraction": {
+            "method": "individual_source_review",
+            "confidence": "high"
+          }
+        },
+        {
+          "id": "fact-review-a45e8b7583cb69f0",
+          "kind": "category",
+          "subject": {
+            "id": "land_use_reference",
+            "label": "Förderfähiger Grünlandzweig ohne Permanenzangabe",
+            "normalized": {
+              "version": "1",
+              "status": "grouped",
+              "topic": "land_use"
+            }
+          },
+          "operator": "eq",
+          "modality": "condition",
+          "value": "Grünlandflächen",
+          "evidence": {
+            "source_refs": [
+              "fact-a-176ec22afaae0e70"
+            ],
+            "parent_source_refs": [
+              "a-v5-byc-cf38e8ab3941884c"
+            ],
+            "quote": "Grünlandflächen",
+            "source_span": {
+              "start": 17,
+              "end": 32
+            },
+            "locator_status": "aligned_source_lines"
+          },
+          "extraction": {
+            "method": "individual_source_review",
+            "confidence": "high"
+          }
         }
       ],
       "rules": [],
@@ -275404,6 +276206,74 @@
             "451",
             "452"
           ]
+        },
+        {
+          "id": "fact-review-e7da71e24a83ea91",
+          "kind": "category",
+          "subject": {
+            "id": "land_use_reference",
+            "label": "Förderfähiges Ackerfutter",
+            "normalized": {
+              "version": "1",
+              "status": "grouped",
+              "topic": "land_use"
+            }
+          },
+          "operator": "eq",
+          "modality": "condition",
+          "value": "Ackerfutter",
+          "evidence": {
+            "source_refs": [
+              "fact-a-af35815eeb7d53a0"
+            ],
+            "parent_source_refs": [
+              "a-v5-byc-bd7be7099178ff01"
+            ],
+            "quote": "Ackerfutter",
+            "source_span": {
+              "start": 39,
+              "end": 50
+            },
+            "locator_status": "aligned_source_lines"
+          },
+          "extraction": {
+            "method": "individual_source_review",
+            "confidence": "high"
+          }
+        },
+        {
+          "id": "fact-review-420e8e8b152d2500",
+          "kind": "category",
+          "subject": {
+            "id": "land_use_reference",
+            "label": "Dauergrünland-Nutzungsoption 451/452",
+            "normalized": {
+              "version": "1",
+              "status": "grouped",
+              "topic": "land_use"
+            }
+          },
+          "operator": "eq",
+          "modality": "condition",
+          "value": "451, 452",
+          "evidence": {
+            "source_refs": [
+              "fact-a-af35815eeb7d53a0"
+            ],
+            "parent_source_refs": [
+              "a-v5-byc-bd7be7099178ff01"
+            ],
+            "quote": "451, 452",
+            "source_span": {
+              "start": 105,
+              "end": 113
+            },
+            "locator_status": "aligned_source_lines"
+          },
+          "extraction": {
+            "method": "individual_source_review",
+            "confidence": "high"
+          }
         }
       ],
       "rules": [],

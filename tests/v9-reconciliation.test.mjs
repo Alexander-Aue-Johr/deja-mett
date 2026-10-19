@@ -40,26 +40,40 @@ function assertNonHoldingDetails(mid,scheme,code,{exception=false}={}) {
   }
 }
 
-test('Species facts, SHGT conversion details and unresolved base-measure options remain distinguishable', () => {
+test('Species facts, SHGT conversion details and conditional linked base options remain distinguishable', () => {
   const facts=animalRows(['goat','sheep']),categories=classRows('jrc_csp','SHGT');
   for(const mid of ['by-2007-a24-2012','by-2007-a27-2012','by-2007-a32-2012','by-2014-f31-2015','by-2014-h33-2015','by-2023-k10','nw-2023-vns-5500'])
     assert.ok(ids(facts).includes(mid),mid+': the actual sheep/goat source remains searchable');
   assert.deepEqual(difference(facts,categories),[],'Reviewed species facts retain their broad SHGT classification');
   assert.deepEqual(ids(animalRows(['Ziege', 'sheep'])), ids(facts),
     'German displayed species and the canonical English ID are equivalent.');
-  const unresolved=new Set(['by-2014-w19-2015','by-2023-q19']);
-  for(const mid of unresolved){
-    const state={jrc_csp:'SHGT',classFacets:{jrc_csp:{contextApplicability:['unresolved']}}};
+  // Both originals name eligible grazing bases but do not select one. Their
+  // own combination clause establishes conditional applicability; it cannot
+  // establish a particular parent or actual livestock on an individual farm.
+  const linked=new Map([
+    ['by-2014-w19-2015','req-5f982b3569307b41'], // doc-04, physical p.40
+    ['by-2023-q19','req-dd30b7ec88ff72ea'], // doc-01, physical p.83
+  ]);
+  for(const [mid,rid] of linked){
+    const state={jrc_csp:'SHGT',classFacets:{jrc_csp:{contextApplicability:['conditional'],contextOrigin:['linked_source']}}};
     assert.deepEqual(ids(model.filterMeasures([measure(mid)],state)),[mid]);
     const evidence=model.matchingClassificationEvidence(measure(mid),state,'jrc_csp');
     assert.ok(evidence.length);
     for(const entry of evidence){
-      assert.equal(entry.context.origin,'unresolved','A choice among eligible base measures is not an established direct parent');
+      assert.equal(entry.requirement_id,rid,'The conditional reference is bound to the own combination clause');
+      assert.equal(entry.context.origin,'linked_source','A choice among eligible base measures is not an established direct parent');
+      assert.equal(entry.context.applicability,'conditional');
+      assert.equal(entry.context.conditional,true);
+      assert.equal(entry.context.role,'payment_variant');
+      assert.equal(entry.context.meaning,'condition');
       assert.equal(entry.context.default_visible,false);
       assert.ok(entry.context.qualification&&entry.source_refs.length);
     }
+    for(const origin of ['direct_parent','ancestor'])assert.equal(model.filterMeasures([measure(mid)],{
+      jrc_csp:'SHGT',classFacets:{jrc_csp:{contextOrigin:[origin]}},
+    }).length,0,'No eligible base is silently selected as a parent');
   }
-  for(const mid of difference(categories,facts))if(!unresolved.has(mid))assertNonHoldingDetails(mid,'jrc_csp','SHGT',{exception:true});
+  for(const mid of difference(categories,facts))if(!linked.has(mid))assertNonHoldingDetails(mid,'jrc_csp','SHGT',{exception:true});
 });
 
 test('Specific animal source facts retain their categories without turning calculation and exception details into holding labels', () => {

@@ -1,274 +1,286 @@
 # Aktuelle Klassifikationsprüfung
 
-Stand: 19. Oktober 2026. Gegenstand ist die Vereinheitlichung von CAPRI,
-JRC-Praktiken, JRC-CSP und Eurostat-Tierkategorien im Deja-METT-Dashboard.
-Maßnahmenfassungen und Originaltaxonomien bleiben fachlich eigenständige
-Daten. Der Bericht beschreibt den aktuellen Prüfstand; frühere Zuordnungen
-werden ausschließlich über Git nachvollzogen.
+Stand: 19. Oktober 2026. Diese Nachprüfung setzt auf der angewendeten
+Kontextmigration `dbe01d858a5d246f5c6a91920523300b2aef06b4` auf. Das gemeinsame
+Modell bleibt bestehen. Alle **458 Maßnahmenfassungen × vier Systeme = 1.832
+Prüffelder** haben eine individuelle Quellenentscheidung. Quellenlektüre und
+fachlicher Abgleich erfolgten durch KI; **eine menschliche Freigabe ist nicht
+erfolgt**. Offene Fachfragen und fehlende externe Entscheidungsgrundlagen
+bleiben ausdrücklich ausgewiesen.
 
-## Geprüfter Umfang
+## Entscheidungen je Maßnahmenfassung und System
 
-Alle **458 Maßnahmenfassungen** — 379 aus Bayern und 79 aus NRW — wurden
-fassungsspezifisch geprüft. Die 18 katalogisierten Originaldateien wurden
-vollständig wiedergefunden und anhand ihrer vorhandenen SHA-256-Werte
-identifiziert. Alle **306 physischen PDF-Seiten** wurden vollständig im Text
-gelesen; mehrdeutige Absätze, Tabellen, Überschriften und Fußnoten zusätzlich
-gezielt visuell geprüft. Quellenlektüre und taxonomischer Abgleich erfolgten
-durch KI. **Keine Aussage ist dadurch menschlich freigegeben.**
+Die Statusspalten sind gegenseitig ausschließend. „Geändert“ umfasst fachliche
+Korrekturen der Klasse, ihrer Quellenbindung oder ihres wirksamen Kontextes.
+Eine präzisere Prüfbegründung allein zählt nicht als fachliche Änderung.
 
-| Original-PDF | Dokumentfassung / Inhalt | Geprüfte Seiten | Verknüpfte Maßnahmenfassungen |
-|---|---|---:|---:|
-| doc-01 | Bayern AUKM/KULAP/VNP 2023–2027 | 98/98 | 135 |
-| doc-02 | Bayern KULAP/VNP 2007–2013 | 14/14 | 66 |
-| doc-03 | Bayern AUM-Richtlinie 2021, historische Anlagen | 44/44 | 83 |
-| doc-04 | Bayern KULAP/VNP 2014–2020 | 48/48 | 95 |
-| doc-05 | NRW AUM 2014–2022, Anlage 1 | 1/1 | 1 |
-| doc-06 | NRW AUM 2014–2022, Anlage 2 | 1/1 | 1 |
-| doc-07 | NRW AUM 2014–2022, Anlage 3 | 1/1 | 1 |
-| doc-08 | NRW AUM 2014–2022, Anlage 4 | 4/4 | 5 |
-| doc-09 | NRW AUM 2014–2022, Anlage 5 | 1/1 | 5 |
-| doc-10 | NRW AUM-Richtlinie vom 12.11.2021 | 25/25 | 5 |
-| doc-11 | NRW AUM 2023–2027, Anlage 1 | 1/1 | 1 |
-| doc-12 | NRW AUM 2023–2027, Anlage 2 | 1/1 | 1 |
-| doc-13 | NRW AUM 2023–2027, Anlage 3 | 4/4 | 8 |
-| doc-14 | NRW AUM 2023–2027, Kombinationstabelle | 1/1 | 74 |
-| doc-15 | NRW AUM-Richtlinie vom 24.04.2025 | 22/22 | 8 |
-| doc-16 | NRW Vertragsnaturschutz 2023–2027, Maßnahmen | 13/13 | 66 |
-| doc-17 | NRW Vertragsnaturschutz 2023–2027, Kombinationen | 1/1 | 74 |
-| doc-18 | NRW Vertragsnaturschutz 2023–2027, Richtlinie | 26/26 | 74 |
+| System | Geprüft, geändert | Geprüft, unverändert | Keine belegte Klasse | Fachlich offen | Externe Quelle/Entscheidung fehlt |
+|---|---:|---:|---:|---:|---:|
+| CAPRI | 176 | 268 | 5 | 0 | 9 |
+| JRC-Praktiken | 218 | 188 | 7 | 4 | 41 |
+| JRC-CSP | 192 | 159 | 24 | 51 | 32 |
+| Eurostat-Tierkategorien | 85 | 277 | 84 | 2 | 10 |
+| **Gesamt** | **671** | **892** | **120** | **57** | **92** |
 
-Maßnahmenzahlen sind vorhandene Dokumentverknüpfungen und überschneiden sich;
-sie dürfen nicht summiert werden. Der Build erzeugt die vollständige Liste
-pro Maßnahmenfassung einschließlich aller tatsächlichen Quellenbindungen in
-`classification_coverage.measures`. Die Quellenansicht zeigt die aktuelle
-Seitenabdeckung je PDF. Ein gültiger Dateihash belegt die identische Datei;
-er ersetzt keine fachliche Quellenlektüre.
+**Kein Prüffeld ist ungeprüft.** Auch ein offenes, blockiertes oder negatives
+Feld kann bereits eine gesicherte Korrektur enthalten: Insgesamt wurden in
+**766 Feldern** fachliche Änderungen vorgenommen. Davon haben 671 den
+abschließenden Status „geändert“, 23 „negativ“, 40 „offen“ und 32 „blockiert“.
 
-Bei doc-03 wurden insbesondere die Richtlinie auf Seiten 1–42, die Übersicht
-2012–2016 auf Seite 43 und die KULAP-Übersicht ab 2018 auf Seite 44 getrennt
-ausgewertet. Detailauflagen der Richtlinie wurden nicht in die älteren
-Übersichtsfassungen übertragen.
+Die besonders angeforderten Teilmengen wurden vollständig nachgeprüft:
 
-## Ergebniszahlen
+- Von den ursprünglich **115 Feldern ohne projizierte Aussage** sind 83
+  ausdrückliche Negativbefunde, 19 fachlich ergänzt/korrigiert und 13 wegen
+  genau benannter externer Quellen oder Entscheidungen blockiert.
+- Von den ursprünglich **521 mechanisch markierten Feldern** sind 184
+  unverändert bestätigt, 194 geändert, 37 negativ, 53 fachlich offen und 53
+  extern blockiert.
 
-| System | Ergänzt | Korrigiert | Entfernt | Offen |
+Aktuell besitzen **1.739 Felder** projizierte Aussagen; **93** besitzen keine.
+Diese 93 verteilen sich auf 84 belegte Negativbefunde und neun blockierte Fälle.
+Weitere 36 Negativbefunde behalten ihre Quellenhinweise mit leerer Klassen-ID,
+weil das gelesene Material keine anwendbare Klasse des betreffenden Systems
+belegt. Deshalb sind **120 Negativentscheidungen nicht mit 93 leeren Feldern
+gleichzusetzen**. Jeder Negativbefund benennt Fassung, System, geprüften
+Abschnitt und inhaltlichen Grund in den getrennten privaten Abnahmeunterlagen.
+
+## Tatsächlich erneut gelesene Originalquellen
+
+Alle 18 Original-PDFs wurden anhand ihrer vorhandenen SHA-256-Werte
+identifiziert. **306 physische Seiten wurden erneut vollständig als PDF-Text
+gelesen, 59 davon zusätzlich als Seitenbild.** Die Bildprüfung konzentrierte
+sich auf mehrdeutige Tabellen, Spaltenköpfe, Fußnoten und Regelverzweigungen.
+Die letzte Spalte zählt Maßnahmenfassungen mit mindestens einer tatsächlich
+genutzten Quellenbeziehung zum jeweiligen Dokument; diese Mengen überschneiden
+sich zwischen Dokumenten. Nur die Spalte „eigene Fassungen“
+bildet eine disjunkte Zuordnung der 458 Prüfobjekte.
+
+| Dokument / Originaldatei | Textseiten | Zusätzlich als Bild | Eigene Fassungen | Fassungen mit Quellenbeziehung |
 |---|---:|---:|---:|---:|
-| CAPRI | 106 | 1.449 | 1.459 | 47 |
-| JRC-Praktiken | 909 | 1.500 | 348 | 126 |
-| JRC-CSP | 82 | 1.361 | 1.446 | 231 |
-| Eurostat-Tierkategorien | 37 | 822 | 6 | 475 |
+| doc-01 · BY23_27.pdf | 98/98 | 27 | 135 | 202 |
+| doc-02 · BY_07_14v2.pdf | 14/14 | 4 | 66 | 148 |
+| doc-03 · BY_14_20.pdf | 44/44 | 2 | 83 | 145 |
+| doc-04 · BY_14_20_v3.pdf | 48/48 | 8 | 95 | 188 |
+| doc-05 · NW_AUM_2015_Konsolidiert_Anlage_1.pdf | 1/1 | 1 | 0 | 1 |
+| doc-06 · NW_AUM_2015_Konsolidiert_Anlage_2.pdf | 1/1 | 1 | 0 | 1 |
+| doc-07 · NW_AUM_2015_Konsolidiert_Anlage_3.pdf | 1/1 | 0 | 0 | 1 |
+| doc-08 · NW_AUM_2015_Konsolidiert_Anlage_4.pdf | 4/4 | 0 | 0 | 5 |
+| doc-09 · NW_AUM_2015_Konsolidiert_Anlage_5.pdf | 1/1 | 1 | 0 | 5 |
+| doc-10 · NW_AUM_2015_Konsolidiert_bis_2021-11-12.pdf | 25/25 | 0 | 5 | 9 |
+| doc-11 · NW_AUM_2023_2027_Anlage_1.pdf | 1/1 | 1 | 0 | 1 |
+| doc-12 · NW_AUM_2023_2027_Anlage_2.pdf | 1/1 | 1 | 0 | 1 |
+| doc-13 · NW_AUM_2023_2027_Anlage_3.pdf | 4/4 | 0 | 0 | 8 |
+| doc-14 · NW_AUM_2023_2027_Anlage_4_Kombinationen.pdf | 1/1 | 1 | 0 | 74 |
+| doc-15 · NW_AUM_2023_2027_Stand_2025-04-24.pdf | 22/22 | 0 | 8 | 11 |
+| doc-16 · Anlage_1_Massnahmen.pdf | 13/13 | 7 | 66 | 66 |
+| doc-17 · Anlage_2_Kombinationen.pdf | 1/1 | 1 | 0 | 74 |
+| doc-18 · NW_VNS_2023_2027_Stand_2022-12-12.pdf | 26/26 | 4 | 0 | 74 |
+| **Gesamt** | **306/306** | **59** | **458** | **nicht additiv** |
 
-Gezählt werden **Aussage–Maßnahmenfassungs-Beziehungen**: Ein Beleg, der für
-fünf Maßnahmenfassungen gilt, zählt fünfmal. „Korrigiert“ umfasst die fachliche
-Zuordnung sowie präzisierte Herkunft, Rolle, Bedeutung, Anwendbarkeit und
-Quellbindung; es bedeutet nicht ausschließlich einen geänderten Klassencode.
-„Offen“ bezeichnet den aktuellen offenen oder noch nicht eindeutig anwendbaren
-Bestand und überschneidet sich mit Ergänzungen und Korrekturen. Die Umstellung
-alter Hauptlabels in das gemeinsame Aussagenformat ist keine fachliche
-Ergänzung.
+In doc-03 wurden 40 VNP-Fassungen der Übersicht 2012–2016 auf physischer
+Seite 43, 33 KULAP-Fassungen der Übersicht ab 2018 auf Seite 44 und zehn
+Fassungen/Verweise der Richtlinie 2022 auf Seiten 1–42 getrennt beurteilt.
+Detailauflagen aus dem Richtlinienteil ersetzen keine fehlenden historischen
+Merkblätter. Ein Beispiel ist B60: Rinder sind für die eigene Fassung 2022
+auf Seite 28 belegt; die Übersicht 2018 auf Seite 44 nennt die Tierart nicht.
 
-Der vollständige Durchgang erfasste alle **9.539 zur Einzelprüfung
-inventarisierten Aussagebindungen**; zuvor anhand derselben Originalquellen
-korrigierte Fälle sind in den Änderungszahlen ebenfalls enthalten. Der aktuelle
-kanonische Bestand umfasst **4.345 Aussagen** und **7.528 ausdrücklich
-zugeordnete Aussage–Fassungs-Beziehungen**. Tatsächlich belegte Vererbungen
-werden zusätzlich beim Build berechnet. Es gibt 2.427 genaue und 1.568
-qualifizierte Abbildungen; 193 Klassenkandidaten bleiben offen, 157 Aussagen
-haben keine passende Klasse. Diese vier Zahlen zählen einzelne Aussagen,
-nicht deren mehrfachen Maßnahmenbezug.
+Die **516 Aussagen** mit der pauschalen Begründung „Eigene Originalfassung und
+Klassenbedeutung geprüft …“ wurden an ihren konkreten Quellen erneut gelesen:
+513 beibehaltene Aussagen erhalten inhaltliche Begründungen; drei falsch als
+eigene O12-Aussagen geführte Einträge entfallen zugunsten des belegten
+O10-Parentkontextes. Gemeinsame Belege bleiben geteilt. Die unabhängige
+Abschlusskontrolle ordnet alle **7.719 projizierten Aussagebindungen** den
+Einzelentscheidungen zu und meldet **null Fehler und null Warnungen**. Diese
+Referenzprüfung ergänzt die Quellenlektüre; der aus Dokumentstatus erzeugte
+Abdeckungsindex ist weiterhin nur ein technischer Integritätsnachweis.
 
+## Änderungen und eindeutig getrennte Zählweisen
 
-## Wesentliche fachliche Entscheidungen
+Der aktuelle Bestand umfasst **4.449 kanonische Aussagen** und **7.719
+projizierte Aussage–Maßnahmenfassungs-Beziehungen**. Gegenüber dem angewendeten
+Stand `dbe01d8` ergeben sich folgende Änderungen einzelner kanonischer Aussagen:
 
-- **U06 und Geflügelkot:** Die allgemeine Festmistregel mit ihrer
-  Geflügelkot-Ausnahme bleibt als bedingter Betriebsmittelbezug erhalten.
-  Ihre formale Zuordnung zu einer Maßnahme behauptet weder Geflügelhaltung
-  noch das tatsächliche Vorliegen einer steilen Ackerfläche an einem Gewässer.
-- **K10 und Nutzcodes:** Schafe als eine förderfähige Nutzungsoption bleiben
-  von den gesonderten Besatzanforderungen getrennt. Konkrete NC-Listen sind
-  aus ihren Quellenreferenzen auffindbar; ein Sammelbeleg ordnet nicht
-  automatisch jede Tierart jedem darin genannten Code zu.
-- **Bewirtschaftungsalternativen:** „Mahd oder Hüteschafhaltung“ wird als
-  ausdrücklich geregelte Alternative gezeigt. Mehrere alternativ genannte
-  Weidetiere bedeuten keine gleichzeitige Pflicht zur Haltung aller Arten.
-- **Tieroberbegriffe:** Raufutterfresser werden nicht in vermutete Einzelarten
-  aufgelöst. Allgemeine Rinder belegen weder Milchkühe noch die CSP-Restklasse
-  „sonstige Rinder“. GVE-Tabellen bleiben Berechnungsbezüge; Milcherzeugung
-  allein wird nicht als Nachweis einer konkreten Tierart verwendet.
-- **Fassungsgrenzen:** B60-2022 belegt Rinder in doc-03 auf Seite 28. Die
-  Übersicht B60-2018 auf Seite 44 nennt Sommerweide und Dauer, aber keine
-  Tierart. Das Rinderlabel wird nicht zwischen diesen Fassungen übertragen.
-- **Eigene Tabellenköpfe:** Wiesen-, Acker-, Weide- und Teichspalten der
-  Übersichten sind bei den jeweiligen Zeilen als eigene Quellenkontexte
-  gebunden. Neue enge Markierungen ergänzen die ursprünglichen Belege;
-  falsche Verweise auf Nachbarüberschriften sind berichtigt.
-- **Praktikendefinitionen:** Mahdtermine innerhalb einer verbindlichen
-  Mahdauflage werden JRC G21 zugeordnet. Eine reine Terminbeschränkung ohne
-  Mahdpflicht kann dagegen G221 belegen, etwa bei B41. Ein Verbot kann eine ausdrücklich
-  als Verzicht definierte JRC-Praktik erfüllen. Ein Rinderbeweidungsverbot
-  erzeugt dagegen kein unmarkiertes positives Tierhaltungslabel.
-- **B56 und B63:** Der Weinbergsbezug von B56 ist an die tatsächliche
-  Förderfähigkeit gebunden, nicht an den Namen der zuständigen Behörde.
-  Trichogramma bei B63/K54 belegt biologische Schädlingsbekämpfung (JRC P11).
-  Die Ausbringung allein belegt keine Insektenhaltung nach Eurostat A6720.
-- **Teilfakten:** Bei H11 wurden erlaubte Leguminosen-/Brachejahre innerhalb
-  der fünfjährigen Verpflichtung, der erlaubte Mulchtermin für NC 591 und
-  der Prämienausschluss bestimmter Zusatzleistungen fachlich getrennt.
-  B25/B26 unterscheidet die Pflicht zur emissionsarmen Ausbringung vom
-  optionalen Schließen der Injektionsschlitze. R04 verlangt als eigene
-  vereinbarte Nebenbestimmung genau zwei Abfischaussetzjahre in fünf Jahren;
-  ihre wählbare Kombination macht die eigene Verpflichtung nicht zur Erlaubnis.
-- **Begrenzte gemeinsame Regeln:** Die EA-Regel in doc-02 gilt für E22–E25
-  und wurde von G21–G25 gelöst. Bei F26 in doc-04 bleibt die gemeinsame
-  EA-Auflage erhalten, während die dort ausdrücklich ausgenommenen
-  Melde- und Mahdaussetzungsfakten nicht anwendbar sind. Obstbaubezogene
-  B37-Unterregeln werden nicht auf B38 übertragen.
-- **Naturschutz und Teilabbildungen:** Zielarten sind keine gehaltenen
-  Nutztiere. Streuobst kann einen qualifizierten Dauerkultur-/Obstbezug
-  begründen; damit wird die gesamte darunterliegende Wiesenfläche nicht
-  zur intensiv bewirtschafteten Obstplantage. Solche Belege tragen „Teilbezug“.
+| System | Ergänzt | Fachlich korrigiert, ID beibehalten | Entfernt | Aktuell mechanisch offen/nicht abbildbar |
+|---|---:|---:|---:|---:|
+| CAPRI | 39 | 269 | 0 | 13 |
+| JRC-Praktiken | 43 | 355 | 1 | 46 |
+| JRC-CSP | 25 | 483 | 4 | 187 |
+| Eurostat-Tierkategorien | 3 | 42 | 1 | 141 |
+| **Gesamt** | **110** | **1.149** | **6** | **387** |
 
-## Gemeinsame Facetten und Speicherung
+Die Änderungszahlen berücksichtigen Quellen-/Faktbindung, wirksame
+Kontextsemantik und tatsächliche Zielmaßnahmen. **1.096 ausschließlich
+präzisierte Begründungen** sind nicht als fachliche Korrekturen mitgezählt.
+Die letzte Spalte ist ein aktueller, überlappender Bestandsindikator; sie zählt
+auch abschließend bestätigte taxonomische Grenzen. Sie ist keine Anzahl
+unerledigter fachlicher Prüffelder.
 
-| Dimension | Bedeutung |
+Der ursprüngliche Klassenmengenvergleich gegenüber `60324c3a…` ergibt mit
+unveränderter Zählmethode jetzt **562 geänderte / 1.270 gleiche Mengen**, zuvor
+482 / 1.350. Der zusätzliche Vergleich ausschließlich gegenüber der
+angewendeten Migration `dbe01d8` ergibt **155 geänderte / 1.677 gleiche Mengen**.
+Dabei werden alle projizierten, nicht leeren Klassen-IDs einschließlich
+offener oder nicht anwendbarer Kandidaten gezählt. Diese Zahlen beschreiben
+weder Standardlabels noch den individuellen Prüfstatus. Kontextkorrekturen
+können eine Klassenmenge unverändert lassen.
+
+Mit dem ursprünglichen mechanischen Prädikat — offene/nicht abbildbare
+Zuordnung oder ungeklärte Anwendbarkeit — werden aktuell **429 Felder**
+markiert. Davon sind 184 unverändert bestätigt, 81 geändert, 36 negativ, 57
+fachlich offen und 71 extern blockiert. Das erklärt den Unterschied zu den
+**57 fachlich offenen und 92 blockierten Einzelentscheidungen**.
+
+## Fachliche Gegenproben und Quellenentscheidungen
+
+Alle Seitenangaben sind physische PDF-Seiten. Die vollständigen aktuellen
+Belege bleiben über `source_refs`, `requirement_id`, `fact_id` und vorhandene
+Regelreferenzen erreichbar.
+
+| Gegenprobe | Aktuelle Entscheidung und Beleg |
 |---|---|
-| Herkunft | Eigene Aussage, tatsächlich anwendbarer direkter Maßnahmen-Parent, weitere Vorfahren, gemeinsame Vorschrift, verknüpfte Anlage/Definition oder ungeklärt |
-| Fachliche Rolle | Fördergegenstand, Bewirtschaftung, Besatzvoraussetzung, Nutzcode, Variante, Berechnung, Betriebsmittelherkunft, Naturschutzziel, Definition/Beispiel, Erwähnung oder offener Bezug |
-| Aussagebedeutung | Pflicht, ausdrückliche Erlaubnis, Verbot, Voraussetzung, Regelfolge, Ausnahme, Förderfähigkeit/-ausschluss, Beschreibung, Beispiel oder lediglich fehlender Ausschluss |
-| Geltungsbereich | Maßnahme, Betriebszweig, Einzelfläche, Variante, Nutzungsart/NC, Zusatzoption, allgemeiner Regelungsbereich oder ungeklärt |
-| Regelposition | Ganze Auflage, Teilfakt, Alternative, Bedingung oder Ausnahme |
-| Evidenz | Ausdrücklicher Beleg, geprüftes Synonym, begründete Ableitung, verknüpfter Quellenkontext oder offene Abbildung |
-| Prüfstand | Quellenprüfung, Prüfung der taxonomischen Passung und menschliche Freigabe als getrennte Angaben |
+| U06 / Geflügelkot | U06 regelt einen Abfischtermin. Die allgemeine Düngevorschrift benennt die Herkunft eines Betriebsmittels und ihren bedingten Regelbereich. Sie belegt keine Geflügelhaltung. [doc-04, S. 41, D4/E2](../web/pdf/doc-04.pdf#page=41). |
+| K10 / B20 / B21 / B40 | K10 trennt den Wortbeleg „Sommerweiden für Wanderschafe“ von der Raufutterfresser-Besatzvoraussetzung; der Wortbeleg erhält keinen erfundenen Einzelcode. B20/B21 besitzen einen eigenen gemeinsamen Grünland-/Besatzabsatz. B40 übernimmt ihn nicht durch Nachbarschaft. [doc-01, S. 64](../web/pdf/doc-01.pdf#page=64); [doc-04, S. 28 und 32](../web/pdf/doc-04.pdf#page=28). |
+| A24 / B30 / K18 / A32 | Mahd ODER Hüteschafhaltung bleibt eine gekennzeichnete Bewirtschaftungsalternative. A32 beschreibt eine Erlaubnis/Ausnahme, keine Pflicht zur Schafhaltung. Rinderverbote werden nicht als positive Tierhaltung gezeigt. doc-02, S. 6 und 8; doc-04, S. 30; [doc-01, S. 65](../web/pdf/doc-01.pdf#page=65). |
+| P12 / P22 | Der belegte Festmist von Huf- und Klauentieren bleibt Betriebsmittelherkunft. Ein Düngeverzicht kann zugleich eine ausdrücklich so definierte JRC-Praktik belegen. Die eigene Pferchungsregel von P12 wird nicht auf P22 übertragen. [doc-01, S. 75 und 79](../web/pdf/doc-01.pdf#page=75). |
+| GVE / Heumilch | Umrechnungstabellen belegen Berechnung, nicht Haltung aller aufgeführten Tiere. Raufutterfresser und Milcherzeugung werden nicht in vermutete Einzelarten aufgelöst. doc-05 und doc-11, jeweils S. 1; doc-18, S. 25–26; K12 in [doc-01, S. 64](../web/pdf/doc-01.pdf#page=64). |
+| R05 / H45 | Angelfischereiverzicht bzw. Teiche ohne Fischbesatz charakterisieren den Naturschutzgegenstand. Daraus entsteht kein unmarkiertes positives Fischhaltungslabel. Die CSP-Restzuordnung bleibt, soweit nicht definiert, offen. [doc-01, S. 84](../web/pdf/doc-01.pdf#page=84); [doc-04, S. 40](../web/pdf/doc-04.pdf#page=40). |
+| Streuobst / Umwandlung | Bei Q07 bleiben Baumpflege, Baumdefinition und Flächennutzung getrennt; eine qualifizierte Obstzuordnung betrifft nicht automatisch die gesamte Unterwuchsfläche. K58/G20 unterbrechen während der Verpflichtung die Dauergrünlandentstehung. Sie erzeugen deshalb kein vorausgesetztes Dauergrünland. doc-01, S. 71, 76–77. |
+| Tatsächliche Parents | O12 verweist auf O10, B11 auf B10; der belegte Basisgegenstand wird ohne Kopie seiner Prämie geerbt. Q19 und W18/W19 nennen mehrere mögliche Kombinationspartner und erhalten verknüpften bedingten Kontext. Eine beliebige Basis wird nicht zum direkten Parent erklärt. doc-01, S. 63 und 83; doc-04, S. 28 und 39–40. |
+| Begrenzte gemeinsame Auflagen | Bei F26 ist der koordinierte eigene EA-Absatz korrekt gebunden; ausdrücklich ausgenommene Teilregeln bleiben nicht anwendbar. Die ältere EA-Regel gilt für E22–E25 und wird nicht auf G21–G25 verteilt. doc-04, S. 37; doc-02, S. 13. |
 
-Die zusätzliche Bedeutung „Regelfolge“ ist für wiederkehrende Fälle wie
-Zahlungsausfall und andere bedingte Rechtsfolgen erforderlich. Sie ist keine
-Bewirtschaftungspflicht. „Lediglich nicht ausgeschlossen“ bleibt von einer
-ausdrücklichen Erlaubnis getrennt.
+Eine besonders relevante technische Korrektur bindet Nutzcodefacetten an den
+**tatsächlich zitierten Teilfakt**. K12 behält ARAB 421–428 getrennt vom offenen
+GRAS-Wortbeleg; K16/K17 unterscheiden ARAB 441/442 von GRAS 451/452. Ein Code
+im Nachbarzweig darf keine kombinierte Facette erfüllen. Originalbereiche
+werden nicht spekulativ in Einzelcodes aufgelöst. Bei A22/A23 in doc-02,
+Seite 6, C2.2, ist Dauergrünland durch den eigenen Wortlaut belegt; auch die
+parallelen eigenen Titelzuordnungen übernehmen keinen abgeschnittenen Code
+aus dem eigenen Sammelquellkopf. Die abschließende Gegenkontrolle erfasste alle 85
+betroffenen GRAS-Projektionen mit 56 unterschiedlichen Aussagen.
 
-`classification_assertions.json` ist der einzige kanonische Aussagenbestand.
-Der gemeinsame `context` ersetzt das tierbezogene Sondermodell. Herkunft,
-Maßnahmen-Vererbungskette, Anwendbarkeit, Regelpositionen, konkrete NC-Tokens
-und Standarddarstellung werden beim Katalogbau aus bestehenden Referenzen
-projiziert. Taxonomische Elternklassen werden dabei nicht als Maßnahmen-Parents
-verwendet. Quellen, Mengen, Fristen, Einheiten und Regelbäume bleiben an ihren
-bestehenden Stellen. Der Klassifikationsvertrag ist Version 2.0.0, das neue
-Kontextmodell 1.0.0; Taxonomien und fachliche Maßnahmenfassungen wurden nicht
-deshalb umversioniert.
+## Gemeinsames Modell und Darstellung
 
-Die erzeugte Kontextprojektion hat Version 1.1.0. Sie ergänzt fehlende
-Tätigkeitsfacetten aus dem jeweiligen eigenen Hauptfakt mit dem bestehenden
-Begriffshilfsmodell. Geprüfte kanonische Begriffe haben Vorrang; es entstehen
-keine zusätzlichen Tierarten oder Klassenzuordnungen. Ausdrücklich nicht
-anwendbare Teilbelege bleiben in Details und gezielter Suche prüfbar.
-Die betroffenen aktuellen Statistikwerte entstehen beim Build; veraltete
-Parallelzahlen werden nicht weiter im kanonischen Metadatenbestand gepflegt.
-
-## Darstellung und fachliche Suche
-
-Die Voreinstellung **„Prägende Zuordnungen“** zeigt belegte Fördergegenstände,
-verbindliche Bewirtschaftung, konkrete Besatzanforderungen und ausdrücklich
-geregelte Alternativen aus der Maßnahme selbst oder ihrem tatsächlichen
-direkten Parent. Einzelflächenbezug verhindert ein prägendes Label nicht.
-Alternativen, Verbote, Vererbung und eingeschränkte Abbildungen bleiben
-gekennzeichnet.
-
-Gemeinsame Regeln, entfernte Vorfahren, einzelne NC-Optionen, optionale
-Zusatzvarianten, Berechnungen, Betriebsmittelherkunft, Beispiele, beiläufige
-Erwähnungen und unsichere Zuordnungen sind standardmäßig ausgeblendet.
-Eine als eigene Maßnahme dargestellte Zusatzvariante wird anhand ihrer
-eigenen verbindlichen Aussage beurteilt.
-
-**„Klassifikationslabels“** öffnet eine kompakte Mehrfachauswahl für Systeme,
-Herkünfte und fachliche Kontexte. Auswahl und Zurücksetzen folgen dem
-vorhandenen lokalen Präferenzmuster. Ein Klassencode erscheint je System einmal, sobald
-mindestens ein Beleg die Auswahl erfüllt. Unter passenden Belegen hat die
-eigene Quelle Vorrang vor dem direkten Parent. PDF, JSON und Taxonomie
-verwenden genau diesen Beleg. Alle aktuellen Belege bleiben in den Details
-zugänglich.
-
-Labeleinstellungen verändern weder die Maßnahmenmenge noch URL-Filter,
-CSV-Auswahl oder Matrixachsen. Der CSV-Export erhält seine elf bisherigen
-Spalten und ergänzt vier Kontext-/Belegspalten. Getrennte Aussagen derselben
-Klasse, etwa ein Verbot und eine Erlaubnis, behalten ihre jeweiligen Belege.
-Sehr lange Zellen werden ohne Kürzung auf benannte Fortsetzungsspalten verteilt. Die fachliche Suche bietet die gleichen
-Kontextdimensionen; kombinierte Facetten müssen an **derselben Aussage**
-erfüllt sein. Fachlich unbelegte offene Klassenkandidaten benötigen eine
-ausdrückliche Auswahl des offenen Prüfstands.
-
-## Verbleibende Grenzen
-
-Alle 18 katalogisierten Original-PDFs sind lesbar und geprüft. Nicht enthaltene,
-darin nur referenzierte Einzelmerkblätter, Pflegekonzepte oder spätere Bescheide
-bleiben fehlende Eingaben. Beispielsweise werden nicht ausgefüllte
-M12/M14/M16/M18-Platzhalter nicht aus späteren Tabellen ergänzt. Die spätere
-Kamelartigen-Nennung zu H31/F31 wird nicht in die eigene Fassung 2015 übernommen.
-Bei NRW 5200 bleiben im Einzelfall festzusetzende Weidetierarten und Besatz offen.
-
-Die genaue Reichweite bestimmter JRC-CSP-Restgruppen für Fische, Equiden und
-Büffel ist nicht in jedem Fall durch eine verifizierbare Originaldefinition
-geklärt. Diese Fälle bleiben ausdrücklich offen; Bedeutungen anderer
-Taxonomien werden nicht übertragen. Die vollständige Quellenlektüre ist
-keine vollständige Digitalisierung jeder Rechtsfolge und keine Feststellung
-der tatsächlichen Betroffenheit einzelner Betriebe.
-
-## Technische Prüfungen und Übergabe
-
-| Prüfung | Tatsächliches Ergebnis |
+| Unabhängige Dimension | Bedeutung |
 |---|---|
-| Katalogbau mit `--verify-pdfs` | Erfolgreich: 458 Fassungen, 2.408 Auflagen, 11.881 Annotationen; alle 18 Original-PDF-Hashes stimmen |
-| Vollständiger erzeugter Katalog gegen JSON Schema Draft 2020-12 | 0 Schemafehler, einschließlich Kontextprojektion 1.1.0 |
-| Python-Gesamtsuite | **245 Tests bestanden**, keine Fehler und keine übersprungenen Tests; einschließlich lokaler HTTP-/HTTPS- und Cache-Prüfungen |
-| `npm test` | **40 von 41 Testdateien bestanden**; eine bestehende Binär-Asset-Prüfung scheitert an fehlenden Exportdateien, siehe unten |
-| Gezielte UI-/Quellenbereichsprüfung nach dem mobilen Escape-Fix | **3 von 3 Testdateien bestanden** |
-| Gemeinsame Browserprüfung | **14 von 14 Prüfungen bestanden** |
-| Bestehende Tierfilter-Browsersuite | **15 von 15 Prüfungen bestanden** |
-| Änderungskontrolle | `git diff --check` ohne Befund; Originaltaxonomien, Vokabulare, Dokumentregister, VS-Code-Tasks und Serverkonfigurationen erhalten |
+| Herkunft | Eigene Maßnahme, tatsächlich anwendbarer direkter Maßnahmen-Parent, weitere Vorfahren, gemeinsame Regel, verknüpfte Anlage/Definition oder ungeklärt |
+| Fachliche Rolle | Fördergegenstand, Bewirtschaftung, Besatzvoraussetzung, Nutzcode, Variante, Berechnung, Betriebsmittelherkunft, Naturschutz, Definition, Erwähnung oder offener Bezug |
+| Aussagebedeutung | Pflicht, ausdrückliche Erlaubnis, Verbot, Voraussetzung, Ausnahme, Förderfähigkeit/-ausschluss, Beschreibung, Beispiel, bedingte Regelfolge oder lediglich fehlender Ausschluss |
+| Geltung und Anwendbarkeit | Maßnahme, Betriebszweig, Einzelfläche, Variante, Nutzcode, Zusatzoption oder allgemeiner Bereich; getrennt davon anwendbar, bedingt, nicht anwendbar oder ungeklärt |
+| Regelposition | Ganze Auflage, bestimmter Teilfakt, Alternative, Bedingung oder Ausnahme |
+| Evidenz und Prüfung | Ausdrücklicher Beleg, geprüftes Synonym, begründete Ableitung, verknüpfter Kontext oder offene Abbildung; Quellenprüfung, Taxonomieprüfung und menschliche Freigabe bleiben getrennt |
 
-Die tatsächlichen Browserläufe verwenden **Chrome 155.0.8059.84**. Geprüft
-wurden Karten und Details, Mehrfachauswahl und Rücksetzen, lokale Persistenz,
-Filterbindung und URL-Wiederherstellung, unveränderte CSV-Mengen und identische
-Matrixachsen. Für alle vier Systeme wurden die Aktionen eines sichtbaren Labels
-bis zur richtigen kanonischen Aussage, zur passenden Taxonomieauswahl und zur
-tatsächlich gerenderten Original-PDF-Seite geprüft. Auch Tabellenkopfmarkierungen
-und die eigene K10-Nutzcodezeile auf doc-01 Seite 64 wurden visuell kontrolliert.
+Der Katalogbau erzeugt ableitbare Maßnahmen-Vererbung, Quellenkontext,
+Nutzcodebindung und Indizes aus den vorhandenen Referenzen. Taxonomische
+Elternklassen sind keine Maßnahmen-Parents. Mengen, Fristen und Regelbäume
+werden nicht erneut gespeichert. Kontextmodell **1.0.0**, Aussagenvertrag
+**2.0.0** und Kontextprojektion **1.1.0** behalten ihre bisherigen Versionen,
+da diese Nachprüfung ihren Vertrag nicht ändert. Originaltaxonomien und
+Maßnahmenfassungen werden nicht umversioniert.
 
-Die mobile Prüfung hält einen echten Quellenbereich geöffnet und bedient die
-letzte Kontextoption mit einem normalen Klick. Die Auswahl scrollt innerhalb
-des verfügbaren Dashboardbereichs. Das erste Escape schließt das Labelmenü und
-gibt den Fokus zurück; das zweite schließt den Quellenbereich. In den
-abschließenden Browserläufen traten keine unbehandelten JavaScript-Fehler auf.
-Eine Prüfung sämtlicher Browser- und Grafikgeräte ist damit nicht behauptet.
+Die Voreinstellung **„Prägende Zuordnungen“** verlangt passende Herkunft
+**und** prägende Rolle: eigener oder direkter Parent-Beleg für Fördergegenstand,
+verbindliche Bewirtschaftung, konkrete Besatzvoraussetzung oder ausdrücklich
+geregelte Alternative. Verbote und Alternativen bleiben kenntlich; bei einer
+als Verzicht definierten JRC-Praktik kann das Verbot gerade die Klasse erfüllen.
+Nutzcodeoptionen, gemeinsame Regeln, entfernte Vorfahren, optionale Zusätze,
+Berechnung, Betriebsmittelherkunft und unsichere Belege sind standardmäßig
+verborgen. Die vollständigen Aussagen bleiben in den Details zugänglich.
 
-**Verbleibende technische Grenze:** Der Test
-`tests/taxonomy-animals.test.mjs` besteht in acht von neun Einzelprüfungen.
-Seine bestehende Binärprüfung scheitert zuerst an der nicht exportierten Datei
-`tools/asset_sources/gobkit-free.json.gz`. Auch lokale Tier-Vorschaubilder und
-Teile des 3D-Assetbestands fehlen im bereitgestellten Export. Der gemeinsame
-Browserlauf protokolliert vier 404-Antworten für `sheep.png`, `goat.png` und
-`Sheep.glb`; die separate Tierfiltersuite hat keine fehlgeschlagenen Antworten.
-Die vollständige 3D-Tierdarstellung und ihre Binärintegrität sind daher nicht
-bestätigt. Die betroffene Prüfung wurde weder deaktiviert noch abgeschwächt;
-2D-Taxonomieauswahl, Klassifikationssuche und Quellenaktionen wurden geprüft.
+Die Steuerung **„Klassifikationslabels“** behandelt Systeme, Herkunft und
+fachlichen Kontext unabhängig. Präferenzspeicherung und Reset folgen dem
+vorhandenen Muster. Ein Klassencode erscheint je System einmal, wenn mindestens
+ein Beleg passt; eine geeignete eigene Quelle hat Vorrang vor dem Parent oder
+einer gemeinsamen Regel. PDF-, JSON- und Taxonomieaktionen verwenden diesen
+sichtbaren Beleg. Labeleinstellungen ändern weder Ergebnis-IDs noch fachliche
+URL-Filter, CSV-Auswahl oder Matrixachsen. Kombinierte Suchfacetten müssen
+an derselben Aussage erfüllt sein.
 
-Die Änderungen sind nach gemeinsamen Helfern, Darstellung, Statistikprojektion,
-CSV, Quellenbestand, Browserregressionen und Dokumentation in lokalen Commits
-gegliedert. Der bereitgestellte SCE-Export enthielt die Quellbytes und den
-Git-Kontext des Ausgangsstands `60324c3a529a0e6b9fefad2ca1c100af5b46249f`,
-aber kein `.git`-Verzeichnis. Die Commits liegen deshalb in einem lokalen
-Review-Checkout mit unveränderter Export-Importbasis; die ursprüngliche
-Repository-Historie wurde nicht ersetzt. Der beiliegende `sce-patch.zip`
-überträgt die tatsächlich geänderten Dateien mit mechanisch berechneten
-Prüfsummen und drei ausdrücklichen Löschoperationen für das ersetzte
-Tierprüfungsmodell. Es gab keine Veröffentlichung und keinen Push.
+Bei K51 werden ältere gespeicherte Schreibweisen der Kalk-Ausnahme nur dann
+zusammen angezeigt, wenn ihre tatsächlichen Faktbindungen gleich sind. Ein
+Kästchen zählt den Beleg einmal und entfernt alle von ihm repräsentierten
+URL-Tokens. Die gesonderte Einsaatalternative L21X übernimmt keine Ausnahme
+des Düngeverbots. Die Anzeige selbst schreibt gespeicherte Suchwerte nicht um.
 
-Einmalige Durchgangsskripte, Prüftranskripte, Vorher-/Nachher-Listen und
-Browserbilder sind keine Projektdateien der Übergabe. Der aktuelle Bericht
-und die aktuellen Quellen-/Kontextdaten bilden den prüfbaren Endstand ab.
+## Verbleibende fachliche und externe Grenzen
 
+**57 Prüffelder bleiben fachlich offen.** Ein Schwerpunkt sind die
+JRC-CSP-Restklassen und fehlende Permanenzmerkmale. Die offizielle
+[JRC-Originalquelle JRC133862, physische S. 63 / gedruckte S. 59, Abschnitt 3.2.2](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC133862/JRC133862_01.pdf#page=63)
+führt Equiden zusammen mit Ziegen/Schafen/anderen Tieren auf, definiert
+„Other animals“ aber nicht abschließend. Eine automatische OANI-Zuordnung
+für Fische oder Equiden ist damit nicht gesichert. Allgemeine Rinder belegen
+weder Milchkühe noch ausschließlich „sonstige Rinder“. Die Bedeutung anderer
+Systeme wird nicht als Ersatzdefinition verwendet.
 
-Primärgrundlagen für die Taxonomieprüfung: [CAPRI-Codelisten](https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists),
-[JRC-Praktikendefinitionen, JRC133862](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC133862/JRC133862_01.pdf)
-sowie die katalogisierten JRC-CSP- und Eurostat-Originalreferenzen in
-`data/taxonomies.json` und `docs/sources/`. Konkrete Maßnahmenbelege sind
-an den aktuellen Aussagen über `source_refs`, `requirement_id`, `fact_id`
-und vorhandene Regelreferenzen erreichbar.
+**92 Felder sind wegen konkret benannter externer Grundlagen blockiert.**
+Dazu gehören fassungsgleiche Spezialmerkblätter, Nutzcodeverzeichnisse,
+referenzierte Öko-Regelungsdefinitionen und Einzelfallentscheidungen. Für NRW
+5200 fehlen die konkret festgesetzte Weidetierart und der Besatz; für 5560
+fehlt die individuelle Leistungsentscheidung. Diese Blockaden betreffen
+zusätzliche, im Originalbestand nicht enthaltene Unterlagen; keines der
+18 katalogisierten Original-PDFs fehlt oder ist unlesbar. Details werden
+nicht aus einer anderen Förderfassung eingesetzt.
+
+Die formale Geltung einer gemeinsamen Vorschrift kann geklärt sein, während
+die Betroffenheit einer einzelnen Fläche von einer Bedingung abhängt. Diese
+Bedingtheit bleibt ausdrücklich erhalten. Die Prüfung behauptet keine
+konkreten Betriebseigenschaften und digitalisiert nicht jede Rechtsfolge.
+
+## Technische Prüfung und tatsächlicher Browser
+
+| Prüfung | Ergebnis |
+|---|---|
+| Katalogbau einschließlich `--verify-pdfs` und Schema-/Integritätsprüfung | Erfolgreich; 458 Fassungen, 2.408 Auflagen, 3.458 strukturierte Fakten, 11.882 Annotationen; alle 18 PDF-Prüfsummen stimmen |
+| Unabhängiger Abgleich der privaten Einzelentscheidungen | 1.832 eindeutige Felder, alle 7.719 Aussagebindungen erfasst; 0 Fehler, 0 Warnungen |
+| Python-Gesamtsuite | **261 Tests bestanden**, keine Fehler, keine übersprungenen Tests |
+| JavaScript-Gesamtsuite | **413 von 414 Einzeltests bestanden**, eine unveränderte Binärprüfung scheitert an fehlenden Originaldateien; keine übersprungenen Tests |
+| Bestehende vier Browsersuiten | **79/81 bestanden**: Kontext 14/14, Tierfilter 15/15, Tieratlas 22/24, übrige Taxonomieatlanten 28/28; zwei Fehler wegen fehlender Originalmodelle |
+| Abschließende Kontext-/Tierfilter-Nachprüfung | **14/14 und 15/15 bestanden**, nach dem Aliasfix erneut unverändert ausgeführt |
+| Gezielte finale Quellen-/Aliasgegenproben | **11/11 bestanden**, einschließlich alter Einzelwerte und dreier Mehrfachkombinationen |
+| Begrenzter Nachlauf nach der abschließenden HTML-Abstandskorrektur | **7/7 Browsergegenproben bestanden**; zusätzlich die neun Alias- und 13 bestehenden v8-UI-Tests unverändert bestanden |
+
+Dauerhafte Regressionen sichern tatsächliche Parentbindungen, eingeschränkte
+Gemeinschaftsregeln, NC-Teilfakten, Bedingungen/Alternativen, Fassungsgrenzen,
+Tieroberbegriffe, passende Aktionsbelege und die Faktbindung der Kalk-Ausnahme.
+Bestehende Prüfungen wurden nicht abgeschwächt. Ein gesonderter Diagnoselauf
+aller JS-Dateien ohne Prozessisolation erschöpfte den standardmäßigen Node-Heap;
+die regulären, isolierten Läufe sind davon getrennt ausgewiesen.
+
+Die Browserabnahme nutzt **Chromium 155.0.8059.84**, die echte Anwendung und
+hashidentische Original-PDFs. Geprüft wurden Karten, Details, alle vier Systeme,
+Herkunft/Kontext, Ergebnisinvarianz, CSV/Matrix, URL-Wiederherstellung, Persistenz,
+Reset, Tastatur, Escape-Fokusfolge und schmales Layout. **19 Hauptlaufbilder
+und sechs Bilder des begrenzten Nachlaufs** wurden zusätzlich direkt betrachtet. PDF-Markierungen und die
+gespeicherten JSON-Aussagen stimmen bei K10, K12, K16 und Q19 überein. Die
+abschließenden Läufe melden keine unbehandelten JavaScript-Fehler.
+
+**Die vollständige Tierassetabnahme bleibt eingeschränkt.** Im bereitgestellten
+Export fehlen neun der 19 Original-GLBs und sämtliche 19 PNG-Vorschaubilder.
+Zehn vorhandene Modelle wurden hashidentisch wiederhergestellt. Weiter fehlen
+Gobkit Goat, Bee, Duck, Boar und Rat sowie Quaternius horse, cow, llama und pug.
+Die unveränderte Binärprüfung in `taxonomy-animals.test.mjs` scheitert bereits
+an der ebenfalls nicht exportierten Originaldatei
+`tools/asset_sources/gobkit-free.json.gz`. Zwei bestehende Tieratlasprüfungen können wegen `Goat.glb` nicht
+bestehen. Der gesonderte erfolgreiche Freigabetest mit dem vorhandenen
+Schafmodell ersetzt diese beiden Fehler nicht. Funktionierende Assets und
+Komponenten wurden weder ersetzt noch entfernt.
+
+Die letzte Kontextsuite protokolliert neun HTTP-404-Antworten auf sieben bekannte
+Tierassetpfade; Tierfilter und fokussierter Quellenlauf haben keine
+fehlgeschlagenen Antworten. Im allgemeinen K51-Faktbeschreibungstext bleibt die
+kosmetische Wiederholung „Ausgenommen Kalkung; Ausnahmen: Kalkung“ bestehen;
+Klassifikationslabel und strukturierte Facette erscheinen jeweils nur einmal.
+
+## Übergabe
+
+Die Änderungen sind in kleinen lokalen Commits nach Kontexthelfern,
+Quellfassungen, UI, Regressionen und aktuellem Prüfbericht gegliedert. Der
+SCE-Patch enthält ausschließlich tatsächliche Projektänderungen gegenüber dem
+angewendeten Export. Die privaten CSVs, Einzelentscheidungen, Checklisten und
+Browsernachweise werden in einem **getrennten Archiv** übergeben. Die ursprüngliche
+`baseline.json` bleibt unverändert und wird nicht erneut ausgeliefert.
+
+Originaltaxonomien, Dokumentregister, lokale VS-Code-Tasks und
+Serverkonfigurationen bleiben erhalten. Im Projekt entstehen keine
+Baselinekopien, Zuordnungshistorien, großen Audit-Dumps oder einmaligen
+Prüfskripte. Es erfolgte **keine Veröffentlichung und kein Push**.

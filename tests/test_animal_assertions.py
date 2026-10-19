@@ -104,7 +104,10 @@ class AnimalAssertionAcceptanceTests(unittest.TestCase):
             self.assertEqual(owners, set(assertion["measure_ids"]))
             self.assertEqual({("doc-04", 28)}, self.pages(assertion))
             assignment = self.assignment(assertion["requirement_id"])
-            self.assertEqual("parent", assignment["scope"])
+            # Doc-04 p.28 names both B20/B21 in their own coordinated section.
+            # A source heading is not an intervening measure in the hierarchy.
+            self.assertEqual("direct", assignment["scope"])
+            self.assertNotIn("parent_measure_id", assignment)
             self.assertEqual(owners, set(assignment["measure_ids"]))
         self.assertEqual("stocking_requirement", minimum["context"]["role"])
         self.assertEqual("obligation", self.meaning(minimum))

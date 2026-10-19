@@ -59,15 +59,61 @@ class ClassificationSourceContextTests(unittest.TestCase):
                 self.assertEqual("eligibility", projected["meaning"])
                 self.assertEqual("land_use", projected["scope"])
                 self.assertFalse(projected["default_visible"])
-                # Source lookup tokens preserve the actual list and ranges.
-                # They do not assert that each listed NC denotes sheep pasture.
-                self.assertEqual({"441–443", "451–454", "455", "460"}, set(projected["land_use_codes"]))
+                # doc-01 physical p.64 names several uses and then one shared
+                # code list. It does not individually identify a sheep code.
+                # Bind the actual sheep words, retaining the complete original
+                # list only on the existing collective fact.
+                self.assertEqual("fact-review-k10-wanderschaf-option", assertion["fact_id"])
+                own_fact = next(f for f in self.requirements[assertion["requirement_id"]]["structured"]["facts"]
+                                if f["id"] == assertion["fact_id"])
+                self.assertEqual("Sommerweiden für Wanderschafe", own_fact["evidence"]["quote"])
+                self.assertEqual([], projected["land_use_codes"])
+                self.assertTrue(any(f["id"] == "fact-c97118682d4a6971" and "441" in f["evidence"]["quote"]
+                                    for f in self.requirements[assertion["requirement_id"]]["structured"]["facts"]))
         minimum = [a for a in self.assertions if a.get("requirement_id") == "req-e18fd537bf3e08ef"
                    and a["class_id"] in {"jrc:A8", "eurostat:animals:A0011"}]
         self.assertEqual({"jrc", "eurostat_animals"}, {a["scheme"] for a in minimum})
         for assertion in minimum:
             self.assertEqual("stocking_requirement", assertion["context"]["role"])
             self.assertEqual("measure", self.contexts["by-2023-k10"][assertion["id"]]["scope"])
+
+    def test_mixed_nc_lists_keep_each_reviewed_land_use_branch_separate(self):
+        # These exact words/code spans belong to the February 2023 source.
+        # G18 (physical p.77) supplies the same-edition arable-forage context;
+        # G30/D30 (p.78) explicitly supplies permanent grassland for 451/452.
+        cases = [
+            ("by-2023-k12", "ARAB", ["421–428"]),
+            ("by-2023-k12", "GRAS", []),
+            ("by-2023-k14", "ARAB", []),
+            ("by-2023-k14", "GRAS", ["451", "452"]),
+            ("by-2023-k16", "ARAB", ["441", "442"]),
+            ("by-2023-k16", "GRAS", ["451", "452"]),
+            ("by-2023-k17", "ARAB", ["441", "442"]),
+            ("by-2023-k17", "GRAS", ["451", "452"]),
+            ("by-2023-k18", "ARAB", ["441–443"]),
+            ("by-2023-k18", "GRAS", []),
+            ("by-2023-g19", "ARAB", ["441", "442"]),
+            ("by-2023-g19", "GRAS", ["451", "452"]),
+            ("by-2023-e19", "GRAS", ["451", "452"]),
+            ("by-2023-g31", "ARAB", ["442", "443"]),
+            ("by-2023-g31", "GRAS", []),
+        ]
+        by_id = {a["id"]: a for a in self.assertions}
+        for mid, code, expected in cases:
+            with self.subTest(measure=mid, code=code):
+                rows = [(by_id[aid], p) for aid, p in self.contexts[mid].items()
+                        if by_id[aid]["class_id"] == "jrc-csp:" + code and p["origin"] == "measure"]
+                self.assertTrue(rows)
+                for assertion, projected in rows:
+                    self.assertEqual(expected, projected["land_use_codes"])
+                    self.assertEqual("conditional", projected["applicability"])
+                    self.assertEqual("eligible_land_use", assertion["context"]["role"])
+                    self.assertFalse(projected["default_visible"])
+                    if code == "GRAS" and mid in {"by-2023-k12", "by-2023-k18"}:
+                        self.assertEqual("open", assertion["context"]["mapping_status"])
+                    if code == "GRAS" and expected:
+                        self.assertEqual("qualified", assertion["context"]["mapping_status"])
+                        self.assertIn("a-da0c3a2a37abafab", assertion["source_refs"])
 
     def test_permission_for_other_species_does_not_name_the_primary_species(self):
         requirement_ids = {"req-230f4ebbd265d6b4", "req-cdb033561836fef3",
@@ -137,6 +183,12 @@ class ClassificationSourceContextTests(unittest.TestCase):
                         self.assertIn("Hopfen", assertion["context"]["qualification"])
 
     def test_nc_tokens_do_not_turn_compulsory_grassland_management_into_an_option(self):
+        # Parallel title evidence must not reintroduce the truncated NC 441
+        # fragment after the shared full-paragraph evidence has been corrected.
+        for aid in {"cla-context-eb0818799ea6e92c", "cla-context-e6dd90b1e7acacd5"}:
+            assertion = next(a for a in self.assertions if a["id"] == aid)
+            self.assertEqual("req-ef281f614d45d762", assertion["requirement_id"])
+            self.assertEqual("fact-review-a22-a23-permanent-grassland", assertion["fact_id"])
         cases = [("req-05f17c8cc0dbb9cc", {"by-2023-k10"}),
                  ("req-ef281f614d45d762", {"by-2007-a22-2012", "by-2007-a23-2012"})]
         classes = {"capri:landuse_aggregate:GRAS", "jrc-csp:GRAS"}
@@ -147,11 +199,24 @@ class ClassificationSourceContextTests(unittest.TestCase):
             for assertion in records:
                 with self.subTest(assertion=assertion["id"]):
                     self.assertEqual("management", assertion["context"]["role"])
-                    for mid in measures:
+                    own_measures = measures & set(assertion["measure_ids"])
+                    self.assertTrue(own_measures)
+                    for mid in own_measures:
                         projected = self.contexts[mid][assertion["id"]]
                         self.assertEqual("obligation", projected["meaning"])
                         self.assertEqual("branch", projected["scope"])
-                        self.assertTrue(projected["land_use_codes"])
+                        if assertion["scheme"] == "jrc_csp":
+                            # The paragraph's NC list also includes arable fodder.
+                            # The explicit Dauergrünland word proves the permanent
+                            # class, without defining every programme code as GRAS.
+                            fact = next(f for f in self.requirements[rid]["structured"]["facts"]
+                                        if f["id"] == assertion["fact_id"])
+                            self.assertEqual("Dauergrünlandfläche", fact["evidence"]["quote"])
+                            self.assertEqual([], projected["land_use_codes"])
+                        else:
+                            # CAPRI's wider aggregate has its own class meaning.
+                            self.assertTrue(projected["land_use_codes"])
+                        self.assertTrue(projected["default_visible"])
 
     def test_herbicide_ban_and_its_single_funded_crop_keep_different_roles(self):
         cases = [("by-2023-k70", "req-1708d1759e751138", {"capri:regio_row:HOPS", "jrc-csp:OPRM"}),

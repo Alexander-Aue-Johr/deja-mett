@@ -33,8 +33,16 @@ test('Every projected assertion and measure edition reaches the common frontend 
   }
 });
 
-test('F26 retains explicitly excluded shared facts as marked context, without making them applicable class matches',()=>{
+test('F26 retains excluded facts from its own coordinated EA section without making them applicable class matches',()=>{
   const measure=catalogue.byId.get('by-2014-f26-2015');
+  // doc-04 physical p.37 (printed p.14), section 2.1, EA bullet:
+  // the PDF itself names F22–F26 and separately requires annual complete
+  // mowing for F26. Sharing this paragraph is not a general-program origin.
+  const source=annotations.get('a-0d3488d574304666');
+  assert.equal(source.doc,'doc-04');
+  assert.equal(source.page,37);
+  assert.match(source.quote.replace(/\s+/g,' '),/Erschwernisausgleich \(F22 – F26\)/);
+  assert.match(source.quote,/Meldepflicht entfällt bei F26/);
   const expected=canonical.assertions.filter(assertion=>assertion.measure_ids.includes(measure.id)&&
     assertion.requirement_id==='req-ae19716b07b1d99e'&&assertion.context.applicability==='not_applicable');
   assert.ok(expected.length>0,'The reviewed EA exception contains documented exclusions for F26');
@@ -42,7 +50,8 @@ test('F26 retains explicitly excluded shared facts as marked context, without ma
   for(const assertion of expected){
     const record=byId.get(assertion.id);assert.ok(record,'An excluded rule remains inspectable: '+assertion.id);
     assert.equal(record.context.applicability,'not_applicable');
-    assert.equal(record.context.origin,'shared_rule');
+    assert.equal(record.context.origin,'measure');
+    assert.equal(record.context.origin_measure_id,measure.id);
     const ordinary=matchingClassificationEvidence(measure,{[record.scheme]:record.class_id},record.scheme);
     assert.ok(!ordinary.some(row=>row.id===record.id),'Exclusion cannot satisfy an ordinary class search');
     const explicit=matchingClassificationEvidence(measure,{[record.scheme]:record.class_id,

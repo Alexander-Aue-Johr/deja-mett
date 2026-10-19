@@ -243,17 +243,49 @@ test('The same Kalken exception is offered once and never turns into a fertilisa
     assert.ok(evidence.some(entry=>entry.fact_id==='fact-2b2776feab673e59'&&entry.context.scope==='plot'));
     assert.equal(model.filterMeasures([owner],{...selected,classFacets:{[scheme]:{contextMapping:['open'],exception:values[0].value}}}).length,0);
   }
-  for(const code of ['jrc:L21X','jrc:L222']){
+  const sourceCases=[
+    ['jrc:L222','by-2014-b34-2015','fact-2b2776feab673e59','doc-04',30],
+    ['jrc:L2X','by-2023-k51','fact-a9ec311d40e371f2','doc-01',70],
+    ['jrc:F14','by-2023-k51','fact-a9ec311d40e371f2','doc-01',70],
+  ];
+  for(const [code,mid,fid,doc,page] of sourceCases){
     const values=option(legacyLive,{jrc:code},'jrc','exception').filter(row=>row.label==='Kalken');
     assert.equal(values.length,1,'A source-backed JRC exception remains one selectable value');
     const state={jrc:code,classFacets:{jrc:{exception:[values[0].value]}}};
     const matches=model.filterMeasures(legacyLive,state);
     assert.equal(matches.length,values[0].count);
+    const own=model.matchingClassificationEvidence(get(mid),state,'jrc');
+    assert.ok(own.some(record=>record.fact_id===fid&&record.context.origin==='measure'&&record.context.scope==='plot'),
+      mid+': the exception binds to its own limited-strip fertilisation statement');
+    assert.ok(own.some(record=>record.fact_id===fid&&record.source_refs.some(ref=>
+      input.annotations.some(annotation=>annotation.id===ref&&annotation.doc===doc&&annotation.page===page))));
     for(const measure of matches)for(const record of model.matchingClassificationEvidence(measure,state,'jrc')){
       assert.equal(record.context.meaning,'prohibition');
       assert.ok(!(record.facets.find(field=>field.key==='action')?.values||[]).some(value=>/Kalk/.test(value.label)));
     }
   }
+  // K51, doc-01 physical p.70: keeping OR deliberately sowing the strip is
+  // one rule; the fertilisation ban except liming is a separate statement.
+  // L21X needs deliberately sown vegetation. Its sowing branch cannot borrow
+  // an exception from the general strip ban or prove the origin of an old strip.
+  const k51=get('by-2023-k51');
+  const seeded=model.classificationEvidence(k51).filter(record=>record.class_id==='jrc:L21X');
+  assert.ok(seeded.length);
+  for(const record of seeded){
+    assert.equal(record.requirement_id,'req-ee947114734fa76f');
+    assert.equal(record.fact_id,'fact-d26712d5dea8eaa6');
+    assert.equal(record.context.meaning,'obligation');
+    assert.equal(record.context.position,'alternative');
+    assert.equal(record.context.applicability,'conditional');
+    assert.ok(!(record.facets.find(field=>field.key==='exception')?.values||[]).some(value=>/Kalk/.test(value.label)));
+  }
+  assert.ok(model.classificationEvidence(k51).some(record=>record.class_id==='jrc:L2X'&&
+    record.fact_id==='fact-7f5f78b053aff3ee'&&record.context.position==='alternative'));
+  const mixed={jrc:'jrc:L21X',classFacets:{jrc:{exception:['exception:lime']}}};
+  assert.equal(model.matchingClassificationEvidence(k51,mixed,'jrc').length,0,
+    'No single sowing statement also contains the separate liming exception');
+  assert.equal(model.filterMeasures([k51],mixed).length,0,
+    'Combined facets must not join different statements within K51');
   const owner = live.find(m => m.requirement_ids.includes('req-a864bb926562abef'));
   const rows = model.classificationEvidence(owner).filter(entry => entry.fact_id === 'fact-2b2776feab673e59');
   assert.ok(rows.length);

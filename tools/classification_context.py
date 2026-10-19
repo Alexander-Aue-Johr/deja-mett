@@ -404,24 +404,49 @@ def _positions(assertion):
 
 
 def _land_use_codes(assertion, requirement, annotations):
-    """Extract explicit NC tokens from the SAME evidence; never expand ranges.
+    """Extract NC tokens bound to this statement, without expanding ranges.
 
-    These are source lookup tokens, not a mapping of each listed option onto
-    the selected class. A shared list remains a shared list in its source fact.
+    A fact's exact excerpt takes precedence over its PDF annotation: the
+    annotation may include a whole paragraph, a neighbouring option or the
+    continuation of another sentence. Only explicitly bound principal/facet
+    facts contribute codes. Assertions without fact excerpts use their own
+    evidence; a source-only assertion therefore needs a suitably narrow anchor.
     """
-    texts = [annotations.get(ref, {}).get('quote', annotations.get(ref, {}).get('text', ''))
-             for ref in assertion.get('source_refs', [])]
+    texts, codes = [], []
+    token = r'\d{3,4}[A-Za-z]?(?:\s*[–—-]\s*\d{3,4}[A-Za-z]?)?'
+    pattern = r'\b(?:NC|Nutzcodes?|Nutzungscodes?)\s*[:.]?\s*(' + token + r'(?:(?:\s*[,;/]\s*|\s+und\s+)' + token + r')*)'
+    source_text = requirement.get('text', '')
     ids = {assertion.get('fact_id'), *assertion.get('facet_fact_ids', [])}
     for fact in requirement.get('structured', {}).get('facts', []):
         if fact.get('id') in ids:
-            texts.append(fact.get('evidence', {}).get('quote', ''))
-    codes = []
-    token = r'\d{3,4}[A-Za-z]?(?:\s*[–—-]\s*\d{3,4}[A-Za-z]?)?'
-    pattern = r'\b(?:NC|Nutzcodes?|Nutzungscodes?)\s*[:.]?\s*(' + token + r'(?:(?:\s*[,;/]\s*|\s+und\s+)' + token + r')*)'
+            evidence = fact.get('evidence', {})
+            quote = evidence.get('quote')
+            span = evidence.get('source_span', {})
+            start, end = span.get('start'), span.get('end')
+            exact_span = (type(start) is int and type(end) is int
+                          and 0 <= start < end <= len(source_text)
+                          and (not quote or quote == source_text[start:end]))
+            if exact_span:
+                quote = source_text[start:end]
+                # A reviewed part fact may start after the shared "NC" prefix
+                # of a list. Reuse that original prefix, but include only full
+                # tokens inside this exact span. Neighbouring code branches,
+                # arbitrary numbers and partial ranges cannot enter the facet.
+                for match in re.finditer(pattern, source_text, re.I):
+                    for item in re.finditer(token, match.group(1)):
+                        left, right = (match.start(1) + item.start(),
+                                       match.start(1) + item.end())
+                        if start <= left and right <= end:
+                            codes.append(item.group())
+            if quote:
+                texts.append(quote)
+    if not texts:
+        texts = [annotations.get(ref, {}).get('quote', annotations.get(ref, {}).get('text', ''))
+                 for ref in assertion.get('source_refs', [])]
     for text in texts:
         for match in re.finditer(pattern, str(text), re.I):
-            codes.extend(re.sub(r'\s*[–—-]\s*', '–', x) for x in re.findall(token, match.group(1)))
-    return _unique(codes)
+            codes.extend(re.findall(token, match.group(1)))
+    return _unique(re.sub(r'\s*[–—-]\s*', '–', x) for x in codes)
 
 
 def _semantic_policy(assertion, record):
