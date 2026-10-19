@@ -58,7 +58,7 @@ test('every real taxonomy node and scheme has complete labels in both languages'
    }
   }
  }
- assert.equal(count,874,'covers structural nodes, source groups and all three complete registries');
+ assert.equal(count,1088,'covers existing structural nodes and all four complete registries, including 213 Eurostat classes and its root');
 });
 
 test('every real node is searchable using either complete label, independent of displayed language',()=>{

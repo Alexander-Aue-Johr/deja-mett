@@ -54,4 +54,17 @@ def validate_classification_filter_policy(data):
             seen.add(current);current = by_id[current].get('parent')
         require(node.get('selectable') == (('jrc',identifier) in known), str(identifier)+': hierarchy may not create new selectable codes')
     require({identifier for scheme,identifier in known if scheme=='jrc'} <= set(by_id), 'JRC vocabulary node missing')
+    animal = policy.get('animal')
+    if data.get('vocabularies', {}).get('eurostat_animals'):
+        require(isinstance(animal, dict), 'animal search policy missing')
+    if isinstance(animal, dict):
+        require(animal.get('model_version') == '1.0.0', 'animal search policy version unsupported')
+        require(animal.get('descendants_relation_types') == ['subclass_of'], 'animal hierarchy must not convert aggregates into subclasses')
+        require(animal.get('counts') == 'unique_measure_ids', 'animal counts must count unique measures')
+        require(animal.get('show_only_discriminating_facets') is True, 'animal facets need distinct source values')
+        require(animal.get('unmapped_search_token') == '@unmapped', 'unmapped search token differs from UI contract')
+        require(animal.get('views', {}).get('other', {}).get('complement_of') == 'husbandry', 'other animal references must be derived')
+        require(animal.get('views', {}).get('all', {}).get('include_all_roles') is True, 'all animal mentions must include every role')
+        require(set(animal.get('views', {}).get('husbandry', {}).get('roles', [])) ==
+                {'husbandry','management','stocking_requirement','payment_variant'}, 'animal practice role policy differs')
     return errors

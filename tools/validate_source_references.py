@@ -2,7 +2,7 @@
 
 
 def _taxonomy_definition_evidence(path, key):
-    """The CAPRI graph has its own source registry, not PDF annotations.
+    """Taxonomy definition graphs have their own sources, not measure evidence.
 
     Scope this exception to the exact authored schema path. A measure or fact
     with a nested field named ``graph``/``taxonomies`` must still be validated.
@@ -10,7 +10,8 @@ def _taxonomy_definition_evidence(path, key):
     Explicit PDF-annotation fields elsewhere in the graph remain PDF refs.
     """
     return (key == 'source_refs' and len(path) == 6
-            and path[:4] == ('taxonomies', 'schemes', 'capri', 'graph')
+            and path[:2] == ('taxonomies', 'schemes')
+            and path[2] in {'capri', 'eurostat_animals'} and path[3] == 'graph'
             and path[4] in {'relations', 'mappings', 'notes', 'unresolved'}
             and isinstance(path[5], int))
 

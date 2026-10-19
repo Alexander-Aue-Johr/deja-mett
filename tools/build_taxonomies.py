@@ -10,9 +10,11 @@ from pathlib import Path
 try:
     from .taxonomy_sources.capri_annex_data import get_tables, MEMBERS, SOURCE as CAPRI_URL
     from .taxonomy_sources.capri_graph import build_capri_graph, validate_capri_graph, publish_capri_evidence, EVIDENCE_DIR
+    from .taxonomy_sources.eurostat_animals_data import build_eurostat_animals, validate_eurostat_animals, SCHEME as EUROSTAT_ANIMALS_SCHEME
 except ImportError:
     from taxonomy_sources.capri_annex_data import get_tables, MEMBERS, SOURCE as CAPRI_URL
     from taxonomy_sources.capri_graph import build_capri_graph, validate_capri_graph, publish_capri_evidence, EVIDENCE_DIR
+    from taxonomy_sources.eurostat_animals_data import build_eurostat_animals, validate_eurostat_animals, SCHEME as EUROSTAT_ANIMALS_SCHEME
 ROOT=Path(__file__).resolve().parents[1]
 JRC_URL='https://publications.jrc.ec.europa.eu/repository/bitstream/JRC133862/JRC133862_01.pdf'
 LABELS={'capri':'CAPRI – Modellkategorien','jrc':'JRC – Landwirtschaftliche Praktiken','jrc_csp':'JRC-CSP – Flächen- und Tierkategorien'}
@@ -79,6 +81,7 @@ def validate_taxonomies(data):
     errors=[]
     for scheme,tree in registry['schemes'].items():
         if scheme=='capri':errors.extend(validate_capri_graph(tree))
+        if scheme==EUROSTAT_ANIMALS_SCHEME:errors.extend(validate_eurostat_animals(tree,registry.get('sources',{})))
         errors.extend(label_errors(tree,scheme))
         nodes=tree['nodes']; ids={n['id'] for n in nodes}; byid={n['id']:n for n in nodes}
         if len(ids)!=len(nodes):errors.append(scheme+': duplicate taxonomy node')
@@ -179,6 +182,14 @@ def build(root=ROOT):
     if not evidence_dir.exists():evidence_dir=EVIDENCE_DIR
     result['schemes']['capri']['graph']=build_capri_graph(result['schemes']['capri'],evidence_dir)
     result['schemes']['capri']['note']='CAPRI besitzt mehrere fachliche Dimensionen. Die 2D-Eltern organisieren die unveränderten Quellentabellen. Der räumliche Atlas benutzt einen getrennten, quellenbelegten Graphen: Gruppenmitgliedschaft, Flächenbestandteil, gerichtete Zuordnung, Input/Output und bloße Kürzelgleichheit bleiben unterschiedliche Beziehungen. Die Perspektiven sind Ansichten und keine zusätzlichen CAPRI-Klassen. Gleichnamige qualifizierte Definitionen werden nicht zusammengeführt.'
+    # ANIMALS has its own official multilingual source and independent local
+    # semantic model. Append after the legacy label pass so existing labels,
+    # namespace definitions and prior classification decisions stay unchanged.
+    animal_tree,animal_vocab,animal_source=build_eurostat_animals(root)
+    result['schemes'][EUROSTAT_ANIMALS_SCHEME]=animal_tree
+    result['sources'].update(animal_source.pop('supporting_sources'))
+    result['sources']['eurostat_animals_7']=animal_source
+    vocab[EUROSTAT_ANIMALS_SCHEME]=animal_vocab
     errors=validate_taxonomies({'taxonomies':result,'vocabularies':vocab})
     if errors:raise ValueError('\n'.join(errors))
     # Older V10 allowed only its 85 populated definitions. Expand the filter
@@ -186,7 +197,9 @@ def build(root=ROOT):
     policy_path=root/'data/classification_filter_policy.json'
     if policy_path.exists():
         policy=json.loads(policy_path.read_text(encoding='utf-8'));known={(c['scheme'],c['class_id']) for c in policy['categories']}
-        for scheme in LABELS:
+        # Eurostat uses one statement-facet policy, not repeated empty
+        # category decisions. The existing three scheme policies are retained.
+        for scheme in ('capri','jrc','jrc_csp'):
             for item in vocab[scheme]:
                 if (scheme,item['id']) not in known:
                     policy['categories'].append({'scheme':scheme,'class_id':item['id'],'review_status':'no_facets_unreviewed_taxonomy','reason':'Mit vollständiger Taxonomie ergänzt. Keine fachliche Facettenprüfung und keine Maßnahmen-Neuzuordnung; daher keine neuen Unterfilter.','facets':[]})

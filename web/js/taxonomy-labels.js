@@ -1,5 +1,5 @@
 /** Display preferences never change a code, assignment, or source quotation. */
-const schemes=new Set(['jrc','capri','jrc_csp']);
+const schemes=new Set(['jrc','capri','jrc_csp','eurostat_animals']);
 const remembered=new Map();
 export const TAXONOMY_LANGUAGE_KEY='deja-mett.taxonomy-language.';
 
@@ -10,7 +10,8 @@ export function taxonomyLabel(node,language='de'){
 }
 
 export function taxonomySearchText(node){
- return [node?.id,node?.code,node?.labels?.de,node?.labels?.en,node?.label,node?.original_label,node?.namespace,...(node?.aliases||[])].filter(Boolean).join(' ');
+ const aliases=Array.isArray(node?.search_aliases)?node.search_aliases:Object.values(node?.search_aliases||{}).flat();
+ return [node?.id,node?.code,node?.labels?.de,node?.labels?.en,node?.label,node?.original_label,node?.namespace,...(node?.aliases||[]),...aliases.map(alias=>typeof alias==='string'?alias:alias.value||alias.text||alias.label||'')].filter(Boolean).join(' ');
 }
 
 export function getTaxonomyLanguage(scheme){

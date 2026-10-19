@@ -12446,5 +12446,53 @@
       "reason": "Mit vollständiger Taxonomie ergänzt. Keine fachliche Facettenprüfung und keine Maßnahmen-Neuzuordnung; daher keine neuen Unterfilter.",
       "facets": []
     }
-  ]
+  ],
+  "animal": {
+    "model_version": "1.0.0",
+    "policy": "statement_bound_facets",
+    "note": "Suchsichten werden aus den Rollen jeder einzelnen belegten Tiernennung berechnet. Mehrfachwerte einer Facette gelten als ODER; Facetten gemeinsam und Tierklasse müssen in derselben Assertion passen. Keine automatische Förderfähigkeitsprüfung.",
+    "views": {
+      "husbandry": {
+        "label": "Tierhaltung & Bewirtschaftung",
+        "roles": [
+          "husbandry",
+          "management",
+          "stocking_requirement",
+          "payment_variant"
+        ]
+      },
+      "other": {
+        "label": "Weitere fachliche Bezüge",
+        "complement_of": "husbandry"
+      },
+      "all": {
+        "label": "Alle Nennungen",
+        "include_all_roles": true
+      }
+    },
+    "facet_keys": [
+      "animalMeaning",
+      "animalRole",
+      "animalScope",
+      "animalApplicability",
+      "animalEvidence",
+      "animalMapping",
+      "animalReview",
+      "animalConditional",
+      "animalMention",
+      "animalBasis",
+      "quantity",
+      "temporal",
+      "frequency",
+      "action",
+      "method"
+    ],
+    "descendants_relation_types": [
+      "subclass_of"
+    ],
+    "counts": "unique_measure_ids",
+    "show_only_discriminating_facets": true,
+    "unmapped_search_token": "@unmapped",
+    "unmapped_note": "Ein Suchwert für Abdeckungslücken, kein Eurostat-Code; kanonische class_id bleibt null."
+  }
 }
