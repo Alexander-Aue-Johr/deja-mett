@@ -1,2 +1,10 @@
 # Preserve original source bytes and hash-based audit evidence on every platform.
 * -text
+
+# Keep generated catalogs and third-party sources out of the default code review.
+/data/taxonomies.json linguist-generated=true
+/web/vendor/** linguist-vendored=true
+/tools/taxonomy_sources/eurostat_animals/*.xml linguist-vendored=true
+/tools/taxonomy_sources/eurostat_animals/*.tsv linguist-vendored=true
+/tools/taxonomy_sources/eurostat_animals/*.html linguist-vendored=true
+/tools/taxonomy_sources/eurostat_animals/eionet.csv linguist-vendored=true

@@ -9,6 +9,7 @@ import * as locator from '../web/js/detail-locator.js';
 import * as classificationConfig from '../web/js/classification-model.js';
 import * as factSegments from '../web/js/fact-segments.js';
 import * as taxonomyLabels from '../web/js/taxonomy-labels.js';
+import * as animalControls from '../web/js/animal-controls.js';
 import * as animalModel from '../web/js/animal-model.js';
 
 const input = JSON.parse(fs.readFileSync(new URL('../web/data/catalog.json', import.meta.url), 'utf8'));
@@ -32,7 +33,7 @@ function node(name) {
 const browserLocation = {hash: '#measures'};
 const historyURLs = [];
 const context = vm.createContext({hierarchyGlyph,TaxonomyDialog:TaxonomyDialogFixture,
-  ...model, ...locator, ...classificationConfig, ...factSegments, ...taxonomyLabels, ...animalModel, h: model.escapeHTML, URLSearchParams, console,
+  ...model, ...locator, ...classificationConfig, ...factSegments, ...taxonomyLabels, ...animalModel, ...animalControls, h: model.escapeHTML, URLSearchParams, console,
   setTimeout() {return 1;}, clearTimeout() {}, catalogInput: input,
   document: {getElementById: node, querySelectorAll() {return [];}, querySelector(selector) {
     return ['.combo-filters', '.filter-panel', '[data-filter="edition"]'].includes(selector) ? node(selector) : null;

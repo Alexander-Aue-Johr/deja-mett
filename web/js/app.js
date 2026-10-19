@@ -6,6 +6,7 @@ import { createDetailIndex, revealDashboardDetail, REVIEW_LABELS, reviewState } 
 import { measuresToCSV } from './csv-export.js';
 import { CLASSIFICATION_FACET_LABELS, normalizeClassificationHierarchy } from './classification-model.js';
 import {ANIMAL_SCHEME,UNMAPPED_ANIMAL,ANIMAL_VIEW_LABELS,ANIMAL_MAPPING_LABELS,ANIMAL_REVIEW_LABELS,selectedAnimalClasses,normalizeAnimalView,animalContextText,animalReviewFor} from './animal-model.js';
+import {renderAnimalPicker,renderAnimalFacets} from './animal-controls.js';
 import { factSegmentsHTML, bindFactSegmentPreview } from './fact-segments.js';
 const I={grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',map:'<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18M8 15h2m4 0h2M8 18h2"/>',link:'<path d="m10 13 4-4m-5-2 2-2a4 4 0 0 1 6 6l-2 2m-6-2-2 2a4 4 0 0 0 6 6l2-2"/>',file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h6"/>',search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',filter:'<path d="M4 6h16M7 12h10m-7 6h4"/><circle cx="8" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/>',check:'<path d="m5 12 4 4L19 6"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',plus:'<path d="M12 5v14M5 12h14"/>',layers:'<path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5m-18 5 9 5 9-5"/>',book:'<path d="M12 6C9 3 5 3 2 4v16c4-1 7-1 10 2 3-3 6-3 10-2V4c-3-1-7-1-10 2v16"/>'};
 const icon=(k)=>`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${I[k]||I.file}</svg>`;
@@ -153,7 +154,8 @@ function classificationFacetsHTML(scheme,state=activeFilters()){
  const hierarchy=classificationHierarchyHTML(scheme,state,scope);
  if(scheme===ANIMAL_SCHEME){
   const view=normalizeAnimalView(state.animalView,''),active=Object.values(selected).some(values=>values.length);
-  return `<div class="classification-facets animal-facets" data-class-facets="${scheme}"><fieldset class="animal-view"><legend>Tierbezug</legend><div role="group" aria-label="Art des Tierbezugs">${Object.entries(ANIMAL_VIEW_LABELS).map(([value,label])=>`<button type="button" data-animal-view="${value}" aria-pressed="${view===value}">${h(label)}</button>`).join('')}</div></fieldset>${hierarchy}<details class="animal-facet-details" ${active?'open':''}><summary>Weitere Tierfilter${active?' · Auswahl aktiv':''}</summary>${fields.map(field=>classificationFacetHTML(scheme,field,selected[field.key]||[],state)).join('')||'<p class="help">Aktuell keine zusätzlichen unterscheidbaren Werte.</p>'}</details><p class="help">Werte innerhalb eines Feldes: ODER. Verschiedene Felder: UND im selben Belegzusammenhang. Ein Treffer bewertet nicht die Förderfähigkeit des gesamten Betriebs.</p></div>`;
+  return renderAnimalFacets({view,hierarchy,active,
+   fields:fields.map(field=>classificationFacetHTML(scheme,field,selected[field.key]||[],state)).join('')});
  }
  if(!fields.length&&!hierarchy)return '';
  return `<div class="classification-facets" data-class-facets="${h(scheme)}">${hierarchy}${fields.length?`<p class="classification-facets-title">Auswahl für <strong>${h(classificationCode(scheme,state[scheme]))}</strong> verfeinern</p>${fields.map(field=>classificationFacetHTML(scheme,field,selected[field.key]||[],state)).join('')}<p class="help classification-facet-help">Mehrere Häkchen in einem Feld gelten als ODER. Verschiedene Felder müssen gemeinsam belegt sein.</p>`:''}</div>`;
@@ -169,11 +171,11 @@ function classificationFiltersHTML(state=activeFilters(),onlyScheme=null){
  }).join('');
 }
 function animalPickerHTML(state){
- const scheme=ANIMAL_SCHEME,language=getTaxonomyLanguage(scheme),selected=selectedAnimalClasses(state[scheme]);
- const defs=classificationCountOptions(allLive(),state,scheme).map(d=>({...d,label:taxonomyLabel(d,language)}));
- const chosen=defs.filter(d=>selected.includes(d.id)||selected.includes(d.code));
- const caption=chosen.length===1?chosen[0].code+' · '+chosen[0].label:chosen.length?chosen.length+' Tierkategorien ausgewählt':'Alle Tierkategorien';
- return `<div class="classification-picker animal-picker" data-class-picker="${scheme}"><div class="classification-picker-head"><span id="picker-label-${scheme}">Eurostat – Tierkategorien</span><div class="classification-picker-actions">${taxonomyLanguageToggle(scheme,language,'filter')}<button type="button" data-open-taxonomy="${scheme}" title="Vollständiger Tieratlas · 2D / 3D" aria-label="Eurostat-Tieratlas öffnen">${hierarchyGlyph}</button></div></div><select class="classification-native" multiple data-filter="${scheme}" tabindex="-1" aria-hidden="true">${defs.map(d=>`<option value="${h(d.id)}" ${selected.includes(d.id)?'selected':''}>${h(d.code+' · '+d.label)}</option>`).join('')}</select><details><summary aria-labelledby="picker-label-${scheme}"><span lang="${language}">${h(caption)}</span><span class="classification-count">${chosen.length||''}</span></summary><input class="class-search" type="search" data-search-class="${scheme}" aria-label="Eurostat-Tierkategorien durchsuchen" placeholder="Code / Tier · Deutsch & English …"><p class="help animal-picker-help">Mehrfachauswahl: ausgewählte Klassen gelten als ODER.</p><div class="classification-options" role="listbox" aria-multiselectable="true" aria-labelledby="picker-label-${scheme}"><button type="button" role="option" data-select-class="${scheme}" data-class-value="" aria-selected="${!selected.length}"><span class="classification-option-text">Klassenauswahl aufheben</span></button>${defs.map(d=>`<button type="button" role="option" data-select-class="${scheme}" data-class-value="${h(d.id)}" data-class-search="${h(norm(taxonomySearchText(d)))}" class="${d.count===0?'zero-count':''}" aria-selected="${selected.includes(d.id)}"><span class="animal-selection-mark" aria-hidden="true">${selected.includes(d.id)?'✓':''}</span><span class="classification-option-text" lang="${language}" style="padding-left:${Math.min(d.depth||0,4)*8}px"><strong>${h(d.code)}</strong> · ${h(d.label)}</span><span class="classification-count" aria-label="${d.count} Maßnahmen">${DE.format(d.count)}</span></button>`).join('')}</div></details></div>${classificationFacetsHTML(scheme,state)}`;
+ const language=getTaxonomyLanguage(ANIMAL_SCHEME);
+ const definitions=classificationCountOptions(allLive(),state,ANIMAL_SCHEME).map(row=>({...row,label:taxonomyLabel(row,language)}));
+ return renderAnimalPicker({state,definitions,language,hierarchyGlyph,
+  languageToggle:taxonomyLanguageToggle(ANIMAL_SCHEME,language,'filter'),
+  facets:classificationFacetsHTML(ANIMAL_SCHEME,state)});
 }
 function refreshClassificationLanguage(scheme,{focusControl=false}={}){
  const previous=app.querySelector(`[data-class-picker="${scheme}"]`);
@@ -475,7 +477,7 @@ function classificationsHTML(m){
 }
 function animalReviewHTML(measure){
  const review=animalReviewFor(data,measure),field='animal-review:'+measure.id;
- return `<div class="animal-review-status" data-detail-anchor="${h(field)}"><p><span class="tag ${['gap','open','not_reviewed'].includes(review.status)?'note':''}">${h(review.label)}</span> ${data.animal_review?jsonButton(measure.id,field):''}</p>${review.limited?'<p class="help">Nur der bereitgestellte Referenz- oder Übersichtskontext ist geprüft. Vollständige Detailregelungen dieser Fassung liegen nicht vor.</p>':''}${review.issues.map(issue=>`<div class="animal-review-issue" data-detail-anchor="animal-review-open:${h(issue.id)}"><p>${h(issue.reason)}</p>${sourceButton(issue.source_refs,'Offene Frage im PDF',measure.id,issue.reason,'animal-review-open:'+issue.id)}</div>`).join('')}<p class="help">Assistentengestützter Quellenabgleich · keine menschliche fachliche Freigabe.</p></div>`;
+ return `<div class="animal-review-status" data-detail-anchor="${h(field)}"><p><span class="tag ${['gap','open','not_reviewed'].includes(review.status)?'note':''}">${h(review.label)}</span> ${data.animal_review?jsonButton(measure.id,field):''}</p>${review.limited?'<p class="help">Nur der bereitgestellte Referenz- oder Übersichtskontext ist geprüft. Vollständige Detailregelungen dieser Fassung liegen nicht vor.</p>':''}${review.issues.map(issue=>`<div class="animal-review-issue" data-detail-anchor="animal-review-open:${h(issue.id)}"><p>${h(issue.reason)}</p>${sourceButton(issue.source_refs,'Offene Frage im PDF',measure.id,issue.reason,'animal-review-open:'+issue.id)}</div>`).join('')}<p class="help">Quellenprüfung: automatisch.</p></div>`;
 }
 function animalMethodologyHTML(){
  const review=data.animal_review;if(!review)return '';

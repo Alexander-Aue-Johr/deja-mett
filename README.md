@@ -68,7 +68,6 @@ illustrieren die Klassen und sind keine fachlichen Belege.
 [Aufbau, Labels und Bedienung](docs/TAXONOMIE_ANSICHT.md) ·
 [CAPRI-Quellen und fachliche Abgrenzungen](docs/sources/CAPRI_ATLAS_QUELLEN.md) ·
 [Tierfilter und Zuordnungsmodell](docs/EUROSTAT_TIERKATEGORIEN.md) ·
-[PDF-Abdeckung und Abnahme](docs/EUROSTAT_PRUEFBERICHT.md) ·
 [Eurostat-Quellen](docs/sources/EUROSTAT_ANIMALS_QUELLEN.md) ·
 [Tierassets und Lizenzen](docs/sources/ANIMAL_ASSETS.md).
 
@@ -117,12 +116,14 @@ Für JavaScript-Tests wird Node.js ab Version 22 benötigt. Vor dem Testlauf den
 Browserkatalog bauen. `jsonschema` und `openssl` ermöglichen zusätzliche
 optionale Schema- und HTTPS-Prüfungen.
 
-Die reproduzierbaren Browserprüfungen der Tiererweiterung stehen in
-`tools/check_animal_filters_browser.mjs` und `tools/check_animal_atlas_browser.mjs`.
-Sie benötigen Playwright und einen aktuellen Chromium-Browser mit den vom
-lokalen PDF.js verwendeten Web-APIs. Startparameter, tatsächlich ausgeführte
-Prüfungen und Grenzen der Software-GPU-Abnahme stehen im
-[Prüfbericht](docs/EUROSTAT_PRUEFBERICHT.md).
+Die Browserprüfungen für Tierfilter und Atlas haben einen gemeinsamen Einstieg:
+
+```sh
+node tools/check_animals_browser.mjs --url http://127.0.0.1:8765
+```
+
+Dafür werden zusätzlich Playwright und Chromium benötigt. Optionen, Ausgaben
+und Datenpflege stehen unter [Eurostat-Tierkategorien](docs/EUROSTAT_TIERKATEGORIEN.md).
 
 Der Starter unterstützt auch direktes HTTPS mit `--tls-cert`, `--tls-key` und
 `--public-url`. Für einen dauerhaften Betrieb liegen nginx- und

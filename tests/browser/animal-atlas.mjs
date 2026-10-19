@@ -1,22 +1,8 @@
-#!/usr/bin/env node
-/** Real-dashboard acceptance of the Eurostat atlas. No synthetic assertions.
- * PLAYWRIGHT_CHROMIUM_EXECUTABLE=/path/to/chromium node tools/check_animal_atlas_browser.mjs --url http://127.0.0.1:8765 --output /tmp/animal-atlas-qa
- */
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import {createRequire} from 'node:module';
-const require=createRequire(import.meta.url),args=process.argv.slice(2),option=(name,fallback)=>args.includes(name)?args[args.indexOf(name)+1]:fallback;
-const url=option('--url','http://127.0.0.1:8765'),output=path.resolve(option('--output','/tmp/deja-mett-animal-atlas-qa'));
-let playwright;try{playwright=require('playwright')}catch{playwright=require(path.join(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES,'playwright'))}
-const launch={headless:true};if(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE)launch.executablePath=process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE;
-if(process.env.ATLAS_CHROMIUM_ARGS_FILE)launch.args=JSON.parse(await fs.readFile(process.env.ATLAS_CHROMIUM_ARGS_FILE,'utf8'));
-await fs.mkdir(output,{recursive:true});const browser=await playwright.chromium.launch(launch);
-const report={browser:browser.version(),url,date:new Date().toISOString(),checks:[],screenshots:[],pageErrors:[],failedResponses:[],externalRequests:[],limitations:[]};
-const context=await browser.newContext({viewport:{width:1600,height:1000},deviceScaleFactor:1}),page=await context.newPage();
-const observed=[];page.on('pageerror',e=>report.pageErrors.push(e.message));page.on('request',request=>{observed.push(request.url());if(/^https?:/.test(request.url())&&!request.url().startsWith(new URL(url).origin))report.externalRequests.push(request.url())});page.on('response',response=>{if(response.status()>=400)report.failedResponses.push({url:response.url(),status:response.status()})});
-const check=async(name,fn)=>{const start=Date.now();try{const details=await fn();report.checks.push({name,status:'passed',ms:Date.now()-start,...(details?{details}:{})});console.log('PASS',name)}catch(error){report.checks.push({name,status:'failed',ms:Date.now()-start,error:error.message});console.error('FAIL',name,error.message);await page.screenshot({path:path.join(output,`failure-${report.checks.length}.png`)}).catch(()=>{})}};
-const screenshot=async(name,target=page)=>{await target.screenshot({path:path.join(output,name+'.png')});report.screenshots.push(name+'.png')};
+
+export async function checkAnimalAtlas({browser,context,page,url,output,report,check,screenshot,observed}){
 async function hook(target){
  await target.goto(url);await target.waitForSelector('[data-open-taxonomy="eurostat_animals"]',{state:'attached',timeout:60000});
  await target.evaluate(async()=>{const {TaxonomyDialog}=await import('./js/taxonomy-dialog.js');const open=TaxonomyDialog.prototype.open;TaxonomyDialog.prototype.open=function(...values){window.__atlas=this;return open.apply(this,values)}});
@@ -28,7 +14,6 @@ async function openAnimal(id,measureId='',target=page){await target.evaluate(({i
 async function dimension(value,target=page){await target.locator(`[data-tax-dimension="${value}"]`).click();await target.waitForFunction(value=>__atlas.dimension===value&&__atlas.el.querySelector('.atlas-loading').hidden,value);await settled(target)}
 async function waitModel(target=page){await target.waitForFunction(()=>__atlas.depth?.animals?.instances.size>0,null,{timeout:20000})}
 const state=()=>page.evaluate(()=>({id:__atlas.selected,measureId:__atlas.measureId,language:__atlas.language,mode:__atlas.mode,occurrence:__atlas.dimension==='3d'?__atlas.depth.selectedOccurrenceId:__atlas.animalOccurrenceId,field:__atlas.assignmentField||null}));
-try{
  await hook(page);
  await check('All 213 official classes are reachable from the real dashboard atlas',async()=>{
   const found=await page.evaluate(()=>({scheme:__atlas.scheme,nodes:__atlas.index.tree.nodes.filter(n=>n.kind==='class').length,definitions:__atlas.depth.atlas.definitionOccurrences.size,panels:__atlas.depth.layers.length,diagnostics:__atlas.depth.atlas.diagnostics}));
@@ -113,10 +98,4 @@ try{
  });
  await check('No external runtime downloads are needed for taxonomy, labels, models or licenses',async()=>{assert.deepEqual(report.externalRequests,[]);return {localModelRequests:observed.filter(url=>/\/animals\/.*\.(glb|png)$/.test(url)),externalRequests:0}});
  await check('No uncaught JavaScript errors were raised by the tested dashboard',async()=>{assert.deepEqual(report.pageErrors,[])});
-}finally{
- report.passed=report.checks.filter(c=>c.status==='passed').length;report.failed=report.checks.filter(c=>c.status==='failed').length;
- report.limitations.push('Software-rendered Chromium/WebGL is not a hardware or cross-browser benchmark. Keyboard and narrow layouts were exercised; no physical touch device was used.');
- report.limitations.push('The hidden-tab check controls document.hidden and dispatches visibilitychange to exercise the real lifecycle handler; headless Chromium does not reliably hide background tabs.');
- report.limitations.push('The 150 percent scale check uses the corresponding CSS viewport and device pixel ratio, not a physical browser-menu zoom interaction.');
- await fs.writeFile(path.join(output,'browser-report.json'),JSON.stringify(report,null,2)+'\n');await browser.close();console.log(`${report.passed} passed, ${report.failed} failed: ${output}`);process.exitCode=report.failed?1:0;
 }

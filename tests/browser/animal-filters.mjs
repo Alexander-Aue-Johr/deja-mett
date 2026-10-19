@@ -1,25 +1,12 @@
-#!/usr/bin/env node
-/** Real browser acceptance of animal filters and canonical source actions.
- * Build the catalogue and serve web/ first. Requires Playwright and Chromium.
- * node tools/check_animal_filters_browser.mjs --url http://127.0.0.1:8765 --output /tmp/animal-filter-qa
- */
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import {createRequire} from 'node:module';
-import {prepareCatalogue,filterMeasures,classificationEvidence} from '../web/js/model.js';
-const require=createRequire(import.meta.url),args=process.argv.slice(2),opt=(name,fallback)=>args.includes(name)?args[args.indexOf(name)+1]:fallback;
-const url=opt('--url','http://127.0.0.1:8765'),output=path.resolve(opt('--output','/tmp/deja-mett-animal-filter-qa'));
-let playwright;try{playwright=require('playwright')}catch{playwright=require(path.join(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES,'playwright'))}
-const launch={headless:true};if(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE)launch.executablePath=process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE;
-if(process.env.ATLAS_CHROMIUM_ARGS_FILE)launch.args=JSON.parse(await fs.readFile(process.env.ATLAS_CHROMIUM_ARGS_FILE,'utf8'));
-const raw=JSON.parse(await fs.readFile(new URL('../web/data/catalog.json',import.meta.url),'utf8')),data=prepareCatalogue(raw),live=data.measures.filter(m=>!['placeholder','external'].includes(m.status));
+import {prepareCatalogue,filterMeasures,classificationEvidence} from '../../web/js/model.js';
+
+export async function checkAnimalFilters({browser,context,page,url,output,report,check,screenshot,observed}){
+const raw=JSON.parse(await fs.readFile(new URL('../../web/data/catalog.json',import.meta.url),'utf8')),data=prepareCatalogue(raw),live=data.measures.filter(m=>!['placeholder','external'].includes(m.status));
 const S='eurostat_animals',C=code=>'eurostat:animals:'+code,ids=rows=>rows.map(m=>m.id).sort(),expected=state=>ids(filterMeasures(live,state));
 const query=state=>{const p=new URLSearchParams();for(const [k,v]of Object.entries(state)){if(Array.isArray(v))v.forEach(value=>p.append(k,value));else if(v&&typeof v==='object')p.set(k,JSON.stringify(v));else if(v)p.set(k,v);}return p.toString()};
-await fs.mkdir(output,{recursive:true});const browser=await playwright.chromium.launch(launch),page=await browser.newPage({viewport:{width:1536,height:1024},acceptDownloads:true});
-const report={browser:browser.version(),date:new Date().toISOString(),url,checks:[],pageErrors:[],externalRequests:[],screenshots:[]};
-page.on('pageerror',e=>report.pageErrors.push(e.message));page.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(new URL(url).origin))report.externalRequests.push(r.url())});
-const check=async(name,fn)=>{const start=Date.now();try{const details=await fn();report.checks.push({name,status:'passed',ms:Date.now()-start,...(details?{details}:{})});console.log('PASS',name)}catch(e){report.checks.push({name,status:'failed',ms:Date.now()-start,error:e.message});console.error('FAIL',name,e.message.slice(0,1200));await page.screenshot({path:path.join(output,`failure-${report.checks.length}.png`)}).catch(()=>{})}};
 async function load(route='measures',state={}){
  await page.goto(url+'/#'+route+(Object.keys(state).length?'?'+query(state):''));
  await page.waitForSelector('[data-open-taxonomy="eurostat_animals"]',{state:'attached',timeout:60000});
@@ -36,7 +23,6 @@ function parseCSV(text){
 async function csv(){const pending=page.waitForEvent('download');await page.locator('[data-action="export-csv"]').click();const download=await pending;return parseCSV(await fs.readFile(await download.path(),'utf8'))}
 async function hookSources(){await page.evaluate(async()=>{const {SourceWorkspace}=await import('./js/source-workspace.js');for(const name of ['open','openJson']){const original=SourceWorkspace.prototype[name];SourceWorkspace.prototype[name]=function(...values){window.__animalSources=this;return original.apply(this,values)}}})}
 async function detail(mid,field){await page.goto(url+'/#measure?'+query({id:mid,field}));await page.waitForSelector(`[data-detail-anchor="${field}"]`,{state:'visible',timeout:60000});await hookSources();return page.locator(`.animal-assertion[data-detail-anchor="${field}"]`)}
-try{
  await check('Initial animal filter is neutral; all 453 regular measure editions remain available',async()=>{await load();assert.equal(await count(),453);assert.equal(new URLSearchParams(page.url().split('?')[1]).has('animalView'),false)});
  await check('All mentions without a selected class includes prohibitions, exceptions and unmapped mentions only where an assertion exists',async()=>{
   await visibleFilters();await page.locator('[data-animal-view="all"]').click();await assertCount({animalView:'all'});assert.ok((await count())>0&&(await count())<453);assert.equal(new URLSearchParams(page.url().split('?')[1]).get('animalView'),'all');
@@ -108,8 +94,4 @@ try{
   const width=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:innerWidth}));assert.ok(width.scroll<=width.viewport+2);await page.setViewportSize({width:1536,height:1024});
  });
  await check('Tested animal flows raised no uncaught JavaScript error or external runtime request',async()=>{assert.deepEqual(report.pageErrors,[]);assert.deepEqual(report.externalRequests,[])});
-}finally{
- report.passed=report.checks.filter(c=>c.status==='passed').length;report.failed=report.checks.filter(c=>c.status==='failed').length;
- report.limitations=['Chromium with the configured local renderer; this is not a cross-browser or hardware benchmark.'];
- await fs.writeFile(path.join(output,'filter-browser-report.json'),JSON.stringify(report,null,2)+'\n');await browser.close();console.log(`${report.passed} passed, ${report.failed} failed: ${output}`);process.exitCode=report.failed?1:0;
 }

@@ -10,6 +10,7 @@ import * as locator from '../web/js/detail-locator.js';
 import * as csv from '../web/js/csv-export.js';
 import * as factSegments from '../web/js/fact-segments.js';
 import * as taxonomyLabels from '../web/js/taxonomy-labels.js';
+import * as animalControls from '../web/js/animal-controls.js';
 import * as animalModel from '../web/js/animal-model.js';
 
 const read = path => JSON.parse(fs.readFileSync(new URL('../' + path, import.meta.url), 'utf8'));
@@ -34,7 +35,7 @@ function node(name) {
 }
 const browserLocation = {hash: '#measures'};
 const context = vm.createContext({hierarchyGlyph,TaxonomyDialog:TaxonomyDialogFixture,
-  ...model, ...locator, ...csv, ...factSegments, ...taxonomyLabels, ...animalModel, h: model.escapeHTML, URLSearchParams, Blob, console,
+  ...model, ...locator, ...csv, ...factSegments, ...taxonomyLabels, ...animalModel, ...animalControls, h: model.escapeHTML, URLSearchParams, Blob, console,
   measuresToCSV(rows, catalogue) {csvCalls.push(rows.map(m => m.id)); return csv.measuresToCSV(rows, catalogue);},
   URL: {createObjectURL(blob) {blobs.push(blob); return 'blob:qa-' + blobs.length;}, revokeObjectURL() {}},
   setTimeout() {return 1;}, clearTimeout() {}, catalogInput: input,

@@ -11,6 +11,7 @@ import * as locator from '../web/js/detail-locator.js';
 import * as classificationConfig from '../web/js/classification-model.js';
 import * as factSegments from '../web/js/fact-segments.js';
 import * as taxonomyLabels from '../web/js/taxonomy-labels.js';
+import * as animalControls from '../web/js/animal-controls.js';
 import * as animalModel from '../web/js/animal-model.js';
 
 const appSource=readFileSync(new URL('../web/js/app.js',import.meta.url),'utf8')
@@ -18,7 +19,7 @@ const appSource=readFileSync(new URL('../web/js/app.js',import.meta.url),'utf8')
  .replace(/^boot\(\);\s*$/gm,'');
 const catalog=JSON.parse(readFileSync(new URL('../web/data/catalog.json',import.meta.url),'utf8'));
 const context=vm.createContext({hierarchyGlyph,TaxonomyDialog:TaxonomyDialogFixture,
- ...model,...locator,...classificationConfig,...factSegments,...taxonomyLabels,...animalModel,h:model.escapeHTML,URLSearchParams,console,setTimeout,clearTimeout,
+ ...model,...locator,...classificationConfig,...factSegments,...taxonomyLabels,...animalModel, ...animalControls,h:model.escapeHTML,URLSearchParams,console,setTimeout,clearTimeout,
  catalogInput:catalog,
  document:{getElementById:()=>({addEventListener(){}}),querySelector:()=>null},
  window:{addEventListener(){}},history:{replaceState(){}},
