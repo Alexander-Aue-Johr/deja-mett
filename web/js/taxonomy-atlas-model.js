@@ -22,7 +22,7 @@ const PRODUCT_GROUPS=new Set(['marketable_products_from_animal_product','interme
 const ANIMAL_GROUPS=new Set(['cattle','pigs_poultry_and_other_animals']);
 const finite=(value,fallback)=>Number.isFinite(value)?value:fallback;
 const compare=(a,b)=>String(a)<String(b)?-1:String(a)>String(b)?1:0;
-const schemeOf=index=>String(index?.tree?.root||'').split(':')[0];
+const schemeOf=index=>index?.scheme||index?.tree?.scheme||String(index?.tree?.root||'').split(':')[0];
 const labelsOf=node=>({de:node?.labels?.de||node?.label||node?.code||node?.id||'',en:node?.labels?.en||node?.original_label||node?.label||node?.code||node?.id||''});
 const definitionSort=index=>(a,b)=>(index.nodes.get(a)?.order||0)-(index.nodes.get(b)?.order||0)||compare(a,b);
 const relationSort=(a,b)=>compare(a.id,b.id);
@@ -158,9 +158,9 @@ function indexRelations(atlas,relations,mappings){
 export function buildAtlas(index,{width=320,gapX=88,gapY=26,padding=48}={}){
  const scheme=schemeOf(index),atlas=createAtlas(index,scheme);
  atlas.layers=atlas.panels;
- if(!index||!['jrc','capri'].includes(scheme))return atlas;
+ if(!index||!['jrc','capri','eurostat_animals'].includes(scheme))return atlas;
  const metrics={width:Math.max(180,finite(width,320)),gapX:Math.max(40,finite(gapX,88)),gapY:Math.max(16,finite(gapY,26)),padding:Math.max(24,finite(padding,48))};
- if(scheme==='jrc')buildJRC(atlas,metrics);else buildCAPRI(atlas,metrics);
+ if(scheme==='jrc')buildJRC(atlas,metrics);else if(scheme==='eurostat_animals')buildEurostatAnimals(atlas,{...metrics,gapX:210,padding:140});else buildCAPRI(atlas,metrics);
  // Origins describe panel centres in a right-handed X-right/Y-up/Z-front
  // world. The renderer may derive a fixed scene scale from panel dimensions.
  const columns=Math.min(3,Math.max(1,atlas.panels.length));
@@ -215,6 +215,81 @@ function buildJRC(atlas,metrics){
 
 function isTableContainer(index,node){
  return node.kind==='group'&&node.parent_id===index.tree.root&&Boolean(node.namespace);
+}
+
+/** Viewing rooms are explicitly local, never additional Eurostat classes. */
+export const ANIMAL_ATLAS_PANELS=Object.freeze([
+ {key:'grazing',families:['aggregate'],labels:{de:'Sammelgruppen & Statistik',en:'Groups & statistics'},shortLabels:{de:'Sammelgruppen',en:'Groups'},symbol:'∈'},
+ {key:'bovine',families:['bovine'],labels:{de:'Rinder & Büffel',en:'Bovine animals'},shortLabels:{de:'Rinder',en:'Bovines'},symbol:'◇'},
+ {key:'sheep_goat',families:['sheep','goat'],labels:{de:'Schafe & Ziegen',en:'Sheep & goats'},shortLabels:{de:'Schafe & Ziegen',en:'Sheep & goats'},symbol:'◇'},
+ {key:'equidae',families:['equidae'],labels:{de:'Einhufer',en:'Equidae'},shortLabels:{de:'Einhufer',en:'Equidae'},symbol:'◇'},
+ {key:'swine',families:['swine'],labels:{de:'Schweine',en:'Pigs'},shortLabels:{de:'Schweine',en:'Pigs'},symbol:'◇'},
+ {key:'poultry',families:['poultry','birds'],labels:{de:'Geflügel & Vogelkategorien',en:'Poultry & bird categories'},shortLabels:{de:'Geflügel',en:'Poultry'},symbol:'◇'},
+ {key:'other',families:['insects','other'],labels:{de:'Weitere Tierkategorien',en:'Other animal categories'},shortLabels:{de:'Weitere Tiere',en:'Other animals'},symbol:'◇'},
+]);
+
+export function animalPerspectiveForDefinition(index,id){
+ const node=index?.nodes.get(id);if(!node)return null;
+ if(ANIMAL_ATLAS_PANELS.some(panel=>panel.key===node.atlas_perspective))return node.atlas_perspective;
+ const families=Array.isArray(node.animal_family)?node.animal_family:[node.animal_family];
+ return ANIMAL_ATLAS_PANELS.find(panel=>panel.families.some(family=>families.includes(family)))?.key||'other';
+}
+
+function buildEurostatAnimals(atlas,metrics){
+ const {index}=atlas,graph=index.tree.graph||{},sort=definitionSort(index);
+ atlas.sources={...(index.sources||{}),...(index.source?{[index.tree.source]:index.source}:{}),...(graph.sources||{})};
+ indexRelations(atlas,graph.relations||[],graph.mappings||[]);
+ const definitions=index.tree.nodes.filter(node=>node.kind==='class');
+ // Only the published relation table creates branches. Code spelling, animal
+ // illustrations, family rooms and age/sex/production facets create no edges.
+ const branches=atlas.relations.filter(relation=>BRANCH_TYPES.has(relation.type)
+  &&index.nodes.get(relation.from)?.kind==='class'&&index.nodes.get(relation.to)?.kind==='class');
+ const childrenByDefinition=new Map();
+ for(const relation of branches){
+  if(!childrenByDefinition.has(relation.to))childrenByDefinition.set(relation.to,[]);
+  childrenByDefinition.get(relation.to).push(relation);
+ }
+ for(const records of childrenByDefinition.values())records.sort((a,b)=>sort(a.from,b.from)||relationSort(a,b));
+ for(const config of ANIMAL_ATLAS_PANELS){
+  const eligible=new Set(definitions.filter(node=>animalPerspectiveForDefinition(index,node.id)===config.key).map(node=>node.id));
+  if(!eligible.size)continue;
+  // Statistical groups may show the same class under a documented member
+  // path and in its species room. The qualified class identity stays intact.
+  // Groups show their direct documented members; their complete age/sex/
+  // production branches remain available in the species rooms. Recursively
+  // expanding the all-animals group would duplicate nearly the entire atlas.
+  const rootsForRoom=[...eligible];
+  for(const id of rootsForRoom)for(const relation of childrenByDefinition.get(id)||[])eligible.add(relation.from);
+  const panelId=`eurostat:animals:view:${config.key}`,allOccurrences=[],edges=[],roots=[],parents=new Set(),children=new Map(),covered=new Set();
+  for(const relation of branches){
+   if(!eligible.has(relation.from)||!eligible.has(relation.to))continue;
+   parents.add(relation.from);if(!children.has(relation.to))children.set(relation.to,[]);children.get(relation.to).push(relation);
+  }
+  function visit(definitionId,parentOccurrenceId,path,ancestry,relation=null){
+   if(ancestry.has(definitionId)){atlas.diagnostics.push({kind:'cyclic_branch',id:relation?.id,definitionId,panelId});return;}
+   const node=index.nodes.get(definitionId),id=occurrenceId(panelId,definitionId,path);
+   const current=registerOccurrence(atlas,{id,definitionId,panelId,parentOccurrenceId,parentOccurrenceIds:parentOccurrenceId?[parentOccurrenceId]:[],
+    childOccurrenceIds:[],relationId:relation?.id||null,pathContext:path.at(-1)||null,contextIds:[],
+    primaryView:animalPerspectiveForDefinition(index,definitionId)===config.key,sourceContext:'Eurostat animals',
+    w:metrics.width,h:atlasCardHeight(node,metrics.width),x:0,y:0,column:ancestry.size,row:0,structuralHeader:false});
+   allOccurrences.push(current);covered.add(definitionId);
+   if(parentOccurrenceId){
+    atlas.occurrences.get(parentOccurrenceId).childOccurrenceIds.push(id);
+    edges.push({id:`${id}:edge`,from:parentOccurrenceId,to:id,type:relation.type,kind:relation.type,relationId:relation.id,
+     evidence_ids:relation.evidence_ids||[],source_refs:relation.source_refs||[],semanticFrom:relation.from,semanticTo:relation.to,
+     context:relation.context,direction:relation.direction||'forward'});
+   }else roots.push(id);
+   const next=new Set(ancestry);next.add(definitionId);
+   for(const child of children.get(definitionId)||[])visit(child.from,id,[...path,child.id],next,child);
+  }
+  for(const id of [...eligible].filter(id=>!parents.has(id)).sort(sort))visit(id,null,[],new Set());
+  for(const id of [...eligible].sort(sort))if(!covered.has(id))visit(id,null,[],new Set());
+  const panel={id:panelId,rootId:null,kind:'animal-perspective',scheme:'eurostat_animals',key:config.key,
+   labels:config.labels,shortLabels:config.shortLabels,symbol:config.symbol,nonOfficial:true,
+   viewNote:{de:'Lokale Ansicht · keine zusätzliche Eurostat-Klasse',en:'Local view · not an additional Eurostat class'},
+   contextIds:[index.tree.root],rootOccurrenceId:roots[0]||null,rootOccurrenceIds:roots};
+  registerPanel(atlas,panel,layoutAtlasForest(allOccurrences,edges,roots,metrics,index));
+ }
 }
 
 function buildCAPRI(atlas,metrics){
@@ -529,6 +604,8 @@ export function atlasRelationText(relation,language='de'){
   subclass:['ist Unterkategorie dieser Klasse','is a subcategory of this class'],
   member_of:['ist Mitglied dieser Gruppe','is a member of this group'],
   component_of:['ist Bestandteil dieses Aggregats','is a component of this aggregate'],
+  overlaps:['überschneidet sich mit dieser anders definierten Kategorie','overlaps with this differently defined category'],
+  reporting_unit_of:['ist ein eigenes Zählobjekt zu dieser Tierklasse','is a separate reporting unit for this animal class'],
   mapped_to:['wird dieser Kategorie zugeordnet','is mapped to this category'],
   mapping:['ist Teil dieser dokumentierten Zuordnungszeile; alle Spalten gehören zum Kontext','participates in this documented mapping row; all columns belong to its context'],
   same_code:['verwendet dasselbe Kürzel; Bedeutung separat prüfen','uses the same code; check the meaning separately'],

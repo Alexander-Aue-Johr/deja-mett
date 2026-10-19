@@ -9,6 +9,7 @@ import * as locator from '../web/js/detail-locator.js';
 import * as classificationConfig from '../web/js/classification-model.js';
 import * as factSegments from '../web/js/fact-segments.js';
 import * as taxonomyLabels from '../web/js/taxonomy-labels.js';
+import * as animalModel from '../web/js/animal-model.js';
 
 const input = JSON.parse(fs.readFileSync(new URL('../web/data/catalog.json', import.meta.url), 'utf8'));
 input.vocabularies = JSON.parse(fs.readFileSync(new URL('../data/vocabularies.json', import.meta.url), 'utf8'));
@@ -23,7 +24,7 @@ function node(name) {
       innerHTML: '', textContent: '', disabled: false,
       addEventListener(type, callback) { if (name === 'app') listeners.set(type, callback); },
       classList: {add(...x) {x.forEach(v => classes.add(v));}, remove(...x) {x.forEach(v => classes.delete(v));}, contains(x) {return classes.has(x);}},
-      querySelector() {return null;}, focus() {}, scrollIntoView() {}, scrollTo() {}, setAttribute() {},
+      querySelector() {return null;}, querySelectorAll() {return [];}, focus() {}, scrollIntoView() {}, scrollTo() {}, setAttribute() {},
     });
   }
   return nodes.get(name);
@@ -31,7 +32,7 @@ function node(name) {
 const browserLocation = {hash: '#measures'};
 const historyURLs = [];
 const context = vm.createContext({hierarchyGlyph,TaxonomyDialog:TaxonomyDialogFixture,
-  ...model, ...locator, ...classificationConfig, ...factSegments, ...taxonomyLabels, h: model.escapeHTML, URLSearchParams, console,
+  ...model, ...locator, ...classificationConfig, ...factSegments, ...taxonomyLabels, ...animalModel, h: model.escapeHTML, URLSearchParams, console,
   setTimeout() {return 1;}, clearTimeout() {}, catalogInput: input,
   document: {getElementById: node, querySelectorAll() {return [];}, querySelector(selector) {
     return ['.combo-filters', '.filter-panel', '[data-filter="edition"]'].includes(selector) ? node(selector) : null;

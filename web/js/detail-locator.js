@@ -57,9 +57,23 @@ export function createDetailIndex(catalogue){
   });
   for(const evidence of m._classificationEvidence||[]){
    add(m.id,evidence.fieldId,{file:'data/classification_assertions.json',pointer:`/assertions/${evidence.assertion_index}`,
-    kind:'classification_assertion',label:evidence.code+' · '+evidence.claim,claim:evidence.claim,
-    refs:evidence.source_refs,section:'classifications',classificationScheme:evidence.scheme,classificationId:evidence.class_id});
+    kind:'classification_assertion',label:[evidence.code,evidence.claim].filter(Boolean).join(' · '),claim:evidence.claim,
+    refs:evidence.source_refs,section:'classifications',classificationScheme:evidence.scheme,classificationId:evidence.class_id,
+    ...(evidence.animalContext?{animalContext:evidence.animalContext,contextText:evidence.contextText}: {})});
+   if(evidence.animalContext)for(const field of ['class_id','taxonomy_version','animal_context']){
+    add(m.id,evidence.fieldId+':'+field,{file:'data/classification_assertions.json',pointer:`/assertions/${evidence.assertion_index}/${field}`,
+     kind:'classification_assertion',label:evidence.claim,claim:evidence.claim,refs:evidence.source_refs,section:'classifications',
+     anchorField:evidence.fieldId,classificationScheme:evidence.scheme,classificationId:evidence.class_id});
+   }
   }
+  (catalogue.animal_review?.measure_contexts||[]).forEach((group,i)=>{
+   if(group.measure_ids?.includes(m.id))add(m.id,'animal-review:'+m.id,{file:'data/animal_review.json',pointer:`/measure_contexts/${i}`,
+    kind:'animal_review',label:'Prüfstand des Tierkontexts',refs:[],section:'classifications'});
+  });
+  (catalogue.animal_review?.open_contexts||[]).forEach((issue,i)=>{
+   if(issue.measure_ids?.includes(m.id))add(m.id,'animal-review-open:'+issue.id,{file:'data/animal_review.json',pointer:`/open_contexts/${i}`,
+    kind:'animal_review',label:'Offene Tierfrage: '+issue.reason,claim:issue.reason,refs:issue.source_refs,section:'classifications'});
+  });
   for(const r of catalogue.related?.get(m.id)||[]){
    const contextIndex=relationContextIndex.get(r.context_ref);
    const relatedContext=contextIndex==null?null:{file:'data/relation_contexts.json',pointer:`/contexts/${contextIndex}`,kind:'relation_context',fieldId:'context:'+r.context_ref,measureId:m.id,label:'Gemeinsame Regel: '+r.description,refs:r.source_refs};
@@ -68,6 +82,7 @@ export function createDetailIndex(catalogue){
   (m.animal_types||[]).forEach((animal,i)=>add(m.id,'animal-'+animal,{file,pointer:`/animal_types/${i}`,kind:'animal',label:'Tierbezug: '+animal,refs:m.animal_source_refs?.[animal]||[],section:'main'}));
  }
  catalogue.documents.forEach((d,i)=>add('',d.id,{file:'data/documents.json',pointer:'/'+i,kind:'document',label:d.title,refs:[]}));
+ if(catalogue.animal_review)add('','animal-review',{file:'data/animal_review.json',pointer:'',kind:'animal_review',label:'Gesamter Tier-Prüfstand',refs:[]});
  const targets=({measureId,annotationIds=[]})=>{
   const matches=new Map();for(const ref of annotationIds)for(const e of bySource.get(key(measureId,ref))||[])if(e.kind!=='measure')matches.set(e.fieldId,e);
   const order={structured_fact:0,structured_rule:1,requirement:2,payment:3,code:4,title:5,summary:6,classification:7,classification_assertion:7,relation:8};

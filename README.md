@@ -26,14 +26,24 @@ Tierarten, Mengen, Zeiten und Tätigkeiten filtern. Bedingungen können mit UND
 und ODER verbunden werden. Die Kombinationsansicht verwendet dieselben Filter.
 Die gefilterte Maßnahmenauswahl kann als CSV exportiert werden.
 
-CAPRI, JRC und JRC-CSP bleiben getrennte Klassifikationssysteme. Das
+CAPRI, JRC, JRC-CSP und **Eurostat – Tierkategorien** sind getrennte Klassifikationssysteme. Das
 Taxonomiefenster zeigt Klassen und ihre dokumentierten Beziehungen; zusätzliche
 Filter unterscheiden belegte Bedeutungen und Eigenschaften einer Aussage.
+
+Die neue Tierklassifikation enthält die vollständige amtliche Codeliste
+**ANIMALS 7.0 mit 213 Codes**. Mehrere ausgewählte Tierklassen gelten als ODER;
+Bedeutung, Rolle, Geltungsbereich und weitere Facetten müssen zur selben
+belegten Aussage passen. **Tierhaltung & Bewirtschaftung**, **Weitere fachliche
+Bezüge** und **Alle Nennungen** sind Suchsichten auf diese Aussagen. Der separate
+Schalter **Nur direkte Klassenzuordnung** steuert ausschließlich die Suche nach
+Unterklassen. Verbote, Ausnahmen, Nutzcodes und Berechnungstabellen bleiben
+unterscheidbar. Nicht abbildbare Tiere behalten ihre Quellen ohne erfundenen Code.
+Der Prüfstand jeder Maßnahmenfassung ist in ihren Klassifikationsdetails sichtbar.
 
 Die Flaggen **DE | EN** schalten die Klassenbezeichnungen in Filtern und
 Taxonomiefenstern um. Die Wahl wird je Klassifikationssystem gespeichert;
 die Suche findet Bezeichnungen in beiden Sprachen. Für JRC und CAPRI gibt es
-zusätzlich **2D | 3D**. Der wissenschaftliche Atlas verwendet echtes
+zusätzlich **2D | 3D**, ebenso für die neuen Eurostat-Tierkategorien. Der wissenschaftliche Atlas verwendet echtes
 Three.js mit WebGL: JRC zeigt die vollständigen Sections als räumliche
 Kapitel mit ihren ursprünglichen Hierarchiestufen. CAPRI verbindet sechs
 ausdrücklich redaktionelle Perspektiven über belegte Gruppenmitgliedschaften,
@@ -50,8 +60,17 @@ eine Auswahl. Strg + Pfeil hoch/runter wechselt zyklisch den Bereich.
 **Bedienung & Orientierung** erklärt auch die Touchgesten und den Verlauf.
 Three.js 0.180.0 und die CAPRI-Quellenbelege liegen lokal im Projekt; bei
 fehlendem WebGL steht die vollständige 2D-Ansicht bereit.
+Der Tieratlas ergänzt sieben stabile Ansichtsbereiche, typisierte Beziehungen
+und vier optionale CC0-Tiermodelle. **Tiermodelle** und **Animationen** lassen
+sich getrennt schalten; reduzierte Bewegung wird berücksichtigt. Alle Modelle
+und Three.js-Module werden lokal bei Bedarf geladen. Bilder und Animationen
+illustrieren die Klassen und sind keine fachlichen Belege.
 [Aufbau, Labels und Bedienung](docs/TAXONOMIE_ANSICHT.md) ·
-[CAPRI-Quellen und fachliche Abgrenzungen](docs/sources/CAPRI_ATLAS_QUELLEN.md).
+[CAPRI-Quellen und fachliche Abgrenzungen](docs/sources/CAPRI_ATLAS_QUELLEN.md) ·
+[Tierfilter und Zuordnungsmodell](docs/EUROSTAT_TIERKATEGORIEN.md) ·
+[PDF-Abdeckung und Abnahme](docs/EUROSTAT_PRUEFBERICHT.md) ·
+[Eurostat-Quellen](docs/sources/EUROSTAT_ANIMALS_QUELLEN.md) ·
+[Tierassets und Lizenzen](docs/sources/ANIMAL_ASSETS.md).
 
 PDF und JSON stehen neben der Maßnahmenseite. Angaben öffnen ihre markierte
 PDF-Stelle; Faktsegmente verweisen auf das genaue JSON-Feld. Eigene, direkt
@@ -97,6 +116,13 @@ npm test
 Für JavaScript-Tests wird Node.js ab Version 22 benötigt. Vor dem Testlauf den
 Browserkatalog bauen. `jsonschema` und `openssl` ermöglichen zusätzliche
 optionale Schema- und HTTPS-Prüfungen.
+
+Die reproduzierbaren Browserprüfungen der Tiererweiterung stehen in
+`tools/check_animal_filters_browser.mjs` und `tools/check_animal_atlas_browser.mjs`.
+Sie benötigen Playwright und einen aktuellen Chromium-Browser mit den vom
+lokalen PDF.js verwendeten Web-APIs. Startparameter, tatsächlich ausgeführte
+Prüfungen und Grenzen der Software-GPU-Abnahme stehen im
+[Prüfbericht](docs/EUROSTAT_PRUEFBERICHT.md).
 
 Der Starter unterstützt auch direktes HTTPS mit `--tls-cert`, `--tls-key` und
 `--public-url`. Für einen dauerhaften Betrieb liegen nginx- und

@@ -75,7 +75,7 @@ export function valueSatisfies(c, input, unit=c.unit, mode='satisfies') {
 const semanticFilters=createFilterEngine({norm,valueSatisfies,constraintUnit,labels:{dimensions:DIMENSIONS,animals:ANIMALS,units:UNIT_LABELS}});
 const classificationFilters=createClassificationEngine({norm,factText,displayDate,filterMeasures,labels:{animals:ANIMALS,units:UNIT_LABELS}});
 export const {filterOptionLabel,createRule,normalizeRule,ruleIsActive,ruleExpressionSummary,ruleGroups,animalMatches,matchingRequirements,ruleOptions,sanitizeRule,normalizedSubjectParts}=semanticFilters;
-export const {classificationFacetOptions,classificationHierarchyOptions,classificationDefinitionOptions,classificationCountOptions,classificationCodes,classificationEvidence}=classificationFilters;
+export const {classificationFacetOptions,classificationHierarchyOptions,classificationDefinitionOptions,classificationCountOptions,classificationCodes,classificationEvidence,matchingClassificationEvidence}=classificationFilters;
 export function developerFilterOptions(measures,filters) {return buildDeveloperFilterOptions(measures,filters,filterMeasures);}
 export function filterMeasures(measures, f) {
  const q=norm(f.q||'');
@@ -112,7 +112,7 @@ export function prepareCatalogue(data) {
  const applicability=prepareRequirementScopes(data,measures);
  classificationFilters.prepare(data,measures);
  for(const m of measures){m._searchCode=norm(m.code||'');m._searchTitle=norm(m.title||'');m._searchRequirements=norm(m.requirements.map(r=>r.text).join(' '));}
- for(const m of measures) m._search=norm([m.title,m.code,m.program,m.summary,...m.requirements.map(r=>r.text),...m.payments.map(p=>p.label),...m.classifications.flatMap(c=>c.class_ids||[]),...CLASSIFICATION_SCHEMES.flatMap(s=>classificationCodes(m,s.id))].join(' '));
+ for(const m of measures) m._search=norm([m.title,m.code,m.program,m.summary,...m.requirements.map(r=>r.text),...m.payments.map(p=>p.label),...m.classifications.flatMap(c=>c.class_ids||[]),...CLASSIFICATION_SCHEMES.flatMap(s=>classificationCodes(m,s.id)),...classificationEvidence(m,'eurostat_animals').flatMap(r=>[r.label,r.animalContext?.mention,r.contextText])].join(' '));
  const byId=new Map(measures.map(m=>[m.id,m]));
  const byDoc=new Map(data.documents.map(d=>[d.id,d]));
  const annotations=new Map(data.annotations.map(a=>[a.id,a]));

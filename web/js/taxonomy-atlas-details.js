@@ -6,6 +6,8 @@ export const RELATION_GRAMMAR = Object.freeze({
  subclass_of: {symbol:'↳',label:'Unterkategorie',forward:'ist eine Unterkategorie von',reverse:'hat die Unterkategorie'},
  member_of: {symbol:'∈',label:'Mitgliedschaft',forward:'ist Mitglied dieser Gruppe',reverse:'enthält dieses dokumentierte Mitglied'},
  component_of: {symbol:'Σ',label:'Aggregation',forward:'ist Bestandteil dieses Aggregats',reverse:'setzt sich unter anderem aus diesem Bestandteil zusammen'},
+ overlaps: {symbol:'∩',label:'Überschneidung',forward:'überschneidet sich mit dieser anders definierten Kategorie',reverse:'überschneidet sich mit dieser anders definierten Kategorie'},
+ reporting_unit_of: {symbol:'#',label:'Zählobjekt',forward:'ist ein eigenes Zählobjekt zu dieser Tierklasse',reverse:'hat dieses gesonderte Zählobjekt'},
  mapping: {symbol:'⇢',label:'Zuordnung',forward:'wird im angegebenen Quellenkontext zugeordnet',reverse:'erhält diese dokumentierte Zuordnung'},
  mapped_to: {symbol:'⇢',label:'Zuordnung',forward:'wird dieser Kategorie zugeordnet',reverse:'erhält diese dokumentierte Zuordnung'},
  produces: {symbol:'→',label:'Erzeugnis',forward:'erzeugt im beschriebenen Modellkontext',reverse:'wird im beschriebenen Modellkontext erzeugt durch'},
@@ -21,7 +23,7 @@ export function relationExplanation(relation,selectedId){
 }
 
 export function sourceRecords(graph,refs=[]){
- return refs.map(ref=>typeof ref==='string'?graph?.sources?.[ref]:ref).filter(Boolean);
+ return refs.map(ref=>typeof ref==='string'?graph?.sources?.[ref]:ref?.source_id?graph?.sources?.[ref.source_id]||null:ref).filter(Boolean);
 }
 
 const CONTEXT_LABELS={
@@ -38,10 +40,16 @@ const plainContext=value=>typeof value==='string'?(CONTEXT_LABELS[value]||value)
 
 export function sourceEvidenceHTML(graph,record){
  const sources=sourceRecords(graph,record.source_refs),context=plainContext(record.context);
- return `<details class="atlas-source-evidence"><summary>Quellenbeleg${sources.length>1?' · '+sources.length:''}</summary>${context?`<p>${h(context)}</p>`:''}${sources.map(source=>{
+ const evidenceIds=[...new Set([...(record.evidence_ids||[]),...(record.source_refs||[]).filter(ref=>typeof ref==='object'&&ref.evidence_id).map(ref=>ref.evidence_id)])];
+ const evidence=evidenceIds.map(id=>Array.isArray(graph?.evidence)?graph.evidence.find(item=>item.id===id):graph?.evidence?.[id]).filter(Boolean);
+ const origin=record.origin==='official_diagram_transcription'?'Aus einem offiziellen Diagramm übernommen':record.origin==='local_definition_interpretation'?'Lokal aus der offiziellen Definition abgeleitet':null;
+ return `<details class="atlas-source-evidence"><summary>Quellenbeleg${sources.length>1?' · '+sources.length:''}</summary>${origin?`<p class="atlas-relation-origin">${h(origin)}</p>`:''}${context?`<p>${h(context)}</p>`:''}${evidence.map(item=>{
+  let url=safeSourceURL(item.url);if(url&&item.pages_physical?.length&&url.includes('.pdf'))url+='#page='+item.pages_physical[0];
+  return `<div class="atlas-source-record">${url?`<a href="${h(url)}" target="_blank" rel="noopener noreferrer">${h(item.locator||item.id)} ↗</a>`:`<strong>${h(item.locator||item.id)}</strong>`}${item.excerpt?`<p>${h(item.excerpt)}</p>`:''}${item.qualification?`<p class="tax-warning">${h(item.qualification)}</p>`:''}${item.pages_physical?.length?`<small>Physische PDF-Seiten: ${h(item.pages_physical.join(', '))}</small>`:''}${item.review_status?'<small>Quellenprüfung durch Assistenz · keine menschliche Freigabe</small>':''}</div>`;
+ }).join('')}${sources.map(source=>{
   const url=safeSourceURL(source.url),local=source.local_url||source.local_path||source.local_asset||source.local_file;
   const localURL=typeof local==='string'&&/^assets\/taxonomy-sources\/[\w./-]+(?:#[\w:-]+)?$/.test(local)&&!local.includes('..')?local:null;
-  return `<div class="atlas-source-record">${url?`<a href="${h(url)}" target="_blank" rel="noopener noreferrer">${h(source.title||source.id||'CAPRI-Originalquelle')} ↗</a>`:`<strong>${h(source.title||source.id||'CAPRI-Originalquelle')}</strong>`}${source.locator?`<span>${h(plainContext(source.locator)||String(source.locator))}</span>`:''}${source.source_last_modified||source.document_version||source.revision?`<small>Dokumentationsstand: ${h(source.source_last_modified||source.document_version||source.revision)}</small>`:''}${source.retrieved?`<small>Geprüft: ${h(source.retrieved)}</small>`:''}${source.excerpt?`<p lang="en">${h(source.excerpt)}</p>`:''}${localURL?`<a href="${h(localURL)}" target="_blank" rel="noopener noreferrer">Lokaler Quellenbeleg ↗</a>`:''}</div>`;
+  return `<div class="atlas-source-record">${url?`<a href="${h(url)}" target="_blank" rel="noopener noreferrer">${h(source.title||source.id||'Originalquelle')} ↗</a>`:`<strong>${h(source.title||source.id||'Originalquelle')}</strong>`}${source.locator?`<span>${h(plainContext(source.locator)||String(source.locator))}</span>`:''}${source.source_last_modified||source.document_version||source.revision?`<small>Dokumentationsstand: ${h(source.source_last_modified||source.document_version||source.revision)}</small>`:''}${source.retrieved?`<small>Geprüft: ${h(source.retrieved)}</small>`:''}${source.excerpt?`<p lang="en">${h(source.excerpt)}</p>`:''}${localURL?`<a href="${h(localURL)}" target="_blank" rel="noopener noreferrer">Lokaler Quellenbeleg ↗</a>`:''}</div>`;
  }).join('')}${record.source_locator?`<p><strong>Konkrete Fundstelle:</strong> ${h(record.source_locator)}</p>`:''}${record.note?`<p class="tax-warning">${h(plainContext(record.note)||String(record.note))}</p>`:''}${record.uncertainty?`<p class="tax-warning">${h(plainContext(record.uncertainty)||String(record.uncertainty))}</p>`:''}</details>`;
 }
 
@@ -65,7 +73,8 @@ export function mappingHTML(mapping,{index,label,selectedId,graph,interactive=tr
 }
 
 export function capriRelationsHTML(index,selectedId,{label,interactive=true}={}){
- const graph=index.tree.graph;if(!graph)return '';
+ const storedGraph=index.tree.graph;if(!storedGraph)return '';
+ const graph=storedGraph.sources?storedGraph:{...storedGraph,sources:index.sources||{}};
  const relations=(graph.relations||[]).filter(r=>r.type!=='same_code'&&(r.from===selectedId||r.to===selectedId));
  const mappings=(graph.mappings||[]).filter(m=>mappingParticipants(m).some(p=>p.definitionId===selectedId));
  if(!relations.length&&!mappings.length)return '<p class="atlas-empty-relations">Für diese Definition ist im eingebundenen Quellenstand keine zusätzliche fachliche Beziehung belegt.</p>';

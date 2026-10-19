@@ -9,6 +9,7 @@
 .classification-chip>button:focus-visible{outline:2px solid #397aba;outline-offset:-2px}
 .classification-chip .icon{height:14px;width:14px;min-width:14px}.classification-chip .json-glyph{white-space:nowrap;font-weight:700}
 .classification-chip.scheme-jrc_csp{background:#f2f6fa}.class-code-tags{flex-wrap:wrap}
+.classification-chip.scheme-eurostat_animals{background:#eef6f3;border-color:#b3ccc5;color:#23594f}
 .search-scope-control{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 14px;font-size:12px;color:#547088}
 .search-scope-segments{display:inline-flex;border:1px solid #c4d5e8;border-radius:8px;overflow:hidden;background:#f7faff}
 .search-scope-segments button{padding:7px 10px;border:0;background:transparent;color:#244b6f;font:inherit;cursor:pointer}
@@ -39,6 +40,47 @@
 .taxonomy-node-details{border-top:1px solid #dce5ed;margin-top:10px;padding-top:9px;font-size:12px;font-weight:400;overflow-wrap:anywhere}.taxonomy-node-details>div+div{margin-top:9px}.tax-meta-label{display:block;font-size:10px;color:#66819b;margin-bottom:3px;letter-spacing:.03em}.tax-description{white-space:normal}.tax-no-description{font-size:11px;color:#8596a7;font-style:italic}.tax-warning{color:#906118;font-size:11px;line-height:1.4}.taxonomy-selection{padding:10px 18px;border-top:1px solid #d4e1ee;background:#fbfdff;max-height:185px;overflow:auto;flex:none}.taxonomy-selected-title{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;font-size:13px}.taxonomy-selected-title>span{color:#6685a0;font-size:11px}.taxonomy-evidence-controls{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:12px}.taxonomy-evidence-controls label{display:flex;align-items:center;gap:5px;min-width:0;flex:1;max-width:640px}.taxonomy-evidence-controls select{min-width:0;width:100%;padding:5px;border:1px solid #ccdbea;border-radius:4px;font-size:11px}.taxonomy-evidence-controls a{margin-left:auto;color:#23679e}.taxonomy-provenance{padding:6px 18px 10px;font-size:11px;color:#6d8296;max-height:140px;overflow:auto}.taxonomy-provenance p{margin:6px 0}.taxonomy-provenance summary{cursor:pointer}
 @keyframes taxonomy-pulse{0%,100%{box-shadow:0 0 0 3px #dfac5150}50%{box-shadow:0 0 0 11px #dfac5107}}
 @media(prefers-reduced-motion:reduce){.taxonomy-node.selected{animation:none;box-shadow:0 0 0 4px #dfac5160}.taxonomy-node{transition:none}}
+
+/* Eurostat uses the same atlas shell in both dimensions. Its local reading
+   rooms and model bays are visual projections, never taxonomy definitions. */
+.taxonomy-animal-options{display:flex;gap:3px;align-items:center}
+.taxonomy-animal-options[hidden]{display:none}
+.taxonomy-animal-options button{border:1px solid #557080;border-radius:5px;padding:6px 9px;background:#263e4e;color:#cbdfeb;font-size:11px;cursor:pointer}
+.taxonomy-animal-options button[aria-pressed=true]{border-color:#83b0bb;background:#315768;color:#f1f6f9}
+.taxonomy-animal-options button:focus-visible{outline:2px solid #f4ca84;outline-offset:2px}
+.taxonomy-animal-options button:disabled{cursor:default;opacity:.75}
+[data-taxonomy-scheme=eurostat_animals] .taxonomy-node{width:320px;background:#294052;color:#e0e9ef;border-color:#557080;border-radius:10px;font-size:15px;line-height:1.35;padding:16px;box-shadow:0 4px 12px #06121b30;transition:none}
+[data-taxonomy-scheme=eurostat_animals] .taxonomy-node-title{flex-direction:column;gap:8px}
+[data-taxonomy-scheme=eurostat_animals] .taxonomy-node-title strong{color:#b3c9d8;font-family:ui-monospace,Consolas,monospace;font-size:13px;letter-spacing:.06em}
+[data-taxonomy-scheme=eurostat_animals] .taxonomy-node-title i{position:absolute;right:12px;top:13px;color:#8cc9f3}
+[data-taxonomy-scheme=eurostat_animals] .taxonomy-node.is-unused:not(.selected):not(.assigned){background:#203645;border-color:#3b566a;color:#b0c3d0;box-shadow:none}
+[data-taxonomy-scheme=eurostat_animals] .taxonomy-node.assigned{background:#285981;border-color:#78b8e5;color:#eff8ff}
+[data-taxonomy-scheme=eurostat_animals] .taxonomy-node.selected{background:#765333;color:#fff2dc;border:2px solid #f2bb65;animation:none;box-shadow:0 0 0 4px #f2bb6514,0 4px 18px #0003}
+[data-taxonomy-scheme=eurostat_animals] .taxonomy-node.selected .taxonomy-node-title strong{color:#ffdb9e}
+[data-taxonomy-scheme=eurostat_animals] .taxonomy-node:hover{border-color:#b5d3e6}
+[data-taxonomy-scheme=eurostat_animals] .taxonomy-node:focus-visible{outline:3px solid #ffd28c;outline-offset:4px}
+[data-taxonomy-scheme=eurostat_animals] .taxonomy-node-details{border-color:#7993a34f;color:#d9e4eb}
+[data-taxonomy-scheme=eurostat_animals] .taxonomy-node .tax-meta-label{color:#a2bdce}
+.taxonomy-animal-count{display:block;font-size:10px;letter-spacing:.02em;margin-top:11px;color:#aec6d4}
+.taxonomy-node.selected .taxonomy-animal-count{color:#e1c79e}
+.taxonomy-animal-preview{position:absolute;width:130px;height:126px;left:calc(100% + 15px);top:50%;transform:translateY(-50%);pointer-events:none;display:flex;flex-direction:column;align-items:center}
+.taxonomy-animal-preview img{width:126px;height:106px;object-fit:contain;filter:drop-shadow(0 9px 6px #09121e55)}
+.taxonomy-animal-preview small{font-size:9px;font-weight:400;letter-spacing:.08em;color:#a4b8c7}
+.taxonomy-animal-room-labels{pointer-events:none}.taxonomy-animal-room-labels>span{position:absolute;white-space:nowrap;font-size:11px;color:#9eb6c6;letter-spacing:.02em}
+.taxonomy-edges .animal-edge{stroke:#86a5b9;stroke-width:2}
+.taxonomy-edges .animal-edge.member_of{stroke-dasharray:8 7;stroke:#84b7ce}
+.taxonomy-edges .animal-edge.component_of{stroke-width:3;stroke:#d9b376}
+.taxonomy-edges .animal-edge-symbol{fill:#d6e5ec;font:16px system-ui,sans-serif;paint-order:stroke;stroke:#101c29;stroke-width:5px;stroke-linejoin:round}
+.animal-atlas-grammar{font-size:10px;color:#a8c1d2;white-space:nowrap;padding-left:8px}
+.taxonomy-atlas-label.is-unused:not(.is-selected):not(.is-assigned){color:#b0c3d0}.taxonomy-atlas-label.is-unused .atlas-card-code{color:#92aebe}
+.animal-assertion-context{padding:11px 12px;margin:12px 0 0;border-left:3px solid #78b9d4;background:#233e51;border-radius:0 6px 6px 0;font-size:12px;line-height:1.5}
+.animal-assertion-context>strong{color:#e6f3fa}.animal-assertion-context p{margin:6px 0 0;white-space:normal}
+.animal-class-total{font-size:11px;color:#b8ccda;margin:10px 0}
+.animal-scope-note{padding:10px 0;border-top:1px solid #375363;font-size:11px;line-height:1.5;color:#a7bfce}.animal-scope-note strong{color:#c1d4df}
+.animal-illustration-note{font-size:10px;color:#9cb6c8;line-height:1.5;margin-top:14px}
+.animal-definition-rule{padding:11px 12px;margin:12px 0;border:1px solid #b9a57555;border-radius:6px;background:#4b432433;font-size:11px;line-height:1.5;color:#c7d7e0}.animal-definition-rule strong{display:block;color:#e8c98f}.animal-definition-rule p{margin:5px 0 10px}.animal-definition-rule p:last-child{margin-bottom:0}
+.atlas-relation-origin{font-size:11px;color:#bfcfd7}
+@media(max-width:1000px){.animal-atlas-grammar{font-size:9px;flex:1 1 100%;padding:0}.taxonomy-animal-options button{font-size:10px;padding:5px 7px}}
 @media(max-width:700px){.taxonomy-dialog{width:100vw;height:100dvh;max-height:none;border-radius:0}.taxonomy-header{padding:10px 12px}.taxonomy-header h2{font-size:17px}.taxonomy-toolbar{padding:6px 9px}.taxonomy-modes button{font-size:10px;padding:5px}.taxonomy-legend{gap:6px;padding:4px 9px}.taxonomy-hint{display:none}.taxonomy-selection{max-height:180px;padding:8px}.taxonomy-evidence-controls{gap:4px}.taxonomy-provenance{padding:5px 9px}}
 
 .classification-options button[hidden]{display:none}

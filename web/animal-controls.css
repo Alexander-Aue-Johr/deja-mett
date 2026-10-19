@@ -1,0 +1,40 @@
+/* Eurostat controls use the existing catalogue and source-action components. */
+.animal-picker {margin-top:18px;border-top:2px solid #91aab9;padding-top:17px}
+.animal-picker .classification-picker-head {color:#284f68}
+.animal-picker .classification-options [aria-selected="true"] {background:#e3eef4;box-shadow:inset 3px 0 #427590}
+.animal-picker .classification-options .zero-count {color:#727f87;background:#f5f7f8}
+.animal-picker .classification-options .zero-count[aria-selected="true"] {background:#e3eef4}
+.animal-selection-mark {flex:0 0 15px;color:#265b79;font-weight:800}
+.animal-picker-help {margin:6px 10px!important}
+.animal-view {border:0;padding:0;margin:0 0 12px;min-width:0}
+.animal-view legend {font-weight:650;font-size:13px;margin-bottom:8px}
+.animal-view [role="group"] {display:flex;flex-direction:column;gap:5px}
+.animal-view button {font:inherit;text-align:left;font-size:12px;line-height:1.35;border:1px solid #c9d5dc;background:#f8fbfc;color:#244457;border-radius:6px;padding:8px 10px;cursor:pointer}
+.animal-view button[aria-pressed="true"] {background:#315e7a;border-color:#315e7a;color:white;font-weight:650}
+.animal-view button:focus-visible,.animal-picker button:focus-visible,.animal-assertion button:focus-visible {outline:3px solid #d9a568;outline-offset:3px}
+.animal-facets .classification-hierarchy-options {display:grid;grid-template-columns:1fr}
+.animal-facet-details {margin:12px 0;border-top:1px solid #d4dfe5;padding-top:10px}
+.animal-facet-details>summary {font-size:13px;font-weight:650;cursor:pointer;color:#315e7a}
+.animal-facet-details .class-facet {margin-top:13px}
+.scheme-eurostat_animals {background:#e8f0f5!important;border-color:#9bb2c2!important;color:#244f6c!important}
+.scheme-eurostat_animals button {color:inherit}
+.scheme-eurostat_animals.unmapped {background:#f9f1e3!important;border-color:#c5ad85!important;color:#785625!important}
+.animal-assertion {border-left:3px solid #6b91a9;padding:14px 16px;margin:12px 0;background:#f6f9fb}
+.animal-context-line {font-weight:650;color:#2e5066;line-height:1.6;margin:10px 0 7px}
+.animal-mention {font-size:13px;line-height:1.65;color:#48565e;margin:5px 0 12px}
+.animal-evidence-detail {font-size:12px;line-height:1.6;margin:13px 0;color:#53616a}
+.animal-evidence-detail summary {cursor:pointer;color:#395b72;font-weight:650}
+.animal-evidence-detail blockquote {margin:8px 0;padding:8px 12px;border-left:2px solid #a4b8c5;background:white;color:#41515a;overflow-wrap:anywhere}
+.animal-assertion .relation-meta {row-gap:8px;flex-wrap:wrap}
+.animal-assertion .classification-chip.long {max-width:100%;flex-wrap:wrap}
+.animal-assertion .classification-caption {white-space:normal;overflow-wrap:anywhere}
+.animal-result-context {display:grid;gap:5px;margin-top:9px;font-size:12px;line-height:1.5}
+.animal-result-context>a {color:#315e7a;text-decoration:none;border-left:2px solid #adc2ce;padding-left:8px;overflow-wrap:anywhere}
+.animal-result-context>a:hover {text-decoration:underline}
+.animal-result-context>a:focus-visible {outline:3px solid #d9a568;outline-offset:3px}
+.animal-result-context .animal-more-context {font-size:11px;color:#617785}
+.animal-review-status {margin:8px 0 16px;padding:10px 12px;border:1px solid #d8e2e8;border-radius:7px;background:#f7fafb}
+.animal-review-status p {margin:4px 0 8px}
+.animal-review-status .help {font-size:12px;line-height:1.5}
+.animal-review-issue {padding:8px 0;border-top:1px solid #d4dee4;font-size:13px;line-height:1.6}
+@media(max-width:700px){.animal-assertion{padding:12px 10px}.animal-context-line{font-size:13px}.animal-view button{padding:10px}}

@@ -10,6 +10,7 @@ import * as locator from '../web/js/detail-locator.js';
 import * as csv from '../web/js/csv-export.js';
 import * as factSegments from '../web/js/fact-segments.js';
 import * as taxonomyLabels from '../web/js/taxonomy-labels.js';
+import * as animalModel from '../web/js/animal-model.js';
 
 const read = path => JSON.parse(fs.readFileSync(new URL('../' + path, import.meta.url), 'utf8'));
 const input = read('web/data/catalog.json');
@@ -33,7 +34,7 @@ function node(name) {
 }
 const browserLocation = {hash: '#measures'};
 const context = vm.createContext({hierarchyGlyph,TaxonomyDialog:TaxonomyDialogFixture,
-  ...model, ...locator, ...csv, ...factSegments, ...taxonomyLabels, h: model.escapeHTML, URLSearchParams, Blob, console,
+  ...model, ...locator, ...csv, ...factSegments, ...taxonomyLabels, ...animalModel, h: model.escapeHTML, URLSearchParams, Blob, console,
   measuresToCSV(rows, catalogue) {csvCalls.push(rows.map(m => m.id)); return csv.measuresToCSV(rows, catalogue);},
   URL: {createObjectURL(blob) {blobs.push(blob); return 'blob:qa-' + blobs.length;}, revokeObjectURL() {}},
   setTimeout() {return 1;}, clearTimeout() {}, catalogInput: input,
@@ -91,15 +92,16 @@ function clearFacet(scheme,field){
   listeners.get('click')({target,preventDefault(){}});
 }
 
-test('Both views keep every previous filter and expose the three requested system names', () => {
-  const fields = ['edition','capri','jrc','jrc_csp','classStatus','payKind','payBasis','payUnit','payPeriod','payMin','payMax','reviewStatus'];
+test('Both views keep every previous filter and expose all four classification systems', () => {
+  const fields = ['edition','capri','jrc','jrc_csp','eurostat_animals','classStatus','payKind','payBasis','payUnit','payPeriod','payMin','payMax','reviewStatus'];
   for (const route of ['measures','combinations']) {
     ui.set(route, {region: 'NW', period: 'p2023'});
     const html = ui.panel();
     for (const field of fields) assert.ok(html.includes(`data-filter="${field}"`), route + ':' + field);
-    for (const label of ['CAPRI – Modellkategorien','JRC – Landwirtschaftliche Praktiken','JRC-CSP – Flächen- und Tierkategorien']) assert.ok(html.includes(label), label);
+    for (const label of ['CAPRI – Modellkategorien','JRC – Landwirtschaftliche Praktiken','JRC-CSP – Flächen- und Tierkategorien','Eurostat – Tierkategorien']) assert.ok(html.includes(label), label);
     assert.match(html, /data-action="add-rule"/);
-    assert.doesNotMatch(html, /data-class-facets=/, 'Additional controls appear after choosing a code');
+    assert.doesNotMatch(html, /data-class-facets="(?:capri|jrc|jrc_csp)"/, 'Legacy category facets still require choosing a code');
+    assert.match(html, /data-animal-view="all"/, 'Animal role views can search mentions without selecting an individual class');
   }
 });
 

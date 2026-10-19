@@ -9,8 +9,8 @@ const germanCaption=value=>String(value||'').replace(/(Boden|Wirtschafts|dünger
 
 
 export class AtlasLabels{
- constructor(host,{label,code,language,onOccurrence,onPanel,onBridge,onParent}={}){
-  this.callbacks={label,code,language,onOccurrence,onPanel,onBridge,onParent};
+ constructor(host,{label,code,language,count,onOccurrence,onPanel,onBridge,onParent}={}){
+  this.callbacks={label,code,language,count,onOccurrence,onPanel,onBridge,onParent};
   this.host=host;this.layer=document.createElement('div');this.layer.className='taxonomy-atlas-labels';
   Object.assign(this.layer.style,{position:'absolute',inset:'0',pointerEvents:'none',overflow:'hidden'});host.append(this.layer);
   this.cards=new Map();this.chapters=new Map();this.bridges=new Map();this.groups=new Map();
@@ -31,11 +31,13 @@ export class AtlasLabels{
   button.querySelector('.atlas-card-symbol').textContent=card.selected?'◆':card.assigned?'●':card.unverified?'?':card.peer?'↗':card.structural?'◇':'';
   button.querySelector('.atlas-card-label').textContent=label;
   const role=card.unverified?(en?'Unverified intermediate node':'Ungeprüfter Zwischenknoten'):card.structural?(en?'Structural node':'Strukturknoten'):node.namespace||'';
-  const atlas=this.scene?.atlas,parentOccurrence=atlas?.scheme==='capri'?atlas.occurrences.get(card.occurrence?.parentOccurrenceId||card.box?.parentOccurrenceId):null;
+  const atlas=this.scene?.atlas,parentOccurrence=['capri','eurostat_animals'].includes(atlas?.scheme)?atlas.occurrences.get(card.occurrence?.parentOccurrenceId||card.box?.parentOccurrenceId):null;
   const parentNode=parentOccurrence?atlas.index.nodes.get(parentOccurrence.definitionId):null;
   const parentCode=parentNode?(this.callbacks.code?.(parentNode)||parentNode.code||''):'';
   const parentLabel=parentNode?(this.callbacks.label?.(parentNode)||parentNode.label||parentCode):'';
-  const context=[role,parentCode].filter(Boolean).join(' · ');
+  const count=this.callbacks.count?.(card.definitionId),countText=Number.isFinite(count)?`${count} ${en?'measures':'Maßnahmen'}`:'';
+  const context=[atlas?.scheme==='eurostat_animals'?'':role,parentCode,countText].filter(Boolean).join(' · ');
+  button.classList.toggle('is-unused',count===0&&!card.selected&&!card.assigned);
   const pathContext=parentNode?`${en?'Path through':'Pfad über'} ${parentCode}${parentLabel&&parentLabel!==parentCode?` · ${parentLabel}`:''}`:'';
   button.querySelector('.atlas-card-context').textContent=context;
   if(parentNode)button.dataset.parentDefinitionId=parentNode.id;else delete button.dataset.parentDefinitionId;

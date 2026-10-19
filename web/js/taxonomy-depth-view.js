@@ -3,11 +3,13 @@ import {buildAtlas,occurrenceForDefinition,pathForOccurrence,navigateAtlas,relat
 import {AtlasScene} from './taxonomy-atlas-scene.js';
 import {AtlasCameraRig,ATLAS_CAMERA_FOV} from './taxonomy-atlas-camera.js';
 import {AtlasLabels} from './taxonomy-atlas-labels.js';
+import {animalDisplayPreferences,animalIllustration} from './animal-illustrations.js';
 
 const DEGREES=180/Math.PI;
 const captions={
  subclass_of:['Unterkategorie','Subcategory'],member_of:['Gruppenmitgliedschaft','Group membership'],
  component_of:['Bestandteil eines Aggregats','Aggregate component'],mapped_to:['Dokumentierte Zuordnung','Documented mapping'],
+ overlaps:['Überschneidung','Overlap'],reporting_unit_of:['Gesondertes Zählobjekt','Separate reporting unit'],
  mapping:['Gemeinsame Zuordnungszeile','Shared mapping row'],same_code:['Gleiches Kürzel ≠ gleiche Definition','Same code ≠ same definition'],
  produces:['Dokumentiertes Erzeugnis','Documented product'],uses:['Dokumentierte Vorleistung','Documented input'],
  occurrence:['Dieselbe qualifizierte Definition','Same qualified definition'],
@@ -23,8 +25,9 @@ export class TaxonomyDepthView{
   this.host.className='taxonomy-atlas-scene';this.host.hidden=true;
   Object.assign(this.host.style,{position:'absolute',inset:'0',overflow:'hidden'});viewport.append(this.host);
   this.history=new Map();this.trail=[];this.mode='work';this.comparisonIds=[];this.quality='balanced';this.visible=true;
+  this.animalPreferences=animalDisplayPreferences();this.animalRequest=0;
   this.motion=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
-  this.onMotionChange=()=>{if(this.motion?.matches)this.rig?.cancel();this.requestRender();};
+  this.onMotionChange=()=>{if(this.motion?.matches)this.rig?.cancel();this.animals?.setOptions({...this.animalPreferences,reducedMotion:!!this.motion?.matches});this.requestRender();this.callbacks.onState?.();};
   this.motion?.addEventListener?.('change',this.onMotionChange);
   this.onVisibilityChange=()=>{if(document.hidden)this.pause();else this.requestRender();};
   document.addEventListener('visibilitychange',this.onVisibilityChange);
@@ -47,7 +50,7 @@ export class TaxonomyDepthView{
   return {width:Math.max(1,bounds.width),height:Math.max(1,bounds.height)};
  }
  setIndex(index,selected){
-  this.stopAnimation();this.index=index;this.atlas=buildAtlas(index);this.layers=this.atlas.panels;
+  this.stopAnimation();this.animals?.dispose();this.animals=null;this.animalRequest++;this.index=index;this.atlas=buildAtlas(index);this.layers=this.atlas.panels;
   this.history.clear();this.trail=[];this.comparisonIds=[];this.mode='work';this.followedRelationId=null;
   const occurrence=occurrenceForDefinition(this.atlas,selected)||this.atlas.occurrences.values().next().value;
   this.selected=index?.nodes.has(selected)?selected:occurrence?.definitionId;
@@ -60,6 +63,7 @@ export class TaxonomyDepthView{
   this.rig=new AtlasCameraRig({...this.viewportSize(),onChange:value=>{this.labelsDirty=true;this.callbacks.onCamera?.(value);}});
   this.labels=new AtlasLabels(this.host,{
    label:node=>this.callbacks.label?.(node)||node?.label||'',code:node=>this.callbacks.code?.(node)||node?.code||'',language:()=>this.language,
+   count:id=>this.atlas.scheme==='eurostat_animals'?this.callbacks.count?.(id):null,
    onOccurrence:id=>this.chooseOccurrence(id),onPanel:id=>this.goToLayer(id),onBridge:(id,target)=>this.followRelation(id,target),
    onParent:id=>{this.labels.clearParents();this.chooseOccurrence(id);},
   });
@@ -85,11 +89,13 @@ export class TaxonomyDepthView{
  }
  hide(){
   this.host.hidden=true;this.pause();this.pointerStart=null;this.labels?.dispose();this.labels=null;
+  this.animalRequest++;this.animals?.dispose();this.animals=null;
   this.graphics?.dispose();this.graphics=null;this.rig=null;this.locator?.remove();this.locator=null;this.planes=new Map();
  }
  pause(){
   if(this.animationFrame)cancelAnimationFrame(this.animationFrame);this.animationFrame=null;
   clearTimeout(this.pulseTimer);this.pulseTimer=null;this.rig?.cancel();
+  this.animals?.pause();
  }
  stopAnimation(){this.pause();}
  activePlane(){return this.graphics?.panels.get(this.current?.id);}
@@ -120,6 +126,26 @@ export class TaxonomyDepthView{
   this.graphics.setFocus({selectedOccurrenceId:contextOnly?null:this.selectedOccurrenceId,selectedId:this.selected,currentPanelId:this.current?.id,
    pathIds:this.pathIds,peerIds,comparisonIds:this.comparisonIds,mode:this.mode,isAssigned:id=>!!this.callbacks.isAssigned?.(id)});
   this.graphics.setBridges(this.bridgeSpecifications());this.labelsDirty=true;
+  this.updateAnimals();
+ }
+ setAnimalOptions(options){
+  Object.assign(this.animalPreferences,options);this.animals?.setOptions({...this.animalPreferences,reducedMotion:!!this.motion?.matches});
+  this.updateAnimals();this.requestRender();
+ }
+ async updateAnimals(){
+  if(this.atlas?.scheme!=='eurostat_animals'||!this.graphics||this.host.hidden)return;
+  if(!this.animalPreferences.models){this.animals?.clear();return;}
+  const request=++this.animalRequest,graphics=this.graphics;
+  try{
+   if(!this.animals){
+    const {AtlasAnimalModels}=await import('./taxonomy-animal-models.js');
+    if(request!==this.animalRequest||this.host.hidden||graphics!==this.graphics)return;
+    this.animals=new AtlasAnimalModels(graphics,{onChange:()=>this.requestRender({labels:false}),onError:(error,descriptor)=>this.callbacks.onAnimalError?.(error,descriptor)});
+   }
+   this.animals.setOptions({...this.animalPreferences,reducedMotion:!!this.motion?.matches});
+   await this.animals.sync({selectedOccurrenceId:this.selectedOccurrenceId,currentPanelId:this.current?.id,
+    mode:this.mode,isAssigned:id=>!!this.callbacks.isAssigned?.(id)});
+  }catch(error){if(request===this.animalRequest)this.callbacks.onAnimalError?.(error);}
  }
  bridgeSpecifications(){
   if(this.mode==='overview')return [];
@@ -199,7 +225,8 @@ export class TaxonomyDepthView{
   const entry=card.entry,{width,height}=this.viewportSize();
   this.rig.setScale(entry.scale);
   const minimumCardPixels=Math.min(280,width*.68),availableWidth=Math.max(100,width-64);
-  let left=card.box.x,right=card.box.x+card.box.w;
+  const modelBay=this.atlas.scheme==='eurostat_animals'&&this.animalPreferences.models&&animalIllustration(card.definitionId)?180:0;
+  let left=card.box.x,right=card.box.x+card.box.w+modelBay;
   // Include as much of the real ancestry spine as fits with readable cards.
   // A distant parent's Y position never causes a huge vertical zoom-out.
   const ancestry=pathForOccurrence(this.atlas,card.id).slice(0,-1).reverse();
@@ -291,9 +318,10 @@ export class TaxonomyDepthView{
  draw(time){
   this.animationFrame=null;if(this.host.hidden||document.hidden||!this.visible||!this.graphics||this.graphics.lost)return;
   const wasAnimating=!!this.rig.transition,animating=this.rig.tick(time);
+  const animalAnimating=this.animals?.tick(time,this.rig.camera)||false;
   const pulse=!this.motion?.matches&&this.mode!=='overview'&&this.quality!=='low';
   if(pulse)this.graphics.pulse(time);
-  if(this.dirty||wasAnimating||pulse){
+  if(this.dirty||wasAnimating||pulse||animalAnimating){
    this.graphics.render(this.rig.camera);
    const locatorRect=this.graphics.locatorRect();
    if(this.locator){
@@ -306,7 +334,7 @@ export class TaxonomyDepthView{
    this.dirty=false;
   }
   if(animating)this.animationFrame=requestAnimationFrame(next=>this.draw(next));
-  else if(pulse)this.pulseTimer=setTimeout(()=>this.requestRender({labels:false}),65);
+  else if(animalAnimating||pulse)this.pulseTimer=setTimeout(()=>this.requestRender({labels:false}),animalAnimating?33:65);
  }
  dispose(){
   this.hide();this.abort.abort();this.observer?.disconnect();this.intersection?.disconnect();

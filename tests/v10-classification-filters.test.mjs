@@ -71,8 +71,11 @@ test('The JRC dropdown lists full published codes in hierarchy order',()=>{
 test('All catalogue category policies exist, hierarchy edges are acyclic and tier-correct',()=>{
   const p=raw.classification_filter_policy;
   assert.equal(p.minimum_category_results,11);
-  const definitions=M.CLASSIFICATION_SCHEMES.flatMap(s=>raw.vocabularies[s.id].map(d=>s.id+'|'+d.id));
+  const definitions=M.CLASSIFICATION_SCHEMES.filter(s=>s.id!=='eurostat_animals').flatMap(s=>raw.vocabularies[s.id].map(d=>s.id+'|'+d.id));
   assert.deepEqual(p.categories.map(r=>r.scheme+'|'+r.class_id).sort(),definitions.sort());
+  assert.equal(p.animal.policy,'statement_bound_facets');
+  assert.deepEqual(p.animal.descendants_relation_types,['subclass_of']);
+  assert.equal(p.animal.counts,'unique_measure_ids');
   const nodes=new Map(p.hierarchy.jrc.nodes.map(n=>[n.id,n]));
   for(const node of nodes.values()){
     const seen=new Set([node.id]);let parent=node.parent;

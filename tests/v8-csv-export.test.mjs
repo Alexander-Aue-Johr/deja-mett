@@ -45,7 +45,7 @@ test('Without filters the CSV contains every regular measure once, including all
 test('Only compact fields and one comma-separated code column per system are exported', () => {
   const result = parse(measuresToCSV([catalogue.byId.get('nw-2023-vns-5121')], catalogue));
   assert.deepEqual(result.headers, ['ID','Titel','Bundesland','Förderperiode','Maßnahmencode','Programm','Dokumentfassung',
-    'CAPRI – Modellkategorien','JRC – Landwirtschaftliche Praktiken','JRC-CSP – Flächen- und Tierkategorien']);
+    'CAPRI – Modellkategorien','JRC – Landwirtschaftliche Praktiken','JRC-CSP – Flächen- und Tierkategorien','Eurostat – Tierkategorien']);
   const row = result.rows[0];
   assert.equal(row.Bundesland, 'Nordrhein-Westfalen');
   assert.equal(row.Maßnahmencode, '5121');
@@ -91,7 +91,7 @@ test('Spreadsheet formulas in any short text field are neutralized, including le
 test('An empty selection produces a valid header-only file; duplicates never multiply measure rows', () => {
   const empty = parse(measuresToCSV([], catalogue));
   assert.equal(empty.rows.length, 0);
-  assert.equal(empty.headers.length, 10);
+  assert.equal(empty.headers.length, 11);
   const one = live[0];
   const repeated = parse(measuresToCSV([one, {...one}], catalogue));
   assert.equal(repeated.rows.length, 1);

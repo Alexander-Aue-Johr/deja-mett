@@ -11,6 +11,7 @@ import * as classificationConfig from '../../web/js/classification-model.js';
 import * as factSegments from '../../web/js/fact-segments.js';
 import * as csv from '../../web/js/csv-export.js';
 import * as taxonomyLabels from '../../web/js/taxonomy-labels.js';
+import * as animalModel from '../../web/js/animal-model.js';
 
 export async function createFilterHarness({baseURL = null, catalogue = null, storage = new Map(), initialHash = '#measures'} = {}) {
   const localSource = fs.readFileSync(new URL('../../web/js/app.js', import.meta.url), 'utf8');
@@ -26,7 +27,7 @@ export async function createFilterHarness({baseURL = null, catalogue = null, sto
   const source = baseURL ? (await get(new URL('js/app.js', baseURL))).toString('utf8') : localSource;
   if (baseURL && source !== localSource) throw new Error('HTTP app.js and imported project dependencies belong to different builds.');
   if (baseURL) {
-    for (const module of ['model.js', 'filter-model.js', 'developer-filters.js', 'classification-model.js', 'fact-segments.js',
+    for (const module of ['model.js', 'filter-model.js', 'developer-filters.js', 'classification-model.js', 'animal-model.js', 'fact-segments.js',
       'json-viewer.js', 'source-workspace.js', 'detail-locator.js', 'semantics.js', 'csv-export.js']) {
       const bytes = await get(new URL('js/' + module, baseURL));
       if (!bytes.equals(fs.readFileSync(new URL('../../web/js/' + module, import.meta.url)))) {
@@ -63,7 +64,7 @@ export async function createFilterHarness({baseURL = null, catalogue = null, sto
   const browserLocation = {hash: initialHash};
   let actualInput;
   const context = vm.createContext({hierarchyGlyph,TaxonomyDialog:TaxonomyDialogFixture,
-    ...model, ...locator, ...classificationConfig, ...factSegments, ...csv, ...taxonomyLabels, h: model.escapeHTML, URL:FixtureURL, URLSearchParams, Blob, console,
+    ...model, ...locator, ...classificationConfig, ...factSegments, ...csv, ...taxonomyLabels, ...animalModel, h: model.escapeHTML, URL:FixtureURL, URLSearchParams, Blob, console,
     localStorage: {getItem(key) {return storage.get(key) ?? null;},setItem(key,value) {storage.set(key,String(value));}},
     setTimeout() {return 1;}, clearTimeout() {}, requestAnimationFrame() {},
     matchMedia() {return {matches: true};},

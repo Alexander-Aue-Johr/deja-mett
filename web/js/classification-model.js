@@ -2,16 +2,19 @@
  * Original facts remain canonical. No modality, number or date is copied into a
  * second editable record, and facets never join unrelated requirements.
  */
+import {ANIMAL_SCHEME,UNMAPPED_ANIMAL,ANIMAL_FACET_LABELS,selectedAnimalClasses,animalViewMatches,animalRecord,normalizeAnimalView} from './animal-model.js';
 export const CLASSIFICATION_SCHEMES = Object.freeze([
   {id:'capri',label:'CAPRI – Modellkategorien',shortLabel:'CAPRI'},
   {id:'jrc',label:'JRC – Landwirtschaftliche Praktiken',shortLabel:'JRC'},
   {id:'jrc_csp',label:'JRC-CSP – Flächen- und Tierkategorien',shortLabel:'JRC-CSP'},
+  {id:ANIMAL_SCHEME,label:'Eurostat – Tierkategorien',shortLabel:'Eurostat'},
 ]);
 export const CLASSIFICATION_FACET_LABELS = Object.freeze({
   modality:'Bedeutung der Aussage',action:'Konkrete Tätigkeit',method:'Verfahren',
   species:'Tierart',object:'Gegenstand / Fläche',temporal:'Zeitraum / Termin',
   quantity:'Menge / Grenzwert',frequency:'Häufigkeit',exception:'Ausnahme',logic:'Regelzusammenhang',
   material:'Düngemittel',practice:'Konkrete Unterkategorie',
+  ...ANIMAL_FACET_LABELS,
 });
 const FACET_LABELS=CLASSIFICATION_FACET_LABELS;
 const MODALITIES = Object.freeze({
@@ -54,7 +57,9 @@ export function normalizeClassificationFacets(input) {
 /** Only JRC has the reviewed tier edges used here. CAPRI aggregates and CSP
  * groups are not silently interpreted as hierarchical classification parents. */
 export function normalizeClassificationHierarchy(input) {
-  return {jrc:input&&typeof input==='object'&&own(input,'jrc')&&input.jrc==='direct'?'direct':'descendants'};
+  const result={jrc:input&&typeof input==='object'&&own(input,'jrc')&&input.jrc==='direct'?'direct':'descendants'};
+  if(input&&typeof input==='object'&&own(input,ANIMAL_SCHEME))result[ANIMAL_SCHEME]=input[ANIMAL_SCHEME]==='direct'?'direct':'descendants';
+  return result;
 }
 
 export function createClassificationEngine({norm,factText,displayDate,filterMeasures,labels={}}) {
@@ -64,23 +69,25 @@ export function createClassificationEngine({norm,factText,displayDate,filterMeas
   const sortValues=values=>values.sort((a,b)=>a.label.localeCompare(b.label,'de',{numeric:true}));
   const classCode=id=>String(id||'').split(':').at(-1);
   const matchesExact=(record,selected)=>record.class_id===selected||record.code===selected;
+  const selectedValues=value=>selectedAnimalClasses(value);
+  const selectedClass=(state,scheme)=>selectedValues(state[scheme]).length>0;
+  const matchesSelection=(record,selected,measure,state)=>!selectedValues(selected).length||selectedValues(selected).some(value=>value===UNMAPPED_ANIMAL?record.scheme===ANIMAL_SCHEME&&!record.class_id:matchesCode(record,value,measure,state));
 
   function contextFor(measure){return catalogueContexts.get(measure)||{definitions:new Map(),policy:null,parents:new Map()};}
   function canonicalClass(context,scheme,id){
     return context.definitions.get(scheme+'\0'+id)?.id||[...context.definitions.values()].find(d=>d.scheme===scheme&&d.code===id)?.id||id;
   }
-  function isDescendant(context,id,parent){
-    const seen=new Set();let current=id;
-    while(context.parents.has(current)&&!seen.has(current)){
-      seen.add(current);current=context.parents.get(current);
-      if(current===parent)return true;
-    }
-    return false;
+  function parentIds(context,id){return context.parentSets?.get(id)||[context.parents.get(id)].filter(Boolean);}
+  function ancestors(context,id){
+    const seen=new Set(),pending=[...parentIds(context,id)];
+    while(pending.length){const current=pending.pop();if(current===id||seen.has(current))continue;seen.add(current);pending.push(...parentIds(context,current));}
+    return seen;
   }
+  function isDescendant(context,id,parent){return ancestors(context,id).has(parent);}
   function matchesCode(record,selected,measure,state={}){
     if(matchesExact(record,selected))return true;
-    if(record.scheme!=='jrc'||normalizeClassificationHierarchy(state.classHierarchy).jrc==='direct')return false;
-    const context=contextFor(measure),parent=canonicalClass(context,'jrc',selected);
+    if(!['jrc',ANIMAL_SCHEME].includes(record.scheme)||normalizeClassificationHierarchy(state.classHierarchy)[record.scheme]==='direct')return false;
+    const context=contextFor(measure),parent=canonicalClass(context,record.scheme,selected);
     return isDescendant(context,record.class_id,parent);
   }
 
@@ -209,7 +216,7 @@ export function createClassificationEngine({norm,factText,displayDate,filterMeas
   function prepare(data,measures) {
     const definitions=new Map();
     for(const {id}of CLASSIFICATION_SCHEMES)for(const def of data.vocabularies?.[id]||[])definitions.set(id+'\0'+def.id,{...def,scheme:id});
-    const policy=data.classification_filter_policy||null,parents=new Map();
+    const policy=data.classification_filter_policy||null,parents=new Map(),parentSets=new Map();
     for(const node of policy?.hierarchy?.jrc?.nodes||[]){
       if(typeof node.id!=='string'||!node.id.startsWith('jrc:'))continue;
       if(node.parent&&typeof node.parent==='string')parents.set(node.id,node.parent);
@@ -217,7 +224,15 @@ export function createClassificationEngine({norm,factText,displayDate,filterMeas
     for(const node of data.taxonomies?.schemes?.jrc?.nodes||[]){
       if(node.parent_id)parents.set(node.id,node.parent_id);
     }
-    const context={definitions,policy,parents};
+    // Only evidence-backed subclasses enter descendant search. Statistical
+    // membership, aggregates, reporting units and layout parents never do.
+    for(const relation of data.taxonomies?.schemes?.[ANIMAL_SCHEME]?.graph?.relations||[]){
+      if(relation.type!=='subclass_of')continue;
+      if(!parentSets.has(relation.from))parentSets.set(relation.from,new Set());
+      parentSets.get(relation.from).add(relation.to);
+    }
+    for(const [id,all] of parentSets)parents.set(id,[...all].sort()[0]);
+    const context={definitions,policy,parents,parentSets};
     const roleLabels={};
     for(const group of ['actions','objects'])roleLabels[group]=new Map((data.vocabularies?.subject_model?.[group]||[]).map(v=>[v.id,v.label]));
     const animalAliases=new Map();
@@ -236,7 +251,7 @@ export function createClassificationEngine({norm,factText,displayDate,filterMeas
     }
     const assertions=Array.isArray(data.classification_assertions)?data.classification_assertions:data.classification_assertions?.assertions||[];
     assertions.forEach((assertion,index)=>{
-      if(!knownSchemes.has(assertion.scheme)||!assertion.class_id)return;
+      if(!knownSchemes.has(assertion.scheme)||(!assertion.class_id&&assertion.scheme!==ANIMAL_SCHEME))return;
       const requirement=assertion.requirement_id?requirements.get(assertion.requirement_id):null;
       if(assertion.requirement_id&&!requirement)return;
       const factsById=new Map((requirement?.structured?.facts||[]).map(f=>[f.id,f]));
@@ -248,7 +263,8 @@ export function createClassificationEngine({norm,factText,displayDate,filterMeas
         const measure=byMeasure.get(id);if(!measure)continue;
         if(requirement&&!(measure.requirements||[]).some(r=>r.id===requirement.id))continue;
         if(facts.some(f=>!factApplies(f,measure)))continue;
-        cache.get(measure).push(record);measure._classificationEvidence.push(record);
+        const entry=assertion.scheme===ANIMAL_SCHEME?animalRecord(record,assertion,requirement,facts,measure,norm):record;
+        cache.get(measure).push(entry);measure._classificationEvidence.push(entry);
       }
     });
   }
@@ -259,15 +275,17 @@ export function createClassificationEngine({norm,factText,displayDate,filterMeas
     return (measure.classifications||[]).flatMap(a=>(a.class_ids||[]).map(id=>({scheme:a.scheme,class_id:id,code:classCode(id),status:a.status,_values:new Map()})));
   }
   const valuesMatch=(record,facets,ignore='')=>Object.entries(facets||{}).every(([key,values])=>key===ignore||!list(values).length||list(values).some(value=>record._values.get(key)?.has(value)));
+  const recordMatches=(record,measure,state,scheme,facets)=>record.scheme===scheme&&matchesSelection(record,state[scheme],measure,state)&&
+    (scheme!==ANIMAL_SCHEME||animalViewMatches(record,state.animalView,contextFor(measure).policy?.animal))&&
+    (!state.classStatus||record.status===state.classStatus)&&valuesMatch(record,facets[scheme]);
   function compileMatcher(state={}) {
     const facets=normalizeClassificationFacets(state.classFacets);
-    const selected=CLASSIFICATION_SCHEMES.filter(s=>state[s.id]);
+    const selected=CLASSIFICATION_SCHEMES.filter(s=>selectedClass(state,s.id)||s.id===ANIMAL_SCHEME&&(normalizeAnimalView(state.animalView,'')||Object.keys(facets[s.id]||{}).length));
     if(!selected.length&&!state.classStatus)return ()=>true;
     return measure=>{
       const records=recordsFor(measure);
       if(state.classStatus&&!(measure.classifications||[]).some(c=>c.status===state.classStatus)&&!records.some(c=>c.status===state.classStatus))return false;
-      return selected.every(({id})=>records.some(record=>record.scheme===id&&matchesCode(record,state[id],measure,state)&&
-        (!state.classStatus||record.status===state.classStatus)&&valuesMatch(record,facets[id])));
+      return selected.every(({id})=>records.some(record=>recordMatches(record,measure,state,id,facets)));
     };
   }
 
@@ -288,6 +306,12 @@ export function createClassificationEngine({norm,factText,displayDate,filterMeas
   }
 
   function classificationHierarchyOptions(measures,state={},scheme='jrc'){
+    if(scheme===ANIMAL_SCHEME){
+      const mode=normalizeClassificationHierarchy(state.classHierarchy)[scheme]||'descendants';
+      return {mode,options:[['descendants','Mit belegten Unterklassen'],['direct','Nur direkte Klassenzuordnung']].map(([value,label])=>({value,label,
+        count:filterMeasures(measures,{...state,classHierarchy:{...state.classHierarchy,[scheme]:value}}).length})),
+        note:'Nur belegte Unterklassen werden eingeschlossen. Sammelgruppen werden nicht rückwärts in Tierarten zerlegt; statistische Gruppenmitgliedschaft ist keine Unterklasse.'};
+    }
     if(scheme!=='jrc'||!state.jrc)return null;
     const measure=measures.find(m=>contextFor(m).policy),context=measure?contextFor(measure):null;
     if(!context)return null;
@@ -312,8 +336,8 @@ export function createClassificationEngine({norm,factText,displayDate,filterMeas
     for(const def of defs){
       let parent=context.parents.get(def.id)||null;const seen=new Set();
       while(parent&&!selected.has(parent)&&!seen.has(parent)){seen.add(parent);parent=context.parents.get(parent)||null;}
-      if(scheme!=='jrc')parent=null;
-      rows.set(def.id,{...def,parent_id:parent,official_parent_id:context.parents.get(def.id)||null});
+      if(!['jrc',ANIMAL_SCHEME].includes(scheme))parent=null;
+      rows.set(def.id,{...def,parent_id:parent,...(scheme===ANIMAL_SCHEME?{}:{official_parent_id:context.parents.get(def.id)||null})});
       if(!children.has(parent))children.set(parent,[]);children.get(parent).push(def.id);
     }
     const result=[],seen=new Set();
@@ -324,6 +348,7 @@ export function createClassificationEngine({norm,factText,displayDate,filterMeas
       }
     }
     visit(null,0);
+    if(scheme===ANIMAL_SCHEME)result.push({id:UNMAPPED_ANIMAL,code:'—',label:'Tiernennung ohne passende Klasse',labels:{de:'Tiernennung ohne passende Klasse',en:'Animal mention without a matching class'},aliases:['Abdeckungslücke','unmapped','Fische','Wildtiere','Naturschutzziel'],depth:0,kind:'coverage_gap'});
     return result;
   }
 
@@ -332,35 +357,38 @@ export function createClassificationEngine({norm,factText,displayDate,filterMeas
   function classificationCountOptions(measures,state={},scheme){
     if(!measures.length)return [];
     const facets={...normalizeClassificationFacets(state.classFacets)};delete facets[scheme];
-    const scope=filterMeasures(measures,{...state,[scheme]:'',classFacets:facets});
+    const scope=filterMeasures(measures,{...state,[scheme]:'',classFacets:facets,...(scheme===ANIMAL_SCHEME?{animalView:''}:{})});
     const context=contextFor(measures[0]),counts=new Map();
-    const descend=scheme==='jrc'&&normalizeClassificationHierarchy(state.classHierarchy).jrc!=='direct';
+    const descend=['jrc',ANIMAL_SCHEME].includes(scheme)&&normalizeClassificationHierarchy(state.classHierarchy)[scheme]!=='direct';
     for(const measure of scope){
       const ids=new Set();
       for(const record of recordsFor(measure)){
         if(record.scheme!==scheme||state.classStatus&&record.status!==state.classStatus)continue;
-        ids.add(record.class_id);
-        if(descend){let p=context.parents.get(record.class_id);const seen=new Set();while(p&&!seen.has(p)){seen.add(p);ids.add(p);p=context.parents.get(p);}}
+        if(scheme===ANIMAL_SCHEME&&(!animalViewMatches(record,state.animalView,context.policy?.animal)||!valuesMatch(record,normalizeClassificationFacets(state.classFacets)[scheme])))continue;
+        ids.add(record.class_id||(scheme===ANIMAL_SCHEME?UNMAPPED_ANIMAL:null));
+        if(descend)for(const parent of ancestors(context,record.class_id))ids.add(parent);
       }
       for(const id of ids)counts.set(id,(counts.get(id)||0)+1);
     }
-    return classificationDefinitionOptions(measures,scheme).map(d=>({...d,count:counts.get(d.id)||0,disabled:!counts.get(d.id)}));
+    return classificationDefinitionOptions(measures,scheme).map(d=>({...d,count:counts.get(d.id)||0,disabled:scheme===ANIMAL_SCHEME?false:!counts.get(d.id)}));
   }
 
   function classificationFacetOptions(measures,state={},scheme) {
-    if(!knownSchemes.has(scheme)||!state[scheme])return [];
+    if(!knownSchemes.has(scheme)||(!state[scheme]&&scheme!==ANIMAL_SCHEME))return [];
     const facets=normalizeClassificationFacets(state.classFacets),selected=facets[scheme]||{};
-    const baseState={...state,[scheme]:'',classFacets:{...facets,[scheme]:{}}};
+    const baseState={...state,[scheme]:'',classFacets:{...facets,[scheme]:{}},...(scheme===ANIMAL_SCHEME?{animalView:''}:{})};
     const eligible=filterMeasures(measures,baseState),candidates=[];
-    const context=measures.length?contextFor(measures[0]):{policy:null};
+    const context=measures.length?contextFor(measures[0]):{policy:null,definitions:new Map(),parents:new Map()};
     const policy=policyFor(context,scheme,state[scheme]);
     for(const measure of eligible)for(const record of recordsFor(measure)){
-      if(record.scheme===scheme&&matchesCode(record,state[scheme],measure,state)&&(!state.classStatus||record.status===state.classStatus))candidates.push({measure,record});
+      if(record.scheme===scheme&&matchesSelection(record,state[scheme],measure,state)&&(!state.classStatus||record.status===state.classStatus)&&
+        (scheme!==ANIMAL_SCHEME||animalViewMatches(record,state.animalView,context.policy?.animal)))candidates.push({measure,record});
     }
     const baseCount=new Set(candidates.map(row=>row.measure.id||row.measure)).size;
     const threshold=context.policy?.minimum_category_results??0;
-    const showNormal=baseCount>=threshold;
-    const rules=context.policy?(policy?.facets||[]):Object.keys(FACET_LABELS).filter(key=>!['material','practice'].includes(key)).map(key=>({key}));
+    const showNormal=scheme===ANIMAL_SCHEME||baseCount>=threshold;
+    const rules=scheme===ANIMAL_SCHEME?(context.policy?.animal?.facet_keys||[...Object.keys(ANIMAL_FACET_LABELS),'quantity','temporal','frequency','action']).map(key=>({key})):
+      context.policy?(policy?.facets||[]):Object.keys(FACET_LABELS).filter(key=>!['material','practice'].includes(key)).map(key=>({key}));
     const allowed=new Map(rules.map(rule=>[rule.key,rule]));
     const result=[];
     const orderedKeys=unique([...rules.map(rule=>rule.key),...Object.keys(selected)]);
@@ -400,5 +428,9 @@ export function createClassificationEngine({norm,factText,displayDate,filterMeas
   function classificationEvidence(measure,scheme,classId='') {
     return (measure._classificationEvidence||[]).filter(r=>(!scheme||r.scheme===scheme)&&(!classId||matchesExact(r,classId)));
   }
-  return {prepare,compileMatcher,classificationFacetOptions,classificationHierarchyOptions,classificationDefinitionOptions,classificationCountOptions,classificationCodes,classificationEvidence};
+  function matchingClassificationEvidence(measure,state={},scheme=ANIMAL_SCHEME){
+    const facets=normalizeClassificationFacets(state.classFacets);
+    return classificationEvidence(measure,scheme).filter(record=>recordMatches(record,measure,state,scheme,facets));
+  }
+  return {prepare,compileMatcher,classificationFacetOptions,classificationHierarchyOptions,classificationDefinitionOptions,classificationCountOptions,classificationCodes,classificationEvidence,matchingClassificationEvidence};
 }
