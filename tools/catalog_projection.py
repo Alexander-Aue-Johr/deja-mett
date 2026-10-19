@@ -143,7 +143,12 @@ def annotation_owner_index(data):
                 continue
             add(assertion.get('source_refs', []), mid,
                 'classification-assertion:' + assertion['id'], 'classification_assertion',
-                assertion['class_id'] + ' · ' + assertion.get('rationale', ''))
+                (assertion.get('class_id') or assertion.get('animal_context', {}).get('mention', 'Tiernennung')) + ' · ' + assertion.get('rationale', ''))
+    for issue in data.get('animal_review', {}).get('open_contexts', []):
+        for mid in issue.get('measure_ids', []):
+            if mid in measures:
+                add(issue.get('source_refs', []), mid, 'animal-review-open:' + issue['id'],
+                    'animal_review', 'Offene Tierfrage: ' + issue.get('reason', ''))
     return {aid: list(items.values()) for aid, items in owners.items()}
 
 

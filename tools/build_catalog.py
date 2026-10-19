@@ -16,6 +16,7 @@ try:
     from .validate_requirement_lifecycle import validate_requirement_lifecycle
     from .validate_subject_model import validate_subject_model
     from .validate_classification_assertions import validate_classification_assertions
+    from .validate_animal_review import validate_animal_review
     from .validate_compact_facts import validate_compact_facts
     from .validate_classification_filter_policy import validate_classification_filter_policy
     from .validate_developer_data import validate_developer_data
@@ -28,6 +29,7 @@ except ImportError:
     from validate_requirement_lifecycle import validate_requirement_lifecycle
     from validate_subject_model import validate_subject_model
     from validate_classification_assertions import validate_classification_assertions
+    from validate_animal_review import validate_animal_review
     from validate_compact_facts import validate_compact_facts
     from validate_classification_filter_policy import validate_classification_filter_policy
     from validate_developer_data import validate_developer_data
@@ -41,7 +43,7 @@ CANONICAL_TABLES = ['metadata','regions','periods','requirements','relations','a
 
 def canonical_paths(root=ROOT):
     root=Path(root)
-    extra=[root/'data'/(name+'.json') for name in ['requirement_applicability','classification_assertions','classification_filter_policy','changelog','taxonomies','relation_contexts'] if (root/'data'/(name+'.json')).exists()]
+    extra=[root/'data'/(name+'.json') for name in ['requirement_applicability','classification_assertions','classification_filter_policy','changelog','taxonomies','relation_contexts','animal_review'] if (root/'data'/(name+'.json')).exists()]
     return [root/'data'/(name+'.json') for name in CANONICAL_TABLES]+extra+sorted((root/'data/measures').glob('*.json'))
 
 def publish_canonical_files(root, data):
@@ -84,6 +86,8 @@ def load_catalogue(root=ROOT):
         data['changelog'] = read_json(base / 'changelog.json')
     if (base / 'taxonomies.json').exists():
         data['taxonomies'] = read_json(base / 'taxonomies.json')
+    if (base / 'animal_review.json').exists():
+        data['animal_review'] = read_json(base / 'animal_review.json')
     data['measures'] = [read_json(p) for p in sorted((base / 'measures').glob('*.json'))]
     contexts = base / 'relation_contexts.json'
     if contexts.exists():
@@ -98,7 +102,7 @@ def validate(data, root=ROOT, verify_pdf=False):
         from build_taxonomies import validate_taxonomies
     validators = (validate_taxonomies, validate_applicability,
                   validate_requirement_lifecycle, validate_subject_model,
-                  validate_classification_assertions, validate_compact_facts,
+                  validate_classification_assertions, validate_animal_review, validate_compact_facts,
                   validate_classification_filter_policy, validate_developer_data,
                   validate_source_references, validate_annotation_reachability,
                   validate_current_data, validate_relation_contexts,

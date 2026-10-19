@@ -1,14 +1,16 @@
 """Validate source-bound classification references without evaluating grant rules."""
 try:
     from .classification_rules import fact_applies, rule_context, related_facts
+    from .animal_schema import SCHEME as ANIMAL_SCHEME, MODEL_VERSION as ANIMAL_MODEL_VERSION, validate_animal_context
 except ImportError:
     from classification_rules import fact_applies, rule_context, related_facts
+    from animal_schema import SCHEME as ANIMAL_SCHEME, MODEL_VERSION as ANIMAL_MODEL_VERSION, validate_animal_context
 
-SCHEMES = {'capri', 'jrc', 'jrc_csp'}
+SCHEMES = {'capri', 'jrc', 'jrc_csp', ANIMAL_SCHEME}
 TERM_FIELDS = {'action', 'method', 'species', 'object', 'exception'}
 CSP_CODES = {'ARAB','GRAS','ORCH','VINE','OLIV','OPRM','HORT','DCOW','OCAT','OANI','SHGT','PIGS','HENS','OPOU'}
 STATUSES = {'source', 'proposed', 'mapped-verified', 'mapped-uncertain', 'mapped-added'}
-ASSERTION_FIELDS = {'id','scheme','class_id','relation','measure_ids','requirement_id','fact_id','facet_fact_ids','status','source_refs','facet_terms','rule_context','rationale'}
+ASSERTION_FIELDS = {'id','scheme','class_id','relation','measure_ids','requirement_id','fact_id','facet_fact_ids','status','source_refs','facet_terms','rule_context','rationale','taxonomy_version','animal_context'}
 
 
 def validate_classification_assertions(data):
@@ -23,7 +25,9 @@ def validate_classification_assertions(data):
             errors.append('classification_assertions: ' + label)
     if not isinstance(model, dict):
         return ['classification_assertions: model must be an object']
-    check(set(model) <= {'schema_version','method','scope_note','assertions','reviewed_fact_bundles'}, 'unknown index properties')
+    check(set(model) <= {'schema_version','method','scope_note','assertions','reviewed_fact_bundles','animal_model_version'}, 'unknown index properties')
+    if any(a.get('scheme') == ANIMAL_SCHEME for a in model.get('assertions', []) if isinstance(a, dict)):
+        check(model.get('animal_model_version') == ANIMAL_MODEL_VERSION, 'animal assertion model version missing')
     check(model.get('schema_version') == '1.0.0', 'unsupported schema version')
     check(isinstance(model.get('method'),str) and bool(model['method']), 'method missing')
     assertions=model.get('assertions')
@@ -97,8 +101,13 @@ def validate_classification_assertions(data):
         check(required<=set(a),label+': mandatory properties missing')
         scheme=a.get('scheme');cid=a.get('class_id')
         check(scheme in SCHEMES,label+': unknown scheme')
-        check(cid in known.get(scheme,set()),label+': class ID not in declared scheme')
-        check(a.get('relation')==('practice_reference' if scheme=='jrc' else 'category_assignment'),label+': relation does not match scheme')
+        check(cid in known.get(scheme,set()) or (scheme==ANIMAL_SCHEME and cid is None),label+': class ID not in declared scheme')
+        expected_relation='animal_reference' if scheme==ANIMAL_SCHEME else 'practice_reference' if scheme=='jrc' else 'category_assignment'
+        check(a.get('relation')==expected_relation,label+': relation does not match scheme')
+        if scheme == ANIMAL_SCHEME:
+            errors.extend(validate_animal_context(a, known.get(scheme, set()), annotations, data))
+        else:
+            check(not {'animal_context','taxonomy_version'} & set(a),label+': animal extension fields on another scheme')
         check(a.get('status') in STATUSES,label+': unsupported status')
         mids=refs(a.get('measure_ids'),label+' measure_ids')
         aids=refs(a.get('source_refs'),label+' source_refs')
@@ -131,7 +140,8 @@ def validate_classification_assertions(data):
                 continue
             if rid is not None:
                 check(rid in measure.get('requirement_ids',[]),label+': requirement not linked to '+mid)
-                check(scopes.get((mid,rid)) in {'direct','parent'},label+': unsupported broad/unresolved applicability for '+mid)
+                allowed_scopes={'direct','parent','common'} if scheme==ANIMAL_SCHEME else {'direct','parent'}
+                check(scopes.get((mid,rid)) in allowed_scopes,label+': unsupported broad/unresolved applicability for '+mid)
             for source_fact in ([fact] if fact else [])+[fact_map[x] for x in facets if x in fact_map]:
                 check(fact_applies(source_fact,measure),label+': fact does not apply to '+mid)
             if scheme in {'capri','jrc_csp'}:
@@ -152,7 +162,9 @@ def validate_classification_assertions(data):
                     check(isinstance(text,str) and bool(text.strip()),label+': empty term label')
                     check(id_ not in term_ids,label+': duplicate facet term');term_ids.add(id_)
                     check(id_ not in terms_seen or terms_seen[id_]==text,label+': same term ID has inconsistent labels');terms_seen[id_]=text
-        identity=(scheme,cid,rid,fid,tuple(mids),str(facet_terms),tuple(facets))
+        identity=(scheme,cid,rid,fid,tuple(mids),str(facet_terms),tuple(facets),
+                  str(a.get('animal_context')) if scheme==ANIMAL_SCHEME else None,
+                  tuple(aids) if scheme==ANIMAL_SCHEME else None)
         check(identity not in identities,label+': duplicate assertion');identities.add(identity)
     for measure in measures.values():
         csp_classes=[c for c in measure.get('classifications',[]) if c.get('scheme')=='jrc_csp']

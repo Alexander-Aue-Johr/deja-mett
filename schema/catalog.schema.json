@@ -228,6 +228,38 @@
               "pattern": "^[a-f0-9]{64}$"
             }
           }
+        },
+        "eurostat_animals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "code",
+              "label",
+              "labels",
+              "taxonomy_version"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^eurostat:animals:[A-Z0-9_]+$"
+              },
+              "code": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "labels": {
+                "type": "object",
+                "required": [
+                  "de",
+                  "en"
+                ]
+              }
+            }
+          }
         }
       },
       "dependentRequired": {
@@ -369,6 +401,327 @@
                       "type": "string"
                     }
                   }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "animal_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "review_version",
+        "animal_model_version",
+        "taxonomy_version",
+        "reviewed_at",
+        "review_status",
+        "reviewer",
+        "scope_note",
+        "method",
+        "documents",
+        "measure_contexts",
+        "derived_state_note",
+        "open_contexts",
+        "coverage_limits",
+        "candidate_dispositions"
+      ],
+      "properties": {
+        "taxonomy_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reviewer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope_note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "derived_state_note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "review_version": {
+          "const": "1.0.0"
+        },
+        "animal_model_version": {
+          "const": "1.0.0"
+        },
+        "reviewed_at": {
+          "type": "string",
+          "format": "date"
+        },
+        "review_status": {
+          "enum": [
+            "unreviewed",
+            "machine_reviewed",
+            "human_reviewed"
+          ]
+        },
+        "method": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "documents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "doc_id",
+              "pages",
+              "source_sha256",
+              "text_reviewed_ranges",
+              "layout_reviewed_pages"
+            ],
+            "properties": {
+              "doc_id": {
+                "type": "string"
+              },
+              "pages": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "source_sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "text_reviewed_ranges": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              },
+              "layout_reviewed_pages": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          }
+        },
+        "measure_contexts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "status",
+              "measure_ids",
+              "note"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "reviewed_context",
+                  "reviewed_available_context_only",
+                  "not_reviewed"
+                ]
+              },
+              "measure_ids": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "open_contexts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "status",
+              "measure_ids",
+              "requirement_ids",
+              "source_refs",
+              "reason"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "status": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              },
+              "measure_ids": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              },
+              "requirement_ids": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "source_refs": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              }
+            }
+          }
+        },
+        "coverage_limits": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "status",
+              "note"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              },
+              "measure_context_status": {
+                "enum": [
+                  "reviewed_context",
+                  "reviewed_available_context_only",
+                  "not_reviewed"
+                ]
+              },
+              "document_pages": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "doc_id",
+                    "pages"
+                  ],
+                  "properties": {
+                    "doc_id": {
+                      "type": "string"
+                    },
+                    "pages": {
+                      "type": "array",
+                      "uniqueItems": true,
+                      "items": {
+                        "type": "integer",
+                        "minimum": 1
+                      }
+                    }
+                  }
+                }
+              },
+              "terms": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        },
+        "candidate_dispositions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "status",
+              "note"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              },
+              "measure_context_status": {
+                "enum": [
+                  "reviewed_context",
+                  "reviewed_available_context_only",
+                  "not_reviewed"
+                ]
+              },
+              "document_pages": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "doc_id",
+                    "pages"
+                  ],
+                  "properties": {
+                    "doc_id": {
+                      "type": "string"
+                    },
+                    "pages": {
+                      "type": "array",
+                      "uniqueItems": true,
+                      "items": {
+                        "type": "integer",
+                        "minimum": 1
+                      }
+                    }
+                  }
+                }
+              },
+              "terms": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
                 }
               }
             }
@@ -1977,7 +2330,7 @@
     },
     "canonical_path": {
       "type": "string",
-      "pattern": "^data/(?:requirement_applicability|classification_assertions|classification_filter_policy|changelog|metadata|regions|periods|requirements|relations|annotations|documents|vocabularies|measures/[a-z0-9][a-z0-9_-]*)\\.json$",
+      "pattern": "^data/(?:animal_review|taxonomies|relation_contexts|requirement_applicability|classification_assertions|classification_filter_policy|changelog|metadata|regions|periods|requirements|relations|annotations|documents|vocabularies|measures/[a-z0-9][a-z0-9_-]*)\\.json$",
       "description": "Kanonischer JSON-Pfad. Keine Browserprojektion, URL, absolute Adresse oder Pfadnavigation."
     },
     "canonical_file_integrity": {
@@ -3839,17 +4192,22 @@
           "enum": [
             "capri",
             "jrc",
-            "jrc_csp"
+            "jrc_csp",
+            "eurostat_animals"
           ]
         },
         "class_id": {
-          "type": "string",
+          "type": [
+            "string",
+            "null"
+          ],
           "minLength": 1
         },
         "relation": {
           "enum": [
             "practice_reference",
-            "category_assignment"
+            "category_assignment",
+            "animal_reference"
           ]
         },
         "measure_ids": {
@@ -4059,6 +4417,114 @@
         "rationale": {
           "type": "string",
           "minLength": 1
+        },
+        "taxonomy_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "animal_context": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mention",
+            "role",
+            "scope",
+            "evidence_kind",
+            "mapping_status",
+            "review_status",
+            "source_basis"
+          ],
+          "properties": {
+            "role": {
+              "enum": [
+                "husbandry",
+                "management",
+                "stocking_requirement",
+                "eligible_land_use",
+                "payment_variant",
+                "calculation",
+                "input_origin",
+                "conservation_target",
+                "other",
+                "incidental"
+              ]
+            },
+            "meaning": {
+              "enum": [
+                "obligation",
+                "permission",
+                "prohibition",
+                "condition",
+                "consequence",
+                "definition",
+                "exception",
+                "eligibility",
+                "eligibility_exclusion",
+                "example"
+              ]
+            },
+            "scope": {
+              "enum": [
+                "measure",
+                "branch",
+                "plot",
+                "variant",
+                "land_use",
+                "option",
+                "shared",
+                "appendix"
+              ]
+            },
+            "evidence_kind": {
+              "enum": [
+                "explicit_mention",
+                "verified_synonym",
+                "linked_context",
+                "uncertain_mapping"
+              ]
+            },
+            "mapping_status": {
+              "enum": [
+                "exact",
+                "qualified",
+                "unmapped",
+                "open"
+              ]
+            },
+            "review_status": {
+              "enum": [
+                "unreviewed",
+                "machine_reviewed",
+                "human_reviewed"
+              ]
+            },
+            "source_basis": {
+              "enum": [
+                "retained_source_excerpt",
+                "pdf_text",
+                "pdf_text_and_layout"
+              ]
+            },
+            "mention": {
+              "type": "string",
+              "minLength": 1
+            },
+            "qualification": {
+              "type": "string",
+              "minLength": 1
+            },
+            "conditional": {
+              "type": "boolean"
+            },
+            "applicability": {
+              "enum": [
+                "direct",
+                "parent",
+                "common",
+                "shared"
+              ]
+            }
+          }
         }
       },
       "dependentRequired": {
@@ -4083,9 +4549,25 @@
             }
           },
           "else": {
-            "properties": {
-              "relation": {
-                "const": "category_assignment"
+            "if": {
+              "properties": {
+                "scheme": {
+                  "const": "eurostat_animals"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "relation": {
+                  "const": "animal_reference"
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "relation": {
+                  "const": "category_assignment"
+                }
               }
             }
           }
@@ -4103,6 +4585,56 @@
               "fact_id",
               "requirement_id"
             ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "scheme": {
+                "const": "eurostat_animals"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "taxonomy_version",
+              "animal_context"
+            ],
+            "properties": {
+              "class_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^eurostat:animals:[A-Z0-9_]+$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "class_id": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "animal_context"
+                  ]
+                },
+                {
+                  "required": [
+                    "taxonomy_version"
+                  ]
+                }
+              ]
+            }
           }
         }
       ]
@@ -4174,6 +4706,9 @@
               }
             }
           }
+        },
+        "animal_model_version": {
+          "const": "1.0.0"
         }
       }
     },

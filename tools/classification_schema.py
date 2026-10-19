@@ -60,7 +60,11 @@ def add_classification_schema(schema):
     position=next((i for i,c in enumerate(conditions) if c.get('$comment')==requirement['$comment']),None)
     if position is None:conditions.append(requirement)
     else:conditions[position]=requirement
-    return result
+    try:
+        from .animal_schema import add_animal_schema
+    except ImportError:
+        from animal_schema import add_animal_schema
+    return add_animal_schema(result)
 
 if __name__=='__main__':
     import json
