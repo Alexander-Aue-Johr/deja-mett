@@ -41,14 +41,6 @@
       ]
     }
   ],
-  "classification_hints": {
-    "capri": [],
-    "jrc_practices": [
-      "Heckenpflege",
-      "Nachpflanzung",
-      "Erhalt von Landschaftselementen"
-    ]
-  },
   "source_documents": [
     "doc-14",
     "doc-16",
@@ -119,68 +111,6 @@
   "summary_source_refs": [
     "a-ecf75355d65afe30",
     "a-e2ad611a310782d3"
-  ],
-  "classifications": [
-    {
-      "scheme": "capri",
-      "class_ids": [],
-      "status": "unresolved",
-      "rationale": "Die Pflege eines nichtproduktiven Gehölzelements belegt keine bestimmte landwirtschaftliche Kultur oder Tierhaltungsaktivität.",
-      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
-      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
-      "method": "curated_source_review",
-      "rule_kind": "measure_id",
-      "source_refs": [
-        "a-ecf75355d65afe30",
-        "a-e2ad611a310782d3"
-      ]
-    },
-    {
-      "scheme": "jrc",
-      "class_ids": [
-        "jrc:L112"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die belegte Verpflichtung: Erhalt und Pflege von Hecken oder Gehölzstreifen. Die Maßnahme verlangt Pflege und Nachpflanzung bestehender Hecken.",
-      "evidence_by_class": [
-        {
-          "class_id": "jrc:L112",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-bab2d583197006ab",
-            "a-34ca790ad948a3d1",
-            "a-ecf75355d65afe30",
-            "a-e2ad611a310782d3"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
-      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
-      "method": "curated_source_review",
-      "rule_kind": "measure_id",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-bab2d583197006ab",
-        "a-34ca790ad948a3d1",
-        "a-ecf75355d65afe30",
-        "a-e2ad611a310782d3"
-      ]
-    },
-    {
-      "scheme": "jrc_csp",
-      "class_ids": [],
-      "status": "unresolved",
-      "rationale": "Noch keine hinreichend konkrete Kategorie aus den vorhandenen Belegen ableitbar. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet.",
-      "source_refs": [
-        "a-ecf75355d65afe30",
-        "a-e2ad611a310782d3"
-      ],
-      "evidence_by_class": [],
-      "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
-      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "source_bound_classification_index_v8",
-      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit."
-    }
   ],
   "animal_source_refs": {},
   "status": "recorded"

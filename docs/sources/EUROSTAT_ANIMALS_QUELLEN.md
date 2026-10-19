@@ -59,8 +59,13 @@ behalten ihre jeweilige Kennzeichnung. Codepräfixe begründen keine Hierarchie.
   Tiergruppen können von Eurostat-Kategorien abweichen. Wortlaut und Kontext
   bleiben dann Bestandteil der Zuordnung.
 
-Der kompakte Prüfstand `data/animal_review.json` bindet die Prüfung der
-18 Maßnahmen-PDFs und 306 Seiten an ihre Prüfsummen. Er enthält außerdem
-Maßnahmenkontexte, bekannte Abdeckungslücken und offene Zuordnungsfragen.
-Die einzelnen Entscheidungen stehen an den Assertions und ihren PDF-Belegen.
+Der gemeinsame aktuelle Prüfstand `data/classification_review.json` nennt den
+tatsächlichen Quellenzugang und die geprüften Originalseiten für alle vier
+Klassifikationssysteme. Die 18 Maßnahmen-PDFs mit 306 Seiten behalten ihre
+Dokument-IDs und Prüfsummen. `classification_coverage` berechnet die aktuelle
+Maßnahmen- und Dokumentabdeckung aus den verwendeten Referenzen.
+Gespeicherte Textauszüge, Prüfung des PDF-Texts, Layoutprüfung, taxonomische
+Passung und menschliche Freigabe bleiben getrennt. Die einzelnen Entscheidungen
+stehen in `assertion.context` und an den zugehörigen Quellenbelegen; offene
+Abbildungen werden nicht durch eine andere Taxonomie aufgefüllt.
 Weitere Bedienung und Datenpflege: [Tierkategorien](../EUROSTAT_TIERKATEGORIEN.md).

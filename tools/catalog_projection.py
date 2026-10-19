@@ -4,6 +4,8 @@ Annotation owners are reverse links, never a second editable source of truth.
 Only a field's displayed evidence owns a rectangle: provenance parents and
 retired snapshots do not create additional dashboard or measure assignments.
 """
+from collections import Counter
+
 try:
     from .classification_rules import ast_occurrences, fact_applies
 except ImportError:
@@ -127,6 +129,11 @@ def annotation_owner_index(data):
 
     model = data.get('classification_assertions', {})
     assertions = model if isinstance(model, list) else model.get('assertions', [])
+    projected_targets = {}
+    if 'classification_context_index' in data:
+        for mid, entries in data['classification_context_index'].get('by_measure', {}).items():
+            for aid in entries:
+                projected_targets.setdefault(aid, []).append(mid)
     for assertion in assertions:
         rid = assertion.get('requirement_id')
         requirement = requirements.get(rid)
@@ -136,19 +143,19 @@ def annotation_owner_index(data):
         fids = _unique([assertion.get('fact_id'), *assertion.get('facet_fact_ids', [])])
         if any(fid not in facts for fid in fids):
             continue
-        for mid in _unique(assertion.get('measure_ids', [])):
+        for mid in _unique(projected_targets.get(assertion['id'], assertion.get('measure_ids', []))):
             if mid not in measures or (rid is not None and rid not in active_links[mid]):
                 continue
             if any(not fact_applies(facts[fid], measures[mid]) for fid in fids):
                 continue
             add(assertion.get('source_refs', []), mid,
                 'classification-assertion:' + assertion['id'], 'classification_assertion',
-                (assertion.get('class_id') or assertion.get('animal_context', {}).get('mention', 'Tiernennung')) + ' · ' + assertion.get('rationale', ''))
-    for issue in data.get('animal_review', {}).get('open_contexts', []):
+                (assertion.get('class_id') or assertion.get('context', {}).get('mention', 'Offene Zuordnung')) + ' · ' + assertion.get('rationale', ''))
+    for issue in data.get('classification_review', {}).get('open_contexts', []):
         for mid in issue.get('measure_ids', []):
             if mid in measures:
-                add(issue.get('source_refs', []), mid, 'animal-review-open:' + issue['id'],
-                    'animal_review', 'Offene Tierfrage: ' + issue.get('reason', ''))
+                add(issue.get('source_refs', []), mid, 'classification-review-open:' + issue['id'],
+                    'classification_review', 'Offene Klassifikationsfrage: ' + issue.get('reason', ''))
     return {aid: list(items.values()) for aid, items in owners.items()}
 
 
@@ -166,3 +173,60 @@ def validate_annotation_owners(data):
     return ['annotations: ' + annotation['id'] + ': owners differ from current source references'
             for annotation in data.get('annotations', [])
             if annotation.get('owners') != expected[annotation['id']]]
+
+
+def current_catalog_stats(data):
+    """Current counts after classification and relation projection.
+
+    Classification measure links count authored assertion.measure_ids entries,
+    including open or explicitly non-applicable statements. They never count
+    additional inherited index entries. Source facts are distinct PRIMARY
+    (requirement_id, fact_id) references, without companion facet facts.
+
+    CSP assignment counts use the existing supported/applicable compatibility
+    projection, independently of label preferences. "Unresolved" here is its
+    complement: measures without any established CSP code, not the number of
+    individual open candidates. Source rectangles count stored boxes, without
+    geometrically merging different annotations or requiring a visible owner.
+    """
+    annotations = data.get('annotations', [])
+    active_annotations = [a for a in annotations if _active(a) and not a.get('historical_only')]
+    measures = data.get('measures', [])
+    requirements = {r['id'] for r in data.get('requirements', []) if _active(r)}
+    links = {(m['id'], rid) for m in measures for rid in m.get('requirement_ids', [])
+             if rid in requirements}
+    applicability = data.get('requirement_applicability', {})
+    assignments = [a for a in applicability.get('assignments', []) if _active(a)]
+    scopes = {(mid, a['requirement_id']): a.get('scope', 'unresolved')
+              for a in assignments for mid in a.get('measure_ids', [])}
+    index = data.get('classification_assertions', {})
+    assertions = index if isinstance(index, list) else index.get('assertions', [])
+    assertions = [a for a in assertions if _active(a)]
+    csp_assigned = sum(any(c.get('scheme') == 'jrc_csp' and c.get('class_ids')
+                           for c in m.get('classifications', [])) for m in measures)
+    return {
+        'annotations': len(annotations),
+        'active_annotations': len(active_annotations),
+        'annotation_text_boxes': sum(len(a.get('boxes', [])) for a in annotations),
+        'active_annotation_text_boxes': sum(len(a.get('boxes', [])) for a in active_annotations),
+        'relations': len(data.get('relations', [])),
+        'measure_requirement_links': len(links),
+        'applicability_groups': sum(_active(g) for g in applicability.get('groups', [])),
+        'applicability_assignments': len(assignments),
+        'requirement_links_by_scope': dict(sorted(Counter(scopes.get(link, 'unresolved') for link in links).items())),
+        'classification_assertions': len(assertions),
+        'classification_assertions_by_scheme': dict(sorted(Counter(a['scheme'] for a in assertions).items())),
+        'fact_bound_classification_assertions': sum(bool(a.get('fact_id')) for a in assertions),
+        'classification_source_facts': len({(a.get('requirement_id'), a['fact_id'])
+                                            for a in assertions if a.get('fact_id')}),
+        'classification_measure_links': sum(len(a.get('measure_ids', [])) for a in assertions),
+        'measures_with_classification_evidence': len({mid for a in assertions for mid in a.get('measure_ids', [])}),
+        'jrc_csp_assigned_measures': csp_assigned,
+        'jrc_csp_unresolved_measures': len(measures) - csp_assigned,
+    }
+
+
+def project_catalog_stats(data):
+    """Refresh only current derived metrics; unrelated metadata stays intact."""
+    data['stats'] = {**data.get('stats', {}), **current_catalog_stats(data)}
+    return data

@@ -41,17 +41,6 @@
       ]
     }
   ],
-  "classification_hints": {
-    "capri": [
-      "ORCH",
-      "GRAS"
-    ],
-    "jrc_practices": [
-      "Streuobstpflege",
-      "Nachpflanzung",
-      "Baumpflege"
-    ]
-  },
   "source_documents": [
     "doc-14",
     "doc-16",
@@ -122,93 +111,6 @@
   "summary_source_refs": [
     "a-23b0bd61987082b5",
     "a-562592810d3ed179"
-  ],
-  "classifications": [
-    {
-      "scheme": "capri",
-      "class_ids": [
-        "capri:regio_row:PERM"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Dauerkulturen. Die Maßnahme pflegt und ergänzt bestehende traditionelle Streuobstbestände.",
-      "evidence_by_class": [
-        {
-          "class_id": "capri:regio_row:PERM",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-23b0bd61987082b5",
-            "a-562592810d3ed179"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
-      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
-      "method": "curated_source_review",
-      "rule_kind": "measure_id",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-23b0bd61987082b5",
-        "a-562592810d3ed179"
-      ]
-    },
-    {
-      "scheme": "jrc",
-      "class_ids": [
-        "jrc:L41"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die belegte Verpflichtung: Erhalt traditioneller Obstbestände. Die Maßnahme pflegt und ergänzt bestehende traditionelle Streuobstbestände.",
-      "evidence_by_class": [
-        {
-          "class_id": "jrc:L41",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-23b0bd61987082b5",
-            "a-562592810d3ed179"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
-      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
-      "method": "curated_source_review",
-      "rule_kind": "measure_id",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-23b0bd61987082b5",
-        "a-562592810d3ed179"
-      ]
-    },
-    {
-      "scheme": "jrc_csp",
-      "class_ids": [
-        "jrc-csp:ORCH"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag aus ausdrücklich belegten Flächen- oder Tierkategorien. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet.",
-      "source_refs": [
-        "a-23b0bd61987082b5",
-        "a-397047286b4551f3",
-        "a-562592810d3ed179",
-        "a-6aa5737b4c2b06f8"
-      ],
-      "evidence_by_class": [
-        {
-          "class_id": "jrc-csp:ORCH",
-          "source_refs": [
-            "a-23b0bd61987082b5",
-            "a-397047286b4551f3",
-            "a-562592810d3ed179",
-            "a-6aa5737b4c2b06f8"
-          ],
-          "evidence_selection": "explicit_category_source",
-          "rationale": "Der Maßnahmentitel benennt ausdrücklich Streuobst oder Obstbestände. Die Fördervariante benennt diese konkrete Flächennutzung."
-        }
-      ],
-      "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
-      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "source_bound_classification_index_v8",
-      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit."
-    }
   ],
   "animal_source_refs": {},
   "status": "recorded"

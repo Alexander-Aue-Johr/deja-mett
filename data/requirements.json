@@ -58433,19 +58433,19 @@
     "constraints": [
       {
         "dimension": "frequency",
-        "subject": "Erlaubtes Aussetzen des Abfischens in fünf Jahren",
-        "operator": "lte",
+        "subject": "Aussetzen des Abfischens in fünf Jahren",
+        "operator": "eq",
         "value": 2,
         "unit": "year",
-        "context": "Erlaubtes Aussetzen des Abfischens in fünf Jahren",
+        "context": "Aussetzen des Abfischens in fünf Jahren",
         "origin": "pdf_source_audit_v4",
         "fact_id": "fact-v4-c1f84edb7c69c61b",
-        "modality": "permission",
+        "modality": "obligation",
         "source_refs": [
           "fact-a-60559f95dec0ca66"
         ],
         "scope": {
-          "interpretation": "unentgeltliche Nebenbestimmung als Ausnahme von jährlicher Abfischpflicht"
+          "interpretation": "Bei Wahl der eigenen Nebenbestimmung R04: verpflichtendes Aussetzen des Abfischens in zwei der fünf Verpflichtungsjahre; nur mit G41 und G43 kombinierbar."
         },
         "temporal": {
           "period": {
@@ -58486,8 +58486,8 @@
           "id": "fact-v4-c1f84edb7c69c61b",
           "kind": "frequency",
           "subject": {
-            "id": "permitted_fishing_skip_years",
-            "label": "Erlaubtes Aussetzen des Abfischens in fünf Jahren",
+            "id": "fishing_skip_years",
+            "label": "Aussetzen des Abfischens in fünf Jahren",
             "normalized": {
               "version": "1",
               "status": "decomposed",
@@ -58495,8 +58495,8 @@
               "property": "frequency"
             }
           },
-          "operator": "lte",
-          "modality": "permission",
+          "operator": "eq",
+          "modality": "obligation",
           "evidence": {
             "source_refs": [
               "fact-a-60559f95dec0ca66"
@@ -58523,7 +58523,7 @@
             }
           },
           "scope": {
-            "interpretation": "unentgeltliche Nebenbestimmung als Ausnahme von jährlicher Abfischpflicht"
+            "interpretation": "Bei Wahl der eigenen Nebenbestimmung R04: verpflichtendes Aussetzen des Abfischens in zwei der fünf Verpflichtungsjahre; nur mit G41 und G43 kombinierbar."
           },
           "value": 2,
           "unit": "year",
@@ -58535,14 +58535,14 @@
       ],
       "rules": [],
       "residual_spans": [],
-      "coverage_note": "S. 84, Kontext „Kombination mit folgenden unentgeltlichen Nebenbestimmungen möglich“: R04 erlaubt zwei Aussetzjahre von fünf. Eine unspezifische Dauer von fünf Jahren gab die eigentliche Ausnahme nicht wieder."
+      "coverage_note": "Doc-01, physische Seite 84: Die Kombination mit R04 ist wählbar. Wird R04 als eigene Nebenbestimmung vereinbart, verlangt ihre eigene Auflage das Aussetzen des Abfischens in zwei von fünf Jahren. Der eigene Fakt bewahrt die verbindliche Häufigkeit und den Fünfjahresbezug."
     },
     "review": {
       "status": "reviewed_structured",
-      "method": "source_reviewed_filter_reconciliation_v9",
+      "method": "edition_specific_original_pdf_review",
       "reviewer": "ChatGPT",
-      "reviewed_at": "2026-10-08",
-      "reason": "Die Nebenbestimmung betrifft das Abfischen des bewirtschafteten Bestands und ist in derselben Ausgabe ausdrücklich nur mit G41/G43 kombinierbar. OANI/Fisch ist damit ein konkreter Bewirtschaftungsbezug. Datum bzw. Aussetzfrequenz bewahren; keine Übernahme beliebiger Auflagen der kombinierbaren Maßnahmen.",
+      "reviewed_at": "2026-10-19",
+      "reason": "Doc-01 S. 84: Eigene R04-Auflage und Kombinationshinweis getrennt geprüft. R04 verlangt bei ihrer Vereinbarung zwei Abfischaussetzjahre in fünf Jahren. Die generelle Kombinierbarkeit ist keine bloße Erlaubnis innerhalb der eigenen Auflage; die CSP-Restklasse OANI bleibt fachlich offen.",
       "input_sha256": "e78eafafa610bc6280166f8a1afefe57f42cadbc405fcf17eb48d3966a3ea246",
       "scope": "Gezielte Prüfung der dokumentierten Tierattribute, Geltungsbereiche oder Alternativen an der eigenen Originalquelle. Keine pauschale Vollständigkeits- oder Förderfähigkeitsfreigabe."
     }
@@ -114888,18 +114888,17 @@
         {
           "kind": "action",
           "subject": {
-            "id": "manure",
-            "label": "Wirtschaftsdünger ausbringen",
+            "id": "closing_injection_slits",
+            "label": "Injektionsschlitze nach der Düngerablage schließen",
             "normalized": {
               "version": "1",
-              "status": "decomposed",
-              "topic": "fertilisation",
-              "action": "fertilise"
+              "status": "grouped",
+              "topic": "fertilisation"
             }
           },
           "operator": "permitted",
           "modality": "permission",
-          "context": "Wirtschaftsdünger ausbringen",
+          "context": "Optionales Schließen der Schlitze nach der Ablage des Wirtschaftsdüngers",
           "id": "fact-1ab87783f381613c",
           "evidence": {
             "source_refs": [
@@ -114917,8 +114916,8 @@
             "locator_status": "aligned_source_lines"
           },
           "extraction": {
-            "method": "pattern",
-            "confidence": "medium"
+            "method": "source_review",
+            "confidence": "high"
           }
         }
       ],
@@ -134819,34 +134818,34 @@
     "constraints": [
       {
         "dimension": "duration",
-        "subject": "Verpflichtungszeitraum",
-        "operator": "eq",
+        "subject": "Jeweils zulässige Jahre mit Körnerleguminosen beziehungsweise Brache",
+        "operator": "lte",
         "value": 1,
         "unit": "year",
-        "context": "Verpflichtungszeitraum",
+        "context": "Körnerleguminosenanbau und Brachlegung sind jeweils höchstens in einem Jahr innerhalb des Verpflichtungszeitraums zulässig.",
         "origin": "structured_v2",
         "fact_id": "fact-eed1a4c85e14bcba",
-        "modality": "obligation",
+        "modality": "permission",
         "source_refs": [
           "fact-a-acf1b34bbca7750c"
         ],
         "subject_model": {
           "version": "1",
           "status": "decomposed",
-          "topic": "commitment",
+          "topic": "crop_management",
           "property": "duration"
         }
       },
       {
         "dimension": "date",
-        "subject": "Bodenbearbeitung",
+        "subject": "Erlaubter Mulchtermin im Brachejahr",
         "operator": "gt",
         "value": "08-31",
         "unit": "date",
-        "context": "Bodenbearbeitung",
+        "context": "Mulchen nach dem 31.08. ist im Brachejahr (Nutzcode 591) erlaubt.",
         "origin": "structured_v2",
         "fact_id": "fact-a9c8b694ce50a5c9",
-        "modality": "obligation",
+        "modality": "permission",
         "source_refs": [
           "fact-a-faefe09e3df55dfd"
         ],
@@ -134856,9 +134855,8 @@
         "subject_model": {
           "version": "1",
           "status": "decomposed",
-          "topic": "soil_management",
-          "action": "till",
-          "object": "soil",
+          "topic": "fallow_management",
+          "action": "mulch",
           "property": "date"
         }
       }
@@ -134897,21 +134895,21 @@
         {
           "kind": "duration",
           "subject": {
-            "id": "commitment_period",
-            "label": "Verpflichtungszeitraum",
+            "id": "legume_and_fallow_year_limit",
+            "label": "Jeweils zulässige Jahre mit Körnerleguminosen beziehungsweise Brache",
             "normalized": {
               "version": "1",
               "status": "decomposed",
-              "topic": "commitment",
+              "topic": "crop_management",
               "property": "duration"
             }
           },
-          "operator": "eq",
+          "operator": "lte",
           "dimension": "duration",
           "value": 1,
           "unit": "year",
-          "modality": "obligation",
-          "context": "Verpflichtungszeitraum",
+          "modality": "permission",
+          "context": "Körnerleguminosenanbau und Brachlegung sind jeweils höchstens in einem Jahr innerhalb des Verpflichtungszeitraums zulässig.",
           "id": "fact-eed1a4c85e14bcba",
           "evidence": {
             "source_refs": [
@@ -134929,21 +134927,23 @@
             "locator_status": "aligned_source_lines"
           },
           "extraction": {
-            "method": "pattern",
-            "confidence": "medium"
+            "method": "source_review",
+            "confidence": "high"
+          },
+          "scope": {
+            "basis": "Jeweils innerhalb des im Quelltext bestimmten fünfjährigen Verpflichtungszeitraums"
           }
         },
         {
           "kind": "date",
           "subject": {
-            "id": "tillage_date",
-            "label": "Bodenbearbeitung",
+            "id": "mulching_date",
+            "label": "Erlaubter Mulchtermin im Brachejahr",
             "normalized": {
               "version": "1",
               "status": "decomposed",
-              "topic": "soil_management",
-              "action": "till",
-              "object": "soil",
+              "topic": "fallow_management",
+              "action": "mulch",
               "property": "date"
             }
           },
@@ -134954,8 +134954,8 @@
           "temporal": {
             "recurrence": "annual"
           },
-          "context": "Bodenbearbeitung",
-          "modality": "obligation",
+          "context": "Mulchen nach dem 31.08. ist im Brachejahr (Nutzcode 591) erlaubt.",
+          "modality": "permission",
           "id": "fact-a9c8b694ce50a5c9",
           "evidence": {
             "source_refs": [
@@ -134973,25 +134973,28 @@
             "locator_status": "aligned_source_lines"
           },
           "extraction": {
-            "method": "pattern",
-            "confidence": "medium"
+            "method": "source_review",
+            "confidence": "high"
+          },
+          "scope": {
+            "basis": "Nur im Brachejahr (Nutzcode 591)"
           }
         },
         {
           "kind": "action",
           "subject": {
-            "id": "fertilizer",
-            "label": "Düngemittel ausbringen",
+            "id": "addon_payment",
+            "label": "Auszahlung der Zusatzleistungen N11, N12, W01 und W05",
             "normalized": {
               "version": "1",
               "status": "decomposed",
-              "topic": "fertilisation",
-              "action": "fertilise"
+              "topic": "funding_reductions",
+              "object": "payment"
             }
           },
           "operator": "prohibited",
-          "modality": "prohibition",
-          "context": "Düngemittel ausbringen",
+          "modality": "consequence",
+          "context": "Keine Auszahlung der Zusatzleistungen N11, N12, W01 und W05 im Brachejahr (Nutzcode 591).",
           "id": "fact-1b5affc6dfc2b392",
           "evidence": {
             "source_refs": [
@@ -135009,8 +135012,11 @@
             "locator_status": "aligned_source_lines"
           },
           "extraction": {
-            "method": "pattern",
-            "confidence": "medium"
+            "method": "source_review",
+            "confidence": "high"
+          },
+          "scope": {
+            "basis": "Nur Auszahlung der genannten Zusatzleistungen im Brachejahr (Nutzcode 591)"
           }
         }
       ],
@@ -143521,6 +143527,9 @@
             "F24",
             "F25",
             "F26"
+          ],
+          "excluded_measure_ids": [
+            "by-2014-f26-2015"
           ]
         },
         "condition_rule_ids": [
@@ -143563,6 +143572,9 @@
             "F24",
             "F25",
             "F26"
+          ],
+          "excluded_measure_ids": [
+            "by-2014-f26-2015"
           ]
         },
         "condition_rule_ids": [
@@ -143608,6 +143620,9 @@
             "F24",
             "F25",
             "F26"
+          ],
+          "excluded_measure_ids": [
+            "by-2014-f26-2015"
           ]
         },
         "condition_rule_ids": [
@@ -144119,6 +144134,9 @@
               "F24",
               "F25",
               "F26"
+            ],
+            "excluded_measure_ids": [
+              "by-2014-f26-2015"
             ]
           },
           "context": "Mahd und Abfuhr melden",
@@ -144173,6 +144191,9 @@
               "F24",
               "F25",
               "F26"
+            ],
+            "excluded_measure_ids": [
+              "by-2014-f26-2015"
             ]
           },
           "context": "Meldetermin an das AELF",
@@ -144397,6 +144418,9 @@
               "F24",
               "F25",
               "F26"
+            ],
+            "excluded_measure_ids": [
+              "by-2014-f26-2015"
             ]
           },
           "context": "Jahr mit zulässiger Ausnahme von der vollständigen Mahd",
@@ -144453,6 +144477,9 @@
               "F24",
               "F25",
               "F26"
+            ],
+            "excluded_measure_ids": [
+              "by-2014-f26-2015"
             ]
           },
           "context": "Jahre mit Ausnahme von der jährlichen vollständigen Mahd",
@@ -144512,6 +144539,9 @@
               "F24",
               "F25",
               "F26"
+            ],
+            "excluded_measure_ids": [
+              "by-2014-f26-2015"
             ]
           },
           "context": "Jahre mit vollständiger Mahd",
@@ -234101,7 +234131,11 @@
     "text": "Die wiederaufzubauende Mauer muss innerhalb oder an einer vom Zuwendungsempfänger genutzten Rebfläche liegen, die als Steil- oder Terrassenlage bei der Bayerischen Landesanstalt für Weinbau und Gartenbau (LWG) kartiert ist. Von der Förderung ausgeschlossen sind Mauern, – die sich auf anliegenden Rebflächen befinden, für die der Antragsteller kein Nutzungsrecht hat, – die im Rahmen der Umstrukturierung und Umstellung von Rebflächen in den letzten fünf Jahren gefördert worden sind oder – die im Rahmen der Flurneuordnung gefördert wurden und noch der Zweckbindungsfrist unterliegen. Für eine Förderung ist ein von der LWG erstelltes Sanierungskonzept erforderlich, das den notwendigen Umfang des Wiederaufbaues der Mauer dokumentiert.",
     "kind": "eligibility",
     "source_refs": [
-      "audit-v4-byh-a-68a6dfe9847ebd2c"
+      "audit-v4-byh-a-68a6dfe9847ebd2c",
+      "a-07489de4db95e13a",
+      "a-9c3a12e1efb2f246",
+      "a-8be9d621cc119351",
+      "a-d1e715e253ba737f"
     ],
     "source_segments": [
       {

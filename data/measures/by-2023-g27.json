@@ -26,17 +26,6 @@
       ]
     }
   ],
-  "classification_hints": {
-    "capri": [
-      "GRAS"
-    ],
-    "jrc_practices": [
-      "reduced pesticide use",
-      "reduced fertilisation",
-      "extensive grazing",
-      "landscape elements"
-    ]
-  },
   "source_documents": [
     "doc-01"
   ],
@@ -130,7 +119,8 @@
     "req-v5-byc-09fe874fe68d0e7f"
   ],
   "title_source_refs": [
-    "a-45226e2470b90b9c"
+    "a-45226e2470b90b9c",
+    "a-context-26188d78e418b0d7c4"
   ],
   "code_source_refs": [
     "a-45226e2470b90b9c"
@@ -139,94 +129,6 @@
     "a-45226e2470b90b9c",
     "a-v5-byc-9e7ed1433cb0b0a4",
     "a-v5-byc-c05b3793f91dc2b0"
-  ],
-  "classifications": [
-    {
-      "scheme": "capri",
-      "class_ids": [
-        "capri:landuse_aggregate:GRAS"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Grünland. Die Wiesenleistung schließt Mineral- und Wirtschaftsdüngerausbringung aus; zulässige Beweidung bleibt durch getrennte Unterklassen möglich. Verwendet wird der allgemeine LandUseAgg-Code GRAS; daraus wird kein rechtlicher Dauergrünlandstatus abgeleitet.",
-      "evidence_by_class": [
-        {
-          "class_id": "capri:landuse_aggregate:GRAS",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-45226e2470b90b9c"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
-      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
-      "method": "curated_source_review",
-      "rule_kind": "current_code",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-45226e2470b90b9c"
-      ]
-    },
-    {
-      "scheme": "jrc",
-      "class_ids": [
-        "jrc:F112",
-        "jrc:F113"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die belegte Verpflichtung: Verzicht auf Mineraldünger, Verzicht auf die Ausbringung von Wirtschaftsdünger. Die Wiesenleistung schließt Mineral- und Wirtschaftsdüngerausbringung aus; zulässige Beweidung bleibt durch getrennte Unterklassen möglich.",
-      "evidence_by_class": [
-        {
-          "class_id": "jrc:F112",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-133894b965127950",
-            "a-45226e2470b90b9c"
-          ]
-        },
-        {
-          "class_id": "jrc:F113",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-133894b965127950",
-            "a-45226e2470b90b9c"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
-      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
-      "method": "curated_source_review",
-      "rule_kind": "current_code",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-133894b965127950",
-        "a-45226e2470b90b9c"
-      ]
-    },
-    {
-      "scheme": "jrc_csp",
-      "class_ids": [
-        "jrc-csp:GRAS"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag aus ausdrücklich belegten Flächen- oder Tierkategorien. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet.",
-      "source_refs": [
-        "a-45226e2470b90b9c"
-      ],
-      "evidence_by_class": [
-        {
-          "class_id": "jrc-csp:GRAS",
-          "source_refs": [
-            "a-45226e2470b90b9c"
-          ],
-          "evidence_selection": "explicit_category_source",
-          "rationale": "Belegter Anwendungsbereich der vorhandenen CAPRI-Zuordnung, in die JRC-CSP-Kategorie übertragen."
-        }
-      ],
-      "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
-      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "source_bound_classification_index_v8",
-      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit."
-    }
   ],
   "animal_source_refs": {},
   "status": "recorded"

@@ -25,12 +25,6 @@
       ]
     }
   ],
-  "classification_hints": {
-    "capri": [],
-    "jrc_practices": [
-      "landscape elements"
-    ]
-  },
   "source_documents": [
     "doc-01"
   ],
@@ -129,91 +123,6 @@
     "a-b97e0c2d0aa29343",
     "a-v5-byc-d6eb27802971d0fe",
     "a-v5-byc-179df22c675956c0"
-  ],
-  "classifications": [
-    {
-      "scheme": "capri",
-      "class_ids": [],
-      "status": "unresolved",
-      "rationale": "Die positiv geförderte Nutzung ist ein Landschaftselement. Eine konkrete landwirtschaftliche Produktionsaktivität lässt sich daraus ohne Element- und Nutzungskonzept nicht bestimmen.",
-      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
-      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
-      "method": "curated_source_review",
-      "rule_kind": "family",
-      "source_refs": [
-        "a-b97e0c2d0aa29343"
-      ]
-    },
-    {
-      "scheme": "jrc",
-      "class_ids": [
-        "jrc:L1X"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die belegte Verpflichtung: Landschaftselemente. Die Förderung stellt Flächen für Landschaftselemente bereit beziehungsweise finanziert deren Anlage; der konkrete Elementtyp bleibt offen.",
-      "evidence_by_class": [
-        {
-          "class_id": "jrc:L1X",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-9f615803f2f8b683",
-            "a-b97e0c2d0aa29343"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
-      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
-      "method": "curated_source_review",
-      "rule_kind": "family",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-9f615803f2f8b683",
-        "a-b97e0c2d0aa29343"
-      ]
-    },
-    {
-      "scheme": "jrc_csp",
-      "class_ids": [
-        "jrc-csp:ARAB",
-        "jrc-csp:GRAS"
-      ],
-      "status": "mapped-verified",
-      "rationale": "K88 betrifft die Bereitstellung landwirtschaftlich genutzter Fläche für neu angelegte Struktur- und Landschaftselemente. Die Übersicht stellt K88 als bereichsübergreifend unter Grünland, Acker und Sonderbereichen dar; eine völlig leere Flächenzuordnung ist deshalb zu wenig aussagekräftig. Die Handliste behandelt jedoch ARAB, GRAS, ORCH, VINE, OPRM und HORT wie einzeln nachgewiesene Kategorien. Die eigene K88-Regel nennt nur LF und keine solche vollständige Kulturartenliste. Mindestens ARAB/GRAS sind über die Übersicht nachvollziehbar; die einzelnen Sonderkulturcodes müssten zusätzlich belegt werden. Die neu geschaffene Hecke oder das andere Landschaftselement ist nicht automatisch selbst eine Obst-, Wein- oder Dauerkultur. Quellen: BY23_27.pdf (doc-01), PDF-S. 73, K88, Flächenbereitstellung; BY23_27.pdf (doc-01), PDF-S. 87, Anlage 2, übergreifende K88-Zeile.",
-      "source_refs": [
-        "a-b97e0c2d0aa29343",
-        "a-e2b7ad71f256965c",
-        "a-v5-byc-d6eb27802971d0fe"
-      ],
-      "evidence_by_class": [
-        {
-          "class_id": "jrc-csp:ARAB",
-          "source_refs": [
-            "a-e2b7ad71f256965c",
-            "a-v5-byc-d6eb27802971d0fe"
-          ],
-          "evidence_selection": "approved_edition_specific_pdf_review",
-          "rationale": "K88 betrifft die Bereitstellung landwirtschaftlich genutzter Fläche für neu angelegte Struktur- und Landschaftselemente. Die Übersicht stellt K88 als bereichsübergreifend unter Grünland, Acker und Sonderbereichen dar; eine völlig leere Flächenzuordnung ist deshalb zu wenig aussagekräftig. Die Handliste behandelt jedoch ARAB, GRAS, ORCH, VINE, OPRM und HORT wie einzeln nachgewiesene Kategorien. Die eigene K88-Regel nennt nur LF und keine solche vollständige Kulturartenliste. Mindestens ARAB/GRAS sind über die Übersicht nachvollziehbar; die einzelnen Sonderkulturcodes müssten zusätzlich belegt werden. Die neu geschaffene Hecke oder das andere Landschaftselement ist nicht automatisch selbst eine Obst-, Wein- oder Dauerkultur. Quellen: BY23_27.pdf (doc-01), PDF-S. 73, K88, Flächenbereitstellung; BY23_27.pdf (doc-01), PDF-S. 87, Anlage 2, übergreifende K88-Zeile."
-        },
-        {
-          "class_id": "jrc-csp:GRAS",
-          "source_refs": [
-            "a-e2b7ad71f256965c",
-            "a-v5-byc-d6eb27802971d0fe"
-          ],
-          "evidence_selection": "approved_edition_specific_pdf_review",
-          "rationale": "K88 betrifft die Bereitstellung landwirtschaftlich genutzter Fläche für neu angelegte Struktur- und Landschaftselemente. Die Übersicht stellt K88 als bereichsübergreifend unter Grünland, Acker und Sonderbereichen dar; eine völlig leere Flächenzuordnung ist deshalb zu wenig aussagekräftig. Die Handliste behandelt jedoch ARAB, GRAS, ORCH, VINE, OPRM und HORT wie einzeln nachgewiesene Kategorien. Die eigene K88-Regel nennt nur LF und keine solche vollständige Kulturartenliste. Mindestens ARAB/GRAS sind über die Übersicht nachvollziehbar; die einzelnen Sonderkulturcodes müssten zusätzlich belegt werden. Die neu geschaffene Hecke oder das andere Landschaftselement ist nicht automatisch selbst eine Obst-, Wein- oder Dauerkultur. Quellen: BY23_27.pdf (doc-01), PDF-S. 73, K88, Flächenbereitstellung; BY23_27.pdf (doc-01), PDF-S. 87, Anlage 2, übergreifende K88-Zeile."
-        }
-      ],
-      "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
-      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "user_approved_pdf_review_v10_3",
-      "scope": "Belegter Gegenstands- bzw. möglicher Anwendungsbereich einschließlich benannter Alternativen und Verbote. Keine Behauptung tatsächlich gehaltener Tierbestände oder einer gleichzeitigen Nutzung aller Kategorien.",
-      "approval": {
-        "decision": "Beide zu korrigieren",
-        "release": "10.3.0",
-        "approved_by_user": true
-      }
-    }
   ],
   "animal_source_refs": {},
   "status": "recorded"

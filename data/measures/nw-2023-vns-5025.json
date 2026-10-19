@@ -41,15 +41,6 @@
       ]
     }
   ],
-  "classification_hints": {
-    "capri": [
-      "ARAB"
-    ],
-    "jrc_practices": [
-      "Ernteverzicht",
-      "Vogelschutz"
-    ]
-  },
   "source_documents": [
     "doc-14",
     "doc-16",
@@ -117,110 +108,6 @@
   "summary_source_refs": [
     "a-c188038030c2cb84",
     "a-98443a1d869c9f76"
-  ],
-  "classifications": [
-    {
-      "scheme": "capri",
-      "class_ids": [
-        "capri:regio_row:ARAB",
-        "capri:regio_row:CERE"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Ackerland, Getreide einschließlich Reis. Der ausdrücklich verlangte Ernteverzicht lässt Getreide beziehungsweise geeignete Körnerleguminosen für Wildtiere stehen.",
-      "evidence_by_class": [
-        {
-          "class_id": "capri:regio_row:ARAB",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-c188038030c2cb84",
-            "a-98443a1d869c9f76"
-          ]
-        },
-        {
-          "class_id": "capri:regio_row:CERE",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-c188038030c2cb84",
-            "a-98443a1d869c9f76"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
-      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
-      "method": "curated_source_review",
-      "rule_kind": "measure_id",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-c188038030c2cb84",
-        "a-98443a1d869c9f76"
-      ]
-    },
-    {
-      "scheme": "jrc",
-      "class_ids": [
-        "jrc:Z14"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die belegte Verpflichtung: Ernteverzicht als Nahrungsangebot für Wildtiere. Der ausdrücklich verlangte Ernteverzicht lässt Getreide beziehungsweise geeignete Körnerleguminosen für Wildtiere stehen.",
-      "evidence_by_class": [
-        {
-          "class_id": "jrc:Z14",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-a4fc9899dd3798c7",
-            "a-c188038030c2cb84",
-            "a-v5-nw-mirror-ab21ef64215cc9",
-            "a-98443a1d869c9f76"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
-      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
-      "method": "curated_source_review",
-      "rule_kind": "measure_id",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-a4fc9899dd3798c7",
-        "a-c188038030c2cb84",
-        "a-v5-nw-mirror-ab21ef64215cc9",
-        "a-98443a1d869c9f76"
-      ]
-    },
-    {
-      "scheme": "jrc_csp",
-      "class_ids": [
-        "jrc-csp:ARAB"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag aus ausdrücklich belegten Flächen- oder Tierkategorien. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet.",
-      "source_refs": [
-        "a-03782cf9ad44f5bb",
-        "a-5fc362670a8845fd",
-        "a-98443a1d869c9f76",
-        "a-b2062212e6b481df",
-        "a-c188038030c2cb84",
-        "a-fbf88b61aefb4db9"
-      ],
-      "evidence_by_class": [
-        {
-          "class_id": "jrc-csp:ARAB",
-          "source_refs": [
-            "a-03782cf9ad44f5bb",
-            "a-5fc362670a8845fd",
-            "a-98443a1d869c9f76",
-            "a-b2062212e6b481df",
-            "a-c188038030c2cb84",
-            "a-fbf88b61aefb4db9"
-          ],
-          "evidence_selection": "explicit_category_source",
-          "rationale": "Belegter Anwendungsbereich der vorhandenen CAPRI-Zuordnung, in die JRC-CSP-Kategorie übertragen. Die Fördervariante benennt diese konkrete Flächennutzung."
-        }
-      ],
-      "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
-      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "source_bound_classification_index_v8",
-      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit."
-    }
   ],
   "animal_source_refs": {},
   "status": "recorded"

@@ -26,12 +26,6 @@
       ]
     }
   ],
-  "classification_hints": {
-    "capri": [],
-    "jrc_practices": [
-      "Extensive Teichbewirtschaftung"
-    ]
-  },
   "source_documents": [
     "doc-04"
   ],
@@ -160,100 +154,14 @@
     "req-v5-byh-2015-kmu-linked"
   ],
   "title_source_refs": [
-    "a-33f61c5c47aeb55f"
+    "a-33f61c5c47aeb55f",
+    "a-context-doc04-main-pond"
   ],
   "code_source_refs": [
     "a-66acb35341ac99df"
   ],
   "summary_source_refs": [
     "a-33f61c5c47aeb55f"
-  ],
-  "classifications": [
-    {
-      "scheme": "capri",
-      "class_ids": [
-        "capri:landuse:INLW"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Binnengewässer. Gegenstand ist die naturschutzbezogene Nutzung beziehungsweise Pflege von Teichen; CAPRI INLW beschreibt die Binnengewässerfläche, keine erfundene Fischproduktionsaktivität.",
-      "evidence_by_class": [
-        {
-          "class_id": "capri:landuse:INLW",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-33f61c5c47aeb55f"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
-      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
-      "method": "curated_source_review",
-      "rule_kind": "family",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-33f61c5c47aeb55f"
-      ]
-    },
-    {
-      "scheme": "jrc",
-      "class_ids": [
-        "jrc:L132"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die belegte Verpflichtung: Erhalt und Bewirtschaftung von Teichen. Gegenstand ist die naturschutzbezogene Nutzung beziehungsweise Pflege von Teichen; CAPRI INLW beschreibt die Binnengewässerfläche, keine erfundene Fischproduktionsaktivität.",
-      "evidence_by_class": [
-        {
-          "class_id": "jrc:L132",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-66acb35341ac99df",
-            "a-33f61c5c47aeb55f"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
-      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
-      "method": "curated_source_review",
-      "rule_kind": "family",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-66acb35341ac99df",
-        "a-33f61c5c47aeb55f"
-      ]
-    },
-    {
-      "scheme": "jrc_csp",
-      "class_ids": [
-        "jrc-csp:OANI"
-      ],
-      "status": "mapped-verified",
-      "rationale": "Die Sömmerung W20 ist ausdrücklich nur mit H41–H44 kombinierbar. Diese Grundleistungen betreffen teichwirtschaftlich nutzbare Fischteiche und regeln Fischbesatz, Zufütterung beziehungsweise Abfischen. OANI ist daher über den unmittelbar vorgeschriebenen Förderzusammenhang belegt. Die leere Deja-METT-Zuordnung betrachtet offenbar nur den Wasserstandssatz der Zusatzleistung und lässt den obligatorischen Fischteich-Bezug weg; eine bestimmte Fischart folgt daraus noch nicht. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 40, Biotoptyp Teiche, H41–H44 und 0.3/20 Sömmerung – W20.",
-      "source_refs": [
-        "a-33f61c5c47aeb55f",
-        "a-43cb858092960d2a",
-        "a-3b3375a6fca3f67b"
-      ],
-      "evidence_by_class": [
-        {
-          "class_id": "jrc-csp:OANI",
-          "source_refs": [
-            "a-43cb858092960d2a",
-            "a-3b3375a6fca3f67b"
-          ],
-          "evidence_selection": "approved_edition_specific_pdf_review",
-          "rationale": "Die Sömmerung W20 ist ausdrücklich nur mit H41–H44 kombinierbar. Diese Grundleistungen betreffen teichwirtschaftlich nutzbare Fischteiche und regeln Fischbesatz, Zufütterung beziehungsweise Abfischen. OANI ist daher über den unmittelbar vorgeschriebenen Förderzusammenhang belegt. Die leere Deja-METT-Zuordnung betrachtet offenbar nur den Wasserstandssatz der Zusatzleistung und lässt den obligatorischen Fischteich-Bezug weg; eine bestimmte Fischart folgt daraus noch nicht. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 40, Biotoptyp Teiche, H41–H44 und 0.3/20 Sömmerung – W20."
-        }
-      ],
-      "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
-      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "user_approved_pdf_review_v10_3",
-      "scope": "Belegter Gegenstands- bzw. möglicher Anwendungsbereich einschließlich benannter Alternativen und Verbote. Keine Behauptung tatsächlich gehaltener Tierbestände oder einer gleichzeitigen Nutzung aller Kategorien.",
-      "approval": {
-        "decision": "Handzuordnung",
-        "release": "10.3.0",
-        "approved_by_user": true
-      }
-    }
   ],
   "animal_source_refs": {},
   "status": "recorded"

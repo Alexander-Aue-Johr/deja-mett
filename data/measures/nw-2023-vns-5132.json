@@ -73,17 +73,6 @@
       ]
     }
   ],
-  "classification_hints": {
-    "capri": [
-      "GRAS"
-    ],
-    "jrc_practices": [
-      "Extensive Weidenutzung",
-      "Viehbesatzbegrenzung",
-      "Düngungsbeschränkung",
-      "Pflanzenschutzmittelverzicht"
-    ]
-  },
   "source_documents": [
     "doc-14",
     "doc-16",
@@ -165,114 +154,6 @@
     "a-6d01653788ee0a83",
     "a-543579a81936c559",
     "a-d6c5d79e657736a0"
-  ],
-  "classifications": [
-    {
-      "scheme": "capri",
-      "class_ids": [
-        "capri:landuse_aggregate:GRAS"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Grünland. Die extensive Weidevariante verbindet Beweidungspflicht mit einer zeitweise begrenzten Besatzdichte auf der jeweiligen Fläche; diese Flächenvorgabe ist keine betriebliche A8-Vorgabe. Verwendet wird der allgemeine LandUseAgg-Code GRAS; daraus wird kein rechtlicher Dauergrünlandstatus abgeleitet.",
-      "evidence_by_class": [
-        {
-          "class_id": "capri:landuse_aggregate:GRAS",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-6a9f238cc5124d24",
-            "a-6d01653788ee0a83",
-            "a-543579a81936c559",
-            "a-d6c5d79e657736a0"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
-      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
-      "method": "curated_source_review",
-      "rule_kind": "measure_id",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-6a9f238cc5124d24",
-        "a-6d01653788ee0a83",
-        "a-543579a81936c559",
-        "a-d6c5d79e657736a0"
-      ]
-    },
-    {
-      "scheme": "jrc",
-      "class_ids": [
-        "jrc:G11",
-        "jrc:G132"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die belegte Verpflichtung: Verpflichtende Beweidung oder Mindestweidezeit, Höchstbesatzdichte auf der Weidefläche. Die extensive Weidevariante verbindet Beweidungspflicht mit einer zeitweise begrenzten Besatzdichte auf der jeweiligen Fläche; diese Flächenvorgabe ist keine betriebliche A8-Vorgabe.",
-      "evidence_by_class": [
-        {
-          "class_id": "jrc:G11",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-262642475b852854",
-            "a-0f09711160e10fce",
-            "a-6a9f238cc5124d24",
-            "a-6d01653788ee0a83"
-          ]
-        },
-        {
-          "class_id": "jrc:G132",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-dafa8f866789bb32",
-            "a-309bcf5812b9443f",
-            "a-6a9f238cc5124d24",
-            "a-6d01653788ee0a83"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
-      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
-      "method": "curated_source_review",
-      "rule_kind": "measure_id",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-262642475b852854",
-        "a-0f09711160e10fce",
-        "a-6a9f238cc5124d24",
-        "a-6d01653788ee0a83",
-        "a-dafa8f866789bb32",
-        "a-309bcf5812b9443f"
-      ]
-    },
-    {
-      "scheme": "jrc_csp",
-      "class_ids": [
-        "jrc-csp:GRAS"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag aus ausdrücklich belegten Flächen- oder Tierkategorien. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet.",
-      "source_refs": [
-        "a-543579a81936c559",
-        "a-6a9f238cc5124d24",
-        "a-6d01653788ee0a83",
-        "a-d6c5d79e657736a0"
-      ],
-      "evidence_by_class": [
-        {
-          "class_id": "jrc-csp:GRAS",
-          "source_refs": [
-            "a-543579a81936c559",
-            "a-6a9f238cc5124d24",
-            "a-6d01653788ee0a83",
-            "a-d6c5d79e657736a0"
-          ],
-          "evidence_selection": "explicit_category_source",
-          "rationale": "Belegter Anwendungsbereich der vorhandenen CAPRI-Zuordnung, in die JRC-CSP-Kategorie übertragen."
-        }
-      ],
-      "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
-      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "source_bound_classification_index_v8",
-      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit."
-    }
   ],
   "animal_source_refs": {},
   "status": "recorded"

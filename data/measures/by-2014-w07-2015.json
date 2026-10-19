@@ -26,14 +26,6 @@
       ]
     }
   ],
-  "classification_hints": {
-    "capri": [
-      "ORCH"
-    ],
-    "jrc_practices": [
-      "Erhalt von Streuobst"
-    ]
-  },
   "source_documents": [
     "doc-04"
   ],
@@ -128,114 +120,16 @@
     "req-v5-byh-2015-vnp-hardships-label"
   ],
   "title_source_refs": [
-    "a-ae8f6c428aaa4dac"
+    "a-ae8f6c428aaa4dac",
+    "a-54780408f880f240",
+    "a-context-doc04-main-arable",
+    "a-context-doc04-main-meadow"
   ],
   "code_source_refs": [
     "a-6723cb6e438a20e4"
   ],
   "summary_source_refs": [
     "a-ae8f6c428aaa4dac"
-  ],
-  "classifications": [
-    {
-      "scheme": "capri",
-      "class_ids": [
-        "capri:regio_row:PERM"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Dauerkulturen. Die Maßnahme unterstützt den Erhalt traditioneller Streuobstbestände; eine bestimmte Obstart wird daraus nicht abgeleitet.",
-      "evidence_by_class": [
-        {
-          "class_id": "capri:regio_row:PERM",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-ae8f6c428aaa4dac"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
-      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
-      "method": "curated_source_review",
-      "rule_kind": "family",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-ae8f6c428aaa4dac"
-      ]
-    },
-    {
-      "scheme": "jrc",
-      "class_ids": [
-        "jrc:L41"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die belegte Verpflichtung: Erhalt traditioneller Obstbestände. Die Maßnahme unterstützt den Erhalt traditioneller Streuobstbestände; eine bestimmte Obstart wird daraus nicht abgeleitet.",
-      "evidence_by_class": [
-        {
-          "class_id": "jrc:L41",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-da4c1d4005ab14dc",
-            "a-ae8f6c428aaa4dac"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
-      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
-      "method": "curated_source_review",
-      "rule_kind": "family",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-da4c1d4005ab14dc",
-        "a-ae8f6c428aaa4dac"
-      ]
-    },
-    {
-      "scheme": "jrc_csp",
-      "class_ids": [
-        "jrc-csp:ARAB",
-        "jrc-csp:ORCH"
-      ],
-      "status": "mapped-verified",
-      "rationale": "Für die ausgewählte historische W07-Fassung sind beide Einzelzuordnungen unvollständig: Gefördert wird ausdrücklich der Erhalt von Streuobstbäumen (ORCH); der konkrete Abschnitt lässt W07 nur zusammen mit der Grundleistung H11 im Biotoptyp Acker zu (ARAB). Für diese belegte Ausprägung sind daher ARAB und ORCH gemeinsam passender. Die Handzuordnung erfasst nur die Unterfläche, Deja METT nur die Bäume. Die Angabe „siehe W07“ bei H28 in einem anderen Abschnitt darf nicht dazu führen, die Acker-Ausprägung ungeprüft als Grünland zu behandeln. Bewertet wird die in der CSV gewählte W07-Referenz von 2015, nicht stillschweigend die dort ebenfalls genannte neuere Q07-Fassung. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 36, 1.3/07 Erhalt Streuobstbäume – W07 und Kombinationstabelle Biotoptyp Acker.",
-      "source_refs": [
-        "a-ae8f6c428aaa4dac",
-        "a-5904d66566af4b03",
-        "a-8bee0240626bc537",
-        "a-760d77c9dafbdc1f"
-      ],
-      "evidence_by_class": [
-        {
-          "class_id": "jrc-csp:ARAB",
-          "source_refs": [
-            "a-5904d66566af4b03",
-            "a-8bee0240626bc537",
-            "a-760d77c9dafbdc1f"
-          ],
-          "evidence_selection": "approved_edition_specific_pdf_review",
-          "rationale": "Für die ausgewählte historische W07-Fassung sind beide Einzelzuordnungen unvollständig: Gefördert wird ausdrücklich der Erhalt von Streuobstbäumen (ORCH); der konkrete Abschnitt lässt W07 nur zusammen mit der Grundleistung H11 im Biotoptyp Acker zu (ARAB). Für diese belegte Ausprägung sind daher ARAB und ORCH gemeinsam passender. Die Handzuordnung erfasst nur die Unterfläche, Deja METT nur die Bäume. Die Angabe „siehe W07“ bei H28 in einem anderen Abschnitt darf nicht dazu führen, die Acker-Ausprägung ungeprüft als Grünland zu behandeln. Bewertet wird die in der CSV gewählte W07-Referenz von 2015, nicht stillschweigend die dort ebenfalls genannte neuere Q07-Fassung. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 36, 1.3/07 Erhalt Streuobstbäume – W07 und Kombinationstabelle Biotoptyp Acker."
-        },
-        {
-          "class_id": "jrc-csp:ORCH",
-          "source_refs": [
-            "a-ae8f6c428aaa4dac",
-            "a-5904d66566af4b03",
-            "a-8bee0240626bc537",
-            "a-760d77c9dafbdc1f"
-          ],
-          "evidence_selection": "approved_edition_specific_pdf_review",
-          "rationale": "Für die ausgewählte historische W07-Fassung sind beide Einzelzuordnungen unvollständig: Gefördert wird ausdrücklich der Erhalt von Streuobstbäumen (ORCH); der konkrete Abschnitt lässt W07 nur zusammen mit der Grundleistung H11 im Biotoptyp Acker zu (ARAB). Für diese belegte Ausprägung sind daher ARAB und ORCH gemeinsam passender. Die Handzuordnung erfasst nur die Unterfläche, Deja METT nur die Bäume. Die Angabe „siehe W07“ bei H28 in einem anderen Abschnitt darf nicht dazu führen, die Acker-Ausprägung ungeprüft als Grünland zu behandeln. Bewertet wird die in der CSV gewählte W07-Referenz von 2015, nicht stillschweigend die dort ebenfalls genannte neuere Q07-Fassung. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 36, 1.3/07 Erhalt Streuobstbäume – W07 und Kombinationstabelle Biotoptyp Acker."
-        }
-      ],
-      "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
-      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "user_approved_pdf_review_v10_3",
-      "scope": "Belegter Gegenstands- bzw. möglicher Anwendungsbereich einschließlich benannter Alternativen und Verbote. Keine Behauptung tatsächlich gehaltener Tierbestände oder einer gleichzeitigen Nutzung aller Kategorien.",
-      "approval": {
-        "decision": "Beide zu korrigieren",
-        "release": "10.3.0",
-        "approved_by_user": true
-      }
-    }
   ],
   "animal_source_refs": {},
   "status": "recorded"

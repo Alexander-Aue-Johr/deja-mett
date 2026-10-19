@@ -1,4 +1,4 @@
-"""Regression tests for the user's approved CSP review and HTTPS/Linux changes."""
+"""Catalogue source semantics and the existing HTTPS/Linux configuration."""
 import functools
 import http.client
 import json
@@ -17,31 +17,59 @@ ROOT=Path(__file__).resolve().parents[1]
 
 def read(relative):return json.loads((ROOT/relative).read_text(encoding='utf-8'))
 
-class ApprovedReviewTests(unittest.TestCase):
+class CatalogueSourceReviewTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.data=load_catalogue(ROOT)
         cls.measures={m['id']:m for m in cls.data['measures']}
 
-    def test_both_to_correct_uses_recommendation_not_manual_codes(self):
-        for mid,expected in [('by-2023-k12',{'ARAB','GRAS'}),('by-2014-w07-2015',{'ARAB','ORCH'}),('by-2007-z45-2012',{'OANI'}),('by-2014-b60-2022',{'GRAS','DCOW','OCAT'})]:
-            c=next(x for x in self.measures[mid]['classifications'] if x['scheme']=='jrc_csp')
-            self.assertEqual({x.split(':')[-1] for x in c['class_ids']},expected)
-            self.assertEqual(c['approval']['decision'],'Beide zu korrigieren')
+    def test_generic_cattle_source_does_not_expand_to_dairy_and_other_cattle(self):
+        assertions = self.data['classification_assertions']['assertions']
+        for mid in ['by-2014-b60-2022', 'by-2023-t10']:
+            with self.subTest(measure=mid):
+                summaries = {c['scheme']: c for c in self.measures[mid]['classifications']}
+                self.assertFalse({'jrc-csp:DCOW', 'jrc-csp:OCAT'}
+                                 & set(summaries['jrc_csp']['class_ids']))
+                self.assertFalse(any(a['scheme'] == 'jrc_csp'
+                                     and a['class_id'] in {'jrc-csp:DCOW', 'jrc-csp:OCAT'}
+                                     and mid in a['measure_ids'] for a in assertions))
+                # The documented broad cattle category remains usable in the
+                # systems that actually define it; absence of a dairy exclusion
+                # is no evidence for a dairy-cow commitment.
+                self.assertIn('capri:regio_row:CATT', summaries['capri']['class_ids'])
+                self.assertIn('eurostat:animals:A2000', summaries['eurostat_animals']['class_ids'])
+                for scheme in ['capri', 'eurostat_animals']:
+                    self.assertNotIn('approval', summaries[scheme])
 
-
-
-
-    def test_new_fish_category_preserves_prohibition(self):
-        assertions=self.data['classification_assertions']['assertions']
-        reqs={r['id']:r for r in self.data['requirements']}
-        for mid in ['by-2014-h45-2015','by-2023-r05','by-2007-g44-2012','by-2023-g45']:
-            c=next(x for x in self.measures[mid]['classifications'] if x['scheme']=='jrc_csp')
-            self.assertIn('jrc-csp:OANI',c['class_ids'])
-            entries=[x for x in assertions if x['id'].startswith('cla-v10-3-') and mid in x['measure_ids'] and x.get('fact_id')]
-            self.assertTrue(entries,mid)
-            f=next(f for f in reqs[entries[0]['requirement_id']]['structured']['facts'] if f['id']==entries[0]['fact_id'])
-            self.assertEqual(f['modality'],'prohibition',mid)
+    def test_open_csp_fish_mapping_keeps_the_bound_prohibition(self):
+        assertions = self.data['classification_assertions']['assertions']
+        requirements = {r['id']: r for r in self.data['requirements']}
+        contexts = self.data['classification_context_index']['by_measure']
+        cases = [
+            ('by-2014-h45-2015', 'req-f83b951b081c079f', 'fact-40cdb0d3e82625f5'),
+            ('by-2023-r05', 'req-6378859adbf4bb80', 'fact-9a7e68d2f6a73df8'),
+            ('by-2007-g44-2012', 'req-2fa452060b75d11d', 'fact-3a8d7873932ae814'),
+            ('by-2023-g45', 'req-f436b67acbcae43b', 'fact-704b3de8e1022e25'),
+        ]
+        for mid, rid, fid in cases:
+            with self.subTest(measure=mid):
+                summary = next(c for c in self.measures[mid]['classifications']
+                               if c['scheme'] == 'jrc_csp')
+                self.assertNotIn('jrc-csp:OANI', summary['class_ids'])
+                entries = [a for a in assertions if mid in a['measure_ids']
+                           and a['scheme'] == 'jrc_csp' and a['class_id'] == 'jrc-csp:OANI'
+                           and a.get('requirement_id') == rid and a.get('fact_id') == fid]
+                self.assertTrue(entries)
+                fact = next(f for f in requirements[rid]['structured']['facts'] if f['id'] == fid)
+                self.assertEqual('prohibition', fact['modality'])
+                for assertion in entries:
+                    self.assertEqual('open', assertion['context']['mapping_status'])
+                    self.assertEqual('not_reviewed', assertion['context']['review']['human'])
+                    self.assertTrue(assertion['source_refs'])
+                    projected = contexts[mid][assertion['id']]
+                    self.assertEqual('prohibition', projected['meaning'])
+                    self.assertEqual('prohibition', projected['marker'])
+                    self.assertFalse(projected['default_visible'])
 
 
     def test_linux_task_prompts_port_and_uses_process_arguments(self):

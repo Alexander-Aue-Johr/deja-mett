@@ -26,14 +26,6 @@
       ]
     }
   ],
-  "classification_hints": {
-    "capri": [
-      "ARAB"
-    ],
-    "jrc_practices": [
-      "crop diversification"
-    ]
-  },
   "source_documents": [
     "doc-01"
   ],
@@ -130,7 +122,8 @@
     "req-v5-byc-09fe874fe68d0e7f"
   ],
   "title_source_refs": [
-    "a-7b2ad1190f0a2b5d"
+    "a-7b2ad1190f0a2b5d",
+    "a-context-8b8410a1d5c5510ef8"
   ],
   "code_source_refs": [
     "a-378da7c7dbfacdec"
@@ -140,97 +133,6 @@
     "a-v5-byc-098535c4ccb67e7d",
     "a-v5-byc-63a91d58a476931d",
     "a-v5-byc-7aedc6d92bd8ee98"
-  ],
-  "classifications": [
-    {
-      "scheme": "capri",
-      "class_ids": [
-        "capri:regio_row:ARAB"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Ackerland. Jährlich sind fünf Hauptfruchtarten und ein bestimmter Anteil bodenstruktur- beziehungsweise humuswirksamer Kulturgruppen vorgeschrieben.",
-      "evidence_by_class": [
-        {
-          "class_id": "capri:regio_row:ARAB",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-7b2ad1190f0a2b5d"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
-      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
-      "method": "curated_source_review",
-      "rule_kind": "current_code",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-7b2ad1190f0a2b5d"
-      ]
-    },
-    {
-      "scheme": "jrc",
-      "class_ids": [
-        "jrc:R14",
-        "jrc:R12X"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die belegte Verpflichtung: Kulturartendiversifizierung im Betrieb, Vorgeschriebener Anbau bestimmter Kulturen oder Kulturgruppen. Jährlich sind fünf Hauptfruchtarten und ein bestimmter Anteil bodenstruktur- beziehungsweise humuswirksamer Kulturgruppen vorgeschrieben.",
-      "evidence_by_class": [
-        {
-          "class_id": "jrc:R14",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-913eeffc419d503a",
-            "a-7b2ad1190f0a2b5d"
-          ]
-        },
-        {
-          "class_id": "jrc:R12X",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-79f88d84937c77a5",
-            "a-1efab0b82f8d9351",
-            "a-7b2ad1190f0a2b5d"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
-      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
-      "method": "curated_source_review",
-      "rule_kind": "current_code",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-913eeffc419d503a",
-        "a-7b2ad1190f0a2b5d",
-        "a-79f88d84937c77a5",
-        "a-1efab0b82f8d9351"
-      ]
-    },
-    {
-      "scheme": "jrc_csp",
-      "class_ids": [
-        "jrc-csp:ARAB"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag aus ausdrücklich belegten Flächen- oder Tierkategorien. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet.",
-      "source_refs": [
-        "a-7b2ad1190f0a2b5d"
-      ],
-      "evidence_by_class": [
-        {
-          "class_id": "jrc-csp:ARAB",
-          "source_refs": [
-            "a-7b2ad1190f0a2b5d"
-          ],
-          "evidence_selection": "explicit_category_source",
-          "rationale": "Belegter Anwendungsbereich der vorhandenen CAPRI-Zuordnung, in die JRC-CSP-Kategorie übertragen."
-        }
-      ],
-      "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
-      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "source_bound_classification_index_v8",
-      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit."
-    }
   ],
   "animal_source_refs": {},
   "status": "recorded"

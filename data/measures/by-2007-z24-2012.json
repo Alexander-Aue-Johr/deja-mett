@@ -26,15 +26,6 @@
       ]
     }
   ],
-  "classification_hints": {
-    "capri": [
-      "GRAS",
-      "ORCH"
-    ],
-    "jrc_practices": [
-      "Erhalt von Streuobst"
-    ]
-  },
   "source_documents": [
     "doc-02"
   ],
@@ -117,102 +108,6 @@
   ],
   "summary_source_refs": [
     "a-ff94397940293a24"
-  ],
-  "classifications": [
-    {
-      "scheme": "capri",
-      "class_ids": [
-        "capri:regio_row:PERM"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Dauerkulturen. Die Maßnahme unterstützt den Erhalt traditioneller Streuobstbestände; eine bestimmte Obstart wird daraus nicht abgeleitet.",
-      "evidence_by_class": [
-        {
-          "class_id": "capri:regio_row:PERM",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-ff94397940293a24"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
-      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
-      "method": "curated_source_review",
-      "rule_kind": "family",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-ff94397940293a24"
-      ]
-    },
-    {
-      "scheme": "jrc",
-      "class_ids": [
-        "jrc:L41"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die belegte Verpflichtung: Erhalt traditioneller Obstbestände. Die Maßnahme unterstützt den Erhalt traditioneller Streuobstbestände; eine bestimmte Obstart wird daraus nicht abgeleitet.",
-      "evidence_by_class": [
-        {
-          "class_id": "jrc:L41",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-408934317d556b34",
-            "a-ff94397940293a24"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
-      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
-      "method": "curated_source_review",
-      "rule_kind": "family",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-408934317d556b34",
-        "a-ff94397940293a24"
-      ]
-    },
-    {
-      "scheme": "jrc_csp",
-      "class_ids": [
-        "jrc-csp:GRAS",
-        "jrc-csp:ORCH"
-      ],
-      "status": "mapped-verified",
-      "rationale": "Z24 heißt ausdrücklich „Erhalt von Streuobstwiesen“ und ist an die Wiesen-Grundleistungen gebunden; der Baumerhalt steht innerhalb des Biotoptyps Wiesen. ORCH bezeichnet die Hochstamm-Obstbäume, GRAS die zugleich belegte Wiesenfläche bzw. Unternutzung. Die Handzuordnung GRAS-ORCH erfasst beide Rollen, während Deja METT nur den Baumbestand abbildet. Maßgeblich ist hier die Verlängerungsfassung im Merkblatt vom 20.12.2011, nicht eine spätere gleichnamige Streuobstmaßnahme. Quelle: BY_07_14v2.pdf (doc-02), PDF-S. 12, 13, 0.4 Erhalt von Streuobstwiesen – Z24; Kombinationstabelle Biotoptyp Wiesen.",
-      "source_refs": [
-        "a-ff94397940293a24",
-        "a-e1763b30a2ededaa"
-      ],
-      "evidence_by_class": [
-        {
-          "class_id": "jrc-csp:GRAS",
-          "source_refs": [
-            "a-e1763b30a2ededaa",
-            "a-ff94397940293a24"
-          ],
-          "evidence_selection": "approved_edition_specific_pdf_review",
-          "rationale": "Z24 heißt ausdrücklich „Erhalt von Streuobstwiesen“ und ist an die Wiesen-Grundleistungen gebunden; der Baumerhalt steht innerhalb des Biotoptyps Wiesen. ORCH bezeichnet die Hochstamm-Obstbäume, GRAS die zugleich belegte Wiesenfläche bzw. Unternutzung. Die Handzuordnung GRAS-ORCH erfasst beide Rollen, während Deja METT nur den Baumbestand abbildet. Maßgeblich ist hier die Verlängerungsfassung im Merkblatt vom 20.12.2011, nicht eine spätere gleichnamige Streuobstmaßnahme. Quelle: BY_07_14v2.pdf (doc-02), PDF-S. 12, 13, 0.4 Erhalt von Streuobstwiesen – Z24; Kombinationstabelle Biotoptyp Wiesen."
-        },
-        {
-          "class_id": "jrc-csp:ORCH",
-          "source_refs": [
-            "a-ff94397940293a24",
-            "a-e1763b30a2ededaa"
-          ],
-          "evidence_selection": "approved_edition_specific_pdf_review",
-          "rationale": "Z24 heißt ausdrücklich „Erhalt von Streuobstwiesen“ und ist an die Wiesen-Grundleistungen gebunden; der Baumerhalt steht innerhalb des Biotoptyps Wiesen. ORCH bezeichnet die Hochstamm-Obstbäume, GRAS die zugleich belegte Wiesenfläche bzw. Unternutzung. Die Handzuordnung GRAS-ORCH erfasst beide Rollen, während Deja METT nur den Baumbestand abbildet. Maßgeblich ist hier die Verlängerungsfassung im Merkblatt vom 20.12.2011, nicht eine spätere gleichnamige Streuobstmaßnahme. Quelle: BY_07_14v2.pdf (doc-02), PDF-S. 12, 13, 0.4 Erhalt von Streuobstwiesen – Z24; Kombinationstabelle Biotoptyp Wiesen."
-        }
-      ],
-      "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
-      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "user_approved_pdf_review_v10_3",
-      "scope": "Belegter Gegenstands- bzw. möglicher Anwendungsbereich einschließlich benannter Alternativen und Verbote. Keine Behauptung tatsächlich gehaltener Tierbestände oder einer gleichzeitigen Nutzung aller Kategorien.",
-      "approval": {
-        "decision": "Handzuordnung",
-        "release": "10.3.0",
-        "approved_by_user": true
-      }
-    }
   ],
   "animal_source_refs": {},
   "status": "recorded"

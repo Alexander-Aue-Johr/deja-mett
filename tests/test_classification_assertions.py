@@ -5,9 +5,10 @@ import json
 from pathlib import Path
 import unittest
 
-from tools.classification_rules import rule_context, related_facts, species_from_text, fact_applies
+from tools.classification_rules import rule_context, related_facts, species_from_text, fact_applies, fact_terms
 from tools.validate_classification_assertions import validate_classification_assertions
 from tools.classification_schema import add_classification_schema
+from tools.build_catalog import load_catalogue
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -18,7 +19,9 @@ class ClassificationAssertionsV8Tests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.requirements=read('data/requirements.json')
-        cls.measures=[json.loads(p.read_text(encoding='utf-8')) for p in sorted((ROOT/'data/measures').glob('*.json'))]
+        cls.canonical_measures=[json.loads(p.read_text(encoding='utf-8')) for p in sorted((ROOT/'data/measures').glob('*.json'))]
+        cls.catalogue=load_catalogue()
+        cls.measures=cls.catalogue['measures']
         cls.vocab=read('data/vocabularies.json');cls.index=read('data/classification_assertions.json')
         cls.requirement_map={r['id']:r for r in cls.requirements}
         cls.measure_map={m['id']:m for m in cls.measures}
@@ -31,6 +34,14 @@ class ClassificationAssertionsV8Tests(unittest.TestCase):
 
     def test_complete_index_validates(self):
         self.assertEqual([],validate_classification_assertions(self.data))
+
+    def test_every_scheme_uses_one_canonical_statement_context(self):
+        self.assertEqual('2.0.0', self.index['schema_version'])
+        self.assertEqual('1.0.0', self.index['context_model_version'])
+        self.assertNotIn('animal_model_version', self.index)
+        self.assertTrue(all('context' in a and 'animal_context' not in a for a in self.index['assertions']))
+        self.assertTrue(all('classifications' not in m and 'classification_hints' not in m for m in self.canonical_measures))
+        self.assertTrue(all(a['context']['review']['human'] == 'not_reviewed' for a in self.index['assertions']))
 
 
     def test_original_list_is_exact_and_has_fourteen_distinct_codes(self):
@@ -54,7 +65,11 @@ class ClassificationAssertionsV8Tests(unittest.TestCase):
             self.assertEqual('prohibition',fact['modality']);self.assertEqual('prohibited',fact['operator'])
             self.assertEqual('practice_reference',a['relation'])
             self.assertEqual(['action:resow'],[t['id'] for t in a['facet_terms']['action']])
-        self.assertFalse(any('jrc:G24' in c['class_ids'] for m in self.measures for c in m['classifications']))
+        projection=self.catalogue['classification_context_index']['by_measure']
+        self.assertTrue(all(not projection[mid][a['id']]['default_visible']
+                            for a in assertions for mid in a['measure_ids']))
+        self.assertTrue(all(projection[mid][a['id']]['marker']=='prohibition'
+                           for a in assertions for mid in a['measure_ids']))
 
     def test_reseeding_exception_arable_fallow_and_sanction_are_not_g24(self):
         forbidden={'req-465fe09bdc98cf7a','req-7755120837703e85','req-ec7682a1e769d58e','req-8c39b8a9173a2224','req-6814adf396811d60'}
@@ -85,10 +100,13 @@ class ClassificationAssertionsV8Tests(unittest.TestCase):
         self.assertFalse(any('jrc-csp:OPOU' in c['class_ids'] or 'jrc-csp:HENS' in c['class_ids'] for m in self.measures for c in m['classifications']))
         self.assertFalse(self.assertions('jrc-csp:OPOU'))
         t10=next(c for c in self.measure_map['by-2023-t10']['classifications'] if c['scheme']=='jrc_csp')
-        # Approved review: T10 explicitly says only cattle; not inferred from GV.
-        self.assertEqual({'jrc-csp:GRAS','jrc-csp:DCOW','jrc-csp:OCAT'},set(t10['class_ids']))
-        self.assertEqual('mapped-verified',t10['status'])
-        self.assertTrue(t10['approval']['approved_by_user'])
+        # The source only says cattle. The old manual DCOW/OCAT split is not
+        # a scientific proof of these narrower original categories.
+        self.assertTrue(set(t10['class_ids']).isdisjoint({'jrc-csp:DCOW','jrc-csp:OCAT'}))
+        candidates=[a for a in self.index['assertions'] if a['scheme']=='jrc_csp'
+                    and 'by-2023-t10' in a['measure_ids'] and a['context']['mapping_status']=='open']
+        self.assertTrue(candidates)
+        self.assertTrue(all(a['context']['review']['human']=='not_reviewed' for a in candidates))
 
     def test_typed_animal_facets_remain_within_selected_animal_class(self):
         for a in self.assertions('jrc-csp:OCAT'):
@@ -139,12 +157,43 @@ class ClassificationAssertionsV8Tests(unittest.TestCase):
         expected={'fact-83db802c01bc0c0f':'action:prune',
                   'fact-d913cfc8891b2549':'action:mulch','fact-69cf14d2e53a60ea':'action:mulch',
                   'fact-20f10b3a30e6f37e':'action:control_problem_plants','fact-v4-00a1d00d2af79b88':'action:control_problem_plants'}
+        facts={f['id']:(r,f) for r in self.requirements for f in r.get('structured',{}).get('facts',[])}
         for fid,action in expected.items():
-            records=[a for a in self.index['assertions'] if a.get('fact_id')==fid]
-            self.assertTrue(records,fid)
-            for a in records:
-                self.assertEqual([action],[t['id'] for t in a['facet_terms']['action']],fid)
+            with self.subTest(fact=fid):
+                self.assertIn(fid,facts)
+                req,fact=facts[fid]
+                # The bound subject distinguishes pruning, mulching and problem
+                # plant control from a nearby mowing date. A classification need
+                # not duplicate these terms or exist for every permitted action.
+                self.assertEqual([action],[t['id'] for t in fact_terms(fact,req,self.vocab)['action']])
+                for a in self.index['assertions']:
+                    if a.get('fact_id')!=fid:
+                        continue
+                    self.assertEqual(req['id'],a['requirement_id'])
+                    self.assertTrue(set(fact['evidence']['source_refs']) & set(a['source_refs']),a['id'])
+                    explicit_actions=a.get('facet_terms',{}).get('action')
+                    if explicit_actions is not None:
+                        self.assertEqual([action],[t['id'] for t in explicit_actions],a['id'])
+                if action=='action:control_problem_plants':
+                    self.assertEqual('permission',fact['modality'])
+                    self.assertEqual('permitted',fact['operator'])
+                    self.assertFalse(self.assertions('jrc:G21',fid))
         self.assertTrue(self.assertions('jrc-csp:ORCH','fact-83db802c01bc0c0f'))
+
+    def test_first_cut_mulching_bans_keep_their_source_and_restriction_class(self):
+        for fid in ('fact-d913cfc8891b2549','fact-69cf14d2e53a60ea'):
+            with self.subTest(fact=fid):
+                records=self.assertions('jrc:G223',fid)
+                self.assertTrue(records)
+                self.assertFalse(self.assertions('jrc:G21',fid))
+                for a in records:
+                    req=self.requirement_map[a['requirement_id']]
+                    fact=next(f for f in req['structured']['facts'] if f['id']==fid)
+                    self.assertEqual('prohibition',fact['modality'])
+                    self.assertEqual('prohibited',fact['operator'])
+                    self.assertIn('beim ersten Schnitt',fact['evidence']['quote'])
+                    self.assertTrue(set(fact['evidence']['source_refs']) & set(a['source_refs']))
+                    self.assertEqual('prohibition',a['context']['meaning'])
 
     def test_unreviewed_conflicting_actions_are_not_new_classification_claims(self):
         bad={'fact-1ab87783f381613c','fact-e581647f7d494dd6'}

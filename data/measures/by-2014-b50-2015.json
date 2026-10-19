@@ -26,12 +26,6 @@
       ]
     }
   ],
-  "classification_hints": {
-    "capri": [
-      "GRAS"
-    ],
-    "jrc_practices": []
-  },
   "source_documents": [
     "doc-04"
   ],
@@ -124,100 +118,6 @@
   ],
   "summary_source_refs": [
     "a-fbbcdbb86c3bf557"
-  ],
-  "classifications": [
-    {
-      "scheme": "capri",
-      "class_ids": [
-        "capri:regio_row:ANIT"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Tierische Erzeugung insgesamt. Die ausdrücklich an Milcherzeugung gebundene Förderung verlangt den Verzicht auf Bereitung und Einsatz von Silage; ohne eindeutigen Nachweis wird daraus weder eine bestimmte Tierart noch eine bestimmte Flächenkultur abgeleitet.",
-      "evidence_by_class": [
-        {
-          "class_id": "capri:regio_row:ANIT",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-fbbcdbb86c3bf557"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
-      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
-      "method": "curated_source_review",
-      "rule_kind": "family",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-fbbcdbb86c3bf557"
-      ]
-    },
-    {
-      "scheme": "jrc",
-      "class_ids": [
-        "jrc:A11"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die belegte Verpflichtung: Beschränkung des Silageeinsatzes. Die ausdrücklich an Milcherzeugung gebundene Förderung verlangt den Verzicht auf Bereitung und Einsatz von Silage; ohne eindeutigen Nachweis wird daraus weder eine bestimmte Tierart noch eine bestimmte Flächenkultur abgeleitet.",
-      "evidence_by_class": [
-        {
-          "class_id": "jrc:A11",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-6cc1265802b5a092",
-            "a-fbbcdbb86c3bf557"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
-      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
-      "method": "curated_source_review",
-      "rule_kind": "family",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-6cc1265802b5a092",
-        "a-fbbcdbb86c3bf557"
-      ]
-    },
-    {
-      "scheme": "jrc_csp",
-      "class_ids": [
-        "jrc-csp:ARAB",
-        "jrc-csp:GRAS"
-      ],
-      "status": "mapped-verified",
-      "rationale": "Die B50-Quelle nennt als förderfähige Flächen ausdrücklich Grünland UND Ackerfutter (NC 421–428 und 441). Mindestens ARAB und GRAS sollten deshalb enthalten sein; Deja METT weist keine Flächenkategorie zu, die Handliste nur GRAS. Antragsberechtigt sind zwar nur Milcherzeuger, eine bestimmte milchgebende Tierart wird hier aber nicht bezeichnet. Aus diesem Wort allein lässt sich die genaue Auswahl DCOW plus SHGT nicht sicher belegen. Die Handliste trifft den Grünlandbezug, ist aber bezüglich ARAB unvollständig und bezüglich der Tieraufspaltung nicht ausreichend durch diese PDF gedeckt. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 34, C.5 B50 – Heumilch / Extensive Futtergewinnung.",
-      "source_refs": [
-        "a-fbbcdbb86c3bf557",
-        "a-b8a60d16a2f99b45"
-      ],
-      "evidence_by_class": [
-        {
-          "class_id": "jrc-csp:ARAB",
-          "source_refs": [
-            "a-b8a60d16a2f99b45"
-          ],
-          "evidence_selection": "approved_edition_specific_pdf_review",
-          "rationale": "Die B50-Quelle nennt als förderfähige Flächen ausdrücklich Grünland UND Ackerfutter (NC 421–428 und 441). Mindestens ARAB und GRAS sollten deshalb enthalten sein; Deja METT weist keine Flächenkategorie zu, die Handliste nur GRAS. Antragsberechtigt sind zwar nur Milcherzeuger, eine bestimmte milchgebende Tierart wird hier aber nicht bezeichnet. Aus diesem Wort allein lässt sich die genaue Auswahl DCOW plus SHGT nicht sicher belegen. Die Handliste trifft den Grünlandbezug, ist aber bezüglich ARAB unvollständig und bezüglich der Tieraufspaltung nicht ausreichend durch diese PDF gedeckt. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 34, C.5 B50 – Heumilch / Extensive Futtergewinnung."
-        },
-        {
-          "class_id": "jrc-csp:GRAS",
-          "source_refs": [
-            "a-b8a60d16a2f99b45"
-          ],
-          "evidence_selection": "approved_edition_specific_pdf_review",
-          "rationale": "Die B50-Quelle nennt als förderfähige Flächen ausdrücklich Grünland UND Ackerfutter (NC 421–428 und 441). Mindestens ARAB und GRAS sollten deshalb enthalten sein; Deja METT weist keine Flächenkategorie zu, die Handliste nur GRAS. Antragsberechtigt sind zwar nur Milcherzeuger, eine bestimmte milchgebende Tierart wird hier aber nicht bezeichnet. Aus diesem Wort allein lässt sich die genaue Auswahl DCOW plus SHGT nicht sicher belegen. Die Handliste trifft den Grünlandbezug, ist aber bezüglich ARAB unvollständig und bezüglich der Tieraufspaltung nicht ausreichend durch diese PDF gedeckt. Quelle: BY_14_20_v3.pdf (doc-04), PDF-S. 34, C.5 B50 – Heumilch / Extensive Futtergewinnung."
-        }
-      ],
-      "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
-      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "user_approved_pdf_review_v10_3",
-      "scope": "Belegter Gegenstands- bzw. möglicher Anwendungsbereich einschließlich benannter Alternativen und Verbote. Keine Behauptung tatsächlich gehaltener Tierbestände oder einer gleichzeitigen Nutzung aller Kategorien.",
-      "approval": {
-        "decision": "Beide zu korrigieren",
-        "release": "10.3.0",
-        "approved_by_user": true
-      }
-    }
   ],
   "animal_source_refs": {},
   "status": "recorded"

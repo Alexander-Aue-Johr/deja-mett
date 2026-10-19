@@ -25,12 +25,6 @@
       ]
     }
   ],
-  "classification_hints": {
-    "capri": [],
-    "jrc_practices": [
-      "peatland management"
-    ]
-  },
   "source_documents": [
     "doc-01"
   ],
@@ -57,48 +51,6 @@
     "a-61123b4b4e6e46f7",
     "a-1d931a21736a333d",
     "a-v5-byc-6e216f08b70b9f6d"
-  ],
-  "classifications": [
-    {
-      "scheme": "capri",
-      "class_ids": [],
-      "status": "unresolved",
-      "rationale": "Die Quelle enthält nur einen noch nicht belegten beziehungsweise unvollständigen Platzhalter; es wird keine aktive landwirtschaftliche Förderleistung klassifiziert.",
-      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
-      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
-      "method": "curated_source_review",
-      "rule_kind": "placeholder",
-      "source_refs": [
-        "a-61123b4b4e6e46f7"
-      ]
-    },
-    {
-      "scheme": "jrc",
-      "class_ids": [],
-      "status": "unresolved",
-      "rationale": "Für diesen Platzhalter fehlen aktive konkrete Förderauflagen; eine JRC-Praxis wird nicht aus dem vorgesehenen Titel erfunden.",
-      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
-      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
-      "method": "curated_source_review",
-      "rule_kind": "placeholder",
-      "source_refs": [
-        "a-61123b4b4e6e46f7"
-      ]
-    },
-    {
-      "scheme": "jrc_csp",
-      "class_ids": [],
-      "status": "unresolved",
-      "rationale": "Noch keine hinreichend konkrete Kategorie aus den vorhandenen Belegen ableitbar. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet.",
-      "source_refs": [
-        "a-61123b4b4e6e46f7"
-      ],
-      "evidence_by_class": [],
-      "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
-      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "source_bound_classification_index_v8",
-      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit."
-    }
   ],
   "animal_source_refs": {}
 }

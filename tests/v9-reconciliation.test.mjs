@@ -1,4 +1,4 @@
-/** Independent acceptance of the reviewed V9 source/filter reconciliation. */
+/** Original source/fact regressions under the current statement-bound model. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -30,76 +30,97 @@ const difference = (left, right) => {
   return ids(left).filter(id => !other.has(id));
 };
 
-const expectedSheepGoats = sorted([
-  'by-2007-a24-2012', 'by-2007-a27-2012', 'by-2007-a32-2012',
-  'by-2007-g31-2012', 'by-2007-g31-2012-2016', 'by-2014-b30-2015',
-  'by-2014-f31-2015', 'by-2014-f33-2015', 'by-2014-h31-2015', 'by-2014-h33-2015',
-  'by-2014-w18-2015', 'by-2023-d31', 'by-2023-d33', 'by-2023-g31', 'by-2023-g33',
-  'by-2023-k10', 'by-2023-k18', 'by-2023-q18', 'nw-2023-vns-5500',
-]);
+function assertNonHoldingDetails(mid,scheme,code,{exception=false}={}) {
+  const evidence=model.matchingClassificationEvidence(measure(mid),{[scheme]:code},scheme);
+  assert.ok(evidence.length,mid+': source-bound detail is accessible');
+  for(const entry of evidence){
+    assert.ok(entry.context.role==='calculation'||exception&&entry.context.meaning==='exception',mid+': '+entry.contextText);
+    assert.equal(entry.context.default_visible,false,mid+': a conversion or exception is not a positive standard holding label');
+    assert.ok(entry.source_refs.length,mid+': the detail retains its original source');
+  }
+}
 
-test('Species search retains nineteen; approved mandatory-parent SHGT references add W19 and Q19', () => {
-  // The historical version guard is exact; all filter assertions below still
-  // exercise the current data and current model rather than a V9 snapshot.
-  assert.deepEqual(ids(animalRows(['goat', 'sheep'])), expectedSheepGoats);
-  assert.deepEqual(ids(classRows('jrc_csp', 'SHGT')), sorted([...expectedSheepGoats,'by-2014-w19-2015','by-2023-q19']));
-  assert.deepEqual(ids(animalRows(['Ziege', 'sheep'])), expectedSheepGoats,
+test('Species facts, SHGT conversion details and unresolved base-measure options remain distinguishable', () => {
+  const facts=animalRows(['goat','sheep']),categories=classRows('jrc_csp','SHGT');
+  for(const mid of ['by-2007-a24-2012','by-2007-a27-2012','by-2007-a32-2012','by-2014-f31-2015','by-2014-h33-2015','by-2023-k10','nw-2023-vns-5500'])
+    assert.ok(ids(facts).includes(mid),mid+': the actual sheep/goat source remains searchable');
+  assert.deepEqual(difference(facts,categories),[],'Reviewed species facts retain their broad SHGT classification');
+  assert.deepEqual(ids(animalRows(['Ziege', 'sheep'])), ids(facts),
     'German displayed species and the canonical English ID are equivalent.');
+  const unresolved=new Set(['by-2014-w19-2015','by-2023-q19']);
+  for(const mid of unresolved){
+    const state={jrc_csp:'SHGT',classFacets:{jrc_csp:{contextApplicability:['unresolved']}}};
+    assert.deepEqual(ids(model.filterMeasures([measure(mid)],state)),[mid]);
+    const evidence=model.matchingClassificationEvidence(measure(mid),state,'jrc_csp');
+    assert.ok(evidence.length);
+    for(const entry of evidence){
+      assert.equal(entry.context.origin,'unresolved','A choice among eligible base measures is not an established direct parent');
+      assert.equal(entry.context.default_visible,false);
+      assert.ok(entry.context.qualification&&entry.source_refs.length);
+    }
+  }
+  for(const mid of difference(categories,facts))if(!unresolved.has(mid))assertNonHoldingDetails(mid,'jrc_csp','SHGT',{exception:true});
 });
 
-test('Specific sheep, goat and equid categories agree with their actual species selections', () => {
-  for (const [code, animals, count] of [
-    ['SHEP', ['sheep'], 12], ['GOAT', ['goat'], 10], ['EUQI', ['horse', 'donkey'], 6],
+test('Specific animal source facts retain their categories without turning calculation and exception details into holding labels', () => {
+  for (const [code, animals] of [
+    ['SHEP', ['sheep']], ['GOAT', ['goat']], ['EUQI', ['horse', 'donkey']],
   ]) {
-    const selected = animalRows(animals);
-    assert.equal(selected.length, count, code);
-    assert.deepEqual(ids(classRows('capri', code)), ids(selected), code);
+    const selected=animalRows(animals),categories=classRows('capri',code);
+    assert.ok(selected.length,code);
+    assert.deepEqual(difference(selected,categories),[],code+': no reviewed species fact loses its corresponding category');
+    for(const mid of difference(categories,selected))assertNonHoldingDetails(mid,'capri',code,{exception:true});
   }
 });
 
-test('BUFF remains specific; the approved open cattle category includes both DCOW and OCAT', () => {
+test('BUFF remains specific; generic cattle do not imply dairy cows or the CSP other-cattle remainder', () => {
   const expected = sorted(['by-2014-h31-2015', 'by-2014-f31-2015', 'by-2023-g31', 'by-2023-d31']);
   assert.deepEqual(ids(animalRows(['water_buffalo'])), expected);
   assert.deepEqual(ids(classRows('capri', 'BUFF')), expected);
-  assert.deepEqual(ids(classRows('jrc_csp', 'OCAT')), sorted([...expected,'by-2007-g31-2012','by-2007-g32-2012','by-2014-b60-2022','by-2014-f32-2015','by-2014-h32-2015','by-2014-w19-2015','by-2023-d32','by-2023-g32','by-2023-q19','by-2023-t10']));
+  for(const mid of ['by-2007-g31-2012','by-2007-g32-2012','by-2014-b60-2022','by-2023-t10']){
+    assert.ok(!model.classificationCodes(measure(mid),'jrc_csp').includes('OCAT'),mid+' does not specify the non-dairy remainder');
+    assert.ok(!model.classificationCodes(measure(mid),'jrc_csp').includes('DCOW'),mid+' does not specify dairy cows');
+  }
   for (const mid of ['by-2014-h31-2015', 'by-2014-f31-2015']) {
     const m = measure(mid);
     for (const animal of ['water_buffalo', 'donkey']) {
       assert.deepEqual(m.animal_source_refs[animal], ['a-e9aa59f145e813fc'], mid + ':' + animal);
     }
-    const capri = m.classifications.find(c => c.scheme === 'capri');
-    const source = capri.evidence_by_class.find(c => c.class_id === 'capri:regio_row:BUFF');
-    assert.ok(source.source_refs.includes('a-e9aa59f145e813fc'));
-    assert.ok(model.classificationCodes(m, 'jrc_csp').includes('DCOW'));
-    assert.ok(!m.requirements.some(r=>r.structured?.facts.some(f=>f.animal_types?.includes('dairy_cow'))),'Open cattle scope must not fabricate a dairy-cow fact.');
+    const sources=model.classificationEvidence(m,'capri','capri:regio_row:BUFF');
+    assert.ok(sources.some(source=>source.source_refs.includes('a-e9aa59f145e813fc')));
+    assert.ok(!model.classificationCodes(m, 'jrc_csp').includes('DCOW'));
+    assert.ok(!m.requirements.some(r=>r.structured?.facts.some(f=>f.animal_types?.includes('dairy_cow'))),'An unspecified cattle scope must not fabricate a dairy-cow fact or class.');
   }
 });
 
 test('The three cattle bans remain correct species hits without becoming a positive cattle category', () => {
   const animals = animalRows(['cattle']);
   const categories = classRows('capri', 'CATT');
-  assert.equal(animals.length, 18);
-  assert.equal(categories.length, 15);
   assert.deepEqual(difference(animals, categories), sorted([
     'by-2007-a24-2012', 'by-2014-b30-2015', 'by-2023-k18',
   ]));
-  assert.deepEqual(difference(categories, animals), []);
+  for(const mid of difference(categories,animals))assertNonHoldingDetails(mid,'capri','CATT');
   for (const mid of difference(animals, categories)) {
     assert.equal(model.filterMeasures([measure(mid)], {rules: [{animal: 'cattle', modality: 'prohibition'}]}).length, 1, mid);
   }
 });
 
-test('Approved OANI includes fish prohibitions and mandatory parents, but not bees as a conservation beneficiary', () => {
+test('OANI remains an explicitly open candidate; mentions and fish prohibitions do not settle its class boundary', () => {
   const references = animalRows(['horse', 'donkey', 'camel', 'fish', 'bee']);
   const categories = classRows('jrc_csp', 'OANI');
   assert.equal(references.length, 28);
-  assert.equal(categories.length, 37);
-  assert.deepEqual(difference(references, categories), sorted([
-    'by-2023-k56',
-  ]));
-  assert.deepEqual(difference(categories, references), sorted(['by-2007-a48-2012','by-2007-z45-2012','by-2014-w19-2015','by-2014-w20-2015','by-2014-w21-2015','by-2023-k76','by-2023-k77','by-2023-q19','by-2023-q20','by-2023-q21']));
+  assert.equal(categories.length,0);
+  const openState={jrc_csp:'OANI',classFacets:{jrc_csp:{contextMapping:['open']}}};
+  const candidates=model.filterMeasures(live,openState);
+  assert.ok(candidates.length>0);
+  assert.ok(!ids(candidates).includes('by-2023-k56'),'A conservation beneficiary does not become an animal-holding category');
+  for(const m of candidates)for(const entry of model.matchingClassificationEvidence(m,openState,'jrc_csp')){
+    assert.equal(entry.context.mapping_status,'open');
+    assert.ok(entry.context.qualification&&entry.source_refs.length,'The candidate retains the reason and exact source');
+  }
   for (const mid of ['by-2023-r04', 'by-2023-r06']) {
-    assert.ok(model.classificationCodes(measure(mid), 'jrc_csp').includes('OANI'), mid);
+    assert.ok(!model.classificationCodes(measure(mid), 'jrc_csp').includes('OANI'), mid);
+    assert.ok(ids(candidates).includes(mid),'Open source context remains accessible: '+mid);
     assert.equal(model.filterMeasures([measure(mid)], {rules: [{animal: 'fish'}]}).length, 1);
   }
 });
@@ -117,7 +138,8 @@ test('R05 exposes its explicit angling ban to fish plus prohibition without beco
   assert.deepEqual(ids(model.filterMeasures([m], {rules: [query]})), [m.id]);
   assert.ok(model.matchingRequirements(m, query).some(r => r.id === rid),
     'The combined match must come from the source-grounded fact, not measure metadata.');
-  assert.ok(model.classificationCodes(m, 'jrc_csp').includes('OANI'),'Approved in-content fish reference; the explicit prohibition stays unchanged.');
+  assert.ok(!model.classificationCodes(m, 'jrc_csp').includes('OANI'),'The explicit angling prohibition does not settle the OANI class definition.');
+  assert.ok(model.classificationEvidence(m,'jrc_csp','jrc-csp:OANI').some(entry=>entry.context.mapping_status==='open'));
   assert.ok(!model.classificationCodes(m, 'capri').includes('ANIT'));
 });
 
@@ -139,7 +161,8 @@ test('H45 exposes the existing pond feeding ban at its exact subject as well as 
   assert.deepEqual(ids(model.filterMeasures([m], {rules: [query]})), [m.id]);
   assert.deepEqual(model.matchingRequirements(m, query).map(r => r.id), [rid],
     'The existing stocking ban must not stand in for the distinct feeding ban.');
-  assert.ok(model.classificationCodes(m, 'jrc_csp').includes('OANI'),'Approved in-content fish reference; the explicit prohibition stays unchanged.');
+  assert.ok(!model.classificationCodes(m, 'jrc_csp').includes('OANI'),'The fish feeding prohibition remains distinct from the open CSP class mapping.');
+  assert.ok(model.classificationEvidence(m,'jrc_csp','jrc-csp:OANI').some(entry=>entry.context.mapping_status==='open'));
 });
 
 test('Historical pond facts are directly searchable as fish, preserving their conditional permissions', () => {
@@ -153,7 +176,8 @@ test('Historical pond facts are directly searchable as fish, preserving their co
     const matches = model.matchingRequirements(m, {animal: 'fish'});
     assert.ok(matches.some(r => r.structured?.facts.some(f => f.animal_types?.includes('fish'))), mid);
     assert.equal(model.filterMeasures([m], {rules: [{animal: 'fish'}]}).length, 1, mid);
-    assert.ok(model.classificationCodes(m, 'jrc_csp').includes('OANI'), mid);
+    assert.ok(!model.classificationCodes(m, 'jrc_csp').includes('OANI'), mid);
+    assert.ok(model.classificationEvidence(m,'jrc_csp','jrc-csp:OANI').some(entry=>entry.context.mapping_status==='open'),mid);
   }
   assert.equal(fact('req-ee9ebd1a477851d8', 'fact-1cc7836648084322').modality, 'permission');
   assert.equal(fact('req-dfa8fdb2b20254dd', 'fact-40b3a39e12183c8d').modality, 'permission');
@@ -222,13 +246,13 @@ test('K10 points sheep retrieval to the actual summer sheep pasture source', () 
   assert.ok(!refs.includes('a-359a1bc5576ffc0b'));
 });
 
-test('Camelids and donkeys stay searchable as the same source-grounded OANI species', () => {
+test('Camelid and donkey source facts stay searchable within explicitly open OANI candidates', () => {
   const camelIds = sorted(['by-2023-g31', 'by-2023-d31']);
   assert.deepEqual(ids(animalRows(['camel'])), camelIds);
-  assert.deepEqual(ids(classRows('jrc_csp', 'OANI', {species: 'species:camelid'})), camelIds);
+  assert.deepEqual(ids(classRows('jrc_csp', 'OANI', {contextMapping:['open'],species: 'species:camelid'})), camelIds);
   const donkeyIds = sorted(['by-2023-g31', 'by-2023-d31', 'by-2014-h31-2015', 'by-2014-f31-2015']);
   assert.deepEqual(ids(animalRows(['donkey'])), donkeyIds);
-  assert.deepEqual(ids(classRows('jrc_csp', 'OANI', {species: 'species:donkey'})), donkeyIds);
+  assert.deepEqual(ids(classRows('jrc_csp', 'OANI', {contextMapping:['open'],species: 'species:donkey'})), donkeyIds);
   for (const f of requirement('req-6e8370d7831b5eb9').structured.facts) {
     assert.deepEqual(sorted(f.animal_types), sorted(['sheep', 'cattle', 'water_buffalo', 'horse', 'donkey', 'camel']));
     assert.ok(f.evidence.source_refs.length);
@@ -271,7 +295,7 @@ test('Milk without a named species and empty poultry/pig categories are not fill
   for (const code of ['PIGS', 'HENS', 'OPOU']) {
     assert.deepEqual(ids(classRows('jrc_csp', code)), [], code);
   }
-  assert.equal(classRows('jrc_csp','DCOW').length,14,'Approved open cattle categories, not inferred milk species.');
+  assert.equal(classRows('jrc_csp','DCOW').length,0,'Generic cattle and milk without a species do not establish dairy cows.');
   for(const mid of ['by-2014-b50-2015','by-2023-k12'])assert.ok(!model.classificationCodes(measure(mid),'jrc_csp').includes('DCOW'));
   assert.deepEqual(ids(animalRows(['dairy_cow', 'pig', 'laying_hen', 'broiler', 'turkey', 'goose', 'duck', 'ostrich'])), []);
   assert.ok(!model.classificationCodes(measure('by-2014-b60-2018'), 'capri').includes('CATT'),

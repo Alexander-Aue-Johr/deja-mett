@@ -99,6 +99,10 @@ globalThis.qa = {
   comboIds() {return comboMeasures().map(m=>m.id).sort();},
   panel() {return filtersHTML(route.name);},
   developerMode() {return developerMode;},
+  labelPreferences() {return classificationLabelPreferences;},
+  labelTags(id) {return measureClassificationTags(data.byId.get(id));},
+  classificationDetails(id) {return classificationsHTML(data.byId.get(id));},
+  taxonomyCalls() {return taxonomyDialog.calls.map(({trigger,...args})=>args);},
   ruleHTML(index) {return ruleHTML(activeFilters().rules[index],index);},
   readFilters,
 };`, context);
@@ -126,6 +130,20 @@ globalThis.qa = {
       matches(selector) {return selector === '[data-class-facet]';}, closest() {return null;},
     };
     listeners.get('change')({target, type: 'change'});
+  }
+  function labelSetting(group,value,checked=true){
+    const target={dataset:{classLabelSetting:group},value,checked,tagName:'INPUT',type:'checkbox',
+      matches(selector){return selector==='[data-class-label-setting]';},closest(){return null;}};
+    listeners.get('change')({target,type:'change'});
+  }
+  function labelPreset(value='characteristic'){
+    const target={dataset:{classLabelPreset:value},closest(selector){return selector==='[data-class-label-preset]'?this:null;}};
+    listeners.get('click')({target,preventDefault(){}});
+  }
+  function classificationAction(action,scheme,id,mid,field){
+    const target={dataset:{classAction:action,classScheme:scheme,classId:id,measure:mid,classField:field},disabled:false,
+      closest(selector){return selector==='[data-class-action]'?this:null;}};
+    listeners.get('click')({target,preventDefault(){},stopPropagation(){}});
   }
   const decodeHTML=value=>String(value).replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
   function attributes(markup) {
@@ -200,6 +218,11 @@ globalThis.qa = {
     catalogue: context.qa.catalogue(), input: actualInput, delivered, historyURLs,
     state: () => plain(context.qa.state()),
     developerMode: () => context.qa.developerMode(),
+    labelPreferences: () => plain(context.qa.labelPreferences()),
+    labelTags: id => context.qa.labelTags(id),
+    classificationDetails: id => context.qa.classificationDetails(id),
+    taxonomyCalls: () => plain(context.qa.taxonomyCalls()),
+    labelSetting,labelPreset,classificationAction,
     storage,
     hash: () => browserLocation.hash,
     setRoute: (name, params = '') => context.qa.setRoute(name, params),

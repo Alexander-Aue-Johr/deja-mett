@@ -2,6 +2,7 @@
 import {requirementStructuredView} from './semantics.js';
 import {requirementScope,activateRequirementTab} from './requirement-scope.js';
 import {CLASSIFICATION_SCHEMES} from './classification-model.js';
+import {compareClassificationEvidence} from './classification-labels.js';
 
 const unique=xs=>[...new Set((xs||[]).filter(Boolean))];
 const key=(measureId,fieldId)=>`${measureId}\u0000${fieldId}`;
@@ -51,21 +52,35 @@ export function createDetailIndex(catalogue){
    (r.structured?.rules||[]).forEach((rule,i)=>addRequirement(rule.id,{file:reqFile,pointer:pointer+`/structured/rules/${i}`,kind:'structured_rule',label:view.rules[i].label,refs:view.rules[i].source_refs?.length?view.rules[i].source_refs:r.source_refs,section:'requirements',requirementId:r.id}));
    (r.constraints||[]).forEach((c,i)=>{if(!c.fact_id)addRequirement(`constraint:${r.id}:${i}`,{file:reqFile,pointer:pointer+`/constraints/${i}`,kind:'constraint',label:c.context||c.subject,refs:c.source_refs||r.source_refs,section:'requirements',requirementId:r.id,anchorField:r.id});});
   }
-  (m.classifications||[]).forEach((c,i)=>{
+  (catalogue.classification_context_index?[]:m.classifications||[]).forEach((c,i)=>{
    add(m.id,`classification-${c.scheme}`,{file,pointer:`/classifications/${i}`,kind:'classification',label:(CLASSIFICATION_SCHEMES.find(s=>s.id===c.scheme)?.label||c.scheme)+' · Zuordnung und Begründung',claim:c.rationale,refs:c.source_refs,section:'classifications'});
    (c.class_ids||[]).forEach((code,j)=>add(m.id,'classification-'+code,{file,pointer:`/classifications/${i}/class_ids/${j}`,kind:'classification',label:code,claim:code+' · '+c.rationale,refs:c.evidence_by_class?.find(e=>e.class_id===code)?.source_refs||c.source_refs,section:'classifications'}));
   });
-  for(const evidence of m._classificationEvidence||[]){
+  for(const evidence of [...(m._classificationEvidence||[])].sort(compareClassificationEvidence)){
    add(m.id,evidence.fieldId,{file:'data/classification_assertions.json',pointer:`/assertions/${evidence.assertion_index}`,
     kind:'classification_assertion',label:[evidence.code,evidence.claim].filter(Boolean).join(' · '),claim:evidence.claim,
     refs:evidence.source_refs,section:'classifications',classificationScheme:evidence.scheme,classificationId:evidence.class_id,
-    ...(evidence.animalContext?{animalContext:evidence.animalContext,contextText:evidence.contextText}: {})});
-   if(evidence.animalContext)for(const field of ['class_id','taxonomy_version','animal_context']){
+    ...(evidence.context?{context:evidence.context,contextText:evidence.contextText}: {})});
+   const contextField=evidence._assertion?.context?'context':evidence._assertion?.animal_context?'animal_context':null;
+   if(evidence.context)for(const field of ['class_id',...(evidence._assertion?.taxonomy_version?['taxonomy_version']:[]),...(contextField?[contextField]:[])]){
     add(m.id,evidence.fieldId+':'+field,{file:'data/classification_assertions.json',pointer:`/assertions/${evidence.assertion_index}/${field}`,
      kind:'classification_assertion',label:evidence.claim,claim:evidence.claim,refs:evidence.source_refs,section:'classifications',
      anchorField:evidence.fieldId,classificationScheme:evidence.scheme,classificationId:evidence.class_id});
    }
+   // Old class-only links resolve to one current assertion, preserving its exact
+   // PDF references and canonical JSON pointer after the clean migration.
+   if(catalogue.classification_context_index&&evidence.class_id){
+    const descriptor=entries.get(key(m.id,evidence.fieldId));
+    const alias=key(m.id,'classification-'+evidence.class_id),existing=factAliases.get(alias);
+    if(!existing)factAliases.set(alias,descriptor);
+   }
   }
+  if(catalogue.classification_review)add(m.id,'classification-review:'+m.id,{file:'data/classification_review.json',pointer:'',
+   kind:'classification_review',label:'Aktueller Prüfstand der Klassifikationen',refs:[],section:'classifications'});
+  (catalogue.classification_review?.open_contexts||[]).forEach((issue,i)=>{
+   if(issue.measure_ids?.includes(m.id)||!issue.measure_ids?.length&&issue.requirement_ids?.some(id=>(m.requirements||[]).some(requirement=>requirement.id===id)))add(m.id,'classification-review-open:'+issue.id,{file:'data/classification_review.json',pointer:`/open_contexts/${i}`,
+    kind:'classification_review',label:'Offene Klassifikationsfrage: '+issue.reason,claim:issue.reason,refs:issue.source_refs,section:'classifications'});
+  });
   (catalogue.animal_review?.measure_contexts||[]).forEach((group,i)=>{
    if(group.measure_ids?.includes(m.id))add(m.id,'animal-review:'+m.id,{file:'data/animal_review.json',pointer:`/measure_contexts/${i}`,
     kind:'animal_review',label:'Prüfstand des Tierkontexts',refs:[],section:'classifications'});
@@ -83,6 +98,7 @@ export function createDetailIndex(catalogue){
  }
  catalogue.documents.forEach((d,i)=>add('',d.id,{file:'data/documents.json',pointer:'/'+i,kind:'document',label:d.title,refs:[]}));
  if(catalogue.animal_review)add('','animal-review',{file:'data/animal_review.json',pointer:'',kind:'animal_review',label:'Gesamter Tier-Prüfstand',refs:[]});
+ if(catalogue.classification_review)add('','classification-review',{file:'data/classification_review.json',pointer:'',kind:'classification_review',label:'Aktueller Klassifikations-Prüfstand',refs:[]});
  const targets=({measureId,annotationIds=[]})=>{
   const matches=new Map();for(const ref of annotationIds)for(const e of bySource.get(key(measureId,ref))||[])if(e.kind!=='measure')matches.set(e.fieldId,e);
   const order={structured_fact:0,structured_rule:1,requirement:2,payment:3,code:4,title:5,summary:6,classification:7,classification_assertion:7,relation:8};

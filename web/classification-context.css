@@ -1,0 +1,54 @@
+/* One compact presentation control; search facets remain in the filter pane. */
+.classification-label-settings{position:relative;flex:0 0 auto;font-size:.8rem;color:#30485f}
+.classification-label-settings>summary{display:flex;gap:7px;align-items:center;min-height:36px;cursor:pointer;list-style:none;padding:7px 10px;border:1px solid #c6d3df;border-radius:8px;background:#fff}
+.classification-label-settings>summary::-webkit-details-marker{display:none}
+.classification-label-settings>summary:hover,.classification-label-settings[open]>summary{background:#eaf2f9;border-color:#8baac4}
+.classification-label-settings>summary:focus-visible{outline:3px solid #5186b1;outline-offset:3px}
+.classification-label-settings .icon{width:17px;height:17px}
+.classification-label-preset-name{font-size:.67rem;background:#edf1f5;border-radius:4px;padding:2px 5px;color:#526b80}
+.classification-label-popover{position:absolute;right:0;top:calc(100% + 10px);z-index:70;width:min(420px,calc(100vw - 32px));max-height:calc(100dvh - 100px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;border:1px solid #bfccda;border-radius:12px;box-shadow:0 14px 40px #2239502c;padding:18px;background:#fff}
+.classification-label-popover-head{display:flex;justify-content:space-between;align-items:center;font-size:.96rem;margin-bottom:10px}
+.classification-label-popover-head button{background:none;border:0;border-radius:5px;font-size:1.3rem;width:30px;height:30px}
+.classification-label-popover-head button:hover{background:#edf1f5}
+.classification-label-popover p{font-size:.79rem;line-height:1.55;color:#526271;margin:0 0 13px}
+.classification-label-popover .help{font-size:.73rem;margin-top:12px;margin-bottom:0}
+.classification-label-presets{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.classification-label-popover fieldset{border:0;border-top:1px solid #dfe6ed;padding:12px 0 6px;margin:8px 0 0;min-width:0}
+.classification-label-popover legend{font-size:.77rem;font-weight:700;padding-right:7px}
+.classification-label-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 8px}
+.classification-label-options label{display:flex;align-items:flex-start;gap:7px;font-size:.76rem;line-height:1.4;padding:6px 5px;border-radius:5px;cursor:pointer;overflow-wrap:anywhere}
+.classification-label-options label:hover{background:#f0f5f9}
+.classification-label-options input{width:15px;height:15px;flex-shrink:0;accent-color:#3b6587;margin:1px 0 0}
+.measure-classification-labels{display:contents}
+.classification-chip .classification-caption{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;text-align:left}
+.classification-label-text{min-width:0;overflow-wrap:anywhere}
+.classification-context-marker{display:inline-block;font:600 9px/1.2 system-ui,sans-serif;white-space:nowrap;padding:2px 4px;border-radius:3px;background:#dee8f0;color:#405d76;border:1px solid #c5d5e1}
+.classification-context-marker.marker-prohibition,.classification-context-marker.marker-exception{background:#fff0e7;color:#914624;border-color:#efc7b4}
+.classification-context-marker.marker-alternative,.classification-context-marker.marker-optional,.classification-context-marker.marker-conditional{background:#fff6d8;color:#785b13;border-color:#e6d392}
+.classification-context-marker.marker-conservation{background:#edf5e8;color:#3d6630;border-color:#c8dbc0}
+.classification-context-marker.marker-uncertain{background:#f3edf8;color:#785887;border-color:#dbcce6}
+.classification-label-count{font-size:.69rem;color:#657b8e;padding:3px 1px;text-decoration:underline;text-underline-offset:2px}
+.classification-context-filters>summary{font-size:.78rem;font-weight:600;color:#45627d;cursor:pointer;margin:7px 0 10px}
+.classification-context-filters .class-facet{margin-top:12px}
+.classification-context-line{font-size:.84rem;line-height:1.65;color:#375570;background:#eff4f8;border-left:3px solid #90a9bf;padding:9px 12px;margin:12px 0}
+.classification-mention,.classification-claim,.classification-qualification{font-size:.82rem;line-height:1.6;color:#526371;margin:9px 0}
+.classification-qualification{padding:9px 12px;background:#fffaef;border:1px solid #ecdfc0;border-radius:6px;color:#796633}
+.classification-evidence-detail{border-top:1px solid #dfe6ec;margin:14px 0;padding-top:12px}
+.classification-evidence-detail>summary{font-size:.82rem;font-weight:600;color:#425f79;cursor:pointer;margin-bottom:12px}
+.classification-review-values{display:grid;gap:9px;margin:12px 0;font-size:.8rem}
+.classification-review-values>div{display:grid;grid-template-columns:160px 1fr;gap:10px}
+.classification-review-values dt{font-weight:600;color:#506b80}
+.classification-review-values dd{margin:0;color:#354b5e}
+.classification-evidence-detail blockquote{margin:12px 0;padding:10px 14px;border-left:3px solid #bdccda;background:#f7f9fb;font-size:.81rem;line-height:1.65;white-space:pre-line;overflow-wrap:anywhere}
+.classification-evidence-detail cite{display:block;font-size:.73rem;font-style:normal;margin-top:7px;color:#6b8092}
+.classification-review-status{background:#f3f6f9;border:1px solid #dce5ed;border-radius:8px;padding:13px 15px;margin-bottom:20px}
+.classification-review-status p{font-size:.81rem;line-height:1.6;margin:0 0 7px}
+.classification-review-status .help{color:#6a7580;font-size:.76rem}
+.classification-result-context{margin-top:9px}
+@media(max-width:1350px){.topbar{gap:10px}.topbar .data-badge{display:none}}
+/* The mobile source dock reduces the dashboard pane to 46dvh. Keep this
+   header popover inside that pane so its own scrollbar can reach every option. */
+@media(max-width:860px){.classification-label-preset-name{display:none}.classification-label-settings>summary{font-size:.74rem;padding:7px}.classification-label-popover{position:fixed;left:auto;right:16px;top:74px;max-height:calc(var(--dashboard-pane-height,100dvh) - 90px)}}
+@media(max-width:520px){.classification-label-options{grid-template-columns:1fr}.classification-label-popover{right:10px;width:calc(100vw - 20px);top:76px;padding:15px}.classification-review-values>div{grid-template-columns:1fr;gap:3px}.classification-label-settings>summary>.icon{display:none}.classification-context-marker{font-size:9px}}
+@media(max-width:420px){.topbar{flex-wrap:wrap;row-gap:7px}.topbar .crumb{flex-basis:calc(100% - 54px)}.topbar .classification-label-settings{margin-left:auto}.classification-label-popover{top:114px;max-height:calc(var(--dashboard-pane-height,100dvh) - 130px)}}
+@media print{.classification-label-settings{display:none}}

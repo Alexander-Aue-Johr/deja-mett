@@ -26,10 +26,6 @@
       ]
     }
   ],
-  "classification_hints": {
-    "capri": [],
-    "jrc_practices": []
-  },
   "source_documents": [
     "doc-01"
   ],
@@ -131,63 +127,6 @@
     "a-22c2b792c61b01f6",
     "a-v5-byc-1e0e6c9d10489d46",
     "a-v5-byc-1f4a4bb56b971b4e"
-  ],
-  "classifications": [
-    {
-      "scheme": "capri",
-      "class_ids": [
-        "capri:landuse:INLW"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Binnengewässer. Der Zuschlag betrifft kleine Teichflächen und damit Binnengewässer.",
-      "evidence_by_class": [
-        {
-          "class_id": "capri:landuse:INLW",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-22c2b792c61b01f6"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
-      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
-      "method": "curated_source_review",
-      "rule_kind": "current_code",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-22c2b792c61b01f6"
-      ]
-    },
-    {
-      "scheme": "jrc",
-      "class_ids": [],
-      "status": "unresolved",
-      "rationale": "Die Größe des Teichs ist ein Erschwerniskriterium, aber keine zusätzliche eigenständige Bewirtschaftungspraxis.",
-      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
-      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
-      "method": "curated_source_review",
-      "rule_kind": "current_code",
-      "source_refs": [
-        "a-22c2b792c61b01f6"
-      ]
-    },
-    {
-      "scheme": "jrc_csp",
-      "class_ids": [],
-      "status": "unresolved",
-      "rationale": "Noch keine hinreichend konkrete Kategorie aus den vorhandenen Belegen ableitbar. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet. Eine Teichfläche allein begründet keine positive Zuordnung zu einer Tierkategorie.",
-      "source_refs": [
-        "a-22c2b792c61b01f6"
-      ],
-      "evidence_by_class": [],
-      "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
-      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "source_bound_classification_index_v8",
-      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit.",
-      "unresolved_details": [
-        "Eine Teichfläche allein begründet keine positive Zuordnung zu einer Tierkategorie."
-      ]
-    }
   ],
   "animal_source_refs": {},
   "status": "recorded"

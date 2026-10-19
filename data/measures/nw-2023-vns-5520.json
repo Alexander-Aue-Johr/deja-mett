@@ -26,14 +26,6 @@
       ]
     }
   ],
-  "classification_hints": {
-    "capri": [
-      "GRAS"
-    ],
-    "jrc_practices": [
-      "Einsatz schonender Mähtechnik"
-    ]
-  },
   "source_documents": [
     "doc-14",
     "doc-16",
@@ -107,101 +99,6 @@
     "a-29db0ebf4863a832",
     "a-9f0ff61ec0081249",
     "a-e09d6a14ef73b5be"
-  ],
-  "classifications": [
-    {
-      "scheme": "capri",
-      "class_ids": [
-        "capri:landuse_aggregate:GRAS"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Grünland. Die Zusatzleistung verlangt Handarbeit beim Mähen oder Bergen beziehungsweise eine vorgegebene schonende Mähtechnik. Verwendet wird der allgemeine LandUseAgg-Code GRAS; daraus wird kein rechtlicher Dauergrünlandstatus abgeleitet.",
-      "evidence_by_class": [
-        {
-          "class_id": "capri:landuse_aggregate:GRAS",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-2459754ac2abe49e",
-            "a-48d637879f0471a5",
-            "a-4fb40d5367b621cb",
-            "a-29db0ebf4863a832"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
-      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
-      "method": "curated_source_review",
-      "rule_kind": "measure_id",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-2459754ac2abe49e",
-        "a-48d637879f0471a5",
-        "a-4fb40d5367b621cb",
-        "a-29db0ebf4863a832"
-      ]
-    },
-    {
-      "scheme": "jrc",
-      "class_ids": [
-        "jrc:G223"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die belegte Verpflichtung: Sonstige Mahdauflagen einschließlich Technik und Altgrasanteilen. Die Zusatzleistung verlangt Handarbeit beim Mähen oder Bergen beziehungsweise eine vorgegebene schonende Mähtechnik.",
-      "evidence_by_class": [
-        {
-          "class_id": "jrc:G223",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-4fb40d5367b621cb",
-            "a-29db0ebf4863a832",
-            "a-9f0ff61ec0081249",
-            "a-e09d6a14ef73b5be"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
-      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
-      "method": "curated_source_review",
-      "rule_kind": "measure_id",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-4fb40d5367b621cb",
-        "a-29db0ebf4863a832",
-        "a-9f0ff61ec0081249",
-        "a-e09d6a14ef73b5be"
-      ]
-    },
-    {
-      "scheme": "jrc_csp",
-      "class_ids": [
-        "jrc-csp:GRAS"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag aus ausdrücklich belegten Flächen- oder Tierkategorien. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet.",
-      "source_refs": [
-        "a-2459754ac2abe49e",
-        "a-29db0ebf4863a832",
-        "a-48d637879f0471a5",
-        "a-4fb40d5367b621cb"
-      ],
-      "evidence_by_class": [
-        {
-          "class_id": "jrc-csp:GRAS",
-          "source_refs": [
-            "a-2459754ac2abe49e",
-            "a-29db0ebf4863a832",
-            "a-48d637879f0471a5",
-            "a-4fb40d5367b621cb"
-          ],
-          "evidence_selection": "explicit_category_source",
-          "rationale": "Belegter Anwendungsbereich der vorhandenen CAPRI-Zuordnung, in die JRC-CSP-Kategorie übertragen."
-        }
-      ],
-      "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
-      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "source_bound_classification_index_v8",
-      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit."
-    }
   ],
   "animal_source_refs": {},
   "status": "recorded"

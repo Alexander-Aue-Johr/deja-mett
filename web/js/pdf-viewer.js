@@ -90,7 +90,7 @@ export class SourceViewer {
     const loading={id,generation:gen,promise:null};this.loadingDocument=loading;
     loading.promise=(async()=>{
      try{const pdf=await this.pdf(id);if(gen!==this.generation||!this.opened)return false;this.pdfDocument=pdf;this.buildPages();return true;}
-     catch(error){if(gen===this.generation&&this.opened)this.host.querySelector('.pdf-pages').innerHTML=`<div class="error-banner"><h2>PDF konnte nicht geladen werden</h2><p>${h(error.message)}</p><p>Das vollständige Projekt über START.bat oder start.py öffnen. Das Original ist im Ordner web/pdf enthalten.</p><button class="btn" data-pdf="close">Schließen</button></div>`;return false;}
+     catch(error){if(gen===this.generation&&this.opened)this.host.querySelector('.pdf-pages').innerHTML=`<div class="error-banner"><h2>PDF konnte nicht geladen werden</h2><p>${h(error.message)}</p><p>Prüfe, ob die verknüpfte Originaldatei im vollständigen Projekt vorhanden ist. Öffne das Projekt über START.bat oder start.py.</p><button class="btn" data-pdf="close">Schließen</button></div>`;return false;}
      finally{if(this.loadingDocument===loading)this.loadingDocument=null;}
     })();
    }

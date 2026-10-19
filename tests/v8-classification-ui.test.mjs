@@ -101,7 +101,7 @@ test('Both views keep every previous filter and expose all four classification s
     for (const field of fields) assert.ok(html.includes(`data-filter="${field}"`), route + ':' + field);
     for (const label of ['CAPRI – Modellkategorien','JRC – Landwirtschaftliche Praktiken','JRC-CSP – Flächen- und Tierkategorien','Eurostat – Tierkategorien']) assert.ok(html.includes(label), label);
     assert.match(html, /data-action="add-rule"/);
-    assert.doesNotMatch(html, /data-class-facets="(?:capri|jrc|jrc_csp)"/, 'Legacy category facets still require choosing a code');
+    for(const scheme of ['capri','jrc','jrc_csp'])assert.match(html,new RegExp('data-class-facets="'+scheme+'"'),'shared context filters can be selected before a code');
     assert.match(html, /data-animal-view="all"/, 'Animal role views can search mentions without selecting an individual class');
   }
 });
@@ -143,10 +143,10 @@ test('Changing a classification code clears only that system’s old facets', ()
   assert.equal(current.rules[0].animal, 'goat');
 });
 
-test('Legacy URLs without a selected code cannot activate hidden facets and malformed JSON does not break filtering', () => {
+test('Code-less context searches remain visible and malformed JSON does not break filtering', () => {
   const hidden = new URLSearchParams({classFacets: JSON.stringify({jrc: {modality: 'prohibition'}}), region: 'NW'});
   const parsed = plain(ui.readFilters(hidden));
-  assert.ok(!parsed.classFacets.jrc);
+  assert.deepEqual(parsed.classFacets.jrc,{modality:['prohibition']});
   const malformed = plain(ui.readFilters(new URLSearchParams({jrc: 'jrc:G24', classFacets: '{bad json', rules: '[invalid'})));
   assert.deepEqual(malformed.classFacets, {});
   assert.deepEqual(malformed.rules, []);
@@ -165,43 +165,56 @@ test('A saved unavailable facet stays visible and removable rather than silently
   assert.equal(ui.ids().length, 19);
 });
 
-test('OANI checkboxes select horse OR camelids and preserve both checked values through the URL',()=>{
+test('Open OANI candidates require explicit open-mapping selection and retain species checkbox OR in the URL',()=>{
   ui.set('measures');change('jrc_csp','jrc-csp:OANI');
+  assert.equal(ui.ids().length,0,'the current review does not promote the old residual-category candidates to established classes');
+  change('contextMapping','open','jrc_csp');
+  const allOpen=ids(ui.ids());assert.ok(allOpen.length>0);
   const html=ui.facets('jrc_csp');
   assert.match(html,/type="checkbox"[^>]*data-class-facet="species"[^>]*value="species:horse"/);
   assert.doesNotMatch(html,/data-class-facet="(?:modality|temporal|exception|logic)"/);
   change('species','species:horse','jrc_csp');const horse=ids(ui.ids());
   change('species','species:camelid','jrc_csp');const combined=ids(ui.ids());
-  const expected=model.filterMeasures(model.prepareCatalogue(input).measures,{jrc_csp:'jrc-csp:OANI',classFacets:{jrc_csp:{species:['species:horse','species:camelid']}}}).map(m=>m.id).sort();
+  const expected=model.filterMeasures(model.prepareCatalogue(input).measures,{jrc_csp:'jrc-csp:OANI',classFacets:{jrc_csp:{contextMapping:['open'],species:['species:horse','species:camelid']}}}).map(m=>m.id).sort();
   assert.deepEqual(combined,expected);assert.ok(combined.length>=horse.length);
   const checked=ui.facets('jrc_csp');
   assert.match(checked,/value="species:horse" checked/);assert.match(checked,/value="species:camelid" checked/);
   ui.write();const restored=plain(ui.readFilters(new URLSearchParams(browserLocation.hash.split('?')[1])));
   assert.deepEqual(restored.classFacets.jrc_csp.species,['species:horse','species:camelid']);
-  clearFacet('jrc_csp','species');assert.equal(ui.ids().length,37); // 14 newly approved contextual/parent OANI references
+  clearFacet('jrc_csp','species');assert.deepEqual(ids(ui.ids()),allOpen,'clearing species restores every currently open candidate');
+  clearFacet('jrc_csp','contextMapping');assert.equal(ui.ids().length,0);
 });
 
 test('F112 offers reviewed material exceptions and checkbox OR narrows the actual measures',()=>{
-  ui.set('measures');change('jrc','jrc:F112');assert.equal(ui.ids().length,23);
+  ui.set('measures');change('jrc','jrc:F112');const allF112=ids(ui.ids());
+  assert.ok(['by-2023-p12','by-2023-p22'].every(mid=>allF112.includes(mid)));
   const html=ui.facets('jrc');
   assert.match(html,/Festmist von Huf- und Klauentieren/);assert.match(html,/Keine dokumentierten Ausnahmen/);
   assert.doesNotMatch(html,/data-class-facet="(?:modality|temporal|logic)"/);
   change('exception','exception:documented:solid_manure_hoof_cloven_dcecbe32','jrc');
-  assert.deepEqual(ids(ui.ids()),['by-2023-p12','by-2023-p22']);
+  const solidManure=ids(ui.ids());assert.deepEqual(solidManure,['by-2023-p12','by-2023-p22']);
   change('exception','exception:reviewed_none','jrc');
-  assert.deepEqual(ids(ui.ids()),['by-2007-z10-2012-2016','by-2007-z20-2012-2016','by-2023-p12','by-2023-p22']);
-  clearFacet('jrc','exception');assert.equal(ui.ids().length,23);
+  const combined=ids(ui.ids());
+  change('exception','exception:documented:solid_manure_hoof_cloven_dcecbe32','jrc',false);
+  const reviewedNone=ids(ui.ids());
+  assert.ok(['by-2007-z10-2012-2016','by-2007-z20-2012-2016'].every(mid=>reviewedNone.includes(mid)));
+  assert.ok(['by-2007-z12-2012','by-2007-z22-2012'].every(mid=>!reviewedNone.includes(mid)));
+  assert.deepEqual(combined,[...new Set([...solidManure,...reviewedNone])].sort(),'checkboxes form the union of their source-bound exception groups');
+  clearFacet('jrc','exception');assert.deepEqual(ids(ui.ids()),allF112);
 });
 
 test('The first JRC subcontrol includes descendants by default and direct mode round-trips',()=>{
   ui.set('measures');change('jrc','jrc:P21X');
-  assert.equal(ui.ids().length,7);
+  const descendants=ids(ui.ids());assert.ok(descendants.length>1);
   const html=ui.facets('jrc');assert.match(html,/data-class-hierarchy="jrc" value="descendants" checked/);
   assert.match(html,/Mit Unterkategorien/);assert.match(html,/Nur direkte Zuordnung/);
-  hierarchy('direct');assert.equal(ui.ids().length,1);
+  const originalDirect=model.prepareCatalogue(input).measures
+    .filter(m=>!['placeholder','external'].includes(m.status)&&model.classificationCodes(m,'jrc').includes('P21X')).map(m=>m.id).sort();
+  hierarchy('direct');assert.deepEqual(ids(ui.ids()),originalDirect);assert.ok(originalDirect.length>0&&originalDirect.length<descendants.length);
+  assert.ok(ui.ids().every(id=>descendants.includes(id)));
   ui.write();const restored=plain(ui.readFilters(new URLSearchParams(browserLocation.hash.split('?')[1])));
   assert.equal(restored.classHierarchy.jrc,'direct');
-  hierarchy('descendants');assert.equal(ui.ids().length,7);
+  hierarchy('descendants');assert.deepEqual(ids(ui.ids()),descendants);
 });
 
 test('New facets filter both matrix axes and clear a hidden focus/pair', () => {
@@ -218,12 +231,13 @@ test('New facets filter both matrix axes and clear a hidden focus/pair', () => {
   assert.deepEqual(columns, ids(ui.ids()));
 });
 
-test('The CSV button exports all 453 unfiltered measures even while a later results page is shown', async () => {
+test('The CSV button exports every unfiltered measure even while a later results page is shown', async () => {
   ui.set('measures'); ui.setPage(2); ui.renderResults();
+  const expected=input.measures.filter(m=>!['placeholder','external'].includes(m.status)).map(m=>m.id).sort();
   assert.match(node('catalogue-results').innerHTML, /data-action="export-csv"/);
-  assert.ok((node('catalogue-results').innerHTML.match(/class="measure-title"/g) || []).length < 453);
+  assert.ok((node('catalogue-results').innerHTML.match(/class="measure-title"/g) || []).length < expected.length);
   click('export-csv');
-  assert.equal(csvCalls.at(-1).length, 453);
+  assert.deepEqual([...csvCalls.at(-1)].sort(),expected);
   assert.deepEqual([...csvCalls.at(-1)].sort(), ids(ui.ids()));
   assert.ok(downloads.at(-1).download.endsWith('.csv'));
   assert.equal(Buffer.from(await blobs.at(-1).arrayBuffer()).subarray(0, 3).toString('hex'), 'efbbbf', 'Check encoded bytes: Blob.text() intentionally removes the BOM');

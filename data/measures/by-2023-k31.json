@@ -27,14 +27,6 @@
       ]
     }
   ],
-  "classification_hints": {
-    "capri": [
-      "ARAB"
-    ],
-    "jrc_practices": [
-      "crop diversification"
-    ]
-  },
   "source_documents": [
     "doc-01"
   ],
@@ -132,7 +124,8 @@
     "req-v5-byc-09fe874fe68d0e7f"
   ],
   "title_source_refs": [
-    "a-004858048e9e0a85"
+    "a-004858048e9e0a85",
+    "a-context-8b8410a1d5c5510ef8"
   ],
   "code_source_refs": [
     "a-004858048e9e0a85"
@@ -142,93 +135,6 @@
     "a-v5-byc-098535c4ccb67e7d",
     "a-v5-byc-63a91d58a476931d",
     "a-v5-byc-b6bb6a5363331fa6"
-  ],
-  "classifications": [
-    {
-      "scheme": "capri",
-      "class_ids": [
-        "capri:regio_row:ARAB"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Ackerland. Die Maßnahme kombiniert jährliche Kulturartendiversifizierung mit einem vorgegebenen Anteil alter Kulturarten.",
-      "evidence_by_class": [
-        {
-          "class_id": "capri:regio_row:ARAB",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-004858048e9e0a85"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
-      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
-      "method": "curated_source_review",
-      "rule_kind": "family",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-004858048e9e0a85"
-      ]
-    },
-    {
-      "scheme": "jrc",
-      "class_ids": [
-        "jrc:R14",
-        "jrc:Z21"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die belegte Verpflichtung: Kulturartendiversifizierung im Betrieb, Erhalt seltener oder lokaler Kulturpflanzen. Die Maßnahme kombiniert jährliche Kulturartendiversifizierung mit einem vorgegebenen Anteil alter Kulturarten.",
-      "evidence_by_class": [
-        {
-          "class_id": "jrc:R14",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-84560a4aa9e69451",
-            "a-004858048e9e0a85"
-          ]
-        },
-        {
-          "class_id": "jrc:Z21",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-004858048e9e0a85"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
-      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
-      "method": "curated_source_review",
-      "rule_kind": "family",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-84560a4aa9e69451",
-        "a-004858048e9e0a85"
-      ]
-    },
-    {
-      "scheme": "jrc_csp",
-      "class_ids": [
-        "jrc-csp:ARAB"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag aus ausdrücklich belegten Flächen- oder Tierkategorien. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet.",
-      "source_refs": [
-        "a-004858048e9e0a85"
-      ],
-      "evidence_by_class": [
-        {
-          "class_id": "jrc-csp:ARAB",
-          "source_refs": [
-            "a-004858048e9e0a85"
-          ],
-          "evidence_selection": "explicit_category_source",
-          "rationale": "Belegter Anwendungsbereich der vorhandenen CAPRI-Zuordnung, in die JRC-CSP-Kategorie übertragen."
-        }
-      ],
-      "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
-      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "source_bound_classification_index_v8",
-      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit."
-    }
   ],
   "animal_source_refs": {},
   "status": "recorded"

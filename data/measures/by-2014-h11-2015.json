@@ -26,12 +26,6 @@
       ]
     }
   ],
-  "classification_hints": {
-    "capri": [
-      "ARAB"
-    ],
-    "jrc_practices": []
-  },
   "source_documents": [
     "doc-04"
   ],
@@ -119,114 +113,14 @@
     "req-v5-byh-2015-vnp-arable-table"
   ],
   "title_source_refs": [
-    "a-4f38a1c257fabc05"
+    "a-4f38a1c257fabc05",
+    "a-context-doc04-main-arable"
   ],
   "code_source_refs": [
     "a-67c65774bb978985"
   ],
   "summary_source_refs": [
     "a-4f38a1c257fabc05"
-  ],
-  "classifications": [
-    {
-      "scheme": "capri",
-      "class_ids": [
-        "capri:regio_row:ARAB",
-        "capri:regio_row:CERE"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Ackerland. Die extensive Ackernutzung enthält Beschränkungen bestimmter Kulturen und eine Bewirtschaftungsruhe zum Arten- beziehungsweise Feldvogelschutz; verbotene Kulturen werden nicht als CAPRI-Aktivitäten eingetragen. V9: Mindestens zwei Winterungen (Getreide) im Verpflichtungszeitraum sind ausdrücklich vorgeschrieben; der Kulturbezug geht über eine optionale Obergrenze oder allgemeine Erwähnung hinaus.",
-      "evidence_by_class": [
-        {
-          "class_id": "capri:regio_row:ARAB",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-4f38a1c257fabc05"
-          ]
-        },
-        {
-          "class_id": "capri:regio_row:CERE",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-2e5713daf446f3d7"
-          ],
-          "rationale": "Mindestens zwei Winterungen (Getreide) im Verpflichtungszeitraum sind ausdrücklich vorgeschrieben; der Kulturbezug geht über eine optionale Obergrenze oder allgemeine Erwähnung hinaus."
-        }
-      ],
-      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
-      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
-      "method": "curated_source_review",
-      "rule_kind": "family",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-4f38a1c257fabc05",
-        "a-2e5713daf446f3d7"
-      ]
-    },
-    {
-      "scheme": "jrc",
-      "class_ids": [
-        "jrc:R18",
-        "jrc:Z16"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die belegte Verpflichtung: Verzicht auf bestimmte Kulturarten, Zeitliche Bewirtschaftungsbeschränkungen zum Wildtierschutz. Die extensive Ackernutzung enthält Beschränkungen bestimmter Kulturen und eine Bewirtschaftungsruhe zum Arten- beziehungsweise Feldvogelschutz; verbotene Kulturen werden nicht als CAPRI-Aktivitäten eingetragen.",
-      "evidence_by_class": [
-        {
-          "class_id": "jrc:R18",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-2e5713daf446f3d7",
-            "a-4f38a1c257fabc05"
-          ]
-        },
-        {
-          "class_id": "jrc:Z16",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-a5e1db0150cb4cfb",
-            "a-4f38a1c257fabc05"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
-      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
-      "method": "curated_source_review",
-      "rule_kind": "family",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-2e5713daf446f3d7",
-        "a-4f38a1c257fabc05",
-        "a-a5e1db0150cb4cfb"
-      ]
-    },
-    {
-      "scheme": "jrc_csp",
-      "class_ids": [
-        "jrc-csp:ARAB"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag aus ausdrücklich belegten Flächen- oder Tierkategorien. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet.",
-      "source_refs": [
-        "a-2e5713daf446f3d7",
-        "a-4f38a1c257fabc05"
-      ],
-      "evidence_by_class": [
-        {
-          "class_id": "jrc-csp:ARAB",
-          "source_refs": [
-            "a-2e5713daf446f3d7",
-            "a-4f38a1c257fabc05"
-          ],
-          "evidence_selection": "explicit_category_source",
-          "rationale": "Belegter Anwendungsbereich der vorhandenen CAPRI-Zuordnung, in die JRC-CSP-Kategorie übertragen."
-        }
-      ],
-      "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
-      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "source_bound_classification_index_v8",
-      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit."
-    }
   ],
   "animal_source_refs": {},
   "status": "recorded"

@@ -1,178 +1,373 @@
-# Klassifikationen und Facetten in V8
+# Klassifikationen und gemeinsame Kontextfacetten
 
-## Ziel und Grundentscheidung
+## Verbindlicher Datenbestand und Quellenumfang
 
-Ein Klassifikationscode soll den fachlichen Bezug einer Maßnahme oder einer ihrer Auflagen auffindbar machen. Die Modalität und die konkreten Bedingungen der Aussage bleiben dabei erhalten. Eine untersagte Nachsaat kann dadurch unter dem Nachsaatcode erscheinen, ohne als verpflichtende Nachsaat ausgegeben zu werden.
+Alle Klassifikationszuordnungen stehen in
+[`data/classification_assertions.json`](../data/classification_assertions.json).
+Eine Assertion verbindet **eine Klasse mit einer belegten Aussage** und ihrem
+fachlichen Kontext. Die Maßnahmen-Dateien enthalten keine parallel gepflegten
+`classifications` oder `classification_hints`. Die strukturierten Fakten,
+Regelbäume und Auflagentexte bleiben in
+[`data/requirements.json`](../data/requirements.json) maßgeblich.
 
-V8 ergänzt dafür die bestehenden Hauptzuordnungen um einen separaten, beleggebundenen Zuordnungsindex. Die strukturierten Fakten und Regeln bleiben in [`data/requirements.json`](../data/requirements.json) die maßgebliche Quelle. Der neue Index unter [`data/classification_assertions.json`](../data/classification_assertions.json) verweist darauf und enthält nur die zusätzlich erforderlichen Klassifikations- und Suchbezüge.
+Der Zuordnungsindex hat `schema_version: "2.0.0"` und
+`context_model_version: "1.0.0"`. Das gemeinsame Modell gilt für alle vier
+Systeme. Es ersetzt das ausschließlich tierbezogene `animal_context`; alte
+Such-URLs werden beim Lesen auf die gemeinsamen Facetten normalisiert.
+Katalogschema, Anwendungsversion, Maßnahmenfassung und Taxonomiestand sind davon
+unabhängig. Der bestehende Dateiname dieser Dokumentation bleibt für Links erhalten.
 
-## Die drei Systeme
+Das Quellenverzeichnis umfasst **18 Maßnahmen-Original-PDFs mit 306 physischen
+Seiten**. Der aktuelle Quellenzugang und die tatsächlich gelesenen beziehungsweise
+visuell geprüften Seiten stehen in
+[`data/classification_review.json`](../data/classification_review.json).
+Gespeicherte Zitate, Textzeilen und Markierungen ermöglichen eine strukturierte
+Beleg- und Plausibilitätsprüfung; eine vollständige Originalprüfung erfordert
+zusätzlich die passende PDF-Fassung einschließlich unmarkierter Absätze,
+Tabellenköpfe, Fußnoten und Seitenlayouts. Frühere PDF-Prüfmetadaten werden durch
+einen neuen Katalogbau nicht bestätigt. Der erzeugte Abdeckungsstand hält
+Quellenlektüre, Modellprüfung und offene Fragen getrennt.
 
-| Name in der Oberfläche | Gespeichertes `scheme` | Beispiel einer vollständigen Klassen-ID |
+## Vier getrennte Taxonomien
+
+| Oberfläche | `scheme` | Vollständige Klassen-ID, Beispiel |
 | --- | --- | --- |
-| **CAPRI – Modellkategorien** | `capri` | `capri:landuse_aggregate:GRAS` |
-| **JRC – Landwirtschaftliche Praktiken** | `jrc` | `jrc:G24` |
-| **JRC-CSP – Flächen- und Tierkategorien** | `jrc_csp` | `jrc-csp:GRAS` |
+| CAPRI – Modellkategorien | `capri` | `capri:landuse_aggregate:GRAS` |
+| JRC – Landwirtschaftliche Praktiken | `jrc` | `jrc:G24` |
+| JRC-CSP – Flächen- und Tierkategorien | `jrc_csp` | `jrc-csp:GRAS` |
+| Eurostat – Tierkategorien | `eurostat_animals` | `eurostat:animals:A2000` |
 
-Die vollständigen IDs erhalten den Namensraum. In Auswahlfeldern, Gruppenüberschriften und der CSV erscheinen die kurzen Codes wie `GRAS` oder `G24`. CAPRI und JRC-CSP bleiben trotz teilweise gleicher Kurzzeichen eigenständige Systeme.
+Vollständige IDs bewahren den Namensraum. Gleiche Kurzzeichen verbinden weder
+Klassenbedeutungen noch Hierarchien. Die offiziellen Codes und ihre fixierten
+Quellen bleiben erhalten; Suchaliase begründen keine Zuordnung. Eine Hierarchie
+wird nur aus ausdrücklich gespeicherten Taxonomiebeziehungen gelesen.
 
-Die 14 importierten JRC-CSP-Codes sind `ARAB`, `GRAS`, `ORCH`, `VINE`, `OLIV`, `OPRM`, `HORT`, `DCOW`, `OCAT`, `OANI`, `SHGT`, `PIGS`, `HENS` und `OPOU`. Die unveränderte beigefügte Datei ist unter [`docs/sources/jrc_csp.json`](sources/jrc_csp.json) enthalten. Das aufbereitete Vokabular und seine Metadaten stehen unter `jrc_csp` und `jrc_csp_metadata` in [`data/vocabularies.json`](../data/vocabularies.json).
+Die JRC-CSP-Liste enthält die 14 unveränderten Codes `ARAB`, `GRAS`, `ORCH`,
+`VINE`, `OLIV`, `OPRM`, `HORT`, `DCOW`, `OCAT`, `OANI`, `SHGT`, `PIGS`, `HENS`
+und `OPOU`. Ihre mitgelieferte Quelle ist
+[`docs/sources/jrc_csp.json`](sources/jrc_csp.json); Vokabular und Herkunft stehen
+in [`data/vocabularies.json`](../data/vocabularies.json). Der breite Alias GV/RGV
+wird nicht auf alle möglicherweise enthaltenen Tierkategorien aufgelöst.
+Eurostat verwendet die fixierte Codeliste ANIMALS 7.0; ihre Abgrenzungen stehen
+unter [Eurostat-Quellen](sources/EUROSTAT_ANIMALS_QUELLEN.md).
 
-Die Quellenangaben der Liste nennen die Datei *CSPs Farm practices*, Version 3 vom 23.09.2025, mit dem Arbeitsblatt *GAMS format* sowie die methodischen Abschnitte des Berichts JRC133862. Downloadseite, Bericht, Herkunftsdatei und Prüfsumme bleiben gespeichert. Die ursprünglichen Aliase werden ebenfalls bewahrt, gelten aber nicht als automatische fachliche Zuordnungsregeln. Insbesondere rechtfertigt der breite Alias GV/RGV keine pauschale Zuordnung aller darin möglichen Tierkategorien.
+## Kanonische Aussage und bestehende Referenzen
 
-Die bisherigen JRC-Codes bleiben unverändert. `G24` und `G2X` werden als offizielle Codes in die bisher verwendete Teilmenge aufgenommen. Bedeutung, Verfahren oder einzelne Tätigkeiten bilden zusätzliche Facetten; dafür werden keine neuen JRC-Unterklassen erfunden.
+| Feld der Assertion | Aufgabe |
+| --- | --- |
+| `id`, `scheme`, `class_id` | Stabile Aussage-ID, System und tatsächlich geprüfte Klasse oder offener Bezug ohne Klasse |
+| `relation` | `practice_reference` für JRC, `category_assignment` für CAPRI/JRC-CSP, `animal_reference` für Eurostat |
+| `measure_ids` | Ausdrücklich zugeordnete Maßnahmenfassungen; zusätzliche belegte Vererbung entsteht beim Build |
+| `requirement_id`, `fact_id` | Vorhandene Auflage und primärer Fakt, soweit die Aussage dort gespeichert ist |
+| `facet_fact_ids` | Weitere ausdrücklich mit demselben Fakt verknüpfte Fakten |
+| `rule_context` | Vorhandene Regel-ID mit Zweig, Negation und Alternativenbezug |
+| `facet_terms` | Belegte Suchbegriffe in festen Rollen: Tätigkeit, Verfahren, Tierart, Gegenstand, Ausnahme |
+| `source_refs` | Tatsächliche Annotationen derselben Aussage mit Dokument, physischer Seite und Textbeleg |
+| `context` | Gemeinsame unabhängige Kontext- und Prüfdimensionen |
+| `rationale`, `status` | Fachliche Begründung und redaktioneller Zuordnungsstatus; kein Ersatz für die getrennten Reviewfelder |
 
-## Hauptzuordnung und Auflagenbezug
+Ein Titel, ein Fördergegenstand oder eine Prämienzeile braucht keinen künstlichen
+Fakt. Die Assertion muss dann auf die entsprechenden Quellenverweise der
+Maßnahme zeigen und ihre Bedeutung in `context.meaning` ausdrücklich nennen.
+Ein Absatz mit mehreren Aussagen wird nicht allein wegen gemeinsamer
+`requirement_id` zu einem einzigen Belegbündel.
 
-Die `classifications` einer Maßnahmenfassung bleiben die bisherigen Hauptzuordnungen mit Status, Begründung, Klassencodes und Quellen. JRC-CSP ergänzt einen eigenen Eintrag in derselben Struktur. Die neuen Belegzuordnungen werden separat gespeichert:
+Die Zahlen, Einheiten, Fristen und Regelbäume werden nicht im Kontext wiederholt.
+`facet_fact_ids` dürfen nur aus dem gespeicherten sachlichen Zusammenhang stammen,
+etwa einer Frist zur Tätigkeit oder einer Bedingung in derselben Regel.
+Gemeinsames Auftreten irgendwo in einer Maßnahme genügt nicht.
 
-- `practice_reference` kennzeichnet einen JRC-Praxisbezug in einer konkreten Aussage.
-- `category_assignment` kennzeichnet einen Bezug zu einer CAPRI- oder JRC-CSP-Kategorie.
+## Gemeinsames Kontextmodell
 
-Die Codesuche und der CSV-Export verwenden die Vereinigung der gültigen Bezüge und der Hauptzuordnungen. Zusätzliche Klassifikationsfacetten können nur von einem Belegbündel erfüllt werden, das diese Eigenschaften tatsächlich enthält. Eine bloße Hauptzuordnung ohne verknüpfte Einzelaussage erzeugt keine erfundenen Modalitäten, Methoden, Zahlen oder Termine.
+### Herkunft und Anwendbarkeit
 
-Die Detailansicht führt Hauptzuordnungen und facettierte Bezüge getrennt auf. Ein aufgeklappter Bezug zeigt die konkrete Aussage, ihre Eigenschaften und ihre Fundstellen. Bei einer verknüpften Auflage bleibt erkennbar, ob diese zur Maßnahme selbst, zu ihrem unmittelbaren Parent oder zu einer anderen vorhandenen Geltungsbereichsgruppe gehört. PDF-, JSON- und Auflagenverweise führen zum jeweiligen Originaldatensatz. Die neue Zuordnung ändert keinen bestehenden Auflagenreiter und erzeugt keine zusätzliche Vererbung.
+Die Herkunft gehört zur **Aussage für eine bestimmte Maßnahmenfassung**.
+Sie wird beim Build aus `requirement_applicability`, tatsächlichen
+Maßnahmenbeziehungen und Quellenverweisen berechnet. Sie steht nicht als
+redundante Vererbungsangabe an jeder kanonischen Assertion.
 
-## Ein Beispiel aus dem Bestand: Nachsaatverbot
+| Abgeleitete Herkunft `origin` | Fachliche Bedeutung |
+| --- | --- |
+| `measure` | Eigene Auflage, Titel, Fördergegenstand oder andere tatsächlich maßnahmeneigene Angabe |
+| `direct_parent` | Aussage der unmittelbar übergeordneten Basismaßnahme, mit anwendbarer Auflagenverknüpfung |
+| `ancestor` | Aussage eines weiter entfernten Maßnahmen-Vorfahren mit nachvollziehbarer Vererbungskette |
+| `shared_rule` | Allgemeine oder gemeinsame Vorschrift beziehungsweise übergeordneter Quellenabschnitt |
+| `linked_source` | Eigenständiger Beleg aus einer verknüpften Anlage oder Definition |
+| `unresolved` | Herkunft oder erforderliche Verknüpfung nicht hinreichend geklärt |
 
-Die Auflage `req-73059b7e71ea2cd7` enthält den Beleg „Verzicht auf Nachsaat und Pflegeumbruch“. Der zugehörige Nachsaatfakt speichert bereits `modality: "prohibition"` und `operator: "prohibited"`.
+Ein `source_parent` in einer alten Auflagenzuordnung bezeichnet eine
+Quellenüberschrift. Daraus entsteht `shared_rule`, kein direkter
+**Maßnahmen-Parent**. Für Letzteren werden eine konkrete `parent_measure_id`,
+dieselbe tatsächlich verknüpfte Auflage und eine dokumentierte gerichtete
+Beziehung `requires`, `extends` oder `modifies` benötigt. Der Build kontrolliert
+Förderperiode und Dokumentfassung. Bloße Kombinierbarkeit, ähnliche Maßnahmencodes
+und taxonomische Oberklassen begründen keine Maßnahmenvererbung.
 
-Der folgende gekürzte Eintrag aus dem neuen Index verweist auf diesen Fakt:
+`origin_measure_id` und `inheritance_path` machen die Ursprungsmaßnahme und den
+Pfad nachvollziehbar. Eine beim Parent allgemeine Vorschrift bleibt beim Kind
+allgemein. Weitergabe wird nur entlang vorhandener, passender
+Auflagenverknüpfungen abgeleitet; eine Beziehung allein verteilt keine weiteren
+Aussagen. Die projektierten Eigentümer im Kontextindex sind im Browser maßgeblich.
 
-```json
-{
-  "id": "cla-2839112821b8d4b4",
-  "scheme": "jrc",
-  "class_id": "jrc:G24",
-  "relation": "practice_reference",
-  "measure_ids": [
-    "nw-2023-vns-5121",
-    "nw-2023-vns-5122",
-    "nw-2023-vns-5123",
-    "nw-2023-vns-5124"
-  ],
-  "requirement_id": "req-73059b7e71ea2cd7",
-  "fact_id": "fact-6811783ca9da4e75",
-  "facet_fact_ids": [],
-  "facet_terms": {
-    "action": [
-      { "id": "action:resow", "label": "Nachsäen" }
-    ]
-  },
-  "rule_context": [],
-  "source_refs": ["fact-a-6cf15a48396cc4d0"],
-  "status": "proposed"
-}
+Die unabhängige Dimension `applicability` unterscheidet `applicable`,
+`conditional`, `not_applicable` und `unresolved`. Einzelfakt-Grenzen wie
+`applies_to.measure_codes` werden am konkreten Maßnahmenbezug geprüft. Eine
+kanonische Ergänzung `context.applicability` kann eine offene, bedingte oder
+nicht anwendbare Aussage kennzeichnen; sie kann eine fehlende oder ausgeschlossene
+Quellenverknüpfung nicht in eine anwendbare verwandeln. Dokumente außerhalb der
+ausdrücklichen `source_documents` einer Maßnahmenfassung oder ihres
+Vererbungspfads halten die Anwendbarkeit offen; eine Direktzuordnung überstimmt
+diese Fassungsgrenze nicht.
+
+Eine allgemeine Auflage kann formal für das Programm gelten und zugleich einen
+bedingten Sachverhalt auf einzelnen Flächen regeln. Dann bleiben beispielsweise
+`origin: shared_rule`, `scope: plot` und `applicability: conditional` getrennt.
+Daraus folgt keine Behauptung über die tatsächlichen Flächen einzelner Betriebe.
+
+### Fachliche Rolle
+
+`context.role` bezeichnet die Funktion der Nennung innerhalb der Aussage.
+
+| Wert | Bedeutung |
+| --- | --- |
+| `funding_object` | Fördergegenstand |
+| `management` | Konkret geregelte Bewirtschaftung oder Tätigkeit |
+| `stocking_requirement` | Besatz- oder Teilnahmevoraussetzung |
+| `eligible_land_use` | Förderfähige Nutzungsart oder konkreter Nutzcode |
+| `payment_variant` | Optionale Prämien- oder Zusatzvariante |
+| `calculation` | Umrechnung oder Berechnung |
+| `input_origin` | Herkunft eines Betriebsmittels, etwa eines Düngemittels |
+| `conservation_target` | Naturschutz-Zielart oder Nutznießer |
+| `definition` | Definierender Zusammenhang oder Beispiel |
+| `incidental` | Beiläufige Erwähnung |
+| `other` | Sonstiger oder noch ungeklärter Bezug |
+
+Die Zuordnung der Rolle hängt vom konkreten Beleg ab. Ein Schaf im Nutzcodekatalog,
+im Haltungsminimum und als Herkunft eines Misttyps hat drei verschiedene Rollen.
+
+### Bedeutung und fachlicher Geltungsbereich
+
+`context.meaning` wird ohne abweichende Kontextangabe aus dem primären
+`fact.modality` gelesen. Zulässig sind:
+
+| Wert | Bedeutung |
+| --- | --- |
+| `obligation` | Vorgeschrieben |
+| `permission` | Ausdrücklich erlaubt |
+| `prohibition` | Verboten |
+| `condition` | Voraussetzung |
+| `consequence` | Folge einer Regel |
+| `exception` | Ausnahme |
+| `eligibility` | Förderfähig |
+| `eligibility_exclusion` | Von der Förderung ausgeschlossen |
+| `description` | Beschreibend erwähnt |
+| `definition` | Definierend beschrieben |
+| `example` | Beispiel |
+| `not_excluded` | Lediglich nicht ausgeschlossen |
+
+`consequence` und `definition` erhalten wiederkehrende, bereits typisierte
+Regelfolgen und Begriffsbestimmungen. Sie sind keine positiven Bewirtschaftungs-
+oder Haltungsnachweise. `not_excluded` wird nur für einen ausdrücklich belegten
+entsprechenden Quellenzusammenhang verwendet. Ein fehlendes Verbot wird weder zu
+diesem Beleg noch zu `permission` umgedeutet.
+
+`context.scope` unterscheidet `measure` (gesamte Maßnahme), `branch`
+(Betriebszweig), `plot` (Einzelfläche), `variant` (bestimmte Variante),
+`land_use` (einzelne Nutzungsart oder Nutzcode), `option` (Zusatzoption),
+`general` (allgemeiner Regelungsbereich) und `unknown`. Eine Anlage ist eine
+Herkunft und kein zusätzlicher räumlicher Geltungsbereich.
+
+### Position, Bedingungen und Nutzcodes
+
+Die projektierten `position` und `positions` unterscheiden `requirement`, `fact`,
+`alternative`, `condition` und `exception`. Sie verwenden den primären Fakt und
+dessen `rule_context`. Eine präzisierende `context.position` ist für einen
+belegten Teilzusammenhang zulässig, der im vorhandenen Regelbaum noch nicht
+vollständig repräsentiert ist. `conditional` kennzeichnet zusätzlich einen
+belegten bedingten Zusammenhang. Begründung und Originalverweise bleiben nötig;
+ein neuer Regelbaum wird dafür nicht im Kontext angelegt.
+
+Ein mathematisches `any` in einer Zahlungs- oder Ausnahmeregel ist nicht
+automatisch eine fachliche Bewirtschaftungsalternative. Eine ausdrücklich
+geprüfte andere `context.position` unterdrückt diese automatische Deutung;
+sämtliche AST-Vorkommen bleiben in `rule_context` erhalten. Ein ausdrücklich
+geprüftes `conditional: false` wird ebenfalls berücksichtigt. Ein Beispiel ist
+F26 mit jährlicher Vollmahd, für das die Mahdaussetzung anderer EA-Stufen
+ausgeschlossen ist.
+
+`land_use_codes` wird beim Build aus den **Quellen derselben Assertion und ihrer
+Fakten** erzeugt. Ausdrücklich genannte `NC`-/Nutzcode-Tokens sind so strukturiert
+auffindbar. Bereiche bleiben Bereiche, etwa `441–443`. Das Suchtoken behauptet
+keine positive Klassenzuordnung für jede Option einer Liste; die Fundstelle zeigt
+die konkrete Zeile beziehungsweise Liste. Ein allgemeines Label „Nutzungsart“
+ersetzt den belegten Code nicht.
+
+### Evidenz, Abbildungsqualität und Prüfung
+
+| Dimension | Kontrollierte Werte |
+| --- | --- |
+| `evidence_kind` | `explicit_mention`, `verified_synonym`, `justified_inference`, `linked_context`, `uncertain_mapping` |
+| `mapping_status` | `exact`, `qualified`, `unmapped`, `open` |
+| `review.source` | `unreviewed`, `retained_excerpt`, `pdf_text`, `pdf_text_and_layout`, `missing`, `unreadable` |
+| `review.taxonomy` | `unreviewed`, `machine_reviewed`, `human_reviewed`, `open` |
+| `review.human` | `not_reviewed`, `approved`, `rejected` |
+
+Ausdrückliche Nennung, geprüftes Synonym, begründete Ableitung, verknüpfter Kontext
+und unsichere Abbildung sind verschiedene Evidenzarten. `exact` benennt die
+geprüfte taxonomische Passung des Belegs; es behauptet keine ausdrückliche Nennung
+des Klassifikationscodes im Förder-PDF. `qualified` bewahrt eine erklärte
+Bedeutungsgrenze. `unmapped` erfordert `class_id: null`. `open` darf einen
+Kandidaten oder `null` enthalten. Für `qualified`, `unmapped` und `open` ist
+`qualification` erforderlich.
+
+`retained_excerpt` bedeutet Prüfung des gespeicherten Quellenauszugs, keine neue
+Original-PDF-Prüfung. Für `pdf_text` und `pdf_text_and_layout` kontrolliert die
+Integritätsprüfung zusätzlich den aktuellen Dokumentprüfstand und die
+abgedeckten physischen Seiten. Eine maschinell geprüfte taxonomische Passung ist
+keine menschliche Freigabe. Menschliche Prüfung oder Freigabe erfordert die
+Identität der tatsächlich prüfenden Person in `human_reviewer`; alte
+redaktionelle Werte wie `mapped-verified` reichen dafür nicht aus.
+
+## Sichtbare Maßnahmenlabels
+
+Die Voreinstellung **Prägende Zuordnungen** verlangt gleichzeitig passende
+Herkunft und fachlich prägende Bedeutung. Angezeigt werden belegte
+Fördergegenstände, verbindliche Bewirtschaftung, konkrete Besatzanforderungen
+und ausdrücklich geregelte Bewirtschaftungsalternativen aus der Maßnahme selbst
+oder ihrem anwendbaren direkten Parent. Eine prägende Flächennutzung kann auf
+Einzelflächen geregelt sein. Eine als eigene Maßnahme dargestellte Zusatzleistung
+wird aus ihrer eigenen Perspektive beurteilt.
+
+Gemeinsame Vorschriften, weitere Vorfahren, bloße Nutzcode-Optionen, optionale
+Prämienvarianten, Berechnungen, Betriebsmittelherkunft, Beispiele, bloße
+Nichtausschlüsse sowie offene Zuordnungen gehören nicht zur Standardauswahl.
+Naturschutzbezüge bleiben als solche bezeichnet und erscheinen nicht als
+unmarkierte Tierhaltung.
+
+Ein Verbot einer positiven Tierkategorie wird als Verbot erhalten und nicht als
+positives Standardlabel ausgegeben. Bei JRC kann ein Verzicht dagegen die
+Klassendefinition erfüllen. Die konkrete Prüfung erfolgt in
+[`tools/classification_context.py`](../tools/classification_context.py) anhand
+expliziter Klassen-IDs und ihrer dokumentierten Bedeutung. Diese Liste ist eine
+Darstellungsregel nach der Quellen- und Passungsprüfung; sie erzeugt kein Mapping.
+So kann Düngeverzicht eine passende Verzichtsklasse charakterisieren, während
+ein Nachsaatverbot unter `jrc:G24` ein gekennzeichneter Detailbezug bleibt.
+
+Das Popover **Klassifikationslabels** bietet unabhängige Mehrfachauswahl für
+Systeme, Herkunft und die Gruppen prägende Zuordnungen, Nutzungsarten/Nutzcodes,
+optionale Varianten, Berechnungen, Betriebsmittelherkunft, Naturschutz, weitere
+Regeln/Erwähnungen sowie offene Zuordnungen. **Prägende Zuordnungen** und
+**Zurücksetzen** stellen die Voreinstellung wieder her. Individuelle Auswahl
+bleibt bis zu einer bewussten Änderung lokal unter
+`deja-mett.classification-labels` gespeichert.
+
+Die Klasse erscheint einmal, wenn mindestens eine vollständige Aussage zur
+Darstellungsauswahl passt. Unter den passenden Belegen hat die eigene Maßnahme
+Vorrang vor dem direkten Parent und weiteren Herkünften. PDF-, JSON- und
+Taxonomieaktionen verwenden genau diesen ausgewählten Beleg. Herkunft,
+Alternative, Verbot und sonstige Einschränkung bleiben sichtbar beziehungsweise
+im Tooltip nachvollziehbar. Die vollständigen Aussagen bleiben in den Details.
+
+## Suche, URL, Matrix und CSV
+
+Die Labelauswahl ist **Darstellung**, die Klassifikationssuche verändert die
+**Maßnahmenmenge**. Beide Zustände werden getrennt gespeichert. Das Umschalten
+der Labels ändert keine Trefferzahl, Filter-URL, Matrixachse oder CSV-Auswahl.
+
+Die fachliche Suche bietet dieselben Kontextdimensionen für alle vier Systeme.
+Zusätzlich können belegte Tätigkeit, Verfahren, Gegenstand, Tierart, Menge,
+Termin oder Häufigkeit aus dem referenzierten Faktbündel gesucht werden.
+Mehrere Werte eines Feldes gelten als ODER, verschiedene Felder desselben
+Systems müssen gemeinsam von **derselben Assertion** erfüllt sein. Eine
+ausdrückliche Schaf-Erlaubnis und ein anderes Rinderverbot ergeben keinen Treffer
+für „Schaf und Verbot“. Verschiedene Systeme dürfen von verschiedenen passenden
+Aussagen derselben Maßnahme erfüllt werden.
+
+Offene Kandidaten können über den Abbildungsstatus ausdrücklich gesucht werden;
+sie sind keine bestätigten Codezuordnungen. Nicht anwendbare Aussagen erfordern
+eine entsprechende ausdrückliche Suchauswahl. Die vorhandenen Mengen-/Termin-
+und UND/ODER-Bedingungen bleiben verfügbar. Optionen berücksichtigen die übrigen
+Filter; gespeicherte Werte ohne aktuelle Treffer bleiben entfernbar. Alte
+Tierkontext-URL-Werte werden in den gemeinsamen Vertrag übersetzt.
+
+Die CSV enthält je Maßnahmenfassung eine Zeile mit ID, Titel, Bundesland,
+Förderperiode, Code, Programm, Dokumentfassung und vier getrennten Codespalten.
+Die Codeübersicht stammt aus dem aktuellen belegten Aussagenbestand; es wird
+keine zweite kanonische Hauptzuordnung hinzugenommen. Sie ist unabhängig von der
+Sichtbarkeit der Labels. Vier zusätzliche Kontext-/Belegspalten erläutern
+die Aussagen je System mit deutscher Rollen-, Bedeutungs- und Herkunftsangabe
+sowie konkreten Quellenreferenzen. So bleibt ein ausdrücklich verbotener
+Tierbezug auch im Export als Verbot erkennbar. Offene Kandidaten und nicht anwendbare
+Zuordnungen werden nicht als reguläre Codes exportiert. Exportiert wird die
+vollständige gefilterte Maßnahmenmenge vor der Seitennavigation.
+Sehr lange Kontextzellen werden ohne abgeschnittene Belege auf klar benannte
+Fortsetzungsspalten verteilt; die Maßnahmenfassung behält genau eine CSV-Zeile.
+
+## Build, Validierung und Pflege
+
+| Datei oder erzeugtes Feld | Zuständigkeit |
+| --- | --- |
+| `data/classification_assertions.json` | Einziger kanonischer Bestand der Klassifikationsaussagen mit `context` |
+| `data/requirement_applicability.json` | Tatsächliche Zuordnung eigener, geerbter und gemeinsamer Auflagen |
+| `data/classification_review.json` | Aktueller Quellenzugang, benannte Grenzen und offene Fälle |
+| `tools/classification_context.py` | Gemeinsames Modell, Herleitung der Herkunft, Nutzcodes und Labelpolitik |
+| `tools/validate_classification_assertions.py` | Aussage-, Fakt-, Regel- und Quellenintegrität |
+| `tools/validate_classification_review.py` | Prüfung des Quellenstands und Erzeugung der Abdeckung |
+| `schema/catalog.schema.json` | Kontrollierte Werte und gemeinsamer Strukturvertrag |
+| `classification_context_index.by_measure[measure_id][assertion_id]` | Erzeugter Kontext pro Maßnahmenfassung mit Vererbungspfad und Darstellungspolitik |
+| `classification_context_index.fact_terms[assertion_id]` | Sparsam erzeugte, fehlende Tätigkeitsfacetten aus dem eigenen Hauptfakt |
+| `measure.classifications` im Browserkatalog | Erzeugte kompatible Klassenübersicht mit Belegauswahl; keine Bearbeitungsquelle |
+| `classification_coverage` | Erzeugte Abdeckung jeder Maßnahmenfassung und jedes tatsächlich referenzierten Dokuments |
+| `web/js/classification-context.js` | Gemeinsame deutsche Facetten und Darstellung der Kontexte |
+| `web/js/classification-labels.js` | Gespeicherte Labelauswahl, Deduplizierung und Auswahl des passenden Belegs |
+| `web/js/classification-model.js` | Aussagegebundene Suche, Optionen und gemeinsame Filterlogik |
+
+Der Katalogbau löst zunächst Beziehungen auf, erzeugt den Kontextindex samt
+kompatibler Klassenübersichten, dann Quellenrückverweise und schließlich die
+Dokument-/Maßnahmenabdeckung. Die Validierung berechnet die Projektionen erneut
+und erkennt abweichende oder veraltete Zuordnungen. Für Vererbung werden keine
+umfangreichen Listen in den kanonischen Bestand geschrieben.
+Aktuelle Annotations-, Auflagen- und Klassifikationsstatistiken werden ebenfalls
+beim Build aus dem tatsächlichen Bestand berechnet. Kanonische
+`measure_ids`-Mitgliedschaften und zusätzlich erzeugte Vererbungseinträge bleiben
+getrennte Zählgrößen; aus `metadata.json` wurden die entsprechenden Doppelwerte
+entfernt.
+
+Der erzeugte Kontextindex verwendet die **Projektionsversion 1.1.0**.
+Fehlende Tätigkeitsfacetten stammen ausschließlich aus dem jeweiligen Hauptfakt
+vom Typ `action` und werden mit dem vorhandenen Helfer `fact_terms` gebildet.
+Ausdrücklich gepflegte `facet_terms` haben Vorrang. Dadurch ist beispielsweise
+ein belegtes Mulchverbot unter „Mulchen“ auffindbar, ohne es zu Mahd umzudeuten.
+Die Begriffe werden einmal je Aussage erzeugt; Tierarten, Ausnahmen, Klassen
+und Quellen werden dabei nicht ergänzt. Der kanonische Kontext bleibt Version
+1.0.0. Als nicht anwendbar projizierte Aussagen bleiben in den Details und in
+einer ausdrücklich entsprechend eingeschränkten Suche erreichbar.
+
+`classification_coverage` erfasst alle vorhandenen Maßnahmenfassungen und
+Dokumente, ihre tatsächlich verwendeten Referenzen und die belegte Prüfart.
+Eine vollständige Referenzabdeckung ist keine vollständige PDF-Prüfung. Der
+aktuelle Prüfstand ist ein einzelner veränderbarer Bestand. Frühere Entscheidungen
+bleiben in Git; es werden keine Vorher-/Nachher-Archive oder `*_history`-Felder
+angelegt. Ein normaler Build führt keine neue Quellenlektüre und keine
+menschliche Freigabe aus.
+
+Im vollständigen Projekt mit seinen Originaldateien:
+
+```sh
+python -m tools.build_catalog --check --verify-pdfs
+python -m tools.build_catalog --verify-pdfs
+python -m unittest discover -s tests
+npm test
 ```
 
-Der Eintrag wiederholt die Modalität nicht. Die Filterengine liest sie aus dem referenzierten Fakt. Die Auswahl **JRC → G24 → Bedeutung der Aussage: Verbot** findet damit den belegten Zusammenhang. Ohne weitere Einschränkungen ergeben sich im aktuellen Katalog **19 Maßnahmenfassungen**; zusätzliche Länder-, Perioden-, Prämien- oder Bedingungsfilter können diese Auswahl weiter verkleinern.
+`--check` verändert den Browserkatalog nicht. Fehlende Original-PDFs werden bereits
+bei der normalen Integritätsprüfung gemeldet; `--verify-pdfs` kontrolliert
+zusätzlich ihre SHA-256-Prüfsummen. Fehlende Originale blockieren einen regulären vollständigen Build. Modell- und
+Referenztests ersetzen die Prüfung tatsächlich verfügbarer Originalquellen nicht.
 
-Manche dieser Belege enthalten zusätzlich einen ausdrücklich hinterlegten ganzjährigen Zeitbezug. Ein Nachsaatverfahren, das nicht in den strukturierten Belegen steht, wird nicht ergänzt. Die verfügbaren Unterfilter können deshalb schmaler ausfallen als die theoretisch denkbaren Eigenschaften einer Praxis.
-
-## Ein Belegbündel und feste Rollen
-
-Ein Belegbündel besteht aus dem primären `fact_id` und gegebenenfalls seinen `facet_fact_ids`. Weitere Fakten kommen nur über einen ausdrücklich gespeicherten sachlichen Zusammenhang hinzu: etwa eine Frist, die eine Tätigkeit referenziert, eine explizite Wirkungsbeziehung oder eine zeitliche Voraussetzung im zugehörigen Regelbaum. Dass zwei Angaben im selben Absatz oder in derselben Maßnahme vorkommen, genügt nicht.
-
-Die Rollen im Index haben feste Aufgaben:
-
-| Feld | Aufgabe |
-| --- | --- |
-| `scheme`, `class_id` | System und offizielle Kategorie beziehungsweise Praxis |
-| `relation` | Art des Klassifikationsbezugs |
-| `measure_ids` | Die konkreten Maßnahmenfassungen, für die der Bezug gilt |
-| `requirement_id`, `fact_id` | Kanonische Auflage und primäre Einzelaussage |
-| `facet_fact_ids` | Ausdrücklich mit dieser Aussage verknüpfte weitere Fakten |
-| `facet_terms` | Kurze zusätzliche Suchbegriffe für Tätigkeit, Verfahren, Tierart, Gegenstand und Ausnahme |
-| `rule_context` | Referenz auf vorhandene Regeln und die Position des Fakts darin |
-| `source_refs` | Die zugehörigen PDF-Fundstellen |
-| `status`, `rationale` | Prüfstand und fachliche Begründung der Zuordnung |
-
-Die Begriffs-IDs tragen ihre Rolle bereits im Präfix: beispielsweise `action:resow` für eine Tätigkeit oder `species:goat` für eine Tierart. Das Schema erlaubt diese Präfixe nur in den entsprechenden Feldern. Ein Tätigkeitsbegriff kann damit nicht versehentlich in das Tierartfeld geschrieben werden. Die feste Struktur verhindert solche Rollenverwechslungen; die fachliche Richtigkeit eines zugelassenen Begriffs bleibt zusätzlich eine Frage der Belegprüfung.
-
-`facet_terms` enthält keine Kopien von Grenzwerten oder Datumsintervallen. Zahlen, Einheiten, Vergleiche, Zeitbezüge und Häufigkeiten kommen aus den referenzierten Originalfakten. Auch die vollständigen WENN/DANN-, UND-, ODER-, Negations- und Ausnahmestrukturen bleiben in den bestehenden logischen Ausdrucksbäumen der Auflagen gespeichert.
-
-`rule_context` nennt die Regel-ID und die Position im Regelbaum, etwa Voraussetzung, Folge oder Ausnahme. Eine Aussage im Bedingungszweig wird dadurch als Voraussetzung dargestellt. Bei einer Negation oder einem gemischten Zusammenhang bleibt ihre Bindung an die Regel sichtbar. Zeit- und Mengenpflichten haben eigene Bezeichnungen wie **Verbindliche Zeitvorgabe** beziehungsweise **Verbindliche Mengen- oder Häufigkeitsvorgabe**; daraus entsteht keine pauschale Pflicht zu jeder erwähnten Tätigkeit.
-
-Die Filtereigenschaften werden aus diesem Modell für die Anzeige abgeleitet. Der bestehende JSON-Knopf zeigt die tatsächlich gespeicherte Zuordnung im Index. Von dort lassen sich die referenzierten Fakten und Regeln nachvollziehen; der Auflagenlink führt direkt zum ursprünglichen Fakt in der Detailansicht.
-
-## Dynamische Auswahlfelder
-
-Maßnahmenübersicht und Kombinationsseite verwenden denselben Klassifikationsfilter. Nach Auswahl eines Codes können die folgenden Felder erscheinen:
-
-| Facette | Herkunft der angebotenen Werte |
-| --- | --- |
-| Bedeutung der Aussage | Modalität des Fakts unter Berücksichtigung seines Regelzusammenhangs |
-| Konkrete Tätigkeit | Belegte Tätigkeitsbegriffe, etwa Nachsäen, Mähen oder Beweiden |
-| Verfahren | Ausdrücklich belegte Verfahren, etwa ein konkret genanntes Mähwerk |
-| Tierart | Konkret belegte Tierarten und relevante Untergruppen |
-| Gegenstand / Fläche | Der tatsächlich zugehörige Gegenstand oder Flächentyp |
-| Zeitraum / Termin | Gespeicherte Zeitangaben des Belegbündels |
-| Menge / Grenzwert | Gespeicherte quantitative Bedingungen mit Vergleich und Einheit |
-| Häufigkeit | Gespeicherte Häufigkeiten und Wiederholungen |
-| Ausnahme | Belegte Ausnahmehandlungen oder Ausnahmen im Regelzusammenhang |
-| Regelzusammenhang | Die ausdrücklich gespeicherte Rolle in einer Regel oder Alternative |
-
-Nur belegte Felder und Werte werden angeboten. Die Optionen berücksichtigen die übrigen Klassifikationssysteme, die bisherigen Filter und die anderen gewählten Facetten. Die eigene Auswahl eines Felds wird für dessen Optionsliste ausgespart, damit ein Wechsel möglich bleibt. Alle ausgewählten Facetten desselben Codes müssen gemeinsam in einem Belegbündel vorkommen. Die Auswahl verschiedener Klassifikationssysteme wird mit UND verknüpft; deren Bezüge dürfen aus unterschiedlichen passenden Aussagen derselben Maßnahme stammen.
-
-Die bisherigen frei eingebbaren Mengen- und Datumsfilter bleiben parallel verfügbar. Dort lässt sich beispielsweise prüfen, ob eine eingegebene Tierzahl eine Mindestzahl erfüllt. Die neuen Mengen- und Zeitfacetten wählen hingegen konkrete vorhandene Angaben aus. Beide Filterarten dürfen gemeinsam verwendet werden.
-
-Die bestehenden Bedingungszeilen behalten ihre **UND/ODER**-Logik: UND hat Vorrang, ODER verbindet die sichtbaren Gruppen, und eine leere Bedingung schränkt nichts ein. Die neuen Klassifikationsfilter gelten zusätzlich für die gesamte so ermittelte Treffergruppe.
-
-Ein Codewechsel setzt ausschließlich die Facetten dieses Systems zurück. Die URL speichert die Klassenauswahl und die normalisierten Facetten. Eine gespeicherte Auswahl ohne gegenwärtigen Treffer bleibt ausdrücklich sichtbar und kann entfernt werden. Auf der Kombinationsseite werden beide Matrixachsen und die Regelliste durch dieselbe Maßnahmenauswahl begrenzt.
-
-## Grenzen der fachlichen Zuordnung
-
-Die zusätzlichen Zuordnungen sind **Vorschläge**. Die bisherigen Prüfstände einzelner Auflagen werden durch eine Klassifikationsanreicherung nicht hochgestuft. Ungeprüfte ältere Aktionsfakten aus allgemeinen Erkennungsmustern erhalten ohne eine konkrete Prüfung des Tätigkeitsbezugs keine neue facettierte Praxisbehauptung.
-
-Allgemeine Antragsteller-, Sanktions- und Baseline-Texte werden nicht zu einer spezifischen Tätigkeit der Maßnahme umgedeutet. Bei einer Tiernennung ohne quantitative Verpflichtung wird keine Mindestzahl erfunden. Generische Rinder werden nicht ohne weiteren Beleg in Milchkühe und sonstige Rinder aufgeteilt. Verfahrensfacetten verwenden konkrete belegte Begriffe; ein Verweis wie „Anlage 3“ ist kein Verfahren.
-
-Für **OPOU** sind derzeit keine Maßnahmen und keine Geflügelarten zugeordnet. Die vollständige CSP-Codeliste enthält den Code trotzdem. Die Erwähnung von Geflügelmist oder einer abstrakten Großvieheinheit belegt keine entsprechende Geflügelhaltung.
-
-Auch beim Beispiel **G2X und Walzen** bleibt der fachliche Geltungsbereich maßgeblich: Die vorhandenen Walzen-Fakten betreffen Acker-Zwischenfrüchte oder Leguminosen. Sie werden deshalb nicht allein aufgrund des Wortes „Walzen“ einer Grünlandpraxis zugeordnet. Die dynamischen Felder bilden den belegten Bestand ab, keine Wunschliste möglicher Eigenschaften.
-
-## CSV: kurze Übersicht der Treffer
-
-Der Export enthält **ID, Titel, Bundesland, Förderperiode, Maßnahmencode, Programm, Dokumentfassung** und jeweils eine Codespalte für die drei exakt benannten Systeme. Pro Maßnahmen-ID wird eine Zeile ausgegeben; mehrere Codes stehen kommagetrennt in ihrer Systemspalte.
-
-Die Codes entsprechen der Vereinigung aus Hauptzuordnungen und gültigen Belegzuordnungen. Ein Praxiscode in der CSV kann deshalb auch aus einem Verbot stammen. Die CSV enthält ausdrücklich keine Modalität, keine weiteren Facetten und keine langen Auflagentexte. Für die fachliche Bedeutung bleibt die Detailansicht mit ihren Quellen zuständig.
-
-Exportiert wird die vollständige aktuelle Treffermenge vor der Seiteneinteilung. Ein Matrixfokus oder ausgewähltes Paar schränkt diese Menge nicht zusätzlich ein. Die Datei verwendet UTF-8 mit BOM, Semikolon als Spaltentrenner, maskierte Anführungszeichen und eine physische Zeile pro Maßnahme. Eine leere Auswahl erhält die Kopfzeile. Textwerte, die eine Tabellenkalkulation als Formel auswerten könnte, werden als Text geschützt.
-
-## Pflege und reproduzierbare Prüfung
-
-Die einschlägigen Dateien und Werkzeuge sind:
-
-| Pfad | Zweck |
-| --- | --- |
-| [`data/requirements.json`](../data/requirements.json) | Bestehende Fakten und Regeln als unveränderte fachliche Grundlage |
-| [`data/classification_assertions.json`](../data/classification_assertions.json) | Der zusätzliche Zuordnungsindex |
-| [`data/vocabularies.json`](../data/vocabularies.json) | Drei Klassifikationsvokabulare und Herkunft der CSP-Liste |
-| [`schema/catalog.schema.json`](../schema/catalog.schema.json) | Struktur und zulässige Rollen im integrierten Katalog |
-| [`tools/enrich_classifications_v8.py`](../tools/enrich_classifications_v8.py) | Reproduzierbare V8-Anreicherung und schreibfreie Prüfung |
-| [`web/js/classification-model.js`](../web/js/classification-model.js) | Ableitung der Belegfacetten, Codesuche und gemeinsame Filterlogik |
-| [`web/js/csv-export.js`](../web/js/csv-export.js) | Tabellarischer Export der übergebenen Maßnahmenauswahl |
-
-Der Browser-Katalog und `web/data/canonical/` bleiben erzeugte Lesekopien. Daten werden unter `data/` gepflegt. Beim normalen Start werden der Katalog und die JSON-Lesekopien neu aufgebaut. Das V8-Anreicherungswerkzeug ist an den geprüften Ausgangsstand gebunden; `--check` verändert keine Dateien. Nach fachlichen Datenänderungen müssen die betroffenen Belegverweise und Ableitungsregeln bewusst nachgeführt werden.
-
-Im Projektordner lassen sich die Prüfungen mit folgenden Befehlen ausführen:
-
-```bash
-# Anreicherungsregeln, Zuordnungen und unveränderten Ausgangsbestand prüfen
-python3 tools/enrich_classifications_v8.py --check
-
-# Den kanonischen Katalog einschließlich Original-PDF-Prüfsummen validieren
-python3 tools/build_catalog.py --check --verify-pdfs
-
-# Alle Python- und JavaScript-Regressionstests
-python3 -m unittest discover -s tests -p "test_*.py"
-node --test tests/*.test.mjs
-
-# Reale lokale HTTP-Startprüfung und vollständige Detail-Darstellungsprüfung
-python3 tools/verify_runtime_v8.py
-node tools/verify_ui_v8.mjs
-```
-
-Die beiden zusätzlichen Prüfer liegen unter [`verify_runtime_v8.py`](../tools/verify_runtime_v8.py) und [`verify_ui_v8.mjs`](../tools/verify_ui_v8.mjs). Die UI-Tests prüfen die tatsächlichen Darstellungsfunktionen, Ereignishandler und Verweise mit DOM-Fixtures; sie ersetzen keine visuelle Browserabnahme. Der Runtime-Prüfer startet den lokalen Python-Server tatsächlich.
-
-Die aktuellen Anreicherungszahlen und ausdrücklich ausgelassenen Zuordnungen stehen im Anreicherungsbericht (Git-Historie). Der Prüfbericht V8 (Git-Historie) dokumentiert die Ergebnisse und ihre Grenzen. Der letzte vollständige Quellenabgleich bleibt V5 (Git-Historie); die gezielte quellentreue Bereinigung ist in V6 (Git-Historie) dokumentiert. V8 ändert weder die Original-PDFs noch die bisherigen Auflagentexte, fachlichen Werte, Regeln oder historischen Datensätze und beansprucht keine neue vollständige PDF-Prüfung.
-
+Dauerhafte Tests behandeln Herkunft und anwendbare Vererbung, eingeschränkte
+gemeinsame Auflagen, Nutzcodes, Alternativen/Bedingungen/Ausnahmen, Tieroberbegriffe,
+aussagegebundene Facetten, Deduplizierung, Quellenaktionen, unabhängige
+Darstellungseinstellungen und aktuelle Maßnahmen-/Quellenabdeckung. Browsertests
+ergänzen diese Modellprüfungen; ihr Ergebnis gilt nur für den tatsächlich
+geprüften Ablauf und die verfügbaren Quellen.

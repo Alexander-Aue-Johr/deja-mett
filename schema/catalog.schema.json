@@ -408,31 +408,236 @@
         }
       }
     },
-    "animal_review": {
+    "classification_context_index": {
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "review_version",
-        "animal_model_version",
-        "taxonomy_version",
-        "reviewed_at",
-        "review_status",
-        "reviewer",
-        "scope_note",
-        "method",
-        "documents",
-        "measure_contexts",
-        "derived_state_note",
-        "open_contexts",
-        "coverage_limits",
-        "candidate_dispositions"
+        "schema_version",
+        "by_measure",
+        "fact_terms"
       ],
       "properties": {
-        "taxonomy_version": {
-          "type": "string",
-          "minLength": 1
+        "schema_version": {
+          "const": "1.1.0"
         },
-        "reviewer": {
+        "by_measure": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "origin",
+                "applicability",
+                "meaning",
+                "position",
+                "positions",
+                "conditional",
+                "scope",
+                "land_use_codes",
+                "source_refs",
+                "characterizing",
+                "default_visible",
+                "display_group",
+                "default_reason"
+              ],
+              "properties": {
+                "origin": {
+                  "enum": [
+                    "measure",
+                    "direct_parent",
+                    "ancestor",
+                    "shared_rule",
+                    "linked_source",
+                    "unresolved"
+                  ]
+                },
+                "applicability": {
+                  "enum": [
+                    "applicable",
+                    "conditional",
+                    "not_applicable",
+                    "unresolved"
+                  ]
+                },
+                "origin_measure_id": {
+                  "type": "string"
+                },
+                "inheritance_path": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "uniqueItems": true
+                },
+                "applicability_group_id": {
+                  "type": "string"
+                },
+                "meaning": {
+                  "enum": [
+                    "obligation",
+                    "permission",
+                    "prohibition",
+                    "condition",
+                    "consequence",
+                    "definition",
+                    "exception",
+                    "eligibility",
+                    "eligibility_exclusion",
+                    "description",
+                    "example",
+                    "not_excluded"
+                  ]
+                },
+                "position": {
+                  "enum": [
+                    "requirement",
+                    "fact",
+                    "alternative",
+                    "condition",
+                    "exception"
+                  ]
+                },
+                "positions": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "requirement",
+                      "fact",
+                      "alternative",
+                      "condition",
+                      "exception"
+                    ]
+                  },
+                  "uniqueItems": true
+                },
+                "conditional": {
+                  "type": "boolean"
+                },
+                "scope": {
+                  "enum": [
+                    "measure",
+                    "branch",
+                    "plot",
+                    "variant",
+                    "land_use",
+                    "option",
+                    "general",
+                    "unknown"
+                  ]
+                },
+                "land_use_codes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "uniqueItems": true
+                },
+                "source_refs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "uniqueItems": true
+                },
+                "characterizing": {
+                  "type": "boolean"
+                },
+                "default_visible": {
+                  "type": "boolean"
+                },
+                "display_group": {
+                  "enum": [
+                    "characteristic",
+                    "land_use",
+                    "optional",
+                    "calculation",
+                    "input_origin",
+                    "conservation",
+                    "other",
+                    "unresolved"
+                  ]
+                },
+                "default_reason": {
+                  "type": "string"
+                },
+                "marker": {
+                  "enum": [
+                    "alternative",
+                    "condition",
+                    "exception",
+                    "prohibition",
+                    "eligibility_exclusion",
+                    "permission",
+                    "not_excluded",
+                    "conservation_target",
+                    "inherited",
+                    "unresolved"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "fact_terms": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "action": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "label"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^action:.+"
+                    },
+                    "label": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "classification_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "reviewed_at",
+        "method",
+        "scope_note",
+        "documents",
+        "open_contexts",
+        "coverage_limits"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "reviewed_at": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "method": {
           "type": "string",
           "minLength": 1
         },
@@ -440,60 +645,36 @@
           "type": "string",
           "minLength": 1
         },
-        "derived_state_note": {
-          "type": "string",
-          "minLength": 1
-        },
-        "review_version": {
-          "const": "1.0.0"
-        },
-        "animal_model_version": {
-          "const": "1.0.0"
-        },
-        "reviewed_at": {
-          "type": "string",
-          "format": "date"
-        },
-        "review_status": {
-          "enum": [
-            "unreviewed",
-            "machine_reviewed",
-            "human_reviewed"
-          ]
-        },
-        "method": {
-          "type": "array",
-          "uniqueItems": true,
-          "items": {
-            "type": "string",
-            "minLength": 1
-          }
-        },
         "documents": {
           "type": "array",
           "items": {
             "type": "object",
             "additionalProperties": false,
             "required": [
-              "doc_id",
-              "pages",
-              "source_sha256",
-              "text_reviewed_ranges",
-              "layout_reviewed_pages"
+              "document_id",
+              "source_status",
+              "review_status"
             ],
             "properties": {
-              "doc_id": {
+              "document_id": {
                 "type": "string"
               },
-              "pages": {
-                "type": "integer",
-                "minimum": 1
+              "source_status": {
+                "enum": [
+                  "available_original",
+                  "missing_original",
+                  "unreadable_original"
+                ]
               },
-              "source_sha256": {
-                "type": "string",
-                "pattern": "^[a-f0-9]{64}$"
+              "review_status": {
+                "enum": [
+                  "unreviewed",
+                  "retained_excerpts",
+                  "pdf_text",
+                  "pdf_text_and_layout"
+                ]
               },
-              "text_reviewed_ranges": {
+              "pdf_reviewed_ranges": {
                 "type": "array",
                 "items": {
                   "type": "array",
@@ -503,43 +684,6 @@
                     "type": "integer",
                     "minimum": 1
                   }
-                }
-              },
-              "layout_reviewed_pages": {
-                "type": "array",
-                "uniqueItems": true,
-                "items": {
-                  "type": "integer",
-                  "minimum": 1
-                }
-              }
-            }
-          }
-        },
-        "measure_contexts": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-              "status",
-              "measure_ids",
-              "note"
-            ],
-            "properties": {
-              "status": {
-                "enum": [
-                  "reviewed_context",
-                  "reviewed_available_context_only",
-                  "not_reviewed"
-                ]
-              },
-              "measure_ids": {
-                "type": "array",
-                "uniqueItems": true,
-                "items": {
-                  "type": "string",
-                  "minLength": 1
                 }
               },
               "note": {
@@ -556,9 +700,6 @@
             "required": [
               "id",
               "status",
-              "measure_ids",
-              "requirement_ids",
-              "source_refs",
               "reason"
             ],
             "properties": {
@@ -567,38 +708,50 @@
                 "minLength": 1
               },
               "status": {
-                "type": "string",
-                "minLength": 1
+                "enum": [
+                  "edition_scope_open",
+                  "case_dependent",
+                  "mapping_open",
+                  "source_missing",
+                  "applicability_open",
+                  "open"
+                ]
+              },
+              "measure_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              },
+              "requirement_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              },
+              "source_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              },
+              "scheme": {
+                "enum": [
+                  "capri",
+                  "jrc",
+                  "jrc_csp",
+                  "eurostat_animals"
+                ]
               },
               "reason": {
                 "type": "string",
                 "minLength": 1
-              },
-              "measure_ids": {
-                "type": "array",
-                "uniqueItems": true,
-                "items": {
-                  "type": "string",
-                  "minLength": 1
-                },
-                "minItems": 1
-              },
-              "requirement_ids": {
-                "type": "array",
-                "uniqueItems": true,
-                "items": {
-                  "type": "string",
-                  "minLength": 1
-                }
-              },
-              "source_refs": {
-                "type": "array",
-                "uniqueItems": true,
-                "items": {
-                  "type": "string",
-                  "minLength": 1
-                },
-                "minItems": 1
               }
             }
           }
@@ -606,126 +759,158 @@
         "coverage_limits": {
           "type": "array",
           "items": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-              "id",
-              "status",
-              "note"
-            ],
-            "properties": {
-              "id": {
-                "type": "string"
-              },
-              "status": {
-                "type": "string"
-              },
-              "note": {
-                "type": "string"
-              },
-              "measure_context_status": {
-                "enum": [
-                  "reviewed_context",
-                  "reviewed_available_context_only",
-                  "not_reviewed"
-                ]
-              },
-              "document_pages": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "additionalProperties": false,
-                  "required": [
-                    "doc_id",
-                    "pages"
-                  ],
-                  "properties": {
-                    "doc_id": {
-                      "type": "string"
-                    },
-                    "pages": {
-                      "type": "array",
-                      "uniqueItems": true,
-                      "items": {
-                        "type": "integer",
-                        "minimum": 1
-                      }
-                    }
-                  }
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "changes": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "capri": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "added": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "corrected": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "removed": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "open": {
+                  "type": "integer",
+                  "minimum": 0
                 }
-              },
-              "terms": {
-                "type": "array",
-                "uniqueItems": true,
-                "items": {
-                  "type": "string",
-                  "minLength": 1
+              }
+            },
+            "jrc": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "added": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "corrected": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "removed": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "open": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            },
+            "jrc_csp": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "added": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "corrected": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "removed": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "open": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            },
+            "eurostat_animals": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "added": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "corrected": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "removed": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "open": {
+                  "type": "integer",
+                  "minimum": 0
                 }
               }
             }
           }
+        }
+      }
+    },
+    "classification_coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "documents",
+        "measures",
+        "summary"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0"
         },
-        "candidate_dispositions": {
+        "documents": {
           "type": "array",
           "items": {
             "type": "object",
-            "additionalProperties": false,
             "required": [
-              "id",
-              "status",
-              "note"
-            ],
-            "properties": {
-              "id": {
-                "type": "string"
-              },
-              "status": {
-                "type": "string"
-              },
-              "note": {
-                "type": "string"
-              },
-              "measure_context_status": {
-                "enum": [
-                  "reviewed_context",
-                  "reviewed_available_context_only",
-                  "not_reviewed"
-                ]
-              },
-              "document_pages": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "additionalProperties": false,
-                  "required": [
-                    "doc_id",
-                    "pages"
-                  ],
-                  "properties": {
-                    "doc_id": {
-                      "type": "string"
-                    },
-                    "pages": {
-                      "type": "array",
-                      "uniqueItems": true,
-                      "items": {
-                        "type": "integer",
-                        "minimum": 1
-                      }
-                    }
-                  }
-                }
-              },
-              "terms": {
-                "type": "array",
-                "uniqueItems": true,
-                "items": {
-                  "type": "string",
-                  "minLength": 1
-                }
-              }
-            }
+              "document_id",
+              "expected_pages",
+              "pdf_reviewed_pages",
+              "source_status",
+              "review_status",
+              "measure_ids",
+              "referenced_pages",
+              "assertion_count"
+            ]
           }
+        },
+        "measures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "measure_id",
+              "document_ids",
+              "assertion_count",
+              "requirement_count",
+              "original_pdf_review_complete",
+              "open_assertion_count"
+            ]
+          }
+        },
+        "summary": {
+          "type": "object",
+          "required": [
+            "document_count",
+            "measure_count",
+            "expected_pages",
+            "pdf_reviewed_pages",
+            "original_pdf_review_complete"
+          ]
         }
       }
     }
@@ -977,7 +1162,8 @@
           "enum": [
             "capri",
             "jrc",
-            "jrc_csp"
+            "jrc_csp",
+            "eurostat_animals"
           ]
         },
         "class_ids": {
@@ -1175,7 +1361,8 @@
                 "type": "string"
               }
             }
-          }
+          },
+          "description": "Abgeleitete aktuelle Maßnahmenziele. Eine weiter referenzierte Quellenmarkierung kann ohne anwendbare Maßnahme eine leere Zielliste besitzen."
         },
         "text_runs": {
           "type": "array",
@@ -1227,35 +1414,7 @@
           "type": "boolean",
           "description": "Ohne aktive Besitzer erhaltener Herkunftsanker. Dient der Revisionshistorie und wird weder im PDF hervorgehoben noch als aktive Quellenzuordnung gezählt."
         }
-      },
-      "allOf": [
-        {
-          "if": {
-            "required": [
-              "historical_only"
-            ],
-            "properties": {
-              "historical_only": {
-                "const": true
-              }
-            }
-          },
-          "then": {
-            "properties": {
-              "owners": {
-                "maxItems": 0
-              }
-            }
-          },
-          "else": {
-            "properties": {
-              "owners": {
-                "minItems": 1
-              }
-            }
-          }
-        }
-      ]
+      }
     },
     "relation": {
       "type": "object",
@@ -1616,19 +1775,28 @@
           ]
         },
         "actor": {
-          "type": "object",
-          "required": [
-            "id",
-            "label"
-          ],
-          "properties": {
-            "id": {
-              "type": "string"
+          "anyOf": [
+            {
+              "type": "object",
+              "required": [
+                "id",
+                "label"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              }
             },
-            "label": {
-              "type": "string"
+            {
+              "type": "string",
+              "minLength": 1
             }
-          }
+          ],
+          "description": "Strukturierter Akteur oder unveränderte Akteursbezeichnung aus der Quelle."
         },
         "recipient": {
           "type": "object",
@@ -2330,7 +2498,7 @@
     },
     "canonical_path": {
       "type": "string",
-      "pattern": "^data/(?:animal_review|taxonomies|relation_contexts|requirement_applicability|classification_assertions|classification_filter_policy|changelog|metadata|regions|periods|requirements|relations|annotations|documents|vocabularies|measures/[a-z0-9][a-z0-9_-]*)\\.json$",
+      "pattern": "^data/(?:classification_review|taxonomies|relation_contexts|requirement_applicability|classification_assertions|classification_filter_policy|changelog|metadata|regions|periods|requirements|relations|annotations|documents|vocabularies|measures/[a-z0-9][a-z0-9_-]*)\\.json$",
       "description": "Kanonischer JSON-Pfad. Keine Browserprojektion, URL, absolute Adresse oder Pfadnavigation."
     },
     "canonical_file_integrity": {
@@ -2461,9 +2629,7 @@
       "type": "object",
       "required": [
         "text",
-        "source_refs",
-        "original_requirement_id",
-        "relation"
+        "source_refs"
       ],
       "properties": {
         "text": {
@@ -2473,11 +2639,6 @@
         "source_refs": {
           "$ref": "#/$defs/refs",
           "minItems": 1
-        },
-        "original_requirement_id": {
-          "type": "string",
-          "minLength": 1,
-          "description": "Ursprüngliche Kontext-ID; kann nach Zusammenführung nur noch im Reparaturbericht statt im aktiven Auflagenbestand stehen."
         },
         "relation": {
           "const": "introductory_context"
@@ -4181,7 +4342,8 @@
         "facet_fact_ids",
         "status",
         "source_refs",
-        "rule_context"
+        "rule_context",
+        "context"
       ],
       "properties": {
         "id": {
@@ -4422,109 +4584,8 @@
           "type": "string",
           "minLength": 1
         },
-        "animal_context": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "mention",
-            "role",
-            "scope",
-            "evidence_kind",
-            "mapping_status",
-            "review_status",
-            "source_basis"
-          ],
-          "properties": {
-            "role": {
-              "enum": [
-                "husbandry",
-                "management",
-                "stocking_requirement",
-                "eligible_land_use",
-                "payment_variant",
-                "calculation",
-                "input_origin",
-                "conservation_target",
-                "other",
-                "incidental"
-              ]
-            },
-            "meaning": {
-              "enum": [
-                "obligation",
-                "permission",
-                "prohibition",
-                "condition",
-                "consequence",
-                "definition",
-                "exception",
-                "eligibility",
-                "eligibility_exclusion",
-                "example"
-              ]
-            },
-            "scope": {
-              "enum": [
-                "measure",
-                "branch",
-                "plot",
-                "variant",
-                "land_use",
-                "option",
-                "shared",
-                "appendix"
-              ]
-            },
-            "evidence_kind": {
-              "enum": [
-                "explicit_mention",
-                "verified_synonym",
-                "linked_context",
-                "uncertain_mapping"
-              ]
-            },
-            "mapping_status": {
-              "enum": [
-                "exact",
-                "qualified",
-                "unmapped",
-                "open"
-              ]
-            },
-            "review_status": {
-              "enum": [
-                "unreviewed",
-                "machine_reviewed",
-                "human_reviewed"
-              ]
-            },
-            "source_basis": {
-              "enum": [
-                "retained_source_excerpt",
-                "pdf_text",
-                "pdf_text_and_layout"
-              ]
-            },
-            "mention": {
-              "type": "string",
-              "minLength": 1
-            },
-            "qualification": {
-              "type": "string",
-              "minLength": 1
-            },
-            "conditional": {
-              "type": "boolean"
-            },
-            "applicability": {
-              "enum": [
-                "direct",
-                "parent",
-                "common",
-                "shared"
-              ]
-            }
-          }
+        "context": {
+          "$ref": "#/$defs/classification_context"
         }
       },
       "dependentRequired": {
@@ -4597,8 +4658,7 @@
           },
           "then": {
             "required": [
-              "taxonomy_version",
-              "animal_context"
+              "taxonomy_version"
             ],
             "properties": {
               "class_id": {
@@ -4613,28 +4673,6 @@
                 ]
               }
             }
-          },
-          "else": {
-            "properties": {
-              "class_id": {
-                "type": "string",
-                "minLength": 1
-              }
-            },
-            "not": {
-              "anyOf": [
-                {
-                  "required": [
-                    "animal_context"
-                  ]
-                },
-                {
-                  "required": [
-                    "taxonomy_version"
-                  ]
-                }
-              ]
-            }
           }
         }
       ]
@@ -4644,11 +4682,15 @@
       "additionalProperties": false,
       "required": [
         "schema_version",
+        "context_model_version",
         "method",
         "assertions"
       ],
       "properties": {
         "schema_version": {
+          "const": "2.0.0"
+        },
+        "context_model_version": {
           "const": "1.0.0"
         },
         "method": {
@@ -4706,9 +4748,6 @@
               }
             }
           }
-        },
-        "animal_model_version": {
-          "const": "1.0.0"
         }
       }
     },
@@ -4772,6 +4811,150 @@
         },
         "evidence": {
           "$ref": "#/$defs/evidence"
+        }
+      }
+    },
+    "classification_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role",
+        "scope",
+        "evidence_kind",
+        "mapping_status",
+        "review"
+      ],
+      "properties": {
+        "role": {
+          "enum": [
+            "funding_object",
+            "management",
+            "stocking_requirement",
+            "eligible_land_use",
+            "payment_variant",
+            "calculation",
+            "input_origin",
+            "conservation_target",
+            "definition",
+            "incidental",
+            "other"
+          ]
+        },
+        "meaning": {
+          "enum": [
+            "obligation",
+            "permission",
+            "prohibition",
+            "condition",
+            "consequence",
+            "definition",
+            "exception",
+            "eligibility",
+            "eligibility_exclusion",
+            "description",
+            "example",
+            "not_excluded"
+          ]
+        },
+        "scope": {
+          "enum": [
+            "measure",
+            "branch",
+            "plot",
+            "variant",
+            "land_use",
+            "option",
+            "general",
+            "unknown"
+          ]
+        },
+        "evidence_kind": {
+          "enum": [
+            "explicit_mention",
+            "verified_synonym",
+            "justified_inference",
+            "linked_context",
+            "uncertain_mapping"
+          ]
+        },
+        "mapping_status": {
+          "enum": [
+            "exact",
+            "qualified",
+            "unmapped",
+            "open"
+          ]
+        },
+        "applicability": {
+          "enum": [
+            "applicable",
+            "conditional",
+            "not_applicable",
+            "unresolved"
+          ]
+        },
+        "position": {
+          "enum": [
+            "requirement",
+            "fact",
+            "alternative",
+            "condition",
+            "exception"
+          ]
+        },
+        "review": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source",
+            "taxonomy",
+            "human"
+          ],
+          "properties": {
+            "source": {
+              "enum": [
+                "unreviewed",
+                "retained_excerpt",
+                "pdf_text",
+                "pdf_text_and_layout",
+                "missing",
+                "unreadable"
+              ]
+            },
+            "taxonomy": {
+              "enum": [
+                "unreviewed",
+                "machine_reviewed",
+                "human_reviewed",
+                "open"
+              ]
+            },
+            "human": {
+              "enum": [
+                "not_reviewed",
+                "approved",
+                "rejected"
+              ]
+            }
+          }
+        },
+        "mention": {
+          "type": "string",
+          "minLength": 1
+        },
+        "qualification": {
+          "type": "string",
+          "minLength": 1
+        },
+        "conditional": {
+          "type": "boolean"
+        },
+        "source_kind": {
+          "const": "linked_source"
+        },
+        "human_reviewer": {
+          "type": "string",
+          "minLength": 1
         }
       }
     }

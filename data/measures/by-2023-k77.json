@@ -26,10 +26,6 @@
       ]
     }
   ],
-  "classification_hints": {
-    "capri": [],
-    "jrc_practices": []
-  },
   "source_documents": [
     "doc-01"
   ],
@@ -131,93 +127,6 @@
     "a-280badcb7d6adf3e",
     "a-v5-byc-e9a68b2a5f0e0f7a",
     "a-v5-byc-6892aac046c3398c"
-  ],
-  "classifications": [
-    {
-      "scheme": "capri",
-      "class_ids": [
-        "capri:landuse:INLW"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Binnengewässer. Der Fördergegenstand ist eine extensive Teichbewirtschaftung mit Amphibienschutz; konkrete Zusatzdetails fehlen im gesondert genannten Merkblatt.",
-      "evidence_by_class": [
-        {
-          "class_id": "capri:landuse:INLW",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-280badcb7d6adf3e"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
-      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
-      "method": "curated_source_review",
-      "rule_kind": "current_code",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-280badcb7d6adf3e"
-      ]
-    },
-    {
-      "scheme": "jrc",
-      "class_ids": [
-        "jrc:L132"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die belegte Verpflichtung: Erhalt und Bewirtschaftung von Teichen. Der Fördergegenstand ist eine extensive Teichbewirtschaftung mit Amphibienschutz; konkrete Zusatzdetails fehlen im gesondert genannten Merkblatt.",
-      "evidence_by_class": [
-        {
-          "class_id": "jrc:L132",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-f7fb6621c5d0c886",
-            "a-280badcb7d6adf3e"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
-      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
-      "method": "curated_source_review",
-      "rule_kind": "current_code",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-f7fb6621c5d0c886",
-        "a-280badcb7d6adf3e"
-      ]
-    },
-    {
-      "scheme": "jrc_csp",
-      "class_ids": [
-        "jrc-csp:OANI"
-      ],
-      "status": "mapped-verified",
-      "rationale": "K77 ist laut PDF nur zusammen mit der laufenden Maßnahme K76 „Extensive Teichwirtschaft“ förderfähig. Der Fisch-/Teichwirtschaftsbezug ist daher über die zwingende Grundmaßnahme belegt; OANI beschreibt diesen Anwendungsbereich besser als die leere Deja-METT-Zuordnung. OANI wird hier nicht allein aus den wildlebenden Amphibien im Schutzziel abgeleitet. Für Besatzdetails und konkrete Fischarten fehlt weiterhin das ausdrücklich genannte Spezialmerkblatt. Quelle: BY23_27.pdf (doc-01), PDF-S. 72, K76 und K77, Kombination und Zuwendungsvoraussetzungen.",
-      "source_refs": [
-        "a-280badcb7d6adf3e",
-        "a-5f38cfa531d229b2",
-        "a-2ec200120378d9a8"
-      ],
-      "evidence_by_class": [
-        {
-          "class_id": "jrc-csp:OANI",
-          "source_refs": [
-            "a-5f38cfa531d229b2",
-            "a-2ec200120378d9a8"
-          ],
-          "evidence_selection": "approved_edition_specific_pdf_review",
-          "rationale": "K77 ist laut PDF nur zusammen mit der laufenden Maßnahme K76 „Extensive Teichwirtschaft“ förderfähig. Der Fisch-/Teichwirtschaftsbezug ist daher über die zwingende Grundmaßnahme belegt; OANI beschreibt diesen Anwendungsbereich besser als die leere Deja-METT-Zuordnung. OANI wird hier nicht allein aus den wildlebenden Amphibien im Schutzziel abgeleitet. Für Besatzdetails und konkrete Fischarten fehlt weiterhin das ausdrücklich genannte Spezialmerkblatt. Quelle: BY23_27.pdf (doc-01), PDF-S. 72, K76 und K77, Kombination und Zuwendungsvoraussetzungen."
-        }
-      ],
-      "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
-      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "user_approved_pdf_review_v10_3",
-      "scope": "Belegter Gegenstands- bzw. möglicher Anwendungsbereich einschließlich benannter Alternativen und Verbote. Keine Behauptung tatsächlich gehaltener Tierbestände oder einer gleichzeitigen Nutzung aller Kategorien.",
-      "approval": {
-        "decision": "Handzuordnung",
-        "release": "10.3.0",
-        "approved_by_user": true
-      }
-    }
   ],
   "animal_source_refs": {},
   "status": "recorded"

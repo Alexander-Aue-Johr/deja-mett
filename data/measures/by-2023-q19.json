@@ -26,14 +26,6 @@
       ]
     }
   ],
-  "classification_hints": {
-    "capri": [
-      "GRAS"
-    ],
-    "jrc_practices": [
-      "extensive grazing"
-    ]
-  },
   "source_documents": [
     "doc-01"
   ],
@@ -122,7 +114,8 @@
     "req-v5-byc-09fe874fe68d0e7f"
   ],
   "title_source_refs": [
-    "a-47b9f823fcbc58e5"
+    "a-47b9f823fcbc58e5",
+    "a-context-d4b995ac04084e5535"
   ],
   "code_source_refs": [
     "a-c9d3a317db1cc934"
@@ -131,128 +124,6 @@
     "a-47b9f823fcbc58e5",
     "a-v5-byc-89296a73e0576e78",
     "a-v5-byc-53e8a053733fa086"
-  ],
-  "classifications": [
-    {
-      "scheme": "capri",
-      "class_ids": [
-        "capri:landuse_aggregate:GRAS"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Grünland. Die Zusatzleistung bezieht sich auf die ausgewiesene Weidenutzung. Verwendet wird der allgemeine LandUseAgg-Code GRAS; daraus wird kein rechtlicher Dauergrünlandstatus abgeleitet.",
-      "evidence_by_class": [
-        {
-          "class_id": "capri:landuse_aggregate:GRAS",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-5e9f87e895c7bc0c",
-            "a-47b9f823fcbc58e5"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
-      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
-      "method": "curated_source_review",
-      "rule_kind": "current_code",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-5e9f87e895c7bc0c",
-        "a-47b9f823fcbc58e5"
-      ]
-    },
-    {
-      "scheme": "jrc",
-      "class_ids": [],
-      "status": "unresolved",
-      "rationale": "Kleine Fläche, erschwerte Erreichbarkeit oder fehlende Erschließung ist ein Zuschlagskriterium; die Quelle belegt keine davon getrennte konkrete Bewirtschaftungspraxis.",
-      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
-      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
-      "method": "curated_source_review",
-      "rule_kind": "current_code",
-      "source_refs": [
-        "a-47b9f823fcbc58e5"
-      ]
-    },
-    {
-      "scheme": "jrc_csp",
-      "class_ids": [
-        "jrc-csp:DCOW",
-        "jrc-csp:GRAS",
-        "jrc-csp:OANI",
-        "jrc-csp:OCAT",
-        "jrc-csp:SHGT"
-      ],
-      "status": "mapped-verified",
-      "rationale": "Q19 ist ausdrücklich nur mit G31/D31 oder G33/D33 kombinierbar. Diese Grundmaßnahmen nennen Schafe, Rinder einschließlich Wasserbüffel, Pferde einschließlich Esel, Kamelartige bzw. Ziegen. Die Handzuordnung ergänzt deshalb die über den zwingenden Parent belegten Tierkategorien zu GRAS; Deja METT mit nur GRAS lässt diesen unmittelbaren Bezug weg. „Rinder“ wird als offener Rinderoberbegriff mit DCOW und OCAT abgebildet, nicht nur als Wasserbüffel. Die Codes beschreiben mögliche Alternativen der Grundmaßnahmen und bedeuten keinesfalls, dass alle Tierarten gemeinsam auf jeder Q19-Fläche vorkommen müssen. Quelle: BY23_27.pdf (doc-01), PDF-S. 82, 83, G31/D31, G33/D33 und Q19, nur zulässige Grundmaßnahmen.",
-      "source_refs": [
-        "a-47b9f823fcbc58e5",
-        "a-5e9f87e895c7bc0c",
-        "a-b3471690db511f6f",
-        "a-5d27cd41c525bfbd"
-      ],
-      "evidence_by_class": [
-        {
-          "class_id": "jrc-csp:DCOW",
-          "source_refs": [
-            "a-5e9f87e895c7bc0c",
-            "a-b3471690db511f6f",
-            "a-5d27cd41c525bfbd"
-          ],
-          "evidence_selection": "approved_edition_specific_pdf_review",
-          "rationale": "Q19 ist ausdrücklich nur mit G31/D31 oder G33/D33 kombinierbar. Diese Grundmaßnahmen nennen Schafe, Rinder einschließlich Wasserbüffel, Pferde einschließlich Esel, Kamelartige bzw. Ziegen. Die Handzuordnung ergänzt deshalb die über den zwingenden Parent belegten Tierkategorien zu GRAS; Deja METT mit nur GRAS lässt diesen unmittelbaren Bezug weg. „Rinder“ wird als offener Rinderoberbegriff mit DCOW und OCAT abgebildet, nicht nur als Wasserbüffel. Die Codes beschreiben mögliche Alternativen der Grundmaßnahmen und bedeuten keinesfalls, dass alle Tierarten gemeinsam auf jeder Q19-Fläche vorkommen müssen. Quelle: BY23_27.pdf (doc-01), PDF-S. 82, 83, G31/D31, G33/D33 und Q19, nur zulässige Grundmaßnahmen."
-        },
-        {
-          "class_id": "jrc-csp:GRAS",
-          "source_refs": [
-            "a-47b9f823fcbc58e5",
-            "a-5e9f87e895c7bc0c",
-            "a-b3471690db511f6f",
-            "a-5d27cd41c525bfbd"
-          ],
-          "evidence_selection": "approved_edition_specific_pdf_review",
-          "rationale": "Q19 ist ausdrücklich nur mit G31/D31 oder G33/D33 kombinierbar. Diese Grundmaßnahmen nennen Schafe, Rinder einschließlich Wasserbüffel, Pferde einschließlich Esel, Kamelartige bzw. Ziegen. Die Handzuordnung ergänzt deshalb die über den zwingenden Parent belegten Tierkategorien zu GRAS; Deja METT mit nur GRAS lässt diesen unmittelbaren Bezug weg. „Rinder“ wird als offener Rinderoberbegriff mit DCOW und OCAT abgebildet, nicht nur als Wasserbüffel. Die Codes beschreiben mögliche Alternativen der Grundmaßnahmen und bedeuten keinesfalls, dass alle Tierarten gemeinsam auf jeder Q19-Fläche vorkommen müssen. Quelle: BY23_27.pdf (doc-01), PDF-S. 82, 83, G31/D31, G33/D33 und Q19, nur zulässige Grundmaßnahmen."
-        },
-        {
-          "class_id": "jrc-csp:OANI",
-          "source_refs": [
-            "a-5e9f87e895c7bc0c",
-            "a-b3471690db511f6f",
-            "a-5d27cd41c525bfbd"
-          ],
-          "evidence_selection": "approved_edition_specific_pdf_review",
-          "rationale": "Q19 ist ausdrücklich nur mit G31/D31 oder G33/D33 kombinierbar. Diese Grundmaßnahmen nennen Schafe, Rinder einschließlich Wasserbüffel, Pferde einschließlich Esel, Kamelartige bzw. Ziegen. Die Handzuordnung ergänzt deshalb die über den zwingenden Parent belegten Tierkategorien zu GRAS; Deja METT mit nur GRAS lässt diesen unmittelbaren Bezug weg. „Rinder“ wird als offener Rinderoberbegriff mit DCOW und OCAT abgebildet, nicht nur als Wasserbüffel. Die Codes beschreiben mögliche Alternativen der Grundmaßnahmen und bedeuten keinesfalls, dass alle Tierarten gemeinsam auf jeder Q19-Fläche vorkommen müssen. Quelle: BY23_27.pdf (doc-01), PDF-S. 82, 83, G31/D31, G33/D33 und Q19, nur zulässige Grundmaßnahmen."
-        },
-        {
-          "class_id": "jrc-csp:OCAT",
-          "source_refs": [
-            "a-5e9f87e895c7bc0c",
-            "a-b3471690db511f6f",
-            "a-5d27cd41c525bfbd"
-          ],
-          "evidence_selection": "approved_edition_specific_pdf_review",
-          "rationale": "Q19 ist ausdrücklich nur mit G31/D31 oder G33/D33 kombinierbar. Diese Grundmaßnahmen nennen Schafe, Rinder einschließlich Wasserbüffel, Pferde einschließlich Esel, Kamelartige bzw. Ziegen. Die Handzuordnung ergänzt deshalb die über den zwingenden Parent belegten Tierkategorien zu GRAS; Deja METT mit nur GRAS lässt diesen unmittelbaren Bezug weg. „Rinder“ wird als offener Rinderoberbegriff mit DCOW und OCAT abgebildet, nicht nur als Wasserbüffel. Die Codes beschreiben mögliche Alternativen der Grundmaßnahmen und bedeuten keinesfalls, dass alle Tierarten gemeinsam auf jeder Q19-Fläche vorkommen müssen. Quelle: BY23_27.pdf (doc-01), PDF-S. 82, 83, G31/D31, G33/D33 und Q19, nur zulässige Grundmaßnahmen."
-        },
-        {
-          "class_id": "jrc-csp:SHGT",
-          "source_refs": [
-            "a-5e9f87e895c7bc0c",
-            "a-b3471690db511f6f",
-            "a-5d27cd41c525bfbd"
-          ],
-          "evidence_selection": "approved_edition_specific_pdf_review",
-          "rationale": "Q19 ist ausdrücklich nur mit G31/D31 oder G33/D33 kombinierbar. Diese Grundmaßnahmen nennen Schafe, Rinder einschließlich Wasserbüffel, Pferde einschließlich Esel, Kamelartige bzw. Ziegen. Die Handzuordnung ergänzt deshalb die über den zwingenden Parent belegten Tierkategorien zu GRAS; Deja METT mit nur GRAS lässt diesen unmittelbaren Bezug weg. „Rinder“ wird als offener Rinderoberbegriff mit DCOW und OCAT abgebildet, nicht nur als Wasserbüffel. Die Codes beschreiben mögliche Alternativen der Grundmaßnahmen und bedeuten keinesfalls, dass alle Tierarten gemeinsam auf jeder Q19-Fläche vorkommen müssen. Quelle: BY23_27.pdf (doc-01), PDF-S. 82, 83, G31/D31, G33/D33 und Q19, nur zulässige Grundmaßnahmen."
-        }
-      ],
-      "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
-      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "user_approved_pdf_review_v10_3",
-      "scope": "Belegter Gegenstands- bzw. möglicher Anwendungsbereich einschließlich benannter Alternativen und Verbote. Keine Behauptung tatsächlich gehaltener Tierbestände oder einer gleichzeitigen Nutzung aller Kategorien.",
-      "approval": {
-        "decision": "Handzuordnung",
-        "release": "10.3.0",
-        "approved_by_user": true
-      }
-    }
   ],
   "animal_source_refs": {},
   "status": "recorded"

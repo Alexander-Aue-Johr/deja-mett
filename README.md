@@ -2,7 +2,14 @@
 
 Lokales Dashboard für Agrarumwelt-, Klima- und Vertragsnaturschutzmaßnahmen aus
 Bayern und Nordrhein-Westfalen. Der Katalog enthält bearbeitbare JSON-Daten,
-18 Original-PDFs und einen offline nutzbaren PDF-Viewer.
+Quellenverweise auf 18 Maßnahmen-PDFs und einen offline nutzbaren PDF-Viewer.
+
+Das Quellenverzeichnis umfasst 18 Maßnahmen-PDFs mit zusammen 306 physischen
+Seiten. Der aktuelle Quellenzugang und die tatsächlich durchgeführte Prüfung
+stehen in `data/classification_review.json`; der Build berechnet daraus die
+Abdeckung je Dokument und Maßnahmenfassung. Gespeicherter Textauszug und neue
+Original-PDF-Prüfung bleiben dabei getrennt. Der reguläre Build kontrolliert das
+Vorhandensein der Originale, `--verify-pdfs` zusätzlich ihre SHA-256-Prüfsummen.
 
 ## Starten
 
@@ -26,11 +33,22 @@ Tierarten, Mengen, Zeiten und Tätigkeiten filtern. Bedingungen können mit UND
 und ODER verbunden werden. Die Kombinationsansicht verwendet dieselben Filter.
 Die gefilterte Maßnahmenauswahl kann als CSV exportiert werden.
 
-CAPRI, JRC, JRC-CSP und **Eurostat – Tierkategorien** sind getrennte Klassifikationssysteme. Das
-Taxonomiefenster zeigt Klassen und ihre dokumentierten Beziehungen; zusätzliche
-Filter unterscheiden belegte Bedeutungen und Eigenschaften einer Aussage.
+CAPRI, JRC, JRC-CSP und **Eurostat – Tierkategorien** sind getrennte
+Klassifikationssysteme mit einem gemeinsamen Kontextmodell pro belegter Aussage.
+Die Facetten unterscheiden Herkunft, fachliche Rolle, Bedeutung, Geltungsbereich,
+Regelposition, Anwendbarkeit, Evidenz und Prüfstand. Alle gewählten Facetten eines
+Systems müssen zu derselben Aussage passen. Das Taxonomiefenster zeigt die
+unveränderten Klassen und ihre dokumentierten Beziehungen.
 
-Die neue Tierklassifikation enthält die vollständige amtliche Codeliste
+**Klassifikationslabels** öffnet die kompakte Darstellungseinstellung für
+Systeme, Herkunft und fachliche Kontexte. **Prägende Zuordnungen** zeigt belegte
+Fördergegenstände, geregelte Bewirtschaftung und Besatzanforderungen aus der
+Maßnahme oder ihrem tatsächlich anwendbaren direkten Maßnahmen-Parent.
+Alternativen, Verbote und geerbte Belege bleiben gekennzeichnet. Die Auswahl wird
+lokal gespeichert und ändert weder die Maßnahmenmenge noch Matrix oder CSV.
+Alle vorhandenen Belege und offenen Fälle bleiben in den Details zugänglich.
+
+Die Tierklassifikation enthält die vollständige amtliche Codeliste
 **ANIMALS 7.0 mit 213 Codes**. Mehrere ausgewählte Tierklassen gelten als ODER;
 Bedeutung, Rolle, Geltungsbereich und weitere Facetten müssen zur selben
 belegten Aussage passen. **Tierhaltung & Bewirtschaftung**, **Weitere fachliche
@@ -39,6 +57,8 @@ Schalter **Nur direkte Klassenzuordnung** steuert ausschließlich die Suche nach
 Unterklassen. Verbote, Ausnahmen, Nutzcodes und Berechnungstabellen bleiben
 unterscheidbar. Nicht abbildbare Tiere behalten ihre Quellen ohne erfundenen Code.
 Der Prüfstand jeder Maßnahmenfassung ist in ihren Klassifikationsdetails sichtbar.
+Gespeicherter Quellenauszug, Original-PDF-Prüfung, taxonomische Passung und
+menschliche Freigabe sind getrennte Angaben.
 
 Die Flaggen **DE | EN** schalten die Klassenbezeichnungen in Filtern und
 Taxonomiefenstern um. Die Wahl wird je Klassifikationssystem gespeichert;
@@ -66,6 +86,8 @@ sich getrennt schalten; reduzierte Bewegung wird berücksichtigt. Alle Modelle
 und Three.js-Module werden lokal bei Bedarf geladen. Bilder und Animationen
 illustrieren die Klassen und sind keine fachlichen Belege.
 [Aufbau, Labels und Bedienung](docs/TAXONOMIE_ANSICHT.md) ·
+[Aktuelle vollständige Klassifikationsprüfung](docs/KLASSIFIKATIONSPRUEFUNG.md) ·
+[Gemeinsames Klassifikations- und Kontextmodell](docs/KLASSIFIKATIONEN_UND_FACETTEN_V8.md) ·
 [CAPRI-Quellen und fachliche Abgrenzungen](docs/sources/CAPRI_ATLAS_QUELLEN.md) ·
 [Tierfilter und Zuordnungsmodell](docs/EUROSTAT_TIERKATEGORIEN.md) ·
 [Eurostat-Quellen](docs/sources/EUROSTAT_ANIMALS_QUELLEN.md) ·
@@ -80,7 +102,8 @@ geerbte und gemeinsame Auflagen werden getrennt dargestellt.
 `data/measures/` enthält die Maßnahmenfassungen. Gemeinsame Auflagen, Fakten,
 Regeln, Beziehungen, Quellenanker und Klassifikationsbezüge liegen unter
 `data/`. Förderperiode und Dokumentfassung bleiben eigenständige fachliche
-Merkmale; `version` bezeichnet den Katalogstand.
+Merkmale. Release, Katalogschema, Kontextmodell und Taxonomiestand sind getrennt
+versioniert.
 
 ```sh
 python -m tools.build_catalog --verify-pdfs
@@ -89,6 +112,13 @@ python -m tools.build_taxonomies
 
 Der Katalog-Build liest die kanonischen JSON-Dateien und erzeugt Browserkatalog
 und JSON-Lesekopien unter `web/data/`. Diese Ausgaben werden nicht versioniert.
+Alle vier Systeme werden ausschließlich in `data/classification_assertions.json`
+mit einem gemeinsamen `context` gepflegt. Der Build leitet Maßnahmenherkunft,
+Vererbung, Standardlabels und kompatible Klassenzusammenfassungen daraus ab.
+Kanonische Maßnahmen enthalten keine parallelen `classifications` oder
+`classification_hints`. `data/classification_review.json` hält den aktuellen
+Quellenzugang und offene Fragen fest; die Maßnahmen- und Dokumentabdeckung
+entsteht aus den tatsächlichen Referenzen beim Build.
 Der Taxonomie-Build verwendet die mitgelieferten Quellentexte und Codelisten.
 PDF-Zuordnungen werden an den jeweiligen Angaben über `source_refs` gepflegt.
 Der Build erzeugt daraus die Rückverweise `annotations[].owners`; diese gehören
@@ -115,6 +145,9 @@ npm test
 Für JavaScript-Tests wird Node.js ab Version 22 benötigt. Vor dem Testlauf den
 Browserkatalog bauen. `jsonschema` und `openssl` ermöglichen zusätzliche
 optionale Schema- und HTTPS-Prüfungen.
+Prüfungen, die einen regulären Build oder Original-PDF-Aufruf benötigen, setzen
+die in `data/documents.json` bezeichneten Originaldateien voraus. Erfolgreiche Modelltests belegen keine vollständige
+PDF-Prüfung.
 
 Die Browserprüfungen für Tierfilter und Atlas haben einen gemeinsamen Einstieg:
 

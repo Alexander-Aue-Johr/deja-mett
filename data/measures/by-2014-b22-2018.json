@@ -25,63 +25,6 @@
       ]
     }
   ],
-  "classifications": [
-    {
-      "scheme": "capri",
-      "class_ids": [
-        "capri:landuse_aggregate:GRAS"
-      ],
-      "status": "proposed",
-      "rationale": "V9: Die eigene 2018-Fassung ist auf doc-03 S.44 durch Titel, zugehörigen Flächentyp beziehungsweise Prämienzeile belegt. Die bisher fehlende Kategorie wird editionsgenau ergänzt; Detailregeln aus 2015 werden nicht übertragen.",
-      "evidence_by_class": [
-        {
-          "class_id": "capri:landuse_aggregate:GRAS",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "audit-v5-byh-a-e83f0a3e99fa5c84"
-          ],
-          "rationale": "Die eigene 2018-Fassung ist auf doc-03 S.44 durch Titel, zugehörigen Flächentyp beziehungsweise Prämienzeile belegt. Die bisher fehlende Kategorie wird editionsgenau ergänzt; Detailregeln aus 2015 werden nicht übertragen."
-        }
-      ],
-      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
-      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
-      "method": "source_reviewed_filter_reconciliation_v9",
-      "rule_kind": "source_category",
-      "scope": "Belegter Fördergegenstand oder ausdrücklich benannte Fördervariante der eigenen Ausgabe; keine neue Bewirtschaftungsverpflichtung.",
-      "source_refs": [
-        "audit-v5-byh-a-e83f0a3e99fa5c84"
-      ]
-    },
-    {
-      "scheme": "jrc_csp",
-      "class_ids": [
-        "jrc-csp:GRAS"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag aus ausdrücklich belegten Flächen- oder Tierkategorien. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet.",
-      "source_refs": [
-        "audit-v5-byh-a-e83f0a3e99fa5c84"
-      ],
-      "evidence_by_class": [
-        {
-          "class_id": "jrc-csp:GRAS",
-          "source_refs": [
-            "audit-v5-byh-a-e83f0a3e99fa5c84"
-          ],
-          "evidence_selection": "explicit_category_source",
-          "rationale": "Belegter Anwendungsbereich der vorhandenen CAPRI-Zuordnung, in die JRC-CSP-Kategorie übertragen. Die eigene 2018-Fassung ist auf doc-03 S.44 durch Titel, zugehörigen Flächentyp beziehungsweise Prämienzeile belegt. Die bisher fehlende Kategorie wird editionsgenau ergänzt; Detailregeln aus 2015 werden nicht übertragen."
-        }
-      ],
-      "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
-      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "source_bound_classification_index_v8",
-      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit."
-    }
-  ],
-  "classification_hints": {
-    "capri": [],
-    "jrc_practices": []
-  },
   "source_documents": [
     "doc-03"
   ],

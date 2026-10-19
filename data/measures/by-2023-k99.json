@@ -39,12 +39,6 @@
       ]
     }
   ],
-  "classification_hints": {
-    "capri": [],
-    "jrc_practices": [
-      "peatland management"
-    ]
-  },
   "source_documents": [
     "doc-01"
   ],
@@ -143,91 +137,6 @@
     "a-93295d7a5d07a2da",
     "a-v5-byc-8dfd8f616306a313",
     "a-v5-byc-37f96ab4e4b64331"
-  ],
-  "classifications": [
-    {
-      "scheme": "capri",
-      "class_ids": [
-        "capri:regio_row:AGRI"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Landwirtschaftlich genutzte Fläche. Die Flächenprämie gilt für landwirtschaftlich nutzbare Feldstücke bestimmter Größenklassen.",
-      "evidence_by_class": [
-        {
-          "class_id": "capri:regio_row:AGRI",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-3e923f3d63a1f479",
-            "a-93295d7a5d07a2da"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
-      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
-      "method": "curated_source_review",
-      "rule_kind": "current_code",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-3e923f3d63a1f479",
-        "a-93295d7a5d07a2da"
-      ]
-    },
-    {
-      "scheme": "jrc",
-      "class_ids": [],
-      "status": "unresolved",
-      "rationale": "Die Prämie für vorhandene kleine Feldstücke belegt keine vorgeschriebene Teilung größerer Felder oder andere konkrete zusätzliche Bewirtschaftungspraxis.",
-      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
-      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
-      "method": "curated_source_review",
-      "rule_kind": "current_code",
-      "source_refs": [
-        "a-93295d7a5d07a2da"
-      ]
-    },
-    {
-      "scheme": "jrc_csp",
-      "class_ids": [
-        "jrc-csp:ARAB",
-        "jrc-csp:GRAS"
-      ],
-      "status": "mapped-verified",
-      "rationale": "Die eigene Regel fördert alle Feldstücke des Betriebs mit förderfähiger bzw. landwirtschaftlich nutzbarer Fläche in den genannten Größenklassen. Die Übersicht ordnet K99 bereichsübergreifend unter Grünland, Acker und Sonderbereichen ein. Damit ist die Handzuordnung nur ARAB zu eng; umgekehrt lässt Deja METT jeden belegbaren Flächenbezug offen. ARAB und GRAS sind mindestens nachvollziehbar. Für die feine Aufteilung des gesamten offenen LF-Bereichs in weitere JRC-CSP-Kulturcodes reicht die alleinige Größenregel nicht aus; eine vollständige sechsstellige Kulturartenliste sollte hier nicht geraten werden. Quellen: BY23_27.pdf (doc-01), PDF-S. 73, K99, förderfähige Feldstücke; BY23_27.pdf (doc-01), PDF-S. 87, Anlage 2, übergreifende K99-Zeile.",
-      "source_refs": [
-        "a-93295d7a5d07a2da",
-        "a-82020f0696fbaa0f",
-        "a-v5-byc-8dfd8f616306a313"
-      ],
-      "evidence_by_class": [
-        {
-          "class_id": "jrc-csp:ARAB",
-          "source_refs": [
-            "a-82020f0696fbaa0f",
-            "a-v5-byc-8dfd8f616306a313"
-          ],
-          "evidence_selection": "approved_edition_specific_pdf_review",
-          "rationale": "Die eigene Regel fördert alle Feldstücke des Betriebs mit förderfähiger bzw. landwirtschaftlich nutzbarer Fläche in den genannten Größenklassen. Die Übersicht ordnet K99 bereichsübergreifend unter Grünland, Acker und Sonderbereichen ein. Damit ist die Handzuordnung nur ARAB zu eng; umgekehrt lässt Deja METT jeden belegbaren Flächenbezug offen. ARAB und GRAS sind mindestens nachvollziehbar. Für die feine Aufteilung des gesamten offenen LF-Bereichs in weitere JRC-CSP-Kulturcodes reicht die alleinige Größenregel nicht aus; eine vollständige sechsstellige Kulturartenliste sollte hier nicht geraten werden. Quellen: BY23_27.pdf (doc-01), PDF-S. 73, K99, förderfähige Feldstücke; BY23_27.pdf (doc-01), PDF-S. 87, Anlage 2, übergreifende K99-Zeile."
-        },
-        {
-          "class_id": "jrc-csp:GRAS",
-          "source_refs": [
-            "a-82020f0696fbaa0f",
-            "a-v5-byc-8dfd8f616306a313"
-          ],
-          "evidence_selection": "approved_edition_specific_pdf_review",
-          "rationale": "Die eigene Regel fördert alle Feldstücke des Betriebs mit förderfähiger bzw. landwirtschaftlich nutzbarer Fläche in den genannten Größenklassen. Die Übersicht ordnet K99 bereichsübergreifend unter Grünland, Acker und Sonderbereichen ein. Damit ist die Handzuordnung nur ARAB zu eng; umgekehrt lässt Deja METT jeden belegbaren Flächenbezug offen. ARAB und GRAS sind mindestens nachvollziehbar. Für die feine Aufteilung des gesamten offenen LF-Bereichs in weitere JRC-CSP-Kulturcodes reicht die alleinige Größenregel nicht aus; eine vollständige sechsstellige Kulturartenliste sollte hier nicht geraten werden. Quellen: BY23_27.pdf (doc-01), PDF-S. 73, K99, förderfähige Feldstücke; BY23_27.pdf (doc-01), PDF-S. 87, Anlage 2, übergreifende K99-Zeile."
-        }
-      ],
-      "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
-      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "user_approved_pdf_review_v10_3",
-      "scope": "Belegter Gegenstands- bzw. möglicher Anwendungsbereich einschließlich benannter Alternativen und Verbote. Keine Behauptung tatsächlich gehaltener Tierbestände oder einer gleichzeitigen Nutzung aller Kategorien.",
-      "approval": {
-        "decision": "Beide zu korrigieren",
-        "release": "10.3.0",
-        "approved_by_user": true
-      }
-    }
   ],
   "animal_source_refs": {},
   "status": "recorded"

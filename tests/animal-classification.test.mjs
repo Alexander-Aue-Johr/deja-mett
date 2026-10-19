@@ -94,7 +94,8 @@ test('Facet values use a single evidence bundle and existing quantities without 
  assert.equal(record.animalContext.conditional,true);
  assert.equal(raw.classification_assertions.assertions.find(a=>a.id===record.id).animal_context.value,undefined);
  const options=classificationFacetOptions(c.measures,{[S]:[C('A4100')]},S);
- assert.ok(options.some(field=>field.key==='animalRole'));
+ assert.ok(options.some(field=>field.key==='contextRole'));
+ assert.ok(!options.some(field=>field.key==='animalRole'),'old animal bookmarks are read into the shared facet vocabulary');
  assert.equal(JSON.stringify(raw.classification_assertions),before);
  assert.deepEqual(selectedAnimalClasses(['A4100','A4200','A4100']),['A4100','A4200']);
  assert.equal(normalizeAnimalView('unknown'),'all');

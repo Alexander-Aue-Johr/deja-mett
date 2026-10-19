@@ -21,7 +21,7 @@
     "Doc-16 (Anlage 1) wird in doc-18 S.13–25 wiederholt, doc-17 in doc-18 S.26. Doppelte PDF-Vorkommen sind als Quellenstellen, nicht als doppelte Maßnahmen abgelegt.",
     "Die Kombinationsmatrizen arbeiten teilweise mit Programmgruppen. Definitive Symbole sind mit dem Gruppenbezug verknüpft, gemischte Symbole +/- usw. bleiben ungeklärt. Gruppenbezogene Zusatzpakete werden als abgeleitete mögliche Erweiterungen, nicht als pauschale Einzelbewilligung, dargestellt.",
     "Die beiden Matrizen für 2023 unterscheiden sich bei ÖR 4 × Ausgleichszahlung Umwelt Top Up: AUM-Anlage 4 zeigt +/-, VNS-Anlage 2 zeigt +. Beide Quellenregeln sind erhalten.",
-    "CAPRI/JRC stehen nicht als Klassifikationscodes in den NW-Förder-PDFs. Die classification_hints sind fachliche Zuordnungshilfen, keine behaupteten amtlichen Klassifikationen.",
+    "CAPRI/JRC stehen nicht als Klassifikationscodes in den NW-Förder-PDFs. Die quellengebundenen Klassifikationsaussagen sind fachliche Zuordnungen, keine behaupteten amtlichen Klassifikationen.",
     "Es wurden keine Sanktionstoleranzen oder Tier-GVE-Umrechnungsfaktoren als Mindesttierbestände modelliert. Einzelfallentscheidungen und nicht bezifferte Prämienabzüge bleiben im Wortlaut bzw. als null erhalten.",
     "Zusammenhängende Auflagen behalten ihre mehrteiligen Quellenstellen und genauen Segmentzuordnungen. Frühere Textfragmente stehen im zugehörigen Git-Versionsstand.",
     "Version 2: Quellenrechtecke sind anhand der tatsächlichen PDF-Textzeilen verfeinert. Sichere Faktenanker referenzieren einzelne Zeilen; bei unsicherem Textabgleich bleibt der belegte Quellabschnitt das Sprungziel.",
@@ -68,13 +68,7 @@
     "measure_records": 458,
     "live_records": 453,
     "unique_requirements": 2408,
-    "measure_requirement_links": 26339,
-    "annotations": 11848,
-    "active_annotations": 11848,
-    "relations": 9778,
     "unlocated_citations": 0,
-    "annotation_text_boxes": 37642,
-    "active_annotation_text_boxes": 37642,
     "structured_requirements": 1827,
     "structured_facts": 3432,
     "structured_rules": 410,
@@ -98,13 +92,6 @@
       "measure": 373,
       "program_group": 1
     },
-    "applicability_groups": 443,
-    "applicability_assignments": 2426,
-    "requirement_links_by_scope": {
-      "common": 23096,
-      "direct": 1612,
-      "parent": 1631
-    },
     "active_requirements": 2408,
     "v6_source_fidelity_records": 99,
     "normalized_subject_facts": 3432,
@@ -116,19 +103,7 @@
       "grouped": 1893,
       "verbatim": 151
     },
-    "classification_assertions": 3809,
-    "classification_assertions_by_scheme": {
-      "capri": 1528,
-      "jrc": 873,
-      "jrc_csp": 1408
-    },
-    "fact_bound_classification_assertions": 3713,
-    "classification_source_facts": 1367,
-    "classification_measure_links": 6722,
-    "measures_with_classification_evidence": 385,
     "jrc_csp_codes": 14,
-    "jrc_csp_assigned_measures": 420,
-    "jrc_csp_unresolved_measures": 38,
     "v10_reviewed_requirements": 68,
     "v10_added_facts": 29,
     "v10_grouped_action_facts": 17,
@@ -166,14 +141,11 @@
     "scope_note": "Suchgruppen und eindeutig zuordenbare Rollen ergänzen die ursprünglichen Subjects. Wortlaut, Faktenwerte, Regeln, Geltungsbereiche, Prüfstatus und PDF-Belege bleiben erhalten. Gruppierung ist keine neue fachliche Freigabe."
   },
   "classification_index": {
-    "version": "1.0.0",
-    "release": "10.3.0",
-    "method": "source_reviewed_v10_1_with_user_approved_csp_review_v10_3",
-    "file": "data/classification_assertions.json",
-    "source_list": "docs/sources/jrc_csp.json",
-    "source_list_sha256": "46833123716992863f5a11f2f256a40f396c1d2b63c4ce2c45c6e1c92758fb63",
-    "scope_note": "Quellengebundene Auflagenbezüge ergänzen die Hauptklassifikationen. Die Codes und ursprünglichen Fakten werden nicht umgedeutet; Modalität und Logik ergeben sich aus dem referenzierten Fakt und Regelkontext. Wartungsstand 10.3.0 übernimmt nur die freigegebenen JRC-CSP-Gegenstandsbereiche und aktualisiert fünf belegte Tätigkeitsabsätze; kein Neu-Klassifizieren der übrigen Maßnahmen.",
-    "requirements_sha256": "ff8ff4ce5b6e1d09fd4545f7e2dc4e8f1911a1cc3154c3fcc45dcbe21fdd3407"
+    "schema_version": "2.0.0",
+    "context_model_version": "1.0.0",
+    "canonical_file": "data/classification_assertions.json",
+    "method": "original_pdf_statement_review_shared_context",
+    "scope_note": "Gemeinsames Kontextmodell pro Klassifikationsaussage in vier unveränderten Taxonomien. Sämtliche 458 Maßnahmenfassungen und ihre vorhandenen Zuordnungen wurden anhand aller 18 hashidentischen Original-PDFs (306 physische Seiten) fassungsspezifisch geprüft; fehlende belegte Zuordnungen wurden ergänzt. Quellenlektüre und taxonomischer Abgleich durch KI sind getrennt von menschlicher Freigabe. Offene Abbildungen, referenzierte nicht mitgelieferte Spezialmerkblätter und einzelfallabhängige Betroffenheit bleiben offen."
   },
   "filter_reconciliation": {
     "release": "9.0.0",
@@ -186,11 +158,6 @@
     "policy": "data/classification_filter_policy.json"
   },
   "catalog_version": "0.10",
-  "approved_csp_review": {
-    "measure_records": 46,
-    "added_codes": 90,
-    "removed_codes": 0
-  },
   "taxonomy_registry": {
     "schema_version": "1.0",
     "file": "data/taxonomies.json",

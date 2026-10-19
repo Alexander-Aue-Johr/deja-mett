@@ -25,14 +25,6 @@
       ]
     }
   ],
-  "classification_hints": {
-    "capri": [
-      "GRAS"
-    ],
-    "jrc_practices": [
-      "peatland management"
-    ]
-  },
   "source_documents": [
     "doc-01"
   ],
@@ -64,71 +56,6 @@
     "a-9e44741f5858b424",
     "a-a467995509273539",
     "a-v5-byc-254823fb1335ddaa"
-  ],
-  "classifications": [
-    {
-      "scheme": "capri",
-      "class_ids": [],
-      "status": "unresolved",
-      "rationale": "Die Quelle enthält nur einen noch nicht belegten beziehungsweise unvollständigen Platzhalter; es wird keine aktive landwirtschaftliche Förderleistung klassifiziert.",
-      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
-      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
-      "method": "curated_source_review",
-      "rule_kind": "placeholder",
-      "source_refs": [
-        "a-d7c6c9acf5dbb5a4",
-        "a-b80bdfaa38710fad",
-        "a-9e44741f5858b424"
-      ]
-    },
-    {
-      "scheme": "jrc",
-      "class_ids": [],
-      "status": "unresolved",
-      "rationale": "Für diesen Platzhalter fehlen aktive konkrete Förderauflagen; eine JRC-Praxis wird nicht aus dem vorgesehenen Titel erfunden.",
-      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
-      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
-      "method": "curated_source_review",
-      "rule_kind": "placeholder",
-      "source_refs": [
-        "a-d7c6c9acf5dbb5a4",
-        "a-b80bdfaa38710fad",
-        "a-9e44741f5858b424"
-      ]
-    },
-    {
-      "scheme": "jrc_csp",
-      "class_ids": [
-        "jrc-csp:GRAS"
-      ],
-      "status": "mapped-verified",
-      "rationale": "Die Übersicht benennt M12 ausdrücklich als „Bewirtschaftung von wiedervernässtem Grünland bzw. Nassgrünland“. GRAS ist damit thematisch eindeutig passender als eine fehlende Flächenkategorie. Die gleiche Tabellenzelle trägt aber „Noch nicht belegt“: Bewertet wird ausschließlich die Kategorie des bezeichneten Platzhalters, nicht eine bereits vollständig ausgestaltete oder antragstellbare Maßnahme. Prämien und konkrete Auflagen lassen sich daraus nicht ergänzen. Quelle: BY23_27.pdf (doc-01), PDF-S. 87, Anlage 2, M12; Vermerk „Noch nicht belegt“.",
-      "source_refs": [
-        "a-d7c6c9acf5dbb5a4",
-        "a-b80bdfaa38710fad",
-        "a-9e44741f5858b424",
-        "a-v5-byc-254823fb1335ddaa"
-      ],
-      "evidence_by_class": [
-        {
-          "class_id": "jrc-csp:GRAS",
-          "source_refs": [
-            "a-v5-byc-254823fb1335ddaa"
-          ],
-          "evidence_selection": "approved_edition_specific_pdf_review",
-          "rationale": "Die Übersicht benennt M12 ausdrücklich als „Bewirtschaftung von wiedervernässtem Grünland bzw. Nassgrünland“. GRAS ist damit thematisch eindeutig passender als eine fehlende Flächenkategorie. Die gleiche Tabellenzelle trägt aber „Noch nicht belegt“: Bewertet wird ausschließlich die Kategorie des bezeichneten Platzhalters, nicht eine bereits vollständig ausgestaltete oder antragstellbare Maßnahme. Prämien und konkrete Auflagen lassen sich daraus nicht ergänzen. Quelle: BY23_27.pdf (doc-01), PDF-S. 87, Anlage 2, M12; Vermerk „Noch nicht belegt“."
-        }
-      ],
-      "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
-      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "user_approved_pdf_review_v10_3",
-      "scope": "Belegter Gegenstands- bzw. möglicher Anwendungsbereich einschließlich benannter Alternativen und Verbote. Keine Behauptung tatsächlich gehaltener Tierbestände oder einer gleichzeitigen Nutzung aller Kategorien.",
-      "approval": {
-        "decision": "Handzuordnung",
-        "release": "10.3.0",
-        "approved_by_user": true
-      }
-    }
   ],
   "animal_source_refs": {}
 }

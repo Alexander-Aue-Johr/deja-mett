@@ -81,12 +81,6 @@
       ]
     }
   ],
-  "classification_hints": {
-    "capri": [],
-    "jrc_practices": [
-      "agroforestry"
-    ]
-  },
   "source_documents": [
     "doc-01"
   ],
@@ -173,76 +167,6 @@
     "a-399f6d03281318ba",
     "a-v5-byc-9cea0cbbd0d7b562",
     "a-v5-byc-e091d1728d6abcfa"
-  ],
-  "classifications": [
-    {
-      "scheme": "capri",
-      "class_ids": [
-        "capri:regio_row:AGRI"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Landwirtschaftlich genutzte Fläche. Die Investition legt Agroforstsysteme auf landwirtschaftlich genutzten Flächen an; die nicht näher belegte Kombination mit Acker oder Weide bleibt offen.",
-      "evidence_by_class": [
-        {
-          "class_id": "capri:regio_row:AGRI",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-198a8eccd5a078b9",
-            "a-399f6d03281318ba"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
-      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
-      "method": "curated_source_review",
-      "rule_kind": "current_code",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-198a8eccd5a078b9",
-        "a-399f6d03281318ba"
-      ]
-    },
-    {
-      "scheme": "jrc",
-      "class_ids": [
-        "jrc:L3X"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die belegte Verpflichtung: Agroforstsysteme. Die Investition legt Agroforstsysteme auf landwirtschaftlich genutzten Flächen an; die nicht näher belegte Kombination mit Acker oder Weide bleibt offen.",
-      "evidence_by_class": [
-        {
-          "class_id": "jrc:L3X",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-54e99ad9c9352820",
-            "a-399f6d03281318ba"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
-      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
-      "method": "curated_source_review",
-      "rule_kind": "current_code",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-54e99ad9c9352820",
-        "a-399f6d03281318ba"
-      ]
-    },
-    {
-      "scheme": "jrc_csp",
-      "class_ids": [],
-      "status": "unresolved",
-      "rationale": "Noch keine hinreichend konkrete Kategorie aus den vorhandenen Belegen ableitbar. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet.",
-      "source_refs": [
-        "a-399f6d03281318ba"
-      ],
-      "evidence_by_class": [],
-      "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
-      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "source_bound_classification_index_v8",
-      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit."
-    }
   ],
   "animal_source_refs": {},
   "status": "recorded"

@@ -26,14 +26,6 @@
       ]
     }
   ],
-  "classification_hints": {
-    "capri": [
-      "GRAS"
-    ],
-    "jrc_practices": [
-      "extensive grazing"
-    ]
-  },
   "source_documents": [
     "doc-01"
   ],
@@ -112,115 +104,6 @@
   "summary_source_refs": [
     "a-167b0fbfcc3d4913",
     "a-v5-byc-032ef3e8c04b7a3a"
-  ],
-  "classifications": [
-    {
-      "scheme": "capri",
-      "class_ids": [
-        "capri:regio_row:CATT"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Rinder. Die Förderung unterstützt Sommerweidehaltung der in den positiven Förderbestimmungen benannten Rinder.",
-      "evidence_by_class": [
-        {
-          "class_id": "capri:regio_row:CATT",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-1003f583729b666d",
-            "a-167b0fbfcc3d4913"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
-      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
-      "method": "curated_source_review",
-      "rule_kind": "family",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-1003f583729b666d",
-        "a-167b0fbfcc3d4913"
-      ]
-    },
-    {
-      "scheme": "jrc",
-      "class_ids": [
-        "jrc:G11"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die belegte Verpflichtung: Verpflichtende Beweidung oder Mindestweidezeit. Die Förderung unterstützt Sommerweidehaltung der in den positiven Förderbestimmungen benannten Rinder.",
-      "evidence_by_class": [
-        {
-          "class_id": "jrc:G11",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-4cb7dbacb31c8100",
-            "a-167b0fbfcc3d4913"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
-      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
-      "method": "curated_source_review",
-      "rule_kind": "family",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-4cb7dbacb31c8100",
-        "a-167b0fbfcc3d4913"
-      ]
-    },
-    {
-      "scheme": "jrc_csp",
-      "class_ids": [
-        "jrc-csp:DCOW",
-        "jrc-csp:GRAS",
-        "jrc-csp:OCAT"
-      ],
-      "status": "mapped-verified",
-      "rationale": "Die Richtlinie sagt bei T10 ausdrücklich: „Zuwendungen werden nur für Rinder gewährt.“ Auch die Maßnahmenübersicht benennt Sommerweidehaltung für Rinder. Damit sind GRAS als Weidebezug und die offenen Rinderkategorien DCOW/OCAT wesentlich besser belegt als eine völlig leere Zuordnung. DCOW und OCAT bezeichnen mögliche Rinderzweige, nicht zwei verpflichtende Bestände. Das gesonderte T10-Merkblatt fehlt; aus der hier vorhandenen allgemeinen Rinderregel darf daher insbesondere keine Beschränkung auf Milchkühe oder eine bestimmte Altersklasse erfunden werden. Quellen: BY23_27.pdf (doc-01), PDF-S. 50, 51, XI. T10, insbesondere Zu Nr. 3.1; BY23_27.pdf (doc-01), PDF-S. 87, Anlage 2, T10.",
-      "source_refs": [
-        "a-167b0fbfcc3d4913",
-        "a-1003f583729b666d",
-        "a-v5-byc-032ef3e8c04b7a3a"
-      ],
-      "evidence_by_class": [
-        {
-          "class_id": "jrc-csp:DCOW",
-          "source_refs": [
-            "a-1003f583729b666d",
-            "a-v5-byc-032ef3e8c04b7a3a"
-          ],
-          "evidence_selection": "approved_edition_specific_pdf_review",
-          "rationale": "Die Richtlinie sagt bei T10 ausdrücklich: „Zuwendungen werden nur für Rinder gewährt.“ Auch die Maßnahmenübersicht benennt Sommerweidehaltung für Rinder. Damit sind GRAS als Weidebezug und die offenen Rinderkategorien DCOW/OCAT wesentlich besser belegt als eine völlig leere Zuordnung. DCOW und OCAT bezeichnen mögliche Rinderzweige, nicht zwei verpflichtende Bestände. Das gesonderte T10-Merkblatt fehlt; aus der hier vorhandenen allgemeinen Rinderregel darf daher insbesondere keine Beschränkung auf Milchkühe oder eine bestimmte Altersklasse erfunden werden. Quellen: BY23_27.pdf (doc-01), PDF-S. 50, 51, XI. T10, insbesondere Zu Nr. 3.1; BY23_27.pdf (doc-01), PDF-S. 87, Anlage 2, T10."
-        },
-        {
-          "class_id": "jrc-csp:GRAS",
-          "source_refs": [
-            "a-1003f583729b666d",
-            "a-v5-byc-032ef3e8c04b7a3a"
-          ],
-          "evidence_selection": "approved_edition_specific_pdf_review",
-          "rationale": "Die Richtlinie sagt bei T10 ausdrücklich: „Zuwendungen werden nur für Rinder gewährt.“ Auch die Maßnahmenübersicht benennt Sommerweidehaltung für Rinder. Damit sind GRAS als Weidebezug und die offenen Rinderkategorien DCOW/OCAT wesentlich besser belegt als eine völlig leere Zuordnung. DCOW und OCAT bezeichnen mögliche Rinderzweige, nicht zwei verpflichtende Bestände. Das gesonderte T10-Merkblatt fehlt; aus der hier vorhandenen allgemeinen Rinderregel darf daher insbesondere keine Beschränkung auf Milchkühe oder eine bestimmte Altersklasse erfunden werden. Quellen: BY23_27.pdf (doc-01), PDF-S. 50, 51, XI. T10, insbesondere Zu Nr. 3.1; BY23_27.pdf (doc-01), PDF-S. 87, Anlage 2, T10."
-        },
-        {
-          "class_id": "jrc-csp:OCAT",
-          "source_refs": [
-            "a-1003f583729b666d",
-            "a-v5-byc-032ef3e8c04b7a3a"
-          ],
-          "evidence_selection": "approved_edition_specific_pdf_review",
-          "rationale": "Die Richtlinie sagt bei T10 ausdrücklich: „Zuwendungen werden nur für Rinder gewährt.“ Auch die Maßnahmenübersicht benennt Sommerweidehaltung für Rinder. Damit sind GRAS als Weidebezug und die offenen Rinderkategorien DCOW/OCAT wesentlich besser belegt als eine völlig leere Zuordnung. DCOW und OCAT bezeichnen mögliche Rinderzweige, nicht zwei verpflichtende Bestände. Das gesonderte T10-Merkblatt fehlt; aus der hier vorhandenen allgemeinen Rinderregel darf daher insbesondere keine Beschränkung auf Milchkühe oder eine bestimmte Altersklasse erfunden werden. Quellen: BY23_27.pdf (doc-01), PDF-S. 50, 51, XI. T10, insbesondere Zu Nr. 3.1; BY23_27.pdf (doc-01), PDF-S. 87, Anlage 2, T10."
-        }
-      ],
-      "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
-      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "user_approved_pdf_review_v10_3",
-      "scope": "Belegter Gegenstands- bzw. möglicher Anwendungsbereich einschließlich benannter Alternativen und Verbote. Keine Behauptung tatsächlich gehaltener Tierbestände oder einer gleichzeitigen Nutzung aller Kategorien.",
-      "approval": {
-        "decision": "Handzuordnung",
-        "release": "10.3.0",
-        "approved_by_user": true
-      }
-    }
   ],
   "animal_source_refs": {
     "cattle": [

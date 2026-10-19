@@ -90,17 +90,6 @@
       ]
     }
   ],
-  "classification_hints": {
-    "capri": [
-      "GRAS"
-    ],
-    "jrc_practices": [
-      "Extensive Wiesennutzung",
-      "Später Schnittzeitpunkt",
-      "Düngungsbeschränkung",
-      "Pflanzenschutzmittelverzicht"
-    ]
-  },
   "source_documents": [
     "doc-14",
     "doc-16",
@@ -178,118 +167,6 @@
     "a-6b25d5f016ba24c8",
     "a-22a02717973de530",
     "a-98fa8a803aaf6f44"
-  ],
-  "classifications": [
-    {
-      "scheme": "capri",
-      "class_ids": [
-        "capri:landuse_aggregate:GRAS"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Grünland. Die extensive Wiesenvariante verlangt Mahd und legt den frühesten ersten Schnitt nach Höhenlage fest. Verwendet wird der allgemeine LandUseAgg-Code GRAS; daraus wird kein rechtlicher Dauergrünlandstatus abgeleitet.",
-      "evidence_by_class": [
-        {
-          "class_id": "capri:landuse_aggregate:GRAS",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-730aa5e69248d54b",
-            "a-6b25d5f016ba24c8",
-            "a-22a02717973de530",
-            "a-98fa8a803aaf6f44"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
-      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
-      "method": "curated_source_review",
-      "rule_kind": "measure_id",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-730aa5e69248d54b",
-        "a-6b25d5f016ba24c8",
-        "a-22a02717973de530",
-        "a-98fa8a803aaf6f44"
-      ]
-    },
-    {
-      "scheme": "jrc",
-      "class_ids": [
-        "jrc:G21",
-        "jrc:G221"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die belegte Verpflichtung: Mahdverpflichtung, Zeitliche Mahdbeschränkung. Die extensive Wiesenvariante verlangt Mahd und legt den frühesten ersten Schnitt nach Höhenlage fest.",
-      "evidence_by_class": [
-        {
-          "class_id": "jrc:G21",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-1984e9e811ad6f7f",
-            "a-ac37803ab5bf3419",
-            "a-730aa5e69248d54b",
-            "a-6b25d5f016ba24c8"
-          ]
-        },
-        {
-          "class_id": "jrc:G221",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-a2be801790337997",
-            "a-7408f83d70c6df92",
-            "a-730aa5e69248d54b",
-            "a-8e4f54cda240cde1",
-            "a-v5-nw-mirror-95e870ea924fd9",
-            "a-6b25d5f016ba24c8"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
-      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
-      "method": "curated_source_review",
-      "rule_kind": "measure_id",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-1984e9e811ad6f7f",
-        "a-730aa5e69248d54b",
-        "a-a2be801790337997",
-        "a-7408f83d70c6df92",
-        "a-ac37803ab5bf3419",
-        "a-6b25d5f016ba24c8",
-        "a-8e4f54cda240cde1",
-        "a-v5-nw-mirror-95e870ea924fd9"
-      ]
-    },
-    {
-      "scheme": "jrc_csp",
-      "class_ids": [
-        "jrc-csp:GRAS"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag aus ausdrücklich belegten Flächen- oder Tierkategorien. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet.",
-      "source_refs": [
-        "a-22a02717973de530",
-        "a-6b25d5f016ba24c8",
-        "a-730aa5e69248d54b",
-        "a-98fa8a803aaf6f44"
-      ],
-      "evidence_by_class": [
-        {
-          "class_id": "jrc-csp:GRAS",
-          "source_refs": [
-            "a-22a02717973de530",
-            "a-6b25d5f016ba24c8",
-            "a-730aa5e69248d54b",
-            "a-98fa8a803aaf6f44"
-          ],
-          "evidence_selection": "explicit_category_source",
-          "rationale": "Belegter Anwendungsbereich der vorhandenen CAPRI-Zuordnung, in die JRC-CSP-Kategorie übertragen."
-        }
-      ],
-      "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
-      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "source_bound_classification_index_v8",
-      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit."
-    }
   ],
   "animal_source_refs": {},
   "status": "recorded"

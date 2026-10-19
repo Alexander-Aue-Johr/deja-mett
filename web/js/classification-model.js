@@ -2,7 +2,8 @@
  * Original facts remain canonical. No modality, number or date is copied into a
  * second editable record, and facets never join unrelated requirements.
  */
-import {ANIMAL_SCHEME,UNMAPPED_ANIMAL,ANIMAL_FACET_LABELS,selectedAnimalClasses,animalViewMatches,animalRecord,normalizeAnimalView} from './animal-model.js';
+import {ANIMAL_SCHEME,UNMAPPED_ANIMAL,selectedAnimalClasses,animalViewMatches,normalizeAnimalView} from './animal-model.js';
+import {CONTEXT_FACET_LABELS,LEGACY_CONTEXT_FACETS,contextFacetValue,withClassificationContext} from './classification-context.js';
 export const CLASSIFICATION_SCHEMES = Object.freeze([
   {id:'capri',label:'CAPRI – Modellkategorien',shortLabel:'CAPRI'},
   {id:'jrc',label:'JRC – Landwirtschaftliche Praktiken',shortLabel:'JRC'},
@@ -14,7 +15,7 @@ export const CLASSIFICATION_FACET_LABELS = Object.freeze({
   species:'Tierart',object:'Gegenstand / Fläche',temporal:'Zeitraum / Termin',
   quantity:'Menge / Grenzwert',frequency:'Häufigkeit',exception:'Ausnahme',logic:'Regelzusammenhang',
   material:'Düngemittel',practice:'Konkrete Unterkategorie',
-  ...ANIMAL_FACET_LABELS,
+  ...CONTEXT_FACET_LABELS,
 });
 const FACET_LABELS=CLASSIFICATION_FACET_LABELS;
 const MODALITIES = Object.freeze({
@@ -44,10 +45,11 @@ export function normalizeClassificationFacets(input) {
     const raw=own(input,id)?input[id]:null;
     if(!raw||typeof raw!=='object'||Array.isArray(raw))continue;
     const values={};
-    for(const key of Object.keys(FACET_LABELS)){
-      if(!own(raw,key))continue;
-      const items=unique(list(raw[key]).filter(value=>typeof value==='string'&&value.trim()&&value.length<=4096).map(value=>value.trim())).slice(0,128);
-      if(items.length)values[key]=items;
+    for(const inputKey of Object.keys(raw)){
+      const key=LEGACY_CONTEXT_FACETS[inputKey]||inputKey;
+      if(!own(FACET_LABELS,key))continue;
+      const items=unique(list(raw[inputKey]).filter(value=>typeof value==='string'&&value.trim()&&value.length<=4096).map(value=>contextFacetValue(inputKey,value.trim()))).slice(0,128);
+      if(items.length)values[key]=unique([...(values[key]||[]),...items]);
     }
     if(Object.keys(values).length)result[id]=values;
   }
@@ -123,7 +125,7 @@ export function createClassificationEngine({norm,factText,displayDate,filterMeas
     return factText({...fact,subject,scope:{},legal_basis:undefined,legalBasis:undefined},{includeModality:false,lookup});
   }
 
-  function makeRecord(assertion,index,requirement,facts,definitions,roleLabels,animalAliases) {
+  function makeRecord(assertion,index,requirement,facts,definitions,roleLabels,animalAliases,derivedTerms={}) {
     const main=facts[0]||null,lookup=new Map((requirement?.structured?.facts||facts).map(f=>[f.id,f]));
     const values=new Map(),origins=new Map(),contexts=assertion.rule_context||[];
     function add(key,value,label=value,origin=null){
@@ -137,7 +139,7 @@ export function createClassificationEngine({norm,factText,displayDate,filterMeas
     const modality=effectiveModality(main,contexts);
     if(modality)add('modality',modality,MODALITIES[modality]||modality);
     for(const key of ['action','method','species','object','exception']){
-      for(const item of list(assertion.facet_terms?.[key]))if(item&&typeof item==='object')add(key,item.id,item.label||item.id);
+      for(const item of list(assertion.facet_terms?.[key]||derivedTerms[key]))if(item&&typeof item==='object')add(key,item.id,item.label||item.id);
     }
     const model=main?.subject?.normalized||{};
     for(const [key,group]of [['action','actions'],['object','objects']]){
@@ -239,9 +241,18 @@ export function createClassificationEngine({norm,factText,displayDate,filterMeas
     for(const animal of data.vocabularies?.filter_vocabulary?.animals||[])for(const alias of [animal.id,animal.label,...(animal.aliases||[])])animalAliases.set(norm(alias),animal);
     const requirements=new Map((data.requirements||[]).filter(r=>r.lifecycle?.status!=='superseded').map(r=>[r.id,r]));
     const byMeasure=new Map(measures.map(m=>[m.id,m]));
+    // The build owns inheritance. Reverse its compact index once; do not copy
+    // inherited measure IDs into authored statements or walk ancestry in UI.
+    const projectedOwners=new Map();
+    for(const [mid,entries]of Object.entries(data.classification_context_index?.by_measure||{}))for(const aid of Object.keys(entries)){
+      if(!projectedOwners.has(aid))projectedOwners.set(aid,[]);projectedOwners.get(aid).push(mid);
+    }
     for(const measure of measures){
       const records=[];
-      for(const assignment of measure.classifications||[])for(const id of assignment.class_ids||[]){
+      // Current builds derive every code from individual assertions. A legacy
+      // standalone measure can still be searched, but cannot bypass a reviewed
+      // statement through a second, uncontextualized assignment.
+      for(const assignment of data.classification_context_index?.by_measure?.[measure.id]?[]:measure.classifications||[])for(const id of assignment.class_ids||[]){
         const def=definitions.get(assignment.scheme+'\0'+id);
         const code=def?.code||classCode(id),label=def?.label||id;
         records.push({scheme:assignment.scheme,class_id:id,code,label,
@@ -251,19 +262,29 @@ export function createClassificationEngine({norm,factText,displayDate,filterMeas
     }
     const assertions=Array.isArray(data.classification_assertions)?data.classification_assertions:data.classification_assertions?.assertions||[];
     assertions.forEach((assertion,index)=>{
-      if(!knownSchemes.has(assertion.scheme)||(!assertion.class_id&&assertion.scheme!==ANIMAL_SCHEME))return;
+      if(!knownSchemes.has(assertion.scheme))return;
       const requirement=assertion.requirement_id?requirements.get(assertion.requirement_id):null;
       if(assertion.requirement_id&&!requirement)return;
       const factsById=new Map((requirement?.structured?.facts||[]).map(f=>[f.id,f]));
       const factIds=unique([assertion.fact_id,...(assertion.facet_fact_ids||[])]);
       if(factIds.some(id=>!factsById.has(id)))return;
       const facts=factIds.map(id=>factsById.get(id));
-      const record=makeRecord(assertion,index,requirement,facts,definitions,roleLabels,animalAliases);
-      for(const id of unique(assertion.measure_ids||[])){
+      const record=makeRecord(assertion,index,requirement,facts,definitions,roleLabels,animalAliases,
+        data.classification_context_index?.fact_terms?.[assertion.id]);
+      const owners=projectedOwners.get(assertion.id)||(data.classification_context_index&&assertion.context?[]:unique(assertion.measure_ids||[]));
+      for(const id of owners){
         const measure=byMeasure.get(id);if(!measure)continue;
-        if(requirement&&!(measure.requirements||[]).some(r=>r.id===requirement.id))continue;
-        if(facts.some(f=>!factApplies(f,measure)))continue;
-        const entry=assertion.scheme===ANIMAL_SCHEME?animalRecord(record,assertion,requirement,facts,measure,norm):record;
+        const projection=data.classification_context_index?.by_measure?.[id]?.[assertion.id];
+        // The build deliberately retains source-qualified non-applicability
+        // for details and explicit context searches. Do not discard that
+        // evidence before its authoritative context can reach those views.
+        // Normal code searches/exports exclude not_applicable below. Imported
+        // records without a projection still need the original fact guards.
+        if(!projection){
+          if(requirement&&!(measure.requirements||[]).some(r=>r.id===requirement.id))continue;
+          if(facts.some(f=>!factApplies(f,measure)))continue;
+        }
+        const entry=withClassificationContext(record,assertion,requirement,facts,measure,projection,norm);
         cache.get(measure).push(entry);measure._classificationEvidence.push(entry);
       }
     });
@@ -275,12 +296,17 @@ export function createClassificationEngine({norm,factText,displayDate,filterMeas
     return (measure.classifications||[]).flatMap(a=>(a.class_ids||[]).map(id=>({scheme:a.scheme,class_id:id,code:classCode(id),status:a.status,_values:new Map()})));
   }
   const valuesMatch=(record,facets,ignore='')=>Object.entries(facets||{}).every(([key,values])=>key===ignore||!list(values).length||list(values).some(value=>record._values.get(key)?.has(value)));
+  const openCandidate=record=>!!record._assertion?.context&&record.context?.mapping_status==='open';
+  const searchableContext=(record,state,scheme,selected={},ignore='')=>
+    (ignore==='contextMapping'||!selectedClass(state,scheme)||!openCandidate(record)||selected.contextMapping?.includes('open'))&&
+    (ignore==='contextApplicability'||record.context?.applicability!=='not_applicable'||selected.contextApplicability?.includes('not_applicable'));
   const recordMatches=(record,measure,state,scheme,facets)=>record.scheme===scheme&&matchesSelection(record,state[scheme],measure,state)&&
+    searchableContext(record,state,scheme,facets[scheme])&&
     (scheme!==ANIMAL_SCHEME||animalViewMatches(record,state.animalView,contextFor(measure).policy?.animal))&&
     (!state.classStatus||record.status===state.classStatus)&&valuesMatch(record,facets[scheme]);
   function compileMatcher(state={}) {
     const facets=normalizeClassificationFacets(state.classFacets);
-    const selected=CLASSIFICATION_SCHEMES.filter(s=>selectedClass(state,s.id)||s.id===ANIMAL_SCHEME&&(normalizeAnimalView(state.animalView,'')||Object.keys(facets[s.id]||{}).length));
+    const selected=CLASSIFICATION_SCHEMES.filter(s=>selectedClass(state,s.id)||Object.keys(facets[s.id]||{}).length||s.id===ANIMAL_SCHEME&&normalizeAnimalView(state.animalView,''));
     if(!selected.length&&!state.classStatus)return ()=>true;
     return measure=>{
       const records=recordsFor(measure);
@@ -320,7 +346,7 @@ export function createClassificationEngine({norm,factText,displayDate,filterMeas
     if(!descendants.length)return null;
     const mode=normalizeClassificationHierarchy(state.classHierarchy).jrc;
     const options=[['descendants','Mit Unterkategorien'],['direct','Nur direkte Zuordnung']].map(([value,label])=>({value,label,
-      count:filterMeasures(measures,{...state,classHierarchy:{jrc:value}}).length}));
+      count:filterMeasures(measures,{...state,classHierarchy:{...state.classHierarchy,jrc:value}}).length}));
     const note=context.policy?.hierarchy?.jrc?.direct_assignment_note||'Die Suche im Kategorienzweig ändert keine gespeicherten Zuordnungen.';
     return {mode,options,note,descendants};
   }
@@ -352,11 +378,14 @@ export function createClassificationEngine({norm,factText,displayDate,filterMeas
     return result;
   }
 
-  /** Counts keep other active filters, but remove the category/facets being
-   * enumerated. One pass over measures; a measure is never counted twice. */
+  /** Category changes retain the common contexts and clear category-specific
+   * detail facets. Counts follow that same transition. Eurostat's additive
+   * checkbox selection keeps all its facets. Each measure counts only once. */
   function classificationCountOptions(measures,state={},scheme){
     if(!measures.length)return [];
-    const facets={...normalizeClassificationFacets(state.classFacets)};delete facets[scheme];
+    const facets={...normalizeClassificationFacets(state.classFacets)};
+    const selected=Object.fromEntries(Object.entries(facets[scheme]||{}).filter(([key])=>scheme===ANIMAL_SCHEME||Object.hasOwn(CONTEXT_FACET_LABELS,key)));
+    delete facets[scheme];
     const scope=filterMeasures(measures,{...state,[scheme]:'',classFacets:facets,...(scheme===ANIMAL_SCHEME?{animalView:''}:{})});
     const context=contextFor(measures[0]),counts=new Map();
     const descend=['jrc',ANIMAL_SCHEME].includes(scheme)&&normalizeClassificationHierarchy(state.classHierarchy)[scheme]!=='direct';
@@ -364,7 +393,10 @@ export function createClassificationEngine({norm,factText,displayDate,filterMeas
       const ids=new Set();
       for(const record of recordsFor(measure)){
         if(record.scheme!==scheme||state.classStatus&&record.status!==state.classStatus)continue;
-        if(scheme===ANIMAL_SCHEME&&(!animalViewMatches(record,state.animalView,context.policy?.animal)||!valuesMatch(record,normalizeClassificationFacets(state.classFacets)[scheme])))continue;
+        if(!valuesMatch(record,selected))continue;
+        if(openCandidate(record)&&!selected.contextMapping?.includes('open'))continue;
+        if(record.context?.applicability==='not_applicable'&&!selected.contextApplicability?.includes('not_applicable'))continue;
+        if(scheme===ANIMAL_SCHEME&&!animalViewMatches(record,state.animalView,context.policy?.animal))continue;
         ids.add(record.class_id||(scheme===ANIMAL_SCHEME?UNMAPPED_ANIMAL:null));
         if(descend)for(const parent of ancestors(context,record.class_id))ids.add(parent);
       }
@@ -374,7 +406,7 @@ export function createClassificationEngine({norm,factText,displayDate,filterMeas
   }
 
   function classificationFacetOptions(measures,state={},scheme) {
-    if(!knownSchemes.has(scheme)||(!state[scheme]&&scheme!==ANIMAL_SCHEME))return [];
+    if(!knownSchemes.has(scheme))return [];
     const facets=normalizeClassificationFacets(state.classFacets),selected=facets[scheme]||{};
     const baseState={...state,[scheme]:'',classFacets:{...facets,[scheme]:{}},...(scheme===ANIMAL_SCHEME?{animalView:''}:{})};
     const eligible=filterMeasures(measures,baseState),candidates=[];
@@ -387,18 +419,21 @@ export function createClassificationEngine({norm,factText,displayDate,filterMeas
     const baseCount=new Set(candidates.map(row=>row.measure.id||row.measure)).size;
     const threshold=context.policy?.minimum_category_results??0;
     const showNormal=scheme===ANIMAL_SCHEME||baseCount>=threshold;
-    const rules=scheme===ANIMAL_SCHEME?(context.policy?.animal?.facet_keys||[...Object.keys(ANIMAL_FACET_LABELS),'quantity','temporal','frequency','action']).map(key=>({key})):
-      context.policy?(policy?.facets||[]):Object.keys(FACET_LABELS).filter(key=>!['material','practice'].includes(key)).map(key=>({key}));
+    const sharedRules=Object.keys(CONTEXT_FACET_LABELS).map(key=>({key}));
+    const detailRules=scheme===ANIMAL_SCHEME?['quantity','temporal','frequency','action','method'].map(key=>({key})):
+      context.policy?(policy?.facets||[]):Object.keys(FACET_LABELS).filter(key=>!['material','practice'].includes(key)&&!CONTEXT_FACET_LABELS[key]).map(key=>({key}));
+    const rules=[...sharedRules,...detailRules.filter(rule=>rule.key!=='modality'||!measures.some(measure=>measure._classificationEvidence?.some(record=>record._assertion?.context)))];
     const allowed=new Map(rules.map(rule=>[rule.key,rule]));
     const result=[];
     const orderedKeys=unique([...rules.map(rule=>rule.key),...Object.keys(selected)]);
     for(const key of orderedKeys){
-      const rule=allowed.get(key),active=list(selected[key]),normal=showNormal&&!!rule&&
+      const rule=allowed.get(key),active=list(selected[key]),normal=(showNormal||!!CONTEXT_FACET_LABELS[key])&&!!rule&&
         (key!=='practice'||!!classificationHierarchyOptions(measures,{...state,classFacets:{...facets,[scheme]:{}}},scheme)&&normalizeClassificationHierarchy(state.classHierarchy).jrc!=='direct');
       if(!normal&&!active.length)continue;
       const label=rule?.label||FACET_LABELS[key];
       const options=new Map();
       for(const {measure,record}of candidates){
+        if(!searchableContext(record,state,scheme,selected,key))continue;
         if(!valuesMatch(record,selected,key))continue;
         for(const item of record._values.get(key)?.values()||[]){
           if(!active.includes(item.value)&&(!normal||!optionAllowed(rule,record,key,item)))continue;
@@ -415,7 +450,10 @@ export function createClassificationEngine({norm,factText,displayDate,filterMeas
       const choices=sortValues([...options.values()].map(({measures,...item})=>({...item,count:measures.size,selected:active.includes(item.value),unavailable:measures.size===0})));
       // A single value that describes every candidate adds no narrowing power.
       // Active values are exempt so a refinement can always be undone.
-      const useful=!context.policy||choices.length>1||choices.some(item=>item.count<baseCount);
+      // An all-open category has no established matches. Its one open value
+      // still changes the implicit search policy and must remain selectable.
+      const explicitOptIn=choices.some(item=>key==='contextMapping'&&item.value==='open'&&candidates.some(({record})=>openCandidate(record))||key==='contextApplicability'&&item.value==='not_applicable');
+      const useful=!context.policy||choices.length>1||choices.some(item=>item.count<baseCount)||explicitOptIn;
       if(choices.length&&(active.length||useful))result.push({key,label,options:choices,selected:active,retained:!normal,baseCount,
         reason:!normal?'Gespeicherte Einschränkung':rule?.reason||policy?.reason||''});
     }
@@ -423,7 +461,7 @@ export function createClassificationEngine({norm,factText,displayDate,filterMeas
   }
 
   function classificationCodes(measure,scheme) {
-    return unique(recordsFor(measure).filter(r=>r.scheme===scheme).map(r=>r.code)).sort((a,b)=>a.localeCompare(b,'de',{numeric:true}));
+    return unique(recordsFor(measure).filter(r=>r.scheme===scheme&&r.class_id&&r.context?.applicability!=='not_applicable'&&!openCandidate(r)).map(r=>r.code)).sort((a,b)=>a.localeCompare(b,'de',{numeric:true}));
   }
   function classificationEvidence(measure,scheme,classId='') {
     return (measure._classificationEvidence||[]).filter(r=>(!scheme||r.scheme===scheme)&&(!classId||matchesExact(r,classId)));

@@ -58,17 +58,6 @@
       ]
     }
   ],
-  "classification_hints": {
-    "capri": [
-      "GRAS"
-    ],
-    "jrc_practices": [
-      "Aushagerung",
-      "Grünlandextensivierung",
-      "Düngungsverzicht",
-      "Pflanzenschutzmittelverzicht"
-    ]
-  },
   "source_documents": [
     "doc-14",
     "doc-16",
@@ -142,105 +131,6 @@
     "a-72ea02ce872513f7",
     "a-ce1b487d1569f4de",
     "a-314eb5e313645027"
-  ],
-  "classifications": [
-    {
-      "scheme": "capri",
-      "class_ids": [
-        "capri:landuse_aggregate:GRAS"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Grünland. Die Aushagerungsvariante schreibt eine extensive Beweidung vor; eine zeitliche Bewirtschaftungsbeschränkung wird nicht unterstellt. Verwendet wird der allgemeine LandUseAgg-Code GRAS; daraus wird kein rechtlicher Dauergrünlandstatus abgeleitet.",
-      "evidence_by_class": [
-        {
-          "class_id": "capri:landuse_aggregate:GRAS",
-          "evidence_selection": "measure_title_and_context",
-          "source_refs": [
-            "a-d8f3aff36d34645f",
-            "a-72ea02ce872513f7",
-            "a-ce1b487d1569f4de",
-            "a-314eb5e313645027"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
-      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
-      "method": "curated_source_review",
-      "rule_kind": "measure_id",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-d8f3aff36d34645f",
-        "a-72ea02ce872513f7",
-        "a-ce1b487d1569f4de",
-        "a-314eb5e313645027"
-      ]
-    },
-    {
-      "scheme": "jrc",
-      "class_ids": [
-        "jrc:G11"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die belegte Verpflichtung: Verpflichtende Beweidung oder Mindestweidezeit. Die Aushagerungsvariante schreibt eine extensive Beweidung vor; eine zeitliche Bewirtschaftungsbeschränkung wird nicht unterstellt.",
-      "evidence_by_class": [
-        {
-          "class_id": "jrc:G11",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-ae074042ffcff4e8",
-            "a-8a0fc7572c5d1fe8",
-            "a-bc70c91c772fa20b",
-            "a-78591334b9969024",
-            "a-d8f3aff36d34645f",
-            "a-72ea02ce872513f7"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
-      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
-      "method": "curated_source_review",
-      "rule_kind": "measure_id",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-ae074042ffcff4e8",
-        "a-8a0fc7572c5d1fe8",
-        "a-bc70c91c772fa20b",
-        "a-78591334b9969024",
-        "a-d8f3aff36d34645f",
-        "a-72ea02ce872513f7"
-      ]
-    },
-    {
-      "scheme": "jrc_csp",
-      "class_ids": [
-        "jrc-csp:GRAS"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag aus ausdrücklich belegten Flächen- oder Tierkategorien. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet.",
-      "source_refs": [
-        "a-314eb5e313645027",
-        "a-72ea02ce872513f7",
-        "a-ce1b487d1569f4de",
-        "a-d8f3aff36d34645f"
-      ],
-      "evidence_by_class": [
-        {
-          "class_id": "jrc-csp:GRAS",
-          "source_refs": [
-            "a-314eb5e313645027",
-            "a-72ea02ce872513f7",
-            "a-ce1b487d1569f4de",
-            "a-d8f3aff36d34645f"
-          ],
-          "evidence_selection": "explicit_category_source",
-          "rationale": "Belegter Anwendungsbereich der vorhandenen CAPRI-Zuordnung, in die JRC-CSP-Kategorie übertragen."
-        }
-      ],
-      "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
-      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "source_bound_classification_index_v8",
-      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit."
-    }
   ],
   "animal_source_refs": {},
   "status": "recorded"

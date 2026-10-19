@@ -258,8 +258,11 @@ LAND_TOPICS = {
 }
 
 CSP_SPECIES = {'SHGT': {'sheep','mother_sheep','goat','mother_goat'}, 'DCOW': {'dairy_cow'},
-               'OCAT': {'water_buffalo','suckler_cow'}, 'OANI': {'horse','donkey','camelid','fish','carp','tench'},
+               'OCAT': {'suckler_cow'},
                'PIGS': {'pig'},'HENS': {'laying_hen'},'OPOU': {'broiler','turkey','goose','duck','ostrich'}}
+# OANI is an original rest category, not an inferred synonym of each species
+# outside this table. Its source boundary has to be reviewed separately. A
+# water buffalo is likewise not evidence of the non-dairy use of OCAT.
 
 CAPRI_SPECIES = {'CATT':{'cattle','dairy_cow','suckler_cow'},'SHEP':{'sheep','mother_sheep'},'GOAT':{'goat','mother_goat'},'BUFF':{'water_buffalo'},'EUQI':{'horse','donkey'},'ANIT':set(SPECIES_LABELS)}
 
@@ -272,7 +275,10 @@ def category_fact_matches(code, fact, requirement, scheme, *, species_resolver=f
     if allowed_species is not None:
         if species:
             return bool(species & allowed_species)
-        return topic in {'grazing','livestock_husbandry'} and code not in {'OPOU','HENS','PIGS','DCOW','OCAT'} and not re.search('futter.*frucht|ackerfutter|hauptfrucht',label)
+        # A grazing/stocking topic has no implicit animal species. Only the
+        # explicitly broad CAPRI total can remain broad; never turn RGV or
+        # "Raufutterfresser" into sheep, goats, cattle or a CSP species group.
+        return scheme == 'capri' and code == 'ANIT' and topic in {'grazing','livestock_husbandry'} and not re.search('futter.*frucht|ackerfutter|hauptfrucht',label)
     normalized_code = {'CERE':'ARAB','HOPS':'OPRM'}.get(code,code)
     if profile.get('object')=='orchard_tree' or (re.search(r'baum|bäume|streuobst',label) and re.search(r'schnitt|schneid',label)):
         if normalized_code in {'ORCH','PERM'}:topic='tree_management'

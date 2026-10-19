@@ -26,12 +26,6 @@
       ]
     }
   ],
-  "classification_hints": {
-    "capri": [],
-    "jrc_practices": [
-      "Mahdmanagement"
-    ]
-  },
   "source_documents": [
     "doc-02"
   ],
@@ -106,96 +100,17 @@
     "req-v5-byh-2012-privacy"
   ],
   "title_source_refs": [
-    "a-3480589aa6a5b016"
+    "a-3480589aa6a5b016",
+    "a-context-doc02-main-meadow",
+    "a-context-doc02-main-mowing",
+    "a-context-doc02-cut-g25"
   ],
   "code_source_refs": [
-    "a-58ad5a9167f6f6c5"
+    "a-58ad5a9167f6f6c5",
+    "a-context-doc02-cut-g25"
   ],
   "summary_source_refs": [
     "a-3480589aa6a5b016"
-  ],
-  "classifications": [
-    {
-      "scheme": "capri",
-      "class_ids": [
-        "capri:landuse_aggregate:GRAS"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Grünland. Die extensive Mähnutzung ist an einen frühesten Schnitttermin gebunden; dies ist eine zeitliche Mahdbeschränkung. Verwendet wird der allgemeine LandUseAgg-Code GRAS; daraus wird kein rechtlicher Dauergrünlandstatus abgeleitet.",
-      "evidence_by_class": [
-        {
-          "class_id": "capri:landuse_aggregate:GRAS",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-3480589aa6a5b016"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
-      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
-      "method": "curated_source_review",
-      "rule_kind": "family",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-3480589aa6a5b016"
-      ]
-    },
-    {
-      "scheme": "jrc",
-      "class_ids": [
-        "jrc:G221"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die belegte Verpflichtung: Zeitliche Mahdbeschränkung. Die extensive Mähnutzung ist an einen frühesten Schnitttermin gebunden; dies ist eine zeitliche Mahdbeschränkung.",
-      "evidence_by_class": [
-        {
-          "class_id": "jrc:G221",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-c999eb5ae04198d8",
-            "a-f97cd86e7c1fd067",
-            "a-5e0a06d4d3bc5d14",
-            "a-3480589aa6a5b016"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
-      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
-      "method": "curated_source_review",
-      "rule_kind": "family",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-c999eb5ae04198d8",
-        "a-f97cd86e7c1fd067",
-        "a-5e0a06d4d3bc5d14",
-        "a-3480589aa6a5b016"
-      ]
-    },
-    {
-      "scheme": "jrc_csp",
-      "class_ids": [
-        "jrc-csp:GRAS"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag aus ausdrücklich belegten Flächen- oder Tierkategorien. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet.",
-      "source_refs": [
-        "a-3480589aa6a5b016"
-      ],
-      "evidence_by_class": [
-        {
-          "class_id": "jrc-csp:GRAS",
-          "source_refs": [
-            "a-3480589aa6a5b016"
-          ],
-          "evidence_selection": "explicit_category_source",
-          "rationale": "Belegter Anwendungsbereich der vorhandenen CAPRI-Zuordnung, in die JRC-CSP-Kategorie übertragen."
-        }
-      ],
-      "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
-      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "source_bound_classification_index_v8",
-      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit."
-    }
   ],
   "animal_source_refs": {},
   "status": "recorded"

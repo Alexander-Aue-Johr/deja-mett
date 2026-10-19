@@ -25,10 +25,6 @@
       ]
     }
   ],
-  "classification_hints": {
-    "capri": [],
-    "jrc_practices": []
-  },
   "source_documents": [
     "doc-03"
   ],
@@ -96,64 +92,6 @@
   ],
   "summary_source_refs": [
     "a-833a2e574845dc45"
-  ],
-  "classifications": [
-    {
-      "scheme": "capri",
-      "class_ids": [],
-      "status": "unresolved",
-      "rationale": "Die Maßnahmenfassung ist nur als Querverweis belegt; die konkrete Förderleistung und ihr Anwendungsbereich bedürfen der Originalfassung.",
-      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
-      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
-      "method": "curated_source_review",
-      "rule_kind": "family",
-      "source_refs": [
-        "a-833a2e574845dc45"
-      ]
-    },
-    {
-      "scheme": "jrc",
-      "class_ids": [],
-      "status": "unresolved",
-      "rationale": "Die Maßnahmenfassung liegt nur als Querverweis vor; für eine belastbare Klassifikation werden ihre eigenen Auflagen benötigt.",
-      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
-      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
-      "method": "curated_source_review",
-      "rule_kind": "family",
-      "source_refs": [
-        "a-833a2e574845dc45"
-      ]
-    },
-    {
-      "scheme": "jrc_csp",
-      "class_ids": [
-        "jrc-csp:ARAB"
-      ],
-      "status": "mapped-verified",
-      "rationale": "Die maßnahmenbezogene Fußnote bezeichnet B63 ausdrücklich als „Trichogramma-Einsatz im Mais“. Damit ist ARAB für die benannte Ackerkultur Mais näher am Quellengegenstand als keine Flächenzuordnung. Bewertet wird allein diese grobe Kategorie; die fehlende vollständige B63-Detailquelle wird nicht durch zusätzliche Annahmen über Verfahren, Prämien oder weitere Kulturarten ersetzt. Quelle: BY_14_20.pdf (doc-03), PDF-S. 14, 6.4 Flächenzugang, Fußnote 2: B63 – Trichogramma-Einsatz im Mais.",
-      "source_refs": [
-        "a-833a2e574845dc45"
-      ],
-      "evidence_by_class": [
-        {
-          "class_id": "jrc-csp:ARAB",
-          "source_refs": [
-            "a-833a2e574845dc45"
-          ],
-          "evidence_selection": "approved_edition_specific_pdf_review",
-          "rationale": "Die maßnahmenbezogene Fußnote bezeichnet B63 ausdrücklich als „Trichogramma-Einsatz im Mais“. Damit ist ARAB für die benannte Ackerkultur Mais näher am Quellengegenstand als keine Flächenzuordnung. Bewertet wird allein diese grobe Kategorie; die fehlende vollständige B63-Detailquelle wird nicht durch zusätzliche Annahmen über Verfahren, Prämien oder weitere Kulturarten ersetzt. Quelle: BY_14_20.pdf (doc-03), PDF-S. 14, 6.4 Flächenzugang, Fußnote 2: B63 – Trichogramma-Einsatz im Mais."
-        }
-      ],
-      "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
-      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "user_approved_pdf_review_v10_3",
-      "scope": "Belegter Gegenstands- bzw. möglicher Anwendungsbereich einschließlich benannter Alternativen und Verbote. Keine Behauptung tatsächlich gehaltener Tierbestände oder einer gleichzeitigen Nutzung aller Kategorien.",
-      "approval": {
-        "decision": "Handzuordnung",
-        "release": "10.3.0",
-        "approved_by_user": true
-      }
-    }
   ],
   "animal_source_refs": {},
   "status": "recorded"

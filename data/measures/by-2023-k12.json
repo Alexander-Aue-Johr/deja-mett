@@ -26,10 +26,6 @@
       ]
     }
   ],
-  "classification_hints": {
-    "capri": [],
-    "jrc_practices": []
-  },
   "source_documents": [
     "doc-01"
   ],
@@ -128,103 +124,6 @@
     "a-85853e41f3c31e43",
     "a-v5-byc-1acc06635f098286",
     "a-v5-byc-4ad77f247508f1c1"
-  ],
-  "classifications": [
-    {
-      "scheme": "capri",
-      "class_ids": [
-        "capri:regio_row:ANIT"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Tierische Erzeugung insgesamt. Die ausdrücklich an Milcherzeugung gebundene Förderung verlangt den Verzicht auf Bereitung und Einsatz von Silage; ohne eindeutigen Nachweis wird daraus weder eine bestimmte Tierart noch eine bestimmte Flächenkultur abgeleitet.",
-      "evidence_by_class": [
-        {
-          "class_id": "capri:regio_row:ANIT",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-85853e41f3c31e43"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
-      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
-      "method": "curated_source_review",
-      "rule_kind": "family",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-85853e41f3c31e43"
-      ]
-    },
-    {
-      "scheme": "jrc",
-      "class_ids": [
-        "jrc:A11"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die belegte Verpflichtung: Beschränkung des Silageeinsatzes. Die ausdrücklich an Milcherzeugung gebundene Förderung verlangt den Verzicht auf Bereitung und Einsatz von Silage; ohne eindeutigen Nachweis wird daraus weder eine bestimmte Tierart noch eine bestimmte Flächenkultur abgeleitet.",
-      "evidence_by_class": [
-        {
-          "class_id": "jrc:A11",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-105461211d867a30",
-            "a-85853e41f3c31e43"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
-      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
-      "method": "curated_source_review",
-      "rule_kind": "family",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-105461211d867a30",
-        "a-85853e41f3c31e43"
-      ]
-    },
-    {
-      "scheme": "jrc_csp",
-      "class_ids": [
-        "jrc-csp:ARAB",
-        "jrc-csp:GRAS"
-      ],
-      "status": "mapped-verified",
-      "rationale": "Die PDF nennt für K12 ausdrücklich Grünlandflächen und Ackerfutter als förderfähige Flächen. Damit sind mindestens GRAS und ARAB belegt; Deja METT lässt diese beiden Flächenkategorien vollständig offen. Die Handzuordnung erfasst GRAS, lässt ARAB jedoch ebenfalls weg und ergänzt DCOW und SHGT, obwohl die Auflage nur Milcherzeuger verlangt und keine Tierarten benennt. Aus „Heumilch“ wird ohne Tierartenbeleg weder ausschließlich Kuhmilch noch zusätzlich Schaf-/Ziegenmilch abgeleitet. Quellennahe Mindestkorrektur: ARAB-GRAS; die konkreten Milchtiere bleiben ungeklärt. Quelle: BY23_27.pdf (doc-01), PDF-S. 64, K12, Antragsberechtigung und Höhe der Zuwendung.",
-      "source_refs": [
-        "a-85853e41f3c31e43",
-        "a-v5-byc-cf38e8ab3941884c",
-        "a-0f3341190b419d02"
-      ],
-      "evidence_by_class": [
-        {
-          "class_id": "jrc-csp:ARAB",
-          "source_refs": [
-            "a-v5-byc-cf38e8ab3941884c",
-            "a-0f3341190b419d02"
-          ],
-          "evidence_selection": "approved_edition_specific_pdf_review",
-          "rationale": "Die PDF nennt für K12 ausdrücklich Grünlandflächen und Ackerfutter als förderfähige Flächen. Damit sind mindestens GRAS und ARAB belegt; Deja METT lässt diese beiden Flächenkategorien vollständig offen. Die Handzuordnung erfasst GRAS, lässt ARAB jedoch ebenfalls weg und ergänzt DCOW und SHGT, obwohl die Auflage nur Milcherzeuger verlangt und keine Tierarten benennt. Aus „Heumilch“ wird ohne Tierartenbeleg weder ausschließlich Kuhmilch noch zusätzlich Schaf-/Ziegenmilch abgeleitet. Quellennahe Mindestkorrektur: ARAB-GRAS; die konkreten Milchtiere bleiben ungeklärt. Quelle: BY23_27.pdf (doc-01), PDF-S. 64, K12, Antragsberechtigung und Höhe der Zuwendung."
-        },
-        {
-          "class_id": "jrc-csp:GRAS",
-          "source_refs": [
-            "a-v5-byc-cf38e8ab3941884c",
-            "a-0f3341190b419d02"
-          ],
-          "evidence_selection": "approved_edition_specific_pdf_review",
-          "rationale": "Die PDF nennt für K12 ausdrücklich Grünlandflächen und Ackerfutter als förderfähige Flächen. Damit sind mindestens GRAS und ARAB belegt; Deja METT lässt diese beiden Flächenkategorien vollständig offen. Die Handzuordnung erfasst GRAS, lässt ARAB jedoch ebenfalls weg und ergänzt DCOW und SHGT, obwohl die Auflage nur Milcherzeuger verlangt und keine Tierarten benennt. Aus „Heumilch“ wird ohne Tierartenbeleg weder ausschließlich Kuhmilch noch zusätzlich Schaf-/Ziegenmilch abgeleitet. Quellennahe Mindestkorrektur: ARAB-GRAS; die konkreten Milchtiere bleiben ungeklärt. Quelle: BY23_27.pdf (doc-01), PDF-S. 64, K12, Antragsberechtigung und Höhe der Zuwendung."
-        }
-      ],
-      "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
-      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "user_approved_pdf_review_v10_3",
-      "scope": "Belegter Gegenstands- bzw. möglicher Anwendungsbereich einschließlich benannter Alternativen und Verbote. Keine Behauptung tatsächlich gehaltener Tierbestände oder einer gleichzeitigen Nutzung aller Kategorien.",
-      "approval": {
-        "decision": "Beide zu korrigieren",
-        "release": "10.3.0",
-        "approved_by_user": true
-      }
-    }
   ],
   "animal_source_refs": {},
   "status": "recorded"

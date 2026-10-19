@@ -25,12 +25,6 @@
       ]
     }
   ],
-  "classification_hints": {
-    "capri": [],
-    "jrc_practices": [
-      "Extensive Teichbewirtschaftung"
-    ]
-  },
   "source_documents": [
     "doc-02"
   ],
@@ -110,91 +104,6 @@
   ],
   "summary_source_refs": [
     "a-c2b0aa43e36c2b28"
-  ],
-  "classifications": [
-    {
-      "scheme": "capri",
-      "class_ids": [
-        "capri:landuse:INLW"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Binnengewässer. Gegenstand ist die naturschutzbezogene Nutzung beziehungsweise Pflege von Teichen; CAPRI INLW beschreibt die Binnengewässerfläche, keine erfundene Fischproduktionsaktivität.",
-      "evidence_by_class": [
-        {
-          "class_id": "capri:landuse:INLW",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-c2b0aa43e36c2b28"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
-      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
-      "method": "curated_source_review",
-      "rule_kind": "family",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-c2b0aa43e36c2b28"
-      ]
-    },
-    {
-      "scheme": "jrc",
-      "class_ids": [
-        "jrc:L132"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die belegte Verpflichtung: Erhalt und Bewirtschaftung von Teichen. Gegenstand ist die naturschutzbezogene Nutzung beziehungsweise Pflege von Teichen; CAPRI INLW beschreibt die Binnengewässerfläche, keine erfundene Fischproduktionsaktivität.",
-      "evidence_by_class": [
-        {
-          "class_id": "jrc:L132",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-b16a28103677f8e5",
-            "a-c2b0aa43e36c2b28"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
-      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
-      "method": "curated_source_review",
-      "rule_kind": "family",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-b16a28103677f8e5",
-        "a-c2b0aa43e36c2b28"
-      ]
-    },
-    {
-      "scheme": "jrc_csp",
-      "class_ids": [
-        "jrc-csp:OANI"
-      ],
-      "status": "mapped-verified",
-      "rationale": "Die ausgewählte Fassung benennt A48 als „Extensive Teichwirtschaft“ und fördert Teichfläche. OANI ist als sektoraler Bezug zu teichwirtschaftlich genutzten Fischen näher am Fördergegenstand als eine vollständig leere Flächen-/Tierzuordnung. Das in der PDF ausdrücklich verwiesene eigene Merkblatt ist nicht enthalten; deshalb bleibt die Einschätzung auf die grobe Kategorie beschränkt. Konkrete Arten, Besatzdichten oder Nutzungspflichten werden nicht aus dem Titel erfunden. Quelle: BY_07_14v2.pdf (doc-02), PDF-S. 10, 4.4 Extensive Teichwirtschaft – A48.",
-      "source_refs": [
-        "a-c2b0aa43e36c2b28",
-        "a-aa8dd45323dff846"
-      ],
-      "evidence_by_class": [
-        {
-          "class_id": "jrc-csp:OANI",
-          "source_refs": [
-            "a-aa8dd45323dff846"
-          ],
-          "evidence_selection": "approved_edition_specific_pdf_review",
-          "rationale": "Die ausgewählte Fassung benennt A48 als „Extensive Teichwirtschaft“ und fördert Teichfläche. OANI ist als sektoraler Bezug zu teichwirtschaftlich genutzten Fischen näher am Fördergegenstand als eine vollständig leere Flächen-/Tierzuordnung. Das in der PDF ausdrücklich verwiesene eigene Merkblatt ist nicht enthalten; deshalb bleibt die Einschätzung auf die grobe Kategorie beschränkt. Konkrete Arten, Besatzdichten oder Nutzungspflichten werden nicht aus dem Titel erfunden. Quelle: BY_07_14v2.pdf (doc-02), PDF-S. 10, 4.4 Extensive Teichwirtschaft – A48."
-        }
-      ],
-      "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
-      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "user_approved_pdf_review_v10_3",
-      "scope": "Belegter Gegenstands- bzw. möglicher Anwendungsbereich einschließlich benannter Alternativen und Verbote. Keine Behauptung tatsächlich gehaltener Tierbestände oder einer gleichzeitigen Nutzung aller Kategorien.",
-      "approval": {
-        "decision": "Handzuordnung",
-        "release": "10.3.0",
-        "approved_by_user": true
-      }
-    }
   ],
   "animal_source_refs": {},
   "status": "recorded"

@@ -25,13 +25,6 @@
       ]
     }
   ],
-  "classification_hints": {
-    "capri": [],
-    "jrc_practices": [
-      "Mahdmanagement",
-      "Mahdmanagement"
-    ]
-  },
   "source_documents": [
     "doc-04"
   ],
@@ -116,102 +109,16 @@
     "req-v5-byh-2015-sanction-matrix-notes"
   ],
   "title_source_refs": [
-    "a-27756304034a3afc"
+    "a-27756304034a3afc",
+    "a-context-doc04-main-meadow",
+    "a-d930027ee1e7dd82",
+    "a-dc5a9f8ddee34da8"
   ],
   "code_source_refs": [
     "a-897b8ff0eca2e0df"
   ],
   "summary_source_refs": [
     "a-27756304034a3afc"
-  ],
-  "classifications": [
-    {
-      "scheme": "capri",
-      "class_ids": [
-        "capri:landuse_aggregate:GRAS"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Grünland. Vorgeschrieben sind ein früher erster Schnitt und eine anschließende Ruhephase; erfasst werden Mahdpflicht und zeitliche Beschränkung weiterer Mahd. Verwendet wird der allgemeine LandUseAgg-Code GRAS; daraus wird kein rechtlicher Dauergrünlandstatus abgeleitet.",
-      "evidence_by_class": [
-        {
-          "class_id": "capri:landuse_aggregate:GRAS",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-27756304034a3afc"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
-      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
-      "method": "curated_source_review",
-      "rule_kind": "family",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-27756304034a3afc"
-      ]
-    },
-    {
-      "scheme": "jrc",
-      "class_ids": [
-        "jrc:G21",
-        "jrc:G221"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die belegte Verpflichtung: Mahdverpflichtung, Zeitliche Mahdbeschränkung. Vorgeschrieben sind ein früher erster Schnitt und eine anschließende Ruhephase; erfasst werden Mahdpflicht und zeitliche Beschränkung weiterer Mahd.",
-      "evidence_by_class": [
-        {
-          "class_id": "jrc:G21",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-dc5a9f8ddee34da8",
-            "a-27756304034a3afc"
-          ]
-        },
-        {
-          "class_id": "jrc:G221",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-7be3581c63f8c6a1",
-            "a-27756304034a3afc"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
-      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
-      "method": "curated_source_review",
-      "rule_kind": "family",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-dc5a9f8ddee34da8",
-        "a-27756304034a3afc",
-        "a-7be3581c63f8c6a1"
-      ]
-    },
-    {
-      "scheme": "jrc_csp",
-      "class_ids": [
-        "jrc-csp:GRAS"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag aus ausdrücklich belegten Flächen- oder Tierkategorien. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet.",
-      "source_refs": [
-        "a-27756304034a3afc"
-      ],
-      "evidence_by_class": [
-        {
-          "class_id": "jrc-csp:GRAS",
-          "source_refs": [
-            "a-27756304034a3afc"
-          ],
-          "evidence_selection": "explicit_category_source",
-          "rationale": "Belegter Anwendungsbereich der vorhandenen CAPRI-Zuordnung, in die JRC-CSP-Kategorie übertragen."
-        }
-      ],
-      "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
-      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "source_bound_classification_index_v8",
-      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit."
-    }
   ],
   "animal_source_refs": {},
   "status": "recorded"

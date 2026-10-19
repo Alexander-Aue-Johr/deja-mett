@@ -63,8 +63,8 @@ test('The real NW Nachsäen prohibition is found by G24 without becoming mandato
   assert.equal(byRule([m], 'jrc:G24', {modality: 'obligation'}).length, 0);
   assert.equal(byRule([m], 'G24', {modality: 'prohibition'}).length, 1, 'Short source code is normalized within the selected system');
   assert.equal(byRule([get('by-2023-g24')], 'jrc:G24').length, 0, 'The unrelated Bavarian measure code G24 is not the JRC practice G24');
-  const main = m.classifications.find(c => c.scheme === 'jrc');
-  assert.deepEqual(main.class_ids, ['jrc:G11'], 'Existing principal practice remains unchanged');
+  assert.ok(model.classificationEvidence(m,'jrc','jrc:G24').every(entry=>entry.context.meaning==='prohibition'));
+  assert.equal(Object.hasOwn(input.measures.find(row=>row.id===m.id),'classifications'),false,'the old blanket main-assignment model has been migrated to source-bound assertions');
 });
 
 test('G24 includes exactly the owners of the three reviewed grassland reseeding prohibitions', () => {
@@ -127,11 +127,11 @@ test('Poultry species remain within their selected JRC-CSP category and never be
   assert.deepEqual(model.classificationCodes(cat.measures[0], 'jrc_csp').sort(), ['HENS', 'OPOU']);
 });
 
-test('Principal classification codes do not invent a modality and hidden inactive system facets are neutral', () => {
+test('Legacy class-only imports do not invent a modality, including in a code-less context query', () => {
   const cat = synthetic({measures: [{id: 'M03', classifications: [{scheme: 'jrc', class_ids: ['jrc:G24'], status: 'proposed', source_refs: ['qa-source']}]}]});
   assert.equal(byRule(cat.measures, 'jrc:G24').length, 1);
   for (const modality of ['obligation', 'prohibition', 'permission']) assert.equal(byRule(cat.measures, 'jrc:G24', {modality}).length, 0, modality);
-  assert.deepEqual(ids(model.filterMeasures(cat.measures, {classFacets: {jrc: {modality: 'prohibition'}}})), ['M03']);
+  assert.deepEqual(ids(model.filterMeasures(cat.measures, {classFacets: {jrc: {modality: 'prohibition'}}})), []);
 });
 
 test('A shared fact restricted to one measure code cannot lend another variant its classification facet', () => {
@@ -197,8 +197,18 @@ test('Schnitt in a context cannot turn mulching, problem-plant control or tree p
     {mid: 'by-2023-g24', fid: 'fact-v4-00a1d00d2af79b88'},
   ];
   for (const {mid, fid, action} of cases) {
+    const owner=get(mid),sourceFact=owner.requirements.flatMap(r=>r.structured?.facts||[]).find(f=>f.id===fid);
+    assert.ok(sourceFact,mid+': original source fact '+fid+' remains available');
     const evidence = model.classificationEvidence(get(mid)).filter(e => e.fact_id === fid);
-    assert.ok(evidence.length, mid + ': ' + fid);
+    if(action)assert.ok(evidence.length, mid + ': ' + fid);
+    else {
+      // A permission to control problem plants before a mowing date is not an
+      // independent mowing commitment. Preserve the fact, not an unsupported
+      // classification that the original-source review removed.
+      assert.equal(sourceFact.modality,'permission');
+      assert.equal(sourceFact.operator,'permitted');
+      assert.ok(!evidence.some(entry=>entry.class_id==='jrc:G21'));
+    }
     for (const entry of evidence) {
       const actions = entry.facets.find(field => field.key === 'action')?.values || [];
       assert.ok(!actions.some(value => value.label === 'Mähen'), fid + ' is not a mowing action');
@@ -216,15 +226,33 @@ test('Known old extraction mismatches do not become new classification assertion
 });
 
 test('The same Kalken exception is offered once and never turns into a fertilisation prohibition of Kalken itself', () => {
-  // Legacy source-term deduplication remains valid. V10 deliberately hides
-  // these irrelevant category facets, while saved restrictions stay usable.
+  // The original section now establishes the arable-strip context. Its
+  // qualified mapping retains the strip's own exception without asserting a
+  // fertilizer ban across the entire arable area.
   const legacy=model.prepareCatalogue({...input,classification_filter_policy:undefined});
   const legacyLive=legacy.measures.filter(m=>!['placeholder','external'].includes(m.status));
-  for (const [scheme, code] of [['capri','capri:regio_row:ARAB'], ['jrc','jrc:L21X'], ['jrc','jrc:L222'], ['jrc_csp','jrc-csp:ARAB']]) {
+  for (const [scheme, code] of [['capri','capri:regio_row:ARAB'], ['jrc_csp','jrc-csp:ARAB']]) {
     assert.equal(option(live, {[scheme]: code}, scheme, 'exception').length,0,'V10 does not offer an irrelevant exception facet');
-    const values = option(legacyLive, {[scheme]: code}, scheme, 'exception').filter(row => row.label === 'Kalken');
+    const state={[scheme]:code,classFacets:{[scheme]:{contextMapping:['qualified']}}};
+    const values = option(legacyLive, state, scheme, 'exception').filter(row => row.label === 'Kalken');
     assert.equal(values.length, 1, scheme + ':' + code);
-    assert.ok(model.filterMeasures(live, {[scheme]: code, classFacets: {[scheme]: {exception: values[0].value}}}).length > 0);
+    const owner=get('by-2014-b34-2015');
+    const selected={...state,classFacets:{[scheme]:{contextMapping:['qualified'],exception:values[0].value}}};
+    assert.deepEqual(ids(model.filterMeasures([owner],selected)),[owner.id]);
+    const evidence=model.matchingClassificationEvidence(owner,selected,scheme);
+    assert.ok(evidence.some(entry=>entry.fact_id==='fact-2b2776feab673e59'&&entry.context.scope==='plot'));
+    assert.equal(model.filterMeasures([owner],{...selected,classFacets:{[scheme]:{contextMapping:['open'],exception:values[0].value}}}).length,0);
+  }
+  for(const code of ['jrc:L21X','jrc:L222']){
+    const values=option(legacyLive,{jrc:code},'jrc','exception').filter(row=>row.label==='Kalken');
+    assert.equal(values.length,1,'A source-backed JRC exception remains one selectable value');
+    const state={jrc:code,classFacets:{jrc:{exception:[values[0].value]}}};
+    const matches=model.filterMeasures(legacyLive,state);
+    assert.equal(matches.length,values[0].count);
+    for(const measure of matches)for(const record of model.matchingClassificationEvidence(measure,state,'jrc')){
+      assert.equal(record.context.meaning,'prohibition');
+      assert.ok(!(record.facets.find(field=>field.key==='action')?.values||[]).some(value=>/Kalk/.test(value.label)));
+    }
   }
   const owner = live.find(m => m.requirement_ids.includes('req-a864bb926562abef'));
   const rows = model.classificationEvidence(owner).filter(entry => entry.fact_id === 'fact-2b2776feab673e59');

@@ -41,12 +41,6 @@
       ]
     }
   ],
-  "classification_hints": {
-    "capri": [],
-    "jrc_practices": [
-      "Zwischenfrüchte"
-    ]
-  },
   "source_documents": [
     "doc-04"
   ],
@@ -148,102 +142,6 @@
   ],
   "summary_source_refs": [
     "a-4e15c8ecba2149b8"
-  ],
-  "classifications": [
-    {
-      "scheme": "capri",
-      "class_ids": [
-        "capri:regio_row:ARAB",
-        "capri:regio_row:PERM"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Ackerland. Die belegte Praxis ist eine über Winter beizubehaltende Zwischenbegrünung auf Ackerflächen. V9: Die Winterbegrünung ist ausdrücklich auch in Dauerkulturen förderfähig. Die konkrete Dauerkultur bleibt offen; deshalb keine ungesicherte Aufteilung in JRC-CSP ORCH/VINE/OLIV/OPRM.",
-      "evidence_by_class": [
-        {
-          "class_id": "capri:regio_row:ARAB",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-04c74c9fc335681a",
-            "a-4e15c8ecba2149b8"
-          ]
-        },
-        {
-          "class_id": "capri:regio_row:PERM",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-7ceb654d11eac058"
-          ],
-          "rationale": "Die Winterbegrünung ist ausdrücklich auch in Dauerkulturen förderfähig. Die konkrete Dauerkultur bleibt offen; deshalb keine ungesicherte Aufteilung in JRC-CSP ORCH/VINE/OLIV/OPRM."
-        }
-      ],
-      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
-      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
-      "method": "curated_source_review",
-      "rule_kind": "family",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-04c74c9fc335681a",
-        "a-4e15c8ecba2149b8",
-        "a-7ceb654d11eac058"
-      ]
-    },
-    {
-      "scheme": "jrc",
-      "class_ids": [
-        "jrc:S232"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die belegte Verpflichtung: Winterbegrünung durch Zwischenfrüchte. Die belegte Praxis ist eine über Winter beizubehaltende Zwischenbegrünung auf Ackerflächen.",
-      "evidence_by_class": [
-        {
-          "class_id": "jrc:S232",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-bdefa7a62f4c6f7f",
-            "a-4e15c8ecba2149b8"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
-      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
-      "method": "curated_source_review",
-      "rule_kind": "family",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-bdefa7a62f4c6f7f",
-        "a-4e15c8ecba2149b8"
-      ]
-    },
-    {
-      "scheme": "jrc_csp",
-      "class_ids": [
-        "jrc-csp:ARAB"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag aus ausdrücklich belegten Flächen- oder Tierkategorien. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet. Dauerkulturen sind belegt, ihre konkrete JRC-CSP-Untergruppe ist nicht eindeutig benannt.",
-      "source_refs": [
-        "a-04c74c9fc335681a",
-        "a-4e15c8ecba2149b8"
-      ],
-      "evidence_by_class": [
-        {
-          "class_id": "jrc-csp:ARAB",
-          "source_refs": [
-            "a-04c74c9fc335681a",
-            "a-4e15c8ecba2149b8"
-          ],
-          "evidence_selection": "explicit_category_source",
-          "rationale": "Belegter Anwendungsbereich der vorhandenen CAPRI-Zuordnung, in die JRC-CSP-Kategorie übertragen."
-        }
-      ],
-      "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
-      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "source_bound_classification_index_v8",
-      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit.",
-      "unresolved_details": [
-        "Dauerkulturen sind belegt, ihre konkrete JRC-CSP-Untergruppe ist nicht eindeutig benannt."
-      ]
-    }
   ],
   "animal_source_refs": {},
   "status": "recorded"

@@ -25,10 +25,6 @@
       ]
     }
   ],
-  "classification_hints": {
-    "capri": [],
-    "jrc_practices": []
-  },
   "source_documents": [
     "doc-01"
   ],
@@ -125,7 +121,8 @@
     "req-v5-byc-09fe874fe68d0e7f"
   ],
   "title_source_refs": [
-    "a-a35f582eef01ca38"
+    "a-a35f582eef01ca38",
+    "a-context-fff14b3e8425f8bfcb"
   ],
   "code_source_refs": [
     "a-a35f582eef01ca38"
@@ -133,89 +130,6 @@
   "summary_source_refs": [
     "a-a35f582eef01ca38",
     "a-v5-byc-fb83681ad25a2409"
-  ],
-  "classifications": [
-    {
-      "scheme": "capri",
-      "class_ids": [
-        "capri:landuse:INLW"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Binnengewässer. Die belegten Nutzungs-, Besatz-, Wasserstands- oder Abfischungsregeln betreffen die naturschutzbezogene Bewirtschaftung von Teichen.",
-      "evidence_by_class": [
-        {
-          "class_id": "capri:landuse:INLW",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-a35f582eef01ca38"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
-      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
-      "method": "curated_source_review",
-      "rule_kind": "current_code",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-a35f582eef01ca38"
-      ]
-    },
-    {
-      "scheme": "jrc",
-      "class_ids": [
-        "jrc:L132"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die belegte Verpflichtung: Erhalt und Bewirtschaftung von Teichen. Die belegten Nutzungs-, Besatz-, Wasserstands- oder Abfischungsregeln betreffen die naturschutzbezogene Bewirtschaftung von Teichen.",
-      "evidence_by_class": [
-        {
-          "class_id": "jrc:L132",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-a2b011a5ac86b8ad",
-            "a-a35f582eef01ca38"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
-      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
-      "method": "curated_source_review",
-      "rule_kind": "current_code",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-a2b011a5ac86b8ad",
-        "a-a35f582eef01ca38"
-      ]
-    },
-    {
-      "scheme": "jrc_csp",
-      "class_ids": [
-        "jrc-csp:OANI"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag aus ausdrücklich belegten Flächen- oder Tierkategorien. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet.",
-      "source_refs": [
-        "a-94029a56150b5bbc",
-        "a-a2b011a5ac86b8ad",
-        "fact-a-60559f95dec0ca66"
-      ],
-      "evidence_by_class": [
-        {
-          "class_id": "jrc-csp:OANI",
-          "source_refs": [
-            "a-94029a56150b5bbc",
-            "a-a2b011a5ac86b8ad",
-            "fact-a-60559f95dec0ca66"
-          ],
-          "evidence_selection": "explicit_category_source",
-          "rationale": "Die Nebenbestimmung betrifft das Abfischen des bewirtschafteten Bestands und ist in derselben Ausgabe ausdrücklich nur mit G41/G43 kombinierbar. OANI/Fisch ist damit ein konkreter Bewirtschaftungsbezug. Datum bzw. Aussetzfrequenz bewahren; keine Übernahme beliebiger Auflagen der kombinierbaren Maßnahmen. Konkrete Tierart in einer maßnahmenbezogenen Haltungs-, Besatz- oder Nutzungsvorgabe."
-        }
-      ],
-      "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
-      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "source_bound_classification_index_v8",
-      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit."
-    }
   ],
   "animal_source_refs": {
     "fish": [

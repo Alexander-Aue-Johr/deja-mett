@@ -84,13 +84,17 @@ test('All catalogue category policies exist, hierarchy edges are acyclic and tie
   }
 });
 
-test('OANI offers only species and animal activity, and horse OR camelids is the actual union',()=>{
-  const state={jrc_csp:'jrc-csp:OANI'},groups=M.classificationFacetOptions(live,state,'jrc_csp');
-  assert.deepEqual(groups.map(g=>g.key),['species','action']);
+test('Open OANI candidates expose their uncertainty before species details; horse OR camelids is the actual union',()=>{
+  const base={jrc_csp:'jrc-csp:OANI'};
+  assert.equal(M.filterMeasures(live,base).length,0,'The undefined OANI boundary is not an established animal assignment');
+  const open=group(live,base,'jrc_csp','contextMapping');
+  assert.ok(open?.options.some(option=>option.value==='open'&&option.count>0),'An all-open category still offers its explicit open filter');
+  const state={...base,classFacets:{jrc_csp:{contextMapping:['open']}}},groups=M.classificationFacetOptions(live,state,'jrc_csp');
+  assert.deepEqual(groups.filter(g=>!M.CONTEXT_FACET_LABELS[g.key]).map(g=>g.key),['species','action']);
   const species=groups.find(g=>g.key==='species').options;
   const horse=species.find(o=>/Pferd/.test(o.label)),camel=species.find(o=>/Kamel/.test(o.label));
   assert.ok(horse&&camel);
-  const query=values=>M.filterMeasures(live,{...state,classFacets:{jrc_csp:{species:values}}});
+  const query=values=>M.filterMeasures(live,{...state,classFacets:{jrc_csp:{contextMapping:['open'],species:values}}});
   assert.deepEqual(ids(query([horse.value,camel.value])),[...new Set([...ids(query(horse.value)),...ids(query(camel.value))])].sort());
   assert.deepEqual(ids(query(horse.value)),ids(query([horse.value])));
 });
@@ -116,8 +120,8 @@ test('At most ten category results suppress new subfilters but keep active saved
 });
 
 test('Own facets do not lower the threshold and disjunctive options stay selectable',()=>{
-  const state={jrc_csp:'jrc-csp:OANI'},initial=group(live,state,'jrc_csp','species'),horse=initial.options.find(o=>/Pferd/.test(o.label));
-  const refined={...state,classFacets:{jrc_csp:{species:[horse.value]}}};
+  const state={jrc_csp:'jrc-csp:OANI',classFacets:{jrc_csp:{contextMapping:['open']}}},initial=group(live,state,'jrc_csp','species'),horse=initial.options.find(o=>/Pferd/.test(o.label));
+  const refined={...state,classFacets:{jrc_csp:{contextMapping:['open'],species:[horse.value]}}};
   assert.ok(M.filterMeasures(live,refined).length<=10);
   const after=group(live,refined,'jrc_csp','species');
   assert.equal(after.retained,false);assert.equal(after.baseCount,initial.baseCount);
@@ -193,7 +197,11 @@ test('Actual P22 exposes both prohibited materials and its documented exceptions
 
 test('Actual old atomic Z12/Z22 bundles keep Festmist and are excluded from no-documented-exceptions',()=>{
   const state={jrc:'jrc:F112',classFacets:{jrc:{exception:['exception:reviewed_none']}}};
-  assert.deepEqual(ids(M.filterMeasures(live,state)),['by-2007-z10-2012-2016','by-2007-z20-2012-2016']);
+  // Compare these four original clauses. Later reviewed fertilizer bans may
+  // correctly add other owners to the same facet elsewhere in the catalogue.
+  const sourceCases=['by-2007-z10-2012-2016','by-2007-z20-2012-2016','by-2007-z12-2012','by-2007-z22-2012']
+    .map(mid=>{const owner=catalogue.byId.get(mid);assert.ok(owner,mid);return owner;});
+  assert.deepEqual(ids(M.filterMeasures(sourceCases,state)),['by-2007-z10-2012-2016','by-2007-z20-2012-2016']);
   for(const mid of ['by-2007-z12-2012','by-2007-z22-2012']){
     const owner=catalogue.byId.get(mid);assert.ok(owner);
     assert.equal(M.filterMeasures([owner],state).length,0);

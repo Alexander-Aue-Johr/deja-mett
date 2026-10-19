@@ -10,9 +10,14 @@ const root=new URL('../',import.meta.url);
 const raw=JSON.parse(readFileSync(new URL('web/data/catalog.json',root),'utf8'));
 const data=prepareCatalogue(raw);
 const model=JSON.parse(readFileSync(new URL('data/requirement_applicability.json',root),'utf8'));
+const pair=(mid,rid)=>mid+'\0'+rid;
+const assignmentPairs=model.assignments.filter(a=>a.lifecycle?.status!=='superseded')
+ .flatMap(a=>a.measure_ids.map(mid=>pair(mid,a.requirement_id)));
+const expectedPairs=new Set(assignmentPairs);
 
 test('Der integrierte Katalog teilt jeden vorhandenen Auflagenlink genau einer Liste zu',()=>{
- let links=0;
+ const actualPairs=[];
+ assert.equal(assignmentPairs.length,expectedPairs.size,'Kanonische Zuordnungen enthalten keine doppelten Maßnahmen-Auflagen-Paare');
  for(const m of data.measures){
   const buckets=partitionRequirements(m);
   const ids=Object.values(buckets).flat().map(x=>x.requirement.id);
@@ -20,10 +25,12 @@ test('Der integrierte Katalog teilt jeden vorhandenen Auflagenlink genau einer L
   assert.deepEqual([...ids].sort(),[...m.requirement_ids].sort(),m.id);
   assert.equal(buckets.unresolved.length,0,m.id);
   for(const row of Object.values(buckets).flat())assert.notEqual(row.assignment.method,'legacy_fallback',m.id);
-  links+=ids.length;
+  actualPairs.push(...ids.map(rid=>pair(m.id,rid)));
  }
- assert.equal(links,raw.stats.measure_requirement_links);
- assert.equal(links,model.assignments.filter(a=>a.lifecycle?.status!=='superseded').reduce((n,a)=>n+a.measure_ids.length,0));
+ assert.equal(actualPairs.length,new Set(actualPairs).size);
+ assert.deepEqual(new Set(actualPairs),expectedPairs,'Jeder aktuelle kanonische Link erscheint genau einmal; keine frühere Statistikzahl ersetzt den Paarvergleich');
+ assert.deepEqual(new Set(raw.requirement_applicability.assignments.filter(a=>a.lifecycle?.status!=='superseded')
+  .flatMap(a=>a.measure_ids.map(mid=>pair(mid,a.requirement_id)))),expectedPairs,'Katalog und kanonische Quellenzuordnungen stimmen vollständig überein');
 });
 
 for(const [childId,parentId,expectedCount] of [
@@ -60,7 +67,7 @@ test('Die vom Nutzer genannten VNP-Antrags- und Flächenregeln stehen bei allen 
 
 test('Jeder reale Scope-JSON-Zeiger gehört zur konkreten Auflage, Maßnahme und zum richtigen Reiter',()=>{
  const index=createDetailIndex(data);
- let seen=0;
+ const seen=[];
  for(const entry of index.entries.values()){
   if(entry.kind!=='requirement_scope')continue;
   assert.equal(entry.file,'data/requirement_applicability.json');
@@ -68,7 +75,8 @@ test('Jeder reale Scope-JSON-Zeiger gehört zur konkreten Auflage, Maßnahme und
   assert.equal(value.requirement_id,entry.requirementId);
   assert.ok(value.measure_ids.includes(entry.measureId));
   assert.equal(value.scope,entry.requirementTab);
-  seen++;
+  seen.push(pair(entry.measureId,entry.requirementId));
  }
- assert.equal(seen,raw.stats.measure_requirement_links);
+ assert.equal(seen.length,new Set(seen).size,'Genau ein Scope-JSON-Zeiger pro aktuellem Link');
+ assert.deepEqual(new Set(seen),expectedPairs,'Alle aktuellen Quellenzuordnungen bleiben über den richtigen JSON-Zeiger erreichbar');
 });

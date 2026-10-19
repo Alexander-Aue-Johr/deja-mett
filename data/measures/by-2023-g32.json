@@ -26,16 +26,6 @@
       ]
     }
   ],
-  "classification_hints": {
-    "capri": [
-      "GRAS"
-    ],
-    "jrc_practices": [
-      "reduced pesticide use",
-      "reduced fertilisation",
-      "extensive grazing"
-    ]
-  },
   "source_documents": [
     "doc-01"
   ],
@@ -142,116 +132,6 @@
     "a-193257898042c669",
     "a-v5-byc-78ef45cc3303b7db",
     "a-v5-byc-c9e0bb15ae479df8"
-  ],
-  "classifications": [
-    {
-      "scheme": "capri",
-      "class_ids": [
-        "capri:landuse_aggregate:GRAS",
-        "capri:regio_row:CATT"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Grünland, Rinder. Die Maßnahme verlangt Rinderbeweidung auf Almen beziehungsweise Alpen. Verwendet wird der allgemeine LandUseAgg-Code GRAS; daraus wird kein rechtlicher Dauergrünlandstatus abgeleitet.",
-      "evidence_by_class": [
-        {
-          "class_id": "capri:landuse_aggregate:GRAS",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-193257898042c669"
-          ]
-        },
-        {
-          "class_id": "capri:regio_row:CATT",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-193257898042c669"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
-      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
-      "method": "curated_source_review",
-      "rule_kind": "family",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-193257898042c669"
-      ]
-    },
-    {
-      "scheme": "jrc",
-      "class_ids": [
-        "jrc:G11"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die belegte Verpflichtung: Verpflichtende Beweidung oder Mindestweidezeit. Die Maßnahme verlangt Rinderbeweidung auf Almen beziehungsweise Alpen.",
-      "evidence_by_class": [
-        {
-          "class_id": "jrc:G11",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-dd62b78f28ab2513",
-            "a-193257898042c669"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
-      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
-      "method": "curated_source_review",
-      "rule_kind": "family",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-dd62b78f28ab2513",
-        "a-193257898042c669"
-      ]
-    },
-    {
-      "scheme": "jrc_csp",
-      "class_ids": [
-        "jrc-csp:DCOW",
-        "jrc-csp:GRAS",
-        "jrc-csp:OCAT"
-      ],
-      "status": "mapped-verified",
-      "rationale": "Die Maßnahme heißt ausdrücklich „Beweidung durch Rinder auf Almen/Alpen“ und wiederholt dies als Förderverpflichtung. GRAS allein lässt den zentralen Tierbezug weg. Die Handzuordnung GRAS-DCOW-OCAT bildet Grünland sowie die nicht weiter auf einen Nutzungszweig eingegrenzte Rindergruppe ab. DCOW/OCAT sind dabei mögliche Alternativen; aus der allgemeinen Rinderbezeichnung wird kein konkreter Milchkuhbestand behauptet. Eine im Text nicht enthaltene Beschränkung auf ausschließlich sonstige Rinder wird ebenfalls nicht unterstellt. Quelle: BY23_27.pdf (doc-01), PDF-S. 82, G32/D32, Förderverpflichtung.",
-      "source_refs": [
-        "a-193257898042c669"
-      ],
-      "evidence_by_class": [
-        {
-          "class_id": "jrc-csp:DCOW",
-          "source_refs": [
-            "a-193257898042c669"
-          ],
-          "evidence_selection": "approved_edition_specific_pdf_review",
-          "rationale": "Die Maßnahme heißt ausdrücklich „Beweidung durch Rinder auf Almen/Alpen“ und wiederholt dies als Förderverpflichtung. GRAS allein lässt den zentralen Tierbezug weg. Die Handzuordnung GRAS-DCOW-OCAT bildet Grünland sowie die nicht weiter auf einen Nutzungszweig eingegrenzte Rindergruppe ab. DCOW/OCAT sind dabei mögliche Alternativen; aus der allgemeinen Rinderbezeichnung wird kein konkreter Milchkuhbestand behauptet. Eine im Text nicht enthaltene Beschränkung auf ausschließlich sonstige Rinder wird ebenfalls nicht unterstellt. Quelle: BY23_27.pdf (doc-01), PDF-S. 82, G32/D32, Förderverpflichtung."
-        },
-        {
-          "class_id": "jrc-csp:GRAS",
-          "source_refs": [
-            "a-193257898042c669"
-          ],
-          "evidence_selection": "approved_edition_specific_pdf_review",
-          "rationale": "Die Maßnahme heißt ausdrücklich „Beweidung durch Rinder auf Almen/Alpen“ und wiederholt dies als Förderverpflichtung. GRAS allein lässt den zentralen Tierbezug weg. Die Handzuordnung GRAS-DCOW-OCAT bildet Grünland sowie die nicht weiter auf einen Nutzungszweig eingegrenzte Rindergruppe ab. DCOW/OCAT sind dabei mögliche Alternativen; aus der allgemeinen Rinderbezeichnung wird kein konkreter Milchkuhbestand behauptet. Eine im Text nicht enthaltene Beschränkung auf ausschließlich sonstige Rinder wird ebenfalls nicht unterstellt. Quelle: BY23_27.pdf (doc-01), PDF-S. 82, G32/D32, Förderverpflichtung."
-        },
-        {
-          "class_id": "jrc-csp:OCAT",
-          "source_refs": [
-            "a-193257898042c669"
-          ],
-          "evidence_selection": "approved_edition_specific_pdf_review",
-          "rationale": "Die Maßnahme heißt ausdrücklich „Beweidung durch Rinder auf Almen/Alpen“ und wiederholt dies als Förderverpflichtung. GRAS allein lässt den zentralen Tierbezug weg. Die Handzuordnung GRAS-DCOW-OCAT bildet Grünland sowie die nicht weiter auf einen Nutzungszweig eingegrenzte Rindergruppe ab. DCOW/OCAT sind dabei mögliche Alternativen; aus der allgemeinen Rinderbezeichnung wird kein konkreter Milchkuhbestand behauptet. Eine im Text nicht enthaltene Beschränkung auf ausschließlich sonstige Rinder wird ebenfalls nicht unterstellt. Quelle: BY23_27.pdf (doc-01), PDF-S. 82, G32/D32, Förderverpflichtung."
-        }
-      ],
-      "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
-      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "user_approved_pdf_review_v10_3",
-      "scope": "Belegter Gegenstands- bzw. möglicher Anwendungsbereich einschließlich benannter Alternativen und Verbote. Keine Behauptung tatsächlich gehaltener Tierbestände oder einer gleichzeitigen Nutzung aller Kategorien.",
-      "approval": {
-        "decision": "Handzuordnung",
-        "release": "10.3.0",
-        "approved_by_user": true
-      }
-    }
   ],
   "animal_source_refs": {
     "cattle": [

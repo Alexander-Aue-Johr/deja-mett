@@ -26,14 +26,6 @@
       ]
     }
   ],
-  "classification_hints": {
-    "capri": [
-      "GRAS"
-    ],
-    "jrc_practices": [
-      "Extensive Beweidung"
-    ]
-  },
   "source_documents": [
     "doc-02"
   ],
@@ -113,118 +105,6 @@
   ],
   "summary_source_refs": [
     "a-cbbbd55ea6f37332"
-  ],
-  "classifications": [
-    {
-      "scheme": "capri",
-      "class_ids": [
-        "capri:landuse_aggregate:GRAS",
-        "capri:regio_row:CATT"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Grünland, Rinder. Die Maßnahme verlangt Rinderbeweidung auf Almen beziehungsweise Alpen. Verwendet wird der allgemeine LandUseAgg-Code GRAS; daraus wird kein rechtlicher Dauergrünlandstatus abgeleitet.",
-      "evidence_by_class": [
-        {
-          "class_id": "capri:landuse_aggregate:GRAS",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-cbbbd55ea6f37332"
-          ]
-        },
-        {
-          "class_id": "capri:regio_row:CATT",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-cbbbd55ea6f37332"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
-      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
-      "method": "curated_source_review",
-      "rule_kind": "family",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-cbbbd55ea6f37332"
-      ]
-    },
-    {
-      "scheme": "jrc",
-      "class_ids": [
-        "jrc:G11"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die belegte Verpflichtung: Verpflichtende Beweidung oder Mindestweidezeit. Die Maßnahme verlangt Rinderbeweidung auf Almen beziehungsweise Alpen.",
-      "evidence_by_class": [
-        {
-          "class_id": "jrc:G11",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-31ac401330b87ff8",
-            "a-cbbbd55ea6f37332"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
-      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
-      "method": "curated_source_review",
-      "rule_kind": "family",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-31ac401330b87ff8",
-        "a-cbbbd55ea6f37332"
-      ]
-    },
-    {
-      "scheme": "jrc_csp",
-      "class_ids": [
-        "jrc-csp:DCOW",
-        "jrc-csp:GRAS",
-        "jrc-csp:OCAT"
-      ],
-      "status": "mapped-verified",
-      "rationale": "G32 betrifft ausdrücklich die Beweidung durch Rinder im alpinen Bereich; förderfähig sind Almen und Alpen. GRAS allein bildet die Flächenseite ab, unterschlägt aber die im Namen und in der Auflage benannte Tiergruppe. GRAS-DCOW-OCAT ist als möglicher Anwendungsbereich der offenen Rindergruppe vollständiger. Die Quelle legt hier keinen konkreten Milchkuhbestand fest; die Codes stehen für Rinderzweige als Alternativen, nicht für zusätzliche Haltungspflichten. Quelle: BY_07_14v2.pdf (doc-02), PDF-S. 13, 3.1 B – G32, Beweidung durch Rinder im alpinen Bereich.",
-      "source_refs": [
-        "a-cbbbd55ea6f37332",
-        "a-31ac401330b87ff8"
-      ],
-      "evidence_by_class": [
-        {
-          "class_id": "jrc-csp:DCOW",
-          "source_refs": [
-            "a-31ac401330b87ff8"
-          ],
-          "evidence_selection": "approved_edition_specific_pdf_review",
-          "rationale": "G32 betrifft ausdrücklich die Beweidung durch Rinder im alpinen Bereich; förderfähig sind Almen und Alpen. GRAS allein bildet die Flächenseite ab, unterschlägt aber die im Namen und in der Auflage benannte Tiergruppe. GRAS-DCOW-OCAT ist als möglicher Anwendungsbereich der offenen Rindergruppe vollständiger. Die Quelle legt hier keinen konkreten Milchkuhbestand fest; die Codes stehen für Rinderzweige als Alternativen, nicht für zusätzliche Haltungspflichten. Quelle: BY_07_14v2.pdf (doc-02), PDF-S. 13, 3.1 B – G32, Beweidung durch Rinder im alpinen Bereich."
-        },
-        {
-          "class_id": "jrc-csp:GRAS",
-          "source_refs": [
-            "a-cbbbd55ea6f37332",
-            "a-31ac401330b87ff8"
-          ],
-          "evidence_selection": "approved_edition_specific_pdf_review",
-          "rationale": "G32 betrifft ausdrücklich die Beweidung durch Rinder im alpinen Bereich; förderfähig sind Almen und Alpen. GRAS allein bildet die Flächenseite ab, unterschlägt aber die im Namen und in der Auflage benannte Tiergruppe. GRAS-DCOW-OCAT ist als möglicher Anwendungsbereich der offenen Rindergruppe vollständiger. Die Quelle legt hier keinen konkreten Milchkuhbestand fest; die Codes stehen für Rinderzweige als Alternativen, nicht für zusätzliche Haltungspflichten. Quelle: BY_07_14v2.pdf (doc-02), PDF-S. 13, 3.1 B – G32, Beweidung durch Rinder im alpinen Bereich."
-        },
-        {
-          "class_id": "jrc-csp:OCAT",
-          "source_refs": [
-            "a-31ac401330b87ff8"
-          ],
-          "evidence_selection": "approved_edition_specific_pdf_review",
-          "rationale": "G32 betrifft ausdrücklich die Beweidung durch Rinder im alpinen Bereich; förderfähig sind Almen und Alpen. GRAS allein bildet die Flächenseite ab, unterschlägt aber die im Namen und in der Auflage benannte Tiergruppe. GRAS-DCOW-OCAT ist als möglicher Anwendungsbereich der offenen Rindergruppe vollständiger. Die Quelle legt hier keinen konkreten Milchkuhbestand fest; die Codes stehen für Rinderzweige als Alternativen, nicht für zusätzliche Haltungspflichten. Quelle: BY_07_14v2.pdf (doc-02), PDF-S. 13, 3.1 B – G32, Beweidung durch Rinder im alpinen Bereich."
-        }
-      ],
-      "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
-      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "user_approved_pdf_review_v10_3",
-      "scope": "Belegter Gegenstands- bzw. möglicher Anwendungsbereich einschließlich benannter Alternativen und Verbote. Keine Behauptung tatsächlich gehaltener Tierbestände oder einer gleichzeitigen Nutzung aller Kategorien.",
-      "approval": {
-        "decision": "Handzuordnung",
-        "release": "10.3.0",
-        "approved_by_user": true
-      }
-    }
   ],
   "animal_source_refs": {
     "cattle": [

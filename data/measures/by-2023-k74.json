@@ -71,12 +71,6 @@
       ]
     }
   ],
-  "classification_hints": {
-    "capri": [
-      "VINE"
-    ],
-    "jrc_practices": []
-  },
   "source_documents": [
     "doc-01"
   ],
@@ -174,85 +168,6 @@
     "a-7fb39e1caa557b7e",
     "a-v5-byc-d9081603a228de02",
     "a-v5-byc-a950047b52e0a939"
-  ],
-  "classifications": [
-    {
-      "scheme": "capri",
-      "class_ids": [
-        "capri:regio_row:VINE"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Rebflächen. Die Maßnahme erhält Weinbau in traditionellen Steil- und Terrassenlagen.",
-      "evidence_by_class": [
-        {
-          "class_id": "capri:regio_row:VINE",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-7fb39e1caa557b7e"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
-      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
-      "method": "curated_source_review",
-      "rule_kind": "family",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-7fb39e1caa557b7e"
-      ]
-    },
-    {
-      "scheme": "jrc",
-      "class_ids": [
-        "jrc:L42"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die belegte Verpflichtung: Erhalt traditioneller Weinbaulandschaften. Die Maßnahme erhält Weinbau in traditionellen Steil- und Terrassenlagen.",
-      "evidence_by_class": [
-        {
-          "class_id": "jrc:L42",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-cd9ee0b2b975bafa",
-            "a-7fb39e1caa557b7e"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
-      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
-      "method": "curated_source_review",
-      "rule_kind": "family",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-cd9ee0b2b975bafa",
-        "a-7fb39e1caa557b7e"
-      ]
-    },
-    {
-      "scheme": "jrc_csp",
-      "class_ids": [
-        "jrc-csp:VINE"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag aus ausdrücklich belegten Flächen- oder Tierkategorien. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet.",
-      "source_refs": [
-        "a-7fb39e1caa557b7e"
-      ],
-      "evidence_by_class": [
-        {
-          "class_id": "jrc-csp:VINE",
-          "source_refs": [
-            "a-7fb39e1caa557b7e"
-          ],
-          "evidence_selection": "explicit_category_source",
-          "rationale": "Belegter Anwendungsbereich der vorhandenen CAPRI-Zuordnung, in die JRC-CSP-Kategorie übertragen."
-        }
-      ],
-      "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
-      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "source_bound_classification_index_v8",
-      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit."
-    }
   ],
   "animal_source_refs": {},
   "status": "recorded"

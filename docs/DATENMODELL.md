@@ -2,7 +2,11 @@
 
 Deja METT speichert Maßnahmen als nachvollziehbare Datensätze mit Verweisen auf die Original-PDFs. Der Wortlaut einer Auflage, ihre für Filter verwendeten Werte und ihre Fundstelle bleiben miteinander verbunden. Prämien, Varianten und Beziehungen erhalten eigene Belege. Dadurch lässt sich eine Angabe im Dashboard prüfen, ohne die gesamte PDF erneut durchsuchen zu müssen.
 
-Die aktuelle Anwendungsversion ist `7.0.0`, gespeichert als `release_version`. Die additive V7-Erweiterung der Subjects, kontrollierte Rollen und die gemeinsame Filterlogik sind in [BEZUEGE_UND_FILTER_V7.md](BEZUEGE_UND_FILTER_V7.md) beschrieben; die folgenden Grundabschnitte dokumentieren außerdem die Entwicklung ab Version 3. Die grundlegende Katalogstruktur bleibt abwärtskompatibel bei `schema_version: "1.0.0"`; die erweiterte Auflagenstruktur behält ihre eigene `structured.schema_version: "2.0"`. Version 3 ergänzt dokumentierte Einzelprüfungen, nachvollziehbare Kontextreparaturen und den Zugriff auf die kanonischen JSON-Dateien. Maßgeblich sind das [JSON-Schema](../schema/catalog.schema.json), für die Suche und Berechnung [model.js](../web/js/model.js), für die Rekonstruktion [semantics.js](../web/js/semantics.js) und für die technischen Prüfungen [build_catalog.py](../tools/build_catalog.py). Ein Suchtreffer bedeutet, dass eine erfasste einzelne Bedingung zu den gewählten Suchbedingungen passt; die Anwendung trifft keine vollständige Förderentscheidung.
+Anwendungsstand (`release_version`), Katalogschema (`schema_version: "1.0.0"`), strukturierte Auflagen (`structured.schema_version: "2.0"`) und die fachliche Maßnahmenfassung sind getrennt. Der gemeinsame Klassifikationsindex verwendet `schema_version: "2.0.0"` und `context_model_version: "1.0.0"`; der daraus erzeugte Kontextindex hat die Projektionsversion 1.1.0. Taxonomiefassungen behalten ihre eigenen Versionsangaben. Maßgeblich sind das [JSON-Schema](../schema/catalog.schema.json), die [Katalogprojektion](../tools/build_catalog.py) und das [gemeinsame Klassifikationsmodell](KLASSIFIKATIONEN_UND_FACETTEN_V8.md). Die typisierten Subject-Rollen sind in [BEZUEGE_UND_FILTER_V7.md](BEZUEGE_UND_FILTER_V7.md) beschrieben.
+
+Der aktuelle Quellenzugang und die tatsächlich durchgeführte Klassifikationsprüfung stehen in `data/classification_review.json`; der Build berechnet daraus `classification_coverage`. Das Quellenverzeichnis umfasst 18 Maßnahmen-PDFs mit 306 physischen Seiten. Gespeicherte Textauszüge und gültige Quellenmarkierungen ermöglichen eine strukturierte Beleg- und Plausibilitätsprüfung. Eine erneute Prüfung der Originalseiten wird nur ausgewiesen, wenn die passende Dokumentfassung tatsächlich verfügbar und geprüft ist. Frühere `source_audit`-Metadaten oder erfolgreiche Modelltests bestätigen keine neue PDF-Prüfung.
+
+Ein Suchtreffer bedeutet, dass eine erfasste Aussage zu den gewählten Bedingungen passt. Die Anwendung trifft keine vollständige Förderentscheidung.
 
 ## 1. Kanonische Dateien und erzeugter Browserkatalog
 
@@ -13,18 +17,23 @@ Die bearbeitbaren Daten liegen in `data/`. Eine Maßnahme hat genau eine eigene 
 | [data/metadata.json](../data/metadata.json) | Schema-Version, Titel, Angaben zum Datenstand und redaktionelle Hinweise. Eventuelle Statistiken sind Metadaten; der Katalogbau berechnet diese Felder nicht automatisch neu. |
 | [data/regions.json](../data/regions.json) | Bundesländer mit `id` und `name`. Die Übersicht kann Bundesländer ohne zugeordnete Maßnahmen anzeigen. |
 | [data/periods.json](../data/periods.json) | Förderperioden mit ID, Bezeichnung, Beginn, Ende und gegebenenfalls Übergangsjahren. Eine Periode darf zunächst leer bleiben. |
-| [data/measures/](../data/measures/) | Pro Maßnahmenfassung eine Datei `<id>.json` mit Stammdaten, Auflagenverweisen, Prämien und Klassifikationen. |
+| [data/measures/](../data/measures/) | Pro Maßnahmenfassung eine Datei `<id>.json` mit Stammdaten, Auflagenverweisen, Prämien und ihren Quellen. Klassifikationen werden im gemeinsamen Aussagenbestand gepflegt. |
 | [data/requirements.json](../data/requirements.json) | Gemeinsamer Bestand aller Auflagentexte einschließlich typisierter Bedingungen und Quellenverweise. |
 | [data/documents.json](../data/documents.json) | Originaldateien, Prüfsummen, physische Seiten und Seitengrößen sowie Hinweise auf unterschiedliche Dokumentfassungen. |
 | [data/annotations.json](../data/annotations.json) | Fundstellen mit Dokument, Seite, aktuellen Rechtecken, Zitat und Textzeilen. Die Gegenrichtung zu Maßnahmen und Details entsteht aus deren `source_refs` beim Build. |
 | [data/relations.json](../data/relations.json) | Gerichtete Beziehungen mit stabiler ID, `from` und `to`. Wiederverwendete vollständige Regelpakete werden über `context_ref` eingebunden; eigenständige Regeln bleiben direkt am Eintrag. |
 | [data/relation_contexts.json](../data/relation_contexts.json) | Gemeinsame Regelpakete mit Belegstatus, Geltungsbereich, Quellen und gegebenenfalls Berechnungsregel. Nur exakt identische Pakete werden gemeinsam gespeichert. |
-| [data/vocabularies.json](../data/vocabularies.json) | Zugelassene Klassifikationscodes für die Systeme `capri` und `jrc`. |
+| [data/requirement_applicability.json](../data/requirement_applicability.json) | Ausdrücklich belegte Zuordnung einer Auflage zur konkreten Maßnahmenfassung. |
+| [data/classification_assertions.json](../data/classification_assertions.json) | Einziger kanonischer Bestand aller vier Klassifikationssysteme mit gemeinsamem Kontext pro Aussage. |
+| [data/classification_review.json](../data/classification_review.json) | Aktueller Quellenzugang, tatsächliche Prüfart und offene Klassifikationsfragen. |
+| [data/classification_filter_policy.json](../data/classification_filter_policy.json) | Fachliche Suchsichten und zulässige zusätzliche Filter; unabhängig von der Labelauswahl. |
+| [data/vocabularies.json](../data/vocabularies.json) | Zugelassene Codes für `capri`, `jrc`, `jrc_csp` und `eurostat_animals` mit ihren ursprünglichen Quellen. |
+| [data/taxonomies.json](../data/taxonomies.json) | Definitionen und ausdrücklich belegte Taxonomiebeziehungen; keine Maßnahmenvererbung. |
 | [web/pdf/](../web/pdf/) | Die Original-PDFs, auf die `documents[].url` verweist. |
 | [web/data/catalog.json](../web/data/catalog.json) | Erzeugte Projektion aller kanonischen Daten für den Browser. Diese Datei wird beim Katalogbau ersetzt. |
 | [web/data/canonical/](../web/data/canonical/) | Beim Build erzeugte, byteidentische Kopien der freigegebenen kanonischen JSON-Dateien für den lesenden Quelleninspektor. |
 
-Änderungen gehören in die kanonischen Dateien. Eine direkte Änderung an `web/data/catalog.json` geht beim nächsten Start oder Katalogbau verloren. Der Aufbau benötigt keine Datenbank: `build_catalog.py` liest die Einzeldateien, prüft ihre Verknüpfungen und schreibt die Projektion atomar über eine temporäre Datei. Im Browser löst `prepareCatalogue()` die Auflagen-IDs auf und erstellt Such- und Nachschlageindizes.
+Änderungen gehören in die kanonischen Dateien. Eine direkte Änderung an `web/data/catalog.json` geht beim nächsten Start oder Katalogbau verloren. Der Aufbau benötigt keine Datenbank: `build_catalog.py` liest die Einzeldateien, prüft ihre Verknüpfungen und schreibt die Projektion atomar über eine temporäre Datei. Der Build löst Beziehungen auf, erzeugt den Kontextindex samt kompatiblen Klassenübersichten, anschließend Quellenrückverweise und die aktuelle Prüfungsabdeckung. Im Browser löst `prepareCatalogue()` die Auflagen-IDs auf und erstellt ergänzende Suchindizes. Der Browser verwendet die projizierten Aussage-Eigentümer und leitet Maßnahmenvererbung nicht erneut aus Codes ab.
 
 Bei Beziehungen löst der Build `context_ref` in eine vollständige Laufzeitkopie auf.
 Abweichende Quellen, Bedingungen oder Dokumentfassungen ergeben unterschiedliche
@@ -37,7 +46,7 @@ anzeigen“ dessen gespeichertes Regelpaket.
 
 ### 1.1 Kanonische Quelldateien und Prüfsummen
 
-Der Katalogbau veröffentlicht die acht gemeinsamen JSON-Tabellen aus der obigen Dateiliste und jede Maßnahmen-JSON. `canonicalFiles` enthält ihre tatsächlichen, zur Projektwurzel relativen Pfade. Einträge sind beispielsweise `data/requirements.json` und `data/measures/by-2023-q05.json`. `data/review_v3_a.json` und `data/review_v3_b.json` sind Audit-Patches; sie sind keine weiteren fachlichen Tabellen und gehören nicht zu dieser Freigabeliste.
+Der Katalogbau veröffentlicht die gemeinsame Dateiliste aus `canonical_paths()` und jede Maßnahmen-JSON. Dazu gehören neben den Grundtabellen insbesondere Auflagenanwendbarkeit, Klassifikationsaussagen, Filterpolitik, Taxonomien, Beziehungskontexte und der aktuelle Klassifikationsprüfstand. `canonicalFiles` enthält die tatsächlichen, zur Projektwurzel relativen Pfade, etwa `data/requirements.json`, `data/classification_assertions.json` und `data/measures/by-2023-q05.json`. Einmalige Migrationsdateien und alte Prüfpatches gehören nicht zur Veröffentlichung. Nicht mehr freigegebene Dateien werden aus der erzeugten kanonischen Lesekopie entfernt.
 
 `canonicalFileIntegrity` enthält unter jedem dieser Pfade ein Objekt mit `sha256` und `bytes`. Der SHA-256 wird über die vollständigen unveränderten Dateibytes berechnet, einschließlich Einrückung und abschließendem Zeilenumbruch. Die Dateilisten beider Felder müssen übereinstimmen. Im Schema sind die beiden Felder gemeinsam optional, damit ältere Kataloge ohne Quelleninspektor weiterhin gültig sind; sobald eines vorhanden ist, ist auch das andere erforderlich. Diese Ausgabe erzeugt beide Felder bei jedem Build. Die Veröffentlichung ist in [publish_canonical_files()](../tools/build_catalog.py) implementiert.
 
@@ -74,7 +83,7 @@ Ein Maßnahmen-Datensatz steht für eine konkrete inhaltliche Fassung einer Maß
 | `commitment_period` | Optionaler Verpflichtungszeitraum, sofern gesondert bekannt. |
 | `family_id` | Inhaltliche Maßnahmenfamilie für den Vergleich über Fassungen und Perioden. |
 | `requirement_ids` | Verweise auf tatsächlich zugeordnete gemeinsame Auflagen. |
-| `payments`, `classifications` | Eigenständige Prämienvarianten und Klassifikationszuordnungen. |
+| `payments` | Eigenständige Prämienvarianten. Klassifikationsaussagen verweisen aus `classification_assertions.json` auf die Maßnahme; `classifications` ist ausschließlich eine erzeugte Browserübersicht. |
 | `source_documents` | IDs der für diese Maßnahme verwendeten PDF-Dokumente. |
 | `title_source_refs`, `code_source_refs`, `summary_source_refs` | Fundstellen der jeweiligen Angaben. |
 | `extraction_status`, `quality_notes` | Erfassungsstand und konkrete Einschränkungen, beispielsweise fehlende ergänzende Belege. |
@@ -131,7 +140,7 @@ Version 3 trennt mehrere Prüfdimensionen. Ihr jeweiliger Status beantwortet ein
 | Erfassungsumfang der Quellen | `measure.extraction_status`, `quality_notes` | Sind die relevanten Quellabschnitte und ergänzenden Unterlagen für diese Maßnahme erfasst? |
 | Sicherheit der Einzelableitung und Fundstelle | `fact.extraction`, `evidence.locator_status`, `alignment_coverage` | Wie sicher ist die Ableitung beziehungsweise wie genau konnte sie PDF-Zeilen zugeordnet werden? |
 
-Eine einzeln geprüfte Auflage kann weiterhin `structured.status: "partial"` tragen. Umgekehrt beweisen vorhandene Fakten oder `curated` keine dokumentierte Einzelprüfung. Ohne `review` zeigt die Anwendung `unreviewed` an; damit bleibt eine noch nicht dokumentierte Detailprüfung erkennbar, auch wenn eine frühere Extraktion bereits Fakten geliefert hat. Auch der Klassifikationsstatus von CAPRI/JRC bleibt eine eigene Prüfdimension.
+Eine einzeln geprüfte Auflage kann weiterhin `structured.status: "partial"` tragen. Umgekehrt beweisen vorhandene Fakten oder `curated` keine dokumentierte Einzelprüfung. Ohne `review` zeigt die Anwendung `unreviewed` an; damit bleibt eine noch nicht dokumentierte Detailprüfung erkennbar, auch wenn eine frühere Extraktion bereits Fakten geliefert hat. Für alle vier Klassifikationssysteme bleiben Quellenprüfung, taxonomische Passung und menschliche Freigabe in `assertion.context.review` getrennte zusätzliche Prüfdimensionen.
 
 | `review.status` | Bedeutung |
 | --- | --- |
@@ -143,9 +152,9 @@ Eine einzeln geprüfte Auflage kann weiterhin `structured.status: "partial"` tra
 
 `reviewed_no_fact` ist ein begründetes Prüfergebnis. Es bedeutet weder „unbearbeitet“ noch eine allgemeine Feststellung, dass die Quelle fachlich irrelevant wäre. Eine im Titel enthaltene eigenständige Bedingung, etwa mindestens 5 km einfache Anfahrt, bleibt dagegen als Fakt erhalten. Die Zahl leerer `facts`-Listen ist daher kein Maß für die Zahl ungeprüfter Texte.
 
-Ein abgeschlossener Review enthält `status`, `method`, `reviewer`, `reviewed_at` und eine eintragsspezifische `reason`. `reviewer: "ChatGPT"` benennt das prüfende Assistenzsystem; daraus folgt keine menschliche, behördliche oder rechtliche Freigabe. `method: "individual_text_review_v3"` bezeichnet die dokumentierte Einzelprüfung des ursprünglichen Textes. Dafür ist `input_sha256` verpflichtend: der SHA-256 der UTF-8-Bytes dieses Textes. Bei einer zusätzlichen Kontextprüfung mit `method: "source_context_review_v3"` kann ein ursprünglich bereits strukturierter Eintrag ohne diesen Baseline-Reviewhash ergänzt werden; seine Textrevisionen halten den jeweiligen Vorgängerhash fest. Das [V3-Anwendungsskript](../tools/apply_revision_v3.py) prüft die Eingabehashes vor dem erstmaligen Übernehmen der Review-Patches.
+Ein abgeschlossener Auflagenreview enthält `status`, `method`, `reviewer`, `reviewed_at` und eine eintragsspezifische `reason`. `reviewer: "ChatGPT"` benennt das prüfende Assistenzsystem; daraus folgt keine menschliche, behördliche oder rechtliche Freigabe. Vorhandene Methodenbezeichnungen und Eingabehashes dokumentieren den jeweiligen Prüfbezug. Ein Hash bestätigt denselben Text, nicht dessen fachliche Richtigkeit; eine spätere Änderung des Wortlauts benötigt eine tatsächlich erneuerte Prüfung. Alte Reviewpatches sind keine auszuführenden aktuellen Pflegewerkzeuge.
 
-Der initiale Review-Bericht REVIEW_V3.json (Git-Historie) bezieht sich auf die 1.191 zuvor faktenfreien V2-Einträge. Er bleibt ein Audit dieses Ausgangsbestands. Spätere Zusammenführungen können einzelne Kontext-IDs aus dem aktiven Auflagenbestand entfernen und einzelne zunächst unklare Fälle auflösen. Die Zahl und Verteilung der aktuell sichtbaren Einträge muss daher aus den aktuellen Daten bestimmt werden.
+Für Klassifikationen beschreibt `context.review.source` die geprüfte Quellenbasis. `retained_excerpt` bezeichnet den erhaltenen Textauszug; `pdf_text` beziehungsweise `pdf_text_and_layout` setzen die tatsächlich geprüfte Originalfassung voraus. `context.review.taxonomy` beurteilt die Passung zum verwendeten Klassifikationssystem, `context.review.human` die menschliche Freigabe. Kein früherer Auflagenstatus hebt diese Werte automatisch an.
 
 ### 3.2 Einleitungen, Einzelpunkte und nachvollziehbare Textrevisionen
 
@@ -354,25 +363,37 @@ Hat dieselbe Annotation mehrere Zuordnungen, gilt die Priorität `selected`, `cu
 
 Bei vollständig eingeschalteter Legende zeigen unmarkierte Bereiche, dass dafür keine sichtbare Annotation im aktuellen Datenbestand vorliegt. Sie beweisen weder die Irrelevanz der Passage noch die Vollständigkeit der übrigen Erfassung. Ausgeschaltete Kategorien können ebenfalls unmarkiert erscheinen.
 
-## 8. CAPRI- und JRC-Klassifikationen
+## 8. Gemeinsame Klassifikationsaussagen
 
-Klassifikationen werden getrennt vom Quellwortlaut gepflegt. Ein Eintrag in `classifications` benennt `scheme` (`capri` oder `jrc`), `class_ids`, `status`, `rationale` und `source_refs`. Mehrfachzuordnungen sind zulässig. `taxonomy_url` und `taxonomy_version` benennen die verwendete Codeliste beziehungsweise deren Stand. Jeder zugeordnete Code muss in der entsprechenden Liste in `vocabularies.json` vorkommen; für die Darstellung enthält ein Vokabulareintrag neben seiner `id` eine verständliche `label`.
+CAPRI, JRC, JRC-CSP und Eurostat behalten ihre originalen Codes und Klassenbedeutungen. Eine einzelne Zuordnung wird ausschließlich als Assertion in `data/classification_assertions.json` gepflegt. `scheme`, `class_id`, `measure_ids` und `source_refs` benennen System, Klasse, tatsächlich zugeordnete Maßnahmenfassungen und Quellen. Soweit vorhanden verweisen `requirement_id`, `fact_id`, `facet_fact_ids` und `rule_context` auf die bestehenden Aussagen und Regeln. Titel- und Prämienbezüge brauchen keinen erfundenen Fakt.
 
-| Status | Verwendung |
+`context` ergänzt nur die unabhängigen fachlichen Dimensionen:
+
+| Dimension | Kanonische Angabe beziehungsweise Build-Projektion |
 | --- | --- |
-| `source` | Die Klassifikation ist ausdrücklich in der Quelle angegeben. |
-| `proposed` | Aus belegten Inhalten abgeleiteter, noch nicht freigegebener Vorschlag. |
-| `mapped-verified` | Fachlich geprüfte Zuordnung. |
-| `mapped-uncertain` | Unsichere Zuordnung. |
-| `mapped-added` | Ergänzte Zuordnung mit dokumentierter Begründung. |
-| `unresolved` | Keine belastbare Zuordnung; `class_ids` kann leer bleiben. |
-| `not_applicable` | Die Klassifikation ist für den betreffenden Fall nicht anwendbar. |
+| Herkunft | Pro Maßnahmenfassung aus Quellen, Auflagenanwendbarkeit und dokumentierter Maßnahmenhierarchie abgeleitet: eigene Maßnahme, direkter Parent, weitere Vorfahren, gemeinsame Vorschrift, verknüpfte Anlage/Definition oder ungeklärt |
+| Rolle | `context.role`: Fördergegenstand, Bewirtschaftung, Besatzvoraussetzung, Nutzcode, optionale Variante, Berechnung, Betriebsmittelherkunft, Naturschutz, Definition, Erwähnung oder sonstiger Bezug |
+| Bedeutung | Primärer Fakt beziehungsweise `context.meaning`: Pflicht, ausdrückliche Erlaubnis, Verbot, Voraussetzung, Folge, Ausnahme, Förderfähigkeit/Ausschluss, Beschreibung, Definition, Beispiel oder bloßer Nichtausschluss |
+| Fachlicher Geltungsbereich | `context.scope`: Maßnahme, Betriebszweig, Fläche, Variante, Nutzungsart, Zusatzoption, allgemeiner Bereich oder ungeklärt |
+| Regelposition | Bestehende Regelreferenz, nötigenfalls präzisierende `context.position`: gesamte Auflage, Teilfakt, Alternative, Bedingung oder Ausnahme |
+| Evidenz und Abbildung | `evidence_kind`, `mapping_status` sowie begründende `qualification` |
+| Prüfung | `review.source`, `review.taxonomy` und `review.human`; tatsächliche menschliche Prüfung benötigt `human_reviewer` |
 
-Die Begründung muss erklären, welche belegte Bewirtschaftung oder Landnutzung die Zuordnung trägt. Bei einem Vorschlag belegt der PDF-Verweis diese fachliche Grundlage; er behauptet nicht, dass der CAPRI- oder JRC-Code selbst in der Förderrichtlinie steht. Die Herkunft der Taxonomie und die Herkunft der Maßnahmeninformation sind getrennte Nachweise.
+Der vollständige kontrollierte Vertrag und seine Werte stehen unter [Klassifikationen und Kontextfacetten](KLASSIFIKATIONEN_UND_FACETTEN_V8.md). Es gibt keine künstliche Gesamtpunktzahl. Offene Kandidaten dürfen mit `mapping_status: "open"` erhalten bleiben; eine belegte Nennung ohne passende Klasse erhält `class_id: null`. `qualified`, `unmapped` und `open` benötigen eine Erklärung. Fehlender Ausschluss ist keine ausdrückliche Erlaubnis. Eine Tiergruppen-Nennung belegt keine darin möglicherweise enthaltene Einzelart.
 
-Bei mehreren Codes kann `evidence_by_class` gezieltere Belege enthalten, beispielsweise `[{"class_id":"CODE_A","source_refs":["a-…"]}]`. Der Klick auf den jeweiligen Code verwendet dann dessen eigene Belege; sonst werden die gemeinsamen `source_refs` der Klassifikation verwendet. Die referenzierte `class_id` muss bereits in `class_ids` zugeordnet sein.
+Die Herkunft wird in `classification_context_index.by_measure[measure_id][assertion_id]` erzeugt. `origin_measure_id` und `inheritance_path` machen tatsächliche Maßnahmenvererbung nachvollziehbar. Ein übergeordneter Quellenabschnitt ist eine gemeinsame Vorschrift, kein Maßnahmen-Parent. Für Parent-Vererbung sind dieselbe verknüpfte Auflage, eine dokumentierte gerichtete Basisbeziehung sowie passende Förderperiode und Dokumentfassung erforderlich. Quellen außerhalb der ausdrücklich zugeordneten Dokumentfassung bleiben in ihrer Anwendbarkeit offen. Einzelfakt-Grenzen werden zusätzlich berücksichtigt; die formale Geltung eines Programms behauptet keine tatsächliche Betroffenheit jeder Fläche.
 
-Optionale `classification_hints` halten Vorarbeiten wie Praxisbegriffe oder Landnutzungshinweise fest. Sie sind keine freigegebenen Klassifikationen und werden nicht als eigenständige Codezuordnungen gefiltert. Die Codefilter verwenden ausschließlich `classifications[].class_ids`; der Statusfilter ermöglicht eine weitere Einschränkung. Ohne Statusauswahl können auch ausdrücklich gekennzeichnete Vorschläge Treffer liefern. Neue Codes oder Taxonomiefassungen sind deshalb kontrolliert und mit nachvollziehbarer Begründung zu ergänzen.
+`land_use_codes` wird aus den Fundstellen derselben Aussage gewonnen. Ein NC-Bereich bleibt als Bereich auffindbar; er wird nicht in unbelegte Einzeloptionen oder Tierarten aufgelöst. Mengen, Termine, Einheiten und Regelbäume erhalten keinen zweiten Speicherort.
+
+Der Build erzeugt `measure.classifications` ausschließlich als kompatible Übersicht aus ausreichend gestützten, anwendbaren Aussagen. Die kanonischen Maßnahmen enthalten keine parallel gepflegten `classifications` oder `classification_hints`. `status: "mapped-verified"` an einem älteren redaktionellen Eintrag ist kein Nachweis menschlicher Freigabe. Auch eine Handzuordnung benötigt denselben Quellen- und Kontextvertrag.
+
+### 8.1 Darstellung, Suche und Quellenaktionen
+
+Die Standardlabels verlangen zwei unabhängige Voraussetzungen: Herkunft aus der Maßnahme selbst oder ihrem tatsächlich anwendbaren direkten Parent und fachlich prägende Rolle. Fördergegenstand, verbindliche Bewirtschaftung, konkrete Besatzanforderung und geregelte Bewirtschaftungsalternative können prägend sein. Eine Alternative bleibt als solche gekennzeichnet; eine Einzelflächenregel kann die Maßnahme charakterisieren. Gemeinsame Vorschriften, entfernte Vorfahren, Nutzcode-Optionen, optionale Prämienvarianten, Berechnungen, Betriebsmittelherkunft, Beispiele und ungeklärte Fälle erscheinen nicht standardmäßig.
+
+Verbote sind keine unmarkierten positiven Tierhaltungslabels. Bei JRC kann ein Verbot dagegen genau die Praktikendefinition erfüllen. Diese Entscheidung erfolgt anhand der konkreten Klassenbedeutung nach der Quellen- und Passungsprüfung. Naturschutz-Zielarten bleiben von gehaltenen Nutztieren getrennt.
+
+Die Steuerung **Klassifikationslabels** speichert ausgewählte Systeme, Herkünfte und fachliche Kontexte lokal. Sie verändert keine Maßnahmenfilter, URL-Trefferzustände, Matrixachsen oder CSV-Auswahl. Die fachliche Suche verwendet dieselben Kontextdimensionen, bindet kombinierte Facetten jedoch immer an dieselbe Assertion. Eine Klasse wird als Label nur einmal gezeigt, wenn mindestens ein Beleg die gewählte Darstellung erfüllt. Unter den passenden Belegen hat eine eigene Quelle Vorrang vor dem direkten Parent. PDF, JSON und Taxonomie verwenden den ausgewählten passenden Beleg. Vollständige Aussagen und offene Fälle bleiben in den Details zugänglich.
 
 ## 9. Weitere PDFs, Maßnahmen und Perioden ergänzen
 
@@ -383,7 +404,7 @@ Die folgenden Schritte erfolgen im vollständig entpackten Projekt. Befehle werd
 3. **Fundstellen vorbereiten.** Text- und Zeilenrechtecke extrahieren, ihre Position im PDF prüfen und daraus gezielte Annotationen erstellen. Die passenden `source_refs` an den Datenfeldern pflegen; der Katalogbau erzeugt die Gegenrichtung automatisch.
 4. **Maßnahmenfassung erfassen.** Eine neue Datei in `data/measures/` anlegen. Quellennahe Titel, Codes, Fassung, Programm und Prämienvarianten verwenden. Abweichende historische Fassungen erhalten eigene IDs. Bestehende gemeinsame Auflagen nur dann wiederverwenden, wenn Text und Geltung passen.
 5. **Auflagen typisieren.** Vollständigen Text erhalten; Mengen, Tierarten, Einheiten, Termine, Operatoren und Bezüge nur bei belegter Bedeutung strukturieren. Tierarten ohne Zahl als Tierartangaben erfassen. Numerische Ausnahmen nicht auf unbetroffene Maßnahmen übertragen.
-6. **Beziehungen und Klassifikationen ergänzen.** Richtung, Geltungsbereich, Belegstatus und Fassung festhalten. Variantenfreigaben und positive Kürzungsbeträge prüfen. Klassifikationscodes zunächst als begründeten Vorschlag kennzeichnen, sofern keine entsprechende Prüfung oder ausdrückliche Quellenangabe vorliegt.
+6. **Beziehungen und Klassifikationen ergänzen.** Richtung, Anwendbarkeit, Belegstatus und Fassung festhalten. Variantenfreigaben und positive Kürzungsbeträge prüfen. Für jede Klassifikationsaussage vorhandene Quellen-, Fakt- und Regelreferenzen mit einem gemeinsamen `context` verbinden. Klassenbedeutung, Rolle, Bedeutung und Anwendbarkeit einzeln beurteilen; Quellenprüfung und menschliche Freigabe nur nach tatsächlich erfolgter Prüfung ausweisen. Den aktuellen Dokumentstatus in `classification_review.json` pflegen; Vererbung und Abdeckungslisten erzeugt der Build.
 7. **Validieren und im Dashboard prüfen.** Erst Referenzen und Geometrie prüfen, danach den Katalog aufbauen. Neue Quellenaufrufe, relevante Grenzwerte und Kombinationen in der Anwendung ansehen. Bei veränderter Filter- oder Rechenlogik die vorhandenen Entwicklungstests ausführen und gezielt um den neuen fachlichen Fall ergänzen.
 
 ### Optionales Werkzeug für die PDF-Erfassung
@@ -399,7 +420,7 @@ Das Werkzeug liefert physische Seitennummern, Seitengrößen, Rotation sowie Tex
 
 ### Prüfen, aufbauen und starten
 
-Nur die kanonischen Daten prüfen:
+Daten, Referenzen und Vorhandensein der Originaldateien prüfen, ohne Browserausgaben zu verändern:
 
 ```sh
 python tools/build_catalog.py --check
@@ -423,7 +444,7 @@ Das gesamte Projekt lokal starten:
 python start.py
 ```
 
-Der Start baut den Katalog neu auf, prüft die PDF-Prüfsummen und öffnet einen lokalen HTTP-Server. `python start.py --check` führt nur die Daten- und PDF-Prüfung aus. Die Anwendung wird über HTTP aufgerufen; ein direktes Öffnen von `web/index.html` über `file://` ist für Module, Datenabruf und PDF-Worker nicht vorgesehen.
+Der Start baut den Katalog neu auf, prüft die PDF-Prüfsummen und öffnet einen lokalen HTTP-Server. Fehlende Originaldateien blockieren bereits die normale Integritätsprüfung; `--verify-pdfs` vergleicht zusätzlich die tatsächlichen Dateibytes mit dem fixierten SHA-256. Ein bestandener Strukturtest ersetzt weder diese Dateiprüfung noch eine inhaltliche Lektüre. `python start.py --check` führt nur die Daten- und PDF-Prüfung aus. Die Anwendung wird über HTTP aufgerufen; ein direktes Öffnen von `web/index.html` über `file://` ist für Module, Datenabruf und PDF-Worker nicht vorgesehen.
 
 Für die Entwicklungstests ist Node.js entsprechend [package.json](../package.json) erforderlich; für den normalen Python-Start nicht:
 
@@ -442,7 +463,7 @@ Der Export enthält den erzeugten Browserkatalog, die unveränderten JSON-Quelle
 
 ## 10. Was die Validierung absichert
 
-Der mitgelieferte Validator prüft insbesondere eindeutige IDs, existierende Maßnahmen-, Auflagen-, Dokument- und Quellenverweise, bekannte Klassifikationscodes, vorhandene Prämieneinheiten und unterstützte Vergleichsoperatoren. Er kontrolliert physische Seiten, nichtleere Rechtecklisten, endliche Koordinaten innerhalb der Seitengrenzen sowie bekannte Maßnahmenzuordnungen. Bei Beziehungen werden Ziele, referenzierte Prämien-IDs und die nichtnegative Schreibweise von Kürzungen geprüft. Mit `--verify-pdfs` werden außerdem die SHA-256-Prüfsummen der Originaldateien verglichen.
+Der mitgelieferte Validator prüft insbesondere eindeutige IDs, existierende Maßnahmen-, Auflagen-, Dokument- und Quellenverweise, bekannte Klassifikationscodes, die kontrollierten gemeinsamen Kontextwerte, vorhandene Prämieneinheiten und unterstützte Vergleichsoperatoren. Er kontrolliert die Aussagebindung zusätzlicher Fakten und Regelpositionen, zulässige Quellenfassungen, tatsächlich anwendbare Vererbung und die Übereinstimmung des erzeugten Kontextindex mit den kanonischen Referenzen. Quellenprüfung, taxonomische Passung und menschliche Freigabe bleiben getrennt; eine behauptete PDF-Prüfung muss vom aktuellen Dokumentprüfstand und dessen Seitenbereichen gedeckt sein. Er kontrolliert physische Seiten, nichtleere Rechtecklisten, endliche Koordinaten innerhalb der Seitengrenzen sowie bekannte Maßnahmenzuordnungen. Bei Beziehungen werden Ziele, referenzierte Prämien-IDs und die nichtnegative Schreibweise von Kürzungen geprüft. Mit `--verify-pdfs` werden außerdem die SHA-256-Prüfsummen der Originaldateien verglichen.
 
 Das JSON-Schema beschreibt zusätzlich den strukturellen Vertrag und kann mit einem geeigneten JSON-Schema-Werkzeug oder einer Editorintegration verwendet werden. Der mitgelieferte Python-Validator führt keine vollständige Prüfung sämtlicher Schema-Schlüsselwörter durch. Er ersetzt deshalb weder die Sichtprüfung einer Fundstelle noch die fachliche Kontrolle, dass ein Zahlenwert zur richtigen Maßnahme gehört, dass Varianten rechtlich zusammenpassen oder dass eine Klassifikation zutreffend ist.
 
@@ -450,7 +471,7 @@ Für eine redaktionelle Prüfung sind die wirksamen Grenzen besonders aussagekr�
 
 Seit Version 2 prüft der Katalogbau außerdem Fakten- und Regel-IDs, alle AST-Faktverweise, zulässige Faktenarten und Modalitäten, erforderliche Vergleichswerte, die Verknüpfung der Suchfacetten sowie Textspannen und ihre Belegzitate. Das Zitat muss genau dem durch `source_span.start/end` beschriebenen Ausschnitt des vollständigen Auflagentextes entsprechen. Der Test der Rekonstruktion entfernt den Quelltext und alle Belegzitate des EA-Beispiels und prüft die weiterhin darstellbare Bedeutung.
 
-Version 3 ergänzt im Katalogbau die Prüfung bekannter Reviewstatus, nichtleerer Prüfmethoden und Gründe sowie der Quellenverweise übernommener Kontextpräfixe und `evidence.context_source_refs`. Die vollständigen Reviewfelder und die Struktur von Revisionen und Dateimanifest sind zusätzlich im JSON-Schema beschrieben. Die Review-Patches prüfen ursprüngliche Text-Hashes, eindeutige Abdeckung des Ausgangsbestands und exakte Evidenzspannen. Der Kontextbericht dokumentiert Zusammenführungen und entfernte Kontext-IDs. Diese Prüfungen haben unterschiedliche Aufgaben: Ein korrekter SHA-256 bestätigt den Bezug auf denselben Text beziehungsweise dieselben Dateibytes; die fachliche Richtigkeit einer Interpretation folgt daraus allein nicht.
+Der Katalogbau prüft außerdem bekannte Auflagen-Reviewstatus, nichtleere Methoden und Gründe sowie die Quellenverweise übernommener Kontextpräfixe und `evidence.context_source_refs`. Der aktuelle Klassifikationsprüfstand muss alle Dokumente berücksichtigen; die Abdeckung aller Maßnahmenfassungen entsteht aus den vorhandenen Referenzen. Die Vollständigkeit dieser Inventare beweist keine vollständige Quellenlektüre. Ein korrekter SHA-256 bestätigt denselben Text beziehungsweise dieselben Dateibytes; die fachliche Richtigkeit einer Interpretation folgt daraus allein nicht.
 
 ## 11. Strukturierte Fakten und Regeln ab Version 2
 
@@ -529,52 +550,28 @@ Für einen Fakt gleicht `tools/anchor_semantic_facts.py` den vollständigen Aufl
 
 Die Fundstelle eines langen Absatzes darf über mehrere Seiten reichen. Eine Faktquelle darf kleiner als die gesamte Auflagenquelle sein. Beides bleibt auf dieselbe Auflage und ihre Maßnahmen zurückführbar. Die PDF-Farben richten sich weiterhin nach der ausgewählten Angabe und den Beziehungen zur aktuell geöffneten Maßnahme.
 
-### 11.6 Erneute Verarbeitung und V3-Audit
+### 11.6 Wiederholbarer Build und gezielte Pflege
 
-Ein normaler Start führt den Katalogbau aus: Er validiert die vorhandenen Daten und erzeugt Browserprojektion sowie kanonische Quellenkopien. Er führt keine neue Einzelprüfung durch. Die redaktionellen Schritte besitzen eigene Berichte und dürfen mit diesem normalen Start nicht gleichgesetzt werden.
+Ein normaler Start validiert die vorhandenen Daten und erzeugt Browserprojektion sowie bytegleiche kanonische Quellenkopien. Er führt keine neue Quellenlektüre, Einzelprüfung, automatische Klassifikationsfreigabe oder erneute Musterextraktion aus. Die unabhängigen Schritte bleiben nachvollziehbar:
 
-Die V3-Revision wird auf dem vorgesehenen V2-Ausgangsbestand in dieser Reihenfolge angewandt:
+1. Geänderte Aussagen anhand ihrer eigenen Dokumentfassung prüfen und vorhandene Fakten, Regeln, Quellenanker sowie Auflagenanwendbarkeit gezielt pflegen.
+2. Klassifikationsaussagen mit dem gemeinsamen Kontextvertrag aktualisieren. Der aktuelle Prüfstand beschreibt die tatsächlich zugänglichen und geprüften Quellen; offene Fragen bleiben an den Belegen erhalten.
+3. `python -m tools.build_catalog --check --verify-pdfs` ausführen und gemeldete Referenz-, Kontext-, Fassungs- und Originaldateifehler klären.
+4. Mit `python -m tools.build_catalog --verify-pdfs` die Browserprojektion erzeugen und die fachlich betroffenen Anzeige- und Quellenaktionen prüfen.
 
-```bash
-# Geschriebene Einzelreviews anhand ihrer ursprünglichen Text-Hashes übernehmen.
-python tools/apply_revision_v3.py --reviews
+Der optionale [Anker-Generator](../tools/anchor_semantic_facts.py) verwendet die gespeicherten Textzeilen; ein geometrischer Abgleich bestätigt keine neue Quellenprüfung. Frühere einmalige Revisions- und Auditwerkzeuge gehören zum jeweiligen Git-Stand und sind keine aktuellen Pflegeanweisungen. Große Vorher-/Nachher-Listen, historische Zuordnungsarchive oder zusätzliche `*_history`-Felder werden nicht angelegt.
 
-# Belegte Einleitungen, Fortsetzungen und Textreparaturen verbinden.
-python tools/apply_revision_v3.py --contexts
+Die technische Prüfung richtet sich nach dem geänderten Vertrag. Eine neue Ausnahmeklausel, eine korrigierte Einheit oder eine veränderte Vererbungsregel benötigt passende fachliche Regressionstests. Eine reine Anzeigeänderung erfordert die Prüfung der betroffenen Bedienung und Quellenaktionen.
 
-# Numerische und zeitliche Suchfacetten aus den geprüften Fakten ergänzen.
-python tools/apply_revision_v3.py --facets
-
-# Fakten und Kontextstellen mit den vorhandenen PDF-Zeilen verbinden.
-python tools/anchor_semantic_facts.py --dry-run
-python tools/anchor_semantic_facts.py --apply
-
-# Aktuelle Daten prüfen und Browserdateien samt Quellenkopien erzeugen.
-python tools/build_catalog.py --verify-pdfs
-```
-
-Die erstmalige Quellenkontext-Migration mit `--contexts` benötigt PyMuPDF, um zwei nachweislich fehlende Original-PDF-Textstellen exakt zu ergänzen. Im ausgelieferten V3-Projekt ist dieser Schritt bereits angewendet; der normale Starter und der JSON-Katalogbau benötigen weiterhin nur die Python-Standardbibliothek.
-
-[apply_revision_v3.py](../tools/apply_revision_v3.py) übernimmt die bereits geschriebenen Entscheidungen aus `data/review_v3_a.json` und `data/review_v3_b.json`. Es prüft vor der ersten Übernahme den ursprünglichen Texthash und überschreibt keine bereits vorhandenen Fakten. Bereits übernommene Reviews und dokumentierte Kontextreparaturen werden bei Wiederholung nicht nochmals angewandt. Die Hash- und Quellenprüfung ersetzt keine erneute inhaltliche Beurteilung später veränderter Absätze.
-
-| Bericht oder Arbeitsbestand | Zweck |
-| --- | --- |
-| REVIEW_V3.json (Git-Historie) | Einzelentscheidungen zum ursprünglichen Bestand der zuvor faktenfreien V2-Auflagen. |
-| CONTEXT_REPAIRS_V3.json (Git-Historie) | Durchgeführte Textänderungen und aus dem aktiven Bestand entfernte Kontext-IDs mit Zielzuordnung. |
-| `data/review_v3_a.json`, `data/review_v3_b.json` | Unveränderte Review-Patches mit ursprünglichen IDs, Hashes, Gründen, Fakten und Regeln. |
-| `analysis/review_v3_b/inventory.json` | Original-Snapshot für die Reproduktion des ausdrücklich verfassten Gruppe-B-Patches. |
-
-Die V2-Werkzeuge `refine_sources.py` und `structure_requirements.py` dokumentieren die vorausgehende Geometrie- und Musterextraktion. Eine vollständige erneute Musterextraktion mit `structure_requirements.py --apply` ist kein Aktualisierungsschritt für die geprüfte V3-Semantik: Sie kann Fakten- und Regelstrukturen neu erzeugen, ohne die spätere Einzelprüfung selbst zu wiederholen. Neue fachliche Änderungen werden deshalb gezielt in den kanonischen Auflagen samt Review, Herkunft, Belegen und Regelverknüpfungen gepflegt. Ein geänderter Text benötigt einen neuen dokumentierten Prüfbezug; ein früherer Reviewhash wird nicht als Beleg für einen ungeprüften neuen Wortlaut verwendet.
-
-Nach einer gezielten semantischen Änderung können die Suchfacetten, Faktenanker und Browserdateien erneut erstellt und geprüft werden. Nach einer reinen Anzeigeänderung genügt die technische Prüfung der betroffenen Darstellung. Welche Grenze erneut geprüft werden muss, richtet sich nach der tatsächlichen Änderung, etwa nach einer veränderten Ausnahmeklausel, einem neuen Datumsbezug oder einer korrigierten Einheit.
-
-## Ergänzungen in Version 4
+## 12. Quellenprüfung und ergänzende fachliche Modellregeln
 
 ### Quellprüfung und Einzelprüfung bleiben getrennt
 
-`metadata.source_audit` fasst die dokumentierte Seitensichtung zusammen; `documents[].audit` enthält deren Umfang pro PDF. Die physischen Seiten werden ab 1 gezählt. `docs/audit_v4/page_ledger.json` enthält für jede Seite Lesestatus, zusätzliche visuelle Kontrolle, Befunde und Grenzen. Ein gelesener Absatz erhält dadurch nicht automatisch einen anderen `requirements[].review.status`.
+`metadata.source_audit` und `documents[].audit` erhalten Prüfmetadaten früherer Erfassungsdurchgänge. Sie sind keine automatische Bescheinigung für eine spätere Klassifikationsprüfung oder einen neuen Export. Maßgeblich für den aktuellen Klassifikationsdurchgang ist `classification_review.json`. Dessen Dokumentstatus unterscheidet verfügbare, fehlende und unlesbare Originale sowie gespeicherte Auszüge, PDF-Text und PDF-Text einschließlich Layoutprüfung.
 
-Eine V4-Einzelprüfung verwendet `review.method: "pdf_source_audit_v4"`, ein Datum, den Bearbeiter und eine konkrete Begründung. `reviewed_ambiguous` kann trotz sorgfältiger Quellenprüfung bestehen bleiben, beispielsweise bei einem unklaren Flächenbezug oder einer widersprüchlichen Fußnote. `structured.status` beschreibt unabhängig davon den Umfang der Formalisierung.
+Physische Seiten werden ab 1 gezählt. Nur tatsächlich geprüfte Originalseiten erhalten entsprechende `pdf_reviewed_ranges`. Die zugehörige Maßnahmen- und Dokumentabdeckung berechnet der Build aus Quellenreferenzen, einschließlich ausdrücklich verwendeter Beziehungs- und offener Klassifikationsbelege. Eine dort genannte Maßnahme muss deshalb keinen eigenen Fördergegenstand auf jeder referenzierten Seite besitzen. Die Klassifikationsherkunft und Anwendbarkeit werden davon unabhängig je Aussage bestimmt.
+
+Die Prüfung einer Seite ändert keinen `requirements[].review.status` automatisch. `reviewed_ambiguous` kann bei einem unklaren Flächenbezug oder einer widersprüchlichen Fußnote bestehen bleiben. `structured.status` beschreibt unabhängig davon den Umfang der Formalisierung.
 
 ### Mehrere Fassungen und allgemeine Referenzen
 
@@ -600,15 +597,13 @@ Für Zahlungen bleibt `kind: "cap"` vom regulären Fördersatz getrennt. Im Dash
 
 ### Reproduzierbare Pflege
 
-Die V4-Autorenwerkzeuge liegen unter `tools/audit_v4_*.py`. Sie enthalten die anhand der unveränderten PDF-Ausgaben geprüften Korrekturen und schützen bereits angewendete Patches gegen ein erneutes Überschreiben der Vorherstände. Sie sind keine allgemeine automatische Prüfung später ergänzter Quellen.
-
-Nach einer geprüften Änderung werden die Faktenanker mit `tools/anchor_semantic_facts.py --apply` neu erzeugt. Mehrdeutige Textausrichtungen bleiben als Absatzbeleg erhalten. `tools/finalize_v4.py` konsolidiert ausschließlich die vorhandenen V4-Seitenprotokolle und Zählungen; es prüft keine neue PDF-Ausgabe. `tools/build_catalog.py --verify-pdfs` validiert die Verweise, veröffentlicht die kanonischen JSON-Kopien und schreibt den Browserkatalog. Ein späterer neuer Prüflauf muss sein eigenes Seitenprotokoll erhalten.
+Nach einer geprüften Änderung werden ausschließlich die betroffenen aktuellen Quellenanker, Fakten, Regeln und Klassifikationsaussagen gepflegt. Mehrdeutige Textausrichtungen bleiben als Absatzbeleg erhalten. Der reguläre Build validiert die Referenzen und publiziert die Browserprojektion; er führt keine inhaltliche Quellenprüfung aus. Ein weiterer Prüfdurchgang aktualisiert den aktuellen Prüfstand mit seiner tatsächlichen Quellenbasis. Frühere Entscheidungen bleiben in Git statt in zusätzlichen Datenarchiven.
 
 Ein unnummerierter `source_context` kann ausdrücklich zugewiesene Behördenfakten enthalten. Dann lautet sein Einzelprüfstatus `reviewed_structured`, und das Dashboard zeigt dessen Fakten/Regeln einschließlich ihrer Sprunganker im Kontextblock. Zuständiger Akteur und Gegenstand bleiben sichtbar; daraus wird keine Bewirtschaftungspflicht des Antragstellers. `reviewed_context` bezeichnet dagegen einen Quellenkontext ohne zugewiesene Fakten.
 
 Absolute Jahresgrenzen verwenden `kind: "date"`, `dimension: "calendar_year"` und numerische Jahre. Sie sind keine Dauereinheit. Die Datumsdarstellung unterscheidet sie von `unit: "year"` bei einer Dauer. `temporal.non_leap_date` hält eine ausdrücklich genannte Alternative für Jahre ohne 29. Februar fest.
 
-## Version 5: Geltungsbereich getrennt vom Auflagentyp
+## 13. Auflagenanwendbarkeit getrennt vom Auflagentyp
 
 `data/requirement_applicability.json` ergänzt die kanonischen Tabellen um eine explizite Zuordnung. `requirements[].kind` beschreibt weiterhin die inhaltliche Art, beispielsweise `management` oder `eligibility`. Daraus wird keine Sichtbarkeit als eigene oder gemeinsame Auflage abgeleitet.
 
@@ -620,8 +615,8 @@ Bei `status: "complete"` muss jede tatsächliche Verknüpfung aus `measure.requi
 
 Die Browserprojektion hält alle zugeordneten Auflagen weiterhin für Suche und Filter bereit. Sie zeigt sie jedoch in getrennten Reitern. Ein Einzelfakt behält seinen JSON Pointer unter `data/requirements.json`; die Zuordnungsaktion verweist zusätzlich auf `data/requirement_applicability.json#/assignments/...`. PDF-Rücksprünge öffnen den Reiter des jeweiligen Feldes und danach eventuell geschlossene Details. Die Zuordnung wird nicht durch eine Kopie des Auflagentextes hergestellt.
 
-Die V5-Quellenprüfung erhält eigene Berichte unter `docs/audit_v5/`. Frühere Prüfungen und Originaltexte bleiben als Historie erhalten. Ein erneuter Quellenabgleich und eine Scope-Zuordnung ersetzen weder eine fehlende fachliche Einzelprüfung eines Altfakts noch eine fehlende Quelle. Neue Absätze tragen eigene Prüfbegründungen; unbekannte oder ausgabenabhängige Details werden nicht aus anderen Fassungen ergänzt.
-# Redaktionelle Ablösung und Quellenwortlaut ab V6
+Diese Auflagenzuordnung bleibt der ursprüngliche Vertrag mit `schema_version: "1.0"`. Der gemeinsame Klassifikationskontext übersetzt `direct`, `parent`, `common` und `unresolved` in die fachlich präzisere Herkunft pro Aussage. Insbesondere wird ein `source_parent` ohne konkrete Basismaßnahme als gemeinsame Vorschrift behandelt; weiter entfernte tatsächliche Maßnahmen-Vorfahren werden getrennt berechnet. Ein Quellenabgleich oder eine Scope-Zuordnung ersetzt weder die fehlende Einzelprüfung eines Altfakts noch eine fehlende Quelle. Unbekannte oder ausgabenabhängige Details werden nicht aus anderen Fassungen ergänzt.
+## 14. Aktueller Quellenwortlaut und redaktionelle Pflege
 
 `data/requirements.json` enthält die aktuellen Auflagen und Quellenkontexte. Redaktionell abgelöste Einträge, frühere Fakten und alte Geltungsbereichszuordnungen stehen in Git. IDs der aktuellen Datensätze bleiben stabil. JSON-Pointer werden über diese IDs aus der aktuellen Arrayposition ermittelt.
 

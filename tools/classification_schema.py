@@ -1,4 +1,4 @@
-"""Strict JSON Schema fragments for the additive V8 classification index."""
+"""Strict schema for source-bound classification statements and their context."""
 import copy
 
 
@@ -22,7 +22,7 @@ def add_classification_schema(schema):
         'required':['id','scheme','class_id','relation','measure_ids','facet_fact_ids','status','source_refs','rule_context'],
         'properties':{
             'id':{'type':'string','minLength':1},'scheme':{'enum':['capri','jrc','jrc_csp']},
-            'class_id':{'type':'string','minLength':1},'relation':{'enum':['practice_reference','category_assignment']},
+            'class_id':{'type':['string','null'],'minLength':1},'relation':{'enum':['practice_reference','category_assignment']},
             'measure_ids':nonempty_refs,'requirement_id':{'type':'string','minLength':1},'fact_id':{'type':'string','minLength':1},
             'facet_fact_ids':refs,'status':{'enum':['source','proposed','mapped-verified','mapped-uncertain','mapped-added']},
             'source_refs':nonempty_refs,'facet_terms':terms,'rule_context':{'type':'array','uniqueItems':True,'items':context},
@@ -35,13 +35,13 @@ def add_classification_schema(schema):
         ]}
     result['$defs']['classification_assertion']=assertion
     result['$defs']['classification_assertions']={'type':'object','additionalProperties':False,
-        'required':['schema_version','method','assertions'],
-        'properties':{'schema_version':{'const':'1.0.0'},'method':{'type':'string','minLength':1},'scope_note':{'type':'string'},
+        'required':['schema_version','context_model_version','method','assertions'],
+        'properties':{'schema_version':{'const':'2.0.0'},'context_model_version':{'const':'1.0.0'},'method':{'type':'string','minLength':1},'scope_note':{'type':'string'},
                       'assertions':{'type':'array','items':{'$ref':'#/$defs/classification_assertion'}}}}
     if bundle_extension is not None:
         result['$defs']['classification_assertions']['properties']['reviewed_fact_bundles']=bundle_extension
     result['properties']['classification_assertions']={'$ref':'#/$defs/classification_assertions'}
-    result['$defs']['classification']['properties']['scheme']['enum']=['capri','jrc','jrc_csp']
+    result['$defs']['classification']['properties']['scheme']['enum']=['capri','jrc','jrc_csp','eurostat_animals']
     vocabulary=result['properties']['vocabularies']['properties']
     vocabulary['jrc_csp']={'type':'array','minItems':14,'maxItems':14,'items':{'type':'object',
         'required':['id','code','label','original_label','group','url','taxonomy_version','source_key','aliases','source_actions'],
@@ -64,7 +64,26 @@ def add_classification_schema(schema):
         from .animal_schema import add_animal_schema
     except ImportError:
         from animal_schema import add_animal_schema
-    return add_animal_schema(result)
+    result = add_animal_schema(result)
+    try:
+        from .classification_context import context_schema, projection_schema
+        from .validate_classification_review import classification_review_schema, coverage_schema
+    except ImportError:
+        from classification_context import context_schema, projection_schema
+        from validate_classification_review import classification_review_schema, coverage_schema
+    result['$defs']['classification_context'] = context_schema()
+    result['$defs']['classification_assertion']['required'].append('context')
+    result['$defs']['classification_assertion']['properties']['context'] = {'$ref': '#/$defs/classification_context'}
+    result['properties']['classification_context_index'] = projection_schema()
+    result['properties']['classification_review'] = classification_review_schema()
+    result['properties']['classification_coverage'] = coverage_schema()
+    result['properties'].pop('animal_review', None)
+    canonical = result['$defs']['canonical_path']
+    canonical['pattern'] = canonical['pattern'].replace('animal_review|', '')
+    for name in ('classification_review', 'taxonomies', 'relation_contexts'):
+        if name + '|' not in canonical['pattern']:
+                canonical['pattern'] = canonical['pattern'].replace('^data/(?:', '^data/(?:' + name + '|', 1)
+    return result
 
 if __name__=='__main__':
     import json

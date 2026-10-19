@@ -25,12 +25,6 @@
       ]
     }
   ],
-  "classification_hints": {
-    "capri": [],
-    "jrc_practices": [
-      "Pufferstreifen"
-    ]
-  },
   "source_documents": [
     "doc-04"
   ],
@@ -129,99 +123,6 @@
   ],
   "summary_source_refs": [
     "a-29af2a82f82d0bf5"
-  ],
-  "classifications": [
-    {
-      "scheme": "capri",
-      "class_ids": [
-        "capri:regio_row:ARAB"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Ackerland. Belegt sind begrünte Streifen auf Acker: Erosionsschutz sowie Pflanzenschutzverzicht an Gewässern; die Klassen beziehen sich auf die jeweiligen Standortvarianten.",
-      "evidence_by_class": [
-        {
-          "class_id": "capri:regio_row:ARAB",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-ee74e2448aab3af5",
-            "a-29af2a82f82d0bf5"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
-      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
-      "method": "curated_source_review",
-      "rule_kind": "family",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-ee74e2448aab3af5",
-        "a-29af2a82f82d0bf5"
-      ]
-    },
-    {
-      "scheme": "jrc",
-      "class_ids": [
-        "jrc:L222",
-        "jrc:W11"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die belegte Verpflichtung: Pufferstreifen gegen Bodenerosion, Verzicht auf Pflanzenschutzmittel an Gewässern. Belegt sind begrünte Streifen auf Acker: Erosionsschutz sowie Pflanzenschutzverzicht an Gewässern; die Klassen beziehen sich auf die jeweiligen Standortvarianten.",
-      "evidence_by_class": [
-        {
-          "class_id": "jrc:L222",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-0c4a01d6bc77cfd5",
-            "a-29af2a82f82d0bf5"
-          ]
-        },
-        {
-          "class_id": "jrc:W11",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-3ba790d5ea02bd4a",
-            "a-29af2a82f82d0bf5"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
-      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
-      "method": "curated_source_review",
-      "rule_kind": "family",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-0c4a01d6bc77cfd5",
-        "a-29af2a82f82d0bf5",
-        "a-3ba790d5ea02bd4a"
-      ]
-    },
-    {
-      "scheme": "jrc_csp",
-      "class_ids": [
-        "jrc-csp:ARAB"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag aus ausdrücklich belegten Flächen- oder Tierkategorien. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet.",
-      "source_refs": [
-        "a-29af2a82f82d0bf5",
-        "a-ee74e2448aab3af5"
-      ],
-      "evidence_by_class": [
-        {
-          "class_id": "jrc-csp:ARAB",
-          "source_refs": [
-            "a-29af2a82f82d0bf5",
-            "a-ee74e2448aab3af5"
-          ],
-          "evidence_selection": "explicit_category_source",
-          "rationale": "Belegter Anwendungsbereich der vorhandenen CAPRI-Zuordnung, in die JRC-CSP-Kategorie übertragen."
-        }
-      ],
-      "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
-      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "source_bound_classification_index_v8",
-      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit."
-    }
   ],
   "animal_source_refs": {},
   "status": "recorded"

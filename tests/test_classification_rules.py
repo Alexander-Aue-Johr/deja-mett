@@ -71,6 +71,15 @@ class ClassificationGenerationV9Tests(unittest.TestCase):
         self.assertEqual([{'id': 'species:goat', 'label': 'Ziegen'}],
                          fact_terms(fact, {}, {}, species_resolver=typed_fact_species)['species'])
 
+    def test_csp_rest_category_and_buffalo_use_are_not_inferred_from_aliases(self):
+        for species in ('horse', 'donkey', 'camelid', 'fish', 'carp', 'tench'):
+            self.assertFalse(category_fact_matches('OANI', grazing_fact(animal_types=[species]), {},
+                                                   'jrc_csp', species_resolver=typed_fact_species))
+        self.assertFalse(category_fact_matches('OCAT', grazing_fact(animal_types=['water_buffalo']), {},
+                                               'jrc_csp', species_resolver=typed_fact_species))
+        self.assertTrue(category_fact_matches('OCAT', grazing_fact(animal_types=['suckler_cow']), {},
+                                              'jrc_csp', species_resolver=typed_fact_species))
+
     def test_fact_scope_checks_exact_ids_and_codes_together(self):
         fact = {'applies_to': {'measure_ids': ['m1'], 'measure_codes': ['A1']}}
         self.assertTrue(fact_applies(fact, {'id': 'm1', 'code': 'A1'}))

@@ -26,14 +26,6 @@
       ]
     }
   ],
-  "classification_hints": {
-    "capri": [
-      "GRAS"
-    ],
-    "jrc_practices": [
-      "Düngungsbeschränkung"
-    ]
-  },
   "source_documents": [
     "doc-02"
   ],
@@ -107,92 +99,14 @@
     "req-v5-byh-2012-privacy"
   ],
   "title_source_refs": [
-    "a-b2b932fd66fb9c71"
+    "a-b2b932fd66fb9c71",
+    "a-context-doc02-table-meadow-heading"
   ],
   "code_source_refs": [
     "a-ffd9d7ccb9581178"
   ],
   "summary_source_refs": [
     "a-b2b932fd66fb9c71"
-  ],
-  "classifications": [
-    {
-      "scheme": "capri",
-      "class_ids": [
-        "capri:landuse_aggregate:GRAS"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag für die positiv belegte Tätigkeit beziehungsweise Flächennutzung: Grünland. Der Düngungsverzicht betrifft Wiesenbewirtschaftung; die getrennten Klassen für Mineral- und Wirtschaftsdüngerausbringung erhalten mögliche Nachbeweidung. Verwendet wird der allgemeine LandUseAgg-Code GRAS; daraus wird kein rechtlicher Dauergrünlandstatus abgeleitet.",
-      "evidence_by_class": [
-        {
-          "class_id": "capri:landuse_aggregate:GRAS",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-b2b932fd66fb9c71"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists",
-      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07",
-      "method": "curated_source_review",
-      "rule_kind": "family",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-b2b932fd66fb9c71"
-      ]
-    },
-    {
-      "scheme": "jrc",
-      "class_ids": [
-        "jrc:F11X"
-      ],
-      "status": "proposed",
-      "rationale": "V10-Quellenprüfung: Der eigene Abschnitt verlangt ausdrücklich den Verzicht auf jegliche Düngung. Er benennt keine differenzierte Mineral-/Wirtschaftsdüngerregel und keine Düngeausnahme. Deshalb Zuordnung zur allgemeinen Praxis F11X; die zuvor aus dem Gesamtverbot abgeleiteten Blattcodes F112/F113 wurden entfernt. Suchanfragen an die Oberkategorie können Unterklassen separat einschließen.",
-      "evidence_by_class": [
-        {
-          "class_id": "jrc:F11X",
-          "evidence_selection": "targeted_source_clause",
-          "source_refs": [
-            "a-aab4b7abe1a294eb",
-            "a-b2b932fd66fb9c71"
-          ]
-        }
-      ],
-      "taxonomy_url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC133862",
-      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices",
-      "method": "source_review_v10",
-      "rule_kind": "family",
-      "scope": "Belegte Hauptpraxis beziehungsweise benannte Fördervariante; keine Behauptung einer vollständigen Klassifikation sämtlicher Nebenauflagen.",
-      "source_refs": [
-        "a-aab4b7abe1a294eb",
-        "a-b2b932fd66fb9c71"
-      ]
-    },
-    {
-      "scheme": "jrc_csp",
-      "class_ids": [
-        "jrc-csp:GRAS"
-      ],
-      "status": "proposed",
-      "rationale": "Vorschlag aus ausdrücklich belegten Flächen- oder Tierkategorien. Breite Suchaliasnamen der importierten Liste, GV/RGV und allgemeine Antragsteller- oder Sanktionslisten werden nicht als Zuordnungsregeln verwendet.",
-      "source_refs": [
-        "a-b2b932fd66fb9c71"
-      ],
-      "evidence_by_class": [
-        {
-          "class_id": "jrc-csp:GRAS",
-          "source_refs": [
-            "a-b2b932fd66fb9c71"
-          ],
-          "evidence_selection": "explicit_category_source",
-          "rationale": "Belegter Anwendungsbereich der vorhandenen CAPRI-Zuordnung, in die JRC-CSP-Kategorie übertragen."
-        }
-      ],
-      "taxonomy_url": "https://datam.jrc.ec.europa.eu/datam/mashup/CSP_DATA/index.html",
-      "taxonomy_version": "JRC CSPs Farm practices, GAMS format, Version 3, 2025-09-23",
-      "method": "source_bound_classification_index_v8",
-      "scope": "Belegte Flächen- und Tierkategorien; keine Behauptung eines tatsächlichen Tierbestands oder einer verpflichtenden Tätigkeit."
-    }
   ],
   "animal_source_refs": {},
   "status": "recorded"

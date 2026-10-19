@@ -10,6 +10,8 @@ export {isActiveRequirement} from './requirement-lifecycle.js';
 export {requirementScope,partitionRequirements,REQUIREMENT_SCOPE_LABELS,REQUIREMENT_SCOPE_ORDER,activateRequirementTab} from './requirement-scope.js';
 export {factText,structuredRuleText,requirementStructuredView,evaluateAst,astFactIds,ruleFactIds} from './semantics.js';
 export {CLASSIFICATION_SCHEMES,CLASSIFICATION_FACET_LABELS,normalizeClassificationFacets,normalizeClassificationHierarchy};
+export * from './classification-context.js';
+export * from './classification-labels.js';
 export const DE = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 2 });
 export const UNIT_LABELS = { ha:'ha', ar:'ar', m2:'m²', head:'Tiere / Stück', animal:'Tier', rgv:'RGV', gv:'GV', 'rgv/ha':'RGV/ha', 'gv/ha':'GV/ha', tree:'Baum', m:'m', cm:'cm', mm:'mm', km:'km', operation:'Betrieb', percent:'%', cost:'förderfähige Kosten', day:'Tage', week:'Wochen', month:'Monate', year:'Jahre', date:'Datum', count:'Stück', hour:'Stunden', minute:'Minuten', 'kg/ha':'kg/ha', 'kgN/ha':'kg N/ha', 't/ha':'t/ha', m3:'m³', l:'Liter', 'tree/ha':'Bäume/ha', 'head/ha':'Tiere/ha', 'head/100m2':'Tiere/100 m²', kg:'kg', t:'t', 'kg/rgv':'kg/RGV', 'g/m2':'g/m²', 'kg/m3':'kg/m³', 'cut':'Schnitte', 'event':'Vorgänge', working_day:'Arbeitstage', EUR:'€', EMZ:'EMZ' };
 export const DIMENSIONS = { animal_count:'Tierzahl', animal_equivalent:'Großvieheinheiten', area:'Fläche', stocking_density:'Besatzdichte', date:'Datum', duration:'Dauer', percentage:'Anteil', length:'Länge / Breite', count:'Anzahl', frequency:'Häufigkeit', nutrient:'Nährstoffmenge', mass:'Masse', volume:'Volumen', crop_count:'Zahl der Hauptfruchtarten', crop_species_count:'Zahl der Hauptfruchtarten', soil_quality:'Ertragsmesszahl', application_count:'Zahl der Anträge', funding_amount:'Mindestförderbetrag', investment_amount:'Investitionsbetrag', distance:'Entfernung' };
@@ -112,13 +114,15 @@ export function prepareCatalogue(data) {
  const applicability=prepareRequirementScopes(data,measures);
  classificationFilters.prepare(data,measures);
  for(const m of measures){m._searchCode=norm(m.code||'');m._searchTitle=norm(m.title||'');m._searchRequirements=norm(m.requirements.map(r=>r.text).join(' '));}
- for(const m of measures) m._search=norm([m.title,m.code,m.program,m.summary,...m.requirements.map(r=>r.text),...m.payments.map(p=>p.label),...m.classifications.flatMap(c=>c.class_ids||[]),...CLASSIFICATION_SCHEMES.flatMap(s=>classificationCodes(m,s.id)),...classificationEvidence(m,'eurostat_animals').flatMap(r=>[r.label,r.animalContext?.mention,r.contextText])].join(' '));
+ for(const m of measures) m._search=norm([m.title,m.code,m.program,m.summary,...m.requirements.map(r=>r.text),...m.payments.map(p=>p.label),...m.classifications.flatMap(c=>c.class_ids||[]),...CLASSIFICATION_SCHEMES.flatMap(s=>classificationCodes(m,s.id)),...classificationEvidence(m).flatMap(r=>[r.label,r.context?.mention,r.contextText])].join(' '));
  const byId=new Map(measures.map(m=>[m.id,m]));
  const byDoc=new Map(data.documents.map(d=>[d.id,d]));
  const annotations=new Map(data.annotations.map(a=>[a.id,a]));
  const related=new Map(measures.map(m=>[m.id,[]]));
  for(const r of data.relations){ if(related.has(r.from))related.get(r.from).push(r);if(r.to!==r.from&&related.has(r.to))related.get(r.to).push(r); }
- return {...data,measures,byId,byDoc,annotationById:annotations,related,applicability,activeRequirements,requirementHistory};
+ const classificationCoverageByMeasure=new Map((data.classification_coverage?.measures||[]).map(row=>[row.measure_id,row]));
+ const classificationCoverageByDocument=new Map((data.classification_coverage?.documents||[]).map(row=>[row.document_id,row]));
+ return {...data,measures,byId,byDoc,annotationById:annotations,related,applicability,activeRequirements,requirementHistory,classificationCoverageByMeasure,classificationCoverageByDocument};
 }
 export function relationCategory(catalogue,currentId,ownerId) {
  if(ownerId===currentId)return 'current';
