@@ -1,8 +1,7 @@
 # Aktuelle Klassifikationsprüfung
 
-Stand: 19. Oktober 2026. Diese Nachprüfung setzt auf der angewendeten
-Kontextmigration `dbe01d858a5d246f5c6a91920523300b2aef06b4` auf. Das gemeinsame
-Modell bleibt bestehen. Alle **458 Maßnahmenfassungen × vier Systeme = 1.832
+Stand: 20. Oktober 2026. Die vier Klassifikationssysteme verwenden das gemeinsame
+Kontextmodell. Alle **458 Maßnahmenfassungen × vier Systeme = 1.832
 Prüffelder** haben eine individuelle Quellenentscheidung. Quellenlektüre und
 fachlicher Abgleich erfolgten durch KI; **eine menschliche Freigabe ist nicht
 erfolgt**. Offene Fachfragen und fehlende externe Entscheidungsgrundlagen
@@ -226,61 +225,32 @@ die Betroffenheit einer einzelnen Fläche von einer Bedingung abhängt. Diese
 Bedingtheit bleibt ausdrücklich erhalten. Die Prüfung behauptet keine
 konkreten Betriebseigenschaften und digitalisiert nicht jede Rechtsfolge.
 
-## Technische Prüfung und tatsächlicher Browser
+## Validierung und Grenzen
 
-| Prüfung | Ergebnis |
-|---|---|
-| Katalogbau einschließlich `--verify-pdfs` und Schema-/Integritätsprüfung | Erfolgreich; 458 Fassungen, 2.408 Auflagen, 3.458 strukturierte Fakten, 11.882 Annotationen; alle 18 PDF-Prüfsummen stimmen |
-| Unabhängiger Abgleich der privaten Einzelentscheidungen | 1.832 eindeutige Felder, alle 7.719 Aussagebindungen erfasst; 0 Fehler, 0 Warnungen |
-| Python-Gesamtsuite | **261 Tests bestanden**, keine Fehler, keine übersprungenen Tests |
-| JavaScript-Gesamtsuite | **413 von 414 Einzeltests bestanden**, eine unveränderte Binärprüfung scheitert an fehlenden Originaldateien; keine übersprungenen Tests |
-| Bestehende vier Browsersuiten | **79/81 bestanden**: Kontext 14/14, Tierfilter 15/15, Tieratlas 22/24, übrige Taxonomieatlanten 28/28; zwei Fehler wegen fehlender Originalmodelle |
-| Abschließende Kontext-/Tierfilter-Nachprüfung | **14/14 und 15/15 bestanden**, nach dem Aliasfix erneut unverändert ausgeführt |
-| Gezielte finale Quellen-/Aliasgegenproben | **11/11 bestanden**, einschließlich alter Einzelwerte und dreier Mehrfachkombinationen |
-| Begrenzter Nachlauf nach der abschließenden HTML-Abstandskorrektur | **7/7 Browsergegenproben bestanden**; zusätzlich die neun Alias- und 13 bestehenden v8-UI-Tests unverändert bestanden |
+Der Katalogbau prüft Schema, Quellenreferenzen, Klassifikationskontexte und bei
+`--verify-pdfs` die Originaldateien. Dauerhafte Regressionen sichern unter anderem
+Parentbindungen, gemeinsame Vorschriften, Nutzcodes, Bedingungen und Alternativen,
+Fassungsgrenzen, Tieroberbegriffe und die Faktbindung der Kalk-Ausnahme.
 
-Dauerhafte Regressionen sichern tatsächliche Parentbindungen, eingeschränkte
-Gemeinschaftsregeln, NC-Teilfakten, Bedingungen/Alternativen, Fassungsgrenzen,
-Tieroberbegriffe, passende Aktionsbelege und die Faktbindung der Kalk-Ausnahme.
-Bestehende Prüfungen wurden nicht abgeschwächt. Ein gesonderter Diagnoselauf
-aller JS-Dateien ohne Prozessisolation erschöpfte den standardmäßigen Node-Heap;
-die regulären, isolierten Läufe sind davon getrennt ausgewiesen.
+```sh
+python -m tools.build_catalog --check --verify-pdfs
+python -m unittest discover -s tests
+npm test
+```
 
-Die Browserabnahme nutzt **Chromium 155.0.8059.84**, die echte Anwendung und
-hashidentische Original-PDFs. Geprüft wurden Karten, Details, alle vier Systeme,
-Herkunft/Kontext, Ergebnisinvarianz, CSV/Matrix, URL-Wiederherstellung, Persistenz,
-Reset, Tastatur, Escape-Fokusfolge und schmales Layout. **19 Hauptlaufbilder
-und sechs Bilder des begrenzten Nachlaufs** wurden zusätzlich direkt betrachtet. PDF-Markierungen und die
-gespeicherten JSON-Aussagen stimmen bei K10, K12, K16 und Q19 überein. Die
-abschließenden Läufe melden keine unbehandelten JavaScript-Fehler.
+Die reproduzierbaren Browserprüfungen liegen unter `tools/check_*_browser.mjs`.
+Sie erfordern einen gebauten Katalog, einen gestarteten Server, Playwright und
+einen unterstützten Browser. Automatische Datenprüfungen ersetzen weder die
+Quellenlektüre noch eine menschliche fachliche Freigabe.
 
-**Die vollständige Tierassetabnahme bleibt eingeschränkt.** Im bereitgestellten
-Export fehlen neun der 19 Original-GLBs und sämtliche 19 PNG-Vorschaubilder.
-Zehn vorhandene Modelle wurden hashidentisch wiederhergestellt. Weiter fehlen
-Gobkit Goat, Bee, Duck, Boar und Rat sowie Quaternius horse, cow, llama und pug.
-Die unveränderte Binärprüfung in `taxonomy-animals.test.mjs` scheitert bereits
-an der ebenfalls nicht exportierten Originaldatei
-`tools/asset_sources/gobkit-free.json.gz`. Zwei bestehende Tieratlasprüfungen können wegen `Goat.glb` nicht
-bestehen. Der gesonderte erfolgreiche Freigabetest mit dem vorhandenen
-Schafmodell ersetzt diese beiden Fehler nicht. Funktionierende Assets und
-Komponenten wurden weder ersetzt noch entfernt.
+Die im externen Export fehlenden Tiermodelle sind im lokalen Projekt vorhanden;
+die zugehörigen neun Asset- und Modelltests bestehen. Einschränkungen eines
+Exportpakets sind kein Nachweis fehlender Dateien im vollständigen Projekt.
+Eine native Wiederholung aller externen Browserprüfungen wurde beim lokalen
+Datenabgleich nicht vorgenommen.
 
-Die letzte Kontextsuite protokolliert neun HTTP-404-Antworten auf sieben bekannte
-Tierassetpfade; Tierfilter und fokussierter Quellenlauf haben keine
-fehlgeschlagenen Antworten. Im allgemeinen K51-Faktbeschreibungstext bleibt die
-kosmetische Wiederholung „Ausgenommen Kalkung; Ausnahmen: Kalkung“ bestehen;
-Klassifikationslabel und strukturierte Facette erscheinen jeweils nur einmal.
-
-## Übergabe
-
-Die Änderungen sind in kleinen lokalen Commits nach Kontexthelfern,
-Quellfassungen, UI, Regressionen und aktuellem Prüfbericht gegliedert. Der
-SCE-Patch enthält ausschließlich tatsächliche Projektänderungen gegenüber dem
-angewendeten Export. Die privaten CSVs, Einzelentscheidungen, Checklisten und
-Browsernachweise werden in einem **getrennten Archiv** übergeben. Die ursprüngliche
-`baseline.json` bleibt unverändert und wird nicht erneut ausgeliefert.
-
-Originaltaxonomien, Dokumentregister, lokale VS-Code-Tasks und
-Serverkonfigurationen bleiben erhalten. Im Projekt entstehen keine
-Baselinekopien, Zuordnungshistorien, großen Audit-Dumps oder einmaligen
-Prüfskripte. Es erfolgte **keine Veröffentlichung und kein Push**.
+Private Einzelentscheidungen, Checklisten, Such- und Browserprotokolle gehören
+nicht in den kanonischen Datenbestand. Ausführliche frühere Prüfstände und
+Übergabeberichte bleiben über Git erreichbar. Der aktuelle fachliche Prüfstand
+und seine offenen Quellenabhängigkeiten bleiben in diesem Bericht und den
+referenzierten Kontextdaten erhalten.
