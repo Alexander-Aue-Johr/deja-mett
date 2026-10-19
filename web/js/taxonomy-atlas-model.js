@@ -7,6 +7,7 @@
  * View names, room boundaries and packing never become taxonomy relations.
  */
 import {buildDepthLayers,layoutDepthLayer} from './taxonomy-depth-model.js';
+import {animalIllustrations,animalModelBay} from './animal-display.js';
 
 const STRUCTURAL_KINDS=new Set(['root','section','group','unverified_group']);
 const BRANCH_TYPES=new Set(['subclass_of','subclass','member_of','component_of']);
@@ -271,7 +272,7 @@ function buildEurostatAnimals(atlas,metrics){
    const current=registerOccurrence(atlas,{id,definitionId,panelId,parentOccurrenceId,parentOccurrenceIds:parentOccurrenceId?[parentOccurrenceId]:[],
     childOccurrenceIds:[],relationId:relation?.id||null,pathContext:path.at(-1)||null,contextIds:[],
     primaryView:animalPerspectiveForDefinition(index,definitionId)===config.key,sourceContext:'Eurostat animals',
-    w:metrics.width,h:atlasCardHeight(node,metrics.width),x:0,y:0,column:ancestry.size,row:0,structuralHeader:false});
+    w:metrics.width,h:Math.max(atlasCardHeight(node,metrics.width),animalModelBay(animalIllustrations(definitionId,index).length).height+20),x:0,y:0,column:ancestry.size,row:0,structuralHeader:false});
    allOccurrences.push(current);covered.add(definitionId);
    if(parentOccurrenceId){
     atlas.occurrences.get(parentOccurrenceId).childOccurrenceIds.push(id);

@@ -51,7 +51,8 @@ export function animalIllustration(id, index){
  lookup.results.set(id,null);return null;
 }
 export const ANIMAL_ILLUSTRATIONS=exactIllustrations;
-export const ANIMAL_MODEL_LIMIT=3;
+export const ANIMAL_MODEL_LIMIT=24;
+export const ANIMAL_ANIMATION_LIMIT=8;
 export const ANIMAL_ASSET_BASE='assets/animals/gobkit/';
 export function animalAssetPath(descriptor,{preview=false}={}){
  return (descriptor.base||ANIMAL_ASSET_BASE)+(preview?descriptor.preview||descriptor.asset+'.png':descriptor.file);

@@ -3,7 +3,8 @@ import {buildAtlas,occurrenceForDefinition,pathForOccurrence,navigateAtlas,relat
 import {AtlasScene} from './taxonomy-atlas-scene.js';
 import {AtlasCameraRig,ATLAS_CAMERA_FOV} from './taxonomy-atlas-camera.js';
 import {AtlasLabels} from './taxonomy-atlas-labels.js';
-import {animalDisplayPreferences,animalIllustration} from './animal-illustrations.js';
+import {animalDisplayPreferences} from './animal-illustrations.js';
+import {animalIllustrations,animalModelBay} from './animal-display.js';
 
 const DEGREES=180/Math.PI;
 const captions={
@@ -25,7 +26,7 @@ export class TaxonomyDepthView{
   this.host.className='taxonomy-atlas-scene';this.host.hidden=true;
   Object.assign(this.host.style,{position:'absolute',inset:'0',overflow:'hidden'});viewport.append(this.host);
   this.history=new Map();this.trail=[];this.mode='work';this.comparisonIds=[];this.quality='balanced';this.visible=true;
-  this.animalPreferences=animalDisplayPreferences();this.animalRequest=0;
+  this.animalPreferences=animalDisplayPreferences();this.animalRequest=0;this.lastAnimalSync=-Infinity;this.animalViewportDirty=true;
   this.motion=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
   this.onMotionChange=()=>{if(this.motion?.matches)this.rig?.cancel();this.animals?.setOptions({...this.animalPreferences,reducedMotion:!!this.motion?.matches});this.requestRender();this.callbacks.onState?.();};
   this.motion?.addEventListener?.('change',this.onMotionChange);
@@ -94,6 +95,7 @@ export class TaxonomyDepthView{
  }
  pause(){
   if(this.animationFrame)cancelAnimationFrame(this.animationFrame);this.animationFrame=null;
+  clearTimeout(this.animalViewportTimer);this.animalViewportTimer=null;
   clearTimeout(this.pulseTimer);this.pulseTimer=null;this.rig?.cancel();
   this.animals?.pause();
  }
@@ -143,9 +145,23 @@ export class TaxonomyDepthView{
     this.animals=new AtlasAnimalModels(graphics,{index:this.index,onChange:()=>this.requestRender({labels:false}),onError:(error,descriptor)=>this.callbacks.onAnimalError?.(error,descriptor)});
    }
    this.animals.setOptions({...this.animalPreferences,reducedMotion:!!this.motion?.matches});
-   await this.animals.sync({selectedOccurrenceId:this.selectedOccurrenceId,currentPanelId:this.current?.id,
-    mode:this.mode,isAssigned:id=>!!this.callbacks.isAssigned?.(id)});
+   await this.syncAnimalViewport(performance.now(),true);
   }catch(error){if(request===this.animalRequest)this.callbacks.onAnimalError?.(error);}
+ }
+ syncAnimalViewport(time,force=false){
+  if(!this.animals||!this.rig||!this.graphics)return;
+  if(!force&&!this.animalViewportDirty)return;
+  if(!force&&time-this.lastAnimalSync<140){
+   clearTimeout(this.animalViewportTimer);
+   this.animalViewportTimer=setTimeout(()=>this.requestRender({labels:false}),150-(time-this.lastAnimalSync));
+   return;
+  }
+  clearTimeout(this.animalViewportTimer);this.animalViewportTimer=null;
+  this.lastAnimalSync=time;
+  this.animalViewportDirty=false;
+  const visibleLabelIds=new Set([...this.labels?.cards||[]].filter(([,button])=>!button.hidden&&button.style.visibility!=='hidden').map(([id])=>id));
+  return this.animals.sync({selectedOccurrenceId:this.selectedOccurrenceId,currentPanelId:this.current?.id,
+   mode:this.mode,camera:this.rig.camera,visibleLabelIds,isAssigned:id=>!!this.callbacks.isAssigned?.(id)});
  }
  bridgeSpecifications(){
   if(this.mode==='overview')return [];
@@ -225,7 +241,7 @@ export class TaxonomyDepthView{
   const entry=card.entry,{width,height}=this.viewportSize();
   this.rig.setScale(entry.scale);
   const minimumCardPixels=Math.min(280,width*.68),availableWidth=Math.max(100,width-64);
-  const modelBay=this.atlas.scheme==='eurostat_animals'&&this.animalPreferences.models&&animalIllustration(card.definitionId,this.index)?180:0;
+  const modelBay=this.atlas.scheme==='eurostat_animals'&&this.animalPreferences.models?animalModelBay(animalIllustrations(card.definitionId,this.index).length).width:0;
   let left=card.box.x,right=card.box.x+card.box.w+modelBay;
   // Include as much of the real ancestry spine as fits with readable cards.
   // A distant parent's Y position never causes a huge vertical zoom-out.
@@ -311,13 +327,14 @@ export class TaxonomyDepthView{
   event.stopPropagation();
  }
  requestRender({labels=true}={}){
-  this.dirty=true;if(labels)this.labelsDirty=true;clearTimeout(this.pulseTimer);this.pulseTimer=null;
+  this.dirty=true;if(labels){this.labelsDirty=true;this.animalViewportDirty=true;}clearTimeout(this.pulseTimer);this.pulseTimer=null;
   if(this.host.hidden||document.hidden||!this.visible||!this.graphics||this.animationFrame)return;
   this.animationFrame=requestAnimationFrame(time=>this.draw(time));
  }
  draw(time){
   this.animationFrame=null;if(this.host.hidden||document.hidden||!this.visible||!this.graphics||this.graphics.lost)return;
   const wasAnimating=!!this.rig.transition,animating=this.rig.tick(time);
+  if(wasAnimating||this.labelsDirty)this.animalViewportDirty=true;
   const animalAnimating=this.animals?.tick(time,this.rig.camera)||false;
   const pulse=!this.motion?.matches&&this.mode!=='overview'&&this.quality!=='low';
   if(pulse)this.graphics.pulse(time);
@@ -331,6 +348,7 @@ export class TaxonomyDepthView{
    }
    if(this.labelsDirty||wasAnimating){this.labels.update(this.graphics,this.rig.camera,{width:this.graphics.width,height:this.graphics.height,
     selectedOccurrenceId:this.selectedOccurrenceId,currentPanelId:this.current?.id,mode:this.mode,pathIds:this.pathIds,comparisonIds:this.comparisonIds,locatorRect:locatorRect?{left:13,right:214,top:this.graphics.height-154,bottom:this.graphics.height-13}:null});this.labelsDirty=false;}
+   this.syncAnimalViewport(time);
    this.dirty=false;
   }
   if(animating)this.animationFrame=requestAnimationFrame(next=>this.draw(next));

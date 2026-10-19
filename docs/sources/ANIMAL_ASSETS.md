@@ -50,19 +50,25 @@ Alle Modelle besitzen ein Skelett und einen eigenen `idle`-Clip. Die
 Oberfläche spielt ausschließlich diesen Clip. Ihre Zuordnung zu Klassen
 steht in `web/js/animal-illustrations.js`. Unterklassen ohne eigenes Modell
 übernehmen die Illustration der nächsten belegten Oberklasse.
-Gruppenzugehörigkeiten und statistische Bestandteile übertragen kein Modell.
+Diese Vererbung verändert keine Klassifikation.
 
 Für Jungvieh ersetzt das Kalb das allgemeinere Hausrindmodell; Enten- und
 Gänseküken übernehmen ihre jeweilige Art. Hennen erhalten kein Hahnmodell.
-Breite Gruppen wie Geflügel, Raufutterfresser oder Rinder einschließlich
-Büffeln bleiben ohne einzelne Tierdarstellung. Die Milchkuh zeigt ein Beispiel
-für die Produktionsklasse A2300F, die laut Eurostat auch Milchbüffel umfasst.
-Die Illustrationen ändern weder Klassendefinitionen noch Zuordnungen.
+Breite Klassen können ausdrücklich gekennzeichnete Beispiele zeigen:
+**A2000** ein Hausrind, **A3000** ein Schwein. Diese Beispiele werden nicht
+als neue Oberklassenmodelle vererbt; ein Büffel wird dadurch nicht zur Kuh.
+Aggregate lösen ausschließlich ihre belegten Mitgliedschaften und Bestandteile
+auf. **A0020** zeigt Rind, Schwein, Schaf und Ziege zusammen. Die Milchkuh
+zeigt ein Beispiel für A2300F, das laut Eurostat auch Milchbüffel umfasst.
+`animal-display.js` hält diese Darstellung von den Fachdaten getrennt.
 
 `taxonomy-animal-models.js` lädt die lokalen GLBs bei Bedarf und verwendet
-den vorhandenen Atlas-Renderer. Höchstens drei sichtbare Modelle bewegen sich
-gleichzeitig. Klone besitzen eigene Skelette und Mixer; Geometrien,
-Materialien und Texturen werden wiederverwendet.
+den vorhandenen Atlas-Renderer. Beim Heranzoomen erscheinen Modelle an lesbaren
+Labels auch ohne Auswahl. Beim Herauszoomen und Verlassen des Bildausschnitts
+werden die Instanzen freigegeben. Die ausgewählte Gruppe hat Vorrang;
+insgesamt werden bis zu 24 sichtbare Modelle berücksichtigt. Höchstens acht
+Idle-Animationen laufen gleichzeitig. Klone besitzen eigene Skelette und
+Mixer; Geometrien, Materialien und Texturen werden wiederverwendet.
 
 **Tiermodelle** und **Animationen** können getrennt ausgeschaltet werden.
 Bei reduzierter Bewegung bleiben Standbilder sichtbar. Verborgene Ansichten

@@ -48,13 +48,14 @@ export class AtlasLabels{
   this.scene=scene;this.camera=camera;this.width=width;this.height=height;this.mode=mode;
   const visibleCards=new Set(),visibleChapters=new Set(),visibleBridges=new Set(),occupied=locatorRect?[locatorRect]:[],comparisonSet=new Set(comparisonIds);
   const path=new Set(pathIds),candidates=[];
-  if(mode!=='overview')for(const card of scene.occurrences.values()){
+  if(mode!=='overview'||scene.atlas?.scheme==='eurostat_animals')for(const card of scene.occurrences.values()){
    if(!card.entry.details.visible)continue;
    const center=scene.worldPoint(card.id),screen=scene.project(center,camera,width,height);if(!screen.visible)continue;
    if(screen.x<-220||screen.x>width+220||screen.y<-100||screen.y>height+100)continue;
    const corners=scene.cardCorners(card.id).map(point=>scene.project(point,camera,width,height));
    const left=Math.min(...corners.map(p=>p.x)),right=Math.max(...corners.map(p=>p.x)),top=Math.min(...corners.map(p=>p.y)),bottom=Math.max(...corners.map(p=>p.y));
    const projectedWidth=right-left,projectedHeight=bottom-top,selected=card.id===selectedOccurrenceId,comparison=comparisonSet.has(card.id);
+   if(mode==='overview'&&projectedWidth<160)continue;
    if(projectedWidth<95&&!selected&&!comparison)continue;
    const priority=selected?1000:comparison?900:path.has(card.id)?800:card.assigned?700:card.panelId===currentPanelId?300:100;
    candidates.push({card,screen,projectedWidth,projectedHeight,selected,comparison,priority,distance:Math.hypot(screen.x-width/2,screen.y-height/2)});

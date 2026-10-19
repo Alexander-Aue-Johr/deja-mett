@@ -22,7 +22,8 @@ const state=()=>page.evaluate(()=>({id:__atlas.selected,measureId:__atlas.measur
  await check('Exact local Sheep.glb renders with a named idle clip in the one diagram renderer',async()=>{
   await openAnimal('eurostat:animals:A4100');await waitModel();
   const found=await page.evaluate(()=>({canvas:__atlas.el.querySelectorAll('canvas').length,models:[...__atlas.depth.animals.instances.values()].map(i=>({classId:i.definitionId,clip:i.clip.name,duration:i.clip.duration,tracks:i.clip.tracks.length,visible:i.group.visible})),rendererCalls:__atlas.depth.graphics.renderer.info.render.calls}));
-  assert.equal(found.canvas,1);assert.ok(found.models.length<=3);assert.equal(found.models[0].clip,'idle');assert.ok(found.models[0].duration<2);assert.equal(found.models[0].visible,true);return found;
+  const sheep=found.models.find(model=>model.classId==='eurostat:animals:A4100');
+  assert.equal(found.canvas,1);assert.ok(found.models.length<=24);assert.equal(sheep.clip,'idle');assert.ok(sheep.duration<2);assert.equal(sheep.visible,true);return found;
  });
  await check('Idle animation advances actual rig state without playing the attack, death or walk tracks',async()=>{
   const before=await page.evaluate(()=>[...__atlas.depth.animals.instances.values()].map(i=>i.mixer.time));await page.waitForTimeout(250);const after=await page.evaluate(()=>[...__atlas.depth.animals.instances.values()].map(i=>({time:i.mixer.time,clip:i.action.getClip().name,actions:i.mixer._actions.filter(a=>a.isRunning()).map(a=>a.getClip().name)})));
@@ -52,8 +53,18 @@ const state=()=>page.evaluate(()=>({id:__atlas.selected,measureId:__atlas.measur
   await openAnimal('eurostat:animals:A4100');if((await page.evaluate(()=>__atlas.dimension))!=='2d')await dimension('2d');const before=(await state()).id;
   await page.locator('[data-tax-animal="models"]').click();assert.equal(await page.locator('.taxonomy-animal-preview').count(),0);assert.equal((await state()).id,before);await page.locator('[data-tax-animal="models"]').click();assert.ok(await page.locator('.taxonomy-animal-preview').count()>0);
  });
- await check('No unsupported cattle, grazing-group or fish replacement animal is loaded',async()=>{
-  await dimension('3d');await openAnimal('eurostat:animals:A2000');assert.equal(await page.evaluate(()=>__atlas.depth.animals?.instances.size||0),0);await openAnimal('eurostat:animals:A0011');assert.equal(await page.evaluate(()=>__atlas.depth.animals?.instances.size||0),0);
+ await check('Broad cattle and pig classes show examples, while limited livestock shows all four members',async()=>{
+  await dimension('3d');
+  for(const id of ['A2000','A3000']){
+   await openAnimal('eurostat:animals:'+id);
+   await page.waitForFunction(id=>[...__atlas.depth.animals.instances.values()].some(model=>model.definitionId==='eurostat:animals:'+id&&model.group.visible),id);
+  }
+  await openAnimal('eurostat:animals:A0020');
+  await page.waitForFunction(()=>[...__atlas.depth.animals.instances.values()].filter(model=>model.definitionId===__atlas.selected&&model.group.visible).length===4);
+  const assets=await page.evaluate(()=>[...__atlas.depth.animals.instances.values()].filter(model=>model.definitionId===__atlas.selected).map(model=>model.descriptor.asset).sort());
+  assert.deepEqual(assets,['goat','highlandcow','pig','sheep']);
+  await openAnimal('eurostat:animals:A2400');
+  assert.equal(await page.evaluate(()=>[...__atlas.depth.animals.instances.values()].some(model=>model.definitionId===__atlas.selected)),false);
  });
  await check('Hidden-tab lifecycle pauses idle mixers and safely resumes the same rigs',async()=>{
   await openAnimal('eurostat:animals:A4100');await waitModel();
@@ -66,6 +77,22 @@ const state=()=>page.evaluate(()=>({id:__atlas.selected,measureId:__atlas.measur
   // A software GPU may need more than one frame budget to resume a full atlas.
   // Wait for the observable mixer change, rather than a hardware-speed guess.
   await page.waitForFunction(time=>[...__atlas.depth.animals.instances.values()][0].mixer.time>time,paused,{timeout:5000});
+ });
+ await check('A nearby unselected class gets a model, including when zooming into the overview',async()=>{
+  await page.evaluate(()=>{
+   const depth=__atlas.depth;
+   const sheep=[...depth.graphics.occurrences.values()].find(card=>card.definitionId==='eurostat:animals:A4100'&&card.panelId.endsWith(':sheep_goat'));
+   __atlas.select(sheep.definitionId,{navigate:false,occurrenceId:sheep.id});
+  });await settled();
+  const frame=()=>page.evaluate(()=>{
+   const depth=__atlas.depth,card=[...depth.graphics.occurrences.values()].find(card=>card.definitionId==='eurostat:animals:A4121'&&card.panelId.endsWith(':sheep_goat'));
+   depth.rig.frame(depth.graphics.worldPoint(card.id),{width:card.box.w*card.entry.scale*2.7,height:card.box.h*card.entry.scale*3.5,yaw:card.entry.rotationY*180/Math.PI,animate:false});depth.requestRender();
+  });
+  const visible=()=>page.waitForFunction(()=>[...__atlas.depth.animals.instances.values()].some(model=>model.definitionId==='eurostat:animals:A4121'&&model.group.visible));
+  await frame();await visible();assert.equal(await page.evaluate(()=>__atlas.selected),'eurostat:animals:A4100');
+  await page.evaluate(()=>__atlas.depth.overview({animate:false,history:false}));
+  await page.waitForFunction(()=>__atlas.depth.animals.instances.size===0);
+  await frame();await visible();assert.equal(await page.evaluate(()=>__atlas.depth.mode),'overview');
  });
  await check('Closing the dialog releases models and the WebGL renderer',async()=>{
   await openAnimal('eurostat:animals:A4200');await waitModel();await page.locator('[data-tax-action="close"]').click();assert.equal(await page.locator('.taxonomy-atlas-canvas').count(),0);assert.equal(await page.evaluate(()=>__atlas.depth.animals),null);
