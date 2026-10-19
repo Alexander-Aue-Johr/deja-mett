@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
+import {gunzipSync} from 'node:zlib';
 import {taxonomyIndex} from '../web/js/taxonomy-model.js';
 import {taxonomySearchText} from '../web/js/taxonomy-labels.js';
 import {buildAtlas,occurrenceForDefinition} from '../web/js/taxonomy-atlas-model.js';
@@ -35,7 +36,7 @@ test('layout does not mutate the canonical registry and is stable across selecti
 });
 
 test('no animal illustration narrows broad cattle, grazing groups, or unrepresented fish to a substitute species',()=>{
- for(const id of ['eurostat:animals:A2000','eurostat:animals:A0011','eurostat:animals:A0000','fish','carp','eurostat:animals:INVENTED'])assert.equal(animalIllustration(id),null);
+ for(const id of ['eurostat:animals:A2000','eurostat:animals:A2400','eurostat:animals:A5000','eurostat:animals:A0011','eurostat:animals:A0000','fish','carp','eurostat:animals:INVENTED'])assert.equal(animalIllustration(id),null);
  assert.equal(animalIllustration('eurostat:animals:A4100').asset,'sheep');assert.equal(animalIllustration('eurostat:animals:A4200').asset,'goat');
 });
 
@@ -43,7 +44,7 @@ test('animal subclasses inherit the nearest model without changing their class i
  for(const code of ['A4121','A4120','A4110']){
   assert.equal(animalIllustration('eurostat:animals:'+code,index)?.asset,'sheep');
  }
- for(const id of ['eurostat:animals:A2000','eurostat:animals:A0011','eurostat:animals:A0000']){
+ for(const id of ['eurostat:animals:A2000','eurostat:animals:A2400','eurostat:animals:A5000','eurostat:animals:A0011','eurostat:animals:A0000']){
   assert.equal(animalIllustration(id,index),null,'A broad group must not borrow a child model');
  }
  const before=JSON.stringify(index.tree);
@@ -53,6 +54,27 @@ test('animal subclasses inherit the nearest model without changing their class i
   if(parent)assert.ok(animalIllustration(relation.from,index));
  }
  assert.equal(JSON.stringify(index.tree),before);
+});
+
+test('additional illustrations match their species and preserve more specific age and production models',()=>{
+ const expected={
+  A2500:'highlandcow', A2510:'calf', A2300F:'holsteincow',
+  A5210:'duck', A5220:'goose', A5310:'quail', A5130:'chick',
+  A5120:'rooster', A6210:'doe', A3200:'boar', A6122:'rat',
+ };
+ for(const [code,asset] of Object.entries(expected)){
+  assert.equal(animalIllustration('eurostat:animals:'+code,index)?.asset,asset,code);
+ }
+ for(const code of ['A2511','A2511AA','A2511AB','A2512']){
+  assert.equal(animalIllustration('eurostat:animals:'+code,index)?.asset,'calf','Young cattle keep the calf model: '+code);
+ }
+ assert.equal(animalIllustration('eurostat:animals:A2300F_ORG',index)?.asset,'holsteincow');
+ for(const [code,asset] of [['A5211P','duck'],['A5221P','goose'],['A5130O','chick'],['A5131','chick']]){
+  assert.equal(animalIllustration('eurostat:animals:'+code,index)?.asset,asset,code);
+ }
+ for(const code of ['A2010','A2100','A2140A','A2410','A5100','A5110','A5110O']){
+  assert.equal(animalIllustration('eurostat:animals:'+code,index),null,'No unsupported substitute for '+code);
+ }
 });
 
 test('model fallback respects own models, nearest ancestors, relation types and cycles',()=>{
@@ -72,14 +94,22 @@ test('model fallback respects own models, nearest ancestors, relation types and 
 
 test('bundled illustrations have verified CC0 records, self-contained GLBs, skin rigs and a separate short idle clip',()=>{
  const manifest=JSON.parse(read('web/assets/animals/gobkit/manifest.json'));
- assert.equal(manifest.assets.length,4);
+ const sourceManifest=gunzipSync(read('tools/asset_sources/gobkit-free.json.gz'));
+ assert.equal(createHash('sha256').update(sourceManifest).digest('hex'),manifest.source_manifest_sha256);
+ const assetIds=manifest.assets.map(asset=>asset.id);
+ assert.equal(new Set(assetIds).size,assetIds.length,'Each asset has one provenance record');
+ assert.deepEqual(new Set(assetIds),new Set(Object.values(ANIMAL_ILLUSTRATIONS).map(descriptor=>descriptor.asset)));
  for(const descriptor of Object.values(ANIMAL_ILLUSTRATIONS)){
   const asset=manifest.assets.find(asset=>asset.id===descriptor.asset);assert.ok(asset);assert.equal(asset.license,'CC0-1.0');assert.equal(asset.animation_clip,'idle');
+  assert.equal(descriptor.file,asset.file);
+  const preview=read('web/assets/animals/gobkit/'+asset.preview_file);
+  assert.equal(preview.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+  assert.equal(createHash('sha256').update(preview).digest('hex'),asset.preview_sha256);
   const data=read('web/assets/animals/gobkit/'+asset.file);assert.equal(createHash('sha256').update(data).digest('hex'),asset.sha256);
   assert.ok(read('web/assets/animals/gobkit/'+asset.license_file).toString().includes('CC0'));
   assert.equal(data.readUInt32LE(0),0x46546c67);assert.equal(data.readUInt32LE(4),2);
   const json=JSON.parse(data.subarray(20,20+data.readUInt32LE(12)).toString().trim());
-  assert.ok(json.skins.length);assert.deepEqual(json.animations.map(clip=>clip.name),['idle','attack','dead','walk']);
+  assert.ok(json.skins.length);assert.deepEqual(json.animations.map(clip=>clip.name),asset.available_clips);
   const idle=json.animations.find(clip=>clip.name==='idle');assert.ok(idle.channels.length);
   for(const sampler of idle.samplers){const accessor=json.accessors[sampler.input];assert.ok(accessor.max[0]>0&&accessor.max[0]<2);}
   for(const resource of [...(json.buffers||[]),...(json.images||[])])assert.ok(!resource.uri||resource.uri.startsWith('data:'),'No external runtime asset dependency');

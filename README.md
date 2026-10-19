@@ -61,7 +61,7 @@ eine Auswahl. Strg + Pfeil hoch/runter wechselt zyklisch den Bereich.
 Three.js 0.180.0 und die CAPRI-Quellenbelege liegen lokal im Projekt; bei
 fehlendem WebGL steht die vollständige 2D-Ansicht bereit.
 Der Tieratlas ergänzt sieben stabile Ansichtsbereiche, typisierte Beziehungen
-und vier optionale CC0-Tiermodelle. **Tiermodelle** und **Animationen** lassen
+und optionale lokale CC0-Tiermodelle. **Tiermodelle** und **Animationen** lassen
 sich getrennt schalten; reduzierte Bewegung wird berücksichtigt. Alle Modelle
 und Three.js-Module werden lokal bei Bedarf geladen. Bilder und Animationen
 illustrieren die Klassen und sind keine fachlichen Belege.

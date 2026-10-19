@@ -3,7 +3,7 @@ import {GLTFLoader} from '../vendor/three/addons/loaders/GLTFLoader.js';
 import * as SkeletonUtils from '../vendor/three/addons/utils/SkeletonUtils.js';
 import {animalIllustration,ANIMAL_MODEL_LIMIT} from './animal-illustrations.js';
 
-// At most four local source assets are retained for this page. Clones share
+// Local source assets are loaded on demand and retained for this page. Clones share
 // immutable geometries, materials and textures, but own their rig and mixer.
 const sources=new Map(),loader=new GLTFLoader();
 export async function loadAnimalSource(descriptor){

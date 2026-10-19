@@ -4,6 +4,17 @@ const exactIllustrations=Object.freeze({
  'eurostat:animals:A4200':{asset:'goat',file:'Goat.glb',caption:{de:'Beispielhafte Ziegendarstellung',en:'Illustrative goat'}},
  'eurostat:animals:A3100':{asset:'pig',file:'Pig.glb',caption:{de:'Beispielhafte Schweinedarstellung',en:'Illustrative pig'}},
  'eurostat:animals:A6710':{asset:'bee',file:'Bee.glb',caption:{de:'Beispielhafte Bienendarstellung',en:'Illustrative bee'}},
+ 'eurostat:animals:A2500':{asset:'highlandcow',file:'HighlandCow.glb',caption:{de:'Beispielhafte Hausrinddarstellung',en:'Illustrative domestic cattle'}},
+ 'eurostat:animals:A2510':{asset:'calf',file:'Calf.glb',caption:{de:'Beispielhafte Kalbdarstellung',en:'Illustrative calf'}},
+ 'eurostat:animals:A2300F':{asset:'holsteincow',file:'HolsteinCow.glb',caption:{de:'Beispielhafte Milchkuhdarstellung',en:'Illustrative dairy cow'}},
+ 'eurostat:animals:A5210':{asset:'duck',file:'Duck.glb',caption:{de:'Beispielhafte Entendarstellung',en:'Illustrative duck'}},
+ 'eurostat:animals:A5220':{asset:'goose',file:'Goose.glb',caption:{de:'Beispielhafte Gänsedarstellung',en:'Illustrative goose'}},
+ 'eurostat:animals:A5310':{asset:'quail',file:'Quail.glb',caption:{de:'Beispielhafte Wachteldarstellung',en:'Illustrative quail'}},
+ 'eurostat:animals:A5130':{asset:'chick',file:'Chick.glb',caption:{de:'Beispielhafte Hühnerkükendarstellung',en:'Illustrative chicken chick'}},
+ 'eurostat:animals:A5120':{asset:'rooster',file:'Rooster.glb',caption:{de:'Beispielhafte Hahnendarstellung',en:'Illustrative rooster'}},
+ 'eurostat:animals:A6210':{asset:'doe',file:'Doe.glb',caption:{de:'Beispielhafte Hirschdarstellung',en:'Illustrative deer'}},
+ 'eurostat:animals:A3200':{asset:'boar',file:'Boar.glb',caption:{de:'Beispielhafte Wildschweindarstellung',en:'Illustrative wild boar'}},
+ 'eurostat:animals:A6122':{asset:'rat',file:'Rat.glb',caption:{de:'Beispielhafte Rattendarstellung',en:'Illustrative rat'}},
 });
 const inheritanceIndexes = new WeakMap();
 
