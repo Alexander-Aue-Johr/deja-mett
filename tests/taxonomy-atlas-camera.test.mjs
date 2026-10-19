@@ -58,3 +58,32 @@ test('wheel zoom preserves a picked card anchor at a different actual depth',()=
  const projected=anchor.clone().project(rig.camera);
  close((projected.x+1)*rig.width/2,cursor.x);close((1-projected.y)*rig.height/2,cursor.y);
 });
+
+test('wheel steps follow the hovered chapter depth rather than the last selected target',()=>{
+ for(const z of [-3500,850]){
+  const rig=new AtlasCameraRig({width:1000,height:700});
+  rig.set({targetZ:0,distance:1000,yaw:0,pitch:0});
+  const cursor={x:650,y:280},anchor=rig.pointOnPlane(cursor,z);
+  for(let step=0;step<20;step++){
+   const before=rig.camera.position.z-z;
+   rig.zoom(1.2,cursor,anchor);
+   close(rig.camera.position.z-z,Math.max(12,before/1.2));
+   const projected=anchor.clone().project(rig.camera);
+   close((projected.x+1)*500,cursor.x);close((1-projected.y)*350,cursor.y);
+  }
+ }
+});
+
+test('switching hovered depths keeps wheel sensitivity consistent in both directions',()=>{
+ const rig=new AtlasCameraRig({width:900,height:600});
+ rig.set({targetZ:-400,distance:1400,yaw:17,pitch:-8});
+ const cursor={x:590,y:220};
+ for(const separation of [3000,180,2200,240]){
+  const z=rig.camera.position.z-separation;
+  const anchor=rig.pointOnPlane(cursor,z),forward=rig.camera.getWorldDirection(rig.camera.position.clone());
+  const before=anchor.clone().sub(rig.camera.position).dot(forward);
+  rig.zoom(1.15,cursor,anchor);
+  const after=anchor.clone().sub(rig.camera.position).dot(forward);
+  close(after,before/1.15);
+ }
+});

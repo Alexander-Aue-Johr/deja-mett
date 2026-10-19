@@ -88,6 +88,21 @@ export class AtlasCameraRig{
  }
  zoom(factor,pointer={x:this.width/2,y:this.height/2},anchorWorld=null){
   factor=clamp(Number(factor)||1,.2,5);this.cancel();
+  // Chapters sit at different depths. Rebase the orbit target onto the picked
+  // surface without moving the camera, so wheel steps use its actual distance.
+  // Otherwise an old target can stop the zoom in front of a distant chapter,
+  // or make the first steps towards a nearer chapter disproportionately large.
+  if(anchorWorld){
+   const forward=this.camera.getWorldDirection(new THREE.Vector3());
+   const depth=anchorWorld.clone().sub(this.camera.position).dot(forward);
+   if(depth>0){
+    const target=this.camera.position.clone().addScaledVector(forward,depth);
+    const distance=clamp(depth/factor,this.bounds.minDistance??12,this.bounds.maxDistance??60000);
+    target.sub(anchorWorld).multiplyScalar(distance/depth).add(anchorWorld);
+    this.state=boundedCameraState({...this.state,targetX:target.x,targetY:target.y,targetZ:target.z,distance},this.bounds);
+    this.apply();return;
+   }
+  }
   const anchorZ=anchorWorld?.z??this.state.targetZ;
   const before=anchorWorld?.clone?.()||this.pointOnPlane(pointer,anchorZ),distance=clamp(this.state.distance/factor,this.bounds.minDistance??12,this.bounds.maxDistance??60000);
   this.state=boundedCameraState({...this.state,distance},this.bounds);this.apply(false);
