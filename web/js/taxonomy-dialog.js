@@ -4,7 +4,7 @@ import {taxonomyLabel,taxonomySearchText,taxonomyLanguageToggle,getTaxonomyLangu
 import {sameCodePeers} from './taxonomy-depth-model.js';
 import {capriRelationsHTML,sourceEvidenceHTML,RELATION_GRAMMAR} from './taxonomy-atlas-details.js';
 import {buildAtlas,occurrenceForDefinition,navigateAtlas,pathForOccurrence,layoutAtlasForest} from './taxonomy-atlas-model.js';
-import {animalIllustration,ANIMAL_ASSET_BASE,animalDisplayPreferences,saveAnimalDisplayPreference} from './animal-illustrations.js';
+import {animalIllustration,animalAssetPath,animalDisplayPreferences,saveAnimalDisplayPreference} from './animal-illustrations.js';
 
 const modes=[['labels','Codes & Labels'],['descriptions','Mit Beschreibungen'],['all','Alle Informationen']];
 const glyph='<svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4M6 16v-4h12v4"/></svg>';
@@ -248,7 +248,7 @@ export class TaxonomyDialog{
    if(n.label_note)parts.push(`<div class="tax-warning">${h(n.label_note)}</div>`);
    if(n.pages?.length)parts.push(`<div><span class="tax-meta-label">Physische PDF-Seite</span>${h(n.pages.join(', '))}</div>`);
   }
-  return `<button type="button" class="taxonomy-node${selected?' selected':''}${assigned?' assigned':''}${n.kind==='class'?'':' structural'}${n.kind==='unverified_group'?' unverified':''}${count===0?' is-unused':''}" data-tax-node="${h(n.id)}"${occurrence?` data-tax-occurrence="${h(occurrence.id)}" data-tax-definition="${h(n.id)}"`:''} tabindex="${selected?0:-1}" aria-pressed="${selected}" aria-label="${h([this.code(n),label,assigned?'Der Maßnahme zugeordnet':''].filter(Boolean).join(' · '))}"><div class="taxonomy-node-title"><strong>${h(this.code(n))}</strong><span lang="${this.language}">${h(label)}</span>${assigned?'<i aria-label="Zugeordnet">●</i>':''}</div>${Number.isFinite(count)?`<span class="taxonomy-animal-count">${count} ${this.language==='en'?'measures':'Maßnahmen'} · ${this.language==='en'?'direct assignments':'direkt zugeordnet'}</span>`:''}${parts.length?`<div class="taxonomy-node-details">${parts.join('')}</div>`:''}${illustration?`<span class="taxonomy-animal-preview" aria-hidden="true"><img src="${ANIMAL_ASSET_BASE}${illustration.asset}.png" alt="" loading="lazy"><small>${this.language==='en'?'Illustration':'Illustration'}</small></span>`:''}</button>`;
+  return `<button type="button" class="taxonomy-node${selected?' selected':''}${assigned?' assigned':''}${n.kind==='class'?'':' structural'}${n.kind==='unverified_group'?' unverified':''}${count===0?' is-unused':''}" data-tax-node="${h(n.id)}"${occurrence?` data-tax-occurrence="${h(occurrence.id)}" data-tax-definition="${h(n.id)}"`:''} tabindex="${selected?0:-1}" aria-pressed="${selected}" aria-label="${h([this.code(n),label,assigned?'Der Maßnahme zugeordnet':''].filter(Boolean).join(' · '))}"><div class="taxonomy-node-title"><strong>${h(this.code(n))}</strong><span lang="${this.language}">${h(label)}</span>${assigned?'<i aria-label="Zugeordnet">●</i>':''}</div>${Number.isFinite(count)?`<span class="taxonomy-animal-count">${count} ${this.language==='en'?'measures':'Maßnahmen'} · ${this.language==='en'?'direct assignments':'direkt zugeordnet'}</span>`:''}${parts.length?`<div class="taxonomy-node-details">${parts.join('')}</div>`:''}${illustration?`<span class="taxonomy-animal-preview" aria-hidden="true"><img src="${h(animalAssetPath(illustration,{preview:true}))}" alt="" loading="lazy"><small>${this.language==='en'?'Illustration':'Illustration'}</small></span>`:''}</button>`;
  }
 
  renderNodes(){
@@ -383,7 +383,7 @@ export class TaxonomyDialog{
     this.footer.querySelector('.atlas-assignment').insertAdjacentHTML('beforebegin',`<aside class="animal-definition-rule">${n.definition_note?`<strong>Definition und Abgrenzung</strong><p>${h(n.definition_note)}</p>`:''}${n.mapping_rule?`<strong>Lokale Zuordnungsregel</strong><p>${h(n.mapping_rule)}</p>`:''}${n.required_evidence?.length?`<strong>Gemeinsam zu belegende Merkmale</strong><p>${h(n.required_evidence.map(value=>names[value]||value).join(' + '))}</p>`:''}</aside>`);
    }
    if(this.index.tree.scope_note)this.footer.insertAdjacentHTML('beforeend',`<aside class="animal-scope-note"><strong>Geltungsbereich der Codeliste</strong><p>${h(this.index.tree.scope_note)}</p></aside>`);
-   if(illustration)this.footer.insertAdjacentHTML('beforeend',`<p class="animal-illustration-note">${h(illustration.caption[this.language])} · CC0 · Gobkit. Die Darstellung ist eine Illustration; maßgeblich sind Definition und Beleg.</p>`);
+   if(illustration)this.footer.insertAdjacentHTML('beforeend',`<p class="animal-illustration-note">${h(illustration.caption[this.language])} · CC0 · ${h(illustration.author||'Gobkit')}. Die Darstellung ist eine Illustration; maßgeblich sind Definition und Beleg.</p>`);
    if(n.id==='eurostat:animals:A0011')this.footer.insertAdjacentHTML('beforeend','<p class="animal-illustration-note">Sammelgruppe. Einzelne Arten werden ausschließlich über belegte Mitgliedschaften gezeigt. Programmspezifische Raufutterfresserdefinitionen stehen am jeweiligen Maßnahmenbeleg.</p>');
   }
   if(originHTML)this.footer.insertAdjacentHTML('afterbegin',originHTML);

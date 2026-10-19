@@ -15,6 +15,10 @@ const exactIllustrations=Object.freeze({
  'eurostat:animals:A6210':{asset:'doe',file:'Doe.glb',caption:{de:'Beispielhafte Hirschdarstellung',en:'Illustrative deer'}},
  'eurostat:animals:A3200':{asset:'boar',file:'Boar.glb',caption:{de:'Beispielhafte Wildschweindarstellung',en:'Illustrative wild boar'}},
  'eurostat:animals:A6122':{asset:'rat',file:'Rat.glb',caption:{de:'Beispielhafte Rattendarstellung',en:'Illustrative rat'}},
+ 'eurostat:animals:A1100':{asset:'quaternius-horse',base:'assets/animals/quaternius/',file:'horse.glb',preview:'horse.png',author:'Quaternius',caption:{de:'Beispielhafte Pferdedarstellung',en:'Illustrative horse'}},
+ 'eurostat:animals:A2300':{asset:'quaternius-cow',base:'assets/animals/quaternius/',file:'cow.glb',preview:'cow.png',author:'Quaternius',caption:{de:'Beispielhafte Kuhdarstellung',en:'Illustrative cow'}},
+ 'eurostat:animals:A6220':{asset:'quaternius-llama',base:'assets/animals/quaternius/',file:'llama.glb',preview:'llama.png',author:'Quaternius',caption:{de:'Lama als Beispiel der Kamelartigen',en:'Llama as an example of camelids'}},
+ 'eurostat:animals:A6320':{asset:'quaternius-pug',base:'assets/animals/quaternius/',file:'pug.glb',preview:'pug.png',author:'Quaternius',caption:{de:'Beispielhafte Hundedarstellung',en:'Illustrative dog'}},
 });
 const inheritanceIndexes = new WeakMap();
 
@@ -49,6 +53,9 @@ export function animalIllustration(id, index){
 export const ANIMAL_ILLUSTRATIONS=exactIllustrations;
 export const ANIMAL_MODEL_LIMIT=3;
 export const ANIMAL_ASSET_BASE='assets/animals/gobkit/';
+export function animalAssetPath(descriptor,{preview=false}={}){
+ return (descriptor.base||ANIMAL_ASSET_BASE)+(preview?descriptor.preview||descriptor.asset+'.png':descriptor.file);
+}
 
 export function animalDisplayPreferences(){
  let models=true,animations=true;

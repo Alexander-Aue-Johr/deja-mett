@@ -6,7 +6,7 @@ import {gunzipSync} from 'node:zlib';
 import {taxonomyIndex} from '../web/js/taxonomy-model.js';
 import {taxonomySearchText} from '../web/js/taxonomy-labels.js';
 import {buildAtlas,occurrenceForDefinition} from '../web/js/taxonomy-atlas-model.js';
-import {ANIMAL_ILLUSTRATIONS,animalIllustration} from '../web/js/animal-illustrations.js';
+import {ANIMAL_ILLUSTRATIONS,animalIllustration,animalAssetPath} from '../web/js/animal-illustrations.js';
 
 const read=path=>fs.readFileSync(new URL('../'+path,import.meta.url));
 const registry=JSON.parse(read('data/taxonomies.json')),index=taxonomyIndex(registry,'eurostat_animals'),atlas=buildAtlas(index);
@@ -92,26 +92,37 @@ test('model fallback respects own models, nearest ancestors, relation types and 
  for(const id of ['group','part','unchecked','cycle-a','unknown'])assert.equal(animalIllustration(id,fixture),null);
 });
 
-test('bundled illustrations have verified CC0 records, self-contained GLBs, skin rigs and a separate short idle clip',()=>{
+test('bundled illustrations have verified CC0 records, self-contained GLBs, skin rigs and a separate idle clip',()=>{
  const manifest=JSON.parse(read('web/assets/animals/gobkit/manifest.json'));
+ const quaternius=JSON.parse(read('web/assets/animals/quaternius/manifest.json'));
  const sourceManifest=gunzipSync(read('tools/asset_sources/gobkit-free.json.gz'));
  assert.equal(createHash('sha256').update(sourceManifest).digest('hex'),manifest.source_manifest_sha256);
- const assetIds=manifest.assets.map(asset=>asset.id);
+ const assets=[...manifest.assets,...quaternius.assets];
+ const assetIds=assets.map(asset=>asset.id);
  assert.equal(new Set(assetIds).size,assetIds.length,'Each asset has one provenance record');
  assert.deepEqual(new Set(assetIds),new Set(Object.values(ANIMAL_ILLUSTRATIONS).map(descriptor=>descriptor.asset)));
  for(const descriptor of Object.values(ANIMAL_ILLUSTRATIONS)){
-  const asset=manifest.assets.find(asset=>asset.id===descriptor.asset);assert.ok(asset);assert.equal(asset.license,'CC0-1.0');assert.equal(asset.animation_clip,'idle');
+  const asset=assets.find(asset=>asset.id===descriptor.asset);assert.ok(asset);assert.equal(asset.license,'CC0-1.0');assert.equal(asset.animation_clip,'idle');
   assert.equal(descriptor.file,asset.file);
-  const preview=read('web/assets/animals/gobkit/'+asset.preview_file);
+  const preview=read('web/'+animalAssetPath(descriptor,{preview:true}));
   assert.equal(preview.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
   assert.equal(createHash('sha256').update(preview).digest('hex'),asset.preview_sha256);
-  const data=read('web/assets/animals/gobkit/'+asset.file);assert.equal(createHash('sha256').update(data).digest('hex'),asset.sha256);
-  assert.ok(read('web/assets/animals/gobkit/'+asset.license_file).toString().includes('CC0'));
+  const data=read('web/'+animalAssetPath(descriptor));assert.equal(createHash('sha256').update(data).digest('hex'),asset.sha256);
+  assert.ok(read('web/'+(descriptor.base||'assets/animals/gobkit/')+asset.license_file).toString().includes('CC0'));
   assert.equal(data.readUInt32LE(0),0x46546c67);assert.equal(data.readUInt32LE(4),2);
   const json=JSON.parse(data.subarray(20,20+data.readUInt32LE(12)).toString().trim());
   assert.ok(json.skins.length);assert.deepEqual(json.animations.map(clip=>clip.name),asset.available_clips);
   const idle=json.animations.find(clip=>clip.name==='idle');assert.ok(idle.channels.length);
-  for(const sampler of idle.samplers){const accessor=json.accessors[sampler.input];assert.ok(accessor.max[0]>0&&accessor.max[0]<2);}
+  for(const sampler of idle.samplers){const accessor=json.accessors[sampler.input];assert.ok(accessor.max[0]>0&&accessor.max[0]<=asset.duration_seconds+.001);}
   for(const resource of [...(json.buffers||[]),...(json.images||[])])assert.ok(!resource.uri||resource.uri.startsWith('data:'),'No external runtime asset dependency');
  }
+});
+
+test('Quaternius horse, cow, camelid and dog models use local converted assets and retain specific overrides',()=>{
+ for(const [code,asset]of [['A1100','horse'],['A1110','horse'],['A2300','cow'],['A6220','llama'],['A6320','pug']]){
+  const model=animalIllustration('eurostat:animals:'+code,index);
+  assert.equal(model?.asset,'quaternius-'+asset);
+  assert.ok(animalAssetPath(model).startsWith('assets/animals/quaternius/'));
+ }
+ assert.equal(animalIllustration('eurostat:animals:A2300F',index).asset,'holsteincow');
 });

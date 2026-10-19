@@ -1,19 +1,19 @@
 import * as THREE from '../vendor/three/three.module.min.js';
 import {GLTFLoader} from '../vendor/three/addons/loaders/GLTFLoader.js';
 import * as SkeletonUtils from '../vendor/three/addons/utils/SkeletonUtils.js';
-import {animalIllustration,ANIMAL_MODEL_LIMIT} from './animal-illustrations.js';
+import {animalIllustration,animalAssetPath,ANIMAL_MODEL_LIMIT} from './animal-illustrations.js';
 
 // Local source assets are loaded on demand and retained for this page. Clones share
 // immutable geometries, materials and textures, but own their rig and mixer.
 const sources=new Map(),loader=new GLTFLoader();
 export async function loadAnimalSource(descriptor){
  if(!sources.has(descriptor.asset)){
-  const url=new URL(`../assets/animals/gobkit/${descriptor.file}`,import.meta.url);
+  const url=new URL('../'+animalAssetPath(descriptor),import.meta.url);
   sources.set(descriptor.asset,loader.loadAsync(url.href).then(gltf=>{
    const clip=THREE.AnimationClip.findByName(gltf.animations,'idle');
-   // The downloaded files were checked: four separate named actions. Playing
-   // animations[0] or a fallback whole track could run attack/dead/walk.
-   if(!clip||clip.duration<=0||clip.duration>2||!clip.tracks.length)throw new Error(`Kein geprüfter Idle-Clip: ${descriptor.file}`);
+   // Select the verified idle action by name; Quaternius clips are longer.
+   // Never play a whole source FBX timeline or a different action.
+   if(!clip||clip.duration<=0||clip.duration>30||!clip.tracks.length)throw new Error(`Kein geprüfter Idle-Clip: ${descriptor.file}`);
    gltf.scene.updateMatrixWorld(true);
    return {scene:gltf.scene,clip,animations:gltf.animations};
   }).catch(error=>{sources.delete(descriptor.asset);throw error;}));

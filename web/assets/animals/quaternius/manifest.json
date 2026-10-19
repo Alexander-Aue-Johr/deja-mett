@@ -1,0 +1,169 @@
+{
+  "version": "1.0",
+  "retrieved": "2026-10-19",
+  "author": "Quaternius",
+  "license_sources": [
+    {
+      "url": "https://quaternius.com/packs/farmanimal.html",
+      "sha256": "edeb0bbd14d1a5f9b3fb75f4498754d37bb4bbaed8809671f0ac60092a0f8488",
+      "license": "CC0-1.0",
+      "download_observed_utc": "2026-10-19T04:04:19+00:00"
+    },
+    {
+      "url": "https://quaternius.itch.io/lowpoly-animated-animals",
+      "sha256": "7ff6c879357aa8513f25dc4e8cb92cb689d8892a69f302ba52274ff03043b827",
+      "license": "CC0-1.0",
+      "download_observed_utc": "2026-10-19T04:04:19+00:00"
+    }
+  ],
+  "conversion": {
+    "three_version": "0.180.0 (r180)",
+    "fbx_loader": "https://raw.githubusercontent.com/mrdoob/three.js/r180/examples/jsm/loaders/FBXLoader.js",
+    "gltf_exporter": "https://raw.githubusercontent.com/mrdoob/three.js/r180/examples/jsm/exporters/GLTFExporter.js",
+    "options": {
+      "binary": true,
+      "onlyVisible": true,
+      "trs": true,
+      "truncateDrawRange": true,
+      "maxTextureSize": 1024,
+      "includeCustomExtensions": false
+    },
+    "animation": "Select first clip matching /idle/i, clone as idle; export only that clip.",
+    "materials": "Set opacity=1 and transparent=false for original opaque materials, matching d 1.000000 in corresponding source OBJ/MTL. No recoloring.",
+    "metadata": "Remove FBX node userData before export."
+  },
+  "assets": [
+    {
+      "id": "quaternius-horse",
+      "author": "Quaternius",
+      "source": "https://quaternius.itch.io/lowpoly-animated-animals",
+      "archive": "Farm Animals Animated  by Quaternius.zip",
+      "archive_sha256": "b4bc5f209368cafc21962934e7d676cf1cfb1f746a363086cd9f45c4385db70e",
+      "license": "CC0-1.0",
+      "license_file": "LICENSE.md",
+      "file": "horse.glb",
+      "sha256": "397fc5a69b9ab525e6d6bfb6999cbba9f26ea038486f6d211b9f72c2e3d7f521",
+      "bytes": 203844,
+      "animation_clip": "idle",
+      "available_clips": [
+        "idle"
+      ],
+      "duration_seconds": 6.25,
+      "skins": 1,
+      "preview_file": "horse.png",
+      "preview_sha256": "7a9fa74e08bca8a329786eb952e7cbf8f90b9d6a0c501fdc8d862dbbec58aafc",
+      "source_file": "FBX/Horse.fbx",
+      "source_fbx_sha256": "6db270ddc7591e9a013f96eab445031381fa6d5d68d2feba567f964e0fe68d90",
+      "conversion": {
+        "source_clip": "Armature|Idle",
+        "exported_clip": "idle",
+        "opacity_evidence_file": "OBJ/Horse.mtl",
+        "opacity_evidence_sha256": "51e34e46f5444ac40357414c1a60e691d0c9f8c5dd31181330c37c44b37784f7"
+      },
+      "browser_verification": {
+        "loaded_skin": true,
+        "idle_motion_observed": true,
+        "bones": 28
+      }
+    },
+    {
+      "id": "quaternius-cow",
+      "author": "Quaternius",
+      "source": "https://quaternius.itch.io/lowpoly-animated-animals",
+      "archive": "Farm Animals Animated  by Quaternius.zip",
+      "archive_sha256": "b4bc5f209368cafc21962934e7d676cf1cfb1f746a363086cd9f45c4385db70e",
+      "license": "CC0-1.0",
+      "license_file": "LICENSE.md",
+      "file": "cow.glb",
+      "sha256": "e47a7f48cd17be3b69cb0c76dd4fa16b2eddc675bc7b5ade330e89d6123378dc",
+      "bytes": 240604,
+      "animation_clip": "idle",
+      "available_clips": [
+        "idle"
+      ],
+      "duration_seconds": 6.25,
+      "skins": 1,
+      "preview_file": "cow.png",
+      "preview_sha256": "a5164f7b212bca6f8b19f21863d91686c3e92ed7fb085fc61a427ffa374199f8",
+      "source_file": "FBX/Cow.fbx",
+      "source_fbx_sha256": "0202789cad8c1debb8ae5b4a47d1a5d2e5f93a0875878bc0b05a80e42ae37e8d",
+      "conversion": {
+        "source_clip": "Armature|Idle",
+        "exported_clip": "idle",
+        "opacity_evidence_file": "OBJ/Cow.mtl",
+        "opacity_evidence_sha256": "a3ab5ffbacf182b065c9f8b2be06d3f2094f58bc2d38ad3a71ea7b812ddfb54e"
+      },
+      "browser_verification": {
+        "loaded_skin": true,
+        "idle_motion_observed": true,
+        "bones": 28
+      }
+    },
+    {
+      "id": "quaternius-llama",
+      "author": "Quaternius",
+      "source": "https://quaternius.itch.io/lowpoly-animated-animals",
+      "archive": "Farm Animals Animated  by Quaternius.zip",
+      "archive_sha256": "b4bc5f209368cafc21962934e7d676cf1cfb1f746a363086cd9f45c4385db70e",
+      "license": "CC0-1.0",
+      "license_file": "LICENSE.md",
+      "file": "llama.glb",
+      "sha256": "6143c6dfb99a3da04a9e2f7f8a09587f9c5cb16eda3fda3cb5f00befe27db4de",
+      "bytes": 194240,
+      "animation_clip": "idle",
+      "available_clips": [
+        "idle"
+      ],
+      "duration_seconds": 6.25,
+      "skins": 1,
+      "preview_file": "llama.png",
+      "preview_sha256": "13a4ff8336465f2a947c3829e511cd938f5f59a6b807e3bba170096ede0beffc",
+      "source_file": "FBX/Llama.fbx",
+      "source_fbx_sha256": "3ff44fd03d5793701b228cf88f00e776f89afefdb3de0b226fee807908ae79c9",
+      "conversion": {
+        "source_clip": "Armature|Idle",
+        "exported_clip": "idle",
+        "opacity_evidence_file": "OBJ/Llama.mtl",
+        "opacity_evidence_sha256": "535b51cbca81f56269dc94c166ef4932aa2168db6d7a1bc0fd1a5a00f38c132d"
+      },
+      "browser_verification": {
+        "loaded_skin": true,
+        "idle_motion_observed": true,
+        "bones": 24
+      }
+    },
+    {
+      "id": "quaternius-pug",
+      "author": "Quaternius",
+      "source": "https://quaternius.itch.io/lowpoly-animated-animals",
+      "archive": "Farm Animals Animated  by Quaternius.zip",
+      "archive_sha256": "b4bc5f209368cafc21962934e7d676cf1cfb1f746a363086cd9f45c4385db70e",
+      "license": "CC0-1.0",
+      "license_file": "LICENSE.md",
+      "file": "pug.glb",
+      "sha256": "ee4c31cc22ea48abacf98240dfb21ab9af242c35d169032e09425d57f71bbf66",
+      "bytes": 157676,
+      "animation_clip": "idle",
+      "available_clips": [
+        "idle"
+      ],
+      "duration_seconds": 6.25,
+      "skins": 1,
+      "preview_file": "pug.png",
+      "preview_sha256": "62da4a7cd0529535f7f8b5a4569097a28dc0a16b4077a48c08b6ca3b8925f0be",
+      "source_file": "FBX/Pug.fbx",
+      "source_fbx_sha256": "c05e127a5b10edd059478113f542f691717635b47d7a57317d07e7310a764ff0",
+      "conversion": {
+        "source_clip": "Armature|Idle",
+        "exported_clip": "idle",
+        "opacity_evidence_file": "OBJ/Pug.mtl",
+        "opacity_evidence_sha256": "30f41754d684437a38e0d0c2fa04716f38e79b499a16bb9affc2275415075594"
+      },
+      "browser_verification": {
+        "loaded_skin": true,
+        "idle_motion_observed": true,
+        "bones": 24
+      }
+    }
+  ]
+}

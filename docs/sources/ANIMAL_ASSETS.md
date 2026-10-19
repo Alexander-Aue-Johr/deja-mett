@@ -1,8 +1,9 @@
 # Tiermodelle
 
-Die 15 Illustrationen stammen von **Gobkit / Alsomind Tech Co., Ltd.** und
-werden unter **CC0-1.0** mitgeführt. Die Lizenztexte aus den jeweiligen
-Paketarchiven liegen neben den Modellen unter `web/assets/animals/gobkit/`.
+Die Modelle stammen von **Gobkit / Alsomind Tech Co., Ltd.** und
+**Quaternius** und werden unter **CC0-1.0** mitgeführt. Lizenznachweise
+und Dateiprüfsummen liegen neben den Modellen in ihren jeweiligen Ordnern
+unter `web/assets/animals/`.
 
 | Modell | Klasse | Lokale Datei |
 | --- | --- | --- |
@@ -21,13 +22,27 @@ Paketarchiven liegen neben den Modellen unter `web/assets/animals/gobkit/`.
 | Hirsch | A6210 | `Doe.glb` |
 | Wildschwein | A3200 | `Boar.glb` |
 | Ratte | A6122 | `Rat.glb` |
+| Pferd | A1100 | `quaternius/horse.glb` |
+| Kuh | A2300 | `quaternius/cow.glb` |
+| Lama als Beispiel der Kamelartigen | A6220 | `quaternius/llama.glb` |
+| Hund | A6320 | `quaternius/pug.glb` |
 
 Bezugsquelle: [Gobkit-Manifest](https://gobkit.com/api/free).
 `web/assets/animals/gobkit/manifest.json` enthält pro Datei Original-URL,
 Autor, Lizenz, SHA-256, Paketnachweis, Clips und Vorschaugrafik. Das zugehörige
 abgerufene Manifest bleibt komprimiert unter `tools/asset_sources/` erhalten.
-Die Modelle wurden unverändert übernommen. Die PNG-Vorschauen wurden aus
-denselben GLBs erzeugt.
+Die Gobkit-Modelle wurden unverändert übernommen. Die PNG-Vorschauen wurden
+aus denselben GLBs erzeugt.
+
+Die vier Quaternius-Modelle kommen aus dem
+[Farm Animal Pack](https://quaternius.com/packs/farmanimal.html), auch als
+[LowPoly Animated Animals](https://quaternius.itch.io/lowpoly-animated-animals)
+veröffentlicht. Beide Packseiten nennen ausdrücklich CC0. Die originalen
+FBX-Dateien wurden mit Three.js 0.180.0 in eigenständige GLBs umgewandelt;
+nur der ursprüngliche Idle-Clip ist enthalten. Die Materialdeckkraft wurde
+entsprechend den zugehörigen OBJ/MTL-Dateien wiederhergestellt.
+`quaternius/manifest.json` und `quaternius/LICENSE.md` dokumentieren Quellen,
+Originaldateien und Konvertierung.
 
 ## Darstellung
 
@@ -65,9 +80,3 @@ node tools/check_animals_browser.mjs --suite atlas --url http://127.0.0.1:8765
 
 Three.js und die Addons verwenden dieselbe fixierte Fassung; die MIT-Lizenz
 liegt unter `web/vendor/three/LICENSE`.
-
-Die älteren [Quaternius-Tierpakete](https://quaternius.itch.io/lowpoly-animated-animals)
-wurden als weitere Quelle geprüft, aber nicht eingebunden. Die konkrete
-Lizenzdatei des verlinkten Downloadordners war beim Abruf nicht verfügbar.
-Für weitere Assets muss die Lizenz der jeweiligen Veröffentlichung geprüft
-werden; eine allgemeine Aussage zum Anbieter genügt dafür nicht.
