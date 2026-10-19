@@ -1,7 +1,8 @@
 """Offline registry source preservation, validation and historical replay."""
 from pathlib import Path
 import copy,hashlib,json,unittest,tempfile,shutil
-from tools.build_taxonomies import validate_taxonomies,build
+from tools.build_taxonomies import validate_taxonomies,build,LABEL_CATALOG
+from tools.taxonomy_sources.capri_annex_data import get_tables
 from tools.build_catalog import load_catalogue,validate
 ROOT=Path(__file__).resolve().parents[1]
 class TaxonomyReleaseTests(unittest.TestCase):
@@ -18,11 +19,70 @@ class TaxonomyReleaseTests(unittest.TestCase):
  def test_taxonomy_build_is_offline_and_idempotent(self):
   with tempfile.TemporaryDirectory() as temp:
    root=Path(temp)
-   for name in ['data/vocabularies.json','data/classification_filter_policy.json','docs/sources/jrc_csp_institut_v10_4.json','tools/taxonomy_sources/jrc_2024.tsv']:
+   for name in ['data/vocabularies.json','data/classification_filter_policy.json','docs/sources/jrc_csp_institut_v10_4.json','tools/taxonomy_sources/jrc_2024.tsv',LABEL_CATALOG]:
     target=root/name;target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(ROOT/name,target)
    build(root);first={n:(root/'data'/n).read_bytes() for n in ['vocabularies.json','classification_filter_policy.json','taxonomies.json']}
    build(root)
    for name,content in first.items():self.assertEqual(content,(root/'data'/name).read_bytes())
+ def test_bilingual_labels_cover_every_node_scheme_and_vocabulary_entry(self):
+  registry=self.data['taxonomies'];catalog=json.loads((ROOT/LABEL_CATALOG).read_text(encoding='utf-8'))
+  ids=set()
+  self.assertFalse(registry['label_catalog']['official_translation'])
+  self.assertEqual(registry['label_catalog']['sha256'],hashlib.sha256((ROOT/LABEL_CATALOG).read_bytes()).hexdigest())
+  for scheme,expected in [('jrc',385),('capri',472),('jrc_csp',17)]:
+   tree=registry['schemes'][scheme];self.assertEqual(len(tree['nodes']),expected)
+   self.assertEqual(tree['labels'],catalog['schemes'][scheme])
+   byid={node['id']:node for node in tree['nodes']}
+   for node in tree['nodes']:
+    ids.add(node['id']);self.assertEqual(node['labels'],catalog['entries'][node['id']])
+    self.assertEqual(node['label'],node['labels']['de'])
+    for language in ('de','en'):self.assertTrue(node['labels'][language].strip(),(node['id'],language))
+   for item in self.data['vocabularies'][scheme]:
+    self.assertEqual(item['labels'],byid[item['id']]['labels'])
+    self.assertEqual(item['label'],item['labels']['de'])
+  self.assertEqual(ids,set(catalog['entries']))
+ def test_missing_empty_or_inconsistent_labels_are_rejected(self):
+  for target in ('scheme','node','vocabulary'):
+   for language,value in [('de',None),('en',''),('de','   ')]:
+    d={'taxonomies':copy.deepcopy(self.data['taxonomies']),'vocabularies':copy.deepcopy(self.data['vocabularies'])}
+    item=d['taxonomies']['schemes']['jrc'] if target=='scheme' else (d['taxonomies']['schemes']['jrc']['nodes'][2] if target=='node' else d['vocabularies']['jrc'][0])
+    item['labels'][language]=value
+    self.assertTrue(validate_taxonomies(d),(target,language,value))
+  d={'taxonomies':copy.deepcopy(self.data['taxonomies']),'vocabularies':copy.deepcopy(self.data['vocabularies'])}
+  d['vocabularies']['capri'][0]['labels']['en']='Mismatched display label'
+  self.assertTrue(validate_taxonomies(d))
+ def test_missing_catalog_entry_fails_before_generated_files_are_written(self):
+  with tempfile.TemporaryDirectory() as temp:
+   root=Path(temp)
+   for name in ['data/vocabularies.json','data/classification_filter_policy.json','docs/sources/jrc_csp_institut_v10_4.json','tools/taxonomy_sources/jrc_2024.tsv',LABEL_CATALOG]:
+    target=root/name;target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(ROOT/name,target)
+   before={name:(root/'data'/name).read_bytes() for name in ['vocabularies.json','classification_filter_policy.json']}
+   catalog=json.loads((root/LABEL_CATALOG).read_text(encoding='utf-8'));del catalog['entries']['jrc:P11']
+   (root/LABEL_CATALOG).write_text(json.dumps(catalog,ensure_ascii=False),encoding='utf-8')
+   with self.assertRaisesRegex(ValueError,'Missing translation entries: jrc:P11'):build(root)
+   for name,content in before.items():self.assertEqual(content,(root/'data'/name).read_bytes())
+   self.assertFalse((root/'data/taxonomies.json').exists())
+ def test_labels_preserve_official_source_texts_and_namespace_meanings(self):
+  registry=self.data['taxonomies'];jrc={n['id']:n for n in registry['schemes']['jrc']['nodes']};capri={n['id']:n for n in registry['schemes']['capri']['nodes']}
+  for line in (ROOT/'tools/taxonomy_sources/jrc_2024.tsv').read_text(encoding='utf-8').splitlines():
+   if not line or line.startswith('#'):continue
+   code,parent,pages,label,description=line.split('|',4);node=jrc['jrc:'+code]
+   if code=='W14X':self.assertIsNone(node['original_label']);continue
+   self.assertEqual(node['original_label'],label);self.assertEqual(node['labels']['en'],label)
+   self.assertEqual(node['description'],description or None)
+  catalog=json.loads((ROOT/LABEL_CATALOG).read_text(encoding='utf-8'));tables,_=get_tables()
+  for table in tables:
+   for code,label in table['entries']:
+    node=capri['capri:'+table['namespace']+':'+code];self.assertEqual(node['original_label'],label)
+    if node['labels']['en']!=label:self.assertIn(node['id'],catalog['notes'])
+  meanings={n['namespace']:n['labels']['de'] for n in capri.values() if n.get('code')=='GRAS'}
+  self.assertEqual(len(set(meanings.values())),5)
+  self.assertEqual(meanings['regio_row'],'Dauergrünland');self.assertEqual(meanings['spel_activity'],'Grünfutter')
+  self.assertEqual(meanings['supply_activity'],'Gras und Beweidung');self.assertEqual(meanings['database_item'],'Gras')
+  for ident in ['capri:regio_row:DCOW','capri:supply_activity:DCOW']:
+   self.assertEqual(capri[ident]['labels'],{'de':'Milchkühe','en':'Dairy cows'})
+  self.assertIn('Aussaatstärke',jrc['jrc:Z15']['labels']['de'])
+  self.assertNotEqual(jrc['jrc:G24']['labels']['de'],jrc['jrc:Z15']['labels']['de'])
  def test_nginx_examples_preserve_paths_with_spaces(self):
   # Paths must remain one nginx argument after deployment-template substitution.
   for name in ['nginx-static.conf.example','nginx-proxy.conf.example']:

@@ -10,13 +10,14 @@ import * as model from '../web/js/model.js';
 import * as locator from '../web/js/detail-locator.js';
 import * as classificationConfig from '../web/js/classification-model.js';
 import * as factSegments from '../web/js/fact-segments.js';
+import * as taxonomyLabels from '../web/js/taxonomy-labels.js';
 
 const appSource=readFileSync(new URL('../web/js/app.js',import.meta.url),'utf8')
  .replace(/^import .*;\s*$/gm,'')
  .replace(/^boot\(\);\s*$/gm,'');
 const catalog=JSON.parse(readFileSync(new URL('../web/data/catalog.json',import.meta.url),'utf8'));
 const context=vm.createContext({hierarchyGlyph,TaxonomyDialog:TaxonomyDialogFixture,
- ...model,...locator,...classificationConfig,...factSegments,h:model.escapeHTML,URLSearchParams,console,setTimeout,clearTimeout,
+ ...model,...locator,...classificationConfig,...factSegments,...taxonomyLabels,h:model.escapeHTML,URLSearchParams,console,setTimeout,clearTimeout,
  catalogInput:catalog,
  document:{getElementById:()=>({addEventListener(){}}),querySelector:()=>null},
  window:{addEventListener(){}},history:{replaceState(){}},

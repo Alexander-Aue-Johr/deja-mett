@@ -42,3 +42,65 @@
 @media(max-width:700px){.taxonomy-dialog{width:100vw;height:100dvh;max-height:none;border-radius:0}.taxonomy-header{padding:10px 12px}.taxonomy-header h2{font-size:17px}.taxonomy-toolbar{padding:6px 9px}.taxonomy-modes button{font-size:10px;padding:5px}.taxonomy-legend{gap:6px;padding:4px 9px}.taxonomy-hint{display:none}.taxonomy-selection{max-height:180px;padding:8px}.taxonomy-evidence-controls{gap:4px}.taxonomy-provenance{padding:5px 9px}}
 
 .classification-options button[hidden]{display:none}
+
+/* Bilingual labels and depth explorer. Flag SVGs work without emoji fonts. */
+.taxonomy-dialog [hidden]{display:none!important}
+.taxonomy-language{display:inline-flex;align-items:stretch;flex:none;border:1px solid #bfd0e0;border-radius:7px;overflow:hidden;background:#fff;vertical-align:middle}
+.taxonomy-language button{display:flex;align-items:center;justify-content:center;gap:5px;margin:0;padding:6px 8px;border:0!important;border-radius:0!important;background:transparent;color:#42637d;font-size:11px;font-weight:600;cursor:pointer;min-height:29px}
+.taxonomy-language button+button{border-left:1px solid #d5e0ea!important}
+.taxonomy-language button[aria-pressed=true]{background:#205f99;color:#fff}
+.taxonomy-language button:hover{box-shadow:inset 0 0 0 2px #82aacc}
+.taxonomy-language button:focus-visible{outline:2px solid #3984c4;outline-offset:-3px}
+.taxonomy-flag{display:block;width:23px;height:16px;border-radius:2px;box-shadow:0 0 0 1px #35536c25;flex:none}
+.taxonomy-language-container{display:flex}
+.taxonomy-dimensions{display:inline-flex;border:1px solid #bdd0e3;border-radius:7px;overflow:hidden;flex:none}
+.taxonomy-dimensions button{border:0;border-radius:0;padding:7px 11px;font-weight:700;letter-spacing:.025em}
+.taxonomy-dimensions button+button{border-left:1px solid #bdd0e3}
+.taxonomy-dimensions button[aria-pressed=true]{background:#205f99;color:white}
+.taxonomy-find-label{flex:1;min-width:160px;max-width:320px}.taxonomy-find{max-width:none;box-sizing:border-box}
+.taxonomy-search-status{font-size:10px;color:#647f97;max-width:175px}
+.taxonomy-header{flex:none}.taxonomy-toolbar{gap:8px 10px;flex:none}.taxonomy-legend{flex:none}
+.taxonomy-zoom{margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.taxonomy-depth-nav{display:flex;align-items:center;gap:16px;justify-content:space-between;padding:10px 18px;background:#eaf2fa;border-top:1px solid #d4e0ec;border-bottom:1px solid #d2dfeb;flex:none;min-width:0}
+.taxonomy-depth-context{display:flex;gap:3px 8px;align-items:center;flex-wrap:wrap;min-width:0;max-width:55%;font-size:11px;color:#647f98}
+.taxonomy-depth-context>strong{width:100%;font-size:13px;color:#184667;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.taxonomy-depth-badge{font-size:9px;letter-spacing:.075em;font-weight:700;background:#d5e5f3;color:#24567d;border-radius:4px;padding:3px 6px}
+.taxonomy-depth-navigation{display:flex;gap:6px;align-items:center;min-width:0}
+.taxonomy-depth-navigation label{min-width:0;max-width:420px}.taxonomy-depth-navigation select{max-width:100%;width:360px;padding:7px 8px;border:1px solid #c1d2e2;background:#fff;border-radius:6px;font-size:11px;color:#245778;text-overflow:ellipsis}
+.taxonomy-depth-navigation button{border:1px solid #bbcfdf;background:#fff;border-radius:6px;color:#245778;width:31px;height:31px;cursor:pointer;font-size:17px;flex:none}
+.taxonomy-depth-navigation button:hover{background:#d4e7f7}.taxonomy-depth-navigation output{color:#54758e;font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.taxonomy-viewport.is-depth{background:#102d46;background-image:radial-gradient(ellipse at 65% 30%,#2b5272 0,transparent 70%),linear-gradient(160deg,#193b57,#0b2236);background-size:auto}
+.taxonomy-viewport.rotating,.taxonomy-viewport.rotating *{cursor:move!important}
+.taxonomy-depth-scene{position:absolute;inset:0;perspective:1400px;perspective-origin:50% 50%;overflow:visible}
+.taxonomy-depth-camera{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;transform-origin:0 0;will-change:transform}
+.taxonomy-depth-plane{position:absolute;left:0;top:0;transform-origin:0 0;backface-visibility:hidden;pointer-events:none;will-change:transform,opacity}
+.taxonomy-depth-plane.is-active{pointer-events:auto}
+.taxonomy-depth-plane.animating{transition:transform 420ms cubic-bezier(.22,.65,.25,1),opacity 380ms ease}
+.taxonomy-depth-camera.animating{transition:transform 420ms cubic-bezier(.22,.65,.25,1)}
+.taxonomy-depth-paper{position:absolute;inset:-10px;background:rgba(239,246,252,.98);border:1px solid #bbd1e4;border-radius:16px;box-shadow:0 20px 70px #05152170;pointer-events:none}
+.taxonomy-depth-plane:not(.is-active) .taxonomy-depth-paper{background:#c7dcec}
+.taxonomy-depth-plane-caption{position:absolute;left:6px;right:6px;top:-35px;color:#e9f4ff;text-shadow:0 1px 4px #001729;font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none}
+.taxonomy-depth-plane .taxonomy-node{width:320px;min-height:60px;box-shadow:0 3px 10px #12365310;border-radius:9px}
+.taxonomy-depth-plane .taxonomy-node.structural{background:#dceaf6;color:#214b6e;border:1px solid #96b7d3}
+.taxonomy-depth-plane .taxonomy-node.selected{background:#fff0c9;border:2px solid #b77520;box-shadow:0 0 0 4px #d5983b45;animation:none}
+.taxonomy-depth-plane .taxonomy-node.assigned:not(.selected){background:#dceeff;border:2px solid #518dc0}
+.taxonomy-depth-plane .taxonomy-nodes,.taxonomy-depth-groups{position:absolute;inset:0;pointer-events:none}
+.taxonomy-depth-plane.is-active .taxonomy-node{pointer-events:auto}
+.taxonomy-depth-group{position:absolute;background:#d6e4f045;border:1px solid #c5d7e7;border-radius:12px;pointer-events:none}
+.taxonomy-depth-plane .taxonomy-edges path{stroke:#7499b8;stroke-width:2}
+.taxonomy-help{padding:5px 18px;background:#f5f9fd;border-bottom:1px solid #d6e2ed;font-size:11px;color:#55758f;flex:none;max-height:155px;overflow:auto}
+.taxonomy-help summary{cursor:pointer;width:fit-content}.taxonomy-help p{margin:7px 0;line-height:1.5}
+.taxonomy-selection{max-height:215px}
+.taxonomy-namespace{font-size:10px;background:#e6eef6;color:#436781;padding:3px 6px;border-radius:4px}
+.taxonomy-peers{margin-top:9px;border-top:1px solid #d9e5ef;padding-top:7px;font-size:11px;color:#365c7b}
+.taxonomy-peers>span{display:block;margin-bottom:5px}.taxonomy-peers>span small{font-size:10px;color:#70879c}
+.taxonomy-peers>div{display:flex;gap:6px;flex-wrap:wrap;max-height:90px;overflow:auto;padding:1px}
+.taxonomy-peers button{display:flex;position:relative;flex-direction:column;align-items:flex-start;gap:2px;max-width:290px;text-align:left;font-size:11px;color:#275575;border:1px solid #c0d4e5;background:#f1f7fd;border-radius:6px;padding:5px 9px;cursor:pointer}
+.taxonomy-peers button small{color:#728b9e;font-size:9px;letter-spacing:.02em}.taxonomy-peers button:hover{background:#dceafa;border-color:#729ec3}.taxonomy-peers button i{font-size:9px;color:#2f78b3;position:absolute;right:5px;top:5px}
+.classification-picker-head .classification-picker-actions{display:flex;align-items:center;gap:5px}
+.classification-picker-head .taxonomy-language button{padding:4px 5px;font-size:9px;gap:3px;min-height:26px}
+.classification-picker-head .taxonomy-flag{width:17px;height:12px}
+.classification-picker-head>span{flex:1;min-width:0}
+@media(prefers-reduced-motion:reduce){.taxonomy-depth-plane.animating,.taxonomy-depth-camera.animating{transition:none}.taxonomy-depth-camera,.taxonomy-depth-plane{will-change:auto}}
+@media(max-width:1100px){.taxonomy-depth-context{max-width:46%}.taxonomy-depth-navigation select{width:260px}.taxonomy-header h2{font-size:18px}.taxonomy-header{padding:11px 15px 9px}.taxonomy-toolbar{padding:7px 12px}.taxonomy-depth-nav{padding:7px 12px}}
+@media(max-width:700px){.taxonomy-depth-nav{flex-wrap:wrap;gap:6px}.taxonomy-depth-context{max-width:100%;width:100%}.taxonomy-depth-navigation{width:100%}.taxonomy-depth-navigation label{flex:1;max-width:none}.taxonomy-depth-navigation select{width:100%}.taxonomy-zoom{margin-left:0}.taxonomy-search-status{display:none}.taxonomy-language button{padding:4px 6px}.taxonomy-flag{width:20px;height:14px}.taxonomy-help{padding:5px 9px}.taxonomy-selection{max-height:180px}.taxonomy-peers>div{max-height:65px}.taxonomy-provenance{max-height:90px}.taxonomy-depth-scene{perspective:1200px}}

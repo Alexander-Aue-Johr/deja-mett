@@ -1,5 +1,20 @@
 # Deja METT – Changelog
 
+## Ergänzung: Zweisprachige Taxonomien und 3D-Navigation
+
+Deutsche und englische Labels für alle 874 Taxonomieknoten ergänzt. Die
+Sprachwahl DE | EN steht in den Klassifikationsfiltern und im Taxonomiefenster
+bereit und wird je System gespeichert. Beide Sprachen sind durchsuchbar.
+
+JRC und CAPRI erhalten eine umschaltbare 2D-/3D-Ansicht: 18 JRC-Abschnitte (Sections) mit ihren
+Klassen der Stufen 1–3 sowie zwölf getrennte CAPRI-Tabellen-/Namensraumbereiche
+bilden zyklisch navigierbare Tiefenebenen. CAPRI-Gruppen werden als kompakte
+Kartenraster dargestellt; gleiche Kürzel verlinken auf ihre jeweiligen
+Definitionen. Maus- und Tastaturbedienung, Auswahlmarkierungen, Belegnavigation
+und reduzierte Bewegung sind berücksichtigt. JRC-CSP bleibt in 2D.
+
+[Bedienung und Pflege des Übersetzungskatalogs](TAXONOMIE_ANSICHT.md).
+
 ## Wartungsnachtrag 10.3.0 zur Katalogversion 0.10
 
 Freigegebene JRC-CSP-Korrekturen aus 61 Vergleichszeilen für 46 Maßnahmenfassungen übernommen (90 Codes ergänzt). Sichtbare Tierartsegmente und konkrete Hüteschafhaltung in fünf Auflagen; A32-Zeit-/Nutzungsdeutungen korrigiert. Linux-/SSH-Task und HTTPS-Task mit Portabfrage, direkter TLS-Start, statische nginx-Site und Proxy-/systemd-Alternativen. Original-PDFs, Auflagentexte und CAPRI-/JRC-Kategorien erhalten. Details (Git-Historie) und [HTTPS-Einrichtung](HTTPS_LINUX.md).

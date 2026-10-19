@@ -30,6 +30,21 @@ CAPRI, JRC und JRC-CSP bleiben getrennte Klassifikationssysteme. Das
 Taxonomiefenster zeigt Klassen und ihre dokumentierten Beziehungen; zusätzliche
 Filter unterscheiden belegte Bedeutungen und Eigenschaften einer Aussage.
 
+Die Flaggen **DE | EN** schalten die Klassenbezeichnungen in Filtern und
+Taxonomiefenstern um. Die Wahl wird je Klassifikationssystem gespeichert;
+die Suche findet Bezeichnungen in beiden Sprachen. Für JRC und CAPRI gibt es
+zusätzlich **2D | 3D**. JRC verteilt die 18 Abschnitte (Sections) auf
+zyklisch durchblätterbare Tiefenebenen; Tier 1–3 stehen jeweils in X/Y. CAPRI zeigt je Tabelle bzw. Namensraum
+eine eigene Ebene mit kompakt angeordneten Gruppen und Kategorien. Gleich
+lautende CAPRI-Kürzel sind über ihre jeweiligen Definitionen miteinander
+verlinkt. JRC-CSP bleibt in 2D.
+
+Im 3D-Diagramm verschiebt Ziehen mit der linken Maustaste die Ansicht; das
+Mausrad zoomt. Alt + Ziehen oder die rechte/mittlere Maustaste drehen die
+Ansicht. Pfeiltasten wählen benachbarte Klassen; Strg + Pfeil hoch/runter
+wechselt zyklisch die Ebene. **Bedienung & Orientierung** im Fenster erklärt
+alle Tasten. [Aufbau, Labels und Bedienung](docs/TAXONOMIE_ANSICHT.md).
+
 PDF und JSON stehen neben der Maßnahmenseite. Angaben öffnen ihre markierte
 PDF-Stelle; Faktsegmente verweisen auf das genaue JSON-Feld. Eigene, direkt
 geerbte und gemeinsame Auflagen werden getrennt dargestellt.

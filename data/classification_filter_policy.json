@@ -39,6 +39,10 @@
         {
           "id": "jrc:PX",
           "label": "Pflanzenschutz",
+          "labels": {
+            "de": "Pflanzenschutz",
+            "en": "Plant protection"
+          },
           "parent": null,
           "tier": 0,
           "selectable": false,
@@ -49,7 +53,11 @@
         },
         {
           "id": "jrc:P1X",
-          "label": "Non-chemical control",
+          "label": "Nichtchemische Bekämpfung",
+          "labels": {
+            "de": "Nichtchemische Bekämpfung",
+            "en": "Non-chemical control"
+          },
           "parent": "jrc:PX",
           "tier": 1,
           "selectable": true,
@@ -60,7 +68,11 @@
         },
         {
           "id": "jrc:P11",
-          "label": "Biologische Schädlingsbekämpfung",
+          "label": "Biologische Bekämpfung",
+          "labels": {
+            "de": "Biologische Bekämpfung",
+            "en": "Biological control"
+          },
           "parent": "jrc:P1X",
           "tier": 2,
           "selectable": true,
@@ -71,7 +83,11 @@
         },
         {
           "id": "jrc:P12",
-          "label": "Mechanical control",
+          "label": "Mechanische Bekämpfung",
+          "labels": {
+            "de": "Mechanische Bekämpfung",
+            "en": "Mechanical control"
+          },
           "parent": "jrc:P1X",
           "tier": 2,
           "selectable": true,
@@ -82,7 +98,11 @@
         },
         {
           "id": "jrc:P2X",
-          "label": "Limitation in use of plant protection products",
+          "label": "Beschränkung des Pflanzenschutzmitteleinsatzes",
+          "labels": {
+            "de": "Beschränkung des Pflanzenschutzmitteleinsatzes",
+            "en": "Limitation in use of plant protection products"
+          },
           "parent": "jrc:PX",
           "tier": 1,
           "selectable": true,
@@ -93,7 +113,11 @@
         },
         {
           "id": "jrc:P21X",
-          "label": "Verzicht auf Pflanzenschutzmittel außerhalb von Gewässerrändern",
+          "label": "Pflanzenschutzmittelverbot außerhalb von Gewässerrandbereichen",
+          "labels": {
+            "de": "Pflanzenschutzmittelverbot außerhalb von Gewässerrandbereichen",
+            "en": "Ban of plant protection products other than along water courses"
+          },
           "parent": "jrc:P2X",
           "tier": 2,
           "selectable": true,
@@ -105,7 +129,11 @@
         },
         {
           "id": "jrc:P211",
-          "label": "Verzicht auf Herbizide",
+          "label": "Verbot von Herbiziden, Krautabtötungs- und Moosbekämpfungsmitteln",
+          "labels": {
+            "de": "Verbot von Herbiziden, Krautabtötungs- und Moosbekämpfungsmitteln",
+            "en": "Ban on herbicides, haulm destructors and moss killers"
+          },
           "parent": "jrc:P21X",
           "tier": 3,
           "selectable": true,
@@ -116,7 +144,11 @@
         },
         {
           "id": "jrc:P212",
-          "label": "Verzicht auf Fungizide und Bakterizide",
+          "label": "Verbot von Fungiziden und Bakteriziden",
+          "labels": {
+            "de": "Verbot von Fungiziden und Bakteriziden",
+            "en": "Ban on fungicides and bactericides"
+          },
           "parent": "jrc:P21X",
           "tier": 3,
           "selectable": true,
@@ -127,7 +159,11 @@
         },
         {
           "id": "jrc:P213",
-          "label": "Verzicht auf Insektizide und Akarizide",
+          "label": "Verbot von Insektiziden und Akariziden",
+          "labels": {
+            "de": "Verbot von Insektiziden und Akariziden",
+            "en": "Ban on insecticides and acaricides"
+          },
           "parent": "jrc:P21X",
           "tier": 3,
           "selectable": true,
@@ -138,7 +174,11 @@
         },
         {
           "id": "jrc:P214",
-          "label": "Ban on Molluscicides",
+          "label": "Verbot von Molluskiziden",
+          "labels": {
+            "de": "Verbot von Molluskiziden",
+            "en": "Ban on Molluscicides"
+          },
           "parent": "jrc:P21X",
           "tier": 3,
           "selectable": true,
@@ -149,7 +189,11 @@
         },
         {
           "id": "jrc:P215",
-          "label": "Ban on Plant growth regulators",
+          "label": "Verbot von Pflanzenwachstumsregulatoren",
+          "labels": {
+            "de": "Verbot von Pflanzenwachstumsregulatoren",
+            "en": "Ban on Plant growth regulators"
+          },
           "parent": "jrc:P21X",
           "tier": 3,
           "selectable": true,
@@ -161,7 +205,11 @@
         },
         {
           "id": "jrc:P216",
-          "label": "Verzicht auf sonstige Pflanzenschutzmittel",
+          "label": "Verbot sonstiger Pflanzenschutzmittel",
+          "labels": {
+            "de": "Verbot sonstiger Pflanzenschutzmittel",
+            "en": "Ban on other plant protection products"
+          },
           "parent": "jrc:P21X",
           "tier": 3,
           "selectable": true,
@@ -172,7 +220,11 @@
         },
         {
           "id": "jrc:P22",
-          "label": "Limitation in quantity of plant protection products other than along water courses",
+          "label": "Mengenbegrenzung für Pflanzenschutzmittel außerhalb von Gewässerrandbereichen",
+          "labels": {
+            "de": "Mengenbegrenzung für Pflanzenschutzmittel außerhalb von Gewässerrandbereichen",
+            "en": "Limitation in quantity of plant protection products other than along water courses"
+          },
           "parent": "jrc:P2X",
           "tier": 2,
           "selectable": true,
@@ -183,7 +235,11 @@
         },
         {
           "id": "jrc:P23",
-          "label": "Zeitliche oder sonstige Beschränkung des Pflanzenschutzes",
+          "label": "Zeitliche und sonstige Beschränkungen für Pflanzenschutzmittel außerhalb von Gewässerrandbereichen",
+          "labels": {
+            "de": "Zeitliche und sonstige Beschränkungen für Pflanzenschutzmittel außerhalb von Gewässerrandbereichen",
+            "en": "Limitation in timing and other limitations for plant protection products other than along water courses"
+          },
           "parent": "jrc:P2X",
           "tier": 2,
           "selectable": true,
@@ -194,7 +250,11 @@
         },
         {
           "id": "jrc:P24",
-          "label": "Bans or restrictions on the use of plant protection products on limited areas of the field other than along water courses",
+          "label": "Pflanzenschutzmittelverbote oder -beschränkungen auf Teilflächen außerhalb von Gewässerrandbereichen",
+          "labels": {
+            "de": "Pflanzenschutzmittelverbote oder -beschränkungen auf Teilflächen außerhalb von Gewässerrandbereichen",
+            "en": "Bans or restrictions on the use of plant protection products on limited areas of the field other than along water courses"
+          },
           "parent": "jrc:P2X",
           "tier": 2,
           "selectable": true,
@@ -205,7 +265,11 @@
         },
         {
           "id": "jrc:P3X",
-          "label": "Integrated production",
+          "label": "Integrierte Produktion",
+          "labels": {
+            "de": "Integrierte Produktion",
+            "en": "Integrated production"
+          },
           "parent": "jrc:PX",
           "tier": 1,
           "selectable": true,
@@ -216,7 +280,11 @@
         },
         {
           "id": "jrc:P31",
-          "label": "Adoption of Integrated pest management principles (IPM)",
+          "label": "Anwendung der Grundsätze des integrierten Pflanzenschutzes (IPM)",
+          "labels": {
+            "de": "Anwendung der Grundsätze des integrierten Pflanzenschutzes (IPM)",
+            "en": "Adoption of Integrated pest management principles (IPM)"
+          },
           "parent": "jrc:P3X",
           "tier": 2,
           "selectable": true,
@@ -228,6 +296,10 @@
         {
           "id": "jrc:FX",
           "label": "Düngung und Bodenverbesserung",
+          "labels": {
+            "de": "Düngung und Bodenverbesserung",
+            "en": "Fertilisation and soil amendments"
+          },
           "parent": null,
           "tier": 0,
           "selectable": false,
@@ -238,7 +310,11 @@
         },
         {
           "id": "jrc:F1X",
-          "label": "Limitations on the use of fertilisers",
+          "label": "Beschränkung des Düngemitteleinsatzes",
+          "labels": {
+            "de": "Beschränkung des Düngemitteleinsatzes",
+            "en": "Limitations on the use of fertilisers"
+          },
           "parent": "jrc:FX",
           "tier": 1,
           "selectable": true,
@@ -249,7 +325,11 @@
         },
         {
           "id": "jrc:F11X",
-          "label": "Verzicht auf alle Düngemittel außerhalb von Gewässerrändern",
+          "label": "Düngemittelverbot außerhalb von Gewässerrandbereichen",
+          "labels": {
+            "de": "Düngemittelverbot außerhalb von Gewässerrandbereichen",
+            "en": "Ban on the use of fertilisers other than along water courses"
+          },
           "parent": "jrc:F1X",
           "tier": 2,
           "selectable": true,
@@ -260,7 +340,11 @@
         },
         {
           "id": "jrc:F111",
-          "label": "Ban on organic fertiliser",
+          "label": "Verbot organischer Düngemittel",
+          "labels": {
+            "de": "Verbot organischer Düngemittel",
+            "en": "Ban on organic fertiliser"
+          },
           "parent": "jrc:F11X",
           "tier": 3,
           "selectable": true,
@@ -271,7 +355,11 @@
         },
         {
           "id": "jrc:F112",
-          "label": "Verzicht auf Mineraldünger",
+          "label": "Verbot mineralischer Düngemittel",
+          "labels": {
+            "de": "Verbot mineralischer Düngemittel",
+            "en": "Ban on mineral fertilisers"
+          },
           "parent": "jrc:F11X",
           "tier": 3,
           "selectable": true,
@@ -282,7 +370,11 @@
         },
         {
           "id": "jrc:F113",
-          "label": "Verzicht auf die Ausbringung von Wirtschaftsdünger",
+          "label": "Verbot der Ausbringung von Wirtschaftsdünger",
+          "labels": {
+            "de": "Verbot der Ausbringung von Wirtschaftsdünger",
+            "en": "Ban on manure application"
+          },
           "parent": "jrc:F11X",
           "tier": 3,
           "selectable": true,
@@ -293,7 +385,11 @@
         },
         {
           "id": "jrc:F114",
-          "label": "Ban on P fertilizers",
+          "label": "Verbot von Phosphordüngern",
+          "labels": {
+            "de": "Verbot von Phosphordüngern",
+            "en": "Ban on P fertilizers"
+          },
           "parent": "jrc:F11X",
           "tier": 3,
           "selectable": true,
@@ -304,7 +400,11 @@
         },
         {
           "id": "jrc:F115",
-          "label": "Ban on sewage sludge",
+          "label": "Verbot von Klärschlamm",
+          "labels": {
+            "de": "Verbot von Klärschlamm",
+            "en": "Ban on sewage sludge"
+          },
           "parent": "jrc:F11X",
           "tier": 3,
           "selectable": true,
@@ -315,7 +415,11 @@
         },
         {
           "id": "jrc:F116",
-          "label": "Verzicht auf Gülle",
+          "label": "Verbot von Gülle",
+          "labels": {
+            "de": "Verbot von Gülle",
+            "en": "Ban on slurry"
+          },
           "parent": "jrc:F11X",
           "tier": 3,
           "selectable": true,
@@ -326,7 +430,11 @@
         },
         {
           "id": "jrc:F12X",
-          "label": "Limitation on fertiliser quantity",
+          "label": "Begrenzung der Düngemittelmenge",
+          "labels": {
+            "de": "Begrenzung der Düngemittelmenge",
+            "en": "Limitation on fertiliser quantity"
+          },
           "parent": "jrc:F1X",
           "tier": 2,
           "selectable": true,
@@ -338,7 +446,11 @@
         },
         {
           "id": "jrc:F121",
-          "label": "Max mineral fertiliser input",
+          "label": "Höchstmenge für mineralische Düngemittel",
+          "labels": {
+            "de": "Höchstmenge für mineralische Düngemittel",
+            "en": "Max mineral fertiliser input"
+          },
           "parent": "jrc:F12X",
           "tier": 3,
           "selectable": true,
@@ -350,7 +462,11 @@
         },
         {
           "id": "jrc:F122",
-          "label": "Max organic fertiliser input",
+          "label": "Höchstmenge für organische Düngemittel",
+          "labels": {
+            "de": "Höchstmenge für organische Düngemittel",
+            "en": "Max organic fertiliser input"
+          },
           "parent": "jrc:F12X",
           "tier": 3,
           "selectable": true,
@@ -361,7 +477,11 @@
         },
         {
           "id": "jrc:F123",
-          "label": "Max N surplus",
+          "label": "Maximaler Stickstoffüberschuss",
+          "labels": {
+            "de": "Maximaler Stickstoffüberschuss",
+            "en": "Max N surplus"
+          },
           "parent": "jrc:F12X",
           "tier": 3,
           "selectable": true,
@@ -372,7 +492,11 @@
         },
         {
           "id": "jrc:F124",
-          "label": "Max N total input",
+          "label": "Maximale gesamte Stickstoffzufuhr",
+          "labels": {
+            "de": "Maximale gesamte Stickstoffzufuhr",
+            "en": "Max N total input"
+          },
           "parent": "jrc:F12X",
           "tier": 3,
           "selectable": true,
@@ -383,7 +507,11 @@
         },
         {
           "id": "jrc:F125",
-          "label": "Max P total input",
+          "label": "Maximale gesamte Phosphorzufuhr",
+          "labels": {
+            "de": "Maximale gesamte Phosphorzufuhr",
+            "en": "Max P total input"
+          },
           "parent": "jrc:F12X",
           "tier": 3,
           "selectable": true,
@@ -394,7 +522,11 @@
         },
         {
           "id": "jrc:F13",
-          "label": "Limitations on fertilizer timing",
+          "label": "Zeitliche Beschränkungen der Düngung",
+          "labels": {
+            "de": "Zeitliche Beschränkungen der Düngung",
+            "en": "Limitations on fertilizer timing"
+          },
           "parent": "jrc:F1X",
           "tier": 2,
           "selectable": true,
@@ -405,7 +537,11 @@
         },
         {
           "id": "jrc:F14",
-          "label": "Ban and restrictions of fertilisers on limited areas of the field other than along water courses",
+          "label": "Düngemittelverbote und -beschränkungen auf Teilflächen außerhalb von Gewässerrandbereichen",
+          "labels": {
+            "de": "Düngemittelverbote und -beschränkungen auf Teilflächen außerhalb von Gewässerrandbereichen",
+            "en": "Ban and restrictions of fertilisers on limited areas of the field other than along water courses"
+          },
           "parent": "jrc:F1X",
           "tier": 2,
           "selectable": true,
@@ -416,7 +552,11 @@
         },
         {
           "id": "jrc:F2X",
-          "label": "Fertilization practices to reduce nutrient losses",
+          "label": "Düngeverfahren zur Verringerung von Nährstoffverlusten",
+          "labels": {
+            "de": "Düngeverfahren zur Verringerung von Nährstoffverlusten",
+            "en": "Fertilization practices to reduce nutrient losses"
+          },
           "parent": "jrc:FX",
           "tier": 1,
           "selectable": true,
@@ -428,7 +568,11 @@
         },
         {
           "id": "jrc:F21X",
-          "label": "Düngeverfahren zur Verringerung der Ammoniakemissionen",
+          "label": "Düngeverfahren mit Schwerpunkt auf geringen Ammoniakemissionen",
+          "labels": {
+            "de": "Düngeverfahren mit Schwerpunkt auf geringen Ammoniakemissionen",
+            "en": "Fertilisation practices with a focus on low ammonia emissions"
+          },
           "parent": "jrc:F2X",
           "tier": 2,
           "selectable": true,
@@ -439,7 +583,11 @@
         },
         {
           "id": "jrc:F211",
-          "label": "Deep placement (mineral fertilizers) or deep injection (slurry)",
+          "label": "Tiefe Ablage von Mineraldünger oder tiefe Gülleinjektion",
+          "labels": {
+            "de": "Tiefe Ablage von Mineraldünger oder tiefe Gülleinjektion",
+            "en": "Deep placement (mineral fertilizers) or deep injection (slurry)"
+          },
           "parent": "jrc:F21X",
           "tier": 3,
           "selectable": true,
@@ -450,7 +598,11 @@
         },
         {
           "id": "jrc:F212",
-          "label": "Split application (mineral fertilizers or manure)",
+          "label": "Aufgeteilte Gaben von Mineraldünger oder Wirtschaftsdünger",
+          "labels": {
+            "de": "Aufgeteilte Gaben von Mineraldünger oder Wirtschaftsdünger",
+            "en": "Split application (mineral fertilizers or manure)"
+          },
           "parent": "jrc:F21X",
           "tier": 3,
           "selectable": true,
@@ -461,7 +613,11 @@
         },
         {
           "id": "jrc:F213",
-          "label": "Solid manure incorporation (within 6h)",
+          "label": "Einarbeitung von Festmist innerhalb von 6 Stunden",
+          "labels": {
+            "de": "Einarbeitung von Festmist innerhalb von 6 Stunden",
+            "en": "Solid manure incorporation (within 6h)"
+          },
           "parent": "jrc:F21X",
           "tier": 3,
           "selectable": true,
@@ -472,7 +628,11 @@
         },
         {
           "id": "jrc:F214",
-          "label": "Solid manure incorporation (within 24h)",
+          "label": "Einarbeitung von Festmist innerhalb von 24 Stunden",
+          "labels": {
+            "de": "Einarbeitung von Festmist innerhalb von 24 Stunden",
+            "en": "Solid manure incorporation (within 24h)"
+          },
           "parent": "jrc:F21X",
           "tier": 3,
           "selectable": true,
@@ -483,7 +643,11 @@
         },
         {
           "id": "jrc:F215",
-          "label": "Solid manure band distribution",
+          "label": "Bandförmige Ausbringung von Festmist",
+          "labels": {
+            "de": "Bandförmige Ausbringung von Festmist",
+            "en": "Solid manure band distribution"
+          },
           "parent": "jrc:F21X",
           "tier": 3,
           "selectable": true,
@@ -494,7 +658,11 @@
         },
         {
           "id": "jrc:F216",
-          "label": "Slurry incorporation (within 6h)",
+          "label": "Einarbeitung von Gülle innerhalb von 6 Stunden",
+          "labels": {
+            "de": "Einarbeitung von Gülle innerhalb von 6 Stunden",
+            "en": "Slurry incorporation (within 6h)"
+          },
           "parent": "jrc:F21X",
           "tier": 3,
           "selectable": true,
@@ -505,7 +673,11 @@
         },
         {
           "id": "jrc:F217",
-          "label": "Slurry incorporation (within 24h)",
+          "label": "Einarbeitung von Gülle innerhalb von 24 Stunden",
+          "labels": {
+            "de": "Einarbeitung von Gülle innerhalb von 24 Stunden",
+            "en": "Slurry incorporation (within 24h)"
+          },
           "parent": "jrc:F21X",
           "tier": 3,
           "selectable": true,
@@ -516,7 +688,11 @@
         },
         {
           "id": "jrc:F218",
-          "label": "Slurry shallow injection/placement",
+          "label": "Flache Injektion oder Ablage von Gülle",
+          "labels": {
+            "de": "Flache Injektion oder Ablage von Gülle",
+            "en": "Slurry shallow injection/placement"
+          },
           "parent": "jrc:F21X",
           "tier": 3,
           "selectable": true,
@@ -527,7 +703,11 @@
         },
         {
           "id": "jrc:F219",
-          "label": "Slurry band distribution (trailing hoses/shoes)",
+          "label": "Bandförmige Gülleausbringung mit Schleppschlauch oder Schleppschuh",
+          "labels": {
+            "de": "Bandförmige Gülleausbringung mit Schleppschlauch oder Schleppschuh",
+            "en": "Slurry band distribution (trailing hoses/shoes)"
+          },
           "parent": "jrc:F21X",
           "tier": 3,
           "selectable": true,
@@ -538,7 +718,11 @@
         },
         {
           "id": "jrc:F22X",
-          "label": "Fertilization practices linked to irrigation",
+          "label": "Düngeverfahren in Verbindung mit Bewässerung",
+          "labels": {
+            "de": "Düngeverfahren in Verbindung mit Bewässerung",
+            "en": "Fertilization practices linked to irrigation"
+          },
           "parent": "jrc:F2X",
           "tier": 2,
           "selectable": true,
@@ -549,7 +733,11 @@
         },
         {
           "id": "jrc:F221",
-          "label": "Irrigation after fertilisation",
+          "label": "Bewässerung nach der Düngung",
+          "labels": {
+            "de": "Bewässerung nach der Düngung",
+            "en": "Irrigation after fertilisation"
+          },
           "parent": "jrc:F22X",
           "tier": 3,
           "selectable": true,
@@ -561,6 +749,10 @@
         {
           "id": "jrc:F222",
           "label": "Fertigation",
+          "labels": {
+            "de": "Fertigation",
+            "en": "Fertigation"
+          },
           "parent": "jrc:F22X",
           "tier": 3,
           "selectable": true,
@@ -571,7 +763,11 @@
         },
         {
           "id": "jrc:F23X",
-          "label": "Other fertilization practices to reduce nutrient losses",
+          "label": "Sonstige Düngeverfahren zur Verringerung von Nährstoffverlusten",
+          "labels": {
+            "de": "Sonstige Düngeverfahren zur Verringerung von Nährstoffverlusten",
+            "en": "Other fertilization practices to reduce nutrient losses"
+          },
           "parent": "jrc:F2X",
           "tier": 2,
           "selectable": true,
@@ -582,7 +778,11 @@
         },
         {
           "id": "jrc:F231",
-          "label": "Sidedress fertiliser application",
+          "label": "Seitliche Düngerausbringung zwischen den Pflanzenreihen",
+          "labels": {
+            "de": "Seitliche Düngerausbringung zwischen den Pflanzenreihen",
+            "en": "Sidedress fertiliser application"
+          },
           "parent": "jrc:F23X",
           "tier": 3,
           "selectable": true,
@@ -593,7 +793,11 @@
         },
         {
           "id": "jrc:F232",
-          "label": "Use of nitrification/urease inhibitors",
+          "label": "Einsatz von Nitrifikations- oder Ureasehemmern",
+          "labels": {
+            "de": "Einsatz von Nitrifikations- oder Ureasehemmern",
+            "en": "Use of nitrification/urease inhibitors"
+          },
           "parent": "jrc:F23X",
           "tier": 3,
           "selectable": true,
@@ -604,7 +808,11 @@
         },
         {
           "id": "jrc:F3X",
-          "label": "Soil amendments",
+          "label": "Bodenverbesserungsmittel",
+          "labels": {
+            "de": "Bodenverbesserungsmittel",
+            "en": "Soil amendments"
+          },
           "parent": "jrc:FX",
           "tier": 1,
           "selectable": true,
@@ -615,7 +823,11 @@
         },
         {
           "id": "jrc:F31X",
-          "label": "Amendment with Biochar",
+          "label": "Bodenverbesserung mit Pflanzenkohle",
+          "labels": {
+            "de": "Bodenverbesserung mit Pflanzenkohle",
+            "en": "Amendment with Biochar"
+          },
           "parent": "jrc:F3X",
           "tier": 2,
           "selectable": true,
@@ -626,7 +838,11 @@
         },
         {
           "id": "jrc:F311",
-          "label": "Application of raw biochar",
+          "label": "Ausbringung unbehandelter Pflanzenkohle",
+          "labels": {
+            "de": "Ausbringung unbehandelter Pflanzenkohle",
+            "en": "Application of raw biochar"
+          },
           "parent": "jrc:F31X",
           "tier": 3,
           "selectable": true,
@@ -637,7 +853,11 @@
         },
         {
           "id": "jrc:F312",
-          "label": "Application of nutrients-enriched biochar",
+          "label": "Ausbringung nährstoffangereicherter Pflanzenkohle",
+          "labels": {
+            "de": "Ausbringung nährstoffangereicherter Pflanzenkohle",
+            "en": "Application of nutrients-enriched biochar"
+          },
           "parent": "jrc:F31X",
           "tier": 3,
           "selectable": true,
@@ -648,7 +868,11 @@
         },
         {
           "id": "jrc:F32X",
-          "label": "Specific amendments with sorbents (e.g. pyrite, zeolites)",
+          "label": "Bodenverbesserung mit Sorptionsmitteln, z. B. Pyrit oder Zeolithen",
+          "labels": {
+            "de": "Bodenverbesserung mit Sorptionsmitteln, z. B. Pyrit oder Zeolithen",
+            "en": "Specific amendments with sorbents (e.g. pyrite, zeolites)"
+          },
           "parent": "jrc:F3X",
           "tier": 2,
           "selectable": true,
@@ -659,7 +883,11 @@
         },
         {
           "id": "jrc:F321",
-          "label": "Application of raw sorbents",
+          "label": "Ausbringung unbehandelter Sorptionsmittel",
+          "labels": {
+            "de": "Ausbringung unbehandelter Sorptionsmittel",
+            "en": "Application of raw sorbents"
+          },
           "parent": "jrc:F32X",
           "tier": 3,
           "selectable": true,
@@ -670,7 +898,11 @@
         },
         {
           "id": "jrc:F322",
-          "label": "Application of nutrients-enriched sorbents",
+          "label": "Ausbringung nährstoffangereicherter Sorptionsmittel",
+          "labels": {
+            "de": "Ausbringung nährstoffangereicherter Sorptionsmittel",
+            "en": "Application of nutrients-enriched sorbents"
+          },
           "parent": "jrc:F32X",
           "tier": 3,
           "selectable": true,
@@ -682,7 +914,11 @@
         },
         {
           "id": "jrc:F33",
-          "label": "Amendment with Lime",
+          "label": "Bodenverbesserung mit Kalk",
+          "labels": {
+            "de": "Bodenverbesserung mit Kalk",
+            "en": "Amendment with Lime"
+          },
           "parent": "jrc:F3X",
           "tier": 2,
           "selectable": true,
@@ -693,7 +929,11 @@
         },
         {
           "id": "jrc:F34",
-          "label": "Amendment with Gypsum",
+          "label": "Bodenverbesserung mit Gips",
+          "labels": {
+            "de": "Bodenverbesserung mit Gips",
+            "en": "Amendment with Gypsum"
+          },
           "parent": "jrc:F3X",
           "tier": 2,
           "selectable": true,
@@ -704,7 +944,11 @@
         },
         {
           "id": "jrc:F4X",
-          "label": "Use of specific fertilizer types or manure",
+          "label": "Einsatz bestimmter Düngemittel oder Wirtschaftsdünger",
+          "labels": {
+            "de": "Einsatz bestimmter Düngemittel oder Wirtschaftsdünger",
+            "en": "Use of specific fertilizer types or manure"
+          },
           "parent": "jrc:FX",
           "tier": 1,
           "selectable": true,
@@ -715,7 +959,11 @@
         },
         {
           "id": "jrc:F41X",
-          "label": "Use of specific mineral fertilizer types",
+          "label": "Einsatz bestimmter mineralischer Düngemittel",
+          "labels": {
+            "de": "Einsatz bestimmter mineralischer Düngemittel",
+            "en": "Use of specific mineral fertilizer types"
+          },
           "parent": "jrc:F4X",
           "tier": 2,
           "selectable": true,
@@ -726,7 +974,11 @@
         },
         {
           "id": "jrc:F411",
-          "label": "Slow/controlled release fertilizers",
+          "label": "Düngemittel mit langsamer oder kontrollierter Nährstofffreisetzung",
+          "labels": {
+            "de": "Düngemittel mit langsamer oder kontrollierter Nährstofffreisetzung",
+            "en": "Slow/controlled release fertilizers"
+          },
           "parent": "jrc:F41X",
           "tier": 3,
           "selectable": true,
@@ -737,7 +989,11 @@
         },
         {
           "id": "jrc:F412",
-          "label": "Organic-mineral fertilisers",
+          "label": "Organisch-mineralische Düngemittel",
+          "labels": {
+            "de": "Organisch-mineralische Düngemittel",
+            "en": "Organic-mineral fertilisers"
+          },
           "parent": "jrc:F41X",
           "tier": 3,
           "selectable": true,
@@ -748,7 +1004,11 @@
         },
         {
           "id": "jrc:F413",
-          "label": "Non-urea fertilisers",
+          "label": "Düngemittel ohne Harnstoff",
+          "labels": {
+            "de": "Düngemittel ohne Harnstoff",
+            "en": "Non-urea fertilisers"
+          },
           "parent": "jrc:F41X",
           "tier": 3,
           "selectable": true,
@@ -759,7 +1019,11 @@
         },
         {
           "id": "jrc:F42X",
-          "label": "Application of manure",
+          "label": "Ausbringung von Wirtschaftsdünger",
+          "labels": {
+            "de": "Ausbringung von Wirtschaftsdünger",
+            "en": "Application of manure"
+          },
           "parent": "jrc:F4X",
           "tier": 2,
           "selectable": true,
@@ -770,7 +1034,11 @@
         },
         {
           "id": "jrc:F421",
-          "label": "Application of solid manure (various types)",
+          "label": "Ausbringung von Festmist verschiedener Arten",
+          "labels": {
+            "de": "Ausbringung von Festmist verschiedener Arten",
+            "en": "Application of solid manure (various types)"
+          },
           "parent": "jrc:F42X",
           "tier": 3,
           "selectable": true,
@@ -781,7 +1049,11 @@
         },
         {
           "id": "jrc:F422",
-          "label": "Application of slurry manure (various types)",
+          "label": "Ausbringung von Gülle verschiedener Arten",
+          "labels": {
+            "de": "Ausbringung von Gülle verschiedener Arten",
+            "en": "Application of slurry manure (various types)"
+          },
           "parent": "jrc:F42X",
           "tier": 3,
           "selectable": true,
@@ -792,7 +1064,11 @@
         },
         {
           "id": "jrc:F43X",
-          "label": "Application of digestates or nutrients-rich fractions recovered from manure",
+          "label": "Ausbringung von Gärresten oder nährstoffreichen Fraktionen aus Wirtschaftsdünger",
+          "labels": {
+            "de": "Ausbringung von Gärresten oder nährstoffreichen Fraktionen aus Wirtschaftsdünger",
+            "en": "Application of digestates or nutrients-rich fractions recovered from manure"
+          },
           "parent": "jrc:F4X",
           "tier": 2,
           "selectable": true,
@@ -803,7 +1079,11 @@
         },
         {
           "id": "jrc:F431",
-          "label": "Application of manure liquid fractions",
+          "label": "Ausbringung flüssiger Wirtschaftsdüngerfraktionen",
+          "labels": {
+            "de": "Ausbringung flüssiger Wirtschaftsdüngerfraktionen",
+            "en": "Application of manure liquid fractions"
+          },
           "parent": "jrc:F43X",
           "tier": 3,
           "selectable": true,
@@ -814,7 +1094,11 @@
         },
         {
           "id": "jrc:F432",
-          "label": "Application of manure solid fractions",
+          "label": "Ausbringung fester Wirtschaftsdüngerfraktionen",
+          "labels": {
+            "de": "Ausbringung fester Wirtschaftsdüngerfraktionen",
+            "en": "Application of manure solid fractions"
+          },
           "parent": "jrc:F43X",
           "tier": 3,
           "selectable": true,
@@ -825,7 +1109,11 @@
         },
         {
           "id": "jrc:F433",
-          "label": "Application of manure-only digestate",
+          "label": "Ausbringung von Gärresten ausschließlich aus Wirtschaftsdünger",
+          "labels": {
+            "de": "Ausbringung von Gärresten ausschließlich aus Wirtschaftsdünger",
+            "en": "Application of manure-only digestate"
+          },
           "parent": "jrc:F43X",
           "tier": 3,
           "selectable": true,
@@ -836,7 +1124,11 @@
         },
         {
           "id": "jrc:F434",
-          "label": "Application of co-digestate",
+          "label": "Ausbringung von Gärresten aus Co-Vergärung",
+          "labels": {
+            "de": "Ausbringung von Gärresten aus Co-Vergärung",
+            "en": "Application of co-digestate"
+          },
           "parent": "jrc:F43X",
           "tier": 3,
           "selectable": true,
@@ -847,7 +1139,11 @@
         },
         {
           "id": "jrc:F435",
-          "label": "Application of digestate solid fractions",
+          "label": "Ausbringung fester Gärrestfraktionen",
+          "labels": {
+            "de": "Ausbringung fester Gärrestfraktionen",
+            "en": "Application of digestate solid fractions"
+          },
           "parent": "jrc:F43X",
           "tier": 3,
           "selectable": true,
@@ -858,7 +1154,11 @@
         },
         {
           "id": "jrc:F436",
-          "label": "Application of digestate liquid fractions",
+          "label": "Ausbringung flüssiger Gärrestfraktionen",
+          "labels": {
+            "de": "Ausbringung flüssiger Gärrestfraktionen",
+            "en": "Application of digestate liquid fractions"
+          },
           "parent": "jrc:F43X",
           "tier": 3,
           "selectable": true,
@@ -869,7 +1169,11 @@
         },
         {
           "id": "jrc:F437",
-          "label": "Application of manure/digestate mineral concentrates",
+          "label": "Ausbringung von Mineralkonzentraten aus Wirtschaftsdünger oder Gärresten",
+          "labels": {
+            "de": "Ausbringung von Mineralkonzentraten aus Wirtschaftsdünger oder Gärresten",
+            "en": "Application of manure/digestate mineral concentrates"
+          },
           "parent": "jrc:F43X",
           "tier": 3,
           "selectable": true,
@@ -880,7 +1184,11 @@
         },
         {
           "id": "jrc:F44",
-          "label": "Use of green manure",
+          "label": "Gründüngung",
+          "labels": {
+            "de": "Gründüngung",
+            "en": "Use of green manure"
+          },
           "parent": "jrc:F4X",
           "tier": 2,
           "selectable": true,
@@ -891,7 +1199,11 @@
         },
         {
           "id": "jrc:F45",
-          "label": "Application of sewage sludge and other sludge",
+          "label": "Ausbringung von Klärschlamm und anderen Schlämmen",
+          "labels": {
+            "de": "Ausbringung von Klärschlamm und anderen Schlämmen",
+            "en": "Application of sewage sludge and other sludge"
+          },
           "parent": "jrc:F4X",
           "tier": 2,
           "selectable": true,
@@ -902,7 +1214,11 @@
         },
         {
           "id": "jrc:F46",
-          "label": "Use of compost",
+          "label": "Einsatz von Kompost",
+          "labels": {
+            "de": "Einsatz von Kompost",
+            "en": "Use of compost"
+          },
           "parent": "jrc:F4X",
           "tier": 2,
           "selectable": true,
@@ -914,6 +1230,10 @@
         {
           "id": "jrc:MX",
           "label": "Wirtschaftsdüngermanagement",
+          "labels": {
+            "de": "Wirtschaftsdüngermanagement",
+            "en": "Manure management"
+          },
           "parent": null,
           "tier": 0,
           "selectable": false,
@@ -924,7 +1244,11 @@
         },
         {
           "id": "jrc:M1X",
-          "label": "Manure storage and processing techniques",
+          "label": "Verfahren zur Lagerung und Aufbereitung von Wirtschaftsdünger",
+          "labels": {
+            "de": "Verfahren zur Lagerung und Aufbereitung von Wirtschaftsdünger",
+            "en": "Manure storage and processing techniques"
+          },
           "parent": "jrc:MX",
           "tier": 1,
           "selectable": true,
@@ -935,7 +1259,11 @@
         },
         {
           "id": "jrc:M11X",
-          "label": "Manure storage techniques",
+          "label": "Verfahren zur Lagerung von Wirtschaftsdünger",
+          "labels": {
+            "de": "Verfahren zur Lagerung von Wirtschaftsdünger",
+            "en": "Manure storage techniques"
+          },
           "parent": "jrc:M1X",
           "tier": 2,
           "selectable": true,
@@ -946,7 +1274,11 @@
         },
         {
           "id": "jrc:M111",
-          "label": "Manure storage with additives",
+          "label": "Wirtschaftsdüngerlagerung mit Zusatzstoffen",
+          "labels": {
+            "de": "Wirtschaftsdüngerlagerung mit Zusatzstoffen",
+            "en": "Manure storage with additives"
+          },
           "parent": "jrc:M11X",
           "tier": 3,
           "selectable": true,
@@ -957,7 +1289,11 @@
         },
         {
           "id": "jrc:M112",
-          "label": "Manure storage with covers",
+          "label": "Wirtschaftsdüngerlagerung mit Abdeckungen",
+          "labels": {
+            "de": "Wirtschaftsdüngerlagerung mit Abdeckungen",
+            "en": "Manure storage with covers"
+          },
           "parent": "jrc:M11X",
           "tier": 3,
           "selectable": true,
@@ -968,7 +1304,11 @@
         },
         {
           "id": "jrc:M113",
-          "label": "Storage with biofilters or scrubbers",
+          "label": "Lagerung mit Biofiltern oder Abluftwäschern",
+          "labels": {
+            "de": "Lagerung mit Biofiltern oder Abluftwäschern",
+            "en": "Storage with biofilters or scrubbers"
+          },
           "parent": "jrc:M11X",
           "tier": 3,
           "selectable": true,
@@ -979,7 +1319,11 @@
         },
         {
           "id": "jrc:M114",
-          "label": "Manure acidification during storage",
+          "label": "Ansäuerung von Wirtschaftsdünger während der Lagerung",
+          "labels": {
+            "de": "Ansäuerung von Wirtschaftsdünger während der Lagerung",
+            "en": "Manure acidification during storage"
+          },
           "parent": "jrc:M11X",
           "tier": 3,
           "selectable": true,
@@ -990,7 +1334,11 @@
         },
         {
           "id": "jrc:M115",
-          "label": "Manure cooling during storage",
+          "label": "Kühlung von Wirtschaftsdünger während der Lagerung",
+          "labels": {
+            "de": "Kühlung von Wirtschaftsdünger während der Lagerung",
+            "en": "Manure cooling during storage"
+          },
           "parent": "jrc:M11X",
           "tier": 3,
           "selectable": true,
@@ -1001,7 +1349,11 @@
         },
         {
           "id": "jrc:M116",
-          "label": "Compaction of solid manure heaps",
+          "label": "Verdichtung von Festmisthaufen",
+          "labels": {
+            "de": "Verdichtung von Festmisthaufen",
+            "en": "Compaction of solid manure heaps"
+          },
           "parent": "jrc:M11X",
           "tier": 3,
           "selectable": true,
@@ -1012,7 +1364,11 @@
         },
         {
           "id": "jrc:M117",
-          "label": "Periodical cleaning of storage tanks",
+          "label": "Regelmäßige Reinigung von Lagerbehältern",
+          "labels": {
+            "de": "Regelmäßige Reinigung von Lagerbehältern",
+            "en": "Periodical cleaning of storage tanks"
+          },
           "parent": "jrc:M11X",
           "tier": 3,
           "selectable": true,
@@ -1023,7 +1379,11 @@
         },
         {
           "id": "jrc:M118",
-          "label": "Other manure storage measures",
+          "label": "Sonstige Maßnahmen zur Wirtschaftsdüngerlagerung",
+          "labels": {
+            "de": "Sonstige Maßnahmen zur Wirtschaftsdüngerlagerung",
+            "en": "Other manure storage measures"
+          },
           "parent": "jrc:M11X",
           "tier": 3,
           "selectable": true,
@@ -1034,7 +1394,11 @@
         },
         {
           "id": "jrc:M12X",
-          "label": "Composting",
+          "label": "Kompostierung",
+          "labels": {
+            "de": "Kompostierung",
+            "en": "Composting"
+          },
           "parent": "jrc:M1X",
           "tier": 2,
           "selectable": true,
@@ -1045,7 +1409,11 @@
         },
         {
           "id": "jrc:M121",
-          "label": "Composting without forced aeration",
+          "label": "Kompostierung ohne Zwangsbelüftung",
+          "labels": {
+            "de": "Kompostierung ohne Zwangsbelüftung",
+            "en": "Composting without forced aeration"
+          },
           "parent": "jrc:M12X",
           "tier": 3,
           "selectable": true,
@@ -1056,7 +1424,11 @@
         },
         {
           "id": "jrc:M122",
-          "label": "Composting with forced aeration",
+          "label": "Kompostierung mit Zwangsbelüftung",
+          "labels": {
+            "de": "Kompostierung mit Zwangsbelüftung",
+            "en": "Composting with forced aeration"
+          },
           "parent": "jrc:M12X",
           "tier": 3,
           "selectable": true,
@@ -1067,7 +1439,11 @@
         },
         {
           "id": "jrc:M13X",
-          "label": "Anaerobic digestion",
+          "label": "Anaerobe Vergärung",
+          "labels": {
+            "de": "Anaerobe Vergärung",
+            "en": "Anaerobic digestion"
+          },
           "parent": "jrc:M1X",
           "tier": 2,
           "selectable": true,
@@ -1078,7 +1454,11 @@
         },
         {
           "id": "jrc:M131",
-          "label": "Anaerobic monodigestion",
+          "label": "Anaerobe Monovergärung",
+          "labels": {
+            "de": "Anaerobe Monovergärung",
+            "en": "Anaerobic monodigestion"
+          },
           "parent": "jrc:M13X",
           "tier": 3,
           "selectable": true,
@@ -1089,7 +1469,11 @@
         },
         {
           "id": "jrc:M132",
-          "label": "Anaerobic lagoon storage with biogas recovery",
+          "label": "Anaerobe Lagerung in Lagunen mit Biogasgewinnung",
+          "labels": {
+            "de": "Anaerobe Lagerung in Lagunen mit Biogasgewinnung",
+            "en": "Anaerobic lagoon storage with biogas recovery"
+          },
           "parent": "jrc:M13X",
           "tier": 3,
           "selectable": true,
@@ -1100,7 +1484,11 @@
         },
         {
           "id": "jrc:M133",
-          "label": "Anaerobic co-digestion",
+          "label": "Anaerobe Co-Vergärung",
+          "labels": {
+            "de": "Anaerobe Co-Vergärung",
+            "en": "Anaerobic co-digestion"
+          },
           "parent": "jrc:M13X",
           "tier": 3,
           "selectable": true,
@@ -1111,7 +1499,11 @@
         },
         {
           "id": "jrc:M14X",
-          "label": "Post-treatments",
+          "label": "Nachbehandlungen",
+          "labels": {
+            "de": "Nachbehandlungen",
+            "en": "Post-treatments"
+          },
           "parent": "jrc:M1X",
           "tier": 2,
           "selectable": true,
@@ -1122,7 +1514,11 @@
         },
         {
           "id": "jrc:M141",
-          "label": "Solid-liquid separation",
+          "label": "Fest-Flüssig-Trennung",
+          "labels": {
+            "de": "Fest-Flüssig-Trennung",
+            "en": "Solid-liquid separation"
+          },
           "parent": "jrc:M14X",
           "tier": 3,
           "selectable": true,
@@ -1133,7 +1529,11 @@
         },
         {
           "id": "jrc:M142",
-          "label": "Drying",
+          "label": "Trocknung",
+          "labels": {
+            "de": "Trocknung",
+            "en": "Drying"
+          },
           "parent": "jrc:M14X",
           "tier": 3,
           "selectable": true,
@@ -1144,7 +1544,11 @@
         },
         {
           "id": "jrc:M143",
-          "label": "Pasteurization",
+          "label": "Pasteurisierung",
+          "labels": {
+            "de": "Pasteurisierung",
+            "en": "Pasteurization"
+          },
           "parent": "jrc:M14X",
           "tier": 3,
           "selectable": true,
@@ -1155,7 +1559,11 @@
         },
         {
           "id": "jrc:M144",
-          "label": "Treatment with struvite precipitation",
+          "label": "Behandlung durch Struvitfällung",
+          "labels": {
+            "de": "Behandlung durch Struvitfällung",
+            "en": "Treatment with struvite precipitation"
+          },
           "parent": "jrc:M14X",
           "tier": 3,
           "selectable": true,
@@ -1166,7 +1574,11 @@
         },
         {
           "id": "jrc:M145",
-          "label": "Treatment with ammonia stripping",
+          "label": "Behandlung durch Ammoniakstrippung",
+          "labels": {
+            "de": "Behandlung durch Ammoniakstrippung",
+            "en": "Treatment with ammonia stripping"
+          },
           "parent": "jrc:M14X",
           "tier": 3,
           "selectable": true,
@@ -1177,7 +1589,11 @@
         },
         {
           "id": "jrc:M146",
-          "label": "Membrane filtration treatments",
+          "label": "Behandlung durch Membranfiltration",
+          "labels": {
+            "de": "Behandlung durch Membranfiltration",
+            "en": "Membrane filtration treatments"
+          },
           "parent": "jrc:M14X",
           "tier": 3,
           "selectable": true,
@@ -1189,6 +1605,10 @@
         {
           "id": "jrc:SX",
           "label": "Bodenbewirtschaftung",
+          "labels": {
+            "de": "Bodenbewirtschaftung",
+            "en": "Soil management"
+          },
           "parent": null,
           "tier": 0,
           "selectable": false,
@@ -1199,7 +1619,11 @@
         },
         {
           "id": "jrc:S1X",
-          "label": "Vorgaben zur Bodenbearbeitung",
+          "label": "Bodenbearbeitung",
+          "labels": {
+            "de": "Bodenbearbeitung",
+            "en": "Tillage"
+          },
           "parent": "jrc:SX",
           "tier": 1,
           "selectable": true,
@@ -1211,6 +1635,10 @@
         {
           "id": "jrc:S11",
           "label": "Reduzierte Bodenbearbeitung",
+          "labels": {
+            "de": "Reduzierte Bodenbearbeitung",
+            "en": "Low tillage"
+          },
           "parent": "jrc:S1X",
           "tier": 2,
           "selectable": true,
@@ -1221,7 +1649,11 @@
         },
         {
           "id": "jrc:S12",
-          "label": "No tillage",
+          "label": "Verzicht auf Bodenbearbeitung",
+          "labels": {
+            "de": "Verzicht auf Bodenbearbeitung",
+            "en": "No tillage"
+          },
           "parent": "jrc:S1X",
           "tier": 2,
           "selectable": true,
@@ -1232,7 +1664,11 @@
         },
         {
           "id": "jrc:S13",
-          "label": "Zeitliche oder räumliche Beschränkung der Bodenbearbeitung",
+          "label": "Beschränkungen der Bodenbearbeitung nach Zeitpunkt oder Bearbeitungsrichtung am Hang",
+          "labels": {
+            "de": "Beschränkungen der Bodenbearbeitung nach Zeitpunkt oder Bearbeitungsrichtung am Hang",
+            "en": "Restriction on tillage (timing, direction in slopes)"
+          },
           "parent": "jrc:S1X",
           "tier": 2,
           "selectable": true,
@@ -1243,7 +1679,11 @@
         },
         {
           "id": "jrc:S14",
-          "label": "Ban or restriction of ploughing on limited areas of the arable field",
+          "label": "Pflugverbot oder -beschränkung auf Teilflächen des Ackers",
+          "labels": {
+            "de": "Pflugverbot oder -beschränkung auf Teilflächen des Ackers",
+            "en": "Ban or restriction of ploughing on limited areas of the arable field"
+          },
           "parent": "jrc:S1X",
           "tier": 2,
           "selectable": true,
@@ -1255,7 +1695,11 @@
         },
         {
           "id": "jrc:S2X",
-          "label": "Soil cover",
+          "label": "Bodenbedeckung",
+          "labels": {
+            "de": "Bodenbedeckung",
+            "en": "Soil cover"
+          },
           "parent": "jrc:SX",
           "tier": 1,
           "selectable": true,
@@ -1266,7 +1710,11 @@
         },
         {
           "id": "jrc:S21X",
-          "label": "Mulching",
+          "label": "Mulchen",
+          "labels": {
+            "de": "Mulchen",
+            "en": "Mulching"
+          },
           "parent": "jrc:S2X",
           "tier": 2,
           "selectable": true,
@@ -1277,7 +1725,11 @@
         },
         {
           "id": "jrc:S211",
-          "label": "Mulching with pruning residues",
+          "label": "Mulchen mit Schnittresten",
+          "labels": {
+            "de": "Mulchen mit Schnittresten",
+            "en": "Mulching with pruning residues"
+          },
           "parent": "jrc:S21X",
           "tier": 3,
           "selectable": true,
@@ -1288,7 +1740,11 @@
         },
         {
           "id": "jrc:S22",
-          "label": "Erhalt von Ernteresten oder Stoppeln auf dem Feld",
+          "label": "Belassen von Ernteresten oder Stoppeln auf dem Feld",
+          "labels": {
+            "de": "Belassen von Ernteresten oder Stoppeln auf dem Feld",
+            "en": "Crop residues left on soil, leaving stubbles on the field"
+          },
           "parent": "jrc:S2X",
           "tier": 2,
           "selectable": true,
@@ -1299,7 +1755,11 @@
         },
         {
           "id": "jrc:S23X",
-          "label": "Zwischenfrüchte zur Bodenbedeckung",
+          "label": "Bodenbedeckende Zwischenfrüchte",
+          "labels": {
+            "de": "Bodenbedeckende Zwischenfrüchte",
+            "en": "Cover crops"
+          },
           "parent": "jrc:S2X",
           "tier": 2,
           "selectable": true,
@@ -1310,7 +1770,11 @@
         },
         {
           "id": "jrc:S231",
-          "label": "Summer cover crop",
+          "label": "Bodenbedeckende Sommerzwischenfrucht",
+          "labels": {
+            "de": "Bodenbedeckende Sommerzwischenfrucht",
+            "en": "Summer cover crop"
+          },
           "parent": "jrc:S23X",
           "tier": 3,
           "selectable": true,
@@ -1321,7 +1785,11 @@
         },
         {
           "id": "jrc:S232",
-          "label": "Winterbegrünung durch Zwischenfrüchte",
+          "label": "Bodenbedeckende Winterzwischenfrucht",
+          "labels": {
+            "de": "Bodenbedeckende Winterzwischenfrucht",
+            "en": "Winter cover crop"
+          },
           "parent": "jrc:S23X",
           "tier": 3,
           "selectable": true,
@@ -1332,7 +1800,11 @@
         },
         {
           "id": "jrc:S24",
-          "label": "No burning of crop residues",
+          "label": "Verbot des Abbrennens von Ernteresten",
+          "labels": {
+            "de": "Verbot des Abbrennens von Ernteresten",
+            "en": "No burning of crop residues"
+          },
           "parent": "jrc:S2X",
           "tier": 2,
           "selectable": true,
@@ -1343,7 +1815,11 @@
         },
         {
           "id": "jrc:S25",
-          "label": "Green cover on permanent crops",
+          "label": "Begrünung in Dauerkulturen",
+          "labels": {
+            "de": "Begrünung in Dauerkulturen",
+            "en": "Green cover on permanent crops"
+          },
           "parent": "jrc:S2X",
           "tier": 2,
           "selectable": true,
@@ -1354,7 +1830,11 @@
         },
         {
           "id": "jrc:S26",
-          "label": "Crop residue incorporated into the soil",
+          "label": "Einarbeitung von Ernteresten in den Boden",
+          "labels": {
+            "de": "Einarbeitung von Ernteresten in den Boden",
+            "en": "Crop residue incorporated into the soil"
+          },
           "parent": "jrc:S2X",
           "tier": 2,
           "selectable": true,
@@ -1365,7 +1845,11 @@
         },
         {
           "id": "jrc:S3X",
-          "label": "Machinery use",
+          "label": "Maschineneinsatz",
+          "labels": {
+            "de": "Maschineneinsatz",
+            "en": "Machinery use"
+          },
           "parent": "jrc:SX",
           "tier": 1,
           "selectable": true,
@@ -1376,7 +1860,11 @@
         },
         {
           "id": "jrc:S31",
-          "label": "Restricted machinery usage (including timing) to avoid soil compaction",
+          "label": "Beschränkung des Maschineneinsatzes einschließlich Einsatzzeiten zur Vermeidung von Bodenverdichtung",
+          "labels": {
+            "de": "Beschränkung des Maschineneinsatzes einschließlich Einsatzzeiten zur Vermeidung von Bodenverdichtung",
+            "en": "Restricted machinery usage (including timing) to avoid soil compaction"
+          },
           "parent": "jrc:S3X",
           "tier": 2,
           "selectable": true,
@@ -1387,7 +1875,11 @@
         },
         {
           "id": "jrc:S4",
-          "label": "Other practices to combat erosion",
+          "label": "Sonstige Maßnahmen gegen Erosion",
+          "labels": {
+            "de": "Sonstige Maßnahmen gegen Erosion",
+            "en": "Other practices to combat erosion"
+          },
           "parent": "jrc:SX",
           "tier": 1,
           "selectable": true,
@@ -1399,6 +1891,10 @@
         {
           "id": "jrc:RX",
           "label": "Fruchtfolge und Anbaudiversifizierung",
+          "labels": {
+            "de": "Fruchtfolge und Anbaudiversifizierung",
+            "en": "Crop rotation and diversification"
+          },
           "parent": null,
           "tier": 0,
           "selectable": false,
@@ -1409,7 +1905,11 @@
         },
         {
           "id": "jrc:R1X",
-          "label": "Crop rotation or Crop diversification",
+          "label": "Fruchtfolge oder Anbaudiversifizierung",
+          "labels": {
+            "de": "Fruchtfolge oder Anbaudiversifizierung",
+            "en": "Crop rotation or Crop diversification"
+          },
           "parent": "jrc:RX",
           "tier": 1,
           "selectable": true,
@@ -1420,7 +1920,11 @@
         },
         {
           "id": "jrc:R11",
-          "label": "Fruchtwechsel auf derselben Fläche über mehrere Jahre",
+          "label": "Fruchtfolge",
+          "labels": {
+            "de": "Fruchtfolge",
+            "en": "Crop rotation"
+          },
           "parent": "jrc:R1X",
           "tier": 2,
           "selectable": true,
@@ -1431,7 +1935,11 @@
         },
         {
           "id": "jrc:R12X",
-          "label": "Vorgeschriebener Anbau bestimmter Kulturen oder Kulturgruppen",
+          "label": "Anbau bestimmter Kulturpflanzen oder Kulturpflanzengruppen",
+          "labels": {
+            "de": "Anbau bestimmter Kulturpflanzen oder Kulturpflanzengruppen",
+            "en": "Cultivation of specific crops or groups of crops"
+          },
           "parent": "jrc:R1X",
           "tier": 2,
           "selectable": true,
@@ -1442,7 +1950,11 @@
         },
         {
           "id": "jrc:R121",
-          "label": "Anbau stickstoffbindender oder proteinreicher Kulturen",
+          "label": "Anbau stickstoffbindender Pflanzen oder Eiweißpflanzen",
+          "labels": {
+            "de": "Anbau stickstoffbindender Pflanzen oder Eiweißpflanzen",
+            "en": "Cultivation of Nitrogen fixing/protein crops"
+          },
           "parent": "jrc:R12X",
           "tier": 3,
           "selectable": true,
@@ -1453,7 +1965,11 @@
         },
         {
           "id": "jrc:R122",
-          "label": "Anbau blühender produktiver Kulturen",
+          "label": "Anbau von Marktfrüchten, die Bestäuber anlocken und ernähren können",
+          "labels": {
+            "de": "Anbau von Marktfrüchten, die Bestäuber anlocken und ernähren können",
+            "en": "Cultivation of cash crops with the potential to attract and feed pollinators"
+          },
           "parent": "jrc:R12X",
           "tier": 3,
           "selectable": true,
@@ -1464,7 +1980,11 @@
         },
         {
           "id": "jrc:R123",
-          "label": "Adoption of less water demanding crops",
+          "label": "Anbau von Kulturpflanzen mit geringerem Wasserbedarf",
+          "labels": {
+            "de": "Anbau von Kulturpflanzen mit geringerem Wasserbedarf",
+            "en": "Adoption of less water demanding crops"
+          },
           "parent": "jrc:R12X",
           "tier": 3,
           "selectable": true,
@@ -1475,7 +1995,11 @@
         },
         {
           "id": "jrc:R13X",
-          "label": "Ackerbrache",
+          "label": "Brachlegung von Flächen",
+          "labels": {
+            "de": "Brachlegung von Flächen",
+            "en": "Land laying fallow"
+          },
           "parent": "jrc:R1X",
           "tier": 2,
           "selectable": true,
@@ -1487,7 +2011,11 @@
         },
         {
           "id": "jrc:R131",
-          "label": "short-term fallow",
+          "label": "Kurzfristige Brache",
+          "labels": {
+            "de": "Kurzfristige Brache",
+            "en": "short-term fallow"
+          },
           "parent": "jrc:R13X",
           "tier": 3,
           "selectable": true,
@@ -1498,7 +2026,11 @@
         },
         {
           "id": "jrc:R132",
-          "label": "long-term fallow",
+          "label": "Langfristige Brache",
+          "labels": {
+            "de": "Langfristige Brache",
+            "en": "long-term fallow"
+          },
           "parent": "jrc:R13X",
           "tier": 3,
           "selectable": true,
@@ -1509,7 +2041,11 @@
         },
         {
           "id": "jrc:R14",
-          "label": "Kulturartendiversifizierung im Betrieb",
+          "label": "Anbaudiversifizierung",
+          "labels": {
+            "de": "Anbaudiversifizierung",
+            "en": "Crop diversification"
+          },
           "parent": "jrc:R1X",
           "tier": 2,
           "selectable": true,
@@ -1520,7 +2056,11 @@
         },
         {
           "id": "jrc:R15",
-          "label": "Mixed cropping / intercropping",
+          "label": "Mischkultur oder Zwischenreihenanbau",
+          "labels": {
+            "de": "Mischkultur oder Zwischenreihenanbau",
+            "en": "Mixed cropping / intercropping"
+          },
           "parent": "jrc:R1X",
           "tier": 2,
           "selectable": true,
@@ -1531,7 +2071,11 @@
         },
         {
           "id": "jrc:R16",
-          "label": "Intermediate cash crops",
+          "label": "Zwischenfrüchte zur Vermarktung",
+          "labels": {
+            "de": "Zwischenfrüchte zur Vermarktung",
+            "en": "Intermediate cash crops"
+          },
           "parent": "jrc:R1X",
           "tier": 2,
           "selectable": true,
@@ -1542,7 +2086,11 @@
         },
         {
           "id": "jrc:R17",
-          "label": "Catch crops",
+          "label": "Zwischenfrüchte zur Nährstoffaufnahme",
+          "labels": {
+            "de": "Zwischenfrüchte zur Nährstoffaufnahme",
+            "en": "Catch crops"
+          },
           "parent": "jrc:R1X",
           "tier": 2,
           "selectable": true,
@@ -1553,7 +2101,11 @@
         },
         {
           "id": "jrc:R18",
-          "label": "Verzicht auf bestimmte Kulturarten",
+          "label": "Anbauverbot für bestimmte Kulturpflanzenarten",
+          "labels": {
+            "de": "Anbauverbot für bestimmte Kulturpflanzenarten",
+            "en": "Ban of some crop species"
+          },
           "parent": "jrc:R1X",
           "tier": 2,
           "selectable": true,
@@ -1564,7 +2116,11 @@
         },
         {
           "id": "jrc:R19X",
-          "label": "Cultivation of improved varieties and/or certified seeds",
+          "label": "Anbau verbesserter Sorten oder Verwendung zertifizierten Saatguts",
+          "labels": {
+            "de": "Anbau verbesserter Sorten oder Verwendung zertifizierten Saatguts",
+            "en": "Cultivation of improved varieties and/or certified seeds"
+          },
           "parent": "jrc:R1X",
           "tier": 2,
           "selectable": true,
@@ -1576,7 +2132,11 @@
         },
         {
           "id": "jrc:R191",
-          "label": "Cultivation of improved varieties",
+          "label": "Anbau verbesserter Sorten",
+          "labels": {
+            "de": "Anbau verbesserter Sorten",
+            "en": "Cultivation of improved varieties"
+          },
           "parent": "jrc:R19X",
           "tier": 3,
           "selectable": true,
@@ -1588,7 +2148,11 @@
         },
         {
           "id": "jrc:R192",
-          "label": "Use of certified seeds",
+          "label": "Verwendung zertifizierten Saatguts",
+          "labels": {
+            "de": "Verwendung zertifizierten Saatguts",
+            "en": "Use of certified seeds"
+          },
           "parent": "jrc:R19X",
           "tier": 3,
           "selectable": true,
@@ -1600,6 +2164,10 @@
         {
           "id": "jrc:LX",
           "label": "Landschaft",
+          "labels": {
+            "de": "Landschaft",
+            "en": "Landscape"
+          },
           "parent": null,
           "tier": 0,
           "selectable": false,
@@ -1610,7 +2178,11 @@
         },
         {
           "id": "jrc:L1X",
-          "label": "Landschaftselemente",
+          "label": "Vorhandensein von Landschaftselementen",
+          "labels": {
+            "de": "Vorhandensein von Landschaftselementen",
+            "en": "Presence of landscape features"
+          },
           "parent": "jrc:LX",
           "tier": 1,
           "selectable": true,
@@ -1621,7 +2193,11 @@
         },
         {
           "id": "jrc:L11X",
-          "label": "Hedgerows/individual or group of trees/trees in line",
+          "label": "Hecken, Einzelbäume, Baumgruppen oder Baumreihen",
+          "labels": {
+            "de": "Hecken, Einzelbäume, Baumgruppen oder Baumreihen",
+            "en": "Hedgerows/individual or group of trees/trees in line"
+          },
           "parent": "jrc:L1X",
           "tier": 2,
           "selectable": true,
@@ -1633,7 +2209,11 @@
         },
         {
           "id": "jrc:L111",
-          "label": "Creation of new hedges/wooded strips",
+          "label": "Anlage neuer Hecken oder Gehölzstreifen",
+          "labels": {
+            "de": "Anlage neuer Hecken oder Gehölzstreifen",
+            "en": "Creation of new hedges/wooded strips"
+          },
           "parent": "jrc:L11X",
           "tier": 3,
           "selectable": true,
@@ -1644,7 +2224,11 @@
         },
         {
           "id": "jrc:L112",
-          "label": "Erhalt und Pflege von Hecken oder Gehölzstreifen",
+          "label": "Pflege und Erhaltung von Hecken oder Gehölzstreifen",
+          "labels": {
+            "de": "Pflege und Erhaltung von Hecken oder Gehölzstreifen",
+            "en": "Maintenance and conservation of hedges/wooded strips"
+          },
           "parent": "jrc:L11X",
           "tier": 3,
           "selectable": true,
@@ -1655,7 +2239,11 @@
         },
         {
           "id": "jrc:L113",
-          "label": "Creation of isolated trees",
+          "label": "Pflanzung von Einzelbäumen",
+          "labels": {
+            "de": "Pflanzung von Einzelbäumen",
+            "en": "Creation of isolated trees"
+          },
           "parent": "jrc:L11X",
           "tier": 3,
           "selectable": true,
@@ -1666,7 +2254,11 @@
         },
         {
           "id": "jrc:L114",
-          "label": "Maintenance and conservation of isolated trees",
+          "label": "Pflege und Erhaltung von Einzelbäumen",
+          "labels": {
+            "de": "Pflege und Erhaltung von Einzelbäumen",
+            "en": "Maintenance and conservation of isolated trees"
+          },
           "parent": "jrc:L11X",
           "tier": 3,
           "selectable": true,
@@ -1678,7 +2270,11 @@
         },
         {
           "id": "jrc:L115",
-          "label": "Creation of group of trees/field copses",
+          "label": "Anlage von Baumgruppen oder Feldgehölzen",
+          "labels": {
+            "de": "Anlage von Baumgruppen oder Feldgehölzen",
+            "en": "Creation of group of trees/field copses"
+          },
           "parent": "jrc:L11X",
           "tier": 3,
           "selectable": true,
@@ -1689,7 +2285,11 @@
         },
         {
           "id": "jrc:L116",
-          "label": "Maintenance and conservation of group of trees/field copses",
+          "label": "Pflege und Erhaltung von Baumgruppen oder Feldgehölzen",
+          "labels": {
+            "de": "Pflege und Erhaltung von Baumgruppen oder Feldgehölzen",
+            "en": "Maintenance and conservation of group of trees/field copses"
+          },
           "parent": "jrc:L11X",
           "tier": 3,
           "selectable": true,
@@ -1700,7 +2300,11 @@
         },
         {
           "id": "jrc:L117",
-          "label": "Creation of trees in line",
+          "label": "Anlage von Baumreihen",
+          "labels": {
+            "de": "Anlage von Baumreihen",
+            "en": "Creation of trees in line"
+          },
           "parent": "jrc:L11X",
           "tier": 3,
           "selectable": true,
@@ -1711,7 +2315,11 @@
         },
         {
           "id": "jrc:L118",
-          "label": "Maintenance and conservation of trees in line",
+          "label": "Pflege und Erhaltung von Baumreihen",
+          "labels": {
+            "de": "Pflege und Erhaltung von Baumreihen",
+            "en": "Maintenance and conservation of trees in line"
+          },
           "parent": "jrc:L11X",
           "tier": 3,
           "selectable": true,
@@ -1722,7 +2330,11 @@
         },
         {
           "id": "jrc:L12X",
-          "label": "Field margins, patches and unproductive buffer strips along water courses",
+          "label": "Feldränder, Vegetationsinseln und unproduktive Gewässerrandstreifen",
+          "labels": {
+            "de": "Feldränder, Vegetationsinseln und unproduktive Gewässerrandstreifen",
+            "en": "Field margins, patches and unproductive buffer strips along water courses"
+          },
           "parent": "jrc:L1X",
           "tier": 2,
           "selectable": true,
@@ -1733,7 +2345,11 @@
         },
         {
           "id": "jrc:L121",
-          "label": "Creation of field margins",
+          "label": "Anlage von Feldrändern",
+          "labels": {
+            "de": "Anlage von Feldrändern",
+            "en": "Creation of field margins"
+          },
           "parent": "jrc:L12X",
           "tier": 3,
           "selectable": true,
@@ -1744,7 +2360,11 @@
         },
         {
           "id": "jrc:L122",
-          "label": "Maintenance and conservation of field margins",
+          "label": "Pflege und Erhaltung von Feldrändern",
+          "labels": {
+            "de": "Pflege und Erhaltung von Feldrändern",
+            "en": "Maintenance and conservation of field margins"
+          },
           "parent": "jrc:L12X",
           "tier": 3,
           "selectable": true,
@@ -1756,7 +2376,11 @@
         },
         {
           "id": "jrc:L123",
-          "label": "Creation of patches",
+          "label": "Anlage von Vegetationsinseln",
+          "labels": {
+            "de": "Anlage von Vegetationsinseln",
+            "en": "Creation of patches"
+          },
           "parent": "jrc:L12X",
           "tier": 3,
           "selectable": true,
@@ -1767,7 +2391,11 @@
         },
         {
           "id": "jrc:L124",
-          "label": "Maintenance and conservation of patches",
+          "label": "Pflege und Erhaltung von Vegetationsinseln",
+          "labels": {
+            "de": "Pflege und Erhaltung von Vegetationsinseln",
+            "en": "Maintenance and conservation of patches"
+          },
           "parent": "jrc:L12X",
           "tier": 3,
           "selectable": true,
@@ -1778,7 +2406,11 @@
         },
         {
           "id": "jrc:L125",
-          "label": "Anlage nichtproduktiver Pufferstreifen an Gewässern",
+          "label": "Anlage unproduktiver Gewässerrandstreifen",
+          "labels": {
+            "de": "Anlage unproduktiver Gewässerrandstreifen",
+            "en": "Creation of unproductive buffer strips along water courses"
+          },
           "parent": "jrc:L12X",
           "tier": 3,
           "selectable": true,
@@ -1789,7 +2421,11 @@
         },
         {
           "id": "jrc:L126",
-          "label": "Maintenance and conservation of unproductive buffer strips along water courses",
+          "label": "Pflege und Erhaltung unproduktiver Gewässerrandstreifen",
+          "labels": {
+            "de": "Pflege und Erhaltung unproduktiver Gewässerrandstreifen",
+            "en": "Maintenance and conservation of unproductive buffer strips along water courses"
+          },
           "parent": "jrc:L12X",
           "tier": 3,
           "selectable": true,
@@ -1801,7 +2437,11 @@
         },
         {
           "id": "jrc:L13X",
-          "label": "Ponds",
+          "label": "Teiche",
+          "labels": {
+            "de": "Teiche",
+            "en": "Ponds"
+          },
           "parent": "jrc:L1X",
           "tier": 2,
           "selectable": true,
@@ -1812,7 +2452,11 @@
         },
         {
           "id": "jrc:L131",
-          "label": "Creation of new ponds",
+          "label": "Anlage neuer Teiche",
+          "labels": {
+            "de": "Anlage neuer Teiche",
+            "en": "Creation of new ponds"
+          },
           "parent": "jrc:L13X",
           "tier": 3,
           "selectable": true,
@@ -1823,7 +2467,11 @@
         },
         {
           "id": "jrc:L132",
-          "label": "Erhalt und Bewirtschaftung von Teichen",
+          "label": "Pflege und Erhaltung von Teichen",
+          "labels": {
+            "de": "Pflege und Erhaltung von Teichen",
+            "en": "Maintenance and conservation of ponds"
+          },
           "parent": "jrc:L13X",
           "tier": 3,
           "selectable": true,
@@ -1834,7 +2482,11 @@
         },
         {
           "id": "jrc:L14X",
-          "label": "Small wetlands",
+          "label": "Kleine Feuchtgebiete",
+          "labels": {
+            "de": "Kleine Feuchtgebiete",
+            "en": "Small wetlands"
+          },
           "parent": "jrc:L1X",
           "tier": 2,
           "selectable": true,
@@ -1846,7 +2498,11 @@
         },
         {
           "id": "jrc:L141",
-          "label": "Creation of small wetlands",
+          "label": "Anlage kleiner Feuchtgebiete",
+          "labels": {
+            "de": "Anlage kleiner Feuchtgebiete",
+            "en": "Creation of small wetlands"
+          },
           "parent": "jrc:L14X",
           "tier": 3,
           "selectable": true,
@@ -1858,7 +2514,11 @@
         },
         {
           "id": "jrc:L142",
-          "label": "Maintenance and conservation of small wetlands",
+          "label": "Pflege und Erhaltung kleiner Feuchtgebiete",
+          "labels": {
+            "de": "Pflege und Erhaltung kleiner Feuchtgebiete",
+            "en": "Maintenance and conservation of small wetlands"
+          },
           "parent": "jrc:L14X",
           "tier": 3,
           "selectable": true,
@@ -1869,7 +2529,11 @@
         },
         {
           "id": "jrc:L15X",
-          "label": "Ditches",
+          "label": "Gräben",
+          "labels": {
+            "de": "Gräben",
+            "en": "Ditches"
+          },
           "parent": "jrc:L1X",
           "tier": 2,
           "selectable": true,
@@ -1880,7 +2544,11 @@
         },
         {
           "id": "jrc:L151",
-          "label": "Creation of new ditches",
+          "label": "Anlage neuer Gräben",
+          "labels": {
+            "de": "Anlage neuer Gräben",
+            "en": "Creation of new ditches"
+          },
           "parent": "jrc:L15X",
           "tier": 3,
           "selectable": true,
@@ -1891,7 +2559,11 @@
         },
         {
           "id": "jrc:L152",
-          "label": "Maintenance and conservation of ditches",
+          "label": "Pflege und Erhaltung von Gräben",
+          "labels": {
+            "de": "Pflege und Erhaltung von Gräben",
+            "en": "Maintenance and conservation of ditches"
+          },
           "parent": "jrc:L15X",
           "tier": 3,
           "selectable": true,
@@ -1902,7 +2574,11 @@
         },
         {
           "id": "jrc:L16X",
-          "label": "Streams",
+          "label": "Bäche",
+          "labels": {
+            "de": "Bäche",
+            "en": "Streams"
+          },
           "parent": "jrc:L1X",
           "tier": 2,
           "selectable": true,
@@ -1913,7 +2589,11 @@
         },
         {
           "id": "jrc:L161",
-          "label": "Maintenance and conservation of streams",
+          "label": "Pflege und Erhaltung von Bächen",
+          "labels": {
+            "de": "Pflege und Erhaltung von Bächen",
+            "en": "Maintenance and conservation of streams"
+          },
           "parent": "jrc:L16X",
           "tier": 3,
           "selectable": true,
@@ -1924,7 +2604,11 @@
         },
         {
           "id": "jrc:L17X",
-          "label": "Stone walls",
+          "label": "Steinmauern",
+          "labels": {
+            "de": "Steinmauern",
+            "en": "Stone walls"
+          },
           "parent": "jrc:L1X",
           "tier": 2,
           "selectable": true,
@@ -1935,7 +2619,11 @@
         },
         {
           "id": "jrc:L171",
-          "label": "Creation of new stone walls",
+          "label": "Anlage neuer Steinmauern",
+          "labels": {
+            "de": "Anlage neuer Steinmauern",
+            "en": "Creation of new stone walls"
+          },
           "parent": "jrc:L17X",
           "tier": 3,
           "selectable": true,
@@ -1946,7 +2634,11 @@
         },
         {
           "id": "jrc:L172",
-          "label": "Erhalt und Pflege von Steinmauern",
+          "label": "Pflege und Erhaltung von Steinmauern",
+          "labels": {
+            "de": "Pflege und Erhaltung von Steinmauern",
+            "en": "Maintenance and conservation of stone walls"
+          },
           "parent": "jrc:L17X",
           "tier": 3,
           "selectable": true,
@@ -1957,7 +2649,11 @@
         },
         {
           "id": "jrc:L18X",
-          "label": "Cairns",
+          "label": "Steinhaufen",
+          "labels": {
+            "de": "Steinhaufen",
+            "en": "Cairns"
+          },
           "parent": "jrc:L1X",
           "tier": 2,
           "selectable": true,
@@ -1968,7 +2664,11 @@
         },
         {
           "id": "jrc:L181",
-          "label": "Creation of new cairns",
+          "label": "Anlage neuer Steinhaufen",
+          "labels": {
+            "de": "Anlage neuer Steinhaufen",
+            "en": "Creation of new cairns"
+          },
           "parent": "jrc:L18X",
           "tier": 3,
           "selectable": true,
@@ -1979,7 +2679,11 @@
         },
         {
           "id": "jrc:L182",
-          "label": "Maintenance and conservation of cairns",
+          "label": "Pflege und Erhaltung von Steinhaufen",
+          "labels": {
+            "de": "Pflege und Erhaltung von Steinhaufen",
+            "en": "Maintenance and conservation of cairns"
+          },
           "parent": "jrc:L18X",
           "tier": 3,
           "selectable": true,
@@ -1990,7 +2694,11 @@
         },
         {
           "id": "jrc:L19X",
-          "label": "Terraces",
+          "label": "Terrassen",
+          "labels": {
+            "de": "Terrassen",
+            "en": "Terraces"
+          },
           "parent": "jrc:L1X",
           "tier": 2,
           "selectable": true,
@@ -2002,7 +2710,11 @@
         },
         {
           "id": "jrc:L191",
-          "label": "Creation of new terraces",
+          "label": "Anlage neuer Terrassen",
+          "labels": {
+            "de": "Anlage neuer Terrassen",
+            "en": "Creation of new terraces"
+          },
           "parent": "jrc:L19X",
           "tier": 3,
           "selectable": true,
@@ -2014,7 +2726,11 @@
         },
         {
           "id": "jrc:L192",
-          "label": "Maintenance and conservation of terraces",
+          "label": "Pflege und Erhaltung von Terrassen",
+          "labels": {
+            "de": "Pflege und Erhaltung von Terrassen",
+            "en": "Maintenance and conservation of terraces"
+          },
           "parent": "jrc:L19X",
           "tier": 3,
           "selectable": true,
@@ -2025,7 +2741,11 @@
         },
         {
           "id": "jrc:L10X",
-          "label": "Cultural features",
+          "label": "Kulturhistorische Landschaftselemente",
+          "labels": {
+            "de": "Kulturhistorische Landschaftselemente",
+            "en": "Cultural features"
+          },
           "parent": "jrc:L1X",
           "tier": 2,
           "selectable": true,
@@ -2037,7 +2757,11 @@
         },
         {
           "id": "jrc:L101",
-          "label": "Creation of new cultural features",
+          "label": "Anlage neuer kulturhistorischer Landschaftselemente",
+          "labels": {
+            "de": "Anlage neuer kulturhistorischer Landschaftselemente",
+            "en": "Creation of new cultural features"
+          },
           "parent": "jrc:L10X",
           "tier": 3,
           "selectable": true,
@@ -2048,7 +2772,11 @@
         },
         {
           "id": "jrc:L102",
-          "label": "Maintenance and conservation of cultural features",
+          "label": "Pflege und Erhaltung kulturhistorischer Landschaftselemente",
+          "labels": {
+            "de": "Pflege und Erhaltung kulturhistorischer Landschaftselemente",
+            "en": "Maintenance and conservation of cultural features"
+          },
           "parent": "jrc:L10X",
           "tier": 3,
           "selectable": true,
@@ -2059,7 +2787,11 @@
         },
         {
           "id": "jrc:L1AX",
-          "label": "Other landscape features",
+          "label": "Sonstige Landschaftselemente",
+          "labels": {
+            "de": "Sonstige Landschaftselemente",
+            "en": "Other landscape features"
+          },
           "parent": "jrc:L1X",
           "tier": 2,
           "selectable": true,
@@ -2070,7 +2802,11 @@
         },
         {
           "id": "jrc:L1A1",
-          "label": "Creation of other landscape features",
+          "label": "Anlage sonstiger Landschaftselemente",
+          "labels": {
+            "de": "Anlage sonstiger Landschaftselemente",
+            "en": "Creation of other landscape features"
+          },
           "parent": "jrc:L1AX",
           "tier": 3,
           "selectable": true,
@@ -2081,7 +2817,11 @@
         },
         {
           "id": "jrc:L1A2",
-          "label": "Maintenance and conservation of other landscape features",
+          "label": "Pflege und Erhaltung sonstiger Landschaftselemente",
+          "labels": {
+            "de": "Pflege und Erhaltung sonstiger Landschaftselemente",
+            "en": "Maintenance and conservation of other landscape features"
+          },
           "parent": "jrc:L1AX",
           "tier": 3,
           "selectable": true,
@@ -2092,7 +2832,11 @@
         },
         {
           "id": "jrc:L2X",
-          "label": "Presence of other unproductive areas and strips",
+          "label": "Vorhandensein sonstiger unproduktiver Flächen und Streifen",
+          "labels": {
+            "de": "Vorhandensein sonstiger unproduktiver Flächen und Streifen",
+            "en": "Presence of other unproductive areas and strips"
+          },
           "parent": "jrc:LX",
           "tier": 1,
           "selectable": true,
@@ -2103,7 +2847,11 @@
         },
         {
           "id": "jrc:L21X",
-          "label": "Gezielt angesäte nichtproduktive Flächen oder Streifen",
+          "label": "Angesäte Flächen oder Streifen",
+          "labels": {
+            "de": "Angesäte Flächen oder Streifen",
+            "en": "Seeded areas/strips"
+          },
           "parent": "jrc:L2X",
           "tier": 2,
           "selectable": true,
@@ -2114,7 +2862,11 @@
         },
         {
           "id": "jrc:L211",
-          "label": "Angesäte nichtproduktive Blühflächen oder Blühstreifen",
+          "label": "Angesäte Blühflächen oder Blühstreifen",
+          "labels": {
+            "de": "Angesäte Blühflächen oder Blühstreifen",
+            "en": "Seeded flower areas/strips"
+          },
           "parent": "jrc:L21X",
           "tier": 3,
           "selectable": true,
@@ -2125,7 +2877,11 @@
         },
         {
           "id": "jrc:L22X",
-          "label": "Other unproductive areas and strips, excluding fallows",
+          "label": "Sonstige unproduktive Flächen und Streifen ohne Brachen",
+          "labels": {
+            "de": "Sonstige unproduktive Flächen und Streifen ohne Brachen",
+            "en": "Other unproductive areas and strips, excluding fallows"
+          },
           "parent": "jrc:L2X",
           "tier": 2,
           "selectable": true,
@@ -2137,7 +2893,11 @@
         },
         {
           "id": "jrc:L221",
-          "label": "Buffer strips and farm practices for fire prevention",
+          "label": "Pufferstreifen und Bewirtschaftungspraktiken zur Brandverhütung",
+          "labels": {
+            "de": "Pufferstreifen und Bewirtschaftungspraktiken zur Brandverhütung",
+            "en": "Buffer strips and farm practices for fire prevention"
+          },
           "parent": "jrc:L22X",
           "tier": 3,
           "selectable": true,
@@ -2149,6 +2909,10 @@
         {
           "id": "jrc:L222",
           "label": "Pufferstreifen gegen Bodenerosion",
+          "labels": {
+            "de": "Pufferstreifen gegen Bodenerosion",
+            "en": "Buffer strips against soil erosion"
+          },
           "parent": "jrc:L22X",
           "tier": 3,
           "selectable": true,
@@ -2159,7 +2923,11 @@
         },
         {
           "id": "jrc:L223",
-          "label": "Strips for other aims",
+          "label": "Streifen für sonstige Zwecke",
+          "labels": {
+            "de": "Streifen für sonstige Zwecke",
+            "en": "Strips for other aims"
+          },
           "parent": "jrc:L22X",
           "tier": 3,
           "selectable": true,
@@ -2170,7 +2938,11 @@
         },
         {
           "id": "jrc:L3X",
-          "label": "Agroforstsysteme",
+          "label": "Agroforstwirtschaft",
+          "labels": {
+            "de": "Agroforstwirtschaft",
+            "en": "Agroforestry"
+          },
           "parent": "jrc:LX",
           "tier": 1,
           "selectable": true,
@@ -2181,7 +2953,11 @@
         },
         {
           "id": "jrc:L31X",
-          "label": "Silvopastoral systems",
+          "label": "Silvopastorale Systeme",
+          "labels": {
+            "de": "Silvopastorale Systeme",
+            "en": "Silvopastoral systems"
+          },
           "parent": "jrc:L3X",
           "tier": 2,
           "selectable": true,
@@ -2192,7 +2968,11 @@
         },
         {
           "id": "jrc:L311",
-          "label": "Maintenance of silvopastoral systems",
+          "label": "Erhaltung silvopastoraler Systeme",
+          "labels": {
+            "de": "Erhaltung silvopastoraler Systeme",
+            "en": "Maintenance of silvopastoral systems"
+          },
           "parent": "jrc:L31X",
           "tier": 3,
           "selectable": true,
@@ -2203,7 +2983,11 @@
         },
         {
           "id": "jrc:L312",
-          "label": "Creation of silvopastoral systems",
+          "label": "Anlage silvopastoraler Systeme",
+          "labels": {
+            "de": "Anlage silvopastoraler Systeme",
+            "en": "Creation of silvopastoral systems"
+          },
           "parent": "jrc:L31X",
           "tier": 3,
           "selectable": true,
@@ -2214,7 +2998,11 @@
         },
         {
           "id": "jrc:L32X",
-          "label": "Silvicultural systems",
+          "label": "Agroforstsysteme mit Kulturpflanzen",
+          "labels": {
+            "de": "Agroforstsysteme mit Kulturpflanzen",
+            "en": "Silvicultural systems"
+          },
           "parent": "jrc:L3X",
           "tier": 2,
           "selectable": true,
@@ -2225,7 +3013,11 @@
         },
         {
           "id": "jrc:L321",
-          "label": "Maintenance of silvicultural systems",
+          "label": "Erhaltung von Agroforstsystemen mit Kulturpflanzen",
+          "labels": {
+            "de": "Erhaltung von Agroforstsystemen mit Kulturpflanzen",
+            "en": "Maintenance of silvicultural systems"
+          },
           "parent": "jrc:L32X",
           "tier": 3,
           "selectable": true,
@@ -2236,7 +3028,11 @@
         },
         {
           "id": "jrc:L322",
-          "label": "Creation of silvicultural systems",
+          "label": "Anlage von Agroforstsystemen mit Kulturpflanzen",
+          "labels": {
+            "de": "Anlage von Agroforstsystemen mit Kulturpflanzen",
+            "en": "Creation of silvicultural systems"
+          },
           "parent": "jrc:L32X",
           "tier": 3,
           "selectable": true,
@@ -2247,7 +3043,11 @@
         },
         {
           "id": "jrc:L4X",
-          "label": "Conservation of traditional agricultural landscapes",
+          "label": "Erhaltung traditioneller Agrarlandschaften",
+          "labels": {
+            "de": "Erhaltung traditioneller Agrarlandschaften",
+            "en": "Conservation of traditional agricultural landscapes"
+          },
           "parent": "jrc:LX",
           "tier": 1,
           "selectable": true,
@@ -2259,7 +3059,11 @@
         },
         {
           "id": "jrc:L41",
-          "label": "Erhalt traditioneller Obstbestände",
+          "label": "Erhaltung traditioneller Obstgärten",
+          "labels": {
+            "de": "Erhaltung traditioneller Obstgärten",
+            "en": "Conservation of traditional orchards"
+          },
           "parent": "jrc:L4X",
           "tier": 2,
           "selectable": true,
@@ -2270,7 +3074,11 @@
         },
         {
           "id": "jrc:L42",
-          "label": "Erhalt traditioneller Weinbaulandschaften",
+          "label": "Erhaltung traditioneller Weinberge",
+          "labels": {
+            "de": "Erhaltung traditioneller Weinberge",
+            "en": "Conservation of traditional vineyards"
+          },
           "parent": "jrc:L4X",
           "tier": 2,
           "selectable": true,
@@ -2282,7 +3090,11 @@
         },
         {
           "id": "jrc:L43",
-          "label": "Conservation of traditional olive groves",
+          "label": "Erhaltung traditioneller Olivenhaine",
+          "labels": {
+            "de": "Erhaltung traditioneller Olivenhaine",
+            "en": "Conservation of traditional olive groves"
+          },
           "parent": "jrc:L4X",
           "tier": 2,
           "selectable": true,
@@ -2293,7 +3105,11 @@
         },
         {
           "id": "jrc:L44",
-          "label": "Conservation of traditional irrigation systems",
+          "label": "Erhaltung traditioneller Bewässerungssysteme",
+          "labels": {
+            "de": "Erhaltung traditioneller Bewässerungssysteme",
+            "en": "Conservation of traditional irrigation systems"
+          },
           "parent": "jrc:L4X",
           "tier": 2,
           "selectable": true,
@@ -2304,7 +3120,11 @@
         },
         {
           "id": "jrc:L45",
-          "label": "High Nature Value (HNV) farmland and environmentally sensitive grassland",
+          "label": "Landwirtschaftsflächen mit hohem Naturwert (HNV) und umweltsensibles Grünland",
+          "labels": {
+            "de": "Landwirtschaftsflächen mit hohem Naturwert (HNV) und umweltsensibles Grünland",
+            "en": "High Nature Value (HNV) farmland and environmentally sensitive grassland"
+          },
           "parent": "jrc:L4X",
           "tier": 2,
           "selectable": true,
@@ -2315,7 +3135,11 @@
         },
         {
           "id": "jrc:L5X",
-          "label": "Management of wetland/peatland",
+          "label": "Bewirtschaftung von Feuchtgebieten und Mooren",
+          "labels": {
+            "de": "Bewirtschaftung von Feuchtgebieten und Mooren",
+            "en": "Management of wetland/peatland"
+          },
           "parent": "jrc:LX",
           "tier": 1,
           "selectable": true,
@@ -2326,7 +3150,11 @@
         },
         {
           "id": "jrc:L51X",
-          "label": "Wetland and peatland maintenance and conservation",
+          "label": "Pflege und Erhaltung von Feuchtgebieten und Mooren",
+          "labels": {
+            "de": "Pflege und Erhaltung von Feuchtgebieten und Mooren",
+            "en": "Wetland and peatland maintenance and conservation"
+          },
           "parent": "jrc:L5X",
           "tier": 2,
           "selectable": true,
@@ -2337,7 +3165,11 @@
         },
         {
           "id": "jrc:L511",
-          "label": "Wetland maintenance and conservation",
+          "label": "Pflege und Erhaltung von Feuchtgebieten",
+          "labels": {
+            "de": "Pflege und Erhaltung von Feuchtgebieten",
+            "en": "Wetland maintenance and conservation"
+          },
           "parent": "jrc:L51X",
           "tier": 3,
           "selectable": true,
@@ -2348,7 +3180,11 @@
         },
         {
           "id": "jrc:L512",
-          "label": "Peatland maintenance and conservation",
+          "label": "Pflege und Erhaltung von Mooren",
+          "labels": {
+            "de": "Pflege und Erhaltung von Mooren",
+            "en": "Peatland maintenance and conservation"
+          },
           "parent": "jrc:L51X",
           "tier": 3,
           "selectable": true,
@@ -2360,7 +3196,11 @@
         },
         {
           "id": "jrc:L52X",
-          "label": "Wetland and peatland restoration",
+          "label": "Wiederherstellung von Feuchtgebieten und Mooren",
+          "labels": {
+            "de": "Wiederherstellung von Feuchtgebieten und Mooren",
+            "en": "Wetland and peatland restoration"
+          },
           "parent": "jrc:L5X",
           "tier": 2,
           "selectable": true,
@@ -2371,7 +3211,11 @@
         },
         {
           "id": "jrc:L521",
-          "label": "Wetland restoration",
+          "label": "Wiederherstellung von Feuchtgebieten",
+          "labels": {
+            "de": "Wiederherstellung von Feuchtgebieten",
+            "en": "Wetland restoration"
+          },
           "parent": "jrc:L52X",
           "tier": 3,
           "selectable": true,
@@ -2382,7 +3226,11 @@
         },
         {
           "id": "jrc:L522",
-          "label": "Peatland restoration",
+          "label": "Wiederherstellung von Mooren",
+          "labels": {
+            "de": "Wiederherstellung von Mooren",
+            "en": "Peatland restoration"
+          },
           "parent": "jrc:L52X",
           "tier": 3,
           "selectable": true,
@@ -2393,7 +3241,11 @@
         },
         {
           "id": "jrc:L53",
-          "label": "Paludiculture",
+          "label": "Paludikultur",
+          "labels": {
+            "de": "Paludikultur",
+            "en": "Paludiculture"
+          },
           "parent": "jrc:L5X",
           "tier": 2,
           "selectable": true,
@@ -2404,7 +3256,11 @@
         },
         {
           "id": "jrc:L6X",
-          "label": "Modification of the structure of fields",
+          "label": "Veränderung der Feldstruktur",
+          "labels": {
+            "de": "Veränderung der Feldstruktur",
+            "en": "Modification of the structure of fields"
+          },
           "parent": "jrc:LX",
           "tier": 1,
           "selectable": true,
@@ -2415,7 +3271,11 @@
         },
         {
           "id": "jrc:L61",
-          "label": "Aufteilung in kleinere Feldflächen",
+          "label": "Aufteilung von Feldern",
+          "labels": {
+            "de": "Aufteilung von Feldern",
+            "en": "Splitting fields"
+          },
           "parent": "jrc:L6X",
           "tier": 2,
           "selectable": true,
@@ -2426,7 +3286,11 @@
         },
         {
           "id": "jrc:L62",
-          "label": "Land reform by enlarging field sizes",
+          "label": "Flurneuordnung durch Vergrößerung von Feldern",
+          "labels": {
+            "de": "Flurneuordnung durch Vergrößerung von Feldern",
+            "en": "Land reform by enlarging field sizes"
+          },
           "parent": "jrc:L6X",
           "tier": 2,
           "selectable": true,
@@ -2437,7 +3301,11 @@
         },
         {
           "id": "jrc:L7X",
-          "label": "Management of landscape features and unproductive areas other than along water courses",
+          "label": "Bewirtschaftung von Landschaftselementen und unproduktiven Flächen außerhalb von Gewässerrandbereichen",
+          "labels": {
+            "de": "Bewirtschaftung von Landschaftselementen und unproduktiven Flächen außerhalb von Gewässerrandbereichen",
+            "en": "Management of landscape features and unproductive areas other than along water courses"
+          },
           "parent": "jrc:LX",
           "tier": 1,
           "selectable": true,
@@ -2448,7 +3316,11 @@
         },
         {
           "id": "jrc:L71",
-          "label": "Other bans or restrictions on limited areas of the field other than along watercourses",
+          "label": "Sonstige Verbote oder Beschränkungen auf Teilflächen außerhalb von Gewässerrandbereichen",
+          "labels": {
+            "de": "Sonstige Verbote oder Beschränkungen auf Teilflächen außerhalb von Gewässerrandbereichen",
+            "en": "Other bans or restrictions on limited areas of the field other than along watercourses"
+          },
           "parent": "jrc:L7X",
           "tier": 2,
           "selectable": true,
@@ -2459,7 +3331,11 @@
         },
         {
           "id": "jrc:L72",
-          "label": "Other obligations on limited areas of the field other than along watercourses",
+          "label": "Sonstige Verpflichtungen auf Teilflächen außerhalb von Gewässerrandbereichen",
+          "labels": {
+            "de": "Sonstige Verpflichtungen auf Teilflächen außerhalb von Gewässerrandbereichen",
+            "en": "Other obligations on limited areas of the field other than along watercourses"
+          },
           "parent": "jrc:L7X",
           "tier": 2,
           "selectable": true,
@@ -2471,6 +3347,10 @@
         {
           "id": "jrc:YX",
           "label": "Forstwirtschaft",
+          "labels": {
+            "de": "Forstwirtschaft",
+            "en": "Forestry"
+          },
           "parent": null,
           "tier": 0,
           "selectable": false,
@@ -2481,7 +3361,11 @@
         },
         {
           "id": "jrc:Y1X",
-          "label": "Afforestation",
+          "label": "Aufforstung",
+          "labels": {
+            "de": "Aufforstung",
+            "en": "Afforestation"
+          },
           "parent": "jrc:YX",
           "tier": 1,
           "selectable": true,
@@ -2493,7 +3377,11 @@
         },
         {
           "id": "jrc:Y11",
-          "label": "Afforestation of agricultural land",
+          "label": "Aufforstung landwirtschaftlicher Flächen",
+          "labels": {
+            "de": "Aufforstung landwirtschaftlicher Flächen",
+            "en": "Afforestation of agricultural land"
+          },
           "parent": "jrc:Y1X",
           "tier": 2,
           "selectable": true,
@@ -2504,7 +3392,11 @@
         },
         {
           "id": "jrc:Y12",
-          "label": "Maintenance of afforested land",
+          "label": "Pflege aufgeforsteter Flächen",
+          "labels": {
+            "de": "Pflege aufgeforsteter Flächen",
+            "en": "Maintenance of afforested land"
+          },
           "parent": "jrc:Y1X",
           "tier": 2,
           "selectable": true,
@@ -2515,7 +3407,11 @@
         },
         {
           "id": "jrc:Y2X",
-          "label": "Forest management",
+          "label": "Waldbewirtschaftung",
+          "labels": {
+            "de": "Waldbewirtschaftung",
+            "en": "Forest management"
+          },
           "parent": "jrc:YX",
           "tier": 1,
           "selectable": true,
@@ -2526,7 +3422,11 @@
         },
         {
           "id": "jrc:Y21",
-          "label": "Forest restoration and reforestation",
+          "label": "Waldwiederherstellung und Wiederaufforstung",
+          "labels": {
+            "de": "Waldwiederherstellung und Wiederaufforstung",
+            "en": "Forest restoration and reforestation"
+          },
           "parent": "jrc:Y2X",
           "tier": 2,
           "selectable": true,
@@ -2537,7 +3437,11 @@
         },
         {
           "id": "jrc:Y22",
-          "label": "Sustainable forest management (e.g. for biodiversity, carbon sequestration, fire, genetic resources, clearance)",
+          "label": "Nachhaltige Waldbewirtschaftung, z. B. für Biodiversität, Kohlenstoffbindung, Brandschutz, genetische Ressourcen oder Räumung",
+          "labels": {
+            "de": "Nachhaltige Waldbewirtschaftung, z. B. für Biodiversität, Kohlenstoffbindung, Brandschutz, genetische Ressourcen oder Räumung",
+            "en": "Sustainable forest management (e.g. for biodiversity, carbon sequestration, fire, genetic resources, clearance)"
+          },
           "parent": "jrc:Y2X",
           "tier": 2,
           "selectable": true,
@@ -2549,6 +3453,10 @@
         {
           "id": "jrc:GX",
           "label": "Grünland und Beweidung",
+          "labels": {
+            "de": "Grünland und Beweidung",
+            "en": "Grassland and grazing"
+          },
           "parent": null,
           "tier": 0,
           "selectable": false,
@@ -2559,7 +3467,11 @@
         },
         {
           "id": "jrc:G1X",
-          "label": "Grazing management",
+          "label": "Weidemanagement",
+          "labels": {
+            "de": "Weidemanagement",
+            "en": "Grazing management"
+          },
           "parent": "jrc:GX",
           "tier": 1,
           "selectable": true,
@@ -2570,7 +3482,11 @@
         },
         {
           "id": "jrc:G11",
-          "label": "Verpflichtende Beweidung oder Mindestweidezeit",
+          "label": "Mindestweidedauer",
+          "labels": {
+            "de": "Mindestweidedauer",
+            "en": "Minimum grazing period"
+          },
           "parent": "jrc:G1X",
           "tier": 2,
           "selectable": true,
@@ -2581,7 +3497,11 @@
         },
         {
           "id": "jrc:G12",
-          "label": "Verzicht auf oder Einschränkung der Beweidung",
+          "label": "Verbot oder Beschränkung der Beweidung nach Zeitpunkt, Tierart usw.",
+          "labels": {
+            "de": "Verbot oder Beschränkung der Beweidung nach Zeitpunkt, Tierart usw.",
+            "en": "None or restricted grazing (timing, animal species etc.)"
+          },
           "parent": "jrc:G1X",
           "tier": 2,
           "selectable": true,
@@ -2592,7 +3512,11 @@
         },
         {
           "id": "jrc:G13X",
-          "label": "Grazing livestock density limitation",
+          "label": "Begrenzung der Weidebesatzdichte",
+          "labels": {
+            "de": "Begrenzung der Weidebesatzdichte",
+            "en": "Grazing livestock density limitation"
+          },
           "parent": "jrc:G1X",
           "tier": 2,
           "selectable": true,
@@ -2604,7 +3528,11 @@
         },
         {
           "id": "jrc:G131",
-          "label": "Minimum livestock density",
+          "label": "Mindestbesatzdichte",
+          "labels": {
+            "de": "Mindestbesatzdichte",
+            "en": "Minimum livestock density"
+          },
           "parent": "jrc:G13X",
           "tier": 3,
           "selectable": true,
@@ -2616,7 +3544,11 @@
         },
         {
           "id": "jrc:G132",
-          "label": "Höchstbesatzdichte auf der Weidefläche",
+          "label": "Höchstbesatzdichte auf extensivem Grünland",
+          "labels": {
+            "de": "Höchstbesatzdichte auf extensivem Grünland",
+            "en": "Maximum livestock density (extensive grasslands)"
+          },
           "parent": "jrc:G13X",
           "tier": 3,
           "selectable": true,
@@ -2627,7 +3559,11 @@
         },
         {
           "id": "jrc:G14X",
-          "label": "Livestock seasonal movement",
+          "label": "Saisonale Wanderung von Weidetieren",
+          "labels": {
+            "de": "Saisonale Wanderung von Weidetieren",
+            "en": "Livestock seasonal movement"
+          },
           "parent": "jrc:G1X",
           "tier": 2,
           "selectable": true,
@@ -2638,7 +3574,11 @@
         },
         {
           "id": "jrc:G141",
-          "label": "Behirtung",
+          "label": "Behirtung von Weidetieren",
+          "labels": {
+            "de": "Behirtung von Weidetieren",
+            "en": "Shepherding of animals"
+          },
           "parent": "jrc:G14X",
           "tier": 3,
           "selectable": true,
@@ -2649,7 +3589,11 @@
         },
         {
           "id": "jrc:G142",
-          "label": "Without shepherd",
+          "label": "Wanderung ohne Hirtenbegleitung",
+          "labels": {
+            "de": "Wanderung ohne Hirtenbegleitung",
+            "en": "Without shepherd"
+          },
           "parent": "jrc:G14X",
           "tier": 3,
           "selectable": true,
@@ -2660,7 +3604,11 @@
         },
         {
           "id": "jrc:G15",
-          "label": "Grazing on crop residues",
+          "label": "Beweidung von Ernteresten",
+          "labels": {
+            "de": "Beweidung von Ernteresten",
+            "en": "Grazing on crop residues"
+          },
           "parent": "jrc:G1X",
           "tier": 2,
           "selectable": true,
@@ -2671,7 +3619,11 @@
         },
         {
           "id": "jrc:G16",
-          "label": "Rotational grazing",
+          "label": "Rotationsbeweidung",
+          "labels": {
+            "de": "Rotationsbeweidung",
+            "en": "Rotational grazing"
+          },
           "parent": "jrc:G1X",
           "tier": 2,
           "selectable": true,
@@ -2682,7 +3634,11 @@
         },
         {
           "id": "jrc:G17",
-          "label": "Commonage",
+          "label": "Gemeinschaftsweide",
+          "labels": {
+            "de": "Gemeinschaftsweide",
+            "en": "Commonage"
+          },
           "parent": "jrc:G1X",
           "tier": 2,
           "selectable": true,
@@ -2694,6 +3650,10 @@
         {
           "id": "jrc:G2X",
           "label": "Grünlandbewirtschaftung",
+          "labels": {
+            "de": "Grünlandbewirtschaftung",
+            "en": "Grassland management"
+          },
           "parent": "jrc:GX",
           "tier": 1,
           "selectable": true,
@@ -2704,7 +3664,11 @@
         },
         {
           "id": "jrc:G21",
-          "label": "Mahdverpflichtung",
+          "label": "Mahdverpflichtungen",
+          "labels": {
+            "de": "Mahdverpflichtungen",
+            "en": "Mowing obligations"
+          },
           "parent": "jrc:G2X",
           "tier": 2,
           "selectable": true,
@@ -2715,7 +3679,11 @@
         },
         {
           "id": "jrc:G22X",
-          "label": "Mowing restrictions (timing, number of cuts, etc.)",
+          "label": "Mahdbeschränkungen nach Zeitpunkt, Schnittzahl usw.",
+          "labels": {
+            "de": "Mahdbeschränkungen nach Zeitpunkt, Schnittzahl usw.",
+            "en": "Mowing restrictions (timing, number of cuts, etc.)"
+          },
           "parent": "jrc:G2X",
           "tier": 2,
           "selectable": true,
@@ -2727,7 +3695,11 @@
         },
         {
           "id": "jrc:G221",
-          "label": "Zeitliche Mahdbeschränkung",
+          "label": "Zeitliche Beschränkung der Mahd",
+          "labels": {
+            "de": "Zeitliche Beschränkung der Mahd",
+            "en": "Mowing restriction on timing"
+          },
           "parent": "jrc:G22X",
           "tier": 3,
           "selectable": true,
@@ -2739,7 +3711,11 @@
         },
         {
           "id": "jrc:G222",
-          "label": "Mowing restriction of number of cuts",
+          "label": "Begrenzung der Anzahl der Schnitte",
+          "labels": {
+            "de": "Begrenzung der Anzahl der Schnitte",
+            "en": "Mowing restriction of number of cuts"
+          },
           "parent": "jrc:G22X",
           "tier": 3,
           "selectable": true,
@@ -2750,7 +3726,11 @@
         },
         {
           "id": "jrc:G223",
-          "label": "Sonstige Mahdauflagen einschließlich Technik und Altgrasanteilen",
+          "label": "Sonstige Mahdbeschränkungen",
+          "labels": {
+            "de": "Sonstige Mahdbeschränkungen",
+            "en": "Other mowing restrictions"
+          },
           "parent": "jrc:G22X",
           "tier": 3,
           "selectable": true,
@@ -2762,7 +3742,11 @@
         },
         {
           "id": "jrc:G23",
-          "label": "Brache auf Grünland",
+          "label": "Stilllegung oder Nutzungsruhe von Grünland",
+          "labels": {
+            "de": "Stilllegung oder Nutzungsruhe von Grünland",
+            "en": "Idling/resting of grassland"
+          },
           "parent": "jrc:G2X",
           "tier": 2,
           "selectable": true,
@@ -2773,7 +3757,11 @@
         },
         {
           "id": "jrc:G24",
-          "label": "Grünlandnachsaat",
+          "label": "Nachsaat im Grünland",
+          "labels": {
+            "de": "Nachsaat im Grünland",
+            "en": "Reseeding on grasslands"
+          },
           "parent": "jrc:G2X",
           "tier": 2,
           "selectable": true,
@@ -2784,7 +3772,11 @@
         },
         {
           "id": "jrc:G25",
-          "label": "Ban of ploughing of grassland",
+          "label": "Pflugverbot auf Grünland",
+          "labels": {
+            "de": "Pflugverbot auf Grünland",
+            "en": "Ban of ploughing of grassland"
+          },
           "parent": "jrc:G2X",
           "tier": 2,
           "selectable": true,
@@ -2795,7 +3787,11 @@
         },
         {
           "id": "jrc:G26",
-          "label": "No conversion of grassland into other uses",
+          "label": "Verbot der Umwandlung von Grünland in andere Nutzungen",
+          "labels": {
+            "de": "Verbot der Umwandlung von Grünland in andere Nutzungen",
+            "en": "No conversion of grassland into other uses"
+          },
           "parent": "jrc:G2X",
           "tier": 2,
           "selectable": true,
@@ -2807,6 +3803,10 @@
         {
           "id": "jrc:G27",
           "label": "Umwandlung von Ackerland in Grünland",
+          "labels": {
+            "de": "Umwandlung von Ackerland in Grünland",
+            "en": "Conversion of arable land to grassland"
+          },
           "parent": "jrc:G2X",
           "tier": 2,
           "selectable": true,
@@ -2817,7 +3817,11 @@
         },
         {
           "id": "jrc:G28",
-          "label": "Ban or restriction on grazing, mowing or ploughing of grassland on limited areas of the field other than along watercourses",
+          "label": "Verbote oder Beschränkungen von Beweidung, Mahd oder Pflügen auf Grünlandteilflächen außerhalb von Gewässerrandbereichen",
+          "labels": {
+            "de": "Verbote oder Beschränkungen von Beweidung, Mahd oder Pflügen auf Grünlandteilflächen außerhalb von Gewässerrandbereichen",
+            "en": "Ban or restriction on grazing, mowing or ploughing of grassland on limited areas of the field other than along watercourses"
+          },
           "parent": "jrc:G2X",
           "tier": 2,
           "selectable": true,
@@ -2828,7 +3832,11 @@
         },
         {
           "id": "jrc:G29",
-          "label": "Mowing or grazing obligations on limited areas of the field other than along water courses",
+          "label": "Mahd- oder Beweidungsverpflichtungen auf Teilflächen außerhalb von Gewässerrandbereichen",
+          "labels": {
+            "de": "Mahd- oder Beweidungsverpflichtungen auf Teilflächen außerhalb von Gewässerrandbereichen",
+            "en": "Mowing or grazing obligations on limited areas of the field other than along water courses"
+          },
           "parent": "jrc:G2X",
           "tier": 2,
           "selectable": true,
@@ -2840,6 +3848,10 @@
         {
           "id": "jrc:AX",
           "label": "Tiere",
+          "labels": {
+            "de": "Tiere",
+            "en": "Animals"
+          },
           "parent": null,
           "tier": 0,
           "selectable": false,
@@ -2850,7 +3862,11 @@
         },
         {
           "id": "jrc:A8",
-          "label": "Viehbesatzvorgaben auf Betriebsebene",
+          "label": "Begrenzung der Tierbesatzdichte auf Betriebsebene",
+          "labels": {
+            "de": "Begrenzung der Tierbesatzdichte auf Betriebsebene",
+            "en": "Livestock density limits at farm level"
+          },
           "parent": "jrc:AX",
           "tier": 1,
           "selectable": true,
@@ -2861,7 +3877,11 @@
         },
         {
           "id": "jrc:A1X",
-          "label": "Improved livestock feeding strategies",
+          "label": "Verbesserte Fütterungsstrategien",
+          "labels": {
+            "de": "Verbesserte Fütterungsstrategien",
+            "en": "Improved livestock feeding strategies"
+          },
           "parent": "jrc:AX",
           "tier": 1,
           "selectable": true,
@@ -2872,7 +3892,11 @@
         },
         {
           "id": "jrc:A11",
-          "label": "Beschränkung des Silageeinsatzes",
+          "label": "Beschränkungen bei Silage",
+          "labels": {
+            "de": "Beschränkungen bei Silage",
+            "en": "Restrictions on silage"
+          },
           "parent": "jrc:A1X",
           "tier": 2,
           "selectable": true,
@@ -2883,7 +3907,11 @@
         },
         {
           "id": "jrc:A12X",
-          "label": "Feed from farm",
+          "label": "Futter aus dem eigenen Betrieb",
+          "labels": {
+            "de": "Futter aus dem eigenen Betrieb",
+            "en": "Feed from farm"
+          },
           "parent": "jrc:A1X",
           "tier": 2,
           "selectable": true,
@@ -2894,7 +3922,11 @@
         },
         {
           "id": "jrc:A121",
-          "label": "Feed from farm total",
+          "label": "Vollständige Futterversorgung aus dem eigenen Betrieb",
+          "labels": {
+            "de": "Vollständige Futterversorgung aus dem eigenen Betrieb",
+            "en": "Feed from farm total"
+          },
           "parent": "jrc:A12X",
           "tier": 3,
           "selectable": true,
@@ -2905,7 +3937,11 @@
         },
         {
           "id": "jrc:A122",
-          "label": "Feed from farm partial",
+          "label": "Teilweise Futterversorgung aus dem eigenen Betrieb",
+          "labels": {
+            "de": "Teilweise Futterversorgung aus dem eigenen Betrieb",
+            "en": "Feed from farm partial"
+          },
           "parent": "jrc:A12X",
           "tier": 3,
           "selectable": true,
@@ -2916,7 +3952,11 @@
         },
         {
           "id": "jrc:A13",
-          "label": "Improved access to water",
+          "label": "Verbesserter Zugang zu Wasser",
+          "labels": {
+            "de": "Verbesserter Zugang zu Wasser",
+            "en": "Improved access to water"
+          },
           "parent": "jrc:A1X",
           "tier": 2,
           "selectable": true,
@@ -2927,7 +3967,11 @@
         },
         {
           "id": "jrc:A14",
-          "label": "Feed additives",
+          "label": "Futtermittelzusatzstoffe",
+          "labels": {
+            "de": "Futtermittelzusatzstoffe",
+            "en": "Feed additives"
+          },
           "parent": "jrc:A1X",
           "tier": 2,
           "selectable": true,
@@ -2938,7 +3982,11 @@
         },
         {
           "id": "jrc:A15X",
-          "label": "Optimised feeding plans",
+          "label": "Optimierte Fütterungspläne",
+          "labels": {
+            "de": "Optimierte Fütterungspläne",
+            "en": "Optimised feeding plans"
+          },
           "parent": "jrc:A1X",
           "tier": 2,
           "selectable": true,
@@ -2949,7 +3997,11 @@
         },
         {
           "id": "jrc:A151",
-          "label": "Sufficient fibre intake",
+          "label": "Ausreichende Faseraufnahme",
+          "labels": {
+            "de": "Ausreichende Faseraufnahme",
+            "en": "Sufficient fibre intake"
+          },
           "parent": "jrc:A15X",
           "tier": 3,
           "selectable": true,
@@ -2960,7 +4012,11 @@
         },
         {
           "id": "jrc:A2X",
-          "label": "Animal trait selection programmes",
+          "label": "Zuchtprogramme zur Auswahl bestimmter Tiermerkmale",
+          "labels": {
+            "de": "Zuchtprogramme zur Auswahl bestimmter Tiermerkmale",
+            "en": "Animal trait selection programmes"
+          },
           "parent": "jrc:AX",
           "tier": 1,
           "selectable": true,
@@ -2972,7 +4028,11 @@
         },
         {
           "id": "jrc:A21",
-          "label": "Animal trait selection for GHG emission",
+          "label": "Zuchtmerkmale zur Verringerung von Treibhausgasemissionen",
+          "labels": {
+            "de": "Zuchtmerkmale zur Verringerung von Treibhausgasemissionen",
+            "en": "Animal trait selection for GHG emission"
+          },
           "parent": "jrc:A2X",
           "tier": 2,
           "selectable": true,
@@ -2984,7 +4044,11 @@
         },
         {
           "id": "jrc:A22",
-          "label": "Animal trait selection for diseases resistance",
+          "label": "Zuchtmerkmale für Krankheitsresistenz",
+          "labels": {
+            "de": "Zuchtmerkmale für Krankheitsresistenz",
+            "en": "Animal trait selection for diseases resistance"
+          },
           "parent": "jrc:A2X",
           "tier": 2,
           "selectable": true,
@@ -2995,7 +4059,11 @@
         },
         {
           "id": "jrc:A23",
-          "label": "Animal trait selection for longer lifespan",
+          "label": "Zuchtmerkmale für eine längere Lebensdauer",
+          "labels": {
+            "de": "Zuchtmerkmale für eine längere Lebensdauer",
+            "en": "Animal trait selection for longer lifespan"
+          },
           "parent": "jrc:A2X",
           "tier": 2,
           "selectable": true,
@@ -3006,7 +4074,11 @@
         },
         {
           "id": "jrc:A3X",
-          "label": "Biosecurity and hygiene measures and other measures to reduce anti-microbials use",
+          "label": "Biosicherheits-, Hygiene- und sonstige Maßnahmen zur Verringerung des Einsatzes antimikrobieller Mittel",
+          "labels": {
+            "de": "Biosicherheits-, Hygiene- und sonstige Maßnahmen zur Verringerung des Einsatzes antimikrobieller Mittel",
+            "en": "Biosecurity and hygiene measures and other measures to reduce anti-microbials use"
+          },
           "parent": "jrc:AX",
           "tier": 1,
           "selectable": true,
@@ -3017,7 +4089,11 @@
         },
         {
           "id": "jrc:A31",
-          "label": "Vaccination",
+          "label": "Impfung",
+          "labels": {
+            "de": "Impfung",
+            "en": "Vaccination"
+          },
           "parent": "jrc:A3X",
           "tier": 2,
           "selectable": true,
@@ -3028,7 +4104,11 @@
         },
         {
           "id": "jrc:A32",
-          "label": "Specific treatment plans",
+          "label": "Spezifische Behandlungspläne",
+          "labels": {
+            "de": "Spezifische Behandlungspläne",
+            "en": "Specific treatment plans"
+          },
           "parent": "jrc:A3X",
           "tier": 2,
           "selectable": true,
@@ -3039,7 +4119,11 @@
         },
         {
           "id": "jrc:A33",
-          "label": "Biosecurity and Hygiene measures",
+          "label": "Biosicherheits- und Hygienemaßnahmen",
+          "labels": {
+            "de": "Biosicherheits- und Hygienemaßnahmen",
+            "en": "Biosecurity and Hygiene measures"
+          },
           "parent": "jrc:A3X",
           "tier": 2,
           "selectable": true,
@@ -3050,7 +4134,11 @@
         },
         {
           "id": "jrc:A4X",
-          "label": "Suppression of painful practices",
+          "label": "Vermeidung schmerzhafter Praktiken",
+          "labels": {
+            "de": "Vermeidung schmerzhafter Praktiken",
+            "en": "Suppression of painful practices"
+          },
           "parent": "jrc:AX",
           "tier": 1,
           "selectable": true,
@@ -3061,7 +4149,11 @@
         },
         {
           "id": "jrc:A41",
-          "label": "Mutilation with appropriate pain-avoiding practices",
+          "label": "Verstümmelnde Eingriffe mit geeigneten schmerzvermeidenden Verfahren",
+          "labels": {
+            "de": "Verstümmelnde Eingriffe mit geeigneten schmerzvermeidenden Verfahren",
+            "en": "Mutilation with appropriate pain-avoiding practices"
+          },
           "parent": "jrc:A4X",
           "tier": 2,
           "selectable": true,
@@ -3072,7 +4164,11 @@
         },
         {
           "id": "jrc:A42",
-          "label": "No mutilation",
+          "label": "Verzicht auf verstümmelnde Eingriffe",
+          "labels": {
+            "de": "Verzicht auf verstümmelnde Eingriffe",
+            "en": "No mutilation"
+          },
           "parent": "jrc:A4X",
           "tier": 2,
           "selectable": true,
@@ -3083,7 +4179,11 @@
         },
         {
           "id": "jrc:A5X",
-          "label": "Improved housing conditions",
+          "label": "Verbesserte Haltungsbedingungen",
+          "labels": {
+            "de": "Verbesserte Haltungsbedingungen",
+            "en": "Improved housing conditions"
+          },
           "parent": "jrc:AX",
           "tier": 1,
           "selectable": true,
@@ -3094,7 +4194,11 @@
         },
         {
           "id": "jrc:A51",
-          "label": "Outdoor access for animals reared in stables",
+          "label": "Auslauf für im Stall gehaltene Tiere",
+          "labels": {
+            "de": "Auslauf für im Stall gehaltene Tiere",
+            "en": "Outdoor access for animals reared in stables"
+          },
           "parent": "jrc:A5X",
           "tier": 2,
           "selectable": true,
@@ -3105,7 +4209,11 @@
         },
         {
           "id": "jrc:A52",
-          "label": "Provision of enrichment materials",
+          "label": "Bereitstellung von Beschäftigungsmaterial",
+          "labels": {
+            "de": "Bereitstellung von Beschäftigungsmaterial",
+            "en": "Provision of enrichment materials"
+          },
           "parent": "jrc:A5X",
           "tier": 2,
           "selectable": true,
@@ -3116,7 +4224,11 @@
         },
         {
           "id": "jrc:A53",
-          "label": "Improved litter and indoor flooring",
+          "label": "Verbesserte Einstreu und Stallböden",
+          "labels": {
+            "de": "Verbesserte Einstreu und Stallböden",
+            "en": "Improved litter and indoor flooring"
+          },
           "parent": "jrc:A5X",
           "tier": 2,
           "selectable": true,
@@ -3127,7 +4239,11 @@
         },
         {
           "id": "jrc:A54",
-          "label": "Microclimate control",
+          "label": "Steuerung des Stallklimas",
+          "labels": {
+            "de": "Steuerung des Stallklimas",
+            "en": "Microclimate control"
+          },
           "parent": "jrc:A5X",
           "tier": 2,
           "selectable": true,
@@ -3138,7 +4254,11 @@
         },
         {
           "id": "jrc:A55",
-          "label": "Light management",
+          "label": "Lichtmanagement",
+          "labels": {
+            "de": "Lichtmanagement",
+            "en": "Light management"
+          },
           "parent": "jrc:A5X",
           "tier": 2,
           "selectable": true,
@@ -3149,7 +4269,11 @@
         },
         {
           "id": "jrc:A65X",
-          "label": "Group housing",
+          "label": "Gruppenhaltung",
+          "labels": {
+            "de": "Gruppenhaltung",
+            "en": "Group housing"
+          },
           "parent": "jrc:A5X",
           "tier": 2,
           "selectable": true,
@@ -3160,7 +4284,11 @@
         },
         {
           "id": "jrc:A561",
-          "label": "Removal of confinement",
+          "label": "Aufhebung von Käfig-, Anbinde- oder vergleichbar einschränkender Haltung",
+          "labels": {
+            "de": "Aufhebung von Käfig-, Anbinde- oder vergleichbar einschränkender Haltung",
+            "en": "Removal of confinement"
+          },
           "parent": "jrc:A65X",
           "tier": 3,
           "selectable": true,
@@ -3171,7 +4299,11 @@
         },
         {
           "id": "jrc:A562",
-          "label": "Prohibition of large groups over a certain threshold",
+          "label": "Verbot von Gruppen oberhalb einer bestimmten Größe",
+          "labels": {
+            "de": "Verbot von Gruppen oberhalb einer bestimmten Größe",
+            "en": "Prohibition of large groups over a certain threshold"
+          },
           "parent": "jrc:A65X",
           "tier": 3,
           "selectable": true,
@@ -3182,7 +4314,11 @@
         },
         {
           "id": "jrc:A57",
-          "label": "Monitoring and regular checking of the herd",
+          "label": "Überwachung und regelmäßige Kontrolle der Herde",
+          "labels": {
+            "de": "Überwachung und regelmäßige Kontrolle der Herde",
+            "en": "Monitoring and regular checking of the herd"
+          },
           "parent": "jrc:A5X",
           "tier": 2,
           "selectable": true,
@@ -3193,7 +4329,11 @@
         },
         {
           "id": "jrc:A58",
-          "label": "Improved space allowance per animal",
+          "label": "Verbessertes Platzangebot je Tier",
+          "labels": {
+            "de": "Verbessertes Platzangebot je Tier",
+            "en": "Improved space allowance per animal"
+          },
           "parent": "jrc:A5X",
           "tier": 2,
           "selectable": true,
@@ -3204,7 +4344,11 @@
         },
         {
           "id": "jrc:A59",
-          "label": "Provision of adequate shelter",
+          "label": "Bereitstellung angemessener Unterstände",
+          "labels": {
+            "de": "Bereitstellung angemessener Unterstände",
+            "en": "Provision of adequate shelter"
+          },
           "parent": "jrc:A5X",
           "tier": 2,
           "selectable": true,
@@ -3215,7 +4359,11 @@
         },
         {
           "id": "jrc:A6X",
-          "label": "Other animal welfare practices",
+          "label": "Sonstige Tierwohlpraktiken",
+          "labels": {
+            "de": "Sonstige Tierwohlpraktiken",
+            "en": "Other animal welfare practices"
+          },
           "parent": "jrc:AX",
           "tier": 1,
           "selectable": true,
@@ -3226,7 +4374,11 @@
         },
         {
           "id": "jrc:A7X",
-          "label": "Beekeeping",
+          "label": "Imkerei",
+          "labels": {
+            "de": "Imkerei",
+            "en": "Beekeeping"
+          },
           "parent": "jrc:AX",
           "tier": 1,
           "selectable": true,
@@ -3237,7 +4389,11 @@
         },
         {
           "id": "jrc:A71",
-          "label": "Reducing anti-microbial in beehives",
+          "label": "Verringerung antimikrobieller Mittel in Bienenstöcken",
+          "labels": {
+            "de": "Verringerung antimikrobieller Mittel in Bienenstöcken",
+            "en": "Reducing anti-microbial in beehives"
+          },
           "parent": "jrc:A7X",
           "tier": 2,
           "selectable": true,
@@ -3248,7 +4404,11 @@
         },
         {
           "id": "jrc:A72",
-          "label": "Creation/maintenance of beehives",
+          "label": "Anlage oder Erhaltung von Bienenstöcken",
+          "labels": {
+            "de": "Anlage oder Erhaltung von Bienenstöcken",
+            "en": "Creation/maintenance of beehives"
+          },
           "parent": "jrc:A7X",
           "tier": 2,
           "selectable": true,
@@ -3259,7 +4419,11 @@
         },
         {
           "id": "jrc:A73",
-          "label": "Rules on beehives transhumance",
+          "label": "Regeln zur Wanderimkerei",
+          "labels": {
+            "de": "Regeln zur Wanderimkerei",
+            "en": "Rules on beehives transhumance"
+          },
           "parent": "jrc:A7X",
           "tier": 2,
           "selectable": true,
@@ -3270,7 +4434,11 @@
         },
         {
           "id": "jrc:A74",
-          "label": "Restrictions on supplementary bee feeding",
+          "label": "Beschränkungen der Zufütterung von Bienen",
+          "labels": {
+            "de": "Beschränkungen der Zufütterung von Bienen",
+            "en": "Restrictions on supplementary bee feeding"
+          },
           "parent": "jrc:A7X",
           "tier": 2,
           "selectable": true,
@@ -3281,7 +4449,11 @@
         },
         {
           "id": "jrc:A75",
-          "label": "Other beehives management practices",
+          "label": "Sonstige Praktiken zur Bewirtschaftung von Bienenstöcken",
+          "labels": {
+            "de": "Sonstige Praktiken zur Bewirtschaftung von Bienenstöcken",
+            "en": "Other beehives management practices"
+          },
           "parent": "jrc:A7X",
           "tier": 2,
           "selectable": true,
@@ -3293,6 +4465,10 @@
         {
           "id": "jrc:ZX",
           "label": "Weitere Arten",
+          "labels": {
+            "de": "Weitere Arten",
+            "en": "Other species"
+          },
           "parent": null,
           "tier": 0,
           "selectable": false,
@@ -3303,7 +4479,11 @@
         },
         {
           "id": "jrc:Z1X",
-          "label": "Wildlife",
+          "label": "Wildlebende Tiere und Pflanzen",
+          "labels": {
+            "de": "Wildlebende Tiere und Pflanzen",
+            "en": "Wildlife"
+          },
           "parent": "jrc:ZX",
           "tier": 1,
           "selectable": true,
@@ -3314,7 +4494,11 @@
         },
         {
           "id": "jrc:Z11",
-          "label": "Measures related to wildlife nests/boxes",
+          "label": "Maßnahmen zu Nestern oder Nistkästen wildlebender Tiere",
+          "labels": {
+            "de": "Maßnahmen zu Nestern oder Nistkästen wildlebender Tiere",
+            "en": "Measures related to wildlife nests/boxes"
+          },
           "parent": "jrc:Z1X",
           "tier": 2,
           "selectable": true,
@@ -3325,7 +4509,11 @@
         },
         {
           "id": "jrc:Z12",
-          "label": "Measures to improve coexistence with large carnivores and other wildlife with potential to cause damage",
+          "label": "Maßnahmen zum Zusammenleben mit großen Beutegreifern und anderen potenziell schadenverursachenden Wildtieren",
+          "labels": {
+            "de": "Maßnahmen zum Zusammenleben mit großen Beutegreifern und anderen potenziell schadenverursachenden Wildtieren",
+            "en": "Measures to improve coexistence with large carnivores and other wildlife with potential to cause damage"
+          },
           "parent": "jrc:Z1X",
           "tier": 2,
           "selectable": true,
@@ -3336,7 +4524,11 @@
         },
         {
           "id": "jrc:Z13",
-          "label": "Measures against the spread of invasive species",
+          "label": "Maßnahmen gegen die Ausbreitung invasiver Arten",
+          "labels": {
+            "de": "Maßnahmen gegen die Ausbreitung invasiver Arten",
+            "en": "Measures against the spread of invasive species"
+          },
           "parent": "jrc:Z1X",
           "tier": 2,
           "selectable": true,
@@ -3347,7 +4539,11 @@
         },
         {
           "id": "jrc:Z14",
-          "label": "Ernteverzicht als Nahrungsangebot für Wildtiere",
+          "label": "Nicht abgeerntete Kulturen für Wildtiere",
+          "labels": {
+            "de": "Nicht abgeerntete Kulturen für Wildtiere",
+            "en": "Non-harvested crops for wildlife"
+          },
           "parent": "jrc:Z1X",
           "tier": 2,
           "selectable": true,
@@ -3358,7 +4554,11 @@
         },
         {
           "id": "jrc:Z15",
-          "label": "Overseeding for wildlife",
+          "label": "Erhöhte Aussaatstärke zugunsten von Wildtieren",
+          "labels": {
+            "de": "Erhöhte Aussaatstärke zugunsten von Wildtieren",
+            "en": "Overseeding for wildlife"
+          },
           "parent": "jrc:Z1X",
           "tier": 2,
           "selectable": true,
@@ -3369,7 +4569,11 @@
         },
         {
           "id": "jrc:Z16",
-          "label": "Zeitliche Bewirtschaftungsbeschränkungen zum Wildtierschutz",
+          "label": "Beschränkung saisonaler Arbeitszeiträume oder täglicher Arbeitszeiten für Wildtiere, ausgenommen Mahd",
+          "labels": {
+            "de": "Beschränkung saisonaler Arbeitszeiträume oder täglicher Arbeitszeiten für Wildtiere, ausgenommen Mahd",
+            "en": "Restriction of seasonal work periods or daily work hours (excluding mowing) for wildlife"
+          },
           "parent": "jrc:Z1X",
           "tier": 2,
           "selectable": true,
@@ -3381,7 +4585,11 @@
         },
         {
           "id": "jrc:Z17",
-          "label": "Interventions in Natura 2000 areas",
+          "label": "Maßnahmen in Natura-2000-Gebieten",
+          "labels": {
+            "de": "Maßnahmen in Natura-2000-Gebieten",
+            "en": "Interventions in Natura 2000 areas"
+          },
           "parent": "jrc:Z1X",
           "tier": 2,
           "selectable": true,
@@ -3392,7 +4600,11 @@
         },
         {
           "id": "jrc:Z18",
-          "label": "Sonstige gezielte Bewirtschaftungsmaßnahmen für Wildtiere",
+          "label": "Sonstige bislang nicht erfasste Maßnahmen für wildlebende Tiere und Pflanzen",
+          "labels": {
+            "de": "Sonstige bislang nicht erfasste Maßnahmen für wildlebende Tiere und Pflanzen",
+            "en": "Other interventions targeted to wildlife but not covered"
+          },
           "parent": "jrc:Z1X",
           "tier": 2,
           "selectable": true,
@@ -3403,7 +4615,11 @@
         },
         {
           "id": "jrc:Z2X",
-          "label": "Agrobiodiversity",
+          "label": "Agrobiodiversität",
+          "labels": {
+            "de": "Agrobiodiversität",
+            "en": "Agrobiodiversity"
+          },
           "parent": "jrc:ZX",
           "tier": 1,
           "selectable": true,
@@ -3414,7 +4630,11 @@
         },
         {
           "id": "jrc:Z21",
-          "label": "Erhalt seltener oder lokaler Kulturpflanzen",
+          "label": "Anbau seltener oder lokaler Kulturpflanzenarten",
+          "labels": {
+            "de": "Anbau seltener oder lokaler Kulturpflanzenarten",
+            "en": "Cultivation of rare/local crop species"
+          },
           "parent": "jrc:Z2X",
           "tier": 2,
           "selectable": true,
@@ -3425,7 +4645,11 @@
         },
         {
           "id": "jrc:Z22",
-          "label": "Conservation of rare/local livestock breeds",
+          "label": "Erhaltung seltener oder lokaler Nutztierrassen",
+          "labels": {
+            "de": "Erhaltung seltener oder lokaler Nutztierrassen",
+            "en": "Conservation of rare/local livestock breeds"
+          },
           "parent": "jrc:Z2X",
           "tier": 2,
           "selectable": true,
@@ -3436,7 +4660,11 @@
         },
         {
           "id": "jrc:Z23",
-          "label": "Erhalt wertvoller Grünlandarten",
+          "label": "Erhaltung wertvoller Grünlandarten",
+          "labels": {
+            "de": "Erhaltung wertvoller Grünlandarten",
+            "en": "Conservation of valuable grassland species"
+          },
           "parent": "jrc:Z2X",
           "tier": 2,
           "selectable": true,
@@ -3448,6 +4676,10 @@
         {
           "id": "jrc:WX",
           "label": "Wasser",
+          "labels": {
+            "de": "Wasser",
+            "en": "Water"
+          },
           "parent": null,
           "tier": 0,
           "selectable": false,
@@ -3458,7 +4690,11 @@
         },
         {
           "id": "jrc:W1X",
-          "label": "Water management",
+          "label": "Wassermanagement",
+          "labels": {
+            "de": "Wassermanagement",
+            "en": "Water management"
+          },
           "parent": "jrc:WX",
           "tier": 1,
           "selectable": true,
@@ -3469,7 +4705,11 @@
         },
         {
           "id": "jrc:W11",
-          "label": "Verzicht auf Pflanzenschutzmittel an Gewässern",
+          "label": "Pflanzenschutzmittelverbot entlang von Gewässern",
+          "labels": {
+            "de": "Pflanzenschutzmittelverbot entlang von Gewässern",
+            "en": "Ban of plant protection products along water courses"
+          },
           "parent": "jrc:W1X",
           "tier": 2,
           "selectable": true,
@@ -3480,7 +4720,11 @@
         },
         {
           "id": "jrc:W12X",
-          "label": "Ban on fertilisation along water courses",
+          "label": "Düngeverbot entlang von Gewässern",
+          "labels": {
+            "de": "Düngeverbot entlang von Gewässern",
+            "en": "Ban on fertilisation along water courses"
+          },
           "parent": "jrc:W1X",
           "tier": 2,
           "selectable": true,
@@ -3491,7 +4735,11 @@
         },
         {
           "id": "jrc:W121",
-          "label": "Ban on organic fertilisers along water courses",
+          "label": "Verbot organischer Düngemittel entlang von Gewässern",
+          "labels": {
+            "de": "Verbot organischer Düngemittel entlang von Gewässern",
+            "en": "Ban on organic fertilisers along water courses"
+          },
           "parent": "jrc:W12X",
           "tier": 3,
           "selectable": true,
@@ -3502,7 +4750,11 @@
         },
         {
           "id": "jrc:W122",
-          "label": "Ban on mineral fertilisers along water courses",
+          "label": "Verbot mineralischer Düngemittel entlang von Gewässern",
+          "labels": {
+            "de": "Verbot mineralischer Düngemittel entlang von Gewässern",
+            "en": "Ban on mineral fertilisers along water courses"
+          },
           "parent": "jrc:W12X",
           "tier": 3,
           "selectable": true,
@@ -3513,7 +4765,11 @@
         },
         {
           "id": "jrc:W123",
-          "label": "Ban on manure application along water courses",
+          "label": "Verbot der Ausbringung von Wirtschaftsdünger entlang von Gewässern",
+          "labels": {
+            "de": "Verbot der Ausbringung von Wirtschaftsdünger entlang von Gewässern",
+            "en": "Ban on manure application along water courses"
+          },
           "parent": "jrc:W12X",
           "tier": 3,
           "selectable": true,
@@ -3524,7 +4780,11 @@
         },
         {
           "id": "jrc:W124",
-          "label": "Ban on P fertilisers along water courses",
+          "label": "Verbot von Phosphordüngern entlang von Gewässern",
+          "labels": {
+            "de": "Verbot von Phosphordüngern entlang von Gewässern",
+            "en": "Ban on P fertilisers along water courses"
+          },
           "parent": "jrc:W12X",
           "tier": 3,
           "selectable": true,
@@ -3535,7 +4795,11 @@
         },
         {
           "id": "jrc:W125",
-          "label": "Ban on sewage sludge along water courses",
+          "label": "Verbot von Klärschlamm entlang von Gewässern",
+          "labels": {
+            "de": "Verbot von Klärschlamm entlang von Gewässern",
+            "en": "Ban on sewage sludge along water courses"
+          },
           "parent": "jrc:W12X",
           "tier": 3,
           "selectable": true,
@@ -3546,7 +4810,11 @@
         },
         {
           "id": "jrc:W126",
-          "label": "Ban on slurry along water courses",
+          "label": "Verbot von Gülle entlang von Gewässern",
+          "labels": {
+            "de": "Verbot von Gülle entlang von Gewässern",
+            "en": "Ban on slurry along water courses"
+          },
           "parent": "jrc:W12X",
           "tier": 3,
           "selectable": true,
@@ -3557,7 +4825,11 @@
         },
         {
           "id": "jrc:W127",
-          "label": "Interdictions for animals (fencing) along water courses",
+          "label": "Ausschluss von Tieren durch Einzäunung entlang von Gewässern",
+          "labels": {
+            "de": "Ausschluss von Tieren durch Einzäunung entlang von Gewässern",
+            "en": "Interdictions for animals (fencing) along water courses"
+          },
           "parent": "jrc:W12X",
           "tier": 3,
           "selectable": true,
@@ -3568,7 +4840,11 @@
         },
         {
           "id": "jrc:W13X",
-          "label": "Other bans, restrictions and obligations along watercourses, expect for fertilisers and plant protection products",
+          "label": "Sonstige Verbote, Beschränkungen und Verpflichtungen entlang von Gewässern außer für Düngemittel und Pflanzenschutzmittel",
+          "labels": {
+            "de": "Sonstige Verbote, Beschränkungen und Verpflichtungen entlang von Gewässern außer für Düngemittel und Pflanzenschutzmittel",
+            "en": "Other bans, restrictions and obligations along watercourses, expect for fertilisers and plant protection products"
+          },
           "parent": "jrc:W1X",
           "tier": 2,
           "selectable": true,
@@ -3580,7 +4856,11 @@
         },
         {
           "id": "jrc:W131",
-          "label": "Bans or restrictions of ploughing, grazing or mowing along water courses",
+          "label": "Verbote oder Beschränkungen von Pflügen, Beweidung oder Mahd entlang von Gewässern",
+          "labels": {
+            "de": "Verbote oder Beschränkungen von Pflügen, Beweidung oder Mahd entlang von Gewässern",
+            "en": "Bans or restrictions of ploughing, grazing or mowing along water courses"
+          },
           "parent": "jrc:W13X",
           "tier": 3,
           "selectable": true,
@@ -3592,7 +4872,11 @@
         },
         {
           "id": "jrc:W132",
-          "label": "Other restrictions along water courses",
+          "label": "Sonstige Beschränkungen entlang von Gewässern",
+          "labels": {
+            "de": "Sonstige Beschränkungen entlang von Gewässern",
+            "en": "Other restrictions along water courses"
+          },
           "parent": "jrc:W13X",
           "tier": 3,
           "selectable": true,
@@ -3603,7 +4887,11 @@
         },
         {
           "id": "jrc:W133",
-          "label": "Mowing obligations along watercourses",
+          "label": "Mahdverpflichtungen entlang von Gewässern",
+          "labels": {
+            "de": "Mahdverpflichtungen entlang von Gewässern",
+            "en": "Mowing obligations along watercourses"
+          },
           "parent": "jrc:W13X",
           "tier": 3,
           "selectable": true,
@@ -3614,7 +4902,11 @@
         },
         {
           "id": "jrc:W134",
-          "label": "Other obligations along watercourses",
+          "label": "Sonstige Verpflichtungen entlang von Gewässern",
+          "labels": {
+            "de": "Sonstige Verpflichtungen entlang von Gewässern",
+            "en": "Other obligations along watercourses"
+          },
           "parent": "jrc:W13X",
           "tier": 3,
           "selectable": true,
@@ -3625,7 +4917,11 @@
         },
         {
           "id": "jrc:W14X",
-          "label": "Bewässerung · Zwischengruppe",
+          "label": "Bewässerung · unbestätigte Zwischengruppe",
+          "labels": {
+            "de": "Bewässerung · unbestätigte Zwischengruppe",
+            "en": "Irrigation · unverified intermediate group"
+          },
           "parent": "jrc:W1X",
           "tier": 2,
           "selectable": false,
@@ -3636,7 +4932,11 @@
         },
         {
           "id": "jrc:W141",
-          "label": "No irrigation",
+          "label": "Keine Bewässerung",
+          "labels": {
+            "de": "Keine Bewässerung",
+            "en": "No irrigation"
+          },
           "parent": "jrc:W14X",
           "tier": 3,
           "selectable": true,
@@ -3647,7 +4947,11 @@
         },
         {
           "id": "jrc:W142",
-          "label": "Irrigation limitations in quantity and rates (% area irrigated and/or amount of water/ha/year)",
+          "label": "Begrenzung der Bewässerungsmenge oder des bewässerten Flächenanteils",
+          "labels": {
+            "de": "Begrenzung der Bewässerungsmenge oder des bewässerten Flächenanteils",
+            "en": "Irrigation limitations in quantity and rates (% area irrigated and/or amount of water/ha/year)"
+          },
           "parent": "jrc:W14X",
           "tier": 3,
           "selectable": true,
@@ -3658,7 +4962,11 @@
         },
         {
           "id": "jrc:W143",
-          "label": "Improve water efficiency measures",
+          "label": "Maßnahmen zur Verbesserung der Wassernutzungseffizienz",
+          "labels": {
+            "de": "Maßnahmen zur Verbesserung der Wassernutzungseffizienz",
+            "en": "Improve water efficiency measures"
+          },
           "parent": "jrc:W14X",
           "tier": 3,
           "selectable": true,
@@ -3669,7 +4977,11 @@
         },
         {
           "id": "jrc:W144",
-          "label": "Limitation in the use of Irrigation methods",
+          "label": "Beschränkung der eingesetzten Bewässerungsverfahren",
+          "labels": {
+            "de": "Beschränkung der eingesetzten Bewässerungsverfahren",
+            "en": "Limitation in the use of Irrigation methods"
+          },
           "parent": "jrc:W14X",
           "tier": 3,
           "selectable": true,
@@ -3680,7 +4992,11 @@
         },
         {
           "id": "jrc:W15X",
-          "label": "Infrastructure to store water",
+          "label": "Infrastruktur zur Wasserspeicherung",
+          "labels": {
+            "de": "Infrastruktur zur Wasserspeicherung",
+            "en": "Infrastructure to store water"
+          },
           "parent": "jrc:W1X",
           "tier": 2,
           "selectable": true,
@@ -3691,7 +5007,11 @@
         },
         {
           "id": "jrc:W151",
-          "label": "Systems to catch rainfall",
+          "label": "Systeme zum Auffangen von Regenwasser",
+          "labels": {
+            "de": "Systeme zum Auffangen von Regenwasser",
+            "en": "Systems to catch rainfall"
+          },
           "parent": "jrc:W15X",
           "tier": 3,
           "selectable": true,
@@ -3702,7 +5022,11 @@
         },
         {
           "id": "jrc:W152",
-          "label": "Infrastructure to store water from rivers and groundwater",
+          "label": "Infrastruktur zur Speicherung von Fluss- und Grundwasser",
+          "labels": {
+            "de": "Infrastruktur zur Speicherung von Fluss- und Grundwasser",
+            "en": "Infrastructure to store water from rivers and groundwater"
+          },
           "parent": "jrc:W15X",
           "tier": 3,
           "selectable": true,
@@ -3713,7 +5037,11 @@
         },
         {
           "id": "jrc:W153",
-          "label": "Temporary storage of floodwater on agricultural fields",
+          "label": "Vorübergehende Speicherung von Hochwasser auf landwirtschaftlichen Flächen",
+          "labels": {
+            "de": "Vorübergehende Speicherung von Hochwasser auf landwirtschaftlichen Flächen",
+            "en": "Temporary storage of floodwater on agricultural fields"
+          },
           "parent": "jrc:W15X",
           "tier": 3,
           "selectable": true,
@@ -3724,7 +5052,11 @@
         },
         {
           "id": "jrc:W16",
-          "label": "Sustainable water management on paddy rice fields (e.g. late drying up of paddy rice fields)",
+          "label": "Nachhaltiges Wassermanagement im Nassreisanbau, z. B. spätere Trockenlegung",
+          "labels": {
+            "de": "Nachhaltiges Wassermanagement im Nassreisanbau, z. B. spätere Trockenlegung",
+            "en": "Sustainable water management on paddy rice fields (e.g. late drying up of paddy rice fields)"
+          },
           "parent": "jrc:W1X",
           "tier": 2,
           "selectable": true,
@@ -3735,7 +5067,11 @@
         },
         {
           "id": "jrc:W17X",
-          "label": "Drainage",
+          "label": "Entwässerung",
+          "labels": {
+            "de": "Entwässerung",
+            "en": "Drainage"
+          },
           "parent": "jrc:W1X",
           "tier": 2,
           "selectable": true,
@@ -3746,7 +5082,11 @@
         },
         {
           "id": "jrc:W171",
-          "label": "Drainage ban",
+          "label": "Entwässerungsverbot",
+          "labels": {
+            "de": "Entwässerungsverbot",
+            "en": "Drainage ban"
+          },
           "parent": "jrc:W17X",
           "tier": 3,
           "selectable": true,
@@ -3757,7 +5097,11 @@
         },
         {
           "id": "jrc:W172",
-          "label": "Drainage restrictions",
+          "label": "Entwässerungsbeschränkungen",
+          "labels": {
+            "de": "Entwässerungsbeschränkungen",
+            "en": "Drainage restrictions"
+          },
           "parent": "jrc:W17X",
           "tier": 3,
           "selectable": true,
@@ -3768,7 +5112,11 @@
         },
         {
           "id": "jrc:W173",
-          "label": "Drainage maintenance",
+          "label": "Instandhaltung von Entwässerungsanlagen",
+          "labels": {
+            "de": "Instandhaltung von Entwässerungsanlagen",
+            "en": "Drainage maintenance"
+          },
           "parent": "jrc:W17X",
           "tier": 3,
           "selectable": true,
@@ -3779,7 +5127,11 @@
         },
         {
           "id": "jrc:W174",
-          "label": "Drainage installation",
+          "label": "Anlage von Entwässerungssystemen",
+          "labels": {
+            "de": "Anlage von Entwässerungssystemen",
+            "en": "Drainage installation"
+          },
           "parent": "jrc:W17X",
           "tier": 3,
           "selectable": true,
@@ -3790,7 +5142,11 @@
         },
         {
           "id": "jrc:BX",
-          "label": "Bioökonomie und Energie",
+          "label": "Bioökonomie, Energieeffizienz und Energieerzeugung",
+          "labels": {
+            "de": "Bioökonomie, Energieeffizienz und Energieerzeugung",
+            "en": "Bioeconomy, energy efficiency and production"
+          },
           "parent": null,
           "tier": 0,
           "selectable": false,
@@ -3801,7 +5157,11 @@
         },
         {
           "id": "jrc:B1X",
-          "label": "Bioeconomy",
+          "label": "Bioökonomie",
+          "labels": {
+            "de": "Bioökonomie",
+            "en": "Bioeconomy"
+          },
           "parent": "jrc:BX",
           "tier": 1,
           "selectable": true,
@@ -3812,7 +5172,11 @@
         },
         {
           "id": "jrc:B11",
-          "label": "Wood products",
+          "label": "Holzprodukte",
+          "labels": {
+            "de": "Holzprodukte",
+            "en": "Wood products"
+          },
           "parent": "jrc:B1X",
           "tier": 2,
           "selectable": true,
@@ -3823,7 +5187,11 @@
         },
         {
           "id": "jrc:B12",
-          "label": "Bioplastics",
+          "label": "Biokunststoffe",
+          "labels": {
+            "de": "Biokunststoffe",
+            "en": "Bioplastics"
+          },
           "parent": "jrc:B1X",
           "tier": 2,
           "selectable": true,
@@ -3834,7 +5202,11 @@
         },
         {
           "id": "jrc:B13",
-          "label": "Bio-based chemicals",
+          "label": "Biobasierte Chemikalien",
+          "labels": {
+            "de": "Biobasierte Chemikalien",
+            "en": "Bio-based chemicals"
+          },
           "parent": "jrc:B1X",
           "tier": 2,
           "selectable": true,
@@ -3845,7 +5217,11 @@
         },
         {
           "id": "jrc:B14",
-          "label": "Other (textiles etc.)",
+          "label": "Sonstige Produkte, z. B. Textilien",
+          "labels": {
+            "de": "Sonstige Produkte, z. B. Textilien",
+            "en": "Other (textiles etc.)"
+          },
           "parent": "jrc:B1X",
           "tier": 2,
           "selectable": true,
@@ -3856,7 +5232,11 @@
         },
         {
           "id": "jrc:B2X",
-          "label": "Renewable energy production",
+          "label": "Erzeugung erneuerbarer Energie",
+          "labels": {
+            "de": "Erzeugung erneuerbarer Energie",
+            "en": "Renewable energy production"
+          },
           "parent": "jrc:BX",
           "tier": 1,
           "selectable": true,
@@ -3867,7 +5247,11 @@
         },
         {
           "id": "jrc:B21X",
-          "label": "Biogas and biomethane",
+          "label": "Biogas und Biomethan",
+          "labels": {
+            "de": "Biogas und Biomethan",
+            "en": "Biogas and biomethane"
+          },
           "parent": "jrc:B2X",
           "tier": 2,
           "selectable": true,
@@ -3879,6 +5263,10 @@
         {
           "id": "jrc:B211",
           "label": "Biogas",
+          "labels": {
+            "de": "Biogas",
+            "en": "Biogas"
+          },
           "parent": "jrc:B21X",
           "tier": 3,
           "selectable": true,
@@ -3889,7 +5277,11 @@
         },
         {
           "id": "jrc:B212",
-          "label": "Biomethane",
+          "label": "Biomethan",
+          "labels": {
+            "de": "Biomethan",
+            "en": "Biomethane"
+          },
           "parent": "jrc:B21X",
           "tier": 3,
           "selectable": true,
@@ -3900,7 +5292,11 @@
         },
         {
           "id": "jrc:B22",
-          "label": "Wind energy",
+          "label": "Windenergie",
+          "labels": {
+            "de": "Windenergie",
+            "en": "Wind energy"
+          },
           "parent": "jrc:B2X",
           "tier": 2,
           "selectable": true,
@@ -3911,7 +5307,11 @@
         },
         {
           "id": "jrc:B23",
-          "label": "Solar energy",
+          "label": "Solarenergie",
+          "labels": {
+            "de": "Solarenergie",
+            "en": "Solar energy"
+          },
           "parent": "jrc:B2X",
           "tier": 2,
           "selectable": true,
@@ -3922,7 +5322,11 @@
         },
         {
           "id": "jrc:B24",
-          "label": "Other renewable energy productions",
+          "label": "Sonstige Erzeugung erneuerbarer Energie",
+          "labels": {
+            "de": "Sonstige Erzeugung erneuerbarer Energie",
+            "en": "Other renewable energy productions"
+          },
           "parent": "jrc:B2X",
           "tier": 2,
           "selectable": true,
@@ -3933,7 +5337,11 @@
         },
         {
           "id": "jrc:B3X",
-          "label": "Energy efficiency, GHG audits and eco design",
+          "label": "Energieeffizienz, Prüfung der Treibhausgasbilanz und Ökodesign",
+          "labels": {
+            "de": "Energieeffizienz, Prüfung der Treibhausgasbilanz und Ökodesign",
+            "en": "Energy efficiency, GHG audits and eco design"
+          },
           "parent": "jrc:BX",
           "tier": 1,
           "selectable": true,
@@ -3944,7 +5352,11 @@
         },
         {
           "id": "jrc:B31",
-          "label": "Measures to improve energy efficiency",
+          "label": "Maßnahmen zur Verbesserung der Energieeffizienz",
+          "labels": {
+            "de": "Maßnahmen zur Verbesserung der Energieeffizienz",
+            "en": "Measures to improve energy efficiency"
+          },
           "parent": "jrc:B3X",
           "tier": 2,
           "selectable": true,
@@ -3955,7 +5367,11 @@
         },
         {
           "id": "jrc:B32",
-          "label": "GHG audits and eco design",
+          "label": "Prüfung der Treibhausgasbilanz und Ökodesign",
+          "labels": {
+            "de": "Prüfung der Treibhausgasbilanz und Ökodesign",
+            "en": "GHG audits and eco design"
+          },
           "parent": "jrc:B3X",
           "tier": 2,
           "selectable": true,
@@ -3967,7 +5383,11 @@
         },
         {
           "id": "jrc:DX",
-          "label": "Diagnose und Bewirtschaftungspläne",
+          "label": "Diagnostik und Bewirtschaftungspläne",
+          "labels": {
+            "de": "Diagnostik und Bewirtschaftungspläne",
+            "en": "Diagnosis and Management plans"
+          },
           "parent": null,
           "tier": 0,
           "selectable": false,
@@ -3978,7 +5398,11 @@
         },
         {
           "id": "jrc:D1X",
-          "label": "Environmental and climate assessment",
+          "label": "Umwelt- und Klimabewertung",
+          "labels": {
+            "de": "Umwelt- und Klimabewertung",
+            "en": "Environmental and climate assessment"
+          },
           "parent": "jrc:DX",
           "tier": 1,
           "selectable": true,
@@ -3989,7 +5413,11 @@
         },
         {
           "id": "jrc:D11",
-          "label": "Environmental assessment",
+          "label": "Umweltbewertung",
+          "labels": {
+            "de": "Umweltbewertung",
+            "en": "Environmental assessment"
+          },
           "parent": "jrc:D1X",
           "tier": 2,
           "selectable": true,
@@ -4000,7 +5428,11 @@
         },
         {
           "id": "jrc:D12",
-          "label": "Climate risk assessment",
+          "label": "Klimarisikobewertung",
+          "labels": {
+            "de": "Klimarisikobewertung",
+            "en": "Climate risk assessment"
+          },
           "parent": "jrc:D1X",
           "tier": 2,
           "selectable": true,
@@ -4011,7 +5443,11 @@
         },
         {
           "id": "jrc:D13",
-          "label": "Soil sampling",
+          "label": "Bodenprobenahme",
+          "labels": {
+            "de": "Bodenprobenahme",
+            "en": "Soil sampling"
+          },
           "parent": "jrc:D1X",
           "tier": 2,
           "selectable": true,
@@ -4022,7 +5458,11 @@
         },
         {
           "id": "jrc:D2X",
-          "label": "Management plans",
+          "label": "Bewirtschaftungspläne",
+          "labels": {
+            "de": "Bewirtschaftungspläne",
+            "en": "Management plans"
+          },
           "parent": "jrc:DX",
           "tier": 1,
           "selectable": true,
@@ -4033,7 +5473,11 @@
         },
         {
           "id": "jrc:D21",
-          "label": "Nutrient management plans",
+          "label": "Nährstoffmanagementpläne",
+          "labels": {
+            "de": "Nährstoffmanagementpläne",
+            "en": "Nutrient management plans"
+          },
           "parent": "jrc:D2X",
           "tier": 2,
           "selectable": true,
@@ -4044,7 +5488,11 @@
         },
         {
           "id": "jrc:D22",
-          "label": "Pesticides management plans",
+          "label": "Pflanzenschutzmittelmanagementpläne",
+          "labels": {
+            "de": "Pflanzenschutzmittelmanagementpläne",
+            "en": "Pesticides management plans"
+          },
           "parent": "jrc:D2X",
           "tier": 2,
           "selectable": true,
@@ -4056,7 +5504,11 @@
         },
         {
           "id": "jrc:D23",
-          "label": "Water management plans",
+          "label": "Wassermanagementpläne",
+          "labels": {
+            "de": "Wassermanagementpläne",
+            "en": "Water management plans"
+          },
           "parent": "jrc:D2X",
           "tier": 2,
           "selectable": true,
@@ -4067,7 +5519,11 @@
         },
         {
           "id": "jrc:D24",
-          "label": "Biodiversity plan",
+          "label": "Biodiversitätsplan",
+          "labels": {
+            "de": "Biodiversitätsplan",
+            "en": "Biodiversity plan"
+          },
           "parent": "jrc:D2X",
           "tier": 2,
           "selectable": true,
@@ -4079,6 +5535,10 @@
         {
           "id": "jrc:EX",
           "label": "Präzisionslandwirtschaft",
+          "labels": {
+            "de": "Präzisionslandwirtschaft",
+            "en": "Precision agriculture"
+          },
           "parent": null,
           "tier": 0,
           "selectable": false,
@@ -4089,7 +5549,11 @@
         },
         {
           "id": "jrc:E1X",
-          "label": "Precision agriculture",
+          "label": "Präzisionslandwirtschaft",
+          "labels": {
+            "de": "Präzisionslandwirtschaft",
+            "en": "Precision agriculture"
+          },
           "parent": "jrc:EX",
           "tier": 1,
           "selectable": true,
@@ -4100,7 +5564,11 @@
         },
         {
           "id": "jrc:E11X",
-          "label": "Variable rate application technologies",
+          "label": "Technologien zur teilflächenspezifischen Ausbringung",
+          "labels": {
+            "de": "Technologien zur teilflächenspezifischen Ausbringung",
+            "en": "Variable rate application technologies"
+          },
           "parent": "jrc:E1X",
           "tier": 2,
           "selectable": true,
@@ -4111,7 +5579,11 @@
         },
         {
           "id": "jrc:E111",
-          "label": "Variable rate application technologies – fertilisers",
+          "label": "Teilflächenspezifische Ausbringung von Düngemitteln",
+          "labels": {
+            "de": "Teilflächenspezifische Ausbringung von Düngemitteln",
+            "en": "Variable rate application technologies – fertilisers"
+          },
           "parent": "jrc:E11X",
           "tier": 3,
           "selectable": true,
@@ -4122,7 +5594,11 @@
         },
         {
           "id": "jrc:E112",
-          "label": "Variable rate application technologies – pesticides",
+          "label": "Teilflächenspezifische Ausbringung von Pflanzenschutzmitteln",
+          "labels": {
+            "de": "Teilflächenspezifische Ausbringung von Pflanzenschutzmitteln",
+            "en": "Variable rate application technologies – pesticides"
+          },
           "parent": "jrc:E11X",
           "tier": 3,
           "selectable": true,
@@ -4133,7 +5609,11 @@
         },
         {
           "id": "jrc:E113",
-          "label": "Variable rate application technologies – water",
+          "label": "Teilflächenspezifische Bewässerung",
+          "labels": {
+            "de": "Teilflächenspezifische Bewässerung",
+            "en": "Variable rate application technologies – water"
+          },
           "parent": "jrc:E11X",
           "tier": 3,
           "selectable": true,
@@ -4144,7 +5624,11 @@
         },
         {
           "id": "jrc:E12",
-          "label": "Auto-steer",
+          "label": "Automatische Lenksysteme",
+          "labels": {
+            "de": "Automatische Lenksysteme",
+            "en": "Auto-steer"
+          },
           "parent": "jrc:E1X",
           "tier": 2,
           "selectable": true,
@@ -4155,7 +5639,11 @@
         },
         {
           "id": "jrc:E13",
-          "label": "Soil moisture sensing",
+          "label": "Bodenfeuchtemessung",
+          "labels": {
+            "de": "Bodenfeuchtemessung",
+            "en": "Soil moisture sensing"
+          },
           "parent": "jrc:E1X",
           "tier": 2,
           "selectable": true,
@@ -4166,7 +5654,11 @@
         },
         {
           "id": "jrc:E14",
-          "label": "Soil mapping",
+          "label": "Bodenkartierung",
+          "labels": {
+            "de": "Bodenkartierung",
+            "en": "Soil mapping"
+          },
           "parent": "jrc:E1X",
           "tier": 2,
           "selectable": true,
@@ -4178,7 +5670,11 @@
         },
         {
           "id": "jrc:E15",
-          "label": "Other precision agriculture practices",
+          "label": "Sonstige Praktiken der Präzisionslandwirtschaft",
+          "labels": {
+            "de": "Sonstige Praktiken der Präzisionslandwirtschaft",
+            "en": "Other precision agriculture practices"
+          },
           "parent": "jrc:E1X",
           "tier": 2,
           "selectable": true,
@@ -4190,6 +5686,10 @@
         {
           "id": "jrc:CX",
           "label": "Zertifizierungssysteme",
+          "labels": {
+            "de": "Zertifizierungssysteme",
+            "en": "Certification schemes"
+          },
           "parent": null,
           "tier": 0,
           "selectable": false,
@@ -4200,7 +5700,11 @@
         },
         {
           "id": "jrc:C1",
-          "label": "Certification schemes",
+          "label": "Zertifizierungssysteme",
+          "labels": {
+            "de": "Zertifizierungssysteme",
+            "en": "Certification schemes"
+          },
           "parent": "jrc:CX",
           "tier": 1,
           "selectable": true,
@@ -4212,6 +5716,10 @@
         {
           "id": "jrc:section-organic",
           "label": "Ökologischer Landbau",
+          "labels": {
+            "de": "Ökologischer Landbau",
+            "en": "Organic farming"
+          },
           "parent": null,
           "tier": 0,
           "selectable": false,
@@ -4223,6 +5731,10 @@
         {
           "id": "jrc:O1X",
           "label": "Ökologischer Landbau",
+          "labels": {
+            "de": "Ökologischer Landbau",
+            "en": "Organic farming"
+          },
           "parent": "jrc:section-organic",
           "tier": 1,
           "selectable": true,
@@ -4234,7 +5746,11 @@
         },
         {
           "id": "jrc:O11",
-          "label": "Maintenance of Organic farming practices",
+          "label": "Beibehaltung des ökologischen Landbaus",
+          "labels": {
+            "de": "Beibehaltung des ökologischen Landbaus",
+            "en": "Maintenance of Organic farming practices"
+          },
           "parent": "jrc:O1X",
           "tier": 2,
           "selectable": true,
@@ -4245,7 +5761,11 @@
         },
         {
           "id": "jrc:012",
-          "label": "Conversion to organic farming practices",
+          "label": "Umstellung auf ökologischen Landbau",
+          "labels": {
+            "de": "Umstellung auf ökologischen Landbau",
+            "en": "Conversion to organic farming practices"
+          },
           "parent": "jrc:O1X",
           "tier": 2,
           "selectable": true,
@@ -4256,7 +5776,11 @@
         },
         {
           "id": "jrc:section-low-input",
-          "label": "Extensive Systeme",
+          "label": "Systeme mit geringem Betriebsmittelzukauf",
+          "labels": {
+            "de": "Systeme mit geringem Betriebsmittelzukauf",
+            "en": "Low input systems"
+          },
           "parent": null,
           "tier": 0,
           "selectable": false,
@@ -4267,7 +5791,11 @@
         },
         {
           "id": "jrc:L1",
-          "label": "Low input systems",
+          "label": "Systeme mit geringem Betriebsmittelzukauf",
+          "labels": {
+            "de": "Systeme mit geringem Betriebsmittelzukauf",
+            "en": "Low input systems"
+          },
           "parent": "jrc:section-low-input",
           "tier": 1,
           "selectable": true,
@@ -4279,6 +5807,10 @@
         {
           "id": "jrc:TX",
           "label": "Schulung",
+          "labels": {
+            "de": "Schulung",
+            "en": "Training"
+          },
           "parent": null,
           "tier": 0,
           "selectable": false,
@@ -4289,7 +5821,11 @@
         },
         {
           "id": "jrc:T1",
-          "label": "Training",
+          "label": "Schulung",
+          "labels": {
+            "de": "Schulung",
+            "en": "Training"
+          },
           "parent": "jrc:TX",
           "tier": 1,
           "selectable": true,

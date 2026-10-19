@@ -10,6 +10,7 @@ import * as locator from '../../web/js/detail-locator.js';
 import * as classificationConfig from '../../web/js/classification-model.js';
 import * as factSegments from '../../web/js/fact-segments.js';
 import * as csv from '../../web/js/csv-export.js';
+import * as taxonomyLabels from '../../web/js/taxonomy-labels.js';
 
 export async function createFilterHarness({baseURL = null, catalogue = null, storage = new Map(), initialHash = '#measures'} = {}) {
   const localSource = fs.readFileSync(new URL('../../web/js/app.js', import.meta.url), 'utf8');
@@ -62,7 +63,7 @@ export async function createFilterHarness({baseURL = null, catalogue = null, sto
   const browserLocation = {hash: initialHash};
   let actualInput;
   const context = vm.createContext({hierarchyGlyph,TaxonomyDialog:TaxonomyDialogFixture,
-    ...model, ...locator, ...classificationConfig, ...factSegments, ...csv, h: model.escapeHTML, URL:FixtureURL, URLSearchParams, Blob, console,
+    ...model, ...locator, ...classificationConfig, ...factSegments, ...csv, ...taxonomyLabels, h: model.escapeHTML, URL:FixtureURL, URLSearchParams, Blob, console,
     localStorage: {getItem(key) {return storage.get(key) ?? null;},setItem(key,value) {storage.set(key,String(value));}},
     setTimeout() {return 1;}, clearTimeout() {}, requestAnimationFrame() {},
     matchMedia() {return {matches: true};},

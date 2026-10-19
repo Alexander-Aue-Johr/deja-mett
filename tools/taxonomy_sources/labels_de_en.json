@@ -1,0 +1,3558 @@
+{
+  "schema_version": "1.0",
+  "languages": [
+    "de",
+    "en"
+  ],
+  "origin": "local_editorial_translations",
+  "official_translation": false,
+  "note": "Vollständige, lokal gepflegte deutsche und englische Anzeigelabels. Deutsche Übersetzungen sind keine amtlichen Bezeichnungen. Englische Labels behalten den bereitgestellten Quellenwortlaut bei, außer bei ausdrücklich dokumentierten Übersetzungen deutscher Quellfragmente sowie redaktionellen Wurzel-, Ordnungs- und unbestätigten Zwischenknoten. original_label und englische Originalbeschreibungen werden nicht ersetzt. Codes, Namensräume, Beziehungen und Maßnahmenzuordnungen werden nicht aus Übersetzungen abgeleitet.",
+  "schemes": {
+    "capri": {
+      "de": "CAPRI – Modellkategorien",
+      "en": "CAPRI – Model categories"
+    },
+    "jrc": {
+      "de": "JRC – Landwirtschaftliche Praktiken",
+      "en": "JRC – Farming practices"
+    },
+    "jrc_csp": {
+      "de": "JRC-CSP – Flächen- und Tierkategorien",
+      "en": "JRC-CSP – Land and livestock categories"
+    }
+  },
+  "entries": {
+    "capri:root": {
+      "de": "CAPRI – Modellkategorien",
+      "en": "CAPRI – Model categories"
+    },
+    "capri:table:regio_row": {
+      "de": "REGIO-Zeilen",
+      "en": "REGIO rows"
+    },
+    "capri:regio_row:TOTL": {
+      "de": "Gebietsfläche",
+      "en": "Territorial area"
+    },
+    "capri:regio_row:FORE": {
+      "de": "Waldfläche",
+      "en": "Forest land"
+    },
+    "capri:regio_row:AGRI": {
+      "de": "Landwirtschaftlich genutzte Fläche",
+      "en": "Utilized agricultural area"
+    },
+    "capri:regio_row:GARD": {
+      "de": "Private Gärten",
+      "en": "Private gardens"
+    },
+    "capri:regio_row:GRAS": {
+      "de": "Dauergrünland",
+      "en": "Permanent grassland"
+    },
+    "capri:regio_row:PERM": {
+      "de": "Dauerkulturen",
+      "en": "Permanent crops"
+    },
+    "capri:regio_row:VINE": {
+      "de": "Rebflächen",
+      "en": "Vineyards"
+    },
+    "capri:regio_row:OLIV": {
+      "de": "Olivenplantagen",
+      "en": "Olive plantations"
+    },
+    "capri:regio_row:ARAB": {
+      "de": "Ackerland",
+      "en": "Arable land"
+    },
+    "capri:regio_row:GREF": {
+      "de": "Grünfutter auf Ackerland",
+      "en": "Green fodder on arable land"
+    },
+    "capri:regio_row:CERE": {
+      "de": "Getreide einschließlich Reis",
+      "en": "Cereals (including rice)"
+    },
+    "capri:regio_row:WHEA": {
+      "de": "Weichweizen, Hartweizen und Dinkel",
+      "en": "Soft and durum wheat and spelt"
+    },
+    "capri:regio_row:BARL": {
+      "de": "Gerste",
+      "en": "Barley"
+    },
+    "capri:regio_row:MAIZ": {
+      "de": "Körnermais",
+      "en": "Grain maize"
+    },
+    "capri:regio_row:RICE": {
+      "de": "Reis",
+      "en": "Rice"
+    },
+    "capri:regio_row:POTA": {
+      "de": "Kartoffeln",
+      "en": "Potatoes"
+    },
+    "capri:regio_row:SUGA": {
+      "de": "Zuckerrüben",
+      "en": "Sugar beet"
+    },
+    "capri:regio_row:OILS": {
+      "de": "Ölsaaten insgesamt",
+      "en": "Oilseeds (total)"
+    },
+    "capri:regio_row:RAPE": {
+      "de": "Raps",
+      "en": "Rape"
+    },
+    "capri:regio_row:SUNF": {
+      "de": "Sonnenblumen",
+      "en": "Sunflower"
+    },
+    "capri:regio_row:TOBA": {
+      "de": "Tabak",
+      "en": "Tobacco"
+    },
+    "capri:regio_row:MAIF": {
+      "de": "Futtermais",
+      "en": "Fodder maize"
+    },
+    "capri:regio_row:CATT": {
+      "de": "Rinder insgesamt",
+      "en": "Cattle (total)"
+    },
+    "capri:regio_row:COWT": {
+      "de": "Kühe insgesamt",
+      "en": "Cows (total)"
+    },
+    "capri:regio_row:DCOW": {
+      "de": "Milchkühe",
+      "en": "Dairy cows"
+    },
+    "capri:regio_row:CALV": {
+      "de": "Sonstige Kühe",
+      "en": "Other cows"
+    },
+    "capri:regio_row:CAT1": {
+      "de": "Rinder unter einem Jahr insgesamt",
+      "en": "Total cattle under one year"
+    },
+    "capri:regio_row:CALF": {
+      "de": "Schlachtkälber",
+      "en": "Slaughter calves"
+    },
+    "capri:regio_row:CABM": {
+      "de": "Männliche Zuchtkälber unter einem Jahr",
+      "en": "Male breeding calves (<1 year)"
+    },
+    "capri:regio_row:CABF": {
+      "de": "Weibliche Zuchtkälber unter einem Jahr",
+      "en": "Female breeding calves (<1 year)"
+    },
+    "capri:regio_row:BUL2": {
+      "de": "Männliche Rinder von einem bis zwei Jahren",
+      "en": "Male cattle (1-2 years)"
+    },
+    "capri:regio_row:H2SL": {
+      "de": "Schlachtfärsen von einem bis zwei Jahren",
+      "en": "Slaughter heifers (1-2 years)"
+    },
+    "capri:regio_row:H2BR": {
+      "de": "Weibliche Rinder von einem bis zwei Jahren",
+      "en": "Female cattle (1-2 years)"
+    },
+    "capri:regio_row:BUL3": {
+      "de": "Männliche Rinder ab zwei Jahren",
+      "en": "Male cattle (2 years and above)"
+    },
+    "capri:regio_row:H3SL": {
+      "de": "Schlachtfärsen ab zwei Jahren",
+      "en": "Slaughter heifers (2 years and above)"
+    },
+    "capri:regio_row:H3BR": {
+      "de": "Zuchtfärsen",
+      "en": "Breeding heifers"
+    },
+    "capri:regio_row:BUFF": {
+      "de": "Büffel insgesamt",
+      "en": "Total buffaloes"
+    },
+    "capri:regio_row:PIGS": {
+      "de": "Schweine insgesamt",
+      "en": "Total pigs (total)"
+    },
+    "capri:regio_row:PIG1": {
+      "de": "Ferkel unter 20 kg",
+      "en": "Piglets under 20 kg"
+    },
+    "capri:regio_row:PIG2": {
+      "de": "Ferkel über 20 kg und unter 50 kg",
+      "en": "Piglets under 50 kg and over 20 kg"
+    },
+    "capri:regio_row:PIG3": {
+      "de": "Mastschweine über 50 kg",
+      "en": "Fattening pigs over 50 kg"
+    },
+    "capri:regio_row:BOAR": {
+      "de": "Zuchteber",
+      "en": "Breeding boars"
+    },
+    "capri:regio_row:SOW2": {
+      "de": "Zuchtsauen insgesamt",
+      "en": "Total breeding sows"
+    },
+    "capri:regio_row:SOW1": {
+      "de": "Sauen, die bereits geferkelt haben",
+      "en": "Sows having farrowed"
+    },
+    "capri:regio_row:GILT": {
+      "de": "Jungsauen nach dem ersten Abferkeln",
+      "en": "Gilts having farrowed for the first time"
+    },
+    "capri:regio_row:SOWM": {
+      "de": "Sauen, die noch nicht geferkelt haben",
+      "en": "Maiden sows"
+    },
+    "capri:regio_row:GILM": {
+      "de": "Jungsauen, die noch nicht geferkelt haben",
+      "en": "Maiden gilts"
+    },
+    "capri:regio_row:SHEP": {
+      "de": "Schafe insgesamt",
+      "en": "Sheep total)"
+    },
+    "capri:regio_row:GOAT": {
+      "de": "Ziegen insgesamt",
+      "en": "Goats (total)"
+    },
+    "capri:regio_row:EUQI": {
+      "de": "Equiden insgesamt",
+      "en": "Equidae (total)"
+    },
+    "capri:regio_row:POUL": {
+      "de": "Geflügel insgesamt",
+      "en": "Poultry (total)"
+    },
+    "capri:regio_row:OUTP": {
+      "de": "Endproduktion",
+      "en": "Final production"
+    },
+    "capri:regio_row:CROP": {
+      "de": "Pflanzliche Erzeugung insgesamt",
+      "en": "Total crops production"
+    },
+    "capri:regio_row:DWHE": {
+      "de": "Hartweizen",
+      "en": "Durum wheat"
+    },
+    "capri:regio_row:PULS": {
+      "de": "Hülsenfrüchte",
+      "en": "Pulses"
+    },
+    "capri:regio_row:ROOT": {
+      "de": "Wurzel- und Knollenfrüchte",
+      "en": "Roots and tubers"
+    },
+    "capri:regio_row:INDU": {
+      "de": "Industriepflanzen",
+      "en": "Industrial crops"
+    },
+    "capri:regio_row:TEXT": {
+      "de": "Textilfaserpflanzen",
+      "en": "Textile fibre plants"
+    },
+    "capri:regio_row:HOPS": {
+      "de": "Hopfen",
+      "en": "Hops"
+    },
+    "capri:regio_row:VEGE": {
+      "de": "Frischgemüse",
+      "en": "Fresh vegetables"
+    },
+    "capri:regio_row:TOMA": {
+      "de": "Tomaten",
+      "en": "Tomatoes"
+    },
+    "capri:regio_row:CAUL": {
+      "de": "Blumenkohl",
+      "en": "Cauliflowers"
+    },
+    "capri:regio_row:FRUI": {
+      "de": "Frischobst",
+      "en": "Fresh fruit"
+    },
+    "capri:regio_row:APPL": {
+      "de": "Äpfel",
+      "en": "Apples"
+    },
+    "capri:regio_row:PEAR": {
+      "de": "Birnen",
+      "en": "Pears"
+    },
+    "capri:regio_row:PEAC": {
+      "de": "Pfirsiche",
+      "en": "Peaches"
+    },
+    "capri:regio_row:CITR": {
+      "de": "Zitrusfrüchte insgesamt",
+      "en": "Citrus fruit (total)"
+    },
+    "capri:regio_row:ORAN": {
+      "de": "Orangen",
+      "en": "Oranges"
+    },
+    "capri:regio_row:LEMN": {
+      "de": "Zitronen",
+      "en": "Lemons"
+    },
+    "capri:regio_row:MAND": {
+      "de": "Mandarinen",
+      "en": "Mandarins"
+    },
+    "capri:regio_row:GRAP": {
+      "de": "Tafeltrauben",
+      "en": "Table grapes"
+    },
+    "capri:regio_row:WINE": {
+      "de": "Wein",
+      "en": "Wine"
+    },
+    "capri:regio_row:TABO": {
+      "de": "Tafeloliven",
+      "en": "Table olives"
+    },
+    "capri:regio_row:OLIO": {
+      "de": "Olivenöl",
+      "en": "Olive oil"
+    },
+    "capri:regio_row:NURS": {
+      "de": "Baumschulpflanzen",
+      "en": "Nursery plants"
+    },
+    "capri:regio_row:FLOW": {
+      "de": "Blumen und Zierpflanzen",
+      "en": "Flowers and ornamental plants"
+    },
+    "capri:regio_row:OCRO": {
+      "de": "Sonstige Kulturpflanzen",
+      "en": "Other crops"
+    },
+    "capri:regio_row:ANIT": {
+      "de": "Tierische Erzeugung insgesamt",
+      "en": "Total animal production"
+    },
+    "capri:regio_row:ANIM": {
+      "de": "Tiere",
+      "en": "Animal"
+    },
+    "capri:regio_row:SHGO": {
+      "de": "Schafe und Ziegen",
+      "en": "Sheep and goats"
+    },
+    "capri:regio_row:ANIP": {
+      "de": "Tierische Erzeugnisse",
+      "en": "Animal products"
+    },
+    "capri:regio_row:MILK": {
+      "de": "Milch",
+      "en": "Milk"
+    },
+    "capri:regio_row:EGGS": {
+      "de": "Eier",
+      "en": "Eggs"
+    },
+    "capri:regio_row:INPU": {
+      "de": "Vorleistungen insgesamt",
+      "en": "Intermediate consumption (total)"
+    },
+    "capri:regio_row:FEED": {
+      "de": "Futtermittel",
+      "en": "Animal feedingstuffs"
+    },
+    "capri:regio_row:FDGR": {
+      "de": "Mischfuttermittel für Weidetiere",
+      "en": "Animal compounds for grazing livestock"
+    },
+    "capri:regio_row:FDPI": {
+      "de": "Mischfuttermittel für Schweine",
+      "en": "Animal compounds for pigs"
+    },
+    "capri:regio_row:FDPO": {
+      "de": "Mischfuttermittel für Geflügel",
+      "en": "Animal compounds for poultry"
+    },
+    "capri:regio_row:FODD": {
+      "de": "Einzelfuttermittel",
+      "en": "Straight feedingstuffs"
+    },
+    "capri:regio_row:FERT": {
+      "de": "Düngemittel und Bodenverbesserungsmittel",
+      "en": "Fertilizers and enrichments"
+    },
+    "capri:regio_row:ENER": {
+      "de": "Energie und Schmierstoffe",
+      "en": "Energy and lubricants"
+    },
+    "capri:regio_row:INPO": {
+      "de": "Sonstige Vorleistungen",
+      "en": "Other inputs"
+    },
+    "capri:regio_row:GVAM": {
+      "de": "Bruttowertschöpfung zu Marktpreisen",
+      "en": "Gross value added at market prices"
+    },
+    "capri:regio_row:SUBS": {
+      "de": "Subventionen",
+      "en": "Subsidies"
+    },
+    "capri:regio_row:TAXS": {
+      "de": "Produktionsbezogene Steuern einschließlich Mehrwertsteuersaldo",
+      "en": "Taxes linked to production (including VAT balance)"
+    },
+    "capri:regio_row:GVAF": {
+      "de": "Bruttowertschöpfung zu Faktorkosten",
+      "en": "Gross value added at factor costs"
+    },
+    "capri:regio_row:DEPM": {
+      "de": "Abschreibungen",
+      "en": "Depreciation"
+    },
+    "capri:regio_row:LABO": {
+      "de": "Arbeitnehmerentgelt einschließlich Sozialversicherungsbeiträgen",
+      "en": "Compensation and social security contributions of employees"
+    },
+    "capri:regio_row:RENT": {
+      "de": "Pachten und sonstige Zahlungen",
+      "en": "Rent and other payments"
+    },
+    "capri:regio_row:INTE": {
+      "de": "Zinsen",
+      "en": "Interests"
+    },
+    "capri:regio_row:GFCF": {
+      "de": "Bruttoanlageinvestitionen insgesamt",
+      "en": "Total of gross fixed capital formation"
+    },
+    "capri:regio_row:BUIL": {
+      "de": "Gebäude und sonstige bauliche Anlagen",
+      "en": "Buildings and other structures"
+    },
+    "capri:regio_row:MACH": {
+      "de": "Fahrzeuge und Maschinen",
+      "en": "Transport equipment and machinery"
+    },
+    "capri:regio_row:GFCO": {
+      "de": "Sonstige Bruttoanlageinvestitionen",
+      "en": "Other gross fixed capital formation"
+    },
+    "capri:table:regio_column": {
+      "de": "REGIO-Spalten",
+      "en": "REGIO columns"
+    },
+    "capri:regio_column:LEVL": {
+      "de": "Tierbestand, Fläche oder Personenzahl",
+      "en": "Herd size / Area / # of persons"
+    },
+    "capri:regio_column:LSUN": {
+      "de": "Großvieheinheiten",
+      "en": "Live stock units"
+    },
+    "capri:regio_column:PROP": {
+      "de": "Physische Produktionsmenge",
+      "en": "Physical production"
+    },
+    "capri:regio_column:YILD": {
+      "de": "Ertrag",
+      "en": "Yield"
+    },
+    "capri:regio_column:VALE": {
+      "de": "Position der landwirtschaftlichen Gesamtrechnung in ECU",
+      "en": "EAA position in ECU"
+    },
+    "capri:regio_column:VALN": {
+      "de": "Position der landwirtschaftlichen Gesamtrechnung in Landeswährung",
+      "en": "EAA position in NC"
+    },
+    "capri:table:spel_activity": {
+      "de": "Zuordnung zwischen CAPRI und REGIO",
+      "en": "Connection between CAPRI and REGIO"
+    },
+    "capri:spel_activity:SWHE": {
+      "de": "Weichweizen",
+      "en": "Soft wheat"
+    },
+    "capri:spel_activity:DWHE": {
+      "de": "Hartweizen",
+      "en": "Durum wheat"
+    },
+    "capri:spel_activity:RYE": {
+      "de": "Roggen",
+      "en": "Rye"
+    },
+    "capri:spel_activity:BARL": {
+      "de": "Gerste",
+      "en": "Barley"
+    },
+    "capri:spel_activity:OATS": {
+      "de": "Hafer",
+      "en": "Oats"
+    },
+    "capri:spel_activity:MAIZ": {
+      "de": "Mais",
+      "en": "Maize"
+    },
+    "capri:spel_activity:PARI": {
+      "de": "Rohreis",
+      "en": "Paddy rice"
+    },
+    "capri:spel_activity:OCER": {
+      "de": "Sonstiges Getreide ohne Reis",
+      "en": "Other cereals (excl. rice)"
+    },
+    "capri:spel_activity:POTA": {
+      "de": "Kartoffeln",
+      "en": "Potatoes"
+    },
+    "capri:spel_activity:SUGB": {
+      "de": "Zuckerrüben",
+      "en": "Sugar beet"
+    },
+    "capri:spel_activity:PULS": {
+      "de": "Hülsenfrüchte",
+      "en": "Pulses"
+    },
+    "capri:spel_activity:RAPE": {
+      "de": "Raps und Rübsen",
+      "en": "Rape and turnip rape"
+    },
+    "capri:spel_activity:SUNF": {
+      "de": "Sonnenblumenkerne",
+      "en": "Sunflower seed"
+    },
+    "capri:spel_activity:SOYA": {
+      "de": "Sojabohnen",
+      "en": "Soya beans"
+    },
+    "capri:spel_activity:OLIV": {
+      "de": "Oliven zur Ölgewinnung",
+      "en": "Olives for oil"
+    },
+    "capri:spel_activity:OOIL": {
+      "de": "Sonstige Ölsaaten und ölhaltige Früchte",
+      "en": "Other oil seeds and oleaginous fruits"
+    },
+    "capri:spel_activity:FLAX": {
+      "de": "Flachs und Hanf zur Fasergewinnung",
+      "en": "Flax and hemp (fibre)"
+    },
+    "capri:spel_activity:TOBA": {
+      "de": "Unverarbeiteter Tabak einschließlich getrocknetem Tabak",
+      "en": "Tobacco, unmanufactured, incl. dried"
+    },
+    "capri:spel_activity:OIND": {
+      "de": "Sonstige Industriepflanzen",
+      "en": "Other industrial crops"
+    },
+    "capri:spel_activity:CAUL": {
+      "de": "Blumenkohl",
+      "en": "Cauliflowers"
+    },
+    "capri:spel_activity:TOMA": {
+      "de": "Tomaten",
+      "en": "Tomatoes"
+    },
+    "capri:spel_activity:OVEG": {
+      "de": "Sonstiges Gemüse",
+      "en": "Other vegetables"
+    },
+    "capri:spel_activity:APPL": {
+      "de": "Äpfel, Birnen und Pfirsiche",
+      "en": "Apples, pears and peaches"
+    },
+    "capri:spel_activity:OFRU": {
+      "de": "Sonstiges Frischobst",
+      "en": "Other fresh fruits"
+    },
+    "capri:spel_activity:CITR": {
+      "de": "Zitrusfrüchte",
+      "en": "Citrus fruits"
+    },
+    "capri:spel_activity:TAGR": {
+      "de": "Tafeltrauben",
+      "en": "Table grapes"
+    },
+    "capri:spel_activity:TABO": {
+      "de": "Tafeloliven",
+      "en": "Table olives"
+    },
+    "capri:spel_activity:TWIN": {
+      "de": "Tafelwein",
+      "en": "Table wine"
+    },
+    "capri:spel_activity:OWIN": {
+      "de": "Sonstiger Wein",
+      "en": "Other wine"
+    },
+    "capri:spel_activity:NURS": {
+      "de": "Baumschulpflanzen",
+      "en": "Nursery plants"
+    },
+    "capri:spel_activity:FLOW": {
+      "de": "Blumen, Zierpflanzen usw.",
+      "en": "Flowers,ornamental plants, etc."
+    },
+    "capri:spel_activity:OCRO": {
+      "de": "Sonstige pflanzliche Endprodukte",
+      "en": "Other final crop products"
+    },
+    "capri:spel_activity:MILK": {
+      "de": "Milchkühe",
+      "en": "Dairy cows"
+    },
+    "capri:spel_activity:BEEF": {
+      "de": "Bullenmast",
+      "en": "Bulls fattening"
+    },
+    "capri:spel_activity:CALF": {
+      "de": "Kälbermast, ehemals VEAL",
+      "en": "Calves fattening (old VEAL)"
+    },
+    "capri:spel_activity:PORK": {
+      "de": "Schweinemast",
+      "en": "Pig fattening"
+    },
+    "capri:spel_activity:MUTM": {
+      "de": "Mutterschafe und Ziegen",
+      "en": "Ewes and goats"
+    },
+    "capri:spel_activity:MUTT": {
+      "de": "Schaf- und Ziegenmast",
+      "en": "Sheep and goat fattening"
+    },
+    "capri:spel_activity:EGGS": {
+      "de": "Legehennen",
+      "en": "Laying hens"
+    },
+    "capri:spel_activity:POUL": {
+      "de": "Geflügelmast",
+      "en": "Poultry fattening"
+    },
+    "capri:spel_activity:OANI": {
+      "de": "Sonstige Tiere",
+      "en": "Other animals"
+    },
+    "capri:spel_activity:OROO": {
+      "de": "Sonstige Wurzelfrüchte",
+      "en": "Other root crops"
+    },
+    "capri:spel_activity:GRAS": {
+      "de": "Grünfutter",
+      "en": "Green fodder"
+    },
+    "capri:spel_activity:SILA": {
+      "de": "Silage",
+      "en": "Silage"
+    },
+    "capri:spel_activity:CALV": {
+      "de": "Mutterkühe",
+      "en": "Suckler cows"
+    },
+    "capri:spel_activity:RCAL": {
+      "de": "Kälberaufzucht",
+      "en": "Calves, raising"
+    },
+    "capri:spel_activity:HEIF": {
+      "de": "Färsen",
+      "en": "Heifers"
+    },
+    "capri:spel_activity:PIGL": {
+      "de": "Schweinezucht",
+      "en": "Pig breeding"
+    },
+    "capri:spel_activity:FALL": {
+      "de": "Brachland",
+      "en": "Fallow land"
+    },
+    "capri:table:supply_activity": {
+      "de": "Aktivitäten im Angebotsmodell",
+      "en": "Activities in the supply model"
+    },
+    "capri:table:supply_activity:cereals": {
+      "de": "Getreide",
+      "en": "Cereals"
+    },
+    "capri:supply_activity:SWHE": {
+      "de": "Weichweizen",
+      "en": "Soft wheat"
+    },
+    "capri:supply_activity:DWHE": {
+      "de": "Hartweizen",
+      "en": "Durum wheat"
+    },
+    "capri:supply_activity:RYEM": {
+      "de": "Roggen und Menggetreide",
+      "en": "Rye and Meslin"
+    },
+    "capri:supply_activity:BARL": {
+      "de": "Gerste",
+      "en": "Barley"
+    },
+    "capri:supply_activity:OATS": {
+      "de": "Hafer",
+      "en": "Oats"
+    },
+    "capri:supply_activity:PARI": {
+      "de": "Rohreis",
+      "en": "Paddy rice"
+    },
+    "capri:supply_activity:MAIZ": {
+      "de": "Mais",
+      "en": "Maize"
+    },
+    "capri:supply_activity:OCER": {
+      "de": "Sonstiges Getreide",
+      "en": "Other cereals"
+    },
+    "capri:table:supply_activity:oilseeds": {
+      "de": "Ölsaaten",
+      "en": "Oilseeds"
+    },
+    "capri:supply_activity:RAPE": {
+      "de": "Raps",
+      "en": "Rape"
+    },
+    "capri:supply_activity:SUNF": {
+      "de": "Sonnenblumen",
+      "en": "Sunflower"
+    },
+    "capri:supply_activity:SOYA": {
+      "de": "Soja",
+      "en": "Soya"
+    },
+    "capri:supply_activity:OLIV": {
+      "de": "Oliven zur Ölgewinnung",
+      "en": "Olives for oil"
+    },
+    "capri:supply_activity:OOIL": {
+      "de": "Sonstige Ölsaaten",
+      "en": "Other oilseeds"
+    },
+    "capri:table:supply_activity:other_annual_crops": {
+      "de": "Sonstige einjährige Kulturpflanzen",
+      "en": "Other annual crops"
+    },
+    "capri:supply_activity:PULS": {
+      "de": "Hülsenfrüchte",
+      "en": "Pulses"
+    },
+    "capri:supply_activity:POTA": {
+      "de": "Kartoffeln",
+      "en": "Potatoes"
+    },
+    "capri:supply_activity:SUGB": {
+      "de": "Zuckerrüben",
+      "en": "Sugar beet"
+    },
+    "capri:supply_activity:TEXT": {
+      "de": "Flachs und Hanf",
+      "en": "Flax and hemp"
+    },
+    "capri:supply_activity:TOBA": {
+      "de": "Tabak",
+      "en": "Tobacco"
+    },
+    "capri:supply_activity:OIND": {
+      "de": "Sonstige Industriepflanzen",
+      "en": "Other industrial crops"
+    },
+    "capri:table:supply_activity:vegetables_fruits_other_perennials": {
+      "de": "Gemüse, Obst und sonstige Dauerkulturen",
+      "en": "Vegetables & Fruits & Other perennials"
+    },
+    "capri:supply_activity:TOMA": {
+      "de": "Tomaten",
+      "en": "Tomatoes"
+    },
+    "capri:supply_activity:OVEG": {
+      "de": "Sonstiges Gemüse",
+      "en": "Other vegetables"
+    },
+    "capri:supply_activity:APPL": {
+      "de": "Äpfel, Birnen und Pfirsiche",
+      "en": "Apples, pear & peaches"
+    },
+    "capri:supply_activity:CITR": {
+      "de": "Zitrusfrüchte",
+      "en": "Citrus fruits"
+    },
+    "capri:supply_activity:OFRU": {
+      "de": "Sonstiges Obst",
+      "en": "Other fruits"
+    },
+    "capri:supply_activity:TAGR": {
+      "de": "Tafeltrauben",
+      "en": "Table grapes"
+    },
+    "capri:supply_activity:TABO": {
+      "de": "Tafeloliven",
+      "en": "Table olives"
+    },
+    "capri:supply_activity:TWIN": {
+      "de": "Tafelwein",
+      "en": "Table wine"
+    },
+    "capri:supply_activity:NURS": {
+      "de": "Baumschulen",
+      "en": "Nurseries"
+    },
+    "capri:supply_activity:FLOW": {
+      "de": "Blumen",
+      "en": "Flowers"
+    },
+    "capri:supply_activity:OCRO": {
+      "de": "Sonstige vermarktbare Kulturpflanzen",
+      "en": "Other marketable crops"
+    },
+    "capri:table:supply_activity:fodder_production": {
+      "de": "Futtererzeugung",
+      "en": "Fodder production"
+    },
+    "capri:supply_activity:MAIF": {
+      "de": "Futtermais",
+      "en": "Fodder maize"
+    },
+    "capri:supply_activity:ROOF": {
+      "de": "Futterhackfrüchte",
+      "en": "Fodder root crops"
+    },
+    "capri:supply_activity:OFAR": {
+      "de": "Sonstiges Futter auf Ackerland",
+      "en": "Other fodder on arable land"
+    },
+    "capri:supply_activity:GRAS": {
+      "de": "Gras und Beweidung",
+      "en": "Graze and grazing"
+    },
+    "capri:table:supply_activity:fallow_land_and_set_aside": {
+      "de": "Brachland und Flächenstilllegung",
+      "en": "Fallow land and set-aside"
+    },
+    "capri:supply_activity:SETA": {
+      "de": "Unbewirtschaftete Stilllegungsfläche",
+      "en": "Set-aside idling"
+    },
+    "capri:supply_activity:NONF": {
+      "de": "Nichtnahrungsmittelproduktion auf Stilllegungsflächen",
+      "en": "Non food production on set-aside"
+    },
+    "capri:supply_activity:FALL": {
+      "de": "Brachland",
+      "en": "Fallow land"
+    },
+    "capri:table:supply_activity:cattle": {
+      "de": "Rinder",
+      "en": "Cattle"
+    },
+    "capri:supply_activity:DCOW": {
+      "de": "Milchkühe",
+      "en": "Dairy cows"
+    },
+    "capri:supply_activity:SCOW": {
+      "de": "Mutterkühe",
+      "en": "Sucker cows"
+    },
+    "capri:supply_activity:BULF": {
+      "de": "Mast ausgewachsener männlicher Rinder",
+      "en": "Male adult cattle fattening"
+    },
+    "capri:supply_activity:HEIR": {
+      "de": "Färsenmast",
+      "en": "Heifers fattening"
+    },
+    "capri:supply_activity:HEIF": {
+      "de": "Färsenaufzucht",
+      "en": "Heifers raising"
+    },
+    "capri:supply_activity:CAMF": {
+      "de": "Mast männlicher Kälber",
+      "en": "Fattening of male calves"
+    },
+    "capri:supply_activity:CAFF": {
+      "de": "Mast weiblicher Kälber",
+      "en": "Fattening of female calves"
+    },
+    "capri:supply_activity:CAMR": {
+      "de": "Aufzucht männlicher Kälber",
+      "en": "Raising of male calves"
+    },
+    "capri:supply_activity:CAFR": {
+      "de": "Aufzucht weiblicher Kälber",
+      "en": "Raising of female calves"
+    },
+    "capri:table:supply_activity:pigs_poultry_and_other_animals": {
+      "de": "Schweine, Geflügel und sonstige Tiere",
+      "en": "Pigs, poultry and other animals"
+    },
+    "capri:supply_activity:PIGF": {
+      "de": "Schweinemast",
+      "en": "Pig fattening"
+    },
+    "capri:supply_activity:SOWS": {
+      "de": "Schweinezucht",
+      "en": "Pig breeding"
+    },
+    "capri:supply_activity:POUF": {
+      "de": "Geflügelmast",
+      "en": "Poultry fattening"
+    },
+    "capri:supply_activity:HENS": {
+      "de": "Legehennen",
+      "en": "Laying hens"
+    },
+    "capri:supply_activity:SHGF": {
+      "de": "Schaf- und Ziegenmast",
+      "en": "Sheep and goat fattening"
+    },
+    "capri:supply_activity:SHGM": {
+      "de": "Schafe und Ziegen zur Milcherzeugung",
+      "en": "Sheep and goat for milk"
+    },
+    "capri:supply_activity:OANI": {
+      "de": "Sonstige Tiere",
+      "en": "Other animals"
+    },
+    "capri:table:database_item": {
+      "de": "Erzeugnisse, Vorleistungen, Kennzahlen und Politikvariablen",
+      "en": "Outputs, inputs, indicators and policy variables"
+    },
+    "capri:table:database_item:outputs_cereals": {
+      "de": "Erzeugnisse: Getreide",
+      "en": "Outputs: Cereals"
+    },
+    "capri:database_item:SWHE": {
+      "de": "Weichweizen",
+      "en": "Soft wheat"
+    },
+    "capri:database_item:DWHE": {
+      "de": "Hartweizen",
+      "en": "Durum wheat"
+    },
+    "capri:database_item:RYEM": {
+      "de": "Roggen und Menggetreide",
+      "en": "Rye and Meslin"
+    },
+    "capri:database_item:BARL": {
+      "de": "Gerste",
+      "en": "Barley"
+    },
+    "capri:database_item:OATS": {
+      "de": "Hafer",
+      "en": "Oats"
+    },
+    "capri:database_item:PARI": {
+      "de": "Rohreis",
+      "en": "Paddy rice"
+    },
+    "capri:database_item:MAIZ": {
+      "de": "Mais",
+      "en": "Maize"
+    },
+    "capri:database_item:OCER": {
+      "de": "Sonstiges Getreide",
+      "en": "Other cereals"
+    },
+    "capri:table:database_item:outputs_oilseeds": {
+      "de": "Erzeugnisse: Ölsaaten",
+      "en": "Outputs: Oilseeds"
+    },
+    "capri:database_item:RAPE": {
+      "de": "Raps",
+      "en": "Rape"
+    },
+    "capri:database_item:SUNF": {
+      "de": "Sonnenblumen",
+      "en": "Sunflower"
+    },
+    "capri:database_item:SOYA": {
+      "de": "Soja",
+      "en": "Soya"
+    },
+    "capri:database_item:OLIV": {
+      "de": "Oliven zur Ölgewinnung",
+      "en": "Olives for oil"
+    },
+    "capri:database_item:OOIL": {
+      "de": "Sonstige Ölsaaten",
+      "en": "Other oilseeds"
+    },
+    "capri:table:database_item:outputs_other_annual_crops": {
+      "de": "Erzeugnisse: Sonstige einjährige Kulturpflanzen",
+      "en": "Outputs: Other annual crops"
+    },
+    "capri:database_item:PULS": {
+      "de": "Hülsenfrüchte",
+      "en": "Pulses"
+    },
+    "capri:database_item:POTA": {
+      "de": "Kartoffeln",
+      "en": "Potatoes"
+    },
+    "capri:database_item:SUGB": {
+      "de": "Zuckerrüben",
+      "en": "Sugar beet"
+    },
+    "capri:database_item:TEXT": {
+      "de": "Flachs und Hanf",
+      "en": "Flax and hemp"
+    },
+    "capri:database_item:TOBA": {
+      "de": "Tabak",
+      "en": "Tobacco"
+    },
+    "capri:database_item:OIND": {
+      "de": "Sonstige Industriepflanzen",
+      "en": "Other industrial crops"
+    },
+    "capri:table:database_item:outputs_vegetables_fruits_other_perennials": {
+      "de": "Erzeugnisse: Gemüse, Obst und sonstige Dauerkulturen",
+      "en": "Outputs: Vegetables & Fruits & Other perennials"
+    },
+    "capri:database_item:TOMA": {
+      "de": "Tomaten",
+      "en": "Tomatoes"
+    },
+    "capri:database_item:OVEG": {
+      "de": "Sonstiges Gemüse",
+      "en": "Other vegetables"
+    },
+    "capri:database_item:APPL": {
+      "de": "Äpfel, Birnen und Pfirsiche",
+      "en": "Apples, pear & peaches"
+    },
+    "capri:database_item:CITR": {
+      "de": "Zitrusfrüchte",
+      "en": "Citrus fruits"
+    },
+    "capri:database_item:OFRU": {
+      "de": "Sonstiges Obst",
+      "en": "Other fruits"
+    },
+    "capri:database_item:TAGR": {
+      "de": "Tafeltrauben",
+      "en": "Table grapes"
+    },
+    "capri:database_item:TABO": {
+      "de": "Tafeloliven",
+      "en": "Table olives"
+    },
+    "capri:database_item:TWIN": {
+      "de": "Tafelwein",
+      "en": "Table wine"
+    },
+    "capri:database_item:NURS": {
+      "de": "Baumschulen",
+      "en": "Nurseries"
+    },
+    "capri:database_item:FLOW": {
+      "de": "Blumen",
+      "en": "Flowers"
+    },
+    "capri:database_item:OCRO": {
+      "de": "Sonstige vermarktbare Kulturpflanzen",
+      "en": "Other marketable crops"
+    },
+    "capri:table:database_item:outputs_fodder": {
+      "de": "Erzeugnisse: Futter",
+      "en": "Outputs: Fodder"
+    },
+    "capri:database_item:GRAS": {
+      "de": "Gras",
+      "en": "Grass"
+    },
+    "capri:database_item:MAIF": {
+      "de": "Futtermais",
+      "en": "Fodder maize"
+    },
+    "capri:database_item:OFAR": {
+      "de": "Sonstiges Futter vom Ackerland",
+      "en": "Other fodder from arable land"
+    },
+    "capri:database_item:ROOF": {
+      "de": "Futterhackfrüchte",
+      "en": "Fodder root crops"
+    },
+    "capri:database_item:STRA": {
+      "de": "Stroh",
+      "en": "Straw"
+    },
+    "capri:table:database_item:marketable_products_from_animal_product": {
+      "de": "Vermarktbare Erzeugnisse aus der Tierproduktion",
+      "en": "Marketable products from animal product"
+    },
+    "capri:database_item:COMI": {
+      "de": "Kuhmilch",
+      "en": "Milk from cows"
+    },
+    "capri:database_item:BEEF": {
+      "de": "Rindfleisch",
+      "en": "Beef"
+    },
+    "capri:database_item:PORK": {
+      "de": "Schweinefleisch",
+      "en": "Pork meat"
+    },
+    "capri:database_item:SGMT": {
+      "de": "Schaf- und Ziegenfleisch",
+      "en": "Sheep and goat meat"
+    },
+    "capri:database_item:SGMI": {
+      "de": "Schaf- und Ziegenmilch",
+      "en": "Sheep and goat milk"
+    },
+    "capri:database_item:POUM": {
+      "de": "Geflügelfleisch",
+      "en": "Poultry meat"
+    },
+    "capri:database_item:OANI": {
+      "de": "Sonstige vermarktbare tierische Erzeugnisse",
+      "en": "Other marketable animal products"
+    },
+    "capri:table:database_item:intermediate_products_from_animal_production": {
+      "de": "Zwischenerzeugnisse aus der Tierproduktion",
+      "en": "Intermediate products from animal production"
+    },
+    "capri:database_item:COMF": {
+      "de": "Kuhmilch zur Verfütterung",
+      "en": "Milk from cows for feeding"
+    },
+    "capri:database_item:SGMF": {
+      "de": "Schaf- und Ziegenmilch zur Verfütterung",
+      "en": "Milk from sheep and goat cows for feeding"
+    },
+    "capri:database_item:YCOW": {
+      "de": "Junge Kühe",
+      "en": "Young cows"
+    },
+    "capri:database_item:YBUL": {
+      "de": "Junge Bullen",
+      "en": "Young bulls"
+    },
+    "capri:database_item:YHEI": {
+      "de": "Junge Färsen",
+      "en": "Young heifers"
+    },
+    "capri:database_item:YCAM": {
+      "de": "Junge männliche Kälber",
+      "en": "Young male calves"
+    },
+    "capri:database_item:YCAF": {
+      "de": "Junge weibliche Kälber",
+      "en": "Young female calves"
+    },
+    "capri:database_item:YPIG": {
+      "de": "Ferkel",
+      "en": "Piglets"
+    },
+    "capri:database_item:YLAM": {
+      "de": "Lämmer",
+      "en": "Lambs"
+    },
+    "capri:database_item:YCHI": {
+      "de": "Hühner",
+      "en": "Chicken"
+    },
+    "capri:database_item:MANN": {
+      "de": "Stickstoff aus Wirtschaftsdünger",
+      "en": "Nitrogen from manure"
+    },
+    "capri:database_item:MANP": {
+      "de": "Phosphat aus Wirtschaftsdünger",
+      "en": "Phosphate from manure"
+    },
+    "capri:database_item:MANK": {
+      "de": "Kalium aus Wirtschaftsdünger",
+      "en": "Potassium from manure"
+    },
+    "capri:table:database_item:other_output_from_eaa": {
+      "de": "Sonstige Erzeugnisse der landwirtschaftlichen Gesamtrechnung",
+      "en": "Other Output from EAA"
+    },
+    "capri:database_item:RQUO": {
+      "de": "Verpachtung von Milchquoten",
+      "en": "Renting of milk quota"
+    },
+    "capri:database_item:SERO": {
+      "de": "Landwirtschaftliche Dienstleistungen",
+      "en": "Agricultural services"
+    },
+    "capri:table:database_item:inputs_mineral_and_organic_fertiliser_seed_and_plant_protection": {
+      "de": "Vorleistungen: Mineralische und organische Dünger, Saatgut und Pflanzenschutz",
+      "en": "Inputs: Mineral and organic fertiliser & Seed and plant protection"
+    },
+    "capri:database_item:NITF": {
+      "de": "Stickstoffdünger",
+      "en": "Nitrogen fertiliser"
+    },
+    "capri:database_item:PHOF": {
+      "de": "Phosphatdünger",
+      "en": "Phosphate fertiliser"
+    },
+    "capri:database_item:POTF": {
+      "de": "Kaliumdünger",
+      "en": "Potassium fertiliser"
+    },
+    "capri:database_item:CAOF": {
+      "de": "Kalziumdünger",
+      "en": "Calcium fertiliser"
+    },
+    "capri:database_item:SEED": {
+      "de": "Saatgut",
+      "en": "Seed"
+    },
+    "capri:database_item:PLAP": {
+      "de": "Pflanzenschutz",
+      "en": "Plant protection"
+    },
+    "capri:table:database_item:inputs_feedings_tuff": {
+      "de": "Vorleistungen: Futtermittel",
+      "en": "Inputs: Feedings tuff"
+    },
+    "capri:database_item:FCER": {
+      "de": "Futtergetreide",
+      "en": "Feed cereals"
+    },
+    "capri:database_item:FPRO": {
+      "de": "Eiweißreiche Futtermittel",
+      "en": "Feed rich protein"
+    },
+    "capri:database_item:FENE": {
+      "de": "Energiereiche Futtermittel",
+      "en": "Feed rich energy"
+    },
+    "capri:database_item:FMIL": {
+      "de": "Futtermittel auf Basis von Milchprodukten",
+      "en": "Feed based on milk products"
+    },
+    "capri:database_item:FGRA": {
+      "de": "Gras",
+      "en": "Grass"
+    },
+    "capri:database_item:FMAI": {
+      "de": "Futtermais",
+      "en": "Fodder maize"
+    },
+    "capri:database_item:FOFA": {
+      "de": "Sonstige Futtermittel vom Ackerland",
+      "en": "Other Feed from arable land"
+    },
+    "capri:database_item:FROO": {
+      "de": "Futterhackfrüchte",
+      "en": "Fodder root crops"
+    },
+    "capri:database_item:FOTH": {
+      "de": "Sonstige Futtermittel",
+      "en": "Feed other"
+    },
+    "capri:database_item:FSTRA": {
+      "de": "Stroh",
+      "en": "Straw"
+    },
+    "capri:table:database_item:inputs_young_animal_other_animal_specific_inputs": {
+      "de": "Vorleistungen: Jungtiere und sonstige tierspezifische Vorleistungen",
+      "en": "Inputs: Young animal & Other animal specific inputs"
+    },
+    "capri:database_item:ICOW": {
+      "de": "Junge Kuh",
+      "en": "Young cow"
+    },
+    "capri:database_item:IBUL": {
+      "de": "Junger Bulle",
+      "en": "Young bull"
+    },
+    "capri:database_item:IHEI": {
+      "de": "Junge Färse",
+      "en": "Young heifer"
+    },
+    "capri:database_item:ICAM": {
+      "de": "Junges männliches Kalb",
+      "en": "Young male calf"
+    },
+    "capri:database_item:ICAF": {
+      "de": "Junges weibliches Kalb",
+      "en": "Young female calf"
+    },
+    "capri:database_item:IPIG": {
+      "de": "Ferkel",
+      "en": "Piglet"
+    },
+    "capri:database_item:ILAM": {
+      "de": "Lamm",
+      "en": "Lamb"
+    },
+    "capri:database_item:ICHI": {
+      "de": "Hühner",
+      "en": "Chicken"
+    },
+    "capri:database_item:IPHA": {
+      "de": "Tierarzneimittel",
+      "en": "Pharmaceutical inputs"
+    },
+    "capri:table:database_item:general_inputs": {
+      "de": "Allgemeine Vorleistungen",
+      "en": "General inputs"
+    },
+    "capri:database_item:REPM": {
+      "de": "Instandhaltung von Maschinen",
+      "en": "Maintennce machinery"
+    },
+    "capri:database_item:REPB": {
+      "de": "Instandhaltung von Gebäuden",
+      "en": "Maintennce buildings"
+    },
+    "capri:database_item:ELEC": {
+      "de": "Strom",
+      "en": "Electricity"
+    },
+    "capri:database_item:EGAS": {
+      "de": "Heizgas und Heizöl",
+      "en": "Heating gas and oil"
+    },
+    "capri:database_item:EFUL": {
+      "de": "Kraftstoffe",
+      "en": "Fuels"
+    },
+    "capri:database_item:ELUB": {
+      "de": "Schmierstoffe",
+      "en": "Lubricants"
+    },
+    "capri:database_item:WATR": {
+      "de": "Wasser",
+      "en": "Water"
+    },
+    "capri:database_item:SERI": {
+      "de": "Bezug landwirtschaftlicher Dienstleistungen",
+      "en": "Agricultural services input"
+    },
+    "capri:database_item:INPO": {
+      "de": "Sonstige Vorleistungen",
+      "en": "Other inputs"
+    },
+    "capri:table:database_item:income_indicators": {
+      "de": "Einkommenskennzahlen",
+      "en": "Income indicators"
+    },
+    "capri:database_item:TOOU": {
+      "de": "Produktionswert",
+      "en": "Production value"
+    },
+    "capri:database_item:TOIN": {
+      "de": "Gesamte Vorleistungskosten",
+      "en": "Total input costs"
+    },
+    "capri:database_item:GVAP": {
+      "de": "Bruttowertschöpfung zu Erzeugerpreisen",
+      "en": "Gross value added at producer prices"
+    },
+    "capri:database_item:GVAB": {
+      "de": "Bruttowertschöpfung zu Herstellungspreisen",
+      "en": "Gross value added at basic prices"
+    },
+    "capri:database_item:MGVA": {
+      "de": "Bruttowertschöpfung zu Marktpreisen zuzüglich GAP-Prämien",
+      "en": "Gross value added at market prices plus CAP premiums"
+    },
+    "capri:table:database_item:activity_level": {
+      "de": "Aktivitätsumfang",
+      "en": "Activity level"
+    },
+    "capri:database_item:LEVL": {
+      "de": "Anbaufläche, Schlachttierzahl oder Tierbestand",
+      "en": "Cropped area, slaughtered heads or herd size"
+    },
+    "capri:table:database_item:policy_variables_relating_to_activities": {
+      "de": "Aktivitätsbezogene Politikvariablen",
+      "en": "Policy variables Relating to activities"
+    },
+    "capri:database_item:PRMC": {
+      "de": "Prämienobergrenze",
+      "en": "Premium ceiling"
+    },
+    "capri:database_item:HSTY": {
+      "de": "Historischer Ertrag",
+      "en": "Historic yield"
+    },
+    "capri:database_item:PRET": {
+      "de": "Prämie je Tonne historischen Ertrags",
+      "en": "Premium per ton historic yield"
+    },
+    "capri:database_item:SETR": {
+      "de": "Stilllegungsquote",
+      "en": "Set-aside rate"
+    },
+    "capri:database_item:PRMD": {
+      "de": "Gemeldete Prämie unterhalb der Basisfläche oder des Basisbestands",
+      "en": "Premium declared below base area/herd"
+    },
+    "capri:database_item:PRME": {
+      "de": "Tatsächlich ausgezahlte Prämie",
+      "en": "Premium effectively paid"
+    },
+    "capri:database_item:PRMR": {
+      "de": "In der Verordnung festgelegter Prämienbetrag",
+      "en": "Premium amount in regulation"
+    },
+    "capri:database_item:APPTYPE": {
+      "de": "Art der Prämienanwendung",
+      "en": "Type of premium application"
+    },
+    "capri:database_item:APPFACT": {
+      "de": "Faktor zur Umrechnung von PRMR in PRMD",
+      "en": "Factor converting PRMR into PRMD"
+    },
+    "capri:database_item:CEILCUT": {
+      "de": "Kürzungsfaktor bei der Obergrenze",
+      "en": "Ceiling cut factor"
+    },
+    "capri:table:database_item:processed_products": {
+      "de": "Verarbeitete Erzeugnisse",
+      "en": "Processed products"
+    },
+    "capri:database_item:RICE": {
+      "de": "Geschliffener Reis",
+      "en": "Rice milled"
+    },
+    "capri:database_item:MOLA": {
+      "de": "Melasse",
+      "en": "Molasse"
+    },
+    "capri:database_item:STAR": {
+      "de": "Stärke",
+      "en": "Starch"
+    },
+    "capri:database_item:SUGA": {
+      "de": "Zucker",
+      "en": "Sugar"
+    },
+    "capri:database_item:RAPO": {
+      "de": "Rapsöl",
+      "en": "Rape seed oil"
+    },
+    "capri:database_item:SUNO": {
+      "de": "Sonnenblumenöl",
+      "en": "Sunflower seed oil"
+    },
+    "capri:database_item:SOYO": {
+      "de": "Sojaöl",
+      "en": "Soya oil"
+    },
+    "capri:database_item:OLIO": {
+      "de": "Olivenöl",
+      "en": "Olive oil"
+    },
+    "capri:database_item:OTHO": {
+      "de": "Sonstige Öle",
+      "en": "Other oil"
+    },
+    "capri:database_item:RAPC": {
+      "de": "Rapskuchen",
+      "en": "Rape seed cake"
+    },
+    "capri:database_item:SUNC": {
+      "de": "Sonnenblumenkuchen",
+      "en": "Sunflower seed cake"
+    },
+    "capri:database_item:SOYC": {
+      "de": "Sojakuchen",
+      "en": "Soya cake"
+    },
+    "capri:database_item:OLIC": {
+      "de": "Olivenpresskuchen",
+      "en": "Olive cakes"
+    },
+    "capri:database_item:OTHC": {
+      "de": "Sonstige Ölkuchen",
+      "en": "Other cakes"
+    },
+    "capri:database_item:GLUE": {
+      "de": "Kleberfutter aus der Ethanolproduktion",
+      "en": "Gluten feed from ethanol production"
+    },
+    "capri:database_item:BIOD": {
+      "de": "Biodiesel",
+      "en": "Biodiesel"
+    },
+    "capri:database_item:BIOE": {
+      "de": "Bioethanol",
+      "en": "Bioethanol"
+    },
+    "capri:database_item:PLMO": {
+      "de": "Palmöl",
+      "en": "Palm oil"
+    },
+    "capri:database_item:BUTT": {
+      "de": "Butter",
+      "en": "Butter"
+    },
+    "capri:database_item:SMIP": {
+      "de": "Magermilchpulver",
+      "en": "Skimmed milk powder"
+    },
+    "capri:database_item:CHES": {
+      "de": "Käse",
+      "en": "Cheese"
+    },
+    "capri:database_item:FRMI": {
+      "de": "Frischmilcherzeugnisse",
+      "en": "Fresh milk products"
+    },
+    "capri:database_item:CREM": {
+      "de": "Sahneerzeugnisse",
+      "en": "Creams"
+    },
+    "capri:database_item:COCM": {
+      "de": "Konzentrierte Milch",
+      "en": "Concentrated milk"
+    },
+    "capri:database_item:WMIO": {
+      "de": "Vollmilchpulver",
+      "en": "Whole milk powder"
+    },
+    "capri:database_item:WHEP": {
+      "de": "Molkenpulver",
+      "en": "Whey powder"
+    },
+    "capri:database_item:CASE": {
+      "de": "Kasein und Kaseinate",
+      "en": "Casein and caseinates"
+    },
+    "capri:database_item:FPRI": {
+      "de": "Eiweißreiche Futtermittel aus Einfuhren oder Nebenprodukten",
+      "en": "Feed rich protein imports or byproducts"
+    },
+    "capri:database_item:FENI": {
+      "de": "Energiereiche Futtermittel aus Einfuhren oder Nebenprodukten",
+      "en": "Feed rich energy imports or byproducts"
+    },
+    "capri:table:fadn_input": {
+      "de": "Schätzung der Vorleistungszuordnung – FADN (FI)",
+      "en": "Input allocation estimation – FADN (FI)"
+    },
+    "capri:fadn_input:TOIN": {
+      "de": "Gesamte Vorleistungen",
+      "en": "total inputs"
+    },
+    "capri:fadn_input:COSA": {
+      "de": "Tierspezifische Vorleistungen",
+      "en": "animal specific inputs"
+    },
+    "capri:fadn_input:FEDG": {
+      "de": "Selbst erzeugte Futtermittel",
+      "en": "self grown feedings"
+    },
+    "capri:fadn_input:ANIO": {
+      "de": "Sonstige tierbezogene Vorleistungen",
+      "en": "other animal inputs"
+    },
+    "capri:fadn_input:FEDP": {
+      "de": "Zugekaufte Futtermittel",
+      "en": "purchased feedings"
+    },
+    "capri:fadn_input:COSC": {
+      "de": "Kulturpflanzenspezifische Vorleistungen",
+      "en": "crop specific inputs"
+    },
+    "capri:fadn_input:SEED": {
+      "de": "Saatgut",
+      "en": "seeds"
+    },
+    "capri:fadn_input:PLAP": {
+      "de": "Pflanzenschutz",
+      "en": "plant protection"
+    },
+    "capri:fadn_input:FERT": {
+      "de": "Düngemittel",
+      "en": "fertilisers"
+    },
+    "capri:fadn_input:TOIX": {
+      "de": "Sonstige Vorleistungen (Gemeinkosten)",
+      "en": "other inputs (overheads)"
+    },
+    "capri:table:input_allocation": {
+      "de": "Schätzung der Vorleistungszuordnung – CAPRI (CI)",
+      "en": "Input allocation estimation – CAPRI (CI)"
+    },
+    "capri:input_allocation:TOIN": {
+      "de": "Gesamte Vorleistungen",
+      "en": "total inputs"
+    },
+    "capri:input_allocation:FEED": {
+      "de": "Futtermittel",
+      "en": "feedings"
+    },
+    "capri:input_allocation:IPHA": {
+      "de": "Sonstige tierbezogene Vorleistungen",
+      "en": "other animal inputs"
+    },
+    "capri:input_allocation:COSC": {
+      "de": "Kulturpflanzenspezifische Vorleistungen",
+      "en": "crop specific inputs"
+    },
+    "capri:input_allocation:SEED": {
+      "de": "Saatgut",
+      "en": "seeds"
+    },
+    "capri:input_allocation:PLAP": {
+      "de": "Pflanzenschutz",
+      "en": "plant protection"
+    },
+    "capri:input_allocation:FERT": {
+      "de": "Düngemittel",
+      "en": "fertilisers"
+    },
+    "capri:input_allocation:REPA": {
+      "de": "Reparaturen",
+      "en": "repairs"
+    },
+    "capri:input_allocation:ENER": {
+      "de": "Energie",
+      "en": "energy"
+    },
+    "capri:input_allocation:SERI": {
+      "de": "Bezug landwirtschaftlicher Dienstleistungen",
+      "en": "agricultural services input"
+    },
+    "capri:input_allocation:INPO": {
+      "de": "Sonstige Vorleistungen",
+      "en": "other inputs"
+    },
+    "capri:table:activity_group": {
+      "de": "Aktivitätsgruppe Tabelle 6",
+      "en": "Activity group Tabelle 6"
+    },
+    "capri:activity_group:YOUNG": {
+      "de": "Aktivitätsgruppe YOUNG",
+      "en": "Activity group YOUNG"
+    },
+    "capri:activity_group:VEGE": {
+      "de": "Aktivitätsgruppe VEGE",
+      "en": "Activity group VEGE"
+    },
+    "capri:activity_group:SETT": {
+      "de": "Aktivitätsgruppe SETT",
+      "en": "Activity group SETT"
+    },
+    "capri:activity_group:PULS": {
+      "de": "Aktivitätsgruppe PULS",
+      "en": "Activity group PULS"
+    },
+    "capri:activity_group:PIG": {
+      "de": "Aktivitätsgruppe PIG",
+      "en": "Activity group PIG"
+    },
+    "capri:activity_group:OILS": {
+      "de": "Aktivitätsgruppe OILS",
+      "en": "Activity group OILS"
+    },
+    "capri:activity_group:MILK": {
+      "de": "Aktivitätsgruppe MILK",
+      "en": "Activity group MILK"
+    },
+    "capri:activity_group:MEAT": {
+      "de": "Aktivitätsgruppe MEAT",
+      "en": "Activity group MEAT"
+    },
+    "capri:activity_group:INDS": {
+      "de": "Aktivitätsgruppe INDS",
+      "en": "Activity group INDS"
+    },
+    "capri:activity_group:HORSE": {
+      "de": "Aktivitätsgruppe HORSE",
+      "en": "Activity group HORSE"
+    },
+    "capri:activity_group:GOAT": {
+      "de": "Aktivitätsgruppe GOAT",
+      "en": "Activity group GOAT"
+    },
+    "capri:activity_group:FRU": {
+      "de": "Aktivitätsgruppe FRU",
+      "en": "Activity group FRU"
+    },
+    "capri:activity_group:FOD": {
+      "de": "Aktivitätsgruppe FOD",
+      "en": "Activity group FOD"
+    },
+    "capri:activity_group:FLOWER": {
+      "de": "Aktivitätsgruppe FLOWER",
+      "en": "Activity group FLOWER"
+    },
+    "capri:activity_group:DENNY": {
+      "de": "Aktivitätsgruppe DENNY",
+      "en": "Activity group DENNY"
+    },
+    "capri:activity_group:COW": {
+      "de": "Aktivitätsgruppe COW",
+      "en": "Activity group COW"
+    },
+    "capri:activity_group:CHICK1": {
+      "de": "Aktivitätsgruppe CHICK1",
+      "en": "Activity group CHICK1"
+    },
+    "capri:activity_group:CHICK2": {
+      "de": "Aktivitätsgruppe CHICK2",
+      "en": "Activity group CHICK2"
+    },
+    "capri:activity_group:CHICK3": {
+      "de": "Aktivitätsgruppe CHICK3",
+      "en": "Activity group CHICK3"
+    },
+    "capri:activity_group:CERE": {
+      "de": "Aktivitätsgruppe CERE",
+      "en": "Activity group CERE"
+    },
+    "capri:activity_group:ARAB": {
+      "de": "Aktivitätsgruppe ARAB",
+      "en": "Activity group ARAB"
+    },
+    "capri:activity_group:OTHER": {
+      "de": "Aktivitätsgruppe OTHER",
+      "en": "Activity group OTHER"
+    },
+    "capri:table:region_group": {
+      "de": "Ländergruppen für die Schätzung der Vorleistungszuordnung",
+      "en": "Country groups in input allocation estimation"
+    },
+    "capri:region_group:NEUR": {
+      "de": "Nordeuropäische Länder",
+      "en": "Northern European countries"
+    },
+    "capri:region_group:SEUR": {
+      "de": "Südeuropäische Länder",
+      "en": "Southern European countries"
+    },
+    "capri:table:landuse": {
+      "de": "Landnutzungsklassen (Menge LandUse)",
+      "en": "Land use classes (Set LandUse)"
+    },
+    "capri:landuse:OART": {
+      "de": "Künstlich überprägte Flächen",
+      "en": "artificial"
+    },
+    "capri:landuse:ARAO": {
+      "de": "Sonstige Ackerkulturen ohne Reis und Brache (siehe auch ARAC)",
+      "en": "(other) arable crops - all arable crops excluding rice and fallow (see also definition of ARAC below)"
+    },
+    "capri:landuse:PARI": {
+      "de": "Rohreis (bereits definiert)",
+      "en": "paddy rice (already defined)"
+    },
+    "capri:landuse:GRAT": {
+      "de": "Temporäres Grünland (CORINE-Code, gleiche Definition wie TGRA)",
+      "en": "temporary grassland (alternative code used for CORINE data, definition identical to TGRA"
+    },
+    "capri:landuse:FRCT": {
+      "de": "Obst und Zitrusfrüchte",
+      "en": "fruit and citrus"
+    },
+    "capri:landuse:OLIVGR": {
+      "de": "Olivenhaine",
+      "en": "Olive Groves"
+    },
+    "capri:landuse:VINY": {
+      "de": "Rebflächen (bereits definiert)",
+      "en": "vineyard (already defined)"
+    },
+    "capri:landuse:NUPC": {
+      "de": "Baumschulen und Dauerkulturen (PERM enthält zusätzlich Blumen und sonstiges Gemüse)",
+      "en": "nursery and permanent crops (Note: the aggregate PERM also includes flowers and other vegetables"
+    },
+    "capri:landuse:BLWO": {
+      "de": "Laubwald",
+      "en": "board leaved wood"
+    },
+    "capri:landuse:COWO": {
+      "de": "Nadelwald",
+      "en": "coniferous wood"
+    },
+    "capri:landuse:MIWO": {
+      "de": "Mischwald",
+      "en": "mixed wood"
+    },
+    "capri:landuse:POEU": {
+      "de": "Forstplantagen und Eukalyptus",
+      "en": "plantations (wood) and eucalyptus"
+    },
+    "capri:landuse:SHRUNTC": {
+      "de": "Strauchflächen ohne Baumbedeckung",
+      "en": "shrub land - no tree cover"
+    },
+    "capri:landuse:SHRUTC": {
+      "de": "Strauchflächen mit Baumbedeckung",
+      "en": "shrub land - tree cover"
+    },
+    "capri:landuse:GRANTC": {
+      "de": "Grünland ohne Baumbedeckung",
+      "en": "Grassland - no tree cover"
+    },
+    "capri:landuse:GRATC": {
+      "de": "Grünland mit Baumbedeckung",
+      "en": "Grassland - tree cover"
+    },
+    "capri:landuse:FALL": {
+      "de": "Brachland (bereits definiert)",
+      "en": "fallow land (already defined)"
+    },
+    "capri:landuse:OSPA": {
+      "de": "Sonstige vegetationsarme oder unbewachsene Flächen",
+      "en": "other sparsely vegetated or bare"
+    },
+    "capri:landuse:INLW": {
+      "de": "Binnengewässer",
+      "en": "inland waters"
+    },
+    "capri:landuse:MARW": {
+      "de": "Meeresgewässer",
+      "en": "marine waters"
+    },
+    "capri:landuse:KITC": {
+      "de": "Haus- und Nutzgärten",
+      "en": "kitchen garden"
+    },
+    "capri:table:landuse_aggregate": {
+      "de": "Landnutzungsaggregate (Menge LandUseAgg)",
+      "en": "Land use aggregates (Set LandUseAgg)"
+    },
+    "capri:landuse_aggregate:OLND": {
+      "de": "Sonstige Flächen: Sträucher, vegetationsarm oder unbewachsen",
+      "en": "other land - shrub, sparsely vegetated or bare"
+    },
+    "capri:landuse_aggregate:ARAC": {
+      "de": "Ackerkulturen",
+      "en": "arable crops"
+    },
+    "capri:landuse_aggregate:FRUN": {
+      "de": "Obst, Baumschulen und sonstige Dauerkulturen",
+      "en": "fruits, nursery and (other) permanent crops"
+    },
+    "capri:landuse_aggregate:WATER": {
+      "de": "Binnen- oder Meeresgewässer",
+      "en": "inland or marine waters"
+    },
+    "capri:landuse_aggregate:ARTIF": {
+      "de": "Künstlich überprägte Flächen: Gebäude oder Straßen",
+      "en": "artificial - buildings or roads"
+    },
+    "capri:landuse_aggregate:OWL": {
+      "de": "Sonstige Gehölzflächen: Strauch- oder Grünland mit Baumbedeckung (Definition noch zu klären)",
+      "en": "other wooded land - shrub or grassland with tree cover (definition to be discussed)"
+    },
+    "capri:landuse_aggregate:TWL": {
+      "de": "Gehölzflächen insgesamt: Wald und sonstige Gehölzflächen",
+      "en": "total wooded land - forest + other wooded land"
+    },
+    "capri:landuse_aggregate:SHRU": {
+      "de": "Strauchflächen",
+      "en": "shrub land"
+    },
+    "capri:landuse_aggregate:FORE": {
+      "de": "Wald (bereits definiert)",
+      "en": "forest (already defined)"
+    },
+    "capri:landuse_aggregate:GRAS": {
+      "de": "Grünland (bereits definiert)",
+      "en": "grassland (already defined)"
+    },
+    "capri:landuse_aggregate:ARAB": {
+      "de": "Ackerland (bereits definiert)",
+      "en": "arable (already defined)"
+    },
+    "capri:landuse_aggregate:PERM": {
+      "de": "Dauerkulturen (bereits definiert)",
+      "en": "permanent crops (already defined)"
+    },
+    "capri:landuse_aggregate:UAAR": {
+      "de": "Landwirtschaftlich nutzbare Fläche (bereits definiert)",
+      "en": "utilizable agricultural area (already defined)"
+    },
+    "capri:landuse_aggregate:ARTO": {
+      "de": "Gesamtfläche: Landflächen und Binnengewässer",
+      "en": "total area - total land and inland waters"
+    },
+    "capri:landuse_aggregate:ARTM": {
+      "de": "Gesamtfläche einschließlich Meeresgewässern",
+      "en": "total area including marine waters"
+    },
+    "capri:landuse_aggregate:CROP": {
+      "de": "Anbaufläche: Ackerland und Dauerkulturen",
+      "en": "crop area - arable and permanent"
+    },
+    "capri:table:landuse_arto": {
+      "de": "Überschneidungsfreie Flächengruppen mit Summe ARTO (Menge LandUseARTO)",
+      "en": "Mutually exclusive subset adding up to ARTO (Set LandUseARTO)"
+    },
+    "capri:landuse_arto:OLND": {
+      "de": "Sonstige Flächen: Sträucher, vegetationsarm oder unbewachsen",
+      "en": "other land - shrub, sparsely vegetated or bare"
+    },
+    "capri:landuse_arto:ARTIF": {
+      "de": "Künstlich überprägte Flächen: Gebäude oder Straßen",
+      "en": "artificial - buildings or roads"
+    },
+    "capri:landuse_arto:FORE": {
+      "de": "Wald",
+      "en": "forest"
+    },
+    "capri:landuse_arto:UAAR": {
+      "de": "Landwirtschaftlich nutzbare Fläche",
+      "en": "utilizable agricultural area"
+    },
+    "capri:landuse_arto:INLW": {
+      "de": "Binnengewässer",
+      "en": "Inland waters"
+    },
+    "jrc:root": {
+      "de": "JRC – Landwirtschaftliche Praktiken",
+      "en": "JRC – Farming practices"
+    },
+    "jrc:PX": {
+      "de": "Pflanzenschutz",
+      "en": "Plant protection"
+    },
+    "jrc:P1X": {
+      "de": "Nichtchemische Bekämpfung",
+      "en": "Non-chemical control"
+    },
+    "jrc:P11": {
+      "de": "Biologische Bekämpfung",
+      "en": "Biological control"
+    },
+    "jrc:P12": {
+      "de": "Mechanische Bekämpfung",
+      "en": "Mechanical control"
+    },
+    "jrc:P2X": {
+      "de": "Beschränkung des Pflanzenschutzmitteleinsatzes",
+      "en": "Limitation in use of plant protection products"
+    },
+    "jrc:P21X": {
+      "de": "Pflanzenschutzmittelverbot außerhalb von Gewässerrandbereichen",
+      "en": "Ban of plant protection products other than along water courses"
+    },
+    "jrc:P211": {
+      "de": "Verbot von Herbiziden, Krautabtötungs- und Moosbekämpfungsmitteln",
+      "en": "Ban on herbicides, haulm destructors and moss killers"
+    },
+    "jrc:P212": {
+      "de": "Verbot von Fungiziden und Bakteriziden",
+      "en": "Ban on fungicides and bactericides"
+    },
+    "jrc:P213": {
+      "de": "Verbot von Insektiziden und Akariziden",
+      "en": "Ban on insecticides and acaricides"
+    },
+    "jrc:P214": {
+      "de": "Verbot von Molluskiziden",
+      "en": "Ban on Molluscicides"
+    },
+    "jrc:P215": {
+      "de": "Verbot von Pflanzenwachstumsregulatoren",
+      "en": "Ban on Plant growth regulators"
+    },
+    "jrc:P216": {
+      "de": "Verbot sonstiger Pflanzenschutzmittel",
+      "en": "Ban on other plant protection products"
+    },
+    "jrc:P22": {
+      "de": "Mengenbegrenzung für Pflanzenschutzmittel außerhalb von Gewässerrandbereichen",
+      "en": "Limitation in quantity of plant protection products other than along water courses"
+    },
+    "jrc:P23": {
+      "de": "Zeitliche und sonstige Beschränkungen für Pflanzenschutzmittel außerhalb von Gewässerrandbereichen",
+      "en": "Limitation in timing and other limitations for plant protection products other than along water courses"
+    },
+    "jrc:P24": {
+      "de": "Pflanzenschutzmittelverbote oder -beschränkungen auf Teilflächen außerhalb von Gewässerrandbereichen",
+      "en": "Bans or restrictions on the use of plant protection products on limited areas of the field other than along water courses"
+    },
+    "jrc:P3X": {
+      "de": "Integrierte Produktion",
+      "en": "Integrated production"
+    },
+    "jrc:P31": {
+      "de": "Anwendung der Grundsätze des integrierten Pflanzenschutzes (IPM)",
+      "en": "Adoption of Integrated pest management principles (IPM)"
+    },
+    "jrc:FX": {
+      "de": "Düngung und Bodenverbesserung",
+      "en": "Fertilisation and soil amendments"
+    },
+    "jrc:F1X": {
+      "de": "Beschränkung des Düngemitteleinsatzes",
+      "en": "Limitations on the use of fertilisers"
+    },
+    "jrc:F11X": {
+      "de": "Düngemittelverbot außerhalb von Gewässerrandbereichen",
+      "en": "Ban on the use of fertilisers other than along water courses"
+    },
+    "jrc:F111": {
+      "de": "Verbot organischer Düngemittel",
+      "en": "Ban on organic fertiliser"
+    },
+    "jrc:F112": {
+      "de": "Verbot mineralischer Düngemittel",
+      "en": "Ban on mineral fertilisers"
+    },
+    "jrc:F113": {
+      "de": "Verbot der Ausbringung von Wirtschaftsdünger",
+      "en": "Ban on manure application"
+    },
+    "jrc:F114": {
+      "de": "Verbot von Phosphordüngern",
+      "en": "Ban on P fertilizers"
+    },
+    "jrc:F115": {
+      "de": "Verbot von Klärschlamm",
+      "en": "Ban on sewage sludge"
+    },
+    "jrc:F116": {
+      "de": "Verbot von Gülle",
+      "en": "Ban on slurry"
+    },
+    "jrc:F12X": {
+      "de": "Begrenzung der Düngemittelmenge",
+      "en": "Limitation on fertiliser quantity"
+    },
+    "jrc:F121": {
+      "de": "Höchstmenge für mineralische Düngemittel",
+      "en": "Max mineral fertiliser input"
+    },
+    "jrc:F122": {
+      "de": "Höchstmenge für organische Düngemittel",
+      "en": "Max organic fertiliser input"
+    },
+    "jrc:F123": {
+      "de": "Maximaler Stickstoffüberschuss",
+      "en": "Max N surplus"
+    },
+    "jrc:F124": {
+      "de": "Maximale gesamte Stickstoffzufuhr",
+      "en": "Max N total input"
+    },
+    "jrc:F125": {
+      "de": "Maximale gesamte Phosphorzufuhr",
+      "en": "Max P total input"
+    },
+    "jrc:F13": {
+      "de": "Zeitliche Beschränkungen der Düngung",
+      "en": "Limitations on fertilizer timing"
+    },
+    "jrc:F14": {
+      "de": "Düngemittelverbote und -beschränkungen auf Teilflächen außerhalb von Gewässerrandbereichen",
+      "en": "Ban and restrictions of fertilisers on limited areas of the field other than along water courses"
+    },
+    "jrc:F2X": {
+      "de": "Düngeverfahren zur Verringerung von Nährstoffverlusten",
+      "en": "Fertilization practices to reduce nutrient losses"
+    },
+    "jrc:F21X": {
+      "de": "Düngeverfahren mit Schwerpunkt auf geringen Ammoniakemissionen",
+      "en": "Fertilisation practices with a focus on low ammonia emissions"
+    },
+    "jrc:F211": {
+      "de": "Tiefe Ablage von Mineraldünger oder tiefe Gülleinjektion",
+      "en": "Deep placement (mineral fertilizers) or deep injection (slurry)"
+    },
+    "jrc:F212": {
+      "de": "Aufgeteilte Gaben von Mineraldünger oder Wirtschaftsdünger",
+      "en": "Split application (mineral fertilizers or manure)"
+    },
+    "jrc:F213": {
+      "de": "Einarbeitung von Festmist innerhalb von 6 Stunden",
+      "en": "Solid manure incorporation (within 6h)"
+    },
+    "jrc:F214": {
+      "de": "Einarbeitung von Festmist innerhalb von 24 Stunden",
+      "en": "Solid manure incorporation (within 24h)"
+    },
+    "jrc:F215": {
+      "de": "Bandförmige Ausbringung von Festmist",
+      "en": "Solid manure band distribution"
+    },
+    "jrc:F216": {
+      "de": "Einarbeitung von Gülle innerhalb von 6 Stunden",
+      "en": "Slurry incorporation (within 6h)"
+    },
+    "jrc:F217": {
+      "de": "Einarbeitung von Gülle innerhalb von 24 Stunden",
+      "en": "Slurry incorporation (within 24h)"
+    },
+    "jrc:F218": {
+      "de": "Flache Injektion oder Ablage von Gülle",
+      "en": "Slurry shallow injection/placement"
+    },
+    "jrc:F219": {
+      "de": "Bandförmige Gülleausbringung mit Schleppschlauch oder Schleppschuh",
+      "en": "Slurry band distribution (trailing hoses/shoes)"
+    },
+    "jrc:F22X": {
+      "de": "Düngeverfahren in Verbindung mit Bewässerung",
+      "en": "Fertilization practices linked to irrigation"
+    },
+    "jrc:F221": {
+      "de": "Bewässerung nach der Düngung",
+      "en": "Irrigation after fertilisation"
+    },
+    "jrc:F222": {
+      "de": "Fertigation",
+      "en": "Fertigation"
+    },
+    "jrc:F23X": {
+      "de": "Sonstige Düngeverfahren zur Verringerung von Nährstoffverlusten",
+      "en": "Other fertilization practices to reduce nutrient losses"
+    },
+    "jrc:F231": {
+      "de": "Seitliche Düngerausbringung zwischen den Pflanzenreihen",
+      "en": "Sidedress fertiliser application"
+    },
+    "jrc:F232": {
+      "de": "Einsatz von Nitrifikations- oder Ureasehemmern",
+      "en": "Use of nitrification/urease inhibitors"
+    },
+    "jrc:F3X": {
+      "de": "Bodenverbesserungsmittel",
+      "en": "Soil amendments"
+    },
+    "jrc:F31X": {
+      "de": "Bodenverbesserung mit Pflanzenkohle",
+      "en": "Amendment with Biochar"
+    },
+    "jrc:F311": {
+      "de": "Ausbringung unbehandelter Pflanzenkohle",
+      "en": "Application of raw biochar"
+    },
+    "jrc:F312": {
+      "de": "Ausbringung nährstoffangereicherter Pflanzenkohle",
+      "en": "Application of nutrients-enriched biochar"
+    },
+    "jrc:F32X": {
+      "de": "Bodenverbesserung mit Sorptionsmitteln, z. B. Pyrit oder Zeolithen",
+      "en": "Specific amendments with sorbents (e.g. pyrite, zeolites)"
+    },
+    "jrc:F321": {
+      "de": "Ausbringung unbehandelter Sorptionsmittel",
+      "en": "Application of raw sorbents"
+    },
+    "jrc:F322": {
+      "de": "Ausbringung nährstoffangereicherter Sorptionsmittel",
+      "en": "Application of nutrients-enriched sorbents"
+    },
+    "jrc:F33": {
+      "de": "Bodenverbesserung mit Kalk",
+      "en": "Amendment with Lime"
+    },
+    "jrc:F34": {
+      "de": "Bodenverbesserung mit Gips",
+      "en": "Amendment with Gypsum"
+    },
+    "jrc:F4X": {
+      "de": "Einsatz bestimmter Düngemittel oder Wirtschaftsdünger",
+      "en": "Use of specific fertilizer types or manure"
+    },
+    "jrc:F41X": {
+      "de": "Einsatz bestimmter mineralischer Düngemittel",
+      "en": "Use of specific mineral fertilizer types"
+    },
+    "jrc:F411": {
+      "de": "Düngemittel mit langsamer oder kontrollierter Nährstofffreisetzung",
+      "en": "Slow/controlled release fertilizers"
+    },
+    "jrc:F412": {
+      "de": "Organisch-mineralische Düngemittel",
+      "en": "Organic-mineral fertilisers"
+    },
+    "jrc:F413": {
+      "de": "Düngemittel ohne Harnstoff",
+      "en": "Non-urea fertilisers"
+    },
+    "jrc:F42X": {
+      "de": "Ausbringung von Wirtschaftsdünger",
+      "en": "Application of manure"
+    },
+    "jrc:F421": {
+      "de": "Ausbringung von Festmist verschiedener Arten",
+      "en": "Application of solid manure (various types)"
+    },
+    "jrc:F422": {
+      "de": "Ausbringung von Gülle verschiedener Arten",
+      "en": "Application of slurry manure (various types)"
+    },
+    "jrc:F43X": {
+      "de": "Ausbringung von Gärresten oder nährstoffreichen Fraktionen aus Wirtschaftsdünger",
+      "en": "Application of digestates or nutrients-rich fractions recovered from manure"
+    },
+    "jrc:F431": {
+      "de": "Ausbringung flüssiger Wirtschaftsdüngerfraktionen",
+      "en": "Application of manure liquid fractions"
+    },
+    "jrc:F432": {
+      "de": "Ausbringung fester Wirtschaftsdüngerfraktionen",
+      "en": "Application of manure solid fractions"
+    },
+    "jrc:F433": {
+      "de": "Ausbringung von Gärresten ausschließlich aus Wirtschaftsdünger",
+      "en": "Application of manure-only digestate"
+    },
+    "jrc:F434": {
+      "de": "Ausbringung von Gärresten aus Co-Vergärung",
+      "en": "Application of co-digestate"
+    },
+    "jrc:F435": {
+      "de": "Ausbringung fester Gärrestfraktionen",
+      "en": "Application of digestate solid fractions"
+    },
+    "jrc:F436": {
+      "de": "Ausbringung flüssiger Gärrestfraktionen",
+      "en": "Application of digestate liquid fractions"
+    },
+    "jrc:F437": {
+      "de": "Ausbringung von Mineralkonzentraten aus Wirtschaftsdünger oder Gärresten",
+      "en": "Application of manure/digestate mineral concentrates"
+    },
+    "jrc:F44": {
+      "de": "Gründüngung",
+      "en": "Use of green manure"
+    },
+    "jrc:F45": {
+      "de": "Ausbringung von Klärschlamm und anderen Schlämmen",
+      "en": "Application of sewage sludge and other sludge"
+    },
+    "jrc:F46": {
+      "de": "Einsatz von Kompost",
+      "en": "Use of compost"
+    },
+    "jrc:MX": {
+      "de": "Wirtschaftsdüngermanagement",
+      "en": "Manure management"
+    },
+    "jrc:M1X": {
+      "de": "Verfahren zur Lagerung und Aufbereitung von Wirtschaftsdünger",
+      "en": "Manure storage and processing techniques"
+    },
+    "jrc:M11X": {
+      "de": "Verfahren zur Lagerung von Wirtschaftsdünger",
+      "en": "Manure storage techniques"
+    },
+    "jrc:M111": {
+      "de": "Wirtschaftsdüngerlagerung mit Zusatzstoffen",
+      "en": "Manure storage with additives"
+    },
+    "jrc:M112": {
+      "de": "Wirtschaftsdüngerlagerung mit Abdeckungen",
+      "en": "Manure storage with covers"
+    },
+    "jrc:M113": {
+      "de": "Lagerung mit Biofiltern oder Abluftwäschern",
+      "en": "Storage with biofilters or scrubbers"
+    },
+    "jrc:M114": {
+      "de": "Ansäuerung von Wirtschaftsdünger während der Lagerung",
+      "en": "Manure acidification during storage"
+    },
+    "jrc:M115": {
+      "de": "Kühlung von Wirtschaftsdünger während der Lagerung",
+      "en": "Manure cooling during storage"
+    },
+    "jrc:M116": {
+      "de": "Verdichtung von Festmisthaufen",
+      "en": "Compaction of solid manure heaps"
+    },
+    "jrc:M117": {
+      "de": "Regelmäßige Reinigung von Lagerbehältern",
+      "en": "Periodical cleaning of storage tanks"
+    },
+    "jrc:M118": {
+      "de": "Sonstige Maßnahmen zur Wirtschaftsdüngerlagerung",
+      "en": "Other manure storage measures"
+    },
+    "jrc:M12X": {
+      "de": "Kompostierung",
+      "en": "Composting"
+    },
+    "jrc:M121": {
+      "de": "Kompostierung ohne Zwangsbelüftung",
+      "en": "Composting without forced aeration"
+    },
+    "jrc:M122": {
+      "de": "Kompostierung mit Zwangsbelüftung",
+      "en": "Composting with forced aeration"
+    },
+    "jrc:M13X": {
+      "de": "Anaerobe Vergärung",
+      "en": "Anaerobic digestion"
+    },
+    "jrc:M131": {
+      "de": "Anaerobe Monovergärung",
+      "en": "Anaerobic monodigestion"
+    },
+    "jrc:M132": {
+      "de": "Anaerobe Lagerung in Lagunen mit Biogasgewinnung",
+      "en": "Anaerobic lagoon storage with biogas recovery"
+    },
+    "jrc:M133": {
+      "de": "Anaerobe Co-Vergärung",
+      "en": "Anaerobic co-digestion"
+    },
+    "jrc:M14X": {
+      "de": "Nachbehandlungen",
+      "en": "Post-treatments"
+    },
+    "jrc:M141": {
+      "de": "Fest-Flüssig-Trennung",
+      "en": "Solid-liquid separation"
+    },
+    "jrc:M142": {
+      "de": "Trocknung",
+      "en": "Drying"
+    },
+    "jrc:M143": {
+      "de": "Pasteurisierung",
+      "en": "Pasteurization"
+    },
+    "jrc:M144": {
+      "de": "Behandlung durch Struvitfällung",
+      "en": "Treatment with struvite precipitation"
+    },
+    "jrc:M145": {
+      "de": "Behandlung durch Ammoniakstrippung",
+      "en": "Treatment with ammonia stripping"
+    },
+    "jrc:M146": {
+      "de": "Behandlung durch Membranfiltration",
+      "en": "Membrane filtration treatments"
+    },
+    "jrc:SX": {
+      "de": "Bodenbewirtschaftung",
+      "en": "Soil management"
+    },
+    "jrc:S1X": {
+      "de": "Bodenbearbeitung",
+      "en": "Tillage"
+    },
+    "jrc:S11": {
+      "de": "Reduzierte Bodenbearbeitung",
+      "en": "Low tillage"
+    },
+    "jrc:S12": {
+      "de": "Verzicht auf Bodenbearbeitung",
+      "en": "No tillage"
+    },
+    "jrc:S13": {
+      "de": "Beschränkungen der Bodenbearbeitung nach Zeitpunkt oder Bearbeitungsrichtung am Hang",
+      "en": "Restriction on tillage (timing, direction in slopes)"
+    },
+    "jrc:S14": {
+      "de": "Pflugverbot oder -beschränkung auf Teilflächen des Ackers",
+      "en": "Ban or restriction of ploughing on limited areas of the arable field"
+    },
+    "jrc:S2X": {
+      "de": "Bodenbedeckung",
+      "en": "Soil cover"
+    },
+    "jrc:S21X": {
+      "de": "Mulchen",
+      "en": "Mulching"
+    },
+    "jrc:S211": {
+      "de": "Mulchen mit Schnittresten",
+      "en": "Mulching with pruning residues"
+    },
+    "jrc:S22": {
+      "de": "Belassen von Ernteresten oder Stoppeln auf dem Feld",
+      "en": "Crop residues left on soil, leaving stubbles on the field"
+    },
+    "jrc:S23X": {
+      "de": "Bodenbedeckende Zwischenfrüchte",
+      "en": "Cover crops"
+    },
+    "jrc:S231": {
+      "de": "Bodenbedeckende Sommerzwischenfrucht",
+      "en": "Summer cover crop"
+    },
+    "jrc:S232": {
+      "de": "Bodenbedeckende Winterzwischenfrucht",
+      "en": "Winter cover crop"
+    },
+    "jrc:S24": {
+      "de": "Verbot des Abbrennens von Ernteresten",
+      "en": "No burning of crop residues"
+    },
+    "jrc:S25": {
+      "de": "Begrünung in Dauerkulturen",
+      "en": "Green cover on permanent crops"
+    },
+    "jrc:S26": {
+      "de": "Einarbeitung von Ernteresten in den Boden",
+      "en": "Crop residue incorporated into the soil"
+    },
+    "jrc:S3X": {
+      "de": "Maschineneinsatz",
+      "en": "Machinery use"
+    },
+    "jrc:S31": {
+      "de": "Beschränkung des Maschineneinsatzes einschließlich Einsatzzeiten zur Vermeidung von Bodenverdichtung",
+      "en": "Restricted machinery usage (including timing) to avoid soil compaction"
+    },
+    "jrc:S4": {
+      "de": "Sonstige Maßnahmen gegen Erosion",
+      "en": "Other practices to combat erosion"
+    },
+    "jrc:RX": {
+      "de": "Fruchtfolge und Anbaudiversifizierung",
+      "en": "Crop rotation and diversification"
+    },
+    "jrc:R1X": {
+      "de": "Fruchtfolge oder Anbaudiversifizierung",
+      "en": "Crop rotation or Crop diversification"
+    },
+    "jrc:R11": {
+      "de": "Fruchtfolge",
+      "en": "Crop rotation"
+    },
+    "jrc:R12X": {
+      "de": "Anbau bestimmter Kulturpflanzen oder Kulturpflanzengruppen",
+      "en": "Cultivation of specific crops or groups of crops"
+    },
+    "jrc:R121": {
+      "de": "Anbau stickstoffbindender Pflanzen oder Eiweißpflanzen",
+      "en": "Cultivation of Nitrogen fixing/protein crops"
+    },
+    "jrc:R122": {
+      "de": "Anbau von Marktfrüchten, die Bestäuber anlocken und ernähren können",
+      "en": "Cultivation of cash crops with the potential to attract and feed pollinators"
+    },
+    "jrc:R123": {
+      "de": "Anbau von Kulturpflanzen mit geringerem Wasserbedarf",
+      "en": "Adoption of less water demanding crops"
+    },
+    "jrc:R13X": {
+      "de": "Brachlegung von Flächen",
+      "en": "Land laying fallow"
+    },
+    "jrc:R131": {
+      "de": "Kurzfristige Brache",
+      "en": "short-term fallow"
+    },
+    "jrc:R132": {
+      "de": "Langfristige Brache",
+      "en": "long-term fallow"
+    },
+    "jrc:R14": {
+      "de": "Anbaudiversifizierung",
+      "en": "Crop diversification"
+    },
+    "jrc:R15": {
+      "de": "Mischkultur oder Zwischenreihenanbau",
+      "en": "Mixed cropping / intercropping"
+    },
+    "jrc:R16": {
+      "de": "Zwischenfrüchte zur Vermarktung",
+      "en": "Intermediate cash crops"
+    },
+    "jrc:R17": {
+      "de": "Zwischenfrüchte zur Nährstoffaufnahme",
+      "en": "Catch crops"
+    },
+    "jrc:R18": {
+      "de": "Anbauverbot für bestimmte Kulturpflanzenarten",
+      "en": "Ban of some crop species"
+    },
+    "jrc:R19X": {
+      "de": "Anbau verbesserter Sorten oder Verwendung zertifizierten Saatguts",
+      "en": "Cultivation of improved varieties and/or certified seeds"
+    },
+    "jrc:R191": {
+      "de": "Anbau verbesserter Sorten",
+      "en": "Cultivation of improved varieties"
+    },
+    "jrc:R192": {
+      "de": "Verwendung zertifizierten Saatguts",
+      "en": "Use of certified seeds"
+    },
+    "jrc:LX": {
+      "de": "Landschaft",
+      "en": "Landscape"
+    },
+    "jrc:L1X": {
+      "de": "Vorhandensein von Landschaftselementen",
+      "en": "Presence of landscape features"
+    },
+    "jrc:L11X": {
+      "de": "Hecken, Einzelbäume, Baumgruppen oder Baumreihen",
+      "en": "Hedgerows/individual or group of trees/trees in line"
+    },
+    "jrc:L111": {
+      "de": "Anlage neuer Hecken oder Gehölzstreifen",
+      "en": "Creation of new hedges/wooded strips"
+    },
+    "jrc:L112": {
+      "de": "Pflege und Erhaltung von Hecken oder Gehölzstreifen",
+      "en": "Maintenance and conservation of hedges/wooded strips"
+    },
+    "jrc:L113": {
+      "de": "Pflanzung von Einzelbäumen",
+      "en": "Creation of isolated trees"
+    },
+    "jrc:L114": {
+      "de": "Pflege und Erhaltung von Einzelbäumen",
+      "en": "Maintenance and conservation of isolated trees"
+    },
+    "jrc:L115": {
+      "de": "Anlage von Baumgruppen oder Feldgehölzen",
+      "en": "Creation of group of trees/field copses"
+    },
+    "jrc:L116": {
+      "de": "Pflege und Erhaltung von Baumgruppen oder Feldgehölzen",
+      "en": "Maintenance and conservation of group of trees/field copses"
+    },
+    "jrc:L117": {
+      "de": "Anlage von Baumreihen",
+      "en": "Creation of trees in line"
+    },
+    "jrc:L118": {
+      "de": "Pflege und Erhaltung von Baumreihen",
+      "en": "Maintenance and conservation of trees in line"
+    },
+    "jrc:L12X": {
+      "de": "Feldränder, Vegetationsinseln und unproduktive Gewässerrandstreifen",
+      "en": "Field margins, patches and unproductive buffer strips along water courses"
+    },
+    "jrc:L121": {
+      "de": "Anlage von Feldrändern",
+      "en": "Creation of field margins"
+    },
+    "jrc:L122": {
+      "de": "Pflege und Erhaltung von Feldrändern",
+      "en": "Maintenance and conservation of field margins"
+    },
+    "jrc:L123": {
+      "de": "Anlage von Vegetationsinseln",
+      "en": "Creation of patches"
+    },
+    "jrc:L124": {
+      "de": "Pflege und Erhaltung von Vegetationsinseln",
+      "en": "Maintenance and conservation of patches"
+    },
+    "jrc:L125": {
+      "de": "Anlage unproduktiver Gewässerrandstreifen",
+      "en": "Creation of unproductive buffer strips along water courses"
+    },
+    "jrc:L126": {
+      "de": "Pflege und Erhaltung unproduktiver Gewässerrandstreifen",
+      "en": "Maintenance and conservation of unproductive buffer strips along water courses"
+    },
+    "jrc:L13X": {
+      "de": "Teiche",
+      "en": "Ponds"
+    },
+    "jrc:L131": {
+      "de": "Anlage neuer Teiche",
+      "en": "Creation of new ponds"
+    },
+    "jrc:L132": {
+      "de": "Pflege und Erhaltung von Teichen",
+      "en": "Maintenance and conservation of ponds"
+    },
+    "jrc:L14X": {
+      "de": "Kleine Feuchtgebiete",
+      "en": "Small wetlands"
+    },
+    "jrc:L141": {
+      "de": "Anlage kleiner Feuchtgebiete",
+      "en": "Creation of small wetlands"
+    },
+    "jrc:L142": {
+      "de": "Pflege und Erhaltung kleiner Feuchtgebiete",
+      "en": "Maintenance and conservation of small wetlands"
+    },
+    "jrc:L15X": {
+      "de": "Gräben",
+      "en": "Ditches"
+    },
+    "jrc:L151": {
+      "de": "Anlage neuer Gräben",
+      "en": "Creation of new ditches"
+    },
+    "jrc:L152": {
+      "de": "Pflege und Erhaltung von Gräben",
+      "en": "Maintenance and conservation of ditches"
+    },
+    "jrc:L16X": {
+      "de": "Bäche",
+      "en": "Streams"
+    },
+    "jrc:L161": {
+      "de": "Pflege und Erhaltung von Bächen",
+      "en": "Maintenance and conservation of streams"
+    },
+    "jrc:L17X": {
+      "de": "Steinmauern",
+      "en": "Stone walls"
+    },
+    "jrc:L171": {
+      "de": "Anlage neuer Steinmauern",
+      "en": "Creation of new stone walls"
+    },
+    "jrc:L172": {
+      "de": "Pflege und Erhaltung von Steinmauern",
+      "en": "Maintenance and conservation of stone walls"
+    },
+    "jrc:L18X": {
+      "de": "Steinhaufen",
+      "en": "Cairns"
+    },
+    "jrc:L181": {
+      "de": "Anlage neuer Steinhaufen",
+      "en": "Creation of new cairns"
+    },
+    "jrc:L182": {
+      "de": "Pflege und Erhaltung von Steinhaufen",
+      "en": "Maintenance and conservation of cairns"
+    },
+    "jrc:L19X": {
+      "de": "Terrassen",
+      "en": "Terraces"
+    },
+    "jrc:L191": {
+      "de": "Anlage neuer Terrassen",
+      "en": "Creation of new terraces"
+    },
+    "jrc:L192": {
+      "de": "Pflege und Erhaltung von Terrassen",
+      "en": "Maintenance and conservation of terraces"
+    },
+    "jrc:L10X": {
+      "de": "Kulturhistorische Landschaftselemente",
+      "en": "Cultural features"
+    },
+    "jrc:L101": {
+      "de": "Anlage neuer kulturhistorischer Landschaftselemente",
+      "en": "Creation of new cultural features"
+    },
+    "jrc:L102": {
+      "de": "Pflege und Erhaltung kulturhistorischer Landschaftselemente",
+      "en": "Maintenance and conservation of cultural features"
+    },
+    "jrc:L1AX": {
+      "de": "Sonstige Landschaftselemente",
+      "en": "Other landscape features"
+    },
+    "jrc:L1A1": {
+      "de": "Anlage sonstiger Landschaftselemente",
+      "en": "Creation of other landscape features"
+    },
+    "jrc:L1A2": {
+      "de": "Pflege und Erhaltung sonstiger Landschaftselemente",
+      "en": "Maintenance and conservation of other landscape features"
+    },
+    "jrc:L2X": {
+      "de": "Vorhandensein sonstiger unproduktiver Flächen und Streifen",
+      "en": "Presence of other unproductive areas and strips"
+    },
+    "jrc:L21X": {
+      "de": "Angesäte Flächen oder Streifen",
+      "en": "Seeded areas/strips"
+    },
+    "jrc:L211": {
+      "de": "Angesäte Blühflächen oder Blühstreifen",
+      "en": "Seeded flower areas/strips"
+    },
+    "jrc:L22X": {
+      "de": "Sonstige unproduktive Flächen und Streifen ohne Brachen",
+      "en": "Other unproductive areas and strips, excluding fallows"
+    },
+    "jrc:L221": {
+      "de": "Pufferstreifen und Bewirtschaftungspraktiken zur Brandverhütung",
+      "en": "Buffer strips and farm practices for fire prevention"
+    },
+    "jrc:L222": {
+      "de": "Pufferstreifen gegen Bodenerosion",
+      "en": "Buffer strips against soil erosion"
+    },
+    "jrc:L223": {
+      "de": "Streifen für sonstige Zwecke",
+      "en": "Strips for other aims"
+    },
+    "jrc:L3X": {
+      "de": "Agroforstwirtschaft",
+      "en": "Agroforestry"
+    },
+    "jrc:L31X": {
+      "de": "Silvopastorale Systeme",
+      "en": "Silvopastoral systems"
+    },
+    "jrc:L311": {
+      "de": "Erhaltung silvopastoraler Systeme",
+      "en": "Maintenance of silvopastoral systems"
+    },
+    "jrc:L312": {
+      "de": "Anlage silvopastoraler Systeme",
+      "en": "Creation of silvopastoral systems"
+    },
+    "jrc:L32X": {
+      "de": "Agroforstsysteme mit Kulturpflanzen",
+      "en": "Silvicultural systems"
+    },
+    "jrc:L321": {
+      "de": "Erhaltung von Agroforstsystemen mit Kulturpflanzen",
+      "en": "Maintenance of silvicultural systems"
+    },
+    "jrc:L322": {
+      "de": "Anlage von Agroforstsystemen mit Kulturpflanzen",
+      "en": "Creation of silvicultural systems"
+    },
+    "jrc:L4X": {
+      "de": "Erhaltung traditioneller Agrarlandschaften",
+      "en": "Conservation of traditional agricultural landscapes"
+    },
+    "jrc:L41": {
+      "de": "Erhaltung traditioneller Obstgärten",
+      "en": "Conservation of traditional orchards"
+    },
+    "jrc:L42": {
+      "de": "Erhaltung traditioneller Weinberge",
+      "en": "Conservation of traditional vineyards"
+    },
+    "jrc:L43": {
+      "de": "Erhaltung traditioneller Olivenhaine",
+      "en": "Conservation of traditional olive groves"
+    },
+    "jrc:L44": {
+      "de": "Erhaltung traditioneller Bewässerungssysteme",
+      "en": "Conservation of traditional irrigation systems"
+    },
+    "jrc:L45": {
+      "de": "Landwirtschaftsflächen mit hohem Naturwert (HNV) und umweltsensibles Grünland",
+      "en": "High Nature Value (HNV) farmland and environmentally sensitive grassland"
+    },
+    "jrc:L5X": {
+      "de": "Bewirtschaftung von Feuchtgebieten und Mooren",
+      "en": "Management of wetland/peatland"
+    },
+    "jrc:L51X": {
+      "de": "Pflege und Erhaltung von Feuchtgebieten und Mooren",
+      "en": "Wetland and peatland maintenance and conservation"
+    },
+    "jrc:L511": {
+      "de": "Pflege und Erhaltung von Feuchtgebieten",
+      "en": "Wetland maintenance and conservation"
+    },
+    "jrc:L512": {
+      "de": "Pflege und Erhaltung von Mooren",
+      "en": "Peatland maintenance and conservation"
+    },
+    "jrc:L52X": {
+      "de": "Wiederherstellung von Feuchtgebieten und Mooren",
+      "en": "Wetland and peatland restoration"
+    },
+    "jrc:L521": {
+      "de": "Wiederherstellung von Feuchtgebieten",
+      "en": "Wetland restoration"
+    },
+    "jrc:L522": {
+      "de": "Wiederherstellung von Mooren",
+      "en": "Peatland restoration"
+    },
+    "jrc:L53": {
+      "de": "Paludikultur",
+      "en": "Paludiculture"
+    },
+    "jrc:L6X": {
+      "de": "Veränderung der Feldstruktur",
+      "en": "Modification of the structure of fields"
+    },
+    "jrc:L61": {
+      "de": "Aufteilung von Feldern",
+      "en": "Splitting fields"
+    },
+    "jrc:L62": {
+      "de": "Flurneuordnung durch Vergrößerung von Feldern",
+      "en": "Land reform by enlarging field sizes"
+    },
+    "jrc:L7X": {
+      "de": "Bewirtschaftung von Landschaftselementen und unproduktiven Flächen außerhalb von Gewässerrandbereichen",
+      "en": "Management of landscape features and unproductive areas other than along water courses"
+    },
+    "jrc:L71": {
+      "de": "Sonstige Verbote oder Beschränkungen auf Teilflächen außerhalb von Gewässerrandbereichen",
+      "en": "Other bans or restrictions on limited areas of the field other than along watercourses"
+    },
+    "jrc:L72": {
+      "de": "Sonstige Verpflichtungen auf Teilflächen außerhalb von Gewässerrandbereichen",
+      "en": "Other obligations on limited areas of the field other than along watercourses"
+    },
+    "jrc:YX": {
+      "de": "Forstwirtschaft",
+      "en": "Forestry"
+    },
+    "jrc:Y1X": {
+      "de": "Aufforstung",
+      "en": "Afforestation"
+    },
+    "jrc:Y11": {
+      "de": "Aufforstung landwirtschaftlicher Flächen",
+      "en": "Afforestation of agricultural land"
+    },
+    "jrc:Y12": {
+      "de": "Pflege aufgeforsteter Flächen",
+      "en": "Maintenance of afforested land"
+    },
+    "jrc:Y2X": {
+      "de": "Waldbewirtschaftung",
+      "en": "Forest management"
+    },
+    "jrc:Y21": {
+      "de": "Waldwiederherstellung und Wiederaufforstung",
+      "en": "Forest restoration and reforestation"
+    },
+    "jrc:Y22": {
+      "de": "Nachhaltige Waldbewirtschaftung, z. B. für Biodiversität, Kohlenstoffbindung, Brandschutz, genetische Ressourcen oder Räumung",
+      "en": "Sustainable forest management (e.g. for biodiversity, carbon sequestration, fire, genetic resources, clearance)"
+    },
+    "jrc:GX": {
+      "de": "Grünland und Beweidung",
+      "en": "Grassland and grazing"
+    },
+    "jrc:G1X": {
+      "de": "Weidemanagement",
+      "en": "Grazing management"
+    },
+    "jrc:G11": {
+      "de": "Mindestweidedauer",
+      "en": "Minimum grazing period"
+    },
+    "jrc:G12": {
+      "de": "Verbot oder Beschränkung der Beweidung nach Zeitpunkt, Tierart usw.",
+      "en": "None or restricted grazing (timing, animal species etc.)"
+    },
+    "jrc:G13X": {
+      "de": "Begrenzung der Weidebesatzdichte",
+      "en": "Grazing livestock density limitation"
+    },
+    "jrc:G131": {
+      "de": "Mindestbesatzdichte",
+      "en": "Minimum livestock density"
+    },
+    "jrc:G132": {
+      "de": "Höchstbesatzdichte auf extensivem Grünland",
+      "en": "Maximum livestock density (extensive grasslands)"
+    },
+    "jrc:G14X": {
+      "de": "Saisonale Wanderung von Weidetieren",
+      "en": "Livestock seasonal movement"
+    },
+    "jrc:G141": {
+      "de": "Behirtung von Weidetieren",
+      "en": "Shepherding of animals"
+    },
+    "jrc:G142": {
+      "de": "Wanderung ohne Hirtenbegleitung",
+      "en": "Without shepherd"
+    },
+    "jrc:G15": {
+      "de": "Beweidung von Ernteresten",
+      "en": "Grazing on crop residues"
+    },
+    "jrc:G16": {
+      "de": "Rotationsbeweidung",
+      "en": "Rotational grazing"
+    },
+    "jrc:G17": {
+      "de": "Gemeinschaftsweide",
+      "en": "Commonage"
+    },
+    "jrc:G2X": {
+      "de": "Grünlandbewirtschaftung",
+      "en": "Grassland management"
+    },
+    "jrc:G21": {
+      "de": "Mahdverpflichtungen",
+      "en": "Mowing obligations"
+    },
+    "jrc:G22X": {
+      "de": "Mahdbeschränkungen nach Zeitpunkt, Schnittzahl usw.",
+      "en": "Mowing restrictions (timing, number of cuts, etc.)"
+    },
+    "jrc:G221": {
+      "de": "Zeitliche Beschränkung der Mahd",
+      "en": "Mowing restriction on timing"
+    },
+    "jrc:G222": {
+      "de": "Begrenzung der Anzahl der Schnitte",
+      "en": "Mowing restriction of number of cuts"
+    },
+    "jrc:G223": {
+      "de": "Sonstige Mahdbeschränkungen",
+      "en": "Other mowing restrictions"
+    },
+    "jrc:G23": {
+      "de": "Stilllegung oder Nutzungsruhe von Grünland",
+      "en": "Idling/resting of grassland"
+    },
+    "jrc:G24": {
+      "de": "Nachsaat im Grünland",
+      "en": "Reseeding on grasslands"
+    },
+    "jrc:G25": {
+      "de": "Pflugverbot auf Grünland",
+      "en": "Ban of ploughing of grassland"
+    },
+    "jrc:G26": {
+      "de": "Verbot der Umwandlung von Grünland in andere Nutzungen",
+      "en": "No conversion of grassland into other uses"
+    },
+    "jrc:G27": {
+      "de": "Umwandlung von Ackerland in Grünland",
+      "en": "Conversion of arable land to grassland"
+    },
+    "jrc:G28": {
+      "de": "Verbote oder Beschränkungen von Beweidung, Mahd oder Pflügen auf Grünlandteilflächen außerhalb von Gewässerrandbereichen",
+      "en": "Ban or restriction on grazing, mowing or ploughing of grassland on limited areas of the field other than along watercourses"
+    },
+    "jrc:G29": {
+      "de": "Mahd- oder Beweidungsverpflichtungen auf Teilflächen außerhalb von Gewässerrandbereichen",
+      "en": "Mowing or grazing obligations on limited areas of the field other than along water courses"
+    },
+    "jrc:AX": {
+      "de": "Tiere",
+      "en": "Animals"
+    },
+    "jrc:A8": {
+      "de": "Begrenzung der Tierbesatzdichte auf Betriebsebene",
+      "en": "Livestock density limits at farm level"
+    },
+    "jrc:A1X": {
+      "de": "Verbesserte Fütterungsstrategien",
+      "en": "Improved livestock feeding strategies"
+    },
+    "jrc:A11": {
+      "de": "Beschränkungen bei Silage",
+      "en": "Restrictions on silage"
+    },
+    "jrc:A12X": {
+      "de": "Futter aus dem eigenen Betrieb",
+      "en": "Feed from farm"
+    },
+    "jrc:A121": {
+      "de": "Vollständige Futterversorgung aus dem eigenen Betrieb",
+      "en": "Feed from farm total"
+    },
+    "jrc:A122": {
+      "de": "Teilweise Futterversorgung aus dem eigenen Betrieb",
+      "en": "Feed from farm partial"
+    },
+    "jrc:A13": {
+      "de": "Verbesserter Zugang zu Wasser",
+      "en": "Improved access to water"
+    },
+    "jrc:A14": {
+      "de": "Futtermittelzusatzstoffe",
+      "en": "Feed additives"
+    },
+    "jrc:A15X": {
+      "de": "Optimierte Fütterungspläne",
+      "en": "Optimised feeding plans"
+    },
+    "jrc:A151": {
+      "de": "Ausreichende Faseraufnahme",
+      "en": "Sufficient fibre intake"
+    },
+    "jrc:A2X": {
+      "de": "Zuchtprogramme zur Auswahl bestimmter Tiermerkmale",
+      "en": "Animal trait selection programmes"
+    },
+    "jrc:A21": {
+      "de": "Zuchtmerkmale zur Verringerung von Treibhausgasemissionen",
+      "en": "Animal trait selection for GHG emission"
+    },
+    "jrc:A22": {
+      "de": "Zuchtmerkmale für Krankheitsresistenz",
+      "en": "Animal trait selection for diseases resistance"
+    },
+    "jrc:A23": {
+      "de": "Zuchtmerkmale für eine längere Lebensdauer",
+      "en": "Animal trait selection for longer lifespan"
+    },
+    "jrc:A3X": {
+      "de": "Biosicherheits-, Hygiene- und sonstige Maßnahmen zur Verringerung des Einsatzes antimikrobieller Mittel",
+      "en": "Biosecurity and hygiene measures and other measures to reduce anti-microbials use"
+    },
+    "jrc:A31": {
+      "de": "Impfung",
+      "en": "Vaccination"
+    },
+    "jrc:A32": {
+      "de": "Spezifische Behandlungspläne",
+      "en": "Specific treatment plans"
+    },
+    "jrc:A33": {
+      "de": "Biosicherheits- und Hygienemaßnahmen",
+      "en": "Biosecurity and Hygiene measures"
+    },
+    "jrc:A4X": {
+      "de": "Vermeidung schmerzhafter Praktiken",
+      "en": "Suppression of painful practices"
+    },
+    "jrc:A41": {
+      "de": "Verstümmelnde Eingriffe mit geeigneten schmerzvermeidenden Verfahren",
+      "en": "Mutilation with appropriate pain-avoiding practices"
+    },
+    "jrc:A42": {
+      "de": "Verzicht auf verstümmelnde Eingriffe",
+      "en": "No mutilation"
+    },
+    "jrc:A5X": {
+      "de": "Verbesserte Haltungsbedingungen",
+      "en": "Improved housing conditions"
+    },
+    "jrc:A51": {
+      "de": "Auslauf für im Stall gehaltene Tiere",
+      "en": "Outdoor access for animals reared in stables"
+    },
+    "jrc:A52": {
+      "de": "Bereitstellung von Beschäftigungsmaterial",
+      "en": "Provision of enrichment materials"
+    },
+    "jrc:A53": {
+      "de": "Verbesserte Einstreu und Stallböden",
+      "en": "Improved litter and indoor flooring"
+    },
+    "jrc:A54": {
+      "de": "Steuerung des Stallklimas",
+      "en": "Microclimate control"
+    },
+    "jrc:A55": {
+      "de": "Lichtmanagement",
+      "en": "Light management"
+    },
+    "jrc:A65X": {
+      "de": "Gruppenhaltung",
+      "en": "Group housing"
+    },
+    "jrc:A561": {
+      "de": "Aufhebung von Käfig-, Anbinde- oder vergleichbar einschränkender Haltung",
+      "en": "Removal of confinement"
+    },
+    "jrc:A562": {
+      "de": "Verbot von Gruppen oberhalb einer bestimmten Größe",
+      "en": "Prohibition of large groups over a certain threshold"
+    },
+    "jrc:A57": {
+      "de": "Überwachung und regelmäßige Kontrolle der Herde",
+      "en": "Monitoring and regular checking of the herd"
+    },
+    "jrc:A58": {
+      "de": "Verbessertes Platzangebot je Tier",
+      "en": "Improved space allowance per animal"
+    },
+    "jrc:A59": {
+      "de": "Bereitstellung angemessener Unterstände",
+      "en": "Provision of adequate shelter"
+    },
+    "jrc:A6X": {
+      "de": "Sonstige Tierwohlpraktiken",
+      "en": "Other animal welfare practices"
+    },
+    "jrc:A7X": {
+      "de": "Imkerei",
+      "en": "Beekeeping"
+    },
+    "jrc:A71": {
+      "de": "Verringerung antimikrobieller Mittel in Bienenstöcken",
+      "en": "Reducing anti-microbial in beehives"
+    },
+    "jrc:A72": {
+      "de": "Anlage oder Erhaltung von Bienenstöcken",
+      "en": "Creation/maintenance of beehives"
+    },
+    "jrc:A73": {
+      "de": "Regeln zur Wanderimkerei",
+      "en": "Rules on beehives transhumance"
+    },
+    "jrc:A74": {
+      "de": "Beschränkungen der Zufütterung von Bienen",
+      "en": "Restrictions on supplementary bee feeding"
+    },
+    "jrc:A75": {
+      "de": "Sonstige Praktiken zur Bewirtschaftung von Bienenstöcken",
+      "en": "Other beehives management practices"
+    },
+    "jrc:ZX": {
+      "de": "Weitere Arten",
+      "en": "Other species"
+    },
+    "jrc:Z1X": {
+      "de": "Wildlebende Tiere und Pflanzen",
+      "en": "Wildlife"
+    },
+    "jrc:Z11": {
+      "de": "Maßnahmen zu Nestern oder Nistkästen wildlebender Tiere",
+      "en": "Measures related to wildlife nests/boxes"
+    },
+    "jrc:Z12": {
+      "de": "Maßnahmen zum Zusammenleben mit großen Beutegreifern und anderen potenziell schadenverursachenden Wildtieren",
+      "en": "Measures to improve coexistence with large carnivores and other wildlife with potential to cause damage"
+    },
+    "jrc:Z13": {
+      "de": "Maßnahmen gegen die Ausbreitung invasiver Arten",
+      "en": "Measures against the spread of invasive species"
+    },
+    "jrc:Z14": {
+      "de": "Nicht abgeerntete Kulturen für Wildtiere",
+      "en": "Non-harvested crops for wildlife"
+    },
+    "jrc:Z15": {
+      "de": "Erhöhte Aussaatstärke zugunsten von Wildtieren",
+      "en": "Overseeding for wildlife"
+    },
+    "jrc:Z16": {
+      "de": "Beschränkung saisonaler Arbeitszeiträume oder täglicher Arbeitszeiten für Wildtiere, ausgenommen Mahd",
+      "en": "Restriction of seasonal work periods or daily work hours (excluding mowing) for wildlife"
+    },
+    "jrc:Z17": {
+      "de": "Maßnahmen in Natura-2000-Gebieten",
+      "en": "Interventions in Natura 2000 areas"
+    },
+    "jrc:Z18": {
+      "de": "Sonstige bislang nicht erfasste Maßnahmen für wildlebende Tiere und Pflanzen",
+      "en": "Other interventions targeted to wildlife but not covered"
+    },
+    "jrc:Z2X": {
+      "de": "Agrobiodiversität",
+      "en": "Agrobiodiversity"
+    },
+    "jrc:Z21": {
+      "de": "Anbau seltener oder lokaler Kulturpflanzenarten",
+      "en": "Cultivation of rare/local crop species"
+    },
+    "jrc:Z22": {
+      "de": "Erhaltung seltener oder lokaler Nutztierrassen",
+      "en": "Conservation of rare/local livestock breeds"
+    },
+    "jrc:Z23": {
+      "de": "Erhaltung wertvoller Grünlandarten",
+      "en": "Conservation of valuable grassland species"
+    },
+    "jrc:WX": {
+      "de": "Wasser",
+      "en": "Water"
+    },
+    "jrc:W1X": {
+      "de": "Wassermanagement",
+      "en": "Water management"
+    },
+    "jrc:W11": {
+      "de": "Pflanzenschutzmittelverbot entlang von Gewässern",
+      "en": "Ban of plant protection products along water courses"
+    },
+    "jrc:W12X": {
+      "de": "Düngeverbot entlang von Gewässern",
+      "en": "Ban on fertilisation along water courses"
+    },
+    "jrc:W121": {
+      "de": "Verbot organischer Düngemittel entlang von Gewässern",
+      "en": "Ban on organic fertilisers along water courses"
+    },
+    "jrc:W122": {
+      "de": "Verbot mineralischer Düngemittel entlang von Gewässern",
+      "en": "Ban on mineral fertilisers along water courses"
+    },
+    "jrc:W123": {
+      "de": "Verbot der Ausbringung von Wirtschaftsdünger entlang von Gewässern",
+      "en": "Ban on manure application along water courses"
+    },
+    "jrc:W124": {
+      "de": "Verbot von Phosphordüngern entlang von Gewässern",
+      "en": "Ban on P fertilisers along water courses"
+    },
+    "jrc:W125": {
+      "de": "Verbot von Klärschlamm entlang von Gewässern",
+      "en": "Ban on sewage sludge along water courses"
+    },
+    "jrc:W126": {
+      "de": "Verbot von Gülle entlang von Gewässern",
+      "en": "Ban on slurry along water courses"
+    },
+    "jrc:W127": {
+      "de": "Ausschluss von Tieren durch Einzäunung entlang von Gewässern",
+      "en": "Interdictions for animals (fencing) along water courses"
+    },
+    "jrc:W13X": {
+      "de": "Sonstige Verbote, Beschränkungen und Verpflichtungen entlang von Gewässern außer für Düngemittel und Pflanzenschutzmittel",
+      "en": "Other bans, restrictions and obligations along watercourses, expect for fertilisers and plant protection products"
+    },
+    "jrc:W131": {
+      "de": "Verbote oder Beschränkungen von Pflügen, Beweidung oder Mahd entlang von Gewässern",
+      "en": "Bans or restrictions of ploughing, grazing or mowing along water courses"
+    },
+    "jrc:W132": {
+      "de": "Sonstige Beschränkungen entlang von Gewässern",
+      "en": "Other restrictions along water courses"
+    },
+    "jrc:W133": {
+      "de": "Mahdverpflichtungen entlang von Gewässern",
+      "en": "Mowing obligations along watercourses"
+    },
+    "jrc:W134": {
+      "de": "Sonstige Verpflichtungen entlang von Gewässern",
+      "en": "Other obligations along watercourses"
+    },
+    "jrc:W14X": {
+      "de": "Bewässerung · unbestätigte Zwischengruppe",
+      "en": "Irrigation · unverified intermediate group"
+    },
+    "jrc:W141": {
+      "de": "Keine Bewässerung",
+      "en": "No irrigation"
+    },
+    "jrc:W142": {
+      "de": "Begrenzung der Bewässerungsmenge oder des bewässerten Flächenanteils",
+      "en": "Irrigation limitations in quantity and rates (% area irrigated and/or amount of water/ha/year)"
+    },
+    "jrc:W143": {
+      "de": "Maßnahmen zur Verbesserung der Wassernutzungseffizienz",
+      "en": "Improve water efficiency measures"
+    },
+    "jrc:W144": {
+      "de": "Beschränkung der eingesetzten Bewässerungsverfahren",
+      "en": "Limitation in the use of Irrigation methods"
+    },
+    "jrc:W15X": {
+      "de": "Infrastruktur zur Wasserspeicherung",
+      "en": "Infrastructure to store water"
+    },
+    "jrc:W151": {
+      "de": "Systeme zum Auffangen von Regenwasser",
+      "en": "Systems to catch rainfall"
+    },
+    "jrc:W152": {
+      "de": "Infrastruktur zur Speicherung von Fluss- und Grundwasser",
+      "en": "Infrastructure to store water from rivers and groundwater"
+    },
+    "jrc:W153": {
+      "de": "Vorübergehende Speicherung von Hochwasser auf landwirtschaftlichen Flächen",
+      "en": "Temporary storage of floodwater on agricultural fields"
+    },
+    "jrc:W16": {
+      "de": "Nachhaltiges Wassermanagement im Nassreisanbau, z. B. spätere Trockenlegung",
+      "en": "Sustainable water management on paddy rice fields (e.g. late drying up of paddy rice fields)"
+    },
+    "jrc:W17X": {
+      "de": "Entwässerung",
+      "en": "Drainage"
+    },
+    "jrc:W171": {
+      "de": "Entwässerungsverbot",
+      "en": "Drainage ban"
+    },
+    "jrc:W172": {
+      "de": "Entwässerungsbeschränkungen",
+      "en": "Drainage restrictions"
+    },
+    "jrc:W173": {
+      "de": "Instandhaltung von Entwässerungsanlagen",
+      "en": "Drainage maintenance"
+    },
+    "jrc:W174": {
+      "de": "Anlage von Entwässerungssystemen",
+      "en": "Drainage installation"
+    },
+    "jrc:BX": {
+      "de": "Bioökonomie, Energieeffizienz und Energieerzeugung",
+      "en": "Bioeconomy, energy efficiency and production"
+    },
+    "jrc:B1X": {
+      "de": "Bioökonomie",
+      "en": "Bioeconomy"
+    },
+    "jrc:B11": {
+      "de": "Holzprodukte",
+      "en": "Wood products"
+    },
+    "jrc:B12": {
+      "de": "Biokunststoffe",
+      "en": "Bioplastics"
+    },
+    "jrc:B13": {
+      "de": "Biobasierte Chemikalien",
+      "en": "Bio-based chemicals"
+    },
+    "jrc:B14": {
+      "de": "Sonstige Produkte, z. B. Textilien",
+      "en": "Other (textiles etc.)"
+    },
+    "jrc:B2X": {
+      "de": "Erzeugung erneuerbarer Energie",
+      "en": "Renewable energy production"
+    },
+    "jrc:B21X": {
+      "de": "Biogas und Biomethan",
+      "en": "Biogas and biomethane"
+    },
+    "jrc:B211": {
+      "de": "Biogas",
+      "en": "Biogas"
+    },
+    "jrc:B212": {
+      "de": "Biomethan",
+      "en": "Biomethane"
+    },
+    "jrc:B22": {
+      "de": "Windenergie",
+      "en": "Wind energy"
+    },
+    "jrc:B23": {
+      "de": "Solarenergie",
+      "en": "Solar energy"
+    },
+    "jrc:B24": {
+      "de": "Sonstige Erzeugung erneuerbarer Energie",
+      "en": "Other renewable energy productions"
+    },
+    "jrc:B3X": {
+      "de": "Energieeffizienz, Prüfung der Treibhausgasbilanz und Ökodesign",
+      "en": "Energy efficiency, GHG audits and eco design"
+    },
+    "jrc:B31": {
+      "de": "Maßnahmen zur Verbesserung der Energieeffizienz",
+      "en": "Measures to improve energy efficiency"
+    },
+    "jrc:B32": {
+      "de": "Prüfung der Treibhausgasbilanz und Ökodesign",
+      "en": "GHG audits and eco design"
+    },
+    "jrc:DX": {
+      "de": "Diagnostik und Bewirtschaftungspläne",
+      "en": "Diagnosis and Management plans"
+    },
+    "jrc:D1X": {
+      "de": "Umwelt- und Klimabewertung",
+      "en": "Environmental and climate assessment"
+    },
+    "jrc:D11": {
+      "de": "Umweltbewertung",
+      "en": "Environmental assessment"
+    },
+    "jrc:D12": {
+      "de": "Klimarisikobewertung",
+      "en": "Climate risk assessment"
+    },
+    "jrc:D13": {
+      "de": "Bodenprobenahme",
+      "en": "Soil sampling"
+    },
+    "jrc:D2X": {
+      "de": "Bewirtschaftungspläne",
+      "en": "Management plans"
+    },
+    "jrc:D21": {
+      "de": "Nährstoffmanagementpläne",
+      "en": "Nutrient management plans"
+    },
+    "jrc:D22": {
+      "de": "Pflanzenschutzmittelmanagementpläne",
+      "en": "Pesticides management plans"
+    },
+    "jrc:D23": {
+      "de": "Wassermanagementpläne",
+      "en": "Water management plans"
+    },
+    "jrc:D24": {
+      "de": "Biodiversitätsplan",
+      "en": "Biodiversity plan"
+    },
+    "jrc:EX": {
+      "de": "Präzisionslandwirtschaft",
+      "en": "Precision agriculture"
+    },
+    "jrc:E1X": {
+      "de": "Präzisionslandwirtschaft",
+      "en": "Precision agriculture"
+    },
+    "jrc:E11X": {
+      "de": "Technologien zur teilflächenspezifischen Ausbringung",
+      "en": "Variable rate application technologies"
+    },
+    "jrc:E111": {
+      "de": "Teilflächenspezifische Ausbringung von Düngemitteln",
+      "en": "Variable rate application technologies – fertilisers"
+    },
+    "jrc:E112": {
+      "de": "Teilflächenspezifische Ausbringung von Pflanzenschutzmitteln",
+      "en": "Variable rate application technologies – pesticides"
+    },
+    "jrc:E113": {
+      "de": "Teilflächenspezifische Bewässerung",
+      "en": "Variable rate application technologies – water"
+    },
+    "jrc:E12": {
+      "de": "Automatische Lenksysteme",
+      "en": "Auto-steer"
+    },
+    "jrc:E13": {
+      "de": "Bodenfeuchtemessung",
+      "en": "Soil moisture sensing"
+    },
+    "jrc:E14": {
+      "de": "Bodenkartierung",
+      "en": "Soil mapping"
+    },
+    "jrc:E15": {
+      "de": "Sonstige Praktiken der Präzisionslandwirtschaft",
+      "en": "Other precision agriculture practices"
+    },
+    "jrc:CX": {
+      "de": "Zertifizierungssysteme",
+      "en": "Certification schemes"
+    },
+    "jrc:C1": {
+      "de": "Zertifizierungssysteme",
+      "en": "Certification schemes"
+    },
+    "jrc:section-organic": {
+      "de": "Ökologischer Landbau",
+      "en": "Organic farming"
+    },
+    "jrc:O1X": {
+      "de": "Ökologischer Landbau",
+      "en": "Organic farming"
+    },
+    "jrc:O11": {
+      "de": "Beibehaltung des ökologischen Landbaus",
+      "en": "Maintenance of Organic farming practices"
+    },
+    "jrc:012": {
+      "de": "Umstellung auf ökologischen Landbau",
+      "en": "Conversion to organic farming practices"
+    },
+    "jrc:section-low-input": {
+      "de": "Systeme mit geringem Betriebsmittelzukauf",
+      "en": "Low input systems"
+    },
+    "jrc:L1": {
+      "de": "Systeme mit geringem Betriebsmittelzukauf",
+      "en": "Low input systems"
+    },
+    "jrc:TX": {
+      "de": "Schulung",
+      "en": "Training"
+    },
+    "jrc:T1": {
+      "de": "Schulung",
+      "en": "Training"
+    },
+    "jrc_csp:root": {
+      "de": "JRC-CSP – Flächen- und Tierkategorien",
+      "en": "JRC-CSP – Land and livestock categories"
+    },
+    "jrc-csp:group:landuse": {
+      "de": "Flächenkategorien",
+      "en": "Land categories"
+    },
+    "jrc-csp:ARAB": {
+      "de": "Ackerland",
+      "en": "Arable land"
+    },
+    "jrc-csp:GRAS": {
+      "de": "Grünland",
+      "en": "Grassland"
+    },
+    "jrc-csp:ORCH": {
+      "de": "Obstplantage",
+      "en": "Orchards"
+    },
+    "jrc-csp:VINE": {
+      "de": "Weinbau",
+      "en": "Vineyards"
+    },
+    "jrc-csp:OLIV": {
+      "de": "Olivenanbau",
+      "en": "Olives"
+    },
+    "jrc-csp:OPRM": {
+      "de": "andere Dauerkultur",
+      "en": "Other permanent cultures"
+    },
+    "jrc-csp:HORT": {
+      "de": "Gartenbau",
+      "en": "Horticulture"
+    },
+    "jrc-csp:group:animals": {
+      "de": "Tierkategorien",
+      "en": "Livestock categories"
+    },
+    "jrc-csp:DCOW": {
+      "de": "Milchkühe",
+      "en": "Dairy cows"
+    },
+    "jrc-csp:OCAT": {
+      "de": "Andere Rinder",
+      "en": "Other cattle"
+    },
+    "jrc-csp:OANI": {
+      "de": "Andere Tiere",
+      "en": "Other animal categories"
+    },
+    "jrc-csp:SHGT": {
+      "de": "Schafe und Ziegen",
+      "en": "Sheep and goats"
+    },
+    "jrc-csp:PIGS": {
+      "de": "Schweine",
+      "en": "Swine"
+    },
+    "jrc-csp:HENS": {
+      "de": "Legehennen",
+      "en": "Laying Hens"
+    },
+    "jrc-csp:OPOU": {
+      "de": "Anderes Geflügel",
+      "en": "Other poultry"
+    }
+  },
+  "notes": {
+    "jrc:W14X": "Redaktioneller Anzeigetext in beiden Sprachen. Die technische Zwischengruppe bleibt unbestätigt und nicht als Klasse wählbar.",
+    "capri:database_item:GRAS": "Die Quelle druckt „Gras“. Das englische Anzeigelabel übersetzt dieses deutsche Wort zu „Grass“; original_label bleibt unverändert.",
+    "capri:database_item:FGRA": "Die Quelle druckt „Gras“. Das englische Anzeigelabel übersetzt dieses deutsche Wort zu „Grass“; original_label bleibt unverändert.",
+    "capri:spel_activity:FLAX": "Die Quelle druckt „faser“. Im englischen Anzeigelabel wird dieser deutsche Zusatz als „fibre“ übersetzt; original_label bleibt unverändert.",
+    "capri:supply_activity:GRAS": "Die Quelle druckt „Graze and grazing“. Das deutsche Label gibt dies als „Gras und Beweidung“ wieder; es ist eine Erzeugungsaktivität und wird nicht mit der Flächenkategorie GRAS gleichgesetzt.",
+    "capri:landuse:BLWO": "Die Quelle druckt „board leaved wood“. Die deutsche Übersetzung „Laubwald“ berücksichtigt den offensichtlichen Schreibfehler; der englische Originalwortlaut bleibt erhalten.",
+    "capri:supply_activity:SCOW": "Die Quelle druckt „Sucker cows“. Die deutsche Übersetzung lautet „Mutterkühe“; der englische Originalwortlaut bleibt erhalten.",
+    "jrc:Z15": "Die deutsche Übersetzung folgt der Quellenbeschreibung: erhöhte Aussaatmenge zugunsten wildlebender Tiere, nicht gewöhnliche Nachsaat.",
+    "jrc:L32X": "Die Quelle verwendet „silvicultural systems“, beschreibt aber ausdrücklich Agroforstsysteme aus Gehölzen und ein- oder mehrjährigen Kulturpflanzen. Das deutsche Anzeigelabel folgt dieser Beschreibung. Englisches Label, Originalwortlaut und Hierarchie bleiben erhalten.",
+    "jrc:L321": "Die Quelle verwendet „silvicultural systems“, beschreibt aber ausdrücklich Agroforstsysteme aus Gehölzen und ein- oder mehrjährigen Kulturpflanzen. Das deutsche Anzeigelabel folgt dieser Beschreibung. Englisches Label, Originalwortlaut und Hierarchie bleiben erhalten.",
+    "jrc:L322": "Die Quelle verwendet „silvicultural systems“, beschreibt aber ausdrücklich Agroforstsysteme aus Gehölzen und ein- oder mehrjährigen Kulturpflanzen. Das deutsche Anzeigelabel folgt dieser Beschreibung. Englisches Label, Originalwortlaut und Hierarchie bleiben erhalten.",
+    "capri:table:activity_group": "Die Quelle nennt nur den technischen Gruppencode. Die sprachabhängige Ergänzung „Aktivitätsgruppe“/„Activity group“ ist redaktionell; aus Gruppennamen oder Mitgliedern wird keine Klassenbedeutung oder Unterklassenbeziehung abgeleitet.",
+    "capri:activity_group:YOUNG": "Die Quelle nennt nur den technischen Gruppencode. Die sprachabhängige Ergänzung „Aktivitätsgruppe“/„Activity group“ ist redaktionell; aus Gruppennamen oder Mitgliedern wird keine Klassenbedeutung oder Unterklassenbeziehung abgeleitet.",
+    "capri:activity_group:VEGE": "Die Quelle nennt nur den technischen Gruppencode. Die sprachabhängige Ergänzung „Aktivitätsgruppe“/„Activity group“ ist redaktionell; aus Gruppennamen oder Mitgliedern wird keine Klassenbedeutung oder Unterklassenbeziehung abgeleitet.",
+    "capri:activity_group:SETT": "Die Quelle nennt nur den technischen Gruppencode. Die sprachabhängige Ergänzung „Aktivitätsgruppe“/„Activity group“ ist redaktionell; aus Gruppennamen oder Mitgliedern wird keine Klassenbedeutung oder Unterklassenbeziehung abgeleitet.",
+    "capri:activity_group:PULS": "Die Quelle nennt nur den technischen Gruppencode. Die sprachabhängige Ergänzung „Aktivitätsgruppe“/„Activity group“ ist redaktionell; aus Gruppennamen oder Mitgliedern wird keine Klassenbedeutung oder Unterklassenbeziehung abgeleitet.",
+    "capri:activity_group:PIG": "Die Quelle nennt nur den technischen Gruppencode. Die sprachabhängige Ergänzung „Aktivitätsgruppe“/„Activity group“ ist redaktionell; aus Gruppennamen oder Mitgliedern wird keine Klassenbedeutung oder Unterklassenbeziehung abgeleitet.",
+    "capri:activity_group:OILS": "Die Quelle nennt nur den technischen Gruppencode. Die sprachabhängige Ergänzung „Aktivitätsgruppe“/„Activity group“ ist redaktionell; aus Gruppennamen oder Mitgliedern wird keine Klassenbedeutung oder Unterklassenbeziehung abgeleitet.",
+    "capri:activity_group:MILK": "Die Quelle nennt nur den technischen Gruppencode. Die sprachabhängige Ergänzung „Aktivitätsgruppe“/„Activity group“ ist redaktionell; aus Gruppennamen oder Mitgliedern wird keine Klassenbedeutung oder Unterklassenbeziehung abgeleitet.",
+    "capri:activity_group:MEAT": "Die Quelle nennt nur den technischen Gruppencode. Die sprachabhängige Ergänzung „Aktivitätsgruppe“/„Activity group“ ist redaktionell; aus Gruppennamen oder Mitgliedern wird keine Klassenbedeutung oder Unterklassenbeziehung abgeleitet.",
+    "capri:activity_group:INDS": "Die Quelle nennt nur den technischen Gruppencode. Die sprachabhängige Ergänzung „Aktivitätsgruppe“/„Activity group“ ist redaktionell; aus Gruppennamen oder Mitgliedern wird keine Klassenbedeutung oder Unterklassenbeziehung abgeleitet.",
+    "capri:activity_group:HORSE": "Die Quelle nennt nur den technischen Gruppencode. Die sprachabhängige Ergänzung „Aktivitätsgruppe“/„Activity group“ ist redaktionell; aus Gruppennamen oder Mitgliedern wird keine Klassenbedeutung oder Unterklassenbeziehung abgeleitet.",
+    "capri:activity_group:GOAT": "Die Quelle nennt nur den technischen Gruppencode. Die sprachabhängige Ergänzung „Aktivitätsgruppe“/„Activity group“ ist redaktionell; aus Gruppennamen oder Mitgliedern wird keine Klassenbedeutung oder Unterklassenbeziehung abgeleitet.",
+    "capri:activity_group:FRU": "Die Quelle nennt nur den technischen Gruppencode. Die sprachabhängige Ergänzung „Aktivitätsgruppe“/„Activity group“ ist redaktionell; aus Gruppennamen oder Mitgliedern wird keine Klassenbedeutung oder Unterklassenbeziehung abgeleitet.",
+    "capri:activity_group:FOD": "Die Quelle nennt nur den technischen Gruppencode. Die sprachabhängige Ergänzung „Aktivitätsgruppe“/„Activity group“ ist redaktionell; aus Gruppennamen oder Mitgliedern wird keine Klassenbedeutung oder Unterklassenbeziehung abgeleitet.",
+    "capri:activity_group:FLOWER": "Die Quelle nennt nur den technischen Gruppencode. Die sprachabhängige Ergänzung „Aktivitätsgruppe“/„Activity group“ ist redaktionell; aus Gruppennamen oder Mitgliedern wird keine Klassenbedeutung oder Unterklassenbeziehung abgeleitet.",
+    "capri:activity_group:DENNY": "Die Quelle nennt nur den technischen Gruppencode. Die sprachabhängige Ergänzung „Aktivitätsgruppe“/„Activity group“ ist redaktionell; aus Gruppennamen oder Mitgliedern wird keine Klassenbedeutung oder Unterklassenbeziehung abgeleitet.",
+    "capri:activity_group:COW": "Die Quelle nennt nur den technischen Gruppencode. Die sprachabhängige Ergänzung „Aktivitätsgruppe“/„Activity group“ ist redaktionell; aus Gruppennamen oder Mitgliedern wird keine Klassenbedeutung oder Unterklassenbeziehung abgeleitet.",
+    "capri:activity_group:CHICK1": "Die Quelle nennt nur den technischen Gruppencode. Die sprachabhängige Ergänzung „Aktivitätsgruppe“/„Activity group“ ist redaktionell; aus Gruppennamen oder Mitgliedern wird keine Klassenbedeutung oder Unterklassenbeziehung abgeleitet.",
+    "capri:activity_group:CHICK2": "Die Quelle nennt nur den technischen Gruppencode. Die sprachabhängige Ergänzung „Aktivitätsgruppe“/„Activity group“ ist redaktionell; aus Gruppennamen oder Mitgliedern wird keine Klassenbedeutung oder Unterklassenbeziehung abgeleitet.",
+    "capri:activity_group:CHICK3": "Die Quelle nennt nur den technischen Gruppencode. Die sprachabhängige Ergänzung „Aktivitätsgruppe“/„Activity group“ ist redaktionell; aus Gruppennamen oder Mitgliedern wird keine Klassenbedeutung oder Unterklassenbeziehung abgeleitet.",
+    "capri:activity_group:CERE": "Die Quelle nennt nur den technischen Gruppencode. Die sprachabhängige Ergänzung „Aktivitätsgruppe“/„Activity group“ ist redaktionell; aus Gruppennamen oder Mitgliedern wird keine Klassenbedeutung oder Unterklassenbeziehung abgeleitet.",
+    "capri:activity_group:ARAB": "Die Quelle nennt nur den technischen Gruppencode. Die sprachabhängige Ergänzung „Aktivitätsgruppe“/„Activity group“ ist redaktionell; aus Gruppennamen oder Mitgliedern wird keine Klassenbedeutung oder Unterklassenbeziehung abgeleitet.",
+    "capri:activity_group:OTHER": "Die Quelle nennt nur den technischen Gruppencode. Die sprachabhängige Ergänzung „Aktivitätsgruppe“/„Activity group“ ist redaktionell; aus Gruppennamen oder Mitgliedern wird keine Klassenbedeutung oder Unterklassenbeziehung abgeleitet."
+  }
+}

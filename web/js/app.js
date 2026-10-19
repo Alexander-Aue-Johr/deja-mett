@@ -1,5 +1,6 @@
 import { DE, UNIT_LABELS, DIMENSIONS, ANIMALS, REL_LABELS, norm, num, escapeHTML as h, paymentText, paymentSummary, constraintText, filterMeasures, prepareCatalogue, matchingRequirements, calculateCombination, isPayable, requirementStructuredView, requirementScope, partitionRequirements, REQUIREMENT_SCOPE_LABELS, REQUIREMENT_SCOPE_ORDER, activateRequirementTab, createRule, normalizeRule, ruleOptions, sanitizeRule, ruleExpressionSummary, ruleIsActive, normalizedSubjectParts, filterOptionLabel, CLASSIFICATION_SCHEMES, normalizeClassificationFacets, classificationFacetOptions, classificationHierarchyOptions, classificationDefinitionOptions, classificationCountOptions, classificationCodes, classificationEvidence, DEVELOPER_FILTER_KEYS, developerFilterDefaults, normalizeDeveloperFilters, developerFilterOptions, coverageNoteLabel, matchingDeveloperRequirements } from './model.js';
 import { TaxonomyDialog, hierarchyGlyph } from './taxonomy-dialog.js';
+import { taxonomyLabel, taxonomySearchText, taxonomyLanguageToggle, getTaxonomyLanguage, setTaxonomyLanguage } from './taxonomy-labels.js';
 import { SourceWorkspace } from './source-workspace.js';
 import { createDetailIndex, revealDashboardDetail, REVIEW_LABELS, reviewState } from './detail-locator.js';
 import { measuresToCSV } from './csv-export.js';
@@ -121,7 +122,7 @@ function filterParams(state){
 function writeFilters(){const p=filterParams(filters);route={name:'measures',params:p};history.replaceState(null,'','#measures'+(p.size?'?'+p:''));}
 function activeFilters(){return route.name==='combinations'?combo:filters;}
 const classificationFacetLabels=CLASSIFICATION_FACET_LABELS;
-function classificationDefinition(scheme,id){return (data.vocabularies[scheme]||[]).find(row=>row.id===id);}
+function classificationDefinition(scheme,id){const row=(data.vocabularies[scheme]||[]).find(row=>row.id===id);return row?{...row,label:taxonomyLabel(row,getTaxonomyLanguage(scheme))}:undefined;}
 function classificationCode(scheme,id){return classificationDefinition(scheme,id)?.code||String(id||'').split(':').at(-1);}
 function classificationFacetHTML(scheme,field,current,state){
  const selected=Array.isArray(current)?current:current?[current]:[],list=[...(field.options||[])];
@@ -142,14 +143,35 @@ function classificationFacetsHTML(scheme,state=activeFilters()){
  if(!fields.length&&!hierarchy)return '';
  return `<div class="classification-facets" data-class-facets="${h(scheme)}">${hierarchy}${fields.length?`<p class="classification-facets-title">Auswahl für <strong>${h(classificationCode(scheme,state[scheme]))}</strong> verfeinern</p>${fields.map(field=>classificationFacetHTML(scheme,field,selected[field.key]||[],state)).join('')}<p class="help classification-facet-help">Mehrere Häkchen in einem Feld gelten als ODER. Verschiedene Felder müssen gemeinsam belegt sein.</p>`:''}</div>`;
 }
-function classificationFiltersHTML(state=activeFilters()){
- return CLASSIFICATION_SCHEMES.map(({id,label,shortLabel})=>{
-  const defs=classificationCountOptions(allLive(),state,id),selected=defs.find(d=>d.id===state[id]||d.code===state[id]);
-  const rows=defs.map(d=>`<button type="button" role="option" data-select-class="${h(id)}" data-class-value="${h(d.id)}" data-class-search="${h(norm(d.code+' '+d.label+' '+(d.original_label||'')+' '+(d.namespace||'')))}" aria-selected="${selected?.id===d.id}" ${d.disabled?'disabled':''}><span class="classification-option-text" style="padding-left:${Math.min(d.depth||0,4)*9}px"><strong>${h(d.code)}</strong> · ${h(d.label)}${d.namespace?`<small class="class-namespace">${h(d.namespace)}</small>`:''}</span><span class="classification-count" aria-label="${d.count} Maßnahmen">${DE.format(d.count)}</span></button>`).join('');
-  // Hidden native control keeps form/automation compatibility; the visible
-  // listbox provides true right-aligned counts and disabled zero-result rows.
-  return `<div class="classification-picker" data-class-picker="${h(id)}"><div class="classification-picker-head"><span id="picker-label-${h(id)}">${h(label)}</span><button type="button" data-open-taxonomy="${h(id)}" title="Vollständige Taxonomie ansehen" aria-label="Vollständige ${h(shortLabel)}-Taxonomie ansehen">${hierarchyGlyph}</button></div><select class="classification-native" data-filter="${h(id)}" tabindex="-1" aria-hidden="true">${options(defs.map(d=>({value:d.id,label:d.code+' · '+d.label+' ('+d.count+')',disabled:d.disabled})),state[id],`Alle ${shortLabel}-Codes`)}</select><details><summary aria-labelledby="picker-label-${h(id)}"><span>${selected?h(selected.code+' · '+selected.label):`Alle ${h(shortLabel)}-Codes`}</span>${selected?`<span class="classification-count">${selected.count}</span>`:''}</summary><input class="class-search" type="search" data-search-class="${h(id)}" aria-label="${h(shortLabel)}-Klassifikationen durchsuchen" placeholder="Code oder Label finden …"><div class="classification-options" role="listbox" aria-labelledby="picker-label-${h(id)}"><button type="button" role="option" data-select-class="${h(id)}" data-class-value="" aria-selected="${!state[id]}"><span class="classification-option-text">Alle ${h(shortLabel)}-Codes</span></button>${rows}</div></details></div>${classificationFacetsHTML(id,state)}`;
+function classificationFiltersHTML(state=activeFilters(),onlyScheme=null){
+ return CLASSIFICATION_SCHEMES.filter(item=>!onlyScheme||item.id===onlyScheme).map(({id,label,shortLabel})=>{
+  const language=getTaxonomyLanguage(id),title=taxonomyLabel(data.taxonomies?.schemes?.[id],language)||label;
+  const defs=classificationCountOptions(allLive(),state,id).map(d=>({...d,label:taxonomyLabel(d,language)})),selected=defs.find(d=>d.id===state[id]||d.code===state[id]);
+  const rows=defs.map(d=>`<button type="button" role="option" data-select-class="${h(id)}" data-class-value="${h(d.id)}" data-class-search="${h(norm(taxonomySearchText(d)))}" aria-selected="${selected?.id===d.id}" ${d.disabled?'disabled':''}><span class="classification-option-text" lang="${language}" style="padding-left:${Math.min(d.depth||0,4)*9}px"><strong>${h(d.code)}</strong> · ${h(d.label)}${d.namespace?`<small class="class-namespace">${h(d.namespace)}</small>`:''}</span><span class="classification-count" aria-label="${d.count} Maßnahmen">${DE.format(d.count)}</span></button>`).join('');
+  // The hidden native control retains form/automation compatibility.
+  return `<div class="classification-picker" data-class-picker="${h(id)}"><div class="classification-picker-head"><span id="picker-label-${h(id)}" lang="${language}">${h(title)}</span><div class="classification-picker-actions">${taxonomyLanguageToggle(id,language,'filter')}<button type="button" data-open-taxonomy="${h(id)}" title="Vollständige Taxonomie ansehen" aria-label="Vollständige ${h(shortLabel)}-Taxonomie ansehen">${hierarchyGlyph}</button></div></div><select class="classification-native" data-filter="${h(id)}" tabindex="-1" aria-hidden="true">${options(defs.map(d=>({value:d.id,label:d.code+' · '+d.label+' ('+d.count+')',disabled:d.disabled})),state[id],`Alle ${shortLabel}-Codes`)}</select><details><summary aria-labelledby="picker-label-${h(id)}"><span lang="${language}">${selected?h(selected.code+' · '+selected.label):`Alle ${h(shortLabel)}-Codes`}</span>${selected?`<span class="classification-count">${selected.count}</span>`:''}</summary><input class="class-search" type="search" data-search-class="${h(id)}" aria-label="${h(shortLabel)}-Klassifikationen durchsuchen" placeholder="Code / Label · Deutsch & English …"><div class="classification-options" role="listbox" aria-labelledby="picker-label-${h(id)}"><button type="button" role="option" data-select-class="${h(id)}" data-class-value="" aria-selected="${!state[id]}"><span class="classification-option-text">Alle ${h(shortLabel)}-Codes</span></button>${rows}</div></details></div>${classificationFacetsHTML(id,state)}`;
  }).join('');
+}
+function refreshClassificationLanguage(scheme,{focusControl=false}={}){
+ const previous=app.querySelector(`[data-class-picker="${scheme}"]`);
+ if(previous){
+  const wasOpen=previous.querySelector('details')?.open,query=previous.querySelector('.class-search')?.value||'',scrollTop=previous.querySelector('.classification-options')?.scrollTop||0;
+  const holder=document.createElement('div');holder.innerHTML=classificationFiltersHTML(activeFilters(),scheme);
+  const next=holder.querySelector('[data-class-picker]');
+  if(next){
+   if(taxonomyDialog?.trigger&&previous.contains(taxonomyDialog.trigger))taxonomyDialog.trigger=next.querySelector('[data-open-taxonomy]');
+   previous.replaceWith(next);next.querySelector('details').open=wasOpen;
+   next.querySelector('.class-search').value=query;
+   for(const row of next.querySelectorAll('[data-class-search]'))row.hidden=!row.dataset.classSearch.includes(norm(query));
+   next.querySelector('.classification-options').scrollTop=scrollTop;
+   if(focusControl)next.querySelector(`[data-class-language="${getTaxonomyLanguage(scheme)}"]`)?.focus({preventScroll:true});
+  }
+ }
+ for(const chip of app.querySelectorAll(`.classification-chip.scheme-${scheme}`)){
+  const caption=chip.querySelector('.classification-caption'),id=caption?.dataset.classId,definition=classificationDefinition(scheme,id);if(!definition)continue;
+  caption.textContent=definition.code+(chip.classList.contains('long')?' · '+definition.label:'');
+  chip.title=[taxonomyLabel(data.taxonomies?.schemes?.[scheme],getTaxonomyLanguage(scheme)),definition.code,definition.label].join(' · ');
+ }
 }
 function refreshClassificationFilters(focus=null){
  const el=document.getElementById('classification-filters');if(el)el.innerHTML=classificationFiltersHTML();
@@ -505,6 +527,7 @@ function render(){
  }
 }
 app.addEventListener('click',e=>{
+ const classLanguage=e.target.closest('[data-class-language]');if(classLanguage){e.preventDefault();const scheme=classLanguage.dataset.languageScheme;setTaxonomyLanguage(scheme,classLanguage.dataset.classLanguage);refreshClassificationLanguage(scheme,{focusControl:true});return;}
  const classButton=e.target.closest('[data-class-action]');
  if(classButton){e.preventDefault();e.stopPropagation();if(classButton.disabled)return;
   const {classAction:action,classScheme:scheme,classId:id,measure:measureId,classField:fieldId}=classButton.dataset;
@@ -606,5 +629,5 @@ function updateInput(e){
 app.addEventListener('input',e=>{if(e.target.tagName==='INPUT'&&!['checkbox','radio'].includes(e.target.type))updateInput(e);});app.addEventListener('change',e=>{if(e.target.tagName==='SELECT'||['date','checkbox','radio'].includes(e.target.type))updateInput(e);});
 bindFactSegmentPreview(app,{resolveDetail,focusJsonField:descriptor=>viewer?.focusJsonField(descriptor)});
 window.addEventListener('hashchange',()=>{render();});
-async function boot(){try{const res=await fetch(new URL('data/catalog.json',document.baseURI));if(!res.ok)throw new Error(`Katalog nicht erreichbar (${res.status})`);data=prepareCatalogue(await res.json());detailIndex=createDetailIndex(data);viewer=new SourceWorkspace(data,navigateToDetail,{resolveJson:input=>detailIndex.resolve(input),resolveTargets:input=>detailIndex.targets(input),canonicalFiles:data.canonicalFiles});taxonomyDialog=new TaxonomyDialog(data,{assignments:taxonomyTargets,navigate:navigateToDetail,openPdf:descriptor=>viewer.open({measureId:descriptor.measureId,refs:descriptor.refs,label:descriptor.claim||descriptor.label,fieldId:descriptor.fieldId,detail:descriptor}),openJson:descriptor=>viewer.openJson(descriptor)});render();}catch(error){console.error(error);app.innerHTML=`<main class="startup-error"><h1>Deja METT konnte nicht starten</h1><div class="error-banner"><p>${h(error.message)}</p><p>Bitte das ZIP vollständig entpacken und <strong>START.bat</strong> (Windows) oder <strong>python start.py</strong> ausführen. Das Skript baut den Katalog aus den Einzeldateien und öffnet das Dashboard.</p></div></main>`;}}
+async function boot(){try{const res=await fetch(new URL('data/catalog.json',document.baseURI));if(!res.ok)throw new Error(`Katalog nicht erreichbar (${res.status})`);data=prepareCatalogue(await res.json());detailIndex=createDetailIndex(data);viewer=new SourceWorkspace(data,navigateToDetail,{resolveJson:input=>detailIndex.resolve(input),resolveTargets:input=>detailIndex.targets(input),canonicalFiles:data.canonicalFiles});taxonomyDialog=new TaxonomyDialog(data,{assignments:taxonomyTargets,navigate:navigateToDetail,languageChanged:scheme=>refreshClassificationLanguage(scheme),openPdf:descriptor=>viewer.open({measureId:descriptor.measureId,refs:descriptor.refs,label:descriptor.claim||descriptor.label,fieldId:descriptor.fieldId,detail:descriptor}),openJson:descriptor=>viewer.openJson(descriptor)});render();}catch(error){console.error(error);app.innerHTML=`<main class="startup-error"><h1>Deja METT konnte nicht starten</h1><div class="error-banner"><p>${h(error.message)}</p><p>Bitte das ZIP vollständig entpacken und <strong>START.bat</strong> (Windows) oder <strong>python start.py</strong> ausführen. Das Skript baut den Katalog aus den Einzeldateien und öffnet das Dashboard.</p></div></main>`;}}
 boot();
