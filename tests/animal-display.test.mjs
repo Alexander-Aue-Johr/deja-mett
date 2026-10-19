@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {taxonomyIndex} from '../web/js/taxonomy-model.js';
 import {animalIllustration} from '../web/js/animal-illustrations.js';
-import {animalIllustrations,animalModelBay} from '../web/js/animal-display.js';
+import {animalIllustrations,animalModelBay,chapterAnimalIllustrations} from '../web/js/animal-display.js';
 
 const registry=JSON.parse(fs.readFileSync(new URL('../data/taxonomies.json',import.meta.url),'utf8'));
 const index=taxonomyIndex(registry,'eurostat_animals');
@@ -31,6 +31,18 @@ test('limited livestock shows all four documented animal members',()=>{
  assert.equal(new Set(models.map(model=>model.asset)).size,4);
  assert.equal(models.find(model=>model.representedClassId===id('A4100')).representative,false);
  assert.equal(JSON.stringify(registry),before,'Display resolution never changes the registry');
+});
+
+test('cattle age and production classes receive examples without giving buffaloes a house-cow model',()=>{
+ for(const code of ['A2030','A2030B','A2030C','A2100','A2200','A2000X2300F']){
+  const models=animalIllustrations(id(code),index);assert.equal(models.length,1,code);
+  assert.equal(models[0].representative,true,code);
+ }
+ for(const code of ['A2400','A2410','A2410_ORG','A2420','A2421'])assert.deepEqual(animalIllustrations(id(code),index),[],code);
+ assert.equal(animalIllustrations(id('A2010'),index)[0].asset,'calf');
+ const models=chapterAnimalIllustrations(index,[id('A2030'),id('A2030B'),id('A2030C'),id('A5130')]);
+ assert.equal(models[0].asset,'highlandcow');assert.equal(models[0].frequency,3);
+ assert.equal(models.length,2);
 });
 
 test('an exact or nearest inherited illustration wins over group expansion',()=>{

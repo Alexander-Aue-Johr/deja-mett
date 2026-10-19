@@ -28,17 +28,29 @@ export function animalIllustrations(id,index){
  const tree=index?.tree;
  let lookup=tree&&displayIndexes.get(tree);
  if(!lookup){
-  const members=new Map();
+  const members=new Map(),parents=new Map();
   for(const relation of tree?.graph?.relations||[]){
+   if(relation.type==='subclass_of'&&relation.hierarchy_eligible){
+    if(!parents.has(relation.from))parents.set(relation.from,[]);
+    parents.get(relation.from).push(relation.to);
+   }
    if(!['member_of','component_of'].includes(relation.type))continue;
    if(!members.has(relation.to))members.set(relation.to,[]);
    members.get(relation.to).push(relation.from);
   }
-  lookup={members,results:new Map()};
+  lookup={members,parents,results:new Map()};
   if(tree)displayIndexes.set(tree,lookup);
  }
  if(lookup.results.has(id))return lookup.results.get(id);
- const {members}=lookup;
+ const {members,parents}=lookup;
+ const ancestry=classId=>{
+  const seen=new Set(),queue=[classId];
+  for(let position=0;position<queue.length;position++){
+   const current=queue[position];if(seen.has(current))continue;
+   seen.add(current);queue.push(...parents.get(current)||[]);
+  }
+  return seen;
+ };
  const visited=new Set(),assets=new Set(),result=[];
  function add(descriptor,representedClassId,representative){
   if(assets.has(descriptor.asset))return;
@@ -53,11 +65,27 @@ export function animalIllustrations(id,index){
   const representativeId=representatives[classId];
   const example=representativeId&&animalIllustration(representativeId,index);
   if(example){add(example,classId,true);return;}
+  const ancestors=ancestry(classId);
+  if(ancestors.has('eurostat:animals:A2000')&&!ancestors.has('eurostat:animals:A2400')){
+   const young=ancestors.has('eurostat:animals:A2010');
+   const bovine=animalIllustration(young?'eurostat:animals:A2510':'eurostat:animals:A2500',index);
+   if(bovine){add(bovine,classId,true);return;}
+  }
   for(const member of members.get(classId)||[])visit(member);
  }
  visit(id);
  lookup.results.set(id,result);
  return result;
+}
+
+/** Most frequently represented models among a chapter's actual definitions. */
+export function chapterAnimalIllustrations(index,definitionIds,limit=3){
+ const counts=new Map();
+ for(const id of new Set(definitionIds))for(const descriptor of animalIllustrations(id,index)){
+  const record=counts.get(descriptor.asset)||{...descriptor,frequency:0};
+  record.frequency++;counts.set(descriptor.asset,record);
+ }
+ return [...counts.values()].sort((a,b)=>b.frequency-a.frequency||a.asset.localeCompare(b.asset)).slice(0,limit);
 }
 
 /** Model origins relative to the right edge and vertical centre of a card. */

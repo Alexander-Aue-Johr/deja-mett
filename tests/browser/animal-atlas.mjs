@@ -21,7 +21,7 @@ const state=()=>page.evaluate(()=>({id:__atlas.selected,measureId:__atlas.measur
  });
  await check('Exact local Sheep.glb renders with a named idle clip in the one diagram renderer',async()=>{
   await openAnimal('eurostat:animals:A4100');await waitModel();
-  const found=await page.evaluate(()=>({canvas:__atlas.el.querySelectorAll('canvas').length,models:[...__atlas.depth.animals.instances.values()].map(i=>({classId:i.definitionId,clip:i.clip.name,duration:i.clip.duration,tracks:i.clip.tracks.length,visible:i.group.visible})),rendererCalls:__atlas.depth.graphics.renderer.info.render.calls}));
+  const found=await page.evaluate(()=>({canvas:__atlas.viewport.querySelectorAll('canvas').length,models:[...__atlas.depth.animals.instances.values()].map(i=>({classId:i.definitionId,clip:i.clip.name,duration:i.clip.duration,tracks:i.clip.tracks.length,visible:i.group.visible})),rendererCalls:__atlas.depth.graphics.renderer.info.render.calls}));
   const sheep=found.models.find(model=>model.classId==='eurostat:animals:A4100');
   assert.equal(found.canvas,1);assert.ok(found.models.length<=24);assert.equal(sheep.clip,'idle');assert.ok(sheep.duration<2);assert.equal(sheep.visible,true);return found;
  });
@@ -93,6 +93,23 @@ const state=()=>page.evaluate(()=>({id:__atlas.selected,measureId:__atlas.measur
   await page.evaluate(()=>__atlas.depth.overview({animate:false,history:false}));
   await page.waitForFunction(()=>__atlas.depth.animals.instances.size===0);
   await frame();await visible();assert.equal(await page.evaluate(()=>__atlas.depth.mode),'overview');
+ });
+ await check('Projected labels scale without changing their natural text wrapping',async()=>{
+  await openAnimal('eurostat:animals:A2030');await waitModel();await settled();
+  const measure=()=>page.evaluate(()=>{
+   const label=__atlas.depth.labels.layer.querySelector('.taxonomy-atlas-label.is-selected');
+   return {width:label.offsetWidth,height:label.offsetHeight,projected:label.getBoundingClientRect().width};
+  });
+  const before=await measure();await page.evaluate(()=>__atlas.depth.zoom(.5));await settled();const after=await measure();
+  assert.equal(after.width,before.width);assert.equal(after.height,before.height);assert.ok(after.projected<before.projected);
+ });
+ await check('Animal previews appear in chapter headings and the active selection',async()=>{
+  await openAnimal('eurostat:animals:A2030');await waitModel();
+  await page.waitForFunction(()=>__atlas.el.querySelector('.animal-inspector-models .is-rendered'));
+  await page.evaluate(()=>__atlas.depth.overview({animate:false,history:false}));await settled();
+  await page.waitForFunction(()=>__atlas.el.querySelector('.atlas-chapter-animals .is-rendered'));
+  assert.equal(await page.locator('.animal-preview-canvas').count(),1);
+  assert.ok(await page.locator('.atlas-chapter-index svg').count()>0);
  });
  await check('Closing the dialog releases models and the WebGL renderer',async()=>{
   await openAnimal('eurostat:animals:A4200');await waitModel();await page.locator('[data-tax-action="close"]').click();assert.equal(await page.locator('.taxonomy-atlas-canvas').count(),0);assert.equal(await page.evaluate(()=>__atlas.depth.animals),null);

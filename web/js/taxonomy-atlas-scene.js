@@ -1,4 +1,5 @@
 import * as THREE from '../vendor/three/three.module.min.js';
+import {segmentDistance} from './atlas-label-layout.js';
 
 const COLORS={background:0x101e2b,card:0x294052,structural:0x203748,assigned:0x285981,
  selected:0x765333,path:0x476078,peer:0x486572,edge:0x6c8698,ochre:0xf2bb65,blue:0x70b5ed};
@@ -209,10 +210,11 @@ export class AtlasScene{
   this.pathIds=new Set(pathIds);this.peerIds=new Set(peerIds);this.comparisonIds=new Set(comparisonIds);
   const current=this.panels.get(currentPanelId),relatedPanels=new Set(comparisonIds.map(id=>this.occurrences.get(id)?.panelId).filter(Boolean));
   for(const plate of this.locatorTargets||[])plate.material=plate.userData.panelId===currentPanelId?this.locatorMaterials.active:relatedPanels.has(plate.userData.panelId)?this.locatorMaterials.related:this.locatorMaterials.normal;
-  const nearby=[...this.panels.values()].sort((a,b)=>a.origin.distanceToSquared(current?.origin||new THREE.Vector3())-b.origin.distanceToSquared(current?.origin||new THREE.Vector3())).slice(0,3);
   for(const entry of this.panels.values()){
    const active=entry.panel.id===currentPanelId,related=relatedPanels.has(entry.panel.id);
-   entry.details.visible=mode==='overview'||active||related||nearby.includes(entry);
+   // Every chapter is already built. Let WebGL cull its meshes by camera,
+   // rather than hiding content based on the last clicked chapter.
+   entry.details.visible=true;
    entry.backgroundMaterial.color.setHex(active?0x243d51:related?0x1e374a:0x162b3b);
    entry.border.material.opacity=active?.65:.26;
    for(const card of entry.occurrences){
@@ -246,8 +248,9 @@ export class AtlasScene{
   }
  }
  setBridges(specifications=[]){
-  this.clearTransient(this.bridgeGroup);this.bridges=[];
+  this.clearTransient(this.bridgeGroup);this.bridges=[];this.hoveredBridge=null;
   for(const specification of specifications){
+   const segments=[];
    const {id,from,to,type='mapping',directed=false}=specification;
    const kind=relationKind(type),color=kind==='same_code'?0x91a0a9:kind==='aggregate'?0xe2bd82:0x88c1e7;
    const participants=(specification.participants||[]).map(oid=>({oid,point:this.worldPoint(oid)})).filter(value=>value.point);
@@ -255,31 +258,63 @@ export class AtlasScene{
     const span=a.distanceTo(b),rise=lift??Math.max(85,Math.min(550,span*.22));
     const along=new THREE.Vector3().subVectors(b,a).multiplyScalar(.25),liftVector=new THREE.Vector3(0,0,rise);
     const curve=new THREE.CubicBezierCurve3(a,a.clone().add(along).add(liftVector),b.clone().sub(along).add(liftVector),b);
-    const geometry=new THREE.BufferGeometry().setFromPoints(curve.getPoints(72));
+    const points=curve.getPoints(72),geometry=new THREE.BufferGeometry().setFromPoints(points);
     const dashed=['same_code','membership','mapping'].includes(kind);
     const material=dashed?new THREE.LineDashedMaterial({color,transparent:true,opacity:kind==='same_code'?.5:.9,dashSize:kind==='same_code'?9:22,gapSize:kind==='same_code'?18:10}):new THREE.LineBasicMaterial({color,transparent:true,opacity:.86});
     const line=new THREE.Line(geometry,material);if(dashed)line.computeLineDistances();line.userData={kind:'bridge',relationId:id};this.bridgeGroup.add(line);
+    const halo=new THREE.Mesh(new THREE.TubeGeometry(curve,72,.18,6,false),
+     new THREE.MeshBasicMaterial({color,transparent:true,opacity:.08,depthWrite:false}));
+    this.bridgeGroup.add(halo);
     if(arrow){
      const tangent=curve.getTangent(.84),position=curve.getPoint(.84),cone=new THREE.Mesh(new THREE.ConeGeometry(Math.min(10,span*.009),Math.min(26,span*.022),5),new THREE.MeshBasicMaterial({color}));
      cone.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),tangent);cone.position.copy(position);this.bridgeGroup.add(cone);
     }
-    return {curve,line};
+    const segment={curve,line,halo,points,color,opacity:material.opacity};segments.push(segment);return segment;
    };
    if(participants.length>1){
     // A mapping row is a single contextual hub. Legs have no asserted direction
     // and never fabricate pairwise equivalence or a chain between table columns.
     const hub=participants.reduce((sum,value)=>sum.add(value.point),new THREE.Vector3()).divideScalar(participants.length);
     hub.z=Math.max(...participants.map(value=>value.point.z))+Math.min(650,Math.max(130,participants[0].point.distanceTo(participants.at(-1).point)*.18));
-    const lines=participants.map(value=>drawCurve(this.cardBoundaryPoint(value.oid,hub),hub,{arrow:false,lift:25}));
+    const lines=participants.map(value=>Object.assign(drawCurve(this.cardBoundaryPoint(value.oid,hub),hub,{arrow:false,lift:25}),{occurrenceId:value.oid}));
     const marker=new THREE.Mesh(new THREE.OctahedronGeometry(15,0),new THREE.MeshStandardMaterial({color,roughness:.45,metalness:.35,emissive:color,emissiveIntensity:.2}));
     marker.position.copy(hub);this.bridgeGroup.add(marker);
-    this.bridges.push({...specification,position:hub,curve:lines[0].curve,line:lines[0].line,lines:lines.map(value=>value.line)});
+    this.bridges.push({...specification,position:hub,curve:lines[0].curve,line:lines[0].line,lines:lines.map(value=>value.line),segments});
    }else{
     const fromCenter=this.worldPoint(from),toCenter=this.worldPoint(to);if(!fromCenter||!toCenter||from===to)continue;
     const a=this.cardBoundaryPoint(from,toCenter),b=this.cardBoundaryPoint(to,fromCenter);
-    const {curve,line}=drawCurve(a,b);this.bridges.push({...specification,curve,position:curve.getPoint(.5),line});
+    const {curve,line}=drawCurve(a,b);this.bridges.push({...specification,curve,position:curve.getPoint(.5),line,segments});
    }
   }
+ }
+
+ bridgeAt(pointer,camera,width,height){
+  let nearest=null,distance=10;
+  const hit=this.pick(pointer,camera,width,height);
+  for(const bridge of this.bridges||[])for(const segment of bridge.segments){
+   const projected=segment.points.map(point=>this.project(point,camera,width,height));
+   for(let i=1;i<projected.length;i++){
+    if(!projected[i-1].visible||!projected[i].visible)continue;
+    const candidate=segmentDistance(pointer,projected[i-1],projected[i]);
+    if(candidate>=distance)continue;
+    const world=segment.points[i];
+    if(hit&&hit.distance+3<camera.position.distanceTo(world))continue;
+    distance=candidate;nearest={bridge,segment};
+   }
+  }
+  return nearest;
+ }
+ highlightBridge(id){
+  if(this.hoveredBridge===id)return false;
+  this.hoveredBridge=id;
+  for(const bridge of this.bridges||[])for(const segment of bridge.segments){
+   const active=bridge.id===id;
+   segment.line.material.color.setHex(active?0xffd68f:segment.color);
+   segment.line.material.opacity=active?1:segment.opacity;
+   segment.halo.material.color.setHex(active?0xf6c779:segment.color);
+   segment.halo.material.opacity=active?.22:.08;
+  }
+  return true;
  }
 
  pulse(time){for(const {material,base}of this.pulseMaterials||[])material.opacity=base*(.8+.2*Math.sin(time/700));}

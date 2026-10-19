@@ -38,7 +38,19 @@ export class TaxonomyDepthView{
   }):null;this.intersection?.observe(this.host);
   this.abort=new AbortController();const options={signal:this.abort.signal};
   this.host.addEventListener('pointerdown',event=>{this.pointerStart={id:event.pointerId,x:event.clientX,y:event.clientY,button:event.button,rotate:event.altKey||event.shiftKey};},options);
-  this.host.addEventListener('pointermove',event=>{if(this.pointerStart&&this.pointerStart.id===event.pointerId&&Math.hypot(event.clientX-this.pointerStart.x,event.clientY-this.pointerStart.y)>4)this.pointerStart.moved=true;},options);
+  this.host.addEventListener('pointermove',event=>{
+   if(!event.buttons)this.pointerStart=null;
+   if(this.pointerStart&&this.pointerStart.id===event.pointerId&&Math.hypot(event.clientX-this.pointerStart.x,event.clientY-this.pointerStart.y)>4)this.pointerStart.moved=true;
+   if(this.pointerStart?.moved||event.target!==this.graphics?.renderer.domElement){this.clearBridgeHover();return;}
+   const rect=this.host.getBoundingClientRect();this.hoverPointer={x:event.clientX-rect.left,y:event.clientY-rect.top};
+   if(!this.hoverFrame)this.hoverFrame=requestAnimationFrame(()=>{
+    this.hoverFrame=null;if(this.host.hidden||!this.graphics||!this.rig)return;
+    const hit=this.graphics.bridgeAt(this.hoverPointer,this.rig.camera,this.graphics.width,this.graphics.height);
+    this.labels.showBridgeTooltip(hit,this.hoverPointer);
+    if(this.graphics.highlightBridge(hit?.bridge.id||null))this.requestRender({labels:false});
+   });
+  },options);
+  this.host.addEventListener('pointerleave',()=>this.clearBridgeHover(),options);
   this.host.addEventListener('click',event=>this.click(event),options);
  }
  get camera(){return this.rig?.state||{k:1,x:0,y:0,targetX:0,targetY:0,targetZ:0,distance:1000,yaw:0,pitch:0};}
@@ -64,7 +76,7 @@ export class TaxonomyDepthView{
   this.rig=new AtlasCameraRig({...this.viewportSize(),onChange:value=>{this.labelsDirty=true;this.callbacks.onCamera?.(value);}});
   this.labels=new AtlasLabels(this.host,{
    label:node=>this.callbacks.label?.(node)||node?.label||'',code:node=>this.callbacks.code?.(node)||node?.code||'',language:()=>this.language,
-   count:id=>this.atlas.scheme==='eurostat_animals'?this.callbacks.count?.(id):null,
+    count:id=>this.atlas.scheme==='eurostat_animals'?this.callbacks.count?.(id):null,modelsEnabled:()=>this.animalPreferences.models,
    onOccurrence:id=>this.chooseOccurrence(id),onPanel:id=>this.goToLayer(id),onBridge:(id,target)=>this.followRelation(id,target),
    onParent:id=>{this.labels.clearParents();this.chooseOccurrence(id);},
   });
@@ -94,6 +106,7 @@ export class TaxonomyDepthView{
   this.graphics?.dispose();this.graphics=null;this.rig=null;this.locator?.remove();this.locator=null;this.planes=new Map();
  }
  pause(){
+  this.clearBridgeHover();
   if(this.animationFrame)cancelAnimationFrame(this.animationFrame);this.animationFrame=null;
   clearTimeout(this.animalViewportTimer);this.animalViewportTimer=null;
   clearTimeout(this.pulseTimer);this.pulseTimer=null;this.rig?.cancel();
@@ -327,9 +340,15 @@ export class TaxonomyDepthView{
   event.stopPropagation();
  }
  requestRender({labels=true}={}){
+  if(labels)this.clearBridgeHover();
   this.dirty=true;if(labels){this.labelsDirty=true;this.animalViewportDirty=true;}clearTimeout(this.pulseTimer);this.pulseTimer=null;
   if(this.host.hidden||document.hidden||!this.visible||!this.graphics||this.animationFrame)return;
   this.animationFrame=requestAnimationFrame(time=>this.draw(time));
+ }
+ clearBridgeHover(){
+  if(this.hoverFrame)cancelAnimationFrame(this.hoverFrame);this.hoverFrame=null;
+  this.labels?.hideBridgeTooltip();
+  if(this.graphics?.highlightBridge(null))this.requestRender({labels:false});
  }
  draw(time){
   this.animationFrame=null;if(this.host.hidden||document.hidden||!this.visible||!this.graphics||this.graphics.lost)return;
@@ -347,7 +366,7 @@ export class TaxonomyDepthView{
     this.locator.setAttribute('aria-label',this.language==='en'?'Atlas location. Click a chapter or press Enter for overview.':'Atlaslage. Kapitel anklicken oder mit Eingabe den Überblick öffnen.');
    }
    if(this.labelsDirty||wasAnimating){this.labels.update(this.graphics,this.rig.camera,{width:this.graphics.width,height:this.graphics.height,
-    selectedOccurrenceId:this.selectedOccurrenceId,currentPanelId:this.current?.id,mode:this.mode,pathIds:this.pathIds,comparisonIds:this.comparisonIds,locatorRect:locatorRect?{left:13,right:214,top:this.graphics.height-154,bottom:this.graphics.height-13}:null});this.labelsDirty=false;}
+    selectedOccurrenceId:this.selectedOccurrenceId,currentPanelId:this.current?.id,mode:this.mode,pathIds:this.pathIds,comparisonIds:this.comparisonIds,locatorRect:locatorRect?{left:13,right:214,top:this.graphics.height-154,bottom:this.graphics.height-13}:null});this.labelsDirty=false;this.callbacks.onPreviewLayout?.();}
    this.syncAnimalViewport(time);
    this.dirty=false;
   }

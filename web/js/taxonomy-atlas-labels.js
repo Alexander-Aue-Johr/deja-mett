@@ -1,4 +1,7 @@
 /** Crisp DOM typography above WebGL, with depth-aware visibility and bounded density. */
+import {projectedLabelMetrics} from './atlas-label-layout.js';
+import {chapterAnimalIllustrations} from './animal-display.js';
+import {animalAssetPath} from './animal-illustrations.js';
 const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
 const intersects=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
 const text=(tag,className,value)=>{const node=document.createElement(tag);node.className=className;node.textContent=value??'';return node;};
@@ -9,8 +12,8 @@ const germanCaption=value=>String(value||'').replace(/(Boden|Wirtschafts|dünger
 
 
 export class AtlasLabels{
- constructor(host,{label,code,language,count,onOccurrence,onPanel,onBridge,onParent}={}){
-  this.callbacks={label,code,language,count,onOccurrence,onPanel,onBridge,onParent};
+ constructor(host,{label,code,language,count,modelsEnabled,onOccurrence,onPanel,onBridge,onParent}={}){
+  this.callbacks={label,code,language,count,modelsEnabled,onOccurrence,onPanel,onBridge,onParent};
   this.host=host;this.layer=document.createElement('div');this.layer.className='taxonomy-atlas-labels';
   Object.assign(this.layer.style,{position:'absolute',inset:'0',pointerEvents:'none',overflow:'hidden'});host.append(this.layer);
   this.cards=new Map();this.chapters=new Map();this.bridges=new Map();this.groups=new Map();
@@ -46,17 +49,22 @@ export class AtlasLabels{
  }
  update(scene,camera,{width,height,selectedOccurrenceId,currentPanelId,mode='work',pathIds=[],comparisonIds=[],locatorRect=null}={}){
   this.scene=scene;this.camera=camera;this.width=width;this.height=height;this.mode=mode;
+  if(this.previewAtlas!==scene.atlas){
+   this.previewAtlas=scene.atlas;this.chapterModels=new Map();
+   if(scene.atlas?.scheme==='eurostat_animals')for(const panel of scene.atlas.panels){
+    this.chapterModels.set(panel.id,chapterAnimalIllustrations(scene.atlas.index,panel.occurrenceIds.map(id=>scene.atlas.occurrences.get(id).definitionId)));
+   }
+  }
   const visibleCards=new Set(),visibleChapters=new Set(),visibleBridges=new Set(),occupied=locatorRect?[locatorRect]:[],comparisonSet=new Set(comparisonIds);
   const path=new Set(pathIds),candidates=[];
-  if(mode!=='overview'||scene.atlas?.scheme==='eurostat_animals')for(const card of scene.occurrences.values()){
+  for(const card of scene.occurrences.values()){
    if(!card.entry.details.visible)continue;
    const center=scene.worldPoint(card.id),screen=scene.project(center,camera,width,height);if(!screen.visible)continue;
    if(screen.x<-220||screen.x>width+220||screen.y<-100||screen.y>height+100)continue;
    const corners=scene.cardCorners(card.id).map(point=>scene.project(point,camera,width,height));
    const left=Math.min(...corners.map(p=>p.x)),right=Math.max(...corners.map(p=>p.x)),top=Math.min(...corners.map(p=>p.y)),bottom=Math.max(...corners.map(p=>p.y));
    const projectedWidth=right-left,projectedHeight=bottom-top,selected=card.id===selectedOccurrenceId,comparison=comparisonSet.has(card.id);
-   if(mode==='overview'&&projectedWidth<160)continue;
-   if(projectedWidth<95&&!selected&&!comparison)continue;
+   if(projectedWidth<(selected?24:45)&&!comparison)continue;
    const priority=selected?1000:comparison?900:path.has(card.id)?800:card.assigned?700:card.panelId===currentPanelId?300:100;
    candidates.push({card,screen,projectedWidth,projectedHeight,selected,comparison,priority,distance:Math.hypot(screen.x-width/2,screen.y-height/2)});
   }
@@ -66,15 +74,20 @@ export class AtlasLabels{
   // actual DOM heights, including long German labels and enlarged callouts.
   for(const candidate of prepared){
    const {card,screen,projectedWidth,selected,comparison}=candidate;
-   candidate.compact=projectedWidth<195&&!selected&&!comparison;
-   candidate.callout=comparison&&projectedWidth<205;
-   candidate.cardWidth=candidate.callout?220:clamp(projectedWidth-12,candidate.compact?80:Math.min(176,projectedWidth-8),360);
+   candidate.compact=false;
+   candidate.callout=comparison&&projectedWidth<110;
+   const metrics=projectedLabelMetrics(card.box.w,card.box.h,projectedWidth);
+   candidate.scale=candidate.callout?1:metrics.scale;
+   candidate.naturalWidth=candidate.callout?220:metrics.naturalWidth;
+   candidate.cardWidth=candidate.naturalWidth*candidate.scale;
    let button=this.cards.get(card.id);if(!button)button=this.makeCard(card);candidate.button=button;
    this.populateCard(button,card,{compact:candidate.compact,comparison});
-   button.hidden=false;button.style.visibility='hidden';button.style.width=`${Math.max(60,candidate.cardWidth)}px`;
-   button.style.maxHeight=candidate.compact?'32px':'none';
+   button.hidden=false;button.style.visibility='hidden';button.style.width=`${candidate.naturalWidth}px`;
+   button.style.maxHeight=candidate.callout?'none':metrics.naturalHeight+'px';
+   button.style.transformOrigin='center center';
+   button.style.transform=`translate(-50%,-50%) scale(${candidate.scale})`;
   }
-  for(const candidate of prepared)candidate.actualHeight=candidate.button.offsetHeight||Math.max(28,candidate.projectedHeight-8);
+  for(const candidate of prepared)candidate.actualHeight=candidate.button.offsetHeight*candidate.scale||Math.max(28,candidate.projectedHeight-8);
   const leaderSegments=[];
   for(const candidate of prepared){
    if(visibleCards.size>=75)break;
@@ -112,12 +125,25 @@ export class AtlasLabels{
    let button=this.chapters.get(entry.panel.id);
    if(!button){
     button=document.createElement('button');button.type='button';button.className='taxonomy-atlas-chapter';button.dataset.atlasPanel=entry.panel.id;
-    button.append(text('span','atlas-chapter-index',''),text('span','atlas-chapter-label',''),text('span','atlas-chapter-meta',''));
+    button.append(text('span','atlas-chapter-index',''),text('span','atlas-chapter-label',''),text('span','atlas-chapter-meta',''),text('span','atlas-chapter-animals',''));
     Object.assign(button.style,{position:'absolute',pointerEvents:'auto',transform:'translate(-50%,-50%)',boxSizing:'border-box',zIndex:'30',minWidth:'0',maxWidth:'none'});
     this.layer.append(button);this.chapters.set(entry.panel.id,button);
    }
-   button.querySelector('.atlas-chapter-index').textContent=`${String(entry.panel.index+1).padStart(2,'0')} ${entry.panel.symbol||'§'}`;
+   const badge=button.querySelector('.atlas-chapter-index');
+   badge.textContent=String(entry.panel.index+1).padStart(2,'0');
+   badge.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M12 4v7M5 11h14M5 11v5m14-5v5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="1" width="6" height="5" rx="1" fill="none" stroke="currentColor"/><rect x="2" y="16" width="6" height="5" rx="1" fill="none" stroke="currentColor"/><rect x="16" y="16" width="6" height="5" rx="1" fill="none" stroke="currentColor"/></svg>');
    const originalCaption=labels?.[this.language]||labels?.de||entry.panel.id;
+   const modelStrip=button.querySelector('.atlas-chapter-animals');
+   const chapterModels=this.callbacks.modelsEnabled?.()===false?[]:this.chapterModels.get(entry.panel.id)||[];
+   const signature=chapterModels.map(model=>model.asset).join('|');
+   if(modelStrip.dataset.models!==signature){
+    modelStrip.replaceChildren(...chapterModels.map(model=>{
+     const slot=text('span','animal-model-slot','');slot.dataset.animalPreview=model.asset;
+     const image=document.createElement('img');image.src=animalAssetPath(model,{preview:true});image.alt='';slot.append(image);
+     slot.title=model.caption[this.language]||model.asset;return slot;
+    }));modelStrip.dataset.models=signature;
+   }
+   modelStrip.hidden=!chapterModels.length;
    button.querySelector('.atlas-chapter-label').textContent=en?originalCaption:germanCaption(originalCaption);
    button.querySelector('.atlas-chapter-meta').textContent=`${entry.panel.classCount} ${en?'classes':'Klassen'}${entry.panel.nonOfficial?en?' · View':' · Perspektive':''}`;
    const compactOverview=mode==='overview'&&(height/scene.rows<115||width/scene.columns<155);
@@ -208,6 +234,29 @@ export class AtlasLabels{
   else if(target.dataset.atlasParent)this.callbacks.onParent?.(target.dataset.atlasParent);
   return true;
  }
+ showBridgeTooltip(hit,pointer){
+  if(!hit){this.hideBridgeTooltip();return;}
+  if(!this.scene)return;
+  const {bridge,segment}=hit,scene=this.scene;
+  let ids=bridge.participants||[bridge.from,bridge.to];
+  if(segment.occurrenceId&&segment.occurrenceId!==scene.selectedOccurrenceId)ids=[segment.occurrenceId];
+  const targets=ids.filter(id=>id!==scene.selectedOccurrenceId).map(id=>scene.occurrences.get(id)).filter(Boolean);
+  if(!this.tooltip){
+   this.tooltip=document.createElement('aside');this.tooltip.className='atlas-bridge-tooltip';this.tooltip.setAttribute('role','tooltip');
+   this.layer.append(this.tooltip);
+  }
+  const title=text('strong','',bridge.caption||bridge.type),children=[title];
+  for(const target of targets.slice(0,3)){
+   const panel=scene.atlas.panelsById.get(target.panelId),node=scene.atlas.index.nodes.get(target.definitionId);
+   children.push(text('span','atlas-bridge-destination',panel?.labels?.[this.language]||panel?.labels?.de||''));
+   children.push(text('span','',`${this.callbacks.code?.(node)||node?.code||''} · ${this.callbacks.label?.(node)||node?.label||''}`));
+  }
+  if(targets.length>3)children.push(text('small','',this.language==='en'?`+ ${targets.length-3} further endpoints`:`+ ${targets.length-3} weitere Ziele`));
+  this.tooltip.replaceChildren(...children);this.tooltip.hidden=false;
+  this.tooltip.style.left=Math.max(8,Math.min(this.width-290,pointer.x+18))+'px';
+  this.tooltip.style.top=Math.max(8,Math.min(this.height-this.tooltip.offsetHeight-8,pointer.y+18))+'px';
+ }
+ hideBridgeTooltip(){if(this.tooltip)this.tooltip.hidden=true;}
  showParents(options,atlas){
   this.parentChoices?.remove();if(!options?.length)return;
   const en=this.language==='en',container=document.createElement('section');container.className='taxonomy-atlas-parent-choices';
@@ -230,6 +279,6 @@ export class AtlasLabels{
   this.layer.append(container);this.parentChoices=container;container.querySelector('button')?.focus({preventScroll:true});
  }
  clearParents(){this.parentChoices?.remove();this.parentChoices=null;}
- clear(){this.layer.replaceChildren();this.cards.clear();this.chapters.clear();this.bridges.clear();this.groups.clear();this.parentChoices=null;this.leaders=null;}
+ clear(){this.layer.replaceChildren();this.cards.clear();this.chapters.clear();this.bridges.clear();this.groups.clear();this.parentChoices=null;this.leaders=null;this.tooltip=null;}
  dispose(){this.clear();this.layer.remove();}
 }

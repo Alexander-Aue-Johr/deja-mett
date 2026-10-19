@@ -55,8 +55,9 @@ Diese Vererbung verändert keine Klassifikation.
 Für Jungvieh ersetzt das Kalb das allgemeinere Hausrindmodell; Enten- und
 Gänseküken übernehmen ihre jeweilige Art. Hennen erhalten kein Hahnmodell.
 Breite Klassen können ausdrücklich gekennzeichnete Beispiele zeigen:
-**A2000** ein Hausrind, **A3000** ein Schwein. Diese Beispiele werden nicht
-als neue Oberklassenmodelle vererbt; ein Büffel wird dadurch nicht zur Kuh.
+**A2000** ein Hausrind, **A3000** ein Schwein. Weitere Rinderunterklassen zeigen
+ebenfalls ein Hausrind als Beispiel, Jungvieh ein Kalb. Die Büffelklasse und
+ihre Unterklassen sind davon ausgenommen.
 Aggregate lösen ausschließlich ihre belegten Mitgliedschaften und Bestandteile
 auf. **A0020** zeigt Rind, Schwein, Schaf und Ziege zusammen. Die Milchkuh
 zeigt ein Beispiel für A2300F, das laut Eurostat auch Milchbüffel umfasst.
@@ -69,6 +70,11 @@ werden die Instanzen freigegeben. Die ausgewählte Gruppe hat Vorrang;
 insgesamt werden bis zu 24 sichtbare Modelle berücksichtigt. Höchstens acht
 Idle-Animationen laufen gleichzeitig. Klone besitzen eigene Skelette und
 Mixer; Geometrien, Materialien und Texturen werden wiederverwendet.
+
+Gruppenüberschriften zeigen bis zu drei der innerhalb ihrer Klassen häufigsten
+Modelle. Gezählt werden Klassendefinitionen, nicht Maßnahmen. Auch die aktive
+Auswahl enthält eine Modellvorschau. Ein gemeinsamer zusätzlicher Renderer
+zeichnet diese Vorschauen; Quellen, Geometrien und Texturen bleiben geteilt.
 
 **Tiermodelle** und **Animationen** können getrennt ausgeschaltet werden.
 Bei reduzierter Bewegung bleiben Standbilder sichtbar. Verborgene Ansichten

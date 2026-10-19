@@ -202,10 +202,24 @@
 .taxonomy-atlas-chapter{position:absolute;display:flex;flex-direction:column;gap:6px;min-width:160px;max-width:320px;padding:12px 15px;border-radius:8px;border:1px solid #68839570;background:linear-gradient(115deg,#263e4dec,#172b39ef);color:#e7f0f5;text-align:left;cursor:pointer;box-shadow:0 8px 26px #0003;pointer-events:auto;user-select:none}
 .taxonomy-atlas-chapter:hover{border-color:#b6d4e8;background:#35566beF}
 .atlas-chapter-index{font-size:9px;font-family:ui-monospace,monospace;letter-spacing:.15em;color:#c8a774}
+.atlas-chapter-index svg{vertical-align:middle;margin-left:7px}
+.atlas-chapter-animals{display:flex;gap:3px;justify-content:center;width:100%;height:46px}
+.atlas-chapter-animals[hidden]{display:none}
+.animal-model-slot{display:block;position:relative;flex:1;min-width:0;height:100%;max-width:70px}
+.animal-model-slot img{width:100%;height:100%;object-fit:contain}
+.animal-model-slot.is-rendered img{visibility:hidden}
+.animal-inspector-models{display:flex;gap:4px;justify-content:center;height:125px;margin:8px 0;background:radial-gradient(ellipse at center,#395a6c66,transparent 70%);border-radius:10px}
+.animal-inspector-models .animal-model-slot{max-width:160px}
+.animal-preview-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
 .atlas-chapter-label{font-size:14px;font-weight:620;line-height:1.35;overflow-wrap:anywhere}
 .atlas-chapter-meta{font-size:10px;color:#97b3c5;line-height:1.3}
 .taxonomy-atlas-bridge-label{position:absolute;display:flex;align-items:center;gap:7px;max-width:255px;background:#162b38f5;border:1px solid #7a9eaa;border-radius:6px;color:#dcedf6;font-size:10px;padding:6px 9px;box-shadow:0 4px 14px #0005;cursor:pointer;pointer-events:auto;text-align:left}
 .taxonomy-atlas-bridge-label:hover{background:#375667;border-color:#c4e1ed}
+.atlas-bridge-tooltip{position:absolute;z-index:180;pointer-events:none;width:270px;display:flex;flex-direction:column;gap:7px;padding:13px 15px;border:1px solid #a9c7d9;border-radius:9px;background:linear-gradient(135deg,#284655f5,#142633fa);box-shadow:0 12px 35px #0007;color:#e3edf4;font-size:12px;line-height:1.4}
+.atlas-bridge-tooltip[hidden]{display:none}
+.atlas-bridge-tooltip>strong{font-size:10px;letter-spacing:.06em;color:#ebc68b;text-transform:uppercase}
+.atlas-bridge-destination{font-weight:650;color:#c6e8ff;padding-top:5px}
+.atlas-bridge-tooltip small{font-size:10px;color:#a7bdcc}
 .atlas-relation-symbol{font-size:15px;color:#aacee0}
 .atlas-relation-caption{font-size:10px;line-height:1.35}
 .taxonomy-atlas-parent-choices{position:absolute;left:18px;bottom:18px;z-index:5;max-width:320px;background:#203847fa;border:1px solid #8eacbd;padding:13px;border-radius:9px;color:#e9f3fa;box-shadow:0 10px 30px #0007;pointer-events:auto}

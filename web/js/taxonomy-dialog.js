@@ -123,7 +123,7 @@ export class TaxonomyDialog{
     getLanguage:()=>this.language,getInformationMode:()=>this.mode,
     count:id=>this.callbacks.counts?.(this.scheme,id),
     onSelect:(id,options)=>{this.select(id,options);this.viewport.focus({preventScroll:true});},onCamera:v=>this.zoomOutput(v.k),
-    onState:()=>this.syncDepthState(),onError:error=>this.depthError(error),
+    onState:()=>this.syncDepthState(),onError:error=>this.depthError(error),onPreviewLayout:()=>this.updateAnimalPreviews(),
     onAnimalError:()=>{const status=this.el.querySelector('.taxonomy-render-status');status.hidden=false;status.textContent='Ein Tiermodell konnte nicht geladen werden. Klassen, Filter und Quellen bleiben verfügbar.';},
    });
   }).catch(error=>{this.depthPromise=null;throw error;});
@@ -173,6 +173,7 @@ export class TaxonomyDialog{
 
  close(){this.el.close();this.afterClose();}
  afterClose(){
+  this.previewRequest=(this.previewRequest||0)+1;this.animalPreviews?.dispose();this.animalPreviews=null;
   this.dimensionRequest++;this.depth?.hide();this.drag=null;this.pointers.clear();this.touchGesture=null;this.viewport.classList.remove('grabbing','rotating');
   if(this.lastNavigation)this.callbacks.navigate?.(this.measureId,this.lastNavigation);
   if(this.trigger?.isConnected)this.trigger.focus({preventScroll:true});
@@ -197,6 +198,22 @@ export class TaxonomyDialog{
   this.el.querySelector('.taxonomy-hint').textContent=this.dimension==='3d'?'Ziehen: Verschieben · Mausrad: Zoom · Alt + Ziehen: Drehen':'Ziehen: Verschieben · Mausrad: Zoom · Pfeiltasten: Klassen wählen';
   this.el.querySelector('#taxonomy-controls-help').innerHTML=this.dimension==='3d'?`<p><strong>Ziehen</strong> verschiebt die Ansicht. Das <strong>Mausrad</strong> zoomt zum Mauszeiger. <strong>Alt + Ziehen</strong>, <strong>Umschalt + Ziehen</strong> oder die <strong>rechte/mittlere Maustaste</strong> drehen die Szene. <strong>Touch:</strong> ein Finger verschiebt, zwei Finger verschieben und zoomen. Der Schalter „Touch drehen“ aktiviert die Drehung mit einem Finger.</p><p>Im Diagramm: <strong>↑ / ↓</strong> wählen benachbarte Klassen, <strong>← / →</strong> folgen dem aktuellen Eltern- bzw. Kinderpfad. Weitere belegte Eltern werden zur Auswahl angeboten. <strong>Strg + ↑ / ↓</strong> wechselt zyklisch den Bereich. <strong>Home</strong> zeigt die aktive Klasse, <strong>O</strong> den Überblick, <strong>R</strong> setzt die Kamera zurück, <strong>Alt + ←</strong> stellt den vorigen Ausschnitt wieder her. <strong>Esc</strong> schließt das Fenster.</p><p>${this.scheme==='jrc'?'Ein räumliches Kapitel entspricht einem vollständigen JRC-Abschnitt. Die ursprünglichen Hierarchiestufen stehen in Spalten. Der hervorgehobene Pfad folgt ausschließlich den bestehenden Eltern-Kind-Beziehungen.':'Beschriftete Perspektiven ordnen den Atlas und sind keine zusätzlichen CAPRI-Klassen. ∈ steht für Gruppenmitgliedschaft, Σ für einen Aggregatbestandteil, ⇢ für eine dokumentierte Zuordnung und ≋ für bloß gleiche Kürzel. Jede Beziehung hat einen eigenen Quellenbeleg.'}</p><p>Überblick und Arbeitsansicht verwenden dieselben Positionen. Entfernte Beschriftungen werden verdichtet; vollständige Labels und Quellen bleiben in der Auswahl verfügbar. Bei reduzierter Bewegung entfallen Kamerafahrten und Puls.</p>`:'<p><strong>Ziehen</strong> verschiebt das Diagramm, das <strong>Mausrad</strong> zoomt um den Mauszeiger. <strong>↑ / ↓</strong> wählen Geschwisterklassen, <strong>←</strong> den übergeordneten Knoten und <strong>→</strong> ein Kind. Mit <strong>Umschalt + Pfeiltasten</strong> lässt sich die Ansicht verschieben. <strong>Home</strong> zentriert die Auswahl, <strong>Esc</strong> schließt das Fenster.</p>';
   if(this.scheme==='eurostat_animals')this.el.querySelector('#taxonomy-controls-help').innerHTML=`<p><strong>Ziehen</strong> verschiebt die Ansicht, das <strong>Mausrad</strong> zoomt. ${this.dimension==='3d'?'<strong>Alt + Ziehen</strong> oder die rechte Maustaste drehen den Atlas. ':''}<strong>↑ / ↓</strong> folgen der Lesereihenfolge, <strong>← / →</strong> einem belegten Eltern- beziehungsweise Kinderpfad. <strong>Strg + ↑ / ↓</strong> wechseln den Bereich, <strong>Home</strong> zentriert die Auswahl. <strong>Esc</strong> schließt das Fenster.</p><p><strong>↳ Unterklasse</strong>, <strong>∈ Gruppenmitgliedschaft</strong> und <strong>Σ Aggregatbestandteil</strong> sind unterschiedliche Beziehungen. Ansichtsbereiche erzeugen keine zusätzliche Hierarchie. Gleichnamige Kategorien behalten ihren vollständigen Code und ihre Definition. Suche und Sprachwahl gelten für die gesamte Codeliste, auch für Klassen ohne Maßnahmen.</p><p>Die Klasse, Sprache, der Informationsumfang und der Maßnahmenkontext bleiben beim Wechsel zwischen 2D und 3D erhalten. Tiermodelle illustrieren wenige exakt passende Arten. Sie sind keine fachliche Evidenz. Animationen lassen sich ausschalten und werden bei reduzierter Bewegung, verborgenem Fenster oder geschlossenem Dialog angehalten.</p>`;
+ }
+
+ async updateAnimalPreviews(){
+  if(this.scheme!=='eurostat_animals'||!this.animalPreferences.models||!this.el.open){
+   this.previewRequest=(this.previewRequest||0)+1;this.animalPreviews?.dispose();this.animalPreviews=null;return;
+  }
+  if(this.animalPreviews){this.animalPreviews.sync(this.animalPreferences);return;}
+  if(this.previewLoading||this.previewUnavailable)return;
+  const request=this.previewRequest=(this.previewRequest||0)+1;
+  this.previewLoading=true;
+  try{
+   const {AnimalPreviews}=await import('./animal-previews.js');
+   if(request!==this.previewRequest||!this.el.open)return;
+   this.animalPreviews=new AnimalPreviews(this.el);this.animalPreviews.sync(this.animalPreferences);
+  }catch{this.previewUnavailable=true;/* Static images remain when WebGL is unavailable. */}
+  finally{this.previewLoading=false;}
  }
 
  async setDimension(dimension,{persist=true}={}){
@@ -385,6 +402,10 @@ export class TaxonomyDialog{
    }
    if(this.index.tree.scope_note)this.footer.insertAdjacentHTML('beforeend',`<aside class="animal-scope-note"><strong>Geltungsbereich der Codeliste</strong><p>${h(this.index.tree.scope_note)}</p></aside>`);
    if(illustrations.length){
+    if(this.animalPreferences.models){
+     const models=illustrations.slice(0,4);
+     this.footer.querySelector('.taxonomy-selected-title').insertAdjacentHTML('afterend',`<div class="animal-inspector-models" role="img" aria-label="${h(models.map(model=>model.caption[this.language]).join(', '))}">${models.map(model=>`<span class="animal-model-slot" data-animal-preview="${h(model.asset)}"><img src="${h(animalAssetPath(model,{preview:true}))}" alt=""></span>`).join('')}</div>`);
+    }
     const authors=[...new Set(illustrations.map(model=>model.author||'Gobkit'))].join(', ');
     const examples=illustrations.map(model=>model.caption[this.language]).join(' · ');
     this.footer.insertAdjacentHTML('beforeend',`<p class="animal-illustration-note">${h(examples)} · CC0 · ${h(authors)}. Beispielhafte Darstellung; Definition und Beleg stehen darüber.</p>`);
@@ -395,6 +416,7 @@ export class TaxonomyDialog{
   this.footer.dataset.selectedId=this.selected;
   if(sameSelection)[...this.footer.querySelectorAll("details")].forEach((details,i)=>{if(openDetails[i]!==undefined)details.open=openDetails[i];});
   this.footer.scrollTop=sameSelection?previousScroll:0;
+  this.updateAnimalPreviews();
  }
 
  select(id,{navigate=true,center=true,occurrenceId,animate=true,history=true}={}){
@@ -471,7 +493,7 @@ export class TaxonomyDialog{
   if(this.suppressClick){e.preventDefault();return;}
   const animalOption=e.target.closest('[data-tax-animal]');if(animalOption){
    const name=animalOption.dataset.taxAnimal;this.animalPreferences[name]=!this.animalPreferences[name];saveAnimalDisplayPreference(name,this.animalPreferences[name]);
-   this.depth?.setAnimalOptions(this.animalPreferences);this.syncControls();if(this.dimension==='2d')this.render2D();return;
+   this.depth?.setAnimalOptions(this.animalPreferences);this.syncControls();if(this.dimension==='2d')this.render2D();else this.selection();return;
   }
   const language=e.target.closest('[data-tax-language]');if(language){this.setLanguage(language.dataset.taxLanguage);return;}
   const dimension=e.target.closest('[data-tax-dimension]');if(dimension){this.setDimension(dimension.dataset.taxDimension);return;}
@@ -502,6 +524,7 @@ export class TaxonomyDialog{
  }
 
  destroy(){
+  this.previewRequest=(this.previewRequest||0)+1;this.animalPreviews?.dispose();this.animalPreviews=null;
   this.destroyed=true;this.dimensionRequest++;this.resizeObserver?.disconnect();this.abort.abort();
   this.depth?.dispose?.();this.depth=null;this.pointers.clear();this.el.remove();
  }

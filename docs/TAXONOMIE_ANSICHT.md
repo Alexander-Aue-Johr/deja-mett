@@ -331,14 +331,17 @@ Der Dialog lädt die 3D-Module erst beim Wechsel in 3D dynamisch. Der eigentlich
 räumliche Renderer ist `THREE.WebGLRenderer`; Karten sind dreidimensionale,
 abgerundete Geometrien. Geometrien und Materialien werden wiederverwendet,
 gleichartige Karten pro Bereich und Größe mit `InstancedMesh` gezeichnet.
-Detaillierte Karten und Labels beschränken sich auf relevante Bereiche.
+Alle Bereiche bleiben beim Verschieben und Zoomen zugänglich, ohne dass zuerst
+ihre Überschrift angeklickt werden muss. Die Kamera begrenzt den Bildausschnitt.
 Die Qualitätseinstellungen **Sparsam**, **Ausgewogen** und **Hohe Qualität**
 begrenzen die Pixeldichte auf 1, 1,5 beziehungsweise 2. **Sparsam** deaktiviert
 zusätzlich den Puls. Die Konturwirkung entsteht ohne Unschärfe auf den Texten.
 
 Das Labelsystem priorisiert Auswahl, Vergleich, Pfad und Maßnahmenzuordnung.
 Es misst die tatsächliche HTML-Höhe langer Beschriftungen, prüft Überlagerungen
-und reduziert entfernte Details auf Codes oder Kapitelüberschriften.
+und blendet zu kleine oder verdeckte Beschriftungen aus. Karten und Texte
+skalieren gemeinsam, ohne dass Wörter beim Herauszoomen neu umbrechen.
+Ein Hover nahe einer CAPRI-Verbindung nennt den Zielbereich direkt am Zeiger.
 Vergrößerte Vergleichsbeschriftungen können mit kurzen Hinweislinien neben
 ihrem Endpunkt stehen. Browserzoom und Resize ändern Projektion und
 Beschriftungsdichte, nicht das fachliche Layout.
