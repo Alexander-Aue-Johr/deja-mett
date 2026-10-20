@@ -14,6 +14,12 @@ Vorhandensein der Originale, `--verify-pdfs` zusätzlich ihre SHA-256-Prüfsumme
 
 ## Starten
 
+Unter Windows gibt es in VS Code den Task **„Deja METT: Windows alle lokalen
+Server neu starten (Port wählen)“**. Er beendet erkannte lokale Deja-METT-Server
+und startet diese Projektfassung mit Portabfrage. Andere Python-Anwendungen und
+die Linux-/systemd-Dienste werden nicht angefasst. Das Task-Terminal bleibt für
+den laufenden Server geöffnet.
+
 Python 3.10 oder neuer genügt für den Betrieb. Im Projektordner:
 
 ```sh

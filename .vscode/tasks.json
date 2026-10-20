@@ -124,6 +124,35 @@
       },
       "problemMatcher": [],
       "detail": "Zeigt die letzten 50 Logeinträge des Webservers."
+    },
+    {
+      "label": "Deja METT: Windows alle lokalen Server neu starten (Port wählen)",
+      "type": "process",
+      "command": "${env:SystemRoot}\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/tools/restart_local_windows.ps1",
+        "-Port",
+        "${input:dejaMettPort}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": true
+      },
+      "runOptions": {
+        "instanceLimit": 1,
+        "reevaluateOnRerun": true
+      },
+      "problemMatcher": [],
+      "detail": "Nur Windows lokal: erkannte Deja-METT-Pythonserver stoppen und mit Portabfrage neu starten. Linux/systemd bleibt unberührt."
     }
   ],
   "inputs": [

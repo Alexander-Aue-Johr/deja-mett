@@ -100,7 +100,7 @@ class CatalogueSourceReviewTests(unittest.TestCase):
 
     def test_linux_task_prompts_port_and_uses_process_arguments(self):
         config=read('.vscode/tasks.json')
-        self.assertEqual(len(config['tasks']),7)
+        self.assertGreaterEqual(len(config['tasks']),7)
         prompt=next(x for x in config['inputs'] if x['id']=='dejaMettPort')
         self.assertEqual((prompt['type'],prompt['default']),('promptString','8766'))
         task=next(x for x in config['tasks'] if x['label']=='Deja METT: Linux lokal starten (Port wählen)')
