@@ -161,6 +161,9 @@ export function buildAtlas(index,{width=320,gapX=88,gapY=26,padding=48}={}){
  atlas.layers=atlas.panels;
  if(!index||!['jrc','capri','eurostat_animals'].includes(scheme))return atlas;
  const metrics={width:Math.max(180,finite(width,320)),gapX:Math.max(40,finite(gapX,88)),gapY:Math.max(16,finite(gapY,26)),padding:Math.max(24,finite(padding,48))};
+ // Reserve the illustration bay even while models are hidden, so display
+ // preferences cannot move class cards or let models overlap the next column.
+ if(index.illustrations&&scheme!=='eurostat_animals'){metrics.gapX=Math.max(metrics.gapX,210);metrics.padding=Math.max(metrics.padding,200);}
  if(scheme==='jrc')buildJRC(atlas,metrics);else if(scheme==='eurostat_animals')buildEurostatAnimals(atlas,{...metrics,gapX:210,padding:140});else buildCAPRI(atlas,metrics);
  // Origins describe panel centres in a right-handed X-right/Y-up/Z-front
  // world. The renderer may derive a fixed scene scale from panel dimensions.

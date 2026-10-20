@@ -1063,6 +1063,507 @@
           }
         }
       }
+    },
+    "taxonomies": {
+      "type": "object",
+      "properties": {
+        "model_illustrations": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schema_version",
+            "scope",
+            "recipes",
+            "assignments",
+            "assets"
+          ],
+          "properties": {
+            "schema_version": {
+              "const": "1.0"
+            },
+            "scope": {
+              "type": "array",
+              "uniqueItems": true,
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "enum": [
+                  "capri",
+                  "jrc",
+                  "eurostat_animals"
+                ]
+              }
+            },
+            "recipes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "label",
+                  "components"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                  },
+                  "label": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "de",
+                      "en"
+                    ],
+                    "properties": {
+                      "de": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "en": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  },
+                  "note": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "de",
+                      "en"
+                    ],
+                    "properties": {
+                      "de": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "en": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  },
+                  "components": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 6,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "oneOf": [
+                        {
+                          "required": [
+                            "asset_id"
+                          ],
+                          "not": {
+                            "required": [
+                              "primitive"
+                            ]
+                          }
+                        },
+                        {
+                          "required": [
+                            "primitive"
+                          ],
+                          "not": {
+                            "required": [
+                              "asset_id"
+                            ]
+                          }
+                        }
+                      ],
+                      "properties": {
+                        "asset_id": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                        },
+                        "primitive": {
+                          "enum": [
+                            "plot",
+                            "water",
+                            "tank",
+                            "cross",
+                            "ring",
+                            "arrow",
+                            "cycle",
+                            "clock",
+                            "limit",
+                            "document",
+                            "chart",
+                            "coins",
+                            "shield",
+                            "thermometer",
+                            "fence",
+                            "soil",
+                            "seed",
+                            "leaf",
+                            "sun",
+                            "snow",
+                            "droplet",
+                            "barn",
+                            "magnifier",
+                            "gear",
+                            "flame",
+                            "wall",
+                            "rocks",
+                            "terraces",
+                            "wind-turbine",
+                            "solar-panel",
+                            "beehive",
+                            "check",
+                            "mushroom",
+                            "granules",
+                            "bottle",
+                            "weight",
+                            "map"
+                          ]
+                        },
+                        "position": {
+                          "type": "array",
+                          "minItems": 3,
+                          "maxItems": 3,
+                          "items": {
+                            "type": "number",
+                            "minimum": -10,
+                            "maximum": 10
+                          }
+                        },
+                        "rotation": {
+                          "type": "array",
+                          "minItems": 3,
+                          "maxItems": 3,
+                          "items": {
+                            "type": "number",
+                            "minimum": -6.283185307179586,
+                            "maximum": 6.283185307179586
+                          }
+                        },
+                        "scale": {
+                          "oneOf": [
+                            {
+                              "type": "number",
+                              "minimum": 0.0001,
+                              "maximum": 10
+                            },
+                            {
+                              "type": "array",
+                              "minItems": 3,
+                              "maxItems": 3,
+                              "items": {
+                                "type": "number",
+                                "minimum": 0.0001,
+                                "maximum": 10
+                              }
+                            }
+                          ]
+                        },
+                        "material": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "color": {
+                              "type": "string",
+                              "pattern": "^#[a-fA-F0-9]{6}$"
+                            },
+                            "roughness": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            },
+                            "metalness": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            },
+                            "opacity": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "assignments": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "class_id",
+                  "recipe_id",
+                  "kind",
+                  "note"
+                ],
+                "properties": {
+                  "class_id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "recipe_id": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                  },
+                  "kind": {
+                    "enum": [
+                      "illustration",
+                      "representative",
+                      "symbolic",
+                      "unavailable",
+                      "structural"
+                    ]
+                  },
+                  "note": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "de",
+                      "en"
+                    ],
+                    "properties": {
+                      "de": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "en": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  }
+                },
+                "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "kind": {
+                          "enum": [
+                            "unavailable",
+                            "structural"
+                          ]
+                        }
+                      }
+                    },
+                    "then": {
+                      "properties": {
+                        "recipe_id": {
+                          "type": "null"
+                        }
+                      }
+                    },
+                    "else": {
+                      "properties": {
+                        "recipe_id": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "assets": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "title",
+                  "author",
+                  "source_url",
+                  "license",
+                  "entry_path",
+                  "files",
+                  "animation_clip"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "author": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "source_url": {
+                    "type": "string",
+                    "pattern": "^https://[^/]+(?:/|$)"
+                  },
+                  "license": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "id",
+                      "url",
+                      "attribution"
+                    ],
+                    "properties": {
+                      "id": {
+                        "enum": [
+                          "CC0-1.0",
+                          "CC-BY-3.0",
+                          "CC-BY-4.0"
+                        ]
+                      },
+                      "url": {
+                        "type": "string",
+                        "pattern": "^https://[^/]+(?:/|$)"
+                      },
+                      "attribution": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  },
+                  "entry_path": {
+                    "type": "string",
+                    "pattern": "^assets/(?:taxonomy-models|animals)/.+\\.(?:glb|gltf|bin|png|jpe?g)$"
+                  },
+                  "files": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "path",
+                        "sha256",
+                        "bytes"
+                      ],
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "pattern": "^assets/(?:taxonomy-models|animals)/.+\\.(?:glb|gltf|bin|png|jpe?g)$"
+                        },
+                        "download_url": {
+                          "type": "string",
+                          "pattern": "^https://[^/]+(?:/|$)"
+                        },
+                        "archive": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "provider",
+                            "page_url",
+                            "upload_id",
+                            "member",
+                            "sha256",
+                            "bytes"
+                          ],
+                          "properties": {
+                            "provider": {
+                              "const": "itch-zip"
+                            },
+                            "page_url": {
+                              "type": "string",
+                              "pattern": "^https://[^/]+(?:/|$)"
+                            },
+                            "upload_id": {
+                              "type": "integer",
+                              "minimum": 1
+                            },
+                            "member": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "sha256": {
+                              "type": "string",
+                              "pattern": "^[a-f0-9]{64}$"
+                            },
+                            "bytes": {
+                              "type": "integer",
+                              "minimum": 1
+                            }
+                          }
+                        },
+                        "sha256": {
+                          "type": "string",
+                          "pattern": "^[a-f0-9]{64}$"
+                        },
+                        "bytes": {
+                          "type": "integer",
+                          "minimum": 1
+                        }
+                      },
+                      "not": {
+                        "required": [
+                          "download_url",
+                          "archive"
+                        ]
+                      }
+                    }
+                  },
+                  "animation_clip": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1
+                  },
+                  "legacy": {
+                    "type": "boolean"
+                  },
+                  "notes": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "allOf": [
+                  {
+                    "if": {
+                      "not": {
+                        "required": [
+                          "legacy"
+                        ],
+                        "properties": {
+                          "legacy": {
+                            "const": true
+                          }
+                        }
+                      }
+                    },
+                    "then": {
+                      "properties": {
+                        "files": {
+                          "items": {
+                            "anyOf": [
+                              {
+                                "required": [
+                                  "download_url"
+                                ]
+                              },
+                              {
+                                "required": [
+                                  "archive"
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
     }
   },
   "$defs": {
@@ -2694,7 +3195,7 @@
     },
     "canonical_path": {
       "type": "string",
-      "pattern": "^data/(?:source_supplements|classification_review|taxonomies|relation_contexts|requirement_applicability|classification_assertions|classification_filter_policy|changelog|metadata|regions|periods|requirements|relations|annotations|documents|vocabularies|measures/[a-z0-9][a-z0-9_-]*)\\.json$",
+      "pattern": "^data/(?:taxonomy_model_assignments|taxonomy_model_assets|source_supplements|classification_review|taxonomies|relation_contexts|requirement_applicability|classification_assertions|classification_filter_policy|changelog|metadata|regions|periods|requirements|relations|annotations|documents|vocabularies|measures/[a-z0-9][a-z0-9_-]*)\\.json$",
       "description": "Kanonischer JSON-Pfad. Keine Browserprojektion, URL, absolute Adresse oder Pfadnavigation."
     },
     "canonical_file_integrity": {

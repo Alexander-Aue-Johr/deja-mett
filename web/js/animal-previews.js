@@ -1,11 +1,14 @@
 import * as THREE from '../vendor/three/three.module.min.js';
-import {ANIMAL_ILLUSTRATIONS,animalAssetPath} from './animal-illustrations.js';
-import {loadAnimalSource,cloneAnimal,animalBounds} from './taxonomy-animal-models.js';
+import {ANIMAL_ILLUSTRATIONS,animalAssetPath,ANIMAL_MODEL_LIMIT,ANIMAL_ANIMATION_LIMIT} from './animal-illustrations.js';
+import {animalBounds,modelActions,modelMixers,disposeModelInstance} from './taxonomy-animal-models.js';
+import {loadIllustrationSource,cloneIllustration} from './taxonomy-illustration-models.js';
+import {modelAvailabilityMessage} from './taxonomy-illustrations.js';
 
 /** One transparent renderer serves chapter badges and the active inspector. */
 export class AnimalPreviews{
- constructor(host){
+ constructor(host,{onError}={}){
   this.host=host;this.records=new Map();this.pending=new Map();this.disposed=false;
+  this.onError=onError;this.failed=new Map();
   this.descriptors=new Map(Object.values(ANIMAL_ILLUSTRATIONS).map(value=>[value.asset,value]));
   this.renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});
   this.renderer.setClearColor(0,0);this.renderer.autoClear=false;
@@ -26,29 +29,40 @@ export class AnimalPreviews{
   this.observer=new ResizeObserver(()=>this.requestRender());this.observer.observe(host);
   this.animations=true;
  }
- sync({animations=true}={}){
+ sync({animations=true,illustrations=[],language='de'}={}){
   if(this.disposed)return;
-  this.animations=animations;
-  const slots=[...this.host.querySelectorAll('[data-animal-preview]')];
+  this.animations=animations;this.language=language;
+  this.descriptors=new Map([...Object.values(ANIMAL_ILLUSTRATIONS),...illustrations].map(value=>[value.asset,value]));
+  let cost=0;
+  const slots=[...this.host.querySelectorAll('[data-animal-preview]')].sort((a,b)=>Number(!!b.closest('.taxonomy-selection'))-Number(!!a.closest('.taxonomy-selection'))).filter(slot=>{
+   const descriptor=this.descriptors.get(slot.dataset.animalPreview);if(!descriptor)return false;
+   const components=descriptor.instanceCost||1;if(cost+components>ANIMAL_MODEL_LIMIT)return false;
+   cost+=components;return true;
+  });
   const wanted=new Set(slots);
   for(const [slot,record]of this.records)if(!wanted.has(slot)){this.release(record);this.records.delete(slot);}
   for(const slot of slots){
    if(this.records.has(slot)||this.pending.has(slot))continue;
    const descriptor=this.descriptors.get(slot.dataset.animalPreview);if(!descriptor)continue;
-   const task=loadAnimalSource(descriptor).then(source=>{
+   if(this.failed.has(descriptor.asset)){this.showFallback(slot,descriptor,this.failed.get(descriptor.asset));continue;}
+   const task=loadIllustrationSource(descriptor).then(source=>{
     if(this.disposed||!slot.isConnected||!this.host.contains(slot))return;
-    const record=cloneAnimal(source),bounds=animalBounds(record.object),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
+    const record=cloneIllustration(source),bounds=animalBounds(record.object),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
     const scale=1.8/Math.max(size.x,size.y,size.z,.001);
     record.object.scale.setScalar(scale);record.object.position.set(-center.x*scale,-bounds.min.y*scale,-center.z*scale);
     const group=new THREE.Group();group.rotation.y=.15;group.add(record.object);group.visible=false;this.scene.add(group);
-    Object.assign(record,{group,slot});this.records.set(slot,record);slot.classList.add('is-rendered');this.requestRender();
-   }).catch(()=>{
+    Object.assign(record,{group,slot,targetY:size.y*scale/2,elevation:size.y/Math.max(size.x,size.z,.001)<.35?3.3:1.35});this.records.set(slot,record);slot.classList.add('is-rendered');this.requestRender();
+   }).catch(error=>{
     if(this.disposed||!slot.isConnected)return;
-    const image=document.createElement('img');image.src=animalAssetPath(descriptor,{preview:true});image.alt='';slot.replaceChildren(image);
+    this.failed.set(descriptor.asset,error);this.showFallback(slot,descriptor,error);this.onError?.(error,descriptor);
    }).finally(()=>this.pending.delete(slot));
    this.pending.set(slot,task);
   }
   this.requestRender();
+ }
+ showFallback(slot,descriptor,error){
+  if(!descriptor.recipe){const image=document.createElement('img');image.src=animalAssetPath(descriptor,{preview:true});image.alt='';slot.replaceChildren(image);return;}
+  const text=document.createElement('span');text.className='taxonomy-model-unavailable';text.textContent=this.language==='en'?'3D model unavailable locally':'3D-Modell lokal nicht verfügbar';text.title=modelAvailabilityMessage(error,descriptor,this.language);slot.replaceChildren(text);slot.classList.add('is-unavailable');
  }
  requestRender(){
   if(this.frame)return;
@@ -74,9 +88,13 @@ export class AnimalPreviews{
    const left=Math.max(rect.left,clip.left,host.left),right=Math.min(rect.right,clip.right,host.right);
    const top=Math.max(rect.top,clip.top,host.top),bottom=Math.min(rect.bottom,clip.bottom,host.bottom);
    if(right<=left||bottom<=top)continue;
-   const animate=this.animations&&!this.motion?.matches&&animated<8;
-   record.action.paused=!animate;if(animate){record.mixer.update(delta);animated++;}
+   const mixers=modelMixers(record);
+   for(const [i,action]of modelActions(record).entries()){
+    const animate=this.animations&&!this.motion?.matches&&animated<ANIMAL_ANIMATION_LIMIT;
+    action.paused=!animate;if(animate){mixers[i]?.update(delta);animated++;}
+   }
    record.group.visible=true;
+   this.camera.position.set(3,record.targetY+record.elevation,5);this.camera.lookAt(0,record.targetY,0);
    this.camera.aspect=rect.width/rect.height;this.camera.updateProjectionMatrix();
    this.renderer.setViewport(rect.left-host.left,height-(rect.bottom-host.top),rect.width,rect.height);
    this.renderer.setScissor(left-host.left,height-(bottom-host.top),right-left,bottom-top);this.renderer.setScissorTest(true);
@@ -87,9 +105,7 @@ export class AnimalPreviews{
  }
  release(record){
   record.slot.classList.remove('is-rendered');
-  record.mixer.stopAllAction();record.mixer.uncacheRoot(record.object);record.group.removeFromParent();
-  const skeletons=new Set();record.object.traverse(node=>{if(node.isSkinnedMesh)skeletons.add(node.skeleton);});
-  for(const skeleton of skeletons)skeleton.dispose();
+  disposeModelInstance(record);
  }
  dispose(){
   if(this.disposed)return;

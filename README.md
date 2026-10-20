@@ -24,6 +24,7 @@ Python 3.10 oder neuer genügt für den Betrieb. Im Projektordner:
 
 ```sh
 python download_source_pdfs.py
+python download_taxonomy_models.py
 python start.py
 python start.py --port 9000 --no-browser
 python start.py --check
@@ -37,6 +38,13 @@ werden gemeldet. Das Skript benötigt keine zusätzlichen Python-Pakete und kann
 wiederholt aufgerufen werden. `python download_source_pdfs.py --check` prüft nur
 die vorhandenen Ergänzungsdateien. Die 18 ursprünglichen PDFs und vorhandene
 Tiermodelle gehören weiterhin zum lokalen Projekt und werden nicht neu geladen.
+
+`download_taxonomy_models.py` ergänzt die frei lizenzierten 3D-Illustrationen
+für CAPRI, JRC und die Tierkategorien. Es benötigt nur die Python-Standardbibliothek,
+prüft Dateigröße, SHA-256 und das tatsächliche Modellformat und lässt abweichende
+vorhandene Dateien unangetastet. `--check` prüft die installierten neuen Modelle
+ohne Netzwerk; `--list` zeigt die Modell-IDs. Die Anzeige bleibt auch ohne diese
+optionalen Dateien nutzbar. JRC-CSP erhält keine 3D-Modelle.
 
 Unter Windows funktioniert auch `START.bat`. In VS Code bieten die Tasks
 Windows-/Linux-Starts mit Portabfrage sowie Start, Stop, Neustart, Status und
@@ -104,18 +112,23 @@ eine Auswahl. Strg + Pfeil hoch/runter wechselt zyklisch den Bereich.
 **Bedienung & Orientierung** erklärt auch die Touchgesten und den Verlauf.
 Three.js 0.180.0 und die CAPRI-Quellenbelege liegen lokal im Projekt; bei
 fehlendem WebGL steht die vollständige 2D-Ansicht bereit.
-Der Tieratlas ergänzt sieben stabile Ansichtsbereiche, typisierte Beziehungen
-und optionale lokale CC0-Tiermodelle. **Tiermodelle** und **Animationen** lassen
-sich getrennt schalten; reduzierte Bewegung wird berücksichtigt. Alle Modelle
-und Three.js-Module werden lokal bei Bedarf geladen. Bilder und Animationen
-illustrieren die Klassen und sind keine fachlichen Belege.
+Der Tieratlas ergänzt sieben stabile Ansichtsbereiche und typisierte Beziehungen.
+CAPRI, JRC und die Tierkategorien verwenden gemeinsame optionale
+**3D-Modelle**: Pflanzen, Tiere, Geräte sowie ausdrücklich erläuterte
+Symbolkombinationen für Praktiken und Kennzahlen. **3D-Modelle** und
+**Animationen** lassen sich getrennt schalten; reduzierte Bewegung wird
+berücksichtigt. Unter der ausgewählten Klasse stehen die Modellquellen,
+Urheber, Lizenzen und Änderungen. Die vorhandenen Tiermodelle bleiben erhalten.
+Alle Modelle und Three.js-Module werden lokal bei Bedarf geladen. Bilder und
+Animationen illustrieren die Klassen und sind keine fachlichen Belege.
 [Aufbau, Labels und Bedienung](docs/TAXONOMIE_ANSICHT.md) ·
 [Aktueller Stand der Klassifikationsprüfung](docs/KLASSIFIKATIONSPRUEFUNG.md) ·
 [Gemeinsames Klassifikations- und Kontextmodell](docs/KLASSIFIKATIONEN_UND_FACETTEN_V8.md) ·
 [CAPRI-Quellen und fachliche Abgrenzungen](docs/sources/CAPRI_ATLAS_QUELLEN.md) ·
 [Tierfilter und Zuordnungsmodell](docs/EUROSTAT_TIERKATEGORIEN.md) ·
 [Eurostat-Quellen](docs/sources/EUROSTAT_ANIMALS_QUELLEN.md) ·
-[Tierassets und Lizenzen](docs/sources/ANIMAL_ASSETS.md).
+[Vorhandene Tierassets](docs/sources/ANIMAL_ASSETS.md) ·
+[3D-Illustrationen, Download und Lizenznachweise](docs/TAXONOMIE_MODELLE.md).
 
 PDF und JSON stehen neben der Maßnahmenseite. Angaben öffnen ihre markierte
 PDF-Stelle; Faktsegmente verweisen auf das genaue JSON-Feld. Eigene, direkt

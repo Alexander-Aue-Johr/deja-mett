@@ -1,5 +1,11 @@
 # Tiermodelle
 
+Dieses Dokument beschreibt die 19 bereits mitgeführten Tiermodelle und ihre
+unveränderten Originalnachweise. Zusätzliche Illustrationen für die vollständigen
+Tier-, JRC- und CAPRI-Klassen sowie deren Download und Lizenzanzeige sind unter
+[3D-Illustrationen](../TAXONOMIE_MODELLE.md) dokumentiert. Ihr aktueller Bestand
+steht in `data/taxonomy_model_assets.json`.
+
 Die Modelle stammen von **Gobkit / Alsomind Tech Co., Ltd.** und
 **Quaternius** und werden unter **CC0-1.0** mitgeführt. Lizenznachweise
 und Dateiprüfsummen liegen neben den Modellen in ihren jeweiligen Ordnern
@@ -44,13 +50,15 @@ entsprechend den zugehörigen OBJ/MTL-Dateien wiederhergestellt.
 `quaternius/manifest.json` und `quaternius/LICENSE.md` dokumentieren Quellen,
 Originaldateien und Konvertierung.
 
-## Darstellung
+## Darstellung der Bestandsmodelle
 
-Alle Modelle besitzen ein Skelett und einen eigenen `idle`-Clip. Die
-Oberfläche spielt ausschließlich diesen Clip. Ihre Zuordnung zu Klassen
-steht in `web/js/animal-illustrations.js`. Unterklassen ohne eigenes Modell
-übernehmen die Illustration der nächsten belegten Oberklasse.
-Diese Vererbung verändert keine Klassifikation.
+Die 19 Bestandsmodelle besitzen ein Skelett und einen eigenen `idle`-Clip.
+Die Oberfläche spielt ausschließlich diesen Clip. Ihre bestehenden Deskriptoren
+in `web/js/animal-illustrations.js` bleiben erhalten. Die aktuellen expliziten
+Darstellungsentscheidungen für alle Klassen stehen gemeinsam in
+`data/taxonomy_model_assignments.json`. Bei unveränderten Motiven nutzt die
+Oberfläche weiterhin die bestehenden Tiergruppen und Animationsabläufe.
+Die Darstellung verändert keine Klassifikation.
 
 Für Jungvieh ersetzt das Kalb das allgemeinere Hausrindmodell; Enten- und
 Gänseküken übernehmen ihre jeweilige Art. Hennen erhalten kein Hahnmodell.
@@ -67,7 +75,7 @@ zeigt ein Beispiel für A2300F, das laut Eurostat auch Milchbüffel umfasst.
 den vorhandenen Atlas-Renderer. Beim Heranzoomen erscheinen Modelle an lesbaren
 Labels auch ohne Auswahl. Beim Herauszoomen und Verlassen des Bildausschnitts
 werden die Instanzen freigegeben. Die ausgewählte Gruppe hat Vorrang;
-insgesamt werden bis zu 24 sichtbare Modelle berücksichtigt. Höchstens acht
+insgesamt werden bis zu 24 sichtbare Modellkomponenten berücksichtigt. Höchstens acht
 Idle-Animationen laufen gleichzeitig. Klone besitzen eigene Skelette und
 Mixer; Geometrien, Materialien und Texturen werden wiederverwendet.
 
@@ -76,7 +84,7 @@ Modelle. Gezählt werden Klassendefinitionen, nicht Maßnahmen. Auch die aktive
 Auswahl enthält eine Modellvorschau. Ein gemeinsamer zusätzlicher Renderer
 zeichnet diese Vorschauen; Quellen, Geometrien und Texturen bleiben geteilt.
 
-**Tiermodelle** und **Animationen** können getrennt ausgeschaltet werden.
+**3D-Modelle** und **Animationen** können getrennt ausgeschaltet werden.
 Bei reduzierter Bewegung bleiben Standbilder sichtbar. Verborgene Ansichten
 pausieren; fehlende Modelle beeinträchtigen Filter und Quellenaktionen nicht.
 

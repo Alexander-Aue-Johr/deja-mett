@@ -18,6 +18,7 @@ try:
     from .validate_classification_assertions import validate_classification_assertions
     from .validate_classification_review import validate_classification_review, project_classification_coverage
     from .source_supplements import validate_source_supplements
+    from .taxonomy_models import project_taxonomy_models, validate_taxonomy_models, validate_legacy_model_metadata
     from .classification_context import project_classification_context, validate_classification_context_index
     from .validate_compact_facts import validate_compact_facts
     from .validate_classification_filter_policy import validate_classification_filter_policy
@@ -33,6 +34,7 @@ except ImportError:
     from validate_classification_assertions import validate_classification_assertions
     from validate_classification_review import validate_classification_review, project_classification_coverage
     from source_supplements import validate_source_supplements
+    from taxonomy_models import project_taxonomy_models, validate_taxonomy_models, validate_legacy_model_metadata
     from classification_context import project_classification_context, validate_classification_context_index
     from validate_compact_facts import validate_compact_facts
     from validate_classification_filter_policy import validate_classification_filter_policy
@@ -47,7 +49,7 @@ CANONICAL_TABLES = ['metadata','regions','periods','requirements','relations','a
 
 def canonical_paths(root=ROOT):
     root=Path(root)
-    extra=[root/'data'/(name+'.json') for name in ['requirement_applicability','classification_assertions','classification_filter_policy','changelog','taxonomies','relation_contexts','classification_review','source_supplements'] if (root/'data'/(name+'.json')).exists()]
+    extra=[root/'data'/(name+'.json') for name in ['requirement_applicability','classification_assertions','classification_filter_policy','changelog','taxonomies','relation_contexts','classification_review','source_supplements','taxonomy_model_assets','taxonomy_model_assignments'] if (root/'data'/(name+'.json')).exists()]
     return [root/'data'/(name+'.json') for name in CANONICAL_TABLES]+extra+sorted((root/'data/measures').glob('*.json'))
 
 def publish_canonical_files(root, data):
@@ -97,6 +99,7 @@ def load_catalogue(root=ROOT):
         data['changelog'] = read_json(base / 'changelog.json')
     if (base / 'taxonomies.json').exists():
         data['taxonomies'] = read_json(base / 'taxonomies.json')
+    project_taxonomy_models(data, root)
     if (base / 'classification_review.json').exists():
         data['classification_review'] = read_json(base / 'classification_review.json')
     if (base / 'source_supplements.json').exists():
@@ -116,7 +119,7 @@ def validate(data, root=ROOT, verify_pdf=False):
         from .build_taxonomies import validate_taxonomies
     except ImportError:
         from build_taxonomies import validate_taxonomies
-    validators = (validate_taxonomies, validate_applicability,
+    validators = (validate_taxonomies, validate_taxonomy_models, validate_applicability,
                   validate_requirement_lifecycle, validate_subject_model,
                   validate_classification_assertions, validate_classification_context_index,
                   validate_classification_review, validate_source_supplements, validate_compact_facts,
@@ -125,6 +128,7 @@ def validate(data, root=ROOT, verify_pdf=False):
                   validate_current_data, validate_relation_contexts,
                   validate_annotation_owners)
     problems = [error for validator in validators for error in validator(data)]
+    problems.extend(validate_legacy_model_metadata(data, root))
     def require(condition, message):
         if not condition: problems.append(message)
     def ids(items, label):

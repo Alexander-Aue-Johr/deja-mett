@@ -4,7 +4,7 @@ export function taxonomyIndex(registry,scheme){
  const nodes=new Map(tree.nodes.map(n=>[n.id,n])),children=new Map();
  for(const n of tree.nodes){if(!children.has(n.parent_id))children.set(n.parent_id,[]);children.get(n.parent_id).push(n.id);}
  for(const ids of children.values())ids.sort((a,b)=>(nodes.get(a).order||0)-(nodes.get(b).order||0));
- return {tree,scheme,nodes,children,source:registry.sources?.[tree.source],sources:registry.sources||{}};
+ return {tree,scheme,nodes,children,source:registry.sources?.[tree.source],sources:registry.sources||{},illustrations:registry.model_illustrations||null};
 }
 /** Variable-height tidy tree, linear work. Positioning never runs while panning. */
 export function layoutTaxonomy(index,heights=new Map(),{width=330,gapX=88,gapY=20,padding=70,focusId=null}={}){
