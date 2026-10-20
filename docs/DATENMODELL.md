@@ -4,7 +4,30 @@ Deja METT speichert Maßnahmen als nachvollziehbare Datensätze mit Verweisen au
 
 Anwendungsstand (`release_version`), Katalogschema (`schema_version: "1.0.0"`), strukturierte Auflagen (`structured.schema_version: "2.0"`) und die fachliche Maßnahmenfassung sind getrennt. Der gemeinsame Klassifikationsindex verwendet `schema_version: "2.0.0"` und `context_model_version: "1.0.0"`; der daraus erzeugte Kontextindex hat die Projektionsversion 1.1.0. Taxonomiefassungen behalten ihre eigenen Versionsangaben. Maßgeblich sind das [JSON-Schema](../schema/catalog.schema.json), die [Katalogprojektion](../tools/build_catalog.py) und das [gemeinsame Klassifikationsmodell](KLASSIFIKATIONEN_UND_FACETTEN_V8.md). Die typisierten Subject-Rollen sind in [BEZUEGE_UND_FILTER_V7.md](BEZUEGE_UND_FILTER_V7.md) beschrieben.
 
-Der aktuelle Quellenzugang und die tatsächlich durchgeführte Klassifikationsprüfung stehen in `data/classification_review.json`; der Build berechnet daraus `classification_coverage`. Das Quellenverzeichnis umfasst 18 Maßnahmen-PDFs mit 306 physischen Seiten. Gespeicherte Textauszüge und gültige Quellenmarkierungen ermöglichen eine strukturierte Beleg- und Plausibilitätsprüfung. Eine erneute Prüfung der Originalseiten wird nur ausgewiesen, wenn die passende Dokumentfassung tatsächlich verfügbar und geprüft ist. Frühere `source_audit`-Metadaten oder erfolgreiche Modelltests bestätigen keine neue PDF-Prüfung.
+Der aktuelle Quellenzugang und die tatsächlich durchgeführte Klassifikationsprüfung stehen in `data/classification_review.json`; der Build berechnet daraus `classification_coverage`. Die Ausgangsauswahl umfasst 18 Maßnahmen-PDFs mit 306 physischen Seiten. Ergänzungsquellen können gezielt gelesene Abschnitte enthalten; deren Einbindung behauptet keine vollständige Lektüre des ganzen Dokuments. Gespeicherte Textauszüge und gültige Quellenmarkierungen ermöglichen eine strukturierte Beleg- und Plausibilitätsprüfung. Eine erneute Prüfung der Originalseiten wird nur ausgewiesen, wenn die passende Dokumentfassung tatsächlich verfügbar und geprüft ist. Frühere `source_audit`-Metadaten oder erfolgreiche Modelltests bestätigen keine neue PDF-Prüfung.
+
+### Ergänzende Quellen und offene Teilfragen
+
+`data/documents.json` bleibt der kanonische Ort für Dokument-ID, lokalen PDF-Pfad,
+SHA-256, physische Seiten und Seitengrößen. Ergänzte Dokumente tragen `provenance`
+mit Herausgeber, Originaltitel, Fassung, Original- und tatsächlicher Download-URL
+sowie Abrufdatum. `download_source_pdfs.py` verwendet genau diese Angaben.
+
+`data/source_supplements.json` (Vertrag 1.0.0) referenziert die ergänzten Dokumente
+und die gezielt behandelten bestehenden Maßnahmen. `inventory` enthält weitere
+gefundene Fassungen mit Code, Titel, Fassung und physischen Seiten. Die Werte
+`not_imported`, `already_present` und `uncertain` unterscheiden nicht importierte,
+bereits vorhandene und noch nicht eindeutig zugeordnete Fassungen. Diese Liste
+erzeugt keine Maßnahmen, Klassifikationen oder Suchtreffer. Bereits vorhandene
+Fassungen müssen ihre vorhandenen Maßnahmen-IDs referenzieren.
+
+`classification_review` 1.1.0 ergänzt ausschließlich die offenen Teilfragen:
+`secured` benennt den gesicherten Teil, `dependency` die fehlende Grundlage und
+`resolution` den erforderlichen Klärungsschritt. Jede offene Frage referenziert
+ein System, konkrete Maßnahmenfassungen und vorhandene Quellenmarkierungen.
+Erledigte Prüffelder werden hier nicht archiviert. Der gemeinsame Kontextvertrag
+der Klassifikationsaussagen bleibt bei 1.0.0; Maßnahmen-, Dokument- und
+Taxonomiefassungen bleiben davon unabhängig.
 
 Ein Suchtreffer bedeutet, dass eine erfasste Aussage zu den gewählten Bedingungen passt. Die Anwendung trifft keine vollständige Förderentscheidung.
 

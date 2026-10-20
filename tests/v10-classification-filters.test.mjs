@@ -84,19 +84,25 @@ test('All catalogue category policies exist, hierarchy edges are acyclic and tie
   }
 });
 
-test('Open OANI candidates expose their uncertainty before species details; horse OR camelids is the actual union',()=>{
+test('Reviewed equids and open fish or camelid candidates keep separate, statement-bound OANI filters',()=>{
   const base={jrc_csp:'jrc-csp:OANI'};
-  assert.equal(M.filterMeasures(live,base).length,0,'The undefined OANI boundary is not an established animal assignment');
+  const established=ids(M.filterMeasures(live,base));
+  assert.ok(established.includes('by-2023-g31'),'The official CSP v3 equid examples now support the explicit horse/donkey alternative');
+  assert.ok(!established.includes('by-2023-k76'),'The new fish-stock source does not settle the separate CSP fish boundary');
   const open=group(live,base,'jrc_csp','contextMapping');
-  assert.ok(open?.options.some(option=>option.value==='open'&&option.count>0),'An all-open category still offers its explicit open filter');
+  for(const value of ['qualified','open'])assert.ok(open?.options.some(option=>option.value===value&&option.count>0));
   const state={...base,classFacets:{jrc_csp:{contextMapping:['open']}}},groups=M.classificationFacetOptions(live,state,'jrc_csp');
   assert.deepEqual(groups.filter(g=>!M.CONTEXT_FACET_LABELS[g.key]).map(g=>g.key),['species','action']);
   const species=groups.find(g=>g.key==='species').options;
-  const horse=species.find(o=>/Pferd/.test(o.label)),camel=species.find(o=>/Kamel/.test(o.label));
-  assert.ok(horse&&camel);
+  const fish=species.find(o=>o.value==='species:fish'),camel=species.find(o=>o.value==='species:camelid');
+  assert.ok(fish&&camel);
+  assert.ok(!species.some(o=>['species:horse','species:donkey'].includes(o.value)),'Resolved equids cannot borrow the remaining open status of a sibling animal group');
   const query=values=>M.filterMeasures(live,{...state,classFacets:{jrc_csp:{contextMapping:['open'],species:values}}});
-  assert.deepEqual(ids(query([horse.value,camel.value])),[...new Set([...ids(query(horse.value)),...ids(query(camel.value))])].sort());
-  assert.deepEqual(ids(query(horse.value)),ids(query([horse.value])));
+  assert.deepEqual(ids(query([fish.value,camel.value])),[...new Set([...ids(query(fish.value)),...ids(query(camel.value))])].sort());
+  assert.deepEqual(ids(query(fish.value)),ids(query([fish.value])));
+  assert.deepEqual(ids(query('species:horse')),[]);
+  assert.deepEqual(ids(M.filterMeasures(live,{...base,classFacets:{jrc_csp:{contextMapping:['qualified'],species:['species:camelid']}}})),[],
+    'A qualified equid statement on G31/D31/Q19 cannot qualify the separate camelid statement');
 });
 
 test('Checkboxes OR within a field but AND across fields require the same evidence bundle',()=>{
@@ -120,8 +126,9 @@ test('At most ten category results suppress new subfilters but keep active saved
 });
 
 test('Own facets do not lower the threshold and disjunctive options stay selectable',()=>{
-  const state={jrc_csp:'jrc-csp:OANI',classFacets:{jrc_csp:{contextMapping:['open']}}},initial=group(live,state,'jrc_csp','species'),horse=initial.options.find(o=>/Pferd/.test(o.label));
-  const refined={...state,classFacets:{jrc_csp:{contextMapping:['open'],species:[horse.value]}}};
+  const state={jrc_csp:'jrc-csp:OANI',classFacets:{jrc_csp:{contextMapping:['open']}}},initial=group(live,state,'jrc_csp','species'),camel=initial.options.find(o=>o.value==='species:camelid');
+  assert.ok(camel,'Camelids remain the small source-backed open subgroup after the equid definition was resolved');
+  const refined={...state,classFacets:{jrc_csp:{contextMapping:['open'],species:[camel.value]}}};
   assert.ok(M.filterMeasures(live,refined).length<=10);
   const after=group(live,refined,'jrc_csp','species');
   assert.equal(after.retained,false);assert.equal(after.baseCount,initial.baseCount);

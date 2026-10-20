@@ -100,13 +100,17 @@ class ClassificationAssertionsV8Tests(unittest.TestCase):
         self.assertFalse(any('jrc-csp:OPOU' in c['class_ids'] or 'jrc-csp:HENS' in c['class_ids'] for m in self.measures for c in m['classifications']))
         self.assertFalse(self.assertions('jrc-csp:OPOU'))
         t10=next(c for c in self.measure_map['by-2023-t10']['classifications'] if c['scheme']=='jrc_csp')
-        # The source only says cattle. The old manual DCOW/OCAT split is not
-        # a scientific proof of these narrower original categories.
-        self.assertTrue(set(t10['class_ids']).isdisjoint({'jrc-csp:DCOW','jrc-csp:OCAT'}))
-        candidates=[a for a in self.index['assertions'] if a['scheme']=='jrc_csp'
-                    and 'by-2023-t10' in a['measure_ids'] and a['context']['mapping_status']=='open']
-        self.assertTrue(candidates)
-        self.assertTrue(all(a['context']['review']['human']=='not_reviewed' for a in candidates))
+        # Generic cattle still cannot supply a DCOW/OCAT split. The recovered
+        # March 2023 leaflet independently names specific non-dairy groups B/C/D.
+        self.assertNotIn('jrc-csp:DCOW', t10['class_ids'])
+        generic=next(a for a in self.index['assertions'] if a['id']=='cla-context-80963b69efc9fb0d')
+        self.assertIsNone(generic['class_id'])
+        self.assertEqual('unmapped', generic['context']['mapping_status'])
+        specific=[a for a in self.assertions('jrc-csp:OCAT') if 'by-2023-t10' in a['measure_ids']]
+        self.assertEqual(['cla-supp-by-t10-2023-ocat'], [a['id'] for a in specific])
+        self.assertEqual('payment_variant', specific[0]['context']['role'])
+        self.assertEqual(['a-supp-by-t10-2023-weidegruppen'], specific[0]['source_refs'])
+        self.assertEqual('not_reviewed', specific[0]['context']['review']['human'])
 
     def test_typed_animal_facets_remain_within_selected_animal_class(self):
         for a in self.assertions('jrc-csp:OCAT'):

@@ -1,8 +1,8 @@
 {
-  "schema_version": "1.0.0",
-  "reviewed_at": "2026-10-19",
-  "method": "original_pdf_statement_review",
-  "scope_note": "Eigene erneute, fassungsspezifische Quellenlektüre und Klassifikationsnachprüfung aller 458 Maßnahmenfassungen: 18 Original-PDFs mit 306 physischen Seiten vollständig als Text gelesen, davon 59 Seiten zusätzlich gezielt als Seitenbild. Für jede der 1.832 Maßnahme-System-Kombinationen liegt eine fachliche Prüfentscheidung vor, einschließlich begründeter Negativbefunde und konkret benannter offener oder extern abhängiger Fälle. Quellenlektüre und taxonomischer Abgleich erfolgten durch KI; die menschliche Freigabe bleibt not_reviewed. Die aus Dokumentstatus und Quellenverknüpfungen berechnete technische Abdeckung ist eine gesonderte Integritätskontrolle und kein Nachweis individueller Quellenlektüre.",
+  "schema_version": "1.1.0",
+  "reviewed_at": "2026-10-20",
+  "method": "targeted_original_pdf_statement_review",
+  "scope_note": "Aktueller gezielter Restdurchgang: 149 Ausgangspaare (57 fachlich offen, 92 blockiert) aus dem maßgeblichen SCE-Export 83387ed5. Die dokumentierte Gesamtprüfung der 18 ursprünglichen PDFs mit 306 physischen Seiten gehört zum übernommenen Ausgangsstand; sie wird hier nicht als erneute Volllektüre behauptet. Aktuell erneut gelesene Abschnitte und die vier Systeme werden in den privaten Einzelentscheidungen nachgewiesen. Bei neu erschlossenen PDFs enthalten pdf_reviewed_ranges ausschließlich tatsächlich gelesene physische Seiten; übrige Maßnahmenfassungen sind nur inventarisiert. Automatische Quellen- und Taxonomieprüfung bleibt von menschlicher Freigabe getrennt. Technische Quellenabdeckung ist kein Nachweis einzelner fachlicher Entscheidungen.",
   "documents": [
     {
       "document_id": "doc-01",
@@ -14,7 +14,7 @@
           98
         ]
       ],
-      "note": "Originaldatei SHA-256-identisch zur katalogisierten Fassung. Alle 98 physischen Seiten in dieser Nachprüfung erneut vollständig als PDF-Text gelesen. Neu zusätzlich als Seitenbild gelesene physische Seiten: 31, 32, 35, 36, 50, 55, 56, 64, 65, 66, 70, 71, 73, 74, 75, 76, 77, 78, 79, 82, 83, 84, 87, 90, 91, 93, 95."
+      "note": "Übernommener dokumentierter Prüfstand vom 19.10.2026. Originaldatei SHA-256-identisch zur katalogisierten Fassung. Alle 98 physischen Seiten im vorangegangenen Prüfdurchgang vollständig als PDF-Text gelesen. Damals zusätzlich als Seitenbild gelesene physische Seiten: 31, 32, 35, 36, 50, 55, 56, 64, 65, 66, 70, 71, 73, 74, 75, 76, 77, 78, 79, 82, 83, 84, 87, 90, 91, 93, 95."
     },
     {
       "document_id": "doc-02",
@@ -26,7 +26,7 @@
           14
         ]
       ],
-      "note": "Originaldatei SHA-256-identisch zur katalogisierten Fassung. Alle 14 physischen Seiten in dieser Nachprüfung erneut vollständig als PDF-Text gelesen. Neu zusätzlich als Seitenbild gelesene physische Seiten: 11, 12, 13, 14."
+      "note": "Übernommener dokumentierter Prüfstand vom 19.10.2026. Originaldatei SHA-256-identisch zur katalogisierten Fassung. Alle 14 physischen Seiten im vorangegangenen Prüfdurchgang vollständig als PDF-Text gelesen. Damals zusätzlich als Seitenbild gelesene physische Seiten: 11, 12, 13, 14."
     },
     {
       "document_id": "doc-03",
@@ -38,7 +38,7 @@
           44
         ]
       ],
-      "note": "Originaldatei SHA-256-identisch zur katalogisierten Fassung. Alle 44 physischen Seiten in dieser Nachprüfung erneut vollständig als PDF-Text gelesen. Neu zusätzlich als Seitenbild gelesene physische Seiten: 43, 44."
+      "note": "Übernommener dokumentierter Prüfstand vom 19.10.2026. Originaldatei SHA-256-identisch zur katalogisierten Fassung. Alle 44 physischen Seiten im vorangegangenen Prüfdurchgang vollständig als PDF-Text gelesen. Damals zusätzlich als Seitenbild gelesene physische Seiten: 43, 44."
     },
     {
       "document_id": "doc-04",
@@ -50,7 +50,7 @@
           48
         ]
       ],
-      "note": "Originaldatei SHA-256-identisch zur katalogisierten Fassung. Alle 48 physischen Seiten in dieser Nachprüfung erneut vollständig als PDF-Text gelesen. Neu zusätzlich als Seitenbild gelesene physische Seiten: 28, 36, 37, 39, 40, 41, 44, 47."
+      "note": "Übernommener dokumentierter Prüfstand vom 19.10.2026. Originaldatei SHA-256-identisch zur katalogisierten Fassung. Alle 48 physischen Seiten im vorangegangenen Prüfdurchgang vollständig als PDF-Text gelesen. Damals zusätzlich als Seitenbild gelesene physische Seiten: 28, 36, 37, 39, 40, 41, 44, 47."
     },
     {
       "document_id": "doc-05",
@@ -62,7 +62,7 @@
           1
         ]
       ],
-      "note": "Originaldatei SHA-256-identisch zur katalogisierten Fassung. Die einzige physische Seite in dieser Nachprüfung erneut vollständig als PDF-Text gelesen. Neu zusätzlich als Seitenbild gelesene physische Seiten: 1."
+      "note": "Übernommener dokumentierter Prüfstand vom 19.10.2026. Originaldatei SHA-256-identisch zur katalogisierten Fassung. Die einzige physische Seite im vorangegangenen Prüfdurchgang vollständig als PDF-Text gelesen. Damals zusätzlich als Seitenbild gelesene physische Seiten: 1."
     },
     {
       "document_id": "doc-06",
@@ -74,7 +74,7 @@
           1
         ]
       ],
-      "note": "Originaldatei SHA-256-identisch zur katalogisierten Fassung. Die einzige physische Seite in dieser Nachprüfung erneut vollständig als PDF-Text gelesen. Neu zusätzlich als Seitenbild gelesene physische Seiten: 1."
+      "note": "Übernommener dokumentierter Prüfstand vom 19.10.2026. Originaldatei SHA-256-identisch zur katalogisierten Fassung. Die einzige physische Seite im vorangegangenen Prüfdurchgang vollständig als PDF-Text gelesen. Damals zusätzlich als Seitenbild gelesene physische Seiten: 1."
     },
     {
       "document_id": "doc-07",
@@ -86,7 +86,7 @@
           1
         ]
       ],
-      "note": "Originaldatei SHA-256-identisch zur katalogisierten Fassung. Die einzige physische Seite in dieser Nachprüfung erneut vollständig als PDF-Text gelesen. Keine zusätzliche neue Seitenbildlektüre dokumentiert."
+      "note": "Übernommener dokumentierter Prüfstand vom 19.10.2026. Originaldatei SHA-256-identisch zur katalogisierten Fassung. Die einzige physische Seite im vorangegangenen Prüfdurchgang vollständig als PDF-Text gelesen. Keine zusätzliche Seitenbildlektüre dokumentiert."
     },
     {
       "document_id": "doc-08",
@@ -98,7 +98,7 @@
           4
         ]
       ],
-      "note": "Originaldatei SHA-256-identisch zur katalogisierten Fassung. Alle 4 physischen Seiten in dieser Nachprüfung erneut vollständig als PDF-Text gelesen. Keine zusätzliche neue Seitenbildlektüre dokumentiert."
+      "note": "Übernommener dokumentierter Prüfstand vom 19.10.2026. Originaldatei SHA-256-identisch zur katalogisierten Fassung. Alle 4 physischen Seiten im vorangegangenen Prüfdurchgang vollständig als PDF-Text gelesen. Keine zusätzliche Seitenbildlektüre dokumentiert."
     },
     {
       "document_id": "doc-09",
@@ -110,7 +110,7 @@
           1
         ]
       ],
-      "note": "Originaldatei SHA-256-identisch zur katalogisierten Fassung. Die einzige physische Seite in dieser Nachprüfung erneut vollständig als PDF-Text gelesen. Neu zusätzlich als Seitenbild gelesene physische Seiten: 1."
+      "note": "Übernommener dokumentierter Prüfstand vom 19.10.2026. Originaldatei SHA-256-identisch zur katalogisierten Fassung. Die einzige physische Seite im vorangegangenen Prüfdurchgang vollständig als PDF-Text gelesen. Damals zusätzlich als Seitenbild gelesene physische Seiten: 1."
     },
     {
       "document_id": "doc-10",
@@ -122,7 +122,7 @@
           25
         ]
       ],
-      "note": "Originaldatei SHA-256-identisch zur katalogisierten Fassung. Alle 25 physischen Seiten in dieser Nachprüfung erneut vollständig als PDF-Text gelesen. Keine zusätzliche neue Seitenbildlektüre dokumentiert."
+      "note": "Übernommener dokumentierter Prüfstand vom 19.10.2026. Originaldatei SHA-256-identisch zur katalogisierten Fassung. Alle 25 physischen Seiten im vorangegangenen Prüfdurchgang vollständig als PDF-Text gelesen. Keine zusätzliche Seitenbildlektüre dokumentiert."
     },
     {
       "document_id": "doc-11",
@@ -134,7 +134,7 @@
           1
         ]
       ],
-      "note": "Originaldatei SHA-256-identisch zur katalogisierten Fassung. Die einzige physische Seite in dieser Nachprüfung erneut vollständig als PDF-Text gelesen. Neu zusätzlich als Seitenbild gelesene physische Seiten: 1."
+      "note": "Übernommener dokumentierter Prüfstand vom 19.10.2026. Originaldatei SHA-256-identisch zur katalogisierten Fassung. Die einzige physische Seite im vorangegangenen Prüfdurchgang vollständig als PDF-Text gelesen. Damals zusätzlich als Seitenbild gelesene physische Seiten: 1."
     },
     {
       "document_id": "doc-12",
@@ -146,7 +146,7 @@
           1
         ]
       ],
-      "note": "Originaldatei SHA-256-identisch zur katalogisierten Fassung. Die einzige physische Seite in dieser Nachprüfung erneut vollständig als PDF-Text gelesen. Neu zusätzlich als Seitenbild gelesene physische Seiten: 1."
+      "note": "Übernommener dokumentierter Prüfstand vom 19.10.2026. Originaldatei SHA-256-identisch zur katalogisierten Fassung. Die einzige physische Seite im vorangegangenen Prüfdurchgang vollständig als PDF-Text gelesen. Damals zusätzlich als Seitenbild gelesene physische Seiten: 1."
     },
     {
       "document_id": "doc-13",
@@ -158,7 +158,7 @@
           4
         ]
       ],
-      "note": "Originaldatei SHA-256-identisch zur katalogisierten Fassung. Alle 4 physischen Seiten in dieser Nachprüfung erneut vollständig als PDF-Text gelesen. Keine zusätzliche neue Seitenbildlektüre dokumentiert."
+      "note": "Übernommener dokumentierter Prüfstand vom 19.10.2026. Originaldatei SHA-256-identisch zur katalogisierten Fassung. Alle 4 physischen Seiten im vorangegangenen Prüfdurchgang vollständig als PDF-Text gelesen. Keine zusätzliche Seitenbildlektüre dokumentiert."
     },
     {
       "document_id": "doc-14",
@@ -170,7 +170,7 @@
           1
         ]
       ],
-      "note": "Originaldatei SHA-256-identisch zur katalogisierten Fassung. Die einzige physische Seite in dieser Nachprüfung erneut vollständig als PDF-Text gelesen. Neu zusätzlich als Seitenbild gelesene physische Seiten: 1."
+      "note": "Übernommener dokumentierter Prüfstand vom 19.10.2026. Originaldatei SHA-256-identisch zur katalogisierten Fassung. Die einzige physische Seite im vorangegangenen Prüfdurchgang vollständig als PDF-Text gelesen. Damals zusätzlich als Seitenbild gelesene physische Seiten: 1."
     },
     {
       "document_id": "doc-15",
@@ -182,7 +182,7 @@
           22
         ]
       ],
-      "note": "Originaldatei SHA-256-identisch zur katalogisierten Fassung. Alle 22 physischen Seiten in dieser Nachprüfung erneut vollständig als PDF-Text gelesen. Keine zusätzliche neue Seitenbildlektüre dokumentiert."
+      "note": "Übernommener dokumentierter Prüfstand vom 19.10.2026. Originaldatei SHA-256-identisch zur katalogisierten Fassung. Alle 22 physischen Seiten im vorangegangenen Prüfdurchgang vollständig als PDF-Text gelesen. Keine zusätzliche Seitenbildlektüre dokumentiert."
     },
     {
       "document_id": "doc-16",
@@ -194,7 +194,7 @@
           13
         ]
       ],
-      "note": "Originaldatei SHA-256-identisch zur katalogisierten Fassung. Alle 13 physischen Seiten in dieser Nachprüfung erneut vollständig als PDF-Text gelesen. Neu zusätzlich als Seitenbild gelesene physische Seiten: 3, 6, 7, 8, 9, 11, 13."
+      "note": "Übernommener dokumentierter Prüfstand vom 19.10.2026. Originaldatei SHA-256-identisch zur katalogisierten Fassung. Alle 13 physischen Seiten im vorangegangenen Prüfdurchgang vollständig als PDF-Text gelesen. Damals zusätzlich als Seitenbild gelesene physische Seiten: 3, 6, 7, 8, 9, 11, 13."
     },
     {
       "document_id": "doc-17",
@@ -206,7 +206,7 @@
           1
         ]
       ],
-      "note": "Originaldatei SHA-256-identisch zur katalogisierten Fassung. Die einzige physische Seite in dieser Nachprüfung erneut vollständig als PDF-Text gelesen. Neu zusätzlich als Seitenbild gelesene physische Seiten: 1."
+      "note": "Übernommener dokumentierter Prüfstand vom 19.10.2026. Originaldatei SHA-256-identisch zur katalogisierten Fassung. Die einzige physische Seite im vorangegangenen Prüfdurchgang vollständig als PDF-Text gelesen. Damals zusätzlich als Seitenbild gelesene physische Seiten: 1."
     },
     {
       "document_id": "doc-18",
@@ -218,28 +218,453 @@
           26
         ]
       ],
-      "note": "Originaldatei SHA-256-identisch zur katalogisierten Fassung. Alle 26 physischen Seiten in dieser Nachprüfung erneut vollständig als PDF-Text gelesen. Neu zusätzlich als Seitenbild gelesene physische Seiten: 19, 20, 25, 26."
+      "note": "Übernommener dokumentierter Prüfstand vom 19.10.2026. Originaldatei SHA-256-identisch zur katalogisierten Fassung. Alle 26 physischen Seiten im vorangegangenen Prüfdurchgang vollständig als PDF-Text gelesen. Damals zusätzlich als Seitenbild gelesene physische Seiten: 19, 20, 25, 26."
+    },
+    {
+      "document_id": "doc-supp-csp-methodology",
+      "source_status": "available_original",
+      "review_status": "pdf_text_and_layout",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          2
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          45,
+          46
+        ],
+        [
+          51,
+          53
+        ],
+        [
+          62,
+          63
+        ]
+      ],
+      "note": "Gezielt tatsächlich gelesene physische Seiten; Seitenbilder: 45, 53, 63. Keine pauschale vollständige Maßnahmenprüfung dieses neuen Dokuments."
+    },
+    {
+      "document_id": "doc-supp-nw-vns-handbook-2023",
+      "source_status": "available_original",
+      "review_status": "pdf_text_and_layout",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          8
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          35,
+          35
+        ],
+        [
+          37,
+          37
+        ],
+        [
+          44,
+          46
+        ],
+        [
+          49,
+          51
+        ],
+        [
+          67,
+          68
+        ]
+      ],
+      "note": "Gezielt tatsächlich gelesene physische Seiten; Seitenbilder: 16, 49, 51. Keine pauschale vollständige Maßnahmenprüfung dieses neuen Dokuments."
+    },
+    {
+      "document_id": "doc-supp-nw-vns-help-2023",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          3
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          18,
+          18
+        ],
+        [
+          20,
+          21
+        ],
+        [
+          23,
+          24
+        ],
+        [
+          26,
+          26
+        ],
+        [
+          28,
+          28
+        ],
+        [
+          32,
+          32
+        ]
+      ],
+      "note": "Gezielt tatsächlich gelesene physische Seiten; Seitenbilder: keine. Keine pauschale vollständige Maßnahmenprüfung dieses neuen Dokuments."
+    },
+    {
+      "document_id": "doc-supp-nw-aum-wide-2024",
+      "source_status": "available_original",
+      "review_status": "pdf_text_and_layout",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          2
+        ]
+      ],
+      "note": "Gezielt tatsächlich gelesene physische Seiten; Seitenbilder: 2. Keine pauschale vollständige Maßnahmenprüfung dieses neuen Dokuments."
+    },
+    {
+      "document_id": "doc-supp-by-aum-2012-2016",
+      "source_status": "available_original",
+      "review_status": "pdf_text_and_layout",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          9,
+          12
+        ]
+      ],
+      "note": "Gezielte Quellenlektüre der angegebenen physischen Seiten für bestehende Restprüffelder. Übrige Maßnahmenüberschriften wurden nur inventarisiert; keine vollständige Prüfung/Klassifikation aller Maßnahmen dieses neuen PDFs behauptet. Keine menschliche Freigabe."
+    },
+    {
+      "document_id": "doc-supp-by-aum-2018-2022",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          4,
+          11
+        ]
+      ],
+      "note": "Gezielte Quellenlektüre der angegebenen physischen Seiten für bestehende Restprüffelder. Übrige Maßnahmenüberschriften wurden nur inventarisiert; keine vollständige Prüfung/Klassifikation aller Maßnahmen dieses neuen PDFs behauptet. Keine menschliche Freigabe."
+    },
+    {
+      "document_id": "doc-supp-by-aum-2022",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          11,
+          12
+        ]
+      ],
+      "note": "Gezielte Quellenlektüre der angegebenen physischen Seiten für bestehende Restprüffelder. Übrige Maßnahmenüberschriften wurden nur inventarisiert; keine vollständige Prüfung/Klassifikation aller Maßnahmen dieses neuen PDFs behauptet. Keine menschliche Freigabe."
+    },
+    {
+      "document_id": "doc-supp-by-aum-guideline-2018",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          27,
+          28
+        ]
+      ],
+      "note": "Gezielte Quellenlektüre der angegebenen physischen Seiten für bestehende Restprüffelder. Übrige Maßnahmenüberschriften wurden nur inventarisiert; keine vollständige Prüfung/Klassifikation aller Maßnahmen dieses neuen PDFs behauptet. Keine menschliche Freigabe."
+    },
+    {
+      "document_id": "doc-supp-by-b60-2015",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          23,
+          24
+        ],
+        [
+          27,
+          28
+        ]
+      ],
+      "note": "Gezielte Quellenlektüre der angegebenen physischen Seiten für bestehende Restprüffelder. Übrige Maßnahmenüberschriften wurden nur inventarisiert; keine vollständige Prüfung/Klassifikation aller Maßnahmen dieses neuen PDFs behauptet. Keine menschliche Freigabe."
+    },
+    {
+      "document_id": "doc-supp-by-b60-2022",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          2
+        ]
+      ],
+      "note": "Gezielte Quellenlektüre der angegebenen physischen Seiten für bestehende Restprüffelder. Übrige Maßnahmenüberschriften wurden nur inventarisiert; keine vollständige Prüfung/Klassifikation aller Maßnahmen dieses neuen PDFs behauptet. Keine menschliche Freigabe."
+    },
+    {
+      "document_id": "doc-supp-by-fnn-2015",
+      "source_status": "available_original",
+      "review_status": "pdf_text_and_layout",
+      "pdf_reviewed_ranges": [
+        [
+          4,
+          4
+        ],
+        [
+          12,
+          12
+        ]
+      ],
+      "note": "Gezielte Quellenlektüre der angegebenen physischen Seiten für bestehende Restprüffelder. Übrige Maßnahmenüberschriften wurden nur inventarisiert; keine vollständige Prüfung/Klassifikation aller Maßnahmen dieses neuen PDFs behauptet. Keine menschliche Freigabe."
+    },
+    {
+      "document_id": "doc-supp-by-fnn-2018",
+      "source_status": "available_original",
+      "review_status": "pdf_text_and_layout",
+      "pdf_reviewed_ranges": [
+        [
+          15,
+          15
+        ]
+      ],
+      "note": "Gezielte Quellenlektüre der angegebenen physischen Seiten für bestehende Restprüffelder. Übrige Maßnahmenüberschriften wurden nur inventarisiert; keine vollständige Prüfung/Klassifikation aller Maßnahmen dieses neuen PDFs behauptet. Keine menschliche Freigabe."
+    },
+    {
+      "document_id": "doc-supp-by-fnn-codes-2022",
+      "source_status": "available_original",
+      "review_status": "pdf_text_and_layout",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "note": "Gezielte Quellenlektüre der angegebenen physischen Seiten für bestehende Restprüffelder. Übrige Maßnahmenüberschriften wurden nur inventarisiert; keine vollständige Prüfung/Klassifikation aller Maßnahmen dieses neuen PDFs behauptet. Keine menschliche Freigabe."
+    },
+    {
+      "document_id": "doc-supp-by-t10-2023",
+      "source_status": "available_original",
+      "review_status": "pdf_text_and_layout",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          2
+        ]
+      ],
+      "note": "Gezielte erneute Textlektüre der physischen Seiten 1,2. Seitenbilder zusätzlich geprüft: 1,2. Andere Maßnahmen wurden höchstens anhand ihrer Überschriften inventarisiert, nicht vollständig extrahiert oder klassifiziert."
+    },
+    {
+      "document_id": "doc-supp-by-k76-k77-2023",
+      "source_status": "available_original",
+      "review_status": "pdf_text_and_layout",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          27,
+          29
+        ],
+        [
+          48,
+          51
+        ]
+      ],
+      "note": "Gezielte erneute Textlektüre der physischen Seiten 1,6,27,28,29,48,49,50,51. Seitenbilder zusätzlich geprüft: 51. Andere Maßnahmen wurden höchstens anhand ihrer Überschriften inventarisiert, nicht vollständig extrahiert oder klassifiziert."
+    },
+    {
+      "document_id": "doc-supp-by-landtag-moor-18-30437",
+      "source_status": "available_original",
+      "review_status": "pdf_text_and_layout",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          8
+        ]
+      ],
+      "note": "Gezielte erneute Textlektüre der physischen Seiten 1,2,3,4,5,6,7,8. Seitenbilder zusätzlich geprüft: 4. Andere Maßnahmen wurden höchstens anhand ihrer Überschriften inventarisiert, nicht vollständig extrahiert oder klassifiziert."
+    },
+    {
+      "document_id": "doc-supp-by-aukm-2024-2028",
+      "source_status": "available_original",
+      "review_status": "pdf_text_and_layout",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          22,
+          23
+        ]
+      ],
+      "note": "Gezielte erneute Textlektüre der physischen Seiten 1,17,18,22,23. Seitenbilder zusätzlich geprüft: 18,22,23. Andere Maßnahmen wurden höchstens anhand ihrer Überschriften inventarisiert, nicht vollständig extrahiert oder klassifiziert."
+    },
+    {
+      "document_id": "doc-supp-by-k24-2025",
+      "source_status": "available_original",
+      "review_status": "pdf_text_and_layout",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          3
+        ],
+        [
+          53,
+          53
+        ],
+        [
+          62,
+          62
+        ],
+        [
+          73,
+          74
+        ]
+      ],
+      "note": "Gezielte erneute Textlektüre der physischen Seiten 1,2,3,53,62,73,74. Seitenbilder zusätzlich geprüft: 62,73,74. Andere Maßnahmen wurden höchstens anhand ihrer Überschriften inventarisiert, nicht vollständig extrahiert oder klassifiziert."
+    },
+    {
+      "document_id": "doc-supp-de-bmel-gap-2023",
+      "source_status": "available_original",
+      "review_status": "pdf_text_and_layout",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          29,
+          31
+        ],
+        [
+          35,
+          35
+        ],
+        [
+          97,
+          98
+        ]
+      ],
+      "note": "Gezielte erneute Textlektüre der physischen Seiten 1,3,4,5,29,30,31,35,97,98. Seitenbilder zusätzlich geprüft: 29,30,31,35. Andere Maßnahmen wurden höchstens anhand ihrer Überschriften inventarisiert, nicht vollständig extrahiert oder klassifiziert."
+    },
+    {
+      "document_id": "doc-supp-by-fnn-2023",
+      "source_status": "available_original",
+      "review_status": "pdf_text_and_layout",
+      "pdf_reviewed_ranges": [
+        [
+          10,
+          11
+        ],
+        [
+          19,
+          19
+        ]
+      ],
+      "note": "Gezielte erneute Textlektüre der physischen Seiten 10,11,19. Seitenbilder zusätzlich geprüft: 10,11,19. Andere Maßnahmen wurden höchstens anhand ihrer Überschriften inventarisiert, nicht vollständig extrahiert oder klassifiziert."
+    },
+    {
+      "document_id": "doc-supp-jki-biopflanzenschutz-2018",
+      "source_status": "available_original",
+      "review_status": "pdf_text_and_layout",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          3
+        ],
+        [
+          90,
+          91
+        ],
+        [
+          94,
+          94
+        ],
+        [
+          97,
+          97
+        ],
+        [
+          123,
+          123
+        ]
+      ],
+      "note": "Gezielte erneute Textlektüre der physischen Seiten 1,2,3,90,91,94,97,123. Seitenbilder zusätzlich geprüft: 123. Andere Maßnahmen wurden höchstens anhand ihrer Überschriften inventarisiert, nicht vollständig extrahiert oder klassifiziert."
     }
   ],
   "open_contexts": [
     {
-      "id": "classification-open-historical-camelids",
-      "status": "edition_scope_open",
+      "id": "classification-open-nw2014-csp-cervids",
+      "status": "mapping_open",
+      "scheme": "jrc_csp",
       "measure_ids": [
-        "by-2014-f31-2015",
-        "by-2014-h31-2015"
+        "nw-2014-aum-b"
       ],
       "requirement_ids": [
-        "req-1cc9899c0256f6ea"
+        "req-8c999abc051b29c6"
       ],
       "source_refs": [
-        "a-v4f-c2dfd55ef7bb1315"
+        "a-82cc0c676d68c14f",
+        "a-supp-nw-jrc-csp-extra-labels"
       ],
-      "reason": "Die später beigefügte H31/F31-Kombinationstabelle nennt Kamelartige, das eigene Merkblatt 2015 nicht. Die Fassungen dürfen nicht gleichgesetzt werden. Keine Übertragung der Kamelartigen auf die vorhandene Maßnahmenfassung 2015 ohne editionsgleichen Nachweis."
+      "reason": "Die Anlage1 zum Erlass29.10.2015 nennt Damtiere und Rotwild mit Altersgruppen und GVE-Faktoren (doc-05 phys.1). Dieser Berechnungsbezug ist lesbar und bleibt erhalten. Die überprüfte JRC-CSP-v3-Codequelle bezeichnet OANI nur als Other animal categories; anders als für Equiden wurde keine konkrete Einordnung von Dam-/Rotwild gefunden. Der fachliche Umfang der Restklasse für diese Arten bleibt deshalb offen. Keine Ausweitung aus bloßer Nichtausschließung und keine Übertragung des CAPRI- oder Eurostat-Umfangs.",
+      "secured": "Dauergrünlandbezug, Schaf-/Ziegen- und Kalbzeilen sind geklärt; Pferde/Esel sind als qualifizierter OANI-Berechnungsbezug ergänzt. Dam-/Rotwild sind ausdrücklich in der historischen GVE-Tabelle genannt.",
+      "dependency": "Artspezifische JRC-CSP-v3-Definition oder dokumentierte JRC-Einordnung von Dam-/Rotwild unter OANI.",
+      "resolution": "Eine Originaldefinition mit passendem Kategorienumfang oder eine belegte artspezifische JRC-Zuordnung erlaubt die Entscheidung; ein bloßer Restklassenname genügt nicht."
     },
     {
-      "id": "classification-open-nrw-5200",
+      "id": "classification-open-nrw-5200-capri",
       "status": "case_dependent",
+      "scheme": "capri",
       "measure_ids": [
         "nw-2023-vns-5200"
       ],
@@ -248,15 +673,1014 @@
       ],
       "source_refs": [
         "a-e7132194e71e372a",
-        "a-a52f79debbba3308"
+        "a-a52f79debbba3308",
+        "a-supp-nw-vns-5200-individual",
+        "a-supp-nw-vns-5200-advice",
+        "a-supp-nw-vns-handbook-scope"
       ],
-      "reason": "Weidetierart und Besatz werden im Einzelfall festgesetzt. Der allgemeine Umrechnungsschlüssel wird nicht pauschal von seinen 13 belegten anwendbaren Maßnahmen auf 5200 erweitert. Konkrete Tierart beziehungsweise passende Fallentscheidung bleibt offen."
+      "reason": "RRL12.12.2022, doc-16 phys.9/doc-18 phys.21, und LANUV-Handbuch2023 phys.44 setzen Weidetierart, Besatzdichte und Zeitraum ausdrücklich durch die individuelle Bewilligung fest. Handbuch phys.45 nennt fachliche Empfehlungen für Pferde-/Rinderbeweidung und Hüteschafhaltung; nach phys.8 sind diese außerhalb der grauen RRL-Kästen erst durch Übernahme in den Bescheid verbindlich. Daraus folgt keine tatsächliche Tierart jedes geförderten Falls. Der konkrete UNB-Bescheid ist nicht öffentlich voraussetzbar und wird nicht durch pauschale Tierlisten ersetzt.",
+      "secured": "Biotopbeweidung ist Gegenstand des Pakets. Der Grünlandbezug bleibt auf die passende Grünlandausprägung begrenzt; daraus folgt keine konkrete Tierart. Allgemeine Beispiele bleiben getrennt.",
+      "dependency": "Für einen konkreten Förderfall: individueller UNB-Bewilligungsbescheid mit Weidetierart, Fläche, Besatz und Zeitraum.",
+      "resolution": "Die zuständige UNB kann die bewilligte Tierart für den betreffenden Fall bestätigen. Allgemeine Empfehlungen und GVE-Tabellen ersetzen diese Festlegung nicht; private Bescheide werden nicht beschafft oder veröffentlicht."
+    },
+    {
+      "id": "classification-open-nrw-5200-jrc_csp",
+      "status": "case_dependent",
+      "scheme": "jrc_csp",
+      "measure_ids": [
+        "nw-2023-vns-5200"
+      ],
+      "requirement_ids": [
+        "req-2fcb4cd90246476f"
+      ],
+      "source_refs": [
+        "a-e7132194e71e372a",
+        "a-a52f79debbba3308",
+        "a-supp-nw-vns-5200-individual",
+        "a-supp-nw-vns-5200-advice",
+        "a-supp-nw-vns-handbook-scope"
+      ],
+      "reason": "RRL12.12.2022, doc-16 phys.9/doc-18 phys.21, und LANUV-Handbuch2023 phys.44 setzen Weidetierart, Besatzdichte und Zeitraum ausdrücklich durch die individuelle Bewilligung fest. Handbuch phys.45 nennt fachliche Empfehlungen für Pferde-/Rinderbeweidung und Hüteschafhaltung; nach phys.8 sind diese außerhalb der grauen RRL-Kästen erst durch Übernahme in den Bescheid verbindlich. Daraus folgt keine tatsächliche Tierart jedes geförderten Falls. Der konkrete UNB-Bescheid ist nicht öffentlich voraussetzbar und wird nicht durch pauschale Tierlisten ersetzt.",
+      "secured": "Biotopbeweidung ist Gegenstand des Pakets. Der Grünlandbezug bleibt auf die passende Grünlandausprägung begrenzt; daraus folgt keine konkrete Tierart. Allgemeine Beispiele bleiben getrennt.",
+      "dependency": "Für einen konkreten Förderfall: individueller UNB-Bewilligungsbescheid mit Weidetierart, Fläche, Besatz und Zeitraum.",
+      "resolution": "Die zuständige UNB kann die bewilligte Tierart für den betreffenden Fall bestätigen. Allgemeine Empfehlungen und GVE-Tabellen ersetzen diese Festlegung nicht; private Bescheide werden nicht beschafft oder veröffentlicht."
+    },
+    {
+      "id": "classification-open-nrw-5200-eurostat_animals",
+      "status": "case_dependent",
+      "scheme": "eurostat_animals",
+      "measure_ids": [
+        "nw-2023-vns-5200"
+      ],
+      "requirement_ids": [
+        "req-2fcb4cd90246476f"
+      ],
+      "source_refs": [
+        "a-e7132194e71e372a",
+        "a-a52f79debbba3308",
+        "a-supp-nw-vns-5200-individual",
+        "a-supp-nw-vns-5200-advice",
+        "a-supp-nw-vns-handbook-scope"
+      ],
+      "reason": "RRL12.12.2022, doc-16 phys.9/doc-18 phys.21, und LANUV-Handbuch2023 phys.44 setzen Weidetierart, Besatzdichte und Zeitraum ausdrücklich durch die individuelle Bewilligung fest. Handbuch phys.45 nennt fachliche Empfehlungen für Pferde-/Rinderbeweidung und Hüteschafhaltung; nach phys.8 sind diese außerhalb der grauen RRL-Kästen erst durch Übernahme in den Bescheid verbindlich. Daraus folgt keine tatsächliche Tierart jedes geförderten Falls. Der konkrete UNB-Bescheid ist nicht öffentlich voraussetzbar und wird nicht durch pauschale Tierlisten ersetzt.",
+      "secured": "Biotopbeweidung ist Gegenstand des Pakets. Der Grünlandbezug bleibt auf die passende Grünlandausprägung begrenzt; daraus folgt keine konkrete Tierart. Allgemeine Beispiele bleiben getrennt.",
+      "dependency": "Für einen konkreten Förderfall: individueller UNB-Bewilligungsbescheid mit Weidetierart, Fläche, Besatz und Zeitraum.",
+      "resolution": "Die zuständige UNB kann die bewilligte Tierart für den betreffenden Fall bestätigen. Allgemeine Empfehlungen und GVE-Tabellen ersetzen diese Festlegung nicht; private Bescheide werden nicht beschafft oder veröffentlicht."
+    },
+    {
+      "id": "classification-open-nrw-5560-jrc",
+      "status": "case_dependent",
+      "scheme": "jrc",
+      "measure_ids": [
+        "nw-2023-vns-5560"
+      ],
+      "source_refs": [
+        "a-996c95520851fae3",
+        "a-7bcc985eeb248851",
+        "a-a2f8e6e4c2a43c5f",
+        "a-284b7bad18ebe91b",
+        "a-supp-nw-vns-5560-individual",
+        "a-supp-nw-vns-handbook-scope"
+      ],
+      "reason": "Die RRL12.12.2022 (doc-16 phys.10/doc-18 phys.22) führt mögliche Zusatzleistungen als Beispiele auf. LANUV-Handbuch2023 phys.51 bestätigt die Begründung und Kostenberechnung im Einzelfall sowie bei jährlich wechselnden Leistungen den jährlichen Nachweis. G12 bleibt nur für das ausdrücklich genannte Beispiel eines Beweidungsverzichts erhalten. Die tatsächlich bewilligte Zusatzauflage lässt sich ohne individuellen Bescheid/Aktenvermerk nicht durch eine einheitliche JRC-Praxis ersetzen.",
+      "secured": "Die offene Zusatzposition und ihre Beispiele sind lesbar. G12 ist für den beispielhaften Beweidungsverzicht belegt, nicht für sämtliche Auszahlungen.",
+      "dependency": "Individuelle Bewilligung/Aktenvermerk zur konkreten Zusatzauflage; bei wechselnden Leistungen zusätzlich der jährliche Leistungsnachweis.",
+      "resolution": "Die konkrete bewilligte Tätigkeit kann dann ihrer passenden JRC-Klasse zugeordnet werden. Ohne diese Unterlagen bleiben andere gesicherte Paketbezüge bestehen.",
+      "requirement_ids": [
+        "req-8b277a27bd4bad0c"
+      ]
+    },
+    {
+      "id": "classification-rest-by-2007-zc1-zc4-2012-2016-jrc",
+      "status": "case_dependent",
+      "scheme": "jrc",
+      "measure_ids": [
+        "by-2007-zc1-zc4-2012-2016"
+      ],
+      "source_refs": [
+        "a-supp-byh-b1e9392533767da7"
+      ],
+      "reason": "Merkblatt 2012–2016, physische S. 9: Die Gruppe ZC1–ZC4 benennt Erschwernisstufen für naturschonende standortspezifische Bewirtschaftung auf Acker. Die konkrete naturschutzfachliche Ausgestaltung und Einstufung erfolgt durch die UNB und wird im individuellen Bewertungsblatt festgelegt. Die öffentliche Originalquelle ist nun vorhanden; sie ersetzt dieses individuelle Blatt nicht.",
+      "secured": "Die öffentliche Stufenregelung und der individuelle Festlegungsvorbehalt sind gesichert.",
+      "dependency": "Individuelles UNB-Bewertungsblatt für die konkrete ZC1–ZC4-Fläche und Verpflichtung 2012–2016 einschließlich ausgewählter Kriterien und Nebenbestimmungen; nicht öffentlich freigegebene Einzelfallunterlagen werden nicht beschafft.",
+      "resolution": "Die genannte Originalquelle bzw. verbindliche Einzelfallfestlegung mit passender Fassung bereitstellen; anschließend nur die betroffene Teilfrage nachprüfen."
+    },
+    {
+      "id": "classification-rest-by-2007-zc1-2012-jrc",
+      "status": "case_dependent",
+      "scheme": "jrc",
+      "measure_ids": [
+        "by-2007-zc1-2012"
+      ],
+      "source_refs": [
+        "a-067d02e1708d68e5",
+        "a-context-doc02-table-arable-heading"
+      ],
+      "reason": "Doc-02, physische S. 11, Verlängerungsfassung20.12.2011: ZC1 bezeichnet Erschwernisstufe1 (25 €/ha) für naturschonende standortspezifische Bewirtschaftung auf Acker. Die Prämienstufe benennt selbst keine konkrete JRC-Praxis. Kriterien und spezielle Bewirtschaftungsauflagen stehen im individuellen UNB-Bewertungsblatt; die 2012–2016-Gruppenfassung ersetzt die Verlängerungsfassung nicht.",
+      "secured": "Erschwernisstufe1 und Prämie25 €/ha sind quellenbelegt; eine bestimmte JRC-Praxis ist daraus nicht ablesbar.",
+      "dependency": "Individuelles UNB-Bewertungsblatt für ZC1 der bis 2013 verlängerten Verpflichtung und die betreffende Fläche; benötigt werden konkrete Kriterien/Nebenbestimmungen, nicht nur die Prämienstufe.",
+      "resolution": "Die genannte Originalquelle bzw. verbindliche Einzelfallfestlegung mit passender Fassung bereitstellen; anschließend nur die betroffene Teilfrage nachprüfen."
+    },
+    {
+      "id": "classification-rest-by-2007-zc2-2012-jrc",
+      "status": "case_dependent",
+      "scheme": "jrc",
+      "measure_ids": [
+        "by-2007-zc2-2012"
+      ],
+      "source_refs": [
+        "a-067d02e1708d68e5",
+        "a-context-doc02-table-arable-heading"
+      ],
+      "reason": "Doc-02, physische S. 11, Verlängerungsfassung20.12.2011: ZC2 bezeichnet Erschwernisstufe2 (65 €/ha) für naturschonende standortspezifische Bewirtschaftung auf Acker. Die Prämienstufe benennt selbst keine konkrete JRC-Praxis. Kriterien und spezielle Bewirtschaftungsauflagen stehen im individuellen UNB-Bewertungsblatt; die 2012–2016-Gruppenfassung ersetzt die Verlängerungsfassung nicht.",
+      "secured": "Erschwernisstufe2 und Prämie65 €/ha sind quellenbelegt; eine bestimmte JRC-Praxis ist daraus nicht ablesbar.",
+      "dependency": "Individuelles UNB-Bewertungsblatt für ZC2 der bis 2013 verlängerten Verpflichtung und die betreffende Fläche; benötigt werden konkrete Kriterien/Nebenbestimmungen, nicht nur die Prämienstufe.",
+      "resolution": "Die genannte Originalquelle bzw. verbindliche Einzelfallfestlegung mit passender Fassung bereitstellen; anschließend nur die betroffene Teilfrage nachprüfen."
+    },
+    {
+      "id": "classification-rest-by-2007-zc3-2012-jrc",
+      "status": "case_dependent",
+      "scheme": "jrc",
+      "measure_ids": [
+        "by-2007-zc3-2012"
+      ],
+      "source_refs": [
+        "a-067d02e1708d68e5",
+        "a-context-doc02-table-arable-heading"
+      ],
+      "reason": "Doc-02, physische S. 11, Verlängerungsfassung20.12.2011: ZC3 bezeichnet Erschwernisstufe3 (180 €/ha) für naturschonende standortspezifische Bewirtschaftung auf Acker. Die Prämienstufe benennt selbst keine konkrete JRC-Praxis. Kriterien und spezielle Bewirtschaftungsauflagen stehen im individuellen UNB-Bewertungsblatt; die 2012–2016-Gruppenfassung ersetzt die Verlängerungsfassung nicht.",
+      "secured": "Erschwernisstufe3 und Prämie180 €/ha sind quellenbelegt; eine bestimmte JRC-Praxis ist daraus nicht ablesbar.",
+      "dependency": "Individuelles UNB-Bewertungsblatt für ZC3 der bis 2013 verlängerten Verpflichtung und die betreffende Fläche; benötigt werden konkrete Kriterien/Nebenbestimmungen, nicht nur die Prämienstufe.",
+      "resolution": "Die genannte Originalquelle bzw. verbindliche Einzelfallfestlegung mit passender Fassung bereitstellen; anschließend nur die betroffene Teilfrage nachprüfen."
+    },
+    {
+      "id": "classification-rest-by-2007-zc4-2012-jrc",
+      "status": "case_dependent",
+      "scheme": "jrc",
+      "measure_ids": [
+        "by-2007-zc4-2012"
+      ],
+      "source_refs": [
+        "a-067d02e1708d68e5",
+        "a-context-doc02-table-arable-heading"
+      ],
+      "reason": "Doc-02, physische S. 11, Verlängerungsfassung20.12.2011: ZC4 bezeichnet Erschwernisstufe4 (205 €/ha) für naturschonende standortspezifische Bewirtschaftung auf Acker. Die Prämienstufe benennt selbst keine konkrete JRC-Praxis. Kriterien und spezielle Bewirtschaftungsauflagen stehen im individuellen UNB-Bewertungsblatt; die 2012–2016-Gruppenfassung ersetzt die Verlängerungsfassung nicht.",
+      "secured": "Erschwernisstufe4 und Prämie205 €/ha sind quellenbelegt; eine bestimmte JRC-Praxis ist daraus nicht ablesbar.",
+      "dependency": "Individuelles UNB-Bewertungsblatt für ZC4 der bis 2013 verlängerten Verpflichtung und die betreffende Fläche; benötigt werden konkrete Kriterien/Nebenbestimmungen, nicht nur die Prämienstufe.",
+      "resolution": "Die genannte Originalquelle bzw. verbindliche Einzelfallfestlegung mit passender Fassung bereitstellen; anschließend nur die betroffene Teilfrage nachprüfen."
+    },
+    {
+      "id": "classification-rest-by-2007-ze1-ze4-2012-2016-jrc",
+      "status": "case_dependent",
+      "scheme": "jrc",
+      "measure_ids": [
+        "by-2007-ze1-ze4-2012-2016"
+      ],
+      "source_refs": [
+        "a-supp-byh-310e1d1d30f00f37"
+      ],
+      "reason": "Merkblatt 2012–2016, physische S. 11: Die Gruppe ZE1–ZE4 benennt Erschwernisstufen für naturschonende standortspezifische Bewirtschaftung auf Weiden. Die konkrete naturschutzfachliche Ausgestaltung und Einstufung erfolgt durch die UNB und wird im individuellen Bewertungsblatt festgelegt. Die öffentliche Originalquelle ist nun vorhanden; sie ersetzt dieses individuelle Blatt nicht.",
+      "secured": "Die öffentliche Stufenregelung und der individuelle Festlegungsvorbehalt sind gesichert.",
+      "dependency": "Individuelles UNB-Bewertungsblatt für die konkrete ZE1–ZE4-Fläche und Verpflichtung 2012–2016 einschließlich ausgewählter Kriterien und Nebenbestimmungen; nicht öffentlich freigegebene Einzelfallunterlagen werden nicht beschafft.",
+      "resolution": "Die genannte Originalquelle bzw. verbindliche Einzelfallfestlegung mit passender Fassung bereitstellen; anschließend nur die betroffene Teilfrage nachprüfen."
+    },
+    {
+      "id": "classification-rest-by-2007-ze1-2012-jrc",
+      "status": "case_dependent",
+      "scheme": "jrc",
+      "measure_ids": [
+        "by-2007-ze1-2012"
+      ],
+      "source_refs": [
+        "a-71f0f9a5f409b970",
+        "a-context-doc02-table-pasture-heading"
+      ],
+      "reason": "Doc-02, physische S. 13, Verlängerungsfassung20.12.2011: ZE1 bezeichnet Erschwernisstufe1 (50 €/ha) für naturschonende standortspezifische Bewirtschaftung auf Weiden. Die Prämienstufe benennt selbst keine konkrete JRC-Praxis. Kriterien und spezielle Bewirtschaftungsauflagen stehen im individuellen UNB-Bewertungsblatt; die 2012–2016-Gruppenfassung ersetzt die Verlängerungsfassung nicht.",
+      "secured": "Erschwernisstufe1 und Prämie50 €/ha sind quellenbelegt; eine bestimmte JRC-Praxis ist daraus nicht ablesbar.",
+      "dependency": "Individuelles UNB-Bewertungsblatt für ZE1 der bis 2013 verlängerten Verpflichtung und die betreffende Fläche; benötigt werden konkrete Kriterien/Nebenbestimmungen, nicht nur die Prämienstufe.",
+      "resolution": "Die genannte Originalquelle bzw. verbindliche Einzelfallfestlegung mit passender Fassung bereitstellen; anschließend nur die betroffene Teilfrage nachprüfen."
+    },
+    {
+      "id": "classification-rest-by-2007-ze2-2012-jrc",
+      "status": "case_dependent",
+      "scheme": "jrc",
+      "measure_ids": [
+        "by-2007-ze2-2012"
+      ],
+      "source_refs": [
+        "a-71f0f9a5f409b970",
+        "a-context-doc02-table-pasture-heading"
+      ],
+      "reason": "Doc-02, physische S. 13, Verlängerungsfassung20.12.2011: ZE2 bezeichnet Erschwernisstufe2 (110 €/ha) für naturschonende standortspezifische Bewirtschaftung auf Weiden. Die Prämienstufe benennt selbst keine konkrete JRC-Praxis. Kriterien und spezielle Bewirtschaftungsauflagen stehen im individuellen UNB-Bewertungsblatt; die 2012–2016-Gruppenfassung ersetzt die Verlängerungsfassung nicht.",
+      "secured": "Erschwernisstufe2 und Prämie110 €/ha sind quellenbelegt; eine bestimmte JRC-Praxis ist daraus nicht ablesbar.",
+      "dependency": "Individuelles UNB-Bewertungsblatt für ZE2 der bis 2013 verlängerten Verpflichtung und die betreffende Fläche; benötigt werden konkrete Kriterien/Nebenbestimmungen, nicht nur die Prämienstufe.",
+      "resolution": "Die genannte Originalquelle bzw. verbindliche Einzelfallfestlegung mit passender Fassung bereitstellen; anschließend nur die betroffene Teilfrage nachprüfen."
+    },
+    {
+      "id": "classification-rest-by-2007-ze3-2012-jrc",
+      "status": "case_dependent",
+      "scheme": "jrc",
+      "measure_ids": [
+        "by-2007-ze3-2012"
+      ],
+      "source_refs": [
+        "a-71f0f9a5f409b970",
+        "a-context-doc02-table-pasture-heading"
+      ],
+      "reason": "Doc-02, physische S. 13, Verlängerungsfassung20.12.2011: ZE3 bezeichnet Erschwernisstufe3 (175 €/ha) für naturschonende standortspezifische Bewirtschaftung auf Weiden. Die Prämienstufe benennt selbst keine konkrete JRC-Praxis. Kriterien und spezielle Bewirtschaftungsauflagen stehen im individuellen UNB-Bewertungsblatt; die 2012–2016-Gruppenfassung ersetzt die Verlängerungsfassung nicht.",
+      "secured": "Erschwernisstufe3 und Prämie175 €/ha sind quellenbelegt; eine bestimmte JRC-Praxis ist daraus nicht ablesbar.",
+      "dependency": "Individuelles UNB-Bewertungsblatt für ZE3 der bis 2013 verlängerten Verpflichtung und die betreffende Fläche; benötigt werden konkrete Kriterien/Nebenbestimmungen, nicht nur die Prämienstufe.",
+      "resolution": "Die genannte Originalquelle bzw. verbindliche Einzelfallfestlegung mit passender Fassung bereitstellen; anschließend nur die betroffene Teilfrage nachprüfen."
+    },
+    {
+      "id": "classification-rest-by-2007-ze4-2012-jrc",
+      "status": "case_dependent",
+      "scheme": "jrc",
+      "measure_ids": [
+        "by-2007-ze4-2012"
+      ],
+      "source_refs": [
+        "a-71f0f9a5f409b970",
+        "a-context-doc02-table-pasture-heading"
+      ],
+      "reason": "Doc-02, physische S. 13, Verlängerungsfassung20.12.2011: ZE4 bezeichnet Erschwernisstufe4 (235 €/ha) für naturschonende standortspezifische Bewirtschaftung auf Weiden. Die Prämienstufe benennt selbst keine konkrete JRC-Praxis. Kriterien und spezielle Bewirtschaftungsauflagen stehen im individuellen UNB-Bewertungsblatt; die 2012–2016-Gruppenfassung ersetzt die Verlängerungsfassung nicht.",
+      "secured": "Erschwernisstufe4 und Prämie235 €/ha sind quellenbelegt; eine bestimmte JRC-Praxis ist daraus nicht ablesbar.",
+      "dependency": "Individuelles UNB-Bewertungsblatt für ZE4 der bis 2013 verlängerten Verpflichtung und die betreffende Fläche; benötigt werden konkrete Kriterien/Nebenbestimmungen, nicht nur die Prämienstufe.",
+      "resolution": "Die genannte Originalquelle bzw. verbindliche Einzelfallfestlegung mit passender Fassung bereitstellen; anschließend nur die betroffene Teilfrage nachprüfen."
+    },
+    {
+      "id": "classification-rest-by-2007-zw1-zw9-2012-2016-jrc",
+      "status": "case_dependent",
+      "scheme": "jrc",
+      "measure_ids": [
+        "by-2007-zw1-zw9-2012-2016"
+      ],
+      "source_refs": [
+        "a-supp-byh-53c5d8af516977d4"
+      ],
+      "reason": "Merkblatt 2012–2016, physische S. 10: Die Gruppe ZW1–ZW9 benennt Erschwernisstufen für naturschonende standortspezifische Bewirtschaftung auf Wiesen. Die konkrete naturschutzfachliche Ausgestaltung und Einstufung erfolgt durch die UNB und wird im individuellen Bewertungsblatt festgelegt. Die öffentliche Originalquelle ist nun vorhanden; sie ersetzt dieses individuelle Blatt nicht.",
+      "secured": "Die öffentliche Stufenregelung und der individuelle Festlegungsvorbehalt sind gesichert.",
+      "dependency": "Individuelles UNB-Bewertungsblatt für die konkrete ZW1–ZW9-Fläche und Verpflichtung 2012–2016 einschließlich ausgewählter Kriterien und Nebenbestimmungen; nicht öffentlich freigegebene Einzelfallunterlagen werden nicht beschafft.",
+      "resolution": "Die genannte Originalquelle bzw. verbindliche Einzelfallfestlegung mit passender Fassung bereitstellen; anschließend nur die betroffene Teilfrage nachprüfen."
+    },
+    {
+      "id": "classification-rest-by-2007-zw1-2012-jrc",
+      "status": "case_dependent",
+      "scheme": "jrc",
+      "measure_ids": [
+        "by-2007-zw1-2012"
+      ],
+      "source_refs": [
+        "a-592e6bcaed096712"
+      ],
+      "reason": "Doc-02, physische S. 12, Verlängerungsfassung20.12.2011: ZW1 bezeichnet Erschwernisstufe1 (40 €/ha) für naturschonende standortspezifische Bewirtschaftung auf Wiesen. Die Prämienstufe benennt selbst keine konkrete JRC-Praxis. Kriterien und spezielle Bewirtschaftungsauflagen stehen im individuellen UNB-Bewertungsblatt; die 2012–2016-Gruppenfassung ersetzt die Verlängerungsfassung nicht.",
+      "secured": "Erschwernisstufe1 und Prämie40 €/ha sind quellenbelegt; eine bestimmte JRC-Praxis ist daraus nicht ablesbar.",
+      "dependency": "Individuelles UNB-Bewertungsblatt für ZW1 der bis 2013 verlängerten Verpflichtung und die betreffende Fläche; benötigt werden konkrete Kriterien/Nebenbestimmungen, nicht nur die Prämienstufe.",
+      "resolution": "Die genannte Originalquelle bzw. verbindliche Einzelfallfestlegung mit passender Fassung bereitstellen; anschließend nur die betroffene Teilfrage nachprüfen."
+    },
+    {
+      "id": "classification-rest-by-2007-zw2-2012-jrc",
+      "status": "case_dependent",
+      "scheme": "jrc",
+      "measure_ids": [
+        "by-2007-zw2-2012"
+      ],
+      "source_refs": [
+        "a-592e6bcaed096712"
+      ],
+      "reason": "Doc-02, physische S. 12, Verlängerungsfassung20.12.2011: ZW2 bezeichnet Erschwernisstufe2 (80 €/ha) für naturschonende standortspezifische Bewirtschaftung auf Wiesen. Die Prämienstufe benennt selbst keine konkrete JRC-Praxis. Kriterien und spezielle Bewirtschaftungsauflagen stehen im individuellen UNB-Bewertungsblatt; die 2012–2016-Gruppenfassung ersetzt die Verlängerungsfassung nicht.",
+      "secured": "Erschwernisstufe2 und Prämie80 €/ha sind quellenbelegt; eine bestimmte JRC-Praxis ist daraus nicht ablesbar.",
+      "dependency": "Individuelles UNB-Bewertungsblatt für ZW2 der bis 2013 verlängerten Verpflichtung und die betreffende Fläche; benötigt werden konkrete Kriterien/Nebenbestimmungen, nicht nur die Prämienstufe.",
+      "resolution": "Die genannte Originalquelle bzw. verbindliche Einzelfallfestlegung mit passender Fassung bereitstellen; anschließend nur die betroffene Teilfrage nachprüfen."
+    },
+    {
+      "id": "classification-rest-by-2007-zw3-2012-jrc",
+      "status": "case_dependent",
+      "scheme": "jrc",
+      "measure_ids": [
+        "by-2007-zw3-2012"
+      ],
+      "source_refs": [
+        "a-592e6bcaed096712"
+      ],
+      "reason": "Doc-02, physische S. 12, Verlängerungsfassung20.12.2011: ZW3 bezeichnet Erschwernisstufe3 (130 €/ha) für naturschonende standortspezifische Bewirtschaftung auf Wiesen. Die Prämienstufe benennt selbst keine konkrete JRC-Praxis. Kriterien und spezielle Bewirtschaftungsauflagen stehen im individuellen UNB-Bewertungsblatt; die 2012–2016-Gruppenfassung ersetzt die Verlängerungsfassung nicht.",
+      "secured": "Erschwernisstufe3 und Prämie130 €/ha sind quellenbelegt; eine bestimmte JRC-Praxis ist daraus nicht ablesbar.",
+      "dependency": "Individuelles UNB-Bewertungsblatt für ZW3 der bis 2013 verlängerten Verpflichtung und die betreffende Fläche; benötigt werden konkrete Kriterien/Nebenbestimmungen, nicht nur die Prämienstufe.",
+      "resolution": "Die genannte Originalquelle bzw. verbindliche Einzelfallfestlegung mit passender Fassung bereitstellen; anschließend nur die betroffene Teilfrage nachprüfen."
+    },
+    {
+      "id": "classification-rest-by-2007-zw4-2012-jrc",
+      "status": "case_dependent",
+      "scheme": "jrc",
+      "measure_ids": [
+        "by-2007-zw4-2012"
+      ],
+      "source_refs": [
+        "a-592e6bcaed096712"
+      ],
+      "reason": "Doc-02, physische S. 12, Verlängerungsfassung20.12.2011: ZW4 bezeichnet Erschwernisstufe4 (210 €/ha) für naturschonende standortspezifische Bewirtschaftung auf Wiesen. Die Prämienstufe benennt selbst keine konkrete JRC-Praxis. Kriterien und spezielle Bewirtschaftungsauflagen stehen im individuellen UNB-Bewertungsblatt; die 2012–2016-Gruppenfassung ersetzt die Verlängerungsfassung nicht.",
+      "secured": "Erschwernisstufe4 und Prämie210 €/ha sind quellenbelegt; eine bestimmte JRC-Praxis ist daraus nicht ablesbar.",
+      "dependency": "Individuelles UNB-Bewertungsblatt für ZW4 der bis 2013 verlängerten Verpflichtung und die betreffende Fläche; benötigt werden konkrete Kriterien/Nebenbestimmungen, nicht nur die Prämienstufe.",
+      "resolution": "Die genannte Originalquelle bzw. verbindliche Einzelfallfestlegung mit passender Fassung bereitstellen; anschließend nur die betroffene Teilfrage nachprüfen."
+    },
+    {
+      "id": "classification-rest-by-2007-zw5-2012-jrc",
+      "status": "case_dependent",
+      "scheme": "jrc",
+      "measure_ids": [
+        "by-2007-zw5-2012"
+      ],
+      "source_refs": [
+        "a-592e6bcaed096712"
+      ],
+      "reason": "Doc-02, physische S. 12, Verlängerungsfassung20.12.2011: ZW5 bezeichnet Erschwernisstufe5 (300 €/ha) für naturschonende standortspezifische Bewirtschaftung auf Wiesen. Die Prämienstufe benennt selbst keine konkrete JRC-Praxis. Kriterien und spezielle Bewirtschaftungsauflagen stehen im individuellen UNB-Bewertungsblatt; die 2012–2016-Gruppenfassung ersetzt die Verlängerungsfassung nicht.",
+      "secured": "Erschwernisstufe5 und Prämie300 €/ha sind quellenbelegt; eine bestimmte JRC-Praxis ist daraus nicht ablesbar.",
+      "dependency": "Individuelles UNB-Bewertungsblatt für ZW5 der bis 2013 verlängerten Verpflichtung und die betreffende Fläche; benötigt werden konkrete Kriterien/Nebenbestimmungen, nicht nur die Prämienstufe.",
+      "resolution": "Die genannte Originalquelle bzw. verbindliche Einzelfallfestlegung mit passender Fassung bereitstellen; anschließend nur die betroffene Teilfrage nachprüfen."
+    },
+    {
+      "id": "classification-rest-by-2007-zw6-2012-jrc",
+      "status": "case_dependent",
+      "scheme": "jrc",
+      "measure_ids": [
+        "by-2007-zw6-2012"
+      ],
+      "source_refs": [
+        "a-592e6bcaed096712"
+      ],
+      "reason": "Doc-02, physische S. 12, Verlängerungsfassung20.12.2011: ZW6 bezeichnet Erschwernisstufe6 (420 €/ha) für naturschonende standortspezifische Bewirtschaftung auf Wiesen. Die Prämienstufe benennt selbst keine konkrete JRC-Praxis. Kriterien und spezielle Bewirtschaftungsauflagen stehen im individuellen UNB-Bewertungsblatt; die 2012–2016-Gruppenfassung ersetzt die Verlängerungsfassung nicht.",
+      "secured": "Erschwernisstufe6 und Prämie420 €/ha sind quellenbelegt; eine bestimmte JRC-Praxis ist daraus nicht ablesbar.",
+      "dependency": "Individuelles UNB-Bewertungsblatt für ZW6 der bis 2013 verlängerten Verpflichtung und die betreffende Fläche; benötigt werden konkrete Kriterien/Nebenbestimmungen, nicht nur die Prämienstufe.",
+      "resolution": "Die genannte Originalquelle bzw. verbindliche Einzelfallfestlegung mit passender Fassung bereitstellen; anschließend nur die betroffene Teilfrage nachprüfen."
+    },
+    {
+      "id": "classification-rest-by-2007-zw7-2012-jrc",
+      "status": "case_dependent",
+      "scheme": "jrc",
+      "measure_ids": [
+        "by-2007-zw7-2012"
+      ],
+      "source_refs": [
+        "a-592e6bcaed096712"
+      ],
+      "reason": "Doc-02, physische S. 12, Verlängerungsfassung20.12.2011: ZW7 bezeichnet Erschwernisstufe7 (500 €/ha) für naturschonende standortspezifische Bewirtschaftung auf Wiesen. Die Prämienstufe benennt selbst keine konkrete JRC-Praxis. Kriterien und spezielle Bewirtschaftungsauflagen stehen im individuellen UNB-Bewertungsblatt; die 2012–2016-Gruppenfassung ersetzt die Verlängerungsfassung nicht.",
+      "secured": "Erschwernisstufe7 und Prämie500 €/ha sind quellenbelegt; eine bestimmte JRC-Praxis ist daraus nicht ablesbar.",
+      "dependency": "Individuelles UNB-Bewertungsblatt für ZW7 der bis 2013 verlängerten Verpflichtung und die betreffende Fläche; benötigt werden konkrete Kriterien/Nebenbestimmungen, nicht nur die Prämienstufe.",
+      "resolution": "Die genannte Originalquelle bzw. verbindliche Einzelfallfestlegung mit passender Fassung bereitstellen; anschließend nur die betroffene Teilfrage nachprüfen."
+    },
+    {
+      "id": "classification-rest-by-2007-zw8-2012-jrc",
+      "status": "case_dependent",
+      "scheme": "jrc",
+      "measure_ids": [
+        "by-2007-zw8-2012"
+      ],
+      "source_refs": [
+        "a-592e6bcaed096712"
+      ],
+      "reason": "Doc-02, physische S. 12, Verlängerungsfassung20.12.2011: ZW8 bezeichnet Erschwernisstufe8 (630 €/ha) für naturschonende standortspezifische Bewirtschaftung auf Wiesen. Die Prämienstufe benennt selbst keine konkrete JRC-Praxis. Kriterien und spezielle Bewirtschaftungsauflagen stehen im individuellen UNB-Bewertungsblatt; die 2012–2016-Gruppenfassung ersetzt die Verlängerungsfassung nicht.",
+      "secured": "Erschwernisstufe8 und Prämie630 €/ha sind quellenbelegt; eine bestimmte JRC-Praxis ist daraus nicht ablesbar.",
+      "dependency": "Individuelles UNB-Bewertungsblatt für ZW8 der bis 2013 verlängerten Verpflichtung und die betreffende Fläche; benötigt werden konkrete Kriterien/Nebenbestimmungen, nicht nur die Prämienstufe.",
+      "resolution": "Die genannte Originalquelle bzw. verbindliche Einzelfallfestlegung mit passender Fassung bereitstellen; anschließend nur die betroffene Teilfrage nachprüfen."
+    },
+    {
+      "id": "classification-rest-by-2007-zw9-2012-jrc",
+      "status": "case_dependent",
+      "scheme": "jrc",
+      "measure_ids": [
+        "by-2007-zw9-2012"
+      ],
+      "source_refs": [
+        "a-592e6bcaed096712"
+      ],
+      "reason": "Doc-02, physische S. 12, Verlängerungsfassung20.12.2011: ZW9 bezeichnet Erschwernisstufe9 (870 €/ha) für naturschonende standortspezifische Bewirtschaftung auf Wiesen. Die Prämienstufe benennt selbst keine konkrete JRC-Praxis. Kriterien und spezielle Bewirtschaftungsauflagen stehen im individuellen UNB-Bewertungsblatt; die 2012–2016-Gruppenfassung ersetzt die Verlängerungsfassung nicht.",
+      "secured": "Erschwernisstufe9 und Prämie870 €/ha sind quellenbelegt; eine bestimmte JRC-Praxis ist daraus nicht ablesbar.",
+      "dependency": "Individuelles UNB-Bewertungsblatt für ZW9 der bis 2013 verlängerten Verpflichtung und die betreffende Fläche; benötigt werden konkrete Kriterien/Nebenbestimmungen, nicht nur die Prämienstufe.",
+      "resolution": "Die genannte Originalquelle bzw. verbindliche Einzelfallfestlegung mit passender Fassung bereitstellen; anschließend nur die betroffene Teilfrage nachprüfen."
+    },
+    {
+      "id": "classification-rest-by-2007-a36-2012-jrc",
+      "status": "case_dependent",
+      "scheme": "jrc",
+      "measure_ids": [
+        "by-2007-a36-2012"
+      ],
+      "source_refs": [
+        "a-15f024590793f65c"
+      ],
+      "reason": "Doc-02, physische S. 9, C3.6A: Ackerflächen werden stillgelegt oder stark eingeschränkt genutzt; Bepflanzung, Einsaat, Begrünung und Pflege richten sich nach einem mit dem AELF abgestimmten individuellen agrarökologischen Konzept. Ohne dessen konkrete Auswahl lässt sich keine bestimmte JRC-Praxis belastbar festlegen.",
+      "secured": "Agrarökologische Ackernutzung und der individuelle Konzeptvorbehalt sind belegt.",
+      "dependency": "Das individuelle, für A36 in der Verlängerungsfassung20.12.2011 geltende AELF-Konzept mit ausgewählter Maßnahme und Flächenbezug.",
+      "resolution": "Die genannte Originalquelle bzw. verbindliche Einzelfallfestlegung mit passender Fassung bereitstellen; anschließend nur die betroffene Teilfrage nachprüfen."
+    },
+    {
+      "id": "classification-rest-by-2007-a46-a47-2012-jrc",
+      "status": "source_missing",
+      "scheme": "jrc",
+      "measure_ids": [
+        "by-2007-a46-a47-2012"
+      ],
+      "source_refs": [
+        "a-36e6a366aa2e2843",
+        "a-ded93d1cbf16c48f"
+      ],
+      "reason": "Doc-02, physische S. 10, C4.3: Der eigene Titel belegt umweltgerechten Weinbau in Steil- und Terrassenlagen; der breite Bezug zu traditionellen Weinbergen bleibt qualifiziert. Konkrete Bewirtschaftungsauflagen werden ausdrücklich in ein gesondertes, gegebenenfalls beim AELF erhältliches Merkblatt ausgelagert. Die öffentliche Recherche lieferte dessen passende historische Fassung nicht; B55-2015/2018 wird nicht rückübertragen.",
+      "secured": "Der breite qualifizierte L42-Bezug aus dem eigenen Titel bleibt erhalten; keine konkreteren Praktiken erfunden.",
+      "dependency": "Historisches Merkblatt „Umweltgerechter Weinbau in Steil- und Terrassenlagen“ für A46/A47, anwendbar auf die zum31.12.2011 auslaufenden und bis 2013 verlängerten Verpflichtungen.",
+      "resolution": "Die genannte Originalquelle bzw. verbindliche Einzelfallfestlegung mit passender Fassung bereitstellen; anschließend nur die betroffene Teilfrage nachprüfen."
+    },
+    {
+      "id": "classification-rest-by-2007-a48-2012-jrc",
+      "status": "source_missing",
+      "scheme": "jrc",
+      "measure_ids": [
+        "by-2007-a48-2012"
+      ],
+      "source_refs": [
+        "a-b16a28103677f8e5",
+        "a-c2b0aa43e36c2b28"
+      ],
+      "reason": "Doc-02, physische S. 10, C4.4: „Extensive Teichwirtschaft“ nennt Fördergegenstand und200 €/ha, verweist aber für die Auflagen auf das gesonderte Merkblatt. JRC L132 verlangt Erhaltung/Pflege bestehender kleiner Gewässer in Agrarflächen (JRC133862 physische S. 36). Der Titel allein belegt diese konkrete Landschaftspflegepraxis nicht; der frühere qualifizierte Kandidat wird deshalb offen gehalten.",
+      "secured": "Der Teichwirtschaftsgegenstand ist gesichert; daraus folgt keine unbelegte spezifische Praxis oder Tierart.",
+      "dependency": "Historisches Merkblatt „Extensive Teichwirtschaft“ für A48, anwendbar auf die zum31.12.2011 auslaufenden und bis 2013 verlängerten Verpflichtungen; kein bloß gleichnamiges späteres B58-Merkblatt.",
+      "resolution": "Die genannte Originalquelle bzw. verbindliche Einzelfallfestlegung mit passender Fassung bereitstellen; anschließend nur die betroffene Teilfrage nachprüfen."
+    },
+    {
+      "id": "classification-rest-by-2007-a48-2012-jrc-csp",
+      "status": "source_missing",
+      "scheme": "jrc_csp",
+      "measure_ids": [
+        "by-2007-a48-2012"
+      ],
+      "source_refs": [
+        "a-aa8dd45323dff846",
+        "a-c2b0aa43e36c2b28"
+      ],
+      "reason": "Doc-02, physische S. 10, C4.4: Extensive Teichwirtschaft ist belegt, konkrete Fischbesatzregeln stehen im fehlenden Spezialmerkblatt. Die amtliche CSP-v3-Codequelle definiert OANI lediglich als Other animal categories; eine ausdrückliche Zuordnung von Aquakultur/Fischen wurde weder in ihren ausgewerteten Interventionszeilen noch im Methodenbericht JRC133862 gefunden. Das beweist keinen Ausschluss. Der genaue Taxonomieumfang bleibt offen; die konkrete Quellenregel bleibt erhalten.",
+      "secured": "Der Teichwirtschaftsgegenstand ist gesichert; daraus folgt keine unbelegte spezifische Praxis oder Tierart.",
+      "dependency": "Historisches Merkblatt „Extensive Teichwirtschaft“ für A48, anwendbar auf die zum31.12.2011 auslaufenden und bis 2013 verlängerten Verpflichtungen; kein bloß gleichnamiges späteres B58-Merkblatt. Zusätzlich eine amtliche CSP-Abgrenzung von Fisch/Aquakultur gegenüber OANI.",
+      "resolution": "Die genannte Originalquelle bzw. verbindliche Einzelfallfestlegung mit passender Fassung bereitstellen; anschließend nur die betroffene Teilfrage nachprüfen."
+    },
+    {
+      "id": "classification-rest-by-2007-a48-2012-eurostat-animals",
+      "status": "source_missing",
+      "scheme": "eurostat_animals",
+      "measure_ids": [
+        "by-2007-a48-2012"
+      ],
+      "source_refs": [
+        "a-0019ce9ac479eb4d",
+        "a-05936315f51396a2",
+        "a-fff86dc8764dc301",
+        "a-4db32ac8cc190ea6",
+        "audit-v5-byh-a-41577a71fd6e80b9",
+        "a-40afa2d667d1601c",
+        "fact-a-a8840104b23d1fe0",
+        "audit-v4-byh-a-1a8534cfa700ad5f",
+        "audit-v4-byh-a-8def351e9da754d7",
+        "fact-a-f255d92e175a6624",
+        "fact-a-5f4cbf2145592c02"
+      ],
+      "reason": "Doc-02, physische S. 10, C4.4: Der Titel „Extensive Teichwirtschaft“ und eine Flächenprämie belegen keine konkrete gehaltene Eurostat-Tierart. Die ausgelagerten Besatzregeln fehlen; weder spätere B58-Arten noch allgemeine GVE-Tabellen werden rückübertragen.",
+      "secured": "Der Teichwirtschaftsgegenstand ist gesichert; daraus folgt keine unbelegte spezifische Praxis oder Tierart.",
+      "dependency": "Historisches Merkblatt „Extensive Teichwirtschaft“ für A48, anwendbar auf die zum31.12.2011 auslaufenden und bis 2013 verlängerten Verpflichtungen; kein bloß gleichnamiges späteres B58-Merkblatt.",
+      "resolution": "Die genannte Originalquelle bzw. verbindliche Einzelfallfestlegung mit passender Fassung bereitstellen; anschließend nur die betroffene Teilfrage nachprüfen."
+    },
+    {
+      "id": "classification-rest-by-2007-g41-2012-jrc-csp",
+      "status": "mapping_open",
+      "scheme": "jrc_csp",
+      "measure_ids": [
+        "by-2007-g41-2012"
+      ],
+      "source_refs": [
+        "a-ed13610bf0cd7977",
+        "fact-a-1a81a49ec0e45d9d"
+      ],
+      "reason": "doc-02, physische S. 13,14, 20.12.2011 · Verlängerung 2007–2011 bis 2013: G41, Teich mit Verlandungszone; Fischbesatz nur soweit für das Naturschutzziel notwendig. Die amtliche CSP-v3-Codequelle definiert OANI lediglich als Other animal categories; eine ausdrückliche Zuordnung von Aquakultur/Fischen wurde weder in ihren ausgewerteten Interventionszeilen noch im Methodenbericht JRC133862 gefunden. Das beweist keinen Ausschluss. Der genaue Taxonomieumfang bleibt offen; die konkrete Quellenregel bleibt erhalten.",
+      "secured": "G41, Teich mit Verlandungszone; Fischbesatz nur soweit für das Naturschutzziel notwendig ist quellengestützt. Eine unmarkierte positive Tierhaltung wird weder aus Verboten noch aus bedingten Erlaubnissen abgeleitet.",
+      "dependency": "Amtliche CSP-v3-Definition oder bestätigter Crosswalk zur Einbeziehung von Fischen/Aquakultur in OANI; die konkrete Maßnahmenregel selbst liegt vor.",
+      "resolution": "Eine amtliche CSP-Definition oder ein nachvollziehbarer offizieller Crosswalk muss ausdrücklich klären, ob die belegte Fisch-/Aquakulturregel unter OANI fällt. Keine Einzelarten aus dem Restklassenlabel ableiten."
+    },
+    {
+      "id": "classification-rest-by-2007-g42-2012-jrc-csp",
+      "status": "mapping_open",
+      "scheme": "jrc_csp",
+      "measure_ids": [
+        "by-2007-g42-2012"
+      ],
+      "source_refs": [
+        "a-ed13610bf0cd7977",
+        "fact-a-1a81a49ec0e45d9d"
+      ],
+      "reason": "doc-02, physische S. 13,14, 20.12.2011 · Verlängerung 2007–2011 bis 2013: G42, Teich mit Verlandungszone; Fischbesatz nur soweit für das Naturschutzziel notwendig. Die amtliche CSP-v3-Codequelle definiert OANI lediglich als Other animal categories; eine ausdrückliche Zuordnung von Aquakultur/Fischen wurde weder in ihren ausgewerteten Interventionszeilen noch im Methodenbericht JRC133862 gefunden. Das beweist keinen Ausschluss. Der genaue Taxonomieumfang bleibt offen; die konkrete Quellenregel bleibt erhalten.",
+      "secured": "G42, Teich mit Verlandungszone; Fischbesatz nur soweit für das Naturschutzziel notwendig ist quellengestützt. Eine unmarkierte positive Tierhaltung wird weder aus Verboten noch aus bedingten Erlaubnissen abgeleitet.",
+      "dependency": "Amtliche CSP-v3-Definition oder bestätigter Crosswalk zur Einbeziehung von Fischen/Aquakultur in OANI; die konkrete Maßnahmenregel selbst liegt vor.",
+      "resolution": "Eine amtliche CSP-Definition oder ein nachvollziehbarer offizieller Crosswalk muss ausdrücklich klären, ob die belegte Fisch-/Aquakulturregel unter OANI fällt. Keine Einzelarten aus dem Restklassenlabel ableiten."
+    },
+    {
+      "id": "classification-rest-by-2007-g43-2012-jrc-csp",
+      "status": "mapping_open",
+      "scheme": "jrc_csp",
+      "measure_ids": [
+        "by-2007-g43-2012"
+      ],
+      "source_refs": [
+        "a-ed13610bf0cd7977",
+        "fact-a-1a81a49ec0e45d9d"
+      ],
+      "reason": "doc-02, physische S. 13,14, 20.12.2011 · Verlängerung 2007–2011 bis 2013: G43, Teich mit Verlandungszone; Fischbesatz nur soweit für das Naturschutzziel notwendig. Die amtliche CSP-v3-Codequelle definiert OANI lediglich als Other animal categories; eine ausdrückliche Zuordnung von Aquakultur/Fischen wurde weder in ihren ausgewerteten Interventionszeilen noch im Methodenbericht JRC133862 gefunden. Das beweist keinen Ausschluss. Der genaue Taxonomieumfang bleibt offen; die konkrete Quellenregel bleibt erhalten.",
+      "secured": "G43, Teich mit Verlandungszone; Fischbesatz nur soweit für das Naturschutzziel notwendig ist quellengestützt. Eine unmarkierte positive Tierhaltung wird weder aus Verboten noch aus bedingten Erlaubnissen abgeleitet.",
+      "dependency": "Amtliche CSP-v3-Definition oder bestätigter Crosswalk zur Einbeziehung von Fischen/Aquakultur in OANI; die konkrete Maßnahmenregel selbst liegt vor.",
+      "resolution": "Eine amtliche CSP-Definition oder ein nachvollziehbarer offizieller Crosswalk muss ausdrücklich klären, ob die belegte Fisch-/Aquakulturregel unter OANI fällt. Keine Einzelarten aus dem Restklassenlabel ableiten."
+    },
+    {
+      "id": "classification-rest-by-2007-g44-2012-jrc-csp",
+      "status": "mapping_open",
+      "scheme": "jrc_csp",
+      "measure_ids": [
+        "by-2007-g44-2012"
+      ],
+      "source_refs": [
+        "fact-a-d120bd2e663b9028",
+        "a-da0df5fde8e718a0",
+        "a-27fac204d07acd8a"
+      ],
+      "reason": "doc-02, physische S. 14, 20.12.2011 · Verlängerung 2007–2011 bis 2013: G44, vollständiger Nutzungsverzicht mit ausdrücklichem Fischbesatzverbot. Die amtliche CSP-v3-Codequelle definiert OANI lediglich als Other animal categories; eine ausdrückliche Zuordnung von Aquakultur/Fischen wurde weder in ihren ausgewerteten Interventionszeilen noch im Methodenbericht JRC133862 gefunden. Das beweist keinen Ausschluss. Der genaue Taxonomieumfang bleibt offen; die konkrete Quellenregel bleibt erhalten.",
+      "secured": "G44, vollständiger Nutzungsverzicht mit ausdrücklichem Fischbesatzverbot ist quellengestützt. Eine unmarkierte positive Tierhaltung wird weder aus Verboten noch aus bedingten Erlaubnissen abgeleitet.",
+      "dependency": "Amtliche CSP-v3-Definition oder bestätigter Crosswalk zur Einbeziehung von Fischen/Aquakultur in OANI; die konkrete Maßnahmenregel selbst liegt vor.",
+      "resolution": "Eine amtliche CSP-Definition oder ein nachvollziehbarer offizieller Crosswalk muss ausdrücklich klären, ob die belegte Fisch-/Aquakulturregel unter OANI fällt. Keine Einzelarten aus dem Restklassenlabel ableiten."
+    },
+    {
+      "id": "classification-rest-by-2007-z45-2012-jrc-csp",
+      "status": "mapping_open",
+      "scheme": "jrc_csp",
+      "measure_ids": [
+        "by-2007-z45-2012"
+      ],
+      "source_refs": [
+        "a-8843e3aee849e17e"
+      ],
+      "reason": "doc-02, physische S. 14, 20.12.2011 · Verlängerung 2007–2011 bis 2013: Z45, Raubfischverbot zum Erhalt von Amphibien-/Libellenlebensräumen; Zielarten sind keine gehaltenen Nutztiere. Die amtliche CSP-v3-Codequelle definiert OANI lediglich als Other animal categories; eine ausdrückliche Zuordnung von Aquakultur/Fischen wurde weder in ihren ausgewerteten Interventionszeilen noch im Methodenbericht JRC133862 gefunden. Das beweist keinen Ausschluss. Der genaue Taxonomieumfang bleibt offen; die konkrete Quellenregel bleibt erhalten.",
+      "secured": "Z45, Raubfischverbot zum Erhalt von Amphibien-/Libellenlebensräumen; Zielarten sind keine gehaltenen Nutztiere ist quellengestützt. Eine unmarkierte positive Tierhaltung wird weder aus Verboten noch aus bedingten Erlaubnissen abgeleitet.",
+      "dependency": "Amtliche CSP-v3-Definition oder bestätigter Crosswalk zur Einbeziehung von Fischen/Aquakultur in OANI; die konkrete Maßnahmenregel selbst liegt vor.",
+      "resolution": "Eine amtliche CSP-Definition oder ein nachvollziehbarer offizieller Crosswalk muss ausdrücklich klären, ob die belegte Fisch-/Aquakulturregel unter OANI fällt. Keine Einzelarten aus dem Restklassenlabel ableiten."
+    },
+    {
+      "id": "classification-rest-by-2014-b58-2015-jrc-csp",
+      "status": "mapping_open",
+      "scheme": "jrc_csp",
+      "measure_ids": [
+        "by-2014-b58-2015"
+      ],
+      "source_refs": [
+        "audit-v4-byh-a-319af2b09894814d",
+        "fact-a-725c6af96c7cc9a2",
+        "audit-v4-byh-a-0f9ccbf0bd8762e1",
+        "fact-a-d5f2a8d884155b06",
+        "fact-a-ab6c043bebd0c701",
+        "fact-a-2f38c012831e1b15",
+        "fact-a-5c96b4fb97fc7ddd",
+        "fact-a-328588f9b42b7213",
+        "fact-a-87a1461a9b422e70",
+        "fact-a-ba7d4e73e4d389f4",
+        "fact-a-32d01164bdccd478",
+        "fact-a-06d9dc518e4e2179",
+        "fact-a-5894bc349896128c",
+        "fact-a-f5adcfab7c6905b8",
+        "fact-a-9f186ccebab65edd",
+        "audit-v4-byh-a-4375b3a50fdf16b5",
+        "fact-a-6b781ec2bfdf9a69",
+        "fact-a-f0fb1e786ecf0792",
+        "fact-a-4fefa45e988080a1",
+        "fact-a-3a67c7dce0e911c5",
+        "fact-a-d5fc804f143c0564",
+        "fact-a-92d1e319ecc0a410",
+        "fact-a-71e7b9652d9c4090",
+        "fact-a-9b58e91a190c8f72",
+        "fact-a-8174235e93d7a04a",
+        "fact-a-3596766f953e461e",
+        "fact-a-e807c99f6f384667",
+        "fact-a-c1ca47a1d63658a4",
+        "audit-v4-byh-a-2342156ce99258d0",
+        "fact-a-eee8ecf66a8194ec",
+        "audit-v4-byh-a-7adfb5477ce4843c",
+        "fact-a-d1fb9f2bb452d9e8",
+        "fact-a-332f4aaab0f77682",
+        "fact-a-249314324f7a0bdf",
+        "fact-a-3168b9d10655b073",
+        "fact-a-13a8073554e64124",
+        "fact-a-bdbe023a4b4fa624",
+        "audit-v4-byh-a-d2a7f83e6c6bd70c"
+      ],
+      "reason": "doc-04, physische S. 47, Dezember 2014 · Verpflichtungsbeginn 2015: B58, eigene regions- und altersabhängige Karpfen-/Schleien-Besatztabellen, Goldvarietäten und Futterauflagen. Die amtliche CSP-v3-Codequelle definiert OANI lediglich als Other animal categories; eine ausdrückliche Zuordnung von Aquakultur/Fischen wurde weder in ihren ausgewerteten Interventionszeilen noch im Methodenbericht JRC133862 gefunden. Das beweist keinen Ausschluss. Der genaue Taxonomieumfang bleibt offen; die konkrete Quellenregel bleibt erhalten.",
+      "secured": "B58, eigene regions- und altersabhängige Karpfen-/Schleien-Besatztabellen, Goldvarietäten und Futterauflagen ist quellengestützt. Eine unmarkierte positive Tierhaltung wird weder aus Verboten noch aus bedingten Erlaubnissen abgeleitet.",
+      "dependency": "Amtliche CSP-v3-Definition oder bestätigter Crosswalk zur Einbeziehung von Fischen/Aquakultur in OANI; die konkrete Maßnahmenregel selbst liegt vor.",
+      "resolution": "Eine amtliche CSP-Definition oder ein nachvollziehbarer offizieller Crosswalk muss ausdrücklich klären, ob die belegte Fisch-/Aquakulturregel unter OANI fällt. Keine Einzelarten aus dem Restklassenlabel ableiten."
+    },
+    {
+      "id": "classification-rest-by-2014-h41-2015-jrc-csp",
+      "status": "mapping_open",
+      "scheme": "jrc_csp",
+      "measure_ids": [
+        "by-2014-h41-2015"
+      ],
+      "source_refs": [
+        "fact-a-2b591aa081d90955",
+        "a-5b8dd60125caf378",
+        "fact-a-64de383c7db29e57",
+        "a-51916a4c5512a68f",
+        "fact-a-988db82dafcaa60f"
+      ],
+      "reason": "doc-04, physische S. 40, Dezember 2014 · Verpflichtungsbeginn 2015: H41, Variante 1 bis 25% Verlandungszone; UNB-Besatzvorgaben, Getreide-/Leguminosenfütterung und jährliches Abfischen. Die amtliche CSP-v3-Codequelle definiert OANI lediglich als Other animal categories; eine ausdrückliche Zuordnung von Aquakultur/Fischen wurde weder in ihren ausgewerteten Interventionszeilen noch im Methodenbericht JRC133862 gefunden. Das beweist keinen Ausschluss. Der genaue Taxonomieumfang bleibt offen; die konkrete Quellenregel bleibt erhalten.",
+      "secured": "H41, Variante 1 bis 25% Verlandungszone; UNB-Besatzvorgaben, Getreide-/Leguminosenfütterung und jährliches Abfischen ist quellengestützt. Eine unmarkierte positive Tierhaltung wird weder aus Verboten noch aus bedingten Erlaubnissen abgeleitet.",
+      "dependency": "Amtliche CSP-v3-Definition oder bestätigter Crosswalk zur Einbeziehung von Fischen/Aquakultur in OANI; die konkrete Maßnahmenregel selbst liegt vor.",
+      "resolution": "Eine amtliche CSP-Definition oder ein nachvollziehbarer offizieller Crosswalk muss ausdrücklich klären, ob die belegte Fisch-/Aquakulturregel unter OANI fällt. Keine Einzelarten aus dem Restklassenlabel ableiten."
+    },
+    {
+      "id": "classification-rest-by-2014-h42-2015-jrc-csp",
+      "status": "mapping_open",
+      "scheme": "jrc_csp",
+      "measure_ids": [
+        "by-2014-h42-2015"
+      ],
+      "source_refs": [
+        "fact-a-b508dff87386c44f",
+        "a-45efb4cfd13b0fc9",
+        "fact-a-023555980a2bcf47",
+        "fact-a-64de383c7db29e57",
+        "a-51916a4c5512a68f",
+        "fact-a-988db82dafcaa60f"
+      ],
+      "reason": "doc-04, physische S. 40, Dezember 2014 · Verpflichtungsbeginn 2015: H42, Variante 2 bis 25% Verlandungszone; keine Zufütterung außer notwendigen Erhaltungsfütterungen. Die amtliche CSP-v3-Codequelle definiert OANI lediglich als Other animal categories; eine ausdrückliche Zuordnung von Aquakultur/Fischen wurde weder in ihren ausgewerteten Interventionszeilen noch im Methodenbericht JRC133862 gefunden. Das beweist keinen Ausschluss. Der genaue Taxonomieumfang bleibt offen; die konkrete Quellenregel bleibt erhalten.",
+      "secured": "H42, Variante 2 bis 25% Verlandungszone; keine Zufütterung außer notwendigen Erhaltungsfütterungen ist quellengestützt. Eine unmarkierte positive Tierhaltung wird weder aus Verboten noch aus bedingten Erlaubnissen abgeleitet.",
+      "dependency": "Amtliche CSP-v3-Definition oder bestätigter Crosswalk zur Einbeziehung von Fischen/Aquakultur in OANI; die konkrete Maßnahmenregel selbst liegt vor.",
+      "resolution": "Eine amtliche CSP-Definition oder ein nachvollziehbarer offizieller Crosswalk muss ausdrücklich klären, ob die belegte Fisch-/Aquakulturregel unter OANI fällt. Keine Einzelarten aus dem Restklassenlabel ableiten."
+    },
+    {
+      "id": "classification-rest-by-2014-h43-2015-jrc-csp",
+      "status": "mapping_open",
+      "scheme": "jrc_csp",
+      "measure_ids": [
+        "by-2014-h43-2015"
+      ],
+      "source_refs": [
+        "fact-a-2b591aa081d90955",
+        "a-5b8dd60125caf378",
+        "fact-a-64de383c7db29e57",
+        "a-51916a4c5512a68f",
+        "fact-a-988db82dafcaa60f"
+      ],
+      "reason": "doc-04, physische S. 40, Dezember 2014 · Verpflichtungsbeginn 2015: H43, Variante 1 über 25% Verlandungszone; UNB-Besatzvorgaben, Getreide-/Leguminosenfütterung und jährliches Abfischen. Die amtliche CSP-v3-Codequelle definiert OANI lediglich als Other animal categories; eine ausdrückliche Zuordnung von Aquakultur/Fischen wurde weder in ihren ausgewerteten Interventionszeilen noch im Methodenbericht JRC133862 gefunden. Das beweist keinen Ausschluss. Der genaue Taxonomieumfang bleibt offen; die konkrete Quellenregel bleibt erhalten.",
+      "secured": "H43, Variante 1 über 25% Verlandungszone; UNB-Besatzvorgaben, Getreide-/Leguminosenfütterung und jährliches Abfischen ist quellengestützt. Eine unmarkierte positive Tierhaltung wird weder aus Verboten noch aus bedingten Erlaubnissen abgeleitet.",
+      "dependency": "Amtliche CSP-v3-Definition oder bestätigter Crosswalk zur Einbeziehung von Fischen/Aquakultur in OANI; die konkrete Maßnahmenregel selbst liegt vor.",
+      "resolution": "Eine amtliche CSP-Definition oder ein nachvollziehbarer offizieller Crosswalk muss ausdrücklich klären, ob die belegte Fisch-/Aquakulturregel unter OANI fällt. Keine Einzelarten aus dem Restklassenlabel ableiten."
+    },
+    {
+      "id": "classification-rest-by-2014-h44-2015-jrc-csp",
+      "status": "mapping_open",
+      "scheme": "jrc_csp",
+      "measure_ids": [
+        "by-2014-h44-2015"
+      ],
+      "source_refs": [
+        "fact-a-b508dff87386c44f",
+        "a-45efb4cfd13b0fc9",
+        "fact-a-023555980a2bcf47",
+        "fact-a-64de383c7db29e57",
+        "a-51916a4c5512a68f",
+        "fact-a-988db82dafcaa60f"
+      ],
+      "reason": "doc-04, physische S. 40, Dezember 2014 · Verpflichtungsbeginn 2015: H44, Variante 2 über 25% Verlandungszone; keine Zufütterung außer notwendigen Erhaltungsfütterungen. Die amtliche CSP-v3-Codequelle definiert OANI lediglich als Other animal categories; eine ausdrückliche Zuordnung von Aquakultur/Fischen wurde weder in ihren ausgewerteten Interventionszeilen noch im Methodenbericht JRC133862 gefunden. Das beweist keinen Ausschluss. Der genaue Taxonomieumfang bleibt offen; die konkrete Quellenregel bleibt erhalten.",
+      "secured": "H44, Variante 2 über 25% Verlandungszone; keine Zufütterung außer notwendigen Erhaltungsfütterungen ist quellengestützt. Eine unmarkierte positive Tierhaltung wird weder aus Verboten noch aus bedingten Erlaubnissen abgeleitet.",
+      "dependency": "Amtliche CSP-v3-Definition oder bestätigter Crosswalk zur Einbeziehung von Fischen/Aquakultur in OANI; die konkrete Maßnahmenregel selbst liegt vor.",
+      "resolution": "Eine amtliche CSP-Definition oder ein nachvollziehbarer offizieller Crosswalk muss ausdrücklich klären, ob die belegte Fisch-/Aquakulturregel unter OANI fällt. Keine Einzelarten aus dem Restklassenlabel ableiten."
+    },
+    {
+      "id": "classification-rest-by-2014-h45-2015-jrc-csp",
+      "status": "mapping_open",
+      "scheme": "jrc_csp",
+      "measure_ids": [
+        "by-2014-h45-2015"
+      ],
+      "source_refs": [
+        "fact-a-52790661bb3c63c9",
+        "a-d58d9fadbf8d8af2",
+        "a-9e653b3f5dc175d0",
+        "a-0647139cfa0f1af4"
+      ],
+      "reason": "doc-04, physische S. 40, Dezember 2014 · Verpflichtungsbeginn 2015: H45, vollständiger Nutzungsverzicht im Teich mit Fischbesatzverbot. Die amtliche CSP-v3-Codequelle definiert OANI lediglich als Other animal categories; eine ausdrückliche Zuordnung von Aquakultur/Fischen wurde weder in ihren ausgewerteten Interventionszeilen noch im Methodenbericht JRC133862 gefunden. Das beweist keinen Ausschluss. Der genaue Taxonomieumfang bleibt offen; die konkrete Quellenregel bleibt erhalten.",
+      "secured": "H45, vollständiger Nutzungsverzicht im Teich mit Fischbesatzverbot ist quellengestützt. Eine unmarkierte positive Tierhaltung wird weder aus Verboten noch aus bedingten Erlaubnissen abgeleitet.",
+      "dependency": "Amtliche CSP-v3-Definition oder bestätigter Crosswalk zur Einbeziehung von Fischen/Aquakultur in OANI; die konkrete Maßnahmenregel selbst liegt vor.",
+      "resolution": "Eine amtliche CSP-Definition oder ein nachvollziehbarer offizieller Crosswalk muss ausdrücklich klären, ob die belegte Fisch-/Aquakulturregel unter OANI fällt. Keine Einzelarten aus dem Restklassenlabel ableiten."
+    },
+    {
+      "id": "classification-rest-by-2014-u04-2015-jrc-csp",
+      "status": "mapping_open",
+      "scheme": "jrc_csp",
+      "measure_ids": [
+        "by-2014-u04-2015"
+      ],
+      "source_refs": [
+        "a-3812b977277b5073"
+      ],
+      "reason": "doc-04, physische S. 41, Dezember 2014 · Verpflichtungsbeginn 2015: U04, Abfischen in2 von5 Jahren aussetzen; nur bei H41/H43 kombinierbar. Die amtliche CSP-v3-Codequelle definiert OANI lediglich als Other animal categories; eine ausdrückliche Zuordnung von Aquakultur/Fischen wurde weder in ihren ausgewerteten Interventionszeilen noch im Methodenbericht JRC133862 gefunden. Das beweist keinen Ausschluss. Der genaue Taxonomieumfang bleibt offen; die konkrete Quellenregel bleibt erhalten.",
+      "secured": "U04, Abfischen in2 von5 Jahren aussetzen; nur bei H41/H43 kombinierbar ist quellengestützt. Eine unmarkierte positive Tierhaltung wird weder aus Verboten noch aus bedingten Erlaubnissen abgeleitet.",
+      "dependency": "Amtliche CSP-v3-Definition oder bestätigter Crosswalk zur Einbeziehung von Fischen/Aquakultur in OANI; die konkrete Maßnahmenregel selbst liegt vor.",
+      "resolution": "Eine amtliche CSP-Definition oder ein nachvollziehbarer offizieller Crosswalk muss ausdrücklich klären, ob die belegte Fisch-/Aquakulturregel unter OANI fällt. Keine Einzelarten aus dem Restklassenlabel ableiten."
+    },
+    {
+      "id": "classification-rest-by-2014-u05-2015-jrc-csp",
+      "status": "mapping_open",
+      "scheme": "jrc_csp",
+      "measure_ids": [
+        "by-2014-u05-2015"
+      ],
+      "source_refs": [
+        "a-e31847c5d5a46e14"
+      ],
+      "reason": "doc-04, physische S. 41, Dezember 2014 · Verpflichtungsbeginn 2015: U05, Angelfischerei nicht zulässig; eine verbotene Tätigkeit belegt keine positive Fischhaltung. Die amtliche CSP-v3-Codequelle definiert OANI lediglich als Other animal categories; eine ausdrückliche Zuordnung von Aquakultur/Fischen wurde weder in ihren ausgewerteten Interventionszeilen noch im Methodenbericht JRC133862 gefunden. Das beweist keinen Ausschluss. Der genaue Taxonomieumfang bleibt offen; die konkrete Quellenregel bleibt erhalten.",
+      "secured": "U05, Angelfischerei nicht zulässig; eine verbotene Tätigkeit belegt keine positive Fischhaltung ist quellengestützt. Eine unmarkierte positive Tierhaltung wird weder aus Verboten noch aus bedingten Erlaubnissen abgeleitet.",
+      "dependency": "Amtliche CSP-v3-Definition oder bestätigter Crosswalk zur Einbeziehung von Fischen/Aquakultur in OANI; die konkrete Maßnahmenregel selbst liegt vor.",
+      "resolution": "Eine amtliche CSP-Definition oder ein nachvollziehbarer offizieller Crosswalk muss ausdrücklich klären, ob die belegte Fisch-/Aquakulturregel unter OANI fällt. Keine Einzelarten aus dem Restklassenlabel ableiten."
+    },
+    {
+      "id": "classification-rest-by-2014-u06-2015-jrc-csp",
+      "status": "mapping_open",
+      "scheme": "jrc_csp",
+      "measure_ids": [
+        "by-2014-u06-2015"
+      ],
+      "source_refs": [
+        "a-ec1490dfcbf47f93"
+      ],
+      "reason": "doc-04, physische S. 41, Dezember 2014 · Verpflichtungsbeginn 2015: U06, Abfischen bis 31.12.; eigener Fischbezug und keine Geflügelhaltung aus der daneben stehenden allgemeinen Düngevorschrift. Die amtliche CSP-v3-Codequelle definiert OANI lediglich als Other animal categories; eine ausdrückliche Zuordnung von Aquakultur/Fischen wurde weder in ihren ausgewerteten Interventionszeilen noch im Methodenbericht JRC133862 gefunden. Das beweist keinen Ausschluss. Der genaue Taxonomieumfang bleibt offen; die konkrete Quellenregel bleibt erhalten.",
+      "secured": "U06, Abfischen bis 31.12.; eigener Fischbezug und keine Geflügelhaltung aus der daneben stehenden allgemeinen Düngevorschrift ist quellengestützt. Eine unmarkierte positive Tierhaltung wird weder aus Verboten noch aus bedingten Erlaubnissen abgeleitet.",
+      "dependency": "Amtliche CSP-v3-Definition oder bestätigter Crosswalk zur Einbeziehung von Fischen/Aquakultur in OANI; die konkrete Maßnahmenregel selbst liegt vor.",
+      "resolution": "Eine amtliche CSP-Definition oder ein nachvollziehbarer offizieller Crosswalk muss ausdrücklich klären, ob die belegte Fisch-/Aquakulturregel unter OANI fällt. Keine Einzelarten aus dem Restklassenlabel ableiten."
+    },
+    {
+      "id": "classification-rest-by-2007-g41-2012-2016-jrc-csp",
+      "status": "mapping_open",
+      "scheme": "jrc_csp",
+      "measure_ids": [
+        "by-2007-g41-2012-2016"
+      ],
+      "source_refs": [
+        "a-supp-byh-605a71bb538ebe29"
+      ],
+      "reason": "doc-supp-by-aum-2012-2016, physische S. 12, 20.12.2011 · Übersicht Verpflichtungszeitraum 2012–2016: G41, ökologische Teiche mit Verlandungszone; Fischbesatz nur soweit zum Naturschutzziel notwendig. Die amtliche CSP-v3-Codequelle definiert OANI lediglich als Other animal categories; eine ausdrückliche Zuordnung von Aquakultur/Fischen wurde weder in ihren ausgewerteten Interventionszeilen noch im Methodenbericht JRC133862 gefunden. Das beweist keinen Ausschluss. Der genaue Taxonomieumfang bleibt offen; die konkrete Quellenregel bleibt erhalten.",
+      "secured": "G41, ökologische Teiche mit Verlandungszone; Fischbesatz nur soweit zum Naturschutzziel notwendig ist quellengestützt. Eine unmarkierte positive Tierhaltung wird weder aus Verboten noch aus bedingten Erlaubnissen abgeleitet.",
+      "dependency": "Amtliche CSP-v3-Definition oder bestätigter Crosswalk zur Einbeziehung von Fischen/Aquakultur in OANI; die konkrete Maßnahmenregel selbst liegt vor.",
+      "resolution": "Eine amtliche CSP-Definition oder ein nachvollziehbarer offizieller Crosswalk muss ausdrücklich klären, ob die belegte Fisch-/Aquakulturregel unter OANI fällt. Keine Einzelarten aus dem Restklassenlabel ableiten."
+    },
+    {
+      "id": "classification-rest-by-2007-g42-2012-2016-jrc-csp",
+      "status": "mapping_open",
+      "scheme": "jrc_csp",
+      "measure_ids": [
+        "by-2007-g42-2012-2016"
+      ],
+      "source_refs": [
+        "a-supp-byh-605a71bb538ebe29"
+      ],
+      "reason": "doc-supp-by-aum-2012-2016, physische S. 12, 20.12.2011 · Übersicht Verpflichtungszeitraum 2012–2016: G42, ökologische Teiche mit Verlandungszone; Fischbesatz nur soweit zum Naturschutzziel notwendig. Die amtliche CSP-v3-Codequelle definiert OANI lediglich als Other animal categories; eine ausdrückliche Zuordnung von Aquakultur/Fischen wurde weder in ihren ausgewerteten Interventionszeilen noch im Methodenbericht JRC133862 gefunden. Das beweist keinen Ausschluss. Der genaue Taxonomieumfang bleibt offen; die konkrete Quellenregel bleibt erhalten.",
+      "secured": "G42, ökologische Teiche mit Verlandungszone; Fischbesatz nur soweit zum Naturschutzziel notwendig ist quellengestützt. Eine unmarkierte positive Tierhaltung wird weder aus Verboten noch aus bedingten Erlaubnissen abgeleitet.",
+      "dependency": "Amtliche CSP-v3-Definition oder bestätigter Crosswalk zur Einbeziehung von Fischen/Aquakultur in OANI; die konkrete Maßnahmenregel selbst liegt vor.",
+      "resolution": "Eine amtliche CSP-Definition oder ein nachvollziehbarer offizieller Crosswalk muss ausdrücklich klären, ob die belegte Fisch-/Aquakulturregel unter OANI fällt. Keine Einzelarten aus dem Restklassenlabel ableiten."
+    },
+    {
+      "id": "classification-rest-by-2007-g43-2012-2016-jrc-csp",
+      "status": "mapping_open",
+      "scheme": "jrc_csp",
+      "measure_ids": [
+        "by-2007-g43-2012-2016"
+      ],
+      "source_refs": [
+        "a-supp-byh-605a71bb538ebe29"
+      ],
+      "reason": "doc-supp-by-aum-2012-2016, physische S. 12, 20.12.2011 · Übersicht Verpflichtungszeitraum 2012–2016: G43, ökologische Teiche mit Verlandungszone; Fischbesatz nur soweit zum Naturschutzziel notwendig. Die amtliche CSP-v3-Codequelle definiert OANI lediglich als Other animal categories; eine ausdrückliche Zuordnung von Aquakultur/Fischen wurde weder in ihren ausgewerteten Interventionszeilen noch im Methodenbericht JRC133862 gefunden. Das beweist keinen Ausschluss. Der genaue Taxonomieumfang bleibt offen; die konkrete Quellenregel bleibt erhalten.",
+      "secured": "G43, ökologische Teiche mit Verlandungszone; Fischbesatz nur soweit zum Naturschutzziel notwendig ist quellengestützt. Eine unmarkierte positive Tierhaltung wird weder aus Verboten noch aus bedingten Erlaubnissen abgeleitet.",
+      "dependency": "Amtliche CSP-v3-Definition oder bestätigter Crosswalk zur Einbeziehung von Fischen/Aquakultur in OANI; die konkrete Maßnahmenregel selbst liegt vor.",
+      "resolution": "Eine amtliche CSP-Definition oder ein nachvollziehbarer offizieller Crosswalk muss ausdrücklich klären, ob die belegte Fisch-/Aquakulturregel unter OANI fällt. Keine Einzelarten aus dem Restklassenlabel ableiten."
+    },
+    {
+      "id": "open-supp-by-2023-d31-jrc_csp",
+      "status": "mapping_open",
+      "scheme": "jrc_csp",
+      "measure_ids": [
+        "by-2023-d31"
+      ],
+      "source_refs": [
+        "a-4e3ef5128c927e8b",
+        "fact-a-6fd2eb1a14326e57",
+        "fact-a-4d5eae5e7deb11b6",
+        "a-b3471690db511f6f"
+      ],
+      "reason": "Der eigene Beleg nennt Pferde/Esel und Kamelartige als Alternativen. Die tatsächliche v3-Codequelle klärt Equiden zu OANI, während ihre G/D31-Zeilen 833/838 die Kamelartigen nicht positiv abbilden. Beide Teilbefunde werden in getrennten Aussagen erhalten.",
+      "secured": "Equiden sind qualifiziert OANI; Schaf-/Ziegenzweig und natürlicher Grünlandbezug bleiben gesichert. Allgemeine Rinder einschließlich Wasserbüffel werden nicht ohne Milchnutzungsangabe in DCOW/OCAT zerlegt.",
+      "dependency": "Amtliche positive CSP-v3-Abgrenzung von Other animal categories für Kamelartige. Eine bloße Restklassenvermutung oder Nichtausschließung genügt nicht.",
+      "resolution": "Eine positive amtliche CSP-v3-Definition oder dokumentierte fachliche Entscheidung zum genannten Tiergruppen-Scope ergänzen; dabei die bereits belegte Rolle/Modalität und die geregelten Alternativen erhalten."
+    },
+    {
+      "id": "open-supp-by-2023-g31-jrc_csp",
+      "status": "mapping_open",
+      "scheme": "jrc_csp",
+      "measure_ids": [
+        "by-2023-g31"
+      ],
+      "source_refs": [
+        "a-4e3ef5128c927e8b",
+        "fact-a-6fd2eb1a14326e57",
+        "fact-a-4d5eae5e7deb11b6",
+        "a-b3471690db511f6f"
+      ],
+      "reason": "Der eigene Beleg nennt Pferde/Esel und Kamelartige als Alternativen. Die tatsächliche v3-Codequelle klärt Equiden zu OANI, während ihre G/D31-Zeilen 833/838 die Kamelartigen nicht positiv abbilden. Beide Teilbefunde werden in getrennten Aussagen erhalten.",
+      "secured": "Equiden sind qualifiziert OANI; Schaf-/Ziegenzweig und natürlicher Grünlandbezug bleiben gesichert. Allgemeine Rinder einschließlich Wasserbüffel werden nicht ohne Milchnutzungsangabe in DCOW/OCAT zerlegt.",
+      "dependency": "Amtliche positive CSP-v3-Abgrenzung von Other animal categories für Kamelartige. Eine bloße Restklassenvermutung oder Nichtausschließung genügt nicht.",
+      "resolution": "Eine positive amtliche CSP-v3-Definition oder dokumentierte fachliche Entscheidung zum genannten Tiergruppen-Scope ergänzen; dabei die bereits belegte Rolle/Modalität und die geregelten Alternativen erhalten."
+    },
+    {
+      "id": "open-supp-by-2023-g41-jrc_csp",
+      "status": "mapping_open",
+      "scheme": "jrc_csp",
+      "measure_ids": [
+        "by-2023-g41"
+      ],
+      "source_refs": [
+        "fact-a-cf993222215338b1"
+      ],
+      "reason": "Variante 1, Stufe A bis 25 % Verlandungszone: Besatz nur naturschutzdienlich; uNB legt die konkrete Besatzvorgabe fest. Getreide-/Leguminosenfütterung erlaubt und jährliches Abfischen bis 30.04. Die Erlaubnis ist keine allgemeine Besatzpflicht. Die Originalstelle ist gelesen und ihre Modalität ist getrennt modelliert; offen bleibt ausschließlich die positive CSP-Abgrenzung für den belegten Fischbezug.",
+      "secured": "Der konkrete Fischbezug ist als bedingte Erlaubnis erhalten. Vorhandene gesicherte Flächen-/Praktikenklassen anderer Systeme werden nicht entwertet.",
+      "dependency": "Die v3-Codequelle benennt OANI als Other animal categories (GAMS format!AA5/AA6), definiert aber den Einschluss von Fischen nicht positiv. Weder eine lokale Aliasliste noch die Eurostat-Restklassengrenze entscheidet den CSP-Scope.",
+      "resolution": "Eine positive amtliche CSP-v3-Definition oder dokumentierte fachliche Entscheidung zum genannten Tiergruppen-Scope ergänzen; dabei die bereits belegte Rolle/Modalität und die geregelten Alternativen erhalten."
+    },
+    {
+      "id": "open-supp-by-2023-g42-jrc_csp",
+      "status": "mapping_open",
+      "scheme": "jrc_csp",
+      "measure_ids": [
+        "by-2023-g42"
+      ],
+      "source_refs": [
+        "fact-a-cf993222215338b1"
+      ],
+      "reason": "Variante 2, Stufe A bis 25 % Verlandungszone: Zufütterung verboten; „Keine Besatzvorgaben“ hebt die gemeinsame Bedingung des nur naturschutzdienlichen Besatzes nicht auf und beweist keine tatsächliche Haltung. Die Originalstelle ist gelesen und ihre Modalität ist getrennt modelliert; offen bleibt ausschließlich die positive CSP-Abgrenzung für den belegten Fischbezug.",
+      "secured": "Der konkrete Fischbezug ist als bedingte Erlaubnis erhalten. Vorhandene gesicherte Flächen-/Praktikenklassen anderer Systeme werden nicht entwertet.",
+      "dependency": "Die v3-Codequelle benennt OANI als Other animal categories (GAMS format!AA5/AA6), definiert aber den Einschluss von Fischen nicht positiv. Weder eine lokale Aliasliste noch die Eurostat-Restklassengrenze entscheidet den CSP-Scope.",
+      "resolution": "Eine positive amtliche CSP-v3-Definition oder dokumentierte fachliche Entscheidung zum genannten Tiergruppen-Scope ergänzen; dabei die bereits belegte Rolle/Modalität und die geregelten Alternativen erhalten."
+    },
+    {
+      "id": "open-supp-by-2023-g43-jrc_csp",
+      "status": "mapping_open",
+      "scheme": "jrc_csp",
+      "measure_ids": [
+        "by-2023-g43"
+      ],
+      "source_refs": [
+        "fact-a-cf993222215338b1"
+      ],
+      "reason": "Variante 1, Stufe B über 25 % Verlandungszone: Besatz nur naturschutzdienlich; uNB legt die konkrete Besatzvorgabe fest. Getreide-/Leguminosenfütterung erlaubt und jährliches Abfischen bis 30.04. Die Erlaubnis ist keine allgemeine Besatzpflicht. Die Originalstelle ist gelesen und ihre Modalität ist getrennt modelliert; offen bleibt ausschließlich die positive CSP-Abgrenzung für den belegten Fischbezug.",
+      "secured": "Der konkrete Fischbezug ist als bedingte Erlaubnis erhalten. Vorhandene gesicherte Flächen-/Praktikenklassen anderer Systeme werden nicht entwertet.",
+      "dependency": "Die v3-Codequelle benennt OANI als Other animal categories (GAMS format!AA5/AA6), definiert aber den Einschluss von Fischen nicht positiv. Weder eine lokale Aliasliste noch die Eurostat-Restklassengrenze entscheidet den CSP-Scope.",
+      "resolution": "Eine positive amtliche CSP-v3-Definition oder dokumentierte fachliche Entscheidung zum genannten Tiergruppen-Scope ergänzen; dabei die bereits belegte Rolle/Modalität und die geregelten Alternativen erhalten."
+    },
+    {
+      "id": "open-supp-by-2023-g44-jrc_csp",
+      "status": "mapping_open",
+      "scheme": "jrc_csp",
+      "measure_ids": [
+        "by-2023-g44"
+      ],
+      "source_refs": [
+        "fact-a-cf993222215338b1"
+      ],
+      "reason": "Variante 2, Stufe B über 25 % Verlandungszone: Zufütterung verboten; „Keine Besatzvorgaben“ ist weder unbegrenzte positive Besatzerlaubnis noch tatsächlicher Bestand. Die Originalstelle ist gelesen und ihre Modalität ist getrennt modelliert; offen bleibt ausschließlich die positive CSP-Abgrenzung für den belegten Fischbezug.",
+      "secured": "Der konkrete Fischbezug ist als bedingte Erlaubnis erhalten. Vorhandene gesicherte Flächen-/Praktikenklassen anderer Systeme werden nicht entwertet.",
+      "dependency": "Die v3-Codequelle benennt OANI als Other animal categories (GAMS format!AA5/AA6), definiert aber den Einschluss von Fischen nicht positiv. Weder eine lokale Aliasliste noch die Eurostat-Restklassengrenze entscheidet den CSP-Scope.",
+      "resolution": "Eine positive amtliche CSP-v3-Definition oder dokumentierte fachliche Entscheidung zum genannten Tiergruppen-Scope ergänzen; dabei die bereits belegte Rolle/Modalität und die geregelten Alternativen erhalten."
+    },
+    {
+      "id": "open-supp-by-2023-g45-jrc_csp",
+      "status": "mapping_open",
+      "scheme": "jrc_csp",
+      "measure_ids": [
+        "by-2023-g45"
+      ],
+      "source_refs": [
+        "fact-a-4ef71e0f536b7e21",
+        "a-b8413109495d724e"
+      ],
+      "reason": "Eigene Vorschrift: Verzicht auf Fischbesatz und Fütterung; ein negativer Fischbezug. Die Naturschutznutzung begründet keine positive Fischhaltung. Die Originalstelle ist gelesen und ihre Modalität ist getrennt modelliert; offen bleibt ausschließlich die positive CSP-Abgrenzung für den belegten Fischbezug.",
+      "secured": "Der konkrete Fischbezug ist als Verbot erhalten. Vorhandene gesicherte Flächen-/Praktikenklassen anderer Systeme werden nicht entwertet.",
+      "dependency": "Die v3-Codequelle benennt OANI als Other animal categories (GAMS format!AA5/AA6), definiert aber den Einschluss von Fischen nicht positiv. Weder eine lokale Aliasliste noch die Eurostat-Restklassengrenze entscheidet den CSP-Scope.",
+      "resolution": "Eine positive amtliche CSP-v3-Definition oder dokumentierte fachliche Entscheidung zum genannten Tiergruppen-Scope ergänzen; dabei die bereits belegte Rolle/Modalität und die geregelten Alternativen erhalten."
+    },
+    {
+      "id": "open-supp-by-2023-k76-jrc_csp",
+      "status": "mapping_open",
+      "scheme": "jrc_csp",
+      "measure_ids": [
+        "by-2023-k76"
+      ],
+      "source_refs": [
+        "a-supp-by-k76-2023-bewirtschaftung"
+      ],
+      "reason": "Die nun beschaffte passende Anlage vom 22.12.2022, physische S.51, belegt konkrete Fischbesatz-/Bewirtschaftungsregeln. Die fehlende Maßnahmenquelle ist geklärt; die verbleibende Frage ist der CSP-Scope von OANI für Fische.",
+      "secured": "K76 hat eigene jährliche Besatz-/Abfischregeln. K77 übernimmt diese belegte Regel vom tatsächlich erforderlichen direkten Maßnahmen-Parent K76; die eigene Amphibienschutzauflage bleibt getrennt.",
+      "dependency": "Die v3-Codequelle benennt OANI als Other animal categories (GAMS format!AA5/AA6), definiert aber den Einschluss von Fischen nicht positiv. Weder eine lokale Aliasliste noch die Eurostat-Restklassengrenze entscheidet den CSP-Scope.",
+      "resolution": "Eine positive amtliche CSP-v3-Definition oder dokumentierte fachliche Entscheidung zum genannten Tiergruppen-Scope ergänzen; dabei die bereits belegte Rolle/Modalität und die geregelten Alternativen erhalten."
+    },
+    {
+      "id": "open-supp-by-2023-k77-jrc_csp",
+      "status": "mapping_open",
+      "scheme": "jrc_csp",
+      "measure_ids": [
+        "by-2023-k77"
+      ],
+      "source_refs": [
+        "a-supp-by-k76-2023-bewirtschaftung"
+      ],
+      "reason": "Die nun beschaffte passende Anlage vom 22.12.2022, physische S.51, belegt konkrete Fischbesatz-/Bewirtschaftungsregeln. Die fehlende Maßnahmenquelle ist geklärt; die verbleibende Frage ist der CSP-Scope von OANI für Fische.",
+      "secured": "K76 hat eigene jährliche Besatz-/Abfischregeln. K77 übernimmt diese belegte Regel vom tatsächlich erforderlichen direkten Maßnahmen-Parent K76; die eigene Amphibienschutzauflage bleibt getrennt.",
+      "dependency": "Die v3-Codequelle benennt OANI als Other animal categories (GAMS format!AA5/AA6), definiert aber den Einschluss von Fischen nicht positiv. Weder eine lokale Aliasliste noch die Eurostat-Restklassengrenze entscheidet den CSP-Scope.",
+      "resolution": "Eine positive amtliche CSP-v3-Definition oder dokumentierte fachliche Entscheidung zum genannten Tiergruppen-Scope ergänzen; dabei die bereits belegte Rolle/Modalität und die geregelten Alternativen erhalten."
+    },
+    {
+      "id": "open-supp-by-2023-q19-jrc_csp",
+      "status": "mapping_open",
+      "scheme": "jrc_csp",
+      "measure_ids": [
+        "by-2023-q19"
+      ],
+      "source_refs": [
+        "a-5e9f87e895c7bc0c",
+        "a-b3471690db511f6f",
+        "a-5d27cd41c525bfbd",
+        "fact-a-5b02b3ac34d9425d"
+      ],
+      "reason": "Der eigene Beleg nennt Pferde/Esel und Kamelartige als Alternativen. Die tatsächliche v3-Codequelle klärt Equiden zu OANI, während ihre G/D31-Zeilen 833/838 die Kamelartigen nicht positiv abbilden. Beide Teilbefunde werden in getrennten Aussagen erhalten. Q19 benennt auf S.83 alternative kombinierbare Grundleistungen; die Tierzweige sind verknüpfter Variantenkontext, kein eindeutiger Maßnahmen-Parent und keine eigene Artpflicht.",
+      "secured": "Equiden sind qualifiziert OANI; Schaf-/Ziegenzweig und natürlicher Grünlandbezug bleiben gesichert. Allgemeine Rinder einschließlich Wasserbüffel werden nicht ohne Milchnutzungsangabe in DCOW/OCAT zerlegt.",
+      "dependency": "Amtliche positive CSP-v3-Abgrenzung von Other animal categories für Kamelartige. Eine bloße Restklassenvermutung oder Nichtausschließung genügt nicht.",
+      "resolution": "Eine positive amtliche CSP-v3-Definition oder dokumentierte fachliche Entscheidung zum genannten Tiergruppen-Scope ergänzen; dabei die bereits belegte Rolle/Modalität und die geregelten Alternativen erhalten."
+    },
+    {
+      "id": "open-supp-by-2023-r04-jrc_csp",
+      "status": "mapping_open",
+      "scheme": "jrc_csp",
+      "measure_ids": [
+        "by-2023-r04"
+      ],
+      "source_refs": [
+        "fact-a-60559f95dec0ca66",
+        "a-94029a56150b5bbc",
+        "a-a2b011a5ac86b8ad"
+      ],
+      "reason": "Eigene gewählte Nebenbestimmung: Aussetzen des Abfischens in 2 von 5 Jahren, ausschließlich kombinierbar mit G41/G43. Der zeitweilige Verzicht ist keine generell besatzfreie Maßnahme und keine pauschale Vererbung aus beliebigen Teichmaßnahmen. Die Originalstelle ist gelesen und ihre Modalität ist getrennt modelliert; offen bleibt ausschließlich die positive CSP-Abgrenzung für den belegten Fischbezug.",
+      "secured": "Der konkrete Fischbezug ist als geregelte Bewirtschaftung erhalten. Vorhandene gesicherte Flächen-/Praktikenklassen anderer Systeme werden nicht entwertet.",
+      "dependency": "Die v3-Codequelle benennt OANI als Other animal categories (GAMS format!AA5/AA6), definiert aber den Einschluss von Fischen nicht positiv. Weder eine lokale Aliasliste noch die Eurostat-Restklassengrenze entscheidet den CSP-Scope.",
+      "resolution": "Eine positive amtliche CSP-v3-Definition oder dokumentierte fachliche Entscheidung zum genannten Tiergruppen-Scope ergänzen; dabei die bereits belegte Rolle/Modalität und die geregelten Alternativen erhalten."
+    },
+    {
+      "id": "open-supp-by-2023-r05-jrc_csp",
+      "status": "mapping_open",
+      "scheme": "jrc_csp",
+      "measure_ids": [
+        "by-2023-r05"
+      ],
+      "source_refs": [
+        "fact-a-8032708cd47aadbd",
+        "a-fd1397e1f7f10911"
+      ],
+      "reason": "Eigene Nebenbestimmung: Angelfischerei ist nicht zulässig. Das Verbot benennt einen Fischereibezug und keine positive Fischhaltung. Die Originalstelle ist gelesen und ihre Modalität ist getrennt modelliert; offen bleibt ausschließlich die positive CSP-Abgrenzung für den belegten Fischbezug.",
+      "secured": "Der konkrete Fischbezug ist als Verbot erhalten. Vorhandene gesicherte Flächen-/Praktikenklassen anderer Systeme werden nicht entwertet.",
+      "dependency": "Die v3-Codequelle benennt OANI als Other animal categories (GAMS format!AA5/AA6), definiert aber den Einschluss von Fischen nicht positiv. Weder eine lokale Aliasliste noch die Eurostat-Restklassengrenze entscheidet den CSP-Scope.",
+      "resolution": "Eine positive amtliche CSP-v3-Definition oder dokumentierte fachliche Entscheidung zum genannten Tiergruppen-Scope ergänzen; dabei die bereits belegte Rolle/Modalität und die geregelten Alternativen erhalten."
+    },
+    {
+      "id": "open-supp-by-2023-r06-jrc_csp",
+      "status": "mapping_open",
+      "scheme": "jrc_csp",
+      "measure_ids": [
+        "by-2023-r06"
+      ],
+      "source_refs": [
+        "fact-a-ee543fc014cf0bb7",
+        "a-afb10a8e10c43bf8",
+        "a-f1f61f2474fe7a94"
+      ],
+      "reason": "Eigene Nebenbestimmung: Abfischen bis 31.12., ausschließlich kombinierbar mit G41/G43. Der Termin betrifft die gewählte Teichbewirtschaftung, nicht den Nachweis einer konkreten gehaltenen Art. Die Originalstelle ist gelesen und ihre Modalität ist getrennt modelliert; offen bleibt ausschließlich die positive CSP-Abgrenzung für den belegten Fischbezug.",
+      "secured": "Der konkrete Fischbezug ist als geregelte Bewirtschaftung erhalten. Vorhandene gesicherte Flächen-/Praktikenklassen anderer Systeme werden nicht entwertet.",
+      "dependency": "Die v3-Codequelle benennt OANI als Other animal categories (GAMS format!AA5/AA6), definiert aber den Einschluss von Fischen nicht positiv. Weder eine lokale Aliasliste noch die Eurostat-Restklassengrenze entscheidet den CSP-Scope.",
+      "resolution": "Eine positive amtliche CSP-v3-Definition oder dokumentierte fachliche Entscheidung zum genannten Tiergruppen-Scope ergänzen; dabei die bereits belegte Rolle/Modalität und die geregelten Alternativen erhalten."
     }
   ],
   "coverage_limits": [
-    "Nicht beigefügte editionsgleiche Nutzcodeverzeichnisse, Spezialmerkblätter, Pflegekonzepte und Einzelfallbescheide begrenzen einzelne Entscheidungen. Insbesondere die eindeutige Einzelcodebindung der Wanderschafoptionen im Merkblatt 2015 bleibt ohne das zugehörige Nutzcodeverzeichnis offen. Fehlende Inhalte werden nicht aus anderen Förderfassungen ergänzt.",
-    "Die Originalabgrenzung der JRC-CSP-Restklassen ist nicht vollständig verifiziert. JRC133862, physische S.63 (gedruckte S.59), führt Equiden bei „Goat/sheep/others (equid)“ auf; „Other animals“ wird dort nicht abschließend definiert. Offene Abbildungen, insbesondere auf OANI oder OPRM, bleiben an den tatsächlichen Aussagen ausgewiesen.",
-    "Eine gemeinsame Vorschrift kann formal gelten, während ihr bedingter Sachverhalt nur bestimmte Flächen, Nutzungen oder Betriebszweige betrifft. Die Prüfung stellt weder solche tatsächlichen Betriebsbedingungen noch konkret betroffene Betriebe fest. Bekannte bedingte Anwendbarkeit wird von ungeklärter Anwendbarkeit getrennt.",
-    "Die Nachprüfung betrifft die Klassifikationsaussagen und ihre Quellenkontexte. Sie ist keine vollständige Digitalisierung jeder Rechtsfolge oder automatische Förderfähigkeitsentscheidung; Mengen, Fristen und Regelbäume bleiben in den vorhandenen Fakt- und Regelreferenzen."
+    "Historische Fassungen bleiben eigenständig. Eine später gefundene Richtlinie oder ein späteres Merkblatt belegt ältere Verpflichtungen nur bei ausdrücklich nachgewiesener Anwendbarkeit; andernfalls wird die spätere Fassung lediglich für einen möglichen Import vorgemerkt.",
+    "Die verwendete JRC-CSP-v3-Codedatei und ihre konkreten Beispiele klären Grünland- und Equidenbezüge. Restklassen ohne artspezifische Definition werden nicht durch bloße Nichtausschließung, CAPRI- oder Eurostat-Klassen ersetzt; tatsächliche verbleibende Teilfragen stehen in open_contexts.",
+    "Individuelle UNB-Bescheide, AELF-Pläne und konkret erforderliche fachliche Festlegungen werden nicht aus allgemeinen Programmtexten erfunden. Ein allgemeiner Quellenbezug kann gesichert sein, während nur die individuelle Ausgestaltung offen bleibt.",
+    "Eine gemeinsame Vorschrift kann formal gelten, während ein bedingter Sachverhalt nur bestimmte Flächen, Nutzungen oder Betriebszweige betrifft. Es werden keine tatsächlichen Eigenschaften einzelner Betriebe behauptet.",
+    "Neu erschlossene Quellen werden nur für die betroffenen bestehenden Maßnahmen und notwendige gemeinsame Belege ausgewertet. Der Bestand bleibt bei 458 Maßnahmen; die Importvormerkliste erzeugt keine Such-, Matrix- oder CSV-Maßnahmen.",
+    "Mengen, Fristen und Regelbäume bleiben an bestehenden Fakt- und Regelreferenzen. Diese Prüfung ist keine vollständige Digitalisierung jeder Rechtsfolge und keine automatische Förderfähigkeitsentscheidung."
   ]
 }

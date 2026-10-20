@@ -102,7 +102,12 @@ class AnimalAssertionAcceptanceTests(unittest.TestCase):
         owners = {"by-2014-b20-2015", "by-2014-b21-2015"}
         for assertion in (minimum, sheep):
             self.assertEqual(owners, set(assertion["measure_ids"]))
-            self.assertEqual({("doc-04", 28)}, self.pages(assertion))
+            expected = {("doc-04", 28)}
+            if assertion is sheep:
+                # The matching 2015 FNN explains NC 460; it does not supply a
+                # stocking obligation or change the coordinated own section.
+                expected |= {("doc-supp-by-fnn-2015", 4), ("doc-supp-by-fnn-2015", 12)}
+            self.assertEqual(expected, self.pages(assertion))
             assignment = self.assignment(assertion["requirement_id"])
             # Doc-04 p.28 names both B20/B21 in their own coordinated section.
             # A source heading is not an intervening measure in the hierarchy.
@@ -119,7 +124,8 @@ class AnimalAssertionAcceptanceTests(unittest.TestCase):
     def test_b40_has_its_own_sheep_land_use_without_adjacent_minimum(self):
         sheep = self.one(requirement="req-23eca8909bc1caf5", code="A4100")
         self.assertEqual(["by-2014-b40-2015"], sheep["measure_ids"])
-        self.assertEqual({("doc-04", 32)}, self.pages(sheep))
+        self.assertEqual({("doc-04", 32), ("doc-supp-by-fnn-2015", 4),
+                          ("doc-supp-by-fnn-2015", 12)}, self.pages(sheep))
         self.assertEqual("eligible_land_use", sheep["context"]["role"])
         self.assertEqual("eligibility", self.meaning(sheep))
         self.assertFalse(self.records(measure="by-2014-b40-2015", code="A0011"))
@@ -530,26 +536,52 @@ class AnimalAssertionAcceptanceTests(unittest.TestCase):
         self.assertEqual(measures, {m["measure_id"] for m in coverage["measures"]})
         self.assertEqual(set(documents), {d["document_id"] for d in review["documents"]})
         self.assertEqual(set(documents), {d["document_id"] for d in coverage["documents"]})
-        self.assertTrue(coverage["summary"]["original_pdf_review_complete"])
-        self.assertEqual(306, coverage["summary"]["pdf_reviewed_pages"])
-        self.assertTrue(all(m["original_pdf_review_complete"] for m in coverage["measures"]))
+        original_ids = {f"doc-{i:02d}" for i in range(1, 19)}
+        original_coverage = [d for d in coverage["documents"] if d["document_id"] in original_ids]
+        self.assertEqual(18, len(original_coverage))
+        self.assertEqual(306, sum(d["pdf_reviewed_pages"] for d in original_coverage))
+        self.assertEqual(all(d["pdf_reviewed_pages"] == d["expected_pages"]
+                             for d in coverage["documents"]),
+                         coverage["summary"]["original_pdf_review_complete"])
         for document in review["documents"]:
             with self.subTest(document=document["document_id"]):
                 self.assertEqual("available_original", document["source_status"])
                 self.assertIn(document["review_status"], {"pdf_text", "pdf_text_and_layout"})
-                self.assertEqual([[1, documents[document["document_id"]]["page_count"]]],
-                                 document.get("pdf_reviewed_ranges"))
+                if document["document_id"] in original_ids:
+                    self.assertEqual([[1, documents[document["document_id"]]["page_count"]]],
+                                     document.get("pdf_reviewed_ranges"))
+                else:
+                    # Supplementary documents are read for targeted questions;
+                    # inventorying other editions is not a full PDF review.
+                    self.assertTrue(document.get("pdf_reviewed_ranges"))
+                    for first, last in document["pdf_reviewed_ranges"]:
+                        self.assertTrue(1 <= first <= last <= documents[document["document_id"]]["page_count"])
         for document in coverage["documents"]:
             self.assertEqual(documents[document["document_id"]]["page_count"], document["expected_pages"])
-        # Both concrete limits remain open: edition-specific camelids and the
-        # case-dependent animal species in NRW 5200 cannot be filled from a table.
+        # NRW 5200 still depends on the individual decision. The previous
+        # historical camelid question is resolved by the actual 2015 edition,
+        # which names horses/donkeys but no camelids.
         open_contexts = review["open_contexts"]
-        self.assertTrue(any(c["status"] == "edition_scope_open"
-                            and "req-1cc9899c0256f6ea" in c.get("requirement_ids", [])
-                            for c in open_contexts))
+        self.assertFalse(any("req-1cc9899c0256f6ea" in c.get("requirement_ids", [])
+                             for c in open_contexts))
         self.assertTrue(any(c["status"] == "case_dependent"
                             and "nw-2023-vns-5200" in c.get("measure_ids", [])
                             for c in open_contexts))
+
+    def test_historical_h31_f31_do_not_inherit_camelids_from_later_editions(self):
+        requirement = self.requirements["req-1cc9899c0256f6ea"]
+        self.assertEqual(["a-e9aa59f145e813fc"], requirement["source_refs"])
+        all_assertions = {a["id"]: a for a in self.index["assertions"]}
+        for assertion_id in ("cla-context-46c914918fc4f283", "cla-context-9d408a053b21f773"):
+            with self.subTest(assertion=assertion_id):
+                assertion = all_assertions[assertion_id]
+                self.assertEqual({("doc-04", 39)}, self.pages(assertion))
+                self.assertEqual("jrc-csp:OANI", assertion["class_id"])
+                self.assertEqual("qualified", assertion["context"]["mapping_status"])
+                self.assertEqual("alternative", assertion["context"]["position"])
+                self.assertEqual({"species:horse", "species:donkey"},
+                                 {term["id"] for term in assertion["facet_terms"]["species"]})
+                self.assertNotIn("a-v4f-c2dfd55ef7bb1315", assertion["source_refs"])
 
 
 if __name__ == "__main__":

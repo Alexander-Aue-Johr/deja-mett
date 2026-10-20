@@ -68,19 +68,23 @@ def add_classification_schema(schema):
     try:
         from .classification_context import context_schema, projection_schema
         from .validate_classification_review import classification_review_schema, coverage_schema
+        from .source_supplements import source_supplements_schema, document_provenance_schema
     except ImportError:
         from classification_context import context_schema, projection_schema
         from validate_classification_review import classification_review_schema, coverage_schema
+        from source_supplements import source_supplements_schema, document_provenance_schema
     result['$defs']['classification_context'] = context_schema()
     result['$defs']['classification_assertion']['required'].append('context')
     result['$defs']['classification_assertion']['properties']['context'] = {'$ref': '#/$defs/classification_context'}
     result['properties']['classification_context_index'] = projection_schema()
     result['properties']['classification_review'] = classification_review_schema()
     result['properties']['classification_coverage'] = coverage_schema()
+    result['properties']['source_supplements'] = source_supplements_schema()
+    result['$defs']['document']['properties']['provenance'] = document_provenance_schema()
     result['properties'].pop('animal_review', None)
     canonical = result['$defs']['canonical_path']
     canonical['pattern'] = canonical['pattern'].replace('animal_review|', '')
-    for name in ('classification_review', 'taxonomies', 'relation_contexts'):
+    for name in ('classification_review', 'source_supplements', 'taxonomies', 'relation_contexts'):
         if name + '|' not in canonical['pattern']:
                 canonical['pattern'] = canonical['pattern'].replace('^data/(?:', '^data/(?:' + name + '|', 1)
     return result

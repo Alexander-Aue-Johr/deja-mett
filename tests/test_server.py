@@ -25,14 +25,40 @@ class CatalogueSourceReviewTests(unittest.TestCase):
 
     def test_generic_cattle_source_does_not_expand_to_dairy_and_other_cattle(self):
         assertions = self.data['classification_assertions']['assertions']
-        for mid in ['by-2014-b60-2022', 'by-2023-t10']:
+        cases = [
+            ('by-2014-b60-2022', 'cla-context-96a5e314290760f6',
+             'cla-supp-byh-2022-b60-ocat-groups', 'doc-supp-by-b60-2022'),
+            ('by-2023-t10', 'cla-context-80963b69efc9fb0d',
+             'cla-supp-by-t10-2023-ocat', 'doc-supp-by-t10-2023'),
+        ]
+        annotations = {a['id']: a for a in self.data['annotations']}
+        contexts = self.data['classification_context_index']['by_measure']
+        for mid, generic_id, groups_id, document_id in cases:
             with self.subTest(measure=mid):
                 summaries = {c['scheme']: c for c in self.measures[mid]['classifications']}
-                self.assertFalse({'jrc-csp:DCOW', 'jrc-csp:OCAT'}
-                                 & set(summaries['jrc_csp']['class_ids']))
-                self.assertFalse(any(a['scheme'] == 'jrc_csp'
-                                     and a['class_id'] in {'jrc-csp:DCOW', 'jrc-csp:OCAT'}
-                                     and mid in a['measure_ids'] for a in assertions))
+                generic = next(a for a in assertions if a['id'] == generic_id)
+                self.assertIsNone(generic['class_id'])
+                self.assertEqual('unmapped', generic['context']['mapping_status'])
+                self.assertNotIn('jrc-csp:DCOW', summaries['jrc_csp']['class_ids'])
+                specialised = [a for a in assertions if mid in a['measure_ids']
+                               and a['scheme'] == 'jrc_csp'
+                               and a['class_id'] in {'jrc-csp:DCOW', 'jrc-csp:OCAT'}]
+                # The newly recovered, matching leaflets separately enumerate
+                # female cattle without calving, males and calves (groups B/C/D).
+                # This specific evidence must not specialise the generic cow group A.
+                self.assertEqual([groups_id], [a['id'] for a in specialised])
+                groups = specialised[0]
+                self.assertEqual('jrc-csp:OCAT', groups['class_id'])
+                self.assertEqual('payment_variant', groups['context']['role'])
+                self.assertEqual('qualified', groups['context']['mapping_status'])
+                self.assertEqual({(document_id, 1)},
+                                 {(annotations[r]['doc'], annotations[r]['page'])
+                                  for r in groups['source_refs']})
+                projected = contexts[mid][groups_id]
+                self.assertEqual('measure', projected['origin'])
+                self.assertEqual('alternative', projected['position'])
+                self.assertEqual('conditional', projected['applicability'])
+                self.assertFalse(projected['default_visible'])
                 # The documented broad cattle category remains usable in the
                 # systems that actually define it; absence of a dairy exclusion
                 # is no evidence for a dairy-cow commitment.

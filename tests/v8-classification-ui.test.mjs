@@ -165,24 +165,29 @@ test('A saved unavailable facet stays visible and removable rather than silently
   assert.equal(ui.ids().length, 19);
 });
 
-test('Open OANI candidates require explicit open-mapping selection and retain species checkbox OR in the URL',()=>{
+test('Resolved equids and open OANI candidates retain distinct checkbox filters and their URL state',()=>{
   ui.set('measures');change('jrc_csp','jrc-csp:OANI');
-  assert.equal(ui.ids().length,0,'the current review does not promote the old residual-category candidates to established classes');
+  const established=ids(ui.ids());
+  assert.ok(established.includes('by-2023-g31'),'Official CSP v3 examples support the explicit equid alternative');
+  assert.ok(!established.includes('by-2023-r05'),'An explicit fish prohibition still does not settle the OANI boundary');
   change('contextMapping','open','jrc_csp');
   const allOpen=ids(ui.ids());assert.ok(allOpen.length>0);
   const html=ui.facets('jrc_csp');
-  assert.match(html,/type="checkbox"[^>]*data-class-facet="species"[^>]*value="species:horse"/);
+  assert.match(html,/type="checkbox"[^>]*data-class-facet="species"[^>]*value="species:fish"/);
+  assert.doesNotMatch(html,/type="checkbox"[^>]*data-class-facet="species"[^>]*value="species:horse"/,
+    'Resolved equids are not still offered as open animal mappings');
   assert.doesNotMatch(html,/data-class-facet="(?:modality|temporal|exception|logic)"/);
-  change('species','species:horse','jrc_csp');const horse=ids(ui.ids());
+  change('species','species:fish','jrc_csp');const fish=ids(ui.ids());
   change('species','species:camelid','jrc_csp');const combined=ids(ui.ids());
-  const expected=model.filterMeasures(model.prepareCatalogue(input).measures,{jrc_csp:'jrc-csp:OANI',classFacets:{jrc_csp:{contextMapping:['open'],species:['species:horse','species:camelid']}}}).map(m=>m.id).sort();
-  assert.deepEqual(combined,expected);assert.ok(combined.length>=horse.length);
+  const expected=model.filterMeasures(model.prepareCatalogue(input).measures,{jrc_csp:'jrc-csp:OANI',classFacets:{jrc_csp:{contextMapping:['open'],species:['species:fish','species:camelid']}}}).map(m=>m.id).sort();
+  assert.deepEqual(combined,expected);assert.ok(combined.length>fish.length,'The separate camelid source statements extend the fish selection');
   const checked=ui.facets('jrc_csp');
-  assert.match(checked,/value="species:horse" checked/);assert.match(checked,/value="species:camelid" checked/);
+  assert.match(checked,/value="species:fish" checked/);assert.match(checked,/value="species:camelid" checked/);
   ui.write();const restored=plain(ui.readFilters(new URLSearchParams(browserLocation.hash.split('?')[1])));
-  assert.deepEqual(restored.classFacets.jrc_csp.species,['species:horse','species:camelid']);
+  assert.deepEqual(restored.classFacets.jrc_csp.species,['species:fish','species:camelid']);
+  assert.deepEqual(restored.classFacets.jrc_csp.contextMapping,['open']);
   clearFacet('jrc_csp','species');assert.deepEqual(ids(ui.ids()),allOpen,'clearing species restores every currently open candidate');
-  clearFacet('jrc_csp','contextMapping');assert.equal(ui.ids().length,0);
+  clearFacet('jrc_csp','contextMapping');assert.deepEqual(ids(ui.ids()),established,'Clearing the explicit open selection restores only established mappings');
 });
 
 test('F112 offers reviewed material exceptions and checkbox OR narrows the actual measures',()=>{

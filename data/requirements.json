@@ -114306,16 +114306,18 @@
           "value": "Sommerweiden für Wanderschafe",
           "evidence": {
             "source_refs": [
-              "a-460f846150df124d"
+              "a-460f846150df124d",
+              "a-supp-byh-e86c388ff2c4080e",
+              "a-supp-byh-68ab5da287f9bda7"
             ],
             "source_span": {
-              "start": 95,
-              "end": 124
+              "start": 174,
+              "end": 177
             },
-            "quote": "Sommerweiden für Wanderschafe"
+            "quote": "460"
           },
           "extraction": {
-            "method": "reviewed_v3",
+            "method": "original_pdf_statement_review",
             "confidence": "high"
           }
         }
@@ -114332,10 +114334,10 @@
     },
     "review": {
       "status": "reviewed_structured",
-      "method": "individual_text_review_v3",
+      "method": "original_pdf_statement_review",
       "reviewer": "ChatGPT",
-      "reviewed_at": "2026-10-07",
-      "reason": "Einzeln geprüft: Vorgabe zu „Förderfähige Grünlandnutzungen“ ist im Wortlaut belegt; Modalität und Geltungsbereich werden erhalten.",
+      "reviewed_at": "2026-10-20",
+      "reason": "Der bereits gedruckte Nutzcode 460 wird anhand der eigenen FNN-Anleitung 2015, physische S. 4 und 12, dem ausdrücklich förderfähigen Teilfakt Sommerweiden für Wanderschafe zugeordnet. Die übrige NC-Liste bleibt von diesem Schaf-Teilfakt getrennt.",
       "input_sha256": "4f88155b175bf3a70332ce1982e8df01b461860c6e4156ab605214fb25e32740"
     }
   },
@@ -125249,16 +125251,18 @@
           "value": "Sommerweiden für Wanderschafe",
           "evidence": {
             "source_refs": [
-              "a-df6ebd35ba81bfcf"
+              "a-df6ebd35ba81bfcf",
+              "a-supp-byh-e86c388ff2c4080e",
+              "a-supp-byh-68ab5da287f9bda7"
             ],
             "source_span": {
-              "start": 61,
-              "end": 90
+              "start": 107,
+              "end": 110
             },
-            "quote": "Sommerweiden für Wanderschafe"
+            "quote": "460"
           },
           "extraction": {
-            "method": "reviewed_v3",
+            "method": "original_pdf_statement_review",
             "confidence": "high"
           }
         }
@@ -125275,10 +125279,10 @@
     },
     "review": {
       "status": "reviewed_structured",
-      "method": "individual_text_review_v3",
+      "method": "original_pdf_statement_review",
       "reviewer": "ChatGPT",
-      "reviewed_at": "2026-10-07",
-      "reason": "Einzeln geprüft: Vorgabe zu „Förderfähige Grünlandnutzungen“ ist im Wortlaut belegt; Modalität und Geltungsbereich werden erhalten.",
+      "reviewed_at": "2026-10-20",
+      "reason": "Der bereits gedruckte Nutzcode 460 wird anhand der eigenen FNN-Anleitung 2015, physische S. 4 und 12, dem ausdrücklich förderfähigen Teilfakt Sommerweiden für Wanderschafe zugeordnet. Die übrige NC-Liste bleibt von diesem Schaf-Teilfakt getrennt.",
       "input_sha256": "de645334a930338755a1636e3c8e32b281d62ab82696b3d37ac4948496e3061b"
     }
   },
@@ -280721,5 +280725,2683 @@
       "reason": "Vollständige Anmerkungen zur Sanktionsmatrix einschließlich Gesamtbewertung, Mehrfachverstößen, Vorjahreszahlungen und Wiederholung. Ohne fachliche Ermessensentscheidung kein hinreichend eindeutiger automatischer Einstufungsfilter."
     },
     "role": "source_context"
+  },
+  {
+    "id": "req-supp-nw-5026-row-spacing",
+    "text": "Doppelter Saatreihenabstand im Wintergetreide",
+    "constraints": [],
+    "kind": "management",
+    "role": "source_context",
+    "source_refs": [
+      "a-f3af78fc003b3211",
+      "a-470bd125be5baabd"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 45,
+        "source_refs": [
+          "a-f3af78fc003b3211",
+          "a-470bd125be5baabd"
+        ]
+      }
+    ],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 45,
+          "reason": "Paketbezeichnung beschreibt den verbindlichen Fördergegenstand; kein zusätzlicher numerischer Reihenabstand aus der Verdopplung erfunden."
+        }
+      ],
+      "coverage_note": "Bereits belegte eigene Paketbezeichnung aus RRL12.12.2022 (doc-16 phys.2/doc-18 phys.14) als Quellkontext verankert. Die ergänzenden Handbuch- und Taxonomiebelege bleiben an der Klassifikationsaussage; keine automatische Herkunft aus diesen Dokumenten."
+    }
+  },
+  {
+    "id": "req-supp-nw-5027-row-spacing",
+    "text": "Doppelter Saatreihenabstand im Sommergetreide",
+    "constraints": [],
+    "kind": "management",
+    "role": "source_context",
+    "source_refs": [
+      "a-a8014ddebe92f75f",
+      "a-4a0a43e2f8b84b9a"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 45,
+        "source_refs": [
+          "a-a8014ddebe92f75f",
+          "a-4a0a43e2f8b84b9a"
+        ]
+      }
+    ],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 45,
+          "reason": "Paketbezeichnung beschreibt den verbindlichen Fördergegenstand; kein zusätzlicher numerischer Reihenabstand aus der Verdopplung erfunden."
+        }
+      ],
+      "coverage_note": "Bereits belegte eigene Paketbezeichnung aus RRL12.12.2022 (doc-16 phys.2/doc-18 phys.14) als Quellkontext verankert. Die ergänzenden Handbuch- und Taxonomiebelege bleiben an der Klassifikationsaussage; keine automatische Herkunft aus diesen Dokumenten."
+    }
+  },
+  {
+    "id": "req-supp-byh-2018-b10",
+    "text": " Höhe der Zuwendung:\n–\nAcker-/Grünland\n273 €/ha\n–\nGärtnerisch genutzte Flächen\n468 €/ha\n–\nLandwirtschaftliche Dauerkulturen\n975 €/ha",
+    "kind": "management",
+    "constraints": [],
+    "source_refs": [
+      "a-supp-byh-53e04aa1889a0b45"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 133,
+        "source_refs": [
+          "a-supp-byh-53e04aa1889a0b45"
+        ]
+      }
+    ],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 133,
+          "reason": "Gezielter Originalausschnitt für die Klassifikationsentscheidung. Die übrigen Einzelauflagen werden hier nicht als vollständig extrahierter Regelbaum ausgegeben."
+        }
+      ],
+      "coverage_note": "Die Klassifikationsaussagen referenzieren diesen Originalausschnitt. Zahlen, Fristen und Ausnahmen bleiben im Quellentext; keine vollständige Strukturierung der ergänzten Maßnahmenfassung behauptet."
+    },
+    "review": {
+      "status": "reviewed_context",
+      "method": "original_pdf_statement_review",
+      "reviewer": "ChatGPT",
+      "reviewed_at": "2026-10-20",
+      "reason": "Fassung und konkrete Textstelle wurden für die bezeichneten Klassifikationsfragen gelesen; weitere Vorschriften dieses Dokuments wurden nicht pauschal zugeteilt.",
+      "input_sha256": "f79eaf9ce8d2e0f1af77d2c2cd7023457c10b3e6a5b13af5b0efac0d48fb640d"
+    }
+  },
+  {
+    "id": "req-supp-byh-2018-b20",
+    "text": "B20, B21 – Extensive Grünlandnutzung für Raufutterfresser\n– betriebszweigbezogen\nBewirtschaftung der gesamten Dauergrünlandfläche (NC: 057,\n441, 451-460, 546, 567, 592, 994) des Betriebs entsprechend\nden nachfolgenden Auflagen (gilt auch für Flächen mit Sperr-\ncodes B02 (vgl. Abschnitt A 7b), B03 (vgl. Abschnitt A 5b) bzw.\nfür Flächen, die außerhalb Bayerns liegen und somit nicht\nförderfähig sind):",
+    "kind": "management",
+    "constraints": [],
+    "source_refs": [
+      "a-supp-byh-f3300c32601e0e5d"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 401,
+        "source_refs": [
+          "a-supp-byh-f3300c32601e0e5d"
+        ]
+      }
+    ],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 401,
+          "reason": "Gezielter Originalausschnitt für die Klassifikationsentscheidung. Die übrigen Einzelauflagen werden hier nicht als vollständig extrahierter Regelbaum ausgegeben."
+        }
+      ],
+      "coverage_note": "Die Klassifikationsaussagen referenzieren diesen Originalausschnitt. Zahlen, Fristen und Ausnahmen bleiben im Quellentext; keine vollständige Strukturierung der ergänzten Maßnahmenfassung behauptet."
+    },
+    "review": {
+      "status": "reviewed_context",
+      "method": "original_pdf_statement_review",
+      "reviewer": "ChatGPT",
+      "reviewed_at": "2026-10-20",
+      "reason": "Fassung und konkrete Textstelle wurden für die bezeichneten Klassifikationsfragen gelesen; weitere Vorschriften dieses Dokuments wurden nicht pauschal zugeteilt.",
+      "input_sha256": "d61426ed90771fb772b8b87affb3b2b7601ac43d7ed7cf23462412f3f8f6dace"
+    }
+  },
+  {
+    "id": "req-supp-byh-2018-b25",
+    "text": " Wird Gerätetechnik eingesetzt (z. B. Güllegrubber), die für\nbestimmte Kulturen (z. B. Grünland) nicht geeignet ist, kön-\nnen diese Flächen bei der Berechnung des Förderbetrags für\nden mit dieser Gerätetechnik ausgebrachten flüssigen Wirt-\nschaftsdünger nicht berücksichtigt werden. Ebenso wird bei",
+    "kind": "management",
+    "constraints": [],
+    "source_refs": [
+      "a-supp-byh-39fa87a4f814918f"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 299,
+        "source_refs": [
+          "a-supp-byh-39fa87a4f814918f"
+        ]
+      }
+    ],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 299,
+          "reason": "Gezielter Originalausschnitt für die Klassifikationsentscheidung. Die übrigen Einzelauflagen werden hier nicht als vollständig extrahierter Regelbaum ausgegeben."
+        }
+      ],
+      "coverage_note": "Die Klassifikationsaussagen referenzieren diesen Originalausschnitt. Zahlen, Fristen und Ausnahmen bleiben im Quellentext; keine vollständige Strukturierung der ergänzten Maßnahmenfassung behauptet."
+    },
+    "review": {
+      "status": "reviewed_context",
+      "method": "original_pdf_statement_review",
+      "reviewer": "ChatGPT",
+      "reviewed_at": "2026-10-20",
+      "reason": "Fassung und konkrete Textstelle wurden für die bezeichneten Klassifikationsfragen gelesen; weitere Vorschriften dieses Dokuments wurden nicht pauschal zugeteilt.",
+      "input_sha256": "f809ac3cb7cd7d9053aaa809f8c9be822c9e073d4a670f99e6a233e9ab77fcdb"
+    }
+  },
+  {
+    "id": "req-supp-byh-2018-b28",
+    "text": "B28/B29 – Umwandlung von Ackerland in Grünland entlang\nvon Gewässern und in sonstigen sensiblen Gebieten–\neinzelflächenbezogen\n () Flächen müssen bereits ab dem ersten Verpflichtungs-\njahr einer Hauptnutzung als Wiese, Weide oder Mähweide\nunterliegen. Sie sind während des gesamten Verpflichtungs-\nzeitraums in dieser Form zu nutzen.\n (K) Es können nur Flächen in die Maßnahmen einbezogen\nwerden, die in den beiden Vorjahren des ersten Verpflich-\ntungsjahrs in der Hauptnutzung als Ackerflächen (maßgebli-\nche NC ergeben sich aus den Angaben im Betriebsdatenblatt\ndes FNN unter dem Überbegriff „Kulturlandschaftsprogramm“\nin der Zeile „Ackerfläche“) bewirtschaftet wurden.\n Bei einer Grünlanderneuerung ab dem zweiten Verpflich-\ntungsjahr ist auf eine wendende oder lockernde Bodenbear-\nbeitung zu verzichten.\n Es können nur Flächen einbezogen werden, die in einer der\nunter Abschnitt B Nr. 2a genannten Gebietskulissen liegen.\n Während des Verpflichtungszeitraums ist die Fünfjahresfrist zur\nDauergrünlandentstehung unterbrochen. Somit wird eine Flä-\nche, die z. B. im Jahr 2015 erstmals als Kleegras (NC: 422)\nbeantragt wurde und von 2018-2022 in die Maßnahme B29\neinbezogen ist, frühestens im Jahr 2025 zu Dauergrünland.\n Die Hauptnutzung hat jährlich in der Vegetationsperiode bis\nspätestens 15.11. zu erfolgen.\n Die Förderfläche bei B28 beträgt max. 5,00 ha je Betrieb.\nAuf die Obergrenze werden bestehende Verpflichtungen\nA34/B28 angerechnet.\n Förderfähig ist Grünlandeinsaat (NC: 441).",
+    "kind": "management",
+    "constraints": [],
+    "source_refs": [
+      "a-supp-byh-863dab1dd86eb8cb"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 1501,
+        "source_refs": [
+          "a-supp-byh-863dab1dd86eb8cb"
+        ]
+      }
+    ],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 1501,
+          "reason": "Gezielter Originalausschnitt für die Klassifikationsentscheidung. Die übrigen Einzelauflagen werden hier nicht als vollständig extrahierter Regelbaum ausgegeben."
+        }
+      ],
+      "coverage_note": "Die Klassifikationsaussagen referenzieren diesen Originalausschnitt. Zahlen, Fristen und Ausnahmen bleiben im Quellentext; keine vollständige Strukturierung der ergänzten Maßnahmenfassung behauptet."
+    },
+    "review": {
+      "status": "reviewed_context",
+      "method": "original_pdf_statement_review",
+      "reviewer": "ChatGPT",
+      "reviewed_at": "2026-10-20",
+      "reason": "Fassung und konkrete Textstelle wurden für die bezeichneten Klassifikationsfragen gelesen; weitere Vorschriften dieses Dokuments wurden nicht pauschal zugeteilt.",
+      "input_sha256": "7a1234543e0cd00bf236c272c4355f8d0c4d0e1bb18e7e63fca1ee5112c83c64"
+    }
+  },
+  {
+    "id": "req-supp-byh-2018-b30",
+    "text": "B30 – Extensive Grünlandnutzung entlang von Gewässern\nund in sonstigen sensiblen Gebieten – einzelflächenbezogen\n () Verzicht auf jegliche Düngung (ausgenommen Kalkung).\n Verzicht auf chemische Pflanzenschutzmittel.\n Es können nur Flächen einbezogen werden, die in der unter\nAbschnitt B Nr. 2a genannter Gebietskulisse liegen.\n Ein Umbruch der geförderten Grünlandflächen ist verboten.\n Die Grünlandflächen sind jährlich mind. einmal während der\nVegetationsperiode (Hauptnutzung bis spätestens 15.11.) zu\nmähen oder durch Hüteschafhaltung zu beweiden.\n Sonstige Beweidung (z. B. mit Rindern oder Pferchung) ist\nnicht zulässig.*)\n Förderfähig sind Wiesen, Weiden und Mähweiden, auch\nsoweit sie neu eingesät sind (NC: 441, 451-453).\n\n*) Ausnahmen in vom AELF festgelegten Projektgebieten\nmöglich.",
+    "kind": "management",
+    "constraints": [],
+    "source_refs": [
+      "a-supp-byh-0e0bb9d3dca2118c",
+      "a-supp-byh-ad43727e185f4bc9"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 738,
+        "source_refs": [
+          "a-supp-byh-0e0bb9d3dca2118c"
+        ]
+      },
+      {
+        "start": 740,
+        "end": 802,
+        "source_refs": [
+          "a-supp-byh-ad43727e185f4bc9"
+        ]
+      }
+    ],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [
+        {
+          "id": "fact-supp-byh-2018-b30-graze",
+          "kind": "action",
+          "subject": {
+            "id": "grazing",
+            "label": "Beweiden durch Hüteschafhaltung",
+            "normalized": {
+              "version": "1",
+              "status": "decomposed",
+              "topic": "grazing",
+              "action": "graze"
+            }
+          },
+          "operator": "required",
+          "modality": "condition",
+          "context": "Jährliche Mahd oder Hüteschafhaltung",
+          "evidence": {
+            "source_refs": [
+              "a-supp-byh-03eccab0288f1651"
+            ],
+            "source_span": {
+              "start": 391,
+              "end": 557
+            },
+            "quote": " Die Grünlandflächen sind jährlich mind. einmal während der\nVegetationsperiode (Hauptnutzung bis spätestens 15.11.) zu\nmähen oder durch Hüteschafhaltung zu beweiden.",
+            "parent_source_refs": [
+              "a-supp-byh-0e0bb9d3dca2118c"
+            ]
+          },
+          "extraction": {
+            "method": "original_pdf_statement_review",
+            "confidence": "high"
+          },
+          "animal_types": [
+            "sheep"
+          ],
+          "animal_labels": [
+            "Schaf"
+          ],
+          "method": "Hüteschafhaltung"
+        },
+        {
+          "id": "fact-supp-byh-2018-b30-mow",
+          "kind": "action",
+          "subject": {
+            "id": "mowing",
+            "label": "Mähen",
+            "normalized": {
+              "version": "1",
+              "status": "decomposed",
+              "topic": "mowing",
+              "action": "mow"
+            }
+          },
+          "operator": "required",
+          "modality": "condition",
+          "context": "Jährliche Mahd oder Hüteschafhaltung",
+          "evidence": {
+            "source_refs": [
+              "a-supp-byh-03eccab0288f1651"
+            ],
+            "source_span": {
+              "start": 391,
+              "end": 557
+            },
+            "quote": " Die Grünlandflächen sind jährlich mind. einmal während der\nVegetationsperiode (Hauptnutzung bis spätestens 15.11.) zu\nmähen oder durch Hüteschafhaltung zu beweiden.",
+            "parent_source_refs": [
+              "a-supp-byh-0e0bb9d3dca2118c"
+            ]
+          },
+          "extraction": {
+            "method": "original_pdf_statement_review",
+            "confidence": "high"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "id": "rule-supp-byh-2018-b30-alternative",
+          "kind": "require",
+          "status": "curated",
+          "body": {
+            "op": "any",
+            "args": [
+              {
+                "op": "fact",
+                "fact_id": "fact-supp-byh-2018-b30-graze"
+              },
+              {
+                "op": "fact",
+                "fact_id": "fact-supp-byh-2018-b30-mow"
+              }
+            ]
+          },
+          "evidence": {
+            "source_refs": [
+              "a-supp-byh-03eccab0288f1651"
+            ],
+            "source_span": {
+              "start": 391,
+              "end": 557
+            },
+            "quote": " Die Grünlandflächen sind jährlich mind. einmal während der\nVegetationsperiode (Hauptnutzung bis spätestens 15.11.) zu\nmähen oder durch Hüteschafhaltung zu beweiden."
+          }
+        }
+      ],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 802,
+          "reason": "Gezielter Originalausschnitt für die Klassifikationsentscheidung. Die übrigen Einzelauflagen werden hier nicht als vollständig extrahierter Regelbaum ausgegeben."
+        }
+      ],
+      "coverage_note": "Die Klassifikationsaussagen referenzieren diesen Originalausschnitt. Zahlen, Fristen und Ausnahmen bleiben im Quellentext; keine vollständige Strukturierung der ergänzten Maßnahmenfassung behauptet."
+    },
+    "review": {
+      "status": "reviewed_context",
+      "method": "original_pdf_statement_review",
+      "reviewer": "ChatGPT",
+      "reviewed_at": "2026-10-20",
+      "reason": "Fassung und konkrete Textstelle wurden für die bezeichneten Klassifikationsfragen gelesen; weitere Vorschriften dieses Dokuments wurden nicht pauschal zugeteilt.",
+      "input_sha256": "69b3dd0cdd7ccb8ff5ae94ecab50124b80742bf0673cdd23e19229c62d70d586"
+    }
+  },
+  {
+    "id": "req-supp-byh-2018-b36",
+    "text": "B36 – Winterbegrünung mit Wildsaaten\n(wildtiergerechter\nZwischenfruchtanbau)\n– einzelflächenbezogen\n () Ansaat mit einer „Äsungs- und Deckungsmischung“\ngemäß der „Qualitätsblühmischungen Bayern“ (QBB) als\nwildtiergerechte Zwischenfrucht auf Ackerflächen bzw. in\nDauerkulturen.\n Die Aussaat muss bis spätestens 01.10. erfolgen.\n () Bis Vegetationsende muss ein für eine erosions- und\nnitratmindernde Wirkung ausreichender Pflanzenbestand\nvorhanden sein.\n Ab der Aussaat der Zwischenfrucht ist kein chemischer\nPflanzenschutz zur Behandlung der Zwischenfrucht zulässig.\n Die Beseitigung des aus der Zwischenfrucht/Untersaat ent-\nstandenen Aufwuchses darf nur mechanisch erfolgen.\n Sowohl Nutzung als auch Einarbeitung bzw. Mulchen des\nAufwuchses darf frühestens nach dem 15.02. des Folgejah-\nres erfolgen.",
+    "kind": "management",
+    "constraints": [],
+    "source_refs": [
+      "a-supp-byh-b449ac7ae07e8c7d"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 810,
+        "source_refs": [
+          "a-supp-byh-b449ac7ae07e8c7d"
+        ]
+      }
+    ],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 810,
+          "reason": "Gezielter Originalausschnitt für die Klassifikationsentscheidung. Die übrigen Einzelauflagen werden hier nicht als vollständig extrahierter Regelbaum ausgegeben."
+        }
+      ],
+      "coverage_note": "Die Klassifikationsaussagen referenzieren diesen Originalausschnitt. Zahlen, Fristen und Ausnahmen bleiben im Quellentext; keine vollständige Strukturierung der ergänzten Maßnahmenfassung behauptet."
+    },
+    "review": {
+      "status": "reviewed_context",
+      "method": "original_pdf_statement_review",
+      "reviewer": "ChatGPT",
+      "reviewed_at": "2026-10-20",
+      "reason": "Fassung und konkrete Textstelle wurden für die bezeichneten Klassifikationsfragen gelesen; weitere Vorschriften dieses Dokuments wurden nicht pauschal zugeteilt.",
+      "input_sha256": "d057b80024b008f94e0544f38030538ae371575aab87a18967b7fdd432584d0a"
+    }
+  },
+  {
+    "id": "req-supp-byh-2018-b40",
+    "text": "B40 – Erhalt artenreicher Grünlandbestände\n– einzelflächenbezogen\nZiel ist die Beibehaltung besonders nachhaltiger und standort-\nangepasster Verfahren der Bewirtschaftung von artenreichen\nDauergrünlandflächen, die mit einer Verbesserung des Schut-\nzes der Umwelt und der Erhaltung des natürlichen Lebensrau-\nmes einhergehen.\n () Gefördert wird die extensive Bewirtschaftung bestimmter\nDauergrünlandflächen durch Nachweis von jährlich mind.\nvier Kennarten.\n Die vier Kennarten müssen in der von der Landesanstalt für\nLandwirtschaft (LfL) erstellten Informationsschrift „Artenreiches\nGrünland“ enthalten sein. Die Teilnahme an einer entspre-\nchenden Schulung zur Artenbestimmung wird empfohlen.\n Die Hauptnutzung hat jährlich in der Vegetationsperiode bis\nspätestens 15.11. zu erfolgen.\n Die Förderfläche ist begrenzt auf max. 150 ha pro Betrieb.\n Förderfähig sind nur Wiesen, Mähweiden, Weiden, Hutungen\nund Sommerweiden für Wanderschafe (NC: 451-454, 460).\n Höhe der Zuwendung\n250 €/ha",
+    "kind": "management",
+    "constraints": [],
+    "source_refs": [
+      "a-supp-byh-25b213517c2401a0"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 992,
+        "source_refs": [
+          "a-supp-byh-25b213517c2401a0"
+        ]
+      }
+    ],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 992,
+          "reason": "Gezielter Originalausschnitt für die Klassifikationsentscheidung. Die übrigen Einzelauflagen werden hier nicht als vollständig extrahierter Regelbaum ausgegeben."
+        }
+      ],
+      "coverage_note": "Die Klassifikationsaussagen referenzieren diesen Originalausschnitt. Zahlen, Fristen und Ausnahmen bleiben im Quellentext; keine vollständige Strukturierung der ergänzten Maßnahmenfassung behauptet."
+    },
+    "review": {
+      "status": "reviewed_context",
+      "method": "original_pdf_statement_review",
+      "reviewer": "ChatGPT",
+      "reviewed_at": "2026-10-20",
+      "reason": "Fassung und konkrete Textstelle wurden für die bezeichneten Klassifikationsfragen gelesen; weitere Vorschriften dieses Dokuments wurden nicht pauschal zugeteilt.",
+      "input_sha256": "55baf564830ed1db03e4bfeda58dba217c59648f8c9921d910bfb1549852187a"
+    }
+  },
+  {
+    "id": "req-supp-byh-2018-b41",
+    "text": "B41 – Extensive Grünlandnutzung an Waldrändern\n– einzelflächenbezogen\nZiel ist die Schaffung von Lebensräumen für Wildtiere.\n () Nutzungsverbot (inkl. Mulchen) von Wiesen entlang von\nWaldrändern vor dem 01.07.\n Die Hauptnutzung hat jährlich in der Vegetationsperiode bis\nspätestens 15.11. zu erfolgen.\n Förderfähig sind Wechselgrünland, Wiesen und Mähweiden,\nauch soweit sie neu eingesät sind (NC: 428, 441, 451, 452),\ndie unmittelbar an Wald angrenzen. Für nicht unmittelbar an\nWald angrenzende Flächen kann das AELF Ausnahmen ge-\nnehmigen.\n Die Förderfläche ist begrenzt auf max. 3,00 ha pro Betrieb.\nDie Mindestgröße der beantragten Feldstücke muss grund-\nsätzlich 0,20 ha betragen.\n Höhe der Zuwendung\n250 €/ha",
+    "kind": "management",
+    "constraints": [],
+    "source_refs": [
+      "a-supp-byh-256ac804acb3e310"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 720,
+        "source_refs": [
+          "a-supp-byh-256ac804acb3e310"
+        ]
+      }
+    ],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 720,
+          "reason": "Gezielter Originalausschnitt für die Klassifikationsentscheidung. Die übrigen Einzelauflagen werden hier nicht als vollständig extrahierter Regelbaum ausgegeben."
+        }
+      ],
+      "coverage_note": "Die Klassifikationsaussagen referenzieren diesen Originalausschnitt. Zahlen, Fristen und Ausnahmen bleiben im Quellentext; keine vollständige Strukturierung der ergänzten Maßnahmenfassung behauptet."
+    },
+    "review": {
+      "status": "reviewed_context",
+      "method": "original_pdf_statement_review",
+      "reviewer": "ChatGPT",
+      "reviewed_at": "2026-10-20",
+      "reason": "Fassung und konkrete Textstelle wurden für die bezeichneten Klassifikationsfragen gelesen; weitere Vorschriften dieses Dokuments wurden nicht pauschal zugeteilt.",
+      "input_sha256": "ef0652beb929786e2a1d027a57a20ae973646e20ca680a5ed3ebc5b27b34db59"
+    }
+  },
+  {
+    "id": "req-supp-byh-2018-b47",
+    "text": "B47 – Jährlich wechselnde Blühflächen\n– einzelflächenbezogen\n () Förderfähig ist die Etablierung eines blütenreichen Be-\nstandes, der Wildtieren, Bienen oder Nützlingen als Wirts-,\nNahrungs- oder Schutzpflanzen dient, auf i. d. R. wechseln-\nden Ackerflächen.\n () Die Förderfläche ist jährlich neu mit speziellem Saatgut\ngemäß der „Qualitätsblühmischungen Bayern“ (QBB) einzu-\nsäen (vgl. Beratungshinweise LfL).\n Nach der Aussaat ist bis einschl. 01.09. weder ein Befahren,\nein Bearbeiten noch eine Nutzung zulässig (z. B. Futternut-\nzung, Verwertung in Biogasanlagen).",
+    "kind": "management",
+    "constraints": [],
+    "source_refs": [
+      "a-supp-byh-98aa801e0702fbd7"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 573,
+        "source_refs": [
+          "a-supp-byh-98aa801e0702fbd7"
+        ]
+      }
+    ],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 573,
+          "reason": "Gezielter Originalausschnitt für die Klassifikationsentscheidung. Die übrigen Einzelauflagen werden hier nicht als vollständig extrahierter Regelbaum ausgegeben."
+        }
+      ],
+      "coverage_note": "Die Klassifikationsaussagen referenzieren diesen Originalausschnitt. Zahlen, Fristen und Ausnahmen bleiben im Quellentext; keine vollständige Strukturierung der ergänzten Maßnahmenfassung behauptet."
+    },
+    "review": {
+      "status": "reviewed_context",
+      "method": "original_pdf_statement_review",
+      "reviewer": "ChatGPT",
+      "reviewed_at": "2026-10-20",
+      "reason": "Fassung und konkrete Textstelle wurden für die bezeichneten Klassifikationsfragen gelesen; weitere Vorschriften dieses Dokuments wurden nicht pauschal zugeteilt.",
+      "input_sha256": "43636c14e5124ade02b5543a938320636c1ad71fe94fb20bc146ec7e5856c0e6"
+    }
+  },
+  {
+    "id": "req-supp-byh-2018-b48",
+    "text": "B48 – Blühflächen an Waldrändern und in der Feldflur\n– einzelflächenbezogen\n () Förderfähig ist die Bereitstellung von im Verpflichtungs-\nzeitraum nicht wechselnden Ackerflächen für Blühflächen,\ndie Wildtieren, Bienen oder Nützlingen als Wirts-, Nahrungs-\noder Schutzpflanzen dienen.\n () Die Förderfläche ist im Frühjahr des ersten Verpflichtungs-\njahres mit speziellem Saatgut gemäß der „Qualitätsblühmi-\nschungen Bayern“ (QBB) einzusäen (vgl. Beratungshinweise\nLfL).\n Gelingt die Etablierung eines geeigneten Bestandes im Jahr der\nAussaat nicht, ist das AELF darüber zu informieren und die Flä-\nche spätestens im Frühjahr des Folgejahres neu zu bestellen.\n () Nach der Aussaat sind während des gesamten Verpflich-\ntungszeitraums weder ein Befahren, Bearbeiten noch eine\nNutzung (z. B. Futternutzung, Verwertung in Biogasanlagen)\nzulässig. Eine Nach- bzw. Neuansaat ist zur Vermeidung einer\nstarken Verunkrautung bzw. beim Auftreten von Problemun-\nkräutern und nach Zustimmung des zuständigen AELF erlaubt.",
+    "kind": "management",
+    "constraints": [],
+    "source_refs": [
+      "a-supp-byh-f45f785f003def4f"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 1014,
+        "source_refs": [
+          "a-supp-byh-f45f785f003def4f"
+        ]
+      }
+    ],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 1014,
+          "reason": "Gezielter Originalausschnitt für die Klassifikationsentscheidung. Die übrigen Einzelauflagen werden hier nicht als vollständig extrahierter Regelbaum ausgegeben."
+        }
+      ],
+      "coverage_note": "Die Klassifikationsaussagen referenzieren diesen Originalausschnitt. Zahlen, Fristen und Ausnahmen bleiben im Quellentext; keine vollständige Strukturierung der ergänzten Maßnahmenfassung behauptet."
+    },
+    "review": {
+      "status": "reviewed_context",
+      "method": "original_pdf_statement_review",
+      "reviewer": "ChatGPT",
+      "reviewed_at": "2026-10-20",
+      "reason": "Fassung und konkrete Textstelle wurden für die bezeichneten Klassifikationsfragen gelesen; weitere Vorschriften dieses Dokuments wurden nicht pauschal zugeteilt.",
+      "input_sha256": "e9bdd9096e9bf900834d07f3e587f279191029d435ff2e71a75b2cc9a86c4a38"
+    }
+  },
+  {
+    "id": "req-supp-byh-2018-b50silage",
+    "text": "B50 – Heumilch – Extensive Futtergewinnung\n– betriebszweigbezogen\n () Gefördert wird der Verzicht auf die Bereitung und den\nEinsatz von Silage im gesamten Betrieb.",
+    "kind": "management",
+    "constraints": [],
+    "source_refs": [
+      "a-supp-byh-0dfce9cf64f8b7ec"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 165,
+        "source_refs": [
+          "a-supp-byh-0dfce9cf64f8b7ec"
+        ]
+      }
+    ],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 165,
+          "reason": "Gezielter Originalausschnitt für die Klassifikationsentscheidung. Die übrigen Einzelauflagen werden hier nicht als vollständig extrahierter Regelbaum ausgegeben."
+        }
+      ],
+      "coverage_note": "Die Klassifikationsaussagen referenzieren diesen Originalausschnitt. Zahlen, Fristen und Ausnahmen bleiben im Quellentext; keine vollständige Strukturierung der ergänzten Maßnahmenfassung behauptet."
+    },
+    "review": {
+      "status": "reviewed_context",
+      "method": "original_pdf_statement_review",
+      "reviewer": "ChatGPT",
+      "reviewed_at": "2026-10-20",
+      "reason": "Fassung und konkrete Textstelle wurden für die bezeichneten Klassifikationsfragen gelesen; weitere Vorschriften dieses Dokuments wurden nicht pauschal zugeteilt.",
+      "input_sha256": "7eb45fa6cab5d44a7d9ff8955673fd731d2cc0794e3355d72bb16eb23d475dab"
+    }
+  },
+  {
+    "id": "req-supp-byh-2018-b50land",
+    "text": " Förderfähig sind Grünlandflächen (NC: 441, 451-453) sowie\nAckerfutter mit den NC: 421-428.\n Antragsberechtigt sind nur Milcherzeuger (Nachweis Milch-\ngeldabrechnung bzw. Registrierung als direktvermarktender\nMilcherzeuger bei der zuständigen Behörde, i. d. R. Kreis-\nverwaltungsbehörde und Nachweis der Einhaltung der Milch-\ngüteverordnung).",
+    "kind": "management",
+    "constraints": [],
+    "source_refs": [
+      "a-supp-byh-2fb9b8279b0a7f5c"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 344,
+        "source_refs": [
+          "a-supp-byh-2fb9b8279b0a7f5c"
+        ]
+      }
+    ],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [
+        {
+          "id": "fact-supp-byh-context-068959a503455046",
+          "kind": "category",
+          "subject": {
+            "id": "context_068959a503455046",
+            "label": "Förderfähige Grünlandflächen",
+            "normalized": {
+              "version": "1",
+              "status": "grouped",
+              "topic": "land_use"
+            }
+          },
+          "operator": "eq",
+          "modality": "definition",
+          "context": "Förderfähige Grünlandflächen",
+          "value": "Förderfähige Grünlandflächen",
+          "evidence": {
+            "source_refs": [
+              "a-supp-byh-2fb9b8279b0a7f5c"
+            ],
+            "source_span": {
+              "start": 0,
+              "end": 59
+            },
+            "quote": " Förderfähig sind Grünlandflächen (NC: 441, 451-453) sowie"
+          },
+          "extraction": {
+            "method": "original_pdf_statement_review",
+            "confidence": "high"
+          }
+        },
+        {
+          "id": "fact-supp-byh-supp-byh-2018-b50-arable",
+          "kind": "category",
+          "subject": {
+            "id": "supp_byh_2018_b50_arable",
+            "label": "Förderfähiges Ackerfutter",
+            "normalized": {
+              "version": "1",
+              "status": "grouped",
+              "topic": "land_use"
+            }
+          },
+          "operator": "eq",
+          "modality": "definition",
+          "context": "Förderfähiges Ackerfutter",
+          "value": "Förderfähiges Ackerfutter",
+          "evidence": {
+            "source_refs": [
+              "a-supp-byh-2fb9b8279b0a7f5c"
+            ],
+            "source_span": {
+              "start": 60,
+              "end": 92
+            },
+            "quote": "Ackerfutter mit den NC: 421-428."
+          },
+          "extraction": {
+            "method": "original_pdf_statement_review",
+            "confidence": "high"
+          }
+        }
+      ],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 344,
+          "reason": "Gezielter Originalausschnitt für die Klassifikationsentscheidung. Die übrigen Einzelauflagen werden hier nicht als vollständig extrahierter Regelbaum ausgegeben."
+        }
+      ],
+      "coverage_note": "Die Klassifikationsaussagen referenzieren diesen Originalausschnitt. Zahlen, Fristen und Ausnahmen bleiben im Quellentext; keine vollständige Strukturierung der ergänzten Maßnahmenfassung behauptet."
+    },
+    "review": {
+      "status": "reviewed_context",
+      "method": "original_pdf_statement_review",
+      "reviewer": "ChatGPT",
+      "reviewed_at": "2026-10-20",
+      "reason": "Fassung und konkrete Textstelle wurden für die bezeichneten Klassifikationsfragen gelesen; weitere Vorschriften dieses Dokuments wurden nicht pauschal zugeteilt.",
+      "input_sha256": "7264ebcebc5ba5ce1839309b04b7f0c4d2bfa83a1af0afb3853c21684333d791"
+    }
+  },
+  {
+    "id": "req-supp-byh-2018-b51",
+    "text": "B51 – Mahd von Steilhangwiesen\n– einzelflächenbezogen\n () Gefördert wird die jährliche Mähnutzung während der\nVegetationsperiode (Hauptnutzung bis 15.11.), sodass der\nangestrebte Schutz vor Erosion gesichert ist.\n Eine Beweidung des letzten Aufwuchses in Form einer\nNachweide ist zulässig, soweit keine Erosionsgefahr besteht.\n Die Ermittlung der Flächenanteile in der jeweiligen Hangnei-\ngungsstufe erfolgt über den digitalen Hangneigungslayer am\nAELF.\n Förderfähig sind Wiesen und Mähweiden (NC: 451, 452).",
+    "kind": "management",
+    "constraints": [],
+    "source_refs": [
+      "a-supp-byh-95c131940a5018b3"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 513,
+        "source_refs": [
+          "a-supp-byh-95c131940a5018b3"
+        ]
+      }
+    ],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 513,
+          "reason": "Gezielter Originalausschnitt für die Klassifikationsentscheidung. Die übrigen Einzelauflagen werden hier nicht als vollständig extrahierter Regelbaum ausgegeben."
+        }
+      ],
+      "coverage_note": "Die Klassifikationsaussagen referenzieren diesen Originalausschnitt. Zahlen, Fristen und Ausnahmen bleiben im Quellentext; keine vollständige Strukturierung der ergänzten Maßnahmenfassung behauptet."
+    },
+    "review": {
+      "status": "reviewed_context",
+      "method": "original_pdf_statement_review",
+      "reviewer": "ChatGPT",
+      "reviewed_at": "2026-10-20",
+      "reason": "Fassung und konkrete Textstelle wurden für die bezeichneten Klassifikationsfragen gelesen; weitere Vorschriften dieses Dokuments wurden nicht pauschal zugeteilt.",
+      "input_sha256": "b304fae236619567ff8f1b1172baa18e11ac730e3606cf649e27847a854bb93d"
+    }
+  },
+  {
+    "id": "req-supp-byh-2018-b59",
+    "text": "B59 – Flächenbereitstellung zur dauerhaften Anlage von\nStruktur- und Landschaftselementen – einzelflächenbezogen\n () Gefördert wird die Bereitstellung ldw. genutzter Fläche\n(LF) für neuangelegte Struktur- und Landschaftselemente,\ndie gemäß § 8 Abs. 1 der Agrarzahlungen-Verpflichtungen-\nverordnung dem Cross Compliance -Beseitigungsverbot un-\nterliegen (vgl. Nr. 5.1 des Merkblattes „Anleitung zum Ausfül-\nlen des FNN\" bei der Mehrfachantragstellung). Der förderfä-\nhige Flächenumfang ergibt sich aus dem Flächenumfang des\nneuangelegten Struktur- oder Landschaftselementes.\n\n (K) Fördervoraussetzung ist die Anlage von Struktur- und\nLandschaftselementen im Rahmen der von der Ländlichen\nEntwicklung geförderten Investitionsmaßnahme B59. Infor-\nmationen zu der Investitionsmaßnahme B59 erteilt das zu-\nständige Amt für Ländliche Entwicklung (ALE).\n Bis zum Ende des Antragszeitraums ist der Bewilligungsbe-\nscheid des ALE für die Investitionsmaßnahme B59 vorzulegen.\n Das angelegte Struktur- oder Landschaftselement ist zu\ndigitalisieren und ab dahin im FNN entsprechend anzugeben.\n Das neu angelegte Struktur- und Landschaftselement kann\nnur einmal an der Maßnahme B59 teilnehmen.\n Höhe der Förderung:\n25 €/ar bereitgestellter Fläche",
+    "kind": "management",
+    "constraints": [],
+    "source_refs": [
+      "a-supp-byh-d112f7e6f357d32d",
+      "a-supp-byh-14f4557626469e53"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 575,
+        "source_refs": [
+          "a-supp-byh-d112f7e6f357d32d"
+        ]
+      },
+      {
+        "start": 577,
+        "end": 1240,
+        "source_refs": [
+          "a-supp-byh-14f4557626469e53"
+        ]
+      }
+    ],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 1240,
+          "reason": "Gezielter Originalausschnitt für die Klassifikationsentscheidung. Die übrigen Einzelauflagen werden hier nicht als vollständig extrahierter Regelbaum ausgegeben."
+        }
+      ],
+      "coverage_note": "Die Klassifikationsaussagen referenzieren diesen Originalausschnitt. Zahlen, Fristen und Ausnahmen bleiben im Quellentext; keine vollständige Strukturierung der ergänzten Maßnahmenfassung behauptet."
+    },
+    "review": {
+      "status": "reviewed_context",
+      "method": "original_pdf_statement_review",
+      "reviewer": "ChatGPT",
+      "reviewed_at": "2026-10-20",
+      "reason": "Fassung und konkrete Textstelle wurden für die bezeichneten Klassifikationsfragen gelesen; weitere Vorschriften dieses Dokuments wurden nicht pauschal zugeteilt.",
+      "input_sha256": "e949e854d88259ce8df19386b4e23b45768e540fe4194619713f54ee8967fe1c"
+    }
+  },
+  {
+    "id": "req-supp-byh-2022-b19",
+    "text": "B19, B20 – Extensive Grünlandnutzung für Raufutterfresser\n– betriebszweigbezogen\nBewirtschaftung der gesamten Dauergrünlandfläche (NC 057,\n441-443, 451-460, 546, 567, 592, 994) des Betriebs entspre\nchend den nachfolgenden Auflagen (gilt auch für Flächen mit\nSperrcodes B02 (vgl. Abschnitt A 7b), B03 (vgl. Abschnitt A 5b)\nbzw. für Flächen, die außerhalb Bayerns liegen und somit nicht\nförderfähig sind):\n•\n(🞸) Verzicht auf Mineraldünger, mit Ausnahme einer Kal\nkung und - im Falle eines nachgewiesenen Bedarfs - der im\nökologischen Landbau zugelassenen mineralischen Ergän\nzungsdünger. Nähere Informationen hierzu erteilt das zustän\ndige AELF.\n•\n(🞸) B19 – Maximaler Viehbesatz von 1,00 GV/ha HFF im\ngesamten Betrieb. Dabei darf insgesamt nur der Wirt\nschaftsdünger ausgebracht werden, der einem Viehbesatz\nvon max. 1,00 GV/ha LF entspricht.\n•\n(🞸) B20 – Maximaler Viehbesatz von 1,40 GV/ha HFF im\ngesamten Betrieb. Dabei darf insgesamt nur der Wirt\nschaftsdünger ausgebracht werden, der einem Viehbesatz\nvon max. 1,40 GV/ha LF entspricht.\n•\nVerzicht auf flächendeckenden chemischen Pflanzen\nschutz (AELF kann im Ausnahmefall den flächigen Einsatz\ngenehmigen).\n•\nIn jedem Kalenderjahr im Verpflichtungszeitraum muss ein\nMindestbesatz an Raufutterfressern (Durchschnittsbe\nstand) im Betrieb von 0,3 RGV/ha Hauptfutterfläche (HFF:\ngemäß jährliche Definition im Betriebsdatenblatt des MFA)\neingehalten werden.\n•\nKeine wendende oder lockernde Bodenbearbeitung zur\nGrünlanderneuerung; bei stark verunkrauteten Teilflächen\nbesteht die Möglichkeit zur pfluglosen Grünlanderneuerung.\nHierzu ist für den Einzelfall eine Begutachtung und Genehmi\ngung des zuständigen AELF vor der Grünlanderneuerung er\nforderlich. Auf den betreffenden Flächen wird im Jahr der\nWiederansaat keine Zuwendung gewährt.\n•\nDie Hauptnutzung hat jährlich in der Vegetationsperiode bis\nspätestens 15.11. zu erfolgen.\n•\nFörderfähig sind Wiesen, Mähweiden, Weiden, auch soweit\nsie neu eingesät sind, sowie Hutungen, Sommerweiden für\nWanderschafe, anerkannte Almen und Alpen (NC 441-443,\n451-455, 460). Streuwiesen sind von der Zuwendung ausge\nschlossen.\n•\nUnter Einhaltung aller mit der Maßnahme verbundenen Ver\npflichtungen und Auflagen können in marginalem Umfang\nstreifenförmig Bejagungsschneisen/Blühstreifen (max. 20 %\ndes Schlags) auf Ackerfutterflächen angelegt werden, ohne\ndies gesondert als eigenen Schlag auszuweisen. Die Strei\nfen/ Schneisen sind zu begrünen bzw. der Selbstbegrünung\nzu überlassen, und entweder abzuernten oder aus der Erzeu\ngung zu nehmen und jährlich zu pflegen (z. B. mulchen).\nWerden die Schneisen aus der Erzeugung genommen, unter\nliegen sie nicht den GLÖZ 4-Vorgaben im Rahmen der\nCross-Compliance (CC-Broschüre Nr. II. 3.).\n•\nHöhe der Zuwendung:\nbis max. 1,00 GV/ha HFF (B19)\n220 €/ha\n(🞸) Verpflichtung (vgl. Abschnitt A 1 bzw. 7b) | (K) Förderkriterium (vgl. Abschnitt A 1)\nhttp://www.stmelf.bayern.de/Foerderwegweiser\nbei Almen/Alpen (NC 455)\n80 €/ha\nbis max. 1,40 GV/ha HFF (B20)\n169 €/ha\nbei Almen/Alpen (NC 455)\n80 €/ha",
+    "kind": "management",
+    "constraints": [],
+    "source_refs": [
+      "a-supp-byh-43b365dc5f3dbeb1"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 3020,
+        "source_refs": [
+          "a-supp-byh-43b365dc5f3dbeb1"
+        ]
+      }
+    ],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 3020,
+          "reason": "Gezielter Originalausschnitt für die Klassifikationsentscheidung. Die übrigen Einzelauflagen werden hier nicht als vollständig extrahierter Regelbaum ausgegeben."
+        }
+      ],
+      "coverage_note": "Die Klassifikationsaussagen referenzieren diesen Originalausschnitt. Zahlen, Fristen und Ausnahmen bleiben im Quellentext; keine vollständige Strukturierung der ergänzten Maßnahmenfassung behauptet."
+    },
+    "review": {
+      "status": "reviewed_context",
+      "method": "original_pdf_statement_review",
+      "reviewer": "ChatGPT",
+      "reviewed_at": "2026-10-20",
+      "reason": "Fassung und konkrete Textstelle wurden für die bezeichneten Klassifikationsfragen gelesen; weitere Vorschriften dieses Dokuments wurden nicht pauschal zugeteilt.",
+      "input_sha256": "6a3dbbbb7e7f7a5cd4fb469ff564571902c65d3c62f91e7efd42c7e8b3483f7d"
+    }
+  },
+  {
+    "id": "req-supp-byh-2022-b43",
+    "text": "B43 – Vielfältige Fruchtfolge mit blühenden Kulturen\n– betriebszweigbezogen\nB44 – Vielfältige Fruchtfolge mit Eiweißpfl. (Leguminosen)\n– betriebszweigbezogen\nB45 – Vielfältige Fruchtfolge mit großkörnigen Leguminosen\n– betriebszweigbezogen\nB46 – Vielfältige Fruchtfolge mit alten Kulturarten\n– betriebszweigbezogen\nBewirtschaftung der gesamten Ackerfläche (maßgebliche NC er\ngeben sich aus den Angaben im Betriebsdatenblatt des FNN un\nter dem Überbegriff „Kulturlandschaftsprogramm“ in der Zeile\n„Ackerfläche“) des Betriebs entsprechend den nachfolgenden\nAuflagen (gilt auch für Flächen mit Sperrcodes B02 (vgl. Ab\nschnitt A 7b), B03 (vgl. Abschnitt A 5b) bzw. für Flächen, die au\nßerhalb Bayerns liegen und somit nicht förderfähig sind):\n•\n(🞸) Anbau von mind. fünf verschiedenen Hauptfruchtar\nten im Betrieb in jedem Verpflichtungsjahr.\n•\n(🞸) Der jährliche Anbauumfang einer Hauptfruchtart muss\nmind. 10,00 % der Ackerfläche betragen und darf 30,00 %\nder Ackerfläche nicht überschreiten. Abweichend davon ist\nnur bei Ackerfutter mit den NC 421-425 ein jährlicher Anbau\numfang von jeweils max. 40,00 % der Ackerfläche zulässig.\nStand: Dezember 2021 | 11\n\n(🞸) B43 – Blühende Kulturen müssen jährlich auf mind.\n30,00 % der Ackerfläche angebaut werden.\n•",
+    "kind": "management",
+    "constraints": [],
+    "source_refs": [
+      "a-supp-byh-d3e5d87bfd6507ec",
+      "a-supp-byh-23bf578002812c05"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 1153,
+        "source_refs": [
+          "a-supp-byh-d3e5d87bfd6507ec"
+        ]
+      },
+      {
+        "start": 1155,
+        "end": 1251,
+        "source_refs": [
+          "a-supp-byh-23bf578002812c05"
+        ]
+      }
+    ],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 1251,
+          "reason": "Gezielter Originalausschnitt für die Klassifikationsentscheidung. Die übrigen Einzelauflagen werden hier nicht als vollständig extrahierter Regelbaum ausgegeben."
+        }
+      ],
+      "coverage_note": "Die Klassifikationsaussagen referenzieren diesen Originalausschnitt. Zahlen, Fristen und Ausnahmen bleiben im Quellentext; keine vollständige Strukturierung der ergänzten Maßnahmenfassung behauptet."
+    },
+    "review": {
+      "status": "reviewed_context",
+      "method": "original_pdf_statement_review",
+      "reviewer": "ChatGPT",
+      "reviewed_at": "2026-10-20",
+      "reason": "Fassung und konkrete Textstelle wurden für die bezeichneten Klassifikationsfragen gelesen; weitere Vorschriften dieses Dokuments wurden nicht pauschal zugeteilt.",
+      "input_sha256": "e9682ef613e8242a67d1eec76cff8bd96b6f0c309aa0f1495b1e42b443660f19"
+    }
+  },
+  {
+    "id": "req-supp-byh-2022-b63",
+    "text": "B63 – Trichogramma-Einsatz im Mais\n– betriebszweigbezogen\n•\n(🞸) Förderfähig ist der Einsatz von Trichogramma zur Be\nkämpfung des Maiszünslers mit der erforderlichen Aufwand\nmenge auf alle jährlich im gesamten Betrieb mit Mais an\ngebauten Flächen. Die Erforderliche Mindest-Aufwand\nmenge beträgt 200.000 Nützlinge pro ha. Diese sind zu er\nbringen entweder durch 50 Trichogramma-Rähmchen/ha\noder 100 Trichogramma Kugeln/Kapseln pro ha.\n•\nDie Förderfläche entspricht der gesamten jährlich mit Mais\nangebauten Flächen (NC 171, 411, 412) in Bayern.\n•\nEine Kopie der Rechnungsbelege für die Trichogramma sind\njährlich bis zum 15.11. am AELF einzureichen.\n•\nUnter Einhaltung aller mit der Maßnahme verbundenen Ver\npflichtungen und Auflagen können in marginalem Umfang\nstreifenförmig Bejagungsschneisen/Blühstreifen (max. 20 %\ndes Schlags) auf den Flächen angelegt werden, ohne dies\ngesondert als eigenen Schlag auszuweisen. Die Strei\nfen/Schneisen sind zu begrünen bzw. der Selbstbegrünung\nzu überlassen, und entweder abzuernten oder aus der Erzeu\ngung zu nehmen und jährlich zu pflegen (z. B. mulchen).\nWerden die Schneisen aus der Erzeugung genommen, unter\nliegen sie nicht den GLÖZ 4-Vorgaben im Rahmen der\nCross-Compliance (CC-Broschüre Nr. II. 3.).\n•\nHöhe der Zuwendung:\n50 €/ha",
+    "kind": "management",
+    "constraints": [],
+    "source_refs": [
+      "a-supp-byh-b2d71cc2b6061dee"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 1276,
+        "source_refs": [
+          "a-supp-byh-b2d71cc2b6061dee"
+        ]
+      }
+    ],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 1276,
+          "reason": "Gezielter Originalausschnitt für die Klassifikationsentscheidung. Die übrigen Einzelauflagen werden hier nicht als vollständig extrahierter Regelbaum ausgegeben."
+        }
+      ],
+      "coverage_note": "Die Klassifikationsaussagen referenzieren diesen Originalausschnitt. Zahlen, Fristen und Ausnahmen bleiben im Quellentext; keine vollständige Strukturierung der ergänzten Maßnahmenfassung behauptet."
+    },
+    "review": {
+      "status": "reviewed_context",
+      "method": "original_pdf_statement_review",
+      "reviewer": "ChatGPT",
+      "reviewed_at": "2026-10-20",
+      "reason": "Fassung und konkrete Textstelle wurden für die bezeichneten Klassifikationsfragen gelesen; weitere Vorschriften dieses Dokuments wurden nicht pauschal zugeteilt.",
+      "input_sha256": "e83948bc1142b9e785409355fd5365226fc5414ce4a6cadd15db8c81e6235e06"
+    }
+  },
+  {
+    "id": "req-supp-byh-2012-2016-g20",
+    "text": "2.0 Umwandlung von Ackerland in Wiesen – G20\n• () Flächen, die in den beiden Vorjahren des ersten Ver-\npflichtungsjahres in der Hauptnutzung als Ackerflächen be-\nwirtschaftet wurden, sind als Wiese oder Mähweide neu ein-\nzusäen und während des gesamten Verpflichtungszeitraums\nin dieser Form zu nutzen. Dabei muss bereits ab dem ersten\nVerpflichtungsjahr eine Hauptnutzung als Wiese oder Mäh-\nweide vorliegen.\n• Die Grundleistung ist zeitlich auf den ersten Verpflichtungs-\nzeitraum der Grünlandeinsaat begrenzt.\n• Bei Teilnahme an dieser Maßnahme gilt ein generelles Dau-\nergrünlandumbruchverbot (NC: 441, 451 – 460, 546, 567,\n592, 994) für den gesamten Betrieb.\n• Die eingesäten Flächen zählen im Rahmen der Cross Com-\npliance-Regelungen als Ackernutzung und erhalten auch\nnach Ablauf des fünfjährigen Verpflichtungszeitraums keinen\nDauergrünlandstatus.\n• Kombinierbar mit der Grundleistung 2.1 – G21 bis G25, nicht\nmit G29, E22 bis E25 und E29.\n• Förderfähig ist Grünlandeinsaat (NC: 441).\n• Höhe der Förderung:\njährlich 400 €/ha",
+    "kind": "management",
+    "constraints": [],
+    "source_refs": [
+      "a-supp-byh-08f4bfd777e70e16"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 1033,
+        "source_refs": [
+          "a-supp-byh-08f4bfd777e70e16"
+        ]
+      }
+    ],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 1033,
+          "reason": "Gezielter Originalausschnitt für die Klassifikationsentscheidung. Die übrigen Einzelauflagen werden hier nicht als vollständig extrahierter Regelbaum ausgegeben."
+        }
+      ],
+      "coverage_note": "Die Klassifikationsaussagen referenzieren diesen Originalausschnitt. Zahlen, Fristen und Ausnahmen bleiben im Quellentext; keine vollständige Strukturierung der ergänzten Maßnahmenfassung behauptet."
+    },
+    "review": {
+      "status": "reviewed_context",
+      "method": "original_pdf_statement_review",
+      "reviewer": "ChatGPT",
+      "reviewed_at": "2026-10-20",
+      "reason": "Fassung und konkrete Textstelle wurden für die bezeichneten Klassifikationsfragen gelesen; weitere Vorschriften dieses Dokuments wurden nicht pauschal zugeteilt.",
+      "input_sha256": "1a327971c3b61371a05333336e1b648a99d035c68620344c8ca8adc4c10dd805"
+    }
+  },
+  {
+    "id": "req-supp-byh-2012-2016-g30",
+    "text": "3.0 Umwandlung von Ackerland in Weiden – G30\n• () Flächen, die in den beiden Vorjahren des ersten Ver-\npflichtungsjahres in der Hauptnutzung als Ackerflächen be-\nwirtschaftet wurden, sind als Weide oder Mähweide neu ein-\nzusäen und während des gesamten Verpflichtungszeitraums\nin dieser Form zu nutzen. Dabei muss bereits ab dem ersten\nVerpflichtungsjahr eine Hauptnutzung als Weide oder Mäh-\nweide vorliegen.\n• Die Grundleistung ist zeitlich auf den ersten Verpflichtungs-\nzeitraum der Grünlandeinsaat begrenzt.\n• Bei Teilnahme an dieser Maßnahme gilt ein generelles Dau-\nergrünlandumbruchverbot (NC: 441, 451 – 460, 546, 567,\n592, 994) für den gesamten Betrieb.\n• Die eingesäten Flächen zählen im Rahmen der Cross Com-\npliance-Regelungen als Ackernutzung und erhalten auch\nnach Ablauf des fünfjährigen Verpflichtungszeitraums keinen\nDauergrünlandstatus.\n• Kombinierbar mit der Grundleistung 3.1 – G31, nicht mit der\nGrundleistung 3.2 – G32.\n• Förderfähig ist Grünlandeinsaat (NC: 441).\n• Höhe der Förderung:\njährlich 400 €/ha",
+    "kind": "management",
+    "constraints": [],
+    "source_refs": [
+      "a-supp-byh-c63278323846faf4"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 1028,
+        "source_refs": [
+          "a-supp-byh-c63278323846faf4"
+        ]
+      }
+    ],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 1028,
+          "reason": "Gezielter Originalausschnitt für die Klassifikationsentscheidung. Die übrigen Einzelauflagen werden hier nicht als vollständig extrahierter Regelbaum ausgegeben."
+        }
+      ],
+      "coverage_note": "Die Klassifikationsaussagen referenzieren diesen Originalausschnitt. Zahlen, Fristen und Ausnahmen bleiben im Quellentext; keine vollständige Strukturierung der ergänzten Maßnahmenfassung behauptet."
+    },
+    "review": {
+      "status": "reviewed_context",
+      "method": "original_pdf_statement_review",
+      "reviewer": "ChatGPT",
+      "reviewed_at": "2026-10-20",
+      "reason": "Fassung und konkrete Textstelle wurden für die bezeichneten Klassifikationsfragen gelesen; weitere Vorschriften dieses Dokuments wurden nicht pauschal zugeteilt.",
+      "input_sha256": "8d79c27fa2e214d202b6503ed2ff2b2e61320170e43a3b7827232cc32a958e29"
+    }
+  },
+  {
+    "id": "req-supp-byh-2012-2016-g31",
+    "text": "3.1 \u0007Extensive Weidenutzung naturschutzfachlich wertvoller\nLebensräume\nA) () Beweidung durch Schafe, Ziegen, Rinder oder Pfer-\nde – G31\n• Während der Beweidung vom 01.03. – 31.10. darf auf den in\ndie Förderung einbezogenen Flächen weder Grund- noch\nKraftfutter zugefüttert werden (in Notzeiten wie z. B. bei extre-\nmer Trockenheit ist eine Zufütterung nur zulässig nach Ab-\nstimmung mit der UNB und Meldung an das AELF). Die Ein-\nlagerung von Heu für Notzeiten ist ohne Abstimmung mög-\nlich. Das Anlocken der Tiere mit einer geringen Menge an\nFuttermitteln (z. B. für veterinärärztliche Zwecke oder zur Er-\nleichterung der Hirtenarbeit) ist keine Zufütterung in o. g.\nSinn. Ebenso fällt die Gabe von notwendigen Mineralien\n(z. B. Salzleckstein) nicht unter das Zufütterungsverbot.\n• Förderfähig sind die NC: 441, 452, 453, 454, 460, 958.\n• Höhe der Förderung:\n270 €/ha",
+    "kind": "management",
+    "constraints": [],
+    "source_refs": [
+      "a-supp-byh-be0a18d0998f0fd8"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 869,
+        "source_refs": [
+          "a-supp-byh-be0a18d0998f0fd8"
+        ]
+      }
+    ],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 869,
+          "reason": "Gezielter Originalausschnitt für die Klassifikationsentscheidung. Die übrigen Einzelauflagen werden hier nicht als vollständig extrahierter Regelbaum ausgegeben."
+        }
+      ],
+      "coverage_note": "Die Klassifikationsaussagen referenzieren diesen Originalausschnitt. Zahlen, Fristen und Ausnahmen bleiben im Quellentext; keine vollständige Strukturierung der ergänzten Maßnahmenfassung behauptet."
+    },
+    "review": {
+      "status": "reviewed_context",
+      "method": "original_pdf_statement_review",
+      "reviewer": "ChatGPT",
+      "reviewed_at": "2026-10-20",
+      "reason": "Fassung und konkrete Textstelle wurden für die bezeichneten Klassifikationsfragen gelesen; weitere Vorschriften dieses Dokuments wurden nicht pauschal zugeteilt.",
+      "input_sha256": "91fd5e061812279fe8b1889c859b32639ba933bb2d0df63057d480b672143b81"
+    }
+  },
+  {
+    "id": "req-supp-byh-2012-2016-zc",
+    "text": "0.3 \u0007Naturschonende standortspezifische Bewirtschaftungs-\nmaßnahmen\n• Kombinierbar nur mit den Grundleistungen 1.1 – G11 (nur\nFlächeneigenschaften – 0.3 Nr. 2 - zulässig) und 1.2 A – G12.\n• () Die Erschwerniskriterien, die speziellen Auflagen/Ver-\npflichtungen und die Erschwernisstufe der einzubeziehenden\nFläche(n) werden im Bewertungsblatt der Unteren Natur-\nschutzbehörde (UNB) festgelegt (Bestandteil des Antrags).",
+    "kind": "management",
+    "constraints": [],
+    "source_refs": [
+      "a-supp-byh-b1e9392533767da7"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 420,
+        "source_refs": [
+          "a-supp-byh-b1e9392533767da7"
+        ]
+      }
+    ],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 420,
+          "reason": "Gezielter Originalausschnitt für die Klassifikationsentscheidung. Die übrigen Einzelauflagen werden hier nicht als vollständig extrahierter Regelbaum ausgegeben."
+        }
+      ],
+      "coverage_note": "Die Klassifikationsaussagen referenzieren diesen Originalausschnitt. Zahlen, Fristen und Ausnahmen bleiben im Quellentext; keine vollständige Strukturierung der ergänzten Maßnahmenfassung behauptet."
+    },
+    "review": {
+      "status": "reviewed_context",
+      "method": "original_pdf_statement_review",
+      "reviewer": "ChatGPT",
+      "reviewed_at": "2026-10-20",
+      "reason": "Fassung und konkrete Textstelle wurden für die bezeichneten Klassifikationsfragen gelesen; weitere Vorschriften dieses Dokuments wurden nicht pauschal zugeteilt.",
+      "input_sha256": "d88451aad5a8f69503147c31510580cb84fe84e813500db5d27ed583173419d3"
+    }
+  },
+  {
+    "id": "req-supp-byh-2012-2016-ze",
+    "text": "0.3 \u0007Naturschonende standortspezifische Bewirtschaftungs-\nmaßnahmen\n• Nur in Kombination mit der Grundleistung 3.0 – G30 sowie\nmit der Grundleistung 3.1 A – G31 möglich.\n• Die Erschwerniskriterien müssen sich auf den überwiegenden\nTeil (über 50 %) der Fläche beziehen.\n• () Die Erschwerniskriterien, die speziellen Auflagen/Ver-\npflichtungen und die Erschwernisstufe der einzubeziehenden\nFläche(n) werden im Bewertungsblatt der UNB festgelegt\n(Bestandteil des Antrags).",
+    "kind": "management",
+    "constraints": [],
+    "source_refs": [
+      "a-supp-byh-310e1d1d30f00f37"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 470,
+        "source_refs": [
+          "a-supp-byh-310e1d1d30f00f37"
+        ]
+      }
+    ],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 470,
+          "reason": "Gezielter Originalausschnitt für die Klassifikationsentscheidung. Die übrigen Einzelauflagen werden hier nicht als vollständig extrahierter Regelbaum ausgegeben."
+        }
+      ],
+      "coverage_note": "Die Klassifikationsaussagen referenzieren diesen Originalausschnitt. Zahlen, Fristen und Ausnahmen bleiben im Quellentext; keine vollständige Strukturierung der ergänzten Maßnahmenfassung behauptet."
+    },
+    "review": {
+      "status": "reviewed_context",
+      "method": "original_pdf_statement_review",
+      "reviewer": "ChatGPT",
+      "reviewed_at": "2026-10-20",
+      "reason": "Fassung und konkrete Textstelle wurden für die bezeichneten Klassifikationsfragen gelesen; weitere Vorschriften dieses Dokuments wurden nicht pauschal zugeteilt.",
+      "input_sha256": "895089a72d6fdd0e067a939293812ddcec9c1d7616c980dbfcec666842fc76c9"
+    }
+  },
+  {
+    "id": "req-supp-byh-2012-2016-zw",
+    "text": "0.3 \u0007Naturschonende standortspezifische Bewirtschaftungs-\nmaßnahmen\n• Kombinierbar nur mit der Grundleistung 2.0 – G20, der\nGrundleistung 2.1 – G21 bis G25 und G29 in den Wiesenle-\nbensräumen A bis F sowie mit der Grundleistung 2.1 – E22\nbis E25 in den Wiesenlebensräumen C und E sowie Grund-\nleistung 2.1 – E29 im Wiesenlebensraum C.\n• Die Erschwerniskriterien müssen sich auf den überwiegenden\nTeil (über 50 %) der Fläche beziehen.\n• () Die Erschwerniskriterien, die speziellen Auflagen/Ver-\npflichtungen und die Erschwernisstufe der einzubeziehenden\nFläche(n) werden im Bewertungsblatt der UNB festgelegt\n(Bestandteil des Antrags).",
+    "kind": "management",
+    "constraints": [],
+    "source_refs": [
+      "a-supp-byh-53c5d8af516977d4"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 635,
+        "source_refs": [
+          "a-supp-byh-53c5d8af516977d4"
+        ]
+      }
+    ],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 635,
+          "reason": "Gezielter Originalausschnitt für die Klassifikationsentscheidung. Die übrigen Einzelauflagen werden hier nicht als vollständig extrahierter Regelbaum ausgegeben."
+        }
+      ],
+      "coverage_note": "Die Klassifikationsaussagen referenzieren diesen Originalausschnitt. Zahlen, Fristen und Ausnahmen bleiben im Quellentext; keine vollständige Strukturierung der ergänzten Maßnahmenfassung behauptet."
+    },
+    "review": {
+      "status": "reviewed_context",
+      "method": "original_pdf_statement_review",
+      "reviewer": "ChatGPT",
+      "reviewed_at": "2026-10-20",
+      "reason": "Fassung und konkrete Textstelle wurden für die bezeichneten Klassifikationsfragen gelesen; weitere Vorschriften dieses Dokuments wurden nicht pauschal zugeteilt.",
+      "input_sha256": "f600ee65ff5d01291b6c02d368476b43779addd0db6d2b12a731a633620afe9b"
+    }
+  },
+  {
+    "id": "req-supp-byh-2012-2016-g41-g43",
+    "text": "4.1 \u0007Förderung ökologisch wertvoller Teiche mit Verlan-\ndungszone – G41, G42, G43\nErhaltung, Entwicklung oder Verbesserung ökologisch wertvol-\nler Teiche mit Verlandungszone.\n• () Der Besatz von Fischen ist nur insoweit zulässig, als er\nzur Erreichung der Naturschutzziele notwendig ist.\n• () Die Verlandungszone ist zu erhalten.\n• Die Mahd von Röhricht ist vor dem 01.03. und nach dem\n30.09. eines Jahres zulässig.\n• Abfischen mindestens in jedem 2. Jahr, sofern es zur Errei-\nchung des naturschutzfachlichen Ziels notwendig ist. Der Ter-\nmin ist dem zuständigen AELF mindestens 5 Tage vorher an-\nzuzeigen.\n• Förderfähig sind bewirtschaftete bzw. nicht bewirtschaftete\nTeichflächen (NC: 930, 940).\n• Höhe der Förderung:\n470 €/ha\n– Stufe A: bis 25 % Röhrichtzone – G41\n–\n550 €/ha\n– Stufe B: 26 bis 50 % Röhrichtzone – G42\n–\n470 €/ha\n– Stufe C: ab 51 % Röhrichtzone – G43\n–",
+    "kind": "management",
+    "constraints": [],
+    "source_refs": [
+      "a-supp-byh-605a71bb538ebe29"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 874,
+        "source_refs": [
+          "a-supp-byh-605a71bb538ebe29"
+        ]
+      }
+    ],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 874,
+          "reason": "Gezielter Originalausschnitt für die Klassifikationsentscheidung. Die übrigen Einzelauflagen werden hier nicht als vollständig extrahierter Regelbaum ausgegeben."
+        }
+      ],
+      "coverage_note": "Die Klassifikationsaussagen referenzieren diesen Originalausschnitt. Zahlen, Fristen und Ausnahmen bleiben im Quellentext; keine vollständige Strukturierung der ergänzten Maßnahmenfassung behauptet."
+    },
+    "review": {
+      "status": "reviewed_context",
+      "method": "original_pdf_statement_review",
+      "reviewer": "ChatGPT",
+      "reviewed_at": "2026-10-20",
+      "reason": "Fassung und konkrete Textstelle wurden für die bezeichneten Klassifikationsfragen gelesen; weitere Vorschriften dieses Dokuments wurden nicht pauschal zugeteilt.",
+      "input_sha256": "8b17429ddfacccb0d66848f9153268e5eff6c60eec45af1ac0ca69bcf3a3224a"
+    }
+  },
+  {
+    "id": "req-supp-byh-2015-b60",
+    "text": "5. Verpflichtungen () und sonstige Auflagen\n• () Mindestens zweimonatige und maximal viermonatige\nWeidezeit innerhalb des Zeitraums 15. Mai bis 31. Oktober\nmit täglichem Weidegang für die beantragten Weide-\ngruppen.\nDie Weidezeit kann innerhalb des o. g. Zeitraums variabel im\nRahmen des Antrags festgelegt und auf maximal zwei\nZeitabschnitte aufgeteilt werden. Jeder Zeitabschnitt umfasst\ndabei mindestens einen Monat (30 Tage) am Stück.\n• () Von der(n) beantragten Weidegruppe(n) ist allen\nRindern während der festgelegten Weidezeit(en) mindestens\neinmal pro Tag ein Weidegang zu gewähren. Ausnahmen\nsind nur zulässig, wenn der physiologische Zustand (z. B.\nBrunst, Kalbung) bzw. eine Krankheit des Tieres oder\nWitterungsextreme (nachhaltige Schädigung der Weide-\nfläche) einen Weidegang ausschließen.\nSollen Einzeltiere von der Weideprämie ausgenommen\nwerden, muss dies vom Antragsteller unter Angabe der\nLebendohrmarke (LOM) dem zuständigen AELF schriftlich\nmit der Anlage „Angaben zur KULAP Maßnahme B60\n‚Sommerweidehaltung\n(Weideprämie)’\nim\nJahr\n2015“\ngemeldet werden. Dies muss vor Beginn der jeweiligen\nWeidezeit erfolgen.\n• Die Rinder werden in folgende Weidegruppen untergliedert:\nA. Kühe (weibliche Rinder mit Kalbung);\nB. - weibliche Rinder über 6 Monate ohne Kalbung oder\n- weibliche Rinder über 1 Jahr ohne Kalbung;\nC. - männliche Rinder über 6 Monate oder\n- männliche Rinder über 1 Jahr;\nD. Kälber bis 6 Monate.\n• Es muss eine Mindestweidefläche von 0,07 ha je GV und\nWeidemonat der beantragten Weidegruppe für die fest-\ngelegte(n) Weidezeit(en) vorhanden sein. Als Weideflächen\nzählen\nim\nFlächen-\nund\nNutzungsnachweises\n(FNN)\nangegebene und vom Antragsteller selbstbewirtschaftete\nMähweiden (NC: 452), Weiden (NC: 453), Grünlandeinsaat\n(NC: 441) und Hutungen (NC: 454) sowie Alm-/Alpflächen\n(NC: 455). Flächen, auf denen Weidemaßnahmen nach dem\nVNP beantragt werden, können nur angerechnet werden,\nwenn es sich um die Maßnahmen H32/F32 handelt.\n• Flächen,\nbei\ndenen\neine\nBeweidung\nmit\nRindern\nmaßnahmenbedingt (z. B. B30/A24 „Extensive Grünland-\nnutzung entlang von Gewässern und in sonstigen sensiblen\nGebieten“) ausgeschlossen ist, können nicht auf die\n1",
+    "kind": "management",
+    "constraints": [],
+    "source_refs": [
+      "a-supp-byh-78c94df6a20848a9"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 2175,
+        "source_refs": [
+          "a-supp-byh-78c94df6a20848a9"
+        ]
+      }
+    ],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 2175,
+          "reason": "Gezielter Originalausschnitt für die Klassifikationsentscheidung. Die übrigen Einzelauflagen werden hier nicht als vollständig extrahierter Regelbaum ausgegeben."
+        }
+      ],
+      "coverage_note": "Die Klassifikationsaussagen referenzieren diesen Originalausschnitt. Zahlen, Fristen und Ausnahmen bleiben im Quellentext; keine vollständige Strukturierung der ergänzten Maßnahmenfassung behauptet."
+    },
+    "review": {
+      "status": "reviewed_context",
+      "method": "original_pdf_statement_review",
+      "reviewer": "ChatGPT",
+      "reviewed_at": "2026-10-20",
+      "reason": "Fassung und konkrete Textstelle wurden für die bezeichneten Klassifikationsfragen gelesen; weitere Vorschriften dieses Dokuments wurden nicht pauschal zugeteilt.",
+      "input_sha256": "8a13f7b6cde56f91ef94b69c4704d38f69d41155bd8479a1f08cc6fc1f9e6344"
+    }
+  },
+  {
+    "id": "req-supp-byh-2022-b60",
+    "text": "Als Weideflächen zählen im Flächen- und Nutzungsnachweis\n(FNN) angegebene und vom Antragsteller selbstbewirtschaftete\nMähweiden (NC: 452), Weiden (NC: 453), Grünlandeinsaat\nMähweide (NC: 442), Grünlandeinsaat Weide (NC: 443), und\nHutungen (NC: 454) sowie Alm-/Alpflächen (NC: 455). Flächen,\nauf denen Maßnahmen nach dem VNP beantragt werden, kön-\nnen nur angerechnet werden, wenn es sich um die Maßnahmen\nH32/F32 handelt.\nFlächen, bei denen eine Beweidung mit Rindern maßnahmen-\nbedingt (z. B. B30 „Extensive Grünlandnutzung entlang von Ge-\nwässern und in sonstigen sensiblen Gebieten“ oder B51 „Mahd\nwww.stmelf.bayern.de/foerderwegweiser\nvon Steilhangwiesen“) ausgeschlossen ist, können nicht auf\ndie Weidefläche angerechnet werden. Ebenfalls nicht berück-\nsichtigt werden können Flächen, bei denen aufgrund von Be-\nwirtschaftungsbeschränkungen (z. B. Wasserschutzgebietsver-\nordnung) eine Beweidung ausgeschlossen ist, und Flächen die\nausschließlich von anderen Tieren als Rindern beweidet wer-\nden (z. B. Pferdekoppeln, Wildgehege, …). Diese Flächen sind\nmit dem Code B07 im iBALIS im Menü „Anträge/Mehrfachan-\ntrag“, Register „Flächen- und Nutzungsnachweis“ unter „AUM:\nEFL / Sperrcodes“ zu kennzeichnen.",
+    "kind": "management",
+    "constraints": [],
+    "source_refs": [
+      "a-supp-byh-a0da5b4f95dfd34f"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 1208,
+        "source_refs": [
+          "a-supp-byh-a0da5b4f95dfd34f"
+        ]
+      }
+    ],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 1208,
+          "reason": "Gezielter Originalausschnitt für die Klassifikationsentscheidung. Die übrigen Einzelauflagen werden hier nicht als vollständig extrahierter Regelbaum ausgegeben."
+        }
+      ],
+      "coverage_note": "Die Klassifikationsaussagen referenzieren diesen Originalausschnitt. Zahlen, Fristen und Ausnahmen bleiben im Quellentext; keine vollständige Strukturierung der ergänzten Maßnahmenfassung behauptet."
+    },
+    "review": {
+      "status": "reviewed_context",
+      "method": "original_pdf_statement_review",
+      "reviewer": "ChatGPT",
+      "reviewed_at": "2026-10-20",
+      "reason": "Fassung und konkrete Textstelle wurden für die bezeichneten Klassifikationsfragen gelesen; weitere Vorschriften dieses Dokuments wurden nicht pauschal zugeteilt.",
+      "input_sha256": "8c4f73754c18ebc7067a36063e4b896e611dae4dde3f06c8ecd81989cfec2056"
+    }
+  },
+  {
+    "id": "req-supp-byh-2018-b60-rinder",
+    "text": "Zu Nr. 3.1  Förderkriterien (K)\nZuwendungen werden nur für Rinder gewährt. Sie müssen sich entweder im Eigentum des\nAntragstellers befinden, in mehrjährigen Verträgen an ihn gebunden (Vertragsaufzucht)\noder ihm langfristig zur Nutzung überlassen sein.\nUnschädlich für die Zuwendung ist die vorübergehende Abgabe an andere Halter (z. B.\nPensionstierhaltung während des Sommers auf Almen/Alpen).",
+    "kind": "management",
+    "constraints": [],
+    "source_refs": [
+      "a-supp-byh-75372037cc27fd91"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 393,
+        "source_refs": [
+          "a-supp-byh-75372037cc27fd91"
+        ]
+      }
+    ],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 393,
+          "reason": "Gezielter Originalausschnitt für die Klassifikationsentscheidung. Die übrigen Einzelauflagen werden hier nicht als vollständig extrahierter Regelbaum ausgegeben."
+        }
+      ],
+      "coverage_note": "Die Klassifikationsaussagen referenzieren diesen Originalausschnitt. Zahlen, Fristen und Ausnahmen bleiben im Quellentext; keine vollständige Strukturierung der ergänzten Maßnahmenfassung behauptet."
+    },
+    "review": {
+      "status": "reviewed_context",
+      "method": "original_pdf_statement_review",
+      "reviewer": "ChatGPT",
+      "reviewed_at": "2026-10-20",
+      "reason": "Fassung und konkrete Textstelle wurden für die bezeichneten Klassifikationsfragen gelesen; weitere Vorschriften dieses Dokuments wurden nicht pauschal zugeteilt.",
+      "input_sha256": "4d0ea281f13a23325bbf4c7760390d70ca1f2b2f1d9880927ef26823e29132b4"
+    }
+  },
+  {
+    "id": "req-supp-byh-2015-b60-groups",
+    "text": "• Die Rinder werden in folgende Weidegruppen untergliedert:\nA. Kühe (weibliche Rinder mit Kalbung);\nB. - weibliche Rinder über 6 Monate ohne Kalbung oder\n- weibliche Rinder über 1 Jahr ohne Kalbung;\nC. - männliche Rinder über 6 Monate oder\n- männliche Rinder über 1 Jahr;\nD. Kälber bis 6 Monate.",
+    "kind": "management",
+    "constraints": [],
+    "source_refs": [
+      "a-supp-byh-a7aacdf24a919e5e"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 295,
+        "source_refs": [
+          "a-supp-byh-a7aacdf24a919e5e"
+        ]
+      }
+    ],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 295,
+          "reason": "Gezielter Originalausschnitt für die Klassifikationsentscheidung. Die übrigen Einzelauflagen werden hier nicht als vollständig extrahierter Regelbaum ausgegeben."
+        }
+      ],
+      "coverage_note": "Die Klassifikationsaussagen referenzieren diesen Originalausschnitt. Zahlen, Fristen und Ausnahmen bleiben im Quellentext; keine vollständige Strukturierung der ergänzten Maßnahmenfassung behauptet."
+    },
+    "review": {
+      "status": "reviewed_context",
+      "method": "original_pdf_statement_review",
+      "reviewer": "ChatGPT",
+      "reviewed_at": "2026-10-20",
+      "reason": "Fassung und konkrete Textstelle wurden für die bezeichneten Klassifikationsfragen gelesen; weitere Vorschriften dieses Dokuments wurden nicht pauschal zugeteilt.",
+      "input_sha256": "2f04c98b4289a465f4171c79efcd7d7e8e2cb2ae338ead28a024c209214e9f58"
+    }
+  },
+  {
+    "id": "req-supp-byh-2022-b60-groups",
+    "text": "Die Rinder werden in folgende Weidegruppen unterglie-\ndert:\nA Kühe (weibliche Rinder mit Kalbung);\nB weibliche Rinder über 6 Monate ohne Kalbung oder\nweibliche Rinder über 1 Jahr ohne Kalbung;\nC männliche Rinder über 6 Monate oder\nmännliche Rinder über 1 Jahr;\nD Kälber bis 6 Monate.",
+    "kind": "management",
+    "constraints": [],
+    "source_refs": [
+      "a-supp-byh-461b118bced4ae9e"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 283,
+        "source_refs": [
+          "a-supp-byh-461b118bced4ae9e"
+        ]
+      }
+    ],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 283,
+          "reason": "Gezielter Originalausschnitt für die Klassifikationsentscheidung. Die übrigen Einzelauflagen werden hier nicht als vollständig extrahierter Regelbaum ausgegeben."
+        }
+      ],
+      "coverage_note": "Die Klassifikationsaussagen referenzieren diesen Originalausschnitt. Zahlen, Fristen und Ausnahmen bleiben im Quellentext; keine vollständige Strukturierung der ergänzten Maßnahmenfassung behauptet."
+    },
+    "review": {
+      "status": "reviewed_context",
+      "method": "original_pdf_statement_review",
+      "reviewer": "ChatGPT",
+      "reviewed_at": "2026-10-20",
+      "reason": "Fassung und konkrete Textstelle wurden für die bezeichneten Klassifikationsfragen gelesen; weitere Vorschriften dieses Dokuments wurden nicht pauschal zugeteilt.",
+      "input_sha256": "f01d4f74886e5f6db5f8b32400ef9dad89702373b43fb5dfe376253c3f076ac2"
+    }
+  },
+  {
+    "id": "req-supp-byh-2018-b20-sheep-nc",
+    "text": " Förderfähig sind Wiesen, Mähweiden, Weiden, auch soweit sie\nneu eingesät sind, sowie Hutungen, Sommerweiden für Wan-\nderschafe, anerkannte Almen und Alpen (NC: 441, 451-455,\n460). Streuwiesen sind von der Zuwendung ausgeschlossen.",
+    "kind": "eligibility",
+    "constraints": [],
+    "source_refs": [
+      "a-supp-byh-6f6df7d411c27a43"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 232,
+        "source_refs": [
+          "a-supp-byh-6f6df7d411c27a43"
+        ]
+      }
+    ],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [
+        {
+          "id": "fact-supp-byh-2018-b20-sheep-nc460",
+          "kind": "category",
+          "subject": {
+            "id": "2018_b20_sheep_nc460",
+            "label": "Sommerweiden für Wanderschafe",
+            "normalized": {
+              "version": "1",
+              "status": "grouped",
+              "topic": "land_use"
+            }
+          },
+          "operator": "eq",
+          "modality": "definition",
+          "context": "Sommerweiden für Wanderschafe",
+          "value": "Sommerweiden für Wanderschafe",
+          "evidence": {
+            "source_refs": [
+              "a-supp-byh-6f6df7d411c27a43",
+              "a-supp-byh-5126e442e64cb936"
+            ],
+            "source_span": {
+              "start": 176,
+              "end": 179
+            },
+            "quote": "460"
+          },
+          "extraction": {
+            "method": "original_pdf_statement_review",
+            "confidence": "high"
+          }
+        }
+      ],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 232,
+          "reason": "Gezielter Originalausschnitt für die Klassifikationsentscheidung. Die übrigen Einzelauflagen werden hier nicht als vollständig extrahierter Regelbaum ausgegeben."
+        }
+      ],
+      "coverage_note": "Die Klassifikationsaussagen referenzieren diesen Originalausschnitt. Zahlen, Fristen und Ausnahmen bleiben im Quellentext; keine vollständige Strukturierung der ergänzten Maßnahmenfassung behauptet."
+    },
+    "review": {
+      "status": "reviewed_context",
+      "method": "original_pdf_statement_review",
+      "reviewer": "ChatGPT",
+      "reviewed_at": "2026-10-20",
+      "reason": "Fassung und konkrete Textstelle wurden für die bezeichneten Klassifikationsfragen gelesen; weitere Vorschriften dieses Dokuments wurden nicht pauschal zugeteilt.",
+      "input_sha256": "8b30eec6082d8239dbda7d940adb6c859b49d261a1a35de4ff35c1df2148fe40"
+    }
+  },
+  {
+    "id": "req-supp-byh-2018-b21-sheep-nc",
+    "text": " Förderfähig sind Wiesen, Mähweiden, Weiden, auch soweit sie\nneu eingesät sind, sowie Hutungen, Sommerweiden für Wan-\nderschafe, anerkannte Almen und Alpen (NC: 441, 451-455,\n460). Streuwiesen sind von der Zuwendung ausgeschlossen.",
+    "kind": "eligibility",
+    "constraints": [],
+    "source_refs": [
+      "a-supp-byh-6f6df7d411c27a43"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 232,
+        "source_refs": [
+          "a-supp-byh-6f6df7d411c27a43"
+        ]
+      }
+    ],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [
+        {
+          "id": "fact-supp-byh-2018-b21-sheep-nc460",
+          "kind": "category",
+          "subject": {
+            "id": "2018_b21_sheep_nc460",
+            "label": "Sommerweiden für Wanderschafe",
+            "normalized": {
+              "version": "1",
+              "status": "grouped",
+              "topic": "land_use"
+            }
+          },
+          "operator": "eq",
+          "modality": "definition",
+          "context": "Sommerweiden für Wanderschafe",
+          "value": "Sommerweiden für Wanderschafe",
+          "evidence": {
+            "source_refs": [
+              "a-supp-byh-6f6df7d411c27a43",
+              "a-supp-byh-5126e442e64cb936"
+            ],
+            "source_span": {
+              "start": 176,
+              "end": 179
+            },
+            "quote": "460"
+          },
+          "extraction": {
+            "method": "original_pdf_statement_review",
+            "confidence": "high"
+          }
+        }
+      ],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 232,
+          "reason": "Gezielter Originalausschnitt für die Klassifikationsentscheidung. Die übrigen Einzelauflagen werden hier nicht als vollständig extrahierter Regelbaum ausgegeben."
+        }
+      ],
+      "coverage_note": "Die Klassifikationsaussagen referenzieren diesen Originalausschnitt. Zahlen, Fristen und Ausnahmen bleiben im Quellentext; keine vollständige Strukturierung der ergänzten Maßnahmenfassung behauptet."
+    },
+    "review": {
+      "status": "reviewed_context",
+      "method": "original_pdf_statement_review",
+      "reviewer": "ChatGPT",
+      "reviewed_at": "2026-10-20",
+      "reason": "Fassung und konkrete Textstelle wurden für die bezeichneten Klassifikationsfragen gelesen; weitere Vorschriften dieses Dokuments wurden nicht pauschal zugeteilt.",
+      "input_sha256": "8b30eec6082d8239dbda7d940adb6c859b49d261a1a35de4ff35c1df2148fe40"
+    }
+  },
+  {
+    "id": "req-supp-byh-2018-b40-sheep-nc",
+    "text": " Förderfähig sind nur Wiesen, Mähweiden, Weiden, Hutungen\nund Sommerweiden für Wanderschafe (NC: 451-454, 460).",
+    "kind": "eligibility",
+    "constraints": [],
+    "source_refs": [
+      "a-supp-byh-def0f9912a3bd74e"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 112,
+        "source_refs": [
+          "a-supp-byh-def0f9912a3bd74e"
+        ]
+      }
+    ],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [
+        {
+          "id": "fact-supp-byh-2018-b40-sheep-nc460",
+          "kind": "category",
+          "subject": {
+            "id": "2018_b40_sheep_nc460",
+            "label": "Sommerweiden für Wanderschafe",
+            "normalized": {
+              "version": "1",
+              "status": "grouped",
+              "topic": "land_use"
+            }
+          },
+          "operator": "eq",
+          "modality": "definition",
+          "context": "Sommerweiden für Wanderschafe",
+          "value": "Sommerweiden für Wanderschafe",
+          "evidence": {
+            "source_refs": [
+              "a-supp-byh-def0f9912a3bd74e",
+              "a-supp-byh-5126e442e64cb936"
+            ],
+            "source_span": {
+              "start": 107,
+              "end": 110
+            },
+            "quote": "460"
+          },
+          "extraction": {
+            "method": "original_pdf_statement_review",
+            "confidence": "high"
+          }
+        }
+      ],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 112,
+          "reason": "Gezielter Originalausschnitt für die Klassifikationsentscheidung. Die übrigen Einzelauflagen werden hier nicht als vollständig extrahierter Regelbaum ausgegeben."
+        }
+      ],
+      "coverage_note": "Die Klassifikationsaussagen referenzieren diesen Originalausschnitt. Zahlen, Fristen und Ausnahmen bleiben im Quellentext; keine vollständige Strukturierung der ergänzten Maßnahmenfassung behauptet."
+    },
+    "review": {
+      "status": "reviewed_context",
+      "method": "original_pdf_statement_review",
+      "reviewer": "ChatGPT",
+      "reviewed_at": "2026-10-20",
+      "reason": "Fassung und konkrete Textstelle wurden für die bezeichneten Klassifikationsfragen gelesen; weitere Vorschriften dieses Dokuments wurden nicht pauschal zugeteilt.",
+      "input_sha256": "7881b71b6dcb95145fa7371256275eb7b93482bb752e9f3c6886194e8360a92b"
+    }
+  },
+  {
+    "id": "req-supp-by-t10-2023-weidezeit",
+    "text": "Mindestens zweimonatige und maximal viermonatige Weidezeit innerhalb des Zeitraums 15. Mai bis 31. Oktober mit täglichem Weidegang für die beantragten Weidegrup­ pen. Die Weidezeit kann innerhalb des o. g. Zeitraums variabel im Rahmen des Antrags festgelegt und auf maximal zwei Zeitabschnitte aufgeteilt werden. Jeder Zeitabschnitt um­ fasst dabei mindestens einen Monat (30 Tage) am Stück. Von der(n) beantragten Weidegruppe(n) ist allen in Bayern gehaltenen Rindern während der festgelegten Weide­ zeit(en) mindestens einmal pro Tag ein Weidegang zu ge­ währen. Ausnahmen sind nur zulässig, wenn der physiologi­ sche Zustand (z. B. Brunst, Kalbung) bzw. eine Krankheit des Tieres oder Witterungsextreme (nachhaltige Schädi­ gung der Weidefläche) einen Weidegang ausschließen. Sollen wenige Einzeltiere im deutlich untergeordneten Umfang der entsprechenden Weidegruppe von der Weide­ prämie ausgenommen werden, muss dies vom Antragsteller unter Angabe der Lebendohrmarke (LOM) im iBALIS im Menü „Anträge/Mehrfachantrag“, Register „Weideprämie“ angegeben werden. Ergibt sich erst nach der Antragstellung, dass Einzeltiere von der Weideprämie ausgenommen werden, muss dies vom Antragsteller unter Angabe der LOM unverzüglich dem zuständigen AELF schriftlich gemeldet werden.",
+    "kind": "management",
+    "constraints": [],
+    "source_refs": [
+      "a-supp-by-t10-2023-weidezeit",
+      "a-supp-by-t10-2023-weideausnahmen"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 1274,
+        "source_refs": [
+          "a-supp-by-t10-2023-weidezeit",
+          "a-supp-by-t10-2023-weideausnahmen"
+        ]
+      }
+    ],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [
+        {
+          "id": "fact-supp-by-t10-2023-weidezeit",
+          "kind": "action",
+          "subject": {
+            "id": "subject-supp-by-t10-2023-weidezeit",
+            "label": "Täglichen Weidegang in der gewählten Weidezeit gewähren",
+            "normalized": {
+              "version": "1",
+              "status": "grouped",
+              "topic": "grazing"
+            }
+          },
+          "operator": "required",
+          "modality": "obligation",
+          "evidence": {
+            "source_refs": [
+              "a-supp-by-t10-2023-weidezeit",
+              "a-supp-by-t10-2023-weideausnahmen"
+            ],
+            "parent_source_refs": [
+              "a-supp-by-t10-2023-weidezeit",
+              "a-supp-by-t10-2023-weideausnahmen"
+            ],
+            "quote": "Mindestens zweimonatige und maximal viermonatige Weidezeit innerhalb des Zeitraums 15. Mai bis 31. Oktober mit täglichem Weidegang für die beantragten Weidegrup­ pen. Die Weidezeit kann innerhalb des o. g. Zeitraums variabel im Rahmen des Antrags festgelegt und auf maximal zwei Zeitabschnitte aufgeteilt werden. Jeder Zeitabschnitt um­ fasst dabei mindestens einen Monat (30 Tage) am Stück. Von der(n) beantragten Weidegruppe(n) ist allen in Bayern gehaltenen Rindern während der festgelegten Weide­ zeit(en) mindestens einmal pro Tag ein Weidegang zu ge­ währen. Ausnahmen sind nur zulässig, wenn der physiologi­ sche Zustand (z. B. Brunst, Kalbung) bzw. eine Krankheit des Tieres oder Witterungsextreme (nachhaltige Schädi­ gung der Weidefläche) einen Weidegang ausschließen. Sollen wenige Einzeltiere im deutlich untergeordneten Umfang der entsprechenden Weidegruppe von der Weide­ prämie ausgenommen werden, muss dies vom Antragsteller unter Angabe der Lebendohrmarke (LOM) im iBALIS im Menü „Anträge/Mehrfachantrag“, Register „Weideprämie“ angegeben werden. Ergibt sich erst nach der Antragstellung, dass Einzeltiere von der Weideprämie ausgenommen werden, muss dies vom Antragsteller unter Angabe der LOM unverzüglich dem zuständigen AELF schriftlich gemeldet werden.",
+            "source_span": {
+              "start": 0,
+              "end": 1274
+            },
+            "locator_status": "aligned_source_lines"
+          },
+          "extraction": {
+            "method": "source_supplement_review",
+            "confidence": "high"
+          },
+          "animal_types": [
+            "cattle"
+          ]
+        }
+      ],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 1274,
+          "reason": "Gezielt erfasster Klassifikationsbeleg; weitere Mengen, Termine und Ausnahmen bleiben im unveränderten Quelltext zugänglich."
+        }
+      ],
+      "coverage_note": "Gezielte Ergänzung der für die Restfrage erforderlichen Teilregelung; kein vollständiger Import aller Förderbedingungen."
+    }
+  },
+  {
+    "id": "req-supp-by-t10-2023-weideflaechen",
+    "text": "Als Weideflächen zählen im Flächen- und Nutzungsnachweis (FNN) angegebene und vom Antragsteller selbstbewirtschaftete Mähweiden (NC: 452), Weiden (NC: 453), Grünlandeinsaat Mähweide (NC: 442), Grünlandeinsaat Weide (NC: 443), und Hutungen (NC: 454) sowie Alm-/Alpflächen (NC: 455). Flächen, auf denen Maßnahmen nach dem VNP beantragt werden, können nur angerechnet werden, wenn es sich um die Maßnah­ men D32, F32, G32 oder H32 handelt. Flächen, bei denen eine Beweidung mit Rindern maßnahmen­ bedingt (z. B. B30, K18) ausgeschlossen ist oder nur unterge­ ordnet zulässig ist (z. B. B51, K20), können nicht auf die Weide­ fläche angerechnet werden. Ebenfalls nicht berücksichtigt wer­ den können Flächen, bei denen aufgrund von Bewirtschaf­ tungsbeschränkungen (z. B. Wasserschutzgebietsverordnung) eine Beweidung ausgeschlossen ist, und Flächen die aus­ schließlich von anderen Tieren als Rindern beweidet werden (z. B. Pferdekoppeln, Wildgehege, …). Diese Flächen sind mit „AUM Förderauschluss“ im iBALIS im Menü „Feldstückskarte“ zu kennzeichnen. (vgl. Abschnitt B Nr. 6. sowie Abschnitt E Nr. 1. im Merkblatt „Anleitung zum Ausfüllen des FNN\").",
+    "kind": "management",
+    "constraints": [],
+    "source_refs": [
+      "a-supp-by-t10-2023-weideflaechen"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 1148,
+        "source_refs": [
+          "a-supp-by-t10-2023-weideflaechen"
+        ]
+      }
+    ],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [
+        {
+          "id": "fact-supp-by-t10-2023-weideflaechen",
+          "kind": "category",
+          "subject": {
+            "id": "subject-supp-by-t10-2023-weideflaechen",
+            "label": "Förderfähige Weideflächen (Nutzcodes)",
+            "normalized": {
+              "version": "1",
+              "status": "grouped",
+              "topic": "land_use"
+            }
+          },
+          "operator": "eq",
+          "modality": "condition",
+          "evidence": {
+            "source_refs": [
+              "a-supp-by-t10-2023-weideflaechen"
+            ],
+            "parent_source_refs": [
+              "a-supp-by-t10-2023-weideflaechen"
+            ],
+            "quote": "Als Weideflächen zählen im Flächen- und Nutzungsnachweis (FNN) angegebene und vom Antragsteller selbstbewirtschaftete Mähweiden (NC: 452), Weiden (NC: 453), Grünlandeinsaat Mähweide (NC: 442), Grünlandeinsaat Weide (NC: 443), und Hutungen (NC: 454) sowie Alm-/Alpflächen (NC: 455). Flächen, auf denen Maßnahmen nach dem VNP beantragt werden, können nur angerechnet werden, wenn es sich um die Maßnah­ men D32, F32, G32 oder H32 handelt. Flächen, bei denen eine Beweidung mit Rindern maßnahmen­ bedingt (z. B. B30, K18) ausgeschlossen ist oder nur unterge­ ordnet zulässig ist (z. B. B51, K20), können nicht auf die Weide­ fläche angerechnet werden. Ebenfalls nicht berücksichtigt wer­ den können Flächen, bei denen aufgrund von Bewirtschaf­ tungsbeschränkungen (z. B. Wasserschutzgebietsverordnung) eine Beweidung ausgeschlossen ist, und Flächen die aus­ schließlich von anderen Tieren als Rindern beweidet werden (z. B. Pferdekoppeln, Wildgehege, …). Diese Flächen sind mit „AUM Förderauschluss“ im iBALIS im Menü „Feldstückskarte“ zu kennzeichnen. (vgl. Abschnitt B Nr. 6. sowie Abschnitt E Nr. 1. im Merkblatt „Anleitung zum Ausfüllen des FNN\").",
+            "source_span": {
+              "start": 0,
+              "end": 1148
+            },
+            "locator_status": "aligned_source_lines"
+          },
+          "extraction": {
+            "method": "source_supplement_review",
+            "confidence": "high"
+          },
+          "value": [
+            "452",
+            "453",
+            "442",
+            "443",
+            "454",
+            "455"
+          ]
+        }
+      ],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 1148,
+          "reason": "Gezielt erfasster Klassifikationsbeleg; weitere Mengen, Termine und Ausnahmen bleiben im unveränderten Quelltext zugänglich."
+        }
+      ],
+      "coverage_note": "Gezielte Ergänzung der für die Restfrage erforderlichen Teilregelung; kein vollständiger Import aller Förderbedingungen."
+    }
+  },
+  {
+    "id": "req-supp-by-t10-2023-weidegruppen",
+    "text": "B ‒ weibliche Rinder über 6 Monate ohne Kalbung oder ‒ weibliche Rinder über 1 Jahr ohne Kalbung; C ‒ männliche Rinder über 6 Monate oder ‒ männliche Rinder über 1 Jahr; D Kälber bis 6 Monate.",
+    "kind": "management",
+    "constraints": [],
+    "source_refs": [
+      "a-supp-by-t10-2023-weidegruppen"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 192,
+        "source_refs": [
+          "a-supp-by-t10-2023-weidegruppen"
+        ]
+      }
+    ],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [
+        {
+          "id": "fact-supp-by-t10-2023-weidegruppen",
+          "kind": "category",
+          "subject": {
+            "id": "subject-supp-by-t10-2023-weidegruppen",
+            "label": "Wählbare Rindergruppen B, C und D",
+            "normalized": {
+              "version": "1",
+              "status": "grouped",
+              "topic": "other"
+            }
+          },
+          "operator": "eq",
+          "modality": "condition",
+          "evidence": {
+            "source_refs": [
+              "a-supp-by-t10-2023-weidegruppen"
+            ],
+            "parent_source_refs": [
+              "a-supp-by-t10-2023-weidegruppen"
+            ],
+            "quote": "B ‒ weibliche Rinder über 6 Monate ohne Kalbung oder ‒ weibliche Rinder über 1 Jahr ohne Kalbung; C ‒ männliche Rinder über 6 Monate oder ‒ männliche Rinder über 1 Jahr; D Kälber bis 6 Monate.",
+            "source_span": {
+              "start": 0,
+              "end": 192
+            },
+            "locator_status": "aligned_source_lines"
+          },
+          "extraction": {
+            "method": "source_supplement_review",
+            "confidence": "high"
+          },
+          "value": [
+            "B: weibliche Rinder ohne Kalbung",
+            "C: männliche Rinder",
+            "D: Kälber bis 6 Monate"
+          ],
+          "animal_types": [
+            "cattle"
+          ]
+        }
+      ],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 192,
+          "reason": "Gezielt erfasster Klassifikationsbeleg; weitere Mengen, Termine und Ausnahmen bleiben im unveränderten Quelltext zugänglich."
+        }
+      ],
+      "coverage_note": "Gezielte Ergänzung der für die Restfrage erforderlichen Teilregelung; kein vollständiger Import aller Förderbedingungen."
+    }
+  },
+  {
+    "id": "req-supp-by-k76-2023-bewirtschaftung",
+    "text": "Die Bewirtschaftung erfolgt nach dem Prinzip des traditio­ nellen und üblichen dreisömmerigen Umtriebs. Dabei wird jede Aufzuchtphase der Altersstadien im Jahresrhythmus mit gezieltem Besatz begonnen und mit einer Abfischung beendet. Voraussetzung dafür sind ablassbare Teiche, die zum Zweck der Fischzucht errichtet wurden.",
+    "kind": "management",
+    "constraints": [],
+    "source_refs": [
+      "a-supp-by-k76-2023-bewirtschaftung"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 324,
+        "source_refs": [
+          "a-supp-by-k76-2023-bewirtschaftung"
+        ]
+      }
+    ],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [
+        {
+          "id": "fact-supp-by-k76-2023-bewirtschaftung",
+          "kind": "action",
+          "subject": {
+            "id": "subject-supp-by-k76-2023-bewirtschaftung",
+            "label": "Teiche im traditionellen dreisömmerigen Umtrieb mit jährlichem Besatz und Abfischen bewirtschaften",
+            "normalized": {
+              "version": "1",
+              "status": "grouped",
+              "topic": "pond_management"
+            }
+          },
+          "operator": "required",
+          "modality": "obligation",
+          "evidence": {
+            "source_refs": [
+              "a-supp-by-k76-2023-bewirtschaftung"
+            ],
+            "parent_source_refs": [
+              "a-supp-by-k76-2023-bewirtschaftung"
+            ],
+            "quote": "Die Bewirtschaftung erfolgt nach dem Prinzip des traditio­ nellen und üblichen dreisömmerigen Umtriebs. Dabei wird jede Aufzuchtphase der Altersstadien im Jahresrhythmus mit gezieltem Besatz begonnen und mit einer Abfischung beendet. Voraussetzung dafür sind ablassbare Teiche, die zum Zweck der Fischzucht errichtet wurden.",
+            "source_span": {
+              "start": 0,
+              "end": 324
+            },
+            "locator_status": "aligned_source_lines"
+          },
+          "extraction": {
+            "method": "source_supplement_review",
+            "confidence": "high"
+          },
+          "animal_types": [
+            "fish"
+          ]
+        }
+      ],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 324,
+          "reason": "Gezielt erfasster Klassifikationsbeleg; weitere Mengen, Termine und Ausnahmen bleiben im unveränderten Quelltext zugänglich."
+        }
+      ],
+      "coverage_note": "Gezielte Ergänzung der für die Restfrage erforderlichen Teilregelung; kein vollständiger Import aller Förderbedingungen."
+    }
+  },
+  {
+    "id": "req-supp-by-k76-2023-fuetterung",
+    "text": "Zur Fütterung dürfen grundsätzlich nur unverarbeitete Fut­ termittel verabreicht werden, wie z. B. Getreide, Legumino­ sen oder Raps (auch in geschroteter/gequetschter Form). Fertigfutter (Alleinfutter) und andere industriell aufbereitete Futtermittel/Mischfutter sind nur bei der Erzeugung von KV und K1 zugelassen.",
+    "kind": "management",
+    "constraints": [],
+    "source_refs": [
+      "a-supp-by-k76-2023-fuetterung"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 316,
+        "source_refs": [
+          "a-supp-by-k76-2023-fuetterung"
+        ]
+      }
+    ],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [
+        {
+          "id": "fact-supp-by-k76-2023-fuetterung",
+          "kind": "action",
+          "subject": {
+            "id": "subject-supp-by-k76-2023-fuetterung",
+            "label": "Fische nur mit unverarbeiteten Futtermitteln füttern; Ausnahme für Brutaufzucht",
+            "normalized": {
+              "version": "1",
+              "status": "grouped",
+              "topic": "livestock_husbandry"
+            }
+          },
+          "operator": "required",
+          "modality": "obligation",
+          "evidence": {
+            "source_refs": [
+              "a-supp-by-k76-2023-fuetterung"
+            ],
+            "parent_source_refs": [
+              "a-supp-by-k76-2023-fuetterung"
+            ],
+            "quote": "Zur Fütterung dürfen grundsätzlich nur unverarbeitete Fut­ termittel verabreicht werden, wie z. B. Getreide, Legumino­ sen oder Raps (auch in geschroteter/gequetschter Form). Fertigfutter (Alleinfutter) und andere industriell aufbereitete Futtermittel/Mischfutter sind nur bei der Erzeugung von KV und K1 zugelassen.",
+            "source_span": {
+              "start": 0,
+              "end": 316
+            },
+            "locator_status": "aligned_source_lines"
+          },
+          "extraction": {
+            "method": "source_supplement_review",
+            "confidence": "high"
+          },
+          "animal_types": [
+            "fish"
+          ]
+        }
+      ],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 316,
+          "reason": "Gezielt erfasster Klassifikationsbeleg; weitere Mengen, Termine und Ausnahmen bleiben im unveränderten Quelltext zugänglich."
+        }
+      ],
+      "coverage_note": "Gezielte Ergänzung der für die Restfrage erforderlichen Teilregelung; kein vollständiger Import aller Förderbedingungen."
+    }
+  },
+  {
+    "id": "req-supp-by-k77-2023-amphibienzeit",
+    "text": "Zusatzmaßnahme „Amphibienschutz“ (K77): Die Bespannung des Teichs muss spätestens ab 15. Ja­ nuar erfolgen. Mit der Abfischung (Ablassen des Teichs) darf frühestens am 1. September begonnen werden.",
+    "kind": "management",
+    "constraints": [],
+    "source_refs": [
+      "a-supp-by-k77-2023-amphibienzeit"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 197,
+        "source_refs": [
+          "a-supp-by-k77-2023-amphibienzeit"
+        ]
+      }
+    ],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [
+        {
+          "id": "fact-supp-by-k77-2023-amphibienzeit",
+          "kind": "action",
+          "subject": {
+            "id": "subject-supp-by-k77-2023-amphibienzeit",
+            "label": "Teiche zum Amphibienschutz zeitgebunden bespannen, abfischen und ablassen",
+            "normalized": {
+              "version": "1",
+              "status": "grouped",
+              "topic": "pond_management"
+            }
+          },
+          "operator": "required",
+          "modality": "obligation",
+          "evidence": {
+            "source_refs": [
+              "a-supp-by-k77-2023-amphibienzeit"
+            ],
+            "parent_source_refs": [
+              "a-supp-by-k77-2023-amphibienzeit"
+            ],
+            "quote": "Zusatzmaßnahme „Amphibienschutz“ (K77): Die Bespannung des Teichs muss spätestens ab 15. Ja­ nuar erfolgen. Mit der Abfischung (Ablassen des Teichs) darf frühestens am 1. September begonnen werden.",
+            "source_span": {
+              "start": 0,
+              "end": 197
+            },
+            "locator_status": "aligned_source_lines"
+          },
+          "extraction": {
+            "method": "source_supplement_review",
+            "confidence": "high"
+          }
+        }
+      ],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 197,
+          "reason": "Gezielt erfasster Klassifikationsbeleg; weitere Mengen, Termine und Ausnahmen bleiben im unveränderten Quelltext zugänglich."
+        }
+      ],
+      "coverage_note": "Gezielte Ergänzung der für die Restfrage erforderlichen Teilregelung; kein vollständiger Import aller Förderbedingungen."
+    }
+  },
+  {
+    "id": "req-supp-by-2023-m12-entwurfsbeschreibung",
+    "text": "M12 Bewirtschaftung von wiedervernässtem Grünland bzw. Nassgrünland 2.a) Wann kann die im Entwurf für die 2. Säule, Moorbodenschutz, Stand 16. November 2022 genannte Maßnahme M12 Bewirtschaftung von wiedervernässtem Grünland bzw. Nassgrünland freigegeben werden? 2.b) Welche Höhe beträgt die Zuwendung? 2.c) Wie lauten die Fördervoraussetzungen und Förderverpflichtungen? Die Fragen 2 a bis 2 c werden gemeinsam beantwortet. Die für das Angebot jeder Agrarumwelt­ und Klimamaßnahme (AUKM) nötigen Vor­ arbeiten sind im zeitlichen Plan. Weitere Details werden in Zusammenhang mit der Ankündigung der Antragstellung für die Agrarumweltmaßnahmen (AUKM) 2024 be­ kannt gegeben. Zuvor sind die ausstehenden Genehmigungen seitens der Europäi­ sche Kommission (EU­KOM) abzuwarten.",
+    "kind": "general",
+    "constraints": [],
+    "source_refs": [
+      "a-d7c6c9acf5dbb5a4",
+      "a-b80bdfaa38710fad",
+      "a-9e44741f5858b424",
+      "a-supp-by-m12-entwurfsfrage-2023",
+      "a-supp-by-moor-entwurfsstand-2023"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 773,
+        "source_refs": [
+          "a-d7c6c9acf5dbb5a4",
+          "a-b80bdfaa38710fad",
+          "a-9e44741f5858b424",
+          "a-supp-by-m12-entwurfsfrage-2023",
+          "a-supp-by-moor-entwurfsstand-2023"
+        ]
+      }
+    ],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [
+        {
+          "id": "fact-supp-by-2023-m12-entwurfsbeschreibung",
+          "kind": "category",
+          "subject": {
+            "id": "subject-supp-by-2023-m12-entwurfsbeschreibung",
+            "label": "Geplanter Fördergegenstand ohne beschlossene Detailauflagen",
+            "normalized": {
+              "version": "1",
+              "status": "grouped",
+              "topic": "other"
+            }
+          },
+          "operator": "eq",
+          "modality": "definition",
+          "evidence": {
+            "source_refs": [
+              "a-d7c6c9acf5dbb5a4",
+              "a-b80bdfaa38710fad",
+              "a-9e44741f5858b424",
+              "a-supp-by-m12-entwurfsfrage-2023",
+              "a-supp-by-moor-entwurfsstand-2023"
+            ],
+            "parent_source_refs": [
+              "a-d7c6c9acf5dbb5a4",
+              "a-b80bdfaa38710fad",
+              "a-9e44741f5858b424",
+              "a-supp-by-m12-entwurfsfrage-2023",
+              "a-supp-by-moor-entwurfsstand-2023"
+            ],
+            "quote": "M12 Bewirtschaftung von wiedervernässtem Grünland bzw. Nassgrünland 2.a) Wann kann die im Entwurf für die 2. Säule, Moorbodenschutz, Stand 16. November 2022 genannte Maßnahme M12 Bewirtschaftung von wiedervernässtem Grünland bzw. Nassgrünland freigegeben werden? 2.b) Welche Höhe beträgt die Zuwendung? 2.c) Wie lauten die Fördervoraussetzungen und Förderverpflichtungen? Die Fragen 2 a bis 2 c werden gemeinsam beantwortet. Die für das Angebot jeder Agrarumwelt­ und Klimamaßnahme (AUKM) nötigen Vor­ arbeiten sind im zeitlichen Plan. Weitere Details werden in Zusammenhang mit der Ankündigung der Antragstellung für die Agrarumweltmaßnahmen (AUKM) 2024 be­ kannt gegeben. Zuvor sind die ausstehenden Genehmigungen seitens der Europäi­ sche Kommission (EU­KOM) abzuwarten.",
+            "source_span": {
+              "start": 0,
+              "end": 773
+            },
+            "locator_status": "aligned_source_lines"
+          },
+          "extraction": {
+            "method": "source_supplement_review",
+            "confidence": "high"
+          },
+          "value": [
+            "Bewirtschaftung von wiedervernässtem Grünland bzw. Nassgrünland"
+          ]
+        }
+      ],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 773,
+          "reason": "Gezielt erfasster Klassifikationsbeleg; weitere Mengen, Termine und Ausnahmen bleiben im unveränderten Quelltext zugänglich."
+        }
+      ],
+      "coverage_note": "Gezielte Ergänzung der für die Restfrage erforderlichen Teilregelung; kein vollständiger Import aller Förderbedingungen."
+    },
+    "role": "source_context"
+  },
+  {
+    "id": "req-supp-by-2023-m14-entwurfsbeschreibung",
+    "text": "M14 Einsatz von nässe- spezifischer Spezialtechnik in Nassgrünland 3.a) Wann kann die im Entwurf für die 2. Säule, Moorbodenschutz, Stand 16. November 2022 genannte Maßnahme M14 Einsatz von nässespezi­ fischer Spezialtechnik in Nassgrünland freigegeben werden? 3.b) Welche Höhe beträgt die Zuwendung? 3.c) Wie lauten die Fördervoraussetzungen und Förderverpflichtungen? Die Fragen 3 a bis 3 c werden gemeinsam beantwortet. Siehe Antwort zu den Fragen 2 a bis 2 c. Die für das Angebot jeder Agrarumwelt­ und Klimamaßnahme (AUKM) nötigen Vor­ arbeiten sind im zeitlichen Plan. Weitere Details werden in Zusammenhang mit der Ankündigung der Antragstellung für die Agrarumweltmaßnahmen (AUKM) 2024 be­ kannt gegeben. Zuvor sind die ausstehenden Genehmigungen seitens der Europäi­ sche Kommission (EU­KOM) abzuwarten.",
+    "kind": "general",
+    "constraints": [],
+    "source_refs": [
+      "a-c159b87fb5176a95",
+      "a-84ac2563d79a63fc",
+      "a-6425b3e755d6d124",
+      "a-supp-by-m14-entwurfsfrage-2023",
+      "a-supp-by-moor-entwurfsstand-2023"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 812,
+        "source_refs": [
+          "a-c159b87fb5176a95",
+          "a-84ac2563d79a63fc",
+          "a-6425b3e755d6d124",
+          "a-supp-by-m14-entwurfsfrage-2023",
+          "a-supp-by-moor-entwurfsstand-2023"
+        ]
+      }
+    ],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [
+        {
+          "id": "fact-supp-by-2023-m14-entwurfsbeschreibung",
+          "kind": "category",
+          "subject": {
+            "id": "subject-supp-by-2023-m14-entwurfsbeschreibung",
+            "label": "Geplanter Fördergegenstand ohne beschlossene Detailauflagen",
+            "normalized": {
+              "version": "1",
+              "status": "grouped",
+              "topic": "other"
+            }
+          },
+          "operator": "eq",
+          "modality": "definition",
+          "evidence": {
+            "source_refs": [
+              "a-c159b87fb5176a95",
+              "a-84ac2563d79a63fc",
+              "a-6425b3e755d6d124",
+              "a-supp-by-m14-entwurfsfrage-2023",
+              "a-supp-by-moor-entwurfsstand-2023"
+            ],
+            "parent_source_refs": [
+              "a-c159b87fb5176a95",
+              "a-84ac2563d79a63fc",
+              "a-6425b3e755d6d124",
+              "a-supp-by-m14-entwurfsfrage-2023",
+              "a-supp-by-moor-entwurfsstand-2023"
+            ],
+            "quote": "M14 Einsatz von nässe- spezifischer Spezialtechnik in Nassgrünland 3.a) Wann kann die im Entwurf für die 2. Säule, Moorbodenschutz, Stand 16. November 2022 genannte Maßnahme M14 Einsatz von nässespezi­ fischer Spezialtechnik in Nassgrünland freigegeben werden? 3.b) Welche Höhe beträgt die Zuwendung? 3.c) Wie lauten die Fördervoraussetzungen und Förderverpflichtungen? Die Fragen 3 a bis 3 c werden gemeinsam beantwortet. Siehe Antwort zu den Fragen 2 a bis 2 c. Die für das Angebot jeder Agrarumwelt­ und Klimamaßnahme (AUKM) nötigen Vor­ arbeiten sind im zeitlichen Plan. Weitere Details werden in Zusammenhang mit der Ankündigung der Antragstellung für die Agrarumweltmaßnahmen (AUKM) 2024 be­ kannt gegeben. Zuvor sind die ausstehenden Genehmigungen seitens der Europäi­ sche Kommission (EU­KOM) abzuwarten.",
+            "source_span": {
+              "start": 0,
+              "end": 812
+            },
+            "locator_status": "aligned_source_lines"
+          },
+          "extraction": {
+            "method": "source_supplement_review",
+            "confidence": "high"
+          },
+          "value": [
+            "Einsatz von nässespezifischer Spezialtechnik in Nassgrünland"
+          ]
+        }
+      ],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 812,
+          "reason": "Gezielt erfasster Klassifikationsbeleg; weitere Mengen, Termine und Ausnahmen bleiben im unveränderten Quelltext zugänglich."
+        }
+      ],
+      "coverage_note": "Gezielte Ergänzung der für die Restfrage erforderlichen Teilregelung; kein vollständiger Import aller Förderbedingungen."
+    },
+    "role": "source_context"
+  },
+  {
+    "id": "req-supp-by-2023-m16-entwurfsbeschreibung",
+    "text": "M16 Anbau von Paludikulturen 4.a) Wann kann die im Entwurf für die 2. Säule, Moorbodenschutz, Stand 16. November 2022 genannte Maßnahme M16 Anbau von Paludi- kulturen freigegeben werden? 4.b) Welche Höhe beträgt die Zuwendung? 4.c) Wie lauten die Fördervoraussetzungen und Förderverpflichtungen? Die Fragen 4 a bis 4 c werden gemeinsam beantwortet. Siehe Antwort zu den Fragen 2 a bis 2 c. Die für das Angebot jeder Agrarumwelt­ und Klimamaßnahme (AUKM) nötigen Vor­ arbeiten sind im zeitlichen Plan. Weitere Details werden in Zusammenhang mit der Ankündigung der Antragstellung für die Agrarumweltmaßnahmen (AUKM) 2024 be­ kannt gegeben. Zuvor sind die ausstehenden Genehmigungen seitens der Europäi­ sche Kommission (EU­KOM) abzuwarten.",
+    "kind": "general",
+    "constraints": [],
+    "source_refs": [
+      "a-61123b4b4e6e46f7",
+      "a-supp-by-m16-entwurfsfrage-2023",
+      "a-supp-by-moor-entwurfsstand-2023"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 738,
+        "source_refs": [
+          "a-61123b4b4e6e46f7",
+          "a-supp-by-m16-entwurfsfrage-2023",
+          "a-supp-by-moor-entwurfsstand-2023"
+        ]
+      }
+    ],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [
+        {
+          "id": "fact-supp-by-2023-m16-entwurfsbeschreibung",
+          "kind": "category",
+          "subject": {
+            "id": "subject-supp-by-2023-m16-entwurfsbeschreibung",
+            "label": "Geplanter Fördergegenstand ohne beschlossene Detailauflagen",
+            "normalized": {
+              "version": "1",
+              "status": "grouped",
+              "topic": "other"
+            }
+          },
+          "operator": "eq",
+          "modality": "definition",
+          "evidence": {
+            "source_refs": [
+              "a-61123b4b4e6e46f7",
+              "a-supp-by-m16-entwurfsfrage-2023",
+              "a-supp-by-moor-entwurfsstand-2023"
+            ],
+            "parent_source_refs": [
+              "a-61123b4b4e6e46f7",
+              "a-supp-by-m16-entwurfsfrage-2023",
+              "a-supp-by-moor-entwurfsstand-2023"
+            ],
+            "quote": "M16 Anbau von Paludikulturen 4.a) Wann kann die im Entwurf für die 2. Säule, Moorbodenschutz, Stand 16. November 2022 genannte Maßnahme M16 Anbau von Paludi- kulturen freigegeben werden? 4.b) Welche Höhe beträgt die Zuwendung? 4.c) Wie lauten die Fördervoraussetzungen und Förderverpflichtungen? Die Fragen 4 a bis 4 c werden gemeinsam beantwortet. Siehe Antwort zu den Fragen 2 a bis 2 c. Die für das Angebot jeder Agrarumwelt­ und Klimamaßnahme (AUKM) nötigen Vor­ arbeiten sind im zeitlichen Plan. Weitere Details werden in Zusammenhang mit der Ankündigung der Antragstellung für die Agrarumweltmaßnahmen (AUKM) 2024 be­ kannt gegeben. Zuvor sind die ausstehenden Genehmigungen seitens der Europäi­ sche Kommission (EU­KOM) abzuwarten.",
+            "source_span": {
+              "start": 0,
+              "end": 738
+            },
+            "locator_status": "aligned_source_lines"
+          },
+          "extraction": {
+            "method": "source_supplement_review",
+            "confidence": "high"
+          },
+          "value": [
+            "Anbau von Paludikulturen"
+          ]
+        }
+      ],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 738,
+          "reason": "Gezielt erfasster Klassifikationsbeleg; weitere Mengen, Termine und Ausnahmen bleiben im unveränderten Quelltext zugänglich."
+        }
+      ],
+      "coverage_note": "Gezielte Ergänzung der für die Restfrage erforderlichen Teilregelung; kein vollständiger Import aller Förderbedingungen."
+    },
+    "role": "source_context"
+  },
+  {
+    "id": "req-supp-by-2023-m18-entwurfsbeschreibung",
+    "text": "M18 Etablierung neuer Paludikulturen 5.a) Wann kann die im Entwurf für die 2. Säule, Moorbodenschutz, Stand 16. November 2022 genannte Maßnahme M18 Etablierung neuer Pa­ ludikulturen freigegeben werden? 5.b) Welche Höhe beträgt die Zuwendung? 5.c) Wie lauten die Fördervoraussetzungen und Förderverpflichtungen? Die Fragen 5 a bis 5 c werden gemeinsam beantwortet. Siehe Antwort zu den Fragen 2 a bis 2 c. Die für das Angebot jeder Agrarumwelt­ und Klimamaßnahme (AUKM) nötigen Vor­ arbeiten sind im zeitlichen Plan. Weitere Details werden in Zusammenhang mit der Ankündigung der Antragstellung für die Agrarumweltmaßnahmen (AUKM) 2024 be­ kannt gegeben. Zuvor sind die ausstehenden Genehmigungen seitens der Europäi­ sche Kommission (EU­KOM) abzuwarten.",
+    "kind": "general",
+    "constraints": [],
+    "source_refs": [
+      "a-f32de00dac80d57e",
+      "a-3c1d414b27fc3667",
+      "a-supp-by-m18-entwurfsfrage-2023",
+      "a-supp-by-moor-entwurfsstand-2023"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 754,
+        "source_refs": [
+          "a-f32de00dac80d57e",
+          "a-3c1d414b27fc3667",
+          "a-supp-by-m18-entwurfsfrage-2023",
+          "a-supp-by-moor-entwurfsstand-2023"
+        ]
+      }
+    ],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [
+        {
+          "id": "fact-supp-by-2023-m18-entwurfsbeschreibung",
+          "kind": "category",
+          "subject": {
+            "id": "subject-supp-by-2023-m18-entwurfsbeschreibung",
+            "label": "Geplanter Fördergegenstand ohne beschlossene Detailauflagen",
+            "normalized": {
+              "version": "1",
+              "status": "grouped",
+              "topic": "other"
+            }
+          },
+          "operator": "eq",
+          "modality": "definition",
+          "evidence": {
+            "source_refs": [
+              "a-f32de00dac80d57e",
+              "a-3c1d414b27fc3667",
+              "a-supp-by-m18-entwurfsfrage-2023",
+              "a-supp-by-moor-entwurfsstand-2023"
+            ],
+            "parent_source_refs": [
+              "a-f32de00dac80d57e",
+              "a-3c1d414b27fc3667",
+              "a-supp-by-m18-entwurfsfrage-2023",
+              "a-supp-by-moor-entwurfsstand-2023"
+            ],
+            "quote": "M18 Etablierung neuer Paludikulturen 5.a) Wann kann die im Entwurf für die 2. Säule, Moorbodenschutz, Stand 16. November 2022 genannte Maßnahme M18 Etablierung neuer Pa­ ludikulturen freigegeben werden? 5.b) Welche Höhe beträgt die Zuwendung? 5.c) Wie lauten die Fördervoraussetzungen und Förderverpflichtungen? Die Fragen 5 a bis 5 c werden gemeinsam beantwortet. Siehe Antwort zu den Fragen 2 a bis 2 c. Die für das Angebot jeder Agrarumwelt­ und Klimamaßnahme (AUKM) nötigen Vor­ arbeiten sind im zeitlichen Plan. Weitere Details werden in Zusammenhang mit der Ankündigung der Antragstellung für die Agrarumweltmaßnahmen (AUKM) 2024 be­ kannt gegeben. Zuvor sind die ausstehenden Genehmigungen seitens der Europäi­ sche Kommission (EU­KOM) abzuwarten.",
+            "source_span": {
+              "start": 0,
+              "end": 754
+            },
+            "locator_status": "aligned_source_lines"
+          },
+          "extraction": {
+            "method": "source_supplement_review",
+            "confidence": "high"
+          },
+          "value": [
+            "Etablierung neuer Paludikulturen"
+          ]
+        }
+      ],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 754,
+          "reason": "Gezielt erfasster Klassifikationsbeleg; weitere Mengen, Termine und Ausnahmen bleiben im unveränderten Quelltext zugänglich."
+        }
+      ],
+      "coverage_note": "Gezielte Ergänzung der für die Restfrage erforderlichen Teilregelung; kein vollständiger Import aller Förderbedingungen."
+    },
+    "role": "source_context"
+  },
+  {
+    "id": "req-supp-de-oer1a-2023-brache",
+    "text": "Öko-Regelung 1 a: Nichtproduktive Flächen auf Ackerland 51  Um eine Unterstützung für die Verpflichtungen der Öko-Regelung 1 a zu erhalten, sind nichtproduktive Flä­ chen auf förderfähigem Ackerland durch die Landwirtin bzw. den Landwirt bereitzustellen. Dabei muss mehr Fläche zur Verfügung gestellt werden, als gemäß Kondi­ tionalität bei GLÖZ 8 (Tz 104) ohnehin gefordert ist. Diese Öko-Regelung kann auch dann in Anspruch genommen werden, wenn für den Betriebsinhaber bzw. die Betriebsinhaberin Ausnahmen bei GLÖZ 8 gelten. 52  Begünstigungsfähig ist eine nichtproduktive Fläche, die folgende Voraussetzungen erfüllt: →\tEine nichtproduktive Fläche muss mindestens 0,1 ha groß sein. →\tEine nichtproduktive Fläche muss brachliegen und der Selbstbegrünung überlassen werden oder durch Aussaat begrünt werden. Zur Begrünung durch Aus­ saat darf keine landwirtschaftliche Kultur (Spezies) in Reinsaat ausgesät werden. Eine Reinsaat liegt dann vor, wenn Samen nur einer Spezies verwendet wer­ den. Es müssen über die Fläche verteilt mindestens zwei Kulturen erkennbar sein. →\tAuf einer nichtproduktiven Fläche dürfen Dünge­ mittel einschließlich Wirtschaftsdünger und Pflanzenschutzmittel nicht angewendet werden. →\tDie Brache muss während des ganzen Antragsjahres erhalten bleiben. Abweichend davon darf ab dem 1. September des Antragsjahres eine Aussaat oder Pflanzung, die nicht vor Ablauf dieses Jahres zur Ernte führt, vorbereitet und durchgeführt oder der Auf­ wuchs durch Schafe oder Ziegen beweidet werden. Eine Aussaat von Winterraps oder Wintergerste darf bereits ab dem 15. August vorbereitet und durchge­ führt werden.",
+    "kind": "management",
+    "constraints": [],
+    "source_refs": [
+      "a-supp-de-oer1a-2023-ackerland",
+      "a-supp-de-oer1a-2023-brache",
+      "a-supp-de-oer1a-2023-brachezeit"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 1628,
+        "source_refs": [
+          "a-supp-de-oer1a-2023-ackerland",
+          "a-supp-de-oer1a-2023-brache",
+          "a-supp-de-oer1a-2023-brachezeit"
+        ]
+      }
+    ],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [
+        {
+          "id": "fact-supp-de-oer1a-2023-brache",
+          "kind": "action",
+          "subject": {
+            "id": "subject-supp-de-oer1a-2023-brache",
+            "label": "Ackerflächen im Antragsjahr brachlegen",
+            "normalized": {
+              "version": "1",
+              "status": "grouped",
+              "topic": "fallow_management"
+            }
+          },
+          "operator": "required",
+          "modality": "obligation",
+          "evidence": {
+            "source_refs": [
+              "a-supp-de-oer1a-2023-ackerland",
+              "a-supp-de-oer1a-2023-brache",
+              "a-supp-de-oer1a-2023-brachezeit"
+            ],
+            "parent_source_refs": [
+              "a-supp-de-oer1a-2023-ackerland",
+              "a-supp-de-oer1a-2023-brache",
+              "a-supp-de-oer1a-2023-brachezeit"
+            ],
+            "quote": "Öko-Regelung 1 a: Nichtproduktive Flächen auf Ackerland 51  Um eine Unterstützung für die Verpflichtungen der Öko-Regelung 1 a zu erhalten, sind nichtproduktive Flä­ chen auf förderfähigem Ackerland durch die Landwirtin bzw. den Landwirt bereitzustellen. Dabei muss mehr Fläche zur Verfügung gestellt werden, als gemäß Kondi­ tionalität bei GLÖZ 8 (Tz 104) ohnehin gefordert ist. Diese Öko-Regelung kann auch dann in Anspruch genommen werden, wenn für den Betriebsinhaber bzw. die Betriebsinhaberin Ausnahmen bei GLÖZ 8 gelten. 52  Begünstigungsfähig ist eine nichtproduktive Fläche, die folgende Voraussetzungen erfüllt: →\tEine nichtproduktive Fläche muss mindestens 0,1 ha groß sein. →\tEine nichtproduktive Fläche muss brachliegen und der Selbstbegrünung überlassen werden oder durch Aussaat begrünt werden. Zur Begrünung durch Aus­ saat darf keine landwirtschaftliche Kultur (Spezies) in Reinsaat ausgesät werden. Eine Reinsaat liegt dann vor, wenn Samen nur einer Spezies verwendet wer­ den. Es müssen über die Fläche verteilt mindestens zwei Kulturen erkennbar sein. →\tAuf einer nichtproduktiven Fläche dürfen Dünge­ mittel einschließlich Wirtschaftsdünger und Pflanzenschutzmittel nicht angewendet werden. →\tDie Brache muss während des ganzen Antragsjahres erhalten bleiben. Abweichend davon darf ab dem 1. September des Antragsjahres eine Aussaat oder Pflanzung, die nicht vor Ablauf dieses Jahres zur Ernte führt, vorbereitet und durchgeführt oder der Auf­ wuchs durch Schafe oder Ziegen beweidet werden. Eine Aussaat von Winterraps oder Wintergerste darf bereits ab dem 15. August vorbereitet und durchge­ führt werden.",
+            "source_span": {
+              "start": 0,
+              "end": 1628
+            },
+            "locator_status": "aligned_source_lines"
+          },
+          "extraction": {
+            "method": "source_supplement_review",
+            "confidence": "high"
+          }
+        }
+      ],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 1628,
+          "reason": "Gezielt erfasster Klassifikationsbeleg; weitere Mengen, Termine und Ausnahmen bleiben im unveränderten Quelltext zugänglich."
+        }
+      ],
+      "coverage_note": "Gezielte Ergänzung der für die Restfrage erforderlichen Teilregelung; kein vollständiger Import aller Förderbedingungen."
+    }
+  },
+  {
+    "id": "req-supp-de-oer1b-2023-bluete",
+    "text": "Öko-Regelung 1 b: Anlage von Blühstreifen und -flächen auf Ackerland 53  Die Verpflichtung bei der Öko-Regelung 1 b besteht in der Anlage von Blühstreifen oder -flächen auf Acker­ land, das der Betriebsinhaber bzw. die Betriebsinhaberin nach der Öko-Regelung 1 a bereitstellt: Sowohl für Blühstreifen als auch Blühflächen gelten folgende weitere Voraussetzungen: →\tDer Blühstreifen/die Blühfläche muss mit einer Saatgutmischung entsprechend der Liste in Anhang 7 etabliert worden sein, wobei folgende Mischungs­regeln beachtet werden müssen: • \u0007Mindestens zehn Arten der Gruppe A aus dem vorgenannten Anhang müssen enthalten sein, die zusätzlich durch Arten aus Gruppe B ergänzt wer­ den können (einjährige Mischung). • \u0007Alternativ kann die Blühmischung aus mindestens fünf der in Gruppe A und mindestens fünf der in Gruppe B aufgeführten Arten bestehen (mehrjährige Mischung).",
+    "kind": "management",
+    "constraints": [],
+    "source_refs": [
+      "a-supp-de-oer1b-2023-bluete",
+      "a-supp-de-oer1b-2023-mischung"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 877,
+        "source_refs": [
+          "a-supp-de-oer1b-2023-bluete",
+          "a-supp-de-oer1b-2023-mischung"
+        ]
+      }
+    ],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [
+        {
+          "id": "fact-supp-de-oer1b-2023-bluete",
+          "kind": "action",
+          "subject": {
+            "id": "subject-supp-de-oer1b-2023-bluete",
+            "label": "Nichtproduktive Blühstreifen und Blühflächen auf Ackerland anlegen",
+            "normalized": {
+              "version": "1",
+              "status": "grouped",
+              "topic": "habitat_conservation"
+            }
+          },
+          "operator": "required",
+          "modality": "obligation",
+          "evidence": {
+            "source_refs": [
+              "a-supp-de-oer1b-2023-bluete",
+              "a-supp-de-oer1b-2023-mischung"
+            ],
+            "parent_source_refs": [
+              "a-supp-de-oer1b-2023-bluete",
+              "a-supp-de-oer1b-2023-mischung"
+            ],
+            "quote": "Öko-Regelung 1 b: Anlage von Blühstreifen und -flächen auf Ackerland 53  Die Verpflichtung bei der Öko-Regelung 1 b besteht in der Anlage von Blühstreifen oder -flächen auf Acker­ land, das der Betriebsinhaber bzw. die Betriebsinhaberin nach der Öko-Regelung 1 a bereitstellt: Sowohl für Blühstreifen als auch Blühflächen gelten folgende weitere Voraussetzungen: →\tDer Blühstreifen/die Blühfläche muss mit einer Saatgutmischung entsprechend der Liste in Anhang 7 etabliert worden sein, wobei folgende Mischungs­regeln beachtet werden müssen: • \u0007Mindestens zehn Arten der Gruppe A aus dem vorgenannten Anhang müssen enthalten sein, die zusätzlich durch Arten aus Gruppe B ergänzt wer­ den können (einjährige Mischung). • \u0007Alternativ kann die Blühmischung aus mindestens fünf der in Gruppe A und mindestens fünf der in Gruppe B aufgeführten Arten bestehen (mehrjährige Mischung).",
+            "source_span": {
+              "start": 0,
+              "end": 877
+            },
+            "locator_status": "aligned_source_lines"
+          },
+          "extraction": {
+            "method": "source_supplement_review",
+            "confidence": "high"
+          }
+        }
+      ],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 877,
+          "reason": "Gezielt erfasster Klassifikationsbeleg; weitere Mengen, Termine und Ausnahmen bleiben im unveränderten Quelltext zugänglich."
+        }
+      ],
+      "coverage_note": "Gezielte Ergänzung der für die Restfrage erforderlichen Teilregelung; kein vollständiger Import aller Förderbedingungen."
+    }
+  },
+  {
+    "id": "req-supp-de-oer1c-2023-bluete",
+    "text": "Öko-Regelung 1 c: Anlage von Blühstreifen und -flächen in Dauerkulturen 54  Für begünstigungsfähige Blühstreifen und -flächen in förderfähigen Dauerkulturen gelten die Vorausset­ zungen von Öko-Regelung 1 b entsprechend, unter anderem auch die Vorgaben für die Blühmischung und dass der Aufwuchs im Antragsjahr nicht gemäht oder gemulcht werden darf. Es gibt gegenüber ÖR 1 b nur die Ausnahmen, dass die Blühstreifen/-flächen in Dauerkul­ turen keine Mindestgröße von 0,1 ha haben müssen und sie schmaler als 20 Meter sein dürfen. Sowohl für Blühstreifen als auch Blühflächen gelten folgende weitere Voraussetzungen: →\tDer Blühstreifen/die Blühfläche muss mit einer Saatgutmischung entsprechend der Liste in Anhang 7 etabliert worden sein, wobei folgende Mischungs­regeln beachtet werden müssen: • \u0007Mindestens zehn Arten der Gruppe A aus dem vorgenannten Anhang müssen enthalten sein, die zusätzlich durch Arten aus Gruppe B ergänzt wer­ den können (einjährige Mischung). • \u0007Alternativ kann die Blühmischung aus mindestens fünf der in Gruppe A und mindestens fünf der in Gruppe B aufgeführten Arten bestehen (mehrjährige Mischung).",
+    "kind": "management",
+    "constraints": [],
+    "source_refs": [
+      "a-supp-de-oer1c-2023-dauerkulturen",
+      "a-supp-de-oer1b-2023-mischung"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 1131,
+        "source_refs": [
+          "a-supp-de-oer1c-2023-dauerkulturen",
+          "a-supp-de-oer1b-2023-mischung"
+        ]
+      }
+    ],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [
+        {
+          "id": "fact-supp-de-oer1c-2023-bluete",
+          "kind": "action",
+          "subject": {
+            "id": "subject-supp-de-oer1c-2023-bluete",
+            "label": "Blühstreifen und Blühflächen in Dauerkulturen unter den entsprechend geltenden Saatmischungsregeln anlegen",
+            "normalized": {
+              "version": "1",
+              "status": "grouped",
+              "topic": "habitat_conservation"
+            }
+          },
+          "operator": "required",
+          "modality": "obligation",
+          "evidence": {
+            "source_refs": [
+              "a-supp-de-oer1c-2023-dauerkulturen",
+              "a-supp-de-oer1b-2023-mischung"
+            ],
+            "parent_source_refs": [
+              "a-supp-de-oer1c-2023-dauerkulturen",
+              "a-supp-de-oer1b-2023-mischung"
+            ],
+            "quote": "Öko-Regelung 1 c: Anlage von Blühstreifen und -flächen in Dauerkulturen 54  Für begünstigungsfähige Blühstreifen und -flächen in förderfähigen Dauerkulturen gelten die Vorausset­ zungen von Öko-Regelung 1 b entsprechend, unter anderem auch die Vorgaben für die Blühmischung und dass der Aufwuchs im Antragsjahr nicht gemäht oder gemulcht werden darf. Es gibt gegenüber ÖR 1 b nur die Ausnahmen, dass die Blühstreifen/-flächen in Dauerkul­ turen keine Mindestgröße von 0,1 ha haben müssen und sie schmaler als 20 Meter sein dürfen. Sowohl für Blühstreifen als auch Blühflächen gelten folgende weitere Voraussetzungen: →\tDer Blühstreifen/die Blühfläche muss mit einer Saatgutmischung entsprechend der Liste in Anhang 7 etabliert worden sein, wobei folgende Mischungs­regeln beachtet werden müssen: • \u0007Mindestens zehn Arten der Gruppe A aus dem vorgenannten Anhang müssen enthalten sein, die zusätzlich durch Arten aus Gruppe B ergänzt wer­ den können (einjährige Mischung). • \u0007Alternativ kann die Blühmischung aus mindestens fünf der in Gruppe A und mindestens fünf der in Gruppe B aufgeführten Arten bestehen (mehrjährige Mischung).",
+            "source_span": {
+              "start": 0,
+              "end": 1131
+            },
+            "locator_status": "aligned_source_lines"
+          },
+          "extraction": {
+            "method": "source_supplement_review",
+            "confidence": "high"
+          }
+        }
+      ],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 1131,
+          "reason": "Gezielt erfasster Klassifikationsbeleg; weitere Mengen, Termine und Ausnahmen bleiben im unveränderten Quelltext zugänglich."
+        }
+      ],
+      "coverage_note": "Gezielte Ergänzung der für die Restfrage erforderlichen Teilregelung; kein vollständiger Import aller Förderbedingungen."
+    }
+  },
+  {
+    "id": "req-supp-de-oer5-2023-gruenland",
+    "text": "64  Dauergrünlandflächen sind begünstigungsfähig, wenn auf ihnen mindestens vier unterschiedliche Pflanzenarten nachweisbar sind, die auf einer vom jeweiligen Bundesland erstellen Liste von Kennarten oder Kennartengruppen des artenreichen Dauergrün­ lands stehen. Dabei ist über die Mindesttätigkeit (Tz 36) hinaus unerheblich, wie das förderfähige Dauergrünland bewirtschaftet wird. Entscheidend ist allein, ob die o. g. Kennarten tatsächlich auf den Flächen vorkommen. Die Nachweismethode wird ebenfalls auf Landesebene fest­ gelegt. Auch ist es unerheblich, ob die jeweilige Fläche ein geschütztes Biotop ist oder nicht.",
+    "kind": "management",
+    "constraints": [],
+    "source_refs": [
+      "a-supp-de-oer5-2023-dauergruenland"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 623,
+        "source_refs": [
+          "a-supp-de-oer5-2023-dauergruenland"
+        ]
+      }
+    ],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [
+        {
+          "id": "fact-supp-de-oer5-2023-gruenland",
+          "kind": "action",
+          "subject": {
+            "id": "subject-supp-de-oer5-2023-gruenland",
+            "label": "Dauergrünland mit mindestens vier regionalen Kennarten bewirtschaften",
+            "normalized": {
+              "version": "1",
+              "status": "grouped",
+              "topic": "grassland_management"
+            }
+          },
+          "operator": "required",
+          "modality": "obligation",
+          "evidence": {
+            "source_refs": [
+              "a-supp-de-oer5-2023-dauergruenland"
+            ],
+            "parent_source_refs": [
+              "a-supp-de-oer5-2023-dauergruenland"
+            ],
+            "quote": "64  Dauergrünlandflächen sind begünstigungsfähig, wenn auf ihnen mindestens vier unterschiedliche Pflanzenarten nachweisbar sind, die auf einer vom jeweiligen Bundesland erstellen Liste von Kennarten oder Kennartengruppen des artenreichen Dauergrün­ lands stehen. Dabei ist über die Mindesttätigkeit (Tz 36) hinaus unerheblich, wie das förderfähige Dauergrünland bewirtschaftet wird. Entscheidend ist allein, ob die o. g. Kennarten tatsächlich auf den Flächen vorkommen. Die Nachweismethode wird ebenfalls auf Landesebene fest­ gelegt. Auch ist es unerheblich, ob die jeweilige Fläche ein geschütztes Biotop ist oder nicht.",
+            "source_span": {
+              "start": 0,
+              "end": 623
+            },
+            "locator_status": "aligned_source_lines"
+          },
+          "extraction": {
+            "method": "source_supplement_review",
+            "confidence": "high"
+          }
+        }
+      ],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 623,
+          "reason": "Gezielt erfasster Klassifikationsbeleg; weitere Mengen, Termine und Ausnahmen bleiben im unveränderten Quelltext zugänglich."
+        }
+      ],
+      "coverage_note": "Gezielte Ergänzung der für die Restfrage erforderlichen Teilregelung; kein vollständiger Import aller Förderbedingungen."
+    }
   }
 ]

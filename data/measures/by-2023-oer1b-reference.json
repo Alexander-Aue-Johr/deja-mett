@@ -3,18 +3,20 @@
   "version": "0.10",
   "region": "BY",
   "period_id": "p2023",
-  "edition": "ÖR-Kombinationsbeilage in doc-01; ohne eigenen Datumsstand",
+  "edition": "Bundesdefinition März 2023; ergänzende BY-ÖR-Kombinationstabellen ohne eigenen Datumsstand",
   "program": "Ökoregelungen",
   "code": "ÖR1b",
   "title": "Blühstreifen/-flächen auf Ackerland",
   "family_id": "federal-eco-scheme-1b",
-  "summary": "Bundesweite Ökoregelung; als Kombinationspartner in den gelieferten BY-Tabellen genannt. Die verfügbaren Kurzbezeichnungen und Relationen sind belegt; vollständige Förderbedingungen und Prämien fehlen.",
+  "summary": "Bundesweite Ökoregelung; die für die Klassifikation nötigen Definitionen der Ausgabe März 2023 sind gezielt ergänzt. Die bisherigen undatierten Kombinationstabellen bleiben eigenständige Quellenbelege.",
   "payments": [],
   "requirement_ids": [
-    "req-v4f-6fb9c812be61bab8"
+    "req-v4f-6fb9c812be61bab8",
+    "req-supp-de-oer1b-2023-bluete"
   ],
   "source_documents": [
-    "doc-01"
+    "doc-01",
+    "doc-supp-de-bmel-gap-2023"
   ],
   "title_source_refs": [
     "a-v4f-4387db944d50645d",
@@ -32,7 +34,8 @@
   "record_scope": "external_program_reference",
   "geographic_scope": "federal",
   "quality_notes": [
-    "Bundesweite Ökoregelung der 1. Säule; region BY bezeichnet hier nur den Kontext der bayerischen Quellen und keine ausschließlich bayerische Geltung. Teilweiser Referenzdatensatz aus den beigefügten Kombinationstabellen ohne eigene vollständige Förderbestimmungen, Laufzeitnachweise oder Prämiensätze. Tabellen ohne eigenen Datumsstand werden als solche bezeichnet; keine Fortschreibung auf heutige Regeln."
+    "region BY bezeichnet den Herkunftskontext der Kombinationstabellen; die Ökoregelung gilt bundesweit.",
+    "Gezielte Ergänzung aus BMEL März 2023, kein vollständiger Import aller Prämien und Förderbedingungen. Die Datierung der Bundesdefinition wird nicht auf die undatierten BY-Kombinationsbelege übertragen."
   ],
   "audit_stage": "by_current_available_sources_followup"
 }

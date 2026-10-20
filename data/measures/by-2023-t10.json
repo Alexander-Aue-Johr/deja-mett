@@ -3,7 +3,7 @@
   "version": "0.10",
   "region": "BY",
   "period_id": "p2023",
-  "edition": "Merkblatt Februar 2023; Richtlinie 12.09.2023",
+  "edition": "Merkblatt Februar 2023; Richtlinie 12.09.2023; T10-Detailmerkblatt März 2023",
   "program": "Tierwohl",
   "code": "T10",
   "title": "Tierwohl-Sommerweidehaltung",
@@ -18,21 +18,24 @@
       "basis": "animal",
       "period": "year",
       "kind": "cap",
-      "conditions": "Höchstens 75 EUR/GV im Förderjahr; tatsächliche Prämie abhängig von der Dauer der Weidezeit. Das referenzierte Detailmerkblatt ist nicht beigefügt.",
+      "conditions": "Höchstens 75 EUR/GV bei vier Monaten (120 Tagen); Berechnung nach beantragter Weidezeit, Rinder-GV und vorhandener anrechenbarer Weidefläche gemäß Merkblatt März 2023 A.6.",
       "amount_max": 75,
       "id": "by-2023-t10-pay-1",
       "source_refs": [
-        "a-fcbf7eb839d7a5ad"
+        "a-fcbf7eb839d7a5ad",
+        "a-supp-by-t10-2023-praemie"
       ]
     }
   ],
   "source_documents": [
-    "doc-01"
+    "doc-01",
+    "doc-supp-by-t10-2023",
+    "doc-supp-by-fnn-2023"
   ],
   "extraction_status": "partial",
   "quality_notes": [
-    "Aus der vollständigen Richtlinie extrahiert; das zusätzliche, im Text referenzierte maßnahmenspezifische Merkblatt liegt im Upload nicht bei.",
-    "Typisierte Mengen-/Zeitwerte dienen dem Auffinden einzelner Auflagen; alternative Bedingungen und Ausnahmen sind im Originaltext zu prüfen."
+    "Das zeitgenössische T10-Detailmerkblatt März 2023 wurde gezielt zu Weidepflicht, Weidegruppen, Flächencodes und Prämienberechnung ergänzt; andere Verfahrensbestimmungen sind nicht vollständig neu extrahiert.",
+    "Typisierte Fakten ersetzen nicht die im Original erhaltenen Ausnahmen."
   ],
   "animal_types": [
     "cattle"
@@ -93,7 +96,10 @@
     "req-v5-byc-247080a39ee2dba5",
     "req-v5-byc-12a514f8c2e6b2f6",
     "req-v5-byc-3c9ca59b94ccc257",
-    "req-v5-byc-09fe874fe68d0e7f"
+    "req-v5-byc-09fe874fe68d0e7f",
+    "req-supp-by-t10-2023-weidezeit",
+    "req-supp-by-t10-2023-weideflaechen",
+    "req-supp-by-t10-2023-weidegruppen"
   ],
   "title_source_refs": [
     "a-167b0fbfcc3d4913"

@@ -148,7 +148,8 @@ class ContextSourceRegressionTests(unittest.TestCase):
                 self.assertFalse({a["fact_id"] for a, _ in grass} & {a["fact_id"] for a, _ in hops})
                 for assertion, context in grass:
                     self.assertEqual("calculation", assertion["context"]["role"])
-                    self.assertEqual("open", assertion["context"]["mapping_status"])
+                    self.assertEqual("qualified", assertion["context"]["mapping_status"])
+                    self.assertEqual("justified_inference", assertion["context"]["evidence_kind"])
                     self.assertEqual([], context["land_use_codes"])
                     self.assertEqual("eligibility_exclusion", context["meaning"])
                     self.assertIn("Grünland", self.fact(assertion)["evidence"]["quote"])
@@ -175,7 +176,7 @@ class ContextSourceRegressionTests(unittest.TestCase):
                     self.assert_source_page(assertion, "doc-04", 34)
         self.assertFalse(fact_ids["jrc-csp:ARAB"] & fact_ids["jrc-csp:GRAS"])
 
-    def test_2015_sheep_option_keeps_collective_nc_list_without_false_code_binding(self):
+    def test_2015_sheep_option_uses_the_matching_fnn_code_without_adjacent_codes(self):
         cases = [("by-2014-b20-2015", "req-4606b58ddf6f648e"),
                  ("by-2014-b21-2015", "req-4606b58ddf6f648e"),
                  ("by-2014-b40-2015", "req-23eca8909bc1caf5")]
@@ -183,8 +184,8 @@ class ContextSourceRegressionTests(unittest.TestCase):
             with self.subTest(measure=mid):
                 sheep = self.records(mid, class_id="eurostat:animals:A4100", requirement_id=rid)
                 self.assertTrue(sheep)
-                # The edition names a collective list, but does not pair each
-                # use with its code. The original list remains searchable.
+                # The original collective list remains searchable. The recovered
+                # FNN 2015, pp.4/12, now defines exactly which code names sheep.
                 self.assertIn("460", self.requirements[rid]["text"])
                 sheep_fact_ids = {a["fact_id"] for a, _ in sheep}
                 collective_facts = [f for f in self.requirements[rid]["structured"]["facts"]
@@ -198,9 +199,11 @@ class ContextSourceRegressionTests(unittest.TestCase):
                     self.assertEqual("eligibility", context["meaning"])
                     self.assertEqual("alternative", context["position"])
                     self.assertEqual("conditional", context["applicability"])
-                    self.assertEqual([], context["land_use_codes"])
-                    self.assertIn("Wanderschafe", self.fact(assertion)["evidence"]["quote"])
-                    self.assertNotIn("460", self.fact(assertion)["evidence"]["quote"])
+                    self.assertEqual(["460"], context["land_use_codes"])
+                    self.assertIn("Wanderschafe", self.fact(assertion)["value"])
+                    self.assertEqual("460", self.fact(assertion)["evidence"]["quote"])
+                    self.assert_source_page(assertion, "doc-supp-by-fnn-2015", 4)
+                    self.assert_source_page(assertion, "doc-supp-by-fnn-2015", 12)
                     self.assertFalse(context["default_visible"])
 
     def test_late_cut_fertiliser_and_pesticide_ban_applies_only_to_named_variants(self):

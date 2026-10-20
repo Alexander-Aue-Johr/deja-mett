@@ -97,6 +97,9 @@ export function createDetailIndex(catalogue){
   (m.animal_types||[]).forEach((animal,i)=>add(m.id,'animal-'+animal,{file,pointer:`/animal_types/${i}`,kind:'animal',label:'Tierbezug: '+animal,refs:m.animal_source_refs?.[animal]||[],section:'main'}));
  }
  catalogue.documents.forEach((d,i)=>add('',d.id,{file:'data/documents.json',pointer:'/'+i,kind:'document',label:d.title,refs:[]}));
+ (catalogue.source_supplements?.sources||[]).forEach((source,i)=>add('','source-supplement:'+source.document_id,{
+  file:'data/source_supplements.json',pointer:'/sources/'+i,kind:'source_supplement',
+  label:'Quellenergänzungen und vorgemerkte Maßnahmen',refs:[]}));
  if(catalogue.animal_review)add('','animal-review',{file:'data/animal_review.json',pointer:'',kind:'animal_review',label:'Gesamter Tier-Prüfstand',refs:[]});
  if(catalogue.classification_review)add('','classification-review',{file:'data/classification_review.json',pointer:'',kind:'classification_review',label:'Aktueller Klassifikations-Prüfstand',refs:[]});
  const targets=({measureId,annotationIds=[]})=>{

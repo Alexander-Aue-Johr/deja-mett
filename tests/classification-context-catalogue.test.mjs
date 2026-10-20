@@ -153,3 +153,94 @@ test('Document and measure coverage stays complete while original-PDF review lim
   }
   if(coverage.documents.some(row=>row.pdf_reviewed_pages<row.expected_pages))assert.equal(coverage.summary.original_pdf_review_complete,false);
 });
+
+test('Reviewed NW practices retain own provenance and only the actual G parent supplies inherited Z18',()=>{
+  // doc-15 p.16: 20 cm in G; doc-16 p.2/doc-18 p.14: packages5026/5027;
+  // doc-16 p.9/doc-18 p.21: package5500. Supplementary definitions do not
+  // replace the existing original measure/requirement anchors.
+  for(const [mid,id,code,origin] of [
+    ['nw-2023-aum-g','cla-context-5171fa0a118a7d08','jrc:Z18','measure'],
+    ['nw-2023-aum-g-stoppel','cla-context-5171fa0a118a7d08','jrc:Z18','direct_parent'],
+    ['nw-2023-vns-5026','cla-context-228c6d01d5322634','jrc:Z18','measure'],
+    ['nw-2023-vns-5027','cla-context-62745fdec580afa0','jrc:Z18','measure'],
+    ['nw-2023-vns-5500','cla-context-813436f4878e4de2','jrc:G11','measure'],
+  ]){
+    const measure=catalogue.byId.get(mid);
+    const record=classificationEvidence(measure).find(row=>row.id===id);
+    assert.ok(record,mid);
+    assert.equal(record.class_id,code);
+    assert.equal(record.context.origin,origin,mid);
+    assert.equal(record.context.applicability,'applicable',mid);
+    assert.equal(record.context.mapping_status,'qualified');
+    assert.equal(record.context.default_visible,true,mid);
+    assert.equal(selectClassificationLabels(classificationEvidence(measure))
+      .filter(row=>row.class_id===code).length,1,mid);
+    const descriptor=detail.get(mid,record.fieldId);
+    assert.equal(valueAtPointer(canonical,descriptor.pointer).id,id);
+    assert.deepEqual(descriptor.refs,record.source_refs);
+    assert.ok(['doc-15','doc-16','doc-18'].includes(annotations.get(descriptor.refs[0]).doc),
+      'The default PDF action starts at the actual measure source');
+    if(origin==='direct_parent'){
+      assert.equal(record.context.origin_measure_id,'nw-2023-aum-g');
+      assert.deepEqual(record.context.inheritance_path,['nw-2023-aum-g-stoppel','nw-2023-aum-g']);
+      assert.equal(assertions.get(id).requirement_id,'req-e82ffab299ac7a87');
+      assert.equal(assertions.get(id).fact_id,'fact-81837218d2f4b261');
+    }
+  }
+});
+
+test('NW equid OANI evidence stays conditional GVE calculation and never becomes a default husbandry label',()=>{
+  // Original GVE tables: doc-05 p.1; doc-16 p.13/doc-18 p.25.
+  const mids=['nw-2014-aum-b',...[
+    5131,5132,5133,5134,5135,5136,5141,5142,5143,5144,5145,5146,5170
+  ].map(code=>'nw-2023-vns-'+code)];
+  for(const mid of mids){
+    const measure=catalogue.byId.get(mid),records=classificationEvidence(measure);
+    const equids=records.filter(row=>row.scheme==='jrc_csp'&&row.class_id==='jrc-csp:OANI');
+    assert.equal(equids.length,1,mid);
+    const record=equids[0];
+    assert.equal(record.context.role,'calculation');
+    assert.equal(record.context.meaning,'definition');
+    assert.equal(record.context.origin,'linked_source');
+    assert.equal(record.context.applicability,'conditional');
+    assert.equal(record.context.mapping_status,'qualified');
+    assert.equal(record.context.evidence_kind,'justified_inference');
+    assert.equal(record.context.default_visible,false);
+    assert.equal(record.context.review.human,'not_reviewed');
+    assert.ok(!selectClassificationLabels(records).some(row=>row.id===record.id));
+    assert.ok(matchingClassificationEvidence(measure,{jrc_csp:'jrc-csp:OANI',
+      classFacets:{jrc_csp:{contextRole:['calculation'],contextOrigin:['linked_source']}}},'jrc_csp')
+      .some(row=>row.id===record.id));
+    assert.ok(!matchingClassificationEvidence(measure,{jrc_csp:'jrc-csp:OANI',
+      classFacets:{jrc_csp:{contextRole:['management']}}},'jrc_csp')
+      .some(row=>row.id===record.id));
+    assert.deepEqual(detail.get(mid,record.fieldId).refs,record.source_refs);
+  }
+});
+
+test('A resolved equid detail does not close the NW cervid scope or the individual 5560 decision',()=>{
+  const historical=catalogue.byId.get('nw-2014-aum-b');
+  const csp=classificationEvidence(historical).filter(row=>row.scheme==='jrc_csp');
+  const open=csp.filter(row=>row.context.mapping_status==='open');
+  assert.equal(open.length,1);
+  assert.equal(open[0].id,'cla-8eb4c4d764561c8b');
+  assert.equal(open[0].class_id,null);
+  assert.equal(open[0].context.mention,'Damtiere und Rotwild');
+  assert.equal(open[0].context.role,'calculation');
+  assert.equal(open[0].context.default_visible,false);
+  assert.ok(csp.some(row=>row.id==='cla-supp-nw2014-gve-equids-oani'&&
+    row.class_id==='jrc-csp:OANI'&&row.context.mapping_status==='qualified'));
+  assert.ok(csp.some(row=>row.class_id===null&&row.context.mapping_status==='unmapped'),
+    'An explicitly unrepresentable generic cattle line is not silently promoted or counted as the open cervid question');
+  const addition=classificationEvidence(catalogue.byId.get('nw-2023-vns-5560'))
+    .find(row=>row.id==='cla-context-343a4977382e539f');
+  assert.equal(addition.class_id,null);
+  assert.equal(addition.context.mapping_status,'open');
+  assert.equal(addition.context.origin,'measure');
+  assert.equal(addition.context.applicability,'conditional');
+  assert.equal(addition.context.default_visible,false);
+  const question=raw.classification_review.open_contexts
+    .find(row=>row.id==='classification-open-nrw-5560-jrc');
+  assert.equal(question.status,'case_dependent');
+  assert.ok(question.secured&&question.dependency&&question.resolution);
+});

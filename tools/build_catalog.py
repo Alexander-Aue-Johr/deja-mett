@@ -17,6 +17,7 @@ try:
     from .validate_subject_model import validate_subject_model
     from .validate_classification_assertions import validate_classification_assertions
     from .validate_classification_review import validate_classification_review, project_classification_coverage
+    from .source_supplements import validate_source_supplements
     from .classification_context import project_classification_context, validate_classification_context_index
     from .validate_compact_facts import validate_compact_facts
     from .validate_classification_filter_policy import validate_classification_filter_policy
@@ -31,6 +32,7 @@ except ImportError:
     from validate_subject_model import validate_subject_model
     from validate_classification_assertions import validate_classification_assertions
     from validate_classification_review import validate_classification_review, project_classification_coverage
+    from source_supplements import validate_source_supplements
     from classification_context import project_classification_context, validate_classification_context_index
     from validate_compact_facts import validate_compact_facts
     from validate_classification_filter_policy import validate_classification_filter_policy
@@ -45,7 +47,7 @@ CANONICAL_TABLES = ['metadata','regions','periods','requirements','relations','a
 
 def canonical_paths(root=ROOT):
     root=Path(root)
-    extra=[root/'data'/(name+'.json') for name in ['requirement_applicability','classification_assertions','classification_filter_policy','changelog','taxonomies','relation_contexts','classification_review'] if (root/'data'/(name+'.json')).exists()]
+    extra=[root/'data'/(name+'.json') for name in ['requirement_applicability','classification_assertions','classification_filter_policy','changelog','taxonomies','relation_contexts','classification_review','source_supplements'] if (root/'data'/(name+'.json')).exists()]
     return [root/'data'/(name+'.json') for name in CANONICAL_TABLES]+extra+sorted((root/'data/measures').glob('*.json'))
 
 def publish_canonical_files(root, data):
@@ -97,6 +99,8 @@ def load_catalogue(root=ROOT):
         data['taxonomies'] = read_json(base / 'taxonomies.json')
     if (base / 'classification_review.json').exists():
         data['classification_review'] = read_json(base / 'classification_review.json')
+    if (base / 'source_supplements.json').exists():
+        data['source_supplements'] = read_json(base / 'source_supplements.json')
     data['measures'] = [read_json(p) for p in sorted((base / 'measures').glob('*.json'))]
     contexts = base / 'relation_contexts.json'
     if contexts.exists():
@@ -115,7 +119,7 @@ def validate(data, root=ROOT, verify_pdf=False):
     validators = (validate_taxonomies, validate_applicability,
                   validate_requirement_lifecycle, validate_subject_model,
                   validate_classification_assertions, validate_classification_context_index,
-                  validate_classification_review, validate_compact_facts,
+                  validate_classification_review, validate_source_supplements, validate_compact_facts,
                   validate_classification_filter_policy, validate_developer_data,
                   validate_source_references, validate_annotation_reachability,
                   validate_current_data, validate_relation_contexts,

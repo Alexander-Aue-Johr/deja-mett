@@ -2,10 +2,11 @@
 
 Lokales Dashboard für Agrarumwelt-, Klima- und Vertragsnaturschutzmaßnahmen aus
 Bayern und Nordrhein-Westfalen. Der Katalog enthält bearbeitbare JSON-Daten,
-Quellenverweise auf 18 Maßnahmen-PDFs und einen offline nutzbaren PDF-Viewer.
+Quellenverweise auf Original-PDFs und einen offline nutzbaren PDF-Viewer.
 
-Das Quellenverzeichnis umfasst 18 Maßnahmen-PDFs mit zusammen 306 physischen
-Seiten. Der aktuelle Quellenzugang und die tatsächlich durchgeführte Prüfung
+Die Ausgangsauswahl umfasst 18 Maßnahmen-PDFs mit zusammen 306 physischen
+Seiten. Gezielt erschlossene Ergänzungsquellen stehen separat unter
+**Quellenergänzungen & offene Fragen**. Der aktuelle Quellenzugang und die tatsächlich durchgeführte Prüfung
 stehen in `data/classification_review.json`; der Build berechnet daraus die
 Abdeckung je Dokument und Maßnahmenfassung. Gespeicherter Textauszug und neue
 Original-PDF-Prüfung bleiben dabei getrennt. Der reguläre Build kontrolliert das
@@ -16,10 +17,20 @@ Vorhandensein der Originale, `--verify-pdfs` zusätzlich ihre SHA-256-Prüfsumme
 Python 3.10 oder neuer genügt für den Betrieb. Im Projektordner:
 
 ```sh
+python download_source_pdfs.py
 python start.py
 python start.py --port 9000 --no-browser
 python start.py --check
 ```
+
+`download_source_pdfs.py` lädt ausschließlich die ergänzten Quellen aus den
+öffentlichen, dokumentierten Downloadadressen nach `web/pdf/`. Bereits vorhandene
+identische PDFs werden anhand ihres SHA-256 übersprungen. Eine Datei mit
+abweichendem Inhalt bleibt unangetastet; fehlgeschlagene oder veränderte Downloads
+werden gemeldet. Das Skript benötigt keine zusätzlichen Python-Pakete und kann
+wiederholt aufgerufen werden. `python download_source_pdfs.py --check` prüft nur
+die vorhandenen Ergänzungsdateien. Die 18 ursprünglichen PDFs und vorhandene
+Tiermodelle gehören weiterhin zum lokalen Projekt und werden nicht neu geladen.
 
 Unter Windows funktioniert auch `START.bat`. In VS Code bieten die Tasks
 Windows-/Linux-Starts mit Portabfrage sowie Start, Stop, Neustart, Status und
@@ -47,6 +58,13 @@ Maßnahme oder ihrem tatsächlich anwendbaren direkten Maßnahmen-Parent.
 Alternativen, Verbote und geerbte Belege bleiben gekennzeichnet. Die Auswahl wird
 lokal gespeichert und ändert weder die Maßnahmenmenge noch Matrix oder CSV.
 Alle vorhandenen Belege und offenen Fälle bleiben in den Details zugänglich.
+
+Unter **Nachvollziehen → Quellenergänzungen & offene Fragen** stehen neu
+erschlossene Quellen mit Fassung, PDF-/JSON-Aktionen und den gezielt geprüften
+bestehenden Maßnahmen. Weitere gefundene Fassungen bleiben als **Noch nicht
+importiert** vorgemerkt und erscheinen nicht in Suche, Matrix oder CSV. Offene
+Fragen nennen den bereits gesicherten Teil, die genaue fehlende Grundlage und
+den notwendigen nächsten Schritt.
 
 Die Tierklassifikation enthält die vollständige amtliche Codeliste
 **ANIMALS 7.0 mit 213 Codes**. Mehrere ausgewählte Tierklassen gelten als ODER;
@@ -86,7 +104,7 @@ sich getrennt schalten; reduzierte Bewegung wird berücksichtigt. Alle Modelle
 und Three.js-Module werden lokal bei Bedarf geladen. Bilder und Animationen
 illustrieren die Klassen und sind keine fachlichen Belege.
 [Aufbau, Labels und Bedienung](docs/TAXONOMIE_ANSICHT.md) ·
-[Aktuelle vollständige Klassifikationsprüfung](docs/KLASSIFIKATIONSPRUEFUNG.md) ·
+[Aktueller Stand der Klassifikationsprüfung](docs/KLASSIFIKATIONSPRUEFUNG.md) ·
 [Gemeinsames Klassifikations- und Kontextmodell](docs/KLASSIFIKATIONEN_UND_FACETTEN_V8.md) ·
 [CAPRI-Quellen und fachliche Abgrenzungen](docs/sources/CAPRI_ATLAS_QUELLEN.md) ·
 [Tierfilter und Zuordnungsmodell](docs/EUROSTAT_TIERKATEGORIEN.md) ·

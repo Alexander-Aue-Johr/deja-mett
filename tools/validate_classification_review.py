@@ -28,6 +28,9 @@ def classification_review_schema():
                  'measure_ids': refs, 'requirement_ids': refs, 'source_refs': refs,
                  'scheme': {'enum': ['capri', 'jrc', 'jrc_csp', 'eurostat_animals']},
                  'reason': {'type': 'string', 'minLength': 1},
+                 'secured': {'type': 'string', 'minLength': 1},
+                 'dependency': {'type': 'string', 'minLength': 1},
+                 'resolution': {'type': 'string', 'minLength': 1},
              }}
     changes = {'type': 'object', 'additionalProperties': False, 'properties': {
         scheme: {'type': 'object', 'additionalProperties': False, 'properties': {
@@ -36,7 +39,7 @@ def classification_review_schema():
     return {'type': 'object', 'additionalProperties': False,
             'required': ['schema_version', 'reviewed_at', 'method', 'scope_note', 'documents', 'open_contexts', 'coverage_limits'],
             'properties': {
-                'schema_version': {'const': '1.0.0'},
+                'schema_version': {'enum': ['1.0.0', '1.1.0']},
                 'reviewed_at': {'type': 'string', 'pattern': r'^\d{4}-\d{2}-\d{2}$'},
                 'method': {'type': 'string', 'minLength': 1},
                 'scope_note': {'type': 'string', 'minLength': 1},
@@ -44,7 +47,13 @@ def classification_review_schema():
                 'open_contexts': {'type': 'array', 'items': issue},
                 'coverage_limits': {'type': 'array', 'items': {'type': 'string', 'minLength': 1}},
                 'changes': changes,
-            }}
+            }, 'allOf': [{
+                'if': {'properties': {'schema_version': {'const': '1.1.0'}}},
+                'then': {'properties': {'open_contexts': {'items': {
+                    'required': ['scheme', 'measure_ids', 'source_refs', 'secured', 'dependency', 'resolution'],
+                    'properties': {'measure_ids': {'minItems': 1}, 'source_refs': {'minItems': 1}},
+                }}}},
+            }]}
 
 
 def coverage_schema():
@@ -165,7 +174,7 @@ def validate_classification_review(data):
             errors.append('classification_review: ' + message)
 
     check(set(review) <= set(classification_review_schema()['properties']), 'unknown review property')
-    check(review.get('schema_version') == '1.0.0', 'unsupported version')
+    check(review.get('schema_version') in {'1.0.0', '1.1.0'}, 'unsupported version')
     check(bool(re.fullmatch(r'\d{4}-\d{2}-\d{2}', str(review.get('reviewed_at', '')))), 'review date missing')
     check(bool(review.get('method')) and bool(review.get('scope_note')), 'review method and scope required')
     documents = {d['id']: d for d in data.get('documents', [])}
@@ -196,6 +205,13 @@ def validate_classification_review(data):
         if not isinstance(issue, dict):
             check(False, 'invalid open context'); continue
         check(bool(issue.get('id')) and issue.get('id') not in seen and bool(issue.get('reason')), 'open issue needs a distinct ID and reason')
+        check(set(issue) <= set(classification_review_schema()['properties']['open_contexts']['items']['properties']), 'unknown open context property')
+        check(issue.get('status') in {'edition_scope_open', 'case_dependent', 'mapping_open', 'source_missing', 'applicability_open', 'open'}, 'invalid open context status')
+        if review.get('schema_version') == '1.1.0':
+            check(issue.get('scheme') in {'capri', 'jrc', 'jrc_csp', 'eurostat_animals'}, 'open issue needs a classification system')
+            check(bool(issue.get('measure_ids')) and bool(issue.get('source_refs')), 'open issue needs measure and source references')
+            check(all(isinstance(issue.get(field), str) and issue[field].strip()
+                      for field in ('secured', 'dependency', 'resolution')), 'open issue needs secured part, dependency and resolution')
         seen.add(issue.get('id'))
         check(set(issue.get('measure_ids', [])) <= measures, 'open issue references unknown measure')
         check(set(issue.get('requirement_ids', [])) <= requirements, 'open issue references unknown requirement')

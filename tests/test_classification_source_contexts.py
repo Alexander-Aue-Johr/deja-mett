@@ -102,7 +102,8 @@ class ClassificationSourceContextTests(unittest.TestCase):
         for mid, code, expected in cases:
             with self.subTest(measure=mid, code=code):
                 rows = [(by_id[aid], p) for aid, p in self.contexts[mid].items()
-                        if by_id[aid]["class_id"] == "jrc-csp:" + code and p["origin"] == "measure"]
+                        if by_id[aid]["class_id"] == "jrc-csp:" + code and p["origin"] == "measure"
+                        and by_id[aid]["context"]["role"] == "eligible_land_use"]
                 self.assertTrue(rows)
                 for assertion, projected in rows:
                     self.assertEqual(expected, projected["land_use_codes"])
@@ -110,10 +111,37 @@ class ClassificationSourceContextTests(unittest.TestCase):
                     self.assertEqual("eligible_land_use", assertion["context"]["role"])
                     self.assertFalse(projected["default_visible"])
                     if code == "GRAS" and mid in {"by-2023-k12", "by-2023-k18"}:
-                        self.assertEqual("open", assertion["context"]["mapping_status"])
+                        # Original v3 O5/O6 says Grassland, not exclusively
+                        # permanent grassland. This resolves the taxonomy scope
+                        # without inventing a code for the source's general word.
+                        self.assertEqual("qualified", assertion["context"]["mapping_status"])
+                        self.assertEqual("verified_synonym", assertion["context"]["evidence_kind"])
                     if code == "GRAS" and expected:
                         self.assertEqual("qualified", assertion["context"]["mapping_status"])
                         self.assertIn("a-da0c3a2a37abafab", assertion["source_refs"])
+
+    def test_k18_management_alternatives_are_distinct_from_the_land_use_option(self):
+        by_id = {a['id']: a for a in self.assertions}
+        contexts = self.contexts['by-2023-k18']
+        for aid in ['cla-1d341e950f8125e0', 'cla-26f711386edefc02']:
+            with self.subTest(assertion=aid):
+                assertion, projected = by_id[aid], contexts[aid]
+                self.assertEqual('management', assertion['context']['role'])
+                self.assertEqual('measure', projected['origin'])
+                self.assertEqual('alternative', projected['position'])
+                self.assertEqual('alternative', projected['marker'])
+                self.assertEqual('conditional', projected['applicability'])
+                self.assertEqual([], projected['land_use_codes'])
+                self.assertTrue(projected['default_visible'])
+                self.assertTrue(assertion['rule_context'])
+        option = by_id['cla-context-5df6184542a85d07']
+        self.assertEqual('eligible_land_use', option['context']['role'])
+        self.assertFalse(contexts[option['id']]['default_visible'])
+        prohibition = contexts['cla-d21e88d716ee17ba']
+        self.assertEqual('prohibition', prohibition['meaning'])
+        self.assertEqual('applicable', prohibition['applicability'])
+        self.assertFalse(prohibition['conditional'])
+        self.assertFalse(prohibition['default_visible'])
 
     def test_permission_for_other_species_does_not_name_the_primary_species(self):
         requirement_ids = {"req-230f4ebbd265d6b4", "req-cdb033561836fef3",
@@ -331,14 +359,20 @@ class ClassificationSourceContextTests(unittest.TestCase):
         self.assertIn('a-9c3a12e1efb2f246',
                       self.requirements['req-v4-byh-2022-b56-eligibility']['source_refs'])
 
-    def test_trichogramma_use_does_not_prove_insect_rearing(self):
+    def test_reared_trichogramma_remain_input_origin_not_farm_husbandry(self):
         for mid in ['by-2014-b63-2022-reference', 'by-2023-k54']:
             animals = [a for a in self.assertions if a['id'] in self.contexts[mid]
                        and a['class_id'] == 'eurostat:animals:A6720']
             self.assertTrue(animals, mid)
             for assertion in animals:
                 self.assertEqual('input_origin', assertion['context']['role'])
-                self.assertEqual('open', assertion['context']['mapping_status'])
+                self.assertEqual('qualified', assertion['context']['mapping_status'])
+                self.assertEqual('justified_inference', assertion['context']['evidence_kind'])
+                # JKI documents mass-reared beneficial insects, not rearing by
+                # the participating farm. Keep the input origin as a detail.
+                jki_pages = {self.annotations[ref]['page'] for ref in assertion['source_refs']
+                             if self.annotations[ref]['doc'] == 'doc-supp-jki-biopflanzenschutz-2018'}
+                self.assertEqual({90, 97, 123}, jki_pages)
                 self.assertFalse(self.contexts[mid][assertion['id']]['default_visible'])
         self.assertTrue(self.supported('by-2014-b63-2022-reference', 'jrc:P11'))
 
