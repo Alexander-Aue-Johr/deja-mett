@@ -1,9 +1,7 @@
 # Aktuelle Klassifikationsprüfung
 
-Stand: **20. Oktober 2026**. Arbeitsbasis sind die tatsächlichen Dateibytes des
-SCE-Requests `83387ed5b6a54993a7f9586c484241eb` auf HEAD `513f554`, einschließlich
-des bereits angewendeten vorigen Prüfdurchgangs. Die bestehende Kontextmigration
-wurde fortgeführt. **Keine menschliche Fachfreigabe wird behauptet.**
+Stand: **20. Oktober 2026**. Die bestehende Kontextklassifikation wurde anhand
+ergänzender Originalquellen überprüft. **Keine menschliche Fachfreigabe wird behauptet.**
 
 ## Ergebnis der 149 Ausgangspaare
 
@@ -126,35 +124,30 @@ Betriebsmittelherkunft bleiben Details; Alternativen und Verbote sind markiert.
 Die Labelauswahl ändert keine Ergebnis-IDs. Alle Belege bleiben in den Details
 zugänglich. Es gibt keine zusätzliche Zuordnungshistorie.
 
-- Build einschließlich Schema-, Quellen-, Kontext- und PDF-Prüfsummenprüfung:
-  **39 PDFs bestanden**.
-- Python: **277 Tests bestanden, keine Fehler, keine übersprungenen Tests**.
-- JavaScript: **420 von 421 bestanden**. Der unveränderte Assettest scheitert
-  an der nicht exportierten Datei `tools/asset_sources/gobkit-free.json.gz`.
-- Tatsächliches Chromium: neue Unterseite **5/5**, Klassifikationskontexte
-  **14/14**, Tierfilter **15/15**, bestehender Taxonomieatlas **28/28**.
-  Tieratlas **22/24**: Zwei Prüfabläufe erreichen wegen fehlender bestehender
-  Tiermodelle den erwarteten Zustand nicht. Das ist keine erfolgreiche Abnahme
-  dieser beiden Abläufe. Funktionen und Tests wurden nicht entfernt oder abgeschwächt.
-- Das mitgelieferte Downloadskript wurde gegen alle **21 öffentlichen
-  Zusatzquellen** ausgeführt; PDF-Kennung und SHA-256 stimmen. Vorhandene Dateien
-  mit anderem Inhalt werden nicht überschrieben.
+## Datenbestand prüfen
 
-## Anwendung der Lieferung
-
-Der mechanisch aus genau diesem Request erzeugte Projektpatch enthält keine
-PDF-Binärdateien, keine alten Original-Arbeitskopien, privaten Prüfdaten oder
-lokale Git-Historie. Beide Lieferarchive verwenden ZIP/Deflate-Stufe **9**.
-Nach dem Anwenden des Patches im Projektordner ausführen:
+Die 18 ursprünglichen und 21 ergänzenden PDFs gehören zum Quellenbestand.
+Dokumentmetadaten einschließlich SHA-256 und Herkunft stehen in
+`data/documents.json`; die gezielte Verwendung und noch nicht importierte
+Maßnahmenfassungen stehen separat in `data/source_supplements.json`.
 
 ```sh
-python download_source_pdfs.py
-python tools/build_catalog.py --verify-pdfs
+python download_source_pdfs.py --check
+python -m tools.build_catalog --verify-pdfs
+python -m unittest discover -s tests
+npm test
 ```
 
-Das Skript liest dieselben kanonischen Dokumentmetadaten wie das Dashboard und
-legt ausschließlich die ergänzten PDFs unter `web/pdf/doc-supp-*.pdf` ab. Die
-18 bereits vorhandenen Originale bleiben Voraussetzung des vollständigen
-Katalogtests. Mit `python download_source_pdfs.py --check` lässt sich der
-Zusatzbestand später erneut prüfen. Lokale Tasks und Serverkonfigurationen
-bleiben unverändert.
+Der Downloader kann fehlende Ergänzungs-PDFs anhand der kanonischen Metadaten
+nachladen. Er prüft PDF-Kennung und SHA-256 vor der Veröffentlichung und
+überschreibt keine vorhandenen Dateien mit abweichendem Inhalt.
+
+Die neue Unterseite wird mit `tools/check_source_supplements_browser.mjs`
+gegen einen gestarteten Server geprüft. Die Browserprüfung erfordert Playwright
+und Chromium. Fehlende Dateien eines externen Exportpakets sind von Fehlern
+im vollständigen Projektbestand zu unterscheiden.
+
+Ausführliche Übergabe- und Laufprotokolle bleiben in den früheren Git-Commits
+und privaten Abnahmeunterlagen. Sie sind keine zusätzlichen kanonischen Daten.
+Aktuelle offene Fachfragen und Quellenabhängigkeiten bleiben oben und in der
+Dashboard-Unterseite sichtbar.
