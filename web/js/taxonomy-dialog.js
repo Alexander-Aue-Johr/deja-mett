@@ -4,7 +4,7 @@ import {taxonomyLabel,taxonomySearchText,taxonomyLanguageToggle,getTaxonomyLangu
 import {sameCodePeers} from './taxonomy-depth-model.js';
 import {capriRelationsHTML,sourceEvidenceHTML,RELATION_GRAMMAR} from './taxonomy-atlas-details.js';
 import {buildAtlas,occurrenceForDefinition,navigateAtlas,pathForOccurrence,layoutAtlasForest} from './taxonomy-atlas-model.js';
-import {animalAssetPath,animalDisplayPreferences,saveAnimalDisplayPreference} from './animal-illustrations.js';
+import {DEFAULT_MODEL_MIN_PIXELS,animalAssetPath,animalDisplayPreferences,saveAnimalDisplayPreference} from './animal-illustrations.js';
 import {animalIllustrations} from './animal-display.js';
 import {ILLUSTRATED_SCHEMES,taxonomyIllustrations,illustrationCreditsHTML,modelAvailabilityMessage} from './taxonomy-illustrations.js';
 import {CONTEXT_MAPPING_LABELS,CONTEXT_SOURCE_REVIEW_LABELS,CONTEXT_TAXONOMY_REVIEW_LABELS,CONTEXT_HUMAN_REVIEW_LABELS} from './classification-context.js';
@@ -27,12 +27,12 @@ export class TaxonomyDialog{
   this.animalPreferences=animalDisplayPreferences();
   this.el=document.createElement('dialog');this.el.className='taxonomy-dialog';this.el.setAttribute('aria-labelledby','taxonomy-title');document.body.append(this.el);
   this.el.innerHTML=`
-   <header class="taxonomy-header"><div><span class="eyebrow">DEJA METT <span aria-hidden="true">/</span> WISSENSCHAFTLICHER ATLAS</span><h2 id="taxonomy-title"></h2><div class="taxonomy-measure"></div></div><button type="button" data-tax-action="close" class="taxonomy-close" aria-label="Taxonomiefenster schließen">×</button></header>
+   <header class="taxonomy-header"><div><span class="eyebrow">DEJA METT <span aria-hidden="true">/</span> WISSENSCHAFTLICHER ATLAS</span><h2 id="taxonomy-title"></h2><div class="taxonomy-measure"></div></div><div class="taxonomy-window-actions"><button type="button" data-tax-action="maximize" class="taxonomy-close taxonomy-maximize" aria-label="Maximieren" title="Maximieren" aria-pressed="false">⛶</button><button type="button" data-tax-action="close" class="taxonomy-close" aria-label="Taxonomiefenster schließen">×</button></div></header>
    <div class="taxonomy-toolbar">
     <div class="taxonomy-modes" role="group" aria-label="Informationsumfang">${modes.map(([id,label])=>`<button type="button" data-tax-mode="${id}" aria-pressed="${id==='labels'}">${label}</button>`).join('')}</div>
     <div class="taxonomy-language-container"></div>
     <div class="taxonomy-dimensions" role="group" aria-label="Räumliche Darstellung"><button type="button" data-tax-dimension="2d" aria-pressed="true">2D</button><button type="button" data-tax-dimension="3d" aria-pressed="false">3D</button></div>
-    <div class="taxonomy-animal-options" role="group" aria-label="3D-Illustrationen" hidden><button type="button" data-tax-animal="models" aria-pressed="true">3D-Modelle</button><button type="button" data-tax-animal="animations" aria-pressed="true">Animationen an</button></div>
+    <div class="taxonomy-animal-options" role="group" aria-label="3D-Illustrationen" hidden><button type="button" data-tax-animal="models" aria-pressed="true">3D-Modelle</button><button type="button" data-tax-animal="animations" aria-pressed="true">Animationen an</button><details class="taxonomy-model-tuning"><summary>Modellsichtbarkeit</summary><label><span data-model-cutoff-label>Ausblenden unter</span> <input type="range" min="2" max="100" step="1" data-model-cutoff aria-label="Mindestgröße der Modelle in Pixeln"><output data-model-cutoff-value></output></label><small data-model-cutoff-help>Kleinerer Wert: mehr Modelle, höhere Last.</small><button type="button" data-model-cutoff-reset>Zurücksetzen</button></details></div>
     <label class="taxonomy-find-label"><span class="sr-only">Code oder Label im Diagramm finden</span><input type="search" class="taxonomy-find" placeholder="Code / Label · Deutsch & English …"></label><button type="button" data-tax-action="find">Finden</button><span class="taxonomy-search-status" role="status"></span>
     <div class="taxonomy-zoom"><button type="button" data-tax-action="back" title="Vorherigen Ausschnitt und Pfad wiederherstellen" disabled>↶ Zurück</button><button type="button" data-tax-action="minus" aria-label="Verkleinern">−</button><output>100 %</output><button type="button" data-tax-action="plus" aria-label="Vergrößern">+</button><button type="button" data-tax-action="focus">Aktive Klasse</button><button type="button" data-tax-action="fit">Alles einpassen</button><button type="button" data-tax-action="overview">Überblick</button><button type="button" data-tax-action="reset" title="Kamera wieder von vorn ausrichten">Ansicht zurücksetzen</button></div>
    </div>
@@ -47,6 +47,10 @@ export class TaxonomyDialog{
   this.el.addEventListener('cancel',()=>this.afterClose());
   this.el.addEventListener('close',()=>{if(this.el.open)return;this.depth?.hide();});
   this.el.addEventListener('click',e=>this.click(e));
+  this.el.addEventListener('input',e=>{
+   if(!e.target.matches('[data-model-cutoff]'))return;
+   this.setModelCutoff(Number(e.target.value));
+  });
   this.el.addEventListener('change',e=>{
    if(e.target.matches('[data-tax-layer-select]')){if(this.scheme==='eurostat_animals'&&this.dimension==='2d')this.goAnimalPanel(e.target.value);else this.depth?.goToLayer(e.target.value);this.viewport.focus({preventScroll:true});}
    else if(e.target.matches('[data-tax-quality]')){this.quality=e.target.value;this.depth?.setQuality?.(this.quality);}
@@ -187,6 +191,7 @@ export class TaxonomyDialog{
  }
 
  syncControls(){
+  this.syncWindowControls();
   this.el.querySelector('#taxonomy-title').textContent=this.label(this.index.tree);
   this.el.querySelector('#taxonomy-title').lang=this.language;
   for(const b of this.el.querySelectorAll('[data-tax-language]'))b.setAttribute('aria-pressed',String(b.dataset.taxLanguage===this.language));
@@ -201,6 +206,14 @@ export class TaxonomyDialog{
    if(key==='models'){button.textContent=en?'3D models':'3D-Modelle';button.title=en?'Show illustrative models; class assignments and search results are unchanged.':'Illustrationen anzeigen; Klassenzuordnungen und Suchergebnisse bleiben unverändert.';}
    if(key==='animations'){button.hidden=false;button.disabled=reduced;button.textContent=reduced?(en?'Reduced motion':'Bewegung reduziert'):this.animalPreferences.animations?(en?'Animations on':'Animationen an'):(en?'Animations off':'Animationen aus');button.title=reduced?(en?'Respects your system setting for reduced motion.':'Die Systemeinstellung für reduzierte Bewegung wird berücksichtigt.'):(en?'Toggle verified animations; static models remain visible.':'Geprüfte Animationen ein- oder ausschalten; statische Modelle bleiben sichtbar.');}
   }
+  const tuning=animalOptions.querySelector('.taxonomy-model-tuning');tuning.hidden=this.dimension!=='3d';
+  tuning.querySelector('summary').textContent=en?'Model visibility':'Modellsichtbarkeit';
+  const slider=tuning.querySelector('input');slider.value=this.animalPreferences.minPixels;slider.disabled=!this.animalPreferences.models;
+  slider.setAttribute('aria-label',en?'Minimum model size in pixels':'Mindestgröße der Modelle in Pixeln');
+  tuning.querySelector('[data-model-cutoff-value]').textContent=this.animalPreferences.minPixels+' px';
+  tuning.querySelector('[data-model-cutoff-label]').textContent=en?'Hide below':'Ausblenden unter';
+  tuning.querySelector('small').textContent=en?'Lower value: more models, higher load.':'Kleinerer Wert: mehr Modelle, höhere Last.';
+  tuning.querySelector('[data-model-cutoff-reset]').textContent=en?'Reset':'Zurücksetzen';
   this.el.querySelector('[data-tax-action="fit"]').textContent=this.dimension==='3d'?'Bereich einpassen':'Alles einpassen';
   for(const action of ['reset','overview','back'])this.el.querySelector(`[data-tax-action="${action}"]`).hidden=this.dimension!=='3d';
   this.el.querySelector('.taxonomy-key.occurrence').hidden=this.dimension!=='3d'||!['capri','eurostat_animals'].includes(this.scheme);
@@ -458,6 +471,20 @@ export class TaxonomyDialog{
  zoomOutput(k){this.el.querySelector('.taxonomy-zoom output').textContent=(k<.01?(k*100).toFixed(1).replace('.',','):Math.round(k*100))+' %';}
  transform(){const {k,x,y}=this.view;this.stage.style.transform=`translate(${x}px, ${y}px) scale(${k})`;this.zoomOutput(k);}
 
+ syncWindowControls(){
+  const button=this.el.querySelector('[data-tax-action="maximize"]'),maximized=this.el.classList.contains('is-maximized');
+  const label=this.language==='en'?(maximized?'Restore window':'Maximize'):(maximized?'Fenster verkleinern':'Maximieren');
+  button.setAttribute('aria-pressed',String(maximized));button.setAttribute('aria-label',label);button.title=label;
+  button.textContent=maximized?'❐':'⛶';
+ }
+ toggleMaximized(){
+  this.el.classList.toggle('is-maximized');this.syncWindowControls();
+  // ResizeObserver updates the camera aspect without reframing the user's view.
+ }
+ setModelCutoff(value){
+  this.animalPreferences.minPixels=value;saveAnimalDisplayPreference('minPixels',value);
+  this.depth?.setAnimalOptions(this.animalPreferences);this.syncControls();
+ }
  keydown(e){
   if(e.target.closest('input,select,textarea,a'))return;
   if(this.dimension==='3d'&&e.altKey&&e.key==='ArrowLeft'){e.preventDefault();this.depth?.back();return;}
@@ -501,6 +528,7 @@ export class TaxonomyDialog{
 
  click(e){
   if(this.suppressClick){e.preventDefault();return;}
+  if(e.target.closest('[data-model-cutoff-reset]')){this.setModelCutoff(DEFAULT_MODEL_MIN_PIXELS);return;}
   const animalOption=e.target.closest('[data-tax-animal]');if(animalOption){
    const name=animalOption.dataset.taxAnimal;this.animalPreferences[name]=!this.animalPreferences[name];saveAnimalDisplayPreference(name,this.animalPreferences[name]);
    this.depth?.setAnimalOptions(this.animalPreferences);this.syncControls();if(this.dimension==='2d')this.render2D();else this.selection();return;
@@ -515,7 +543,7 @@ export class TaxonomyDialog{
   const node=e.target.closest('[data-tax-node]');if(node){this.select(node.dataset.taxNode);this.viewport.focus({preventScroll:true});return;}
   if(e.target===this.viewport)this.viewport.focus({preventScroll:true});
   const action=e.target.closest('[data-tax-action]')?.dataset.taxAction;
-  if(action==='close')this.close();else if(action==='focus')this.focus();else if(action==='fit')this.fit();else if(action==='plus')this.zoom(1.25);else if(action==='minus')this.zoom(.8);else if(action==='find')this.find();
+  if(action==='close')this.close();else if(action==='maximize')this.toggleMaximized();else if(action==='focus')this.focus();else if(action==='fit')this.fit();else if(action==='plus')this.zoom(1.25);else if(action==='minus')this.zoom(.8);else if(action==='find')this.find();
   else if(action==='reset')this.depth?.focus({reset:true,animate:true});
   else if(action==='overview')this.depth?.overview();
   else if(action==='back')this.depth?.back();

@@ -1,7 +1,7 @@
 import * as THREE from '../vendor/three/three.module.min.js';
 import {GLTFLoader} from '../vendor/three/addons/loaders/GLTFLoader.js';
 import * as SkeletonUtils from '../vendor/three/addons/utils/SkeletonUtils.js';
-import {animalAssetPath,ANIMAL_MODEL_LIMIT,ANIMAL_ANIMATION_LIMIT} from './animal-illustrations.js';
+import {animalAssetPath,ANIMAL_ANIMATION_LIMIT,DEFAULT_MODEL_MIN_PIXELS} from './animal-illustrations.js';
 import {animalIllustrations,animalModelBay} from './animal-display.js';
 
 // Local source assets are loaded on demand and retained for this page. Clones share
@@ -55,51 +55,50 @@ export class AtlasAnimalModels{
   this.graphics=graphics;this.onChange=onChange;this.onError=onError;this.loadSource=loadSource;this.cloneSource=cloneSource;this.resolveIllustrations=resolveIllustrations;
   this.instances=new Map();this.pending=new Map();this.wanted=new Map();
   this.failed=new Set();
-  this.revision=0;this.animations=true;this.enabled=true;this.disposed=false;this.lastTime=null;
+  this.minPixels=DEFAULT_MODEL_MIN_PIXELS;this.revision=0;this.animations=true;this.enabled=true;this.disposed=false;this.lastTime=null;
   this.platformGeometry=new THREE.CylinderGeometry(64,68,5,32);
   this.platformMaterial=new THREE.MeshStandardMaterial({color:0x315266,roughness:.84,metalness:.12});
  }
- setOptions({models=true,animations=true,reducedMotion=false}={}){
+ setOptions({models=true,animations=true,reducedMotion=false,minPixels=DEFAULT_MODEL_MIN_PIXELS}={}){
+  this.minPixels=Math.max(2,Math.min(100,Number(minPixels)||DEFAULT_MODEL_MIN_PIXELS));
   if(models&&!this.enabled)this.failed.clear();
   this.enabled=!!models;this.animations=!!animations&&!reducedMotion;this.lastTime=null;
   for(const instance of this.instances.values()){for(const action of modelActions(instance))action.paused=!this.animations;instance.group.visible=this.enabled;}
   if(!this.enabled)this.clear();this.onChange?.();
  }
- plans({selectedOccurrenceId,currentPanelId,isAssigned=()=>false,camera,visibleLabelIds,mode='work'}={}){
+ /** Project the whole model bay, including its platform, rather than the text card.
+  * A conservative box also covers idle motion without remeasuring skinned meshes. */
+ footprint(card,bay,offset,camera){
+  const radius=bay.modelSize*.85,points=[];
+  for(const x of [-radius,radius])for(const y of [-8,bay.modelSize*1.15])for(const z of [-radius,radius]){
+   const local=new THREE.Vector3(card.local.x+card.box.w/2+offset.x+x,card.local.y+offset.y+y,offset.z+z);
+   const world=card.entry.details.localToWorld(local);
+   points.push(this.graphics.project(world,camera,this.graphics.width,this.graphics.height));
+  }
+  const left=Math.min(...points.map(p=>p.x)),right=Math.max(...points.map(p=>p.x));
+  const top=Math.min(...points.map(p=>p.y)),bottom=Math.max(...points.map(p=>p.y));
+  return {visible:points.some(p=>p.visible)&&right>=0&&left<=this.graphics.width&&bottom>=0&&top<=this.graphics.height,
+   pixels:Math.max(right-left,bottom-top)};
+ }
+ plans({selectedOccurrenceId,camera,mode='work'}={}){
   if(!camera)return [];
-  const {width,height}=this.graphics,candidates=[],retainedCards=new Set([...this.instances.values()].map(instance=>instance.card.id));
   camera.updateMatrixWorld();
+  const plans=[];
   for(const card of this.graphics.occurrences.values()){
    if(!card.entry.details.visible)continue;
+   const descriptors=this.resolveIllustrations(card.definitionId,this.index),bay=animalModelBay(descriptors.length);
    const selected=mode!=='overview'&&card.id===selectedOccurrenceId;
-   if(!selected&&visibleLabelIds&&!visibleLabelIds.has(card.id))continue;
-   const descriptors=this.resolveIllustrations(card.definitionId,this.index);
-   if(!descriptors.length)continue;
-   const point=this.graphics.worldPoint(card.id),screen=this.graphics.project(point,camera,width,height);
-   if(!screen.visible||screen.x<0||screen.x>width||screen.y<0||screen.y>height)continue;
-   const corners=this.graphics.cardCorners(card.id).map(p=>this.graphics.project(p,camera,width,height));
-   const pixels=Math.max(...corners.map(p=>p.x))-Math.min(...corners.map(p=>p.x));
-   const retained=retainedCards.has(card.id);
-   // Hysteresis avoids repeated load/release at a zoom boundary.
-   if(!selected&&pixels<(retained?130:160))continue;
-   candidates.push({card,descriptors,selected,
-    priority:selected?1000:isAssigned(card.definitionId)?700:card.panelId===currentPanelId?300:100,
-    distance:Math.hypot(screen.x-width/2,screen.y-height/2)});
-  }
-  candidates.sort((a,b)=>b.priority-a.priority||a.distance-b.distance);
-  const plans=[],seen=new Set();let cost=0;
-  for(const {card,descriptors,selected}of candidates){
-   if(seen.has(card.definitionId)||this.graphics.isOccluded(card.id,camera,width,height))continue;
-   seen.add(card.definitionId);
-   const bay=animalModelBay(descriptors.length);
-   const componentCost=descriptors.reduce((sum,descriptor)=>sum+(descriptor.instanceCost||1),0);
-   if(!selected&&cost+componentCost>ANIMAL_MODEL_LIMIT)continue;
-   cost+=componentCost;
    for(const [position,descriptor]of descriptors.entries()){
-    plans.push({key:card.id+'::'+descriptor.asset,card,descriptor,bay,offset:bay.offsets[position],selected});
+    const key=card.id+'::'+descriptor.asset,offset=bay.offsets[position];
+    const bounds=this.footprint(card,bay,offset,camera);
+    // Hysteresis avoids load/release churn at the size boundary. Selection never
+    // evicts a visible neighbour; only animation work has a fixed budget.
+    const cutoff=this.minPixels*(this.instances.has(key)?.85:1);
+    if(!bounds.visible||bounds.pixels<cutoff)continue;
+    plans.push({key,card,descriptor,bay,offset,selected});
    }
   }
-  return plans;
+  return plans.sort((a,b)=>Number(b.selected)-Number(a.selected));
  }
  async sync(options={}){
   if(this.disposed||!this.enabled){this.clear();return;}
@@ -140,7 +139,7 @@ export class AtlasAnimalModels{
    const platform=new THREE.Mesh(this.platformGeometry,this.platformMaterial);
    platform.scale.set(bay.modelSize/106,1,bay.modelSize/106);platform.position.y=-3.5;group.add(platform);
    group.position.set(card.local.x+card.box.w/2+offset.x,card.local.y+offset.y,offset.z);card.entry.details.add(group);
-   Object.assign(instance,{id:key,definitionId:card.definitionId,group,card,descriptor,selected,illustration:true});
+   Object.assign(instance,{id:key,definitionId:card.definitionId,group,card,descriptor,bay,offset,selected,illustration:true});
    for(const action of modelActions(instance))action.paused=!this.animations;this.instances.set(key,instance);this.onChange?.();
   }catch(error){
    if(!this.disposed&&revision===this.revision&&this.wanted.has(key)){this.failed.add(descriptor.asset);this.onError?.(error,descriptor);}
@@ -151,8 +150,8 @@ export class AtlasAnimalModels{
   let active=false,animated=0;
   const ordered=[...this.instances.values()].sort((a,b)=>Number(b.selected)-Number(a.selected));
   for(const instance of ordered){
-   const point=instance.group.getWorldPosition(new THREE.Vector3()),screen=this.graphics.project(point,camera,this.graphics.width,this.graphics.height);
-   const visible=this.enabled&&instance.card.entry.details.visible&&screen.visible&&screen.x>-60&&screen.x<this.graphics.width+60&&screen.y>-60&&screen.y<this.graphics.height+60;
+   const bounds=this.footprint(instance.card,instance.bay,instance.offset,camera);
+   const visible=this.enabled&&instance.card.entry.details.visible&&bounds.visible&&bounds.pixels>=this.minPixels*.85;
    const actions=modelActions(instance),mixers=modelMixers(instance);
    instance.group.visible=visible;
    for(const [i,action]of actions.entries()){

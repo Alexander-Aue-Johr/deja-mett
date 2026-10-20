@@ -51,7 +51,9 @@ export function animalIllustration(id, index){
  lookup.results.set(id,null);return null;
 }
 export const ANIMAL_ILLUSTRATIONS=exactIllustrations;
+// Separate preview canvases retain a budget; atlas models follow the viewport.
 export const ANIMAL_MODEL_LIMIT=24;
+export const DEFAULT_MODEL_MIN_PIXELS=12;
 export const ANIMAL_ANIMATION_LIMIT=8;
 export const ANIMAL_ASSET_BASE='assets/animals/gobkit/';
 export function animalAssetPath(descriptor,{preview=false}={}){
@@ -59,11 +61,16 @@ export function animalAssetPath(descriptor,{preview=false}={}){
 }
 
 export function animalDisplayPreferences(){
- let models=true,animations=true;
+ let models=true,animations=true,minPixels=DEFAULT_MODEL_MIN_PIXELS;
+ try{const stored=Number(globalThis.localStorage?.getItem('deja-mett.animals.minPixels'));if(stored>=2&&stored<=100)minPixels=stored;}catch{/* Session-only works. */}
  try{models=globalThis.localStorage?.getItem('deja-mett.animals.models')!=='off';animations=globalThis.localStorage?.getItem('deja-mett.animals.animations')!=='off';}catch{/* Session-only works. */}
- return {models,animations};
+ return {models,animations,minPixels};
 }
 export function saveAnimalDisplayPreference(name,enabled){
+ if(name==='minPixels'){
+  try{globalThis.localStorage?.setItem('deja-mett.animals.minPixels',String(Math.max(2,Math.min(100,Number(enabled)||DEFAULT_MODEL_MIN_PIXELS))));}catch{/* Session-only works. */}
+  return;
+ }
  if(!['models','animations'].includes(name))return;
  try{globalThis.localStorage?.setItem(`deja-mett.animals.${name}`,enabled?'on':'off');}catch{/* Session-only works. */}
 }

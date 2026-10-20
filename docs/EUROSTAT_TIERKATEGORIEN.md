@@ -83,8 +83,14 @@ Die kleinen Tiermodelle sind Illustrationen. **Tiermodelle** blendet sie aus;
 wird berücksichtigt. Bei fehlendem WebGL bleibt die 2D-Ansicht verfügbar.
 [Modelle und Lizenzen](sources/ANIMAL_ASSETS.md).
 
-Beim Heranzoomen erscheinen Modelle auch neben lesbaren, nicht ausgewählten
-Klassen. Beim Herauszoomen werden sie wieder ausgeblendet. Aggregate wie
+Modelle bleiben sichtbar, solange ihr Modellbereich den Bildausschnitt berührt.
+Die Auswahl einer anderen Klasse und ausgeblendete Textlabels entfernen sie nicht.
+Unter **Modellsichtbarkeit** lässt sich vorläufig die Mindestgröße einstellen
+(Standard: 12 Pixel). Kleinere Werte zeigen beim Herauszoomen mehr Modelle und
+können die Darstellung verlangsamen. **Zurücksetzen** stellt den Standard wieder
+her; die Einstellung bleibt lokal im Browser gespeichert. Maximal acht
+Animationen laufen gleichzeitig, weitere sichtbare Modelle bleiben statisch.
+Aggregate wie
 **A0020** zeigen die verfügbaren Modelle ihrer belegten Mitglieder gemeinsam.
 Breite Klassen wie **A2000** und **A3000** erhalten eine beispielhafte Rinder-
 beziehungsweise Schweinedarstellung; daraus entstehen keine neuen Zuordnungen.

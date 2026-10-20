@@ -178,9 +178,8 @@ export class TaxonomyDepthView{
   clearTimeout(this.animalViewportTimer);this.animalViewportTimer=null;
   this.lastAnimalSync=time;
   this.animalViewportDirty=false;
-  const visibleLabelIds=new Set([...this.labels?.cards||[]].filter(([,button])=>!button.hidden&&button.style.visibility!=='hidden').map(([id])=>id));
   return this.animals.sync({selectedOccurrenceId:this.selectedOccurrenceId,currentPanelId:this.current?.id,
-   mode:this.mode,camera:this.rig.camera,visibleLabelIds,isAssigned:id=>!!this.callbacks.isAssigned?.(id)});
+   mode:this.mode,camera:this.rig.camera,isAssigned:id=>!!this.callbacks.isAssigned?.(id)});
  }
  bridgeSpecifications(){
   if(this.mode==='overview')return [];

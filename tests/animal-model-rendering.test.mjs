@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import * as THREE from '../web/vendor/three/three.module.min.js';
 import {taxonomyIndex} from '../web/js/taxonomy-model.js';
 import {AtlasAnimalModels} from '../web/js/taxonomy-animal-models.js';
-import {ANIMAL_ANIMATION_LIMIT,ANIMAL_MODEL_LIMIT} from '../web/js/animal-illustrations.js';
+import {ANIMAL_ANIMATION_LIMIT} from '../web/js/animal-illustrations.js';
 
 const registry=JSON.parse(fs.readFileSync(new URL('../data/taxonomies.json',import.meta.url),'utf8'));
 const index=taxonomyIndex(registry,'eurostat_animals');
@@ -79,34 +79,51 @@ test('a selected aggregate creates a separate rig for every member beside its ow
  }
 });
 
-test('readable unselected labels reveal models, with hysteresis at the zoom boundary',async t=>{
+test('models follow their own projected size, independently of label visibility',async t=>{
  const fixture=graphicsFixture(),sheep=fixture.card(id('A4100')),source=sourceFixture(t);
  const models=renderer(t,fixture,{index,loadSource:async()=>source});
- assert.equal(models.plans(fixture.options()).length,1,'An unselected label can show a model');
- fixture.pixels(140);
- assert.equal(models.plans(fixture.options()).length,0,'A new model waits for a readable label');
- fixture.pixels(200);await models.sync(fixture.options());
- fixture.pixels(140);
- assert.equal(models.plans(fixture.options()).length,1,'A loaded model remains near the boundary');
- fixture.pixels(120);await models.sync(fixture.options());
- assert.equal(models.instances.size,0,'Zooming out releases the model');
+ models.setOptions({minPixels:80});
+ fixture.pixels(100);assert.equal(models.plans(fixture.options()).length,0);
+ fixture.pixels(200);await models.sync(fixture.options());assert.equal(models.instances.size,1);
+ fixture.pixels(140);assert.equal(models.plans(fixture.options()).length,1,'A loaded model has size hysteresis');
+ fixture.pixels(80);await models.sync(fixture.options());assert.equal(models.instances.size,0);
  fixture.pixels(200);
- assert.equal(models.plans({...fixture.options(),visibleLabelIds:new Set()}).length,0,'Suppressed labels do not acquire models');
- assert.equal(models.plans({...fixture.options(sheep),visibleLabelIds:new Set()}).length,1,'The active class retains its illustration');
  fixture.graphics.isOccluded=()=>true;
- assert.equal(models.plans(fixture.options()).length,0,'Models do not reveal an occluded label');
+ assert.equal(models.plans({...fixture.options(),visibleLabelIds:new Set()}).length,1,'Label suppression cannot hide a visible model');
+ models.setOptions({minPixels:100});fixture.pixels(100);
+ assert.equal(models.plans(fixture.options(sheep)).length,0,'Even selected models respect the size control');
+ models.setOptions({minPixels:2});assert.equal(models.plans(fixture.options()).length,1,'Lowering the slider reveals smaller models');
+});
+
+test('partially visible model bays survive when their card centre leaves the viewport',async t=>{
+ const fixture=graphicsFixture(),card=fixture.card(id('A4100')),source=sourceFixture(t);
+ const models=renderer(t,fixture,{index,loadSource:async()=>source});
+ fixture.pixels(200);
+ card.local.x=-1500;
+ assert.ok(fixture.graphics.project(fixture.graphics.worldPoint(card.id),fixture.camera,1600,1000).x<0);
+ await models.sync(fixture.options());assert.equal(models.instances.size,1);
+ models.tick(0,fixture.camera);assert.ok([...models.instances.values()][0].group.visible);
+ card.local.x=-3000;await models.sync(fixture.options());assert.equal(models.instances.size,0);
+});
+
+test('selection and panning retain visible neighbouring rigs and repeated occurrences',async t=>{
+ const fixture=graphicsFixture(),source=sourceFixture(t),left=fixture.card(id('A4100'),'left'),right=fixture.card(id('A4100'),'right');
+ left.local.x=-400;right.local.x=400;
+ const models=renderer(t,fixture,{index,loadSource:async()=>source});
+ await models.sync(fixture.options(left));const originals=[...models.instances.values()];assert.equal(originals.length,2);
+ await models.sync(fixture.options(right));
+ assert.deepEqual(new Set(models.instances.values()),new Set(originals),'Selecting a neighbour reuses both rigs');
+ fixture.camera.position.x+=100;fixture.camera.updateMatrixWorld();
+ await models.sync(fixture.options(right));models.tick(0,fixture.camera);
+ assert.deepEqual(new Set(models.instances.values()),new Set(originals),'Panning keeps both rigs alive');
+ assert.ok(originals.every(instance=>instance.group.visible));
 });
 
 test('zooming into the overview reveals models without selecting a class',t=>{
- const fixture=graphicsFixture(),sheep=fixture.card(id('A4100'));
- const models=renderer(t,fixture,{index});
- fixture.pixels(100);
- assert.equal(models.plans({...fixture.options(sheep),mode:'overview'}).length,0,
-  'The remembered selection does not force a tiny model into the overview');
- fixture.pixels(200);
- const plans=models.plans({...fixture.options(sheep),mode:'overview'});
- assert.equal(plans.length,1);
- assert.equal(plans[0].selected,false,'Overview models belong to visible labels, not the previous selection');
+ const fixture=graphicsFixture(),sheep=fixture.card(id('A4100')),models=renderer(t,fixture,{index});
+ fixture.pixels(5);assert.equal(models.plans({...fixture.options(sheep),mode:'overview'}).length,0);
+ fixture.pixels(100);const plans=models.plans({...fixture.options(sheep),mode:'overview'});
+ assert.equal(plans.length,1);assert.equal(plans[0].selected,false);
 });
 
 test('repeated view updates share pending model requests and allocate each rig once',async t=>{
@@ -144,7 +161,7 @@ test('a cleared generation cannot overwrite a newly opened model request',async 
  assert.equal(models.instances.size,1);assert.equal(models.pending.size,0);
 });
 
-test('the visible-model budget preserves a complete selected group before nearby labels',()=>{
+test('selection preserves all visible neighbours, including repeated class occurrences',()=>{
  const fixture=graphicsFixture(),selected=fixture.card(id('A0020'));
  const relations=[...index.tree.graph.relations];
  for(let position=0;position<30;position++){
@@ -154,7 +171,8 @@ test('the visible-model budget preserves a complete selected group before nearby
  const models=new AtlasAnimalModels(fixture.graphics,{index:{tree:{graph:{relations}}}});
  try{
   const plans=models.plans(fixture.options(selected));
-  assert.equal(plans.length,ANIMAL_MODEL_LIMIT);
+  assert.equal(plans.length,34);
+  assert.equal(models.plans(fixture.options()).length,34,'Changing selection does not evict neighbours');
   assert.equal(plans.filter(plan=>plan.selected).length,4);
   assert.ok(plans.slice(0,4).every(plan=>plan.selected));
  }finally{models.dispose();}

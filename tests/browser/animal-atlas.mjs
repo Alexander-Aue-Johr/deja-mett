@@ -23,7 +23,7 @@ const state=()=>page.evaluate(()=>({id:__atlas.selected,measureId:__atlas.measur
   await openAnimal('eurostat:animals:A4100');await waitModel();
   const found=await page.evaluate(()=>({canvas:__atlas.viewport.querySelectorAll('canvas').length,models:[...__atlas.depth.animals.instances.values()].map(i=>({classId:i.definitionId,clip:i.clip.name,duration:i.clip.duration,tracks:i.clip.tracks.length,visible:i.group.visible})),rendererCalls:__atlas.depth.graphics.renderer.info.render.calls}));
   const sheep=found.models.find(model=>model.classId==='eurostat:animals:A4100');
-  assert.equal(found.canvas,1);assert.ok(found.models.length<=24);assert.equal(sheep.clip,'idle');assert.ok(sheep.duration<2);assert.equal(sheep.visible,true);return found;
+  assert.equal(found.canvas,1);assert.ok(found.models.length>0);assert.equal(sheep.clip,'idle');assert.ok(sheep.duration<2);assert.equal(sheep.visible,true);return found;
  });
  await check('Idle animation advances actual rig state without playing the attack, death or walk tracks',async()=>{
   const before=await page.evaluate(()=>[...__atlas.depth.animals.instances.values()].map(i=>i.mixer.time));await page.waitForTimeout(250);const after=await page.evaluate(()=>[...__atlas.depth.animals.instances.values()].map(i=>({time:i.mixer.time,clip:i.action.getClip().name,actions:i.mixer._actions.filter(a=>a.isRunning()).map(a=>a.getClip().name)})));
@@ -91,7 +91,7 @@ const state=()=>page.evaluate(()=>({id:__atlas.selected,measureId:__atlas.measur
   const visible=()=>page.waitForFunction(()=>[...__atlas.depth.animals.instances.values()].some(model=>model.definitionId==='eurostat:animals:A4121'&&model.group.visible));
   await frame();await visible();assert.equal(await page.evaluate(()=>__atlas.selected),'eurostat:animals:A4100');
   await page.evaluate(()=>__atlas.depth.overview({animate:false,history:false}));
-  await page.waitForFunction(()=>__atlas.depth.animals.instances.size===0);
+  await page.waitForFunction(()=>[...__atlas.depth.animals.instances.values()].every(i=>__atlas.depth.animals.footprint(i.card,i.bay,i.offset,__atlas.depth.rig.camera).pixels>=__atlas.depth.animals.minPixels*.85));
   await frame();await visible();assert.equal(await page.evaluate(()=>__atlas.depth.mode),'overview');
  });
  await check('Projected labels scale without changing their natural text wrapping',async()=>{

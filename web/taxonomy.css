@@ -330,3 +330,20 @@
 @media(max-width:800px){.atlas-active .atlas-view-options{display:flex;width:auto;gap:5px}.atlas-active .atlas-view-options button,.atlas-active .atlas-view-options select{font-size:10px;min-height:30px;padding:5px 7px}.atlas-active .taxonomy-zoom{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}.atlas-active .taxonomy-zoom>*{flex-shrink:0}.atlas-active .taxonomy-depth-navigation{max-width:65%}}
 /* The shared definition inspector also remains legible in the original 2D view. */
 .taxonomy-dialog:not(.atlas-active) .atlas-inspector-kicker,.taxonomy-dialog:not(.atlas-active) .atlas-qualified-id,.taxonomy-dialog:not(.atlas-active) .atlas-source-evidence,.taxonomy-dialog:not(.atlas-active) .atlas-source-evidence summary,.taxonomy-dialog:not(.atlas-active) .atlas-source-record>span,.taxonomy-dialog:not(.atlas-active) .atlas-source-record>small,.taxonomy-dialog:not(.atlas-active) .atlas-relation-heading,.taxonomy-dialog:not(.atlas-active) .atlas-context-id,.taxonomy-dialog:not(.atlas-active) .atlas-mapping-role,.taxonomy-dialog:not(.atlas-active) .atlas-mapping>small{color:#45677e}
+
+/* Temporary tuning control for the atlas model visibility threshold. */
+.taxonomy-model-tuning{position:relative;font-size:11px;color:#cbdfeb}
+.taxonomy-model-tuning summary{cursor:pointer;padding:6px 9px;border:1px solid #557080;border-radius:5px}
+.taxonomy-model-tuning[open]{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.taxonomy-model-tuning label{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.taxonomy-model-tuning input{width:110px;accent-color:#f4ca84}
+.taxonomy-model-tuning output{min-width:36px;font-variant-numeric:tabular-nums}
+.taxonomy-model-tuning small{flex-basis:100%;color:#a8bfce}
+
+.taxonomy-window-actions{display:flex;gap:6px;flex-shrink:0}
+.taxonomy-maximize{font-size:24px;min-width:40px;min-height:38px}
+.taxonomy-dialog.is-maximized{position:fixed;inset:0;margin:0;box-sizing:border-box;width:100vw;height:100dvh;max-width:none;max-height:none;border:0;border-radius:0}
+@media (orientation:portrait){
+ .atlas-active .taxonomy-workspace{flex-direction:column}
+ .atlas-active .taxonomy-selection{width:auto;min-width:0;flex:0 1 240px;max-height:25dvh;border-left:0;border-top:1px solid #456173}
+}

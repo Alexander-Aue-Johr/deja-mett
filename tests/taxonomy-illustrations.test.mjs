@@ -93,8 +93,11 @@ test('shared illustration preferences preserve existing saved animal choices wit
  const old=Object.getOwnPropertyDescriptor(globalThis,'localStorage'),store=new Map([['deja-mett.animals.models','off'],['measure-search','unchanged']]);
  Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{getItem:key=>store.get(key),setItem:(key,value)=>store.set(key,value)}});
  t.after(()=>{if(old)Object.defineProperty(globalThis,'localStorage',old);else delete globalThis.localStorage;});
- assert.deepEqual(animalDisplayPreferences(),{models:false,animations:true});
+ assert.deepEqual(animalDisplayPreferences(),{models:false,animations:true,minPixels:12});
  saveAnimalDisplayPreference('models',true);saveAnimalDisplayPreference('animations',false);
  saveAnimalDisplayPreference('query','bad');
- assert.deepEqual(animalDisplayPreferences(),{models:true,animations:false});assert.equal(store.get('measure-search'),'unchanged');assert.equal(store.size,3);
+ assert.deepEqual(animalDisplayPreferences(),{models:true,animations:false,minPixels:12});assert.equal(store.get('measure-search'),'unchanged');assert.equal(store.size,3);
+ saveAnimalDisplayPreference('minPixels',35);assert.equal(animalDisplayPreferences().minPixels,35);
+ store.set('deja-mett.animals.minPixels','invalid');assert.equal(animalDisplayPreferences().minPixels,12);
+ saveAnimalDisplayPreference('minPixels',-5);assert.equal(animalDisplayPreferences().minPixels,2);
 });

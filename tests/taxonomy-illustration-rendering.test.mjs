@@ -6,7 +6,7 @@ import {taxonomyIllustrations} from '../web/js/taxonomy-illustrations.js';
 import {illustrationAssetSource,loadIllustrationSource,cloneIllustration,AtlasIllustrationModels,loadIllustrationAsset} from '../web/js/taxonomy-illustration-models.js';
 import {createIllustrationPrimitive,ILLUSTRATION_PRIMITIVES} from '../web/js/taxonomy-illustration-primitives.js';
 import {animalBounds,disposeModelInstance,modelActions} from '../web/js/taxonomy-animal-models.js';
-import {ANIMAL_MODEL_LIMIT,ANIMAL_ANIMATION_LIMIT} from '../web/js/animal-illustrations.js';
+import {ANIMAL_ANIMATION_LIMIT} from '../web/js/animal-illustrations.js';
 
 function assetFixture(t,{animated=false}={}){
  const scene=new THREE.Group(),geometry=new THREE.BoxGeometry(2,4,1),material=new THREE.MeshStandardMaterial({color:0x3366cc});
@@ -90,12 +90,12 @@ test('static atlas recipes attach, stay visible and do not request an animation 
  models.setOptions({models:false});assert.equal(models.instances.size,0);assert.equal(fixture.details.children.length,0);
 });
 
-test('model limit counts composition components and retains the selected class',async t=>{
+test('visible compositions stay loaded regardless of the selected class',async t=>{
  const index=registryFixture(Array.from({length:6},(_,i)=>({primitive:'leaf',position:[i*.2,0,0]})),12),ids=[...index.nodes.keys()],fixture=graphicsFixture(ids);
  fixture.options.selectedOccurrenceId=ids.at(-1);
  const models=new AtlasIllustrationModels(fixture.graphics,{index});t.after(()=>models.dispose());
- const plans=models.plans(fixture.options);assert.equal(plans.reduce((sum,p)=>sum+p.descriptor.instanceCost,0),ANIMAL_MODEL_LIMIT);assert.equal(plans[0].card.id,ids.at(-1));
- await models.sync(fixture.options);assert.equal(models.instances.size,4);
+ const plans=models.plans(fixture.options);assert.equal(plans.reduce((sum,p)=>sum+p.descriptor.instanceCost,0),ids.length*6);assert.equal(plans[0].card.id,ids.at(-1));
+ await models.sync(fixture.options);assert.equal(models.instances.size,ids.length);
 });
 
 test('animation limit counts component mixers and prioritises selected recipes',async t=>{
