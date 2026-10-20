@@ -24,7 +24,6 @@ Python 3.10 oder neuer genügt für den Betrieb. Im Projektordner:
 
 ```sh
 python download_source_pdfs.py
-python download_taxonomy_models.py
 python start.py
 python start.py --port 9000 --no-browser
 python start.py --check
@@ -39,12 +38,10 @@ wiederholt aufgerufen werden. `python download_source_pdfs.py --check` prüft nu
 die vorhandenen Ergänzungsdateien. Die 18 ursprünglichen PDFs und vorhandene
 Tiermodelle gehören weiterhin zum lokalen Projekt und werden nicht neu geladen.
 
-`download_taxonomy_models.py` ergänzt die frei lizenzierten 3D-Illustrationen
-für CAPRI, JRC und die Tierkategorien. Es benötigt nur die Python-Standardbibliothek,
-prüft Dateigröße, SHA-256 und das tatsächliche Modellformat und lässt abweichende
-vorhandene Dateien unangetastet. `--check` prüft die installierten neuen Modelle
-ohne Netzwerk; `--list` zeigt die Modell-IDs. Die Anzeige bleibt auch ohne diese
-optionalen Dateien nutzbar. JRC-CSP erhält keine 3D-Modelle.
+Die frei lizenzierten 3D-Illustrationen für CAPRI, JRC und die Tierkategorien
+liegen unter `web/assets/taxonomy-models/` im Projekt. Quellen, Lizenzen und
+Prüfsummen stehen in `data/taxonomy_model_assets.json`. Im Dashboardbetrieb
+werden Modelle ausschließlich lokal geladen. JRC-CSP erhält keine 3D-Modelle.
 
 Unter Windows funktioniert auch `START.bat`. In VS Code bieten die Tasks
 Windows-/Linux-Starts mit Portabfrage sowie Start, Stop, Neustart, Status und

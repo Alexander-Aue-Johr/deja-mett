@@ -113,7 +113,7 @@ test('animation limit counts component mixers and prioritises selected recipes',
 
 test('missing optional models produce one actionable error without repeated network attempts',async t=>{
  const index=registryFixture([{asset_id:'source'}]),fixture=graphicsFixture([...index.nodes.keys()]);let requests=0,errors=0;
- const models=new AtlasIllustrationModels(fixture.graphics,{index,loadSource:async()=>{requests++;throw new Error('Run python download_taxonomy_models.py');},onError:error=>{errors++;assert.match(error.message,/download_taxonomy_models/);}});t.after(()=>models.dispose());
+ const models=new AtlasIllustrationModels(fixture.graphics,{index,loadSource:async()=>{requests++;throw new Error('Restore missing model files');},onError:error=>{errors++;assert.match(error.message,/Restore missing model files/);}});t.after(()=>models.dispose());
  await models.sync(fixture.options);await models.sync(fixture.options);assert.equal(requests,1);assert.equal(errors,1);assert.equal(models.instances.size,0);assert.equal(index.nodes.size,1);
  models.setOptions({models:false});models.setOptions({models:true});await models.sync(fixture.options);assert.equal(requests,2,'Explicitly re-enabling models can retry');
 });

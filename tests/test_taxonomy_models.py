@@ -1,5 +1,6 @@
 """Illustrations must cover exact classes without changing their semantics."""
 import copy
+import hashlib
 import json
 from pathlib import Path
 import tempfile
@@ -37,6 +38,18 @@ def fixture():
 
 
 class TaxonomyModelMetadataTests(unittest.TestCase):
+    def test_bundled_models_and_textures_match_their_manifest(self):
+        root = Path(__file__).resolve().parents[1]
+        table = json.loads((root/'data/taxonomy_model_assets.json').read_text(encoding='utf-8'))
+        for asset in table['assets']:
+            for item in asset['files']:
+                with self.subTest(asset=asset['id'], file=item['path']):
+                    payload = (root/'web'/item['path']).read_bytes()
+                    self.assertEqual(len(payload), item['bytes'])
+                    self.assertEqual(hashlib.sha256(payload).hexdigest(), item['sha256'])
+                    if item['path'].endswith('.glb'):
+                        self.assertEqual(payload[:4], b'glTF')
+
     def test_absent_optional_registry_and_valid_static_registry(self):
         self.assertEqual([], validate_taxonomy_models({}))
         data = fixture(); before = copy.deepcopy(data)

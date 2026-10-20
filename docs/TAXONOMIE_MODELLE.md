@@ -17,60 +17,30 @@ Treffermenge, Matrix oder CSV-Ausgabe.
 Zusätzlich sind 58 Strukturknoten ausdrücklich ohne eigenes Motiv erfasst.
 524 wiederverwendbare Kompositionen verwenden 73 zusätzliche Modelle und die
 19 vorhandenen Tiermodelle. Jedes registrierte Modell wird tatsächlich verwendet.
-Die zusätzlichen Dateien benötigen insgesamt rund 32,9 MB; der Projektpatch
-enthält nur Metadaten, Code und Dokumentation.
+Die zusätzlichen Dateien benötigen insgesamt rund 32,9 MB und sind im
+Projekt unter `web/assets/taxonomy-models/` enthalten.
 
 Die 27 Klassen ohne Modell betreffen unter anderem Büffel, Maultiere/Maulesel,
 Perlhühner, bestimmte Pelztiere und Primatengruppen sowie einzelne genau
 abgegrenzte Arten oder Restklassen. Die jeweilige Begründung ist bei der Klasse
 sichtbar. Ein fehlendes Modell ist keine offene Klassifikationsentscheidung.
 
-## Installation und Nutzung
+## Lokale Dateien und Nutzung
 
-Nach dem Einspielen des Projektpatches im Projektordner ausführen:
+Alle 73 zusätzlichen Modelle und ihre benötigten Texturen liegen unter
+`web/assets/taxonomy-models/`. Die 19 bisherigen Tiermodelle behalten ihre
+Pfade unter `web/assets/animals/`. Der Browser lädt die Dateien lokal bei Bedarf;
+es gibt keine Laufzeitanfragen an die Modellanbieter.
 
-```sh
-python download_taxonomy_models.py
-python download_taxonomy_models.py --check
-python start.py
-```
-
-Das Skript benötigt Python 3.10 oder neuer und keine zusätzlichen Pakete.
-Es liest `data/taxonomy_model_assets.json` und installiert die neuen Dateien
-unter `web/assets/taxonomy-models/`. Die Binärdateien gehören nicht zum SCE-Patch.
-Der Browser lädt sie anschließend lokal und nur bei Bedarf. Während des
-Dashboardbetriebs gibt es keine Nachladeanfrage an die externen Modellanbieter.
-
-```sh
-python download_taxonomy_models.py --list
-python download_taxonomy_models.py --asset wheat --asset watering-can
-```
-
-Bereits vorhandene identische Dateien werden geprüft und übersprungen.
-Abweichende Dateien werden nicht überschrieben. Ändert ein Anbieter seine
-Dateien, bricht deren Installation mit einer konkreten Meldung ab; eine neue
-Prüfsumme muss erst nach erneuter Quellenprüfung übernommen werden. Ein Download
-mit HTML-Inhalt statt GLB wird abgelehnt. Bei Modellen mit Texturen werden alle
-zugehörigen Ressourcen geprüft, bevor die Modelldatei sichtbar wird.
-
-Das kostenlose Farm-Paket von heyheythere verwendet kurz gültige Downloadlinks.
-Das Skript ruft dafür den öffentlichen Download mit einer anonymen Sitzung ab,
-prüft den vollständigen ZIP-Hash und entnimmt nur die deklarierten GLB- und
-Texturdateien. Es meldet sich nicht an und kauft nichts. Das Archiv wird nicht
-im Projekt abgelegt. Die kostenpflichtige Vollversion wird nicht verwendet.
-
-Die 19 bereits im Projekt geführten Gobkit-/Quaternius-Tiermodelle behalten
-ihre bisherigen Pfade und Dateien. Sie werden standardmäßig nicht heruntergeladen.
-`--include-legacy --check` kann sie zusätzlich lokal prüfen. Die vier früher aus
-FBX konvertierten Quaternius-Dateien besitzen keinen identischen öffentlichen
-GLB-Download; sie werden nicht stillschweigend durch andere Dateien ersetzt.
+`data/taxonomy_model_assets.json` enthält Herkunft, Lizenz, Änderungen, Dateigröße
+und SHA-256 jeder Ressource. Die dauerhaften Modelltests prüfen die gebündelten
+Dateien gegen dieses Manifest. Fehlende oder beschädigte Dateien aus dem
+Projektbestand wiederherstellen. Der einmalige Downloadhelfer und seine reinen
+Installertests stehen im früheren Git-Commit.
 
 Im Taxonomiefenster schaltet **3D-Modelle** die Illustrationen ein oder aus;
-**Animationen** steuert vorhandene Animationsclips separat. Statische Objekte
-benötigen keine künstliche Animation. Die Präferenzen verwenden die vorhandenen
-Speicherschlüssel. Bei reduzierter Bewegung, verborgenem Fenster oder geschlossenem
-Dialog werden Animationen angehalten. Fehlende Modelldateien werden angezeigt,
-ohne die Klasse oder ihre Quellenaktionen zu entfernen.
+**Animationen** steuert vorhandene Animationsclips separat. Reduzierte Bewegung
+wird berücksichtigt. Fehlende Dateien verhindern keine Klassen- oder Quellenaktionen.
 
 ## Bedeutung der Motive
 
@@ -155,7 +125,6 @@ auch für neue Kompositionen; deren Komponenten zählen einzeln zum Budget.
 
 ```sh
 python -m tools.build_catalog
-python download_taxonomy_models.py --check
 python -m unittest discover -s tests
 npm test
 ```
@@ -163,47 +132,3 @@ npm test
 Die optionalen Modelldateien blockieren keinen normalen Katalogbau. Tests der
 ursprünglich mitgelieferten Tiermodelle und PDF-Navigation benötigen dagegen die
 jeweiligen Originaldateien. Ein SCE-Export ohne Binärdateien ersetzt diese nicht.
-
-## Prüfung dieses Standes
-
-Der Katalogbau mit `--verify-pdfs` besteht für 458 Maßnahmen und die 39 bereits
-katalogisierten Maßnahmen-PDFs. Beide neuen Modelltabellen und der vollständige
-erzeugte Katalog bestehen die JSON-Schema-Prüfung. Alle 73 neuen Modelle wurden
-tatsächlich heruntergeladen, auf Format und Prüfsummen geprüft und im Browser
-geladen. Die 29 neuen Backendtests, 21 Zuordnungsregressionen und 20 Tests der
-gemeinsamen Darstellung bestehen.
-
-Im tatsächlichen Chromium wurden elf Prüfungen der neuen Darstellung und
-15 vorhandene Prüfungen der Tierfilter ausgeführt. Geprüft sind unter anderem
-Modelle und Quellenangaben in allen drei Systemen, getrennte blaue/braune
-Materialinstanzen, Persistenz, Tastatur, Escape, reduzierte Bewegung und 760 Pixel
-Breite. Die Modellschalter erhalten die tatsächlich angezeigten Maßnahmen-IDs
-und den URL-Zustand. Die bestehenden Prüfungen bestätigen außerdem die
-Filtermengen, Matrix, CSV sowie K10-PDF-Seite 64 mit ihren Markierungen und
-die zugehörigen kanonischen JSON-Aktionen. Beide Browserprüfungen melden keine
-unbehandelten JavaScript-Fehler und keine externen Laufzeitanfragen.
-
-Die vollständigen Tests wurden ebenfalls ausgeführt. Ihre konkreten Grenzen
-in diesem SCE-Export sind:
-
-- Von 306 Python-Tests bestanden 302 sofort. Drei weitere bestanden nach
-  Wiederherstellung prüfsummenidentischer CAPRI-Abbildungen in einer gezielten
-  Nachprüfung. Der verbleibende vorhandene Nginx-Test benötigt
-  `deploy/nginx-static.conf.example` und `deploy/nginx-proxy.conf.example`;
-  beide Dateien wurden nicht exportiert. Es wurden keine Ersatzkonfigurationen
-  erstellt.
-- Im vollständigen JavaScript-Lauf bestanden 44 von 45 Testdateien. Der
-  bestehende Test der ursprünglichen Tier-Binärdateien scheitert bereits am
-  nicht exportierten `tools/asset_sources/gobkit-free.json.gz`. Zusätzlich fehlen
-  neun ursprüngliche GLBs und die 19 ursprünglichen PNG-Vorschauen. Die neuen
-  Modelle und die anschließend ergänzten Zuordnungs- und Darstellungsprüfungen
-  sind davon unabhängig erfolgreich geprüft.
-- Zwei bestehende Gestaltungsbilder, `deja-mett-sidebar.png` und
-  `slate-texture.png`, fehlen ebenfalls im Export. Die Browserprüfung verwendet
-  Chromium mit Software-WebGL; sie ist kein Nachweis für alle Browser und
-  Grafikkarten.
-
-Diese Exportlücken führen zu keiner Löschoperation im Patch. Die vorhandenen
-Tests, Tiermodelle, Taxonomien und Serverkonfigurationen wurden dafür nicht
-ersetzt oder abgeschwächt. Temporäre Original-PDFs und andere Testkopien sind
-nicht Bestandteil der Lieferung.

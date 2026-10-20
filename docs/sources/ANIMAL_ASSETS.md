@@ -2,7 +2,7 @@
 
 Dieses Dokument beschreibt die 19 bereits mitgeführten Tiermodelle und ihre
 unveränderten Originalnachweise. Zusätzliche Illustrationen für die vollständigen
-Tier-, JRC- und CAPRI-Klassen sowie deren Download und Lizenzanzeige sind unter
+Tier-, JRC- und CAPRI-Klassen sowie deren lokale Dateien und Lizenzanzeige sind unter
 [3D-Illustrationen](../TAXONOMIE_MODELLE.md) dokumentiert. Ihr aktueller Bestand
 steht in `data/taxonomy_model_assets.json`.
 

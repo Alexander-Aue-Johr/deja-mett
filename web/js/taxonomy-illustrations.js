@@ -57,7 +57,7 @@ export function modelAvailabilityMessage(error,descriptor,language='de'){
  const en=language==='en',legacy=error?.assetLegacy===true||!!(descriptor?.asset&&!descriptor.recipe);
  const name=error?.assetTitle||descriptor?.file||'';
  if(legacy)return en?`The original animal model${name?' “'+name+'”':''} is unavailable locally. Restore this asset from the original project; the standard download script does not replace existing animal assets. Classes, filters and sources remain available.`:`Das ursprüngliche Tiermodell${name?' „'+name+'“':''} ist lokal nicht verfügbar. Dieses Asset aus dem Originalprojekt wiederherstellen; das normale Downloadskript ersetzt bestehende Tierassets nicht. Klassen, Filter und Quellen bleiben verfügbar.`;
- return en?'A 3D model is unavailable locally. Run python download_taxonomy_models.py in the project folder and reload the page. Classes, filters and sources remain available.':'Ein 3D-Modell ist lokal nicht verfügbar. Im Projektordner python download_taxonomy_models.py ausführen und die Seite neu laden. Klassen, Filter und Quellen bleiben verfügbar.';
+ return en?'A 3D model is unavailable locally. Restore the model files from the project and reload the page. Classes, filters and sources remain available.':'Ein 3D-Modell ist lokal nicht verfügbar. Die Modelldateien aus dem Projektbestand wiederherstellen und die Seite neu laden. Klassen, Filter und Quellen bleiben verfügbar.';
 }
 
 export function illustrationCredits(id,index){

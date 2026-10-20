@@ -6,7 +6,7 @@ import {taxonomyIllustrations} from './taxonomy-illustrations.js';
 import {createIllustrationPrimitive} from './taxonomy-illustration-primitives.js';
 
 const loader=new GLTFLoader(),sources=new Map();
-export const MODEL_DOWNLOAD_HINT='python download_taxonomy_models.py';
+export const MODEL_DOWNLOAD_HINT='Modelldateien aus dem Projektbestand wiederherstellen';
 
 /** Explicit clip names only; a static source is valid without an idle action. */
 export function illustrationAssetSource(gltf,asset){
@@ -20,7 +20,7 @@ export async function loadIllustrationAsset(asset){
  if(!path||/^(?:[a-z]+:|\/)|(?:^|\/)\.\.(?:\/|$)|\\/i.test(path))throw new Error('Ungültiger lokaler Modellpfad: '+asset.id);
  const key=path+'#'+(asset.animation_clip||'');
  if(!sources.has(key))sources.set(key,loader.loadAsync(new URL('../'+path,import.meta.url).href)
-  .then(gltf=>illustrationAssetSource(gltf,asset)).catch(error=>{sources.delete(key);throw Object.assign(new Error(asset.legacy?`Ursprüngliches Tierasset „${asset.title}“ fehlt oder ist nicht lesbar. Datei aus dem Originalprojekt wiederherstellen.`:`3D-Modell „${asset.title}“ fehlt oder ist nicht lesbar. Im Projektordner ${MODEL_DOWNLOAD_HINT} ausführen.`,{cause:error}),{assetId:asset.id,assetTitle:asset.title,assetLegacy:!!asset.legacy});}));
+  .then(gltf=>illustrationAssetSource(gltf,asset)).catch(error=>{sources.delete(key);throw Object.assign(new Error(asset.legacy?`Ursprüngliches Tierasset „${asset.title}“ fehlt oder ist nicht lesbar. Datei aus dem Originalprojekt wiederherstellen.`:`3D-Modell „${asset.title}“ fehlt oder ist nicht lesbar. ${MODEL_DOWNLOAD_HINT}.`,{cause:error}),{assetId:asset.id,assetTitle:asset.title,assetLegacy:!!asset.legacy});}));
  return sources.get(key);
 }
 

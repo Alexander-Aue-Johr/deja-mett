@@ -43,12 +43,12 @@ test('a shared drawing never lends its other class label to the current class',(
  assert.doesNotMatch(model.caption.de,/6 Stunden/);assert.doesNotMatch(illustrationCreditsHTML('jrc:same',index),/6 Stunden/);
 });
 
-test('missing legacy models are distinguished from downloadable new assets, including mixed recipes',()=>{
+test('missing models point to the correct project sources, including mixed recipes',()=>{
  const legacy=modelAvailabilityMessage(null,{asset:'sheep',file:'Sheep.glb'});
- assert.match(legacy,/Originalprojekt/);assert.doesNotMatch(legacy,/python download_taxonomy_models/);
+ assert.match(legacy,/Originalprojekt/);assert.doesNotMatch(legacy,/Projektbestand wiederherstellen/);
  const mixed=modelAvailabilityMessage({assetLegacy:true,assetTitle:'Sheep'},{asset:'recipe:mixed',recipe:{}});
  assert.match(mixed,/Originalprojekt/);assert.match(mixed,/Sheep/);
- assert.match(modelAvailabilityMessage(null,{asset:'recipe:wheat',recipe:{}}),/python download_taxonomy_models.py/);
+ assert.match(modelAvailabilityMessage(null,{asset:'recipe:wheat',recipe:{}}),/Projektbestand wiederherstellen/);
 });
 
 test('all component sources, licence attribution and material changes reach the inspector',()=>{
