@@ -77,7 +77,7 @@ test('Current category and its own facets do not hide alternative category count
  }
 });
 test('Zero-result region still lists every class and disables every option',()=>{
- for(const scheme of ['capri','jrc','jrc_csp']){const rows=M.classificationCountOptions(live,{region:'SH'},scheme);assert.equal(rows.length,raw.vocabularies[scheme].length);assert.ok(rows.every(r=>r.count===0&&r.disabled));}
+ for(const scheme of ['capri','jrc','jrc_csp']){const rows=M.classificationCountOptions(live,{region:'BE'},scheme);assert.equal(rows.length,raw.vocabularies[scheme].length);assert.ok(rows.every(r=>r.count===0&&r.disabled));}
 });
 test('JRC hierarchy uses explicit ancestry; CAPRI table groups never broaden assignment filters',()=>{
  for(const [parent,child]of [['P21X','P211'],['L13X','L132'],['G22X','G221']]){

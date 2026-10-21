@@ -61,14 +61,14 @@ test('Ein Bundeslandwechsel entfernt eine ungültige Periode, ein Programm und M
 });
 
 test('Eine Direktroute in ein leeres Bundesland gibt keine fremden Programme frei',()=>{
- ui.setCombo({region:'SH',period:'p2023',program:'KULAP'});ui.normalizeCombo();
- assert.equal(ui.combo().region,'SH');
+ ui.setCombo({region:'BE',period:'p2023',program:'KULAP'});ui.normalizeCombo();
+ assert.equal(ui.combo().region,'BE');
  assert.equal(ui.combo().period,'');
  assert.equal(ui.combo().program,'');
  assert.equal(ui.facets().periods.length,0);
  assert.equal(ui.facets().programs.length,0);
  const html=ui.comboHTML();
- assert.match(html,/Schleswig-Holstein · keine Daten/);
+ assert.match(html,/Berlin · keine Daten/);
  assert.match(selectHTML(html,'period'),/<select disabled/);
  assert.match(selectHTML(html,'program'),/<select disabled/);
  assert.doesNotMatch(html,/KULAP/);

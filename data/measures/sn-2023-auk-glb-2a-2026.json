@@ -1,0 +1,91 @@
+{
+  "id": "sn-2023-auk-glb-2a-2026",
+  "version": "0.10",
+  "region": "SN",
+  "period_id": "p2023",
+  "edition": "FRL AUK/2023, Rechtsfassung 15.12.2025; Stand 13. Februar 2026; Quellenstand 2026-10-21; Teil B, Bestandsverpflichtungen, kein Neueinstieg ab 2026",
+  "program": "FRL AUK/2023",
+  "code": "GLB 2a",
+  "title": "Biotoppflegemahd mit mittlerer Erschwernis – mindestens zweimal jährliche Mahd",
+  "family_id": "sn-auk-glb-2a",
+  "summary": "Biotoppflegemahd mit mittlerer Erschwernis – mindestens zweimal jährliche Mahd. Maßnahmenspezifische Auflagen, Varianten und Quellen gelten im nachgewiesenen Fassungs- und Vertragsbezug.",
+  "payments": [
+    {
+      "id": "pay-sn-glb-2a-1-2026",
+      "label": "Jährlicher Grundbetrag für förderfähige Fläche",
+      "amount": 862,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "Jährlicher Grundbetrag für förderfähige Fläche. Ausgewählte Alternativrate, keine Addition zeitlicher oder kombinatorischer Varianten.",
+      "source_refs": [
+        "a-sn-7b43c5e1cb3878d167"
+      ]
+    },
+    {
+      "id": "pay-sn-glb-2a-obl-deduction-2026",
+      "label": "Abzug bei Kombination mit ÖBL",
+      "amount": null,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "deduction",
+      "conditions": "ÖBL-Kombination laut Steckbrief: möglich. Nach Teil B VI 1.3 wird die GLB-Zuwendung um ÖBL B 2GL gekürzt; Betrag in dieser Quelle nicht beziffert. Ergänzende Kombinationen-PDF (ohne gedrucktes Datum, Dateiname 2025), S.5: ÖBL-Zuwendung 230 oder 0 EUR/ha je Nutzungscode, gegebenenfalls weitere Öko-Regelungen berücksichtigen. Konkreter Kürzungsbetrag bleibt vom Fall abhängig.",
+      "source_refs": [
+        "a-sn-3a4a1848d210a7b8ca",
+        "a-sn-81eae32b589b9e5387",
+        "a-sn-3aedba64338736e14e",
+        "a-sn-515f53c714bf48cf69",
+        "a-sn-7d33720841015f7d89",
+        "a-sn-abdd34694cd9188954",
+        "a-sn-36415a8a07fbf72c74"
+      ]
+    }
+  ],
+  "source_documents": [
+    "doc-supp-sn-auk-glb-2-2026",
+    "doc-supp-sn-auk-kombinationen-2025",
+    "doc-supp-sn-auk-richtlinie-2025",
+    "doc-supp-sn-auk-zuwendungen-2026"
+  ],
+  "requirement_ids": [
+    "req-sn-glb-2-2026-management-2026",
+    "req-sn-glb-2-2026-eligibility-payment-2026",
+    "req-sn-glb-2-2026-combinations-2026",
+    "req-sn-legal-commitment-b-2026",
+    "req-sn-legal-end-2028-2026",
+    "req-sn-legal-payment-application-2026",
+    "req-sn-legal-no-double-funding-2026",
+    "req-sn-legal-glb-common-2026",
+    "req-sn-legal-glb-obl-2026",
+    "req-sn-glb-2a-payments-2026",
+    "req-sn-legal-eligible-persons-b-2026",
+    "req-sn-legal-noneligible-land-b-2026",
+    "req-sn-legal-retention-ab-2026",
+    "req-sn-legal-participation-application-2026",
+    "req-sn-legal-glb-combinations-2026",
+    "req-sn-obl-conditional-amounts-2026"
+  ],
+  "title_source_refs": [
+    "a-sn-b30bf462b9d4b381d9",
+    "a-sn-7b43c5e1cb3878d167"
+  ],
+  "code_source_refs": [
+    "a-sn-7b43c5e1cb3878d167"
+  ],
+  "summary_source_refs": [
+    "a-sn-b30bf462b9d4b381d9"
+  ],
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Quellenstand 21.10.2026; die Ausgabe eines Steckbriefs ist nicht der Beginn eines neuen Fördervertrags. Einzelfallgenehmigungen und Förderkulisse bleiben entscheidend.",
+    "Portalhinweis am 21.10.2026: Ab Antragsjahr 2027 keine Neuanträge, Flächenerweiterungen höchstens 50 % des Erstbewilligungsumfangs und keine Umwandlung in höherwertige Maßnahmen. Dieser aktuelle Vollzugshinweis überschreibt keine Aussagen der dokumentierten PDF-Fassung.",
+    "Klassifikationen sind beleggebundene maschinelle Vorschläge. Keine menschliche Taxonomiefreigabe; fehlende Klassen sind keine Negativaussagen.",
+    "Die maßnahmenspezifischen Hauptquellen sind erfasst. Ergänzende Referenzlisten und einzelne erforderliche Vollzugsklärungen sind noch nicht vollständig erschlossen; deshalb bleibt der Erfassungsstatus partial. Der Formalisierungsgrad der einzelnen Anforderungen wird davon unabhängig ausgewiesen."
+  ],
+  "status": "recorded",
+  "record_scope": "measure"
+}

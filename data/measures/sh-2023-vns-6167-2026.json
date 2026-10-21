@@ -1,0 +1,132 @@
+{
+  "id": "sh-2023-vns-6167-2026",
+  "version": "0.10",
+  "region": "SH",
+  "period_id": "p2023",
+  "edition": "VNS-Kurzinfo 11.03.2026; zugehörige Richtlinie 29.07.2022, geändert am 13.06.2023; Antragshinweis 28.03.2026",
+  "program": "Vertragsnaturschutz (GAK)",
+  "code": "FP 6167",
+  "title": "Halligprogramm",
+  "family_id": "sh-vns-halligprogramm",
+  "summary": "Halligprogramm – Vertragsmuster mit bedingt wählbaren Bewirtschaftungs- und Zahlungsvarianten.",
+  "payments": [
+    {
+      "id": "pay-sh-halligprogramm-bewirtschaftung-2026",
+      "label": "Bewirtschaftungsentgelt",
+      "amount": 250,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "source_refs": [
+        "a-sh-2026-a3d5935400f655fb"
+      ],
+      "conditions": "Unter Einhaltung des Bewirtschaftungsbausteins; bei Ökolandbau Abzug 170 €/ha/Jahr. Keine unbedingte Summe über alle Bausteine."
+    },
+    {
+      "id": "pay-sh-halligprogramm-maehzuschuss-2026",
+      "label": "Mähzuschuss",
+      "amount": 170,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-sh-2026-a3d5935400f655fb"
+      ],
+      "conditions": "Nur Mähfläche unter Einhaltung des Bewirtschaftungsbausteins und maximal 50% Halligbetriebsfläche; nicht auf Süderoog/Südfall, nicht Salzwiesenprämienfläche. Keine unbedingte Summe über alle Bausteine."
+    },
+    {
+      "id": "pay-sh-halligprogramm-gaense-2026",
+      "label": "Gänseduldungszuschlag",
+      "amount": 130,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-sh-2026-a3d5935400f655fb"
+      ],
+      "conditions": "Nur bei erfüllter Gänseduldung; nicht auf Salzwiesenprämienflächen. Keine unbedingte Summe über alle Bausteine."
+    },
+    {
+      "id": "pay-sh-halligprogramm-salzwiesen-2026",
+      "label": "Salzwiesenprämie",
+      "amount": 450,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-sh-2026-a3d5935400f655fb"
+      ],
+      "conditions": "Nur natürlich belassene Salzwiesen unter spezifischen Flächen-/Bausteinbedingungen; nicht Süderoog/Südfall, nicht zusammen mit Mäh-/Gänseduldungszuschuss oder Ökolandbauförderung auf derselben Fläche. Keine unbedingte Summe über alle Bausteine. Die Voraussetzung des Bewirtschaftungsbausteins belegt keine Addition von 250 und 450 €/ha auf derselben Fläche; der Salzwiesensatz wird als bedingter eigener Baustein erfasst."
+    }
+  ],
+  "requirement_ids": [
+    "req-sh-halligprogramm-gebiet-bausteine-2026",
+    "req-sh-halligprogramm-haltung-2026",
+    "req-sh-halligprogramm-dauergruenland-2026",
+    "req-sh-halligprogramm-flaechenanteil-2026",
+    "req-sh-halligprogramm-entwaesserung-2026",
+    "req-sh-halligprogramm-duengung-2026",
+    "req-sh-halligprogramm-pflege-2026",
+    "req-sh-halligprogramm-besatz-1-2026",
+    "req-sh-halligprogramm-besatz-2-2026",
+    "req-sh-halligprogramm-besatz-3-2026",
+    "req-sh-halligprogramm-besatz-4-2026",
+    "req-sh-halligprogramm-besatz-5-2026",
+    "req-sh-halligprogramm-besatz-6-2026",
+    "req-sh-halligprogramm-besatz-7-2026",
+    "req-sh-halligprogramm-besatzberechnung-2026",
+    "req-sh-halligprogramm-gve-schluessel-2026",
+    "req-sh-halligprogramm-pferdeanteil-2026",
+    "req-sh-halligprogramm-mindestbesatz-ausnahmen-2026",
+    "req-sh-halligprogramm-weideabtrieb-2026",
+    "req-sh-halligprogramm-maehzuschuss-2026",
+    "req-sh-halligprogramm-gaenseduldung-2026",
+    "req-sh-halligprogramm-salzwiesen-2026",
+    "req-sh-halligprogramm-salzwiesen-anteil-2026",
+    "req-sh-halligprogramm-salzwiesen-kombination-2026",
+    "req-sh-halligprogramm-oeko-kombination-2026",
+    "req-sh-halligprogramm-quellenkonflikt-hoechstbesatzzeit-2026",
+    "req-sh-halligprogramm-quellenkonflikt-pflanzenschutz-2026",
+    "req-sh-halligprogramm-quellenkonflikt-salzwiesenwechsel-2026",
+    "req-sh-halligprogramm-vertragsdauer-2026",
+    "req-sh-halligprogramm-konditionalitaet-2026",
+    "req-sh-halligprogramm-empfaenger-ausschluesse-2026",
+    "req-sh-halligprogramm-bagatellgrenze-2026",
+    "req-sh-halligprogramm-antrag-richtlinie-2026",
+    "req-sh-halligprogramm-pacht-2026",
+    "req-sh-halligprogramm-auszahlung-nachweis-2026",
+    "req-sh-halligprogramm-kumulation-richtlinie-2026",
+    "req-sh-halligprogramm-abweichungen-richtlinie-2026",
+    "req-sh-wertgruenland+gruenlandlebensraeume+umwandlung+halligprogramm+rastplaetze-antrag2026-laufzeit-2026"
+  ],
+  "source_documents": [
+    "doc-supp-sh-vns-halligprogramm-2026",
+    "doc-supp-sh-vns-rl-halligprogramm-2026",
+    "doc-supp-sh-vns-antrag2026-2026"
+  ],
+  "title_source_refs": [
+    "a-sh-2026-9b735f631a03dfe4"
+  ],
+  "summary_source_refs": [
+    "a-sh-2026-9b735f631a03dfe4"
+  ],
+  "status": "recorded",
+  "record_scope": "measure",
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Erfasst sind die amtliche Kurzinfo vom 11.03.2026 und die am 21.10.2026 verlinkte Richtlinie. Die Förderprogrammnummer stammt aus dem amtlichen Downloadlabel und dem PDF-Titel-Metadatum; sie ist keine zusätzlich erfundene Maßnahmenvariante.",
+    "Die Varianten bleiben in einem Vertragsmuster; Auflagen gelten nur für den ausgewählten Teil. Die ausdrücklich dargestellten Fakten sind filterbar, weitere Einzelbedingungen stehen quellennah im Auflagentext. Keine vollständige ausführbare Förderentscheidung und keine menschliche Freigabe.",
+    "Teilbestand Schleswig-Holstein: fünf GAK-Vertragsmuster. ELER-Vertragsmuster, Wald, Ökolandbau, Natura-2000-Prämie und Ausgleichszulage sind nicht als eigene Programme importiert. Die 2026 angekündigte dreijährige ELER-Laufzeit wird nicht auf diese fünf ausdrücklich ausgenommenen GAK-Vertragsmuster übertragen.",
+    "Die Kurzinfo nennt auf S.1 Aufhebung für Rinder/Schafe ab 16.07.; dieselbe Kurzinfo S.3 und die Richtlinie S.5 nennen Überschreitung ab 01.08., auf Einzelflächen genehmigt ab 15.07.",
+    "Kurzinfo erlaubt Einzelpflanzenbehandlung von Ampfer/Disteln, während die verlinkte Richtlinie ein nicht differenziertes PSM-Verbot nennt.",
+    "Kurzinfo nennt Flächenwechsel nach 1 bis 2 Jahren, Richtlinie frühestens nach zwei Jahren bzw. zweijährigen Wechsel."
+  ]
+}

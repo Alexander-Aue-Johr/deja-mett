@@ -170,6 +170,12 @@ UNITS = {
     'head/m2': 'Tiere/m²', 'g/day': 'g/Tag', 'degree': '°',
     'm/1000head': 'm/1000 Tiere', '100_head': '100 Tiere',
     'V': 'V',
+    # Niedersachsen GN 4 pays per hectare and individually assessed point.
+    # These denominators must not be converted to a flat hectare rate.
+    'point': 'Punkte', 'ha_point': '(ha × Punkt)',
+    'EUR/ha_point': '€/(ha × Punkt)',
+    'g': 'g',
+    'count/ha': 'Stück/ha',
 }
 UNIT_ALIASES = {
     'head': ['animal'], '100_head': ['100 head'], 'gv': ['GV', 'GVE', 'gve'], 'rgv': ['RGV', 'RGVE', 'rgve'],

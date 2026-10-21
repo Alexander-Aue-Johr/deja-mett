@@ -1,0 +1,158 @@
+{
+  "id": "ni-2023-aukm-bf2-2026",
+  "version": "0.10",
+  "region": "NI",
+  "period_id": "p2023",
+  "edition": "AUKM 2023–2027; Richtlinie mit Änderung 01.12.2025; Merkblatt 01.01.2026; Antragsangebot 11.02.2026",
+  "program": "AUKM",
+  "code": "BF 2",
+  "title": "Mehrjährige Blüh- und Schutzstreifen mit einmaliger Aussaat",
+  "family_id": "ni-aukm-bf2",
+  "summary": "Mehrjährige Blüh- und Schutzstreifen mit einmaliger Aussaat – Antragsangebot 2026: ausschließlich Folgeanträge mit bestehender Restlaufzeit.",
+  "payments": [
+    {
+      "id": "pay-ni-bf2-1-2026",
+      "label": "Grundförderung – Regelbetrag",
+      "amount": 910,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "source_refs": [
+        "a-ni-2026-936238d0c39b756f"
+      ],
+      "conditions": "Regelbetrag; bei gefördertem ökologischem Anbau gilt die gesonderte Variante. Auf derselben Fläche keine zusätzliche Auszahlung für BV 1; Teilnahme-Kombination bleibt vom Zahlungsausschluss zu unterscheiden."
+    },
+    {
+      "id": "pay-ni-bf2-2-2026",
+      "label": "Grundförderung – geförderter Ökolandbau",
+      "amount": 1181,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-ni-2026-1884b406aa3f6bd9"
+      ],
+      "conditions": "Bei Förderung der Einführung oder Beibehaltung ökologischer Anbauverfahren nach EU 2018/848. Auf derselben Fläche keine zusätzliche Auszahlung für BV 1; Teilnahme-Kombination bleibt vom Zahlungsausschluss zu unterscheiden."
+    },
+    {
+      "id": "pay-ni-bf2-3-2026",
+      "label": "Zuschlag A – UNB-/Landschaftspflege-Beteiligung",
+      "amount": 107,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-ni-2026-405c579f64ac6f0f"
+      ],
+      "conditions": "Nur bei Wahl, Bewilligung und Einhaltung der jeweiligen Zuschlagsauflagen.  Auf derselben Fläche keine zusätzliche Auszahlung für BV 1; Teilnahme-Kombination bleibt vom Zahlungsausschluss zu unterscheiden."
+    },
+    {
+      "id": "pay-ni-bf2-4-2026",
+      "label": "Zuschlag B – Teilung großer Ackerschläge",
+      "amount": 242,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-ni-2026-d53401097180125f"
+      ],
+      "conditions": "Nur bei Wahl, Bewilligung und Einhaltung der jeweiligen Zuschlagsauflagen. Regelbetrag; bei gefördertem ökologischem Anbau gilt die gesonderte Variante. Auf derselben Fläche keine zusätzliche Auszahlung für BV 1; Teilnahme-Kombination bleibt vom Zahlungsausschluss zu unterscheiden."
+    },
+    {
+      "id": "pay-ni-bf2-5-2026",
+      "label": "Zuschlag B – Teilung großer Ackerschläge, Ökolandbau",
+      "amount": 205,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-ni-2026-4744ea8ae736e2ab"
+      ],
+      "conditions": "Nur bei Wahl, Bewilligung und Einhaltung der jeweiligen Zuschlagsauflagen. Bei Förderung der Einführung oder Beibehaltung ökologischer Anbauverfahren nach EU 2018/848. Auf derselben Fläche keine zusätzliche Auszahlung für BV 1; Teilnahme-Kombination bleibt vom Zahlungsausschluss zu unterscheiden."
+    }
+  ],
+  "source_documents": [
+    "doc-supp-ni-aukm-merkblaetter-2026",
+    "doc-supp-ni-aukm-richtlinie-2025",
+    "doc-supp-ni-aukm-angebot-2026"
+  ],
+  "requirement_ids": [
+    "req-ni-bf2-object-2026",
+    "req-ni-bf2-land-scope-2026",
+    "req-ni-common-4-1-1-2026",
+    "req-ni-common-4-1-2-2026",
+    "req-ni-common-5-3-2026",
+    "req-ni-common-5-4-2026",
+    "req-ni-common-6-1-2026",
+    "req-ni-common-6-5-2026",
+    "req-ni-common-6-11-2026",
+    "req-ni-common-6-15-2026",
+    "req-ni-common-2-9-2026",
+    "req-ni-common-2-10-2026",
+    "req-ni-common-4-2-2026",
+    "req-ni-common-5-6-2026",
+    "req-ni-common-5-7-2026",
+    "req-ni-common-5-8-2026",
+    "req-ni-common-6-2-2026",
+    "req-ni-common-6-16-2026",
+    "req-ni-common-6-17-2026",
+    "req-ni-common-7-3-2-2026",
+    "req-ni-bf2-63-2-2026",
+    "req-ni-bf2-62-2026",
+    "req-ni-bf2-63-4-2026",
+    "req-ni-bf2-63-1-2026",
+    "req-ni-bf2-63-3-2026",
+    "req-ni-bf2-63-5-2026",
+    "req-ni-bf2-63-6-2026",
+    "req-ni-bf2-63-7-2026",
+    "req-ni-bf2-63-8-2026",
+    "req-ni-bf2-63-11-2026",
+    "req-ni-bf2-63-9-2026",
+    "req-ni-bf2-63-10-2026",
+    "req-ni-bf2-61-1-2026",
+    "req-ni-bf2-61-2-2026",
+    "req-ni-bf2-61-3-2026",
+    "req-ni-bf2-61-4-2026",
+    "req-ni-bf2-61-5-2026",
+    "req-ni-bf2-offer-2026-2026",
+    "req-ni-bf2-offer-special-area-2026",
+    "req-ni-bf2-61-6-2026",
+    "req-ni-bf2-61-7-2026",
+    "req-ni-bf2-61-8-2026",
+    "req-ni-bf2-61-9-2026",
+    "req-ni-bf2-land-use-codes-2026",
+    "req-ni-bf2-annex8-seed-quality-2026",
+    "req-ni-bf2-annex8-ug1-2026",
+    "req-ni-bf2-annex8-ug6-2026",
+    "req-ni-bf2-annex6-regions-2026",
+    "req-ni-bf2-annex2-chemical-definition-2026"
+  ],
+  "title_source_refs": [
+    "a-ni-2026-e9df1c5135d791f4"
+  ],
+  "code_source_refs": [
+    "a-ni-2026-e9df1c5135d791f4"
+  ],
+  "summary_source_refs": [
+    "a-ni-2026-e9df1c5135d791f4",
+    "a-ni-2026-4a9e400d8ce90a92"
+  ],
+  "status": "recorded",
+  "record_scope": "measure",
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Erfasst ist Niedersachsen mit den Originalfassungen 01.12.2025/01.01.2026/11.02.2026. Die gemeinsamen PDFs gelten teilweise auch für Bremen und Hamburg; deren Angebote werden nicht als niedersächsische oder zusätzliche Landesdatensätze dupliziert.",
+    "Die materiellen Kernauflagen, Zahlen, Zeitfenster und ausgewählten Optionen sind strukturiert. Nicht sämtliche Verwaltungsfolgen, Artenlisten und individuellen Punktwert-/Bewirtschaftungspläne sind formalisiert; die Original-PDFs bleiben verfügbar. Keine menschliche oder behördliche Freigabe.",
+    "Einleitung des Merkblatts verwendet „< 50 %“; Richtlinie 6.5 und Antragsangebot 11.02.2026 erlauben Folgeanträge bis maximal 50 %. Bei BV 1 nennt das Angebot Neuanträge gleichzeitig „ab 50 %“. Die Überschneidung am exakten 50-%-Grenzpunkt der BV-1-Antragsarten ist ausdrücklich offengehalten."
+  ]
+}

@@ -86,7 +86,10 @@ test('All source boxes and exact text segments remain within their physical PDF 
     }
     for (const run of a.text_runs || []) {
       assert.ok(run.text.trim(), `${a.id}: selectable source text is not empty`);
-      assert.ok(a.boxes.some(box => box.every((v, i) => Math.abs(v - run.box[i]) < .002)), `${a.id}: text run has a matching highlight box`);
+      // A PDF line highlight may contain several independently extracted text spans.
+      assert.ok(a.boxes.some(box => run.box[0] >= box[0] - .002 && run.box[1] >= box[1] - .002
+        && run.box[2] <= box[2] + .002 && run.box[3] <= box[3] + .002),
+        `${a.id}: text run is contained in a highlight box`);
     }
   }
 });

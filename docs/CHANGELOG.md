@@ -1,5 +1,27 @@
 # Deja METT – Changelog
 
+## Ländererweiterung vom 21.10.2026 zur Katalogversion 0.10
+
+Niedersachsen, Sachsen und Schleswig-Holstein ergänzen den bisherigen Bestand
+um 73 Datensätze. Niedersachsen umfasst 24 AUKM-Verfahren, Sachsen 44 Codes
+einschließlich der tatsächlichen GLB-Varianten und EA_PSM, Schleswig-Holstein
+fünf GAK-Vertragsmuster. Damit sind 619 Maßnahmenfassungen aus sieben
+Bundesländern durchsuchbar; fünf vorhandene Platzhalter bleiben ausgeschlossen.
+
+Amtliche Original-PDFs, deren Fassungen und Prüfsummen, echte Quellenrechtecke,
+strukturierte Kernfakten, anwendbare gemeinsame Bestimmungen und bedingte
+Klassifikationen sind ergänzt. Fristen, Prämienvarianten, Ökolandbau-Abzüge und
+Bewirtschaftungsalternativen bleiben an ihren konkreten Quellen gebunden.
+Laufende Verpflichtungen werden von neuen Antragsmöglichkeiten unterschieden.
+Quellenwidersprüche und individuelle fachliche Festlegungen bleiben sichtbar.
+
+Für die niedersächsische GN-4-Zahlung wird die eigenständige Einheit je Hektar
+und Punkt unterstützt. Sie wird nicht in einen pauschalen Hektarsatz umgerechnet.
+Fachliche Regressionen und ein Browserdurchlauf prüfen die Länderfilter,
+PDF-/JSON-Verbindungen und die Aufnahme in das Abfragelabor.
+
+[Umfang, Originalquellen und Prüfungen](BUNDESLAENDER_ERWEITERUNG_2026.md).
+
 ## Ergänzung: Zweisprachige Taxonomien und 3D-Navigation
 
 Deutsche und englische Labels für alle 874 Taxonomieknoten ergänzt. Die

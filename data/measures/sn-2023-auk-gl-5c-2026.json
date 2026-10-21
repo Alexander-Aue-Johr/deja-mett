@@ -1,0 +1,82 @@
+{
+  "id": "sn-2023-auk-gl-5c-2026",
+  "version": "0.10",
+  "region": "SN",
+  "period_id": "p2023",
+  "edition": "FRL AUK/2023, Rechtsfassung 15.12.2025; Stand 13. Februar 2026; Quellenstand 2026-10-21",
+  "program": "FRL AUK/2023",
+  "code": "GL 5c",
+  "title": "Spezielle artenschutzgerechte Grünlandnutzung – erste Mahd ab 01.07. bzw. 01.08.",
+  "family_id": "sn-auk-gl-5c",
+  "summary": "Spezielle artenschutzgerechte Grünlandnutzung – erste Mahd ab 01.07. bzw. 01.08.. Maßnahmenspezifische Auflagen, Varianten und Quellen gelten im nachgewiesenen Fassungs- und Vertragsbezug.",
+  "payments": [
+    {
+      "id": "pay-sn-gl-5c-1-2026",
+      "label": "Jährlicher Grundbetrag für förderfähige Fläche",
+      "amount": 482,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "Jährlicher Grundbetrag für förderfähige Fläche. Ausgewählte Alternativrate, keine Addition zeitlicher oder kombinatorischer Varianten.",
+      "source_refs": [
+        "a-sn-1407e3cd988292ddf2"
+      ]
+    },
+    {
+      "id": "pay-sn-gl-5c-obl-deduction-2026",
+      "label": "Abzug bei Kombination mit ÖBL",
+      "amount": 98,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "deduction",
+      "conditions": "ÖBL-Kombination laut Steckbrief: ja, Abzug (- 98 EUR/ha).",
+      "source_refs": [
+        "a-sn-741b1da4bdb79ba076",
+        "a-sn-b93f3171092bdf6e6c"
+      ]
+    }
+  ],
+  "source_documents": [
+    "doc-supp-sn-auk-allgemein-gl-2025",
+    "doc-supp-sn-auk-gl-5c-2026",
+    "doc-supp-sn-auk-richtlinie-2025",
+    "doc-supp-sn-auk-zuwendungen-2026"
+  ],
+  "requirement_ids": [
+    "req-sn-gl-5c-2026-management-2026",
+    "req-sn-gl-5c-2026-eligibility-payment-2026",
+    "req-sn-gl-5c-2026-combinations-2026",
+    "req-sn-common-gl-2026",
+    "req-sn-legal-commitment-a-2026",
+    "req-sn-legal-end-2028-2026",
+    "req-sn-legal-payment-application-2026",
+    "req-sn-legal-no-double-funding-2026",
+    "req-sn-gl-5c-payments-2026",
+    "req-sn-legal-eligible-persons-a-2026",
+    "req-sn-legal-noneligible-land-a-2026",
+    "req-sn-legal-retention-ab-2026",
+    "req-sn-legal-participation-application-2026"
+  ],
+  "title_source_refs": [
+    "a-sn-f5766bdafe930fda3c"
+  ],
+  "code_source_refs": [
+    "a-sn-1407e3cd988292ddf2"
+  ],
+  "summary_source_refs": [
+    "a-sn-f5766bdafe930fda3c"
+  ],
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Quellenstand 21.10.2026; die Ausgabe eines Steckbriefs ist nicht der Beginn eines neuen Fördervertrags. Einzelfallgenehmigungen und Förderkulisse bleiben entscheidend.",
+    "Portalhinweis am 21.10.2026: Ab Antragsjahr 2027 keine Neuanträge, Flächenerweiterungen höchstens 50 % des Erstbewilligungsumfangs und keine Umwandlung in höherwertige Maßnahmen. Dieser aktuelle Vollzugshinweis überschreibt keine Aussagen der dokumentierten PDF-Fassung.",
+    "Klassifikationen sind beleggebundene maschinelle Vorschläge. Keine menschliche Taxonomiefreigabe; fehlende Klassen sind keine Negativaussagen.",
+    "Die maßnahmenspezifischen Hauptquellen sind erfasst. Ergänzende Referenzlisten und einzelne erforderliche Vollzugsklärungen sind noch nicht vollständig erschlossen; deshalb bleibt der Erfassungsstatus partial. Der Formalisierungsgrad der einzelnen Anforderungen wird davon unabhängig ausgewiesen."
+  ],
+  "status": "recorded",
+  "record_scope": "measure"
+}

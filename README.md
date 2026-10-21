@@ -24,6 +24,30 @@ und H.1 sowie ihrer zwölf Varianten. Quellen, strukturierte Nutzcodes und
 konkrete Grenzen der Erfassung stehen unter
 [Hessen: HALM 2](docs/HESSEN_HALM2_2026.md).
 
+Niedersachsen ist mit **AUKM, Antragsstand 2026** ergänzt: 24 Maßnahmen,
+einschließlich ausdrücklich gekennzeichneter bestehender Verpflichtungen für
+2026 nicht angebotene Verfahren. Varianten und Zuschläge stehen innerhalb
+der jeweiligen Maßnahme. Gemeinsame Dokumente mit Bremen und Hamburg erzeugen
+keine zusätzlichen Landesbestände.
+[Niedersachsen: AUKM 2026](docs/NIEDERSACHSEN_AUKM_2026.md).
+
+Sachsen ist mit **FRL AUK/2023, Quellenstand 2026** ergänzt: 44 Datensätze
+für 18 AL-, 18 GL- und sieben GLB-Codes sowie EA_PSM. Verpflichtungsbeginn,
+Auszahlungsjahr, verkürzte Laufzeiten und der geschlossene GLB-Neueinstieg
+bleiben getrennt. [Sachsen: AUK 2026](docs/SACHSEN_AUK_2026.md).
+
+Schleswig-Holstein ist mit **fünf GAK-Vertragsnaturschutzmustern** ergänzt:
+Wertgrünland, Grünlandlebensräume, Umwandlung von Ackerland, Halligprogramm
+und Rastplätze für wandernde Vogelarten. Grundlage sind die Kurzinfos vom
+11.03.2026 und die jeweils zugeordneten Richtlinien.
+[Schleswig-Holstein: Vertragsnaturschutz](docs/SCHLESWIG_HOLSTEIN_VNS_2026.md).
+
+Die drei Ergänzungen bringen **73 zusätzliche Datensätze**; insgesamt sind
+**619 Maßnahmenfassungen aus sieben Bundesländern** durchsuchbar. Die fünf
+bereits vorhandenen Platzhalter bleiben außerhalb der Suche. Auswahl,
+Erfassungsgrenzen und gemeinsame Prüfungen stehen im
+[Erweiterungsbericht](docs/BUNDESLAENDER_ERWEITERUNG_2026.md).
+
 ## Starten
 
 Unter Windows gibt es in VS Code den Task **„Deja METT: Windows alle lokalen

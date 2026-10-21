@@ -1,0 +1,138 @@
+{
+  "id": "sh-2023-vns-6177-2026",
+  "version": "0.10",
+  "region": "SH",
+  "period_id": "p2023",
+  "edition": "VNS-Kurzinfo 11.03.2026; zugehörige Richtlinie 15.02.2023, wirksam ab 01.03.2023; Antragshinweis 28.03.2026",
+  "program": "Vertragsnaturschutz (GAK)",
+  "code": "FP 6177",
+  "title": "Rastplätze für wandernde Vogelarten",
+  "family_id": "sh-vns-rastplaetze",
+  "summary": "Rastplätze für wandernde Vogelarten – Vertragsmuster mit bedingt wählbaren Bewirtschaftungs- und Zahlungsvarianten.",
+  "payments": [
+    {
+      "id": "pay-sh-rastplaetze-maehweide-2026",
+      "label": "Grünlandrastplatz · Mähweide",
+      "amount": 350,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-sh-2026-7e968ee456b2cf48"
+      ],
+      "conditions": "Nur die jeweils vereinbarte Flächen-/Bewirtschaftungsvariante; Varianten nicht addieren. Bei Ökolandbauförderung Abzug 170 €/ha/Jahr."
+    },
+    {
+      "id": "pay-sh-rastplaetze-standweide-2026",
+      "label": "Grünlandrastplatz · Standweide",
+      "amount": 320,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-sh-2026-7e968ee456b2cf48"
+      ],
+      "conditions": "Nur die jeweils vereinbarte Flächen-/Bewirtschaftungsvariante; Varianten nicht addieren. Bei Ökolandbauförderung Abzug 170 €/ha/Jahr."
+    },
+    {
+      "id": "pay-sh-rastplaetze-wahlfreiheit-2026",
+      "label": "Grünlandrastplatz · Wahlfreiheit",
+      "amount": 320,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-sh-2026-7e968ee456b2cf48"
+      ],
+      "conditions": "Nur die jeweils vereinbarte Flächen-/Bewirtschaftungsvariante; Varianten nicht addieren. Bei Ökolandbauförderung Abzug 170 €/ha/Jahr."
+    },
+    {
+      "id": "pay-sh-rastplaetze-winterung-2026",
+      "label": "Ackerrastplatz · Winterung",
+      "amount": 310,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-sh-2026-7e968ee456b2cf48"
+      ],
+      "conditions": "Nur die jeweils vereinbarte Flächen-/Bewirtschaftungsvariante; Varianten nicht addieren. Kombination mit Ökolandbau laut Quelle ohne Abzug dieser Zahlung möglich; keine Aussage über den Ökoprämiensatz."
+    },
+    {
+      "id": "pay-sh-rastplaetze-sommerung-2026",
+      "label": "Ackerrastplatz · Sommerung",
+      "amount": 450,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-sh-2026-7e968ee456b2cf48"
+      ],
+      "conditions": "Nur die jeweils vereinbarte Flächen-/Bewirtschaftungsvariante; Varianten nicht addieren. Kombination mit Ökolandbau laut Quelle ohne Abzug dieser Zahlung möglich; keine Aussage über den Ökoprämiensatz."
+    },
+    {
+      "id": "pay-sh-rastplaetze-biotop-2026",
+      "label": "Biotopgestaltung · je vollem Prozent betroffener Vertragsfläche",
+      "amount": 40,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-sh-2026-d76caa702001aa31"
+      ],
+      "conditions": "Nur bei freiwillig vereinbarter Biotopgestaltung auf Grünlandrastplätzen: 40 €/ha Vertragsfläche für jedes volle Prozent betroffener Vertragsfläche. Kein pauschaler Zuschlag von 40 € unabhängig vom Flächenanteil."
+    }
+  ],
+  "requirement_ids": [
+    "req-sh-rastplaetze-gegenstand-2026",
+    "req-sh-rastplaetze-gebiet-minimum-2026",
+    "req-sh-rastplaetze-gruenland-grundauflagen-2026",
+    "req-sh-rastplaetze-standweide-2026",
+    "req-sh-rastplaetze-maehweide-wahlfreiheit-2026",
+    "req-sh-rastplaetze-wahlfreiheit-anzeige-2026",
+    "req-sh-rastplaetze-acker-sommerung-2026",
+    "req-sh-rastplaetze-acker-winterung-2026",
+    "req-sh-rastplaetze-oeko-kombination-2026",
+    "req-sh-rastplaetze-vertragsdauer-2026",
+    "req-sh-rastplaetze-konditionalitaet-2026",
+    "req-sh-rastplaetze-foerderausschluesse-2026",
+    "req-sh-rastplaetze-bagatellgrenze-2026",
+    "req-sh-rastplaetze-antrag-richtlinie-2026",
+    "req-sh-rastplaetze-pacht-2026",
+    "req-sh-rastplaetze-auszahlung-richtlinie-2026",
+    "req-sh-rastplaetze-kumulation-richtlinie-2026",
+    "req-sh-rastplaetze-abweichungen-richtlinie-2026",
+    "req-sh-wertgruenland+gruenlandlebensraeume+umwandlung+halligprogramm+rastplaetze-antrag2026-laufzeit-2026"
+  ],
+  "source_documents": [
+    "doc-supp-sh-vns-rastplaetze-2026",
+    "doc-supp-sh-vns-rl-rastplaetze-2026",
+    "doc-supp-sh-vns-antrag2026-2026"
+  ],
+  "title_source_refs": [
+    "a-sh-2026-65a97452acef1056"
+  ],
+  "summary_source_refs": [
+    "a-sh-2026-65a97452acef1056"
+  ],
+  "status": "recorded",
+  "record_scope": "measure",
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Erfasst sind die amtliche Kurzinfo vom 11.03.2026 und die am 21.10.2026 verlinkte Richtlinie. Die Förderprogrammnummer stammt aus dem amtlichen Downloadlabel und dem PDF-Titel-Metadatum; sie ist keine zusätzlich erfundene Maßnahmenvariante.",
+    "Die Varianten bleiben in einem Vertragsmuster; Auflagen gelten nur für den ausgewählten Teil. Die ausdrücklich dargestellten Fakten sind filterbar, weitere Einzelbedingungen stehen quellennah im Auflagentext. Keine vollständige ausführbare Förderentscheidung und keine menschliche Freigabe.",
+    "Teilbestand Schleswig-Holstein: fünf GAK-Vertragsmuster. ELER-Vertragsmuster, Wald, Ökolandbau, Natura-2000-Prämie und Ausgleichszulage sind nicht als eigene Programme importiert. Die 2026 angekündigte dreijährige ELER-Laufzeit wird nicht auf diese fünf ausdrücklich ausgenommenen GAK-Vertragsmuster übertragen."
+  ]
+}

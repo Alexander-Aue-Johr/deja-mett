@@ -2,7 +2,7 @@
   "schema_version": "1.1.0",
   "reviewed_at": "2026-10-21",
   "method": "targeted_original_pdf_statement_review",
-  "scope_note": "Der bestehende Bestand Bayern, Nordrhein-Westfalen und Baden-Württemberg bleibt erhalten. Neu erfasst: Hessen HALM 2, Richtlinie 02.06.2025 und ausdrücklich zugeordnete Quellen 2026, 30 Datensätze einschließlich drei echter Basisgruppen und ihrer zwölf Varianten. Tatsächliche PDF-Lektüre ist über Seitenbereiche dokumentiert; daraus folgt weder vollständige Formalisierung aller Verwaltungsfolgen noch eine menschliche Freigabe. Andere Programme im GA-PDF sind ausschließlich vorgemerkt.",
+  "scope_note": "Der bestehende Bestand Bayern, Nordrhein-Westfalen und Baden-Württemberg bleibt erhalten. Neu erfasst: Hessen HALM 2, Richtlinie 02.06.2025 und ausdrücklich zugeordnete Quellen 2026, 30 Datensätze einschließlich drei echter Basisgruppen und ihrer zwölf Varianten. Tatsächliche PDF-Lektüre ist über Seitenbereiche dokumentiert; daraus folgt weder vollständige Formalisierung aller Verwaltungsfolgen noch eine menschliche Freigabe. Andere Programme im GA-PDF sind ausschließlich vorgemerkt. Ergänzung 21.10.2026: Niedersachsen AUKM mit 24 Grundmaßnahmen, Sachsen FRL AUK/2023 mit 44 amtlichen Codes und Schleswig-Holstein mit fünf GAK-Vertragsmustern. 57 weitere Original-PDFs werden mit eigenen Fassungen, tatsächlichen Seitenbereichen und Quellenankern geführt; alle 73 neuen Maßnahmen behalten einen partiellen Formalisierungsstatus.",
   "documents": [
     {
       "document_id": "doc-01",
@@ -907,6 +907,726 @@
         ]
       ],
       "note": "Originaldatei, PDF-Signatur, Seitenzahl und SHA-256 geprüft. Tatsächlich gelesene physische Seiten: 1–4, 49–51, 54–57, 60–61, 70. Zusätzliche Seitenbildprüfung: 70. Außerhalb dieser Bereiche wird keine Vollprüfung behauptet."
+    },
+    {
+      "document_id": "doc-supp-ni-aukm-merkblaetter-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text_and_layout",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          8
+        ],
+        [
+          10,
+          18
+        ],
+        [
+          20,
+          21
+        ],
+        [
+          28,
+          28
+        ],
+        [
+          31,
+          31
+        ],
+        [
+          35,
+          46
+        ]
+      ],
+      "note": "Original-PDF, Seitenzahl, Bytes und SHA-256 geprüft. Gelesene physische Seiten: [[1, 8], [10, 18], [20, 21], [28, 28], [31, 31], [35, 46]]. Seitenbildprüfung: 6, 12, 38, 43, 44, 46. Saatgut-/Artenlisten, individuelle Punktwertberechnungen und restliche Anlagen sind nur in diesen gelesenen Bereichen geprüft; keine vollständige Formalisierung oder menschliche Freigabe."
+    },
+    {
+      "document_id": "doc-supp-ni-aukm-richtlinie-2025",
+      "source_status": "available_original",
+      "review_status": "pdf_text_and_layout",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          82
+        ],
+        [
+          91,
+          94
+        ],
+        [
+          99,
+          100
+        ],
+        [
+          104,
+          106
+        ],
+        [
+          116,
+          116
+        ]
+      ],
+      "note": "Original-PDF, Seitenzahl, Bytes und SHA-256 geprüft. Gelesene physische Seiten: [[1, 82], [91, 94], [99, 100], [104, 106], [116, 116]]. Seitenbildprüfung: 22, 33, 68, 69, 71, 78, 79. Saatgut-/Artenlisten, individuelle Punktwertberechnungen und restliche Anlagen sind nur in diesen gelesenen Bereichen geprüft; keine vollständige Formalisierung oder menschliche Freigabe."
+    },
+    {
+      "document_id": "doc-supp-ni-aukm-angebot-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text_and_layout",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          3
+        ]
+      ],
+      "note": "Original-PDF, Seitenzahl, Bytes und SHA-256 geprüft. Gelesene physische Seiten: [[1, 3]]. Seitenbildprüfung: 1, 2, 3. Saatgut-/Artenlisten, individuelle Punktwertberechnungen und restliche Anlagen sind nur in diesen gelesenen Bereichen geprüft; keine vollständige Formalisierung oder menschliche Freigabe."
+    },
+    {
+      "document_id": "doc-supp-ni-aukm-aenderung-2025",
+      "source_status": "available_original",
+      "review_status": "pdf_text_and_layout",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "note": "Original-PDF, Seitenzahl, Bytes und SHA-256 geprüft. Gelesene physische Seiten: [[1, 1]]. Seitenbildprüfung: 1. Saatgut-/Artenlisten, individuelle Punktwertberechnungen und restliche Anlagen sind nur in diesen gelesenen Bereichen geprüft; keine vollständige Formalisierung oder menschliche Freigabe."
+    },
+    {
+      "document_id": "doc-supp-sn-auk-gl-7-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "note": "Originaltext aller genannten Seiten einzeln gelesen; maschinelle Quellenprüfung durch ChatGPT, keine menschliche oder behördliche Freigabe. Verlinkte weitere Dokumente sind kein mitgelesener Bestandteil."
+    },
+    {
+      "document_id": "doc-supp-sn-auk-gl-5a-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "note": "Originaltext aller genannten Seiten einzeln gelesen; maschinelle Quellenprüfung durch ChatGPT, keine menschliche oder behördliche Freigabe. Verlinkte weitere Dokumente sind kein mitgelesener Bestandteil."
+    },
+    {
+      "document_id": "doc-supp-sn-auk-gl-5b-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "note": "Originaltext aller genannten Seiten einzeln gelesen; maschinelle Quellenprüfung durch ChatGPT, keine menschliche oder behördliche Freigabe. Verlinkte weitere Dokumente sind kein mitgelesener Bestandteil."
+    },
+    {
+      "document_id": "doc-supp-sn-auk-gl-8-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "note": "Originaltext aller genannten Seiten einzeln gelesen; maschinelle Quellenprüfung durch ChatGPT, keine menschliche oder behördliche Freigabe. Verlinkte weitere Dokumente sind kein mitgelesener Bestandteil."
+    },
+    {
+      "document_id": "doc-supp-sn-auk-al-12-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "note": "Originaltext aller genannten Seiten einzeln gelesen; maschinelle Quellenprüfung durch ChatGPT, keine menschliche oder behördliche Freigabe. Verlinkte weitere Dokumente sind kein mitgelesener Bestandteil."
+    },
+    {
+      "document_id": "doc-supp-sn-auk-gl-5e-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "note": "Originaltext aller genannten Seiten einzeln gelesen; maschinelle Quellenprüfung durch ChatGPT, keine menschliche oder behördliche Freigabe. Verlinkte weitere Dokumente sind kein mitgelesener Bestandteil."
+    },
+    {
+      "document_id": "doc-supp-sn-auk-al-4-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "note": "Originaltext aller genannten Seiten einzeln gelesen; maschinelle Quellenprüfung durch ChatGPT, keine menschliche oder behördliche Freigabe. Verlinkte weitere Dokumente sind kein mitgelesener Bestandteil."
+    },
+    {
+      "document_id": "doc-supp-sn-auk-gl-3a-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "note": "Originaltext aller genannten Seiten einzeln gelesen; maschinelle Quellenprüfung durch ChatGPT, keine menschliche oder behördliche Freigabe. Verlinkte weitere Dokumente sind kein mitgelesener Bestandteil."
+    },
+    {
+      "document_id": "doc-supp-sn-auk-glb-2-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "note": "Originaltext aller genannten Seiten einzeln gelesen; maschinelle Quellenprüfung durch ChatGPT, keine menschliche oder behördliche Freigabe. Verlinkte weitere Dokumente sind kein mitgelesener Bestandteil."
+    },
+    {
+      "document_id": "doc-supp-sn-auk-gl-2b-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "note": "Originaltext aller genannten Seiten einzeln gelesen; maschinelle Quellenprüfung durch ChatGPT, keine menschliche oder behördliche Freigabe. Verlinkte weitere Dokumente sind kein mitgelesener Bestandteil."
+    },
+    {
+      "document_id": "doc-supp-sn-auk-gl-9-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "note": "Originaltext aller genannten Seiten einzeln gelesen; maschinelle Quellenprüfung durch ChatGPT, keine menschliche oder behördliche Freigabe. Verlinkte weitere Dokumente sind kein mitgelesener Bestandteil."
+    },
+    {
+      "document_id": "doc-supp-sn-auk-al-14-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "note": "Originaltext aller genannten Seiten einzeln gelesen; maschinelle Quellenprüfung durch ChatGPT, keine menschliche oder behördliche Freigabe. Verlinkte weitere Dokumente sind kein mitgelesener Bestandteil."
+    },
+    {
+      "document_id": "doc-supp-sn-auk-gl-5c-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "note": "Originaltext aller genannten Seiten einzeln gelesen; maschinelle Quellenprüfung durch ChatGPT, keine menschliche oder behördliche Freigabe. Verlinkte weitere Dokumente sind kein mitgelesener Bestandteil."
+    },
+    {
+      "document_id": "doc-supp-sn-auk-al-1-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "note": "Originaltext aller genannten Seiten einzeln gelesen; maschinelle Quellenprüfung durch ChatGPT, keine menschliche oder behördliche Freigabe. Verlinkte weitere Dokumente sind kein mitgelesener Bestandteil."
+    },
+    {
+      "document_id": "doc-supp-sn-auk-al-6b-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "note": "Originaltext aller genannten Seiten einzeln gelesen; maschinelle Quellenprüfung durch ChatGPT, keine menschliche oder behördliche Freigabe. Verlinkte weitere Dokumente sind kein mitgelesener Bestandteil."
+    },
+    {
+      "document_id": "doc-supp-sn-auk-al-5c-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          2
+        ]
+      ],
+      "note": "Originaltext aller genannten Seiten einzeln gelesen; maschinelle Quellenprüfung durch ChatGPT, keine menschliche oder behördliche Freigabe. Verlinkte weitere Dokumente sind kein mitgelesener Bestandteil."
+    },
+    {
+      "document_id": "doc-supp-sn-auk-gl-6-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "note": "Originaltext aller genannten Seiten einzeln gelesen; maschinelle Quellenprüfung durch ChatGPT, keine menschliche oder behördliche Freigabe. Verlinkte weitere Dokumente sind kein mitgelesener Bestandteil."
+    },
+    {
+      "document_id": "doc-supp-sn-auk-gl-2a-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "note": "Originaltext aller genannten Seiten einzeln gelesen; maschinelle Quellenprüfung durch ChatGPT, keine menschliche oder behördliche Freigabe. Verlinkte weitere Dokumente sind kein mitgelesener Bestandteil."
+    },
+    {
+      "document_id": "doc-supp-sn-auk-ea-psm-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "note": "Originaltext aller genannten Seiten einzeln gelesen; maschinelle Quellenprüfung durch ChatGPT, keine menschliche oder behördliche Freigabe. Verlinkte weitere Dokumente sind kein mitgelesener Bestandteil."
+    },
+    {
+      "document_id": "doc-supp-sn-auk-gl-10-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "note": "Originaltext aller genannten Seiten einzeln gelesen; maschinelle Quellenprüfung durch ChatGPT, keine menschliche oder behördliche Freigabe. Verlinkte weitere Dokumente sind kein mitgelesener Bestandteil."
+    },
+    {
+      "document_id": "doc-supp-sn-auk-al-6a-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "note": "Originaltext aller genannten Seiten einzeln gelesen; maschinelle Quellenprüfung durch ChatGPT, keine menschliche oder behördliche Freigabe. Verlinkte weitere Dokumente sind kein mitgelesener Bestandteil."
+    },
+    {
+      "document_id": "doc-supp-sn-auk-al-9-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "note": "Originaltext aller genannten Seiten einzeln gelesen; maschinelle Quellenprüfung durch ChatGPT, keine menschliche oder behördliche Freigabe. Verlinkte weitere Dokumente sind kein mitgelesener Bestandteil."
+    },
+    {
+      "document_id": "doc-supp-sn-auk-al-10-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "note": "Originaltext aller genannten Seiten einzeln gelesen; maschinelle Quellenprüfung durch ChatGPT, keine menschliche oder behördliche Freigabe. Verlinkte weitere Dokumente sind kein mitgelesener Bestandteil."
+    },
+    {
+      "document_id": "doc-supp-sn-auk-gl-5d-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          2
+        ]
+      ],
+      "note": "Originaltext aller genannten Seiten einzeln gelesen; maschinelle Quellenprüfung durch ChatGPT, keine menschliche oder behördliche Freigabe. Verlinkte weitere Dokumente sind kein mitgelesener Bestandteil."
+    },
+    {
+      "document_id": "doc-supp-sn-auk-al-15-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "note": "Originaltext aller genannten Seiten einzeln gelesen; maschinelle Quellenprüfung durch ChatGPT, keine menschliche oder behördliche Freigabe. Verlinkte weitere Dokumente sind kein mitgelesener Bestandteil."
+    },
+    {
+      "document_id": "doc-supp-sn-auk-glb-1-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "note": "Originaltext aller genannten Seiten einzeln gelesen; maschinelle Quellenprüfung durch ChatGPT, keine menschliche oder behördliche Freigabe. Verlinkte weitere Dokumente sind kein mitgelesener Bestandteil."
+    },
+    {
+      "document_id": "doc-supp-sn-auk-gl-4a-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "note": "Originaltext aller genannten Seiten einzeln gelesen; maschinelle Quellenprüfung durch ChatGPT, keine menschliche oder behördliche Freigabe. Verlinkte weitere Dokumente sind kein mitgelesener Bestandteil."
+    },
+    {
+      "document_id": "doc-supp-sn-auk-al-3-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "note": "Originaltext aller genannten Seiten einzeln gelesen; maschinelle Quellenprüfung durch ChatGPT, keine menschliche oder behördliche Freigabe. Verlinkte weitere Dokumente sind kein mitgelesener Bestandteil."
+    },
+    {
+      "document_id": "doc-supp-sn-auk-gl-1-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "note": "Originaltext aller genannten Seiten einzeln gelesen; maschinelle Quellenprüfung durch ChatGPT, keine menschliche oder behördliche Freigabe. Verlinkte weitere Dokumente sind kein mitgelesener Bestandteil."
+    },
+    {
+      "document_id": "doc-supp-sn-auk-al-13-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "note": "Originaltext aller genannten Seiten einzeln gelesen; maschinelle Quellenprüfung durch ChatGPT, keine menschliche oder behördliche Freigabe. Verlinkte weitere Dokumente sind kein mitgelesener Bestandteil."
+    },
+    {
+      "document_id": "doc-supp-sn-auk-al-2-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "note": "Originaltext aller genannten Seiten einzeln gelesen; maschinelle Quellenprüfung durch ChatGPT, keine menschliche oder behördliche Freigabe. Verlinkte weitere Dokumente sind kein mitgelesener Bestandteil."
+    },
+    {
+      "document_id": "doc-supp-sn-auk-al-11-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "note": "Originaltext aller genannten Seiten einzeln gelesen; maschinelle Quellenprüfung durch ChatGPT, keine menschliche oder behördliche Freigabe. Verlinkte weitere Dokumente sind kein mitgelesener Bestandteil."
+    },
+    {
+      "document_id": "doc-supp-sn-auk-al-5b-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "note": "Originaltext aller genannten Seiten einzeln gelesen; maschinelle Quellenprüfung durch ChatGPT, keine menschliche oder behördliche Freigabe. Verlinkte weitere Dokumente sind kein mitgelesener Bestandteil."
+    },
+    {
+      "document_id": "doc-supp-sn-auk-al-5a-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "note": "Originaltext aller genannten Seiten einzeln gelesen; maschinelle Quellenprüfung durch ChatGPT, keine menschliche oder behördliche Freigabe. Verlinkte weitere Dokumente sind kein mitgelesener Bestandteil."
+    },
+    {
+      "document_id": "doc-supp-sn-auk-gl-4b-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "note": "Originaltext aller genannten Seiten einzeln gelesen; maschinelle Quellenprüfung durch ChatGPT, keine menschliche oder behördliche Freigabe. Verlinkte weitere Dokumente sind kein mitgelesener Bestandteil."
+    },
+    {
+      "document_id": "doc-supp-sn-auk-al-7-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "note": "Originaltext aller genannten Seiten einzeln gelesen; maschinelle Quellenprüfung durch ChatGPT, keine menschliche oder behördliche Freigabe. Verlinkte weitere Dokumente sind kein mitgelesener Bestandteil."
+    },
+    {
+      "document_id": "doc-supp-sn-auk-al-8-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "note": "Originaltext aller genannten Seiten einzeln gelesen; maschinelle Quellenprüfung durch ChatGPT, keine menschliche oder behördliche Freigabe. Verlinkte weitere Dokumente sind kein mitgelesener Bestandteil."
+    },
+    {
+      "document_id": "doc-supp-sn-auk-gl-3b-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "note": "Originaltext aller genannten Seiten einzeln gelesen; maschinelle Quellenprüfung durch ChatGPT, keine menschliche oder behördliche Freigabe. Verlinkte weitere Dokumente sind kein mitgelesener Bestandteil."
+    },
+    {
+      "document_id": "doc-supp-sn-auk-allgemein-al-2025",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "note": "Originaltext aller genannten Seiten einzeln gelesen; maschinelle Quellenprüfung durch ChatGPT, keine menschliche oder behördliche Freigabe. Verlinkte weitere Dokumente sind kein mitgelesener Bestandteil."
+    },
+    {
+      "document_id": "doc-supp-sn-auk-allgemein-gl-2025",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "note": "Originaltext aller genannten Seiten einzeln gelesen; maschinelle Quellenprüfung durch ChatGPT, keine menschliche oder behördliche Freigabe. Verlinkte weitere Dokumente sind kein mitgelesener Bestandteil."
+    },
+    {
+      "document_id": "doc-supp-sn-auk-zuwendungen-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          3
+        ]
+      ],
+      "note": "Originaltext aller genannten Seiten einzeln gelesen; maschinelle Quellenprüfung durch ChatGPT, keine menschliche oder behördliche Freigabe. Verlinkte weitere Dokumente sind kein mitgelesener Bestandteil."
+    },
+    {
+      "document_id": "doc-supp-sn-auk-richtlinie-2025",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          34
+        ]
+      ],
+      "note": "Originaltext aller genannten Seiten einzeln gelesen; maschinelle Quellenprüfung durch ChatGPT, keine menschliche oder behördliche Freigabe. Verlinkte weitere Dokumente sind kein mitgelesener Bestandteil."
+    },
+    {
+      "document_id": "doc-supp-sn-auk-kombinationen-2025",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          5
+        ]
+      ],
+      "note": "Originaltext aller genannten Seiten einzeln gelesen; maschinelle Quellenprüfung durch ChatGPT, keine menschliche oder behördliche Freigabe. Verlinkte weitere Dokumente sind kein mitgelesener Bestandteil."
+    },
+    {
+      "document_id": "doc-supp-sh-vns-wertgruenland-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text_and_layout",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          2
+        ]
+      ],
+      "note": "Originaldatei mit Signatur, Seitenzahl, SHA-256 und Text auf physischen Seiten 1–2 geprüft. Zusätzlich Seitenbilder geprüft: 2. Keine menschliche oder behördliche Freigabe. Quellenwidersprüche werden ausdrücklich als offene Kontexte erhalten."
+    },
+    {
+      "document_id": "doc-supp-sh-vns-gruenlandlebensraeume-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          2
+        ]
+      ],
+      "note": "Originaldatei mit Signatur, Seitenzahl, SHA-256 und Text auf physischen Seiten 1–2 geprüft. Keine menschliche oder behördliche Freigabe. Quellenwidersprüche werden ausdrücklich als offene Kontexte erhalten."
+    },
+    {
+      "document_id": "doc-supp-sh-vns-umwandlung-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          2
+        ]
+      ],
+      "note": "Originaldatei mit Signatur, Seitenzahl, SHA-256 und Text auf physischen Seiten 1–2 geprüft. Keine menschliche oder behördliche Freigabe. Quellenwidersprüche werden ausdrücklich als offene Kontexte erhalten."
+    },
+    {
+      "document_id": "doc-supp-sh-vns-halligprogramm-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text_and_layout",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          3
+        ]
+      ],
+      "note": "Originaldatei mit Signatur, Seitenzahl, SHA-256 und Text auf physischen Seiten 1–3 geprüft. Zusätzlich Seitenbilder geprüft: 3. Keine menschliche oder behördliche Freigabe. Quellenwidersprüche werden ausdrücklich als offene Kontexte erhalten."
+    },
+    {
+      "document_id": "doc-supp-sh-vns-rastplaetze-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text_and_layout",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          2
+        ]
+      ],
+      "note": "Originaldatei mit Signatur, Seitenzahl, SHA-256 und Text auf physischen Seiten 1–2 geprüft. Zusätzlich Seitenbilder geprüft: 2. Keine menschliche oder behördliche Freigabe. Quellenwidersprüche werden ausdrücklich als offene Kontexte erhalten."
+    },
+    {
+      "document_id": "doc-supp-sh-vns-rl-rastplaetze-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          12
+        ]
+      ],
+      "note": "Originaldatei mit Signatur, Seitenzahl, SHA-256 und Text auf physischen Seiten 1–12 geprüft. Keine menschliche oder behördliche Freigabe. Quellenwidersprüche werden ausdrücklich als offene Kontexte erhalten."
+    },
+    {
+      "document_id": "doc-supp-sh-vns-rl-halligprogramm-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text_and_layout",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          14
+        ]
+      ],
+      "note": "Originaldatei mit Signatur, Seitenzahl, SHA-256 und Text auf physischen Seiten 1–14 geprüft. Zusätzlich Seitenbilder geprüft: 5. Keine menschliche oder behördliche Freigabe. Quellenwidersprüche werden ausdrücklich als offene Kontexte erhalten."
+    },
+    {
+      "document_id": "doc-supp-sh-vns-rl-umwandlung-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text_and_layout",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          10
+        ]
+      ],
+      "note": "Originaldatei mit Signatur, Seitenzahl, SHA-256 und Text auf physischen Seiten 1–10 geprüft. Zusätzlich Seitenbilder geprüft: 4. Keine menschliche oder behördliche Freigabe. Quellenwidersprüche werden ausdrücklich als offene Kontexte erhalten."
+    },
+    {
+      "document_id": "doc-supp-sh-vns-rl-wertgruenland-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          11
+        ]
+      ],
+      "note": "Originaldatei mit Signatur, Seitenzahl, SHA-256 und Text auf physischen Seiten 1–11 geprüft. Keine menschliche oder behördliche Freigabe. Quellenwidersprüche werden ausdrücklich als offene Kontexte erhalten."
+    },
+    {
+      "document_id": "doc-supp-sh-vns-antrag2026-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "note": "Originaldatei mit Signatur, Seitenzahl, SHA-256 und Text auf physischen Seiten 1–1 geprüft. Keine menschliche oder behördliche Freigabe. Quellenwidersprüche werden ausdrücklich als offene Kontexte erhalten."
     }
   ],
   "open_contexts": [
@@ -2097,6 +2817,595 @@
       "secured": "E.3-Steillagenweinbau, übrige Bewirtschaftungsauflagen, passende Klassen und Zahlungsbedingungen sind quellengebunden erfasst. Nur die Fortgeltung des D3-Verweises ist offen.",
       "dependency": "Aktuelle amtliche Auskunft zur Fortgeltung von Anlage 11 D3 nach Aufhebung der Stoffstrombilanzverordnung am 08.07.2025 oder einschlägiger Bewilligungsbescheid.",
       "resolution": "Originalwortlaut beibehalten und nur die umstrittene Bilanzpflicht nach verbindlicher Klarstellung aktualisieren."
+    },
+    {
+      "id": "open-ni-bv1-or1d-2026",
+      "status": "edition_scope_open",
+      "scheme": "jrc",
+      "measure_ids": [
+        "ni-2023-aukm-bv1-2026"
+      ],
+      "source_refs": [
+        "a-ni-2026-3ca529ce82141ec5",
+        "a-ni-2026-b81946175cf82a4b"
+      ],
+      "reason": "Die Merkblattdarstellung zu ÖR 1d unterscheidet sich von Nr. 11.4 der Richtlinie: dort entfällt BV-1-Zahlung bei ÖR 1a, 1b oder 1d. Die dritte Änderung streicht nur den früheren vierten Spiegelstrich; der ÖR-1d-Ausschluss bleibt im konsolidierten Text.",
+      "secured": "Die ausdrücklich belegte Richtlinienregel und übrigen Prämien sind erfasst; keine aus der Übersicht angenommene volle Doppelzahlung.",
+      "dependency": "Amtliche Klarstellung der Merkblattdarstellung oder konkrete Bewilligungsregel.",
+      "resolution": "Nur die betroffene Detailaussage anhand einer amtlichen Klarstellung bzw. des individuellen Bewilligungsfalls präzisieren; Originalwortlaut und übrige gesicherte Daten erhalten.",
+      "requirement_ids": [
+        "req-ni-bv1-11-4-2026"
+      ]
+    },
+    {
+      "id": "open-ni-an8-organic-2026",
+      "status": "edition_scope_open",
+      "scheme": "jrc",
+      "measure_ids": [
+        "ni-2023-aukm-an8-2026"
+      ],
+      "source_refs": [
+        "a-ni-2026-306801b096936349",
+        "a-ni-2026-633b17983e4b965b"
+      ],
+      "reason": "Merkblatt AN 8 nennt zusätzlich ein Verbot organischer Düngung; Richtlinie Nr. 50.6 verbietet nur chemisch-synthetische Mittel. Ein eindeutiges organisches Verbot oder eine Erlaubnis wird daher nicht als gesicherter Filterfakt ausgegeben.",
+      "secured": "Chemisch-synthetische Verbote, Feldvogelinselvarianten, Maße und Ruhezeit sind gesichert.",
+      "dependency": "Amtliche Bestätigung der organischen Düngeauflage.",
+      "resolution": "Nur die betroffene Detailaussage anhand einer amtlichen Klarstellung bzw. des individuellen Bewilligungsfalls präzisieren; Originalwortlaut und übrige gesicherte Daten erhalten.",
+      "requirement_ids": [
+        "req-ni-an8-50-6-2026"
+      ]
+    },
+    {
+      "id": "open-ni-nga-sowing-2026",
+      "status": "edition_scope_open",
+      "scheme": "jrc",
+      "measure_ids": [
+        "ni-2023-aukm-nga-2026"
+      ],
+      "source_refs": [
+        "a-ni-2026-6405eb2c207653d3",
+        "a-ni-2026-48237a43a3807f4e"
+      ],
+      "reason": "NG A: Merkblatt nennt allgemein Aussaat bis 30. Oktober; Richtlinie Nr. 108.3 nennt 15. Oktober und nur nach Mais/Rüben 30. Oktober. Erfasst wird die differenzierte Richtlinienregel.",
+      "secured": "Bestehender Verpflichtungsbestand, Zahlungen und geschützte Winterzeit sind belegt; 2026 keine Antragstellung.",
+      "dependency": "Amtliche Klarstellung oder konkreter Verpflichtungsbescheid.",
+      "resolution": "Nur die betroffene Detailaussage anhand einer amtlichen Klarstellung bzw. des individuellen Bewilligungsfalls präzisieren; Originalwortlaut und übrige gesicherte Daten erhalten.",
+      "requirement_ids": [
+        "req-ni-nga-108-3-2026"
+      ]
+    },
+    {
+      "id": "open-ni-follow-fifty-2026",
+      "status": "edition_scope_open",
+      "scheme": "jrc",
+      "measure_ids": [
+        "ni-2023-aukm-bv1-2026",
+        "ni-2023-aukm-bv3-2026",
+        "ni-2023-aukm-an1-2026",
+        "ni-2023-aukm-an2-2026",
+        "ni-2023-aukm-an3-2026",
+        "ni-2023-aukm-an4-2026",
+        "ni-2023-aukm-an5-2026",
+        "ni-2023-aukm-an6-2026",
+        "ni-2023-aukm-an7-2026",
+        "ni-2023-aukm-an8-2026",
+        "ni-2023-aukm-an9-2026",
+        "ni-2023-aukm-bf1-2026",
+        "ni-2023-aukm-bf2-2026",
+        "ni-2023-aukm-bf8-2026",
+        "ni-2023-aukm-gn1-2026",
+        "ni-2023-aukm-gn2-2026",
+        "ni-2023-aukm-gn3-2026",
+        "ni-2023-aukm-gn4-2026",
+        "ni-2023-aukm-gn5-2026",
+        "ni-2023-aukm-bk1-2026",
+        "ni-2023-aukm-bb1-2026",
+        "ni-2023-aukm-bb2-2026",
+        "ni-2023-aukm-nga-2026",
+        "ni-2023-aukm-nggl-2026"
+      ],
+      "source_refs": [
+        "a-ni-2026-11a782fdb1b5926d",
+        "a-ni-2026-478b5d18e4dbb01d",
+        "a-ni-2026-e1c6d49d3954749f"
+      ],
+      "reason": "Einleitung des Merkblatts verwendet „< 50 %“; Richtlinie 6.5 und Antragsangebot 11.02.2026 erlauben Folgeanträge bis maximal 50 %. Bei BV 1 nennt das Angebot Neuanträge gleichzeitig „ab 50 %“. Die Überschneidung am exakten 50-%-Grenzpunkt der BV-1-Antragsarten ist ausdrücklich offengehalten.",
+      "secured": "Für Folgeanträge gilt der belegte Höchstwert 50 %; das datierte Angebot ist getrennt vom Maßnahmenbestand erfasst.",
+      "dependency": "Amtliche Abgrenzung Erst/Folge/Neuantrag am exakten BV-1-Grenzpunkt.",
+      "resolution": "Nur die betroffene Detailaussage anhand einer amtlichen Klarstellung bzw. des individuellen Bewilligungsfalls präzisieren; Originalwortlaut und übrige gesicherte Daten erhalten."
+    },
+    {
+      "id": "open-ni-biotope-maximum-2026",
+      "status": "edition_scope_open",
+      "scheme": "jrc",
+      "measure_ids": [
+        "ni-2023-aukm-bb1-2026",
+        "ni-2023-aukm-bb2-2026"
+      ],
+      "source_refs": [
+        "a-ni-2026-5eafb9ae998a8ed8",
+        "a-ni-2026-6e79b8c9d8d439b0"
+      ],
+      "reason": "Die Merkblätter formulieren mesophile Nutzung „zwei Mal“; die Richtlinie nennt maximal zweimal jährlich. Die Daten erhalten die Obergrenze und daneben die jeweils geltende jährliche Mindestnutzung.",
+      "secured": "Maximal zwei Nutzungen mit artspezifischen Zeitfenstern, kein erfundener Zwang zu exakt zwei.",
+      "dependency": "Bei abweichender Einzelbewilligung deren ausdrücklich vereinbarte Vorgaben beachten.",
+      "resolution": "Nur die betroffene Detailaussage anhand einer amtlichen Klarstellung bzw. des individuellen Bewilligungsfalls präzisieren; Originalwortlaut und übrige gesicherte Daten erhalten.",
+      "requirement_ids": [
+        "req-ni-bb1-98-5-3-2026",
+        "req-ni-bb2-102-7-3-2026"
+      ]
+    },
+    {
+      "id": "open-ni-ng-duration-2026",
+      "status": "case_dependent",
+      "scheme": "jrc",
+      "measure_ids": [
+        "ni-2023-aukm-nga-2026",
+        "ni-2023-aukm-nggl-2026"
+      ],
+      "source_refs": [
+        "a-ni-2026-6405eb2c207653d3",
+        "a-ni-2026-a0c77e9ab9cc4f10",
+        "a-ni-2026-55ed9eb1d2d79713"
+      ],
+      "reason": "Merkblätter für die nicht angebotenen NG-Maßnahmen nennen vier Jahre, die allgemeine Richtlinie grundsätzlich mindestens fünf. Die tatsächliche Laufzeit vorhandener Verpflichtungen ist aus den allgemeinen Quellen nicht abschließend ableitbar.",
+      "secured": "Bestehender Maßnahmenbestand und datierte Fachauflagen sind erfasst; kein neuer Vier- oder Fünfjahresvertrag wird als aktuell angeboten behauptet.",
+      "dependency": "Bestehender Bewilligungsbescheid bzw. maßgebliches Antragsjahr.",
+      "resolution": "Nur die betroffene Detailaussage anhand einer amtlichen Klarstellung bzw. des individuellen Bewilligungsfalls präzisieren; Originalwortlaut und übrige gesicherte Daten erhalten."
+    },
+    {
+      "id": "open-ni-gn4-points-2026",
+      "status": "case_dependent",
+      "scheme": "jrc",
+      "measure_ids": [
+        "ni-2023-aukm-gn4-2026"
+      ],
+      "source_refs": [
+        "a-ni-2026-71ab2bd065c4b6d6",
+        "a-ni-2026-53bc2e19ac997940",
+        "a-ni-2026-0aca02381d5bc758"
+      ],
+      "reason": "Die verpflichtenden GN-4-Einzelbedingungen und die Punktesumme hängen von Schutzgebietsrecht, UNB-Vereinbarung und Anlage 14 ab. Nicht jeder optionale Tabelleninhalt ist für jede Fläche verpflichtend.",
+      "secured": "Punktwerte 13/10 EUR je ha und Punkt, zusätzliche Optionen sowie allgemeine Nutzungspflicht sind belegt.",
+      "dependency": "Individuelle vereinbarte Bedingungen und Punktberechnung; keine privaten Bescheide nachbeschaffen.",
+      "resolution": "Nur die betroffene Detailaussage anhand einer amtlichen Klarstellung bzw. des individuellen Bewilligungsfalls präzisieren; Originalwortlaut und übrige gesicherte Daten erhalten.",
+      "requirement_ids": [
+        "req-ni-gn4-82-1-2026",
+        "req-ni-gn4-82-2-2026",
+        "req-ni-gn4-84-2-2026"
+      ]
+    },
+    {
+      "id": "open-ni-bf8-gloez8-2026",
+      "status": "applicability_open",
+      "scheme": "jrc",
+      "measure_ids": [
+        "ni-2023-aukm-bf8-2026"
+      ],
+      "source_refs": [
+        "a-ni-2026-e9f48ff0f340b50a"
+      ],
+      "reason": "Die konsolidierte Richtlinie enthält noch einen bedingten GLÖZ-8-Abzug; seine konkrete Anwendbarkeit auf vorhandene Verpflichtungen wird aus den vorliegenden 2026-Unterlagen nicht entschieden.",
+      "secured": "BF-8-Grundbetrag ist nach Nr. 65.1 ausdrücklich jährlich, 12.068 EUR/ha. Keine Antragstellung 2026; kein automatischer Abzug.",
+      "dependency": "Maßgebliche Bewilligung bzw. amtliche Erläuterung zur Fortgeltung des Verweises.",
+      "resolution": "Nur die betroffene Detailaussage anhand einer amtlichen Klarstellung bzw. des individuellen Bewilligungsfalls präzisieren; Originalwortlaut und übrige gesicherte Daten erhalten.",
+      "requirement_ids": [
+        "req-ni-bf8-65-6-2026"
+      ]
+    },
+    {
+      "id": "open-ni-rgv-species-2026",
+      "status": "case_dependent",
+      "scheme": "eurostat_animals",
+      "measure_ids": [
+        "ni-2023-aukm-gn1-2026",
+        "ni-2023-aukm-gn2-2026",
+        "ni-2023-aukm-gn3-2026",
+        "ni-2023-aukm-nggl-2026"
+      ],
+      "source_refs": [
+        "a-ni-2026-be822afa0ae27bfe",
+        "a-ni-2026-335de770e311ad4e",
+        "a-ni-2026-47c83c4546da6df9",
+        "a-ni-2026-af59ea39e10288cd",
+        "a-ni-2026-aed728a0fe5a4f3e",
+        "a-ni-2026-b9d252aa28167304"
+      ],
+      "reason": "RGV-Besatzgrenzen und die Umrechnungstabelle belegen keine tatsächliche Haltung aller dort genannten Tierarten. Außer ausdrücklich eingegrenzten Optionen werden daraus keine CAPRI-/CSP-/Eurostat-Tierzuordnungen erzeugt.",
+      "secured": "Besatzgrenzen, Alternativen, zeitliche Verbote und zugelassene Abweichungen sind strukturiert; ausdrückliche Ziegenoption und Milcherzeugerdefinition bleiben quellengebunden.",
+      "dependency": "Konkrete zulässige Tieroption bzw. belegte Einzelhaltung, wenn eine weitergehende Zuordnung benötigt wird.",
+      "resolution": "Nur die betroffene Detailaussage anhand einer amtlichen Klarstellung bzw. des individuellen Bewilligungsfalls präzisieren; Originalwortlaut und übrige gesicherte Daten erhalten.",
+      "requirement_ids": [
+        "req-ni-gn1-72-2-2026",
+        "req-ni-gn1-72-6-2026",
+        "req-ni-gn2-76-6-2026",
+        "req-ni-gn3-80-3-2026",
+        "req-ni-nggl-112-5-2-2026"
+      ]
+    },
+    {
+      "id": "open-sn-gl4b-csp-cattle-2026",
+      "status": "mapping_open",
+      "scheme": "jrc_csp",
+      "measure_ids": [
+        "sn-2023-auk-gl-4b-2026"
+      ],
+      "source_refs": [
+        "a-sn-486a9c503ef2f4dbbd"
+      ],
+      "reason": "Die JRC-CSP-Klassen unterscheiden Milch- und sonstige Rinder; die Quelle nennt nur Rinder.",
+      "secured": "CAPRI CATT und Eurostat A2000 sind unmittelbar belegbar.",
+      "dependency": "Keine Aussage zu Nutzungsrichtung oder Tieruntergruppe.",
+      "resolution": "Nur mit zusätzlichem explizitem Beleg zu DCOW/OCAT zuordnen.",
+      "requirement_ids": [
+        "req-sn-gl-4b-2026-management-2026"
+      ]
+    },
+    {
+      "id": "open-sn-al4-last-versus-fifth-2026",
+      "status": "edition_scope_open",
+      "scheme": "jrc",
+      "measure_ids": [
+        "sn-2023-auk-al-4-2026"
+      ],
+      "source_refs": [
+        "a-sn-b394463d39f7d127dc",
+        "a-sn-5673ec87ff40a8d1ab",
+        "a-sn-876590e0b05f55f8e3",
+        "a-sn-22330bdfede6b7fc60",
+        "a-sn-af1d348317f3170763",
+        "a-sn-84e67e95d813620d64",
+        "a-sn-fcd5f9204c0dd8cecb",
+        "a-sn-e7403a0eb848b67e1c",
+        "a-sn-c91237cfb26ee1b1bf"
+      ],
+      "reason": "Steckbrief 07.08.2026 nennt Brache im letzten Jahr, für Düngung/PSM aber weiterhin das fünfte; Rechtsfassung 15.12.2025 nennt für beide das fünfte Jahr.",
+      "secured": "Erste zwei Jahre Ackerfutter und Verzicht auf Düngemittel/PSM sind unstrittig; beide Originalfassungen sind verfügbar.",
+      "dependency": "Drei-/vierjährige Verpflichtungen erfordern eine eindeutige behördliche Zuordnung der Jahresauflagen.",
+      "resolution": "Fünf nicht stillschweigend in letztes Jahr umdeuten; verbindliche aktuelle Vollzugsklärung ergänzen.",
+      "requirement_ids": [
+        "req-sn-al-4-2026-management-2026",
+        "req-sn-al4-legal-timing-2026"
+      ]
+    },
+    {
+      "id": "open-sn-al6a-crop-frequency-2026",
+      "status": "edition_scope_open",
+      "scheme": "jrc",
+      "measure_ids": [
+        "sn-2023-auk-al-6a-2026"
+      ],
+      "source_refs": [
+        "a-sn-3b3d4a1b6880aaad30",
+        "a-sn-a97d897a080335d557",
+        "a-sn-dd14291561772169c2",
+        "a-sn-fc818e4e3b900a1f0b",
+        "a-sn-2b3493bd438f17e8d4",
+        "a-sn-563c638a8c9ca2edb5",
+        "a-sn-8f25d73859dc98e177",
+        "a-sn-df050c433ad8530d41",
+        "a-sn-e66edec1811f661a85",
+        "a-sn-76fbe7ddc64e3d23bf",
+        "a-sn-f0a65b92a430da9ecd"
+      ],
+      "reason": "Steckbrief 08.04.2026 fordert überwiegenden Getreideanbau bezogen auf Antragsjahre; Rechtsfassung nennt mindestens drei in fünf Jahren und zusätzliche Alternativbedingungen.",
+      "secured": "Getreide zur Körnerernte und ausgeschlossene Kulturen sind ausdrücklich belegt.",
+      "dependency": "Übertragung der Fünfjahresregel auf verkürzte drei-/vierjährige Verträge ist nicht explizit aufgelöst.",
+      "resolution": "Keine willkürliche Umrechnung auf eine erfundene Jahreszahl; aktuelle Vollzugserläuterung ergänzen.",
+      "requirement_ids": [
+        "req-sn-al-6a-2026-management-2026",
+        "req-sn-al6a-legal-crop-frequency-2026"
+      ]
+    },
+    {
+      "id": "open-sn-al-14-start-2024-2026",
+      "status": "case_dependent",
+      "scheme": "jrc",
+      "measure_ids": [
+        "sn-2023-auk-al-14-2026"
+      ],
+      "source_refs": [
+        "a-sn-81131d62ce34323a84",
+        "a-sn-215482e6af1eeb4b32",
+        "a-sn-5e90956b33b0e628fc",
+        "a-sn-e8bb7a8db83fafe570",
+        "a-sn-c35bf5f06d373a9cb3",
+        "a-sn-a6bbaa220a681a2ede"
+      ],
+      "reason": "Steckbrief nennt mögliche Förderung ab Antragsjahr 2024; aktuelle Prämienübersicht beziffert hier nur Verpflichtungsbeginne ab 2025 und 2026.",
+      "secured": "Raten für Beginn 2025 beziehungsweise ab 2026 sind exakt dokumentiert.",
+      "dependency": "Ein etwaiger Vertragsbeginn 2024 hat in der herangezogenen aktuellen Übersicht keine eigene Rate.",
+      "resolution": "Keine Rate rückwirkend erfinden; für einen solchen Altfall Bescheid oder damalige Prämienbekanntmachung ergänzen.",
+      "requirement_ids": [
+        "req-sn-al-14-2026-management-2026"
+      ]
+    },
+    {
+      "id": "open-sn-gl-10-start-2024-2026",
+      "status": "case_dependent",
+      "scheme": "jrc",
+      "measure_ids": [
+        "sn-2023-auk-gl-10-2026"
+      ],
+      "source_refs": [
+        "a-sn-44122ea6b27f1a6ad9",
+        "a-sn-8a305eda147d41aece",
+        "a-sn-e39ef7c8b5dc54e892",
+        "a-sn-2fe336fd5061dbc63e",
+        "a-sn-01752ddf257996f662",
+        "a-sn-d2b366f4f2aebd8033",
+        "a-sn-0806743ab3527510a0",
+        "a-sn-dae264f030fd655fd6"
+      ],
+      "reason": "Steckbrief nennt mögliche Förderung ab Antragsjahr 2024; aktuelle Prämienübersicht beziffert hier nur Verpflichtungsbeginne ab 2025 und 2026.",
+      "secured": "Raten für Beginn 2025 beziehungsweise ab 2026 sind exakt dokumentiert.",
+      "dependency": "Ein etwaiger Vertragsbeginn 2024 hat in der herangezogenen aktuellen Übersicht keine eigene Rate.",
+      "resolution": "Keine Rate rückwirkend erfinden; für einen solchen Altfall Bescheid oder damalige Prämienbekanntmachung ergänzen.",
+      "requirement_ids": [
+        "req-sn-gl-10-2026-management-2026"
+      ]
+    },
+    {
+      "id": "open-sn-al6b-psm-area-2026",
+      "status": "edition_scope_open",
+      "scheme": "jrc",
+      "measure_ids": [
+        "sn-2023-auk-al-6b-2026"
+      ],
+      "source_refs": [
+        "a-sn-4422af67c6f656d09a",
+        "a-sn-8570dbd1773c804767",
+        "a-sn-18bd0c3ea6a68c9879",
+        "a-sn-78e2bc0a77f20234bc",
+        "a-sn-30b81a7a99ab4d4ee9",
+        "a-sn-9f6934fec2bb0a7789",
+        "a-sn-1fca420db73029d4be",
+        "a-sn-56fd56517fb666a34a",
+        "a-sn-3ffb6d0e61757187ed",
+        "a-sn-64f316b6a9fd21558b",
+        "a-sn-f766d6915bcc02b42f",
+        "a-sn-98b15640813e253f2b",
+        "a-sn-7992054b625e226b1b"
+      ],
+      "reason": "Der Steckbriefkopf erklärt die PflSchAnwV-Kulisse für nicht förderfähig; derselbe Steckbrief und die amtliche Prämienübersicht nennen dort 279 EUR/ha. Die Rechtsfassung sieht die Kombination mit EA_PSM ausdrücklich vor.",
+      "secured": "Beide gedruckten Aussagen und die qualifizierte 279-EUR-Rate bleiben belegt.",
+      "dependency": "Fachliche Zulässigkeit am konkreten Schlag und aktuelle behördliche Kulissenentscheidung.",
+      "resolution": "Kopftext nicht stillschweigend löschen; aktuelle Berichtigung oder Vollzugsauskunft nachtragen.",
+      "requirement_ids": [
+        "req-sn-al-6b-2026-eligibility-payment-2026",
+        "req-sn-al-6b-2026-management-2026"
+      ]
+    },
+    {
+      "id": "open-sn-al-5c-external-list-2026",
+      "status": "case_dependent",
+      "scheme": "jrc",
+      "measure_ids": [
+        "sn-2023-auk-al-5c-2026"
+      ],
+      "source_refs": [
+        "a-sn-d718a7241ae7a3beb3"
+      ],
+      "reason": "Die Maßnahme verweist auf eine gesonderte Referenz-, Saatgut- oder Sortenliste; deren vollständiger Inhalt ist in diesem Datenstand nicht als Arten-/Sortenkatalog erfasst.",
+      "secured": "Anforderung, Nachweis und gegebenenfalls Mindestzahl sind im Steckbrief gesichert.",
+      "dependency": "Konkrete zulässige Art, Mischung oder Sorte erfordert die einschlägige separate Liste.",
+      "resolution": "Referenzliste nur nach eigener Originalprüfung ergänzen; aus der Mengenangabe keine Arten erfinden.",
+      "requirement_ids": [
+        "req-sn-al-5c-2026-management-2026"
+      ]
+    },
+    {
+      "id": "open-sn-al-11-external-list-2026",
+      "status": "case_dependent",
+      "scheme": "jrc",
+      "measure_ids": [
+        "sn-2023-auk-al-11-2026"
+      ],
+      "source_refs": [
+        "a-sn-0df5d78d24c9fb6529"
+      ],
+      "reason": "Die Maßnahme verweist auf eine gesonderte Referenz-, Saatgut- oder Sortenliste; deren vollständiger Inhalt ist in diesem Datenstand nicht als Arten-/Sortenkatalog erfasst.",
+      "secured": "Anforderung, Nachweis und gegebenenfalls Mindestzahl sind im Steckbrief gesichert.",
+      "dependency": "Konkrete zulässige Art, Mischung oder Sorte erfordert die einschlägige separate Liste.",
+      "resolution": "Referenzliste nur nach eigener Originalprüfung ergänzen; aus der Mengenangabe keine Arten erfinden.",
+      "requirement_ids": [
+        "req-sn-al-11-2026-management-2026"
+      ]
+    },
+    {
+      "id": "open-sn-gl-1a-external-list-2026",
+      "status": "case_dependent",
+      "scheme": "jrc",
+      "measure_ids": [
+        "sn-2023-auk-gl-1a-2026"
+      ],
+      "source_refs": [
+        "a-sn-4556ed36b5014f25e3"
+      ],
+      "reason": "Die Maßnahme verweist auf eine gesonderte Referenz-, Saatgut- oder Sortenliste; deren vollständiger Inhalt ist in diesem Datenstand nicht als Arten-/Sortenkatalog erfasst.",
+      "secured": "Anforderung, Nachweis und gegebenenfalls Mindestzahl sind im Steckbrief gesichert.",
+      "dependency": "Konkrete zulässige Art, Mischung oder Sorte erfordert die einschlägige separate Liste.",
+      "resolution": "Referenzliste nur nach eigener Originalprüfung ergänzen; aus der Mengenangabe keine Arten erfinden.",
+      "requirement_ids": [
+        "req-sn-gl-1-2026-management-2026"
+      ]
+    },
+    {
+      "id": "open-sn-gl-1b-external-list-2026",
+      "status": "case_dependent",
+      "scheme": "jrc",
+      "measure_ids": [
+        "sn-2023-auk-gl-1b-2026"
+      ],
+      "source_refs": [
+        "a-sn-4556ed36b5014f25e3"
+      ],
+      "reason": "Die Maßnahme verweist auf eine gesonderte Referenz-, Saatgut- oder Sortenliste; deren vollständiger Inhalt ist in diesem Datenstand nicht als Arten-/Sortenkatalog erfasst.",
+      "secured": "Anforderung, Nachweis und gegebenenfalls Mindestzahl sind im Steckbrief gesichert.",
+      "dependency": "Konkrete zulässige Art, Mischung oder Sorte erfordert die einschlägige separate Liste.",
+      "resolution": "Referenzliste nur nach eigener Originalprüfung ergänzen; aus der Mengenangabe keine Arten erfinden.",
+      "requirement_ids": [
+        "req-sn-gl-1-2026-management-2026"
+      ]
+    },
+    {
+      "id": "open-sh-hallig-hoechstbesatzzeit-2026",
+      "status": "applicability_open",
+      "scheme": "jrc",
+      "measure_ids": [
+        "sh-2023-vns-6167-2026"
+      ],
+      "source_refs": [
+        "a-sh-2026-fe6d5e2eb21ceeeb",
+        "a-sh-2026-0095271b26081c9a",
+        "a-sh-2026-26edcecdeb89b469"
+      ],
+      "reason": "Die Kurzinfo nennt auf S.1 Aufhebung für Rinder/Schafe ab 16.07.; dieselbe Kurzinfo S.3 und die Richtlinie S.5 nennen Überschreitung ab 01.08., auf Einzelflächen genehmigt ab 15.07.",
+      "secured": "Grundwerte der Hallig-Tabelle und Mindestbesatzzeitraum sind gesichert. Ein allgemein gültiger Beginn der Obergrenzenlockerung wird nicht gesetzt.",
+      "dependency": "Aktuelle individuelle Vertragsfassung oder ausdrückliche Klarstellung der Landgesellschaft/MEKUN.",
+      "resolution": "Anwendbare Fassung klären und erst dann die widersprüchlichen Detailbedingungen formal freigeben."
+    },
+    {
+      "id": "open-sh-hallig-pflanzenschutz-2026",
+      "status": "applicability_open",
+      "scheme": "jrc",
+      "measure_ids": [
+        "sh-2023-vns-6167-2026"
+      ],
+      "source_refs": [
+        "a-sh-2026-758108169861308e",
+        "a-sh-2026-0ed43fde78293f40"
+      ],
+      "reason": "Kurzinfo erlaubt Einzelpflanzenbehandlung von Ampfer/Disteln, während die verlinkte Richtlinie ein nicht differenziertes PSM-Verbot nennt.",
+      "secured": "Die strikte Salzwiesenregel ist separat belegt; für den Bewirtschaftungsbaustein wird aus dem Konflikt kein unbedingtes PSM-Verbot und keine pauschale Erlaubnis abgeleitet.",
+      "dependency": "Aktuelle individuelle Vertragsfassung oder ausdrückliche Klarstellung der Landgesellschaft/MEKUN.",
+      "resolution": "Anwendbare Fassung klären und erst dann die widersprüchlichen Detailbedingungen formal freigeben."
+    },
+    {
+      "id": "open-sh-hallig-salzwiesenwechsel-2026",
+      "status": "applicability_open",
+      "scheme": "jrc",
+      "measure_ids": [
+        "sh-2023-vns-6167-2026"
+      ],
+      "source_refs": [
+        "a-sh-2026-fd0fcebfd492aece",
+        "a-sh-2026-509395d045a92782"
+      ],
+      "reason": "Kurzinfo nennt Flächenwechsel nach 1 bis 2 Jahren, Richtlinie frühestens nach zwei Jahren bzw. zweijährigen Wechsel.",
+      "secured": "Ein Wechsel bedarf Rücksprache bzw. Entscheidung der Ortskommission; keine automatische einjährige Wechselberechtigung.",
+      "dependency": "Aktuelle individuelle Vertragsfassung oder ausdrückliche Klarstellung der Landgesellschaft/MEKUN.",
+      "resolution": "Anwendbare Fassung klären und erst dann die widersprüchlichen Detailbedingungen formal freigeben."
+    },
+    {
+      "id": "open-sh-wertgruenland-einzelfall-2026",
+      "status": "case_dependent",
+      "scheme": "jrc",
+      "measure_ids": [
+        "sh-2023-vns-6137-2026"
+      ],
+      "source_refs": [
+        "a-sh-2026-d8bd7a7466e42249"
+      ],
+      "reason": "Die konkret gewählte Vertragsvariante, Kulisse und genehmigten Abweichungen sind betriebs-/flächenabhängig.",
+      "secured": "Fünf klar getrennte Vertragsmuster mit bedingten Zahlungsoptionen und quellennah erfassten Kernauflagen; Varianten werden nicht pauschal gleichzeitig angewandt.",
+      "dependency": "Individueller Vertrag, Kulissenprüfung und ggf. Bewilligung/beratungsspezifische Festlegungen.",
+      "resolution": "Nur auf die tatsächlich vereinbarte Variante anwenden; fehlende individuelle Entscheidungen nicht aus allgemeinen PDFs ableiten."
+    },
+    {
+      "id": "open-sh-gruenlandlebensraeume-einzelfall-2026",
+      "status": "case_dependent",
+      "scheme": "jrc",
+      "measure_ids": [
+        "sh-2023-vns-6147-2026"
+      ],
+      "source_refs": [
+        "a-sh-2026-7e8e03787c643d00"
+      ],
+      "reason": "Die konkret gewählte Vertragsvariante, Kulisse und genehmigten Abweichungen sind betriebs-/flächenabhängig.",
+      "secured": "Fünf klar getrennte Vertragsmuster mit bedingten Zahlungsoptionen und quellennah erfassten Kernauflagen; Varianten werden nicht pauschal gleichzeitig angewandt.",
+      "dependency": "Individueller Vertrag, Kulissenprüfung und ggf. Bewilligung/beratungsspezifische Festlegungen.",
+      "resolution": "Nur auf die tatsächlich vereinbarte Variante anwenden; fehlende individuelle Entscheidungen nicht aus allgemeinen PDFs ableiten."
+    },
+    {
+      "id": "open-sh-umwandlung-einzelfall-2026",
+      "status": "case_dependent",
+      "scheme": "jrc",
+      "measure_ids": [
+        "sh-2023-vns-6157-2026"
+      ],
+      "source_refs": [
+        "a-sh-2026-22853624bb1286da"
+      ],
+      "reason": "Die konkret gewählte Vertragsvariante, Kulisse und genehmigten Abweichungen sind betriebs-/flächenabhängig.",
+      "secured": "Fünf klar getrennte Vertragsmuster mit bedingten Zahlungsoptionen und quellennah erfassten Kernauflagen; Varianten werden nicht pauschal gleichzeitig angewandt.",
+      "dependency": "Individueller Vertrag, Kulissenprüfung und ggf. Bewilligung/beratungsspezifische Festlegungen.",
+      "resolution": "Nur auf die tatsächlich vereinbarte Variante anwenden; fehlende individuelle Entscheidungen nicht aus allgemeinen PDFs ableiten."
+    },
+    {
+      "id": "open-sh-halligprogramm-einzelfall-2026",
+      "status": "case_dependent",
+      "scheme": "jrc",
+      "measure_ids": [
+        "sh-2023-vns-6167-2026"
+      ],
+      "source_refs": [
+        "a-sh-2026-9b735f631a03dfe4"
+      ],
+      "reason": "Die konkret gewählte Vertragsvariante, Kulisse und genehmigten Abweichungen sind betriebs-/flächenabhängig.",
+      "secured": "Fünf klar getrennte Vertragsmuster mit bedingten Zahlungsoptionen und quellennah erfassten Kernauflagen; Varianten werden nicht pauschal gleichzeitig angewandt.",
+      "dependency": "Individueller Vertrag, Kulissenprüfung und ggf. Bewilligung/beratungsspezifische Festlegungen.",
+      "resolution": "Nur auf die tatsächlich vereinbarte Variante anwenden; fehlende individuelle Entscheidungen nicht aus allgemeinen PDFs ableiten."
+    },
+    {
+      "id": "open-sh-rastplaetze-einzelfall-2026",
+      "status": "case_dependent",
+      "scheme": "jrc",
+      "measure_ids": [
+        "sh-2023-vns-6177-2026"
+      ],
+      "source_refs": [
+        "a-sh-2026-65a97452acef1056"
+      ],
+      "reason": "Die konkret gewählte Vertragsvariante, Kulisse und genehmigten Abweichungen sind betriebs-/flächenabhängig.",
+      "secured": "Fünf klar getrennte Vertragsmuster mit bedingten Zahlungsoptionen und quellennah erfassten Kernauflagen; Varianten werden nicht pauschal gleichzeitig angewandt.",
+      "dependency": "Individueller Vertrag, Kulissenprüfung und ggf. Bewilligung/beratungsspezifische Festlegungen.",
+      "resolution": "Nur auf die tatsächlich vereinbarte Variante anwenden; fehlende individuelle Entscheidungen nicht aus allgemeinen PDFs ableiten."
+    },
+    {
+      "id": "open-sh-wildvoegel-2026",
+      "status": "mapping_open",
+      "scheme": "eurostat_animals",
+      "measure_ids": [
+        "sh-2023-vns-6167-2026",
+        "sh-2023-vns-6177-2026"
+      ],
+      "source_refs": [
+        "a-sh-2026-e934d87a3e1a4d60",
+        "a-sh-2026-98d13e2107b77a68"
+      ],
+      "reason": "Rastende Gänse, Schwäne und Enten sind wildlebende Naturschutzziele; Eurostat-ANIMALS- und JRC-CSP-Geflügelkategorien beschreiben hier keine belegte landwirtschaftliche Haltung.",
+      "secured": "Keine OPOU-, HENS- oder Nutzgeflügelzuordnung aus Wildvogelnennungen. Explizit belegte Weidetiere werden getrennt und bedingt erfasst.",
+      "dependency": "Für eine exakte Wildvogelzuordnung wäre eine passende Naturschutz-Taxonomie erforderlich.",
+      "resolution": "Die Wildvogelnennungen im Naturschutzkontext erhalten; nicht durch semantisch unpassende Nutztiercodes ersetzen."
+    },
+    {
+      "id": "open-sh-csp-rinder-2026",
+      "status": "mapping_open",
+      "scheme": "jrc_csp",
+      "measure_ids": [
+        "sh-2023-vns-6167-2026",
+        "sh-2023-vns-6177-2026"
+      ],
+      "source_refs": [
+        "a-sh-2026-5faa54170ea627d0",
+        "a-sh-2026-983287736e655203"
+      ],
+      "reason": "Allgemeine Rinder sind ohne Milch-/Nichtmilch-Produktionsrichtung genannt; JRC-CSP enthält keinen CATT-Gesamtcode.",
+      "secured": "CAPRI CATT und Eurostat A2000 erhalten die belegte Allgemeinheit. JRC-CSP-Flächenkategorien sind separat belegt.",
+      "dependency": "Beleg einer konkreten Tierproduktionsrichtung oder abgestimmte explizite Sammelklassenregel.",
+      "resolution": "Keine gleichzeitige Behauptung von Milchkuh- und sonstiger Rinderhaltung allein zum Füllen der CSP-Lücke."
     }
   ],
   "coverage_limits": [
@@ -2107,6 +3416,9 @@
     "Mengen, Fristen und Regelbäume bleiben an bestehenden Fakt- und Regelreferenzen. Diese Prüfung ist keine vollständige Digitalisierung jeder Rechtsfolge und keine automatische Förderfähigkeitsentscheidung.",
     "Baden-Württemberg umfasst hier ausschließlich FAKT II im Antragsjahr 2026. Weitere Programme im GA-PDF sind nur vorgemerkt. Maßnahmencode, FAKT-Flächencode und Nutzcode bleiben getrennt; ungeprüfte Artenspezialisierung und Übertragung früherer Fördersätze unterbleiben.",
     "Bei BW werden individuelle FIONA-Kulissen, Betriebseigenschaften und behördliche Genehmigungen nicht als tatsächlich erfüllt ausgegeben. Einige administrative Rechtsfolgen bleiben im belegten Originaltext; die relationale Abbildung ist keine Förderfähigkeitsmaschine.",
-    "Hessen HALM 2: 30 aktuelle Verfahren-/Variantendatensätze; E.2-Neuanträge sind laut Ministerium 2026 ausgesetzt, bestehende Verpflichtungen bleiben unterscheidbar. Keine Altverfahren D.2/D.3/G.1 und keine neuen vollständigen Datensätze für AGZ, Direktzahlungen oder UUR. Individuelle H.1-/H.2-Vereinbarungen und tatsächliche Kulissenzugehörigkeit sind nicht bekannt. Nutzcodes sind Optionen; Tabellenarten sind keine Haltungspflichten."
+    "Hessen HALM 2: 30 aktuelle Verfahren-/Variantendatensätze; E.2-Neuanträge sind laut Ministerium 2026 ausgesetzt, bestehende Verpflichtungen bleiben unterscheidbar. Keine Altverfahren D.2/D.3/G.1 und keine neuen vollständigen Datensätze für AGZ, Direktzahlungen oder UUR. Individuelle H.1-/H.2-Vereinbarungen und tatsächliche Kulissenzugehörigkeit sind nicht bekannt. Nutzcodes sind Optionen; Tabellenarten sind keine Haltungspflichten.",
+    "Niedersachsen umfasst 24 AUKM-Grundmaßnahmen im dokumentierten Quellenstand 2025/2026. Gemeinsame NI/HB/HH-Quellen erzeugen keine zusätzlichen Länderbestände. AN 3, BF 8, NG A und NG GL sind 2026 nicht zur Antragstellung angeboten; bestehende Verpflichtungen und Folgeantragsbedingungen bleiben getrennt. GN 4 verwendet individuell zahlungsfähige Punkte (X minus Y), keinen pauschalen Hektarsatz. Verwaltungsvorschriften, vollständige Saatgutlisten und Kombinationsmatrizen sind nicht lückenlos formalisiert.",
+    "Sachsen umfasst die 44 amtlichen AL-, GL-, GLB- und EA_PSM-Codes der FRL AUK/2023. Kein GLB-Neueinstieg ab 2026; Teil-C-Ausgleich und mehrjährige Teil-A/B-Verpflichtungen bleiben getrennt. Widersprüche zwischen aktuellen Steckbriefen und Richtlinie, offene Altfallraten sowie externe Arten-, Saatgut- und Sortenlisten bleiben konkret ausgewiesen. Datierte Portalbeobachtungen sind kein Ersatz für PDF-Belege.",
+    "Schleswig-Holstein umfasst ausschließlich die fünf dokumentierten GAK-Vertragsmuster. Weitere ELER-, Wald-, Ökolandbau- und Natura-2000-Programme sind damit nicht als eigener Landesvollbestand erfasst. Hallig-Quellenkonflikte und die jeweils gewählten Vertragsbausteine bleiben sichtbar; Varianten sind keine gleichzeitig unbedingten Verpflichtungen oder automatisch addierbaren Zahlungen."
   ]
 }

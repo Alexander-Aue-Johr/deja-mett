@@ -61,7 +61,7 @@ test('Real B10+B35 2015 reduction gives 273 + 70 - 30 = 313, without double redu
  const reduced=b.payments.find(p=>p.amount===40);if(reduced)assert.equal(calculateCombination(r,pa,reduced).kind,'unknown');
 });
 test('All 16 states are present and empty periods remain filterable',()=>{
- assert.equal(catalogue.regions.length,16);assert.equal(filterMeasures(catalogue.measures,{region:'SH'}).length,0);
+ assert.equal(catalogue.regions.length,16);assert.equal(filterMeasures(catalogue.measures,{region:'BE'}).length,0);
  assert.ok(catalogue.periods.some(p=>p.id==='p2000'));assert.equal(filterMeasures(catalogue.measures,{period:'p2000'}).length,0);
 });
 test('Classification status belongs to the selected scheme and code',()=>{

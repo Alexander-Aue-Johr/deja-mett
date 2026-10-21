@@ -1,0 +1,193 @@
+{
+  "id": "ni-2023-aukm-bb1-2026",
+  "version": "0.10",
+  "region": "NI",
+  "period_id": "p2023",
+  "edition": "AUKM 2023–2027; Richtlinie mit Änderung 01.12.2025; Merkblatt 01.01.2026; Antragsangebot 11.02.2026",
+  "program": "AUKM",
+  "code": "BB 1",
+  "title": "Beweidung besonderer Biotoptypen",
+  "family_id": "ni-aukm-bb1",
+  "summary": "Beweidung besonderer Biotoptypen – Antragsangebot 2026: ausschließlich Folgeanträge mit bestehender Restlaufzeit.",
+  "payments": [
+    {
+      "id": "pay-ni-bb1-1-2026",
+      "label": "Magerrasen, montane Wiesen oder mesophiles Grünland",
+      "amount": 411,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-ni-2026-178b2b986d6af831"
+      ],
+      "conditions": "Nur die ausdrücklich genannte Biotopvariante; mesophile Zusatzauflagen beachten."
+    },
+    {
+      "id": "pay-ni-bb1-2-2026",
+      "label": "Sand- und Moorheiden",
+      "amount": 395,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-ni-2026-4e27e7da0227ccf2"
+      ],
+      "conditions": "Nur die ausdrücklich genannte Biotopvariante."
+    },
+    {
+      "id": "pay-ni-bb1-3-2026",
+      "label": "Zuschlag A – erschwerte Bedingungen",
+      "amount": 208,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-ni-2026-d0ef3d7429a3c219"
+      ],
+      "conditions": "Nur bei Wahl, Bewilligung und Einhaltung der jeweiligen Zuschlagsauflagen. Nur Magerrasen, montane Wiesen oder mesophiles Grünland nach 98.8."
+    },
+    {
+      "id": "pay-ni-bb1-4-2026",
+      "label": "Zuschlag B – Mahd zweijährig",
+      "amount": 207,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-ni-2026-7d6bc325b946622f"
+      ],
+      "conditions": "Nur bei Wahl, Bewilligung und Einhaltung der jeweiligen Zuschlagsauflagen. "
+    },
+    {
+      "id": "pay-ni-bb1-5-2026",
+      "label": "Zuschlag C – Handmahd",
+      "amount": 565,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-ni-2026-e4f489fec6228e75"
+      ],
+      "conditions": "Nur bei Wahl, Bewilligung und Einhaltung der jeweiligen Zuschlagsauflagen. Nur mit B kombinierbar; zusätzlicher Zuschlag zu B, keine eigene Grundmaßnahme."
+    },
+    {
+      "id": "pay-ni-bb1-6-2026",
+      "label": "Zuschlag D – Ziegenhaltung",
+      "amount": 114,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-ni-2026-64606f9ecd816424"
+      ],
+      "conditions": "Nur bei Wahl, Bewilligung und Einhaltung der jeweiligen Zuschlagsauflagen. Nur nach Ziegenoptionen gemäß 98.11."
+    },
+    {
+      "id": "pay-ni-bb1-7-2026",
+      "label": "Zuschlag E – Ganzjahresbeweidung",
+      "amount": 81,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-ni-2026-d9955971a5c80430"
+      ],
+      "conditions": "Nur bei Wahl, Bewilligung und Einhaltung der jeweiligen Zuschlagsauflagen. "
+    }
+  ],
+  "source_documents": [
+    "doc-supp-ni-aukm-merkblaetter-2026",
+    "doc-supp-ni-aukm-richtlinie-2025",
+    "doc-supp-ni-aukm-angebot-2026"
+  ],
+  "requirement_ids": [
+    "req-ni-bb1-object-2026",
+    "req-ni-bb1-land-scope-2026",
+    "req-ni-common-4-1-1-2026",
+    "req-ni-common-4-1-2-2026",
+    "req-ni-common-5-3-2026",
+    "req-ni-common-5-4-2026",
+    "req-ni-common-6-1-2026",
+    "req-ni-common-6-5-2026",
+    "req-ni-common-6-11-2026",
+    "req-ni-common-6-15-2026",
+    "req-ni-common-2-9-2026",
+    "req-ni-common-2-10-2026",
+    "req-ni-common-4-2-2026",
+    "req-ni-common-5-6-2026",
+    "req-ni-common-5-7-2026",
+    "req-ni-common-5-8-2026",
+    "req-ni-common-6-2-2026",
+    "req-ni-common-6-16-2026",
+    "req-ni-common-6-17-2026",
+    "req-ni-common-7-3-2-2026",
+    "req-ni-bb1-98-1-2026",
+    "req-ni-bb1-98-4-2026",
+    "req-ni-bb1-98-3-2026",
+    "req-ni-bb1-94-2026",
+    "req-ni-bb1-98-2-2026",
+    "req-ni-bb1-98-5-1-2026",
+    "req-ni-bb1-98-5-2-2026",
+    "req-ni-bb1-98-5-4-2026",
+    "req-ni-bb1-98-5-3-2026",
+    "req-ni-bb1-98-5-5-2026",
+    "req-ni-bb1-98-6-2026",
+    "req-ni-bb1-98-8-2026",
+    "req-ni-bb1-98-9-2026",
+    "req-ni-bb1-98-10-2026",
+    "req-ni-bb1-98-11-2026",
+    "req-ni-bb1-98-12-2026",
+    "req-ni-bb1-98-7-2026",
+    "req-ni-bb1-96-1-1-2026",
+    "req-ni-bb1-96-1-2-2026",
+    "req-ni-bb1-96-2-2026",
+    "req-ni-bb1-96-3-2026",
+    "req-ni-bb1-96-4-2026",
+    "req-ni-bb1-96-5-2026",
+    "req-ni-bb1-96-6-2026",
+    "req-ni-bb1-offer-2026-2026",
+    "req-ni-bb1-96-1-2026",
+    "req-ni-bb1-96-7-2026",
+    "req-ni-bb1-96-8-2026",
+    "req-ni-bb1-96-9-2026",
+    "req-ni-bb1-96-10-2026",
+    "req-ni-bb1-97-1-2026",
+    "req-ni-bb1-97-2-2026",
+    "req-ni-bb1-97-3-2026",
+    "req-ni-bb1-98-5-2026",
+    "req-ni-bb1-annex2-chemical-definition-2026"
+  ],
+  "title_source_refs": [
+    "a-ni-2026-550dbb316a56cb67"
+  ],
+  "code_source_refs": [
+    "a-ni-2026-550dbb316a56cb67"
+  ],
+  "summary_source_refs": [
+    "a-ni-2026-550dbb316a56cb67",
+    "a-ni-2026-65df8d54ca224589"
+  ],
+  "status": "recorded",
+  "record_scope": "measure",
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Erfasst ist Niedersachsen mit den Originalfassungen 01.12.2025/01.01.2026/11.02.2026. Die gemeinsamen PDFs gelten teilweise auch für Bremen und Hamburg; deren Angebote werden nicht als niedersächsische oder zusätzliche Landesdatensätze dupliziert.",
+    "Die materiellen Kernauflagen, Zahlen, Zeitfenster und ausgewählten Optionen sind strukturiert. Nicht sämtliche Verwaltungsfolgen, Artenlisten und individuellen Punktwert-/Bewirtschaftungspläne sind formalisiert; die Original-PDFs bleiben verfügbar. Keine menschliche oder behördliche Freigabe.",
+    "Einleitung des Merkblatts verwendet „< 50 %“; Richtlinie 6.5 und Antragsangebot 11.02.2026 erlauben Folgeanträge bis maximal 50 %. Bei BV 1 nennt das Angebot Neuanträge gleichzeitig „ab 50 %“. Die Überschneidung am exakten 50-%-Grenzpunkt der BV-1-Antragsarten ist ausdrücklich offengehalten.",
+    "Die Merkblätter formulieren mesophile Nutzung „zwei Mal“; die Richtlinie nennt maximal zweimal jährlich. Die Daten erhalten die Obergrenze und daneben die jeweils geltende jährliche Mindestnutzung."
+  ]
+}

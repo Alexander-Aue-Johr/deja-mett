@@ -1,0 +1,153 @@
+{
+  "id": "ni-2023-aukm-an5-2026",
+  "version": "0.10",
+  "region": "NI",
+  "period_id": "p2023",
+  "edition": "AUKM 2023–2027; Richtlinie mit Änderung 01.12.2025; Merkblatt 01.01.2026; Antragsangebot 11.02.2026",
+  "program": "AUKM",
+  "code": "AN 5",
+  "title": "Naturschutzgerechte Bewirtschaftung zum Schutz von Feldhamstern",
+  "family_id": "ni-aukm-an5",
+  "summary": "Naturschutzgerechte Bewirtschaftung zum Schutz von Feldhamstern – Antragsangebot 2026: ausschließlich Folgeanträge mit bestehender Restlaufzeit.",
+  "payments": [
+    {
+      "id": "pay-ni-an5-1-2026",
+      "label": "Grundförderung – Regelbetrag",
+      "amount": 324,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "source_refs": [
+        "a-ni-2026-507901517adc8aba"
+      ],
+      "conditions": "Regelbetrag; bei gefördertem ökologischem Anbau gilt die gesonderte Variante."
+    },
+    {
+      "id": "pay-ni-an5-2-2026",
+      "label": "Grundförderung – geförderter Ökolandbau",
+      "amount": 269,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-ni-2026-642a31515a2afd13"
+      ],
+      "conditions": "Bei Förderung der Einführung oder Beibehaltung ökologischer Anbauverfahren nach EU 2018/848."
+    },
+    {
+      "id": "pay-ni-an5-3-2026",
+      "label": "Zuschlag A – UNB-Beteiligung",
+      "amount": 107,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-ni-2026-d3879545133ef07d"
+      ],
+      "conditions": "Nur bei Wahl, Bewilligung und Einhaltung der jeweiligen Zuschlagsauflagen. "
+    },
+    {
+      "id": "pay-ni-an5-4-2026",
+      "label": "Zuschlag B – Ernte-/Nutzungsverzicht bis 30. September",
+      "amount": 1108,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-ni-2026-0765273dfde43ae3"
+      ],
+      "conditions": "Nur bei Wahl, Bewilligung und Einhaltung der jeweiligen Zuschlagsauflagen. B und C nicht kombinierbar."
+    },
+    {
+      "id": "pay-ni-an5-5-2026",
+      "label": "Zuschlag C – Ernte-/Nutzungsverzicht bis 15. Februar",
+      "amount": 1166,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-ni-2026-68f7074a7db84fcb"
+      ],
+      "conditions": "Nur bei Wahl, Bewilligung und Einhaltung der jeweiligen Zuschlagsauflagen. B und C nicht kombinierbar; Frist im Folgejahr."
+    }
+  ],
+  "source_documents": [
+    "doc-supp-ni-aukm-merkblaetter-2026",
+    "doc-supp-ni-aukm-richtlinie-2025",
+    "doc-supp-ni-aukm-angebot-2026"
+  ],
+  "requirement_ids": [
+    "req-ni-an5-object-2026",
+    "req-ni-an5-land-scope-2026",
+    "req-ni-common-4-1-1-2026",
+    "req-ni-common-4-1-2-2026",
+    "req-ni-common-5-3-2026",
+    "req-ni-common-5-4-2026",
+    "req-ni-common-6-1-2026",
+    "req-ni-common-6-5-2026",
+    "req-ni-common-6-11-2026",
+    "req-ni-common-6-15-2026",
+    "req-ni-common-2-9-2026",
+    "req-ni-common-2-10-2026",
+    "req-ni-common-4-2-2026",
+    "req-ni-common-5-6-2026",
+    "req-ni-common-5-7-2026",
+    "req-ni-common-5-8-2026",
+    "req-ni-common-6-2-2026",
+    "req-ni-common-6-16-2026",
+    "req-ni-common-6-17-2026",
+    "req-ni-common-7-3-2-2026",
+    "req-ni-an5-38-2-2026",
+    "req-ni-an5-38-1-2026",
+    "req-ni-an5-38-3-2026",
+    "req-ni-an5-38-4-2026",
+    "req-ni-an5-38-5-2026",
+    "req-ni-an5-38-6-2026",
+    "req-ni-an5-38-9-2026",
+    "req-ni-an5-38-10-2026",
+    "req-ni-an5-38-7-2026",
+    "req-ni-an5-38-8-2026",
+    "req-ni-an5-36-1-2026",
+    "req-ni-an5-36-2-2026",
+    "req-ni-an5-36-3-2026",
+    "req-ni-an5-36-4-2026",
+    "req-ni-an5-36-5-2026",
+    "req-ni-an5-offer-2026-2026",
+    "req-ni-an5-36-6-2026",
+    "req-ni-an5-36-7-2026",
+    "req-ni-an5-36-8-2026",
+    "req-ni-an5-37-1-2026",
+    "req-ni-an5-37-2-2026",
+    "req-ni-an5-37-3-2026",
+    "req-ni-an5-37-4-2026",
+    "req-ni-an5-37-5-2026"
+  ],
+  "title_source_refs": [
+    "a-ni-2026-a2452128c0c6929a"
+  ],
+  "code_source_refs": [
+    "a-ni-2026-a2452128c0c6929a"
+  ],
+  "summary_source_refs": [
+    "a-ni-2026-a2452128c0c6929a",
+    "a-ni-2026-cc98e40095c62f42"
+  ],
+  "status": "recorded",
+  "record_scope": "measure",
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Erfasst ist Niedersachsen mit den Originalfassungen 01.12.2025/01.01.2026/11.02.2026. Die gemeinsamen PDFs gelten teilweise auch für Bremen und Hamburg; deren Angebote werden nicht als niedersächsische oder zusätzliche Landesdatensätze dupliziert.",
+    "Die materiellen Kernauflagen, Zahlen, Zeitfenster und ausgewählten Optionen sind strukturiert. Nicht sämtliche Verwaltungsfolgen, Artenlisten und individuellen Punktwert-/Bewirtschaftungspläne sind formalisiert; die Original-PDFs bleiben verfügbar. Keine menschliche oder behördliche Freigabe.",
+    "Einleitung des Merkblatts verwendet „< 50 %“; Richtlinie 6.5 und Antragsangebot 11.02.2026 erlauben Folgeanträge bis maximal 50 %. Bei BV 1 nennt das Angebot Neuanträge gleichzeitig „ab 50 %“. Die Überschneidung am exakten 50-%-Grenzpunkt der BV-1-Antragsarten ist ausdrücklich offengehalten."
+  ]
+}

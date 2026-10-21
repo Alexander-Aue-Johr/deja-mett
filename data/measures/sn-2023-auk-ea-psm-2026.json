@@ -1,0 +1,76 @@
+{
+  "id": "sn-2023-auk-ea-psm-2026",
+  "version": "0.10",
+  "region": "SN",
+  "period_id": "p2023",
+  "edition": "FRL AUK/2023, Rechtsfassung 15.12.2025; Stand 12. Mai 2025; Quellenstand 2026-10-21; Teil C, jährlich beantragbarer Erschwernisausgleich",
+  "program": "FRL AUK/2023",
+  "code": "EA_PSM",
+  "title": "Erschwernisausgleich von Kosten und Einkommensverlusten für Pflanzenschutzmittelverbote",
+  "family_id": "sn-auk-ea-psm",
+  "summary": "Erschwernisausgleich von Kosten und Einkommensverlusten für Pflanzenschutzmittelverbote. Maßnahmenspezifische Auflagen, Varianten und Quellen gelten im nachgewiesenen Fassungs- und Vertragsbezug.",
+  "payments": [
+    {
+      "id": "pay-sn-ea-psm-1-2026",
+      "label": "produktiv genutzte Ackerfläche",
+      "amount": 382,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Nur produktiv genutzte Ackerfläche; alternative Flächenkategorien, keine additive Zahlung auf derselben Fläche.",
+      "source_refs": [
+        "a-sn-f83affd33dea808115"
+      ]
+    },
+    {
+      "id": "pay-sn-ea-psm-2-2026",
+      "label": "produktiv genutzte Dauerkulturen",
+      "amount": 1527,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Nur produktiv genutzte Dauerkulturen; alternative Flächenkategorien, keine additive Zahlung auf derselben Fläche.",
+      "source_refs": [
+        "a-sn-a886a09e26d6b419fe"
+      ]
+    }
+  ],
+  "source_documents": [
+    "doc-supp-sn-auk-ea-psm-2026",
+    "doc-supp-sn-auk-richtlinie-2025"
+  ],
+  "requirement_ids": [
+    "req-sn-ea-psm-management-2026",
+    "req-sn-ea-psm-payment-2026",
+    "req-sn-ea-psm-2026-combinations-2026",
+    "req-sn-legal-commitment-c-2026",
+    "req-sn-legal-payment-application-2026",
+    "req-sn-legal-no-double-funding-2026",
+    "req-sn-legal-eligible-persons-c-2026",
+    "req-sn-legal-noneligible-land-c-2026",
+    "req-sn-legal-retention-c-2026",
+    "req-sn-legal-ea-combinations-2026"
+  ],
+  "title_source_refs": [
+    "a-sn-798b94493aa9bc811a"
+  ],
+  "code_source_refs": [
+    "a-sn-798b94493aa9bc811a"
+  ],
+  "summary_source_refs": [
+    "a-sn-798b94493aa9bc811a"
+  ],
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Quellenstand 21.10.2026; die Ausgabe eines Steckbriefs ist nicht der Beginn eines neuen Fördervertrags. Einzelfallgenehmigungen und Förderkulisse bleiben entscheidend.",
+    "Portalhinweis am 21.10.2026: Ab Antragsjahr 2027 keine Neuanträge, Flächenerweiterungen höchstens 50 % des Erstbewilligungsumfangs und keine Umwandlung in höherwertige Maßnahmen. Dieser aktuelle Vollzugshinweis überschreibt keine Aussagen der dokumentierten PDF-Fassung.",
+    "Klassifikationen sind beleggebundene maschinelle Vorschläge. Keine menschliche Taxonomiefreigabe; fehlende Klassen sind keine Negativaussagen.",
+    "Die maßnahmenspezifischen Hauptquellen sind erfasst. Ergänzende Referenzlisten und einzelne erforderliche Vollzugsklärungen sind noch nicht vollständig erschlossen; deshalb bleibt der Erfassungsstatus partial. Der Formalisierungsgrad der einzelnen Anforderungen wird davon unabhängig ausgewiesen."
+  ],
+  "status": "recorded",
+  "record_scope": "measure"
+}

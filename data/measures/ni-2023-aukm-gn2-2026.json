@@ -1,0 +1,237 @@
+{
+  "id": "ni-2023-aukm-gn2-2026",
+  "version": "0.10",
+  "region": "NI",
+  "period_id": "p2023",
+  "edition": "AUKM 2023–2027; Richtlinie mit Änderung 01.12.2025; Merkblatt 01.01.2026; Antragsangebot 11.02.2026",
+  "program": "AUKM",
+  "code": "GN 2",
+  "title": "Naturschutzgerechte Bewirtschaftung in Schwerpunkträumen des Wiesenvogelschutzes",
+  "family_id": "ni-aukm-gn2",
+  "summary": "Naturschutzgerechte Bewirtschaftung in Schwerpunkträumen des Wiesenvogelschutzes – Antragsangebot 2026: ausschließlich Folgeanträge mit bestehender Restlaufzeit.",
+  "payments": [
+    {
+      "id": "pay-ni-gn2-1-2026",
+      "label": "Grundförderung – Regelbetrag",
+      "amount": 544,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "source_refs": [
+        "a-ni-2026-56102acf4959b7bd"
+      ],
+      "conditions": "Regelbetrag; bei gefördertem ökologischem Anbau gilt die gesonderte Variante."
+    },
+    {
+      "id": "pay-ni-gn2-2-2026",
+      "label": "Grundförderung – geförderter Ökolandbau",
+      "amount": 459,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-ni-2026-0a97f6148a1b6f47"
+      ],
+      "conditions": "Bei Förderung der Einführung oder Beibehaltung ökologischer Anbauverfahren nach EU 2018/848."
+    },
+    {
+      "id": "pay-ni-gn2-3-2026",
+      "label": "Zuschlag A – UNB-Beteiligung",
+      "amount": 46,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-ni-2026-ba4bc8e7bd2574e9"
+      ],
+      "conditions": "Nur bei Wahl, Bewilligung und Einhaltung der jeweiligen Zuschlagsauflagen. "
+    },
+    {
+      "id": "pay-ni-gn2-4-2026",
+      "label": "Zuschlag B – Ruhezeit bis 30. Juni",
+      "amount": 42,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-ni-2026-2afaf0d388261744"
+      ],
+      "conditions": "Nur bei Wahl, Bewilligung und Einhaltung der jeweiligen Zuschlagsauflagen. Nicht mit C kombinierbar."
+    },
+    {
+      "id": "pay-ni-gn2-5-2026",
+      "label": "Zuschlag C – Ruhezeit bis 15. August",
+      "amount": 224,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-ni-2026-e8d3dd06764e9f69"
+      ],
+      "conditions": "Nur bei Wahl, Bewilligung und Einhaltung der jeweiligen Zuschlagsauflagen. Nicht mit B kombinierbar."
+    },
+    {
+      "id": "pay-ni-gn2-6-2026",
+      "label": "Zuschlag D – Mähbalken",
+      "amount": 70,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-ni-2026-70fe4dbea9a5a8df"
+      ],
+      "conditions": "Nur bei Wahl, Bewilligung und Einhaltung der jeweiligen Zuschlagsauflagen. Nicht mit E kombinierbar."
+    },
+    {
+      "id": "pay-ni-gn2-7-2026",
+      "label": "Zuschlag E – Altgrasstreifen bei Beweidung",
+      "amount": 161,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-ni-2026-c4bbda20c9f8474c"
+      ],
+      "conditions": "Nur bei Wahl, Bewilligung und Einhaltung der jeweiligen Zuschlagsauflagen. Regelfall gemäß 76.14; nicht mit D oder G kombinierbar."
+    },
+    {
+      "id": "pay-ni-gn2-8-2026",
+      "label": "Zuschlag E – Altgrasstreifen bei genehmigter höherer Beweidungsdichte",
+      "amount": 78,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-ni-2026-c4bbda20c9f8474c"
+      ],
+      "conditions": "Nur bei Wahl, Bewilligung und Einhaltung der jeweiligen Zuschlagsauflagen. Nur bei Beweidung nach 76.6 Satz 3 (UNB-genehmigte Ausnahme); ersetzt 161 EUR. Nicht mit D oder G kombinierbar."
+    },
+    {
+      "id": "pay-ni-gn2-9-2026",
+      "label": "Zuschlag F – Einstau/Anstau",
+      "amount": 266,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-ni-2026-243a66cef596a136"
+      ],
+      "conditions": "Nur bei Wahl, Bewilligung und Einhaltung der jeweiligen Zuschlagsauflagen. "
+    },
+    {
+      "id": "pay-ni-gn2-10-2026",
+      "label": "Zuschlag G – Pflegeschnitt",
+      "amount": 124,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-ni-2026-5f360815eeef6e69"
+      ],
+      "conditions": "Nur bei Wahl, Bewilligung und Einhaltung der jeweiligen Zuschlagsauflagen. Nicht mit E kombinierbar."
+    }
+  ],
+  "source_documents": [
+    "doc-supp-ni-aukm-merkblaetter-2026",
+    "doc-supp-ni-aukm-richtlinie-2025",
+    "doc-supp-ni-aukm-angebot-2026"
+  ],
+  "requirement_ids": [
+    "req-ni-gn2-object-2026",
+    "req-ni-gn2-land-scope-2026",
+    "req-ni-common-4-1-1-2026",
+    "req-ni-common-4-1-2-2026",
+    "req-ni-common-5-3-2026",
+    "req-ni-common-5-4-2026",
+    "req-ni-common-6-1-2026",
+    "req-ni-common-6-5-2026",
+    "req-ni-common-6-11-2026",
+    "req-ni-common-6-15-2026",
+    "req-ni-common-2-9-2026",
+    "req-ni-common-2-10-2026",
+    "req-ni-common-4-2-2026",
+    "req-ni-common-5-6-2026",
+    "req-ni-common-5-7-2026",
+    "req-ni-common-5-8-2026",
+    "req-ni-common-6-2-2026",
+    "req-ni-common-6-16-2026",
+    "req-ni-common-6-17-2026",
+    "req-ni-common-7-3-2-2026",
+    "req-ni-gn2-76-1-2026",
+    "req-ni-gn2-76-3-2026",
+    "req-ni-gn2-76-4-2026",
+    "req-ni-gn2-76-2-2026",
+    "req-ni-gn2-76-5-2026",
+    "req-ni-gn2-76-6-2026",
+    "req-ni-gn2-76-7-2026",
+    "req-ni-gn2-76-8-2026",
+    "req-ni-gn2-76-11-2026",
+    "req-ni-gn2-76-12-2026",
+    "req-ni-gn2-76-13-2026",
+    "req-ni-gn2-76-14-2026",
+    "req-ni-gn2-76-15-2026",
+    "req-ni-gn2-76-16-2026",
+    "req-ni-gn2-76-9-2026",
+    "req-ni-gn2-76-10-2026",
+    "req-ni-gn2-74-1-2026",
+    "req-ni-gn2-74-2-2026",
+    "req-ni-gn2-74-3-2026",
+    "req-ni-gn2-74-4-2026",
+    "req-ni-gn2-74-5-2026",
+    "req-ni-gn2-74-6-2026",
+    "req-ni-gn2-74-7-2026",
+    "req-ni-gn2-74-8-2026",
+    "req-ni-gn2-74-9-2026",
+    "req-ni-gn2-offer-2026-2026",
+    "req-ni-gn2-74-10-2026",
+    "req-ni-gn2-74-11-2026",
+    "req-ni-gn2-74-12-2026",
+    "req-ni-gn2-74-13-2026",
+    "req-ni-gn2-75-1-2026",
+    "req-ni-gn2-75-2-2026",
+    "req-ni-gn2-75-3-2026",
+    "req-ni-gn2-75-4-2026",
+    "req-ni-gn2-annex12-water-plan-2026",
+    "req-ni-gn2-annex21-grassland-definition-2026",
+    "req-ni-gn2-annex2-chemical-definition-2026"
+  ],
+  "title_source_refs": [
+    "a-ni-2026-f09715561dcbb569"
+  ],
+  "code_source_refs": [
+    "a-ni-2026-f09715561dcbb569"
+  ],
+  "summary_source_refs": [
+    "a-ni-2026-f09715561dcbb569",
+    "a-ni-2026-b5fdb854fbe5cbd1"
+  ],
+  "status": "recorded",
+  "record_scope": "measure",
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Erfasst ist Niedersachsen mit den Originalfassungen 01.12.2025/01.01.2026/11.02.2026. Die gemeinsamen PDFs gelten teilweise auch für Bremen und Hamburg; deren Angebote werden nicht als niedersächsische oder zusätzliche Landesdatensätze dupliziert.",
+    "Die materiellen Kernauflagen, Zahlen, Zeitfenster und ausgewählten Optionen sind strukturiert. Nicht sämtliche Verwaltungsfolgen, Artenlisten und individuellen Punktwert-/Bewirtschaftungspläne sind formalisiert; die Original-PDFs bleiben verfügbar. Keine menschliche oder behördliche Freigabe.",
+    "Einleitung des Merkblatts verwendet „< 50 %“; Richtlinie 6.5 und Antragsangebot 11.02.2026 erlauben Folgeanträge bis maximal 50 %. Bei BV 1 nennt das Angebot Neuanträge gleichzeitig „ab 50 %“. Die Überschneidung am exakten 50-%-Grenzpunkt der BV-1-Antragsarten ist ausdrücklich offengehalten.",
+    "RGV-Besatzgrenzen und die Umrechnungstabelle belegen keine tatsächliche Haltung aller dort genannten Tierarten. Außer ausdrücklich eingegrenzten Optionen werden daraus keine CAPRI-/CSP-/Eurostat-Tierzuordnungen erzeugt."
+  ]
+}

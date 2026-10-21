@@ -1,0 +1,83 @@
+{
+  "id": "sh-2023-vns-6157-2026",
+  "version": "0.10",
+  "region": "SH",
+  "period_id": "p2023",
+  "edition": "VNS-Kurzinfo 11.03.2026; zugehörige Richtlinie Neufassung 03.06.2025; Antragshinweis 28.03.2026",
+  "program": "Vertragsnaturschutz (GAK)",
+  "code": "FP 6157",
+  "title": "Umwandlung von Ackerland in Grünlandlebensräume",
+  "family_id": "sh-vns-umwandlung",
+  "summary": "Umwandlung von Ackerland in Grünlandlebensräume – Vertragsmuster mit bedingt wählbaren Bewirtschaftungs- und Zahlungsvarianten.",
+  "payments": [
+    {
+      "id": "pay-sh-umwandlung-ohne-n-2026",
+      "label": "Ohne N-Düngung",
+      "amount": 2730,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-sh-2026-1d82f176cb874ce9"
+      ],
+      "conditions": "Jährlicher Satz je Hektar für diese Vertragsvariante; mit Ökolandbauförderung Abzug 250 €/ha/Jahr. Keine gemeinsame Addition mit Festmistvariante."
+    },
+    {
+      "id": "pay-sh-umwandlung-festmist-2026",
+      "label": "Mit Festmistdüngung",
+      "amount": 2700,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-sh-2026-1d82f176cb874ce9"
+      ],
+      "conditions": "Jährlicher Satz je Hektar für diese Vertragsvariante; mit Ökolandbauförderung Abzug 250 €/ha/Jahr. Keine gemeinsame Addition mit Variante ohne N-Düngung."
+    }
+  ],
+  "requirement_ids": [
+    "req-sh-umwandlung-gegenstand-2026",
+    "req-sh-umwandlung-grundauflagen-2026",
+    "req-sh-umwandlung-ansaat-2026",
+    "req-sh-umwandlung-jahr1-pflege-2026",
+    "req-sh-umwandlung-jahre2bis5-2026",
+    "req-sh-umwandlung-rueckumwandlung25jahre-2026",
+    "req-sh-umwandlung-duengungsvarianten-2026",
+    "req-sh-umwandlung-mindestflaeche-2026",
+    "req-sh-umwandlung-oekolandbau-abzug-2026",
+    "req-sh-umwandlung-spaetansaat-ausnahme-2026",
+    "req-sh-umwandlung-vertragsdauer-2026",
+    "req-sh-umwandlung-konditionalitaet-2026",
+    "req-sh-umwandlung-foerdervoraussetzungen-richtlinie-2026",
+    "req-sh-umwandlung-kumulation-richtlinie-2026",
+    "req-sh-umwandlung-antrag-richtlinie-2026",
+    "req-sh-umwandlung-eigentuemereinverstaendnis-2026",
+    "req-sh-umwandlung-auszahlung-richtlinie-2026",
+    "req-sh-umwandlung-abweichungen-richtlinie-2026",
+    "req-sh-umwandlung-rueckforderung-erhalt-2026",
+    "req-sh-wertgruenland+gruenlandlebensraeume+umwandlung+halligprogramm+rastplaetze-antrag2026-laufzeit-2026"
+  ],
+  "source_documents": [
+    "doc-supp-sh-vns-umwandlung-2026",
+    "doc-supp-sh-vns-rl-umwandlung-2026",
+    "doc-supp-sh-vns-antrag2026-2026"
+  ],
+  "title_source_refs": [
+    "a-sh-2026-22853624bb1286da"
+  ],
+  "summary_source_refs": [
+    "a-sh-2026-22853624bb1286da"
+  ],
+  "status": "recorded",
+  "record_scope": "measure",
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Erfasst sind die amtliche Kurzinfo vom 11.03.2026 und die am 21.10.2026 verlinkte Richtlinie. Die Förderprogrammnummer stammt aus dem amtlichen Downloadlabel und dem PDF-Titel-Metadatum; sie ist keine zusätzlich erfundene Maßnahmenvariante.",
+    "Die Varianten bleiben in einem Vertragsmuster; Auflagen gelten nur für den ausgewählten Teil. Die ausdrücklich dargestellten Fakten sind filterbar, weitere Einzelbedingungen stehen quellennah im Auflagentext. Keine vollständige ausführbare Förderentscheidung und keine menschliche Freigabe.",
+    "Teilbestand Schleswig-Holstein: fünf GAK-Vertragsmuster. ELER-Vertragsmuster, Wald, Ökolandbau, Natura-2000-Prämie und Ausgleichszulage sind nicht als eigene Programme importiert. Die 2026 angekündigte dreijährige ELER-Laufzeit wird nicht auf diese fünf ausdrücklich ausgenommenen GAK-Vertragsmuster übertragen."
+  ]
+}

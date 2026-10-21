@@ -1,0 +1,161 @@
+{
+  "id": "ni-2023-aukm-bb2-2026",
+  "version": "0.10",
+  "region": "NI",
+  "period_id": "p2023",
+  "edition": "AUKM 2023–2027; Richtlinie mit Änderung 01.12.2025; Merkblatt 01.01.2026; Antragsangebot 11.02.2026",
+  "program": "AUKM",
+  "code": "BB 2",
+  "title": "Mahd besonderer Biotoptypen",
+  "family_id": "ni-aukm-bb2",
+  "summary": "Mahd besonderer Biotoptypen – Antragsangebot 2026: ausschließlich Folgeanträge mit bestehender Restlaufzeit.",
+  "payments": [
+    {
+      "id": "pay-ni-bb2-1-2026",
+      "label": "Grundförderung",
+      "amount": 369,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "source_refs": [
+        "a-ni-2026-ae0b45ea99b63832"
+      ]
+    },
+    {
+      "id": "pay-ni-bb2-2-2026",
+      "label": "Zuschlag A – erschwerte Bedingungen",
+      "amount": 517,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-ni-2026-b9690b50277a2a3b"
+      ],
+      "conditions": "Nur bei Wahl, Bewilligung und Einhaltung der jeweiligen Zuschlagsauflagen. "
+    },
+    {
+      "id": "pay-ni-bb2-3-2026",
+      "label": "Zuschlag B – Handmahd",
+      "amount": 1200,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-ni-2026-0a3f2d20566cb712"
+      ],
+      "conditions": "Nur bei Wahl, Bewilligung und Einhaltung der jeweiligen Zuschlagsauflagen. Nicht mit C kombinierbar."
+    },
+    {
+      "id": "pay-ni-bb2-4-2026",
+      "label": "Zuschlag C – Mähbalken",
+      "amount": 70,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-ni-2026-8c05be9c88d17ced"
+      ],
+      "conditions": "Nur bei Wahl, Bewilligung und Einhaltung der jeweiligen Zuschlagsauflagen. Nicht mit B kombinierbar."
+    },
+    {
+      "id": "pay-ni-bb2-5-2026",
+      "label": "Zuschlag D – überjährige Schonfläche",
+      "amount": 63,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-ni-2026-9d1d5e40572527c4"
+      ],
+      "conditions": "Nur bei Wahl, Bewilligung und Einhaltung der jeweiligen Zuschlagsauflagen. "
+    }
+  ],
+  "source_documents": [
+    "doc-supp-ni-aukm-merkblaetter-2026",
+    "doc-supp-ni-aukm-richtlinie-2025",
+    "doc-supp-ni-aukm-angebot-2026"
+  ],
+  "requirement_ids": [
+    "req-ni-bb2-object-2026",
+    "req-ni-bb2-land-scope-2026",
+    "req-ni-common-4-1-1-2026",
+    "req-ni-common-4-1-2-2026",
+    "req-ni-common-5-3-2026",
+    "req-ni-common-5-4-2026",
+    "req-ni-common-6-1-2026",
+    "req-ni-common-6-5-2026",
+    "req-ni-common-6-11-2026",
+    "req-ni-common-6-15-2026",
+    "req-ni-common-2-9-2026",
+    "req-ni-common-2-10-2026",
+    "req-ni-common-4-2-2026",
+    "req-ni-common-5-6-2026",
+    "req-ni-common-5-7-2026",
+    "req-ni-common-5-8-2026",
+    "req-ni-common-6-2-2026",
+    "req-ni-common-6-16-2026",
+    "req-ni-common-6-17-2026",
+    "req-ni-common-7-3-2-2026",
+    "req-ni-bb2-102-1-2026",
+    "req-ni-bb2-102-6-2026",
+    "req-ni-bb2-102-5-2026",
+    "req-ni-bb2-94-2026",
+    "req-ni-bb2-102-7-1-2026",
+    "req-ni-bb2-102-7-2-2026",
+    "req-ni-bb2-102-7-4-2026",
+    "req-ni-bb2-102-2-2026",
+    "req-ni-bb2-102-3-2026",
+    "req-ni-bb2-102-4-2026",
+    "req-ni-bb2-102-7-3-2026",
+    "req-ni-bb2-102-7-5-2026",
+    "req-ni-bb2-102-9-2026",
+    "req-ni-bb2-102-10-2026",
+    "req-ni-bb2-102-11-2026",
+    "req-ni-bb2-102-12-2026",
+    "req-ni-bb2-102-8-2026",
+    "req-ni-bb2-100-1-2026",
+    "req-ni-bb2-100-2-2026",
+    "req-ni-bb2-100-3-2026",
+    "req-ni-bb2-100-4-2026",
+    "req-ni-bb2-100-5-2026",
+    "req-ni-bb2-offer-2026-2026",
+    "req-ni-bb2-100-6-2026",
+    "req-ni-bb2-100-7-2026",
+    "req-ni-bb2-100-8-2026",
+    "req-ni-bb2-100-9-2026",
+    "req-ni-bb2-101-1-2026",
+    "req-ni-bb2-101-2-2026",
+    "req-ni-bb2-101-3-2026",
+    "req-ni-bb2-102-7-2026",
+    "req-ni-bb2-annex2-chemical-definition-2026"
+  ],
+  "title_source_refs": [
+    "a-ni-2026-1a8801e4840255c4"
+  ],
+  "code_source_refs": [
+    "a-ni-2026-1a8801e4840255c4"
+  ],
+  "summary_source_refs": [
+    "a-ni-2026-1a8801e4840255c4",
+    "a-ni-2026-d7f5130e5f575f7a"
+  ],
+  "status": "recorded",
+  "record_scope": "measure",
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Erfasst ist Niedersachsen mit den Originalfassungen 01.12.2025/01.01.2026/11.02.2026. Die gemeinsamen PDFs gelten teilweise auch für Bremen und Hamburg; deren Angebote werden nicht als niedersächsische oder zusätzliche Landesdatensätze dupliziert.",
+    "Die materiellen Kernauflagen, Zahlen, Zeitfenster und ausgewählten Optionen sind strukturiert. Nicht sämtliche Verwaltungsfolgen, Artenlisten und individuellen Punktwert-/Bewirtschaftungspläne sind formalisiert; die Original-PDFs bleiben verfügbar. Keine menschliche oder behördliche Freigabe.",
+    "Einleitung des Merkblatts verwendet „< 50 %“; Richtlinie 6.5 und Antragsangebot 11.02.2026 erlauben Folgeanträge bis maximal 50 %. Bei BV 1 nennt das Angebot Neuanträge gleichzeitig „ab 50 %“. Die Überschneidung am exakten 50-%-Grenzpunkt der BV-1-Antragsarten ist ausdrücklich offengehalten.",
+    "Die Merkblätter formulieren mesophile Nutzung „zwei Mal“; die Richtlinie nennt maximal zweimal jährlich. Die Daten erhalten die Obergrenze und daneben die jeweils geltende jährliche Mindestnutzung."
+  ]
+}

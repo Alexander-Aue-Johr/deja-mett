@@ -1,0 +1,125 @@
+{
+  "id": "ni-2023-aukm-an7-2026",
+  "version": "0.10",
+  "region": "NI",
+  "period_id": "p2023",
+  "edition": "AUKM 2023–2027; Richtlinie mit Änderung 01.12.2025; Merkblatt 01.01.2026; Antragsangebot 11.02.2026",
+  "program": "AUKM",
+  "code": "AN 7",
+  "title": "Naturschutzgerechte Bewirtschaftung zum Schutz von Rotmilanen",
+  "family_id": "ni-aukm-an7",
+  "summary": "Naturschutzgerechte Bewirtschaftung zum Schutz von Rotmilanen – Antragsangebot 2026: ausschließlich Folgeanträge mit bestehender Restlaufzeit.",
+  "payments": [
+    {
+      "id": "pay-ni-an7-1-2026",
+      "label": "Grundförderung – Regelbetrag",
+      "amount": 559,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "source_refs": [
+        "a-ni-2026-10b4e15fa21690af"
+      ],
+      "conditions": "Regelbetrag; bei gefördertem ökologischem Anbau gilt die gesonderte Variante."
+    },
+    {
+      "id": "pay-ni-an7-2-2026",
+      "label": "Grundförderung – geförderter Ökolandbau",
+      "amount": 452,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-ni-2026-d9dc1e759d129171"
+      ],
+      "conditions": "Bei Förderung der Einführung oder Beibehaltung ökologischer Anbauverfahren nach EU 2018/848."
+    },
+    {
+      "id": "pay-ni-an7-3-2026",
+      "label": "Zuschlag A – UNB-Beteiligung",
+      "amount": 107,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-ni-2026-9365fa562efcf9bb"
+      ],
+      "conditions": "Nur bei Wahl, Bewilligung und Einhaltung der jeweiligen Zuschlagsauflagen. "
+    }
+  ],
+  "source_documents": [
+    "doc-supp-ni-aukm-merkblaetter-2026",
+    "doc-supp-ni-aukm-richtlinie-2025",
+    "doc-supp-ni-aukm-angebot-2026"
+  ],
+  "requirement_ids": [
+    "req-ni-an7-object-2026",
+    "req-ni-an7-land-scope-2026",
+    "req-ni-common-4-1-1-2026",
+    "req-ni-common-4-1-2-2026",
+    "req-ni-common-5-3-2026",
+    "req-ni-common-5-4-2026",
+    "req-ni-common-6-1-2026",
+    "req-ni-common-6-5-2026",
+    "req-ni-common-6-11-2026",
+    "req-ni-common-6-15-2026",
+    "req-ni-common-2-9-2026",
+    "req-ni-common-2-10-2026",
+    "req-ni-common-4-2-2026",
+    "req-ni-common-5-6-2026",
+    "req-ni-common-5-7-2026",
+    "req-ni-common-5-8-2026",
+    "req-ni-common-6-2-2026",
+    "req-ni-common-6-16-2026",
+    "req-ni-common-6-17-2026",
+    "req-ni-common-7-3-2-2026",
+    "req-ni-an7-46-2-2026",
+    "req-ni-an7-46-1-2026",
+    "req-ni-an7-46-4-2026",
+    "req-ni-an7-45-1-2026",
+    "req-ni-an7-46-5-2026",
+    "req-ni-an7-46-6-2026",
+    "req-ni-an7-46-7-2026",
+    "req-ni-an7-46-3-2026",
+    "req-ni-an7-46-8-2026",
+    "req-ni-an7-46-9-2026",
+    "req-ni-an7-46-10-2026",
+    "req-ni-an7-46-11-2026",
+    "req-ni-an7-44-1-2026",
+    "req-ni-an7-44-2-2026",
+    "req-ni-an7-44-3-2026",
+    "req-ni-an7-offer-2026-2026",
+    "req-ni-an7-44-4-2026",
+    "req-ni-an7-44-5-2026",
+    "req-ni-an7-44-6-2026",
+    "req-ni-an7-45-2-2026",
+    "req-ni-an7-45-3-2026",
+    "req-ni-an7-land-use-codes-2026",
+    "req-ni-an7-annex5-seed-2026",
+    "req-ni-an7-annex2-chemical-definition-2026"
+  ],
+  "title_source_refs": [
+    "a-ni-2026-8f0a4ea923a8827b"
+  ],
+  "code_source_refs": [
+    "a-ni-2026-8f0a4ea923a8827b"
+  ],
+  "summary_source_refs": [
+    "a-ni-2026-8f0a4ea923a8827b",
+    "a-ni-2026-74de7c8690f7826f"
+  ],
+  "status": "recorded",
+  "record_scope": "measure",
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Erfasst ist Niedersachsen mit den Originalfassungen 01.12.2025/01.01.2026/11.02.2026. Die gemeinsamen PDFs gelten teilweise auch für Bremen und Hamburg; deren Angebote werden nicht als niedersächsische oder zusätzliche Landesdatensätze dupliziert.",
+    "Die materiellen Kernauflagen, Zahlen, Zeitfenster und ausgewählten Optionen sind strukturiert. Nicht sämtliche Verwaltungsfolgen, Artenlisten und individuellen Punktwert-/Bewirtschaftungspläne sind formalisiert; die Original-PDFs bleiben verfügbar. Keine menschliche oder behördliche Freigabe.",
+    "Einleitung des Merkblatts verwendet „< 50 %“; Richtlinie 6.5 und Antragsangebot 11.02.2026 erlauben Folgeanträge bis maximal 50 %. Bei BV 1 nennt das Angebot Neuanträge gleichzeitig „ab 50 %“. Die Überschneidung am exakten 50-%-Grenzpunkt der BV-1-Antragsarten ist ausdrücklich offengehalten."
+  ]
+}

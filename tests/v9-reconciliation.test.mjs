@@ -49,12 +49,13 @@ function assertNonHoldingDetails(mid,scheme,code,{exception=false}={}) {
   }
 }
 
-test('Species facts, SHGT code options, conversion details and conditional linked bases remain distinguishable', () => {
-  const facts=animalRows(['goat','sheep']),categories=classRows('jrc_csp','SHGT');
+test('Reviewed BY/NW species facts, SHGT code options, conversion details and conditional linked bases remain distinguishable', () => {
+  // This equality concerns the completed BY/NW reconciliation, not new partial imports.
+  const facts=animalRows(['goat','sheep'],reviewedBYNW),categories=classRows('jrc_csp','SHGT',{},reviewedBYNW);
   for(const mid of ['by-2007-a24-2012','by-2007-a27-2012','by-2007-a32-2012','by-2014-f31-2015','by-2014-h33-2015','by-2023-k10','nw-2023-vns-5500'])
     assert.ok(ids(facts).includes(mid),mid+': the actual sheep/goat source remains searchable');
   assert.deepEqual(difference(facts,categories),[],'Reviewed species facts retain their broad SHGT classification');
-  assert.deepEqual(ids(animalRows(['Ziege', 'sheep'])), ids(facts),
+  assert.deepEqual(ids(animalRows(['Ziege', 'sheep'],reviewedBYNW)), ids(facts),
     'German displayed species and the canonical English ID are equivalent.');
   // Both originals name eligible grazing bases but do not select one. Their
   // own combination clause establishes conditional applicability; it cannot
@@ -104,11 +105,11 @@ test('Species facts, SHGT code options, conversion details and conditional linke
   for(const mid of difference(categories,facts))if(!linked.has(mid)&&!codeOptions.has(mid))assertNonHoldingDetails(mid,'jrc_csp','SHGT',{exception:true});
 });
 
-test('Specific animal source facts retain their categories without turning calculation and exception details into holding labels', () => {
+test('Reviewed BY/NW animal source facts retain their categories without turning calculation and exception details into holding labels', () => {
   for (const [code, animals] of [
     ['SHEP', ['sheep']], ['GOAT', ['goat']], ['EUQI', ['horse', 'donkey']],
   ]) {
-    const selected=animalRows(animals),categories=classRows('capri',code);
+    const selected=animalRows(animals,reviewedBYNW),categories=classRows('capri',code,{},reviewedBYNW);
     assert.ok(selected.length,code);
     assert.deepEqual(difference(selected,categories),[],code+': no reviewed species fact loses its corresponding category');
     for(const mid of difference(categories,selected))assertNonHoldingDetails(mid,'capri',code,{exception:true});

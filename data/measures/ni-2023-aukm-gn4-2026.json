@@ -1,0 +1,159 @@
+{
+  "id": "ni-2023-aukm-gn4-2026",
+  "version": "0.10",
+  "region": "NI",
+  "period_id": "p2023",
+  "edition": "AUKM 2023–2027; Richtlinie mit Änderung 01.12.2025; Merkblatt 01.01.2026; Antragsangebot 11.02.2026",
+  "program": "AUKM",
+  "code": "GN 4",
+  "title": "Zusätzliche Bewirtschaftungsbedingungen in Schutzgebieten",
+  "family_id": "ni-aukm-gn4",
+  "summary": "Zusätzliche Bewirtschaftungsbedingungen in Schutzgebieten – Antragsangebot 2026: ausschließlich Folgeanträge mit bestehender Restlaufzeit.",
+  "payments": [
+    {
+      "id": "pay-ni-gn4-1-2026",
+      "label": "Punktwert – Regelbetrag",
+      "amount": 13,
+      "currency": "EUR",
+      "unit": "ha_point",
+      "basis": "points",
+      "period": "year",
+      "kind": "base",
+      "source_refs": [
+        "a-ni-2026-71ab2bd065c4b6d6",
+        "a-ni-2026-0d8166abd77652bf",
+        "a-ni-2026-f13bbc05bd1a7371",
+        "a-ni-2026-f7440d4d74864bb7"
+      ],
+      "conditions": "(X − Y) × Hektar × 13 EUR nach Anlage 14: X = Bruttowert der Punkte, Y = Erschwernisausgleichspunkte, X − Y = Zahlungspunkte. Erschwernisausgleich nicht nochmals abziehen; sonstige ausdrücklich geregelte Kombinationskürzungen getrennt beachten."
+    },
+    {
+      "id": "pay-ni-gn4-2-2026",
+      "label": "Punktwert – geförderter Ökolandbau",
+      "amount": 10,
+      "currency": "EUR",
+      "unit": "ha_point",
+      "basis": "points",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-ni-2026-53bc2e19ac997940",
+        "a-ni-2026-0d8166abd77652bf",
+        "a-ni-2026-f13bbc05bd1a7371",
+        "a-ni-2026-f7440d4d74864bb7"
+      ],
+      "conditions": "Bei Förderung der Einführung oder Beibehaltung ökologischer Anbauverfahren nach EU 2018/848. (X − Y) × Hektar × 10 EUR nach Anlage 14: X = Bruttowert der Punkte, Y = Erschwernisausgleichspunkte, X − Y = Zahlungspunkte. Erschwernisausgleich nicht nochmals abziehen; sonstige ausdrücklich geregelte Kombinationskürzungen getrennt beachten."
+    },
+    {
+      "id": "pay-ni-gn4-3-2026",
+      "label": "Zuschlag A – Mähbalken",
+      "amount": 70,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-ni-2026-6c49e30fda534d75"
+      ],
+      "conditions": "Nur bei Wahl, Bewilligung und Einhaltung der jeweiligen Zuschlagsauflagen. "
+    },
+    {
+      "id": "pay-ni-gn4-4-2026",
+      "label": "Zuschlag B – Pflegeschnitt",
+      "amount": 124,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-ni-2026-e1b9a45abf764221"
+      ],
+      "conditions": "Nur bei Wahl, Bewilligung und Einhaltung der jeweiligen Zuschlagsauflagen. Nicht mit C kombinierbar."
+    },
+    {
+      "id": "pay-ni-gn4-5-2026",
+      "label": "Zuschlag C – überjährige Schonfläche",
+      "amount": 63,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-ni-2026-e1f7b4fe4783e7ea"
+      ],
+      "conditions": "Nur bei Wahl, Bewilligung und Einhaltung der jeweiligen Zuschlagsauflagen. Nicht mit B kombinierbar."
+    }
+  ],
+  "source_documents": [
+    "doc-supp-ni-aukm-merkblaetter-2026",
+    "doc-supp-ni-aukm-richtlinie-2025",
+    "doc-supp-ni-aukm-angebot-2026"
+  ],
+  "requirement_ids": [
+    "req-ni-gn4-object-2026",
+    "req-ni-gn4-land-scope-2026",
+    "req-ni-common-4-1-1-2026",
+    "req-ni-common-4-1-2-2026",
+    "req-ni-common-5-3-2026",
+    "req-ni-common-5-4-2026",
+    "req-ni-common-6-1-2026",
+    "req-ni-common-6-5-2026",
+    "req-ni-common-6-11-2026",
+    "req-ni-common-6-15-2026",
+    "req-ni-common-2-9-2026",
+    "req-ni-common-2-10-2026",
+    "req-ni-common-4-2-2026",
+    "req-ni-common-5-6-2026",
+    "req-ni-common-5-7-2026",
+    "req-ni-common-5-8-2026",
+    "req-ni-common-6-2-2026",
+    "req-ni-common-6-16-2026",
+    "req-ni-common-6-17-2026",
+    "req-ni-common-7-3-2-2026",
+    "req-ni-gn4-84-1-2026",
+    "req-ni-gn4-84-2-2026",
+    "req-ni-gn4-84-3-2026",
+    "req-ni-gn4-84-5-2026",
+    "req-ni-gn4-84-6-2026",
+    "req-ni-gn4-84-7-2026",
+    "req-ni-gn4-84-4-2026",
+    "req-ni-gn4-82-1-2026",
+    "req-ni-gn4-82-2-2026",
+    "req-ni-gn4-82-3-2026",
+    "req-ni-gn4-82-4-2026",
+    "req-ni-gn4-82-5-2026",
+    "req-ni-gn4-offer-2026-2026",
+    "req-ni-gn4-82-6-2026",
+    "req-ni-gn4-82-7-2026",
+    "req-ni-gn4-82-8-2026",
+    "req-ni-gn4-82-9-2026",
+    "req-ni-gn4-83-1-2026",
+    "req-ni-gn4-83-2-2026",
+    "req-ni-gn4-83-3-2026",
+    "req-ni-gn4-annex14-calculation-2026",
+    "req-ni-gn4-annex12-water-plan-2026",
+    "req-ni-gn4-annex21-grassland-definition-2026"
+  ],
+  "title_source_refs": [
+    "a-ni-2026-587570742a3d76ba"
+  ],
+  "code_source_refs": [
+    "a-ni-2026-587570742a3d76ba"
+  ],
+  "summary_source_refs": [
+    "a-ni-2026-587570742a3d76ba",
+    "a-ni-2026-2578bf1df06f3323"
+  ],
+  "status": "recorded",
+  "record_scope": "measure",
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Erfasst ist Niedersachsen mit den Originalfassungen 01.12.2025/01.01.2026/11.02.2026. Die gemeinsamen PDFs gelten teilweise auch für Bremen und Hamburg; deren Angebote werden nicht als niedersächsische oder zusätzliche Landesdatensätze dupliziert.",
+    "Die materiellen Kernauflagen, Zahlen, Zeitfenster und ausgewählten Optionen sind strukturiert. Nicht sämtliche Verwaltungsfolgen, Artenlisten und individuellen Punktwert-/Bewirtschaftungspläne sind formalisiert; die Original-PDFs bleiben verfügbar. Keine menschliche oder behördliche Freigabe.",
+    "Einleitung des Merkblatts verwendet „< 50 %“; Richtlinie 6.5 und Antragsangebot 11.02.2026 erlauben Folgeanträge bis maximal 50 %. Bei BV 1 nennt das Angebot Neuanträge gleichzeitig „ab 50 %“. Die Überschneidung am exakten 50-%-Grenzpunkt der BV-1-Antragsarten ist ausdrücklich offengehalten.",
+    "Die verpflichtenden GN-4-Einzelbedingungen und die Punktesumme hängen von Schutzgebietsrecht, UNB-Vereinbarung und Anlage 14 ab. Nicht jeder optionale Tabelleninhalt ist für jede Fläche verpflichtend."
+  ]
+}
