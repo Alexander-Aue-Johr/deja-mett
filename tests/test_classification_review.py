@@ -22,7 +22,7 @@ class ClassificationReviewTests(unittest.TestCase):
         originals = [d for d in coverage['documents'] if d['document_id'] in {f'doc-{i:02d}' for i in range(1, 19)}]
         self.assertEqual(18, len(originals))
         self.assertEqual(len(self.data['documents']), len(coverage['documents']))
-        self.assertEqual(458, len(coverage['measures']))
+        self.assertEqual(len(self.data['measures']), len(coverage['measures']))
         self.assertEqual(306, sum(d['expected_pages'] for d in originals))
         self.assertEqual(306, sum(d['pdf_reviewed_pages'] for d in originals))
         self.assertEqual(sum(d['page_count'] for d in self.data['documents']), coverage['summary']['expected_pages'])

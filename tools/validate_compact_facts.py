@@ -7,8 +7,10 @@ their conditions reuse local facts and rules instead of duplicating a rule AST.
 
 try:
     from .subject_vocabulary import ACTIONS, MATERIALS, METHODS
+    from .land_use_codes import structured_land_use_codes
 except ImportError:  # Direct invocation by the build tools.
     from subject_vocabulary import ACTIONS, MATERIALS, METHODS
+    from land_use_codes import structured_land_use_codes
 
 
 def validate_compact_facts(data):
@@ -63,6 +65,8 @@ def validate_compact_facts(data):
             subject = fact.get('subject') or {}
             if not isinstance(subject, dict):
                 continue  # Base schema reports malformed subjects.
+            _, nc_errors = structured_land_use_codes(fact, requirement)
+            errors.extend(path + ': ' + error for error in nc_errors)
             ids = {subject.get('id')}
             if 'items' in subject:
                 items = subject['items']

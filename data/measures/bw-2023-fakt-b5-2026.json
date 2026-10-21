@@ -1,0 +1,104 @@
+{
+  "id": "bw-2023-fakt-b5-2026",
+  "version": "0.10",
+  "region": "BW",
+  "period_id": "p2023",
+  "edition": "FAKT II, Antragsjahr 2026; GA Stand 01.06.2026",
+  "program": "FAKT II",
+  "code": "B5",
+  "title": "Extensive Nutzung der FFH-Lebensraumtypen Flachland- und Bergmähwiesen",
+  "family_id": "bw-fakt-b5",
+  "summary": "Extensive Nutzung der FFH-Lebensraumtypen Flachland- und Bergmähwiesen",
+  "payments": [
+    {
+      "id": "pay-bw-b5-base-2026",
+      "label": "FFH-Flachland- und Bergmähwiesen",
+      "amount": 300,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "source_refs": [
+        "a-bw-2026-a8e62407893c491a"
+      ]
+    },
+    {
+      "id": "pay-bw-b5-with-b7-2026",
+      "label": "Fördersatz bei Kombination mit B7",
+      "amount": 220,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-bw-2026-870975c37b52a2a4"
+      ],
+      "conditions": "Anstelle von 300 Euro/ha bei gleichzeitiger B7-Förderung auf derselben Fläche."
+    }
+  ],
+  "source_documents": [
+    "doc-supp-bw-ga-2026",
+    "doc-supp-bw-ffh-maehwiesen-2024",
+    "doc-supp-bw-fakt-codes-2026",
+    "doc-supp-bw-fakt-nutzcodes-2026",
+    "doc-supp-bw-fakt-combinations-2026"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Das für 2026 amtlich verlinkte Infoblatt FFH-Mähwiesen (Stand Dezember 2024) erläutert standortabhängige Bewirtschaftungsempfehlungen. Es ersetzt weder die GA-Förderauflage noch eine gegebenenfalls nötige fachliche Entscheidung zur einzelnen Fläche.",
+    "Das Infoblatt enthält ein Förderbeispiel mit ÖR5 = 225 Euro und eine Fußnote zum für 2026 geplanten Betrag 210 Euro. Der aktuelle B5-Satz wird ausschließlich aus GA 2026 übernommen; kein Beispielbetrag wird als aktueller Gesamtanspruch gespeichert.",
+    "Erfasst ist die FAKT-II-Regelungsfassung für das Antragsjahr 2026. Strukturierte Fakten sind eine quellengebundene Forschungsabbildung; nicht jede administrative Rechtsfolge ist maschinell formalisiert."
+  ],
+  "requirement_ids": [
+    "req-bw-b5-land-2026",
+    "req-bw-b5-management-2026",
+    "req-bw-b5-map-2026",
+    "req-bw-b5-ffh-guidance-2026",
+    "req-bw-b5-ffh-protection-and-funding-context-2026",
+    "req-bw-a2-common-official-overview-2026",
+    "req-bw-a2-common-approval-2026",
+    "req-bw-a2-common-active-farmer-2026",
+    "req-bw-a2-common-public-share-2026",
+    "req-bw-a2-common-eu-office-2026",
+    "req-bw-a2-common-sewage-2026",
+    "req-bw-a2-common-minimum-payment-2026",
+    "req-bw-a2-common-bw-land-2026",
+    "req-bw-a2-common-code-and-maincrop-2026",
+    "req-bw-a2-common-compensation-2026",
+    "req-bw-a2-common-combinations-2026",
+    "req-bw-a2-common-producer-organisation-2026",
+    "req-bw-a2-common-national-standards-2026",
+    "req-bw-a2-common-transfer-2026",
+    "req-bw-a2-common-force-majeure-2026",
+    "req-bw-a2-common-multi-commitments-2026",
+    "req-bw-a2-common-annual-request-2026",
+    "req-bw-a2-common-retention-2026",
+    "req-bw-b5-same-parcel-2026",
+    "req-bw-b5-nc-441-2026",
+    "req-bw-b5-nc-442-2026",
+    "req-bw-b5-nc-443-2026",
+    "req-bw-b5-nc-451-2026",
+    "req-bw-b5-nc-452-2026",
+    "req-bw-b5-nc-453-2026",
+    "req-bw-b5-nc-454-2026",
+    "req-bw-b5-nc-455-2026",
+    "req-bw-b5-nc-458-2026",
+    "req-bw-b5-nc-460-2026",
+    "req-bw-b5-nc-020-2026",
+    "req-bw-b5-nc-492-2026",
+    "req-bw-b5-nc-925-2026"
+  ],
+  "title_source_refs": [
+    "a-bw-2026-25d1e74d497af8f7"
+  ],
+  "code_source_refs": [
+    "a-bw-2026-25d1e74d497af8f7"
+  ],
+  "summary_source_refs": [
+    "a-bw-2026-25d1e74d497af8f7"
+  ],
+  "status": "recorded",
+  "record_scope": "measure"
+}

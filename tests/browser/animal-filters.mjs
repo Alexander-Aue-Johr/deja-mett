@@ -41,9 +41,9 @@ function csvContext(result,measureId,label){
 async function csv(){const pending=page.waitForEvent('download');await page.locator('[data-action="export-csv"]').click();const download=await pending;const result=parseCSV(await fs.readFile(await download.path(),'utf8'));assertCSVHeaders(result);return result}
 async function hookSources(){await page.evaluate(async()=>{const {SourceWorkspace}=await import('./js/source-workspace.js');for(const name of ['open','openJson']){const original=SourceWorkspace.prototype[name];SourceWorkspace.prototype[name]=function(...values){window.__animalSources=this;return original.apply(this,values)}}})}
 async function detail(mid,field){await page.goto(url+'/#measure?'+query({id:mid,field}));await page.waitForSelector(`[data-detail-anchor="${field}"]`,{state:'visible',timeout:60000});await hookSources();return page.locator(`.classification-assertion[data-detail-anchor="${field}"]`)}
- await check('Initial animal filter is neutral; all 453 regular measure editions remain available',async()=>{await load();assert.equal(await count(),453);assert.equal(new URLSearchParams(page.url().split('?')[1]).has('animalView'),false)});
+ await check('Initial animal filter is neutral; every regular measure edition remains available',async()=>{await load();assert.equal(await count(),live.length);assert.equal(new URLSearchParams(page.url().split('?')[1]).has('animalView'),false)});
  await check('All mentions without a selected class includes prohibitions, exceptions and unmapped mentions only where an assertion exists',async()=>{
-  await visibleFilters();await page.locator('[data-animal-view="all"]').click();await assertCount({animalView:'all'});assert.ok((await count())>0&&(await count())<453);assert.equal(new URLSearchParams(page.url().split('?')[1]).get('animalView'),'all');
+  await visibleFilters();await page.locator('[data-animal-view="all"]').click();await assertCount({animalView:'all'});assert.ok((await count())>0&&(await count())<live.length);assert.equal(new URLSearchParams(page.url().split('?')[1]).get('animalView'),'all');
   return {measures:await count()};
  });
  let selectedState={[S]:[C('A4100'),C('A4200')],animalView:'husbandry',classFacets:{[S]:{contextMeaning:['permission']}},classHierarchy:{jrc:'descendants',[S]:'direct'}};

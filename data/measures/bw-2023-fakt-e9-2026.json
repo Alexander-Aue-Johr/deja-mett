@@ -1,0 +1,70 @@
+{
+  "id": "bw-2023-fakt-e9-2026",
+  "version": "0.10",
+  "region": "BW",
+  "period_id": "p2023",
+  "edition": "FAKT II, Antragsjahr 2026; GA Stand 01.06.2026",
+  "program": "FAKT II",
+  "code": "E9",
+  "title": "Anbau von Mais mit Gemengepartnern (Stangenbohnen)",
+  "family_id": "bw-fakt-e9",
+  "summary": "Anbau von Mais mit Gemengepartnern (Stangenbohnen)",
+  "payments": [
+    {
+      "id": "pay-bw-e9-base-2026",
+      "label": "Mais-Stangenbohnen-Gemenge",
+      "amount": 130,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "source_refs": [
+        "a-bw-2026-f48a1a77c03fd965"
+      ]
+    }
+  ],
+  "source_documents": [
+    "doc-supp-bw-ga-2026",
+    "doc-supp-bw-fakt-codes-2026"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Erfasst ist die FAKT-II-Regelungsfassung für das Antragsjahr 2026. Strukturierte Fakten sind eine quellengebundene Forschungsabbildung; nicht jede administrative Rechtsfolge ist maschinell formalisiert."
+  ],
+  "requirement_ids": [
+    "req-bw-e9-mixed-crop-2026",
+    "req-bw-e9-no-self-mix-2026",
+    "req-bw-e9-rotation-recommendation-2026",
+    "req-bw-e9-seed-proof-2026",
+    "req-bw-a2-common-official-overview-2026",
+    "req-bw-a2-common-approval-2026",
+    "req-bw-a2-common-active-farmer-2026",
+    "req-bw-a2-common-public-share-2026",
+    "req-bw-a2-common-eu-office-2026",
+    "req-bw-a2-common-sewage-2026",
+    "req-bw-a2-common-minimum-payment-2026",
+    "req-bw-a2-common-bw-land-2026",
+    "req-bw-a2-common-code-and-maincrop-2026",
+    "req-bw-a2-common-compensation-2026",
+    "req-bw-a2-common-combinations-2026",
+    "req-bw-a2-common-producer-organisation-2026",
+    "req-bw-a2-common-national-standards-2026",
+    "req-bw-a2-common-transfer-2026",
+    "req-bw-a2-common-force-majeure-2026",
+    "req-bw-a2-common-multi-commitments-2026",
+    "req-bw-a2-common-annual-request-2026",
+    "req-bw-a2-common-retention-2026"
+  ],
+  "title_source_refs": [
+    "a-bw-2026-859858c06429cd9a"
+  ],
+  "code_source_refs": [
+    "a-bw-2026-859858c06429cd9a"
+  ],
+  "summary_source_refs": [
+    "a-bw-2026-859858c06429cd9a"
+  ],
+  "status": "recorded",
+  "record_scope": "measure"
+}

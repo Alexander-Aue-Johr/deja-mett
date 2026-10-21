@@ -1,0 +1,101 @@
+{
+  "id": "bw-2023-fakt-g6-2026",
+  "version": "0.10",
+  "region": "BW",
+  "period_id": "p2023",
+  "edition": "FAKT II, Antragsjahr 2026; GA Stand 01.06.2026",
+  "program": "FAKT II",
+  "code": "G6",
+  "title": "Tiergerechte Ferkelaufzucht – Premiumstufe",
+  "family_id": "bw-fakt-g6",
+  "summary": "Aufzucht von Ferkeln mit gewichtsabhängigem Platzangebot, geeignetem Liegebereich, Raufutter und offenen Tränken.",
+  "payments": [
+    {
+      "id": "pay-bw-g6-praemie-2026",
+      "label": "Ausgleichsleistung",
+      "amount": 8,
+      "currency": "EUR",
+      "unit": "head",
+      "basis": "animal",
+      "period": "year",
+      "kind": "base",
+      "source_refs": [
+        "a-bw-2026-340191755f55cf25"
+      ],
+      "conditions": "Je erzeugtes förderfähiges Ferkel."
+    }
+  ],
+  "source_documents": [
+    "doc-supp-bw-ga-2026",
+    "doc-supp-bw-fakt-tierwohl-faq-2026",
+    "doc-supp-bw-fakt-codes-2026"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Für 2026 ist der GA Stand 01.06.2026 maßgeblich: mittleres Ausstallgewicht mindestens 25 kg. Die ältere Broschürenformulierung 30±5 kg wird nicht als eine weiterhin bindende 35 kg-Obergrenze übernommen.",
+    "Erfasst ist die FAKT-II-Regelungsfassung für das Antragsjahr 2026. Strukturierte Fakten sind eine quellengebundene Forschungsabbildung; nicht jede administrative Rechtsfolge ist maschinell formalisiert."
+  ],
+  "requirement_ids": [
+    "req-bw-g6-foerdergegenstand-2026",
+    "req-bw-g6-mindestbestand-2026",
+    "req-bw-g6-antragsanlagen-2026",
+    "req-bw-g6-platz-2026",
+    "req-bw-g6-struktur-2026",
+    "req-bw-g6-liegebereich-2026",
+    "req-bw-g6-mikroklima-2026",
+    "req-bw-g6-raufutter-2026",
+    "req-bw-g6-offene-traenke-2026",
+    "req-bw-g6-fressplatzverhaeltnis-2026",
+    "req-bw-g6-thermoregulation-2026",
+    "req-bw-g6-bestandsverzeichnis-2026",
+    "req-bw-g6-einstallgewicht-2026",
+    "req-bw-g6-ausstallgewicht-2026",
+    "req-bw-g6-erstbeantragung-2026",
+    "req-bw-g6-belege-auszahlung-2026",
+    "req-bw-g6-faq-offene-wasserflaeche-2026",
+    "req-bw-g6-faq-raufutter-2026",
+    "req-bw-g6-faq-einstreu-2026",
+    "req-bw-g6-faq-einstallgewicht-2026",
+    "req-bw-a2-common-official-overview-2026",
+    "req-bw-a2-common-approval-2026",
+    "req-bw-a2-common-active-farmer-2026",
+    "req-bw-a2-common-public-share-2026",
+    "req-bw-a2-common-eu-office-2026",
+    "req-bw-g1-1-common-g-branch-2026",
+    "req-bw-c3-common-animal-location-2026",
+    "req-bw-a2-common-sewage-2026",
+    "req-bw-g2-1-common-g-min-area-2026",
+    "req-bw-a2-common-minimum-payment-2026",
+    "req-bw-a2-common-combinations-2026",
+    "req-bw-a2-common-producer-organisation-2026",
+    "req-bw-a2-common-national-standards-2026",
+    "req-bw-a2-common-transfer-2026",
+    "req-bw-a2-common-force-majeure-2026",
+    "req-bw-g1-1-common-g-one-year-2026",
+    "req-bw-g2-1-common-g-initial-placement-2026",
+    "req-bw-a2-common-retention-2026",
+    "req-bw-g2-1-common-g-separate-pens-2026"
+  ],
+  "title_source_refs": [
+    "a-bw-2026-d16347e1cec5b485"
+  ],
+  "code_source_refs": [
+    "a-bw-2026-d16347e1cec5b485"
+  ],
+  "summary_source_refs": [
+    "a-bw-2026-d16347e1cec5b485"
+  ],
+  "status": "recorded",
+  "animal_types": [
+    "pig"
+  ],
+  "animal_labels": [
+    "Schwein"
+  ],
+  "animal_source_refs": {
+    "pig": [
+      "a-bw-2026-d16347e1cec5b485"
+    ]
+  },
+  "record_scope": "measure"
+}

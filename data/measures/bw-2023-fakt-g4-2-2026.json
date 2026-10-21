@@ -1,0 +1,101 @@
+{
+  "id": "bw-2023-fakt-g4-2-2026",
+  "version": "0.10",
+  "region": "BW",
+  "period_id": "p2023",
+  "edition": "FAKT II, Antragsjahr 2026; GA Stand 01.06.2026",
+  "program": "FAKT II",
+  "code": "G4.2",
+  "title": "Tiergerechte Haltung von Legehennen von Zweinutzungshuhnrassen",
+  "family_id": "bw-fakt-g4-2",
+  "summary": "Tiergerechte Haltung von Legehennen von Zweinutzungshuhnrassen mit verbindlichen Haltungs-, Platz- und Beschäftigungsvorgaben.",
+  "payments": [
+    {
+      "id": "pay-bw-g4-2-praemie-2026",
+      "label": "Ausgleichsleistung",
+      "amount": 8,
+      "currency": "EUR",
+      "unit": "head",
+      "basis": "animal",
+      "period": "year",
+      "kind": "base",
+      "source_refs": [
+        "a-bw-2026-432036808966d301"
+      ],
+      "conditions": "Je förderfähige Legehenne und Jahr, frühestens ab 21. Lebenswoche."
+    }
+  ],
+  "source_documents": [
+    "doc-supp-bw-ga-2026",
+    "doc-supp-bw-fakt-zweinutzung-2026",
+    "doc-supp-bw-fakt-codes-2026"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Haltungsauflagen, artspezifische Prämienbasis und zugelassene Zuchtlinien werden getrennt erfasst. Kaltscharrraum-Ausnahmen für Mobilställe begründen keine Befreiung von allen übrigen Auflagen.",
+    "Erfasst ist die FAKT-II-Regelungsfassung für das Antragsjahr 2026. Strukturierte Fakten sind eine quellengebundene Forschungsabbildung; nicht jede administrative Rechtsfolge ist maschinell formalisiert."
+  ],
+  "requirement_ids": [
+    "req-bw-g4-2-foerdergegenstand-2026",
+    "req-bw-g4-2-mindestbestand-2026",
+    "req-bw-g4-2-antragsanlagen-2026",
+    "req-bw-g4-2-legehennen-rasse-2026",
+    "req-bw-g4-2-mindestalter-2026",
+    "req-bw-g4-2-stallbesatz-2026",
+    "req-bw-g4-2-kaltscharrraum-2026",
+    "req-bw-g4-2-mobilstall-2026",
+    "req-bw-g4-2-einstreu-2026",
+    "req-bw-g4-2-picksteine-2026",
+    "req-bw-g4-2-sitzstangen-2026",
+    "req-bw-g4-2-staubbad-2026",
+    "req-bw-g4-2-gruenauslauf-2026",
+    "req-bw-g4-2-rampen-2026",
+    "req-bw-g4-2-bestandsverzeichnis-2026",
+    "req-bw-g4-2-formular-bestandsverzeichnis-2026",
+    "req-bw-g4-2-belege-auszahlung-2026",
+    "req-bw-g4-2-rassen-einzelfall-2026",
+    "req-bw-g4-2-rassenliste-2026",
+    "req-bw-g4-2-nichtanerkannt-rassen-2026",
+    "req-bw-g4-2-bovan-2026",
+    "req-bw-a2-common-official-overview-2026",
+    "req-bw-a2-common-approval-2026",
+    "req-bw-a2-common-active-farmer-2026",
+    "req-bw-a2-common-public-share-2026",
+    "req-bw-a2-common-eu-office-2026",
+    "req-bw-g1-1-common-g-branch-2026",
+    "req-bw-c3-common-animal-location-2026",
+    "req-bw-a2-common-sewage-2026",
+    "req-bw-g2-1-common-g-min-area-2026",
+    "req-bw-a2-common-minimum-payment-2026",
+    "req-bw-a2-common-combinations-2026",
+    "req-bw-a2-common-producer-organisation-2026",
+    "req-bw-a2-common-national-standards-2026",
+    "req-bw-a2-common-transfer-2026",
+    "req-bw-a2-common-force-majeure-2026",
+    "req-bw-g1-1-common-g-one-year-2026",
+    "req-bw-g4-2-common-g-year-average-2026",
+    "req-bw-a2-common-retention-2026"
+  ],
+  "title_source_refs": [
+    "a-bw-2026-c8f59f4cc9a9ece6"
+  ],
+  "code_source_refs": [
+    "a-bw-2026-c8f59f4cc9a9ece6"
+  ],
+  "summary_source_refs": [
+    "a-bw-2026-c8f59f4cc9a9ece6"
+  ],
+  "status": "recorded",
+  "animal_types": [
+    "chicken"
+  ],
+  "animal_labels": [
+    "Huhn"
+  ],
+  "animal_source_refs": {
+    "chicken": [
+      "a-bw-2026-c8f59f4cc9a9ece6"
+    ]
+  },
+  "record_scope": "measure"
+}

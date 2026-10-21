@@ -1,0 +1,95 @@
+{
+  "id": "bw-2023-fakt-g1-2-2026",
+  "version": "0.10",
+  "region": "BW",
+  "period_id": "p2023",
+  "edition": "FAKT II, Antragsjahr 2026; GA Stand 01.06.2026",
+  "program": "FAKT II",
+  "code": "G1.2",
+  "title": "Sommerweideprämie – Weibliche Nachzuchtrinder einer Milchrasse ab einem Jahr",
+  "family_id": "bw-fakt-g1-2",
+  "summary": "Täglicher Sommerweidegang der beantragten weiblichen Nachzuchtrinder einer Milchrasse ab einem Jahr vom 1. Juni bis 30. September mit mindestens 0,15 ha Weide je beantragter RGV.",
+  "payments": [
+    {
+      "id": "pay-bw-g1-2-praemie-2026",
+      "label": "Ausgleichsleistung",
+      "amount": 50,
+      "currency": "EUR",
+      "unit": "gv",
+      "basis": "livestock_unit",
+      "period": "year",
+      "kind": "base",
+      "source_refs": [
+        "a-bw-2026-91553aaa57bbf51d"
+      ],
+      "conditions": "Je förderfähige GV der beantragten Weidegruppe; Mindestweidefläche wird in RGV bemessen."
+    }
+  ],
+  "source_documents": [
+    "doc-supp-bw-ga-2026",
+    "doc-supp-bw-fakt-brochure-2026",
+    "doc-supp-bw-fakt-codes-2026"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "G1.1 und G1.2 sind ausdrücklich getrennte Weidegruppen. Die Tabelle der förderfähigen Milchrassen ist eine Zulassungsliste; sie begründet keine Erhaltungszucht für sämtliche aufgeführten Rassen.",
+    "Erfasst ist die FAKT-II-Regelungsfassung für das Antragsjahr 2026. Strukturierte Fakten sind eine quellengebundene Forschungsabbildung; nicht jede administrative Rechtsfolge ist maschinell formalisiert."
+  ],
+  "requirement_ids": [
+    "req-bw-g1-2-foerdergegenstand-2026",
+    "req-bw-g1-2-mindestalter-2026",
+    "req-bw-g1-2-milchrassen-2026",
+    "req-bw-g1-2-milcherzeugungsnachweis-2026",
+    "req-bw-g1-2-weidezeitraum-2026",
+    "req-bw-g1-2-weideflaeche-2026",
+    "req-bw-g1-2-weideteilnahme-2026",
+    "req-bw-g1-2-weidetagebuch-2026",
+    "req-bw-g1-2-weidetagebuch-einreichung-2026",
+    "req-bw-g1-2-traenke-2026",
+    "req-bw-g1-2-weidezustand-2026",
+    "req-bw-g1-2-stalltraenke-ausnahme-2026",
+    "req-bw-g1-2-weideflaechen-anrechnung-2026",
+    "req-bw-g1-2-nichtcodierte-flaechen-2026",
+    "req-bw-a2-common-official-overview-2026",
+    "req-bw-a2-common-approval-2026",
+    "req-bw-a2-common-active-farmer-2026",
+    "req-bw-a2-common-public-share-2026",
+    "req-bw-a2-common-eu-office-2026",
+    "req-bw-g1-1-common-g-branch-2026",
+    "req-bw-a2-common-sewage-2026",
+    "req-bw-a2-common-minimum-payment-2026",
+    "req-bw-a2-common-combinations-2026",
+    "req-bw-a2-common-producer-organisation-2026",
+    "req-bw-a2-common-national-standards-2026",
+    "req-bw-a2-common-transfer-2026",
+    "req-bw-a2-common-force-majeure-2026",
+    "req-bw-g1-1-common-g-one-year-2026",
+    "req-bw-a2-common-retention-2026"
+  ],
+  "title_source_refs": [
+    "a-bw-2026-443ba21a0eac43b6",
+    "a-bw-2026-3091c6ead6f6cf0b"
+  ],
+  "code_source_refs": [
+    "a-bw-2026-443ba21a0eac43b6",
+    "a-bw-2026-3091c6ead6f6cf0b"
+  ],
+  "summary_source_refs": [
+    "a-bw-2026-443ba21a0eac43b6",
+    "a-bw-2026-3091c6ead6f6cf0b"
+  ],
+  "status": "recorded",
+  "animal_types": [
+    "cattle"
+  ],
+  "animal_labels": [
+    "Rind"
+  ],
+  "animal_source_refs": {
+    "cattle": [
+      "a-bw-2026-443ba21a0eac43b6",
+      "a-bw-2026-3091c6ead6f6cf0b"
+    ]
+  },
+  "record_scope": "measure"
+}

@@ -142,6 +142,7 @@ ANIMALS = [
     {'id': 'tench', 'label': 'Schleie', 'aliases': ['Schleie', 'Schleien'], 'parents': ['fish']},
     {'id': 'bee', 'label': 'Biene', 'aliases': ['Biene', 'Bienen'], 'parents': []},
     {'id': 'pig', 'label': 'Schwein', 'aliases': ['Schwein', 'Schweine'], 'parents': []},
+    {'id': 'chicken', 'label': 'Huhn', 'aliases': ['Huhn', 'Hühner', 'Huehner', 'chickens'], 'parents': []},
 ]
 
 UNITS = {
@@ -161,10 +162,15 @@ UNITS = {
     'kg_P2O5/ha/year': 'kg P₂O₅/ha/Jahr', 'kg_N/ha/year': 'kg N/ha/Jahr',
     'kg_N/year': 'kg N/Jahr', 'EUR/year': '€/Jahr', 'EUR/ha/year': '€/ha/Jahr',
     'EUR/ha': '€/ha', 'EUR/m2': '€/m²', 'EUR/tree': '€/Baum',
-    'month_day': 'Kalendertag (ohne Jahr)',
+    'month_day': 'Kalendertag (ohne Jahr)', 'species': 'Arten',
+    # FAKT II 2026 uses these distinct denominators in animal-welfare rules.
+    # They are source units, not aliases or automatic reciprocal conversions.
+    'm2/head': 'm²/Tier', 'ha/rgv': 'ha/RGV', 'kg/m2': 'kg/m²',
+    'head/m2': 'Tiere/m²', 'g/day': 'g/Tag', 'degree': '°',
+    'm/1000head': 'm/1000 Tiere', '100_head': '100 Tiere',
 }
 UNIT_ALIASES = {
-    'head': ['animal'], 'gv': ['GV', 'GVE', 'gve'], 'rgv': ['RGV', 'RGVE', 'rgve'],
+    'head': ['animal'], '100_head': ['100 head'], 'gv': ['GV', 'GVE', 'gve'], 'rgv': ['RGV', 'RGVE', 'rgve'],
     'gv/ha': ['GV/ha', 'GVE/ha', 'gve/ha'],
     'rgv/ha': ['RGV/ha', 'RGVE/ha', 'rgve/ha'],
     'm2': ['m²'], 'm3': ['m³'], 'percent': ['%'], 'EUR': ['€'],

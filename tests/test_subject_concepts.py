@@ -74,6 +74,34 @@ class SubjectConceptTests(unittest.TestCase):
         row['role'] = 'material'
         self.assertTrue(any('invalid concept role' in e for e in validate_subject_model(data)))
 
+    def test_animal_welfare_units_keep_denominators_and_angles_distinct(self):
+        data = self.vocabulary_data()
+        units = {row['id']: row for row in data['vocabularies']['filter_vocabulary']['units']}
+        expected = {'m2/head': 'm²/Tier', 'ha/rgv': 'ha/RGV', 'kg/m2': 'kg/m²',
+                    'head/m2': 'Tiere/m²', 'g/day': 'g/Tag', 'degree': '°',
+                    'm/1000head': 'm/1000 Tiere', '100_head': '100 Tiere'}
+        for unit, label in expected.items():
+            self.assertEqual(units[unit]['label'], label)
+        for first, second in [('ha/rgv', 'rgv/ha'), ('m2/head', 'head/m2'),
+                              ('kg/m2', 'kg/ha'), ('degree', 'percent')]:
+            self.assertNotIn(second, units[first]['aliases'])
+            self.assertNotIn(first, units[second]['aliases'])
+        self.assertEqual(validate_subject_model(data), [])
+
+    def test_hundred_head_payment_unit_and_chicken_do_not_alias_broader_terms(self):
+        vocabulary = filter_vocabulary()
+        units = {row['id']: row for row in vocabulary['units']}
+        self.assertEqual(units['100_head']['aliases'], ['100 head'])
+        self.assertNotIn('100_head', units['head']['aliases'])
+        self.assertEqual(units['species']['label'], 'Arten')
+        self.assertEqual(units['species']['aliases'], [])
+        self.assertNotIn('species', units['crop_species']['aliases'])
+        chicken = next(row for row in vocabulary['animals'] if row['id'] == 'chicken')
+        self.assertIn('Hühner', chicken['aliases'])
+        self.assertIn('Huehner', chicken['aliases'])
+        self.assertNotIn('Geflügel', chicken['aliases'])
+        self.assertEqual(chicken['parents'], [])
+
     def test_parent_edges_are_explicit_directional_and_cycle_checked(self):
         data = self.vocabulary_data()
         rows = {x['id']: x for x in data['vocabularies']['subject_model']['materials']}

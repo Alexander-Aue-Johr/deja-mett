@@ -8,3 +8,6 @@
 /tools/taxonomy_sources/eurostat_animals/*.tsv linguist-vendored=true
 /tools/taxonomy_sources/eurostat_animals/*.html linguist-vendored=true
 /tools/taxonomy_sources/eurostat_animals/eionet.csv linguist-vendored=true
+
+# PDF source documents are binary, including PDFs with long ASCII streams.
+*.pdf binary

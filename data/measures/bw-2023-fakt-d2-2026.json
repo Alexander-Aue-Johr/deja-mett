@@ -1,0 +1,195 @@
+{
+  "id": "bw-2023-fakt-d2-2026",
+  "version": "0.10",
+  "region": "BW",
+  "period_id": "p2023",
+  "edition": "FAKT II, Antragsjahr 2026; GA Stand 01.06.2026",
+  "program": "FAKT II",
+  "code": "D2",
+  "title": "Ökologischer Landbau – Einführung, Beibehaltung und Transaktionskosten",
+  "family_id": "bw-fakt-d2",
+  "summary": "Ökologischer Landbau – Einführung, Beibehaltung und Transaktionskosten",
+  "payments": [
+    {
+      "id": "pay-bw-d2-introduction-acker-gr-nland-2026",
+      "label": "Einführung · Acker/Grünland",
+      "amount": 430,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-bw-2026-13135861b070507e"
+      ],
+      "conditions": "Einführung höchstens die ersten zwei Jahre der erstmaligen Umstellung."
+    },
+    {
+      "id": "pay-bw-d2-introduction-gartenbaufl-chen-2026",
+      "label": "Einführung · Gartenbauflächen",
+      "amount": 950,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-bw-2026-13135861b070507e"
+      ],
+      "conditions": "Einführung höchstens die ersten zwei Jahre der erstmaligen Umstellung."
+    },
+    {
+      "id": "pay-bw-d2-introduction-dauerkulturen-2026",
+      "label": "Einführung · Dauerkulturen",
+      "amount": 1450,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-bw-2026-13135861b070507e"
+      ],
+      "conditions": "Einführung höchstens die ersten zwei Jahre der erstmaligen Umstellung."
+    },
+    {
+      "id": "pay-bw-d2-maintenance-acker-gr-nland-2026",
+      "label": "Beibehaltung · Acker/Grünland",
+      "amount": 240,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-bw-2026-2119ba58d9a9cea8"
+      ],
+      "conditions": "Beibehaltung nach EU-Öko-Verordnung."
+    },
+    {
+      "id": "pay-bw-d2-maintenance-gartenbaufl-chen-2026",
+      "label": "Beibehaltung · Gartenbauflächen",
+      "amount": 680,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-bw-2026-2119ba58d9a9cea8"
+      ],
+      "conditions": "Beibehaltung nach EU-Öko-Verordnung."
+    },
+    {
+      "id": "pay-bw-d2-maintenance-dauerkulturen-2026",
+      "label": "Beibehaltung · Dauerkulturen",
+      "amount": 1000,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-bw-2026-2119ba58d9a9cea8"
+      ],
+      "conditions": "Beibehaltung nach EU-Öko-Verordnung."
+    },
+    {
+      "id": "pay-bw-d2-transaction-2026",
+      "label": "Ausgleich Transaktionskosten",
+      "amount": 40,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "supplement",
+      "source_refs": [
+        "a-bw-2026-8fe93c628b129be4"
+      ],
+      "conditions": "Höchstens 600 Euro je Betrieb und Jahr; keine entsprechende Förderung im anderen Sitzland."
+    },
+    {
+      "id": "pay-bw-d2-or4-beibehaltung-2026",
+      "label": "Grünland: Beibehaltung bei Kombination mit ÖR 4",
+      "amount": 190,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-bw-2026-b37a5a873ea90712"
+      ],
+      "conditions": "Abgesenkter D2-Satz für Grünland mit gleichzeitiger ÖR-4-Förderung. Ersetzt den entsprechenden regulären D2-Satz; keine zusätzliche Zahlung."
+    },
+    {
+      "id": "pay-bw-d2-or4-einf-hrung-2026",
+      "label": "Grünland: Einführung bei Kombination mit ÖR 4",
+      "amount": 380,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-bw-2026-b37a5a873ea90712"
+      ],
+      "conditions": "Abgesenkter D2-Satz für Grünland mit gleichzeitiger ÖR-4-Förderung. Ersetzt den entsprechenden regulären D2-Satz; keine zusätzliche Zahlung."
+    }
+  ],
+  "source_documents": [
+    "doc-supp-bw-ga-2026",
+    "doc-supp-bw-fakt-codes-2026",
+    "doc-supp-bw-fakt-combinations-2026"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Einführung, Beibehaltung und Transaktionskosten bleiben Varianten des offiziellen Codes D2.",
+    "Aquakultur und Bienenhaltung sind von der gesamtbetrieblichen Ökovorgabe ausgenommen; daraus entsteht kein positiver Fisch- oder Bienenhaltungsbezug.",
+    "Fassungsspezifische Nutzcodeausschlüsse bleiben auffindbar; die historischen 2024-GLÖZ8-Ausnahmen der Broschüre werden nicht nach 2026 übertragen.",
+    "Erfasst ist die FAKT-II-Regelungsfassung für das Antragsjahr 2026. Strukturierte Fakten sind eine quellengebundene Forschungsabbildung; nicht jede administrative Rechtsfolge ist maschinell formalisiert."
+  ],
+  "requirement_ids": [
+    "req-bw-d2-organic-2026",
+    "req-bw-d2-control-contract-2026",
+    "req-bw-d2-introduction-2026",
+    "req-bw-d2-proof-2026",
+    "req-bw-d2-continuity-2026",
+    "req-bw-d2-nc-exclusions-2026",
+    "req-bw-d2-fallow-2026",
+    "req-bw-d2-payment-acker-gr-nland-2026",
+    "req-bw-d2-payment-gartenbaufl-chen-2026",
+    "req-bw-d2-payment-dauerkulturen-2026",
+    "req-bw-d2-transaction-costs-2026",
+    "req-bw-d2-transaction-cap-2026",
+    "req-bw-a2-common-official-overview-2026",
+    "req-bw-a2-common-approval-2026",
+    "req-bw-a2-common-active-farmer-2026",
+    "req-bw-a2-common-public-share-2026",
+    "req-bw-a2-common-eu-office-2026",
+    "req-bw-a2-common-sewage-2026",
+    "req-bw-a2-common-minimum-payment-2026",
+    "req-bw-a2-common-bw-land-2026",
+    "req-bw-a2-common-code-and-maincrop-2026",
+    "req-bw-a2-common-compensation-2026",
+    "req-bw-a2-common-combinations-2026",
+    "req-bw-a2-common-producer-organisation-2026",
+    "req-bw-a2-common-national-standards-2026",
+    "req-bw-a2-common-transfer-2026",
+    "req-bw-a2-common-force-majeure-2026",
+    "req-bw-a2-common-multi-commitments-2026",
+    "req-bw-a2-common-annual-request-2026",
+    "req-bw-a2-common-retention-2026"
+  ],
+  "title_source_refs": [
+    "a-bw-2026-3b4fa4d09ffc285c"
+  ],
+  "code_source_refs": [
+    "a-bw-2026-3b4fa4d09ffc285c"
+  ],
+  "summary_source_refs": [
+    "a-bw-2026-3b4fa4d09ffc285c"
+  ],
+  "status": "recorded",
+  "record_scope": "measure"
+}

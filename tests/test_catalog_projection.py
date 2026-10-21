@@ -184,8 +184,8 @@ class CurrentStatisticsTests(unittest.TestCase):
         self.assertEqual((2, 1), (current['jrc_csp_assigned_measures'], current['jrc_csp_unresolved_measures']))
         project_catalog_stats(data)
         self.assertEqual(3, data['stats']['annotations'])
-        self.assertEqual(3432, data['stats']['normalized_subject_facts'])
-        self.assertEqual({'grouped': 7}, data['stats']['subject_model_statuses'])
+        self.assertEqual(0, data['stats']['normalized_subject_facts'], 'Stale authored counts cannot survive a rebuild')
+        self.assertEqual({}, data['stats']['subject_model_statuses'])
 
         data['annotations'].append({'id': 'a3', 'boxes': [[8, 0, 9, 1]]})
         data['measures'][0]['requirement_ids'].append('r2')
@@ -202,13 +202,34 @@ class CurrentStatisticsTests(unittest.TestCase):
         self.assertEqual(2, data['stats']['classification_source_facts'], 'Fact identity includes its original requirement')
         self.assertEqual(5, data['stats']['classification_measure_links'])
         self.assertEqual((3, 0), (data['stats']['jrc_csp_assigned_measures'], data['stats']['jrc_csp_unresolved_measures']))
-        self.assertEqual({'grouped': 7}, data['stats']['subject_model_statuses'])
+        self.assertEqual({}, data['stats']['subject_model_statuses'])
 
     def test_derived_current_statistics_have_no_second_canonical_copy(self):
         metadata = json.loads((Path(__file__).resolve().parents[1] / 'data/metadata.json').read_text(encoding='utf-8'))
         self.assertFalse(set(current_catalog_stats({})) & metadata['stats'].keys())
-        self.assertIn('normalized_subject_facts', metadata['stats'])
-        self.assertIn('subject_model_statuses', metadata['stats'])
+        self.assertIn('v10_reviewed_requirements', metadata['stats'])
+
+    def test_new_state_refreshes_totals_without_counting_retired_facts(self):
+        data = {'stats': {'measure_records': 458, 'structured_facts': 3480},
+                'measures': [{'id': 'old', 'region': 'BY', 'status': 'recorded'},
+                             {'id': 'new', 'region': 'BW', 'status': 'recorded'},
+                             {'id': 'pending', 'status': 'placeholder'}],
+                'requirements': [
+                    {'id': 'own', 'review': {'status': 'reviewed_structured'},
+                     'structured': {'facts': [{'id': 'f', 'subject': {'label': 'Düngung',
+                         'normalized': {'topic': 'fertilisation', 'status': 'decomposed'}}}],
+                                    'rules': [{'id': 'rule'}]}},
+                    {'id': 'context', 'role': 'source_context'},
+                    {'id': 'retired', 'lifecycle': {'status': 'superseded'},
+                     'structured': {'facts': [{'id': 'old-fact'}]}}]}
+        project_catalog_stats(data)
+        stats = data['stats']
+        self.assertEqual((3, 2), (stats['measure_records'], stats['live_records']))
+        self.assertEqual((3, 2), (stats['unique_requirements'], stats['active_requirements']))
+        self.assertEqual((1, 1), (stats['structured_facts'], stats['structured_rules']))
+        self.assertEqual((1, 1), (stats['source_context_records'], stats['substantive_requirement_records']))
+        self.assertEqual(1, stats['normalized_subject_facts'])
+        self.assertEqual({'decomposed': 1}, stats['subject_model_statuses'])
 
 
 if __name__ == '__main__':

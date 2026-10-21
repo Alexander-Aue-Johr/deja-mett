@@ -1,0 +1,86 @@
+{
+  "id": "bw-2023-fakt-e5-2026",
+  "version": "0.10",
+  "region": "BW",
+  "period_id": "p2023",
+  "edition": "FAKT II, Antragsjahr 2026; GA Stand 01.06.2026",
+  "program": "FAKT II",
+  "code": "E5",
+  "title": "Nützlingseinsatz im Gewächshaus oder Folientunnel",
+  "family_id": "bw-fakt-e5",
+  "summary": "Nützlingseinsatz im Gewächshaus oder Folientunnel",
+  "payments": [
+    {
+      "id": "pay-bw-e5-base-2026",
+      "label": "Nützlingseinsatz unter Glas/Folie",
+      "amount": 2700,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "source_refs": [
+        "a-bw-2026-0e6d5b42fea84d3b"
+      ]
+    },
+    {
+      "id": "pay-bw-e5-with-d2-2026",
+      "label": "Fördersatz bei Kombination mit D2",
+      "amount": 2500,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-bw-2026-91783630f2e1c7b4"
+      ],
+      "conditions": "Anstelle des Grundsatzes bei gleichzeitiger D2-Förderung auf derselben Fläche."
+    }
+  ],
+  "source_documents": [
+    "doc-supp-bw-ga-2026",
+    "doc-supp-bw-fakt-codes-2026",
+    "doc-supp-bw-fakt-combinations-2026"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Erfasst ist die FAKT-II-Regelungsfassung für das Antragsjahr 2026. Strukturierte Fakten sind eine quellengebundene Forschungsabbildung; nicht jede administrative Rechtsfolge ist maschinell formalisiert."
+  ],
+  "requirement_ids": [
+    "req-bw-e5-horticulture-2026",
+    "req-bw-e5-beneficials-2026",
+    "req-bw-e5-insecticide-exception-2026",
+    "req-bw-e5-main-crop-condition-2026",
+    "req-bw-e5-purchase-proof-2026",
+    "req-bw-a2-common-official-overview-2026",
+    "req-bw-a2-common-approval-2026",
+    "req-bw-a2-common-active-farmer-2026",
+    "req-bw-a2-common-public-share-2026",
+    "req-bw-a2-common-eu-office-2026",
+    "req-bw-a2-common-sewage-2026",
+    "req-bw-a2-common-minimum-payment-2026",
+    "req-bw-a2-common-bw-land-2026",
+    "req-bw-a2-common-code-and-maincrop-2026",
+    "req-bw-a2-common-compensation-2026",
+    "req-bw-a2-common-combinations-2026",
+    "req-bw-a2-common-producer-organisation-2026",
+    "req-bw-a2-common-national-standards-2026",
+    "req-bw-a2-common-transfer-2026",
+    "req-bw-a2-common-force-majeure-2026",
+    "req-bw-a2-common-multi-commitments-2026",
+    "req-bw-a2-common-annual-request-2026",
+    "req-bw-a2-common-retention-2026"
+  ],
+  "title_source_refs": [
+    "a-bw-2026-8aa77a69c0718105"
+  ],
+  "code_source_refs": [
+    "a-bw-2026-8aa77a69c0718105"
+  ],
+  "summary_source_refs": [
+    "a-bw-2026-8aa77a69c0718105"
+  ],
+  "status": "recorded",
+  "record_scope": "measure"
+}

@@ -1,0 +1,71 @@
+{
+  "id": "bw-2023-fakt-f4-2026",
+  "version": "0.10",
+  "region": "BW",
+  "period_id": "p2023",
+  "edition": "FAKT II, Antragsjahr 2026; GA Stand 01.06.2026",
+  "program": "FAKT II",
+  "code": "F4",
+  "title": "Reduzierte Bodenbearbeitung mit Strip-Till-Verfahren",
+  "family_id": "bw-fakt-f4",
+  "summary": "Reduzierte Bodenbearbeitung mit Strip-Till-Verfahren",
+  "payments": [
+    {
+      "id": "pay-bw-f4-base-2026",
+      "label": "Strip-Till-Verfahren",
+      "amount": 100,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "source_refs": [
+        "a-bw-2026-408cdbc7ba00a05f"
+      ]
+    }
+  ],
+  "source_documents": [
+    "doc-supp-bw-ga-2026",
+    "doc-supp-bw-fakt-codes-2026"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Erfasst ist die FAKT-II-Regelungsfassung für das Antragsjahr 2026. Strukturierte Fakten sind eine quellengebundene Forschungsabbildung; nicht jede administrative Rechtsfolge ist maschinell formalisiert."
+  ],
+  "requirement_ids": [
+    "req-bw-f4-strip-till-2026",
+    "req-bw-f4-geometry-2026",
+    "req-bw-f4-process-alternatives-2026",
+    "req-bw-f4-retain-residues-2026",
+    "req-bw-f4-implementation-proof-2026",
+    "req-bw-a2-common-official-overview-2026",
+    "req-bw-a2-common-approval-2026",
+    "req-bw-a2-common-active-farmer-2026",
+    "req-bw-a2-common-public-share-2026",
+    "req-bw-a2-common-eu-office-2026",
+    "req-bw-a2-common-sewage-2026",
+    "req-bw-a2-common-minimum-payment-2026",
+    "req-bw-a2-common-bw-land-2026",
+    "req-bw-a2-common-code-and-maincrop-2026",
+    "req-bw-a2-common-compensation-2026",
+    "req-bw-a2-common-combinations-2026",
+    "req-bw-a2-common-producer-organisation-2026",
+    "req-bw-a2-common-national-standards-2026",
+    "req-bw-a2-common-transfer-2026",
+    "req-bw-a2-common-force-majeure-2026",
+    "req-bw-a2-common-multi-commitments-2026",
+    "req-bw-a2-common-annual-request-2026",
+    "req-bw-a2-common-retention-2026"
+  ],
+  "title_source_refs": [
+    "a-bw-2026-d16fbec94815a05e"
+  ],
+  "code_source_refs": [
+    "a-bw-2026-d16fbec94815a05e"
+  ],
+  "summary_source_refs": [
+    "a-bw-2026-d16fbec94815a05e"
+  ],
+  "status": "recorded",
+  "record_scope": "measure"
+}

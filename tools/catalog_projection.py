@@ -192,7 +192,13 @@ def current_catalog_stats(data):
     annotations = data.get('annotations', [])
     active_annotations = [a for a in annotations if _active(a) and not a.get('historical_only')]
     measures = data.get('measures', [])
-    requirements = {r['id'] for r in data.get('requirements', []) if _active(r)}
+    all_requirements = data.get('requirements', [])
+    active_requirements = [r for r in all_requirements if _active(r)]
+    requirements = {r['id'] for r in active_requirements}
+    facts = [f for r in active_requirements for f in r.get('structured', {}).get('facts', [])]
+    facets = [c for r in active_requirements for c in r.get('constraints', [])]
+    subjects = [f.get('subject', {}).get('normalized') for f in facts]
+    subjects = [s for s in subjects if isinstance(s, dict)]
     links = {(m['id'], rid) for m in measures for rid in m.get('requirement_ids', [])
              if rid in requirements}
     applicability = data.get('requirement_applicability', {})
@@ -205,6 +211,24 @@ def current_catalog_stats(data):
     csp_assigned = sum(any(c.get('scheme') == 'jrc_csp' and c.get('class_ids')
                            for c in m.get('classifications', [])) for m in measures)
     return {
+        'measure_records': len(measures),
+        'live_records': sum(_active(m) and m.get('status') != 'placeholder' for m in measures),
+        'unique_requirements': len(all_requirements),
+        'active_requirements': len(active_requirements),
+        'structured_requirements': sum(bool(r.get('structured', {}).get('facts')) for r in active_requirements),
+        'structured_facts': len(facts),
+        'structured_rules': sum(len(r.get('structured', {}).get('rules', [])) for r in active_requirements),
+        'requirements_with_filter_facets': sum(bool(r.get('constraints')) for r in active_requirements),
+        'filter_facets': len(facets),
+        'source_context_records': sum(r.get('role') == 'source_context' for r in active_requirements),
+        'substantive_requirement_records': sum(r.get('role') != 'source_context' for r in active_requirements),
+        'review_statuses': dict(sorted(Counter(r.get('review', {}).get('status', 'unreviewed') for r in active_requirements).items())),
+        'record_scopes': dict(sorted(Counter(m.get('record_scope', 'measure') for m in measures).items())),
+        'normalized_subject_facts': len(subjects),
+        'normalized_subject_facets': sum(isinstance(c.get('subject_model'), dict) for c in facets),
+        'original_subject_labels': len({f.get('subject', {}).get('label') for f in facts if f.get('subject', {}).get('label')}),
+        'subject_topic_groups': len({s['topic'] for s in subjects if s.get('topic')}),
+        'subject_model_statuses': dict(sorted(Counter(s.get('status', 'unresolved') for s in subjects).items())),
         'annotations': len(annotations),
         'active_annotations': len(active_annotations),
         'annotation_text_boxes': sum(len(a.get('boxes', [])) for a in annotations),

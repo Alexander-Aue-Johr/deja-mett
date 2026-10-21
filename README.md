@@ -1,7 +1,8 @@
 # Deja METT
 
 Lokales Dashboard für Agrarumwelt-, Klima- und Vertragsnaturschutzmaßnahmen aus
-Bayern und Nordrhein-Westfalen. Der Katalog enthält bearbeitbare JSON-Daten,
+mehreren Bundesländern. Die Bundesländerübersicht zeigt den tatsächlich erfassten
+Bestand. Der Katalog enthält bearbeitbare JSON-Daten,
 Quellenverweise auf Original-PDFs und einen offline nutzbaren PDF-Viewer.
 
 Die Ausgangsauswahl umfasst 18 Maßnahmen-PDFs mit zusammen 306 physischen
@@ -11,6 +12,11 @@ stehen in `data/classification_review.json`; der Build berechnet daraus die
 Abdeckung je Dokument und Maßnahmenfassung. Gespeicherter Textauszug und neue
 Original-PDF-Prüfung bleiben dabei getrennt. Der reguläre Build kontrolliert das
 Vorhandensein der Originale, `--verify-pdfs` zusätzlich ihre SHA-256-Prüfsummen.
+
+Baden-Württemberg ist mit **FAKT II, Antragsjahr 2026** erfasst: 63 Datensätze
+einschließlich der C3-Sammelposition und ihrer 22 Rassevarianten. Umfang,
+Originalfassungen und verbleibende Detailfragen erklärt
+[Baden-Württemberg: FAKT II 2026](docs/BADEN_WUERTTEMBERG_FAKT_2026.md).
 
 ## Starten
 
@@ -63,8 +69,16 @@ Unter **Daten & Methodik → Begriffe & Abfrageabdeckung** stehen Definitionen u
 der aktuelle Zuordnungsstand einschließlich teilweise zugeordneter Bezüge und
 von der Suche ausgeschlossener Fakten. Die Originalformulierungen und Belege
 bleiben erhalten. Details: [Kontrollierte Bezüge und wissenschaftliche
-Abfragen](docs/BEZUEGE_UND_FILTER_V7.md). Die relationale Datenbankausgabe ist ein
-nachfolgender Arbeitsschritt.
+Abfragen](docs/BEZUEGE_UND_FILTER_V7.md).
+
+Unter **Erkunden → Abfragelabor** werden daraus relationale Abfragen: Eine
+Beispielfrage auswählen, fachliche Bausteine kombinieren und über **Warum dieser
+Treffer?** die passenden PDF-/JSON-Belege öffnen. Die Begriffssuche und das
+mitwachsende SQL helfen beim Einstieg. Ein eigener SQL-Modus bietet Vorschläge,
+Gruppierungen und CSV-Ergebnisse. Die SQLite-Lesekopie wird beim ersten Besuch
+lokal im Browser aufgebaut und bei geändertem Katalogstand erneuert. Es gibt
+keinen Rückimport in die kanonischen Daten; Maßnahmenfilter und Labelauswahl
+bleiben eigenständig. Details: [Abfragelabor](docs/ABFRAGELABOR.md).
 
 CAPRI, JRC, JRC-CSP und **Eurostat – Tierkategorien** sind getrennte
 Klassifikationssysteme mit einem gemeinsamen Kontextmodell pro belegter Aussage.
@@ -199,6 +213,7 @@ Die Browserprüfungen für Tierfilter, Atlas und Begriffssuche haben diese Einst
 ```sh
 node tools/check_animals_browser.mjs --url http://127.0.0.1:8765
 node tools/check_subject_concepts_browser.mjs --url http://127.0.0.1:8765
+node tools/check_query_lab_browser.mjs --url http://127.0.0.1:8765
 ```
 
 Dafür werden zusätzlich Playwright und Chromium benötigt. Optionen, Ausgaben

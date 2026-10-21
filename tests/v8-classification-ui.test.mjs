@@ -154,7 +154,7 @@ test('Code-less context searches remain visible and malformed JSON does not brea
 });
 
 test('A saved unavailable facet stays visible and removable rather than silently becoming another meaning', () => {
-  ui.set('measures', {jrc: 'jrc:G24', classFacets: {jrc: {modality: 'permission'}}});
+  ui.set('measures', {region: 'NW', jrc: 'jrc:G24', classFacets: {jrc: {modality: 'permission'}}});
   const html = ui.facets('jrc');
   assert.match(html, /type="checkbox"[^>]*value="permission" checked/);
   assert.doesNotMatch(html.match(/<input[^>]*value="permission"[^>]*>/)?.[0]||'',/disabled/);

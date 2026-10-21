@@ -1,0 +1,94 @@
+{
+  "id": "bw-2023-fakt-e15-2026",
+  "version": "0.10",
+  "region": "BW",
+  "period_id": "p2023",
+  "edition": "FAKT II, Antragsjahr 2026; GA Stand 01.06.2026",
+  "program": "FAKT II",
+  "code": "E15",
+  "title": "Extensive Biomassepflanzen: Streifenanbau aus mehrjährigen Biomassepflanzen und Wildpflanzenmischungen",
+  "family_id": "bw-fakt-e15",
+  "summary": "Extensive Biomassepflanzen: Streifenanbau aus mehrjährigen Biomassepflanzen und Wildpflanzenmischungen",
+  "payments": [
+    {
+      "id": "pay-bw-e15-base-2026",
+      "label": "Biomassestreifen mit Wildpflanzen",
+      "amount": 260,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "source_refs": [
+        "a-bw-2026-2ca65a4853f3efd7"
+      ]
+    },
+    {
+      "id": "pay-bw-e15-with-d2-2026",
+      "label": "Fördersatz bei Kombination mit D2",
+      "amount": 180,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-bw-2026-91783630f2e1c7b4"
+      ],
+      "conditions": "Anstelle des Grundsatzes bei gleichzeitiger D2-Förderung auf derselben Fläche."
+    }
+  ],
+  "source_documents": [
+    "doc-supp-bw-ga-2026",
+    "doc-supp-bw-fakt-saatgut-2026",
+    "doc-supp-bw-fakt-codes-2026",
+    "doc-supp-bw-fakt-combinations-2026"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Erfasst ist die FAKT-II-Regelungsfassung für das Antragsjahr 2026. Strukturierte Fakten sind eine quellengebundene Forschungsabbildung; nicht jede administrative Rechtsfolge ist maschinell formalisiert."
+  ],
+  "requirement_ids": [
+    "req-bw-e15-mixed-biomass-2026",
+    "req-bw-e15-eligible-crops-2026",
+    "req-bw-e15-geometry-2026",
+    "req-bw-e15-wild-management-2026",
+    "req-bw-e15-resow-2026",
+    "req-bw-e15-stagger-recommendation-2026",
+    "req-bw-e15-seed-proof-2026",
+    "req-bw-e15-approved-mixtures-2026",
+    "req-bw-e15-mixture-omissions-2026",
+    "req-bw-e15-no-self-mix-2026",
+    "req-bw-a2-common-official-overview-2026",
+    "req-bw-a2-common-approval-2026",
+    "req-bw-a2-common-active-farmer-2026",
+    "req-bw-a2-common-public-share-2026",
+    "req-bw-a2-common-eu-office-2026",
+    "req-bw-a2-common-sewage-2026",
+    "req-bw-a2-common-minimum-payment-2026",
+    "req-bw-a2-common-bw-land-2026",
+    "req-bw-a2-common-code-and-maincrop-2026",
+    "req-bw-a2-common-compensation-2026",
+    "req-bw-a2-common-combinations-2026",
+    "req-bw-a2-common-producer-organisation-2026",
+    "req-bw-a2-common-national-standards-2026",
+    "req-bw-a2-common-transfer-2026",
+    "req-bw-a2-common-force-majeure-2026",
+    "req-bw-a2-common-multi-commitments-2026",
+    "req-bw-a2-common-annual-request-2026",
+    "req-bw-a2-common-retention-2026",
+    "req-bw-e1-2-common-seed-contamination-2026",
+    "req-bw-e1-2-common-seed-quality-2026"
+  ],
+  "title_source_refs": [
+    "a-bw-2026-bf897ef9dcd6921c"
+  ],
+  "code_source_refs": [
+    "a-bw-2026-bf897ef9dcd6921c"
+  ],
+  "summary_source_refs": [
+    "a-bw-2026-bf897ef9dcd6921c"
+  ],
+  "status": "recorded",
+  "record_scope": "measure"
+}

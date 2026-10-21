@@ -18,6 +18,8 @@ const appSource=readFileSync(new URL('../web/js/app.js',import.meta.url),'utf8')
  .replace(/^import .*;\s*$/gm,'')
  .replace(/^boot\(\);\s*$/gm,'');
 const catalog=JSON.parse(readFileSync(new URL('../web/data/catalog.json',import.meta.url),'utf8'));
+const liveRegions=new Set(catalog.measures.filter(m=>!['placeholder','external'].includes(m.status)).map(m=>m.region));
+const expectedRegionIds=catalog.regions.filter(r=>liveRegions.has(r.id)).map(r=>r.id);
 const context=vm.createContext({hierarchyGlyph,TaxonomyDialog:TaxonomyDialogFixture,
  ...model,...locator,...classificationConfig,...factSegments,...taxonomyLabels,...animalModel, ...animalControls,h:model.escapeHTML,URLSearchParams,console,setTimeout,clearTimeout,
  catalogInput:catalog,
@@ -33,6 +35,7 @@ globalThis.ui={
  measureHTML(id){route={name:'measure',params:new URLSearchParams({id})};renderMeasure();return app.innerHTML;},
  detailEntries(id){return detailIndex.byMeasure.get(id)||[];},
  annotations(){return data.annotations;},
+ regionsHTML(){route={name:'regions',params:new URLSearchParams()};renderRegions();return app.innerHTML;},
 };`,context);
 const ui=context.ui;
 const listValues=items=>Array.from(items,x=>typeof x==='object'?x.value:x);
@@ -41,7 +44,7 @@ const selectHTML=(html,name)=>html.match(new RegExp(`<select[^>]*data-combo="${n
 test('Kombinationsauswahl NW zeigt ausschließlich dort vorhandene Perioden und Programme',()=>{
  ui.setCombo({region:'NW',period:'p2023',program:'KULAP'});ui.normalizeCombo();
  const f=ui.facets();
- assert.deepEqual(listValues(f.regions),['BY','NW']);
+ assert.deepEqual(listValues(f.regions),expectedRegionIds);
  assert.ok(!listValues(f.periods).includes('p2007'));
  assert.ok(f.programs.length>0);
  assert.ok(!listValues(f.programs).includes('KULAP'));
@@ -69,7 +72,7 @@ test('Eine Direktroute in ein leeres Bundesland gibt keine fremden Programme fre
  assert.match(selectHTML(html,'period'),/<select disabled/);
  assert.match(selectHTML(html,'program'),/<select disabled/);
  assert.doesNotMatch(html,/KULAP/);
- assert.deepEqual(listValues(ui.facets().regions),['BY','NW']);
+ assert.deepEqual(listValues(ui.facets().regions),expectedRegionIds);
 });
 
 test('Ein gültiges Programm bleibt bestehen, wenn die Kaskade es weiterhin zulässt',()=>{
@@ -130,5 +133,17 @@ test('Behördenfakten bleiben in unnummeriertem Quellenkontext sichtbar und exak
   assert.match(html,/class="source-context"/);assert.doesNotMatch(html,/class="req-number"/);
   assert.match(html,/Geprüft · Fakten zugeordnet/);assert.match(html,/Strukturierte Bedeutung/);
   for(const f of r.structured.facts)assert.ok(html.includes(`data-detail-anchor="${f.id}"`),f.id);
+ }
+});
+
+
+test('Bundesländerübersicht nennt genau die belegten Regionen und begrenzt die Aussage auf erfasste Fassungen',()=>{
+ const html=ui.regionsHTML(),description=html.match(/<h1>Bundesländer<\/h1><p>(.*?)<\/p>/)?.[1];
+ assert.ok(description);
+ assert.match(description,/hinterlegten Programme und Dokumentfassungen/);
+ const stated=description.match(/Erfasste Quellen: (.*?)\. Erfasst/)?.[1].split(/, | und /)||[];
+ assert.deepEqual(stated.sort(),catalog.regions.filter(r=>liveRegions.has(r.id)).map(r=>r.name).sort());
+ for(const region of catalog.regions){
+  assert.ok(html.includes('region='+region.id),`Region ${region.id} bleibt navigierbar.`);
  }
 });

@@ -1,0 +1,70 @@
+{
+  "id": "bw-2023-fakt-e12-2026",
+  "version": "0.10",
+  "region": "BW",
+  "period_id": "p2023",
+  "edition": "FAKT II, Antragsjahr 2026; GA Stand 01.06.2026",
+  "program": "FAKT II",
+  "code": "E12",
+  "title": "Fungizidverzicht im Winterweizen-, -dinkel-, -triticaleanbau bis zum Ährenschieben (EC49)",
+  "family_id": "bw-fakt-e12",
+  "summary": "Fungizidverzicht im Winterweizen-, -dinkel-, -triticaleanbau bis zum Ährenschieben (EC49)",
+  "payments": [
+    {
+      "id": "pay-bw-e12-base-2026",
+      "label": "Zeitlich begrenzter Fungizidverzicht",
+      "amount": 50,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "source_refs": [
+        "a-bw-2026-54af4081631c78ff"
+      ]
+    }
+  ],
+  "source_documents": [
+    "doc-supp-bw-ga-2026",
+    "doc-supp-bw-fakt-codes-2026"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Erfasst ist die FAKT-II-Regelungsfassung für das Antragsjahr 2026. Strukturierte Fakten sind eine quellengebundene Forschungsabbildung; nicht jede administrative Rechtsfolge ist maschinell formalisiert."
+  ],
+  "requirement_ids": [
+    "req-bw-e12-fungicide-window-2026",
+    "req-bw-e12-allowed-treatment-2026",
+    "req-bw-e12-protected-areas-2026",
+    "req-bw-e12-documentation-2026",
+    "req-bw-a2-common-official-overview-2026",
+    "req-bw-a2-common-approval-2026",
+    "req-bw-a2-common-active-farmer-2026",
+    "req-bw-a2-common-public-share-2026",
+    "req-bw-a2-common-eu-office-2026",
+    "req-bw-a2-common-sewage-2026",
+    "req-bw-a2-common-minimum-payment-2026",
+    "req-bw-a2-common-bw-land-2026",
+    "req-bw-a2-common-code-and-maincrop-2026",
+    "req-bw-a2-common-compensation-2026",
+    "req-bw-a2-common-combinations-2026",
+    "req-bw-a2-common-producer-organisation-2026",
+    "req-bw-a2-common-national-standards-2026",
+    "req-bw-a2-common-transfer-2026",
+    "req-bw-a2-common-force-majeure-2026",
+    "req-bw-a2-common-multi-commitments-2026",
+    "req-bw-a2-common-annual-request-2026",
+    "req-bw-a2-common-retention-2026"
+  ],
+  "title_source_refs": [
+    "a-bw-2026-ecdb51a7520c69c7"
+  ],
+  "code_source_refs": [
+    "a-bw-2026-ecdb51a7520c69c7"
+  ],
+  "summary_source_refs": [
+    "a-bw-2026-ecdb51a7520c69c7"
+  ],
+  "status": "recorded",
+  "record_scope": "measure"
+}

@@ -54,7 +54,10 @@ class ClassificationAssertionsV8Tests(unittest.TestCase):
         self.assertIn('GVE',next(x for x in self.vocab['jrc_csp'] if x['code']=='OPOU')['aliases'])
 
     def test_g24_finds_real_prohibitions_without_positive_reclassification(self):
-        assertions=self.assertions('jrc:G24')
+        # These three individually reviewed regressions belong to the original
+        # BY/NW corpus. A newly added state can have its own supported G24 cases.
+        assertions=[a for a in self.assertions('jrc:G24')
+                    if any(self.measure_map[mid]['region'] in {'BY','NW'} for mid in a['measure_ids'])]
         self.assertEqual(3,len(assertions))
         expected={'fact-6811783ca9da4e75','fact-53d6d8a6b8ff9317','fact-f237fbe1f0ac084d'}
         self.assertEqual(expected,{a['fact_id'] for a in assertions})
@@ -97,8 +100,10 @@ class ClassificationAssertionsV8Tests(unittest.TestCase):
     def test_poultry_manure_and_generic_livestock_units_create_no_poultry_class(self):
         for text in ['Geflügelmist einsetzen','Festmist außer Geflügelkot','1,2 RGV/ha','GVE','RGV','Wald','Agroforst']:
             self.assertEqual([],species_from_text(text),text)
-        self.assertFalse(any('jrc-csp:OPOU' in c['class_ids'] or 'jrc-csp:HENS' in c['class_ids'] for m in self.measures for c in m['classifications']))
-        self.assertFalse(self.assertions('jrc-csp:OPOU'))
+        original_measures=[m for m in self.measures if m['region'] in {'BY','NW'}]
+        self.assertFalse(any('jrc-csp:OPOU' in c['class_ids'] or 'jrc-csp:HENS' in c['class_ids'] for m in original_measures for c in m['classifications']))
+        self.assertFalse([a for a in self.assertions('jrc-csp:OPOU')
+                          if any(self.measure_map[mid]['region'] in {'BY','NW'} for mid in a['measure_ids'])])
         t10=next(c for c in self.measure_map['by-2023-t10']['classifications'] if c['scheme']=='jrc_csp')
         # Generic cattle still cannot supply a DCOW/OCAT split. The recovered
         # March 2023 leaflet independently names specific non-dairy groups B/C/D.

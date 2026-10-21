@@ -8,6 +8,7 @@ from tools.subject_normalization import is_active, normalized_subject, topic_for
 from tools.subject_schema import subject_definitions
 from tools.subject_vocabulary import subject_vocabulary
 from tools.validate_subject_model import canonical_token, validate_subject_model
+from tools.build_catalog import load_catalogue
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -17,7 +18,7 @@ class SubjectModelV7Tests(unittest.TestCase):
     def setUpClass(cls):
         cls.requirements = json.loads((ROOT / 'data/requirements.json').read_text(encoding='utf-8'))
         cls.vocabularies = json.loads((ROOT / 'data/vocabularies.json').read_text(encoding='utf-8'))
-        cls.current_stats = json.loads((ROOT / 'data/metadata.json').read_text(encoding='utf-8'))['stats']
+        cls.current_stats = load_catalogue(ROOT)['stats']
         cls.rows = {r['id']: r for r in cls.requirements}
         cls.facts = {f['id']: f for r in cls.requirements if is_active(r)
                      for f in r.get('structured', {}).get('facts', [])}

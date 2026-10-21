@@ -1,0 +1,124 @@
+{
+  "id": "bw-2023-fakt-g5-2026",
+  "version": "0.10",
+  "region": "BW",
+  "period_id": "p2023",
+  "edition": "FAKT II, Antragsjahr 2026; GA Stand 01.06.2026",
+  "program": "FAKT II",
+  "code": "G5",
+  "title": "Tiergerechte Ferkelerzeugung – Premiumstufe",
+  "family_id": "bw-fakt-g5",
+  "summary": "Tiergerechte Haltung von Bestandssauen in beantragten ganzen Haltungsabschnitten Abferkelung, Deckzentrum und/oder Wartestall.",
+  "payments": [
+    {
+      "id": "pay-bw-g5-abferkelung-2026",
+      "label": "tiergerechte Abferkelung",
+      "amount": 110,
+      "currency": "EUR",
+      "unit": "head",
+      "basis": "animal",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-bw-2026-d5b4a3e40540a355"
+      ],
+      "conditions": "Je Bestandssau im beantragten vollständigen Haltungsabschnitt; Varianten werden separat vergütet."
+    },
+    {
+      "id": "pay-bw-g5-deckzentrum-2026",
+      "label": "tiergerechtes Deckzentrum",
+      "amount": 45,
+      "currency": "EUR",
+      "unit": "head",
+      "basis": "animal",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-bw-2026-b9fb452edb1ef02e"
+      ],
+      "conditions": "Je Bestandssau im beantragten vollständigen Haltungsabschnitt; Varianten werden separat vergütet."
+    },
+    {
+      "id": "pay-bw-g5-wartestall-2026",
+      "label": "tiergerechter Wartestall",
+      "amount": 125,
+      "currency": "EUR",
+      "unit": "head",
+      "basis": "animal",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-bw-2026-09b86778b2e4f9fe"
+      ],
+      "conditions": "Je Bestandssau im beantragten vollständigen Haltungsabschnitt; Varianten werden separat vergütet."
+    }
+  ],
+  "source_documents": [
+    "doc-supp-bw-ga-2026",
+    "doc-supp-bw-fakt-tierwohl-faq-2026",
+    "doc-supp-bw-fakt-codes-2026"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Die drei Haltungsabschnitte haben eigene Prämien und Bedingungen. Es wird keine Pflicht zur Beantragung aller Abschnitte behauptet.",
+    "Erfasst ist die FAKT-II-Regelungsfassung für das Antragsjahr 2026. Strukturierte Fakten sind eine quellengebundene Forschungsabbildung; nicht jede administrative Rechtsfolge ist maschinell formalisiert."
+  ],
+  "requirement_ids": [
+    "req-bw-g5-foerdergegenstand-2026",
+    "req-bw-g5-haltungsabschnitte-2026",
+    "req-bw-g5-mindestbestand-2026",
+    "req-bw-g5-antragsanlagen-2026",
+    "req-bw-g5-thermoregulation-2026",
+    "req-bw-g5-bestandsverzeichnis-2026",
+    "req-bw-g5-abferkelung-2026",
+    "req-bw-g5-deckzentrum-2026",
+    "req-bw-g5-wartestall-2026",
+    "req-bw-g5-bestandssau-definition-2026",
+    "req-bw-g5-belege-auszahlung-2026",
+    "req-bw-g5-formular-bestandsverzeichnis-2026",
+    "req-bw-g5-faq-offene-wasserflaeche-2026",
+    "req-bw-g5-faq-raufutter-2026",
+    "req-bw-g5-faq-einstreu-2026",
+    "req-bw-a2-common-official-overview-2026",
+    "req-bw-a2-common-approval-2026",
+    "req-bw-a2-common-active-farmer-2026",
+    "req-bw-a2-common-public-share-2026",
+    "req-bw-a2-common-eu-office-2026",
+    "req-bw-g1-1-common-g-branch-2026",
+    "req-bw-c3-common-animal-location-2026",
+    "req-bw-a2-common-sewage-2026",
+    "req-bw-g2-1-common-g-min-area-2026",
+    "req-bw-a2-common-minimum-payment-2026",
+    "req-bw-a2-common-combinations-2026",
+    "req-bw-a2-common-producer-organisation-2026",
+    "req-bw-a2-common-national-standards-2026",
+    "req-bw-a2-common-transfer-2026",
+    "req-bw-a2-common-force-majeure-2026",
+    "req-bw-g1-1-common-g-one-year-2026",
+    "req-bw-g4-2-common-g-year-average-2026",
+    "req-bw-a2-common-retention-2026",
+    "req-bw-g2-1-common-g-separate-pens-2026"
+  ],
+  "title_source_refs": [
+    "a-bw-2026-6157d4ec6582b439"
+  ],
+  "code_source_refs": [
+    "a-bw-2026-6157d4ec6582b439"
+  ],
+  "summary_source_refs": [
+    "a-bw-2026-6157d4ec6582b439"
+  ],
+  "status": "recorded",
+  "animal_types": [
+    "pig"
+  ],
+  "animal_labels": [
+    "Schwein"
+  ],
+  "animal_source_refs": {
+    "pig": [
+      "a-bw-2026-6157d4ec6582b439"
+    ]
+  },
+  "record_scope": "measure"
+}

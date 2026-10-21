@@ -299,6 +299,11 @@ def build(root=ROOT, verify_pdf=False):
     temp=target.with_suffix('.tmp')
     temp.write_text(json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')
     os.replace(temp,target)
+    try:
+        from .relational_projection import write_relational_projection
+    except ImportError:
+        from relational_projection import write_relational_projection
+    write_relational_projection(root, data)
     return data,target
 
 def main():

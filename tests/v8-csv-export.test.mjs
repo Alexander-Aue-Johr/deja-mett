@@ -38,10 +38,10 @@ function parse(csv) {
 test('Without filters the CSV contains every regular measure once, including all document editions', () => {
   const csv = measuresToCSV(model.filterMeasures(live, {}), catalogue);
   const result = parse(csv);
-  assert.equal(result.rows.length, 453);
+  assert.equal(result.rows.length, live.length);
   assert.deepEqual(result.rows.map(row => row.ID).sort(), live.map(m => m.id).sort());
   assert.ok(!result.rows.some(row => row.ID.includes('placeholder')));
-  assert.equal(csv.split('\n').length, 455, 'One physical CSV line per record plus header and trailing newline');
+  assert.equal(csv.split('\n').length, live.length + 2, 'One physical CSV line per record plus header and trailing newline');
 });
 
 test('Original fields and code columns retain their order, with four context/source columns appended', () => {

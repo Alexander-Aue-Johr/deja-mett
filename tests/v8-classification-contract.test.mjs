@@ -12,6 +12,7 @@ for (const field of ['requirements', 'vocabularies', 'classification_assertions'
 input.measures = fs.readdirSync(new URL('../data/measures/', import.meta.url)).filter(name => name.endsWith('.json')).sort().map(name => read('data/measures/' + name));
 const catalogue = model.prepareCatalogue(input);
 const live = catalogue.measures.filter(m => !['placeholder', 'external'].includes(m.status));
+const reviewedBYNW = live.filter(m => ['BY', 'NW'].includes(m.region));
 const ids = rows => rows.map(m => m.id).sort();
 const get = id => {const m = catalogue.byId.get(id); assert.ok(m, id); return m;};
 const byRule = (rows, code, facets = {}, other = {}) => model.filterMeasures(rows, {...other, jrc: code, classFacets: {jrc: facets}});
@@ -67,12 +68,12 @@ test('The real NW Nachsäen prohibition is found by G24 without becoming mandato
   assert.equal(Object.hasOwn(input.measures.find(row=>row.id===m.id),'classifications'),false,'the old blanket main-assignment model has been migrated to source-bound assertions');
 });
 
-test('G24 includes exactly the owners of the three reviewed grassland reseeding prohibitions', () => {
+test('G24 in BY/NW includes exactly the owners of the three reviewed grassland reseeding prohibitions', () => {
   const reviewed = new Set(['req-73059b7e71ea2cd7', 'req-6528d7b9e3b3d06a', 'req-ccbcd867b2759a02']);
-  const expected = live.filter(m => m.requirements.some(r => reviewed.has(r.id)));
+  const expected = reviewedBYNW.filter(m => m.requirements.some(r => reviewed.has(r.id)));
   assert.equal(expected.length, 19);
-  assert.deepEqual(ids(byRule(live, 'jrc:G24', {modality: 'prohibition'})), ids(expected));
-  assert.equal(byRule(live, 'jrc:G24', {modality: 'obligation'}).length, 0);
+  assert.deepEqual(ids(byRule(reviewedBYNW, 'jrc:G24', {modality: 'prohibition'})), ids(expected));
+  assert.equal(byRule(reviewedBYNW, 'jrc:G24', {modality: 'obligation'}).length, 0);
 });
 
 test('Exceptions, fallow management and conditional sanction mentions do not invent grassland reseeding bans', () => {
@@ -88,8 +89,9 @@ test('Poultry manure and generic livestock units do not create an OPOU animal ho
   const manureOwners = live.filter(m => m.requirement_ids.some(id => ['req-63e05cb1340486eb', 'req-f11b7c067deadd15'].includes(id)));
   assert.ok(manureOwners.length > 0);
   assert.equal(model.filterMeasures(manureOwners, {jrc_csp: 'jrc-csp:OPOU'}).length, 0);
-  assert.equal(model.filterMeasures(live, {jrc_csp: 'jrc-csp:OPOU'}).length, 0, 'There is currently no source-backed poultry holding in the supplied catalogue');
-  const noSpecies = model.classificationFacetOptions(live, {jrc_csp: 'jrc-csp:OPOU'}, 'jrc_csp');
+  assert.equal(model.filterMeasures(reviewedBYNW, {jrc_csp: 'jrc-csp:OPOU'}).length, 0,
+    'The reviewed BY/NW editions do not establish poultry holdings; BW has separate own evidence.');
+  const noSpecies = model.classificationFacetOptions(reviewedBYNW, {jrc_csp: 'jrc-csp:OPOU'}, 'jrc_csp');
   assert.equal(noSpecies.find(f => f.key === 'species')?.options.length || 0, 0);
 });
 

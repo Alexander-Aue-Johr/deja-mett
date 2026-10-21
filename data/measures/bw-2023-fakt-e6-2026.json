@@ -1,0 +1,71 @@
+{
+  "id": "bw-2023-fakt-e6-2026",
+  "version": "0.10",
+  "region": "BW",
+  "period_id": "p2023",
+  "edition": "FAKT II, Antragsjahr 2026; GA Stand 01.06.2026",
+  "program": "FAKT II",
+  "code": "E6",
+  "title": "Pheromoneinsatz im Obstbau",
+  "family_id": "bw-fakt-e6",
+  "summary": "Pheromoneinsatz im Obstbau",
+  "payments": [
+    {
+      "id": "pay-bw-e6-base-2026",
+      "label": "Pheromonverwirrung im Erwerbsobstbau",
+      "amount": 100,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "source_refs": [
+        "a-bw-2026-1484c4d411a23829"
+      ]
+    }
+  ],
+  "source_documents": [
+    "doc-supp-bw-ga-2026",
+    "doc-supp-bw-fakt-codes-2026"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Erfasst ist die FAKT-II-Regelungsfassung für das Antragsjahr 2026. Strukturierte Fakten sind eine quellengebundene Forschungsabbildung; nicht jede administrative Rechtsfolge ist maschinell formalisiert."
+  ],
+  "requirement_ids": [
+    "req-bw-e6-pheromones-2026",
+    "req-bw-e6-target-insecticide-2026",
+    "req-bw-e6-season-alternative-2026",
+    "req-bw-e6-unstocked-eligibility-2026",
+    "req-bw-e6-purchase-proof-2026",
+    "req-bw-a2-common-official-overview-2026",
+    "req-bw-a2-common-approval-2026",
+    "req-bw-a2-common-active-farmer-2026",
+    "req-bw-a2-common-public-share-2026",
+    "req-bw-a2-common-eu-office-2026",
+    "req-bw-a2-common-sewage-2026",
+    "req-bw-a2-common-minimum-payment-2026",
+    "req-bw-a2-common-bw-land-2026",
+    "req-bw-a2-common-code-and-maincrop-2026",
+    "req-bw-a2-common-compensation-2026",
+    "req-bw-a2-common-combinations-2026",
+    "req-bw-a2-common-producer-organisation-2026",
+    "req-bw-a2-common-national-standards-2026",
+    "req-bw-a2-common-transfer-2026",
+    "req-bw-a2-common-force-majeure-2026",
+    "req-bw-a2-common-multi-commitments-2026",
+    "req-bw-a2-common-annual-request-2026",
+    "req-bw-a2-common-retention-2026"
+  ],
+  "title_source_refs": [
+    "a-bw-2026-b5cecf2f5b384678"
+  ],
+  "code_source_refs": [
+    "a-bw-2026-b5cecf2f5b384678"
+  ],
+  "summary_source_refs": [
+    "a-bw-2026-b5cecf2f5b384678"
+  ],
+  "status": "recorded",
+  "record_scope": "measure"
+}

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {requirementStructuredView, evaluateAst, structuredRuleText, factText} from '../web/js/semantics.js';
+import {paymentText} from '../web/js/model.js';
 
 const requirements=JSON.parse(fs.readFileSync(new URL('../data/requirements.json',import.meta.url),'utf8'));
 
@@ -45,4 +46,17 @@ test('Source-independent rendering distinguishes annual density, relative deadli
  const winter=factText({subject:{label:'Beweiden'},kind:'date',operator:'between',value:'11-01',max_value:'02-15',unit:'date',temporal:{wraps_year:true},modality:'prohibition'});
  assert.match(winter,/Verbot:.*vom 01\.11\. bis 15\.02\./);
  assert.match(winter,/über den Jahreswechsel/);
+});
+
+test('Animal welfare quantities display their exact denominator without converting the threshold',()=>{
+ const units={'m2/head':'m²/Tier','ha/rgv':'ha/RGV','kg/m2':'kg/m²','head/m2':'Tiere/m²','g/day':'g/Tag',degree:'°','m/1000head':'m/1000 Tiere','100_head':'100 Tiere'};
+ for(const [unit,label] of Object.entries(units)){
+  const text=factText({subject:{label:'Belegte Tierwohlgrenze'},kind:'quantity',operator:'gte',value:0.15,unit,modality:'condition'});
+  assert.ok(text.includes('mindestens 0,15 '+label),text);
+ }
+});
+
+test('Per-hundred-head payments retain the original amount and denominator',()=>{
+ assert.equal(paymentText({amount:25,unit:'100_head',period:'year'}),'25 € / 100 Tiere / Jahr');
+ assert.equal(paymentText({amount:25,unit:'head',period:'year'}),'25 € / Tiere / Stück / Jahr');
 });

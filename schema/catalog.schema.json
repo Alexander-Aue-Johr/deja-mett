@@ -2842,6 +2842,72 @@
               }
             }
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "subject": {
+                "required": [
+                  "id"
+                ],
+                "properties": {
+                  "id": {
+                    "const": "land_use_code"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "value"
+            ],
+            "properties": {
+              "kind": {
+                "const": "category"
+              },
+              "operator": {
+                "enum": [
+                  "eq",
+                  "in",
+                  "not_in"
+                ]
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^\\d{3,4}[A-Za-z]?(?:\\s*[–—-]\\s*\\d{3,4}[A-Za-z]?)?$"
+                  },
+                  {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "string",
+                      "pattern": "^\\d{3,4}[A-Za-z]?(?:\\s*[–—-]\\s*\\d{3,4}[A-Za-z]?)?$"
+                    }
+                  }
+                ]
+              },
+              "subject": {
+                "required": [
+                  "normalized"
+                ],
+                "properties": {
+                  "normalized": {
+                    "required": [
+                      "topic"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "const": "land_use"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       ]
     },

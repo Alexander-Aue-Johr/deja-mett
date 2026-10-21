@@ -1,0 +1,98 @@
+{
+  "id": "bw-2023-fakt-e14-2026",
+  "version": "0.10",
+  "region": "BW",
+  "period_id": "p2023",
+  "edition": "FAKT II, Antragsjahr 2026; GA Stand 01.06.2026",
+  "program": "FAKT II",
+  "code": "E14",
+  "title": "Extensive Biomassepflanzen: Mehrjährige artenreiche Wildpflanzenmischungen",
+  "family_id": "bw-fakt-e14",
+  "summary": "Extensive Biomassepflanzen: Mehrjährige artenreiche Wildpflanzenmischungen",
+  "payments": [
+    {
+      "id": "pay-bw-e14-base-2026",
+      "label": "Artenreiche Wildpflanzen als Biomasse",
+      "amount": 500,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "source_refs": [
+        "a-bw-2026-2357d287b80b1735"
+      ]
+    },
+    {
+      "id": "pay-bw-e14-with-d2-2026",
+      "label": "Fördersatz bei Kombination mit D2",
+      "amount": 420,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-bw-2026-91783630f2e1c7b4"
+      ],
+      "conditions": "Anstelle des Grundsatzes bei gleichzeitiger D2-Förderung auf derselben Fläche."
+    }
+  ],
+  "source_documents": [
+    "doc-supp-bw-ga-2026",
+    "doc-supp-bw-fakt-saatgut-2026",
+    "doc-supp-bw-fakt-codes-2026",
+    "doc-supp-bw-fakt-nutzcodes-2026",
+    "doc-supp-bw-fakt-combinations-2026"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Offene Detailfrage zur Laufzeit: GA2026 nennt allgemein drei Jahre für neue Verpflichtungen, E14 nennt im eigenen Abschnitt noch Ende nach Ernte im vierten Folgejahr. Bis zur amtlichen Klärung keine widerspruchsfreie E14-spezifische Laufzeitzahl.",
+    "Erfasst ist die FAKT-II-Regelungsfassung für das Antragsjahr 2026. Strukturierte Fakten sind eine quellengebundene Forschungsabbildung; nicht jede administrative Rechtsfolge ist maschinell formalisiert."
+  ],
+  "requirement_ids": [
+    "req-bw-e14-biomass-mixture-2026",
+    "req-bw-e14-same-plot-2026",
+    "req-bw-e14-harvest-window-2026",
+    "req-bw-e14-pesticide-establishment-2026",
+    "req-bw-e14-establishment-renewal-2026",
+    "req-bw-e14-duration-conflict-2026",
+    "req-bw-e14-stagger-recommendation-2026",
+    "req-bw-e14-seed-proof-2026",
+    "req-bw-e14-approved-mixtures-2026",
+    "req-bw-e14-mixture-omissions-2026",
+    "req-bw-e14-no-self-mix-2026",
+    "req-bw-a2-common-official-overview-2026",
+    "req-bw-a2-common-approval-2026",
+    "req-bw-a2-common-active-farmer-2026",
+    "req-bw-a2-common-public-share-2026",
+    "req-bw-a2-common-eu-office-2026",
+    "req-bw-a2-common-sewage-2026",
+    "req-bw-a2-common-minimum-payment-2026",
+    "req-bw-a2-common-bw-land-2026",
+    "req-bw-a2-common-code-and-maincrop-2026",
+    "req-bw-a2-common-compensation-2026",
+    "req-bw-a2-common-combinations-2026",
+    "req-bw-a2-common-producer-organisation-2026",
+    "req-bw-a2-common-national-standards-2026",
+    "req-bw-a2-common-transfer-2026",
+    "req-bw-a2-common-force-majeure-2026",
+    "req-bw-a2-common-multi-commitments-2026",
+    "req-bw-a2-common-annual-request-2026",
+    "req-bw-a2-common-retention-2026",
+    "req-bw-e1-2-common-seed-contamination-2026",
+    "req-bw-e1-2-common-seed-quality-2026",
+    "req-bw-e14-nc-871-2026"
+  ],
+  "title_source_refs": [
+    "a-bw-2026-ca05e399622e9095"
+  ],
+  "code_source_refs": [
+    "a-bw-2026-ca05e399622e9095"
+  ],
+  "summary_source_refs": [
+    "a-bw-2026-ca05e399622e9095"
+  ],
+  "status": "recorded",
+  "record_scope": "measure"
+}

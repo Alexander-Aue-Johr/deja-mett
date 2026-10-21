@@ -14,6 +14,7 @@ input.measures = fs.readdirSync(new URL('../data/measures/', import.meta.url))
   .filter(name => name.endsWith('.json')).sort().map(name => read('data/measures/' + name));
 const catalogue = model.prepareCatalogue(input);
 const live = catalogue.measures.filter(m => !['placeholder', 'external'].includes(m.status));
+const reviewedBYNW = live.filter(m => ['BY', 'NW'].includes(m.region));
 const annotations = new Map(input.annotations.map(a => [a.id, a]));
 const sources = evidence => evidence.source_refs.map(id => annotations.get(id));
 const sourceText = annotation => annotation.quote.replace(/\u00ad/g,'').replace(/-\s*\n\s*/g,'').replace(/\s+/g,' ');
@@ -22,10 +23,10 @@ const measure = id => {const m = catalogue.byId.get(id); assert.ok(m, id); retur
 const fact = (rid, fid) => {const f = requirement(rid).structured.facts.find(f => f.id === fid); assert.ok(f, fid); return f;};
 const ids = rows => rows.map(m => m.id).sort();
 const sorted = values => [...values].sort();
-const animalRows = animals => model.filterMeasures(live, {
+const animalRows = (animals, rows = live) => model.filterMeasures(rows, {
   rules: animals.map((animal, index) => ({animal, connector: index ? 'or' : 'and'})),
 });
-const classRows = (scheme, code, facets = {}) => model.filterMeasures(live, {
+const classRows = (scheme, code, facets = {}, rows = live) => model.filterMeasures(rows, {
   [scheme]: code, classFacets: {[scheme]: facets},
 });
 const difference = (left, right) => {
@@ -37,8 +38,13 @@ function assertNonHoldingDetails(mid,scheme,code,{exception=false}={}) {
   const evidence=model.matchingClassificationEvidence(measure(mid),{[scheme]:code},scheme);
   assert.ok(evidence.length,mid+': source-bound detail is accessible');
   for(const entry of evidence){
-    assert.ok(entry.context.role==='calculation'||exception&&entry.context.meaning==='exception',mid+': '+entry.contextText);
-    assert.equal(entry.context.default_visible,false,mid+': a conversion or exception is not a positive standard holding label');
+    const codeOption=entry.context.role==='eligible_land_use'&&entry.context.meaning==='eligibility';
+    assert.ok(entry.context.role==='calculation'||exception&&entry.context.meaning==='exception'||codeOption,mid+': '+entry.contextText);
+    if(codeOption){
+      assert.equal(entry.context.scope,'land_use');
+      assert.ok(entry.context.land_use_codes.length,mid+': the option retains its concrete source code');
+    }
+    assert.equal(entry.context.default_visible,false,mid+': a conversion, exception or code option is not a positive standard holding label');
     assert.ok(entry.source_refs.length,mid+': the detail retains its original source');
   }
 }
@@ -169,9 +175,9 @@ test('BUFF remains specific; generic cattle do not imply dairy cows or the CSP o
   }
 });
 
-test('The three cattle bans remain correct species hits without becoming a positive cattle category', () => {
-  const animals = animalRows(['cattle']);
-  const categories = classRows('capri', 'CATT');
+test('The three BY/NW cattle bans remain correct species hits without becoming a positive cattle category', () => {
+  const animals = animalRows(['cattle'], reviewedBYNW);
+  const categories = classRows('capri', 'CATT', {}, reviewedBYNW);
   assert.deepEqual(difference(animals, categories), sorted([
     'by-2007-a24-2012', 'by-2014-b30-2015', 'by-2023-k18',
   ]));
@@ -396,14 +402,36 @@ test('The tree sanction conversion is restricted to B57/H28/W07 and cannot bind 
   }
 });
 
-test('Milk without a named species and empty poultry/pig categories are not filled speculatively', () => {
+test('BY/NW milk without a named species and empty poultry/pig categories are not filled speculatively', () => {
   assert.deepEqual(ids(classRows('capri', 'ANIT')), sorted(['by-2014-b50-2015', 'by-2023-k12']));
   for (const code of ['PIGS', 'HENS', 'OPOU']) {
-    assert.deepEqual(ids(classRows('jrc_csp', code)), [], code);
+    assert.deepEqual(ids(classRows('jrc_csp', code, {}, reviewedBYNW)), [], code);
   }
-  assert.equal(classRows('jrc_csp','DCOW').length,0,'Generic cattle and milk without a species do not establish dairy cows.');
+  assert.equal(classRows('jrc_csp','DCOW',{},reviewedBYNW).length,0,'Generic cattle and milk without a species do not establish dairy cows.');
   for(const mid of ['by-2014-b50-2015','by-2023-k12'])assert.ok(!model.classificationCodes(measure(mid),'jrc_csp').includes('DCOW'));
-  assert.deepEqual(ids(animalRows(['dairy_cow', 'pig', 'laying_hen', 'broiler', 'turkey', 'goose', 'duck', 'ostrich'])), []);
+  assert.deepEqual(ids(animalRows(['dairy_cow', 'pig', 'laying_hen', 'broiler', 'turkey', 'goose', 'duck', 'ostrich'], reviewedBYNW)), []);
   assert.ok(!model.classificationCodes(measure('by-2014-b60-2018'), 'capri').includes('CATT'),
     'The 2018 overview must not borrow unspecified cattle from a different edition.');
+});
+
+test('BW livestock classes are positively searchable only with their own explicit holding sources', () => {
+  for (const [mid, code, animal, page] of [
+    ['bw-2023-fakt-g3-1-2026', 'OPOU', 'chicken', 72],
+    ['bw-2023-fakt-g4-2-2026', 'HENS', 'chicken', 75],
+    ['bw-2023-fakt-g5-2026', 'PIGS', 'pig', 76],
+    ['bw-2023-fakt-c3-1-1-2026', 'DCOW', 'cattle', 56],
+  ]) {
+    assert.ok(ids(classRows('jrc_csp', code)).includes(mid), mid);
+    assert.ok(ids(animalRows([animal])).includes(mid), mid);
+    const evidence = model.matchingClassificationEvidence(measure(mid), {jrc_csp: code}, 'jrc_csp');
+    assert.ok(evidence.length, mid);
+    for (const entry of evidence) {
+      assert.equal(entry.context.origin, 'measure');
+      assert.equal(entry.context.role, 'funding_object');
+      assert.equal(entry.context.default_visible, true);
+      assert.ok(sources(entry).some(a => a.doc === 'doc-supp-bw-ga-2026' && a.page === page));
+    }
+  }
+  assert.ok(!ids(classRows('jrc_csp', 'DCOW')).includes('bw-2023-fakt-a2-2026'),
+    'The Heumilk product requirement does not supply a cow species.');
 });

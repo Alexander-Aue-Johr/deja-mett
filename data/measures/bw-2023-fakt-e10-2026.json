@@ -1,0 +1,89 @@
+{
+  "id": "bw-2023-fakt-e10-2026",
+  "version": "0.10",
+  "region": "BW",
+  "period_id": "p2023",
+  "edition": "FAKT II, Antragsjahr 2026; GA Stand 01.06.2026",
+  "program": "FAKT II",
+  "code": "E10",
+  "title": "Mehrjähriger leguminosenbetonter Ackerfutterbau",
+  "family_id": "bw-fakt-e10",
+  "summary": "Mindestens zweijähriger Leguminosenanbau; Futter- oder Biogasnutzung, keine mineralische N-Düngung.",
+  "payments": [
+    {
+      "id": "pay-bw-e10-base-2026",
+      "label": "Leguminosenbetonter Ackerfutterbau",
+      "amount": 100,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "source_refs": [
+        "a-bw-2026-b04720189a9b556c"
+      ]
+    },
+    {
+      "id": "pay-bw-e10-with-d2-2026",
+      "label": "Fördersatz bei Kombination mit D2",
+      "amount": 40,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-bw-2026-91783630f2e1c7b4"
+      ],
+      "conditions": "Anstelle des Grundsatzes bei gleichzeitiger D2-Förderung auf derselben Fläche."
+    }
+  ],
+  "source_documents": [
+    "doc-supp-bw-ga-2026",
+    "doc-supp-bw-fakt-codes-2026",
+    "doc-supp-bw-fakt-combinations-2026"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Erfasst ist die FAKT-II-Regelungsfassung für das Antragsjahr 2026. Strukturierte Fakten sind eine quellengebundene Forschungsabbildung; nicht jede administrative Rechtsfolge ist maschinell formalisiert."
+  ],
+  "requirement_ids": [
+    "req-bw-e10-duration-2026",
+    "req-bw-e10-legume-mixture-2026",
+    "req-bw-e10-uses-2026",
+    "req-bw-e10-fodder-transfer-2026",
+    "req-bw-e10-pesticide-ban-2026",
+    "req-bw-e10-nitrogen-2026",
+    "req-bw-e10-resow-plough-2026",
+    "req-bw-e10-seed-proof-2026",
+    "req-bw-a2-common-official-overview-2026",
+    "req-bw-a2-common-approval-2026",
+    "req-bw-a2-common-active-farmer-2026",
+    "req-bw-a2-common-public-share-2026",
+    "req-bw-a2-common-eu-office-2026",
+    "req-bw-a2-common-sewage-2026",
+    "req-bw-a2-common-minimum-payment-2026",
+    "req-bw-a2-common-bw-land-2026",
+    "req-bw-a2-common-code-and-maincrop-2026",
+    "req-bw-a2-common-compensation-2026",
+    "req-bw-a2-common-combinations-2026",
+    "req-bw-a2-common-producer-organisation-2026",
+    "req-bw-a2-common-national-standards-2026",
+    "req-bw-a2-common-transfer-2026",
+    "req-bw-a2-common-force-majeure-2026",
+    "req-bw-a2-common-multi-commitments-2026",
+    "req-bw-a2-common-annual-request-2026",
+    "req-bw-a2-common-retention-2026"
+  ],
+  "title_source_refs": [
+    "a-bw-2026-2061e7088071ab0c"
+  ],
+  "code_source_refs": [
+    "a-bw-2026-2061e7088071ab0c"
+  ],
+  "summary_source_refs": [
+    "a-bw-2026-2061e7088071ab0c"
+  ],
+  "status": "recorded",
+  "record_scope": "measure"
+}

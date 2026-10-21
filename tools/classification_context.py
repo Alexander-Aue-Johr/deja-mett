@@ -9,8 +9,10 @@ import re
 
 try:
     from .classification_rules import fact_applies, fact_terms
+    from .land_use_codes import structured_land_use_codes
 except ImportError:
     from classification_rules import fact_applies, fact_terms
+    from land_use_codes import structured_land_use_codes
 
 MODEL_VERSION = '1.0.0'
 INDEX_VERSION = '2.0.0'
@@ -419,6 +421,10 @@ def _land_use_codes(assertion, requirement, annotations):
     ids = {assertion.get('fact_id'), *assertion.get('facet_fact_ids', [])}
     for fact in requirement.get('structured', {}).get('facts', []):
         if fact.get('id') in ids:
+            # In source tables NC and its value can occupy separate columns.
+            # Reuse only the explicitly typed, exactly source-bound category.
+            structured_codes, _ = structured_land_use_codes(fact, requirement)
+            codes.extend(structured_codes)
             evidence = fact.get('evidence', {})
             quote = evidence.get('quote')
             span = evidence.get('source_span', {})
