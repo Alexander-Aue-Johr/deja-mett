@@ -12,7 +12,8 @@
     "requirements",
     "annotations",
     "relations",
-    "vocabularies"
+    "vocabularies",
+    "fact_search_index"
   ],
   "properties": {
     "schema_version": {
@@ -1075,11 +1076,12 @@
             "scope",
             "recipes",
             "assignments",
+            "overview_assignments",
             "assets"
           ],
           "properties": {
             "schema_version": {
-              "const": "1.0"
+              "const": "1.1"
             },
             "scope": {
               "type": "array",
@@ -1145,10 +1147,28 @@
                       }
                     }
                   },
+                  "legend": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "de",
+                      "en"
+                    ],
+                    "properties": {
+                      "de": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "en": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  },
                   "components": {
                     "type": "array",
                     "minItems": 1,
-                    "maxItems": 6,
+                    "maxItems": 16,
                     "items": {
                       "type": "object",
                       "additionalProperties": false,
@@ -1259,6 +1279,15 @@
                             }
                           ]
                         },
+                        "placement": {
+                          "enum": [
+                            "ground",
+                            "surface"
+                          ]
+                        },
+                        "motion": {
+                          "const": "rise"
+                        },
                         "material": {
                           "type": "object",
                           "additionalProperties": false,
@@ -1284,8 +1313,90 @@
                             }
                           }
                         }
+                      },
+                      "allOf": [
+                        {
+                          "if": {
+                            "required": [
+                              "placement"
+                            ]
+                          },
+                          "then": {
+                            "not": {
+                              "required": [
+                                "motion"
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "required": [
+                              "placement"
+                            ],
+                            "properties": {
+                              "placement": {
+                                "const": "ground"
+                              }
+                            }
+                          },
+                          "then": {
+                            "required": [
+                              "asset_id"
+                            ]
+                          }
+                        },
+                        {
+                          "if": {
+                            "required": [
+                              "placement"
+                            ],
+                            "properties": {
+                              "placement": {
+                                "const": "surface"
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "position": {
+                                "prefixItems": [
+                                  {},
+                                  {
+                                    "minimum": 0
+                                  },
+                                  {}
+                                ]
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "required": [
+                              "motion"
+                            ]
+                          },
+                          "then": {
+                            "required": [
+                              "asset_id"
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    "contains": {
+                      "required": [
+                        "placement"
+                      ],
+                      "properties": {
+                        "placement": {
+                          "const": "ground"
+                        }
                       }
-                    }
+                    },
+                    "minContains": 0,
+                    "maxContains": 1
                   }
                 }
               }
@@ -1370,6 +1481,54 @@
                     }
                   }
                 ]
+              }
+            },
+            "overview_assignments": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "scheme",
+                  "panel_id",
+                  "recipe_id",
+                  "note"
+                ],
+                "properties": {
+                  "scheme": {
+                    "enum": [
+                      "capri",
+                      "jrc",
+                      "eurostat_animals"
+                    ]
+                  },
+                  "panel_id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "recipe_id": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                  },
+                  "note": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "de",
+                      "en"
+                    ],
+                    "properties": {
+                      "de": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "en": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  }
+                }
               }
             },
             "assets": {
@@ -1564,6 +1723,9 @@
           }
         }
       }
+    },
+    "fact_search_index": {
+      "$ref": "#/$defs/fact_search_index"
     }
   },
   "$defs": {
@@ -3641,18 +3803,26 @@
       "required": [
         "version",
         "status",
+        "mapping_status",
         "topic"
       ],
-      "description": "Additiver Suchindex mit getrennten Rollen. Original-ID, Originalbezeichnung, Kontext, Faktwert und Quellenbelege bleiben maßgeblich. Der Status beschreibt nur diese Zerlegung, keine fachliche Freigabe.",
+      "description": "Rollenbezogene Begriffszuordnung zur einzelnen Aussage. Original-ID, Originalbezeichnung, Faktwerte und Quellen bleiben maßgeblich. mapping_status bewertet ausschließlich die Begriffszuordnung, weder vollständige Formalisierung noch Quellenprüfung oder menschliche Freigabe. Ausnahmen stehen ausschließlich in fact.exceptions.",
       "properties": {
         "version": {
-          "const": "1"
+          "const": "2"
         },
         "status": {
           "enum": [
             "decomposed",
             "grouped",
             "verbatim"
+          ]
+        },
+        "mapping_status": {
+          "enum": [
+            "mapped",
+            "partial",
+            "unresolved"
           ]
         },
         "topic": {
@@ -3699,7 +3869,7 @@
         "display_label": {
           "type": "string",
           "minLength": 1,
-          "description": "Nur eine Anzeigeübersetzung technischer Altbezeichner; das Original bleibt in subject.label."
+          "description": "Anzeigeübersetzung technischer Altbezeichner; das Original bleibt in subject.label."
         },
         "action": {
           "enum": [
@@ -3724,9 +3894,28 @@
             "report",
             "drain",
             "irrigate",
-            "roll"
+            "roll",
+            "resow",
+            "organic_management",
+            "convert_grassland",
+            "convert_arable_to_grassland",
+            "prune",
+            "drain_pond",
+            "refill_pond",
+            "harvest_fish",
+            "summer_dry_pond",
+            "maintain_pasture",
+            "control_problem_plants",
+            "observe_rest_period",
+            "retain_documents",
+            "obtain_approval",
+            "request_payment",
+            "repay_funding",
+            "use_biomass",
+            "herd",
+            "crop_diversity"
           ],
-          "description": "Was wird getan? Ausschließlich Tätigkeits-IDs."
+          "description": "Was wird getan? Keine Modalität oder Stoffherkunft."
         },
         "object": {
           "enum": [
@@ -3759,7 +3948,7 @@
             "person",
             "feed"
           ],
-          "description": "Welcher Gegenstand wird beschrieben oder bewirtschaftet? Keine Tätigkeiten."
+          "description": "Gegenstand der einzelnen Aussage, getrennt von Tätigkeit und Material."
         },
         "property": {
           "enum": [
@@ -3785,7 +3974,7 @@
             "technical_capability",
             "circumference"
           ],
-          "description": "Welche Eigenschaft wird gemessen? Der Wert steht im zugehörigen Fakt."
+          "description": "Gemessene Eigenschaft; Wert und Einheit stehen am Fakt."
         },
         "reference": {
           "enum": [
@@ -3794,11 +3983,60 @@
             "sea_level",
             "ground_level"
           ],
-          "description": "Von welchem Referenzpunkt wird aus gemessen?"
+          "description": "Ausdrücklicher Messbezug."
+        },
+        "material": {
+          "enum": [
+            "fertiliser_material",
+            "organic_fertiliser",
+            "farm_manure",
+            "solid_manure",
+            "slurry",
+            "liquid_organic_fertiliser",
+            "mineral_fertiliser",
+            "chemical_synthetic_fertiliser",
+            "mineral_supplement",
+            "nitrogen_fertiliser",
+            "mineral_nitrogen_fertiliser",
+            "phosphate_fertiliser",
+            "sulphur_fertiliser",
+            "lime_material",
+            "sewage_sludge",
+            "poultry_manure",
+            "digestate",
+            "poultry_droppings",
+            "pesticide",
+            "chemical_pesticide",
+            "herbicide",
+            "fungicide_seed_treatment",
+            "rodenticide",
+            "straw_hay_bales"
+          ],
+          "description": "Eindeutiges Hauptmaterial; mehrere Stoffalternativen bleiben in subject.items oder der Originalaussage."
+        },
+        "method": {
+          "enum": [
+            "spot_treatment",
+            "blanket_application",
+            "shepherding",
+            "penning",
+            "mechanical",
+            "non_mechanical",
+            "thermal",
+            "manual",
+            "mulch_sowing",
+            "direct_sowing",
+            "inversion_tillage",
+            "loosening_tillage",
+            "bar_mower",
+            "double_knife_mower",
+            "sectional_mowing"
+          ],
+          "description": "Eindeutige Hauptmethode; keine Ableitung einer Pflicht oder Erlaubnis."
         },
         "aggregation": {
           "const": "mean",
-          "description": "Mittelwert der Eigenschaft. Zeitbezüge bleiben im bestehenden temporal/scope-Modell."
+          "description": "Mittelwert der Eigenschaft. Zeit- und Bezugsgrößen bleiben im bestehenden temporal/scope-Modell."
         },
         "qualifiers": {
           "type": "array",
@@ -3806,53 +4044,9 @@
           "items": {
             "$ref": "#/$defs/subject_qualifier"
           }
-        },
-        "exceptions": {
-          "type": "array",
-          "minItems": 1,
-          "uniqueItems": true,
-          "items": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-              "action"
-            ],
-            "properties": {
-              "action": {
-                "enum": [
-                  "fertilise",
-                  "lime",
-                  "apply_pesticides",
-                  "mow",
-                  "graze",
-                  "sow",
-                  "harvest",
-                  "mulch",
-                  "remove_cuttings",
-                  "till",
-                  "fallow",
-                  "renew_grassland",
-                  "stock_fish",
-                  "feed_animals",
-                  "maintain",
-                  "plant",
-                  "document",
-                  "apply_for_funding",
-                  "report",
-                  "drain",
-                  "irrigate",
-                  "roll"
-                ]
-              }
-            }
-          },
-          "description": "Ausgenommene Tätigkeit; daraus wird kein eigener Verbotsfakt erzeugt."
         }
       },
       "dependentRequired": {
-        "exceptions": [
-          "action"
-        ],
         "aggregation": [
           "property"
         ]
@@ -3870,6 +4064,9 @@
             "properties": {
               "topic": {
                 "const": "other"
+              },
+              "mapping_status": {
+                "const": "unresolved"
               }
             },
             "not": {
@@ -3896,17 +4093,22 @@
                 },
                 {
                   "required": [
+                    "material"
+                  ]
+                },
+                {
+                  "required": [
+                    "method"
+                  ]
+                },
+                {
+                  "required": [
                     "aggregation"
                   ]
                 },
                 {
                   "required": [
                     "qualifiers"
-                  ]
-                },
-                {
-                  "required": [
-                    "exceptions"
                   ]
                 }
               ]
@@ -3922,6 +4124,14 @@
             }
           },
           "then": {
+            "properties": {
+              "mapping_status": {
+                "enum": [
+                  "mapped",
+                  "partial"
+                ]
+              }
+            },
             "anyOf": [
               {
                 "required": [
@@ -3936,6 +4146,16 @@
               {
                 "required": [
                   "property"
+                ]
+              },
+              {
+                "required": [
+                  "material"
+                ]
+              },
+              {
+                "required": [
+                  "method"
                 ]
               },
               {
@@ -3955,6 +4175,11 @@
             }
           },
           "then": {
+            "properties": {
+              "mapping_status": {
+                "const": "partial"
+              }
+            },
             "not": {
               "anyOf": [
                 {
@@ -3979,17 +4204,22 @@
                 },
                 {
                   "required": [
+                    "material"
+                  ]
+                },
+                {
+                  "required": [
+                    "method"
+                  ]
+                },
+                {
+                  "required": [
                     "aggregation"
                   ]
                 },
                 {
                   "required": [
                     "qualifiers"
-                  ]
-                },
-                {
-                  "required": [
-                    "exceptions"
                   ]
                 }
               ]
@@ -4023,600 +4253,6 @@
             "properties": {
               "property": {
                 "const": "slope"
-              }
-            }
-          }
-        },
-        {
-          "if": {
-            "required": [
-              "action"
-            ],
-            "properties": {
-              "action": {
-                "const": "fertilise"
-              }
-            }
-          },
-          "then": {
-            "properties": {
-              "exceptions": {
-                "items": {
-                  "properties": {
-                    "action": {
-                      "not": {
-                        "const": "fertilise"
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        {
-          "if": {
-            "required": [
-              "action"
-            ],
-            "properties": {
-              "action": {
-                "const": "lime"
-              }
-            }
-          },
-          "then": {
-            "properties": {
-              "exceptions": {
-                "items": {
-                  "properties": {
-                    "action": {
-                      "not": {
-                        "const": "lime"
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        {
-          "if": {
-            "required": [
-              "action"
-            ],
-            "properties": {
-              "action": {
-                "const": "apply_pesticides"
-              }
-            }
-          },
-          "then": {
-            "properties": {
-              "exceptions": {
-                "items": {
-                  "properties": {
-                    "action": {
-                      "not": {
-                        "const": "apply_pesticides"
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        {
-          "if": {
-            "required": [
-              "action"
-            ],
-            "properties": {
-              "action": {
-                "const": "mow"
-              }
-            }
-          },
-          "then": {
-            "properties": {
-              "exceptions": {
-                "items": {
-                  "properties": {
-                    "action": {
-                      "not": {
-                        "const": "mow"
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        {
-          "if": {
-            "required": [
-              "action"
-            ],
-            "properties": {
-              "action": {
-                "const": "graze"
-              }
-            }
-          },
-          "then": {
-            "properties": {
-              "exceptions": {
-                "items": {
-                  "properties": {
-                    "action": {
-                      "not": {
-                        "const": "graze"
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        {
-          "if": {
-            "required": [
-              "action"
-            ],
-            "properties": {
-              "action": {
-                "const": "sow"
-              }
-            }
-          },
-          "then": {
-            "properties": {
-              "exceptions": {
-                "items": {
-                  "properties": {
-                    "action": {
-                      "not": {
-                        "const": "sow"
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        {
-          "if": {
-            "required": [
-              "action"
-            ],
-            "properties": {
-              "action": {
-                "const": "harvest"
-              }
-            }
-          },
-          "then": {
-            "properties": {
-              "exceptions": {
-                "items": {
-                  "properties": {
-                    "action": {
-                      "not": {
-                        "const": "harvest"
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        {
-          "if": {
-            "required": [
-              "action"
-            ],
-            "properties": {
-              "action": {
-                "const": "mulch"
-              }
-            }
-          },
-          "then": {
-            "properties": {
-              "exceptions": {
-                "items": {
-                  "properties": {
-                    "action": {
-                      "not": {
-                        "const": "mulch"
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        {
-          "if": {
-            "required": [
-              "action"
-            ],
-            "properties": {
-              "action": {
-                "const": "remove_cuttings"
-              }
-            }
-          },
-          "then": {
-            "properties": {
-              "exceptions": {
-                "items": {
-                  "properties": {
-                    "action": {
-                      "not": {
-                        "const": "remove_cuttings"
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        {
-          "if": {
-            "required": [
-              "action"
-            ],
-            "properties": {
-              "action": {
-                "const": "till"
-              }
-            }
-          },
-          "then": {
-            "properties": {
-              "exceptions": {
-                "items": {
-                  "properties": {
-                    "action": {
-                      "not": {
-                        "const": "till"
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        {
-          "if": {
-            "required": [
-              "action"
-            ],
-            "properties": {
-              "action": {
-                "const": "fallow"
-              }
-            }
-          },
-          "then": {
-            "properties": {
-              "exceptions": {
-                "items": {
-                  "properties": {
-                    "action": {
-                      "not": {
-                        "const": "fallow"
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        {
-          "if": {
-            "required": [
-              "action"
-            ],
-            "properties": {
-              "action": {
-                "const": "renew_grassland"
-              }
-            }
-          },
-          "then": {
-            "properties": {
-              "exceptions": {
-                "items": {
-                  "properties": {
-                    "action": {
-                      "not": {
-                        "const": "renew_grassland"
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        {
-          "if": {
-            "required": [
-              "action"
-            ],
-            "properties": {
-              "action": {
-                "const": "stock_fish"
-              }
-            }
-          },
-          "then": {
-            "properties": {
-              "exceptions": {
-                "items": {
-                  "properties": {
-                    "action": {
-                      "not": {
-                        "const": "stock_fish"
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        {
-          "if": {
-            "required": [
-              "action"
-            ],
-            "properties": {
-              "action": {
-                "const": "feed_animals"
-              }
-            }
-          },
-          "then": {
-            "properties": {
-              "exceptions": {
-                "items": {
-                  "properties": {
-                    "action": {
-                      "not": {
-                        "const": "feed_animals"
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        {
-          "if": {
-            "required": [
-              "action"
-            ],
-            "properties": {
-              "action": {
-                "const": "maintain"
-              }
-            }
-          },
-          "then": {
-            "properties": {
-              "exceptions": {
-                "items": {
-                  "properties": {
-                    "action": {
-                      "not": {
-                        "const": "maintain"
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        {
-          "if": {
-            "required": [
-              "action"
-            ],
-            "properties": {
-              "action": {
-                "const": "plant"
-              }
-            }
-          },
-          "then": {
-            "properties": {
-              "exceptions": {
-                "items": {
-                  "properties": {
-                    "action": {
-                      "not": {
-                        "const": "plant"
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        {
-          "if": {
-            "required": [
-              "action"
-            ],
-            "properties": {
-              "action": {
-                "const": "document"
-              }
-            }
-          },
-          "then": {
-            "properties": {
-              "exceptions": {
-                "items": {
-                  "properties": {
-                    "action": {
-                      "not": {
-                        "const": "document"
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        {
-          "if": {
-            "required": [
-              "action"
-            ],
-            "properties": {
-              "action": {
-                "const": "apply_for_funding"
-              }
-            }
-          },
-          "then": {
-            "properties": {
-              "exceptions": {
-                "items": {
-                  "properties": {
-                    "action": {
-                      "not": {
-                        "const": "apply_for_funding"
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        {
-          "if": {
-            "required": [
-              "action"
-            ],
-            "properties": {
-              "action": {
-                "const": "report"
-              }
-            }
-          },
-          "then": {
-            "properties": {
-              "exceptions": {
-                "items": {
-                  "properties": {
-                    "action": {
-                      "not": {
-                        "const": "report"
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        {
-          "if": {
-            "required": [
-              "action"
-            ],
-            "properties": {
-              "action": {
-                "const": "drain"
-              }
-            }
-          },
-          "then": {
-            "properties": {
-              "exceptions": {
-                "items": {
-                  "properties": {
-                    "action": {
-                      "not": {
-                        "const": "drain"
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        {
-          "if": {
-            "required": [
-              "action"
-            ],
-            "properties": {
-              "action": {
-                "const": "irrigate"
-              }
-            }
-          },
-          "then": {
-            "properties": {
-              "exceptions": {
-                "items": {
-                  "properties": {
-                    "action": {
-                      "not": {
-                        "const": "irrigate"
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        {
-          "if": {
-            "required": [
-              "action"
-            ],
-            "properties": {
-              "action": {
-                "const": "roll"
-              }
-            }
-          },
-          "then": {
-            "properties": {
-              "exceptions": {
-                "items": {
-                  "properties": {
-                    "action": {
-                      "not": {
-                        "const": "roll"
-                      }
-                    }
-                  }
-                }
               }
             }
           }
@@ -4739,26 +4375,38 @@
     },
     "subject_vocabulary": {
       "type": "object",
+      "additionalProperties": false,
       "required": [
         "version",
         "topics",
         "actions",
         "objects",
         "properties",
-        "references"
+        "references",
+        "materials",
+        "methods",
+        "events",
+        "bases"
       ],
       "properties": {
         "version": {
-          "const": "1"
+          "const": "2"
         },
         "topics": {
           "type": "array",
           "minItems": 1,
           "items": {
             "type": "object",
+            "additionalProperties": false,
             "required": [
               "id",
-              "label"
+              "role",
+              "label",
+              "definition",
+              "scope_note",
+              "aliases",
+              "hidden_aliases",
+              "parents"
             ],
             "properties": {
               "id": {
@@ -4769,17 +4417,40 @@
                 "type": "string",
                 "minLength": 1
               },
+              "definition": {
+                "type": "string",
+                "minLength": 1
+              },
+              "scope_note": {
+                "type": "string",
+                "minLength": 1
+              },
               "aliases": {
                 "type": "array",
+                "uniqueItems": true,
                 "items": {
-                  "type": "string"
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "hidden_aliases": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
                 }
               },
               "parents": {
                 "type": "array",
+                "uniqueItems": true,
                 "items": {
-                  "type": "string"
+                  "type": "string",
+                  "minLength": 1
                 }
+              },
+              "role": {
+                "const": "topic"
               }
             }
           }
@@ -4789,9 +4460,16 @@
           "minItems": 1,
           "items": {
             "type": "object",
+            "additionalProperties": false,
             "required": [
               "id",
-              "label"
+              "role",
+              "label",
+              "definition",
+              "scope_note",
+              "aliases",
+              "hidden_aliases",
+              "parents"
             ],
             "properties": {
               "id": {
@@ -4802,17 +4480,40 @@
                 "type": "string",
                 "minLength": 1
               },
+              "definition": {
+                "type": "string",
+                "minLength": 1
+              },
+              "scope_note": {
+                "type": "string",
+                "minLength": 1
+              },
               "aliases": {
                 "type": "array",
+                "uniqueItems": true,
                 "items": {
-                  "type": "string"
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "hidden_aliases": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
                 }
               },
               "parents": {
                 "type": "array",
+                "uniqueItems": true,
                 "items": {
-                  "type": "string"
+                  "type": "string",
+                  "minLength": 1
                 }
+              },
+              "role": {
+                "const": "action"
               }
             }
           }
@@ -4822,9 +4523,16 @@
           "minItems": 1,
           "items": {
             "type": "object",
+            "additionalProperties": false,
             "required": [
               "id",
-              "label"
+              "role",
+              "label",
+              "definition",
+              "scope_note",
+              "aliases",
+              "hidden_aliases",
+              "parents"
             ],
             "properties": {
               "id": {
@@ -4835,17 +4543,40 @@
                 "type": "string",
                 "minLength": 1
               },
+              "definition": {
+                "type": "string",
+                "minLength": 1
+              },
+              "scope_note": {
+                "type": "string",
+                "minLength": 1
+              },
               "aliases": {
                 "type": "array",
+                "uniqueItems": true,
                 "items": {
-                  "type": "string"
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "hidden_aliases": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
                 }
               },
               "parents": {
                 "type": "array",
+                "uniqueItems": true,
                 "items": {
-                  "type": "string"
+                  "type": "string",
+                  "minLength": 1
                 }
+              },
+              "role": {
+                "const": "object"
               }
             }
           }
@@ -4855,9 +4586,16 @@
           "minItems": 1,
           "items": {
             "type": "object",
+            "additionalProperties": false,
             "required": [
               "id",
-              "label"
+              "role",
+              "label",
+              "definition",
+              "scope_note",
+              "aliases",
+              "hidden_aliases",
+              "parents"
             ],
             "properties": {
               "id": {
@@ -4868,17 +4606,40 @@
                 "type": "string",
                 "minLength": 1
               },
+              "definition": {
+                "type": "string",
+                "minLength": 1
+              },
+              "scope_note": {
+                "type": "string",
+                "minLength": 1
+              },
               "aliases": {
                 "type": "array",
+                "uniqueItems": true,
                 "items": {
-                  "type": "string"
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "hidden_aliases": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
                 }
               },
               "parents": {
                 "type": "array",
+                "uniqueItems": true,
                 "items": {
-                  "type": "string"
+                  "type": "string",
+                  "minLength": 1
                 }
+              },
+              "role": {
+                "const": "property"
               }
             }
           }
@@ -4888,9 +4649,16 @@
           "minItems": 1,
           "items": {
             "type": "object",
+            "additionalProperties": false,
             "required": [
               "id",
-              "label"
+              "role",
+              "label",
+              "definition",
+              "scope_note",
+              "aliases",
+              "hidden_aliases",
+              "parents"
             ],
             "properties": {
               "id": {
@@ -4901,17 +4669,292 @@
                 "type": "string",
                 "minLength": 1
               },
+              "definition": {
+                "type": "string",
+                "minLength": 1
+              },
+              "scope_note": {
+                "type": "string",
+                "minLength": 1
+              },
               "aliases": {
                 "type": "array",
+                "uniqueItems": true,
                 "items": {
-                  "type": "string"
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "hidden_aliases": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
                 }
               },
               "parents": {
                 "type": "array",
+                "uniqueItems": true,
                 "items": {
-                  "type": "string"
+                  "type": "string",
+                  "minLength": 1
                 }
+              },
+              "role": {
+                "const": "reference"
+              }
+            }
+          }
+        },
+        "materials": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "role",
+              "label",
+              "definition",
+              "scope_note",
+              "aliases",
+              "hidden_aliases",
+              "parents"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "definition": {
+                "type": "string",
+                "minLength": 1
+              },
+              "scope_note": {
+                "type": "string",
+                "minLength": 1
+              },
+              "aliases": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "hidden_aliases": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "parents": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "role": {
+                "const": "material"
+              }
+            }
+          }
+        },
+        "methods": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "role",
+              "label",
+              "definition",
+              "scope_note",
+              "aliases",
+              "hidden_aliases",
+              "parents"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "definition": {
+                "type": "string",
+                "minLength": 1
+              },
+              "scope_note": {
+                "type": "string",
+                "minLength": 1
+              },
+              "aliases": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "hidden_aliases": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "parents": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "role": {
+                "const": "method"
+              }
+            }
+          }
+        },
+        "events": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "role",
+              "label",
+              "definition",
+              "scope_note",
+              "aliases",
+              "hidden_aliases",
+              "parents"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "definition": {
+                "type": "string",
+                "minLength": 1
+              },
+              "scope_note": {
+                "type": "string",
+                "minLength": 1
+              },
+              "aliases": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "hidden_aliases": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "parents": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "role": {
+                "const": "event"
+              }
+            }
+          }
+        },
+        "bases": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "role",
+              "label",
+              "definition",
+              "scope_note",
+              "aliases",
+              "hidden_aliases",
+              "parents"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "definition": {
+                "type": "string",
+                "minLength": 1
+              },
+              "scope_note": {
+                "type": "string",
+                "minLength": 1
+              },
+              "aliases": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "hidden_aliases": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "parents": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "role": {
+                "const": "basis"
               }
             }
           }
@@ -4946,14 +4989,18 @@
               },
               "aliases": {
                 "type": "array",
+                "uniqueItems": true,
                 "items": {
-                  "type": "string"
+                  "type": "string",
+                  "minLength": 1
                 }
               },
               "parents": {
                 "type": "array",
+                "uniqueItems": true,
                 "items": {
-                  "type": "string"
+                  "type": "string",
+                  "minLength": 1
                 }
               }
             }
@@ -4979,14 +5026,18 @@
               },
               "aliases": {
                 "type": "array",
+                "uniqueItems": true,
                 "items": {
-                  "type": "string"
+                  "type": "string",
+                  "minLength": 1
                 }
               },
               "parents": {
                 "type": "array",
+                "uniqueItems": true,
                 "items": {
-                  "type": "string"
+                  "type": "string",
+                  "minLength": 1
                 }
               }
             }
@@ -5012,14 +5063,18 @@
               },
               "aliases": {
                 "type": "array",
+                "uniqueItems": true,
                 "items": {
-                  "type": "string"
+                  "type": "string",
+                  "minLength": 1
                 }
               },
               "parents": {
                 "type": "array",
+                "uniqueItems": true,
                 "items": {
-                  "type": "string"
+                  "type": "string",
+                  "minLength": 1
                 }
               }
             }
@@ -5508,6 +5563,29 @@
         },
         "evidence": {
           "$ref": "#/$defs/evidence"
+        },
+        "concept": {
+          "$ref": "#/$defs/statement_exception_concept"
+        },
+        "condition_fact_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Tatsächlich belegte Bedingungsfakten derselben Auflage; keine automatisch benachbarten Fakten."
+        },
+        "rule_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Bestehende Regeln derselben Auflage, welche diese Ausnahme binden."
         }
       }
     },
@@ -5652,6 +5730,539 @@
         "human_reviewer": {
           "type": "string",
           "minLength": 1
+        }
+      }
+    },
+    "statement_exception_concept": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "role",
+            "id"
+          ],
+          "properties": {
+            "role": {
+              "const": "action"
+            },
+            "id": {
+              "enum": [
+                "fertilise",
+                "lime",
+                "apply_pesticides",
+                "mow",
+                "graze",
+                "sow",
+                "harvest",
+                "mulch",
+                "remove_cuttings",
+                "till",
+                "fallow",
+                "renew_grassland",
+                "stock_fish",
+                "feed_animals",
+                "maintain",
+                "plant",
+                "document",
+                "apply_for_funding",
+                "report",
+                "drain",
+                "irrigate",
+                "roll",
+                "resow",
+                "organic_management",
+                "convert_grassland",
+                "convert_arable_to_grassland",
+                "prune",
+                "drain_pond",
+                "refill_pond",
+                "harvest_fish",
+                "summer_dry_pond",
+                "maintain_pasture",
+                "control_problem_plants",
+                "observe_rest_period",
+                "retain_documents",
+                "obtain_approval",
+                "request_payment",
+                "repay_funding",
+                "use_biomass",
+                "herd",
+                "crop_diversity"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "role",
+            "id"
+          ],
+          "properties": {
+            "role": {
+              "const": "material"
+            },
+            "id": {
+              "enum": [
+                "fertiliser_material",
+                "organic_fertiliser",
+                "farm_manure",
+                "solid_manure",
+                "slurry",
+                "liquid_organic_fertiliser",
+                "mineral_fertiliser",
+                "chemical_synthetic_fertiliser",
+                "mineral_supplement",
+                "nitrogen_fertiliser",
+                "mineral_nitrogen_fertiliser",
+                "phosphate_fertiliser",
+                "sulphur_fertiliser",
+                "lime_material",
+                "sewage_sludge",
+                "poultry_manure",
+                "digestate",
+                "poultry_droppings",
+                "pesticide",
+                "chemical_pesticide",
+                "herbicide",
+                "fungicide_seed_treatment",
+                "rodenticide",
+                "straw_hay_bales"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "role",
+            "id"
+          ],
+          "properties": {
+            "role": {
+              "const": "method"
+            },
+            "id": {
+              "enum": [
+                "spot_treatment",
+                "blanket_application",
+                "shepherding",
+                "penning",
+                "mechanical",
+                "non_mechanical",
+                "thermal",
+                "manual",
+                "mulch_sowing",
+                "direct_sowing",
+                "inversion_tillage",
+                "loosening_tillage",
+                "bar_mower",
+                "double_knife_mower",
+                "sectional_mowing"
+              ]
+            }
+          }
+        }
+      ],
+      "description": "Rolle und Begriff der quellengebundenen Ausnahme; keine unbedingte Erlaubnis und keine eigene Haupttätigkeit."
+    },
+    "fact_search_index": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "facts",
+        "exceptions",
+        "links",
+        "coverage"
+      ],
+      "properties": {
+        "version": {
+          "const": "1"
+        },
+        "facts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "requirement_id",
+              "fact_id",
+              "indexable",
+              "reason_code",
+              "reason",
+              "mapping_status",
+              "rule_positions",
+              "related_fact_ids",
+              "events",
+              "bases"
+            ],
+            "properties": {
+              "requirement_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "fact_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "indexable": {
+                "type": "boolean"
+              },
+              "reason_code": {
+                "enum": [
+                  "indexable",
+                  "unreviewed_pattern",
+                  "excluded_interpretation"
+                ]
+              },
+              "reason": {
+                "type": "string"
+              },
+              "mapping_status": {
+                "enum": [
+                  "mapped",
+                  "partial",
+                  "unresolved"
+                ]
+              },
+              "rule_positions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "rule_id",
+                    "branch",
+                    "path",
+                    "negated",
+                    "alternative"
+                  ],
+                  "properties": {
+                    "rule_id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "branch": {
+                      "enum": [
+                        "condition",
+                        "then",
+                        "body",
+                        "exception",
+                        "args"
+                      ]
+                    },
+                    "path": {
+                      "type": "string",
+                      "pattern": "^/structured/rules/[0-9]+/"
+                    },
+                    "negated": {
+                      "type": "boolean"
+                    },
+                    "alternative": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              },
+              "related_fact_ids": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "events": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "bases": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        },
+        "exceptions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "requirement_id",
+              "fact_id",
+              "id",
+              "label",
+              "origin",
+              "conditional",
+              "applies_to",
+              "source_refs",
+              "condition_fact_ids",
+              "rule_ids"
+            ],
+            "properties": {
+              "requirement_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "fact_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "origin": {
+                "enum": [
+                  "inline",
+                  "rule"
+                ]
+              },
+              "exception_fact_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "conditional": {
+                "type": "boolean"
+              },
+              "concept": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "role",
+                  "id"
+                ],
+                "properties": {
+                  "role": {
+                    "enum": [
+                      "action",
+                      "material",
+                      "method"
+                    ]
+                  },
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "applies_to": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "source_refs": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "condition_fact_ids": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "rule_ids": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "requirement_id",
+              "source_fact_id",
+              "target_fact_id",
+              "relation"
+            ],
+            "properties": {
+              "requirement_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source_fact_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "target_fact_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "relation": {
+                "enum": [
+                  "time_constrains_action",
+                  "time_constrains_fact",
+                  "affects_fact"
+                ]
+              }
+            }
+          }
+        },
+        "coverage": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "facts",
+            "indexable",
+            "excluded",
+            "mapped",
+            "partial",
+            "unresolved",
+            "requirements_with_facts",
+            "requirements_without_facts",
+            "by_topic",
+            "requirements_without_facts_review",
+            "exception_review"
+          ],
+          "properties": {
+            "facts": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "indexable": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "excluded": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "mapped": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "partial": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "unresolved": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "requirements_with_facts": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "requirements_without_facts": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "by_topic": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "label",
+                  "facts",
+                  "indexable",
+                  "excluded",
+                  "mapped",
+                  "partial",
+                  "unresolved"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "label": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "facts": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "indexable": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "excluded": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "mapped": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "partial": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "unresolved": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              }
+            },
+            "requirements_without_facts_review": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "exception_review": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "documented",
+                "reviewed_none",
+                "unreviewed"
+              ],
+              "properties": {
+                "documented": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "reviewed_none": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "unreviewed": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          }
         }
       }
     }

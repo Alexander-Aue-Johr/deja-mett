@@ -76,7 +76,7 @@ export function valueSatisfies(c, input, unit=c.unit, mode='satisfies') {
 }
 const semanticFilters=createFilterEngine({norm,valueSatisfies,constraintUnit,labels:{dimensions:DIMENSIONS,animals:ANIMALS,units:UNIT_LABELS}});
 const classificationFilters=createClassificationEngine({norm,factText,displayDate,filterMeasures,labels:{animals:ANIMALS,units:UNIT_LABELS}});
-export const {filterOptionLabel,createRule,normalizeRule,ruleIsActive,ruleExpressionSummary,ruleGroups,animalMatches,matchingRequirements,ruleOptions,sanitizeRule,normalizedSubjectParts}=semanticFilters;
+export const {filterOptionLabel,subjectConcept,searchSubjectConcepts,factSearchStatus,createRule,normalizeRule,ruleIsActive,ruleExpressionSummary,ruleGroups,animalMatches,matchingRequirements,ruleOptions,sanitizeRule,normalizedSubjectParts}=semanticFilters;
 export const {classificationFacetOptions,classificationHierarchyOptions,classificationDefinitionOptions,classificationCountOptions,classificationCodes,classificationEvidence,matchingClassificationEvidence}=classificationFilters;
 export function developerFilterOptions(measures,filters) {return buildDeveloperFilterOptions(measures,filters,filterMeasures);}
 export function filterMeasures(measures, f) {
@@ -107,6 +107,7 @@ export function filterMeasures(measures, f) {
 }
 export function prepareCatalogue(data) {
  semanticFilters.configureFilterVocabulary(data.vocabularies||{});
+ semanticFilters.configureFactSearch(data.fact_search_index);
  const requirementMap=new Map((data.requirements||[]).map(r=>[r.id,r]));
  const activeRequirements=(data.requirements||[]).filter(isActiveRequirement);
  const measures=data.measures.map(m=>({...m,requirements:(m.requirements||(m.requirement_ids||[]).map(id=>requirementMap.get(id)).filter(Boolean)).filter(isActiveRequirement),payments:m.payments||[],classifications:m.classifications||[],quality_notes:m.quality_notes||[]}));

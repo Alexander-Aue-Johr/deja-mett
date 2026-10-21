@@ -1,3 +1,5 @@
+import {createFactSearchLookup} from './fact-search.js';
+
 /** Shared semantic search and progressively constrained facets.
  * A row always matches one applicable source fact; AND/OR connects whole rows.
  * Vocabulary aliases affect lookup/display only, never the canonical source data.
@@ -9,10 +11,14 @@ export function createFilterEngine({norm, valueSatisfies, constraintUnit, labels
     {id:'consequence',label:'Folge'}, {id:'permission',label:'Erlaubnis'},
     {id:'definition',label:'Definition'}
   ];
-  const fields = ['modality','dimension','animal','unit','topic','action','object','context'];
-  const optionKeys = {modality:'modalities',dimension:'dimensions',animal:'animals',unit:'units',topic:'topics',action:'actions',object:'objects',context:'contexts'};
+  const fields = ['modality','dimension','animal','unit','topic','action','object','property','reference','material','method','event','basis','mapping','position','context'];
+  const optionKeys = {modality:'modalities',dimension:'dimensions',animal:'animals',unit:'units',topic:'topics',action:'actions',object:'objects',property:'properties',reference:'references',material:'materials',method:'methods',event:'events',basis:'bases',mapping:'mappings',position:'positions',context:'contexts'};
+  const conceptFields=['topic','action','object','property','reference','material','method','event','basis'];
+  const mappingLabels={mapped:'Begrifflich zugeordnet',partial:'Teilweise zugeordnet',unresolved:'Zuordnung offen'};
+  const positionLabels={statement:'Einzelaussage',condition:'Bedingung einer Regel',consequent:'Folge einer Bedingung',body:'Teil einer Regel',exception:'Ausnahme',alternative:'ODER-Alternative',negated:'Negation im Regelzusammenhang'};
   let vocabulary = {}, signature = null;
   let maps = {}, requirementCache = new WeakMap(), measureCache = new WeakMap();
+  let searchIndex=null, searchLookup=createFactSearchLookup(null);
   const nonempty = value => value !== '' && value != null;
   const scalar = value => ['string','number'].includes(typeof value) ? String(value) : '';
   function rows(key) { return maps[key]?.rows || []; }
@@ -20,12 +26,17 @@ export function createFilterEngine({norm, valueSatisfies, constraintUnit, labels
     const byId = new Map(), aliases = new Map();
     for (const row of items || []) {
       byId.set(row.id,row);
-      for (const alias of [row.id,row.label,...(row.aliases || [])]) aliases.set(norm(alias),row.id);
+      for (const alias of [row.id,row.label,...(row.aliases || []),...(row.hidden_aliases||[])]) {
+        const key=norm(alias);
+        // Malformed legacy dictionaries must not silently select one of two
+        // meanings. Current builds reject ambiguous aliases during validation.
+        aliases.set(key,aliases.has(key)&&aliases.get(key)!==row.id?null:row.id);
+      }
     }
     return {rows:[...byId.values()],byId,aliases};
   }
   function configureFilterVocabulary(vocab = {}) {
-    if (!vocab.filter_vocabulary && vocabulary.filter_vocabulary) return;
+    if (!vocab.filter_vocabulary && !vocab.subject_model && vocabulary.filter_vocabulary) return;
     const key = JSON.stringify([vocab.filter_vocabulary || {},vocab.subject_model || {}]);
     if (key === signature) return;
     signature = key; vocabulary = vocab;
@@ -40,13 +51,25 @@ export function createFilterEngine({norm, valueSatisfies, constraintUnit, labels
       actions:makeMap(vocab.subject_model?.actions || []),
       objects:makeMap(vocab.subject_model?.objects || []),
       properties:makeMap(vocab.subject_model?.properties || []),
-      references:makeMap(vocab.subject_model?.references || [])
+      references:makeMap(vocab.subject_model?.references || []),
+      materials:makeMap(vocab.subject_model?.materials || []),
+      methods:makeMap(vocab.subject_model?.methods || []),
+      events:makeMap(vocab.subject_model?.events || []),
+      bases:makeMap(vocab.subject_model?.bases || []),
+      mappings:makeMap(Object.entries(mappingLabels).map(([id,label])=>({id,label}))),
+      positions:makeMap(Object.entries(positionLabels).map(([id,label])=>({id,label})))
     };
     for (const [key,target] of [['dimensions',labels.dimensions],['animals',labels.animals],['units',labels.units]]) {
       for (const item of rows(key)) for (const alias of [item.id,...(item.aliases||[])]) target[alias]=item.label;
     }
     requirementCache = new WeakMap(); measureCache = new WeakMap();
   }
+  function configureFactSearch(index){
+    if(index===searchIndex)return;
+    searchIndex=index;searchLookup=createFactSearchLookup(index);
+    requirementCache=new WeakMap();measureCache=new WeakMap();
+  }
+  function factSearchStatus(requirementId,factId){return searchLookup.fact(requirementId,factId)||null;}
   function canonical(key,value) {
     const raw=scalar(value);
     return raw ? maps[key]?.aliases.get(norm(raw)) || raw : '';
@@ -58,14 +81,29 @@ export function createFilterEngine({norm, valueSatisfies, constraintUnit, labels
     if (field==='context') {const label=scalar(value).replace(/^@exact:/,'');return label==='date'?'Datum':label;}
     return display(optionKeys[field]||field,value);
   }
+  function subjectConcept(field,value){
+    const key=optionKeys[field]||field;
+    return maps[key]?.byId.get(canonical(key,value))||null;
+  }
+  function searchSubjectConcepts(query){
+    const text=norm(query);
+    if(!text)return [];
+    const found=[];
+    for(const field of conceptFields)for(const row of rows(optionKeys[field])){
+      const names=[row.id,row.label,...(row.aliases||[]),...(row.hidden_aliases||[])];
+      const exact=names.some(value=>norm(value)===text);
+      if(exact||names.some(value=>norm(value).includes(text)))found.push({...row,field,value:row.id,exact});
+    }
+    return found.sort((a,b)=>Number(b.exact)-Number(a.exact)||a.label.localeCompare(b.label,'de')||a.field.localeCompare(b.field));
+  }
   function createRule() {
-    return {modality:'',dimension:'',animal:'',unit:'',topic:'',action:'',object:'',context:'',value:'',mode:'satisfies',connector:'and'};
+    return {...Object.fromEntries(fields.map(field=>[field,''])),value:'',mode:'satisfies',connector:'and'};
   }
   function normalizeRule(rule={}) {
     const result=createRule();
     if (!rule || typeof rule!=='object' || Array.isArray(rule)) return result;
     for (const field of fields) result[field]=scalar(rule[field]);
-    for (const [field,key] of [['dimension','dimensions'],['animal','animals'],['unit','units']]) result[field]=canonical(key,result[field]);
+    for (const field of fields.filter(field=>field!=='context')) result[field]=canonical(optionKeys[field],result[field]);
     result.value=scalar(rule.value);
     result.mode=['satisfies','threshold_eq','threshold_gte','threshold_lte'].includes(rule.mode)?rule.mode:'satisfies';
     result.connector=String(rule.connector||'and').toLowerCase()==='or'?'or':'and';
@@ -115,6 +153,8 @@ export function createFilterEngine({norm, valueSatisfies, constraintUnit, labels
     const full=String(measure.code||'');
     const codes=[...new Set(full.match(/[A-Za-z]*\d+[A-Za-z]?/g)||[full].filter(Boolean))];
     const apply=record.raw.applies_to || {};
+    if(apply.measure_ids?.length&&!apply.measure_ids.includes(measure.id)||apply.excluded_measure_ids?.includes(measure.id))return false;
+    if(record.relatedRaw&&!appliesTo({raw:record.relatedRaw},measure))return false;
     const yes=apply.measure_codes,no=apply.excluded_measure_codes;
     return (!yes?.length || yes.includes(full) || codes.some(code=>yes.includes(code))) &&
       (!no?.length || !(no.includes(full) || (codes.length && codes.every(code=>no.includes(code)))));
@@ -130,12 +170,29 @@ export function createFilterEngine({norm, valueSatisfies, constraintUnit, labels
     raw.animal_labels=[...new Set([...(fact?.animal_labels||[]),...(facet?.animal_labels||[])])];
     const texts=[fact?.subject?.label,typeof facet?.subject==='string'?facet.subject:facet?.subject?.label,fact?.context,facet?.context].filter(value=>typeof value==='string'&&value.trim());
     const subjectModel=fact?.subject?.normalized || facet?.subject_model || {};
+    const indexed=searchLookup.fact(req.id,fact?.id||facet?.fact_id);
+    const knownValues=(group,values)=>[...new Set(values.filter(value=>typeof value==='string').map(value=>canonical(group,value)).filter(value=>maps[group]?.byId.has(value)))];
+    const temporal=fact?.temporal||{},scope=fact?.scope||{};
+    const positions=[];
+    for(const position of indexed?.rule_positions||[]){
+      if(position.branch==='condition')positions.push('condition');
+      if(position.branch==='then')positions.push('consequent');
+      if(position.branch==='body'||position.branch==='args')positions.push('body');
+      if(position.branch==='exception')positions.push('exception');
+      if(position.alternative)positions.push('alternative');
+      if(position.negated)positions.push('negated');
+    }
+    if(fact?.modality==='exception')positions.push('exception');
     return {req,raw,kind:fact?.kind || (raw.dimension==='date'?'date':'quantity'),
       dimensions:[...new Set([raw.dimension,...(['action','category'].includes(fact?.kind)?[fact.kind]:[])].filter(Boolean))],
       unit:raw.unit,modality:raw.modality,animals:animalIds(raw),
       texts:[...new Set(texts)],displayTexts:[...new Set(texts.map(text=>subjectModel.display_label && text===fact?.subject?.label?subjectModel.display_label:text))],
       normalizedTexts:[...new Set([...texts,...(subjectModel.display_label?[subjectModel.display_label]:[])].map(norm))],
       model:subjectModel,topic:subjectModel.topic || 'other',
+      events:indexed?indexed.events||[]:knownValues('events',['event','anchor','relative_to','start_event','end_event','reference_event','deadline_event'].map(key=>temporal[key])),
+      bases:indexed?indexed.bases||[]:knownValues('bases',['area_basis','basis','reference_area','denominator'].map(key=>scope[key])),
+      mapping:indexed?.mapping_status||subjectModel.mapping_status||'',
+      positions:[...new Set(positions.length?positions:['statement'])],
       numeric:raw.value!=null && !!raw.unit,
       pseudo:false};
   }
@@ -146,10 +203,13 @@ export function createFilterEngine({norm, valueSatisfies, constraintUnit, labels
   function requirementRecords(req) {
     if (requirementCache.has(req)) return requirementCache.get(req);
     const facts=req.structured?.facts||[], facets=req.constraints||[];
-    const used=new Set(); const records=[];
+    const used=new Set(); const records=[],byId=new Map(facts.map(fact=>[fact.id,fact]));
     for (const fact of facts) {
       const linked=facets.filter(c=>c.fact_id===fact.id);
-      if (linked.length) for (const facet of linked) { used.add(facet); records.push(makeRecord(req,fact,facet)); }
+      // A rejected fact must not re-enter through its compatibility facet.
+      linked.forEach(facet=>used.add(facet));
+      if(!searchLookup.indexable(req.id,fact.id))continue;
+      if (linked.length) for (const facet of linked) records.push(makeRecord(req,fact,facet));
       else records.push(makeRecord(req,fact));
       // A compound action applies independently to every explicitly named
       // subject. The group remains canonical; these are search views of its
@@ -158,15 +218,55 @@ export function createFilterEngine({norm, valueSatisfies, constraintUnit, labels
         if(!item?.id||!item.label)continue;
         records.push(makeRecord(req,{...fact,subject:item,context:item.label}));
       }
-      // A documented material exception is not promoted to an unconditional
-      // permission. Generic condition filters can still locate its own label.
-      if(fact.exception_status==='documented')for(const exception of fact.exceptions||[]){
-        if(!exception?.id||!exception.label)continue;
-        const label=[exception.label,exception.qualifier].filter(Boolean).join(' ');
-        records.push(makeRecord(req,{id:fact.id,kind:'category',modality:'exception',
-          subject:{id:exception.id,label,normalized:{topic:fact.subject?.normalized?.topic||'other'}},
-          context:label,conditional:exception.conditional===true,evidence:exception.evidence,
-          applies_to:fact.applies_to}));
+      // The build resolves explicit exception edges once. Their role belongs
+      // to the exception, not to the main prohibited/required activity.
+      const exceptions=searchLookup.active?searchLookup.exceptions(req.id,fact.id):
+        fact.exception_status==='documented'?fact.exceptions||[]:[];
+      for(const exception of exceptions){
+        if(!exception?.id)continue;
+        const authored=(fact.exceptions||[]).find(item=>item.id===exception.id);
+        const exceptionFact=byId.get(exception.exception_fact_id);
+        if(exception.exception_fact_id&&(!exceptionFact||!searchLookup.indexable(req.id,exceptionFact.id)))continue;
+        const concept=exception.concept,role=concept?.role;
+        const label=[authored?.label||exception.label||exceptionFact?.subject?.label||
+          (concept?display(optionKeys[role],concept.id):exception.id),authored?.qualifier||exception.qualifier].filter(Boolean).join(' ');
+        const model={topic:fact.subject?.normalized?.topic||'other'};
+        if(concept&&['action','material','method'].includes(role))model[role]=concept.id;
+        const record=makeRecord(req,{id:fact.id,kind:role==='action'?'action':'category',modality:'exception',
+          subject:{id:exception.id,label,normalized:model},context:label,
+          conditional:exception.conditional===true,evidence:authored?.evidence||exceptionFact?.evidence,
+          applies_to:fact.applies_to});
+        record.events=[];record.bases=[];record.positions=['exception'];record.mapping=concept?'mapped':'partial';
+        if(exceptionFact)record.relatedRaw=exceptionFact;
+        records.push(record);
+      }
+      // V1 compatibility is read-only. Current V2 catalogues exclusively use
+      // the build index above and canonical fact.exceptions.
+      if(!searchLookup.active)for(const exception of fact.subject?.normalized?.exceptions||[]){
+        if(!exception.action||exceptions.some(item=>item.concept?.role==='action'&&item.concept.id===exception.action))continue;
+        const label=display('actions',exception.action);
+        const record=makeRecord(req,{id:fact.id,kind:'action',modality:'exception',
+          subject:{label,normalized:{topic:fact.subject.normalized.topic,action:exception.action}},applies_to:fact.applies_to});
+        record.events=[];record.bases=[];record.positions=['exception'];records.push(record);
+      }
+      // Only a typed, explicit time-to-action edge may combine a date/period
+      // with an action. Sharing an Auflage is never such an edge.
+      for(const edge of searchLookup.links(req.id,fact.id)){
+        if(edge.relation!=='time_constrains_action'||!['date','duration','frequency'].includes(fact.kind))continue;
+        const target=byId.get(edge.target_fact_id);
+        if(!target||target.kind!=='action'||!searchLookup.indexable(req.id,target.id))continue;
+        for(const subject of target.subject?.items||[target.subject]){
+          if(!subject?.normalized?.action)continue;
+          for(const facet of linked.length?linked:[null]){
+            const record=makeRecord(req,fact,facet);
+            // This additional view asks about the explicitly timed activity.
+            // The original time fact has its own unchanged record above.
+            record.model={...subject.normalized};record.topic=subject.normalized.topic||'other';
+            record.relatedRaw=target;
+            record.positions=[...new Set([...record.positions,...(searchLookup.fact(req.id,target.id)?.rule_positions||[]).filter(position=>position.alternative).map(()=> 'alternative')])];
+            records.push(record);
+          }
+        }
       }
     }
     for (const facet of facets) if (!used.has(facet)) records.push(makeRecord(req,null,facet));
@@ -197,9 +297,12 @@ export function createFilterEngine({norm, valueSatisfies, constraintUnit, labels
       case 'dimension':return record.dimensions.includes(canonical('dimensions',value));
       case 'animal':return record.animals.some(id=>animalAncestors(id).has(canonical('animals',value)));
       case 'unit':return constraintUnit(1,canonical('units',value),record.raw)!=null;
-      case 'topic':return record.topic===value;
-      case 'action':return record.model.action===value;
-      case 'object':return record.model.object===value;
+      case 'topic':return record.topic===canonical('topics',value);
+      case 'action':case 'object':case 'property':case 'reference':case 'material':case 'method':return record.model[field]===canonical(optionKeys[field],value);
+      case 'event':return (record.events||[]).includes(canonical('events',value));
+      case 'basis':return (record.bases||[]).includes(canonical('bases',value));
+      case 'mapping':return record.mapping===value;
+      case 'position':return (record.positions||[]).includes(value);
       case 'context':return contextMatches(record,value);
       default:return true;
     }
@@ -245,8 +348,11 @@ export function createFilterEngine({norm, valueSatisfies, constraintUnit, labels
       case 'animal':return [...new Set(record.animals.flatMap(id=>[...animalAncestors(id)]))];
       case 'unit':return record.unit?[record.unit]:[];
       case 'topic':return record.topic?[record.topic]:[];
-      case 'action':return record.model.action?[record.model.action]:[];
-      case 'object':return record.model.object?[record.model.object]:[];
+      case 'action':case 'object':case 'property':case 'reference':case 'material':case 'method':return record.model[field]?[record.model[field]]:[];
+      case 'event':return record.events||[];
+      case 'basis':return record.bases||[];
+      case 'mapping':return record.mapping?[record.mapping]:[];
+      case 'position':return record.positions||[];
       case 'context':return (record.displayTexts||record.texts).map(text=>'@exact:'+text);
       default:return [];
     }
@@ -256,13 +362,18 @@ export function createFilterEngine({norm, valueSatisfies, constraintUnit, labels
     for (const record of records) for (const value of fieldValues(record,field)) {
       const label=field==='context'?value.slice(7):display(key,value);
       const identity=field==='context'?norm(label):canonical(key,value);
-      if (!unique.has(identity)) unique.set(identity,{value:field==='context'?'@exact:'+label:identity,label,count:0});
+      if (!unique.has(identity)) {
+        const concept=subjectConcept(field,identity);
+        unique.set(identity,{value:field==='context'?'@exact:'+label:identity,label,count:0,
+          definition:concept?.definition||'',scope_note:concept?.scope_note||'',aliases:concept?.aliases||[]});
+      }
       unique.get(identity).count++;
     }
     return [...unique.values()].sort((a,b)=>a.label.localeCompare(b.label,'de',{numeric:true}));
   }
   function allRecords(measures,catalogue) {
     if (catalogue?.vocabularies) configureFilterVocabulary(catalogue.vocabularies);
+    if(catalogue)configureFactSearch(catalogue.fact_search_index);
     const seen=new Set(), records=[];
     for (const measure of measures||[]) for (const record of recordsFor(measure)) {
       if (!seen.has(record)) {seen.add(record);records.push(record);}
@@ -296,8 +407,8 @@ export function createFilterEngine({norm, valueSatisfies, constraintUnit, labels
     const model=fact?.subject?.normalized||fact?.subject_model;
     if (!model) return [];
     const result=[];
-    for (const [key,title,group] of [['topic','Bezug','topics'],['action','Tätigkeit','actions'],['object','Gegenstand','objects'],['property','Eigenschaft','properties'],['reference','Bezugspunkt','references']]) {
-      if (model[key]) result.push({label:title,value:display(group,model[key])});
+    for (const [key,title,group] of [['topic','Bezug','topics'],['action','Tätigkeit','actions'],['object','Gegenstand','objects'],['property','Eigenschaft','properties'],['reference','Bezugspunkt','references'],['material','Material','materials'],['method','Verfahren','methods']]) {
+      if (model[key]) result.push({label:title,value:display(group,model[key]),id:model[key],definition:subjectConcept(group,model[key])?.definition||'',scope_note:subjectConcept(group,model[key])?.scope_note||''});
     }
     if (model.aggregation) result.push({label:'Zusammenfassung',value:{mean:'Durchschnitt',annual_average:'Jahresdurchschnitt'}[model.aggregation]||model.aggregation});
     for (const q of model.qualifiers||[]) {
@@ -306,9 +417,17 @@ export function createFilterEngine({norm, valueSatisfies, constraintUnit, labels
       const text=q.operator==='between'?number(q.value)+' bis '+number(q.max_value):[ops[q.operator],number(q.value)].filter(Boolean).join(' ');
       result.push({label:{assessment_distance:'Messbereich',measurement_height:'Messhöhe',spatial_distance:'Abstand',distance_band:'Abstandszone'}[q.role]||'Räumliche Eingrenzung',value:text+' '+display('units',q.unit)+(q.reference?' · '+display('references',q.reference):'')});
     }
-    for (const exception of model.exceptions||[]) if (exception.action) result.push({label:'Ausgenommene Tätigkeit',value:display('actions',exception.action)});
+    for (const exception of fact?.exceptions||[]) {
+      if(!exception.concept)continue;
+      const {role,id}=exception.concept,group=optionKeys[role];
+      result.push({label:'Ausnahme · '+({action:'Tätigkeit',material:'Material',method:'Verfahren'}[role]||'Bezug'),value:display(group,id),id,
+        definition:subjectConcept(group,id)?.definition||'',scope_note:exception.conditional?'Zusätzliche Bedingung; siehe den gebundenen Quellenbeleg.':''});
+    }
+    if(model.version!=='2')for (const exception of model.exceptions||[]) if (exception.action) result.push({label:'Ausgenommene Tätigkeit',value:display('actions',exception.action)});
+    if(model.mapping_status)result.push({label:'Begriffszuordnung',value:mappingLabels[model.mapping_status]||model.mapping_status,
+      definition:'Beschreibt die Zuordnung zu kontrollierten Begriffen. Quellenprüfung und menschliche Freigabe werden separat dokumentiert.'});
     return result;
   }
   configureFilterVocabulary();
-  return {configureFilterVocabulary,filterOptionLabel,createRule,normalizeRule,ruleIsActive,ruleExpressionSummary,ruleGroups,animalMatches,matchingRequirements,measureMatchesRules,compileRuleMatcher,ruleOptions,sanitizeRule,normalizedSubjectParts};
+  return {configureFilterVocabulary,configureFactSearch,factSearchStatus,subjectConcept,searchSubjectConcepts,filterOptionLabel,createRule,normalizeRule,ruleIsActive,ruleExpressionSummary,ruleGroups,animalMatches,matchingRequirements,measureMatchesRules,compileRuleMatcher,ruleOptions,sanitizeRule,normalizedSubjectParts};
 }

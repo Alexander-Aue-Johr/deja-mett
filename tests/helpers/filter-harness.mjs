@@ -28,7 +28,7 @@ export async function createFilterHarness({baseURL = null, catalogue = null, sto
   const source = baseURL ? (await get(new URL('js/app.js', baseURL))).toString('utf8') : localSource;
   if (baseURL && source !== localSource) throw new Error('HTTP app.js and imported project dependencies belong to different builds.');
   if (baseURL) {
-    for (const module of ['model.js', 'filter-model.js', 'developer-filters.js', 'classification-model.js', 'animal-model.js', 'animal-controls.js', 'fact-segments.js',
+    for (const module of ['model.js', 'filter-model.js', 'fact-search.js', 'developer-filters.js', 'classification-model.js', 'animal-model.js', 'animal-controls.js', 'fact-segments.js',
       'json-viewer.js', 'source-workspace.js', 'detail-locator.js', 'semantics.js', 'csv-export.js']) {
       const bytes = await get(new URL('js/' + module, baseURL));
       if (!bytes.equals(fs.readFileSync(new URL('../../web/js/' + module, import.meta.url)))) {
@@ -187,6 +187,17 @@ globalThis.qa = {
     listeners.get('input')({target,type:'input'});
     return select.innerHTML;
   }
+  function searchConcept(value,index=0){
+    const target={dataset:{conceptQuery:String(index)},value,tagName:'INPUT',type:'search',
+      matches(selector){return selector==='[data-concept-query]';},closest(){return null;}};
+    listeners.get('input')({target,type:'input'});
+    return node('concept-suggestions-'+index).innerHTML;
+  }
+  function chooseConcept(field,id,index=0){
+    const target={dataset:{ruleConcept:field,conceptId:id,conceptRule:String(index)},
+      closest(selector){return selector==='[data-rule-concept]'?this:null;}};
+    listeners.get('click')({target,preventDefault(){}});
+  }
   function factButtons(fieldId) {
     return [...node('app').innerHTML.matchAll(/<button\b[^>]*data-fact-json-field="[^"]*"[^>]*>/g)]
       .map(match=>attributes(match[0])).filter(attrs=>!fieldId||attrs['data-fact-json-field']===fieldId);
@@ -231,7 +242,7 @@ globalThis.qa = {
     comboIds: () => [...context.qa.comboIds()].sort(),
     panel: () => context.qa.panel(),
     renderedIds, click, change, classificationFacet, classificationCheckbox, classificationHierarchy,
-    classificationControls, factButtons, factSegment, developerCoverage, searchDeveloperSubject,
+    classificationControls, factButtons, factSegment, developerCoverage, searchDeveloperSubject,searchConcept,chooseConcept,
     html:name=>node(name||'app').innerHTML,
     sourceCalls:()=>plain(sourceCalls),
     async downloads(){return Promise.all([...downloads.entries()].map(async([url,item])=>({url,clicked:item.clicked,filename:item.filename,bytes:Buffer.from(await item.blob.arrayBuffer())})));},

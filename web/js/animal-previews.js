@@ -1,6 +1,6 @@
 import * as THREE from '../vendor/three/three.module.min.js';
 import {ANIMAL_ILLUSTRATIONS,animalAssetPath,ANIMAL_MODEL_LIMIT,ANIMAL_ANIMATION_LIMIT} from './animal-illustrations.js';
-import {animalBounds,modelActions,modelMixers,disposeModelInstance} from './taxonomy-animal-models.js';
+import {fitModelInstance,modelActions,modelMixers,disposeModelInstance} from './taxonomy-animal-models.js';
 import {loadIllustrationSource,cloneIllustration} from './taxonomy-illustration-models.js';
 import {modelAvailabilityMessage} from './taxonomy-illustrations.js';
 
@@ -47,11 +47,9 @@ export class AnimalPreviews{
    if(this.failed.has(descriptor.asset)){this.showFallback(slot,descriptor,this.failed.get(descriptor.asset));continue;}
    const task=loadIllustrationSource(descriptor).then(source=>{
     if(this.disposed||!slot.isConnected||!this.host.contains(slot))return;
-    const record=cloneIllustration(source),bounds=animalBounds(record.object),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
-    const scale=1.8/Math.max(size.x,size.y,size.z,.001);
-    record.object.scale.setScalar(scale);record.object.position.set(-center.x*scale,-bounds.min.y*scale,-center.z*scale);
+    const record=cloneIllustration(source),presentation=fitModelInstance(record,1.8);
     const group=new THREE.Group();group.rotation.y=.15;group.add(record.object);group.visible=false;this.scene.add(group);
-    Object.assign(record,{group,slot,targetY:size.y*scale/2,elevation:size.y/Math.max(size.x,size.z,.001)<.35?3.3:1.35});this.records.set(slot,record);slot.classList.add('is-rendered');this.requestRender();
+    Object.assign(record,{group,slot,targetY:presentation.targetY,elevation:presentation.aspect<.35?3.3:1.35});this.records.set(slot,record);slot.classList.add('is-rendered');this.requestRender();
    }).catch(error=>{
     if(this.disposed||!slot.isConnected)return;
     this.failed.set(descriptor.asset,error);this.showFallback(slot,descriptor,error);this.onError?.(error,descriptor);

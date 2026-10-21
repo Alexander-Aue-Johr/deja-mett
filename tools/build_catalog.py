@@ -15,6 +15,7 @@ try:
     from .validate_applicability import validate_applicability
     from .validate_requirement_lifecycle import validate_requirement_lifecycle
     from .validate_subject_model import validate_subject_model
+    from .fact_search import project_fact_search, validate_fact_search_index
     from .validate_classification_assertions import validate_classification_assertions
     from .validate_classification_review import validate_classification_review, project_classification_coverage
     from .source_supplements import validate_source_supplements
@@ -31,6 +32,7 @@ except ImportError:
     from validate_applicability import validate_applicability
     from validate_requirement_lifecycle import validate_requirement_lifecycle
     from validate_subject_model import validate_subject_model
+    from fact_search import project_fact_search, validate_fact_search_index
     from validate_classification_assertions import validate_classification_assertions
     from validate_classification_review import validate_classification_review, project_classification_coverage
     from source_supplements import validate_source_supplements
@@ -85,6 +87,8 @@ def load_catalogue(root=ROOT):
     root = Path(root)
     base = root / 'data'
     data = read_json(base / 'metadata.json')
+    if 'fact_search_index' in data:
+        raise ValueError('fact_search_index is generated from canonical facts, not authored in metadata.json.')
     for key in ['regions','periods','requirements','relations','annotations','documents','vocabularies']:
         data[key] = read_json(base / (key + '.json'))
     if any('owners' in annotation for annotation in data['annotations']):
@@ -109,6 +113,7 @@ def load_catalogue(root=ROOT):
     if contexts.exists():
         data['relation_contexts'] = read_json(contexts)
     data['relations'] = expand_relations(data['relations'], data.get('relation_contexts'))
+    project_fact_search(data)
     project_classification_context(data)
     project_annotation_owners(data)
     project_classification_coverage(data)
@@ -120,7 +125,7 @@ def validate(data, root=ROOT, verify_pdf=False):
     except ImportError:
         from build_taxonomies import validate_taxonomies
     validators = (validate_taxonomies, validate_taxonomy_models, validate_applicability,
-                  validate_requirement_lifecycle, validate_subject_model,
+                  validate_requirement_lifecycle, validate_subject_model, validate_fact_search_index,
                   validate_classification_assertions, validate_classification_context_index,
                   validate_classification_review, validate_source_supplements, validate_compact_facts,
                   validate_classification_filter_policy, validate_developer_data,

@@ -31,7 +31,7 @@ function synthetic({facts = [], assertions = [], measures = [], rules = []} = {}
     ...input, measures: measures.map(m => ({title: m.id, code: m.id, region: 'BY', period_id: 'p2023', program: 'QA', status: 'extracted', payments: [], classifications: [], requirement_ids: ['qa-req'], ...m})),
     // These one-measure fixtures exercise the original evidence contract.
     // V10's category-size/policy UI contract is tested separately in V10 tests.
-    requirements: [req], requirement_applicability: undefined,classification_filter_policy:undefined,
+    requirements: [req], requirement_applicability: undefined,classification_filter_policy:undefined,fact_search_index:undefined,
     classification_assertions: {schema_version: '1.0.0', assertions},
     documents: [{id: 'qa-doc', title: 'Synthetic source'}], annotations: [{id: 'qa-source', doc: 'qa-doc', page: 1, boxes: [[0,0,1,1]]}], relations: [],
   });

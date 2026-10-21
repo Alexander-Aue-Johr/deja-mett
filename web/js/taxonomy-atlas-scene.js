@@ -1,6 +1,7 @@
 import * as THREE from '../vendor/three/three.module.min.js';
 import {segmentDistance} from './atlas-label-layout.js';
 import {connectionColors,connectionCurve,connectionRibbon,fartherEndpoint} from './atlas-connections.js';
+import {overviewIllustrations,overviewModelPlacement} from './taxonomy-illustrations.js';
 
 const COLORS={background:0x101e2b,card:0x294052,structural:0x203748,assigned:0x285981,
  selected:0x765333,path:0x476078,peer:0x486572,edge:0x6c8698,ochre:0xf2bb65,blue:0x70b5ed};
@@ -67,10 +68,13 @@ export class AtlasScene{
   this.clearAtlas();this.atlas=atlas;
   const count=atlas.panels.length,columns=count<=7?Math.min(3,count):Math.min(5,Math.ceil(Math.sqrt(count*1.5)));
   const rows=Math.ceil(count/columns);this.columns=columns;this.rows=rows;
+  // This space is reserved from data, never from the current visibility toggle.
+  const overviewModels=atlas.panels.some(panel=>overviewIllustrations(panel.id,atlas.index).length);
+  const columnPitch=overviewModels?1900:1700;
   for(const [i,panel]of atlas.panels.entries()){
    const layout=atlas.layouts.get(panel.id);if(!layout)continue;
    const col=i%columns,row=Math.floor(i/columns),scale=Math.min(1,1280/Math.max(1,layout.width),920/Math.max(1,layout.height));
-   const origin=new THREE.Vector3((col-(columns-1)/2)*1700,((rows-1)/2-row)*1320,0);
+   const origin=new THREE.Vector3((col-(columns-1)/2)*columnPitch,((rows-1)/2-row)*1320,0);
    const rotationY=0;
    const group=new THREE.Group();group.position.copy(origin);group.rotation.y=rotationY;group.scale.setScalar(scale);this.world.add(group);
    const details=new THREE.Group();group.add(details);
@@ -113,6 +117,10 @@ export class AtlasScene{
   const worldBox=new THREE.Box3();
   for(const entry of this.panels.values()){
    const size=new THREE.Vector3(entry.width,entry.height,80),box=new THREE.Box3().setFromCenterAndSize(entry.origin,size);worldBox.union(box);
+   if(overviewIllustrations(entry.panel.id,atlas.index).length){
+    const p=overviewModelPlacement(entry),size=new THREE.Vector3(p.size*1.5,p.size*1.4,p.size*1.5);
+    worldBox.union(new THREE.Box3().setFromCenterAndSize(new THREE.Vector3(p.x,p.y+p.size*.6,p.z),size));
+   }
   }
   this.worldBounds=worldBox;this.createLocator();return this;
  }

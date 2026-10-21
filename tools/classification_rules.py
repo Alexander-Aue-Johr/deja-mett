@@ -10,6 +10,11 @@ import hashlib
 
 import re
 
+try:
+    from .subject_vocabulary import ACTIONS as ACTION_LABELS
+except ImportError:
+    from subject_vocabulary import ACTIONS as ACTION_LABELS
+
 
 def fact_applies(fact, measure):
     full = str(measure.get('code', ''))
@@ -156,19 +161,6 @@ def term(kind, id_, label):
 def literal_term(kind, text):
     return term(kind, 'text_' + hashlib.sha256(text.encode()).hexdigest()[:12], text)
 
-ACTION_LABELS = {
-    'resow':'Nachsäen', 'mow':'Mähen', 'graze':'Beweiden', 'roll':'Walzen', 'sow':'Aussäen',
-    'mulch':'Mulchen', 'harvest':'Ernten', 'till':'Boden bearbeiten', 'fertilise':'Düngen',
-    'apply_pesticides':'Pflanzenschutzmittel einsetzen', 'renew_grassland':'Grünland erneuern',
-    'maintain_pasture':'Weidepflege durchführen', 'convert_grassland':'Grünland umwandeln oder umbrechen',
-    'convert_arable_to_grassland':'Ackerland in Grünland umwandeln', 'fallow':'Brachlegen',
-    'feed_animals':'Tiere füttern', 'stock_fish':'Fische besetzen', 'drain_pond':'Teich ablassen',
-    'refill_pond':'Teich bespannen', 'harvest_fish':'Abfischen', 'summer_dry_pond':'Teich sömmern',
-    'prune':'Bäume schneiden', 'maintain':'Erhalten und pflegen', 'plant':'Anpflanzen',
-    'herd':'Behirten', 'remove_cuttings':'Mähgut abfahren', 'lime':'Kalken',
-    'organic_management':'Ökologisch bewirtschaften', 'crop_diversity':'Kulturarten diversifizieren', 'control_problem_plants':'Problempflanzen bekämpfen',
-}
-
 ACTION_PATTERNS = [
     ('resow', r'^nachsäen$|^nachsaat$|^nach- oder neu ansäen$'),
     ('prune',r'(?=.*(?:baum|bäume|streuobst))(?=.*(?:schneid|schnitt))|(?:erziehungs|erhaltungs|verjüngungs)schnitt'),
@@ -192,16 +184,20 @@ def fact_terms(fact, requirement, vocabulary, *, species_resolver=fact_species):
     label = fact.get('subject', {}).get('label', '')
     profile = fact.get('subject', {}).get('normalized', {})
     result = {}
+    subject_vocabulary = vocabulary.get('subject_model', {})
+    actions = {row['id']: row['label'] for row in subject_vocabulary.get('actions', [])} or ACTION_LABELS
     action = profile.get('action')
-    if action not in ACTION_LABELS:
+    if action not in actions:
         action = None
-    # A broad typed action is refined only when the *subject*, rather than a
-    # compound whole paragraph, names one of these concrete practices.
-    for key, pattern in ACTION_PATTERNS:
-        if re.search(pattern, label, re.I):
-            action = key; break
+    # Legacy inputs may lack the common roles. V2's authored decomposition is
+    # authoritative: a regex must not turn an intentionally partial statement
+    # into another independently maintained meaning.
+    if profile.get('version') != '2':
+        for key, pattern in ACTION_PATTERNS:
+            if re.search(pattern, label, re.I):
+                action = key; break
     if action:
-        result['action'] = [term('action', action, ACTION_LABELS[action])]
+        result['action'] = [term('action', action, actions.get(action, ACTION_LABELS.get(action, action)))]
     objects = {row['id']: row['label'] for row in vocabulary.get('subject_model', {}).get('objects', [])}
     if profile.get('object') in objects:
         result['object'] = [term('object', profile['object'], objects[profile['object']])]
@@ -209,8 +205,12 @@ def fact_terms(fact, requirement, vocabulary, *, species_resolver=fact_species):
     if species:
         result['species'] = [term('species', key, SPECIES_LABELS[key]) for key in species]
     methods = []
+    for role, group in (('material', 'materials'), ('method', 'methods')):
+        labels = {row['id']: row['label'] for row in subject_vocabulary.get(group, [])}
+        if profile.get(role) in labels:
+            result[role] = [term(role, profile[role], labels[profile[role]])]
     explicit = fact.get('action', {}).get('method') or fact.get('method')
-    if isinstance(explicit, str) and explicit and not re.fullmatch(r'(?:Artenliste (?:der )?)?Anlage \d+[A-Za-z]?',explicit,re.I):
+    if profile.get('version') != '2' and isinstance(explicit, str) and explicit and not re.fullmatch(r'(?:Artenliste (?:der )?)?Anlage \d+[A-Za-z]?',explicit,re.I):
         methods.append(literal_term('method', explicit))
     # Procedure names describe the subject itself; no broad source-text scan.
     for key, title, pattern in [
@@ -223,15 +223,23 @@ def fact_terms(fact, requirement, vocabulary, *, species_resolver=fact_species):
         ('inversion_tillage','Wendende Bodenbearbeitung',r'wendende'),
         ('loosening_tillage','Lockernde Bodenbearbeitung',r'lockernde'),
     ]:
-        if re.search(pattern, label, re.I):
+        if profile.get('version') != '2' and re.search(pattern, label, re.I):
             methods.append(term('method', key, title))
     if methods:
         result['method'] = list({v['id']: v for v in methods}.values())
     exceptions = []
-    actions = {row['id']:row['label'] for row in vocabulary.get('subject_model', {}).get('actions', [])}
-    for ex in profile.get('exceptions', []):
-        if ex.get('action') in actions:
-            exceptions.append(term('exception', ex['action'], actions[ex['action']]))
+    for ex in fact.get('exceptions', []):
+        concept = ex.get('concept', {})
+        role, concept_id = concept.get('role'), concept.get('id')
+        if role in ('action', 'material', 'method') and concept_id:
+            group = {'action': 'actions', 'material': 'materials', 'method': 'methods'}[role]
+            labels = {row['id']: row['label'] for row in subject_vocabulary.get(group, [])}
+            key = concept_id if role == 'action' else role + ':' + concept_id
+            exceptions.append(term('exception', key, labels.get(concept_id, ex['label'])))
+    if profile.get('version') != '2':
+        for ex in profile.get('exceptions', []):
+            if ex.get('action') in actions:
+                exceptions.append(term('exception', ex['action'], actions[ex['action']]))
     # Exception facts remain separate from the affected fact and keep their AST.
     for other in requirement.get('structured', {}).get('facts', []):
         if other.get('modality') == 'exception' and fact['id'] in other.get('affects_fact_ids', []):

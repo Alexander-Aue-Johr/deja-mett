@@ -37,6 +37,24 @@ export function animalBounds(object){
 
 export const modelActions=instance=>instance.actions||(instance.action?[instance.action]:[]);
 export const modelMixers=instance=>instance.mixers||(instance.mixer?[instance.mixer]:[]);
+
+/** Fit a complete composition once. A declared source plot replaces the display
+ * disc and determines the horizontal centre; the recipe's relative sizes stay
+ * intact. Tall or overhanging details still have a finite presentation envelope. */
+export function fitModelInstance(instance,extent){
+ const bounds=animalBounds(instance.object),size=bounds.getSize(new THREE.Vector3());
+ const ground=instance.ground?.length?new THREE.Box3():null;
+ for(const part of instance.ground||[])ground.union(animalBounds(part));
+ const anchor=ground||bounds,center=anchor.getCenter(new THREE.Vector3());
+ const floor=ground?ground.min.y:bounds.min.y;
+ const groundSize=ground?.getSize(new THREE.Vector3());
+ const scale=ground?Math.min(extent*1.2/Math.max(groundSize.x,groundSize.z,.001),
+  extent*1.4/Math.max(size.y,.001),extent*1.5/Math.max(size.x,size.z,.001))
+  :extent/Math.max(size.x,size.y,size.z,.001);
+ instance.object.scale.setScalar(scale);instance.object.position.set(-center.x*scale,-floor*scale,-center.z*scale);
+ return {scale,height:size.y*scale,targetY:((bounds.min.y+bounds.max.y)/2-floor)*scale,
+  aspect:size.y/Math.max(size.x,size.z,.001),grounded:!!ground};
+}
 export function disposeModelInstance(instance){
  for(const mixer of modelMixers(instance)){mixer.stopAllAction();mixer.uncacheRoot(mixer.getRoot());}
  instance.group?.removeFromParent();
@@ -132,14 +150,14 @@ export class AtlasAnimalModels{
    if(this.disposed||revision!==this.revision||!this.enabled||!current||this.instances.has(key))return;
    const {card,bay,offset,selected}=current;
    const instance=this.cloneSource(source),group=new THREE.Group();group.name=`animal-illustration:${card.definitionId}:${descriptor.asset}`;
-   const bounds=animalBounds(instance.object),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
-   const scale=Math.min(bay.modelSize/Math.max(size.x,size.z,.001),bay.modelSize/Math.max(size.y,.001));
-   instance.object.scale.setScalar(scale);instance.object.position.set(-center.x*scale,-bounds.min.y*scale,-center.z*scale);
+   const presentation=fitModelInstance(instance,bay.modelSize);
    const orientation=new THREE.Group();orientation.rotation.y=.58;orientation.add(instance.object);group.add(orientation);
-   const platform=new THREE.Mesh(this.platformGeometry,this.platformMaterial);
-   platform.scale.set(bay.modelSize/106,1,bay.modelSize/106);platform.position.y=-3.5;group.add(platform);
+   if(!presentation.grounded){
+    const platform=new THREE.Mesh(this.platformGeometry,this.platformMaterial);platform.name='illustration-display-disc';
+    platform.scale.set(bay.modelSize/106,1,bay.modelSize/106);platform.position.y=-2.5;group.add(platform);
+   }
    group.position.set(card.local.x+card.box.w/2+offset.x,card.local.y+offset.y,offset.z);card.entry.details.add(group);
-   Object.assign(instance,{id:key,definitionId:card.definitionId,group,card,descriptor,bay,offset,selected,illustration:true});
+   Object.assign(instance,{id:key,definitionId:card.definitionId,group,card,descriptor,bay,offset,selected,illustration:true,presentation,overview:!!current.overview});
    for(const action of modelActions(instance))action.paused=!this.animations;this.instances.set(key,instance);this.onChange?.();
   }catch(error){
    if(!this.disposed&&revision===this.revision&&this.wanted.has(key)){this.failed.add(descriptor.asset);this.onError?.(error,descriptor);}
@@ -151,7 +169,7 @@ export class AtlasAnimalModels{
   const ordered=[...this.instances.values()].sort((a,b)=>Number(b.selected)-Number(a.selected));
   for(const instance of ordered){
    const bounds=this.footprint(instance.card,instance.bay,instance.offset,camera);
-   const visible=this.enabled&&instance.card.entry.details.visible&&bounds.visible&&bounds.pixels>=this.minPixels*.85;
+   const visible=this.enabled&&instance.card.entry.details.visible&&bounds.visible&&bounds.pixels>=(instance.overview?4:this.minPixels*.85);
    const actions=modelActions(instance),mixers=modelMixers(instance);
    instance.group.visible=visible;
    for(const [i,action]of actions.entries()){

@@ -1,5 +1,7 @@
-"""JSON Schema definitions for the optional subject-normalization extension."""
-from .subject_vocabulary import TOPICS, ACTIONS, OBJECTS, PROPERTIES, REFERENCES
+"""JSON Schema definitions for the role-bound subject concept contract (V2)."""
+from .subject_vocabulary import (
+    TOPICS, ACTIONS, OBJECTS, PROPERTIES, REFERENCES, MATERIALS, METHODS, ROLE_GROUPS,
+)
 
 
 def subject_definitions():
@@ -24,64 +26,80 @@ def subject_definitions():
              'then': {'properties': {'operator': {'const': 'eq'}, 'reference': {'const': 'ground_level'}}}},
         ],
     }
-    roles = ['action', 'object', 'property', 'reference', 'aggregation', 'qualifiers', 'exceptions']
+    typed_roles = ['action', 'object', 'property', 'reference', 'material', 'method', 'aggregation', 'qualifiers']
     model = {
         'type': 'object', 'additionalProperties': False,
-        'required': ['version', 'status', 'topic'],
-        'description': 'Additiver Suchindex mit getrennten Rollen. Original-ID, Originalbezeichnung, Kontext, Faktwert und Quellenbelege bleiben maßgeblich. Der Status beschreibt nur diese Zerlegung, keine fachliche Freigabe.',
+        'required': ['version', 'status', 'mapping_status', 'topic'],
+        'description': 'Rollenbezogene Begriffszuordnung zur einzelnen Aussage. Original-ID, Originalbezeichnung, Faktwerte und Quellen bleiben maßgeblich. mapping_status bewertet ausschließlich die Begriffszuordnung, weder vollständige Formalisierung noch Quellenprüfung oder menschliche Freigabe. Ausnahmen stehen ausschließlich in fact.exceptions.',
         'properties': {
-            'version': {'const': '1'},
+            'version': {'const': '2'},
             'status': {'enum': ['decomposed', 'grouped', 'verbatim']},
+            'mapping_status': {'enum': ['mapped', 'partial', 'unresolved']},
             'topic': {'enum': list(TOPICS)},
-            'display_label': {'type': 'string', 'minLength': 1, 'description': 'Nur eine Anzeigeübersetzung technischer Altbezeichner; das Original bleibt in subject.label.'},
-            'action': {'enum': list(ACTIONS), 'description': 'Was wird getan? Ausschließlich Tätigkeits-IDs.'},
-            'object': {'enum': list(OBJECTS), 'description': 'Welcher Gegenstand wird beschrieben oder bewirtschaftet? Keine Tätigkeiten.'},
-            'property': {'enum': list(PROPERTIES), 'description': 'Welche Eigenschaft wird gemessen? Der Wert steht im zugehörigen Fakt.'},
-            'reference': {'enum': list(REFERENCES), 'description': 'Von welchem Referenzpunkt wird aus gemessen?'},
-            'aggregation': {'const': 'mean', 'description': 'Mittelwert der Eigenschaft. Zeitbezüge bleiben im bestehenden temporal/scope-Modell.'},
+            'display_label': {'type': 'string', 'minLength': 1, 'description': 'Anzeigeübersetzung technischer Altbezeichner; das Original bleibt in subject.label.'},
+            'action': {'enum': list(ACTIONS), 'description': 'Was wird getan? Keine Modalität oder Stoffherkunft.'},
+            'object': {'enum': list(OBJECTS), 'description': 'Gegenstand der einzelnen Aussage, getrennt von Tätigkeit und Material.'},
+            'property': {'enum': list(PROPERTIES), 'description': 'Gemessene Eigenschaft; Wert und Einheit stehen am Fakt.'},
+            'reference': {'enum': list(REFERENCES), 'description': 'Ausdrücklicher Messbezug.'},
+            'material': {'enum': list(MATERIALS), 'description': 'Eindeutiges Hauptmaterial; mehrere Stoffalternativen bleiben in subject.items oder der Originalaussage.'},
+            'method': {'enum': list(METHODS), 'description': 'Eindeutige Hauptmethode; keine Ableitung einer Pflicht oder Erlaubnis.'},
+            'aggregation': {'const': 'mean', 'description': 'Mittelwert der Eigenschaft. Zeit- und Bezugsgrößen bleiben im bestehenden temporal/scope-Modell.'},
             'qualifiers': {'type': 'array', 'minItems': 1, 'items': {'$ref': '#/$defs/subject_qualifier'}},
-            'exceptions': {'type': 'array', 'minItems': 1, 'uniqueItems': True, 'items': {
-                'type': 'object', 'additionalProperties': False, 'required': ['action'],
-                'properties': {'action': {'enum': list(ACTIONS)}},
-            }, 'description': 'Ausgenommene Tätigkeit; daraus wird kein eigener Verbotsfakt erzeugt.'},
         },
-        'dependentRequired': {'exceptions': ['action'], 'aggregation': ['property']},
+        'dependentRequired': {'aggregation': ['property']},
         'allOf': [
             {'if': {'properties': {'status': {'const': 'verbatim'}}}, 'then': {
-                'properties': {'topic': {'const': 'other'}},
-                'not': {'anyOf': [{'required': [role]} for role in roles]},
+                'properties': {'topic': {'const': 'other'}, 'mapping_status': {'const': 'unresolved'}},
+                'not': {'anyOf': [{'required': [role]} for role in typed_roles]},
             }},
             {'if': {'properties': {'status': {'const': 'decomposed'}}}, 'then': {
-                'anyOf': [{'required': [role]} for role in ('action', 'object', 'property', 'qualifiers')],
+                'properties': {'mapping_status': {'enum': ['mapped', 'partial']}},
+                'anyOf': [{'required': [role]} for role in ('action', 'object', 'property', 'material', 'method', 'qualifiers')],
             }},
             {'if': {'properties': {'status': {'const': 'grouped'}}}, 'then': {
-                'not': {'anyOf': [{'required': [role]} for role in roles]},
+                'properties': {'mapping_status': {'const': 'partial'}},
+                'not': {'anyOf': [{'required': [role]} for role in typed_roles]},
             }},
             {'if': {'required': ['qualifiers'], 'properties': {'qualifiers': {
                 'contains': {'properties': {'role': {'const': 'assessment_distance'}}, 'required': ['role']},
             }}}, 'then': {'required': ['property'], 'properties': {'property': {'const': 'slope'}}}},
         ],
     }
-    # Standard JSON Schema has no cross-value comparison keyword. The closed
-    # action vocabulary permits explicit guards without a custom extension.
-    model['allOf'].extend({'if': {'required': ['action'], 'properties': {'action': {'const': action}}},
-                          'then': {'properties': {'exceptions': {'items': {
-                              'properties': {'action': {'not': {'const': action}}},
-                          }}}}} for action in ACTIONS)
-    row = {'type': 'object', 'required': ['id', 'label'], 'properties': {
-        'id': {'type': 'string', 'minLength': 1}, 'label': {'type': 'string', 'minLength': 1},
-        'aliases': {'type': 'array', 'items': {'type': 'string'}},
-        'parents': {'type': 'array', 'items': {'type': 'string'}},
-    }}
-    subject_vocabulary = {
-        'type': 'object', 'required': ['version', 'topics', 'actions', 'objects', 'properties', 'references'],
-        'properties': {'version': {'const': '1'}, **{key: {'type': 'array', 'minItems': 1, 'items': row}
-                       for key in ('topics', 'actions', 'objects', 'properties', 'references')}},
+    names = {'type': 'array', 'uniqueItems': True, 'items': {'type': 'string', 'minLength': 1}}
+    concept_properties = {
+        'id': {'type': 'string', 'minLength': 1},
+        'label': {'type': 'string', 'minLength': 1},
+        'definition': {'type': 'string', 'minLength': 1},
+        'scope_note': {'type': 'string', 'minLength': 1},
+        'aliases': names, 'hidden_aliases': names, 'parents': names,
     }
+    subject_vocabulary = {
+        'type': 'object', 'additionalProperties': False,
+        'required': ['version', *ROLE_GROUPS.values()],
+        'properties': {'version': {'const': '2'}, **{
+            group: {'type': 'array', 'minItems': 1, 'items': {
+                'type': 'object', 'additionalProperties': False,
+                'required': ['id', 'role', 'label', 'definition', 'scope_note', 'aliases', 'hidden_aliases', 'parents'],
+                'properties': {**concept_properties, 'role': {'const': role}},
+            }} for role, group in ROLE_GROUPS.items()}},
+    }
+    filter_row = {'type': 'object', 'required': ['id', 'label'], 'properties': {
+        'id': {'type': 'string', 'minLength': 1}, 'label': {'type': 'string', 'minLength': 1},
+        'aliases': names, 'parents': names,
+    }}
     filter_vocabulary = {
         'type': 'object', 'required': ['dimensions', 'animals', 'units'],
-        'properties': {key: {'type': 'array', 'minItems': 1, 'items': row}
+        'properties': {key: {'type': 'array', 'minItems': 1, 'items': filter_row}
                        for key in ('dimensions', 'animals', 'units')},
     }
+    exception_concept = {
+        'oneOf': [
+            {'type': 'object', 'additionalProperties': False, 'required': ['role', 'id'],
+             'properties': {'role': {'const': role}, 'id': {'enum': list(values)}}}
+            for role, values in [('action', ACTIONS), ('material', MATERIALS), ('method', METHODS)]
+        ],
+        'description': 'Rolle und Begriff der quellengebundenen Ausnahme; keine unbedingte Erlaubnis und keine eigene Haupttätigkeit.',
+    }
     return {'subject_normalization': model, 'subject_qualifier': qualifier,
-            'subject_vocabulary': subject_vocabulary, 'filter_vocabulary': filter_vocabulary}
+            'subject_vocabulary': subject_vocabulary, 'filter_vocabulary': filter_vocabulary,
+            'statement_exception_concept': exception_concept}

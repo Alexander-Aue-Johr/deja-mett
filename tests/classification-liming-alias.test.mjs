@@ -34,7 +34,9 @@ function fixture(entries){
       context:{role:'management',meaning:'prohibition',scope:'plot',mapping_status:'exact',evidence_kind:'explicit_mention',
         review:{source:'pdf_text',taxonomy:'machine_reviewed',human:'not_reviewed'}}});
   }
-  return M.prepareCatalogue({...raw,classification_filter_policy:undefined,classification_context_index:undefined,
+  // These cases deliberately exercise V1 bookmark compatibility. Their facts
+  // replace the catalogue, so the current build's index cannot describe them.
+  return M.prepareCatalogue({...raw,classification_filter_policy:undefined,classification_context_index:undefined,fact_search_index:undefined,
     measures,requirements,relations:[],requirement_applicability:{groups:[],assignments},
     classification_assertions:{schema_version:'2.0.0',assertions},
     documents:[{id:'fixture-doc',title:'Synthetic fixture'}],

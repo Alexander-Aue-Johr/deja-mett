@@ -11616,463 +11616,2340 @@
     }
   ],
   "subject_model": {
-    "version": "1",
+    "version": "2",
     "topics": [
       {
         "id": "fertilisation",
-        "label": "Düngung und Nährstoffe"
+        "role": "topic",
+        "label": "Düngung und Nährstoffe",
+        "definition": "Aussagen über Düngung, Düngemittel, Nährstoffe und deren Mengen oder zeitliche Begrenzung.",
+        "scope_note": "Thematische Einordnung; behauptet weder eine konkrete Tätigkeit noch Förderfähigkeit, Erlaubnis oder tatsächliche Betroffenheit.",
+        "aliases": [
+          "Düngung",
+          "Nährstoffmanagement"
+        ],
+        "hidden_aliases": [
+          "Dügung"
+        ],
+        "parents": []
       },
       {
         "id": "plant_protection",
-        "label": "Pflanzenschutz"
+        "role": "topic",
+        "label": "Pflanzenschutz",
+        "definition": "Aussagen über Pflanzenschutz, Bekämpfung schädlicher Organismen und dazu eingesetzte Mittel oder Verfahren.",
+        "scope_note": "Thematische Einordnung; behauptet weder eine konkrete Tätigkeit noch Förderfähigkeit, Erlaubnis oder tatsächliche Betroffenheit.",
+        "aliases": [
+          "Pflanzenschutzmaßnahmen"
+        ],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "mowing",
-        "label": "Mahd und Schnitt"
+        "role": "topic",
+        "label": "Mahd und Schnitt",
+        "definition": "Aussagen über Mahd, Schnittfolgen, Schnitttermine und unmittelbar zugehörige Auflagen.",
+        "scope_note": "Thematische Einordnung; behauptet weder eine konkrete Tätigkeit noch Förderfähigkeit, Erlaubnis oder tatsächliche Betroffenheit.",
+        "aliases": [
+          "Mahd"
+        ],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "grazing",
-        "label": "Beweidung"
+        "role": "topic",
+        "label": "Beweidung",
+        "definition": "Aussagen über die Nutzung von Flächen durch weidende Tiere und die Durchführung der Beweidung.",
+        "scope_note": "Thematische Einordnung; behauptet weder eine konkrete Tätigkeit noch Förderfähigkeit, Erlaubnis oder tatsächliche Betroffenheit.",
+        "aliases": [
+          "Weidenutzung"
+        ],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "livestock_husbandry",
-        "label": "Tierhaltung und Tierbesatz"
+        "role": "topic",
+        "label": "Tierhaltung und Tierbesatz",
+        "definition": "Aussagen über Tierhaltung, Tierbestand, Besatz, Fütterung und Tiergruppen.",
+        "scope_note": "Thematische Einordnung; behauptet weder eine konkrete Tätigkeit noch Förderfähigkeit, Erlaubnis oder tatsächliche Betroffenheit.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "pond_management",
-        "label": "Teiche und Fischbesatz"
+        "role": "topic",
+        "label": "Teiche und Fischbesatz",
+        "definition": "Aussagen über Teichbewirtschaftung, Fischbesatz und den Wasser- oder Vegetationszustand von Teichen.",
+        "scope_note": "Thematische Einordnung; behauptet weder eine konkrete Tätigkeit noch Förderfähigkeit, Erlaubnis oder tatsächliche Betroffenheit.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "tree_management",
-        "label": "Bäume und Streuobst"
+        "role": "topic",
+        "label": "Bäume und Streuobst",
+        "definition": "Aussagen über Bäume, Streuobstbestände, Pflanzung, Pflege und Erhaltung.",
+        "scope_note": "Thematische Einordnung; behauptet weder eine konkrete Tätigkeit noch Förderfähigkeit, Erlaubnis oder tatsächliche Betroffenheit.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "hedge_management",
-        "label": "Hecken und Gehölze"
+        "role": "topic",
+        "label": "Hecken und Gehölze",
+        "definition": "Aussagen über Hecken, Gehölze und deren Anlage, Pflege oder Beseitigung.",
+        "scope_note": "Thematische Einordnung; behauptet weder eine konkrete Tätigkeit noch Förderfähigkeit, Erlaubnis oder tatsächliche Betroffenheit.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "soil_management",
-        "label": "Bodenbearbeitung und Bodenschutz"
+        "role": "topic",
+        "label": "Bodenbearbeitung und Bodenschutz",
+        "definition": "Aussagen über Bodenbearbeitung, Bodeneigenschaften und Schutz vor Bodenschäden.",
+        "scope_note": "Thematische Einordnung; behauptet weder eine konkrete Tätigkeit noch Förderfähigkeit, Erlaubnis oder tatsächliche Betroffenheit.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "sowing",
-        "label": "Aussaat und Begrünung"
+        "role": "topic",
+        "label": "Aussaat und Begrünung",
+        "definition": "Aussagen über Aussaat, Saatgut, Saatmischungen und die Herstellung einer Begrünung.",
+        "scope_note": "Thematische Einordnung; behauptet weder eine konkrete Tätigkeit noch Förderfähigkeit, Erlaubnis oder tatsächliche Betroffenheit.",
+        "aliases": [
+          "Ansaat"
+        ],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "crop_management",
-        "label": "Kulturen und Fruchtfolge"
+        "role": "topic",
+        "label": "Kulturen und Fruchtfolge",
+        "definition": "Aussagen über Kulturarten, Anbau, Fruchtfolgen und die Zusammensetzung des Anbaus.",
+        "scope_note": "Thematische Einordnung; behauptet weder eine konkrete Tätigkeit noch Förderfähigkeit, Erlaubnis oder tatsächliche Betroffenheit.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "grassland_management",
-        "label": "Grünlanderhalt und Umbruch"
+        "role": "topic",
+        "label": "Grünlanderhalt und Umbruch",
+        "definition": "Aussagen über Erhalt, Erneuerung, Entstehung und Umbruch von Grünland.",
+        "scope_note": "Thematische Einordnung; behauptet weder eine konkrete Tätigkeit noch Förderfähigkeit, Erlaubnis oder tatsächliche Betroffenheit.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "fallow_management",
-        "label": "Brache und Stilllegung"
+        "role": "topic",
+        "label": "Brache und Stilllegung",
+        "definition": "Aussagen über Brache, Stilllegung und deren Bewirtschaftung.",
+        "scope_note": "Thematische Einordnung; behauptet weder eine konkrete Tätigkeit noch Förderfähigkeit, Erlaubnis oder tatsächliche Betroffenheit.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "harvest_management",
-        "label": "Ernte und Aufwuchsverwertung"
+        "role": "topic",
+        "label": "Ernte und Aufwuchsverwertung",
+        "definition": "Aussagen über Ernte, Aufwuchs, Erntegut und dessen Nutzung oder Verwertung.",
+        "scope_note": "Thematische Einordnung; behauptet weder eine konkrete Tätigkeit noch Förderfähigkeit, Erlaubnis oder tatsächliche Betroffenheit.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "habitat_conservation",
-        "label": "Lebensräume und Artenschutz"
+        "role": "topic",
+        "label": "Lebensräume und Artenschutz",
+        "definition": "Aussagen über Lebensräume, Arten und naturschutzfachliche Ziele oder Bedingungen.",
+        "scope_note": "Thematische Einordnung; behauptet weder eine konkrete Tätigkeit noch Förderfähigkeit, Erlaubnis oder tatsächliche Betroffenheit.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "water_management",
-        "label": "Gewässer und Wasserhaushalt"
+        "role": "topic",
+        "label": "Gewässer und Wasserhaushalt",
+        "definition": "Aussagen über Gewässer, Wasserhaushalt, Bewässerung und Entwässerung.",
+        "scope_note": "Thematische Einordnung; behauptet weder eine konkrete Tätigkeit noch Förderfähigkeit, Erlaubnis oder tatsächliche Betroffenheit.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "spatial_distances",
-        "label": "Abstände und Abstandszonen"
+        "role": "topic",
+        "label": "Abstände und Abstandszonen",
+        "definition": "Aussagen über Abstände und räumliche Abstandszonen.",
+        "scope_note": "Thematische Einordnung; behauptet weder eine konkrete Tätigkeit noch Förderfähigkeit, Erlaubnis oder tatsächliche Betroffenheit.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "terrain",
-        "label": "Hangneigung und Höhenlage"
+        "role": "topic",
+        "label": "Hangneigung und Höhenlage",
+        "definition": "Aussagen über Hangneigung, Höhenlage und weitere Geländeeigenschaften.",
+        "scope_note": "Thematische Einordnung; behauptet weder eine konkrete Tätigkeit noch Förderfähigkeit, Erlaubnis oder tatsächliche Betroffenheit.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "area_geometry",
-        "label": "Flächen, Breiten und Längen"
+        "role": "topic",
+        "label": "Flächen, Breiten und Längen",
+        "definition": "Aussagen über Flächengröße, Breite, Länge und andere räumliche Abmessungen.",
+        "scope_note": "Thematische Einordnung; behauptet weder eine konkrete Tätigkeit noch Förderfähigkeit, Erlaubnis oder tatsächliche Betroffenheit.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "land_use",
-        "label": "Nutzungsarten und Flächenkulissen"
+        "role": "topic",
+        "label": "Nutzungsarten und Flächenkulissen",
+        "definition": "Aussagen über Nutzungsarten, konkrete Nutzcodes und die räumliche Förderkulisse.",
+        "scope_note": "Thematische Einordnung; behauptet weder eine konkrete Tätigkeit noch Förderfähigkeit, Erlaubnis oder tatsächliche Betroffenheit.",
+        "aliases": [
+          "Nutzungsarten"
+        ],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "organic_farming",
-        "label": "Ökologischer Landbau"
+        "role": "topic",
+        "label": "Ökologischer Landbau",
+        "definition": "Aussagen über die ökologische Bewirtschaftung und ihre programmspezifischen Anforderungen.",
+        "scope_note": "Thematische Einordnung; behauptet weder eine konkrete Tätigkeit noch Förderfähigkeit, Erlaubnis oder tatsächliche Betroffenheit.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "machinery",
-        "label": "Technik und Geräte"
+        "role": "topic",
+        "label": "Technik und Geräte",
+        "definition": "Aussagen über Maschinen, Geräte und technische Eignung.",
+        "scope_note": "Thematische Einordnung; behauptet weder eine konkrete Tätigkeit noch Förderfähigkeit, Erlaubnis oder tatsächliche Betroffenheit.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "management_timing",
-        "label": "Bewirtschaftungszeiten und Ruhezeiten"
+        "role": "topic",
+        "label": "Bewirtschaftungszeiten und Ruhezeiten",
+        "definition": "Aussagen über Bewirtschaftungszeiträume, Ruhezeiten und zeitlich begrenzte Nutzung.",
+        "scope_note": "Thematische Einordnung; behauptet weder eine konkrete Tätigkeit noch Förderfähigkeit, Erlaubnis oder tatsächliche Betroffenheit.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "commitment",
-        "label": "Verpflichtung und Laufzeit"
+        "role": "topic",
+        "label": "Verpflichtung und Laufzeit",
+        "definition": "Aussagen über Verpflichtungen, deren Laufzeit, Bindung oder Beendigung.",
+        "scope_note": "Thematische Einordnung; behauptet weder eine konkrete Tätigkeit noch Förderfähigkeit, Erlaubnis oder tatsächliche Betroffenheit.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "eligibility",
-        "label": "Antragsberechtigung und Betrieb"
+        "role": "topic",
+        "label": "Antragsberechtigung und Betrieb",
+        "definition": "Aussagen über antragsberechtigte Personen oder Betriebe und deren Voraussetzungen.",
+        "scope_note": "Thematische Einordnung; behauptet weder eine konkrete Tätigkeit noch Förderfähigkeit, Erlaubnis oder tatsächliche Betroffenheit.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "applications",
-        "label": "Anträge und Bewilligung"
+        "role": "topic",
+        "label": "Anträge und Bewilligung",
+        "definition": "Aussagen über Antragstellung, Antragsbestandteile, Auswahl und Bewilligung.",
+        "scope_note": "Thematische Einordnung; behauptet weder eine konkrete Tätigkeit noch Förderfähigkeit, Erlaubnis oder tatsächliche Betroffenheit.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "documentation",
-        "label": "Nachweise, Meldungen und Aufzeichnungen"
+        "role": "topic",
+        "label": "Nachweise, Meldungen und Aufzeichnungen",
+        "definition": "Aussagen über Aufzeichnungen, Meldungen, Nachweise und Unterlagen.",
+        "scope_note": "Thematische Einordnung; behauptet weder eine konkrete Tätigkeit noch Förderfähigkeit, Erlaubnis oder tatsächliche Betroffenheit.",
+        "aliases": [
+          "Dokumentation"
+        ],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "approvals",
-        "label": "Beratung und Genehmigungen"
+        "role": "topic",
+        "label": "Beratung und Genehmigungen",
+        "definition": "Aussagen über erforderliche Beratung, Abstimmung, Zustimmung oder Genehmigung.",
+        "scope_note": "Thematische Einordnung; behauptet weder eine konkrete Tätigkeit noch Förderfähigkeit, Erlaubnis oder tatsächliche Betroffenheit.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "payments",
-        "label": "Prämien, Beträge und Ausgaben"
+        "role": "topic",
+        "label": "Prämien, Beträge und Ausgaben",
+        "definition": "Aussagen über Prämien, Förderbeträge, förderfähige Ausgaben und Auszahlung.",
+        "scope_note": "Thematische Einordnung; behauptet weder eine konkrete Tätigkeit noch Förderfähigkeit, Erlaubnis oder tatsächliche Betroffenheit.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "funding_combinations",
-        "label": "Kombinationen und Grundleistungen"
+        "role": "topic",
+        "label": "Kombinationen und Grundleistungen",
+        "definition": "Aussagen über Kombination, Ausschluss und Abhängigkeit von Förderleistungen.",
+        "scope_note": "Thematische Einordnung; behauptet weder eine konkrete Tätigkeit noch Förderfähigkeit, Erlaubnis oder tatsächliche Betroffenheit.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "controls",
-        "label": "Kontrollen und Prüfungen"
+        "role": "topic",
+        "label": "Kontrollen und Prüfungen",
+        "definition": "Aussagen über Kontrollen, Prüfungshandlungen und Mitwirkung bei der Kontrolle.",
+        "scope_note": "Thematische Einordnung; behauptet weder eine konkrete Tätigkeit noch Förderfähigkeit, Erlaubnis oder tatsächliche Betroffenheit.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "funding_reductions",
-        "label": "Kürzungen und Förderfolgen"
+        "role": "topic",
+        "label": "Kürzungen und Förderfolgen",
+        "definition": "Aussagen über Kürzung, Nichtauszahlung, Rückforderung und andere Förderfolgen.",
+        "scope_note": "Thematische Einordnung; behauptet weder eine konkrete Tätigkeit noch Förderfähigkeit, Erlaubnis oder tatsächliche Betroffenheit.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "legal_sanctions",
-        "label": "Strafrechtliche Ausschlussgrenzen"
+        "role": "topic",
+        "label": "Strafrechtliche Ausschlussgrenzen",
+        "definition": "Aussagen über strafrechtliche oder bußgeldbezogene Ausschlussgrenzen.",
+        "scope_note": "Thematische Einordnung; behauptet weder eine konkrete Tätigkeit noch Förderfähigkeit, Erlaubnis oder tatsächliche Betroffenheit.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "legal_framework",
-        "label": "Rechtsgrundlagen und Begriffsbestimmungen"
+        "role": "topic",
+        "label": "Rechtsgrundlagen und Begriffsbestimmungen",
+        "definition": "Aussagen über Rechtsgrundlagen, Begriffsbestimmungen und Geltungsregeln.",
+        "scope_note": "Thematische Einordnung; behauptet weder eine konkrete Tätigkeit noch Förderfähigkeit, Erlaubnis oder tatsächliche Betroffenheit.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "temporal_details",
-        "label": "Weitere Termine und Zeitangaben"
+        "role": "topic",
+        "label": "Weitere Termine und Zeitangaben",
+        "definition": "Zeitliche Angaben, deren spezifischer fachlicher Tätigkeitsbezug noch nicht zugeordnet ist.",
+        "scope_note": "Thematische Einordnung; behauptet weder eine konkrete Tätigkeit noch Förderfähigkeit, Erlaubnis oder tatsächliche Betroffenheit.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "quantitative_details",
-        "label": "Weitere Mengen und Anteile"
+        "role": "topic",
+        "label": "Weitere Mengen und Anteile",
+        "definition": "Mengen- oder Anteilsangaben, deren spezifischer fachlicher Gegenstand noch nicht zugeordnet ist.",
+        "scope_note": "Thematische Einordnung; behauptet weder eine konkrete Tätigkeit noch Förderfähigkeit, Erlaubnis oder tatsächliche Betroffenheit.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "other",
-        "label": "Weitere Originalbezüge"
+        "role": "topic",
+        "label": "Weitere Originalbezüge",
+        "definition": "Originalbezug, für den noch keine hinreichend sichere thematische Zuordnung vorliegt.",
+        "scope_note": "Thematische Einordnung; behauptet weder eine konkrete Tätigkeit noch Förderfähigkeit, Erlaubnis oder tatsächliche Betroffenheit.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       }
     ],
     "actions": [
       {
         "id": "fertilise",
-        "label": "Düngen"
+        "role": "action",
+        "label": "Düngen",
+        "definition": "Düngemittel gezielt auf oder in eine bewirtschaftete Fläche beziehungsweise einen Teich ausbringen.",
+        "scope_note": "Düngemittelanfall, Aufnahme, Lieferung, Prämienausschluss und Betriebsmittelherkunft belegen für sich kein Ausbringen. Modalität und Ausnahmen stehen am Fakt.",
+        "aliases": [
+          "Düngemittel ausbringen",
+          "Düngemittel anwenden",
+          "Düngemittel aufbringen",
+          "Düngen",
+          "Düngung"
+        ],
+        "hidden_aliases": [
+          "Dügen"
+        ],
+        "parents": []
       },
       {
         "id": "lime",
-        "label": "Kalken"
+        "role": "action",
+        "label": "Kalken",
+        "definition": "Kalk auf eine Fläche oder in einen Teich ausbringen; Wirkungszweck und Kalkart bleiben quellengebunden.",
+        "scope_note": "Kalkung als Ausnahme ist keine unbedingte Erlaubnis. Abgrenzung zu Düngung und konkreter Wirkungszweck folgen der Fundstelle.",
+        "aliases": [
+          "Kalkung",
+          "Kalk ausbringen"
+        ],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "apply_pesticides",
-        "label": "Pflanzenschutzmittel einsetzen"
+        "role": "action",
+        "label": "Pflanzenschutzmittel einsetzen",
+        "definition": "Pflanzenschutzmittel auf Pflanzen, Saatgut oder eine behandelte Fläche anwenden.",
+        "scope_note": "Ein Stoffverweis, eine Gerätekontrolle oder die Meldung einer Behandlung ist keine Anwendung. Stoffgruppe und Methode bleiben getrennt.",
+        "aliases": [
+          "Pflanzenschutzmittel anwenden"
+        ],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "mow",
-        "label": "Mähen"
+        "role": "action",
+        "label": "Mähen",
+        "definition": "Pflanzlichen Aufwuchs durch Mahd oder einen ausdrücklich als Mahd bezeichneten Schnitt abtrennen.",
+        "scope_note": "Mulchen, Gehölzschnitt und bloße Meldung eines Mahdtermins sind keine Synonyme. Schnittnummer, Datum und Abfuhr bleiben gesondert.",
+        "aliases": [
+          "Mahd",
+          "Mähnutzung"
+        ],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "graze",
-        "label": "Beweiden"
+        "role": "action",
+        "label": "Beweiden",
+        "definition": "Flächenaufwuchs durch weidende Tiere nutzen lassen.",
+        "scope_note": "Eine Nutzcodeoption, Tierhaltung, GVE-Umrechnung oder Düngemittelherkunft allein belegt keine Beweidung.",
+        "aliases": [
+          "Beweidung"
+        ],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "sow",
-        "label": "Aussäen"
+        "role": "action",
+        "label": "Aussäen",
+        "definition": "Saatgut ausbringen, um einen Pflanzenbestand anzulegen.",
+        "scope_note": "Modalität, Gegenstand, Geltungsbereich, Zeit und Bedingungen werden durch den Quellenfakt bestimmt; eine Benennung allein ist keine Pflicht oder Erlaubnis.",
+        "aliases": [
+          "Aussaat",
+          "Einsäen",
+          "Ansäen"
+        ],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "harvest",
-        "label": "Ernten"
+        "role": "action",
+        "label": "Ernten",
+        "definition": "Pflanzlichen Aufwuchs oder Erntegut durch eine Erntetätigkeit gewinnen.",
+        "scope_note": "Modalität, Gegenstand, Geltungsbereich, Zeit und Bedingungen werden durch den Quellenfakt bestimmt; eine Benennung allein ist keine Pflicht oder Erlaubnis.",
+        "aliases": [
+          "Ernte"
+        ],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "mulch",
-        "label": "Mulchen"
+        "role": "action",
+        "label": "Mulchen",
+        "definition": "Aufwuchs zerkleinern und als Mulch auf der Fläche belassen beziehungsweise verteilen.",
+        "scope_note": "Modalität, Gegenstand, Geltungsbereich, Zeit und Bedingungen werden durch den Quellenfakt bestimmt; eine Benennung allein ist keine Pflicht oder Erlaubnis.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "remove_cuttings",
-        "label": "Mähgut abfahren"
+        "role": "action",
+        "label": "Mähgut abfahren",
+        "definition": "Abgemähten Aufwuchs von der Fläche entfernen.",
+        "scope_note": "Modalität, Gegenstand, Geltungsbereich, Zeit und Bedingungen werden durch den Quellenfakt bestimmt; eine Benennung allein ist keine Pflicht oder Erlaubnis.",
+        "aliases": [
+          "Mähgut abfahren",
+          "Mähgut entfernen",
+          "Mähgut abräumen"
+        ],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "till",
-        "label": "Boden bearbeiten"
+        "role": "action",
+        "label": "Boden bearbeiten",
+        "definition": "Boden durch eine ausdrücklich geregelte Bearbeitung mechanisch verändern.",
+        "scope_note": "Modalität, Gegenstand, Geltungsbereich, Zeit und Bedingungen werden durch den Quellenfakt bestimmt; eine Benennung allein ist keine Pflicht oder Erlaubnis.",
+        "aliases": [
+          "Bodenbearbeitung"
+        ],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "fallow",
-        "label": "Brachlegen"
+        "role": "action",
+        "label": "Brachlegen",
+        "definition": "Eine Fläche als Brache bewirtschaften beziehungsweise aus der produktiven Nutzung nehmen.",
+        "scope_note": "Modalität, Gegenstand, Geltungsbereich, Zeit und Bedingungen werden durch den Quellenfakt bestimmt; eine Benennung allein ist keine Pflicht oder Erlaubnis.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "renew_grassland",
-        "label": "Grünland erneuern"
+        "role": "action",
+        "label": "Grünland erneuern",
+        "definition": "Eine vorhandene Grünlandnarbe erneuern, ohne damit eine dauerhafte Umwandlung in Ackerland zu behaupten.",
+        "scope_note": "Pflegeumbruch ist nicht ohne Quellenbeleg eine Umwandlung von Grünland in Ackerland.",
+        "aliases": [
+          "Grünlanderneuerung",
+          "Pflegeumbruch durchführen"
+        ],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "stock_fish",
-        "label": "Fische besetzen"
+        "role": "action",
+        "label": "Fische besetzen",
+        "definition": "Fische in ein bewirtschaftetes Gewässer einsetzen.",
+        "scope_note": "Modalität, Gegenstand, Geltungsbereich, Zeit und Bedingungen werden durch den Quellenfakt bestimmt; eine Benennung allein ist keine Pflicht oder Erlaubnis.",
+        "aliases": [
+          "Fischbesatz"
+        ],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "feed_animals",
-        "label": "Tiere zufüttern"
+        "role": "action",
+        "label": "Tiere zufüttern",
+        "definition": "Tieren zusätzliches Futter bereitstellen.",
+        "scope_note": "Modalität, Gegenstand, Geltungsbereich, Zeit und Bedingungen werden durch den Quellenfakt bestimmt; eine Benennung allein ist keine Pflicht oder Erlaubnis.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "maintain",
-        "label": "Erhalten"
+        "role": "action",
+        "label": "Erhalten",
+        "definition": "Einen ausdrücklich bezeichneten Gegenstand oder Zustand erhalten.",
+        "scope_note": "Der erhaltene Gegenstand ist erforderlich, um den breiten Tätigkeitsbegriff fachlich zu spezifizieren.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "plant",
-        "label": "Pflanzen"
+        "role": "action",
+        "label": "Pflanzen",
+        "definition": "Pflanzen oder Gehölze durch Pflanzung etablieren.",
+        "scope_note": "Modalität, Gegenstand, Geltungsbereich, Zeit und Bedingungen werden durch den Quellenfakt bestimmt; eine Benennung allein ist keine Pflicht oder Erlaubnis.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "document",
-        "label": "Dokumentieren"
+        "role": "action",
+        "label": "Dokumentieren",
+        "definition": "Einen Sachverhalt in einem Nachweis oder einer Aufzeichnung dokumentieren.",
+        "scope_note": "Modalität, Gegenstand, Geltungsbereich, Zeit und Bedingungen werden durch den Quellenfakt bestimmt; eine Benennung allein ist keine Pflicht oder Erlaubnis.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "apply_for_funding",
-        "label": "Förderung beantragen"
+        "role": "action",
+        "label": "Förderung beantragen",
+        "definition": "Einen Antrag auf Gewährung einer Förderung stellen.",
+        "scope_note": "Modalität, Gegenstand, Geltungsbereich, Zeit und Bedingungen werden durch den Quellenfakt bestimmt; eine Benennung allein ist keine Pflicht oder Erlaubnis.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "report",
-        "label": "Melden"
+        "role": "action",
+        "label": "Melden",
+        "definition": "Einen Sachverhalt an die in der Quelle bezeichnete Stelle melden.",
+        "scope_note": "Modalität, Gegenstand, Geltungsbereich, Zeit und Bedingungen werden durch den Quellenfakt bestimmt; eine Benennung allein ist keine Pflicht oder Erlaubnis.",
+        "aliases": [
+          "Meldung erstatten"
+        ],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "drain",
-        "label": "Entwässern"
+        "role": "action",
+        "label": "Entwässern",
+        "definition": "Wasser aus einer Fläche ableiten beziehungsweise den Wasserstand durch Entwässerung senken.",
+        "scope_note": "Modalität, Gegenstand, Geltungsbereich, Zeit und Bedingungen werden durch den Quellenfakt bestimmt; eine Benennung allein ist keine Pflicht oder Erlaubnis.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "irrigate",
-        "label": "Bewässern"
+        "role": "action",
+        "label": "Bewässern",
+        "definition": "Einer bewirtschafteten Fläche gezielt Wasser zuführen.",
+        "scope_note": "Modalität, Gegenstand, Geltungsbereich, Zeit und Bedingungen werden durch den Quellenfakt bestimmt; eine Benennung allein ist keine Pflicht oder Erlaubnis.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "roll",
-        "label": "Walzen"
+        "role": "action",
+        "label": "Walzen",
+        "definition": "Eine Fläche mit einer Walze bearbeiten.",
+        "scope_note": "Modalität, Gegenstand, Geltungsbereich, Zeit und Bedingungen werden durch den Quellenfakt bestimmt; eine Benennung allein ist keine Pflicht oder Erlaubnis.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "resow",
+        "role": "action",
+        "label": "Nachsäen",
+        "definition": "In einen bestehenden oder zu erneuernden Pflanzenbestand nachsäen.",
+        "scope_note": "Modalität, Gegenstand, Geltungsbereich, Zeit und Bedingungen werden durch den Quellenfakt bestimmt; eine Benennung allein ist keine Pflicht oder Erlaubnis.",
+        "aliases": [
+          "Nachsaat"
+        ],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "organic_management",
+        "role": "action",
+        "label": "Ökologisch bewirtschaften",
+        "definition": "Nach den in der Quelle bezeichneten Regeln des ökologischen Landbaus wirtschaften.",
+        "scope_note": "Modalität, Gegenstand, Geltungsbereich, Zeit und Bedingungen werden durch den Quellenfakt bestimmt; eine Benennung allein ist keine Pflicht oder Erlaubnis.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "convert_grassland",
+        "role": "action",
+        "label": "Grünland umbrechen oder umwandeln",
+        "definition": "Grünland umbrechen oder in eine andere Nutzung umwandeln.",
+        "scope_note": "Modalität, Gegenstand, Geltungsbereich, Zeit und Bedingungen werden durch den Quellenfakt bestimmt; eine Benennung allein ist keine Pflicht oder Erlaubnis.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "convert_arable_to_grassland",
+        "role": "action",
+        "label": "Ackerland in Grünland umwandeln",
+        "definition": "Eine als Acker genutzte Fläche in Grünland umwandeln.",
+        "scope_note": "Modalität, Gegenstand, Geltungsbereich, Zeit und Bedingungen werden durch den Quellenfakt bestimmt; eine Benennung allein ist keine Pflicht oder Erlaubnis.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "prune",
+        "role": "action",
+        "label": "Bäume oder Gehölze schneiden",
+        "definition": "Bäume oder Gehölze durch einen Pflege-, Erziehungs- oder vergleichbaren Gehölzschnitt bearbeiten.",
+        "scope_note": "Modalität, Gegenstand, Geltungsbereich, Zeit und Bedingungen werden durch den Quellenfakt bestimmt; eine Benennung allein ist keine Pflicht oder Erlaubnis.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "drain_pond",
+        "role": "action",
+        "label": "Teich ablassen",
+        "definition": "Einen Teich durch Ablassen des Wassers entleeren.",
+        "scope_note": "Modalität, Gegenstand, Geltungsbereich, Zeit und Bedingungen werden durch den Quellenfakt bestimmt; eine Benennung allein ist keine Pflicht oder Erlaubnis.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "refill_pond",
+        "role": "action",
+        "label": "Teich bespannen",
+        "definition": "Einen Teich durch Bespannung mit Wasser füllen beziehungsweise gefüllt halten.",
+        "scope_note": "Modalität, Gegenstand, Geltungsbereich, Zeit und Bedingungen werden durch den Quellenfakt bestimmt; eine Benennung allein ist keine Pflicht oder Erlaubnis.",
+        "aliases": [
+          "Teichbespannung"
+        ],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "harvest_fish",
+        "role": "action",
+        "label": "Abfischen",
+        "definition": "Fische durch Abfischen aus einem Gewässer entnehmen.",
+        "scope_note": "Modalität, Gegenstand, Geltungsbereich, Zeit und Bedingungen werden durch den Quellenfakt bestimmt; eine Benennung allein ist keine Pflicht oder Erlaubnis.",
+        "aliases": [
+          "Abfischen"
+        ],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "summer_dry_pond",
+        "role": "action",
+        "label": "Teich sömmern",
+        "definition": "Einen Teich während der in der Quelle bezeichneten Sommerperiode trockenlegen beziehungsweise trocken halten.",
+        "scope_note": "Modalität, Gegenstand, Geltungsbereich, Zeit und Bedingungen werden durch den Quellenfakt bestimmt; eine Benennung allein ist keine Pflicht oder Erlaubnis.",
+        "aliases": [
+          "Sömmerung"
+        ],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "maintain_pasture",
+        "role": "action",
+        "label": "Weidepflege durchführen",
+        "definition": "Ausdrücklich als Weidepflege geregelte Pflegearbeiten durchführen.",
+        "scope_note": "Modalität, Gegenstand, Geltungsbereich, Zeit und Bedingungen werden durch den Quellenfakt bestimmt; eine Benennung allein ist keine Pflicht oder Erlaubnis.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "control_problem_plants",
+        "role": "action",
+        "label": "Problempflanzen bekämpfen",
+        "definition": "Als problematisch bezeichnete Pflanzen bekämpfen oder entfernen.",
+        "scope_note": "Modalität, Gegenstand, Geltungsbereich, Zeit und Bedingungen werden durch den Quellenfakt bestimmt; eine Benennung allein ist keine Pflicht oder Erlaubnis.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "observe_rest_period",
+        "role": "action",
+        "label": "Bewirtschaftungsruhe einhalten",
+        "definition": "Während einer geregelten Ruhephase die ausdrücklich betroffenen Bewirtschaftungen unterlassen.",
+        "scope_note": "Welche Arbeiten ruhen müssen, ergibt sich aus den verknüpften Aussagen; kein pauschales Verbot jeder Tätigkeit.",
+        "aliases": [
+          "Bewirtschaftungsruhe einhalten"
+        ],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "retain_documents",
+        "role": "action",
+        "label": "Unterlagen aufbewahren",
+        "definition": "Vorgeschriebene Unterlagen über eine bezeichnete Frist verfügbar aufbewahren.",
+        "scope_note": "Modalität, Gegenstand, Geltungsbereich, Zeit und Bedingungen werden durch den Quellenfakt bestimmt; eine Benennung allein ist keine Pflicht oder Erlaubnis.",
+        "aliases": [
+          "Nachweise aufbewahren"
+        ],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "obtain_approval",
+        "role": "action",
+        "label": "Zustimmung einholen",
+        "definition": "Die erforderliche Zustimmung oder Genehmigung einer bezeichneten Stelle einholen.",
+        "scope_note": "Antrag auf Zustimmung, erteilte Zustimmung und bedingte Erlaubnis bleiben unterschiedliche Aussagen beziehungsweise Regelrollen.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "request_payment",
+        "role": "action",
+        "label": "Auszahlung beantragen",
+        "definition": "Die Auszahlung einer Förderleistung beantragen.",
+        "scope_note": "Modalität, Gegenstand, Geltungsbereich, Zeit und Bedingungen werden durch den Quellenfakt bestimmt; eine Benennung allein ist keine Pflicht oder Erlaubnis.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "repay_funding",
+        "role": "action",
+        "label": "Zuwendungen zurückzahlen",
+        "definition": "Erhaltene Fördermittel gemäß der bezeichneten Rückzahlungspflicht zurückzahlen.",
+        "scope_note": "Modalität, Gegenstand, Geltungsbereich, Zeit und Bedingungen werden durch den Quellenfakt bestimmt; eine Benennung allein ist keine Pflicht oder Erlaubnis.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "use_biomass",
+        "role": "action",
+        "label": "Aufwuchs nutzen",
+        "definition": "Aufwuchs einer ausdrücklich geregelten Nutzung zuführen.",
+        "scope_note": "Modalität, Gegenstand, Geltungsbereich, Zeit und Bedingungen werden durch den Quellenfakt bestimmt; eine Benennung allein ist keine Pflicht oder Erlaubnis.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "herd",
+        "role": "action",
+        "label": "Tiere behirten",
+        "definition": "Weidetiere durch ausdrücklich geregeltes Personal beaufsichtigen und führen.",
+        "scope_note": "Modalität, Gegenstand, Geltungsbereich, Zeit und Bedingungen werden durch den Quellenfakt bestimmt; eine Benennung allein ist keine Pflicht oder Erlaubnis.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "crop_diversity",
+        "role": "action",
+        "label": "Kulturarten diversifizieren",
+        "definition": "Mehrere Kulturarten nach den ausdrücklich geregelten Vorgaben anbauen beziehungsweise ihre Vielfalt gestalten.",
+        "scope_note": "Modalität, Gegenstand, Geltungsbereich, Zeit und Bedingungen werden durch den Quellenfakt bestimmt; eine Benennung allein ist keine Pflicht oder Erlaubnis.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       }
     ],
     "objects": [
       {
         "id": "grass_strip",
-        "label": "Grünstreifen"
+        "role": "object",
+        "label": "Grünstreifen",
+        "definition": "Ein in der Quelle als Grünstreifen bezeichneter Flächenteil.",
+        "scope_note": "Gegenstand der einzelnen Aussage. Förderfähigkeit, Nutzungspflicht und Ober-/Unterbegriffe werden nicht aus der Bezeichnung allein abgeleitet.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "arable_land",
-        "label": "Ackerfläche"
+        "role": "object",
+        "label": "Ackerfläche",
+        "definition": "Eine in der Quelle als Ackerfläche oder Ackerland bezeichnete Fläche.",
+        "scope_note": "Gegenstand der einzelnen Aussage. Förderfähigkeit, Nutzungspflicht und Ober-/Unterbegriffe werden nicht aus der Bezeichnung allein abgeleitet.",
+        "aliases": [
+          "Ackerland"
+        ],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "grassland",
-        "label": "Grünland"
+        "role": "object",
+        "label": "Grünland",
+        "definition": "Eine in der Quelle allgemein als Grünland bezeichnete Fläche.",
+        "scope_note": "Gegenstand der einzelnen Aussage. Förderfähigkeit, Nutzungspflicht und Ober-/Unterbegriffe werden nicht aus der Bezeichnung allein abgeleitet.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "permanent_grassland",
-        "label": "Dauergrünland"
+        "role": "object",
+        "label": "Dauergrünland",
+        "definition": "Eine ausdrücklich als Dauergrünland bezeichnete Fläche.",
+        "scope_note": "Die fassungsspezifische Nutzungsdefinition bleibt an der Quelle; keine Gleichsetzung mit jeder Grünlandansaat.",
+        "aliases": [
+          "Dauergrünlandfläche"
+        ],
+        "hidden_aliases": [],
+        "parents": [
+          "grassland"
+        ]
       },
       {
         "id": "meadow",
-        "label": "Wiese"
+        "role": "object",
+        "label": "Wiese",
+        "definition": "Eine als Wiese bezeichnete Nutzungsfläche.",
+        "scope_note": "Gegenstand der einzelnen Aussage. Förderfähigkeit, Nutzungspflicht und Ober-/Unterbegriffe werden nicht aus der Bezeichnung allein abgeleitet.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": [
+          "grassland"
+        ]
       },
       {
         "id": "pasture",
-        "label": "Weidefläche"
+        "role": "object",
+        "label": "Weidefläche",
+        "definition": "Eine als Weidefläche bezeichnete Nutzungsfläche.",
+        "scope_note": "Gegenstand der einzelnen Aussage. Förderfähigkeit, Nutzungspflicht und Ober-/Unterbegriffe werden nicht aus der Bezeichnung allein abgeleitet.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "land_parcel",
-        "label": "Maßnahmenfläche / Feldstück"
+        "role": "object",
+        "label": "Maßnahmenfläche / Feldstück",
+        "definition": "Das einzelne Feldstück beziehungsweise die konkret bezeichnete Maßnahmenfläche.",
+        "scope_note": "Gegenstand der einzelnen Aussage. Förderfähigkeit, Nutzungspflicht und Ober-/Unterbegriffe werden nicht aus der Bezeichnung allein abgeleitet.",
+        "aliases": [
+          "Feldstück",
+          "Maßnahmenfläche"
+        ],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "holding",
-        "label": "Landwirtschaftlicher Betrieb"
+        "role": "object",
+        "label": "Landwirtschaftlicher Betrieb",
+        "definition": "Der landwirtschaftliche Betrieb als Gegenstand einer Aussage.",
+        "scope_note": "Gegenstand der einzelnen Aussage. Förderfähigkeit, Nutzungspflicht und Ober-/Unterbegriffe werden nicht aus der Bezeichnung allein abgeleitet.",
+        "aliases": [
+          "Betrieb"
+        ],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "distance_zone",
-        "label": "Abstandszone"
+        "role": "object",
+        "label": "Abstandszone",
+        "definition": "Ein durch einen Abstand oder ein Abstandsintervall definierter räumlicher Bereich.",
+        "scope_note": "Gegenstand der einzelnen Aussage. Förderfähigkeit, Nutzungspflicht und Ober-/Unterbegriffe werden nicht aus der Bezeichnung allein abgeleitet.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "livestock",
-        "label": "Tierbestand"
+        "role": "object",
+        "label": "Tierbestand",
+        "definition": "Der ausdrücklich bezeichnete Tierbestand ohne automatische Auflösung in Einzelarten.",
+        "scope_note": "Keine automatische Spezialisierung auf Rinder, Schafe oder andere Arten; Naturschutz-Zielarten sind keine gehaltenen Tiere.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "pond",
-        "label": "Teich"
+        "role": "object",
+        "label": "Teich",
+        "definition": "Ein als Teich bezeichnetes bewirtschaftetes Gewässer.",
+        "scope_note": "Gegenstand der einzelnen Aussage. Förderfähigkeit, Nutzungspflicht und Ober-/Unterbegriffe werden nicht aus der Bezeichnung allein abgeleitet.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "fish_stock",
-        "label": "Fischbestand"
+        "role": "object",
+        "label": "Fischbestand",
+        "definition": "Der ausdrücklich bezeichnete Bestand oder Besatz von Fischen.",
+        "scope_note": "Gegenstand der einzelnen Aussage. Förderfähigkeit, Nutzungspflicht und Ober-/Unterbegriffe werden nicht aus der Bezeichnung allein abgeleitet.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "orchard_tree",
-        "label": "Streuobstbaum"
+        "role": "object",
+        "label": "Streuobstbaum",
+        "definition": "Ein ausdrücklich als Streuobstbaum bezeichneter Baum.",
+        "scope_note": "Gegenstand der einzelnen Aussage. Förderfähigkeit, Nutzungspflicht und Ober-/Unterbegriffe werden nicht aus der Bezeichnung allein abgeleitet.",
+        "aliases": [
+          "Streuobstbäume"
+        ],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "tree_stock",
-        "label": "Baumbestand"
+        "role": "object",
+        "label": "Baumbestand",
+        "definition": "Eine Gruppe oder Gesamtheit von Bäumen als Gegenstand der Aussage.",
+        "scope_note": "Gegenstand der einzelnen Aussage. Förderfähigkeit, Nutzungspflicht und Ober-/Unterbegriffe werden nicht aus der Bezeichnung allein abgeleitet.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "hedge",
-        "label": "Hecke / Gehölz"
+        "role": "object",
+        "label": "Hecke / Gehölz",
+        "definition": "Eine ausdrücklich bezeichnete Hecke oder Gehölzstruktur.",
+        "scope_note": "Gegenstand der einzelnen Aussage. Förderfähigkeit, Nutzungspflicht und Ober-/Unterbegriffe werden nicht aus der Bezeichnung allein abgeleitet.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "reed_bed",
-        "label": "Röhricht"
+        "role": "object",
+        "label": "Röhricht",
+        "definition": "Ein in der Quelle als Röhricht bezeichneter Vegetationsbestand.",
+        "scope_note": "Gegenstand der einzelnen Aussage. Förderfähigkeit, Nutzungspflicht und Ober-/Unterbegriffe werden nicht aus der Bezeichnung allein abgeleitet.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "seed_mixture",
-        "label": "Saatgutmischung"
+        "role": "object",
+        "label": "Saatgutmischung",
+        "definition": "Eine Mischung von Saatgut mehrerer Komponenten.",
+        "scope_note": "Gegenstand der einzelnen Aussage. Förderfähigkeit, Nutzungspflicht und Ober-/Unterbegriffe werden nicht aus der Bezeichnung allein abgeleitet.",
+        "aliases": [
+          "Saatmischung"
+        ],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "soil",
-        "label": "Boden"
+        "role": "object",
+        "label": "Boden",
+        "definition": "Der Boden einer Fläche als bearbeiteter oder gemessener Gegenstand.",
+        "scope_note": "Gegenstand der einzelnen Aussage. Förderfähigkeit, Nutzungspflicht und Ober-/Unterbegriffe werden nicht aus der Bezeichnung allein abgeleitet.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "crop_stand",
-        "label": "Pflanzenbestand"
+        "role": "object",
+        "label": "Pflanzenbestand",
+        "definition": "Ein auf einer Fläche wachsender Pflanzenbestand.",
+        "scope_note": "Gegenstand der einzelnen Aussage. Förderfähigkeit, Nutzungspflicht und Ober-/Unterbegriffe werden nicht aus der Bezeichnung allein abgeleitet.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "main_crop",
-        "label": "Hauptfruchtart"
+        "role": "object",
+        "label": "Hauptfruchtart",
+        "definition": "Die als Hauptfrucht bezeichnete Kulturart oder Kulturgruppe.",
+        "scope_note": "Gegenstand der einzelnen Aussage. Förderfähigkeit, Nutzungspflicht und Ober-/Unterbegriffe werden nicht aus der Bezeichnung allein abgeleitet.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "fertiliser",
-        "label": "Düngemittel"
+        "role": "object",
+        "label": "Düngemittel",
+        "definition": "Düngemittel als Gegenstand einer Aussage, etwa ihrer Zusammensetzung oder Menge.",
+        "scope_note": "Gegenstand der einzelnen Aussage. Förderfähigkeit, Nutzungspflicht und Ober-/Unterbegriffe werden nicht aus der Bezeichnung allein abgeleitet.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "plant_protection_product",
-        "label": "Pflanzenschutzmittel"
+        "role": "object",
+        "label": "Pflanzenschutzmittel",
+        "definition": "Pflanzenschutzmittel als Gegenstand einer Aussage.",
+        "scope_note": "Gegenstand der einzelnen Aussage. Förderfähigkeit, Nutzungspflicht und Ober-/Unterbegriffe werden nicht aus der Bezeichnung allein abgeleitet.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "funding_application",
-        "label": "Förderantrag"
+        "role": "object",
+        "label": "Förderantrag",
+        "definition": "Ein Antrag auf Förderung einschließlich seiner ausdrücklich geregelten Bestandteile.",
+        "scope_note": "Gegenstand der einzelnen Aussage. Förderfähigkeit, Nutzungspflicht und Ober-/Unterbegriffe werden nicht aus der Bezeichnung allein abgeleitet.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "administrative_record",
-        "label": "Aufzeichnung / Nachweis"
+        "role": "object",
+        "label": "Aufzeichnung / Nachweis",
+        "definition": "Ein Nachweis oder eine Aufzeichnung als dokumentarischer Gegenstand.",
+        "scope_note": "Gegenstand der einzelnen Aussage. Förderfähigkeit, Nutzungspflicht und Ober-/Unterbegriffe werden nicht aus der Bezeichnung allein abgeleitet.",
+        "aliases": [
+          "Nachweis",
+          "Aufzeichnung"
+        ],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "payment",
-        "label": "Zuwendung / Zahlung"
+        "role": "object",
+        "label": "Zuwendung / Zahlung",
+        "definition": "Eine Zuwendung oder Zahlung als finanzieller Gegenstand.",
+        "scope_note": "Gegenstand der einzelnen Aussage. Förderfähigkeit, Nutzungspflicht und Ober-/Unterbegriffe werden nicht aus der Bezeichnung allein abgeleitet.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "machine",
-        "label": "Maschine / Gerät"
+        "role": "object",
+        "label": "Maschine / Gerät",
+        "definition": "Eine bezeichnete Maschine oder ein Gerät.",
+        "scope_note": "Gegenstand der einzelnen Aussage. Förderfähigkeit, Nutzungspflicht und Ober-/Unterbegriffe werden nicht aus der Bezeichnung allein abgeleitet.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "person",
-        "label": "Person"
+        "role": "object",
+        "label": "Person",
+        "definition": "Eine ausdrücklich bezeichnete Person oder Personengruppe.",
+        "scope_note": "Gegenstand der einzelnen Aussage. Förderfähigkeit, Nutzungspflicht und Ober-/Unterbegriffe werden nicht aus der Bezeichnung allein abgeleitet.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "feed",
-        "label": "Futtermittel"
+        "role": "object",
+        "label": "Futtermittel",
+        "definition": "Futtermittel als Gegenstand der Aussage, etwa ihrer Zusammensetzung.",
+        "scope_note": "Gegenstand der einzelnen Aussage. Förderfähigkeit, Nutzungspflicht und Ober-/Unterbegriffe werden nicht aus der Bezeichnung allein abgeleitet.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       }
     ],
     "properties": [
       {
         "id": "distance",
-        "label": "Abstand"
+        "role": "property",
+        "label": "Abstand",
+        "definition": "Räumlicher Abstand zwischen dem Gegenstand und einem bezeichneten Bezugspunkt.",
+        "scope_note": "Operator, Wert, Einheit, Bezugsgröße und Geltungsbereich bleiben am Fakt; keine Zahlen oder Fristen im Begriffskatalog.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "slope",
-        "label": "Hangneigung"
+        "role": "property",
+        "label": "Hangneigung",
+        "definition": "Neigung einer Fläche; räumlicher Messbereich und Einheit bleiben gesondert.",
+        "scope_note": "Operator, Wert, Einheit, Bezugsgröße und Geltungsbereich bleiben am Fakt; keine Zahlen oder Fristen im Begriffskatalog.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "height",
-        "label": "Höhe"
+        "role": "property",
+        "label": "Höhe",
+        "definition": "Vertikale Ausdehnung oder Lage relativ zum jeweils bezeichneten Höhenbezug.",
+        "scope_note": "Operator, Wert, Einheit, Bezugsgröße und Geltungsbereich bleiben am Fakt; keine Zahlen oder Fristen im Begriffskatalog.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "width",
-        "label": "Breite"
+        "role": "property",
+        "label": "Breite",
+        "definition": "Breite des bezeichneten Gegenstands.",
+        "scope_note": "Operator, Wert, Einheit, Bezugsgröße und Geltungsbereich bleiben am Fakt; keine Zahlen oder Fristen im Begriffskatalog.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "length_extent",
-        "label": "Länge"
+        "role": "property",
+        "label": "Länge",
+        "definition": "Längenausdehnung des bezeichneten Gegenstands.",
+        "scope_note": "Operator, Wert, Einheit, Bezugsgröße und Geltungsbereich bleiben am Fakt; keine Zahlen oder Fristen im Begriffskatalog.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "area_size",
-        "label": "Flächengröße"
+        "role": "property",
+        "label": "Flächengröße",
+        "definition": "Größe einer bezeichneten Fläche.",
+        "scope_note": "Operator, Wert, Einheit, Bezugsgröße und Geltungsbereich bleiben am Fakt; keine Zahlen oder Fristen im Begriffskatalog.",
+        "aliases": [
+          "Fläche"
+        ],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "share",
-        "label": "Anteil"
+        "role": "property",
+        "label": "Anteil",
+        "definition": "Anteil eines bezeichneten Teils an einer gesondert zu bestimmenden Grundgesamtheit.",
+        "scope_note": "Zähler, Nenner, Einheit und Bezugszeit sind getrennt zu prüfen. Prozent allein identifiziert keine fachliche Grundgesamtheit.",
+        "aliases": [
+          "Prozentanteil"
+        ],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "count",
-        "label": "Anzahl"
+        "role": "property",
+        "label": "Anzahl",
+        "definition": "Anzahl ausdrücklich bezeichneter Gegenstände oder Vorgänge.",
+        "scope_note": "Operator, Wert, Einheit, Bezugsgröße und Geltungsbereich bleiben am Fakt; keine Zahlen oder Fristen im Begriffskatalog.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "stocking_density",
-        "label": "Besatzdichte"
+        "role": "property",
+        "label": "Besatzdichte",
+        "definition": "Tierbesatz relativ zur in der Quelle festgelegten Bezugsfläche.",
+        "scope_note": "Tiergruppe, GVE/RGV-Bezug und Bezugsfläche getrennt erhalten; keine Tierarten aus einer Umrechnungstabelle ableiten.",
+        "aliases": [
+          "Tierbesatzdichte"
+        ],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "density_per_area",
-        "label": "Anzahl je Fläche"
+        "role": "property",
+        "label": "Anzahl je Fläche",
+        "definition": "Anzahl bezeichneter Gegenstände je Bezugsfläche.",
+        "scope_note": "Operator, Wert, Einheit, Bezugsgröße und Geltungsbereich bleiben am Fakt; keine Zahlen oder Fristen im Begriffskatalog.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "amount",
-        "label": "Geldbetrag"
+        "role": "property",
+        "label": "Geldbetrag",
+        "definition": "Geldbetrag einer ausdrücklich bezeichneten Zahlung, Ausgabe oder Schwelle.",
+        "scope_note": "Operator, Wert, Einheit, Bezugsgröße und Geltungsbereich bleiben am Fakt; keine Zahlen oder Fristen im Begriffskatalog.",
+        "aliases": [
+          "Betrag"
+        ],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "date",
-        "label": "Zeitpunkt"
+        "role": "property",
+        "label": "Zeitpunkt",
+        "definition": "Zeitpunkt oder kalendarischer Termin eines bezeichneten Ereignisses.",
+        "scope_note": "Ein Datum gilt nur für ausdrücklich verknüpfte Tätigkeiten oder Ereignisse, nicht für alle Fakten derselben Auflage.",
+        "aliases": [
+          "Datum",
+          "Termin"
+        ],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "duration",
-        "label": "Dauer"
+        "role": "property",
+        "label": "Dauer",
+        "definition": "Dauer eines bezeichneten Zustands, Vorgangs oder Zeitraums.",
+        "scope_note": "Operator, Wert, Einheit, Bezugsgröße und Geltungsbereich bleiben am Fakt; keine Zahlen oder Fristen im Begriffskatalog.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "frequency",
-        "label": "Häufigkeit"
+        "role": "property",
+        "label": "Häufigkeit",
+        "definition": "Häufigkeit eines Vorgangs innerhalb des bezeichneten Bezugszeitraums.",
+        "scope_note": "Operator, Wert, Einheit, Bezugsgröße und Geltungsbereich bleiben am Fakt; keine Zahlen oder Fristen im Begriffskatalog.",
+        "aliases": [
+          "Anzahl je Zeitraum"
+        ],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "mass",
-        "label": "Masse"
+        "role": "property",
+        "label": "Masse",
+        "definition": "Masse des bezeichneten Stoffes oder Gegenstands.",
+        "scope_note": "Operator, Wert, Einheit, Bezugsgröße und Geltungsbereich bleiben am Fakt; keine Zahlen oder Fristen im Begriffskatalog.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "species_count",
-        "label": "Artenzahl"
+        "role": "property",
+        "label": "Artenzahl",
+        "definition": "Zahl unterschiedlicher Arten oder ausdrücklich definierter Kulturarten.",
+        "scope_note": "Operator, Wert, Einheit, Bezugsgröße und Geltungsbereich bleiben am Fakt; keine Zahlen oder Fristen im Begriffskatalog.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "composition",
-        "label": "Zusammensetzung"
+        "role": "property",
+        "label": "Zusammensetzung",
+        "definition": "Zusammensetzung eines bezeichneten Materials oder einer Mischung.",
+        "scope_note": "Operator, Wert, Einheit, Bezugsgröße und Geltungsbereich bleiben am Fakt; keine Zahlen oder Fristen im Begriffskatalog.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "soil_quality",
-        "label": "Ertragsmesszahl"
+        "role": "property",
+        "label": "Ertragsmesszahl",
+        "definition": "In der Quelle verwendete Ertragsmesszahl oder entsprechend bezeichnete Bodengüte.",
+        "scope_note": "Operator, Wert, Einheit, Bezugsgröße und Geltungsbereich bleiben am Fakt; keine Zahlen oder Fristen im Begriffskatalog.",
+        "aliases": [
+          "EMZ"
+        ],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "growth_capability",
-        "label": "Wuchseigenschaft"
+        "role": "property",
+        "label": "Wuchseigenschaft",
+        "definition": "Eine ausdrücklich geregelte Wuchseigenschaft einer Art.",
+        "scope_note": "Operator, Wert, Einheit, Bezugsgröße und Geltungsbereich bleiben am Fakt; keine Zahlen oder Fristen im Begriffskatalog.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "technical_capability",
-        "label": "Technische Eignung"
+        "role": "property",
+        "label": "Technische Eignung",
+        "definition": "Eine ausdrücklich geregelte Eignung oder Fähigkeit einer Maschine.",
+        "scope_note": "Operator, Wert, Einheit, Bezugsgröße und Geltungsbereich bleiben am Fakt; keine Zahlen oder Fristen im Begriffskatalog.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "circumference",
-        "label": "Umfang"
+        "role": "property",
+        "label": "Umfang",
+        "definition": "Umfang eines Gegenstands an der bezeichneten Messposition.",
+        "scope_note": "Operator, Wert, Einheit, Bezugsgröße und Geltungsbereich bleiben am Fakt; keine Zahlen oder Fristen im Begriffskatalog.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       }
     ],
     "references": [
       {
         "id": "bank_top",
-        "label": "Böschungsoberkante"
+        "role": "reference",
+        "label": "Böschungsoberkante",
+        "definition": "Die in der Quelle bestimmte Böschungsoberkante als räumlicher Messbezug.",
+        "scope_note": "Nur den ausdrücklich belegten Messbezug zuordnen; keine nähere Geometrie oder Rechtsdefinition ergänzen.",
+        "aliases": [
+          "Böschungsoberkante"
+        ],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "water_body",
-        "label": "Gewässer"
+        "role": "reference",
+        "label": "Gewässer",
+        "definition": "Das bezeichnete Gewässer als räumlicher Messbezug; eine genauere Uferlinie folgt nur aus der Quelle.",
+        "scope_note": "Nur den ausdrücklich belegten Messbezug zuordnen; keine nähere Geometrie oder Rechtsdefinition ergänzen.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "sea_level",
-        "label": "Meeresspiegel (NN)"
+        "role": "reference",
+        "label": "Meeresspiegel (NN)",
+        "definition": "Der ausdrücklich bezeichnete Höhenbezug NN; keine automatische Gleichsetzung mit anderen Höhensystemen.",
+        "scope_note": "Nur den ausdrücklich belegten Messbezug zuordnen; keine nähere Geometrie oder Rechtsdefinition ergänzen.",
+        "aliases": [
+          "NN"
+        ],
+        "hidden_aliases": [],
+        "parents": []
       },
       {
         "id": "ground_level",
-        "label": "Bodenoberfläche"
+        "role": "reference",
+        "label": "Bodenoberfläche",
+        "definition": "Die Bodenoberfläche als Bezug einer Höhenmessung.",
+        "scope_note": "Nur den ausdrücklich belegten Messbezug zuordnen; keine nähere Geometrie oder Rechtsdefinition ergänzen.",
+        "aliases": [
+          "Bodenniveau"
+        ],
+        "hidden_aliases": [],
+        "parents": []
+      }
+    ],
+    "materials": [
+      {
+        "id": "fertiliser_material",
+        "role": "material",
+        "label": "Düngemittel als Stoff",
+        "definition": "Als Düngemittel bezeichnete Stoffgruppe ohne Festlegung auf eine konkrete Unterart.",
+        "scope_note": "Stoffbezug der einzelnen Aussage; keine Haltung oder Bewirtschaftung aus der Materialherkunft ableiten. Einschränkungen und Zulassung bleiben quellengebunden.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "organic_fertiliser",
+        "role": "material",
+        "label": "Organische Düngemittel",
+        "definition": "In der Quelle als organische Düngemittel bezeichnete Stoffgruppe.",
+        "scope_note": "Stoffbezug der einzelnen Aussage; keine Haltung oder Bewirtschaftung aus der Materialherkunft ableiten. Einschränkungen und Zulassung bleiben quellengebunden.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": [
+          "fertiliser_material"
+        ]
+      },
+      {
+        "id": "farm_manure",
+        "role": "material",
+        "label": "Wirtschaftsdünger",
+        "definition": "Nach der jeweiligen Quelle zur Kategorie Wirtschaftsdünger gehörende Düngemittel.",
+        "scope_note": "Der in der Quelle referenzierte rechtliche Umfang bleibt fassungsspezifisch. Keine Aussage über tatsächlich gehaltene Tierarten.",
+        "aliases": [
+          "Wirtschaftsdüngemittel"
+        ],
+        "hidden_aliases": [],
+        "parents": [
+          "organic_fertiliser"
+        ]
+      },
+      {
+        "id": "solid_manure",
+        "role": "material",
+        "label": "Festmist",
+        "definition": "Als Festmist bezeichneter fester Wirtschaftsdünger.",
+        "scope_note": "Stoffbezug der einzelnen Aussage; keine Haltung oder Bewirtschaftung aus der Materialherkunft ableiten. Einschränkungen und Zulassung bleiben quellengebunden.",
+        "aliases": [
+          "Festmistdünger"
+        ],
+        "hidden_aliases": [],
+        "parents": [
+          "farm_manure"
+        ]
+      },
+      {
+        "id": "slurry",
+        "role": "material",
+        "label": "Gülle",
+        "definition": "Als Gülle bezeichneter flüssiger Wirtschaftsdünger.",
+        "scope_note": "Stoffbezug der einzelnen Aussage; keine Haltung oder Bewirtschaftung aus der Materialherkunft ableiten. Einschränkungen und Zulassung bleiben quellengebunden.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": [
+          "farm_manure"
+        ]
+      },
+      {
+        "id": "liquid_organic_fertiliser",
+        "role": "material",
+        "label": "Flüssige organische Düngemittel",
+        "definition": "Ausdrücklich als flüssig und organisch bezeichnete Düngemittel.",
+        "scope_note": "Stoffbezug der einzelnen Aussage; keine Haltung oder Bewirtschaftung aus der Materialherkunft ableiten. Einschränkungen und Zulassung bleiben quellengebunden.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": [
+          "organic_fertiliser"
+        ]
+      },
+      {
+        "id": "mineral_fertiliser",
+        "role": "material",
+        "label": "Mineralische Düngemittel",
+        "definition": "Als mineralisch bezeichnete Düngemittel.",
+        "scope_note": "Stoffbezug der einzelnen Aussage; keine Haltung oder Bewirtschaftung aus der Materialherkunft ableiten. Einschränkungen und Zulassung bleiben quellengebunden.",
+        "aliases": [
+          "Mineraldünger"
+        ],
+        "hidden_aliases": [],
+        "parents": [
+          "fertiliser_material"
+        ]
+      },
+      {
+        "id": "chemical_synthetic_fertiliser",
+        "role": "material",
+        "label": "Chemisch-synthetische Düngemittel",
+        "definition": "Ausdrücklich als chemisch-synthetisch bezeichnete Düngemittel; keine Gleichsetzung mit sämtlichen mineralischen Düngemitteln.",
+        "scope_note": "Stoffbezug der einzelnen Aussage; keine Haltung oder Bewirtschaftung aus der Materialherkunft ableiten. Einschränkungen und Zulassung bleiben quellengebunden.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": [
+          "fertiliser_material"
+        ]
+      },
+      {
+        "id": "mineral_supplement",
+        "role": "material",
+        "label": "Mineralische Ergänzungsdünger",
+        "definition": "Als mineralische Ergänzungsdünger bezeichnete Mittel.",
+        "scope_note": "Öko-Zulassung, Bedarf und Genehmigung sind Bedingungen oder Qualifier der Aussage, keine Eigenschaft jedes mineralischen Ergänzungsdüngers.",
+        "aliases": [
+          "Mineralischer Ergänzungsdünger"
+        ],
+        "hidden_aliases": [],
+        "parents": [
+          "mineral_fertiliser"
+        ]
+      },
+      {
+        "id": "nitrogen_fertiliser",
+        "role": "material",
+        "label": "Stickstoffdünger",
+        "definition": "Ausdrücklich als Stickstoffdünger bezeichnete Mittel ohne Festlegung auf ihre Herkunft.",
+        "scope_note": "Stoffbezug der einzelnen Aussage; keine Haltung oder Bewirtschaftung aus der Materialherkunft ableiten. Einschränkungen und Zulassung bleiben quellengebunden.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": [
+          "fertiliser_material"
+        ]
+      },
+      {
+        "id": "mineral_nitrogen_fertiliser",
+        "role": "material",
+        "label": "Mineralische Stickstoffdünger",
+        "definition": "Ausdrücklich als mineralische Stickstoffdünger bezeichnete Mittel.",
+        "scope_note": "Stoffbezug der einzelnen Aussage; keine Haltung oder Bewirtschaftung aus der Materialherkunft ableiten. Einschränkungen und Zulassung bleiben quellengebunden.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": [
+          "mineral_fertiliser",
+          "nitrogen_fertiliser"
+        ]
+      },
+      {
+        "id": "phosphate_fertiliser",
+        "role": "material",
+        "label": "Phosphathaltige Düngemittel",
+        "definition": "Ausdrücklich phosphathaltige Düngemittel; Schwellenwerte bleiben am Fakt.",
+        "scope_note": "Stoffbezug der einzelnen Aussage; keine Haltung oder Bewirtschaftung aus der Materialherkunft ableiten. Einschränkungen und Zulassung bleiben quellengebunden.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": [
+          "fertiliser_material"
+        ]
+      },
+      {
+        "id": "sulphur_fertiliser",
+        "role": "material",
+        "label": "Schwefeldünger",
+        "definition": "Mittel, die in der Aussage ausdrücklich der Schwefeldüngung dienen.",
+        "scope_note": "Stoffbezug der einzelnen Aussage; keine Haltung oder Bewirtschaftung aus der Materialherkunft ableiten. Einschränkungen und Zulassung bleiben quellengebunden.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": [
+          "fertiliser_material"
+        ]
+      },
+      {
+        "id": "lime_material",
+        "role": "material",
+        "label": "Kalk als Betriebsmittel",
+        "definition": "Als Kalk oder Kalkdünger bezeichnetes Betriebsmittel.",
+        "scope_note": "Ob Kalk der Düngung, Bodenverbesserung, Teichhygiene oder einem anderen Zweck dient, ergibt sich aus der Quelle; keine automatische Zuordnung zum Düngemitteleinsatz.",
+        "aliases": [
+          "Kalk"
+        ],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "sewage_sludge",
+        "role": "material",
+        "label": "Klärschlamm",
+        "definition": "Als Klärschlamm bezeichnetes Material.",
+        "scope_note": "Stoffbezug der einzelnen Aussage; keine Haltung oder Bewirtschaftung aus der Materialherkunft ableiten. Einschränkungen und Zulassung bleiben quellengebunden.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "poultry_manure",
+        "role": "material",
+        "label": "Geflügelmist",
+        "definition": "Aus der Quelle als Geflügelmist bezeichnetes Material.",
+        "scope_note": "Betriebsmittelherkunft, keine Geflügelhaltung der geförderten Maßnahme. Die Quelle kann Geflügelmist und Geflügelkot weiter unterscheiden.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": [
+          "farm_manure"
+        ]
+      },
+      {
+        "id": "digestate",
+        "role": "material",
+        "label": "Gärreste",
+        "definition": "Als Gärreste bezeichnetes Material.",
+        "scope_note": "Stoffbezug der einzelnen Aussage; keine Haltung oder Bewirtschaftung aus der Materialherkunft ableiten. Einschränkungen und Zulassung bleiben quellengebunden.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "poultry_droppings",
+        "role": "material",
+        "label": "Geflügelkot",
+        "definition": "Als Geflügelkot bezeichnetes Material ohne automatische Gleichsetzung mit eingestreutem Geflügelmist.",
+        "scope_note": "Stoffbezug der einzelnen Aussage; keine Haltung oder Bewirtschaftung aus der Materialherkunft ableiten. Einschränkungen und Zulassung bleiben quellengebunden.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": [
+          "farm_manure"
+        ]
+      },
+      {
+        "id": "pesticide",
+        "role": "material",
+        "label": "Pflanzenschutzmittel als Stoff",
+        "definition": "Als Pflanzenschutzmittel bezeichnete Stoffgruppe ohne Spezialisierung auf einen Wirkzweck.",
+        "scope_note": "Stoffbezug der einzelnen Aussage; keine Haltung oder Bewirtschaftung aus der Materialherkunft ableiten. Einschränkungen und Zulassung bleiben quellengebunden.",
+        "aliases": [
+          "Pflanzenschutzmittel",
+          "PSM"
+        ],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "chemical_pesticide",
+        "role": "material",
+        "label": "Chemische Pflanzenschutzmittel",
+        "definition": "Ausdrücklich als chemisch bezeichnete Pflanzenschutzmittel.",
+        "scope_note": "Stoffbezug der einzelnen Aussage; keine Haltung oder Bewirtschaftung aus der Materialherkunft ableiten. Einschränkungen und Zulassung bleiben quellengebunden.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": [
+          "pesticide"
+        ]
+      },
+      {
+        "id": "herbicide",
+        "role": "material",
+        "label": "Herbizide",
+        "definition": "Ausdrücklich als Herbizide bezeichnete Pflanzenschutzmittel.",
+        "scope_note": "Stoffbezug der einzelnen Aussage; keine Haltung oder Bewirtschaftung aus der Materialherkunft ableiten. Einschränkungen und Zulassung bleiben quellengebunden.",
+        "aliases": [
+          "Herbizid"
+        ],
+        "hidden_aliases": [],
+        "parents": [
+          "pesticide"
+        ]
+      },
+      {
+        "id": "fungicide_seed_treatment",
+        "role": "material",
+        "label": "Fungizide Saatgutbeizen",
+        "definition": "Ausdrücklich fungizide Mittel zur Saatgutbehandlung.",
+        "scope_note": "Stoffbezug der einzelnen Aussage; keine Haltung oder Bewirtschaftung aus der Materialherkunft ableiten. Einschränkungen und Zulassung bleiben quellengebunden.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "rodenticide",
+        "role": "material",
+        "label": "Rodentizide",
+        "definition": "Ausdrücklich als Rodentizide bezeichnete Bekämpfungsmittel.",
+        "scope_note": "Stoffbezug der einzelnen Aussage; keine Haltung oder Bewirtschaftung aus der Materialherkunft ableiten. Einschränkungen und Zulassung bleiben quellengebunden.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "straw_hay_bales",
+        "role": "material",
+        "label": "Stroh- oder Heuballen",
+        "definition": "Die in der Quelle gemeinsam genannte Materialgruppe Stroh- oder Heuballen.",
+        "scope_note": "Gemeinsam genannte Materialgruppe; keine unbelegte Zerlegung in zwei unabhängig geregelte Materialien.",
+        "aliases": [
+          "Stroh- und Heuballen"
+        ],
+        "hidden_aliases": [],
+        "parents": []
+      }
+    ],
+    "methods": [
+      {
+        "id": "spot_treatment",
+        "role": "method",
+        "label": "Einzelpflanzenbehandlung",
+        "definition": "Behandlung einzelner Pflanzen als ausdrücklich begrenzte Anwendungsmethode.",
+        "scope_note": "Verfahren der einzelnen Aussage; Bedingungen, Alternativen und Gerätevorgaben bleiben am Fakt beziehungsweise in der Regel.",
+        "aliases": [
+          "Einzelpflanzenbekämpfung",
+          "Einzelpflanzenbehandlungen"
+        ],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "blanket_application",
+        "role": "method",
+        "label": "Flächige Behandlung",
+        "definition": "Eine ausdrücklich flächige Behandlung im Gegensatz zur Einzelpflanzenbehandlung.",
+        "scope_note": "Verfahren der einzelnen Aussage; Bedingungen, Alternativen und Gerätevorgaben bleiben am Fakt beziehungsweise in der Regel.",
+        "aliases": [
+          "Flächendeckende Behandlung",
+          "Flächiger Einsatz"
+        ],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "shepherding",
+        "role": "method",
+        "label": "Hüteschafhaltung",
+        "definition": "Beweidung durch die ausdrücklich genannte Hüteschafhaltung.",
+        "scope_note": "Methode der Beweidung. Eine Alternative bleibt Alternative; keine eigenständige unbedingte Schafhaltungspflicht ableiten.",
+        "aliases": [
+          "Traditionelle Hüteschafhaltung"
+        ],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "penning",
+        "role": "method",
+        "label": "Pferchung",
+        "definition": "Zeitweiliges Zusammenhalten von Weidetieren in einem Pferch als ausdrücklich genannte Methode.",
+        "scope_note": "Verfahren der einzelnen Aussage; Bedingungen, Alternativen und Gerätevorgaben bleiben am Fakt beziehungsweise in der Regel.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "mechanical",
+        "role": "method",
+        "label": "Mechanisch",
+        "definition": "Durch mechanische Einwirkung durchgeführtes Verfahren.",
+        "scope_note": "Verfahren der einzelnen Aussage; Bedingungen, Alternativen und Gerätevorgaben bleiben am Fakt beziehungsweise in der Regel.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "non_mechanical",
+        "role": "method",
+        "label": "Nichtmechanisch",
+        "definition": "Ausdrücklich als nichtmechanisch bezeichnetes Verfahren; keine automatische Festlegung auf Chemie.",
+        "scope_note": "Umfasst nach der konkreten Quelle verschiedene Verfahren; darf nicht automatisch in chemisch oder thermisch aufgelöst werden.",
+        "aliases": [
+          "Nicht mechanisch"
+        ],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "thermal",
+        "role": "method",
+        "label": "Thermisch",
+        "definition": "Durch Wärmeeinwirkung durchgeführtes Verfahren.",
+        "scope_note": "Verfahren der einzelnen Aussage; Bedingungen, Alternativen und Gerätevorgaben bleiben am Fakt beziehungsweise in der Regel.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "manual",
+        "role": "method",
+        "label": "Handarbeit",
+        "definition": "In Handarbeit ausgeführtes Verfahren.",
+        "scope_note": "Verfahren der einzelnen Aussage; Bedingungen, Alternativen und Gerätevorgaben bleiben am Fakt beziehungsweise in der Regel.",
+        "aliases": [
+          "Von Hand"
+        ],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "mulch_sowing",
+        "role": "method",
+        "label": "Mulchsaat",
+        "definition": "Ausdrücklich als Mulchsaat bezeichnetes Aussaatverfahren.",
+        "scope_note": "Verfahren der einzelnen Aussage; Bedingungen, Alternativen und Gerätevorgaben bleiben am Fakt beziehungsweise in der Regel.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "direct_sowing",
+        "role": "method",
+        "label": "Direktsaat",
+        "definition": "Ausdrücklich als Direktsaat bezeichnetes Aussaatverfahren.",
+        "scope_note": "Verfahren der einzelnen Aussage; Bedingungen, Alternativen und Gerätevorgaben bleiben am Fakt beziehungsweise in der Regel.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "inversion_tillage",
+        "role": "method",
+        "label": "Wendende Bodenbearbeitung",
+        "definition": "Ausdrücklich wendende Bodenbearbeitung.",
+        "scope_note": "Verfahren der einzelnen Aussage; Bedingungen, Alternativen und Gerätevorgaben bleiben am Fakt beziehungsweise in der Regel.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": [
+          "mechanical"
+        ]
+      },
+      {
+        "id": "loosening_tillage",
+        "role": "method",
+        "label": "Lockernde Bodenbearbeitung",
+        "definition": "Ausdrücklich lockernde Bodenbearbeitung.",
+        "scope_note": "Verfahren der einzelnen Aussage; Bedingungen, Alternativen und Gerätevorgaben bleiben am Fakt beziehungsweise in der Regel.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": [
+          "mechanical"
+        ]
+      },
+      {
+        "id": "bar_mower",
+        "role": "method",
+        "label": "Mahd mit Balken- oder Messermähwerk",
+        "definition": "Mahd mit dem ausdrücklich bezeichneten Balken- oder Messermähwerk.",
+        "scope_note": "Verfahren der einzelnen Aussage; Bedingungen, Alternativen und Gerätevorgaben bleiben am Fakt beziehungsweise in der Regel.",
+        "aliases": [
+          "Balkenmähwerk",
+          "Messermähwerk"
+        ],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "double_knife_mower",
+        "role": "method",
+        "label": "Mahd mit Doppelmessermähwerk",
+        "definition": "Mahd mit einem ausdrücklich bezeichneten Doppelmessermähwerk.",
+        "scope_note": "Verfahren der einzelnen Aussage; Bedingungen, Alternativen und Gerätevorgaben bleiben am Fakt beziehungsweise in der Regel.",
+        "aliases": [
+          "Doppelmessermähwerk"
+        ],
+        "hidden_aliases": [],
+        "parents": [
+          "bar_mower"
+        ]
+      },
+      {
+        "id": "sectional_mowing",
+        "role": "method",
+        "label": "Abschnittweise Mahd",
+        "definition": "Räumlich abschnittweise durchgeführte Mahd; Lage, Umfang und zeitlicher Wechsel bleiben an der Aussage.",
+        "scope_note": "Verfahren der einzelnen Aussage; Bedingungen, Alternativen und Gerätevorgaben bleiben am Fakt beziehungsweise in der Regel.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      }
+    ],
+    "events": [
+      {
+        "id": "first_mowing",
+        "role": "event",
+        "label": "Erster Schnitt",
+        "definition": "Das erste Mahd- beziehungsweise Schnittgeschehen des bezeichneten Bezugszeitraums.",
+        "scope_note": "Zeitlicher Anknüpfungspunkt, keine eigenständige Pflicht zur Durchführung. Anfang, Ende, Frist und Wiederholung bleiben verschiedene Zeitrollen.",
+        "aliases": [
+          "erste Mahd"
+        ],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "second_mowing",
+        "role": "event",
+        "label": "Zweiter Schnitt",
+        "definition": "Das zweite Mahd- beziehungsweise Schnittgeschehen des bezeichneten Bezugszeitraums.",
+        "scope_note": "Zeitlicher Anknüpfungspunkt, keine eigenständige Pflicht zur Durchführung. Anfang, Ende, Frist und Wiederholung bleiben verschiedene Zeitrollen.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "mowing_event",
+        "role": "event",
+        "label": "Mahdereignis",
+        "definition": "Ein Mahdgeschehen ohne festgelegte Schnittnummer.",
+        "scope_note": "Zeitlicher Anknüpfungspunkt, keine eigenständige Pflicht zur Durchführung. Anfang, Ende, Frist und Wiederholung bleiben verschiedene Zeitrollen.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "mulching",
+        "role": "event",
+        "label": "Mulchereignis",
+        "definition": "Das als zeitlicher Bezug genannte Mulchgeschehen.",
+        "scope_note": "Zeitlicher Anknüpfungspunkt, keine eigenständige Pflicht zur Durchführung. Anfang, Ende, Frist und Wiederholung bleiben verschiedene Zeitrollen.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "fertilizer_application",
+        "role": "event",
+        "label": "Düngemittelausbringung",
+        "definition": "Das als zeitlicher Bezug genannte Ausbringen von Düngemitteln.",
+        "scope_note": "Zeitlicher Anknüpfungspunkt, keine eigenständige Pflicht zur Durchführung. Anfang, Ende, Frist und Wiederholung bleiben verschiedene Zeitrollen.",
+        "aliases": [
+          "fertiliser_application"
+        ],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "winter_or_spring_planting",
+        "role": "event",
+        "label": "Winter- oder Frühjahrspflanzung",
+        "definition": "Die ausdrücklich genannte Pflanzung im Winter oder Frühjahr als zeitlicher Bezug.",
+        "scope_note": "Zeitlicher Anknüpfungspunkt, keine eigenständige Pflicht zur Durchführung. Anfang, Ende, Frist und Wiederholung bleiben verschiedene Zeitrollen.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "first_commitment_year_start",
+        "role": "event",
+        "label": "Beginn des ersten Verpflichtungsjahres",
+        "definition": "Beginn des ersten Verpflichtungsjahres der bezeichneten Verpflichtung.",
+        "scope_note": "Zeitlicher Anknüpfungspunkt, keine eigenständige Pflicht zur Durchführung. Anfang, Ende, Frist und Wiederholung bleiben verschiedene Zeitrollen.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "extension_application",
+        "role": "event",
+        "label": "Erweiterungsantrag",
+        "definition": "Stellung des ausdrücklich genannten Erweiterungsantrags.",
+        "scope_note": "Zeitlicher Anknüpfungspunkt, keine eigenständige Pflicht zur Durchführung. Anfang, Ende, Frist und Wiederholung bleiben verschiedene Zeitrollen.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "fish_stocking",
+        "role": "event",
+        "label": "Fischbesatzereignis",
+        "definition": "Ein Fischbesatz als zeitlicher Bezug.",
+        "scope_note": "Zeitlicher Anknüpfungspunkt, keine eigenständige Pflicht zur Durchführung. Anfang, Ende, Frist und Wiederholung bleiben verschiedene Zeitrollen.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "annual_fish_harvest",
+        "role": "event",
+        "label": "Jährliches Abfischen",
+        "definition": "Das ausdrücklich jährlich vorgesehene Abfischen als zeitlicher Bezug.",
+        "scope_note": "Zeitlicher Anknüpfungspunkt, keine eigenständige Pflicht zur Durchführung. Anfang, Ende, Frist und Wiederholung bleiben verschiedene Zeitrollen.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "application",
+        "role": "event",
+        "label": "Antragstellung",
+        "definition": "Die in der Quelle bezeichnete Antragstellung als zeitlicher Bezug.",
+        "scope_note": "Zeitlicher Anknüpfungspunkt, keine eigenständige Pflicht zur Durchführung. Anfang, Ende, Frist und Wiederholung bleiben verschiedene Zeitrollen.",
+        "aliases": [
+          "Antragstellung"
+        ],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "approval_event",
+        "role": "event",
+        "label": "Bewilligung",
+        "definition": "Die bezeichnete Bewilligung als zeitlicher Bezug.",
+        "scope_note": "Zeitlicher Anknüpfungspunkt, keine eigenständige Pflicht zur Durchführung. Anfang, Ende, Frist und Wiederholung bleiben verschiedene Zeitrollen.",
+        "aliases": [
+          "Bewilligung"
+        ],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "payment_event",
+        "role": "event",
+        "label": "Auszahlung",
+        "definition": "Die bezeichnete Auszahlung als zeitlicher Bezug.",
+        "scope_note": "Zeitlicher Anknüpfungspunkt, keine eigenständige Pflicht zur Durchführung. Anfang, Ende, Frist und Wiederholung bleiben verschiedene Zeitrollen.",
+        "aliases": [
+          "Auszahlung",
+          "payment",
+          "Zahlung"
+        ],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "commitment_start",
+        "role": "event",
+        "label": "Verpflichtungsbeginn",
+        "definition": "Beginn des in der Quelle bezeichneten Verpflichtungszeitraums.",
+        "scope_note": "Zeitlicher Anknüpfungspunkt, keine eigenständige Pflicht zur Durchführung. Anfang, Ende, Frist und Wiederholung bleiben verschiedene Zeitrollen.",
+        "aliases": [
+          "Beginn Verpflichtungszeitraum",
+          "Beginn des Verpflichtungszeitraums"
+        ],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "commitment_end",
+        "role": "event",
+        "label": "Verpflichtungsende",
+        "definition": "Ende des in der Quelle bezeichneten Verpflichtungszeitraums.",
+        "scope_note": "Zeitlicher Anknüpfungspunkt, keine eigenständige Pflicht zur Durchführung. Anfang, Ende, Frist und Wiederholung bleiben verschiedene Zeitrollen.",
+        "aliases": [
+          "Ende Verpflichtungszeitraum",
+          "Ende des Verpflichtungszeitraums"
+        ],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "project_completion",
+        "role": "event",
+        "label": "Abschluss des Vorhabens",
+        "definition": "Abschluss des in der Quelle bezeichneten Vorhabens.",
+        "scope_note": "Zeitlicher Anknüpfungspunkt, keine eigenständige Pflicht zur Durchführung. Anfang, Ende, Frist und Wiederholung bleiben verschiedene Zeitrollen.",
+        "aliases": [
+          "Vorhabenabschluss"
+        ],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "sowing_event",
+        "role": "event",
+        "label": "Aussaatereignis",
+        "definition": "Eine Aussaat als zeitlicher Bezug.",
+        "scope_note": "Zeitlicher Anknüpfungspunkt, keine eigenständige Pflicht zur Durchführung. Anfang, Ende, Frist und Wiederholung bleiben verschiedene Zeitrollen.",
+        "aliases": [
+          "Aussaat",
+          "sowing"
+        ],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "planting_event",
+        "role": "event",
+        "label": "Pflanzereignis",
+        "definition": "Eine Pflanzung als zeitlicher Bezug.",
+        "scope_note": "Zeitlicher Anknüpfungspunkt, keine eigenständige Pflicht zur Durchführung. Anfang, Ende, Frist und Wiederholung bleiben verschiedene Zeitrollen.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "harvest_event",
+        "role": "event",
+        "label": "Ernteereignis",
+        "definition": "Eine Ernte als zeitlicher Bezug.",
+        "scope_note": "Zeitlicher Anknüpfungspunkt, keine eigenständige Pflicht zur Durchführung. Anfang, Ende, Frist und Wiederholung bleiben verschiedene Zeitrollen.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "main_crop_harvest",
+        "role": "event",
+        "label": "Ernte der Hauptkultur",
+        "definition": "Die ausdrücklich genannte Ernte der Hauptkultur als zeitlicher Bezug.",
+        "scope_note": "Zeitlicher Anknüpfungspunkt, keine eigenständige Pflicht zur Durchführung. Anfang, Ende, Frist und Wiederholung bleiben verschiedene Zeitrollen.",
+        "aliases": [
+          "Ernte der Hauptfrucht",
+          "Ernte der Hauptkultur"
+        ],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "grant_award",
+        "role": "event",
+        "label": "Gewährung der Beihilfe",
+        "definition": "Die ausdrücklich genannte Gewährung einer Beihilfe als zeitlicher Bezug; nicht automatisch ihr Auszahlungsdatum.",
+        "scope_note": "Zeitlicher Anknüpfungspunkt, keine eigenständige Pflicht zur Durchführung. Anfang, Ende, Frist und Wiederholung bleiben verschiedene Zeitrollen.",
+        "aliases": [
+          "Gewährung Beihilfe"
+        ],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "last_renewal_period_end",
+        "role": "event",
+        "label": "Ende der letzten Erneuerungsperiode",
+        "definition": "Ende der ausdrücklich bezeichneten letzten Erneuerungsperiode.",
+        "scope_note": "Zeitlicher Anknüpfungspunkt, keine eigenständige Pflicht zur Durchführung. Anfang, Ende, Frist und Wiederholung bleiben verschiedene Zeitrollen.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      }
+    ],
+    "bases": [
+      {
+        "id": "agricultural_area",
+        "role": "basis",
+        "label": "Landwirtschaftlich genutzte Fläche",
+        "definition": "Die in der jeweiligen Quelle festgelegte landwirtschaftlich genutzte Fläche als Bezugsgröße.",
+        "scope_note": "Bezugsgröße der konkreten Aussage; Ein- und Ausschlüsse ergeben sich aus der Quellenfassung. Keine tatsächliche Flächenausstattung eines Betriebs behaupten.",
+        "aliases": [
+          "LF",
+          "Landwirtschaftliche Fläche"
+        ],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "main_fodder_area",
+        "role": "basis",
+        "label": "Hauptfutterfläche",
+        "definition": "Die ausdrücklich als Hauptfutterfläche bezeichnete Bezugsfläche.",
+        "scope_note": "Welche Flächen zur Hauptfutterfläche zählen, richtet sich nach der jeweiligen Dokumentfassung.",
+        "aliases": [
+          "HFF"
+        ],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "arable_area",
+        "role": "basis",
+        "label": "Ackerfläche als Bezugsbasis",
+        "definition": "Die ausdrücklich als Ackerfläche bezeichnete Bezugsgröße.",
+        "scope_note": "Bezugsgröße der konkreten Aussage; Ein- und Ausschlüsse ergeben sich aus der Quellenfassung. Keine tatsächliche Flächenausstattung eines Betriebs behaupten.",
+        "aliases": [
+          "arable_land",
+          "Ackerfläche"
+        ],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "permanent_grassland_area",
+        "role": "basis",
+        "label": "Dauergrünlandfläche als Bezugsbasis",
+        "definition": "Die ausdrücklich als Dauergrünlandfläche bezeichnete Bezugsgröße.",
+        "scope_note": "Bezugsgröße der konkreten Aussage; Ein- und Ausschlüsse ergeben sich aus der Quellenfassung. Keine tatsächliche Flächenausstattung eines Betriebs behaupten.",
+        "aliases": [
+          "permanent_grassland",
+          "Dauergrünland"
+        ],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "grazing_area",
+        "role": "basis",
+        "label": "Beweidete Fläche als Bezugsbasis",
+        "definition": "Die ausdrücklich für den Wert maßgebliche beweidete Fläche.",
+        "scope_note": "Bezugsgröße der konkreten Aussage; Ein- und Ausschlüsse ergeben sich aus der Quellenfassung. Keine tatsächliche Flächenausstattung eines Betriebs behaupten.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "eligible_pond_area",
+        "role": "basis",
+        "label": "Förderfähige Teichfläche",
+        "definition": "Die für die Förderung als maßgeblich bezeichnete Teichfläche.",
+        "scope_note": "Bezugsgröße der konkreten Aussage; Ein- und Ausschlüsse ergeben sich aus der Quellenfassung. Keine tatsächliche Flächenausstattung eines Betriebs behaupten.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "land_use_parcel",
+        "role": "basis",
+        "label": "Nutzungsschlag als Bezugsbasis",
+        "definition": "Der in der Quelle definierte Nutzungsschlag als Bezugsgröße.",
+        "scope_note": "Bezugsgröße der konkreten Aussage; Ein- und Ausschlüsse ergeben sich aus der Quellenfassung. Keine tatsächliche Flächenausstattung eines Betriebs behaupten.",
+        "aliases": [
+          "Nutzungsschlag"
+        ],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "each_subparcel",
+        "role": "basis",
+        "label": "Einzelne Teilfläche als Bezugsbasis",
+        "definition": "Jede gesondert betrachtete Teilfläche als Bezugsgröße.",
+        "scope_note": "Bezugsgröße der konkreten Aussage; Ein- und Ausschlüsse ergeben sich aus der Quellenfassung. Keine tatsächliche Flächenausstattung eines Betriebs behaupten.",
+        "aliases": [
+          "jede Teilfläche"
+        ],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "same_area",
+        "role": "basis",
+        "label": "Dieselbe Fläche",
+        "definition": "Die ausdrücklich gleiche Fläche, auf die sich die verknüpften Angaben beziehen.",
+        "scope_note": "Bezugsgröße der konkreten Aussage; Ein- und Ausschlüsse ergeben sich aus der Quellenfassung. Keine tatsächliche Flächenausstattung eines Betriebs behaupten.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "seed_mixture_total",
+        "role": "basis",
+        "label": "Gesamte Saatmischung",
+        "definition": "Die gesamte in der Quelle bezeichnete Saatmischung als Nenner eines Anteils; Masse oder Samenzahl werden nicht allein aus dieser Bezeichnung abgeleitet.",
+        "scope_note": "Anteil nach Samenanzahl, Masse oder anderer Basis nur übernehmen, wenn diese ausdrücklich feststeht.",
+        "aliases": [
+          "Samen der Kulturpflanzenmischung"
+        ],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "one_tree",
+        "role": "basis",
+        "label": "Ein einzelner Baum",
+        "definition": "Ein einzelner Baum als Bezugsgröße.",
+        "scope_note": "Bezugsgröße der konkreten Aussage; Ein- und Ausschlüsse ergeben sich aus der Quellenfassung. Keine tatsächliche Flächenausstattung eines Betriebs behaupten.",
+        "aliases": [
+          "ein Baum"
+        ],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "requested_area",
+        "role": "basis",
+        "label": "Beantragte Fläche",
+        "definition": "Die ausdrücklich beantragte Fläche als Nenner oder Bezugsgröße.",
+        "scope_note": "Bezugsgröße der konkreten Aussage; Ein- und Ausschlüsse ergeben sich aus der Quellenfassung. Keine tatsächliche Flächenausstattung eines Betriebs behaupten.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "land_parcel_area",
+        "role": "basis",
+        "label": "Fläche des einzelnen Feldstücks",
+        "definition": "Die Gesamtfläche des in der Aussage bezeichneten einzelnen Feldstücks.",
+        "scope_note": "Bezugsgröße der konkreten Aussage; Ein- und Ausschlüsse ergeben sich aus der Quellenfassung. Keine tatsächliche Flächenausstattung eines Betriebs behaupten.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "funded_area",
+        "role": "basis",
+        "label": "Geförderte Fläche",
+        "definition": "Die ausdrücklich geförderte Fläche als Nenner oder Bezugsgröße.",
+        "scope_note": "Bezugsgröße der konkreten Aussage; Ein- und Ausschlüsse ergeben sich aus der Quellenfassung. Keine tatsächliche Flächenausstattung eines Betriebs behaupten.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "tree_row_spacing",
+        "role": "basis",
+        "label": "Abstand der Baumreihen",
+        "definition": "Der ausdrücklich genannte Abstand zwischen Baumreihen als Längen-Nenner.",
+        "scope_note": "Bezugsgröße der konkreten Aussage; Ein- und Ausschlüsse ergeben sich aus der Quellenfassung. Keine tatsächliche Flächenausstattung eines Betriebs behaupten.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "measure_area",
+        "role": "basis",
+        "label": "Maßnahmenfläche als Bezugsbasis",
+        "definition": "Die einbezogene Maßnahmenfläche nach der Definition der jeweiligen Aussage.",
+        "scope_note": "Bezugsgröße der konkreten Aussage; Ein- und Ausschlüsse ergeben sich aus der Quellenfassung. Keine tatsächliche Flächenausstattung eines Betriebs behaupten.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "permanent_crop_area",
+        "role": "basis",
+        "label": "Dauerkulturfläche als Bezugsbasis",
+        "definition": "Die ausdrücklich als Dauerkulturen bezeichnete Fläche als Nenner oder Bezugsgröße.",
+        "scope_note": "Bezugsgröße der konkreten Aussage; Ein- und Ausschlüsse ergeben sich aus der Quellenfassung. Keine tatsächliche Flächenausstattung eines Betriebs behaupten.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       }
     ]
   },

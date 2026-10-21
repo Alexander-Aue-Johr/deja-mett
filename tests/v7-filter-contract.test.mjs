@@ -1,5 +1,5 @@
 /** Independent acceptance cases for the V7 filter contract, including real-source regressions. */
-import test from 'node:test';
+import test, {beforeEach} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {
@@ -11,6 +11,9 @@ const input = JSON.parse(fs.readFileSync(new URL('../web/data/catalog.json', imp
 input.vocabularies = JSON.parse(fs.readFileSync(new URL('../data/vocabularies.json', import.meta.url), 'utf8'));
 input.requirements = JSON.parse(fs.readFileSync(new URL('../data/requirements.json', import.meta.url), 'utf8'));
 const catalogue = prepareCatalogue(input);
+// Reset the selected catalogue's semantic lookup without rebuilding every
+// classification projection between these independent query cases.
+beforeEach(()=>ruleOptions([],{},catalogue));
 const live = catalogue.measures.filter(m => !['placeholder', 'external'].includes(m.status));
 const reqById = new Map(catalogue.requirements.map(r => [r.id, r]));
 const getMeasure = id => {
@@ -25,6 +28,9 @@ const prefixFields = ['modality', 'dimension', 'animal', 'unit', 'topic', 'actio
 const optionFields = ['modalities', 'dimensions', 'animals', 'units', 'topics', 'actions', 'objects', 'contexts'];
 
 function syntheticMeasure(id, labels, region = 'BY') {
+  // Standalone V7 fixtures have no generated quality index. Do not reuse the
+  // current catalogue's index for unrelated synthetic requirement/fact IDs.
+  ruleOptions([],{}, {...catalogue,fact_search_index:undefined});
   return {
     id, title: id, code: id, region, _search: id.toLowerCase(), payments: [], classifications: [],
     requirements: labels.length ? [{
@@ -217,7 +223,7 @@ test('The Datum display alias preserves an authored technical subject without re
   const fact={id:'fixture-date',kind:'date',dimension:'date',subject:{id:'date',label:'date',normalized:{version:'1',status:'grouped',topic:'management_timing',property:'date',display_label:'Datum'}},operator:'gte',value:'03-01',unit:'date',modality:'obligation'};
   const r={id:'fixture-date-requirement',text:'Ab 01.03.',source_refs:[],constraints:[],structured:{facts:[fact]}};
   const m={id:'fixture-date-measure',code:'FIXTURE',title:'Fixture',requirements:[r],payments:[],classifications:[]};
-  const opts = ruleOptions([m], {}, catalogue).contexts;
+  const opts = ruleOptions([m], {}, {...catalogue,fact_search_index:undefined}).contexts;
   assert.equal(opts.filter(o => o.label === 'date').length, 0);
   assert.equal(opts.filter(o => o.label === 'Datum').length, 1);
   for (const context of ['date', '@exact:date', '@exact:Datum']) {

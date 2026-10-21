@@ -1,14 +1,17 @@
-"""Validate the additive V7 subject vocabulary and role-safe subject indexes.
+"""Validate controlled concept roles and statement-bound subject profiles.
 
-Uses only the standard library so it runs in the dashboard's normal --check.
-The JSON Schema contains the matching structural restrictions for editors.
+Standard-library checks run with the normal catalogue --check. They separate
+mapping completeness from fact/source quality and never assign review status.
 """
 import math
-import re
+try:
+    from .subject_vocabulary import ROLE_GROUPS, concept_token
+except ImportError:
+    from subject_vocabulary import ROLE_GROUPS, concept_token
 
 
 def canonical_token(value):
-    return re.sub(r'\s+', ' ', str(value).strip()).casefold()
+    return concept_token(str(value))
 
 
 def validate_subject_model(data):
@@ -16,8 +19,6 @@ def validate_subject_model(data):
     subject_vocab = vocabulary.get('subject_model')
     filter_vocab = vocabulary.get('filter_vocabulary')
     if subject_vocab is None and filter_vocab is None:
-        # V6 and older test fixtures remain valid. A V7 release cannot disable
-        # these checks by deleting the vocabulary sections.
         major = str(data.get('release_version', '')).split('.', 1)[0]
         if major.isdigit() and int(major) >= 7:
             return ['V7 requires subject_model and filter_vocabulary; missing vocabularies cannot disable validation.']
@@ -30,75 +31,102 @@ def validate_subject_model(data):
 
     if not isinstance(subject_vocab, dict) or not isinstance(filter_vocab, dict):
         return ['V7 requires both subject_model and filter_vocabulary objects.']
-    require(subject_vocab.get('version') == '1', 'subject_model: unsupported version')
+    require(subject_vocab.get('version') == '2', 'subject_model: unsupported version')
+    require(set(subject_vocab) <= {'version', *ROLE_GROUPS.values()}, 'subject_model: unknown concept group')
     roles = {}
-    for name in ('topics', 'actions', 'objects', 'properties', 'references'):
-        rows = subject_vocab.get(name, [])
-        require(isinstance(rows, list) and bool(rows), 'subject_model: empty or invalid ' + name)
+
+    def vocabulary_rows(rows, name, role=None):
+        require(isinstance(rows, list) and bool(rows), name + ': empty or invalid vocabulary')
         rows = rows if isinstance(rows, list) else []
-        ids = [r.get('id') for r in rows if isinstance(r, dict)]
-        labels = [r.get('label') for r in rows if isinstance(r, dict)]
-        require(len(ids) == len(rows) and all(isinstance(x, str) and bool(x) for x in ids), name + ': missing identifier')
-        require(len(ids) == len(set(ids)), name + ': duplicate identifier')
-        require(all(isinstance(x, str) and bool(x) for x in labels), name + ': missing German label')
-        require(len(labels) == len(set(labels)), name + ': duplicate display label')
-        roles[name] = set(ids)
-    # The same ID cannot be accepted as an action and as its affected object.
+        by_id, lookup = {}, {}
+        for row in rows:
+            if not isinstance(row, dict):
+                errors.append(name + ': concept must be an object')
+                continue
+            identifier = row.get('id')
+            if not isinstance(identifier, str) or not identifier.strip():
+                errors.append(name + ': missing identifier')
+                continue
+            require(identifier not in by_id, name + ': duplicate identifier')
+            by_id[identifier] = row
+            required_texts = ('label', 'definition', 'scope_note') if role else ('label',)
+            for key in required_texts:
+                require(isinstance(row.get(key), str) and bool(row[key].strip()), name + ': missing ' + key + ' for ' + identifier)
+            if role:
+                require(row.get('role') == role, name + ': invalid concept role for ' + identifier)
+                require(set(row) <= {'id', 'role', 'label', 'definition', 'scope_note', 'aliases', 'hidden_aliases', 'parents'}, name + ': unknown concept field')
+                require({'aliases', 'hidden_aliases', 'parents'} <= set(row), name + ': incomplete concept vocabulary row')
+            tokens = [identifier, row.get('label')]
+            for field in ('aliases', 'hidden_aliases', 'parents'):
+                values = row.get(field, [])
+                valid = isinstance(values, list) and all(isinstance(v, str) and bool(v.strip()) for v in values)
+                require(valid, name + ': ' + field + ' must be a list of names')
+                if not valid:
+                    continue
+                normalized = [canonical_token(v) for v in values] if role else values
+                require(len(normalized) == len(set(normalized)), name + ': duplicate ' + field + ' for ' + identifier)
+                if field != 'parents':
+                    tokens.extend(values)
+            for value in tokens:
+                if not isinstance(value, str) or not value.strip():
+                    continue
+                token = canonical_token(value)
+                prior = lookup.get(token)
+                require(prior is None or prior == identifier, f'{name}: alias {value!r} refers to two concepts')
+                lookup[token] = identifier
+        for identifier, row in by_id.items():
+            parents = row.get('parents', [])
+            if not isinstance(parents, list):
+                continue
+            for parent in parents:
+                require(isinstance(parent, str) and parent in by_id and parent != identifier,
+                        name + ': invalid parent ' + str(parent))
+        visiting, visited = set(), set()
+
+        def walk(identifier):
+            if identifier in visiting:
+                return False
+            if identifier in visited:
+                return True
+            visiting.add(identifier)
+            parents = by_id.get(identifier, {}).get('parents', [])
+            valid = all(walk(parent) for parent in parents if isinstance(parent, str) and parent in by_id) if isinstance(parents, list) else False
+            visiting.remove(identifier)
+            visited.add(identifier)
+            return valid
+
+        for identifier in by_id:
+            require(walk(identifier), name + ': parent cycle at ' + identifier)
+        return by_id, lookup
+
+    for role, group in ROLE_GROUPS.items():
+        by_id, _ = vocabulary_rows(subject_vocab.get(group, []), group, role)
+        roles[group] = set(by_id)
+    # Role is always part of a concept reference. Existing semantic action,
+    # object, property and reference IDs additionally remain disjoint.
     role_names = ('actions', 'objects', 'properties', 'references')
     for index, name in enumerate(role_names):
         for other in role_names[index + 1:]:
             require(not (roles[name] & roles[other]), f'Role vocabulary collision: {name}/{other}')
 
-    aliases, rows_by_kind = {}, {}
-    for kind in ('dimensions', 'animals', 'units'):
-        rows = filter_vocab.get(kind, [])
-        require(isinstance(rows, list) and bool(rows), 'filter_vocabulary: empty or invalid ' + kind)
-        rows = rows if isinstance(rows, list) else []
-        by_id = {row.get('id'): row for row in rows if isinstance(row, dict)}
-        require(len(by_id) == len(rows), kind + ': duplicate ID')
-        labels = [canonical_token(row.get('label', '')) for row in rows]
-        require(all(labels) and len(labels) == len(set(labels)), kind + ': empty or duplicate display label')
-        lookup = {}
-        for row in rows:
-            require(isinstance(row.get('id'), str) and bool(row['id']), kind + ': missing identifier')
-            require(isinstance(row.get('aliases', []), list), kind + ': aliases must be a list')
-            for value in [row.get('id', ''), row.get('label', '')] + row.get('aliases', []):
-                token = canonical_token(value)
-                prior = lookup.get(token)
-                require(prior is None or prior == row['id'], f'{kind}: alias {value!r} refers to two concepts')
-                lookup[token] = row['id']
-        aliases[kind], rows_by_kind[kind] = lookup, by_id
-    animals = rows_by_kind['animals']
-    for animal in animals.values():
-        for parent in animal.get('parents', []):
-            require(parent in animals and parent != animal['id'], 'animals: invalid parent ' + str(parent))
-        visited = set()
-
-        def walk(identifier):
-            if identifier in visited:
-                return False
-            visited.add(identifier)
-            for parent in animals.get(identifier, {}).get('parents', []):
-                if not walk(parent):
-                    return False
-            visited.remove(identifier)
-            return True
-
-        require(walk(animal['id']), 'animals: parent cycle at ' + animal['id'])
+    aliases = {}
+    for group in ('dimensions', 'animals', 'units'):
+        _, aliases[group] = vocabulary_rows(filter_vocab.get(group, []), group)
 
     def validate_model(model, path):
         if not isinstance(model, dict):
             errors.append(path + ': missing subject model')
             return
-        allowed = {'version', 'status', 'topic', 'display_label', 'action', 'object', 'property',
-                   'reference', 'aggregation', 'qualifiers', 'exceptions'}
-        require(not (set(model) - allowed), path + ': unknown or misplaced field')
-        require(model.get('version') == '1', path + ': unsupported version')
+        typed = {'action', 'object', 'property', 'reference', 'material', 'method', 'aggregation', 'qualifiers'}
+        allowed = {'version', 'status', 'mapping_status', 'topic', 'display_label'} | typed
+        require(not (set(model) - allowed), path + ': unknown or misplaced field; exceptions belong only to fact.exceptions')
+        require(model.get('version') == '2', path + ': unsupported version')
         require(model.get('status') in ('grouped', 'decomposed', 'verbatim'), path + ': invalid status')
+        require(model.get('mapping_status') in ('mapped', 'partial', 'unresolved'), path + ': invalid mapping status')
         require(isinstance(model.get('topic'), str) and model['topic'] in roles['topics'], path + ': unknown topic')
-        for field, vocab in [('action', 'actions'), ('object', 'objects'), ('property', 'properties'), ('reference', 'references')]:
+        for field in ('action', 'object', 'property', 'reference', 'material', 'method'):
             if field in model:
-                require(isinstance(model[field], str) and model[field] in roles[vocab], path + ': invalid ' + field + ' role')
+                require(isinstance(model[field], str) and model[field] in roles[ROLE_GROUPS[field]], path + ': invalid ' + field + ' role')
         if 'display_label' in model:
             require(isinstance(model['display_label'], str) and bool(model['display_label'].strip()), path + ': empty display label')
         if 'aggregation' in model:
@@ -106,25 +134,14 @@ def validate_subject_model(data):
             require('property' in model, path + ': aggregation requires a measured property')
         if model.get('status') == 'verbatim':
             require(model.get('topic') == 'other', path + ': verbatim status uses topic other')
-            require(not (set(model) & {'action', 'object', 'property', 'reference', 'aggregation', 'qualifiers', 'exceptions'}), path + ': verbatim subjects cannot assert typed roles')
+            require(model.get('mapping_status') == 'unresolved', path + ': verbatim mapping remains unresolved')
+            require(not (set(model) & typed), path + ': verbatim subjects cannot assert typed roles')
         if model.get('status') == 'grouped':
-            require(not (set(model) & {'action', 'object', 'property', 'reference', 'aggregation', 'qualifiers', 'exceptions'}), path + ': grouped subjects cannot assert typed roles')
+            require(model.get('mapping_status') == 'partial', path + ': grouped mapping remains partial')
+            require(not (set(model) & typed), path + ': grouped subjects cannot assert typed roles')
         if model.get('status') == 'decomposed':
-            require(bool(set(model) & {'action', 'object', 'property', 'qualifiers'}), path + ': decomposed status needs a typed role')
-        if 'exceptions' in model:
-            require(bool(model.get('action')), path + ': action exceptions need an action')
-            values = model['exceptions']
-            require(isinstance(values, list) and bool(values), path + ': exceptions must be a nonempty list')
-            seen_actions = set()
-            for exception in values if isinstance(values, list) else []:
-                require(isinstance(exception, dict) and set(exception) == {'action'}, path + ': exception needs exactly an action role')
-                if isinstance(exception, dict):
-                    action = exception.get('action')
-                    require(isinstance(action, str) and action in roles['actions'], path + ': invalid exception action')
-                    if isinstance(action, str):
-                        require(action != model.get('action'), path + ': an action cannot exclude itself')
-                        require(action not in seen_actions, path + ': duplicate exception action')
-                        seen_actions.add(action)
+            require(bool(set(model) & {'action', 'object', 'property', 'material', 'method', 'qualifiers'}), path + ': decomposed status needs a typed role')
+            require(model.get('mapping_status') in ('mapped', 'partial'), path + ': decomposed mapping must be mapped or partial')
         if 'qualifiers' in model:
             values = model['qualifiers']
             require(isinstance(values, list) and bool(values), path + ': qualifiers must be a nonempty list')
@@ -141,7 +158,7 @@ def validate_subject_model(data):
                 is_number = isinstance(number, (int, float)) and not isinstance(number, bool) and math.isfinite(number)
                 require(is_number and number >= 0, path + ': qualifier value must be finite and nonnegative')
                 require(qualifier.get('unit') in ('m', 'cm', 'mm'), path + ': qualifier must use a length unit')
-                require(qualifier.get('reference') in roles['references'], path + ': invalid qualifier reference')
+                require(isinstance(qualifier.get('reference'), str) and qualifier['reference'] in roles['references'], path + ': invalid qualifier reference')
                 if operator == 'between':
                     maximum = qualifier.get('max_value')
                     valid_max = isinstance(maximum, (int, float)) and not isinstance(maximum, bool) and math.isfinite(maximum)

@@ -11,8 +11,12 @@ from pathlib import Path, PurePosixPath
 from urllib.parse import urlparse
 import ipaddress
 
-SCHEMA_VERSION = '1.0'
+SCHEMA_VERSION = '1.0'  # Asset provenance contract; unchanged.
+ASSIGNMENTS_SCHEMA_VERSION = '1.1'
+MAX_COMPONENTS = 16
 SCOPE = ('capri', 'jrc', 'eurostat_animals')
+CAPRI_OVERVIEW_PANELS = ('landuse', 'activities', 'animals', 'products', 'inputs', 'statistics')
+ANIMAL_OVERVIEW_PANELS = ('grazing', 'bovine', 'sheep_goat', 'equidae', 'swine', 'poultry', 'other')
 PRIMITIVES = ('plot', 'water', 'tank', 'cross', 'ring', 'arrow', 'cycle',
               'clock', 'limit', 'document', 'chart', 'coins', 'shield',
               'thermometer', 'fence', 'soil', 'seed', 'leaf', 'sun', 'snow',
@@ -110,14 +114,27 @@ def _schemas():
                      'position': vector,
                      'rotation': {**vector, 'items': {'type': 'number', 'minimum': -2*math.pi, 'maximum': 2*math.pi}},
                      'scale': {'oneOf': [scale, {**vector, 'items': scale}]},
+                     'placement': {'enum': ['ground', 'surface']},
+                     'motion': {'const': 'rise'},
                      'material': {'type': 'object', 'additionalProperties': False,
                                   'properties': {'color': {'type': 'string', 'pattern': r'^#[a-fA-F0-9]{6}$'},
                                                  **{k: {'type': 'number', 'minimum': 0, 'maximum': 1}
-                                                    for k in ('roughness', 'metalness', 'opacity')}}}}}
+                                                    for k in ('roughness', 'metalness', 'opacity')}}}},
+                 'allOf': [
+                     {'if': {'required': ['placement']},
+                      'then': {'not': {'required': ['motion']}}},
+                     {'if': {'required': ['placement'], 'properties': {'placement': {'const': 'ground'}}},
+                      'then': {'required': ['asset_id']}},
+                     {'if': {'required': ['placement'], 'properties': {'placement': {'const': 'surface'}}},
+                      'then': {'properties': {'position': {'prefixItems': [{}, {'minimum': 0}, {}]}}}},
+                     {'if': {'required': ['motion']}, 'then': {'required': ['asset_id']}}]}
     recipe = {'type': 'object', 'additionalProperties': False,
               'required': ['id', 'label', 'components'], 'properties': {
-                  'id': identity, 'label': bilingual, 'note': bilingual,
-                  'components': {'type': 'array', 'minItems': 1, 'maxItems': 6, 'items': component}}}
+                  'id': identity, 'label': bilingual, 'note': bilingual, 'legend': bilingual,
+                  'components': {'type': 'array', 'minItems': 1, 'maxItems': MAX_COMPONENTS,
+                                 'items': component,
+                                 'contains': {'required': ['placement'], 'properties': {'placement': {'const': 'ground'}}},
+                                 'minContains': 0, 'maxContains': 1}}}
     assignment = {'type': 'object', 'additionalProperties': False,
                   'required': ['class_id', 'recipe_id', 'kind', 'note'], 'properties': {
                       'class_id': text, 'recipe_id': {'type': ['string', 'null'], 'pattern': ID_PATTERN},
@@ -137,13 +154,21 @@ def taxonomy_model_assets_schema():
 
 def taxonomy_model_assignments_schema():
     _, recipe, assignment = _schemas()
+    bilingual = recipe['properties']['label']
+    overview = {'type': 'object', 'additionalProperties': False,
+                'required': ['scheme', 'panel_id', 'recipe_id', 'note'],
+                'properties': {'scheme': {'enum': list(SCOPE)},
+                               'panel_id': {'type': 'string', 'minLength': 1},
+                               'recipe_id': {'type': 'string', 'pattern': ID_PATTERN},
+                               'note': bilingual}}
     return {'type': 'object', 'additionalProperties': False,
-            'required': ['schema_version', 'scope', 'recipes', 'assignments'], 'properties': {
-                'schema_version': {'const': SCHEMA_VERSION},
+            'required': ['schema_version', 'scope', 'recipes', 'assignments', 'overview_assignments'], 'properties': {
+                'schema_version': {'const': ASSIGNMENTS_SCHEMA_VERSION},
                 'scope': {'type': 'array', 'uniqueItems': True, 'minItems': 3, 'maxItems': 3,
                           'items': {'enum': list(SCOPE)}},
                 'recipes': {'type': 'array', 'items': recipe},
-                'assignments': {'type': 'array', 'items': assignment}}}
+                'assignments': {'type': 'array', 'items': assignment},
+                'overview_assignments': {'type': 'array', 'items': overview}}}
 
 
 def taxonomy_models_schema():
@@ -164,9 +189,9 @@ def project_taxonomy_models(data, root):
     assets, assignments = tables
     if not isinstance(assets, dict) or set(assets) != {'schema_version', 'assets'}:
         raise ValueError('taxonomy_models: invalid canonical asset table')
-    if not isinstance(assignments, dict) or set(assignments) != {'schema_version', 'scope', 'recipes', 'assignments'}:
+    if not isinstance(assignments, dict) or set(assignments) != {'schema_version', 'scope', 'recipes', 'assignments', 'overview_assignments'}:
         raise ValueError('taxonomy_models: invalid canonical assignment table')
-    if assets.get('schema_version') != SCHEMA_VERSION or assignments.get('schema_version') != SCHEMA_VERSION:
+    if assets.get('schema_version') != SCHEMA_VERSION or assignments.get('schema_version') != ASSIGNMENTS_SCHEMA_VERSION:
         raise ValueError('taxonomy_models: unsupported table version')
     if not isinstance(data.get('taxonomies'), dict):
         raise ValueError('taxonomy_models: taxonomy registry is required')
@@ -257,13 +282,28 @@ def validate_model_assets(table):
     return errors
 
 
+def overview_panel_ids(data):
+    """Presentation panels only: these IDs never create taxonomy parents."""
+    schemes = data.get('taxonomies', {}).get('schemes', {})
+    result = set()
+    if schemes.get('capri', {}).get('nodes'):
+        result.update(('capri', 'capri:view:' + key) for key in CAPRI_OVERVIEW_PANELS)
+    if schemes.get('eurostat_animals', {}).get('nodes'):
+        result.update(('eurostat_animals', 'eurostat:animals:view:' + key) for key in ANIMAL_OVERVIEW_PANELS)
+    result.update(('jrc', node['id']) for node in schemes.get('jrc', {}).get('nodes', [])
+                  if node.get('kind') == 'section' and isinstance(node.get('id'), str))
+    return result
+
+
 def validate_taxonomy_models(data):
     registry = data.get('taxonomies', {}).get('model_illustrations')
     if registry is None:
         return []
-    errors = validate_model_assets(registry)
     if not isinstance(registry, dict):
-        return errors
+        return ['taxonomy_models: registry must be an object']
+    # The compiled assignment registry has its own version. Asset provenance
+    # retains its unchanged 1.0 contract rather than inheriting that version.
+    errors = validate_model_assets({'schema_version': SCHEMA_VERSION, 'assets': registry.get('assets')})
     def check(ok, message):
         if not ok:
             errors.append('taxonomy_models: ' + message)
@@ -273,7 +313,8 @@ def validate_taxonomy_models(data):
         return type(value) in (int, float) and math.isfinite(value) and low <= value <= high
     def vector(value, low, high):
         return isinstance(value, list) and len(value) == 3 and all(finite(v, low, high) for v in value)
-    check(set(registry) == {'schema_version', 'scope', 'assets', 'recipes', 'assignments'}, 'unknown or missing registry field')
+    check(registry.get('schema_version') == ASSIGNMENTS_SCHEMA_VERSION, 'unsupported assignment version')
+    check(set(registry) == {'schema_version', 'scope', 'assets', 'recipes', 'assignments', 'overview_assignments'}, 'unknown or missing registry field')
     scope = registry.get('scope')
     check(isinstance(scope, list) and len(scope) == 3 and all(isinstance(v, str) for v in scope) and set(scope) == set(SCOPE), 'scope must cover exactly CAPRI, JRC and Eurostat animals')
     assets = registry.get('assets', [])
@@ -290,21 +331,36 @@ def validate_taxonomy_models(data):
         check(valid_id and rid not in recipe_ids, f'invalid or duplicate recipe ID {rid!r}')
         if valid_id:
             recipe_ids.add(rid)
-        check({'id', 'label', 'components'} <= set(recipe) <= {'id', 'label', 'components', 'note'}, f'{rid}: unknown or missing recipe field')
+        check({'id', 'label', 'components'} <= set(recipe) <= {'id', 'label', 'components', 'note', 'legend'}, f'{rid}: unknown or missing recipe field')
         check(bilingual(recipe.get('label')), f'{rid}: German and English label required')
         check('note' not in recipe or bilingual(recipe['note']), f'{rid}: invalid bilingual note')
+        check('legend' not in recipe or bilingual(recipe['legend']), f'{rid}: invalid bilingual legend')
         components = recipe.get('components')
-        if not isinstance(components, list) or not 1 <= len(components) <= 6:
-            check(False, f'{rid}: one to six components required'); continue
+        if not isinstance(components, list) or not 1 <= len(components) <= MAX_COMPONENTS:
+            check(False, f'{rid}: one to {MAX_COMPONENTS} components required'); continue
+        check(sum(isinstance(c, dict) and c.get('placement') == 'ground' for c in components) <= 1,
+              f'{rid}: at most one ground component is allowed')
         for component in components:
             if not isinstance(component, dict):
                 check(False, f'{rid}: invalid component'); continue
-            check(set(component) <= {'asset_id', 'primitive', 'position', 'rotation', 'scale', 'material'}, f'{rid}: unknown component field')
+            check(set(component) <= {'asset_id', 'primitive', 'position', 'rotation', 'scale', 'material', 'placement', 'motion'}, f'{rid}: unknown component field')
             check(('asset_id' in component) != ('primitive' in component), f'{rid}: exactly one asset or primitive required')
             if 'asset_id' in component:
                 check(isinstance(component['asset_id'], str) and component['asset_id'] in asset_ids, f'{rid}: unknown component asset')
             if 'primitive' in component:
                 check(component['primitive'] in PRIMITIVES, f'{rid}: unknown primitive')
+            if 'placement' in component:
+                check(component['placement'] in ('ground', 'surface') and 'motion' not in component,
+                      f'{rid}: unsupported placement or moving surface component')
+                if component['placement'] == 'ground':
+                    check('asset_id' in component, f'{rid}: ground must be a stationary asset')
+                elif component['placement'] == 'surface' and 'position' in component:
+                    position = component['position']
+                    check(vector(position, -10, 10) and position[1] >= 0,
+                          f'{rid}: surface clearance must be non-negative')
+            if 'motion' in component:
+                check(component['motion'] == 'rise' and 'asset_id' in component,
+                      f'{rid}: unsupported asset motion')
             for field, low, high in (('position', -10, 10), ('rotation', -2*math.pi, 2*math.pi)):
                 check(field not in component or vector(component[field], low, high), f'{rid}: invalid {field}')
             if 'scale' in component:
@@ -344,6 +400,25 @@ def validate_taxonomy_models(data):
             check(is_class != (kind == 'structural'), f'{cid}: structural status must match taxonomy node kind')
     missing = nodes.keys() - seen
     check(not missing, 'missing explicit class/structural decisions: ' + ', '.join(sorted(missing)[:12]) + (f' ({len(missing)} total)' if missing else ''))
+    overviews = registry.get('overview_assignments')
+    if not isinstance(overviews, list):
+        return errors + ['taxonomy_models: overview_assignments must be an array']
+    expected_panels, seen_panels = overview_panel_ids(data), set()
+    for row in overviews:
+        if not isinstance(row, dict):
+            check(False, 'overview assignment must be an object'); continue
+        scheme, panel = row.get('scheme'), row.get('panel_id')
+        check(set(row) == {'scheme', 'panel_id', 'recipe_id', 'note'}, 'unknown or missing overview field')
+        valid = isinstance(scheme, str) and isinstance(panel, str)
+        key = (scheme, panel) if valid else None
+        check(valid and key in expected_panels, f'unknown or excluded overview panel {panel!r}')
+        check(valid and key not in seen_panels, f'duplicate or invalid overview panel {panel!r}')
+        if valid:
+            seen_panels.add(key)
+        check(isinstance(row.get('recipe_id'), str) and row['recipe_id'] in recipe_ids, f'{panel}: unknown overview recipe')
+        check(bilingual(row.get('note')), f'{panel}: individual bilingual overview explanation required')
+    missing_panels = expected_panels - seen_panels
+    check(not missing_panels, 'missing overview illustrations: ' + ', '.join(panel for _, panel in sorted(missing_panels)))
     return errors
 
 

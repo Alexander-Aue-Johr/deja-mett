@@ -69,6 +69,92 @@ export async function checkTaxonomyIllustrations({page,url,check,screenshot,repo
    assert.match(value.text,/Illustration/);return {components:value.expected.length};
   });
  }
+ await check('Every existing atlas panel has a visible overview motif in its reserved left-side bay',async()=>{
+  const panels={};
+  for(const [scheme,expected]of [['jrc',18],['capri',6],['eurostat_animals',7]]){
+   await open(scheme,selections[scheme]);
+   await page.evaluate(()=>__illustrationAtlas.depth.overview({animate:false,history:false}));
+   await page.waitForFunction(expected=>[...(__illustrationAtlas.depth.animals?.instances.values()||[])].filter(i=>i.overview&&i.group.visible).length===expected,expected,{timeout:60000});
+   const value=await page.evaluate(()=>{
+    const d=__illustrationAtlas,view=d.depth,models=[...view.animals.instances.values()].filter(i=>i.overview);
+    return {panels:view.atlas.panels.length,motifs:models.length,positions:models.map(i=>({id:i.card.panelId,x:i.group.position.x,edge:view.graphics.panels.get(i.card.panelId).origin.x-view.graphics.panels.get(i.card.panelId).width/2})),
+     credits:!!d.footer.querySelector('.taxonomy-overview-credits'),nodes:d.index.nodes.size};
+   });
+   assert.equal(value.panels,expected);assert.equal(value.motifs,expected);assert.ok(value.positions.every(p=>p.x<p.edge));assert.equal(value.credits,true);
+   await screenshot('overview-motifs-'+scheme);panels[scheme]=value.panels;
+  }
+  return {panels,total:Object.values(panels).reduce((sum,n)=>sum+n,0)};
+ });
+ await check('An original farm plot replaces the presentation disc in the real rendered composition',async()=>{
+  const id=await page.evaluate(()=>{
+   const r=__illustrationAtlas.data.taxonomies.model_illustrations,ground=new Set(r.recipes.filter(r=>r.components.some(c=>c.placement==='ground'&&c.asset_id==='farm-plot')).map(r=>r.id));
+   return r.assignments.find(a=>a.class_id.startsWith('jrc:')&&ground.has(a.recipe_id))?.class_id;
+  });assert.ok(id);await open('jrc',id);await waitSelected();
+  const value=await page.evaluate(()=>{const i=[...__illustrationAtlas.depth.animals.instances.values()].find(i=>i.definitionId===__illustrationAtlas.selected);return {ground:i.ground?.length||0,disc:!!i.group.getObjectByName('illustration-display-disc'),grounded:i.presentation.grounded};});
+  assert.equal(value.ground,1);assert.equal(value.disc,false);assert.equal(value.grounded,true);await screenshot('original-farm-ground');return value;
+ });
+ await check('The 20–50 kg piglet composition shows two solid and three translucent weight symbols with a visible legend',async()=>{
+  const id=await page.evaluate(()=>{
+   const r=__illustrationAtlas.data.taxonomies.model_illustrations,recipes=new Set(r.recipes.filter(r=>{
+    const w=r.components.filter(c=>c.primitive==='weight');return r.components.some(c=>c.asset_id==='piglet')&&w.length===5&&w.filter(c=>c.material?.opacity<1).length===3;
+   }).map(r=>r.id));return r.assignments.find(a=>a.class_id.startsWith('eurostat:animals:')&&recipes.has(a.recipe_id))?.class_id;
+  });assert.ok(id);await open('eurostat_animals',id);await waitSelected();
+  const value=await page.evaluate(()=>{
+   const d=__illustrationAtlas,i=[...d.depth.animals.instances.values()].find(i=>i.definitionId===d.selected),frames=i.object.children.filter(c=>c.userData.illustrationComponent?.primitive==='weight');
+    return {weights:frames.map(frame=>{const opacity=[];frame.traverse(n=>{if(n.isMesh)for(const m of Array.isArray(n.material)?n.material:[n.material])opacity.push(m.opacity);});return [...new Set(opacity)];}),legend:d.footer.querySelector('.taxonomy-model-legend')?.textContent,label:d.footer.querySelector('.taxonomy-selected-title')?.textContent};
+  });
+  assert.equal(value.weights.length,5);assert.equal(value.weights.filter(values=>values.every(v=>v===1)).length,2);assert.equal(value.weights.filter(values=>values.every(v=>v>0&&v<1)).length,3);assert.match(value.legend,/10\s*kg/);assert.match(value.label,/20\s*kg/);assert.match(value.label,/weniger als 50\s*kg/);
+  await screenshot('piglet-weight-range');return value;
+ });
+ await check('Rising breeding hearts animate in the browser and stop when the shared animation switch is off',async()=>{
+  const id=await page.evaluate(()=>{
+   const r=__illustrationAtlas.data.taxonomies.model_illustrations,recipes=new Set(r.recipes.filter(r=>r.components.some(c=>c.asset_id==='heart'&&c.motion==='rise')&&r.components.some(c=>c.asset_id==='pig')).map(r=>r.id));
+   return r.assignments.find(a=>a.class_id.startsWith('eurostat:animals:')&&recipes.has(a.recipe_id))?.class_id;
+  });assert.ok(id);await open('eurostat_animals',id);await waitSelected();
+  if(await page.locator('[data-tax-animal="animations"]').getAttribute('aria-pressed')!=='true')await page.locator('[data-tax-animal="animations"]').click();
+  await page.evaluate(()=>{const i=[...__illustrationAtlas.depth.animals.instances.values()].find(i=>i.definitionId===__illustrationAtlas.selected);window.__heartFrame=i.object.children.find(c=>c.userData.illustrationComponent?.motion==='rise');window.__heartStart=__heartFrame.position.y;});
+  await page.waitForFunction(()=>Math.abs(__heartFrame.position.y-__heartStart)>.001,null,{timeout:10000});
+  await page.locator('[data-tax-animal="animations"]').click();
+  const before=await page.evaluate(()=>__heartFrame.position.y);
+  await page.evaluate(()=>new Promise(resolve=>setTimeout(resolve,180)));
+  assert.equal(await page.evaluate(()=>__heartFrame.position.y),before);await screenshot('pig-breeding-family');
+  await page.locator('[data-tax-animal="animations"]').click();return {id,animatedAndStopped:true};
+ });
+ await check('The under-20 kg piglet is visibly smaller than the 20–50 kg piglet after scene fitting',async()=>{
+  const sizes={};
+  for(const [id,key]of [['eurostat:animals:A3110','under20'],['eurostat:animals:A3131','from20to50']]){
+   await open('eurostat_animals',id);await waitSelected();
+   sizes[key]=await page.evaluate(async()=>{
+    const THREE=await import('./vendor/three/three.module.min.js'),i=[...__illustrationAtlas.depth.animals.instances.values()].find(i=>i.definitionId===__illustrationAtlas.selected);
+    i.group.updateMatrixWorld(true);const piglet=i.object.children.find(c=>c.userData.illustrationComponent?.asset_id==='piglet'),size=new THREE.Box3().setFromObject(piglet).getSize(new THREE.Vector3());
+    return {height:size.y/ i.card.entry.scale,weights:i.object.children.filter(c=>c.userData.illustrationComponent?.primitive==='weight').length};
+   });
+   await screenshot('piglet-'+key);
+  }
+  assert.equal(sizes.under20.weights,2);assert.equal(sizes.from20to50.weights,5);assert.ok(sizes.under20.height<sizes.from20to50.height*.9);return sizes;
+ });
+ await check('Animals, repeated quantity symbols and grazing grass stand on their shared real surface',async()=>{
+  const heavy=await page.evaluate(()=>{
+   const r=__illustrationAtlas.data.taxonomies.model_illustrations,recipes=new Set(r.recipes.filter(r=>r.components.filter(c=>c.primitive==='weight').length===11&&r.components.some(c=>c.asset_id==='pig')).map(r=>r.id));
+   return r.assignments.find(a=>a.class_id.startsWith('eurostat:animals:')&&recipes.has(a.recipe_id))?.class_id;
+  });assert.ok(heavy);
+  const restore=await page.locator('[data-tax-animal="animations"]').getAttribute('aria-pressed')==='true';
+  if(restore)await page.locator('[data-tax-animal="animations"]').click();
+  const values=[];
+  for(const [scheme,id]of [['eurostat_animals','eurostat:animals:A3110'],['eurostat_animals','eurostat:animals:A3131'],['eurostat_animals',heavy],['jrc','jrc:G1X']]){
+   await open(scheme,id);
+   await page.evaluate(async()=>{__illustrationAtlas.depth.animals?.clear();await __illustrationAtlas.depth.updateAnimals();});await waitSelected();
+   const value=await page.evaluate(async()=>{
+    const THREE=await import('./vendor/three/three.module.min.js'),{animalBounds}=await import('./js/taxonomy-animal-models.js'),d=__illustrationAtlas,i=[...d.depth.animals.instances.values()].find(i=>i.definitionId===d.selected);
+    i.group.updateMatrixWorld(true);const surface=i.ground?.length?animalBounds(i.ground[0]).max.y:i.group.localToWorld(new THREE.Vector3()).y;
+    const frames=i.object.children.filter(c=>c.userData.illustrationComponent?.placement==='surface'),scale=i.object.scale.y*i.card.entry.scale;
+    return {id:d.selected,parts:frames.length,errors:frames.map(frame=>Math.abs(animalBounds(frame).min.y-surface-(frame.userData.illustrationComponent.position?.[1]||0)*scale)),tolerance:i.bay.modelSize*i.card.entry.scale*.002};
+   });
+   assert.ok(value.parts>=3);assert.ok(value.errors.every(error=>error<value.tolerance),JSON.stringify(value));values.push(value);
+   if(id===heavy||id==='jrc:G1X')await screenshot(id===heavy?'heavy-pig-surface':'grazing-plot-surface');
+  }
+  if(restore)await page.locator('[data-tax-animal="animations"]').click();return values;
+ });
  await check('Model visibility and animation choices never change measure result IDs or search state',async()=>{
   const before=await results(),selected=await page.evaluate(()=>__illustrationAtlas.selected);
   assert.ok(before.ids.length>0,'Result invariance must not be satisfied by two empty lists');
@@ -105,7 +191,6 @@ export async function checkTaxonomyIllustrations({page,url,check,screenshot,repo
   await page.keyboard.press('Escape');assert.equal(await page.locator('.taxonomy-dialog').evaluate(el=>el.open),false);
   await page.emulateMedia({reducedMotion:'no-preference'});await page.setViewportSize({width:1536,height:1000});
  });
- report.limitations.push('Unavailable pre-existing binary assets are reported separately; this suite exercises installed new models and does not replace missing legacy files.');
 }
 
 if(process.argv[1]&&fileURLToPath(import.meta.url)===path.resolve(process.argv[1])){

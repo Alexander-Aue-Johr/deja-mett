@@ -6,7 +6,7 @@ import {capriRelationsHTML,sourceEvidenceHTML,RELATION_GRAMMAR} from './taxonomy
 import {buildAtlas,occurrenceForDefinition,navigateAtlas,pathForOccurrence,layoutAtlasForest} from './taxonomy-atlas-model.js';
 import {DEFAULT_MODEL_MIN_PIXELS,animalAssetPath,animalDisplayPreferences,saveAnimalDisplayPreference} from './animal-illustrations.js';
 import {animalIllustrations} from './animal-display.js';
-import {ILLUSTRATED_SCHEMES,taxonomyIllustrations,illustrationCreditsHTML,modelAvailabilityMessage} from './taxonomy-illustrations.js';
+import {ILLUSTRATED_SCHEMES,taxonomyIllustrations,illustrationCreditsHTML,illustrationLegendHTML,overviewCreditsHTML,modelAvailabilityMessage} from './taxonomy-illustrations.js';
 import {CONTEXT_MAPPING_LABELS,CONTEXT_SOURCE_REVIEW_LABELS,CONTEXT_TAXONOMY_REVIEW_LABELS,CONTEXT_HUMAN_REVIEW_LABELS} from './classification-context.js';
 
 const modes=[['labels','Codes & Labels'],['descriptions','Mit Beschreibungen'],['all','Alle Informationen']];
@@ -433,8 +433,10 @@ export class TaxonomyDialog{
    const models=this.currentIllustrations.slice(0,4),caption=(this.language==='en'?'Illustration for ':'Illustration zu ')+this.label(n);
    const waiting=this.language==='en'?'Loading 3D illustration …':'3D-Illustration wird geladen …';
    this.footer.querySelector('.taxonomy-selected-title').insertAdjacentHTML('afterend',`<div class="animal-inspector-models taxonomy-inspector-models" role="img" aria-label="${h(caption)}">${models.map(model=>`<span class="animal-model-slot${model.recipe?' is-composition':''}" data-animal-preview="${h(model.asset)}">${model.recipe?`<span class="taxonomy-model-loading">${h(waiting)}</span>`:`<img src="${h(animalAssetPath(model,{preview:true}))}" alt="">`}</span>`).join('')}</div>`);
+   this.footer.querySelector('.taxonomy-inspector-models').insertAdjacentHTML('afterend',illustrationLegendHTML(n.id,this.index,this.language));
   }
   this.footer.insertAdjacentHTML('beforeend',illustrationCreditsHTML(n.id,this.index,this.language));
+  if(depth&&context?.panel?.id)this.footer.insertAdjacentHTML('beforeend',overviewCreditsHTML(context.panel.id,this.index,this.language));
   if(originHTML)this.footer.insertAdjacentHTML('afterbegin',originHTML);
   this.footer.dataset.selectedId=this.selected;
   if(sameSelection)[...this.footer.querySelectorAll("details")].forEach((details,i)=>{if(openDetails[i]!==undefined)details.open=openDetails[i];});

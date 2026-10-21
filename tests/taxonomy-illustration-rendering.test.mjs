@@ -5,7 +5,7 @@ import {taxonomyIndex} from '../web/js/taxonomy-model.js';
 import {taxonomyIllustrations} from '../web/js/taxonomy-illustrations.js';
 import {illustrationAssetSource,loadIllustrationSource,cloneIllustration,AtlasIllustrationModels,loadIllustrationAsset} from '../web/js/taxonomy-illustration-models.js';
 import {createIllustrationPrimitive,ILLUSTRATION_PRIMITIVES} from '../web/js/taxonomy-illustration-primitives.js';
-import {animalBounds,disposeModelInstance,modelActions} from '../web/js/taxonomy-animal-models.js';
+import {animalBounds,disposeModelInstance,modelActions,fitModelInstance} from '../web/js/taxonomy-animal-models.js';
 import {ANIMAL_ANIMATION_LIMIT} from '../web/js/animal-illustrations.js';
 
 function assetFixture(t,{animated=false}={}){
@@ -116,4 +116,68 @@ test('missing optional models produce one actionable error without repeated netw
  const models=new AtlasIllustrationModels(fixture.graphics,{index,loadSource:async()=>{requests++;throw new Error('Restore missing model files');},onError:error=>{errors++;assert.match(error.message,/Restore missing model files/);}});t.after(()=>models.dispose());
  await models.sync(fixture.options);await models.sync(fixture.options);assert.equal(requests,1);assert.equal(errors,1);assert.equal(models.instances.size,0);assert.equal(index.nodes.size,1);
  models.setOptions({models:false});models.setOptions({models:true});await models.sync(fixture.options);assert.equal(requests,2,'Explicitly re-enabling models can retry');
+});
+
+test('upper-range symbols remain translucent while shared sources and solid symbols stay opaque',async t=>{
+ const asset=assetFixture(t),index=registryFixture([{asset_id:'source'},{asset_id:'source',position:[1,0,0],material:{opacity:.35}}]);
+ const source=await loadIllustrationSource(taxonomyIllustrations('jrc:class:0',index)[0],{loadAsset:async()=>asset}),instance=cloneIllustration(source);t.after(()=>disposeModelInstance(instance));
+ const materials=[];instance.object.traverse(node=>{if(node.isMesh)materials.push(node.material);});
+ assert.equal(materials[0].opacity,1);assert.equal(materials[1].opacity,.35);assert.equal(materials[1].transparent,true);assert.equal(materials[1].depthWrite,false);assert.equal(asset.material.opacity,1);
+});
+
+test('a declared original plot replaces the round display disc and anchors the composition floor',async t=>{
+ const asset=assetFixture(t);asset.scene.scale.set(1,.05,2);
+ const index=registryFixture([{asset_id:'source',placement:'ground',scale:1.8,position:[.2,-.4,0]},{primitive:'leaf',scale:.5,position:[.2,0,0]}]),fixture=graphicsFixture([...index.nodes.keys()]);
+ const models=new AtlasIllustrationModels(fixture.graphics,{index,loadSource:descriptor=>loadIllustrationSource(descriptor,{loadAsset:async()=>asset})});t.after(()=>models.dispose());
+ await models.sync(fixture.options);const instance=[...models.instances.values()][0];
+ assert.equal(instance.presentation.grounded,true);assert.equal(instance.ground.length,1);assert.equal(instance.group.getObjectByName('illustration-display-disc'),undefined);
+ instance.group.updateMatrixWorld(true);const groundBounds=animalBounds(instance.ground[0]);assert.ok(Math.abs(groundBounds.min.y-instance.group.position.y)<1e-8);
+ assert.ok(groundBounds.getSize(new THREE.Vector3()).length()>100,'The plot occupies the presentation footprint');
+});
+
+test('a composition without an original ground retains its display disc',async t=>{
+ const index=registryFixture([{primitive:'leaf'}]),fixture=graphicsFixture([...index.nodes.keys()]),models=new AtlasIllustrationModels(fixture.graphics,{index});t.after(()=>models.dispose());
+ await models.sync(fixture.options);const instance=[...models.instances.values()][0];assert.equal(instance.presentation.grounded,false);assert.ok(instance.group.getObjectByName('illustration-display-disc'));
+ instance.group.updateMatrixWorld(true);assert.ok(Math.abs(animalBounds(instance.group.getObjectByName('illustration-display-disc')).max.y-instance.group.position.y)<1e-7,'The display disc top coincides with the zero surface');
+});
+
+test('rising hearts own their animation and freeze with both animation off and reduced motion',async t=>{
+ const asset=assetFixture(t),index=registryFixture([{asset_id:'source',motion:'rise',scale:.2,position:[0,.5,0]}]),fixture=graphicsFixture([...index.nodes.keys()]);
+ const models=new AtlasIllustrationModels(fixture.graphics,{index,loadSource:descriptor=>loadIllustrationSource(descriptor,{loadAsset:async()=>asset})});t.after(()=>models.dispose());
+ await models.sync(fixture.options);const instance=[...models.instances.values()][0],heart=instance.object.children[0],initial=heart.position.y;
+ models.tick(100,fixture.camera);models.tick(180,fixture.camera);assert.ok(heart.position.y>initial);assert.equal(instance.actions.length,1);assert.equal(instance.actions[0].getClip().name,'illustration-rise');
+ models.setOptions({animations:false});const paused=heart.position.y;assert.equal(models.tick(260,fixture.camera),false);assert.equal(heart.position.y,paused);
+ models.setOptions({animations:true,reducedMotion:true});assert.equal(models.tick(340,fixture.camera),false);assert.equal(heart.position.y,paused);
+ assert.equal(asset.scene.children[0].position.y,3,'The downloaded source object is untouched');
+});
+
+test('overview motifs survive the card model cutoff without changing class plans or creating taxonomy nodes',async t=>{
+ const index=registryFixture([{primitive:'leaf'}]);index.illustrations.overview_assignments=[{scheme:'jrc',panel_id:'jrc:panel',recipe_id:'example',note:{de:'Thema'}}];
+ const fixture=graphicsFixture([...index.nodes.keys()]);fixture.graphics.world=new THREE.Group();fixture.graphics.panels=new Map([['jrc:panel',{panel:{id:'jrc:panel'},origin:new THREE.Vector3(),width:540,height:480}]]);
+ const models=new AtlasIllustrationModels(fixture.graphics,{index});t.after(()=>models.dispose());models.setOptions({minPixels:100});
+ const plans=models.plans(fixture.options),overview=plans.filter(p=>p.overview);assert.equal(overview.length,1);assert.equal(overview[0].card.entry.details,fixture.graphics.world);assert.equal(index.nodes.has('jrc:panel'),false);
+ await models.sync(fixture.options);assert.equal([...models.instances.values()].filter(i=>i.overview).length,1);
+ const before=fixture.graphics.panels.get('jrc:panel').origin.clone();models.setOptions({models:false});assert.equal(models.instances.size,0);assert.deepEqual(fixture.graphics.panels.get('jrc:panel').origin,before);
+});
+
+test('surface placement puts differently sized animals and all weight rows on the same floor',async t=>{
+ const asset=assetFixture(t),components=[{asset_id:'source',placement:'surface',scale:1,position:[-.4,0,0]},
+  {asset_id:'source',placement:'surface',scale:.3,position:[.4,0,0]},
+  ...Array.from({length:11},(_,i)=>({primitive:'weight',placement:'surface',scale:.19,position:[(i%5)*.23-.46,0,.65+Math.floor(i/5)*.26],...(i>4?{material:{opacity:.35}}:{})}))];
+ const index=registryFixture(components),source=await loadIllustrationSource(taxonomyIllustrations('jrc:class:0',index)[0],{loadAsset:async()=>asset}),instance=cloneIllustration(source);t.after(()=>disposeModelInstance(instance));
+ for(const frame of instance.object.children)assert.ok(Math.abs(animalBounds(frame).min.y)<1e-7,'Every foot and symbol bottom touches the same zero surface');
+ fitModelInstance(instance,106);instance.object.updateMatrixWorld(true);
+ for(const frame of instance.object.children)assert.ok(Math.abs(animalBounds(frame).min.y)<1e-6,'Whole-scene fitting preserves the common surface');
+ const heights=instance.object.children.slice(0,2).map(frame=>animalBounds(frame).getSize(new THREE.Vector3()).y);assert.ok(Math.abs(heights[1]/heights[0]-.3)<1e-6);
+});
+
+test('surface alignment uses the actual plot top after transforms and retains explicit clearance',async t=>{
+ const asset=assetFixture(t),index=registryFixture([
+  {asset_id:'source',placement:'ground',position:[0,-.38,0],scale:[1.8,.2,1.8]},
+  {asset_id:'source',placement:'surface',position:[-.2,0,0],scale:.7,rotation:[0,0,-.18]},
+  {primitive:'clock',placement:'surface',position:[.3,.12,.2],scale:.2},
+ ]),source=await loadIllustrationSource(taxonomyIllustrations('jrc:class:0',index)[0],{loadAsset:async()=>asset}),instance=cloneIllustration(source);t.after(()=>disposeModelInstance(instance));
+ const [plot,standing,raised]=instance.object.children,top=animalBounds(plot).max.y;
+ assert.ok(Math.abs(animalBounds(standing).min.y-top)<1e-7,'Rotated geometry rests on the top, not the origin or bottom of the plot');
+ assert.ok(Math.abs(animalBounds(raised).min.y-top-.12)<1e-7,'Y means deliberate clearance above the surface');
 });

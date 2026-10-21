@@ -24,7 +24,7 @@ function fixture(entries){
     for(const [ai,source]of (input.assertions||[]).entries())assertions.push({id:id+'-assertion-'+ai,scheme:source.scheme||'jrc',class_id:source.class_id||'jrc:G2X',relation:'practice_reference',
       measure_ids:[id],requirement_id:req,fact_id:source.fact_id,facet_fact_ids:source.facet_fact_ids||[],facet_terms:source.facet_terms||{},rule_context:[],status:'proposed',source_refs:['qa-source']});
   }
-  return M.prepareCatalogue({...raw,measures,requirements,requirement_applicability:undefined,classification_assertions:{schema_version:'1.0.0',assertions},
+  return M.prepareCatalogue({...raw,measures,requirements,requirement_applicability:undefined,fact_search_index:undefined,classification_assertions:{schema_version:'1.0.0',assertions},
     annotations:[{id:'qa-source',doc:'qa-doc',page:1,boxes:[[0,0,1,1]]}],documents:[{id:'qa-doc'}],relations:[]});
 }
 const fact=(id,extra={})=>({id,kind:'action',subject:{id,label:id},operator:'required',modality:'obligation',evidence:{source_refs:['qa-source'],quote:id},...extra});
@@ -196,9 +196,13 @@ test('Actual P22 exposes both prohibited materials and its documented exceptions
   const owner=catalogue.byId.get('by-2023-p22');assert.ok(owner);
   const evidence=M.classificationEvidence(owner,'jrc','jrc:F112').find(e=>e.fact_id==='fact-379760478b782ec7');assert.ok(evidence);
   const material=evidence.facets.find(f=>f.key==='material').values;
-  assert.deepEqual(material.map(v=>v.value).sort(),['material:mineral_fertilizer','material:organic_fertilizer']);
+  assert.deepEqual(material.map(v=>v.value).sort(),['material:mineral_fertiliser','material:organic_fertiliser']);
+  for(const alias of ['material:mineral_fertilizer','material:organic_fertilizer'])assert.equal(M.filterMeasures([owner],{jrc:'jrc:F112',classFacets:{jrc:{material:[alias]}}}).length,1,'Legacy subject IDs remain statement-local aliases');
   const exceptions=evidence.facets.find(f=>f.key==='exception').values;
-  assert.deepEqual(exceptions.map(v=>v.label),['Festmist von Huf- und Klauentieren','Kalkung']);
+  assert.deepEqual(exceptions.map(v=>v.value).sort(),['exception:lime','exception:material:solid_manure']);
+  assert.ok(evidence._origins.get('exception\0exception:material:solid_manure').some(origin=>origin.source_label==='Festmist von Huf- und Klauentieren'),'The shared material ID retains its narrower original wording');
+  const sourceVariants=group([owner],{jrc:'jrc:F112',classFacets:{jrc:{exception:['exception:material:solid_manure']}}},'jrc','exception')?.options||[];
+  assert.ok(sourceVariants.some(option=>option.value==='exception:material:solid_manure'&&option.details.includes('Festmist von Huf- und Klauentieren')));
   for(const value of exceptions.map(v=>v.value))assert.equal(M.filterMeasures([owner],{jrc:'jrc:F112',classFacets:{jrc:{exception:[value]}}}).length,1);
 });
 

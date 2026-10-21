@@ -231,6 +231,16 @@
 .atlas-active .taxonomy-illustration-info p{color:#b2c4cf}
 .atlas-active .taxonomy-illustration-credits summary{color:#c6dce7}
 .atlas-active .taxonomy-illustration-credits a{color:#a5d3d7}
+.taxonomy-model-legend{margin:4px 0 12px;padding:8px 10px;border-left:2px solid #78978b;background:#6689980d;font-size:11px;line-height:1.5;color:#315269;overflow-wrap:anywhere}
+.taxonomy-overview-credits{margin:16px 0 4px;border-top:1px solid #52657466;padding-top:12px;font-size:11px;line-height:1.55;color:#315269}
+.taxonomy-overview-credits summary{cursor:pointer;font-weight:600}
+.taxonomy-overview-credits summary:focus-visible{outline:2px solid #f4ca84;outline-offset:3px}
+.taxonomy-overview-credits ul{list-style:none;margin:8px 0;padding:0}
+.taxonomy-overview-credits li{display:flex;flex-direction:column;gap:3px;margin:10px 0;padding-left:10px;border-left:2px solid #668998;overflow-wrap:anywhere}
+.taxonomy-overview-credits li p{margin:3px 0}
+.taxonomy-overview-credits a{color:#1e6279;text-decoration:underline;text-underline-offset:2px}
+.atlas-active .taxonomy-model-legend,.atlas-active .taxonomy-overview-credits{color:#b2c4cf}
+.atlas-active .taxonomy-overview-credits a{color:#a5d3d7}
 .atlas-active .taxonomy-primitive-list{color:#91a9b5}
 .atlas-chapter-label{font-size:14px;font-weight:620;line-height:1.35;overflow-wrap:anywhere}
 .atlas-chapter-meta{font-size:10px;color:#97b3c5;line-height:1.3}

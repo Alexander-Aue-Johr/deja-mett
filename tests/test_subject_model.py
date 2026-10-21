@@ -6,6 +6,7 @@ import unittest
 
 from tools.subject_normalization import is_active, normalized_subject, topic_for
 from tools.subject_schema import subject_definitions
+from tools.subject_vocabulary import subject_vocabulary
 from tools.validate_subject_model import canonical_token, validate_subject_model
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,6 +38,7 @@ class SubjectModelV7Tests(unittest.TestCase):
         data = {'requirements': self.requirements, 'vocabularies': self.vocabularies,
                 'measures': [json.loads(p.read_text(encoding='utf-8')) for p in (ROOT / 'data/measures').glob('*.json')]}
         self.assertEqual(validate_subject_model(data), [])
+        self.assertEqual(self.vocabularies['subject_model'], subject_vocabulary())
         self.assertEqual(len(self.facts), self.current_stats['structured_facts'])
         self.assertEqual(sum(len(r.get('constraints', [])) for r in self.requirements if is_active(r)), self.current_stats['filter_facets'])
         self.assertEqual(len({f['subject']['normalized']['topic'] for f in self.facts.values()}), self.current_stats['subject_topic_groups'])
@@ -49,7 +51,11 @@ class SubjectModelV7Tests(unittest.TestCase):
             model = fact['subject']['normalized']
             self.assertEqual((model['topic'], model['action'], model['object']),
                              ('fertilisation', 'fertilise', 'grass_strip'))
-            self.assertEqual(model['exceptions'], [{'action': 'lime'}])
+            self.assertNotIn('exceptions', model)
+            self.assertIn({'role': 'action', 'id': 'lime'},
+                          [exception.get('concept') for exception in fact.get('exceptions', [])])
+            self.assertTrue(all(exception.get('evidence', {}).get('source_refs')
+                                for exception in fact['exceptions']))
             self.assertEqual(fact['modality'], 'prohibition')
             self.assertNotEqual(model['action'], 'lime')
 
@@ -63,6 +69,15 @@ class SubjectModelV7Tests(unittest.TestCase):
             errors = validate_subject_model(self.model_data(bad))
             self.assertTrue(any('action role' in e for e in errors))
             self.assertTrue(any('object role' in e for e in errors))
+
+    def test_canonical_synthetic_fertiliser_keeps_its_actual_material_scope(self):
+        facts = self.facts_by_label('Chemisch-synthetische Düngemittel einsetzen')
+        self.assertTrue(facts)
+        for fact in facts:
+            model = fact['subject']['normalized']
+            self.assertEqual(model['action'], 'fertilise')
+            self.assertEqual(model['material'], 'chemical_synthetic_fertiliser')
+            self.assertNotEqual(model['material'], 'mineral_fertiliser')
 
     def test_slope_average_uses_metres_only_for_assessment_extent(self):
         fact = self.facts_by_label('Durchschnittliche Hangneigung zum Gewässer innerhalb 20 m')[0]
@@ -179,18 +194,21 @@ class SubjectModelV7Tests(unittest.TestCase):
         self.assertFalse(schema['$defs']['subject_normalization']['additionalProperties'])
 
     def test_grouped_status_cannot_hide_a_typed_action(self):
-        model = {'version': '1', 'status': 'grouped', 'topic': 'fertilisation', 'action': 'fertilise'}
+        model = {'version': '2', 'status': 'grouped', 'mapping_status': 'partial',
+                 'topic': 'fertilisation', 'action': 'fertilise'}
         errors = validate_subject_model(self.model_data(model))
         self.assertTrue(any('grouped subjects' in error for error in errors))
 
-    def test_action_exceptions_are_unique_and_cannot_cancel_the_main_action(self):
-        model = {'version': '1', 'status': 'decomposed', 'topic': 'fertilisation',
+    def test_exceptions_cannot_be_maintained_in_a_second_subject_model(self):
+        model = {'version': '2', 'status': 'decomposed', 'mapping_status': 'mapped', 'topic': 'fertilisation',
                  'action': 'fertilise', 'object': 'grass_strip', 'exceptions': [{'action': 'fertilise'}]}
         errors = validate_subject_model(self.model_data(model))
-        self.assertTrue(any('exclude itself' in error for error in errors))
+        self.assertTrue(any('exceptions belong only to fact.exceptions' in error for error in errors))
         model['exceptions'] = [{'action': 'lime'}, {'action': 'lime'}]
         errors = validate_subject_model(self.model_data(model))
-        self.assertTrue(any('duplicate exception' in error for error in errors))
+        self.assertTrue(any('exceptions belong only to fact.exceptions' in error for error in errors))
+        model.pop('exceptions')
+        self.assertEqual(validate_subject_model(self.model_data(model)), [])
 
     def test_v7_cannot_disable_validation_by_removing_its_vocabularies(self):
         self.assertTrue(validate_subject_model({'release_version': '7.0.0', 'vocabularies': {}}))

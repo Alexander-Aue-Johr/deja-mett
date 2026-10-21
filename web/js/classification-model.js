@@ -4,6 +4,7 @@
  */
 import {ANIMAL_SCHEME,UNMAPPED_ANIMAL,selectedAnimalClasses,animalViewMatches,normalizeAnimalView} from './animal-model.js';
 import {CONTEXT_FACET_LABELS,LEGACY_CONTEXT_FACETS,contextFacetValue,withClassificationContext} from './classification-context.js';
+import {createFactSearchLookup} from './fact-search.js';
 export const CLASSIFICATION_SCHEMES = Object.freeze([
   {id:'capri',label:'CAPRI – Modellkategorien',shortLabel:'CAPRI'},
   {id:'jrc',label:'JRC – Landwirtschaftliche Praktiken',shortLabel:'JRC'},
@@ -125,9 +126,16 @@ export function createClassificationEngine({norm,factText,displayDate,filterMeas
     return factText({...fact,subject,scope:{},legal_basis:undefined,legalBasis:undefined},{includeModality:false,lookup});
   }
 
-  function makeRecord(assertion,index,requirement,facts,definitions,roleLabels,animalAliases,derivedTerms={}) {
-    const main=facts[0]||null,lookup=new Map((requirement?.structured?.facts||facts).map(f=>[f.id,f]));
-    const values=new Map(),origins=new Map(),valueAliases=new Map(),contexts=assertion.rule_context||[];
+  function makeRecord(assertion,index,requirement,facts,definitions,roleLabels,animalAliases,derivedTerms={},searchLookup=createFactSearchLookup(null),measure=null) {
+    const authoredMain=facts[0]||null;
+    const main=authoredMain&&searchLookup.indexable(requirement?.id,authoredMain.id)?authoredMain:null;
+    facts=facts.filter(fact=>searchLookup.indexable(requirement?.id,fact.id));
+    const lookup=new Map((requirement?.structured?.facts||facts).map(f=>[f.id,f]));
+    const values=new Map(),origins=new Map(),valueAliases=new Map(),exceptionBindings=new Map(),contexts=assertion.rule_context||[];
+    function bindException(value,fact,targets){
+      if(!exceptionBindings.has(value))exceptionBindings.set(value,[]);
+      exceptionBindings.get(value).push({fact_id:fact.id,applies_to:list(targets)});
+    }
     function add(key,value,label=value,origin=null){
       if(!FACET_LABELS[key]||!value||!label)return;
       if(!values.has(key))values.set(key,new Map());
@@ -138,12 +146,16 @@ export function createClassificationEngine({norm,factText,displayDate,filterMeas
     const term=(key,label,origin=null)=>{if(label)add(key,termValue(key,label),label,origin);};
     const modality=effectiveModality(main,contexts);
     if(modality)add('modality',modality,MODALITIES[modality]||modality);
-    for(const key of ['action','method','species','object','exception']){
+    // A reviewed assertion may be bound directly to a heading/source without
+    // an atomic fact. Only an explicitly rejected fact suppresses its terms.
+    for(const key of !authoredMain||main?['action','method','species','object','exception']:[]){
+      if(key==='exception'&&searchLookup.active)continue;
       for(const item of list(assertion.facet_terms?.[key]||derivedTerms[key]))if(item&&typeof item==='object')add(key,item.id,item.label||item.id);
     }
     const model=main?.subject?.normalized||{};
-    for(const [key,group]of [['action','actions'],['object','objects']]){
-      if(!values.has(key)&&model[key])add(key,key+':'+model[key],roleLabels[group]?.get(model[key])||model[key]);
+    for(const [key,group]of [['action','actions'],['object','objects'],['material','materials'],['method','methods']]){
+      if(!values.has(key)&&model[key])add(key,key+':'+model[key],roleLabels[group]?.get(model[key])||model[key],
+        key==='material'?{reviewed:true,kind:'normalized_material',fact_id:main.id,subject_id:main.subject?.id}:null);
     }
     // Procedure terms are explicitly reviewed in the assertion. Legacy method
     // strings also contain document/appendix references, which are not methods.
@@ -163,8 +175,10 @@ export function createClassificationEngine({norm,factText,displayDate,filterMeas
         if(temporal.start||temporal.end)term('temporal',[temporal.start?'ab '+displayDate(temporal.start):'',temporal.end?'bis '+displayDate(temporal.end):''].filter(Boolean).join(' · '));
         if(temporal.within?.value!=null)term('temporal','innerhalb von '+temporal.within.value+' '+(labels.units?.[temporal.within.unit]||temporal.within.unit||''));
       }
-      for(const exception of fact.subject?.normalized?.exceptions||[])if(exception.action)add('exception','exception:'+exception.action,roleLabels.actions?.get(exception.action)||exception.action);
-      if(fact.modality==='exception')term('exception',factSummary(fact,lookup));
+      if(!searchLookup.active){
+        for(const exception of fact.subject?.normalized?.exceptions||[])if(exception.action)add('exception','exception:'+exception.action,roleLabels.actions?.get(exception.action)||exception.action);
+        if(fact.modality==='exception')term('exception',factSummary(fact,lookup));
+      }
     }
     // V10 compound subjects share one action/modality. Older atomic fertiliser
     // clauses can be joined only by explicit facet_fact_ids in their reviewed
@@ -179,29 +193,57 @@ export function createClassificationEngine({norm,factText,displayDate,filterMeas
       const materialItems=members.length?members:(exceptionFacts.length>1&&fertiliserBan(fact)?[fact.subject]:[]);
       for(const item of materialItems){
         if(!item?.id||!item.label)continue;
-        add('material','material:'+item.id,item.label,{reviewed:true,kind:'subject_item'});
+        const material=item.normalized?.material;
+        const value='material:'+(material||item.id);
+        add('material',value,material?roleLabels.materials?.get(material)||item.label:item.label,{reviewed:true,kind:'subject_item',fact_id:fact.id,subject_id:item.id});
+        if(material){
+          if(!valueAliases.has('material'))valueAliases.set('material',new Map());
+          valueAliases.get('material').set('material:'+item.id,value);
+        }
         const roles=item.normalized||{};
         for(const [key,group]of [['action','actions'],['object','objects']])if(roles[key])add(key,key+':'+roles[key],roleLabels[group]?.get(roles[key])||roles[key]);
       }
-      if(fact.exception_status==='documented')for(const item of fact.exceptions||[]){
+      if(!searchLookup.active&&fact.exception_status==='documented')for(const item of fact.exceptions||[]){
         if(!item?.id||!item.label)continue;
         const qualifier=typeof item.qualifier==='string'?item.qualifier.trim():'';
         const label=[item.label,qualifier].filter(Boolean).join(' ');
         // K51 records the same liming exception in both representations on
         // this fact. Neither a neighbouring fact nor a label resemblance is
         // sufficient to join exceptions. Keep old URLs local to this record.
-        const sameLiming=!qualifier&&['lime','liming'].includes(item.id)&&
+        const sameLiming=item.concept?.role==='action'&&item.concept.id==='lime'||!qualifier&&['lime','liming'].includes(item.id)&&
           (fact.subject?.normalized?.exceptions||[]).some(exception=>exception.action==='lime');
-        const value=sameLiming?'exception:lime':'exception:documented:'+item.id;
+        const value=item.concept?'exception:'+(item.concept.role==='action'?'':item.concept.role+':')+item.concept.id:sameLiming?'exception:lime':'exception:documented:'+item.id;
         add('exception',value,label,{reviewed:true,conditional:item.conditional===true,kind:'documented_exception'});
-        if(sameLiming){
+        bindException(value,fact,item.applies_to);
+        if(sameLiming||item.concept){
           if(!valueAliases.has('exception'))valueAliases.set('exception',new Map());
-          for(const id of ['lime','liming'])valueAliases.get('exception').set('exception:documented:'+id,value);
+          valueAliases.get('exception').set('exception:documented:'+item.id,value);
+          if(sameLiming)for(const id of ['lime','liming'])valueAliases.get('exception').set('exception:documented:'+id,value);
         }
       }
     }
-    if(exceptionFacts.length&&exceptionFacts.every(fact=>fact.exception_status==='reviewed_none'&&!(fact.exceptions||[]).length)){
+    if(searchLookup.active)for(const fact of exceptionFacts)for(const item of searchLookup.exceptions(requirement?.id,fact.id)){
+      const authored=(fact.exceptions||[]).find(exception=>exception.id===item.id);
+      const exceptionFact=lookup.get(item.exception_fact_id),concept=item.concept;
+      if(item.exception_fact_id&&(!exceptionFact||!searchLookup.indexable(requirement?.id,exceptionFact.id)))continue;
+      if(exceptionFact&&measure&&!factApplies(exceptionFact,measure))continue;
+      const groups={action:'actions',material:'materials',method:'methods'};
+      const qualifier=authored?.qualifier||'';
+      const label=(concept?roleLabels[groups[concept.role]]?.get(concept.id):null)||
+        [authored?.label||exceptionFact?.subject?.label||item.id,qualifier].filter(Boolean).join(' ');
+      const value=concept?'exception:'+(concept.role==='action'?'':concept.role+':')+concept.id:'exception:documented:'+item.id;
+      add('exception',value,label,{reviewed:true,conditional:item.conditional===true,kind:'documented_exception',
+        requirement_id:requirement?.id,fact_id:fact.id,exception_id:item.id,source_refs:item.source_refs||[],
+        source_label:[authored?.label||exceptionFact?.subject?.label||item.label,qualifier].filter(Boolean).join(' ')});
+      bindException(value,fact,item.applies_to);
+      if(!valueAliases.has('exception'))valueAliases.set('exception',new Map());
+      valueAliases.get('exception').set('exception:documented:'+item.id,value);
+      if(concept?.id==='lime')for(const legacy of ['lime','liming'])valueAliases.get('exception').set('exception:documented:'+legacy,value);
+    }
+    if(exceptionFacts.length&&exceptionFacts.every(fact=>fact.exception_status==='reviewed_none'&&!(fact.exceptions||[]).length&&
+      (!searchLookup.active||!searchLookup.exceptions(requirement?.id,fact.id).length))){
       add('exception','exception:reviewed_none','Keine dokumentierten Ausnahmen',{reviewed:true,kind:'reviewed_none'});
+      for(const fact of exceptionFacts)bindException('exception:reviewed_none',fact,(fact.subject?.items||[fact.subject]).map(item=>item?.id).filter(Boolean));
     }
     for(const context of contexts){
       if(context.branch==='condition')add('logic','condition','Bedingung einer Regel');
@@ -220,7 +262,7 @@ export function createClassificationEngine({norm,factText,displayDate,filterMeas
       code:def?.code||classCode(assertion.class_id),label:def?.label||assertion.class_id,
       relation:assertion.relation,status:assertion.status||'proposed',requirement_id:assertion.requirement_id,
       fact_id:assertion.fact_id,source_refs:unique(assertion.source_refs||[]),claim,
-      assertion_index:index,_values:values,_origins:origins,_valueAliases:valueAliases,_assertion:assertion,
+      assertion_index:index,_values:values,_origins:origins,_valueAliases:valueAliases,_exceptionBindings:exceptionBindings,_indexed:searchLookup.active,_assertion:assertion,
       facets:Object.keys(FACET_LABELS).filter(key=>key!=='practice'&&values.has(key)).map(key=>({key,label:FACET_LABELS[key],values:sortValues([...values.get(key).values()])})),
     };
   }
@@ -245,8 +287,8 @@ export function createClassificationEngine({norm,factText,displayDate,filterMeas
     }
     for(const [id,all] of parentSets)parents.set(id,[...all].sort()[0]);
     const context={definitions,policy,parents,parentSets};
-    const roleLabels={};
-    for(const group of ['actions','objects'])roleLabels[group]=new Map((data.vocabularies?.subject_model?.[group]||[]).map(v=>[v.id,v.label]));
+    const roleLabels={},searchLookup=createFactSearchLookup(data.fact_search_index);
+    for(const group of ['actions','objects','materials','methods'])roleLabels[group]=new Map((data.vocabularies?.subject_model?.[group]||[]).map(v=>[v.id,v.label]));
     const animalAliases=new Map();
     for(const animal of data.vocabularies?.filter_vocabulary?.animals||[])for(const alias of [animal.id,animal.label,...(animal.aliases||[])])animalAliases.set(norm(alias),animal);
     const requirements=new Map((data.requirements||[]).filter(r=>r.lifecycle?.status!=='superseded').map(r=>[r.id,r]));
@@ -280,7 +322,9 @@ export function createClassificationEngine({norm,factText,displayDate,filterMeas
       if(factIds.some(id=>!factsById.has(id)))return;
       const facts=factIds.map(id=>factsById.get(id));
       const record=makeRecord(assertion,index,requirement,facts,definitions,roleLabels,animalAliases,
-        data.classification_context_index?.fact_terms?.[assertion.id]);
+        data.classification_context_index?.fact_terms?.[assertion.id],searchLookup);
+      const scopedException=facts.some(fact=>searchLookup.exceptions(requirement?.id,fact.id).some(exception=>
+        factsById.get(exception.exception_fact_id)?.applies_to));
       const owners=projectedOwners.get(assertion.id)||(data.classification_context_index&&assertion.context?[]:unique(assertion.measure_ids||[]));
       for(const id of owners){
         const measure=byMeasure.get(id);if(!measure)continue;
@@ -294,7 +338,9 @@ export function createClassificationEngine({norm,factText,displayDate,filterMeas
           if(requirement&&!(measure.requirements||[]).some(r=>r.id===requirement.id))continue;
           if(facts.some(f=>!factApplies(f,measure)))continue;
         }
-        const entry=withClassificationContext(record,assertion,requirement,facts,measure,projection,norm);
+        const scopedRecord=scopedException?makeRecord(assertion,index,requirement,facts,definitions,roleLabels,animalAliases,
+          data.classification_context_index?.fact_terms?.[assertion.id],searchLookup,measure):record;
+        const entry=withClassificationContext(scopedRecord,assertion,requirement,facts,measure,projection,norm);
         cache.get(measure).push(entry);measure._classificationEvidence.push(entry);
       }
     });
@@ -307,7 +353,23 @@ export function createClassificationEngine({norm,factText,displayDate,filterMeas
   }
   const facetValue=(record,key,value)=>record._values.get(key)?.get(value)||
     record._values.get(key)?.get(record._valueAliases?.get(key)?.get(value));
-  const valuesMatch=(record,facets,ignore='')=>Object.entries(facets||{}).every(([key,values])=>key===ignore||!list(values).length||list(values).some(value=>facetValue(record,key,value)));
+  function valuesMatch(record,facets,ignore=''){
+    if(!Object.entries(facets||{}).every(([key,values])=>key===ignore||!list(values).length||list(values).some(value=>facetValue(record,key,value))))return false;
+    if(['material','exception'].includes(ignore)||!facets?.material?.length||!facets?.exception?.length)return true;
+    // An exception to one material in a compound fact cannot be combined with
+    // another material solely because both occur in the same assertion.
+    const materials=list(facets.material).flatMap(value=>{
+      const item=facetValue(record,'material',value);
+      return item?record._origins?.get('material\0'+item.value)||[]:[];
+    });
+    return list(facets.exception).some(value=>{
+      const item=facetValue(record,'exception',value);if(!item)return false;
+      const bindings=record._exceptionBindings?.get(item.value);
+      if(!bindings?.length)return !record._indexed;
+      return bindings.some(binding=>materials.some(material=>binding.fact_id===material.fact_id&&
+        (!binding.applies_to.length||binding.applies_to.includes(material.subject_id))));
+    });
+  }
   const openCandidate=record=>!!record._assertion?.context&&record.context?.mapping_status==='open';
   const searchableContext=(record,state,scheme,selected={},ignore='')=>
     (ignore==='contextMapping'||!selectedClass(state,scheme)||!openCandidate(record)||selected.contextMapping?.includes('open'))&&
@@ -480,16 +542,20 @@ export function createClassificationEngine({norm,factText,displayDate,filterMeas
         for(const item of record._values.get(key)?.values()||[]){
           const value=activeAliases.get(item.value)||item.value;
           if(value!==item.value&&facetValue(record,key,value)?.value!==item.value)continue;
+          if(!valuesMatch(record,{...selected,[key]:[item.value]}))continue;
           if(!displayedActive.includes(value)&&(!normal||!optionAllowed(rule,record,key,item)))continue;
-          if(!options.has(value))options.set(value,{...item,value,measures:new Set()});
-          options.get(value).measures.add(measure.id||measure);
+          if(!options.has(value))options.set(value,{...item,value,details:[],measures:new Set()});
+          const option=options.get(value);option.measures.add(measure.id||measure);
+          for(const origin of record._origins?.get(key+'\0'+item.value)||[]){
+            if(origin.source_label&&origin.source_label!==option.label&&!option.details.includes(origin.source_label))option.details.push(origin.source_label);
+          }
         }
       }
       // A saved selection stays visible and removable even if another filter
       // currently removes all its matches. It never gains new irrelevant peers.
       for(const value of displayedActive){
         const item=options.get(value)||candidates.map(row=>facetValue(row.record,key,value)).find(Boolean)||{value,label:value};
-        const matching=facetCandidates.filter(({record})=>facetValue(record,key,value));
+        const matching=facetCandidates.filter(({record})=>facetValue(record,key,value)&&valuesMatch(record,{...selected,[key]:[value]}));
         options.set(value,{...item,value,measures:new Set(matching.map(({measure})=>measure.id||measure))});
       }
       const choices=sortValues([...options.values()].map(({measures,...item})=>({...item,count:measures.size,

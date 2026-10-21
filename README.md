@@ -55,6 +55,17 @@ Tierarten, Mengen, Zeiten und Tätigkeiten filtern. Bedingungen können mit UND
 und ODER verbunden werden. Die Kombinationsansicht verwendet dieselben Filter.
 Die gefilterte Maßnahmenauswahl kann als CSV exportiert werden.
 
+Wiederkehrende Bezüge besitzen einen gemeinsamen Begriffskatalog mit stabilen
+Kennungen, Definitionen und rollenspezifischen Synonymen. Die erweiterten
+Faktenfilter unterscheiden unter anderem Tätigkeit, Material, Verfahren,
+Ereignis und Bezugsgröße. Ausnahmen bleiben an ihren jeweiligen Fakt gebunden.
+Unter **Daten & Methodik → Begriffe & Abfrageabdeckung** stehen Definitionen und
+der aktuelle Zuordnungsstand einschließlich teilweise zugeordneter Bezüge und
+von der Suche ausgeschlossener Fakten. Die Originalformulierungen und Belege
+bleiben erhalten. Details: [Kontrollierte Bezüge und wissenschaftliche
+Abfragen](docs/BEZUEGE_UND_FILTER_V7.md). Die relationale Datenbankausgabe ist ein
+nachfolgender Arbeitsschritt.
+
 CAPRI, JRC, JRC-CSP und **Eurostat – Tierkategorien** sind getrennte
 Klassifikationssysteme mit einem gemeinsamen Kontextmodell pro belegter Aussage.
 Die Facetten unterscheiden Herkunft, fachliche Rolle, Bedeutung, Geltungsbereich,
@@ -183,14 +194,18 @@ Prüfungen, die einen regulären Build oder Original-PDF-Aufruf benötigen, setz
 die in `data/documents.json` bezeichneten Originaldateien voraus. Erfolgreiche Modelltests belegen keine vollständige
 PDF-Prüfung.
 
-Die Browserprüfungen für Tierfilter und Atlas haben einen gemeinsamen Einstieg:
+Die Browserprüfungen für Tierfilter, Atlas und Begriffssuche haben diese Einstiege:
 
 ```sh
 node tools/check_animals_browser.mjs --url http://127.0.0.1:8765
+node tools/check_subject_concepts_browser.mjs --url http://127.0.0.1:8765
 ```
 
 Dafür werden zusätzlich Playwright und Chromium benötigt. Optionen, Ausgaben
 und Datenpflege stehen unter [Eurostat-Tierkategorien](docs/EUROSTAT_TIERKATEGORIEN.md).
+Die zweite Prüfung verwendet die echten lokalen Original-PDFs und prüft
+Begriffssuche, Abfrageabdeckung, URL-Zustände, Labelpräferenzen sowie die
+gespeicherte JSON-Aussage und ihre PDF-Fundstelle.
 
 Der Starter unterstützt auch direktes HTTPS mit `--tls-cert`, `--tls-key` und
 `--public-url`. Für einen dauerhaften Betrieb liegen nginx- und
