@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 
-/** Integration of the three independently curated 2026 state additions. */
+/** Integration of both source-reviewed rounds of 2026 state additions. */
 export async function checkNewStates2026({page, url, check, screenshot, report}) {
   const raw = JSON.parse(await fs.readFile(new URL('../../web/data/catalog.json', import.meta.url), 'utf8'));
-  const expected = {BW: 63, BY: 374, HE: 30, NI: 24, NW: 79, SH: 5, SN: 44};
-  const samples = {NI: 'BV1', SH: 'FP6137', SN: 'AL2'};
+  const expected = {BB: 5, BW: 63, BY: 374, HE: 30, MV: 7, NI: 24, NW: 79, SH: 5, SN: 44, ST: 8};
+  const samples = {BB: 'FP3110', MV: '6.2', NI: 'BV1', SH: 'FP6137', SN: 'AL2', ST: 'MS10'};
   const normalizeCode = code => code.replaceAll(/\s/g, '');
   const closeSource = async () => {
     const close = page.locator('[data-source-ui="close"]');
@@ -30,18 +30,18 @@ export async function checkNewStates2026({page, url, check, screenshot, report})
     return {file: json.descriptor.file, value};
   });
 
-  await check('The state overview reports seven populated states and preserves the original counts', async () => {
+  await check('The state overview reports ten populated states and preserves the previous state counts', async () => {
     await page.goto(url + '/#regions');
     await page.locator('.state-card').first().waitFor();
     assert.equal(await page.locator('.state-card').count(), 16);
-    assert.equal(await page.locator('.state-card:not(.missing)').count(), 7);
+    assert.equal(await page.locator('.state-card:not(.missing)').count(), 10);
     for (const [region, count] of Object.entries(expected)) {
       assert.equal(await page.locator(`.state-card[href="#measures?region=${region}"] .state-count`).innerText(), String(count));
     }
-    await screenshot('01-seven-states');
+    await screenshot('01-ten-states');
   });
 
-  for (const region of ['NI', 'SN', 'SH']) {
+  for (const region of Object.keys(samples)) {
     await check(`${region}: every new measure is reachable through the paginated state filter`, async () => {
       await page.goto(url + '/#measures?region=' + region);
       await page.locator('.catalogue-toolbar').waitFor();
@@ -106,24 +106,24 @@ export async function checkNewStates2026({page, url, check, screenshot, report})
     });
   }
 
-  await check('The real SQLite query projection includes all three new state datasets', async () => {
+  await check('The real SQLite query projection includes all six added state datasets', async () => {
     await page.goto(url + '/#query');
     const ready = () => page.waitForFunction(() => document.querySelector('[data-ql-action="run"]') && !document.querySelector('[data-ql-action="run"]').disabled, null, {timeout: 60000});
     await ready();
     await page.locator('[data-ql-action="mode-sql"]').first().click();
-    await page.locator('[data-ql-sql]').fill("SELECT region, COUNT(*) AS measures FROM measures WHERE region IN ('NI', 'SN', 'SH') GROUP BY region ORDER BY region");
+    await page.locator('[data-ql-sql]').fill("SELECT region, COUNT(*) AS measures FROM measures WHERE region IN ('BB', 'MV', 'NI', 'SH', 'SN', 'ST') GROUP BY region ORDER BY region");
     await page.locator('[data-ql-sql]').press('Escape');
     await page.locator('[data-ql-action="run"]').click();
     await ready();
     const rows = await page.locator('.ql-result-table tbody tr').evaluateAll(elements => elements.map(element => [...element.querySelectorAll('td')].map(cell => cell.textContent)));
-    assert.deepEqual(rows, [['NI', '24'], ['SH', '5'], ['SN', '44']]);
+    assert.deepEqual(rows, [['BB', '5'], ['MV', '7'], ['NI', '24'], ['SH', '5'], ['SN', '44'], ['ST', '8']]);
     await screenshot('03-new-state-sql-counts');
   });
 
   await check('Each new state retains its source inventory and explicitly unresolved questions', async () => {
     await page.goto(url + '/#source-supplements');
     await page.locator('.source-supplements').waitFor();
-    for (const region of ['ni', 'sn', 'sh']) {
+    for (const region of Object.keys(samples).map(region => region.toLowerCase())) {
       const docs = raw.documents.filter(item => item.id.startsWith('doc-supp-' + region + '-'));
       assert.ok(docs.length > 0);
       for (const doc of docs) assert.equal(await page.locator('#source-' + doc.id).count(), 1);

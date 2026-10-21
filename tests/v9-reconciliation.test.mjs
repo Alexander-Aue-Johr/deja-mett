@@ -135,7 +135,11 @@ test('The newly sourced B30-2018 sheep alternative has its own CAPRI evidence an
 
 test('BUFF remains specific; generic cattle do not imply dairy cows or the CSP other-cattle remainder', () => {
   const expected = sorted(['by-2014-h31-2015', 'by-2014-f31-2015', 'by-2023-g31', 'by-2023-d31']);
-  assert.deepEqual(ids(animalRows(['water_buffalo'])), expected);
+  // MV 6.3.10 explicitly names water buffalo, with conditional inheritance
+  // through 6.6.1. These source mentions are searchable independently of the
+  // narrower set of explicitly proposed CAPRI BUFF classifications.
+  const expectedMentions = sorted([...expected, 'mv-2023-dgl-6-3-2026', 'mv-2023-dgl-6-6-2026']);
+  assert.deepEqual(ids(animalRows(['water_buffalo'])), expectedMentions);
   assert.deepEqual(ids(classRows('capri', 'BUFF')), expected);
   for(const mid of ['by-2007-g31-2012','by-2007-g32-2012','by-2014-b60-2018']){
     assert.ok(!model.classificationCodes(measure(mid),'jrc_csp').includes('OCAT'),mid+' does not specify the non-dairy remainder');

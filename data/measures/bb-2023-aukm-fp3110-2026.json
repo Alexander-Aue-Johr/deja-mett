@@ -1,0 +1,229 @@
+{
+  "id": "bb-2023-aukm-fp3110-2026",
+  "version": "0.10",
+  "region": "BB",
+  "period_id": "p2023",
+  "edition": "Richtlinie 31.03.2026; Antragsbroschüre Stand 24.02.2026",
+  "program": "AUKM Biodiversität, Ökolandbau und Bodenschutz – Teil II A–E",
+  "code": "FP 3110",
+  "title": "Naturschutzorientierte Grünlandbewirtschaftung",
+  "family_id": "bb-aukm-fp3110",
+  "summary": "Naturschutzorientierte Grünlandbewirtschaftung mit den in Teil II A der Richtlinie geregelten Fördergegenständen, Varianten und gesonderten Bedingungen.",
+  "payments": [
+    {
+      "id": "pay-bb-3110-base-2026",
+      "label": "Grundförderung 3111",
+      "amount": 165,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "source_refs": [
+        "a-bb-2026-3238a5923d59f619b2"
+      ],
+      "conditions": "Nur Grundförderung II A 2 / 3111 zusammen mit mindestens einer zulässigen Zusatzförderung."
+    },
+    {
+      "id": "pay-bb-3110-z1-2026",
+      "label": "Zusatzförderung 1 / 3111A",
+      "amount": 49,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-bb-2026-fd511d7dcb2802d44e"
+      ],
+      "conditions": "Nur Zusatzförderung 1 (II A 2.1.1), zusätzlich zu zulässiger Grundförderung; kein Addieren unzulässiger Zusätze."
+    },
+    {
+      "id": "pay-bb-3110-z2-2026",
+      "label": "Zusatzförderung 2 / 3111B",
+      "amount": 130,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-bb-2026-115fb8cf5056d6b9ca"
+      ],
+      "conditions": "Nur Zusatzförderung 2 (II A 2.1.2), zusätzlich zu zulässiger Grundförderung."
+    },
+    {
+      "id": "pay-bb-3110-z3-2026",
+      "label": "Zusatzförderung 3 / 3111C",
+      "amount": 146,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-bb-2026-a7ec8dbc63d0f24f05"
+      ],
+      "conditions": "Nur Zusatzförderung 3 (II A 2.1.3), zusätzlich zu zulässiger Grundförderung."
+    },
+    {
+      "id": "pay-bb-3110-z4-2026",
+      "label": "Zusatzförderung 4 / 3112",
+      "amount": 97,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-bb-2026-6af78b672c97b30317"
+      ],
+      "conditions": "Nur Zusatzförderung 4 (II A 2.2.1), zusätzlich zu zulässiger Grundförderung."
+    },
+    {
+      "id": "pay-bb-3110-z5-2026",
+      "label": "Zusatzförderung 5 / 3113",
+      "amount": 104,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-bb-2026-eef2eb3b9140e902a4"
+      ],
+      "conditions": "Nur Zusatzförderung 5 (II A 2.2.2), zusätzlich zu zulässiger Grundförderung."
+    },
+    {
+      "id": "pay-bb-3110-z6-2026",
+      "label": "Zusatzförderung 6 / 3114",
+      "amount": 111,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-bb-2026-825ed674fad94fdd16"
+      ],
+      "conditions": "Nur Zusatzförderung 6 (II A 2.2.3), zusätzlich zu zulässiger Grundförderung."
+    },
+    {
+      "id": "pay-bb-3110-z7-2026",
+      "label": "Zusatzförderung 7 / 3115",
+      "amount": 40,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-bb-2026-83e01d363a5e6a6937"
+      ],
+      "conditions": "Nur Zusatzförderung 7 (II A 2.3.1), zusätzlich zu zulässiger Grundförderung."
+    },
+    {
+      "id": "pay-bb-3110-z8-2026",
+      "label": "Zusatzförderung 8 / 3116",
+      "amount": 59,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-bb-2026-e0b296d1e322d0cf49"
+      ],
+      "conditions": "Nur Zusatzförderung 8 (II A 2.3.2), zusätzlich zu zulässiger Grundförderung."
+    }
+  ],
+  "requirement_ids": [
+    "req-bb-all-rechtsgrundlagen-2026",
+    "req-bb-all-ermessen-2026",
+    "req-bb-all-revision-2026",
+    "req-bb-all-eligible-area-2026",
+    "req-bb-all-excluded-area-2026",
+    "req-bb-all-combinations-2026",
+    "req-bb-all-commitment-duration-2026",
+    "req-bb-all-plot-records-2026",
+    "req-bb-all-funding-type-2026",
+    "req-bb-all-convert-commitment-2026",
+    "req-bb-all-adapt-commitment-2026",
+    "req-bb-all-extend-area-2026",
+    "req-bb-all-transfer-commitment-2026",
+    "req-bb-all-land-reorganisation-2026",
+    "req-bb-all-changes-notification-2026",
+    "req-bb-all-baseline-laws-2026",
+    "req-bb-3110-baseline-links-2026",
+    "req-bb-all-force-majeure-2026",
+    "req-bb-all-audit-rights-2026",
+    "req-bb-abc-nature-advice-2026",
+    "req-bb-all-applications-2026",
+    "req-bb-all-payment-date-2026-2026",
+    "req-bb-all-disposal-right-2026",
+    "req-bb-all-award-procedure-2026",
+    "req-bb-all-payment-after-checks-2026",
+    "req-bb-all-utilisation-proof-2026",
+    "req-bb-all-procedure-laws-2026",
+    "req-bb-all-reductions-2026",
+    "req-bb-all-sanctions-matrix-2026",
+    "req-bb-all-validity-2026",
+    "req-bb-all-cooperative-exclusion-2026",
+    "req-bb-all-rgv-table-2026",
+    "req-bb-3110-purpose-2026",
+    "req-bb-3110-funding-structure-2026",
+    "req-bb-3110-zusatz-1-bis-3-2026",
+    "req-bb-3110-zusatz-4-bis-6-2026",
+    "req-bb-3110-zusatz-7-bis-8-2026",
+    "req-bb-3110-compatible-foundations-2026",
+    "req-bb-3110-eligibility-2026",
+    "req-bb-3110-nature-confirmation-2026",
+    "req-bb-3110-habitat-masks-2026",
+    "req-bb-3110-obligations-2026",
+    "req-bb-3110-payment-base-2026",
+    "req-bb-3110-payment-z1-2026",
+    "req-bb-3110-payment-z2-2026",
+    "req-bb-3110-payment-z3-2026",
+    "req-bb-3110-payment-z4-2026",
+    "req-bb-3110-payment-z5-2026",
+    "req-bb-3110-payment-z6-2026",
+    "req-bb-3110-payment-z7-2026",
+    "req-bb-3110-payment-z8-2026",
+    "req-bb-3110-annual-use-2026",
+    "req-bb-3110-sward-2026",
+    "req-bb-3110-care-date-2026",
+    "req-bb-3110-pesticides-2026",
+    "req-bb-3110-stocking-2026",
+    "req-bb-3110-nest-protection-2026",
+    "req-bb-3110-management-plans-2026",
+    "req-bb-3110-use-pause-exception-2026",
+    "req-bb-3110-section-mowing-2026",
+    "req-bb-3110-section-mowing-detail-2026",
+    "req-bb-3110-bindings-and-pdf-combinations-2026",
+    "req-bb-3110-overlap-2026-2026",
+    "req-bb-all-beneficiary-definition-2026",
+    "req-bb-all-late-application-conflict-2026"
+  ],
+  "source_documents": [
+    "doc-supp-bb-aukm-biodiversitaet-2026",
+    "doc-supp-bb-agrarfoerderantrag-2026"
+  ],
+  "title_source_refs": [
+    "a-bb-2026-e17f4653dd354b7235"
+  ],
+  "code_source_refs": [
+    "a-bb-2026-e17f4653dd354b7235"
+  ],
+  "summary_source_refs": [
+    "a-bb-2026-e17f4653dd354b7235"
+  ],
+  "status": "recorded",
+  "record_scope": "measure",
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Teilbestand Brandenburg: fünf Förderprogramme (Teil II A–E). Zusatzförderungen und Bindungsvarianten bleiben innerhalb ihres Programms. Berlin wird trotz teilweise gemeinsamer Quelle nicht als zusätzlicher Landesbestand dupliziert.",
+    "Die Rechtsfassung und ihre konkreten Quellenabschnitte werden dokumentiert. Der Import bestätigt weder einen offenen Neueinstieg ab 2027 noch eine individuelle Flächenförderfähigkeit.",
+    "Strukturierte Kernfakten, bedingte Varianten, Zahlungen und Ausnahmen sind quellennah erfasst. Weitere Verwaltungsvorschriften, externe Kulissen und die vollständige XLSX-Kombinationsmatrix sind keine ausführbare Förderentscheidung. Klassifikationen sind Vorschläge ohne menschliche Freigabe.",
+    "Grundförderung 165 EUR/ha/Jahr nur mit zulässigem Zusatz. Zusatzförderungen 1–3 und 4–6 sind nicht miteinander kombinierbar. Terminabweichungen erfordern die im Original geregelte Behördenentscheidung; 0,3 RGV/ha Betriebsdauergrünland gelten nur Zusatz 2/3. Vollständige Kombinationstabelle bleibt externe Grenze."
+  ]
+}

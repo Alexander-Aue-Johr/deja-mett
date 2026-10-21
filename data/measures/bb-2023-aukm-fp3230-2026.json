@@ -1,0 +1,95 @@
+{
+  "id": "bb-2023-aukm-fp3230-2026",
+  "version": "0.10",
+  "region": "BB",
+  "period_id": "p2023",
+  "edition": "Richtlinie 31.03.2026; Antragsbroschüre Stand 24.02.2026",
+  "program": "AUKM Biodiversität, Ökolandbau und Bodenschutz – Teil II A–E",
+  "code": "FP 3230",
+  "title": "Anbau großkörniger Leguminosen",
+  "family_id": "bb-aukm-fp3230",
+  "summary": "Anbau großkörniger Leguminosen mit den in Teil II E der Richtlinie geregelten Fördergegenständen, Varianten und gesonderten Bedingungen.",
+  "payments": [
+    {
+      "id": "pay-bb-3230-base-2026",
+      "label": "Anbau großkörniger Leguminosen",
+      "amount": 85,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "source_refs": [
+        "a-bb-2026-adf182143443386544"
+      ],
+      "conditions": "Nur förderfähige konventionell bewirtschaftete Ackerfläche mit zulässigem Leguminosen-NC und erfüllten Verpflichtungen. Kombination mit ÖR 6 ist nach Quelle möglich; keine automatische Addition eines unbekannten ÖR-Satzes."
+    }
+  ],
+  "requirement_ids": [
+    "req-bb-all-rechtsgrundlagen-2026",
+    "req-bb-all-ermessen-2026",
+    "req-bb-all-revision-2026",
+    "req-bb-all-eligible-area-2026",
+    "req-bb-all-excluded-area-2026",
+    "req-bb-all-combinations-2026",
+    "req-bb-all-commitment-duration-2026",
+    "req-bb-all-plot-records-2026",
+    "req-bb-all-funding-type-2026",
+    "req-bb-all-convert-commitment-2026",
+    "req-bb-all-adapt-commitment-2026",
+    "req-bb-all-extend-area-2026",
+    "req-bb-all-transfer-commitment-2026",
+    "req-bb-all-land-reorganisation-2026",
+    "req-bb-all-changes-notification-2026",
+    "req-bb-all-baseline-laws-2026",
+    "req-bb-3230-baseline-links-2026",
+    "req-bb-all-force-majeure-2026",
+    "req-bb-all-audit-rights-2026",
+    "req-bb-all-applications-2026",
+    "req-bb-all-payment-date-2026-2026",
+    "req-bb-all-disposal-right-2026",
+    "req-bb-all-award-procedure-2026",
+    "req-bb-all-payment-after-checks-2026",
+    "req-bb-all-utilisation-proof-2026",
+    "req-bb-all-procedure-laws-2026",
+    "req-bb-all-reductions-2026",
+    "req-bb-all-sanctions-matrix-2026",
+    "req-bb-all-validity-2026",
+    "req-bb-all-cooperative-exclusion-2026",
+    "req-bb-3230-purpose-2026",
+    "req-bb-3230-eligibility-2026",
+    "req-bb-3230-crops-2026",
+    "req-bb-3230-mixture-2026",
+    "req-bb-3230-payment-2026",
+    "req-bb-3230-harvest-2026",
+    "req-bb-3230-pesticides-2026",
+    "req-bb-3230-non-n-minerals-2026",
+    "req-bb-3230-establishment-n-2026",
+    "req-bb-3230-binding-or2-2026",
+    "req-bb-all-beneficiary-definition-2026",
+    "req-bb-3230-nc213-edition-conflict-2026",
+    "req-bb-all-late-application-conflict-2026"
+  ],
+  "source_documents": [
+    "doc-supp-bb-aukm-biodiversitaet-2026",
+    "doc-supp-bb-agrarfoerderantrag-2026"
+  ],
+  "title_source_refs": [
+    "a-bb-2026-cd93a637d0f1098594"
+  ],
+  "code_source_refs": [
+    "a-bb-2026-cd93a637d0f1098594"
+  ],
+  "summary_source_refs": [
+    "a-bb-2026-cd93a637d0f1098594"
+  ],
+  "status": "recorded",
+  "record_scope": "measure",
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Teilbestand Brandenburg: fünf Förderprogramme (Teil II A–E). Zusatzförderungen und Bindungsvarianten bleiben innerhalb ihres Programms. Berlin wird trotz teilweise gemeinsamer Quelle nicht als zusätzlicher Landesbestand dupliziert.",
+    "Die Rechtsfassung und ihre konkreten Quellenabschnitte werden dokumentiert. Der Import bestätigt weder einen offenen Neueinstieg ab 2027 noch eine individuelle Flächenförderfähigkeit.",
+    "Strukturierte Kernfakten, bedingte Varianten, Zahlungen und Ausnahmen sind quellennah erfasst. Weitere Verwaltungsvorschriften, externe Kulissen und die vollständige XLSX-Kombinationsmatrix sind keine ausführbare Förderentscheidung. Klassifikationen sind Vorschläge ohne menschliche Freigabe.",
+    "Die zwölf Nutzungscodes der Richtlinie sind als Wahlmenge erfasst. Die ältere Broschüre nennt zusätzlich NC 213, dessen Förderfähigkeit offen bleibt. Der 60-%-Wert ist ein Gewichtsanteil in der Aussaatmischung ausschließlich bei NC 250; 30 kg N/ha/Jahr sind nur zur Bestandsetablierung erlaubt."
+  ]
+}

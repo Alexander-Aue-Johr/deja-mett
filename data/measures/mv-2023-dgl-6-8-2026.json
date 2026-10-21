@@ -1,0 +1,131 @@
+{
+  "id": "mv-2023-dgl-6-8-2026",
+  "version": "0.10",
+  "region": "MV",
+  "period_id": "p2023",
+  "edition": "Richtlinie 14.12.2023, AmtsBl. M-V 2024 S. 79, ber. S. 202; ergänzende StALU-Hinweise 22.–24.04.2026; Quellenabruf 21.10.2026",
+  "program": "Extensive und naturschutzgerechte Dauergrünlandbewirtschaftung (StALU 2026: FP 525 / FP 526; Verpflichtungsnummer 6.8)",
+  "code": "6.8",
+  "title": "Renaturierungsgrünland",
+  "family_id": "mv-dgl-6-8",
+  "summary": "Renaturierungsgrünland: nummerierte Verpflichtungsvariante der MV-Grünlandrichtlinie mit eigenen Bewirtschaftungsauflagen und bedingten Zuschlägen.",
+  "payments": [
+    {
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "id": "pay-mv-2023-dgl-6-8-2026-base",
+      "label": "Grundbetrag nach 5.2 für Variante 6.8",
+      "amount": 430,
+      "kind": "base",
+      "source_refs": [
+        "a-mv-355970efbb89bc51c0",
+        "a-mv-78f8bf19e7829b59be"
+      ],
+      "conditions": "Jährlich bei Erfüllung der Variante 6.8 und allgemeinen Fördervoraussetzungen. Abzüge nach 5.3–5.5 gesondert beachten: 30 €/ha bei Ökoteilnahme bzw. qualifizierter Schutzgebietslage; Natura-2000-Ausnahme für Schutzgebietsabzug und kein doppelter Öko-/Schutzgebietsabzug. Kombinationstabellen fehlen in dieser Originaldatei."
+    },
+    {
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "id": "pay-mv-2023-dgl-6-8-2026-inselzuschlag",
+      "label": "Zusatz für Insellage/schwer erreichbare Fläche",
+      "amount": 80,
+      "kind": "addon",
+      "source_refs": [
+        "a-mv-355970efbb89bc51c0",
+        "a-mv-78f8bf19e7829b59be",
+        "a-mv-0e2af9fed182c1fb66",
+        "a-mv-fd05faaa9b1e8cfeab",
+        "a-mv-012e121c7e256011b9"
+      ],
+      "conditions": "Nur bei nachgewiesener lagebedingter Bewirtschaftungserschwernis nach 6.9; zusätzlich zum Grundbetrag. Keine pauschale Zulage für alle Parzellen."
+    },
+    {
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "id": "pay-mv-2023-dgl-6-8-2026-praedatorenzuschlag",
+      "label": "Zusatz für Prädatorenschutz",
+      "amount": 50,
+      "kind": "addon",
+      "source_refs": [
+        "a-mv-355970efbb89bc51c0",
+        "a-mv-78f8bf19e7829b59be",
+        "a-mv-9bc77de04e6a33ab16",
+        "a-mv-df199082de5a0b1d6a",
+        "a-mv-14bac51b4ac39df76b",
+        "a-mv-883a94f0515fa24c83",
+        "a-mv-4d114df5ba26ae7c5c",
+        "a-mv-15e44e54dc4e33ecc3"
+      ],
+      "conditions": "Nur bei Verpflichtung gegenüber Naturschutzfachbehörde, tatsächlicher Durchführung einer Schutzmaßnahme nach 6.10.2, Antrag mit Parzellenbestätigung und behördlichem Nachweis nach Verpflichtungsjahr. Zusätzlich zum Grundbetrag; keine pauschale Zulage."
+    }
+  ],
+  "requirement_ids": [
+    "req-mv-dgl-6-8-gegenstand-2026",
+    "req-mv-dgl-6-8-1-2026",
+    "req-mv-dgl-6-8-2-2026",
+    "req-mv-dgl-6-8-3-2026",
+    "req-mv-dgl-6-8-4-2026",
+    "req-mv-dgl-6-8-5-2026",
+    "req-mv-dgl-6-8-6-2026",
+    "req-mv-dgl-6-8-7-2026",
+    "req-mv-dgl-rechtsrahmen-2026",
+    "req-mv-dgl-empfaenger-2026",
+    "req-mv-dgl-flaechenvoraussetzungen-2026",
+    "req-mv-dgl-vorzeitiger-beginn-2026",
+    "req-mv-dgl-foerderart-2026",
+    "req-mv-dgl-grundzahlungen-2026",
+    "req-mv-dgl-abzuege-2026",
+    "req-mv-dgl-zahlungsbasis-2026",
+    "req-mv-dgl-kombinationen-2026",
+    "req-mv-dgl-bagatelle-2026",
+    "req-mv-dgl-laufzeit-2026",
+    "req-mv-dgl-inselzuschlag-2026",
+    "req-mv-dgl-praedatorenzuschlag-2026",
+    "req-mv-dgl-flaechentausch-2026",
+    "req-mv-dgl-tagebuecher-2026",
+    "req-mv-dgl-kulissenwechsel-2026",
+    "req-mv-dgl-konditionalitaet-2026",
+    "req-mv-dgl-erweiterung-2026",
+    "req-mv-dgl-uebertragung-2026",
+    "req-mv-dgl-hoehere-gewalt-2026",
+    "req-mv-dgl-anpassung-2026",
+    "req-mv-dgl-antrag-2026",
+    "req-mv-dgl-auszahlung-2026",
+    "req-mv-dgl-zahlungsnachweise-2026",
+    "req-mv-dgl-verwendungsnachweis-2026",
+    "req-mv-dgl-kontrollen-2026",
+    "req-mv-dgl-sanktionen-2026",
+    "req-mv-dgl-2026-programmkontext-2026",
+    "req-mv-dgl-2026-ausnahmeantrag-2026",
+    "req-mv-dgl-2026-ausnahmeunterlagen-2026",
+    "req-mv-dgl-2026-tagebuecher-2026"
+  ],
+  "source_documents": [
+    "doc-supp-mv-dgl-richtlinie-2023",
+    "doc-supp-mv-agrarantrag-praesentation-2026"
+  ],
+  "title_source_refs": [
+    "a-mv-49fd684287e10ccc0f"
+  ],
+  "code_source_refs": [
+    "a-mv-49fd684287e10ccc0f"
+  ],
+  "summary_source_refs": [
+    "a-mv-49fd684287e10ccc0f"
+  ],
+  "status": "recorded",
+  "record_scope": "measure",
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Sieben tatsächlich nummerierte Verpflichtungsvarianten 6.2–6.8; Zuschläge 6.9 und 6.10 bleiben Zahlungsoptionen innerhalb der Varianten.",
+    "Die bereitgestellte 25-seitige Richtlinienfassung ist berichtigt, enthält jedoch die Kombinationstabellen der Anlagen 1/2 nicht. Externe Merkblätter, Förderkulissen, individuelle Bewilligungen und Sanktionserlass sind offene Abhängigkeiten.",
+    "Die Fünfjahreslaufzeit folgt der dokumentierten Grünlandrichtlinie. Laufzeitverkürzungen anderer MV-Programme (insbesondere Ökolandbau) werden nicht übertragen. Kein Nachweis einer aktuell offenen Neuantragsrunde.",
+    "Pflicht, Erlaubnis, Ausnahme und alternative Bewirtschaftung sind getrennt. Sachverhalte bleiben ohne menschliche Prüfung; keine vollständige rechtliche Förderentscheidung."
+  ]
+}

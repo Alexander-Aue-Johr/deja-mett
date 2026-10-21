@@ -1,0 +1,84 @@
+{
+  "id": "st-2023-msul-ms12-2027",
+  "version": "0.10",
+  "region": "ST",
+  "period_id": "p2023",
+  "edition": "Antragsverfahren für Beginn 01.01.2027; Fachmerkblatt 20.02.2026; Kombinationen ab 2026",
+  "program": "Markt- und standortangepasste sowie umweltgerechte Landbewirtschaftung (MSUL), FP 8103",
+  "code": "MS12",
+  "title": "Beweidung durch Schafe, Ziegen oder Schafe und Ziegen",
+  "family_id": "st-msul-ms12",
+  "summary": "Beweidung durch Schafe, Ziegen oder Schafe und Ziegen. 2027 nur Erweiterung einer bestehenden Verpflichtung.",
+  "payments": [
+    {
+      "id": "pay-st-msul-ms12-2027",
+      "label": "Beweidung durch Schafe, Ziegen oder Schafe und Ziegen – Prämiensatz laut Merkblatt",
+      "amount": 145,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "not_specified_in_rate_table",
+      "kind": "base",
+      "source_refs": [
+        "a-st-msul-04ba872b74a383f8e2"
+      ],
+      "conditions": "Nur bewilligte, förderfähige Dauergrünlandfläche mit sämtlichen gemeinsamen und codespezifischen Verpflichtungen. ÖR1d: keine MSUL-Zahlung auf derselben Fläche; ÖR3: keine Agroforst-NNF. Mit Ökolandbau-Grünland keine kombinierte MSUL-Grünlandförderung; Ökoförderung laut Kombitabelle höher. Die Prämienspalte benennt EUR/ha ohne ausdrücklichen Jahreszusatz; keine automatische Multiplikation mit Laufzeit oder Kombination mit anderen Förderungen."
+    }
+  ],
+  "requirement_ids": [
+    "req-st-msul-freiwilligkeit-2027",
+    "req-st-msul-doppelfoerderung-2027",
+    "req-st-msul-ermessen-2027",
+    "req-st-msul-empfaenger-landwirte-2027",
+    "req-st-msul-flaechenausschluesse-2027",
+    "req-st-msul-aenderungsanzeige-2027",
+    "req-st-msul-hoehere-gewalt-2027",
+    "req-st-msul-schlagkartei-2027",
+    "req-st-msul-weidetagebuch-2027",
+    "req-st-msul-nachweisfolgen-2027",
+    "req-st-msul-kontrollen-2027",
+    "req-st-msul-antragsunterlagen-2027",
+    "req-st-msul-rechtsgrundlage-und-zeitrahmen-2027",
+    "req-st-msul-dgl-gemeinsame-bewirtschaftung-2027",
+    "req-st-msul-dauergruenland-definition-2027",
+    "req-st-msul-pfluegen-definition-2027",
+    "req-st-msul-ms12-bewirtschaftung-2027",
+    "req-st-msul-mulchen-keine-nutzung-2027",
+    "req-st-msul-dgl-wasserrand-und-nutzcodes-2027",
+    "req-st-msul-dgl-flachennachweis-2027",
+    "req-st-msul-dgl-antragsart-2027",
+    "req-st-msul-dgl-auswahl-2027",
+    "req-st-msul-dgl-kulissenmatrix-2027",
+    "req-st-msul-dgl-schutzgebietsaenderung-2027",
+    "req-st-msul-dgl-kombinationen-2027",
+    "req-st-msul-dgl-oeko-ausschluss-2027",
+    "req-st-msul-antragszeitraum-2027-2027",
+    "req-st-msul-bindungskatalog-quellenkontext-2027"
+  ],
+  "source_documents": [
+    "doc-supp-st-msul-dgl-2027",
+    "doc-supp-st-msul-general-2027",
+    "doc-supp-st-msul-kombi-2027",
+    "doc-supp-st-msul-codes-2027",
+    "doc-supp-st-msul-termine-2027"
+  ],
+  "title_source_refs": [
+    "a-st-msul-04ba872b74a383f8e2"
+  ],
+  "code_source_refs": [
+    "a-st-msul-04ba872b74a383f8e2"
+  ],
+  "summary_source_refs": [
+    "a-st-msul-04ba872b74a383f8e2"
+  ],
+  "status": "recorded",
+  "record_scope": "measure",
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Teilbestand Sachsen-Anhalt: acht tatsächliche MSUL-Bindungscodes. Keine landesweite Vollabdeckung, keine separaten Datensätze für Blühsplitterflächen oder externe Kombinationsprogramme.",
+    "Amtliche Fachmerkblätter sind ausdrücklich Zusammenfassungen der verbindlichen Richtlinie. Gültiger Richtlinienvolltext war über das öffentliche Landesrechtsportal nicht vollständig abrufbar; kein Entwurf wird als verbindliche Fassung verwendet.",
+    "Gedruckte Fassungsdaten und 2027-Verpflichtungsbeginn maßgeblich; Dateinamen ST26 und die teilweise missverständlichen ELAISA-Linktitel sind keine Fassungsbelege. Einreichungsfrist 15.05.2026 bereits abgelaufen; keine Behauptung einer aktuell offenen Antragsrunde.",
+    "Kernfakten und Bedingungen formalisiert; Farbtabellen zusätzlich visuell geprüft. Genehmigungen, Kulissen, abweichende Einzelfallentscheidungen und Detailrecht bleiben prüfpflichtig. Alle Klassifikationen maschinell vorgeschlagen, human:not_reviewed.",
+    "Prämienspalte nennt EUR/ha bzw. EUR/Baum ohne ausdrückliches pro Jahr. Periodizität daher nicht aus Tabellenbetrag erfunden; Zahlungsanträge und gesamter Verpflichtungszeitraum sind getrennte Größen."
+  ]
+}

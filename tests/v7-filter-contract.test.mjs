@@ -78,8 +78,11 @@ test('Nonsemantic filters remain outside the ODER expression', () => {
   assert.deepEqual(filteredIds(rows, [{context: '@exact:Alpha'}, {context: '@exact:Beta', connector: 'or'}], {region: 'BY'}), ['by-a']);
 });
 
-test('Canonical animal aliases yield one Wasserbüffel option and the same four real measures', () => {
-  const expected = ['by-2014-f31-2015', 'by-2014-h31-2015', 'by-2023-d31', 'by-2023-g31'];
+test('Canonical animal aliases yield one Wasserbüffel option and the same source-backed measures', () => {
+  // MV 6.3.10 explicitly permits cattle including water buffalo; 6.6.1
+  // inherits this permission only when the 6.3 management branch is chosen.
+  const expected = ['by-2014-f31-2015', 'by-2014-h31-2015', 'by-2023-d31', 'by-2023-g31',
+    'mv-2023-dgl-6-3-2026', 'mv-2023-dgl-6-6-2026'];
   for (const animal of ['buffalo', 'water_buffalo', 'Wasserbüffel']) {
     assert.deepEqual(filteredIds(live, [{animal}]), expected, animal);
   }

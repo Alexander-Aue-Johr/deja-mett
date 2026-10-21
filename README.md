@@ -42,11 +42,37 @@ und Rastplätze für wandernde Vogelarten. Grundlage sind die Kurzinfos vom
 11.03.2026 und die jeweils zugeordneten Richtlinien.
 [Schleswig-Holstein: Vertragsnaturschutz](docs/SCHLESWIG_HOLSTEIN_VNS_2026.md).
 
-Die drei Ergänzungen bringen **73 zusätzliche Datensätze**; insgesamt sind
-**619 Maßnahmenfassungen aus sieben Bundesländern** durchsuchbar. Die fünf
-bereits vorhandenen Platzhalter bleiben außerhalb der Suche. Auswahl,
-Erfassungsgrenzen und gemeinsame Prüfungen stehen im
-[Erweiterungsbericht](docs/BUNDESLAENDER_ERWEITERUNG_2026.md).
+Die erste Ergänzungsrunde brachte **73 zusätzliche Datensätze**. Ihre Auswahl,
+Erfassungsgrenzen und Prüfungen stehen im
+[ersten Erweiterungsbericht](docs/BUNDESLAENDER_ERWEITERUNG_2026.md).
+
+Brandenburg ist in der zweiten Runde mit **fünf Förderprogrammen der AUKM-Richtlinie
+vom 31.03.2026** ergänzt: naturschutzorientierte Grünlandbewirtschaftung, Beweidung
+und Ackernutzung, Streuobstpflege sowie großkörnige Leguminosen. Varianten und
+Zuschläge bleiben innerhalb ihres Förderprogramms. Die gemeinsam geltenden
+Unterlagen begründen keinen zusätzlich angelegten Berliner Bestand.
+[Brandenburg: AUKM 2026](docs/BRANDENBURG_AUKM_2026.md).
+
+Sachsen-Anhalt ist mit **acht MSUL-Bindungscodes für den Verpflichtungsbeginn 2027**
+ergänzt: MS10–MS14, MS20, MS21 und MS30. Die amtlichen Merkblätter von 2026
+unterscheiden neue Blühverpflichtungen von den ausschließlich angebotenen
+Erweiterungen für Grünland und Obstbestände. Die dokumentierte Antragsfrist für
+den Verpflichtungsbeginn 01.01.2027 ist bereits abgelaufen.
+[Sachsen-Anhalt: MSUL 2027](docs/SACHSEN_ANHALT_MSUL_2027.md).
+
+Mecklenburg-Vorpommern ist mit **sieben Verpflichtungsvarianten der extensiven und
+naturschutzgerechten Dauergrünlandbewirtschaftung** ergänzt. Grundlage sind die
+Richtlinie vom 14.12.2023 mit dokumentierter Berichtigung und amtliche Hinweise
+zum Agrarantragsverfahren 2026. Die zwei Zuschläge, bedingte Prämienabzüge und
+alternativen Bewirtschaftungsformen bleiben gesondert nachvollziehbar.
+[Mecklenburg-Vorpommern: Dauergrünland](docs/MECKLENBURG_VORPOMMERN_DGL_2026.md).
+
+Die zweite Runde ergänzt **20 Datensätze**. Insgesamt sind damit **639
+Maßnahmenfassungen aus zehn Bundesländern** durchsuchbar. Die fünf bereits
+vorhandenen Platzhalter bleiben außerhalb der Suche. Alle neuen Landesbestände
+sind ausdrücklich begrenzte Teilbestände; die strukturierte Erfassung und
+Klassifikation bedeuten keine vollständige Prüfung der Förderfähigkeit.
+[Zweiter Erweiterungsbericht](docs/BUNDESLAENDER_ERWEITERUNG_RUNDE2_2026.md).
 
 ## Starten
 

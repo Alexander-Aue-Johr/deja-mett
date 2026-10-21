@@ -1,0 +1,199 @@
+{
+  "id": "bb-2023-aukm-fp3210-2026",
+  "version": "0.10",
+  "region": "BB",
+  "period_id": "p2023",
+  "edition": "Richtlinie 31.03.2026; Antragsbroschüre Stand 24.02.2026",
+  "program": "AUKM Biodiversität, Ökolandbau und Bodenschutz – Teil II A–E",
+  "code": "FP 3210",
+  "title": "Naturschutzorientierte Ackernutzung",
+  "family_id": "bb-aukm-fp3210",
+  "summary": "Naturschutzorientierte Ackernutzung mit den in Teil II C der Richtlinie geregelten Fördergegenständen, Varianten und gesonderten Bedingungen.",
+  "payments": [
+    {
+      "id": "pay-bb-3210-bird-island-2026",
+      "label": "II C 2.1 / 3211 Feldvogelinsel",
+      "amount": 305,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-bb-2026-ef6a456ddb39a4c3c6"
+      ],
+      "conditions": "Nur II C 2.1 / 3211 Feldvogelinsel. Jeweils passender Fördergegenstand; andere Variantensätze nicht addieren."
+    },
+    {
+      "id": "pay-bb-3210-light-field-2026",
+      "label": "II C 2.2 / 3213A oder 3213B Lichtacker",
+      "amount": 180,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-bb-2026-0512a9eadb269768c7"
+      ],
+      "conditions": "Nur II C 2.2 / 3213A oder 3213B Lichtacker. Jeweils passender Fördergegenstand; andere Variantensätze nicht addieren."
+    },
+    {
+      "id": "pay-bb-3210-temporary-grass-2026",
+      "label": "II C 2.3 / 3214 Ackerland als extensives Grünland",
+      "amount": 320,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-bb-2026-a275a19f03ebb7ef82"
+      ],
+      "conditions": "Nur II C 2.3 / 3214 Ackerland als extensives Grünland. Jeweils passender Fördergegenstand; andere Variantensätze nicht addieren."
+    },
+    {
+      "id": "pay-bb-3210-permanent-conversion-2026",
+      "label": "II C 2.4 / 3216 dauerhafte Umwandlung in extensives Dauergrünland",
+      "amount": 1600,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-bb-2026-f54f32988e99030f94"
+      ],
+      "conditions": "Nur II C 2.4 / 3216 dauerhafte Umwandlung in extensives Dauergrünland. Jeweils passender Fördergegenstand; andere Variantensätze nicht addieren."
+    },
+    {
+      "id": "pay-bb-3210-natura-base-2026",
+      "label": "II C 2.5 / 3215 extensive Natura 2000-Ackernutzung",
+      "amount": 170,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-bb-2026-68d9f70cb685a86a16"
+      ],
+      "conditions": "Nur II C 2.5 / 3215 extensive Natura 2000-Ackernutzung. Jeweils passender Fördergegenstand; andere Variantensätze nicht addieren."
+    },
+    {
+      "id": "pay-bb-3210-natura-addon-a-2026",
+      "label": "II C 2.5.1 / 3215A zusätzlicher Düngeverzicht",
+      "amount": 156,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-bb-2026-56a87112827e389d98"
+      ],
+      "conditions": "Nur II C 2.5.1 / 3215A zusätzlicher Düngeverzicht. Zusätzlich zu 3215, bei Erfüllung des zusätzlichen Fördergegenstands; keine Verdoppelung der Grundprämie."
+    },
+    {
+      "id": "pay-bb-3210-natura-addon-b-2026",
+      "label": "II C 2.5.2 / 3215B zusätzliche Verwendung alter Sorten",
+      "amount": 150,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-bb-2026-dbc606e7564f70b97d"
+      ],
+      "conditions": "Nur II C 2.5.2 / 3215B zusätzliche Verwendung alter Sorten. Zusätzlich zu 3215, bei Erfüllung des zusätzlichen Fördergegenstands; keine Verdoppelung der Grundprämie."
+    }
+  ],
+  "requirement_ids": [
+    "req-bb-all-rechtsgrundlagen-2026",
+    "req-bb-all-ermessen-2026",
+    "req-bb-all-revision-2026",
+    "req-bb-all-eligible-area-2026",
+    "req-bb-all-excluded-area-2026",
+    "req-bb-all-combinations-2026",
+    "req-bb-all-commitment-duration-2026",
+    "req-bb-all-plot-records-2026",
+    "req-bb-all-funding-type-2026",
+    "req-bb-all-convert-commitment-2026",
+    "req-bb-all-adapt-commitment-2026",
+    "req-bb-all-extend-area-2026",
+    "req-bb-all-transfer-commitment-2026",
+    "req-bb-all-land-reorganisation-2026",
+    "req-bb-all-changes-notification-2026",
+    "req-bb-all-baseline-laws-2026",
+    "req-bb-3210-baseline-links-2026",
+    "req-bb-all-force-majeure-2026",
+    "req-bb-all-audit-rights-2026",
+    "req-bb-abc-nature-advice-2026",
+    "req-bb-all-applications-2026",
+    "req-bb-all-payment-date-2026-2026",
+    "req-bb-all-disposal-right-2026",
+    "req-bb-all-award-procedure-2026",
+    "req-bb-all-payment-after-checks-2026",
+    "req-bb-all-utilisation-proof-2026",
+    "req-bb-all-procedure-laws-2026",
+    "req-bb-all-reductions-2026",
+    "req-bb-all-sanctions-matrix-2026",
+    "req-bb-all-validity-2026",
+    "req-bb-all-cooperative-exclusion-2026",
+    "req-bb-3210-purpose-2026",
+    "req-bb-3210-objects-2026",
+    "req-bb-3210-eligibility-2026",
+    "req-bb-3210-bird-island-geometry-2026",
+    "req-bb-3210-light-field-2026",
+    "req-bb-3210-temporary-grass-2026",
+    "req-bb-3210-permanent-conversion-2026",
+    "req-bb-3210-natura-management-2026",
+    "req-bb-3210-payment-bird-island-2026",
+    "req-bb-3210-payment-light-field-2026",
+    "req-bb-3210-payment-temporary-grass-2026",
+    "req-bb-3210-payment-permanent-conversion-2026",
+    "req-bb-3210-payment-natura-base-2026",
+    "req-bb-3210-payment-natura-addon-a-2026",
+    "req-bb-3210-payment-natura-addon-b-2026",
+    "req-bb-3210-bird-island-rest-2026",
+    "req-bb-3210-light-field-rest-2026",
+    "req-bb-3210-temporary-grass-annual-use-2026",
+    "req-bb-3210-temporary-grass-pesticides-2026",
+    "req-bb-3210-temporary-grass-minerals-2026",
+    "req-bb-3210-temporary-grass-land-status-2026",
+    "req-bb-3210-permanent-grass-annual-use-2026",
+    "req-bb-3210-permanent-grass-pesticides-2026",
+    "req-bb-3210-permanent-grass-minerals-2026",
+    "req-bb-3210-permanent-grass-land-status-2026",
+    "req-bb-3210-natura-pesticides-2026",
+    "req-bb-3210-application-bindings-2026",
+    "req-bb-3210-conversion-current-notes-2026",
+    "req-bb-all-beneficiary-definition-2026",
+    "req-bb-3210-conversion-edition-conflict-2026",
+    "req-bb-3210-conversion-sowing-conflict-2026",
+    "req-bb-all-late-application-conflict-2026"
+  ],
+  "source_documents": [
+    "doc-supp-bb-aukm-biodiversitaet-2026",
+    "doc-supp-bb-agrarfoerderantrag-2026"
+  ],
+  "title_source_refs": [
+    "a-bb-2026-952c59e4bd2335887b"
+  ],
+  "code_source_refs": [
+    "a-bb-2026-952c59e4bd2335887b"
+  ],
+  "summary_source_refs": [
+    "a-bb-2026-952c59e4bd2335887b"
+  ],
+  "status": "recorded",
+  "record_scope": "measure",
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Teilbestand Brandenburg: fünf Förderprogramme (Teil II A–E). Zusatzförderungen und Bindungsvarianten bleiben innerhalb ihres Programms. Berlin wird trotz teilweise gemeinsamer Quelle nicht als zusätzlicher Landesbestand dupliziert.",
+    "Die Rechtsfassung und ihre konkreten Quellenabschnitte werden dokumentiert. Der Import bestätigt weder einen offenen Neueinstieg ab 2027 noch eine individuelle Flächenförderfähigkeit.",
+    "Strukturierte Kernfakten, bedingte Varianten, Zahlungen und Ausnahmen sind quellennah erfasst. Weitere Verwaltungsvorschriften, externe Kulissen und die vollständige XLSX-Kombinationsmatrix sind keine ausführbare Förderentscheidung. Klassifikationen sind Vorschläge ohne menschliche Freigabe.",
+    "Feldvogelinsel, Lichtacker, temporäres Grünland, dauerhafte Umwandlung und Natura-2000-Acker bleiben Varianten eines Programms. Bei Bindung 3216 sind Kulisse, Bestätigungsvermerk und Ansaattermin aufgrund abweichender amtlicher Angaben ausdrücklich offen; der Kerndatensatz reicht dafür nicht als Förderentscheidung."
+  ]
+}
