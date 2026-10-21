@@ -104594,5 +104594,3331 @@
       "mode": "not_determined",
       "note": "Fußnote #1: SaBa-Flächen zählen nicht zur Bemessungsgrundlage von Vielfältige Kulturen im Ackerbau (VK). Kein Gesamtbetrag und keine Prämienaddition aus dieser Fußnote abgeleitet."
     }
+  },
+  {
+    "id": "rel-sl-ebdg-stob",
+    "from": "sl-2023-ebdg-2026",
+    "to": "sl-2023-stob-2026",
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "EBDG und StOb sind nach Matrix kombinierbar. EBDG betrifft die Grünlandfläche, StOb die Bäume auf dieser Fläche. Die unterschiedlichen Einheiten €/ha und €/Baum werden nicht numerisch addiert.",
+    "source_refs": [
+      "a-sl-0ae8a9853f38552e",
+      "a-sl-8ade2ad2ac0e0353",
+      "a-sl-543c00ece95256d3",
+      "a-sl-905126a8f63cf06c",
+      "a-sl-80fd1df03a014f83"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Nur die konkret dokumentierte Kombination. Kein automatisch summierter Gesamtzahlbetrag; eigene Fördervoraussetzungen, Bezugsgrößen und Spezialraten bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-ebdg-oeko",
+    "from": "sl-2023-ebdg-2026",
+    "to": "sl-2023-oeko-2026",
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "EBDG und Öko sind kombinierbar. Grundförderungen sowie Modul II erhalten angepasste EBDG-Sätze; Modul I ist in der Matrix mit eigener Prämie ausgewiesen. Bei zusätzlicher ÖR 4 gelten ausdrücklich festgelegte Dreifachsätze.",
+    "source_refs": [
+      "a-sl-0ae8a9853f38552e",
+      "a-sl-8ade2ad2ac0e0353",
+      "a-sl-543c00ece95256d3",
+      "a-sl-905126a8f63cf06c",
+      "a-sl-0c9d576a4480cc13",
+      "a-sl-a97375a9e023cff6",
+      "a-sl-0a070aabc8754fde"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Nur die konkret dokumentierte Kombination. Kein automatisch summierter Gesamtzahlbetrag; eigene Fördervoraussetzungen, Bezugsgrößen und Spezialraten bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-stob-oeko",
+    "from": "sl-2023-stob-2026",
+    "to": "sl-2023-oeko-2026",
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "StOb und Öko sind nach Matrix mit jeweils eigener, sachlich abgegrenzter Prämie kombinierbar. StOb fördert die Bäume, Öko die Fläche; kein einheitenloser Summenbetrag.",
+    "source_refs": [
+      "a-sl-0ae8a9853f38552e",
+      "a-sl-8ade2ad2ac0e0353",
+      "a-sl-14f2731ff6734b5b",
+      "a-sl-8aa9266c7457e04c",
+      "a-sl-80fd1df03a014f83"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Nur die konkret dokumentierte Kombination. Kein automatisch summierter Gesamtzahlbetrag; eigene Fördervoraussetzungen, Bezugsgrößen und Spezialraten bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-ebdg-oer4",
+    "from": "sl-2023-ebdg-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "EBDG und ÖR 4 sind gemäß SEPL-Matrix auf derselben Fläche kombinierbar. Bei ÖR 4 sind die jeweiligen Programm- und Variantenabzüge zu beachten; für EBDG mit zusätzlicher Öko-Förderung gelten besondere Dreifachsätze.",
+    "source_refs": [
+      "a-sl-0ae8a9853f38552e",
+      "a-sl-8ade2ad2ac0e0353",
+      "a-sl-1375ad22bdea364f",
+      "a-sl-dfcdc3fb5c095fa7",
+      "a-sl-7b4392cd1960ed0d"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Nur die konkret dokumentierte Kombination. Kein automatisch summierter Gesamtzahlbetrag; eigene Fördervoraussetzungen, Bezugsgrößen und Spezialraten bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 4",
+      "title": "Öko-Regelung 4",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-sl-ebdg-oer5",
+    "from": "sl-2023-ebdg-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "EBDG und ÖR 5 sind gemäß SEPL-Matrix auf derselben Fläche kombinierbar. Die eigenständigen Voraussetzungen dieser Öko-Regelung sind nicht vollständig erfasst.",
+    "source_refs": [
+      "a-sl-0ae8a9853f38552e",
+      "a-sl-8ade2ad2ac0e0353",
+      "a-sl-1375ad22bdea364f",
+      "a-sl-1a2e0c8c58bf3067",
+      "a-sl-7b4392cd1960ed0d"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Nur die konkret dokumentierte Kombination. Kein automatisch summierter Gesamtzahlbetrag; eigene Fördervoraussetzungen, Bezugsgrößen und Spezialraten bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 5",
+      "title": "Öko-Regelung 5",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-sl-ebdg-oer7",
+    "from": "sl-2023-ebdg-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "EBDG und ÖR 7 sind gemäß SEPL-Matrix auf derselben Fläche kombinierbar. Die eigenständigen Voraussetzungen dieser Öko-Regelung sind nicht vollständig erfasst.",
+    "source_refs": [
+      "a-sl-0ae8a9853f38552e",
+      "a-sl-8ade2ad2ac0e0353",
+      "a-sl-1375ad22bdea364f",
+      "a-sl-5328924f65160210",
+      "a-sl-7b4392cd1960ed0d"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Nur die konkret dokumentierte Kombination. Kein automatisch summierter Gesamtzahlbetrag; eigene Fördervoraussetzungen, Bezugsgrößen und Spezialraten bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 7",
+      "title": "Öko-Regelung 7",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-sl-stob-oer4",
+    "from": "sl-2023-stob-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "StOb und ÖR 4 sind gemäß SEPL-Matrix auf derselben Fläche kombinierbar. Bei ÖR 4 sind die jeweiligen Programm- und Variantenabzüge zu beachten; für EBDG mit zusätzlicher Öko-Förderung gelten besondere Dreifachsätze.",
+    "source_refs": [
+      "a-sl-0ae8a9853f38552e",
+      "a-sl-8ade2ad2ac0e0353",
+      "a-sl-1375ad22bdea364f",
+      "a-sl-dfcdc3fb5c095fa7",
+      "a-sl-7b4392cd1960ed0d"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Nur die konkret dokumentierte Kombination. Kein automatisch summierter Gesamtzahlbetrag; eigene Fördervoraussetzungen, Bezugsgrößen und Spezialraten bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 4",
+      "title": "Öko-Regelung 4",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-sl-stob-oer5",
+    "from": "sl-2023-stob-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "StOb und ÖR 5 sind gemäß SEPL-Matrix auf derselben Fläche kombinierbar. Die eigenständigen Voraussetzungen dieser Öko-Regelung sind nicht vollständig erfasst.",
+    "source_refs": [
+      "a-sl-0ae8a9853f38552e",
+      "a-sl-8ade2ad2ac0e0353",
+      "a-sl-1375ad22bdea364f",
+      "a-sl-1a2e0c8c58bf3067",
+      "a-sl-7b4392cd1960ed0d"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Nur die konkret dokumentierte Kombination. Kein automatisch summierter Gesamtzahlbetrag; eigene Fördervoraussetzungen, Bezugsgrößen und Spezialraten bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 5",
+      "title": "Öko-Regelung 5",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-sl-stob-oer7",
+    "from": "sl-2023-stob-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "StOb und ÖR 7 sind gemäß SEPL-Matrix auf derselben Fläche kombinierbar. Die eigenständigen Voraussetzungen dieser Öko-Regelung sind nicht vollständig erfasst.",
+    "source_refs": [
+      "a-sl-0ae8a9853f38552e",
+      "a-sl-8ade2ad2ac0e0353",
+      "a-sl-1375ad22bdea364f",
+      "a-sl-5328924f65160210",
+      "a-sl-7b4392cd1960ed0d"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Nur die konkret dokumentierte Kombination. Kein automatisch summierter Gesamtzahlbetrag; eigene Fördervoraussetzungen, Bezugsgrößen und Spezialraten bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 7",
+      "title": "Öko-Regelung 7",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-sl-oeko-oer4",
+    "from": "sl-2023-oeko-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "Öko und ÖR 4 sind gemäß SEPL-Matrix auf derselben Fläche kombinierbar. Bei ÖR 4 sind die jeweiligen Programm- und Variantenabzüge zu beachten; für EBDG mit zusätzlicher Öko-Förderung gelten besondere Dreifachsätze.",
+    "source_refs": [
+      "a-sl-0ae8a9853f38552e",
+      "a-sl-8ade2ad2ac0e0353",
+      "a-sl-1375ad22bdea364f",
+      "a-sl-dfcdc3fb5c095fa7",
+      "a-sl-7b4392cd1960ed0d"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Nur die konkret dokumentierte Kombination. Kein automatisch summierter Gesamtzahlbetrag; eigene Fördervoraussetzungen, Bezugsgrößen und Spezialraten bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 4",
+      "title": "Öko-Regelung 4",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-sl-oeko-oer5",
+    "from": "sl-2023-oeko-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "Öko und ÖR 5 sind gemäß SEPL-Matrix auf derselben Fläche kombinierbar. Die eigenständigen Voraussetzungen dieser Öko-Regelung sind nicht vollständig erfasst.",
+    "source_refs": [
+      "a-sl-0ae8a9853f38552e",
+      "a-sl-8ade2ad2ac0e0353",
+      "a-sl-1375ad22bdea364f",
+      "a-sl-1a2e0c8c58bf3067",
+      "a-sl-7b4392cd1960ed0d"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Nur die konkret dokumentierte Kombination. Kein automatisch summierter Gesamtzahlbetrag; eigene Fördervoraussetzungen, Bezugsgrößen und Spezialraten bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 5",
+      "title": "Öko-Regelung 5",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-sl-oeko-oer7",
+    "from": "sl-2023-oeko-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "Öko und ÖR 7 sind gemäß SEPL-Matrix auf derselben Fläche kombinierbar. Die eigenständigen Voraussetzungen dieser Öko-Regelung sind nicht vollständig erfasst.",
+    "source_refs": [
+      "a-sl-0ae8a9853f38552e",
+      "a-sl-8ade2ad2ac0e0353",
+      "a-sl-1375ad22bdea364f",
+      "a-sl-5328924f65160210",
+      "a-sl-7b4392cd1960ed0d"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Nur die konkret dokumentierte Kombination. Kein automatisch summierter Gesamtzahlbetrag; eigene Fördervoraussetzungen, Bezugsgrößen und Spezialraten bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 7",
+      "title": "Öko-Regelung 7",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-sl-ebdg-natura-ausschluss",
+    "from": "sl-2023-ebdg-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "EBDG ist auf demselben Schlag ausgeschlossen, wenn an EL-0301 teilgenommen wird oder wegen entsprechender gesetzlicher Bewirtschaftungsauflagen teilgenommen werden könnte. Andere Schläge desselben Betriebs sind dadurch nicht pauschal ausgeschlossen.",
+    "source_refs": [
+      "a-sl-6493ae0c9193e55a",
+      "a-sl-543c00ece95256d3",
+      "a-sl-95b4094099e0e938"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Nur die konkret dokumentierte Kombination. Kein automatisch summierter Gesamtzahlbetrag; eigene Fördervoraussetzungen, Bezugsgrößen und Spezialraten bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "EL-0301",
+      "title": "Bewirtschaftungsverpflichtungen zur Umsetzung von Natura 2000",
+      "program": "SEPL Saarland 2023–2027"
+    }
+  },
+  {
+    "id": "rel-th-kulap-r-sg-2023",
+    "from": "th-2023-kulap-r-2023",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-000ecf15f70d1e0b",
+      "a-th-888f8e55c4878650",
+      "a-th-matrix-kulap-r-sg",
+      "a-th-662471db33546c6b",
+      "a-th-c4e5361173673008"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "SG",
+      "title": "SG-Schlagteilung",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Raute mit allgemeiner Fußnote: Kombination auf derselben Fläche zulässig; gezahlt wird nur die höhere Zuwendung.",
+    "combination": {
+      "mode": "higher_only",
+      "note": "Keine Addition der beiden Zuwendungen. Die höhere Zuwendung ist gemäß Anlage 3 maßgeblich; kein unzitierter Betrag des externen Zielprogramms ergänzt."
+    }
+  },
+  {
+    "id": "rel-th-kulap-r-ra-2023",
+    "from": "th-2023-kulap-r-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-000ecf15f70d1e0b",
+      "a-th-eeee9cd52eb8a794",
+      "a-th-matrix-kulap-r-ra",
+      "a-th-5e8660c4491c8498"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "RA",
+      "title": "RA-Ackerrandstreifen",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-kulap-r-f1-2023",
+    "from": "th-2023-kulap-r-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-000ecf15f70d1e0b",
+      "a-th-2ff2674d7cf6cd10",
+      "a-th-matrix-kulap-r-f1",
+      "a-th-5e8660c4491c8498"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "F1",
+      "title": "F- Feldhamsterschutz F1 - Stoppelbrache",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-kulap-r-f2-2023",
+    "from": "th-2023-kulap-r-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-000ecf15f70d1e0b",
+      "a-th-c696ee5936a4d8da",
+      "a-th-matrix-kulap-r-f2",
+      "a-th-5e8660c4491c8498"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "F2",
+      "title": "F- Feldhamsterschutz F2- Feldhamsterparzelle",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-kulap-r-f3-2023",
+    "from": "th-2023-kulap-r-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-000ecf15f70d1e0b",
+      "a-th-d37a450110beabac",
+      "a-th-matrix-kulap-r-f3",
+      "a-th-5e8660c4491c8498"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "F3",
+      "title": "F- Feldhamsterschutz F3 Feldhamsterstreifen",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-kulap-r-e1-2023",
+    "from": "th-2023-kulap-r-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-000ecf15f70d1e0b",
+      "a-th-b0d0b563d303a498",
+      "a-th-matrix-kulap-r-e1",
+      "a-th-5e8660c4491c8498"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "E1",
+      "title": "E1- Erosionsschutz auf Einzelflächen",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-kulap-r-e2-2023",
+    "from": "th-2023-kulap-r-2023",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-000ecf15f70d1e0b",
+      "a-th-8a2e8fdfcb09baed",
+      "a-th-matrix-kulap-r-e2",
+      "a-th-662471db33546c6b",
+      "a-th-c4e5361173673008"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "E2",
+      "title": "E2-Erosionsschutz im Gesamtbetrieb",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Raute mit allgemeiner Fußnote: Kombination auf derselben Fläche zulässig; gezahlt wird nur die höhere Zuwendung.",
+    "combination": {
+      "mode": "higher_only",
+      "note": "Keine Addition der beiden Zuwendungen. Die höhere Zuwendung ist gemäß Anlage 3 maßgeblich; kein unzitierter Betrag des externen Zielprogramms ergänzt."
+    }
+  },
+  {
+    "id": "rel-th-kulap-r-u-2023",
+    "from": "th-2023-kulap-r-2023",
+    "to": "th-2023-kulap-u-2023",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-000ecf15f70d1e0b",
+      "a-th-5a5d42ff88b3960c",
+      "a-th-matrix-kulap-r-u",
+      "a-th-5e8660c4491c8498"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-kulap-r-m-2023",
+    "from": "th-2023-kulap-r-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-000ecf15f70d1e0b",
+      "a-th-de7fb72bbbef791a",
+      "a-th-matrix-kulap-r-m",
+      "a-th-4bf3390cc16c297d"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "M",
+      "title": "M-Biotopgrünland (Mahd)",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-kulap-r-w-2023",
+    "from": "th-2023-kulap-r-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-000ecf15f70d1e0b",
+      "a-th-89568bc7273cb84c",
+      "a-th-matrix-kulap-r-w",
+      "a-th-4bf3390cc16c297d"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "W",
+      "title": "W-Biotopgrünland Weide",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-kulap-r-h-2023",
+    "from": "th-2023-kulap-r-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-000ecf15f70d1e0b",
+      "a-th-86ef5f3efe53ad7f",
+      "a-th-matrix-kulap-r-h",
+      "a-th-4bf3390cc16c297d"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "H",
+      "title": "H-Biotopgrünland (Hutung)",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-kulap-r-be-2023",
+    "from": "th-2023-kulap-r-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-000ecf15f70d1e0b",
+      "a-th-52e62e15ecbe4525",
+      "a-th-matrix-kulap-r-be",
+      "a-th-4bf3390cc16c297d"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "BE",
+      "title": "BE-Biotopgrünland (Erschwernis)",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-kulap-r-g-2023",
+    "from": "th-2023-kulap-r-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-000ecf15f70d1e0b",
+      "a-th-d13d27e6b7fa1a96",
+      "a-th-matrix-kulap-r-g",
+      "a-th-4bf3390cc16c297d"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "G",
+      "title": "G-Biotopgrünland (Ganzjahresbeweidung)",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-kulap-r-k-2023",
+    "from": "th-2023-kulap-r-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-000ecf15f70d1e0b",
+      "a-th-4d85fca252c496ab",
+      "a-th-matrix-kulap-r-k",
+      "a-th-4bf3390cc16c297d"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "K",
+      "title": "K-Artenreiches Grünland (6 bzw. 8 Kennarten)",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-kulap-r-s-2023",
+    "from": "th-2023-kulap-r-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-000ecf15f70d1e0b",
+      "a-th-edc38c346d15254e",
+      "a-th-matrix-kulap-r-s",
+      "a-th-4bf3390cc16c297d"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "S",
+      "title": "S- Streuobstpflege",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-kulap-r-oel1al-2023",
+    "from": "th-2023-kulap-r-2023",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-000ecf15f70d1e0b",
+      "a-th-d0145b412db0029e",
+      "a-th-matrix-kulap-r-oel1al",
+      "a-th-662471db33546c6b",
+      "a-th-c4e5361173673008"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖL1AL",
+      "title": "ÖL1AL - Einführung Ökologischer Landbau, Ackerflächen",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Raute mit allgemeiner Fußnote: Kombination auf derselben Fläche zulässig; gezahlt wird nur die höhere Zuwendung.",
+    "combination": {
+      "mode": "higher_only",
+      "note": "Keine Addition der beiden Zuwendungen. Die höhere Zuwendung ist gemäß Anlage 3 maßgeblich; kein unzitierter Betrag des externen Zielprogramms ergänzt."
+    }
+  },
+  {
+    "id": "rel-th-kulap-r-oel1gl-2023",
+    "from": "th-2023-kulap-r-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-000ecf15f70d1e0b",
+      "a-th-a4f49de8dcaba322",
+      "a-th-matrix-kulap-r-oel1gl",
+      "a-th-4bf3390cc16c297d"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖL1GL",
+      "title": "ÖL1GL - Einführung Ökologischer Landbau, Grünlandflächen",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-kulap-r-oel1fh-2023",
+    "from": "th-2023-kulap-r-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-000ecf15f70d1e0b",
+      "a-th-65c37128ae44b7d9",
+      "a-th-matrix-kulap-r-oel1fh",
+      "a-th-4bf3390cc16c297d"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖL1FH",
+      "title": "ÖL1FH - Einführung Ökologischer Landbau, Gemüse, Blumen, Zierpflanzenflächen",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-kulap-r-oel1dk-2023",
+    "from": "th-2023-kulap-r-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-000ecf15f70d1e0b",
+      "a-th-a749fc43e117c5fa",
+      "a-th-matrix-kulap-r-oel1dk",
+      "a-th-4bf3390cc16c297d"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖL1DK",
+      "title": "ÖL1DK - Einführung Ökologischer Landbau, Dauer- und Baumschulkulturen",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-kulap-r-oel2al-2023",
+    "from": "th-2023-kulap-r-2023",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-000ecf15f70d1e0b",
+      "a-th-bddd66237406b47a",
+      "a-th-matrix-kulap-r-oel2al",
+      "a-th-662471db33546c6b",
+      "a-th-c4e5361173673008"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖL2AL",
+      "title": "ÖL2 AL- Beibehaltung Ökologischer Landbau Ackerflächen",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Raute mit allgemeiner Fußnote: Kombination auf derselben Fläche zulässig; gezahlt wird nur die höhere Zuwendung.",
+    "combination": {
+      "mode": "higher_only",
+      "note": "Keine Addition der beiden Zuwendungen. Die höhere Zuwendung ist gemäß Anlage 3 maßgeblich; kein unzitierter Betrag des externen Zielprogramms ergänzt."
+    }
+  },
+  {
+    "id": "rel-th-kulap-r-oel2gl-2023",
+    "from": "th-2023-kulap-r-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-000ecf15f70d1e0b",
+      "a-th-eab20347c93e501b",
+      "a-th-matrix-kulap-r-oel2gl",
+      "a-th-4bf3390cc16c297d"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖL2GL",
+      "title": "ÖL2GL - Beibehaltung Ökologischer Landbau, Grünlandflächen",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-kulap-r-oel2fh-2023",
+    "from": "th-2023-kulap-r-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-000ecf15f70d1e0b",
+      "a-th-72e8eda5cb9ee89f",
+      "a-th-matrix-kulap-r-oel2fh",
+      "a-th-4bf3390cc16c297d"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖL2FH",
+      "title": "ÖL2FH - Beibehaltung Ökologischer Landbau, Gemüse, Blumen, Zierpflanzenflächen",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-kulap-r-oel2dk-2023",
+    "from": "th-2023-kulap-r-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-000ecf15f70d1e0b",
+      "a-th-b7f1a11205aee036",
+      "a-th-matrix-kulap-r-oel2dk",
+      "a-th-4bf3390cc16c297d"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖL2DK",
+      "title": "ÖL2DK - Beibehaltung Ökologischer Landbau, Dauer- und Baumschulkulturen",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-kulap-r-erschwernisausgleich-pflanzenschutz-2023",
+    "from": "th-2023-kulap-r-2023",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-000ecf15f70d1e0b",
+      "a-th-ae7c334c17d5a3cd",
+      "a-th-matrix-kulap-r-erschwernisausgleich-pflanzenschutz",
+      "a-th-be8f5a35da525a3e"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "Erschwernisausgleich Pflanzenschutz",
+      "title": "Erschwernisausgleich Pflanzenschutz",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Pluszeichen der Originalmatrix: Kombination auf derselben Fläche uneingeschränkt möglich.",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Die Matrix belegt die Kombinierbarkeit. Kein unzitierter Gesamtbetrag oder zusätzlicher Fördersatz für das externe Zielprogramm berechnet."
+    }
+  },
+  {
+    "id": "rel-th-kulap-b-sg-2023",
+    "from": "th-2023-kulap-b-2023",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-36470a035a1645db",
+      "a-th-888f8e55c4878650",
+      "a-th-matrix-kulap-b-sg",
+      "a-th-662471db33546c6b",
+      "a-th-c4e5361173673008"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "SG",
+      "title": "SG-Schlagteilung",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Raute mit allgemeiner Fußnote: Kombination auf derselben Fläche zulässig; gezahlt wird nur die höhere Zuwendung.",
+    "combination": {
+      "mode": "higher_only",
+      "note": "Keine Addition der beiden Zuwendungen. Die höhere Zuwendung ist gemäß Anlage 3 maßgeblich; kein unzitierter Betrag des externen Zielprogramms ergänzt."
+    }
+  },
+  {
+    "id": "rel-th-kulap-b-r-2023",
+    "from": "th-2023-kulap-b-2023",
+    "to": "th-2023-kulap-r-2023",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-36470a035a1645db",
+      "a-th-4bf8aae5b29cd8a0",
+      "a-th-matrix-kulap-b-r",
+      "a-th-5e8660c4491c8498"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-kulap-b-ra-2023",
+    "from": "th-2023-kulap-b-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-36470a035a1645db",
+      "a-th-eeee9cd52eb8a794",
+      "a-th-matrix-kulap-b-ra",
+      "a-th-5e8660c4491c8498"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "RA",
+      "title": "RA-Ackerrandstreifen",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-kulap-b-st-2023",
+    "from": "th-2023-kulap-b-2023",
+    "to": "th-2023-kulap-st-2023",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-36470a035a1645db",
+      "a-th-401a10265096f46f",
+      "a-th-matrix-kulap-b-st",
+      "a-th-5e8660c4491c8498"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-kulap-b-f1-2023",
+    "from": "th-2023-kulap-b-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-36470a035a1645db",
+      "a-th-2ff2674d7cf6cd10",
+      "a-th-matrix-kulap-b-f1",
+      "a-th-5e8660c4491c8498"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "F1",
+      "title": "F- Feldhamsterschutz F1 - Stoppelbrache",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-kulap-b-f2-2023",
+    "from": "th-2023-kulap-b-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-36470a035a1645db",
+      "a-th-c696ee5936a4d8da",
+      "a-th-matrix-kulap-b-f2",
+      "a-th-5e8660c4491c8498"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "F2",
+      "title": "F- Feldhamsterschutz F2- Feldhamsterparzelle",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-kulap-b-f3-2023",
+    "from": "th-2023-kulap-b-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-36470a035a1645db",
+      "a-th-d37a450110beabac",
+      "a-th-matrix-kulap-b-f3",
+      "a-th-5e8660c4491c8498"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "F3",
+      "title": "F- Feldhamsterschutz F3 Feldhamsterstreifen",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-kulap-b-e1-2023",
+    "from": "th-2023-kulap-b-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-36470a035a1645db",
+      "a-th-b0d0b563d303a498",
+      "a-th-matrix-kulap-b-e1",
+      "a-th-5e8660c4491c8498"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "E1",
+      "title": "E1- Erosionsschutz auf Einzelflächen",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-kulap-b-e2-2023",
+    "from": "th-2023-kulap-b-2023",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-36470a035a1645db",
+      "a-th-8a2e8fdfcb09baed",
+      "a-th-matrix-kulap-b-e2",
+      "a-th-662471db33546c6b",
+      "a-th-c4e5361173673008"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "E2",
+      "title": "E2-Erosionsschutz im Gesamtbetrieb",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Raute mit allgemeiner Fußnote: Kombination auf derselben Fläche zulässig; gezahlt wird nur die höhere Zuwendung.",
+    "combination": {
+      "mode": "higher_only",
+      "note": "Keine Addition der beiden Zuwendungen. Die höhere Zuwendung ist gemäß Anlage 3 maßgeblich; kein unzitierter Betrag des externen Zielprogramms ergänzt."
+    }
+  },
+  {
+    "id": "rel-th-kulap-b-u-2023",
+    "from": "th-2023-kulap-b-2023",
+    "to": "th-2023-kulap-u-2023",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-36470a035a1645db",
+      "a-th-5a5d42ff88b3960c",
+      "a-th-matrix-kulap-b-u",
+      "a-th-5e8660c4491c8498"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-kulap-b-m-2023",
+    "from": "th-2023-kulap-b-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-36470a035a1645db",
+      "a-th-de7fb72bbbef791a",
+      "a-th-matrix-kulap-b-m",
+      "a-th-4bf3390cc16c297d"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "M",
+      "title": "M-Biotopgrünland (Mahd)",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-kulap-b-w-2023",
+    "from": "th-2023-kulap-b-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-36470a035a1645db",
+      "a-th-89568bc7273cb84c",
+      "a-th-matrix-kulap-b-w",
+      "a-th-4bf3390cc16c297d"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "W",
+      "title": "W-Biotopgrünland Weide",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-kulap-b-h-2023",
+    "from": "th-2023-kulap-b-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-36470a035a1645db",
+      "a-th-86ef5f3efe53ad7f",
+      "a-th-matrix-kulap-b-h",
+      "a-th-4bf3390cc16c297d"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "H",
+      "title": "H-Biotopgrünland (Hutung)",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-kulap-b-be-2023",
+    "from": "th-2023-kulap-b-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-36470a035a1645db",
+      "a-th-52e62e15ecbe4525",
+      "a-th-matrix-kulap-b-be",
+      "a-th-4bf3390cc16c297d"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "BE",
+      "title": "BE-Biotopgrünland (Erschwernis)",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-kulap-b-g-2023",
+    "from": "th-2023-kulap-b-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-36470a035a1645db",
+      "a-th-d13d27e6b7fa1a96",
+      "a-th-matrix-kulap-b-g",
+      "a-th-4bf3390cc16c297d"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "G",
+      "title": "G-Biotopgrünland (Ganzjahresbeweidung)",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-kulap-b-k-2023",
+    "from": "th-2023-kulap-b-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-36470a035a1645db",
+      "a-th-4d85fca252c496ab",
+      "a-th-matrix-kulap-b-k",
+      "a-th-4bf3390cc16c297d"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "K",
+      "title": "K-Artenreiches Grünland (6 bzw. 8 Kennarten)",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-kulap-b-s-2023",
+    "from": "th-2023-kulap-b-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-36470a035a1645db",
+      "a-th-edc38c346d15254e",
+      "a-th-matrix-kulap-b-s",
+      "a-th-4bf3390cc16c297d"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "S",
+      "title": "S- Streuobstpflege",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-kulap-b-oel1al-2023",
+    "from": "th-2023-kulap-b-2023",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-36470a035a1645db",
+      "a-th-d0145b412db0029e",
+      "a-th-matrix-kulap-b-oel1al",
+      "a-th-662471db33546c6b",
+      "a-th-c4e5361173673008"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖL1AL",
+      "title": "ÖL1AL - Einführung Ökologischer Landbau, Ackerflächen",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Raute mit allgemeiner Fußnote: Kombination auf derselben Fläche zulässig; gezahlt wird nur die höhere Zuwendung.",
+    "combination": {
+      "mode": "higher_only",
+      "note": "Keine Addition der beiden Zuwendungen. Die höhere Zuwendung ist gemäß Anlage 3 maßgeblich; kein unzitierter Betrag des externen Zielprogramms ergänzt."
+    }
+  },
+  {
+    "id": "rel-th-kulap-b-oel1gl-2023",
+    "from": "th-2023-kulap-b-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-36470a035a1645db",
+      "a-th-a4f49de8dcaba322",
+      "a-th-matrix-kulap-b-oel1gl",
+      "a-th-4bf3390cc16c297d"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖL1GL",
+      "title": "ÖL1GL - Einführung Ökologischer Landbau, Grünlandflächen",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-kulap-b-oel1fh-2023",
+    "from": "th-2023-kulap-b-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-36470a035a1645db",
+      "a-th-65c37128ae44b7d9",
+      "a-th-matrix-kulap-b-oel1fh",
+      "a-th-4bf3390cc16c297d"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖL1FH",
+      "title": "ÖL1FH - Einführung Ökologischer Landbau, Gemüse, Blumen, Zierpflanzenflächen",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-kulap-b-oel1dk-2023",
+    "from": "th-2023-kulap-b-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-36470a035a1645db",
+      "a-th-a749fc43e117c5fa",
+      "a-th-matrix-kulap-b-oel1dk",
+      "a-th-4bf3390cc16c297d"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖL1DK",
+      "title": "ÖL1DK - Einführung Ökologischer Landbau, Dauer- und Baumschulkulturen",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-kulap-b-oel2al-2023",
+    "from": "th-2023-kulap-b-2023",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-36470a035a1645db",
+      "a-th-bddd66237406b47a",
+      "a-th-matrix-kulap-b-oel2al",
+      "a-th-662471db33546c6b",
+      "a-th-c4e5361173673008"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖL2AL",
+      "title": "ÖL2 AL- Beibehaltung Ökologischer Landbau Ackerflächen",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Raute mit allgemeiner Fußnote: Kombination auf derselben Fläche zulässig; gezahlt wird nur die höhere Zuwendung.",
+    "combination": {
+      "mode": "higher_only",
+      "note": "Keine Addition der beiden Zuwendungen. Die höhere Zuwendung ist gemäß Anlage 3 maßgeblich; kein unzitierter Betrag des externen Zielprogramms ergänzt."
+    }
+  },
+  {
+    "id": "rel-th-kulap-b-oel2gl-2023",
+    "from": "th-2023-kulap-b-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-36470a035a1645db",
+      "a-th-eab20347c93e501b",
+      "a-th-matrix-kulap-b-oel2gl",
+      "a-th-4bf3390cc16c297d"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖL2GL",
+      "title": "ÖL2GL - Beibehaltung Ökologischer Landbau, Grünlandflächen",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-kulap-b-oel2fh-2023",
+    "from": "th-2023-kulap-b-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-36470a035a1645db",
+      "a-th-72e8eda5cb9ee89f",
+      "a-th-matrix-kulap-b-oel2fh",
+      "a-th-4bf3390cc16c297d"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖL2FH",
+      "title": "ÖL2FH - Beibehaltung Ökologischer Landbau, Gemüse, Blumen, Zierpflanzenflächen",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-kulap-b-oel2dk-2023",
+    "from": "th-2023-kulap-b-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-36470a035a1645db",
+      "a-th-b7f1a11205aee036",
+      "a-th-matrix-kulap-b-oel2dk",
+      "a-th-4bf3390cc16c297d"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖL2DK",
+      "title": "ÖL2DK - Beibehaltung Ökologischer Landbau, Dauer- und Baumschulkulturen",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-kulap-b-erschwernisausgleich-pflanzenschutz-2023",
+    "from": "th-2023-kulap-b-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-36470a035a1645db",
+      "a-th-ae7c334c17d5a3cd",
+      "a-th-matrix-kulap-b-erschwernisausgleich-pflanzenschutz",
+      "a-th-5e8660c4491c8498"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "Erschwernisausgleich Pflanzenschutz",
+      "title": "Erschwernisausgleich Pflanzenschutz",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-kulap-st-sg-2023",
+    "from": "th-2023-kulap-st-2023",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-974ed43cc48a1c31",
+      "a-th-888f8e55c4878650",
+      "a-th-matrix-kulap-st-sg",
+      "a-th-662471db33546c6b",
+      "a-th-c4e5361173673008"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "SG",
+      "title": "SG-Schlagteilung",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Raute mit allgemeiner Fußnote: Kombination auf derselben Fläche zulässig; gezahlt wird nur die höhere Zuwendung.",
+    "combination": {
+      "mode": "higher_only",
+      "note": "Keine Addition der beiden Zuwendungen. Die höhere Zuwendung ist gemäß Anlage 3 maßgeblich; kein unzitierter Betrag des externen Zielprogramms ergänzt."
+    }
+  },
+  {
+    "id": "rel-th-kulap-st-r-2023",
+    "from": "th-2023-kulap-st-2023",
+    "to": "th-2023-kulap-r-2023",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-974ed43cc48a1c31",
+      "a-th-4bf8aae5b29cd8a0",
+      "a-th-matrix-kulap-st-r",
+      "a-th-5e8660c4491c8498"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-kulap-st-ra-2023",
+    "from": "th-2023-kulap-st-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-974ed43cc48a1c31",
+      "a-th-eeee9cd52eb8a794",
+      "a-th-matrix-kulap-st-ra",
+      "a-th-5e8660c4491c8498"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "RA",
+      "title": "RA-Ackerrandstreifen",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-kulap-st-f1-2023",
+    "from": "th-2023-kulap-st-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-974ed43cc48a1c31",
+      "a-th-2ff2674d7cf6cd10",
+      "a-th-matrix-kulap-st-f1",
+      "a-th-5e8660c4491c8498"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "F1",
+      "title": "F- Feldhamsterschutz F1 - Stoppelbrache",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-kulap-st-f2-2023",
+    "from": "th-2023-kulap-st-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-974ed43cc48a1c31",
+      "a-th-c696ee5936a4d8da",
+      "a-th-matrix-kulap-st-f2",
+      "a-th-5e8660c4491c8498"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "F2",
+      "title": "F- Feldhamsterschutz F2- Feldhamsterparzelle",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-kulap-st-f3-2023",
+    "from": "th-2023-kulap-st-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-974ed43cc48a1c31",
+      "a-th-d37a450110beabac",
+      "a-th-matrix-kulap-st-f3",
+      "a-th-5e8660c4491c8498"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "F3",
+      "title": "F- Feldhamsterschutz F3 Feldhamsterstreifen",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-kulap-st-e1-2023",
+    "from": "th-2023-kulap-st-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-974ed43cc48a1c31",
+      "a-th-b0d0b563d303a498",
+      "a-th-matrix-kulap-st-e1",
+      "a-th-5e8660c4491c8498"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "E1",
+      "title": "E1- Erosionsschutz auf Einzelflächen",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-kulap-st-e2-2023",
+    "from": "th-2023-kulap-st-2023",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-974ed43cc48a1c31",
+      "a-th-8a2e8fdfcb09baed",
+      "a-th-matrix-kulap-st-e2",
+      "a-th-662471db33546c6b",
+      "a-th-c4e5361173673008"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "E2",
+      "title": "E2-Erosionsschutz im Gesamtbetrieb",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Raute mit allgemeiner Fußnote: Kombination auf derselben Fläche zulässig; gezahlt wird nur die höhere Zuwendung.",
+    "combination": {
+      "mode": "higher_only",
+      "note": "Keine Addition der beiden Zuwendungen. Die höhere Zuwendung ist gemäß Anlage 3 maßgeblich; kein unzitierter Betrag des externen Zielprogramms ergänzt."
+    }
+  },
+  {
+    "id": "rel-th-kulap-st-u-2023",
+    "from": "th-2023-kulap-st-2023",
+    "to": "th-2023-kulap-u-2023",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-974ed43cc48a1c31",
+      "a-th-5a5d42ff88b3960c",
+      "a-th-matrix-kulap-st-u",
+      "a-th-5e8660c4491c8498"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-kulap-st-m-2023",
+    "from": "th-2023-kulap-st-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-974ed43cc48a1c31",
+      "a-th-de7fb72bbbef791a",
+      "a-th-matrix-kulap-st-m",
+      "a-th-4bf3390cc16c297d"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "M",
+      "title": "M-Biotopgrünland (Mahd)",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-kulap-st-w-2023",
+    "from": "th-2023-kulap-st-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-974ed43cc48a1c31",
+      "a-th-89568bc7273cb84c",
+      "a-th-matrix-kulap-st-w",
+      "a-th-4bf3390cc16c297d"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "W",
+      "title": "W-Biotopgrünland Weide",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-kulap-st-h-2023",
+    "from": "th-2023-kulap-st-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-974ed43cc48a1c31",
+      "a-th-86ef5f3efe53ad7f",
+      "a-th-matrix-kulap-st-h",
+      "a-th-4bf3390cc16c297d"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "H",
+      "title": "H-Biotopgrünland (Hutung)",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-kulap-st-be-2023",
+    "from": "th-2023-kulap-st-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-974ed43cc48a1c31",
+      "a-th-52e62e15ecbe4525",
+      "a-th-matrix-kulap-st-be",
+      "a-th-4bf3390cc16c297d"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "BE",
+      "title": "BE-Biotopgrünland (Erschwernis)",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-kulap-st-g-2023",
+    "from": "th-2023-kulap-st-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-974ed43cc48a1c31",
+      "a-th-d13d27e6b7fa1a96",
+      "a-th-matrix-kulap-st-g",
+      "a-th-4bf3390cc16c297d"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "G",
+      "title": "G-Biotopgrünland (Ganzjahresbeweidung)",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-kulap-st-k-2023",
+    "from": "th-2023-kulap-st-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-974ed43cc48a1c31",
+      "a-th-4d85fca252c496ab",
+      "a-th-matrix-kulap-st-k",
+      "a-th-4bf3390cc16c297d"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "K",
+      "title": "K-Artenreiches Grünland (6 bzw. 8 Kennarten)",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-kulap-st-s-2023",
+    "from": "th-2023-kulap-st-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-974ed43cc48a1c31",
+      "a-th-edc38c346d15254e",
+      "a-th-matrix-kulap-st-s",
+      "a-th-4bf3390cc16c297d"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "S",
+      "title": "S- Streuobstpflege",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-kulap-st-oel1al-2023",
+    "from": "th-2023-kulap-st-2023",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-974ed43cc48a1c31",
+      "a-th-d0145b412db0029e",
+      "a-th-matrix-kulap-st-oel1al",
+      "a-th-662471db33546c6b",
+      "a-th-c4e5361173673008"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖL1AL",
+      "title": "ÖL1AL - Einführung Ökologischer Landbau, Ackerflächen",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Raute mit allgemeiner Fußnote: Kombination auf derselben Fläche zulässig; gezahlt wird nur die höhere Zuwendung.",
+    "combination": {
+      "mode": "higher_only",
+      "note": "Keine Addition der beiden Zuwendungen. Die höhere Zuwendung ist gemäß Anlage 3 maßgeblich; kein unzitierter Betrag des externen Zielprogramms ergänzt."
+    }
+  },
+  {
+    "id": "rel-th-kulap-st-oel1gl-2023",
+    "from": "th-2023-kulap-st-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-974ed43cc48a1c31",
+      "a-th-a4f49de8dcaba322",
+      "a-th-matrix-kulap-st-oel1gl",
+      "a-th-4bf3390cc16c297d"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖL1GL",
+      "title": "ÖL1GL - Einführung Ökologischer Landbau, Grünlandflächen",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-kulap-st-oel1fh-2023",
+    "from": "th-2023-kulap-st-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-974ed43cc48a1c31",
+      "a-th-65c37128ae44b7d9",
+      "a-th-matrix-kulap-st-oel1fh",
+      "a-th-5e8660c4491c8498"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖL1FH",
+      "title": "ÖL1FH - Einführung Ökologischer Landbau, Gemüse, Blumen, Zierpflanzenflächen",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-kulap-st-oel1dk-2023",
+    "from": "th-2023-kulap-st-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-974ed43cc48a1c31",
+      "a-th-a749fc43e117c5fa",
+      "a-th-matrix-kulap-st-oel1dk",
+      "a-th-4bf3390cc16c297d"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖL1DK",
+      "title": "ÖL1DK - Einführung Ökologischer Landbau, Dauer- und Baumschulkulturen",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-kulap-st-oel2al-2023",
+    "from": "th-2023-kulap-st-2023",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-974ed43cc48a1c31",
+      "a-th-bddd66237406b47a",
+      "a-th-matrix-kulap-st-oel2al",
+      "a-th-662471db33546c6b",
+      "a-th-c4e5361173673008"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖL2AL",
+      "title": "ÖL2 AL- Beibehaltung Ökologischer Landbau Ackerflächen",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Raute mit allgemeiner Fußnote: Kombination auf derselben Fläche zulässig; gezahlt wird nur die höhere Zuwendung.",
+    "combination": {
+      "mode": "higher_only",
+      "note": "Keine Addition der beiden Zuwendungen. Die höhere Zuwendung ist gemäß Anlage 3 maßgeblich; kein unzitierter Betrag des externen Zielprogramms ergänzt."
+    }
+  },
+  {
+    "id": "rel-th-kulap-st-oel2gl-2023",
+    "from": "th-2023-kulap-st-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-974ed43cc48a1c31",
+      "a-th-eab20347c93e501b",
+      "a-th-matrix-kulap-st-oel2gl",
+      "a-th-4bf3390cc16c297d"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖL2GL",
+      "title": "ÖL2GL - Beibehaltung Ökologischer Landbau, Grünlandflächen",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-kulap-st-oel2fh-2023",
+    "from": "th-2023-kulap-st-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-974ed43cc48a1c31",
+      "a-th-72e8eda5cb9ee89f",
+      "a-th-matrix-kulap-st-oel2fh",
+      "a-th-5e8660c4491c8498"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖL2FH",
+      "title": "ÖL2FH - Beibehaltung Ökologischer Landbau, Gemüse, Blumen, Zierpflanzenflächen",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-kulap-st-oel2dk-2023",
+    "from": "th-2023-kulap-st-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-974ed43cc48a1c31",
+      "a-th-b7f1a11205aee036",
+      "a-th-matrix-kulap-st-oel2dk",
+      "a-th-4bf3390cc16c297d"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖL2DK",
+      "title": "ÖL2DK - Beibehaltung Ökologischer Landbau, Dauer- und Baumschulkulturen",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-kulap-st-erschwernisausgleich-pflanzenschutz-2023",
+    "from": "th-2023-kulap-st-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-974ed43cc48a1c31",
+      "a-th-ae7c334c17d5a3cd",
+      "a-th-matrix-kulap-st-erschwernisausgleich-pflanzenschutz",
+      "a-th-5e8660c4491c8498"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "Erschwernisausgleich Pflanzenschutz",
+      "title": "Erschwernisausgleich Pflanzenschutz",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-kulap-u-sg-2023",
+    "from": "th-2023-kulap-u-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-5adef0ee5d252567",
+      "a-th-888f8e55c4878650",
+      "a-th-matrix-kulap-u-sg",
+      "a-th-5e8660c4491c8498"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "SG",
+      "title": "SG-Schlagteilung",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-kulap-u-ra-2023",
+    "from": "th-2023-kulap-u-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-5adef0ee5d252567",
+      "a-th-eeee9cd52eb8a794",
+      "a-th-matrix-kulap-u-ra",
+      "a-th-5e8660c4491c8498"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "RA",
+      "title": "RA-Ackerrandstreifen",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-kulap-u-f1-2023",
+    "from": "th-2023-kulap-u-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-5adef0ee5d252567",
+      "a-th-2ff2674d7cf6cd10",
+      "a-th-matrix-kulap-u-f1",
+      "a-th-5e8660c4491c8498"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "F1",
+      "title": "F- Feldhamsterschutz F1 - Stoppelbrache",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-kulap-u-f2-2023",
+    "from": "th-2023-kulap-u-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-5adef0ee5d252567",
+      "a-th-c696ee5936a4d8da",
+      "a-th-matrix-kulap-u-f2",
+      "a-th-5e8660c4491c8498"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "F2",
+      "title": "F- Feldhamsterschutz F2- Feldhamsterparzelle",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-kulap-u-f3-2023",
+    "from": "th-2023-kulap-u-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-5adef0ee5d252567",
+      "a-th-d37a450110beabac",
+      "a-th-matrix-kulap-u-f3",
+      "a-th-5e8660c4491c8498"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "F3",
+      "title": "F- Feldhamsterschutz F3 Feldhamsterstreifen",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-kulap-u-e1-2023",
+    "from": "th-2023-kulap-u-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-5adef0ee5d252567",
+      "a-th-b0d0b563d303a498",
+      "a-th-matrix-kulap-u-e1",
+      "a-th-5e8660c4491c8498"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "E1",
+      "title": "E1- Erosionsschutz auf Einzelflächen",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-kulap-u-e2-2023",
+    "from": "th-2023-kulap-u-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-5adef0ee5d252567",
+      "a-th-8a2e8fdfcb09baed",
+      "a-th-matrix-kulap-u-e2",
+      "a-th-5e8660c4491c8498"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "E2",
+      "title": "E2-Erosionsschutz im Gesamtbetrieb",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-kulap-u-m-2023",
+    "from": "th-2023-kulap-u-2023",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-5adef0ee5d252567",
+      "a-th-de7fb72bbbef791a",
+      "a-th-matrix-kulap-u-m",
+      "a-th-662471db33546c6b",
+      "a-th-c4e5361173673008"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "M",
+      "title": "M-Biotopgrünland (Mahd)",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Raute mit allgemeiner Fußnote: Kombination auf derselben Fläche zulässig; gezahlt wird nur die höhere Zuwendung.",
+    "combination": {
+      "mode": "higher_only",
+      "note": "Keine Addition der beiden Zuwendungen. Die höhere Zuwendung ist gemäß Anlage 3 maßgeblich; kein unzitierter Betrag des externen Zielprogramms ergänzt."
+    }
+  },
+  {
+    "id": "rel-th-kulap-u-w-2023",
+    "from": "th-2023-kulap-u-2023",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-5adef0ee5d252567",
+      "a-th-89568bc7273cb84c",
+      "a-th-matrix-kulap-u-w",
+      "a-th-662471db33546c6b",
+      "a-th-c4e5361173673008"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "W",
+      "title": "W-Biotopgrünland Weide",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Raute mit allgemeiner Fußnote: Kombination auf derselben Fläche zulässig; gezahlt wird nur die höhere Zuwendung.",
+    "combination": {
+      "mode": "higher_only",
+      "note": "Keine Addition der beiden Zuwendungen. Die höhere Zuwendung ist gemäß Anlage 3 maßgeblich; kein unzitierter Betrag des externen Zielprogramms ergänzt."
+    }
+  },
+  {
+    "id": "rel-th-kulap-u-h-2023",
+    "from": "th-2023-kulap-u-2023",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-5adef0ee5d252567",
+      "a-th-86ef5f3efe53ad7f",
+      "a-th-matrix-kulap-u-h",
+      "a-th-662471db33546c6b",
+      "a-th-c4e5361173673008"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "H",
+      "title": "H-Biotopgrünland (Hutung)",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Raute mit allgemeiner Fußnote: Kombination auf derselben Fläche zulässig; gezahlt wird nur die höhere Zuwendung.",
+    "combination": {
+      "mode": "higher_only",
+      "note": "Keine Addition der beiden Zuwendungen. Die höhere Zuwendung ist gemäß Anlage 3 maßgeblich; kein unzitierter Betrag des externen Zielprogramms ergänzt."
+    }
+  },
+  {
+    "id": "rel-th-kulap-u-be-2023",
+    "from": "th-2023-kulap-u-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-5adef0ee5d252567",
+      "a-th-52e62e15ecbe4525",
+      "a-th-matrix-kulap-u-be",
+      "a-th-5e8660c4491c8498"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "BE",
+      "title": "BE-Biotopgrünland (Erschwernis)",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-kulap-u-g-2023",
+    "from": "th-2023-kulap-u-2023",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-5adef0ee5d252567",
+      "a-th-d13d27e6b7fa1a96",
+      "a-th-matrix-kulap-u-g",
+      "a-th-662471db33546c6b",
+      "a-th-c4e5361173673008"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "G",
+      "title": "G-Biotopgrünland (Ganzjahresbeweidung)",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Raute mit allgemeiner Fußnote: Kombination auf derselben Fläche zulässig; gezahlt wird nur die höhere Zuwendung.",
+    "combination": {
+      "mode": "higher_only",
+      "note": "Keine Addition der beiden Zuwendungen. Die höhere Zuwendung ist gemäß Anlage 3 maßgeblich; kein unzitierter Betrag des externen Zielprogramms ergänzt."
+    }
+  },
+  {
+    "id": "rel-th-kulap-u-k-2023",
+    "from": "th-2023-kulap-u-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-5adef0ee5d252567",
+      "a-th-4d85fca252c496ab",
+      "a-th-matrix-kulap-u-k",
+      "a-th-5e8660c4491c8498"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "K",
+      "title": "K-Artenreiches Grünland (6 bzw. 8 Kennarten)",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-kulap-u-s-2023",
+    "from": "th-2023-kulap-u-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-5adef0ee5d252567",
+      "a-th-edc38c346d15254e",
+      "a-th-matrix-kulap-u-s",
+      "a-th-5e8660c4491c8498"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "S",
+      "title": "S- Streuobstpflege",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-kulap-u-oel1al-2023",
+    "from": "th-2023-kulap-u-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-5adef0ee5d252567",
+      "a-th-d0145b412db0029e",
+      "a-th-matrix-kulap-u-oel1al",
+      "a-th-5e8660c4491c8498"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖL1AL",
+      "title": "ÖL1AL - Einführung Ökologischer Landbau, Ackerflächen",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-kulap-u-oel1gl-2023",
+    "from": "th-2023-kulap-u-2023",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-5adef0ee5d252567",
+      "a-th-a4f49de8dcaba322",
+      "a-th-matrix-kulap-u-oel1gl",
+      "a-th-662471db33546c6b",
+      "a-th-c4e5361173673008"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖL1GL",
+      "title": "ÖL1GL - Einführung Ökologischer Landbau, Grünlandflächen",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Raute mit allgemeiner Fußnote: Kombination auf derselben Fläche zulässig; gezahlt wird nur die höhere Zuwendung.",
+    "combination": {
+      "mode": "higher_only",
+      "note": "Keine Addition der beiden Zuwendungen. Die höhere Zuwendung ist gemäß Anlage 3 maßgeblich; kein unzitierter Betrag des externen Zielprogramms ergänzt."
+    }
+  },
+  {
+    "id": "rel-th-kulap-u-oel1fh-2023",
+    "from": "th-2023-kulap-u-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-5adef0ee5d252567",
+      "a-th-65c37128ae44b7d9",
+      "a-th-matrix-kulap-u-oel1fh",
+      "a-th-5e8660c4491c8498"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖL1FH",
+      "title": "ÖL1FH - Einführung Ökologischer Landbau, Gemüse, Blumen, Zierpflanzenflächen",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-kulap-u-oel1dk-2023",
+    "from": "th-2023-kulap-u-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-5adef0ee5d252567",
+      "a-th-a749fc43e117c5fa",
+      "a-th-matrix-kulap-u-oel1dk",
+      "a-th-4bf3390cc16c297d"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖL1DK",
+      "title": "ÖL1DK - Einführung Ökologischer Landbau, Dauer- und Baumschulkulturen",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-kulap-u-oel2al-2023",
+    "from": "th-2023-kulap-u-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-5adef0ee5d252567",
+      "a-th-bddd66237406b47a",
+      "a-th-matrix-kulap-u-oel2al",
+      "a-th-5e8660c4491c8498"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖL2AL",
+      "title": "ÖL2 AL- Beibehaltung Ökologischer Landbau Ackerflächen",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-kulap-u-oel2gl-2023",
+    "from": "th-2023-kulap-u-2023",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-5adef0ee5d252567",
+      "a-th-eab20347c93e501b",
+      "a-th-matrix-kulap-u-oel2gl",
+      "a-th-662471db33546c6b",
+      "a-th-c4e5361173673008"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖL2GL",
+      "title": "ÖL2GL - Beibehaltung Ökologischer Landbau, Grünlandflächen",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Raute mit allgemeiner Fußnote: Kombination auf derselben Fläche zulässig; gezahlt wird nur die höhere Zuwendung.",
+    "combination": {
+      "mode": "higher_only",
+      "note": "Keine Addition der beiden Zuwendungen. Die höhere Zuwendung ist gemäß Anlage 3 maßgeblich; kein unzitierter Betrag des externen Zielprogramms ergänzt."
+    }
+  },
+  {
+    "id": "rel-th-kulap-u-oel2fh-2023",
+    "from": "th-2023-kulap-u-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-5adef0ee5d252567",
+      "a-th-72e8eda5cb9ee89f",
+      "a-th-matrix-kulap-u-oel2fh",
+      "a-th-5e8660c4491c8498"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖL2FH",
+      "title": "ÖL2FH - Beibehaltung Ökologischer Landbau, Gemüse, Blumen, Zierpflanzenflächen",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-kulap-u-oel2dk-2023",
+    "from": "th-2023-kulap-u-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-5adef0ee5d252567",
+      "a-th-b7f1a11205aee036",
+      "a-th-matrix-kulap-u-oel2dk",
+      "a-th-4bf3390cc16c297d"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖL2DK",
+      "title": "ÖL2DK - Beibehaltung Ökologischer Landbau, Dauer- und Baumschulkulturen",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-kulap-u-erschwernisausgleich-pflanzenschutz-2023",
+    "from": "th-2023-kulap-u-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-5adef0ee5d252567",
+      "a-th-ae7c334c17d5a3cd",
+      "a-th-matrix-kulap-u-erschwernisausgleich-pflanzenschutz",
+      "a-th-5e8660c4491c8498"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "Erschwernisausgleich Pflanzenschutz",
+      "title": "Erschwernisausgleich Pflanzenschutz",
+      "program": "KULAP 2022 Thüringen, Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-oer-r-oer1a-2023",
+    "from": "th-2023-kulap-r-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-238eb06e04c55ba2",
+      "a-th-6073727ebca71613",
+      "a-th-matrix-oer-r-oer1a",
+      "a-th-a803acf48357a9c8"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖR1a",
+      "title": "ÖR 1a (Brache)",
+      "program": "Öko-Regelungen gemäß Anlage 3 der Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-oer-r-oer1b-2023",
+    "from": "th-2023-kulap-r-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-238eb06e04c55ba2",
+      "a-th-d4d52b93147f3681",
+      "a-th-matrix-oer-r-oer1b",
+      "a-th-a803acf48357a9c8"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖR1b",
+      "title": "ÖR 1b (Blühstreifen/-flächen auf Ackerland)",
+      "program": "Öko-Regelungen gemäß Anlage 3 der Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-oer-r-oer1c-2023",
+    "from": "th-2023-kulap-r-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-238eb06e04c55ba2",
+      "a-th-02fa2db1b802118b",
+      "a-th-matrix-oer-r-oer1c",
+      "a-th-60f4e901d9e26893"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖR1c",
+      "title": "ÖR 1c (Blühstreifen/-flächen in Dauerkulturen)",
+      "program": "Öko-Regelungen gemäß Anlage 3 der Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-oer-r-oer1d-2023",
+    "from": "th-2023-kulap-r-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-238eb06e04c55ba2",
+      "a-th-6afb176e5fe620b2",
+      "a-th-matrix-oer-r-oer1d",
+      "a-th-60f4e901d9e26893"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖR1d",
+      "title": "ÖR 1d (Altgrasstreifen/-flächen in Dauergrünland)",
+      "program": "Öko-Regelungen gemäß Anlage 3 der Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-oer-r-oer2-2023",
+    "from": "th-2023-kulap-r-2023",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-238eb06e04c55ba2",
+      "a-th-235b87130c3f47c3",
+      "a-th-matrix-oer-r-oer2",
+      "a-th-ebcdc59b7e4fcb69",
+      "a-th-7f1d0c4518708fac",
+      "a-th-0e3075eb58f76160",
+      "a-th-61619a33a51ca49f"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖR2",
+      "title": "ÖR 2 (Vielfältige Kulturen)",
+      "program": "Öko-Regelungen gemäß Anlage 3 der Erstfassung 2023"
+    },
+    "description": "R mit ÖR2 auf derselben Fläche: R-Zuwendung abgesenkt auf 155 €/ha jährlich statt 200 €/ha; kein Gesamtbetrag beider Programme.",
+    "combination": {
+      "mode": "deduction",
+      "adjustment": 45,
+      "unit": "EUR/ha",
+      "period": "year",
+      "payment_ids": [
+        "pay-th-r-oer2-2023"
+      ],
+      "note": "Absenkung ausschließlich des R-Satzes um rechnerisch 45 €/ha (200 auf 155). Die ÖR2-Zahlung wird hier nicht erfasst oder zu einem Gesamtbetrag addiert."
+    }
+  },
+  {
+    "id": "rel-th-oer-r-oer3-2023",
+    "from": "th-2023-kulap-r-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-238eb06e04c55ba2",
+      "a-th-0e4f8a8ffbbc5b74",
+      "a-th-matrix-oer-r-oer3",
+      "a-th-a803acf48357a9c8"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖR3",
+      "title": "ÖR 3 (Agroforstliche Bewirtschaftung Ackerland und Dauergrünland)",
+      "program": "Öko-Regelungen gemäß Anlage 3 der Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-oer-r-oer4-2023",
+    "from": "th-2023-kulap-r-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-238eb06e04c55ba2",
+      "a-th-70911a4a4aff3b80",
+      "a-th-matrix-oer-r-oer4",
+      "a-th-60f4e901d9e26893"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖR4",
+      "title": "ÖR 4 ( Extensivierung Dauergrünland im Betrieb)",
+      "program": "Öko-Regelungen gemäß Anlage 3 der Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-oer-r-oer5-2023",
+    "from": "th-2023-kulap-r-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-238eb06e04c55ba2",
+      "a-th-df9862c18a026260",
+      "a-th-matrix-oer-r-oer5",
+      "a-th-60f4e901d9e26893"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖR5",
+      "title": "ÖR 5 Nachweis mindestens vier regionale Kennarten auf Dauergrünland",
+      "program": "Öko-Regelungen gemäß Anlage 3 der Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-oer-r-oer6-2023",
+    "from": "th-2023-kulap-r-2023",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-238eb06e04c55ba2",
+      "a-th-f6356de7620100b5",
+      "a-th-matrix-oer-r-oer6",
+      "a-th-9b238ebe62cc4403"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖR6",
+      "title": "ÖR 6 (Verzicht PSM auf Acker- oder Dauerkulturflächen)",
+      "program": "Öko-Regelungen gemäß Anlage 3 der Erstfassung 2023"
+    },
+    "description": "Pluszeichen der Originalmatrix: Kombination auf derselben Fläche uneingeschränkt möglich.",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Die Matrix belegt die Kombinierbarkeit. Kein unzitierter Gesamtbetrag oder zusätzlicher Fördersatz für das externe Zielprogramm berechnet."
+    }
+  },
+  {
+    "id": "rel-th-oer-r-oer7-2023",
+    "from": "th-2023-kulap-r-2023",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-238eb06e04c55ba2",
+      "a-th-cbf80214adbb9c84",
+      "a-th-matrix-oer-r-oer7",
+      "a-th-9b238ebe62cc4403"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖR7",
+      "title": "ÖR 7 (durch Schutzziele bestimmte Landbewirtschaftung",
+      "program": "Öko-Regelungen gemäß Anlage 3 der Erstfassung 2023"
+    },
+    "description": "Pluszeichen der Originalmatrix: Kombination auf derselben Fläche uneingeschränkt möglich.",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Die Matrix belegt die Kombinierbarkeit. Kein unzitierter Gesamtbetrag oder zusätzlicher Fördersatz für das externe Zielprogramm berechnet."
+    }
+  },
+  {
+    "id": "rel-th-oer-b-oer1a-2023",
+    "from": "th-2023-kulap-b-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-2c9c9ebad82161a8",
+      "a-th-6073727ebca71613",
+      "a-th-matrix-oer-b-oer1a",
+      "a-th-a803acf48357a9c8"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖR1a",
+      "title": "ÖR 1a (Brache)",
+      "program": "Öko-Regelungen gemäß Anlage 3 der Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-oer-b-oer1b-2023",
+    "from": "th-2023-kulap-b-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-2c9c9ebad82161a8",
+      "a-th-d4d52b93147f3681",
+      "a-th-matrix-oer-b-oer1b",
+      "a-th-a803acf48357a9c8"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖR1b",
+      "title": "ÖR 1b (Blühstreifen/-flächen auf Ackerland)",
+      "program": "Öko-Regelungen gemäß Anlage 3 der Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-oer-b-oer1c-2023",
+    "from": "th-2023-kulap-b-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-2c9c9ebad82161a8",
+      "a-th-02fa2db1b802118b",
+      "a-th-matrix-oer-b-oer1c",
+      "a-th-60f4e901d9e26893"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖR1c",
+      "title": "ÖR 1c (Blühstreifen/-flächen in Dauerkulturen)",
+      "program": "Öko-Regelungen gemäß Anlage 3 der Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-oer-b-oer1d-2023",
+    "from": "th-2023-kulap-b-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-2c9c9ebad82161a8",
+      "a-th-6afb176e5fe620b2",
+      "a-th-matrix-oer-b-oer1d",
+      "a-th-60f4e901d9e26893"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖR1d",
+      "title": "ÖR 1d (Altgrasstreifen/-flächen in Dauergrünland)",
+      "program": "Öko-Regelungen gemäß Anlage 3 der Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-oer-b-oer2-2023",
+    "from": "th-2023-kulap-b-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-2c9c9ebad82161a8",
+      "a-th-235b87130c3f47c3",
+      "a-th-matrix-oer-b-oer2",
+      "a-th-a803acf48357a9c8"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖR2",
+      "title": "ÖR 2 (Vielfältige Kulturen)",
+      "program": "Öko-Regelungen gemäß Anlage 3 der Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-oer-b-oer3-2023",
+    "from": "th-2023-kulap-b-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-2c9c9ebad82161a8",
+      "a-th-0e4f8a8ffbbc5b74",
+      "a-th-matrix-oer-b-oer3",
+      "a-th-a803acf48357a9c8"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖR3",
+      "title": "ÖR 3 (Agroforstliche Bewirtschaftung Ackerland und Dauergrünland)",
+      "program": "Öko-Regelungen gemäß Anlage 3 der Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-oer-b-oer4-2023",
+    "from": "th-2023-kulap-b-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-2c9c9ebad82161a8",
+      "a-th-70911a4a4aff3b80",
+      "a-th-matrix-oer-b-oer4",
+      "a-th-60f4e901d9e26893"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖR4",
+      "title": "ÖR 4 ( Extensivierung Dauergrünland im Betrieb)",
+      "program": "Öko-Regelungen gemäß Anlage 3 der Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-oer-b-oer5-2023",
+    "from": "th-2023-kulap-b-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-2c9c9ebad82161a8",
+      "a-th-df9862c18a026260",
+      "a-th-matrix-oer-b-oer5",
+      "a-th-60f4e901d9e26893"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖR5",
+      "title": "ÖR 5 Nachweis mindestens vier regionale Kennarten auf Dauergrünland",
+      "program": "Öko-Regelungen gemäß Anlage 3 der Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-oer-b-oer6-2023",
+    "from": "th-2023-kulap-b-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-2c9c9ebad82161a8",
+      "a-th-f6356de7620100b5",
+      "a-th-matrix-oer-b-oer6",
+      "a-th-a803acf48357a9c8"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖR6",
+      "title": "ÖR 6 (Verzicht PSM auf Acker- oder Dauerkulturflächen)",
+      "program": "Öko-Regelungen gemäß Anlage 3 der Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-oer-b-oer7-2023",
+    "from": "th-2023-kulap-b-2023",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-2c9c9ebad82161a8",
+      "a-th-cbf80214adbb9c84",
+      "a-th-matrix-oer-b-oer7",
+      "a-th-9b238ebe62cc4403"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖR7",
+      "title": "ÖR 7 (durch Schutzziele bestimmte Landbewirtschaftung",
+      "program": "Öko-Regelungen gemäß Anlage 3 der Erstfassung 2023"
+    },
+    "description": "Pluszeichen der Originalmatrix: Kombination auf derselben Fläche uneingeschränkt möglich.",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Die Matrix belegt die Kombinierbarkeit. Kein unzitierter Gesamtbetrag oder zusätzlicher Fördersatz für das externe Zielprogramm berechnet."
+    }
+  },
+  {
+    "id": "rel-th-oer-st-oer1a-2023",
+    "from": "th-2023-kulap-st-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-bd0bfba413ecd3c7",
+      "a-th-6073727ebca71613",
+      "a-th-matrix-oer-st-oer1a",
+      "a-th-a803acf48357a9c8"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖR1a",
+      "title": "ÖR 1a (Brache)",
+      "program": "Öko-Regelungen gemäß Anlage 3 der Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-oer-st-oer1b-2023",
+    "from": "th-2023-kulap-st-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-bd0bfba413ecd3c7",
+      "a-th-d4d52b93147f3681",
+      "a-th-matrix-oer-st-oer1b",
+      "a-th-a803acf48357a9c8"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖR1b",
+      "title": "ÖR 1b (Blühstreifen/-flächen auf Ackerland)",
+      "program": "Öko-Regelungen gemäß Anlage 3 der Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-oer-st-oer1c-2023",
+    "from": "th-2023-kulap-st-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-bd0bfba413ecd3c7",
+      "a-th-02fa2db1b802118b",
+      "a-th-matrix-oer-st-oer1c",
+      "a-th-60f4e901d9e26893"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖR1c",
+      "title": "ÖR 1c (Blühstreifen/-flächen in Dauerkulturen)",
+      "program": "Öko-Regelungen gemäß Anlage 3 der Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-oer-st-oer1d-2023",
+    "from": "th-2023-kulap-st-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-bd0bfba413ecd3c7",
+      "a-th-6afb176e5fe620b2",
+      "a-th-matrix-oer-st-oer1d",
+      "a-th-60f4e901d9e26893"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖR1d",
+      "title": "ÖR 1d (Altgrasstreifen/-flächen in Dauergrünland)",
+      "program": "Öko-Regelungen gemäß Anlage 3 der Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-oer-st-oer2-2023",
+    "from": "th-2023-kulap-st-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-bd0bfba413ecd3c7",
+      "a-th-235b87130c3f47c3",
+      "a-th-matrix-oer-st-oer2",
+      "a-th-a803acf48357a9c8"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖR2",
+      "title": "ÖR 2 (Vielfältige Kulturen)",
+      "program": "Öko-Regelungen gemäß Anlage 3 der Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-oer-st-oer3-2023",
+    "from": "th-2023-kulap-st-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-bd0bfba413ecd3c7",
+      "a-th-0e4f8a8ffbbc5b74",
+      "a-th-matrix-oer-st-oer3",
+      "a-th-a803acf48357a9c8"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖR3",
+      "title": "ÖR 3 (Agroforstliche Bewirtschaftung Ackerland und Dauergrünland)",
+      "program": "Öko-Regelungen gemäß Anlage 3 der Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-oer-st-oer4-2023",
+    "from": "th-2023-kulap-st-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-bd0bfba413ecd3c7",
+      "a-th-70911a4a4aff3b80",
+      "a-th-matrix-oer-st-oer4",
+      "a-th-60f4e901d9e26893"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖR4",
+      "title": "ÖR 4 ( Extensivierung Dauergrünland im Betrieb)",
+      "program": "Öko-Regelungen gemäß Anlage 3 der Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-oer-st-oer5-2023",
+    "from": "th-2023-kulap-st-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-bd0bfba413ecd3c7",
+      "a-th-df9862c18a026260",
+      "a-th-matrix-oer-st-oer5",
+      "a-th-60f4e901d9e26893"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖR5",
+      "title": "ÖR 5 Nachweis mindestens vier regionale Kennarten auf Dauergrünland",
+      "program": "Öko-Regelungen gemäß Anlage 3 der Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-oer-st-oer6-2023",
+    "from": "th-2023-kulap-st-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-bd0bfba413ecd3c7",
+      "a-th-f6356de7620100b5",
+      "a-th-matrix-oer-st-oer6",
+      "a-th-a803acf48357a9c8"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖR6",
+      "title": "ÖR 6 (Verzicht PSM auf Acker- oder Dauerkulturflächen)",
+      "program": "Öko-Regelungen gemäß Anlage 3 der Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-oer-st-oer7-2023",
+    "from": "th-2023-kulap-st-2023",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-bd0bfba413ecd3c7",
+      "a-th-cbf80214adbb9c84",
+      "a-th-matrix-oer-st-oer7",
+      "a-th-9b238ebe62cc4403"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖR7",
+      "title": "ÖR 7 (durch Schutzziele bestimmte Landbewirtschaftung",
+      "program": "Öko-Regelungen gemäß Anlage 3 der Erstfassung 2023"
+    },
+    "description": "Pluszeichen der Originalmatrix: Kombination auf derselben Fläche uneingeschränkt möglich.",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Die Matrix belegt die Kombinierbarkeit. Kein unzitierter Gesamtbetrag oder zusätzlicher Fördersatz für das externe Zielprogramm berechnet."
+    }
+  },
+  {
+    "id": "rel-th-oer-u-oer1a-2023",
+    "from": "th-2023-kulap-u-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-2ec54e13a4936c25",
+      "a-th-6073727ebca71613",
+      "a-th-matrix-oer-u-oer1a",
+      "a-th-a803acf48357a9c8"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖR1a",
+      "title": "ÖR 1a (Brache)",
+      "program": "Öko-Regelungen gemäß Anlage 3 der Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-oer-u-oer1b-2023",
+    "from": "th-2023-kulap-u-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-2ec54e13a4936c25",
+      "a-th-d4d52b93147f3681",
+      "a-th-matrix-oer-u-oer1b",
+      "a-th-a803acf48357a9c8"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖR1b",
+      "title": "ÖR 1b (Blühstreifen/-flächen auf Ackerland)",
+      "program": "Öko-Regelungen gemäß Anlage 3 der Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-oer-u-oer1c-2023",
+    "from": "th-2023-kulap-u-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-2ec54e13a4936c25",
+      "a-th-02fa2db1b802118b",
+      "a-th-matrix-oer-u-oer1c",
+      "a-th-60f4e901d9e26893"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖR1c",
+      "title": "ÖR 1c (Blühstreifen/-flächen in Dauerkulturen)",
+      "program": "Öko-Regelungen gemäß Anlage 3 der Erstfassung 2023"
+    },
+    "description": "Leere graue Originalzelle: Die Kombination schließt sich gemäß Legende fachlich aus. Kein Textsymbol in die Zelle hineininterpretiert."
+  },
+  {
+    "id": "rel-th-oer-u-oer1d-2023",
+    "from": "th-2023-kulap-u-2023",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-2ec54e13a4936c25",
+      "a-th-6afb176e5fe620b2",
+      "a-th-matrix-oer-u-oer1d",
+      "a-th-9b238ebe62cc4403"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖR1d",
+      "title": "ÖR 1d (Altgrasstreifen/-flächen in Dauergrünland)",
+      "program": "Öko-Regelungen gemäß Anlage 3 der Erstfassung 2023"
+    },
+    "description": "Pluszeichen der Originalmatrix: Kombination auf derselben Fläche uneingeschränkt möglich.",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Die Matrix belegt die Kombinierbarkeit. Kein unzitierter Gesamtbetrag oder zusätzlicher Fördersatz für das externe Zielprogramm berechnet."
+    }
+  },
+  {
+    "id": "rel-th-oer-u-oer2-2023",
+    "from": "th-2023-kulap-u-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-2ec54e13a4936c25",
+      "a-th-235b87130c3f47c3",
+      "a-th-matrix-oer-u-oer2",
+      "a-th-a803acf48357a9c8"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖR2",
+      "title": "ÖR 2 (Vielfältige Kulturen)",
+      "program": "Öko-Regelungen gemäß Anlage 3 der Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-oer-u-oer3-2023",
+    "from": "th-2023-kulap-u-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-2ec54e13a4936c25",
+      "a-th-0e4f8a8ffbbc5b74",
+      "a-th-matrix-oer-u-oer3",
+      "a-th-a803acf48357a9c8"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖR3",
+      "title": "ÖR 3 (Agroforstliche Bewirtschaftung Ackerland und Dauergrünland)",
+      "program": "Öko-Regelungen gemäß Anlage 3 der Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-oer-u-oer4-2023",
+    "from": "th-2023-kulap-u-2023",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-2ec54e13a4936c25",
+      "a-th-70911a4a4aff3b80",
+      "a-th-matrix-oer-u-oer4",
+      "a-th-9b238ebe62cc4403"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖR4",
+      "title": "ÖR 4 ( Extensivierung Dauergrünland im Betrieb)",
+      "program": "Öko-Regelungen gemäß Anlage 3 der Erstfassung 2023"
+    },
+    "description": "Pluszeichen der Originalmatrix: Kombination auf derselben Fläche uneingeschränkt möglich.",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Die Matrix belegt die Kombinierbarkeit. Kein unzitierter Gesamtbetrag oder zusätzlicher Fördersatz für das externe Zielprogramm berechnet."
+    }
+  },
+  {
+    "id": "rel-th-oer-u-oer5-2023",
+    "from": "th-2023-kulap-u-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-2ec54e13a4936c25",
+      "a-th-df9862c18a026260",
+      "a-th-matrix-oer-u-oer5",
+      "a-th-a803acf48357a9c8"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖR5",
+      "title": "ÖR 5 Nachweis mindestens vier regionale Kennarten auf Dauergrünland",
+      "program": "Öko-Regelungen gemäß Anlage 3 der Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-oer-u-oer6-2023",
+    "from": "th-2023-kulap-u-2023",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-2ec54e13a4936c25",
+      "a-th-f6356de7620100b5",
+      "a-th-matrix-oer-u-oer6",
+      "a-th-a803acf48357a9c8"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖR6",
+      "title": "ÖR 6 (Verzicht PSM auf Acker- oder Dauerkulturflächen)",
+      "program": "Öko-Regelungen gemäß Anlage 3 der Erstfassung 2023"
+    },
+    "description": "Schwarzer Balken der Originalmatrix: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-th-oer-u-oer7-2023",
+    "from": "th-2023-kulap-u-2023",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-th-2ec54e13a4936c25",
+      "a-th-cbf80214adbb9c84",
+      "a-th-matrix-oer-u-oer7",
+      "a-th-9b238ebe62cc4403"
+    ],
+    "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+    "target_external": {
+      "code": "ÖR7",
+      "title": "ÖR 7 (durch Schutzziele bestimmte Landbewirtschaftung",
+      "program": "Öko-Regelungen gemäß Anlage 3 der Erstfassung 2023"
+    },
+    "description": "Pluszeichen der Originalmatrix: Kombination auf derselben Fläche uneingeschränkt möglich.",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Die Matrix belegt die Kombinierbarkeit. Kein unzitierter Gesamtbetrag oder zusätzlicher Fördersatz für das externe Zielprogramm berechnet."
+    }
   }
 ]

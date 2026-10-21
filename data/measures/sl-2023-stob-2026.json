@@ -1,0 +1,104 @@
+{
+  "id": "sl-2023-stob-2026",
+  "version": "0.10",
+  "region": "SL",
+  "period_id": "p2023",
+  "edition": "SEPL 4.0, Stand 24.06.2026; Fachmerkblatt 2026; Verpflichtungsbeginn 01.01.2026",
+  "program": "SEPL Saarland 2023–2027",
+  "code": "424",
+  "title": "Erhalt extensiver Streuobstbestände (StOb)",
+  "family_id": "sl-stob",
+  "summary": "Erhalt und Pflege bestehender extensiver Streuobstbäume auf Dauergrünland im Saarland, mit 6,50 Euro je förderfähigem Baum und Jahr. Für Neueinstieg 2026 gilt die Verpflichtung vom 01.01.2026 bis 31.12.2028. Stammhöhen, Erhaltungsschnitt und der bedingte Ersatz instabiler abgestorbener Bäume bleiben getrennt erfasst.",
+  "payments": [
+    {
+      "id": "pay-sl-stob-erhalt",
+      "label": "Erhalt und Pflege extensiver Streuobstbäume",
+      "amount": 6.5,
+      "currency": "EUR",
+      "unit": "tree",
+      "basis": "tree",
+      "period": "year",
+      "kind": "base",
+      "conditions": "Je förderfähigem Baum und Jahr; tatsächlich ermittelte, höchstens gemeldete Baumzahl. Bagatellgrenze und alle Förderbedingungen beachten. Keine zusätzliche Ersatzpflanzungsprämie und keine Hektarprämie.",
+      "source_refs": [
+        "a-sl-b463ed57f05815f7",
+        "a-sl-bd9958b95485976e",
+        "a-sl-df7699ebbcb897cf"
+      ]
+    }
+  ],
+  "requirement_ids": [
+    "req-sl-stob-gegenstand-2026",
+    "req-sl-stob-bestandseignung-2026",
+    "req-sl-stob-unterliegende-flaeche-und-digitalisierung-2026",
+    "req-sl-stob-bagatellgrenze-2026",
+    "req-sl-stob-kohorte-2026-2026",
+    "req-sl-stob-erhaltungsschnitt-2026",
+    "req-sl-stob-erhalt-und-abgestorbene-baeume-2026",
+    "req-sl-stob-ersatzpflanzung-anforderungen-2026",
+    "req-sl-stob-bewirtschaftung-unterwuchs-und-stoffverbote-2026",
+    "req-sl-stob-aufzeichnungen-2026",
+    "req-sl-stob-flaechentausch-und-baumbestand-2026",
+    "req-sl-stob-empfaenger-2026",
+    "req-sl-stob-antragsbeginn-ausnahme-2026",
+    "req-sl-stob-antrag-bewilligung-auszahlung-2026",
+    "req-sl-stob-fnn-auszahlungsbearbeitung-2026",
+    "req-sl-stob-verfahren-und-auswahl-2026",
+    "req-sl-stob-zahlungsbemessung-2026",
+    "req-sl-stob-fnn-codeabweichung-2026",
+    "req-sl-stob-merkblatt-laufzeitabweichung-2026",
+    "req-sl-stob-frl-produktionsbezug-2026",
+    "req-sl-common-sepl-vorrang-2026",
+    "req-sl-common-foerderermessen-2026",
+    "req-sl-common-baselines-2026",
+    "req-sl-common-ga-2026-einreichung-2026",
+    "req-sl-common-ga-fristversaeumnis-2026",
+    "req-sl-common-antragsaenderungen-2026-2026",
+    "req-sl-common-mitteilungen-2026",
+    "req-sl-common-aufbewahrung-2026",
+    "req-sl-common-evaluierung-publizitaet-2026",
+    "req-sl-common-kontrollen-2026",
+    "req-sl-common-sanktionen-und-fehlender-auszahlungsantrag-2026",
+    "req-sl-common-verpflichtungsuebertragung-2026",
+    "req-sl-common-hoehere-gewalt-2026",
+    "req-sl-common-ueberpruefungsklausel-2026",
+    "req-sl-common-frl-alte-laufzeit-und-flaechenerganzung-2026",
+    "req-sl-common-direktzahlungsgrenze-abgrenzen-2026",
+    "req-sl-common-kombinationsmatrix-2026",
+    "req-sl-common-mehrfachkombinationen-2026",
+    "req-sl-stob-kombinationsverweis-2026"
+  ],
+  "source_documents": [
+    "doc-sl-ebdg-2026",
+    "doc-sl-frl-oeko-aukm-2023",
+    "doc-sl-ga-2026",
+    "doc-sl-sepl-2023-2027-v4",
+    "doc-sl-stob-2026"
+  ],
+  "title_source_refs": [
+    "a-sl-f7d5e7803ada6da5"
+  ],
+  "code_source_refs": [
+    "a-sl-c6a57f9464064114"
+  ],
+  "summary_source_refs": [
+    "a-sl-f7d5e7803ada6da5",
+    "a-sl-a35e8bbc86399c4a",
+    "a-sl-b463ed57f05815f7",
+    "a-sl-visual-stob-erhaltungsschnitt",
+    "a-sl-visual-stob-tote-verwurzelte-baeume",
+    "a-sl-visual-stob-instabile-tote-baeume-ersetzen"
+  ],
+  "status": "recorded",
+  "record_scope": "measure",
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Eine Erhaltungsmaßnahme für Bäume, keine Hektarprämie und keine eigenständige Neuanlage- oder Ersatzpflanzungsprämie.",
+    "Die im Fachmerkblatt genannten Dauergrünland-Codierungen sind vollständig als quellennahe Kategorien erfasst. Der gebundene Originalbeleg besitzt keine vom bestehenden NC-Parser unterstützte NC-/Nutzcode-Überschrift. Deshalb erfolgt keine zusätzliche kanonische NC-Normalisierung; eine Verfügbarkeit dieser Werte im speziellen NC-Filter wird nicht zugesagt.",
+    "Bestehende Bäume: mindestens 1,40 m Stammhöhe. Ersatzpflanzungen: mindestens 1,80 m. Der angestrebte 10-m-Pflanzabstand ist mit „möglichst“ formuliert.",
+    "Während der Verpflichtung abgestorbene Bäume können bei ausreichender Verwurzelung bis zum Ende weiter gefördert werden. Nur abgestorbene, nicht mehr standsichere Bäume unterliegen der Ersatzpflicht.",
+    "Der Verzicht auf chemisch-synthetische Pflanzenschutzmittel und mineralische Stickstoffdüngung bezieht sich auf die Bäume; kein daraus abgeleitetes Vollverbot auf allen Betriebsflächen.",
+    "Merkblattabweichungen bleiben sichtbar: einzelne Codeangabe 542 statt mehrfach bestätigter 452 und Standardtext mit fünf Jahren neben der konkreten Dreijahreskohorte 2026–2028.",
+    "Der Antragsendtermin 15.05.2026 ist bereits vergangen; keine aktuell offene Antragstellung behauptet. Strukturierte Teilerfassung ohne menschliche oder behördliche Freigabe."
+  ]
+}

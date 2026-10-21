@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0.0",
   "method": "original_pdf_statement_review_shared_context",
-  "scope_note": "Gemeinsames Kontextmodell pro belegter Klassifikationsaussage in vier unveränderten Taxonomien. Der aktuelle gezielte Restdurchgang bearbeitet 149 im Ausgangsstand offene oder blockierte Maßnahme-System-Paare und notwendige Folgewirkungen gemeinsam genutzter Belege. Quellen sind an die tatsächliche Dokument- und Maßnahmenfassung gebunden; ergänzende spätere Quellen ersetzen keine historischen Auflagen. Die frühere Gesamtprüfung der 458 Maßnahmen bleibt ein gesonderter Ausgangsstand. Quellenlektüre und taxonomischer Abgleich durch KI sind keine menschliche Freigabe. Taxonomische Grenzen und zwingend individuelle Entscheidungen bleiben ausdrücklich ausgewiesen. Zweite Erweiterung am 21.10.2026: Brandenburg, Sachsen-Anhalt und Mecklenburg-Vorpommern ergänzen quellengebundene Vorschläge. Optionale Bewirtschaftungszweige, Verbote, erlaubte Tieralternativen und Duldungspflichten bleiben unterscheidbar. Wildvögel, bloße Umrechnungstabellen und unspezifische Rindernennungen erzeugen keine unbelegten Produktionsklassen; alle neuen Klassifikationen bleiben proposed und human:not_reviewed. Rheinland-Pfalz 21.10.2026: quellengebundene Vorschläge für vier Programmteile. Ausgangsacker und Zielgrünland, alternative Nutzungen, Berechnungskoeffizienten und genehmigungspflichtige Ausnahmen bleiben unterscheidbar. Alle Ergänzungen proposed und human:not_reviewed.",
+  "scope_note": "Gemeinsames Kontextmodell pro belegter Klassifikationsaussage in vier unveränderten Taxonomien. Der aktuelle gezielte Restdurchgang bearbeitet 149 im Ausgangsstand offene oder blockierte Maßnahme-System-Paare und notwendige Folgewirkungen gemeinsam genutzter Belege. Quellen sind an die tatsächliche Dokument- und Maßnahmenfassung gebunden; ergänzende spätere Quellen ersetzen keine historischen Auflagen. Die frühere Gesamtprüfung der 458 Maßnahmen bleibt ein gesonderter Ausgangsstand. Quellenlektüre und taxonomischer Abgleich durch KI sind keine menschliche Freigabe. Taxonomische Grenzen und zwingend individuelle Entscheidungen bleiben ausdrücklich ausgewiesen. Zweite Erweiterung am 21.10.2026: Brandenburg, Sachsen-Anhalt und Mecklenburg-Vorpommern ergänzen quellengebundene Vorschläge. Optionale Bewirtschaftungszweige, Verbote, erlaubte Tieralternativen und Duldungspflichten bleiben unterscheidbar. Wildvögel, bloße Umrechnungstabellen und unspezifische Rindernennungen erzeugen keine unbelegten Produktionsklassen; alle neuen Klassifikationen bleiben proposed und human:not_reviewed. Rheinland-Pfalz 21.10.2026: quellengebundene Vorschläge für vier Programmteile. Ausgangsacker und Zielgrünland, alternative Nutzungen, Berechnungskoeffizienten und genehmigungspflichtige Ausnahmen bleiben unterscheidbar. Alle Ergänzungen proposed und human:not_reviewed. Saarland/Thüringen, Erfassung 21.10.2026: drei SEPL-Programme des Saarlandes mit datiertem Stand 2026 und vier KULAP-Maßnahmen aus der Thüringer Erstfassung 2023. Varianten sind keine zusätzlichen Programme. Thüringens Änderung vom 14.05.2024 ist nicht eingearbeitet; keine aktuelle Förderauskunft für 2026.",
   "assertions": [
     {
       "id": "cla-16b5e51e8e251ffc",
@@ -213558,6 +213558,2146 @@
         "conditional": true
       },
       "rationale": "Erst- bzw. Neueinsaat der mehrjährigen Begrünungsmischung; anerkannte Folgeverpflichtung ohne Neueinsaat ausgenommen. Breite Kategorie, da Anlage 4.1 unterschiedliche Blüh- und Kräuter-/Grasmischungen zulässt."
+    },
+    {
+      "id": "cla-sl-bddd799252dd4495",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "sl-2023-ebdg-2026"
+      ],
+      "requirement_id": "req-sl-ebdg-gegenstand-2026",
+      "fact_id": "fact-sl-ebdg-dauergruenland-2026",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-df7cbddc2757bd67"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "definition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Zuordnung ausschließlich für die ausdrücklich belegte Aussage dieses Fakts."
+    },
+    {
+      "id": "cla-sl-ac2993b97cf56835",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "sl-2023-ebdg-2026"
+      ],
+      "requirement_id": "req-sl-ebdg-gegenstand-2026",
+      "fact_id": "fact-sl-ebdg-dauergruenland-2026",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-df7cbddc2757bd67"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "definition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Zuordnung ausschließlich für die ausdrücklich belegte Aussage dieses Fakts."
+    },
+    {
+      "id": "cla-sl-f165d347fdee11b3",
+      "scheme": "jrc",
+      "class_id": "jrc:F13",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "sl-2023-ebdg-2026"
+      ],
+      "requirement_id": "req-sl-ebdg-grundfoerderung-1-2026",
+      "fact_id": "fact-sl-ebdg-basis-1-stickstoffverzicht-2026",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-01c8c2d222a412e6"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-sl-ebdg-basis-1-bedingungen-2026",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "qualification": "Zeitlich begrenzter Verzicht auf stickstoffhaltige Dünger; keine ganzjährige Volldüngungssperre."
+      },
+      "rationale": "Zeitlich begrenzter Verzicht auf stickstoffhaltige Dünger; keine ganzjährige Volldüngungssperre."
+    },
+    {
+      "id": "cla-sl-221d42c03679c74b",
+      "scheme": "jrc",
+      "class_id": "jrc:G132",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "sl-2023-ebdg-2026"
+      ],
+      "requirement_id": "req-sl-ebdg-grundfoerderung-1-2026",
+      "fact_id": "fact-sl-ebdg-basis-1-besatz-2026",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-01c8c2d222a412e6"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-sl-ebdg-basis-1-bedingungen-2026",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "stocking_requirement",
+        "meaning": "obligation",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "qualification": "Maximale Beweidungsdichte der tatsächlichen Weide im angegebenen Zeitraum; keine jährliche gesamtbetriebliche Besatzgrenze."
+      },
+      "rationale": "Maximale Beweidungsdichte der tatsächlichen Weide im angegebenen Zeitraum; keine jährliche gesamtbetriebliche Besatzgrenze."
+    },
+    {
+      "id": "cla-sl-ab189ccfb1d5733a",
+      "scheme": "jrc",
+      "class_id": "jrc:G221",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "sl-2023-ebdg-2026"
+      ],
+      "requirement_id": "req-sl-ebdg-grundfoerderung-1-2026",
+      "fact_id": "fact-sl-ebdg-basis-1-mahdstart-2026",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-01c8c2d222a412e6"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-sl-ebdg-basis-1-bedingungen-2026",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "permission",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "qualification": "Frühester zulässiger Schnitttermin bei Nutzung durch Mahd; die Beweidungsalternative bleibt erhalten."
+      },
+      "rationale": "Frühester zulässiger Schnitttermin bei Nutzung durch Mahd; die Beweidungsalternative bleibt erhalten."
+    },
+    {
+      "id": "cla-sl-f7be19490913a246",
+      "scheme": "jrc",
+      "class_id": "jrc:F13",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "sl-2023-ebdg-2026"
+      ],
+      "requirement_id": "req-sl-ebdg-grundfoerderung-2-2026",
+      "fact_id": "fact-sl-ebdg-basis-2-stickstoffverzicht-2026",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-5d521c8701eb9396"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-sl-ebdg-basis-2-bedingungen-2026",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "qualification": "Zeitlich begrenzter Verzicht auf stickstoffhaltige Dünger; keine ganzjährige Volldüngungssperre."
+      },
+      "rationale": "Zeitlich begrenzter Verzicht auf stickstoffhaltige Dünger; keine ganzjährige Volldüngungssperre."
+    },
+    {
+      "id": "cla-sl-aabb0f4953e624be",
+      "scheme": "jrc",
+      "class_id": "jrc:G132",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "sl-2023-ebdg-2026"
+      ],
+      "requirement_id": "req-sl-ebdg-grundfoerderung-2-2026",
+      "fact_id": "fact-sl-ebdg-basis-2-besatz-2026",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-5d521c8701eb9396"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-sl-ebdg-basis-2-bedingungen-2026",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "stocking_requirement",
+        "meaning": "obligation",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "qualification": "Maximale Beweidungsdichte der tatsächlichen Weide im angegebenen Zeitraum; keine jährliche gesamtbetriebliche Besatzgrenze."
+      },
+      "rationale": "Maximale Beweidungsdichte der tatsächlichen Weide im angegebenen Zeitraum; keine jährliche gesamtbetriebliche Besatzgrenze."
+    },
+    {
+      "id": "cla-sl-b88691abcc40237d",
+      "scheme": "jrc",
+      "class_id": "jrc:G221",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "sl-2023-ebdg-2026"
+      ],
+      "requirement_id": "req-sl-ebdg-grundfoerderung-2-2026",
+      "fact_id": "fact-sl-ebdg-basis-2-mahdstart-2026",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-5d521c8701eb9396"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-sl-ebdg-basis-2-bedingungen-2026",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "permission",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "qualification": "Frühester zulässiger Schnitttermin bei Nutzung durch Mahd; die Beweidungsalternative bleibt erhalten."
+      },
+      "rationale": "Frühester zulässiger Schnitttermin bei Nutzung durch Mahd; die Beweidungsalternative bleibt erhalten."
+    },
+    {
+      "id": "cla-sl-62c5d1b6d5de0364",
+      "scheme": "jrc",
+      "class_id": "jrc:F1X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "sl-2023-ebdg-2026"
+      ],
+      "requirement_id": "req-sl-ebdg-zusatzmodule-2026",
+      "fact_id": "fact-sl-ebdg-modul-i-fluessigduenger-2026",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-visual-ebdg-zusatzmodul-i"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-sl-ebdg-modul-i-pflicht-2026",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "qualification": "Beschränkung ausschließlich flüssigen Wirtschaftsdüngers in Zusatzmodul I; kein Vollverbot aller organischen Dünger."
+      },
+      "rationale": "Beschränkung ausschließlich flüssigen Wirtschaftsdüngers in Zusatzmodul I; kein Vollverbot aller organischen Dünger."
+    },
+    {
+      "id": "cla-sl-8cca661f4f46c185",
+      "scheme": "jrc",
+      "class_id": "jrc:F1X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "sl-2023-ebdg-2026"
+      ],
+      "requirement_id": "req-sl-ebdg-zusatzmodule-2026",
+      "fact_id": "fact-sl-ebdg-modul-ii-duengung-2026",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-visual-ebdg-zusatzmodul-ii"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-sl-ebdg-modul-ii-pflicht-2026",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "qualification": "Düngungsverzicht in Zusatzmodul II bei weiter zulässiger Beweidung. Daher keine unqualifizierte Einstufung als vollständiger Ausschluss sämtlicher Nährstoffzufuhr (F11X)."
+      },
+      "rationale": "Düngungsverzicht in Zusatzmodul II bei weiter zulässiger Beweidung. Daher keine unqualifizierte Einstufung als vollständiger Ausschluss sämtlicher Nährstoffzufuhr (F11X)."
+    },
+    {
+      "id": "cla-sl-d281fb23eabd1538",
+      "scheme": "jrc",
+      "class_id": "jrc:G21",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "sl-2023-ebdg-2026"
+      ],
+      "requirement_id": "req-sl-ebdg-jaehrliche-nutzungsalternativen-2026",
+      "fact_id": "fact-sl-ebdg-nutzung-mahd-2026",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-visual-ebdg-jahresnutzung-und-laufzeit"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-sl-ebdg-mahd-oder-beweidung-2026",
+          "branch": "args",
+          "negated": false,
+          "alternative": true
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "option",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "alternative",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "qualification": "Mahd erfüllt die jährliche Nutzung alternativ zur Beweidung; keine allgemeine Mahdpflicht."
+      },
+      "rationale": "Mahd erfüllt die jährliche Nutzung alternativ zur Beweidung; keine allgemeine Mahdpflicht."
+    },
+    {
+      "id": "cla-sl-4dbd01d1d384ebb9",
+      "scheme": "jrc",
+      "class_id": "jrc:G11",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "sl-2023-ebdg-2026"
+      ],
+      "requirement_id": "req-sl-ebdg-jaehrliche-nutzungsalternativen-2026",
+      "fact_id": "fact-sl-ebdg-nutzung-beweidung-2026",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-visual-ebdg-jahresnutzung-und-laufzeit"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-sl-ebdg-mahd-oder-beweidung-2026",
+          "branch": "args",
+          "negated": false,
+          "alternative": true
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "option",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "alternative",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "qualification": "Beweidung erfüllt die jährliche Nutzung alternativ zur Mahd; keine allgemeine Haltungspflicht und keine bestimmte Tierart."
+      },
+      "rationale": "Beweidung erfüllt die jährliche Nutzung alternativ zur Mahd; keine allgemeine Haltungspflicht und keine bestimmte Tierart."
+    },
+    {
+      "id": "cla-sl-c393ea65c3ba19da",
+      "scheme": "jrc",
+      "class_id": "jrc:P21X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "sl-2023-ebdg-2026"
+      ],
+      "requirement_id": "req-sl-ebdg-ganzzeitige-verbote-2026",
+      "fact_id": "fact-sl-ebdg-pflanzenschutzverzicht-2026",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-38c7668d78b9a28b"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Vollständiger Pflanzenschutzmittelverzicht auf der verpflichteten Fläche über den ganzen Verpflichtungszeitraum. Die punktuelle Grünland-Schadensausnahme ist keine Pflanzenschutzmittelausnahme."
+      },
+      "rationale": "Vollständiger Pflanzenschutzmittelverzicht auf der verpflichteten Fläche über den ganzen Verpflichtungszeitraum. Die punktuelle Grünland-Schadensausnahme ist keine Pflanzenschutzmittelausnahme."
+    },
+    {
+      "id": "cla-sl-5e60962348057a89",
+      "scheme": "jrc",
+      "class_id": "jrc:W141",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "sl-2023-ebdg-2026"
+      ],
+      "requirement_id": "req-sl-ebdg-ganzzeitige-verbote-2026",
+      "fact_id": "fact-sl-ebdg-beregnungsverzicht-2026",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-38c7668d78b9a28b"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Zuordnung ausschließlich für die ausdrücklich belegte Aussage dieses Fakts."
+    },
+    {
+      "id": "cla-sl-bff9bc0ce685b5e0",
+      "scheme": "jrc",
+      "class_id": "jrc:L41",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "sl-2023-stob-2026"
+      ],
+      "requirement_id": "req-sl-stob-gegenstand-2026",
+      "fact_id": "fact-sl-stob-erhalt-und-pflege-2026",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-1162388be9d7ebca",
+        "a-sl-33365eaeac878a68"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "obligation",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Erhalt und Pflege bestehender extensiver Streuobstbestände. Ersatzpflanzungen sind Teil der Erhaltungspflicht, keine gesonderte Neuanlageprämie."
+      },
+      "rationale": "Erhalt und Pflege bestehender extensiver Streuobstbestände. Ersatzpflanzungen sind Teil der Erhaltungspflicht, keine gesonderte Neuanlageprämie."
+    },
+    {
+      "id": "cla-sl-48b6f70fb4abd23e",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:ORCH",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "sl-2023-stob-2026"
+      ],
+      "requirement_id": "req-sl-stob-gegenstand-2026",
+      "fact_id": "fact-sl-stob-erhalt-und-pflege-2026",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-1162388be9d7ebca",
+        "a-sl-33365eaeac878a68"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "obligation",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Streuobstbäume sind der Fördergegenstand. Die Flächen unter den Bäumen werden durch StOb selbst nicht bezahlt."
+      },
+      "rationale": "Streuobstbäume sind der Fördergegenstand. Die Flächen unter den Bäumen werden durch StOb selbst nicht bezahlt."
+    },
+    {
+      "id": "cla-sl-c2f89b11a58ce3e8",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "sl-2023-stob-2026"
+      ],
+      "requirement_id": "req-sl-stob-unterliegende-flaeche-und-digitalisierung-2026",
+      "fact_id": "fact-sl-stob-dauergruenlandlage-2026",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-6b8a9c0988dd66b3"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "condition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Dauergrünland ist der vorgeschriebene Standort der geförderten Bäume, kein zusätzlicher Zahlungsgegenstand."
+      },
+      "rationale": "Dauergrünland ist der vorgeschriebene Standort der geförderten Bäume, kein zusätzlicher Zahlungsgegenstand."
+    },
+    {
+      "id": "cla-sl-37f069afb64c97c4",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "sl-2023-stob-2026"
+      ],
+      "requirement_id": "req-sl-stob-unterliegende-flaeche-und-digitalisierung-2026",
+      "fact_id": "fact-sl-stob-dauergruenlandlage-2026",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-6b8a9c0988dd66b3"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "condition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Unterliegende förderfähige Dauergrünlandfläche; keine Umdeutung in eine Hektarprämie."
+      },
+      "rationale": "Unterliegende förderfähige Dauergrünlandfläche; keine Umdeutung in eine Hektarprämie."
+    },
+    {
+      "id": "cla-sl-9647b83236df809d",
+      "scheme": "jrc",
+      "class_id": "jrc:P2X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "sl-2023-stob-2026"
+      ],
+      "requirement_id": "req-sl-stob-bewirtschaftung-unterwuchs-und-stoffverbote-2026",
+      "fact_id": "fact-sl-stob-pflanzenschutz-baeume-2026",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-9ab03f828e89070e"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Beschränkung auf chemisch-synthetische Pflanzenschutzmittel an den geförderten Bäumen. Keine P21X-Klassifikation als vollständiger Pflanzenschutzverzicht auf der ganzen Fläche."
+      },
+      "rationale": "Beschränkung auf chemisch-synthetische Pflanzenschutzmittel an den geförderten Bäumen. Keine P21X-Klassifikation als vollständiger Pflanzenschutzverzicht auf der ganzen Fläche."
+    },
+    {
+      "id": "cla-sl-85fc7b17603c67b4",
+      "scheme": "jrc",
+      "class_id": "jrc:F1X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "sl-2023-stob-2026"
+      ],
+      "requirement_id": "req-sl-stob-bewirtschaftung-unterwuchs-und-stoffverbote-2026",
+      "fact_id": "fact-sl-stob-stickstoff-baeume-2026",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-9ab03f828e89070e"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Verbot ausschließlich mineralischer Stickstoffdüngung der Bäume; keine pauschale Einstufung als Verzicht auf jede mineralische oder organische Düngung der Fläche."
+      },
+      "rationale": "Verbot ausschließlich mineralischer Stickstoffdüngung der Bäume; keine pauschale Einstufung als Verzicht auf jede mineralische oder organische Düngung der Fläche."
+    },
+    {
+      "id": "cla-sl-oeko-ddb283c0c76feac4",
+      "scheme": "jrc",
+      "class_id": "jrc:O1X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "sl-2023-oeko-2026"
+      ],
+      "requirement_id": "req-sl-oeko-gesamtbetrieb-2026",
+      "fact_id": "fact-sl-oeko-gesamtbetrieb-oekologisch-2026",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-oeko-0f9f3a5061e2681d",
+        "a-sl-oeko-5cc7a3ad58ffeb49",
+        "a-sl-oeko-fe6615515b0329d0"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "measure",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Gesamtbetriebliche Ökobewirtschaftung; die ausdrücklichen Bereichsausnahmen bleiben am Fakt dokumentiert."
+      },
+      "rationale": "Gesamtbetriebliche Ökobewirtschaftung; die ausdrücklichen Bereichsausnahmen bleiben am Fakt dokumentiert."
+    },
+    {
+      "id": "cla-sl-oeko-2964c23d9b5af086",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "sl-2023-oeko-2026"
+      ],
+      "requirement_id": "req-sl-oeko-gruenland-viehbesatz-2026",
+      "fact_id": "fact-sl-oeko-gruenlandanteil-schwelle-2026",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-oeko-visual-gruenland-viehbesatz"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-sl-oeko-gruenlandbedingter-besatz-2026",
+          "branch": "condition",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "calculation",
+        "meaning": "condition",
+        "scope": "measure",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "condition",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "qualification": "Dauergrünland ist der Schwellenwert-Nenner/-Zähler für die bedingte Besatzregel; keine Beschränkung des Öko-Programms auf Grünland."
+      },
+      "rationale": "Dauergrünland ist der Schwellenwert-Nenner/-Zähler für die bedingte Besatzregel; keine Beschränkung des Öko-Programms auf Grünland."
+    },
+    {
+      "id": "cla-sl-oeko-0ef1ec10a1caab82",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "sl-2023-oeko-2026"
+      ],
+      "requirement_id": "req-sl-oeko-praemien-einfuehrung-2026",
+      "fact_id": "fact-sl-oeko-praemie-intro-arable-2026",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-oeko-b618c4cee2810c1a"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "payment_variant",
+        "meaning": "consequence",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "qualification": "Kulturgruppe einer konditionalen Zahlungsvariante; keine Verpflichtung, diese Kultur im Betrieb anzubauen."
+      },
+      "rationale": "Kulturgruppe einer konditionalen Zahlungsvariante; keine Verpflichtung, diese Kultur im Betrieb anzubauen."
+    },
+    {
+      "id": "cla-sl-oeko-d442de29da32a555",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "sl-2023-oeko-2026"
+      ],
+      "requirement_id": "req-sl-oeko-praemien-einfuehrung-2026",
+      "fact_id": "fact-sl-oeko-praemie-intro-grass-2026",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-oeko-c6a0bc490ed28fcd"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "payment_variant",
+        "meaning": "consequence",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "qualification": "Kulturgruppe einer konditionalen Zahlungsvariante; keine Verpflichtung, diese Kultur im Betrieb anzubauen."
+      },
+      "rationale": "Kulturgruppe einer konditionalen Zahlungsvariante; keine Verpflichtung, diese Kultur im Betrieb anzubauen."
+    },
+    {
+      "id": "cla-sl-oeko-0958ccd5c854fe54",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:HORT",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "sl-2023-oeko-2026"
+      ],
+      "requirement_id": "req-sl-oeko-praemien-einfuehrung-2026",
+      "fact_id": "fact-sl-oeko-praemie-intro-horticulture-2026",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-oeko-06b488c28ebcd6fd"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "payment_variant",
+        "meaning": "consequence",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "qualification": "Kulturgruppe einer konditionalen Zahlungsvariante; keine Verpflichtung, diese Kultur im Betrieb anzubauen."
+      },
+      "rationale": "Kulturgruppe einer konditionalen Zahlungsvariante; keine Verpflichtung, diese Kultur im Betrieb anzubauen."
+    },
+    {
+      "id": "cla-sl-oeko-7c6ab6b1fdd586b4",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:OPRM",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "sl-2023-oeko-2026"
+      ],
+      "requirement_id": "req-sl-oeko-praemien-einfuehrung-2026",
+      "fact_id": "fact-sl-oeko-praemie-intro-permanent-2026",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-oeko-f3bb0b9ccc11fc2a"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "payment_variant",
+        "meaning": "consequence",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "qualification": "Kulturgruppe einer konditionalen Zahlungsvariante; keine Verpflichtung, diese Kultur im Betrieb anzubauen."
+      },
+      "rationale": "Kulturgruppe einer konditionalen Zahlungsvariante; keine Verpflichtung, diese Kultur im Betrieb anzubauen."
+    },
+    {
+      "id": "cla-sl-oeko-6a04135dc0fdd0e7",
+      "scheme": "eurostat_animals",
+      "class_id": "eurostat:animals:A2300F",
+      "relation": "animal_reference",
+      "measure_ids": [
+        "sl-2023-oeko-2026"
+      ],
+      "requirement_id": "req-sl-oeko-auswahl-milch-2026",
+      "fact_id": "fact-sl-oeko-auswahl-milch10-2026",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-oeko-fb64dc42884e13ca"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-sl-oeko-auswahl-milch-bedingung-2026",
+          "branch": "condition",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "calculation",
+        "meaning": "condition",
+        "scope": "option",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "condition",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "qualification": "Milchkühe sind ausschließlich die Bezugsart eines freiwillig erfüllbaren Zusatzpunktkriteriums; weder allgemeine Haltungspflicht noch eigenständige Tierprämie."
+      },
+      "rationale": "Milchkühe sind ausschließlich die Bezugsart eines freiwillig erfüllbaren Zusatzpunktkriteriums; weder allgemeine Haltungspflicht noch eigenständige Tierprämie.",
+      "taxonomy_version": "ESTAT:ANIMALS(7.0)"
+    },
+    {
+      "id": "cla-sl-oeko-88aca915c7e62862",
+      "scheme": "eurostat_animals",
+      "class_id": "eurostat:animals:A5000",
+      "relation": "animal_reference",
+      "measure_ids": [
+        "sl-2023-oeko-2026"
+      ],
+      "requirement_id": "req-sl-oeko-auswahl-gefluegel-schweine-2026",
+      "fact_id": "fact-sl-oeko-auswahl-gefluegel1-2026",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-oeko-9b9776760631fa32"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-sl-oeko-auswahl-gefluegel-oder-schwein-2026",
+          "branch": "condition",
+          "negated": false,
+          "alternative": true
+        }
+      ],
+      "context": {
+        "role": "calculation",
+        "meaning": "condition",
+        "scope": "option",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "condition",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "qualification": "Nur alternative Bedingung eines Auswahl-Zusatzpunktes; keine allgemeine Geflügelhaltungspflicht."
+      },
+      "rationale": "Nur alternative Bedingung eines Auswahl-Zusatzpunktes; keine allgemeine Geflügelhaltungspflicht.",
+      "taxonomy_version": "ESTAT:ANIMALS(7.0)"
+    },
+    {
+      "id": "cla-sl-oeko-0f5f4e522c1941a3",
+      "scheme": "eurostat_animals",
+      "class_id": "eurostat:animals:A3000",
+      "relation": "animal_reference",
+      "measure_ids": [
+        "sl-2023-oeko-2026"
+      ],
+      "requirement_id": "req-sl-oeko-auswahl-gefluegel-schweine-2026",
+      "fact_id": "fact-sl-oeko-auswahl-schweine10-2026",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-oeko-9b9776760631fa32"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-sl-oeko-auswahl-gefluegel-oder-schwein-2026",
+          "branch": "condition",
+          "negated": false,
+          "alternative": true
+        }
+      ],
+      "context": {
+        "role": "calculation",
+        "meaning": "condition",
+        "scope": "option",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "condition",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "qualification": "Nur alternative Bedingung eines Auswahl-Zusatzpunktes; keine allgemeine Schweinehaltungspflicht."
+      },
+      "rationale": "Nur alternative Bedingung eines Auswahl-Zusatzpunktes; keine allgemeine Schweinehaltungspflicht.",
+      "taxonomy_version": "ESTAT:ANIMALS(7.0)"
+    },
+    {
+      "id": "cla-th-80df3ff26f29df3e",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-b-2023"
+      ],
+      "requirement_id": "req-th-b-zulassung-2023",
+      "fact_id": "fact-th-b-nettoacker-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-74f2aa3762f3086e"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "condition",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Die ausdrücklich belegte Tätigkeit bzw. Flächennutzung trägt diese Zuordnung; keine Übertragung benachbarter Inhalte."
+    },
+    {
+      "id": "cla-th-072d05d7bae1047d",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-b-2023"
+      ],
+      "requirement_id": "req-th-b-zulassung-2023",
+      "fact_id": "fact-th-b-nettoacker-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-74f2aa3762f3086e"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "condition",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Die ausdrücklich belegte Tätigkeit bzw. Flächennutzung trägt diese Zuordnung; keine Übertragung benachbarter Inhalte."
+    },
+    {
+      "id": "cla-th-5a44fd6c43ef7d3d",
+      "scheme": "jrc",
+      "class_id": "jrc:F1X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "th-2023-kulap-b-2023"
+      ],
+      "requirement_id": "req-th-b-duengung-pflanzenschutz-2023",
+      "fact_id": "fact-th-b-duengeverzicht-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-d6c35df1ae5c5936"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-th-b-duenge-ausnahme-2023",
+          "branch": "body",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Düngeverzicht mit UNB-Ausnahme; keine Aussage, dass sämtliche Flächen außerhalb von Gewässerrandbereichen liegen."
+      },
+      "rationale": "Düngeverzicht mit UNB-Ausnahme; keine Aussage, dass sämtliche Flächen außerhalb von Gewässerrandbereichen liegen."
+    },
+    {
+      "id": "cla-th-977721f95856a65f",
+      "scheme": "jrc",
+      "class_id": "jrc:P2X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "th-2023-kulap-b-2023"
+      ],
+      "requirement_id": "req-th-b-duengung-pflanzenschutz-2023",
+      "fact_id": "fact-th-b-psmverzicht-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-d6c35df1ae5c5936"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-th-b-psm-ausnahme-2023",
+          "branch": "body",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Pflanzenschutzverzicht mit behördlicher Ausnahme; räumliche Differenzierung der Unterklassen ist nicht allgemein belegt."
+      },
+      "rationale": "Pflanzenschutzverzicht mit behördlicher Ausnahme; räumliche Differenzierung der Unterklassen ist nicht allgemein belegt."
+    },
+    {
+      "id": "cla-th-1fbb1af7fa62577d",
+      "scheme": "jrc",
+      "class_id": "jrc:L211",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "th-2023-kulap-b-2023"
+      ],
+      "requirement_id": "req-th-b-mindestbreite-2023",
+      "fact_id": "fact-th-b-bluehflaeche-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-aa44d518063703de"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Die ausdrücklich belegte Tätigkeit bzw. Flächennutzung trägt diese Zuordnung; keine Übertragung benachbarter Inhalte."
+    },
+    {
+      "id": "cla-th-c8dd74e2979ab444",
+      "scheme": "jrc",
+      "class_id": "jrc:S13",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "th-2023-kulap-b-2023"
+      ],
+      "requirement_id": "req-th-b-bodenbearbeitung-2023",
+      "fact_id": "fact-th-b-bodenbearbeitungsverbot-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-52c23e47770d6748"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-th-b-bodenbearbeitung-ansaat-2023",
+          "branch": "body",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Bodenbearbeitung zeitlich/funktional auf den Zusammenhang mit der Ansaat begrenzt; keine vollständige unbedingte Nichtbearbeitung."
+      },
+      "rationale": "Bodenbearbeitung zeitlich/funktional auf den Zusammenhang mit der Ansaat begrenzt; keine vollständige unbedingte Nichtbearbeitung."
+    },
+    {
+      "id": "cla-th-117444578694c2bb",
+      "scheme": "jrc",
+      "class_id": "jrc:G221",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "th-2023-kulap-b-2023"
+      ],
+      "requirement_id": "req-th-b-pflege-folgejahre-2023",
+      "fact_id": "fact-th-b-pflegefenster-2023",
+      "facet_fact_ids": [
+        "fact-th-b-schroepfschnitt-folgejahre-2023"
+      ],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-9e668faf006172df"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-th-b-folgejahrespflege-2023",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        },
+        {
+          "rule_id": "rule-th-b-pflege-abweichung-b-pflegefenster-2023",
+          "branch": "body",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "condition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "qualification": "Zeitliche Beschränkung des ausdrücklich erlaubten Pflegeschnitts auf Blühflächen; keine allgemeine Grünlandmahdpflicht."
+      },
+      "rationale": "Zeitliche Beschränkung des ausdrücklich erlaubten Pflegeschnitts auf Blühflächen; keine allgemeine Grünlandmahdpflicht."
+    },
+    {
+      "id": "cla-th-6d25873b6e7c9a77",
+      "scheme": "jrc",
+      "class_id": "jrc:G223",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "th-2023-kulap-b-2023"
+      ],
+      "requirement_id": "req-th-b-pflege-folgejahre-2023",
+      "fact_id": "fact-th-b-pflegeanteil-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-9e668faf006172df"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-th-b-folgejahrespflege-2023",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        },
+        {
+          "rule_id": "rule-th-b-pflege-abweichung-b-pflegeanteil-2023",
+          "branch": "body",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "condition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "qualification": "Höchstens 70 % der Blühfläche im geregelten Pflegefenster; Ausnahmen bleiben bedingt."
+      },
+      "rationale": "Höchstens 70 % der Blühfläche im geregelten Pflegefenster; Ausnahmen bleiben bedingt."
+    },
+    {
+      "id": "cla-th-eb6bb8931ef956b2",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-st-2023"
+      ],
+      "requirement_id": "req-th-st-zulassung-2023",
+      "fact_id": "fact-th-st-nettoacker-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-b32b361d09cf31f7"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "condition",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Die ausdrücklich belegte Tätigkeit bzw. Flächennutzung trägt diese Zuordnung; keine Übertragung benachbarter Inhalte."
+    },
+    {
+      "id": "cla-th-fbd10a2071e009c1",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-st-2023"
+      ],
+      "requirement_id": "req-th-st-zulassung-2023",
+      "fact_id": "fact-th-st-nettoacker-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-b32b361d09cf31f7"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "condition",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Die ausdrücklich belegte Tätigkeit bzw. Flächennutzung trägt diese Zuordnung; keine Übertragung benachbarter Inhalte."
+    },
+    {
+      "id": "cla-th-3ce5f24c2ce2cd0e",
+      "scheme": "jrc",
+      "class_id": "jrc:F1X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "th-2023-kulap-st-2023"
+      ],
+      "requirement_id": "req-th-st-duengung-pflanzenschutz-2023",
+      "fact_id": "fact-th-st-duengeverzicht-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-9f71f527c51c42dc"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-th-st-duenge-ausnahme-2023",
+          "branch": "body",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Düngeverzicht; UNB-Ausnahme und mögliche Gewässerrandlage erhalten."
+      },
+      "rationale": "Düngeverzicht; UNB-Ausnahme und mögliche Gewässerrandlage erhalten."
+    },
+    {
+      "id": "cla-th-1b727b3bc4ae44ff",
+      "scheme": "jrc",
+      "class_id": "jrc:P2X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "th-2023-kulap-st-2023"
+      ],
+      "requirement_id": "req-th-st-duengung-pflanzenschutz-2023",
+      "fact_id": "fact-th-st-psmverzicht-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-9f71f527c51c42dc"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-th-st-psm-ausnahme-2023",
+          "branch": "body",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Pflanzenschutzverzicht; UNB-Ausnahme und mögliche Gewässerrandlage erhalten."
+      },
+      "rationale": "Pflanzenschutzverzicht; UNB-Ausnahme und mögliche Gewässerrandlage erhalten."
+    },
+    {
+      "id": "cla-th-06ae469d46d3459c",
+      "scheme": "jrc",
+      "class_id": "jrc:R13X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "th-2023-kulap-st-2023"
+      ],
+      "requirement_id": "req-th-st-keine-bestellung-2023",
+      "fact_id": "fact-th-st-bestellungsverbot-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-4a0c427d560ba35c"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Unbestellter Schonstreifen mit bestehender oder spontaner Begrünung; Pflegeoptionen bleiben separat."
+      },
+      "rationale": "Unbestellter Schonstreifen mit bestehender oder spontaner Begrünung; Pflegeoptionen bleiben separat."
+    },
+    {
+      "id": "cla-th-46c8eb13cb92b949",
+      "scheme": "jrc",
+      "class_id": "jrc:G221",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "th-2023-kulap-st-2023"
+      ],
+      "requirement_id": "req-th-st-pflegeoptionen-2023",
+      "fact_id": "fact-th-st-bc-schnittfenster-2023",
+      "facet_fact_ids": [
+        "fact-th-st-bc-pflegeschnitt-2023"
+      ],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-d58d46a33b34f363"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-th-st-b-vorgaben-2023",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        },
+        {
+          "rule_id": "rule-th-st-c-vorgaben-2023",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        },
+        {
+          "rule_id": "rule-th-st-pflegeregime-ausnahme-st-bc-schnittfenster-2023",
+          "branch": "body",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "option",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "qualification": "Nur Pflegeoption b/c; keine allgemeine jährliche Mahdpflicht aller ST-Flächen."
+      },
+      "rationale": "Nur Pflegeoption b/c; keine allgemeine jährliche Mahdpflicht aller ST-Flächen."
+    },
+    {
+      "id": "cla-th-301a1afd293a714b",
+      "scheme": "jrc",
+      "class_id": "jrc:G223",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "th-2023-kulap-st-2023"
+      ],
+      "requirement_id": "req-th-st-pflegeoptionen-2023",
+      "fact_id": "fact-th-st-bc-schnittanteil-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-d58d46a33b34f363"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-th-st-b-vorgaben-2023",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        },
+        {
+          "rule_id": "rule-th-st-c-vorgaben-2023",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        },
+        {
+          "rule_id": "rule-th-st-pflegeregime-ausnahme-st-bc-schnittanteil-2023",
+          "branch": "body",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "option",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "qualification": "Nur Pflegeoption b/c auf 30–70 %; übrige Pflegeoptionen bleiben Alternativen."
+      },
+      "rationale": "Nur Pflegeoption b/c auf 30–70 %; übrige Pflegeoptionen bleiben Alternativen."
+    },
+    {
+      "id": "cla-th-4228c5fb7af4d3f0",
+      "scheme": "jrc",
+      "class_id": "jrc:S13",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "th-2023-kulap-st-2023"
+      ],
+      "requirement_id": "req-th-st-pflegeoptionen-2023",
+      "fact_id": "fact-th-st-d-bearbeitungsfenster-2023",
+      "facet_fact_ids": [
+        "fact-th-st-d-bodenbearbeitung-2023"
+      ],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-d58d46a33b34f363"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-th-st-d-vorgaben-2023",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        },
+        {
+          "rule_id": "rule-th-st-pflegeregime-ausnahme-st-d-bearbeitungsfenster-2023",
+          "branch": "body",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "option",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "qualification": "Nur Option d mit notwendiger Bodenbearbeitung im festgelegten Aprilfenster."
+      },
+      "rationale": "Nur Option d mit notwendiger Bodenbearbeitung im festgelegten Aprilfenster."
+    },
+    {
+      "id": "cla-th-bc1cf6f1e5575ee4",
+      "scheme": "jrc",
+      "class_id": "jrc:G12",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "th-2023-kulap-st-2023"
+      ],
+      "requirement_id": "req-th-st-trift-2023",
+      "fact_id": "fact-th-st-trift-erlaubt-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-6d0500e4322e0032"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-th-st-trift-genehmigt-2023",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "permission",
+        "scope": "option",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "qualification": "Genehmigte und zeitlich eingeschränkte Schaf-/Ziegentrift; keine Tierbesatzauflage."
+      },
+      "rationale": "Genehmigte und zeitlich eingeschränkte Schaf-/Ziegentrift; keine Tierbesatzauflage."
+    },
+    {
+      "id": "cla-th-c8167f57a325f757",
+      "scheme": "jrc",
+      "class_id": "jrc:P216",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "th-2023-kulap-r-2023"
+      ],
+      "requirement_id": "req-th-r-rodentizide-2023",
+      "fact_id": "fact-th-r-rodentizidverzicht-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-385a92a6fb3f1708"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Ausdrücklich nur Rodentizide; kein allgemeines Pflanzenschutzmittelverbot."
+      },
+      "rationale": "Ausdrücklich nur Rodentizide; kein allgemeines Pflanzenschutzmittelverbot."
+    },
+    {
+      "id": "cla-th-cadf877cb2a508d9",
+      "scheme": "jrc",
+      "class_id": "jrc:R12X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "th-2023-kulap-r-2023"
+      ],
+      "requirement_id": "req-th-r-kulturen-2023",
+      "fact_id": "fact-th-r-kulturwahl-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-e0608726a4ef4ae7"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Ausdrückliche alternative Kulturwahl Luzerne, Klee oder Kleegras; keine getrennten Maßnahmen."
+      },
+      "rationale": "Ausdrückliche alternative Kulturwahl Luzerne, Klee oder Kleegras; keine getrennten Maßnahmen."
+    },
+    {
+      "id": "cla-th-8c85e30df359ece2",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-r-2023"
+      ],
+      "requirement_id": "req-th-r-kulturen-2023",
+      "fact_id": "fact-th-r-nettoacker-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-e0608726a4ef4ae7"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "condition",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Die ausdrücklich belegte Tätigkeit bzw. Flächennutzung trägt diese Zuordnung; keine Übertragung benachbarter Inhalte."
+    },
+    {
+      "id": "cla-th-0a4816333b7d98ac",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-r-2023"
+      ],
+      "requirement_id": "req-th-r-kulturen-2023",
+      "fact_id": "fact-th-r-nettoacker-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-e0608726a4ef4ae7"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "condition",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Die ausdrücklich belegte Tätigkeit bzw. Flächennutzung trägt diese Zuordnung; keine Übertragung benachbarter Inhalte."
+    },
+    {
+      "id": "cla-th-1167c392cfd9e214",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-u-2023"
+      ],
+      "requirement_id": "req-th-u-zulassung-2023",
+      "fact_id": "fact-th-u-nettoacker-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-9f577ece418a116b"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "condition",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Ausgangsfläche vor dauerhafter Umwandlung; Zielnutzung Dauergrünland wird getrennt erfasst."
+      },
+      "rationale": "Ausgangsfläche vor dauerhafter Umwandlung; Zielnutzung Dauergrünland wird getrennt erfasst."
+    },
+    {
+      "id": "cla-th-0e56804c8a9de8f4",
+      "scheme": "jrc",
+      "class_id": "jrc:P2X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "th-2023-kulap-u-2023"
+      ],
+      "requirement_id": "req-th-u-pflanzenschutz-2023",
+      "fact_id": "fact-th-u-psmverzicht-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-f5730edb8e424726"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-th-u-psm-ausnahme-2023",
+          "branch": "body",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "PSM-Verzicht mit UNB-Ausnahme auf den Umwandlungsflächen; kein zusätzliches Düngeverbot."
+      },
+      "rationale": "PSM-Verzicht mit UNB-Ausnahme auf den Umwandlungsflächen; kein zusätzliches Düngeverbot."
+    },
+    {
+      "id": "cla-th-b8360172404a7d5e",
+      "scheme": "jrc",
+      "class_id": "jrc:G27",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "th-2023-kulap-u-2023"
+      ],
+      "requirement_id": "req-th-u-umwandlung-2023",
+      "fact_id": "fact-th-u-dauerhafte-umwandlung-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-4823ea543482e83e"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Die ausdrücklich belegte Tätigkeit bzw. Flächennutzung trägt diese Zuordnung; keine Übertragung benachbarter Inhalte."
+    },
+    {
+      "id": "cla-th-21512ede5cb70349",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-u-2023"
+      ],
+      "requirement_id": "req-th-u-umwandlung-2023",
+      "fact_id": "fact-th-u-dauerhafte-umwandlung-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-4823ea543482e83e"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "obligation",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Zielnutzung der dauerhaften Umwandlung; keine Behauptung, dass die Ausgangsfläche bereits Dauergrünland war."
+      },
+      "rationale": "Zielnutzung der dauerhaften Umwandlung; keine Behauptung, dass die Ausgangsfläche bereits Dauergrünland war."
+    },
+    {
+      "id": "cla-th-74bbd4c75bd8152e",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-u-2023"
+      ],
+      "requirement_id": "req-th-u-umwandlung-2023",
+      "fact_id": "fact-th-u-dauerhafte-umwandlung-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-4823ea543482e83e"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "obligation",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Die ausdrücklich belegte Tätigkeit bzw. Flächennutzung trägt diese Zuordnung; keine Übertragung benachbarter Inhalte."
+    },
+    {
+      "id": "cla-th-e50fcb6784d3818f",
+      "scheme": "jrc",
+      "class_id": "jrc:G21",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "th-2023-kulap-u-2023"
+      ],
+      "requirement_id": "req-th-u-jaehrliche-nutzung-2023",
+      "fact_id": "fact-th-u-nutzung-mahd-2023",
+      "facet_fact_ids": [
+        "fact-th-u-nutzungsfrequenz-2023"
+      ],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-268925f066d866bd"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-th-u-nutzungsalternativen-2023",
+          "branch": "args",
+          "negated": false,
+          "alternative": true
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "option",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "qualification": "Mahd ist eine von drei alternativen jährlichen Nutzungsformen; keine unbedingte Mahdpflicht."
+      },
+      "rationale": "Mahd ist eine von drei alternativen jährlichen Nutzungsformen; keine unbedingte Mahdpflicht."
+    },
+    {
+      "id": "cla-th-c483b6b10a354063",
+      "scheme": "jrc",
+      "class_id": "jrc:S1X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "th-2023-kulap-u-2023"
+      ],
+      "requirement_id": "req-th-u-gruenlanderneuerung-2023",
+      "fact_id": "fact-th-u-bodenbearbeitung-erneuerung-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-65be0c6b5a78f428"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Verbot der zwei genannten Bodenbearbeitungsarten bei Grünlanderneuerung; die Quelle nennt keinen pauschalen Ausschluss jeder Pflege."
+      },
+      "rationale": "Verbot der zwei genannten Bodenbearbeitungsarten bei Grünlanderneuerung; die Quelle nennt keinen pauschalen Ausschluss jeder Pflege."
     }
   ],
   "reviewed_fact_bundles": [

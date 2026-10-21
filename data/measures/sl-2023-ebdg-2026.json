@@ -1,0 +1,439 @@
+{
+  "id": "sl-2023-ebdg-2026",
+  "version": "0.10",
+  "region": "SL",
+  "period_id": "p2023",
+  "edition": "SEPL 4.0, Stand 24.06.2026; Fachmerkblatt 2026; Verpflichtungsbeginn 01.01.2026",
+  "program": "SEPL Saarland 2023–2027",
+  "code": "425",
+  "title": "Extensive Bewirtschaftung von Dauergrünland (EBDG)",
+  "family_id": "sl-ebdg",
+  "summary": "Förderung ausgewählter Dauergrünlandflächen mit zwei Grundförderungen, verschobenen Mahdterminen, zeitlich begrenztem Pflege- und Stickstoffdüngeverzicht sowie höchstens einem optionalen Düngungsmodul. Für den Neueinstieg 2026 gilt die Verpflichtung vom 01.01.2026 bis 31.12.2028. SEPL 4.0 und Merkblattabweichungen sind sichtbar dokumentiert.",
+  "payments": [
+    {
+      "id": "pay-sl-ebdg-standard-base-i",
+      "label": "Grundförderung I – Ohne die gesonderten ÖR-4-/Öko-Kombinationen",
+      "amount": 200,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "Ohne die gesonderten ÖR-4-/Öko-Kombinationen. Genau eine der Grundförderungen I oder II; ein optionales Zusatzmodul möglich. Keine Addition mit Sätzen anderer Kombinationsfälle. SEPL 4.0, Stand 24.06.2026.",
+      "source_refs": [
+        "a-sl-63c23c4482c7c864",
+        "a-sl-250659554e8d7bb2"
+      ]
+    },
+    {
+      "id": "pay-sl-ebdg-standard-base-ii",
+      "label": "Grundförderung II – Ohne die gesonderten ÖR-4-/Öko-Kombinationen",
+      "amount": 291,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "Ohne die gesonderten ÖR-4-/Öko-Kombinationen. Genau eine der Grundförderungen I oder II; ein optionales Zusatzmodul möglich. Keine Addition mit Sätzen anderer Kombinationsfälle. SEPL 4.0, Stand 24.06.2026.",
+      "source_refs": [
+        "a-sl-63c23c4482c7c864",
+        "a-sl-e3cbe998eed196c8"
+      ]
+    },
+    {
+      "id": "pay-sl-ebdg-standard-mod-i",
+      "label": "Zusatzmodul I zu Grundförderung I oder II – Ohne die gesonderten ÖR-4-/Öko-Kombinationen",
+      "amount": 49,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "conditions": "Ohne die gesonderten ÖR-4-/Öko-Kombinationen. Optionaler Zuschlag auf genau die bezeichnete Grundförderung; Zusatzmodule I und II sind alternativ. Keine Addition mit Sätzen anderer Kombinationsfälle. SEPL 4.0, Stand 24.06.2026.",
+      "source_refs": [
+        "a-sl-63c23c4482c7c864",
+        "a-sl-7d36b5ca405fb704"
+      ]
+    },
+    {
+      "id": "pay-sl-ebdg-standard-mod-ii",
+      "label": "Zusatzmodul II zu Grundförderung I oder II – Ohne die gesonderten ÖR-4-/Öko-Kombinationen",
+      "amount": 91,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "conditions": "Ohne die gesonderten ÖR-4-/Öko-Kombinationen. Optionaler Zuschlag auf genau die bezeichnete Grundförderung; Zusatzmodule I und II sind alternativ. Keine Addition mit Sätzen anderer Kombinationsfälle. SEPL 4.0, Stand 24.06.2026.",
+      "source_refs": [
+        "a-sl-63c23c4482c7c864",
+        "a-sl-28cc322e6ecff0ca"
+      ]
+    },
+    {
+      "id": "pay-sl-ebdg-or4-base-i",
+      "label": "Grundförderung I – Gleiche Fläche mit ÖR 4, ohne gleichzeitige Öko-Förderung",
+      "amount": 200,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "Gleiche Fläche mit ÖR 4, ohne gleichzeitige Öko-Förderung. Genau eine der Grundförderungen I oder II; ein optionales Zusatzmodul möglich. Keine Addition mit Sätzen anderer Kombinationsfälle. SEPL 4.0, Stand 24.06.2026.",
+      "source_refs": [
+        "a-sl-48c735c6090db9d9",
+        "a-sl-36ddd42da53114f4",
+        "a-sl-4cf7bac7db030111"
+      ]
+    },
+    {
+      "id": "pay-sl-ebdg-or4-base-ii",
+      "label": "Grundförderung II – Gleiche Fläche mit ÖR 4, ohne gleichzeitige Öko-Förderung",
+      "amount": 291,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "Gleiche Fläche mit ÖR 4, ohne gleichzeitige Öko-Förderung. Genau eine der Grundförderungen I oder II; ein optionales Zusatzmodul möglich. Keine Addition mit Sätzen anderer Kombinationsfälle. SEPL 4.0, Stand 24.06.2026.",
+      "source_refs": [
+        "a-sl-48c735c6090db9d9",
+        "a-sl-36ddd42da53114f4",
+        "a-sl-776564b744c2858e"
+      ]
+    },
+    {
+      "id": "pay-sl-ebdg-or4-mod-i-base-i",
+      "label": "Zusatzmodul I mit Grundförderung I – Gleiche Fläche mit ÖR 4, ohne gleichzeitige Öko-Förderung",
+      "amount": 22.63,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "conditions": "Gleiche Fläche mit ÖR 4, ohne gleichzeitige Öko-Förderung. Optionaler Zuschlag auf genau die bezeichnete Grundförderung; Zusatzmodule I und II sind alternativ. Keine Addition mit Sätzen anderer Kombinationsfälle. SEPL 4.0, Stand 24.06.2026.",
+      "source_refs": [
+        "a-sl-48c735c6090db9d9",
+        "a-sl-36ddd42da53114f4",
+        "a-sl-8643c2c53703565f"
+      ]
+    },
+    {
+      "id": "pay-sl-ebdg-or4-mod-i-base-ii",
+      "label": "Zusatzmodul I mit Grundförderung II – Gleiche Fläche mit ÖR 4, ohne gleichzeitige Öko-Förderung",
+      "amount": 16.57,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "conditions": "Gleiche Fläche mit ÖR 4, ohne gleichzeitige Öko-Förderung. Optionaler Zuschlag auf genau die bezeichnete Grundförderung; Zusatzmodule I und II sind alternativ. Keine Addition mit Sätzen anderer Kombinationsfälle. SEPL 4.0, Stand 24.06.2026.",
+      "source_refs": [
+        "a-sl-48c735c6090db9d9",
+        "a-sl-36ddd42da53114f4",
+        "a-sl-006565a0d8f8b974"
+      ]
+    },
+    {
+      "id": "pay-sl-ebdg-or4-mod-ii-base-i",
+      "label": "Zusatzmodul II mit Grundförderung I – Gleiche Fläche mit ÖR 4, ohne gleichzeitige Öko-Förderung",
+      "amount": 35.96,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "conditions": "Gleiche Fläche mit ÖR 4, ohne gleichzeitige Öko-Förderung. Optionaler Zuschlag auf genau die bezeichnete Grundförderung; Zusatzmodule I und II sind alternativ. Keine Addition mit Sätzen anderer Kombinationsfälle. SEPL 4.0, Stand 24.06.2026.",
+      "source_refs": [
+        "a-sl-48c735c6090db9d9",
+        "a-sl-36ddd42da53114f4",
+        "a-sl-b6ca0483e4eb07db"
+      ]
+    },
+    {
+      "id": "pay-sl-ebdg-or4-mod-ii-base-ii",
+      "label": "Zusatzmodul II mit Grundförderung II – Gleiche Fläche mit ÖR 4, ohne gleichzeitige Öko-Förderung",
+      "amount": 27.39,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "conditions": "Gleiche Fläche mit ÖR 4, ohne gleichzeitige Öko-Förderung. Optionaler Zuschlag auf genau die bezeichnete Grundförderung; Zusatzmodule I und II sind alternativ. Keine Addition mit Sätzen anderer Kombinationsfälle. SEPL 4.0, Stand 24.06.2026.",
+      "source_refs": [
+        "a-sl-48c735c6090db9d9",
+        "a-sl-36ddd42da53114f4",
+        "a-sl-4e4e17b2607f8d90"
+      ]
+    },
+    {
+      "id": "pay-sl-ebdg-oeko-base-i",
+      "label": "Grundförderung I – Gleiche Fläche mit Öko-Förderung, ohne gleichzeitige ÖR 4",
+      "amount": 175,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "Gleiche Fläche mit Öko-Förderung, ohne gleichzeitige ÖR 4. Genau eine der Grundförderungen I oder II; ein optionales Zusatzmodul möglich. Keine Addition mit Sätzen anderer Kombinationsfälle. SEPL 4.0, Stand 24.06.2026.",
+      "source_refs": [
+        "a-sl-615264702be74628",
+        "a-sl-83f18263e32f25bf"
+      ]
+    },
+    {
+      "id": "pay-sl-ebdg-oeko-base-ii",
+      "label": "Grundförderung II – Gleiche Fläche mit Öko-Förderung, ohne gleichzeitige ÖR 4",
+      "amount": 266,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "Gleiche Fläche mit Öko-Förderung, ohne gleichzeitige ÖR 4. Genau eine der Grundförderungen I oder II; ein optionales Zusatzmodul möglich. Keine Addition mit Sätzen anderer Kombinationsfälle. SEPL 4.0, Stand 24.06.2026.",
+      "source_refs": [
+        "a-sl-615264702be74628",
+        "a-sl-a67df167bab2f2d5"
+      ]
+    },
+    {
+      "id": "pay-sl-ebdg-oeko-mod-i",
+      "label": "Zusatzmodul I zu Grundförderung I oder II – Gleiche Fläche mit Öko-Förderung, ohne gleichzeitige ÖR 4",
+      "amount": 49,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "conditions": "Gleiche Fläche mit Öko-Förderung, ohne gleichzeitige ÖR 4. Optionaler Zuschlag auf genau die bezeichnete Grundförderung; Zusatzmodule I und II sind alternativ. Keine Addition mit Sätzen anderer Kombinationsfälle. SEPL 4.0, Stand 24.06.2026.",
+      "source_refs": [
+        "a-sl-615264702be74628",
+        "a-sl-e16399df0783b490"
+      ]
+    },
+    {
+      "id": "pay-sl-ebdg-oeko-mod-ii",
+      "label": "Zusatzmodul II zu Grundförderung I oder II – Gleiche Fläche mit Öko-Förderung, ohne gleichzeitige ÖR 4",
+      "amount": 66,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "conditions": "Gleiche Fläche mit Öko-Förderung, ohne gleichzeitige ÖR 4. Optionaler Zuschlag auf genau die bezeichnete Grundförderung; Zusatzmodule I und II sind alternativ. Keine Addition mit Sätzen anderer Kombinationsfälle. SEPL 4.0, Stand 24.06.2026.",
+      "source_refs": [
+        "a-sl-615264702be74628",
+        "a-sl-d13c0b47416ac568"
+      ]
+    },
+    {
+      "id": "pay-sl-ebdg-or4-oeko-intro-base-i",
+      "label": "Grundförderung I – Gleiche Fläche mit ÖR 4 und Öko-Einführung in Jahren 1–2",
+      "amount": 181.25,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "Gleiche Fläche mit ÖR 4 und Öko-Einführung in Jahren 1–2. Genau eine der Grundförderungen I oder II; ein optionales Zusatzmodul möglich. Keine Addition mit Sätzen anderer Kombinationsfälle. SEPL 4.0, Stand 24.06.2026.",
+      "source_refs": [
+        "a-sl-d979313edf0fb46d",
+        "a-sl-ba54ff6158bb1163"
+      ]
+    },
+    {
+      "id": "pay-sl-ebdg-or4-oeko-intro-base-ii",
+      "label": "Grundförderung II – Gleiche Fläche mit ÖR 4 und Öko-Einführung in Jahren 1–2",
+      "amount": 272.25,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "Gleiche Fläche mit ÖR 4 und Öko-Einführung in Jahren 1–2. Genau eine der Grundförderungen I oder II; ein optionales Zusatzmodul möglich. Keine Addition mit Sätzen anderer Kombinationsfälle. SEPL 4.0, Stand 24.06.2026.",
+      "source_refs": [
+        "a-sl-d979313edf0fb46d",
+        "a-sl-cb36181e65548885"
+      ]
+    },
+    {
+      "id": "pay-sl-ebdg-or4-oeko-intro-mod-i",
+      "label": "Zusatzmodul I zu Grundförderung I oder II – Gleiche Fläche mit ÖR 4 und Öko-Einführung in Jahren 1–2",
+      "amount": 22.63,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "conditions": "Gleiche Fläche mit ÖR 4 und Öko-Einführung in Jahren 1–2. Optionaler Zuschlag auf genau die bezeichnete Grundförderung; Zusatzmodule I und II sind alternativ. Keine Addition mit Sätzen anderer Kombinationsfälle. SEPL 4.0, Stand 24.06.2026.",
+      "source_refs": [
+        "a-sl-d979313edf0fb46d",
+        "a-sl-1c51c51d8000b5ff"
+      ]
+    },
+    {
+      "id": "pay-sl-ebdg-or4-oeko-intro-mod-ii",
+      "label": "Zusatzmodul II zu Grundförderung I oder II – Gleiche Fläche mit ÖR 4 und Öko-Einführung in Jahren 1–2",
+      "amount": 33.04,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "conditions": "Gleiche Fläche mit ÖR 4 und Öko-Einführung in Jahren 1–2. Optionaler Zuschlag auf genau die bezeichnete Grundförderung; Zusatzmodule I und II sind alternativ. Keine Addition mit Sätzen anderer Kombinationsfälle. SEPL 4.0, Stand 24.06.2026.",
+      "source_refs": [
+        "a-sl-d979313edf0fb46d",
+        "a-sl-07776e52f295f0a8"
+      ]
+    },
+    {
+      "id": "pay-sl-ebdg-or4-oeko-keep-base-i",
+      "label": "Grundförderung I – Gleiche Fläche mit ÖR 4 und Öko-Einführung ab Jahr 3 oder Beibehaltung",
+      "amount": 188.16,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "Gleiche Fläche mit ÖR 4 und Öko-Einführung ab Jahr 3 oder Beibehaltung. Genau eine der Grundförderungen I oder II; ein optionales Zusatzmodul möglich. Keine Addition mit Sätzen anderer Kombinationsfälle. SEPL 4.0, Stand 24.06.2026.",
+      "source_refs": [
+        "a-sl-bf547f41f7952d0d",
+        "a-sl-0a070aabc8754fde",
+        "a-sl-3c611d4f24011971"
+      ]
+    },
+    {
+      "id": "pay-sl-ebdg-or4-oeko-keep-base-ii",
+      "label": "Grundförderung II – Gleiche Fläche mit ÖR 4 und Öko-Einführung ab Jahr 3 oder Beibehaltung",
+      "amount": 279.16,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "Gleiche Fläche mit ÖR 4 und Öko-Einführung ab Jahr 3 oder Beibehaltung. Genau eine der Grundförderungen I oder II; ein optionales Zusatzmodul möglich. Keine Addition mit Sätzen anderer Kombinationsfälle. SEPL 4.0, Stand 24.06.2026.",
+      "source_refs": [
+        "a-sl-bf547f41f7952d0d",
+        "a-sl-0a070aabc8754fde",
+        "a-sl-72926410e8dfe628"
+      ]
+    },
+    {
+      "id": "pay-sl-ebdg-or4-oeko-keep-mod-i",
+      "label": "Zusatzmodul I zu Grundförderung I oder II – Gleiche Fläche mit ÖR 4 und Öko-Einführung ab Jahr 3 oder Beibehaltung",
+      "amount": 16.57,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "conditions": "Gleiche Fläche mit ÖR 4 und Öko-Einführung ab Jahr 3 oder Beibehaltung. Optionaler Zuschlag auf genau die bezeichnete Grundförderung; Zusatzmodule I und II sind alternativ. Keine Addition mit Sätzen anderer Kombinationsfälle. SEPL 4.0, Stand 24.06.2026.",
+      "source_refs": [
+        "a-sl-bf547f41f7952d0d",
+        "a-sl-0a070aabc8754fde",
+        "a-sl-45ad2704886b707a"
+      ]
+    },
+    {
+      "id": "pay-sl-ebdg-or4-oeko-keep-mod-ii",
+      "label": "Zusatzmodul II zu Grundförderung I oder II – Gleiche Fläche mit ÖR 4 und Öko-Einführung ab Jahr 3 oder Beibehaltung",
+      "amount": 33.04,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "conditions": "Gleiche Fläche mit ÖR 4 und Öko-Einführung ab Jahr 3 oder Beibehaltung. Optionaler Zuschlag auf genau die bezeichnete Grundförderung; Zusatzmodule I und II sind alternativ. Keine Addition mit Sätzen anderer Kombinationsfälle. SEPL 4.0, Stand 24.06.2026.",
+      "source_refs": [
+        "a-sl-bf547f41f7952d0d",
+        "a-sl-0a070aabc8754fde",
+        "a-sl-b8301bd1c8e0bea8"
+      ]
+    }
+  ],
+  "requirement_ids": [
+    "req-sl-ebdg-gegenstand-2026",
+    "req-sl-ebdg-flaecheneignung-2026",
+    "req-sl-ebdg-fnn-und-schlagbestand-2026",
+    "req-sl-ebdg-fnn-variantenbeispiel-2026",
+    "req-sl-ebdg-ausschluesse-2026",
+    "req-sl-ebdg-bagatellgrenze-2026",
+    "req-sl-ebdg-grundfoerderung-1-2026",
+    "req-sl-ebdg-grundfoerderung-2-2026",
+    "req-sl-ebdg-zusatzmodule-2026",
+    "req-sl-ebdg-jaehrliche-nutzungsalternativen-2026",
+    "req-sl-ebdg-ganzzeitige-verbote-2026",
+    "req-sl-ebdg-besatzbezug-und-weidetagebuch-2026",
+    "req-sl-ebdg-flaechentausch-2026",
+    "req-sl-ebdg-kohorte-2026-2026",
+    "req-sl-ebdg-antragsbeginn-ausnahme-2026",
+    "req-sl-ebdg-empfaenger-2026",
+    "req-sl-ebdg-antrag-bewilligung-auszahlung-2026",
+    "req-sl-ebdg-zahlungsflaeche-2026",
+    "req-sl-ebdg-verfahren-und-auswahl-2026",
+    "req-sl-ebdg-praemien-standard-2026",
+    "req-sl-ebdg-praemien-or4-2026",
+    "req-sl-ebdg-praemien-oeko-2026",
+    "req-sl-ebdg-praemien-or4-oeko-intro-2026",
+    "req-sl-ebdg-praemien-or4-oeko-keep-2026",
+    "req-sl-ebdg-praemienbemessung-und-kombination-2026",
+    "req-sl-ebdg-merkblatt-datumsabweichung-2026",
+    "req-sl-ebdg-frl-schadensfrist-2026",
+    "req-sl-ebdg-merkblatt-dreifachpraemie-2026",
+    "req-sl-ebdg-merkblatt-laufzeit-und-schnittgut-2026",
+    "req-sl-common-sepl-vorrang-2026",
+    "req-sl-common-foerderermessen-2026",
+    "req-sl-common-baselines-2026",
+    "req-sl-common-ga-2026-einreichung-2026",
+    "req-sl-common-ga-fristversaeumnis-2026",
+    "req-sl-common-antragsaenderungen-2026-2026",
+    "req-sl-common-mitteilungen-2026",
+    "req-sl-common-aufbewahrung-2026",
+    "req-sl-common-evaluierung-publizitaet-2026",
+    "req-sl-common-kontrollen-2026",
+    "req-sl-common-sanktionen-und-fehlender-auszahlungsantrag-2026",
+    "req-sl-common-verpflichtungsuebertragung-2026",
+    "req-sl-common-hoehere-gewalt-2026",
+    "req-sl-common-ueberpruefungsklausel-2026",
+    "req-sl-common-frl-alte-laufzeit-und-flaechenerganzung-2026",
+    "req-sl-common-direktzahlungsgrenze-abgrenzen-2026",
+    "req-sl-common-kombinationsmatrix-2026",
+    "req-sl-common-mehrfachkombinationen-2026",
+    "req-sl-ebdg-kombinationsverweis-2026"
+  ],
+  "source_documents": [
+    "doc-sl-ebdg-2026",
+    "doc-sl-frl-oeko-aukm-2023",
+    "doc-sl-ga-2026",
+    "doc-sl-sepl-2023-2027-v4",
+    "doc-sl-stob-2026"
+  ],
+  "title_source_refs": [
+    "a-sl-ae601408b573b2cd"
+  ],
+  "code_source_refs": [
+    "a-sl-26110be1152e80b1"
+  ],
+  "summary_source_refs": [
+    "a-sl-5fbfd32f726d9cf5",
+    "a-sl-2b53565660e23439",
+    "a-sl-visual-ebdg-grundfoerderung-i",
+    "a-sl-visual-ebdg-grundfoerderung-ii",
+    "a-sl-205a9e462e0e22a4",
+    "a-sl-visual-ebdg-zusatzmodul-i",
+    "a-sl-visual-ebdg-zusatzmodul-ii"
+  ],
+  "status": "recorded",
+  "record_scope": "measure",
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Eine Maßnahme mit zwei Grundförderungen und zwei alternativen Zusatzmodulen; die sechs Stufen sind keine sechs Programme.",
+    "Die im Fachmerkblatt genannten Dauergrünland-Codierungen sind vollständig als quellennahe Kategorien erfasst. Der gebundene Originalbeleg besitzt keine vom bestehenden NC-Parser unterstützte NC-/Nutzcode-Überschrift. Deshalb erfolgt keine zusätzliche kanonische NC-Normalisierung; eine Verfügbarkeit dieser Werte im speziellen NC-Filter wird nicht zugesagt.",
+    "Datierter Quellenstand 2026: Der Antragsendtermin 15.05.2026 ist am Erfassungstag bereits vergangen; kein aktuell offenes Antragsfenster behauptet.",
+    "SEPL 4.0 nennt für Grundförderung II den 14.07. statt des im Merkblatt genannten 14.06.; für ausnahmsweise Schadensbeseitigung den 13.04. statt des 14.04. in der FRL 2023.",
+    "Für Modul II mit ÖR 4 und Öko-Einführung in Jahren 1–2 gilt im SEPL 33,04 Euro je Hektar und Jahr; das Merkblatt nennt abweichend 32,35 Euro. Beide Quellen bleiben belegt.",
+    "Die jährliche Nutzung erfolgt durch Mahd oder Beweidung. Schnittgutaufnahme und -abfuhr sind im aktuellen SEPL ausdrücklich an Mahd in Modul II gebunden.",
+    "Zahlungen sind Varianten: genau eine Grundförderung und höchstens ein Zusatzmodul aus demselben Kombinationsfall. Keine automatische Gesamtsumme mehrerer Programme.",
+    "Strukturierte Teilerfassung mit unverändertem Quellenwortlaut und ausdrücklich gekennzeichneten visuellen Bildtranskriptionen; keine menschliche oder behördliche Freigabe."
+  ]
+}

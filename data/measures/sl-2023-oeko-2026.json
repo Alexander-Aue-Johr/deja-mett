@@ -1,0 +1,376 @@
+{
+  "id": "sl-2023-oeko-2026",
+  "version": "0.10",
+  "region": "SL",
+  "period_id": "p2023",
+  "edition": "SEPL 2023–2027 Version 4.0, Stand 24.06.2026; Öko-Merkblatt Antragsjahr 2026; ergänzende FRL vom 01.01.2023",
+  "program": "SEPL Saarland 2023–2027",
+  "code": "426",
+  "title": "Ökologischer Landbau (Öko)",
+  "family_id": "sl-sepl-oeko",
+  "summary": "Gesamtbetriebliche Einführung oder Beibehaltung des ökologischen Landbaus mit Zertifizierung, Kulturgruppen- und Jahresphasenprämien, Kontroll- und Weiterbildungsnachweisen sowie bedingten Auswahl- und Besatzanforderungen.",
+  "payments": [
+    {
+      "id": "pay-sl-oeko-intro-arable",
+      "label": "Einführung, Jahre 1–2: Ackerflächen",
+      "amount": 400,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Ackerflächen einschließlich des in der Quelle genannten GLÖZ-8-Bezugs. Förderung nur bei Erfüllung aller Voraussetzungen; datierter SEPL-Stand 24.06.2026, keine automatische Bewilligung.",
+      "source_refs": [
+        "a-sl-oeko-visual-einfuehrung-heading",
+        "a-sl-oeko-b618c4cee2810c1a"
+      ]
+    },
+    {
+      "id": "pay-sl-oeko-intro-grass",
+      "label": "Einführung, Jahre 1–2: Grünland",
+      "amount": 400,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Grünland ohne die gesonderten Kombinationsfälle. Förderung nur bei Erfüllung aller Voraussetzungen; datierter SEPL-Stand 24.06.2026, keine automatische Bewilligung.",
+      "source_refs": [
+        "a-sl-oeko-visual-einfuehrung-heading",
+        "a-sl-oeko-c6a0bc490ed28fcd"
+      ]
+    },
+    {
+      "id": "pay-sl-oeko-intro-grass-or4",
+      "label": "Einführung, Jahre 1–2: Grünland mit ÖR 4",
+      "amount": 350,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Grünland bei gleichzeitiger ÖR 4 auf derselben Fläche; keine zusätzliche Addition des regulären Öko-Satzes. Förderung nur bei Erfüllung aller Voraussetzungen; datierter SEPL-Stand 24.06.2026, keine automatische Bewilligung.",
+      "source_refs": [
+        "a-sl-oeko-visual-einfuehrung-heading",
+        "a-sl-oeko-fbc5902681006247"
+      ]
+    },
+    {
+      "id": "pay-sl-oeko-intro-grass-or4-n2k",
+      "label": "Einführung, Jahre 1–2: Grünland mit ÖR 4 und Natura-2000-Ausgleich",
+      "amount": 368.75,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Genau die im SEPL genannte Dreifachkombination Öko-Einführung + ÖR 4 + EL-0301; Wert nicht aus Einzelabzügen ableiten. Förderung nur bei Erfüllung aller Voraussetzungen; datierter SEPL-Stand 24.06.2026, keine automatische Bewilligung.",
+      "source_refs": [
+        "a-sl-oeko-visual-einfuehrung-heading",
+        "a-sl-oeko-7c6a5f45b09774a5"
+      ]
+    },
+    {
+      "id": "pay-sl-oeko-intro-grass-or5-n2k",
+      "label": "Einführung, Jahre 1–2: Grünland mit ÖR 5 und Natura-2000-Ausgleich",
+      "amount": 400,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Genau die im SEPL genannte Kombination mit ÖR 5 und Natura-2000-Ausgleichszahlungen EL-0301. Förderung nur bei Erfüllung aller Voraussetzungen; datierter SEPL-Stand 24.06.2026, keine automatische Bewilligung.",
+      "source_refs": [
+        "a-sl-oeko-visual-einfuehrung-heading",
+        "a-sl-oeko-51728bd07cef4db0"
+      ]
+    },
+    {
+      "id": "pay-sl-oeko-intro-horticulture",
+      "label": "Einführung, Jahre 1–2: Gemüse, Blumen und Zierpflanzen",
+      "amount": 485,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Gemüse-, Blumen- und Zierpflanzenanbauflächen; breitere Kulturbezeichnung aus SEPL 4.0. Förderung nur bei Erfüllung aller Voraussetzungen; datierter SEPL-Stand 24.06.2026, keine automatische Bewilligung.",
+      "source_refs": [
+        "a-sl-oeko-visual-einfuehrung-heading",
+        "a-sl-oeko-06b488c28ebcd6fd"
+      ]
+    },
+    {
+      "id": "pay-sl-oeko-intro-permanent",
+      "label": "Einführung, Jahre 1–2: Dauer- und Baumschulkulturen",
+      "amount": 1500,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Dauer- und Baumschulkulturen. Förderung nur bei Erfüllung aller Voraussetzungen; datierter SEPL-Stand 24.06.2026, keine automatische Bewilligung.",
+      "source_refs": [
+        "a-sl-oeko-visual-einfuehrung-heading",
+        "a-sl-oeko-f3bb0b9ccc11fc2a"
+      ]
+    },
+    {
+      "id": "pay-sl-oeko-keep-arable",
+      "label": "Beibehaltung / Einführung ab Jahr 3: Ackerflächen",
+      "amount": 240,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Beibehaltung sowie Einführungsverpflichtungen in Jahren 3–5; Ackerflächen einschließlich des in der Quelle genannten GLÖZ-8-Bezugs. Förderung nur bei Erfüllung aller Voraussetzungen; datierter SEPL-Stand 24.06.2026, keine automatische Bewilligung.",
+      "source_refs": [
+        "a-sl-oeko-visual-beibehaltung-heading",
+        "a-sl-oeko-1e680f95495c9454",
+        "a-sl-oeko-9a88bcf1634e494c"
+      ]
+    },
+    {
+      "id": "pay-sl-oeko-keep-grass",
+      "label": "Beibehaltung / Einführung ab Jahr 3: Grünland",
+      "amount": 190,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Beibehaltung bzw. Einführung Jahre 3–5; ohne gesonderte Kombinationsfälle. Förderung nur bei Erfüllung aller Voraussetzungen; datierter SEPL-Stand 24.06.2026, keine automatische Bewilligung.",
+      "source_refs": [
+        "a-sl-oeko-visual-beibehaltung-heading",
+        "a-sl-oeko-7377107652da6f95",
+        "a-sl-oeko-9a88bcf1634e494c"
+      ]
+    },
+    {
+      "id": "pay-sl-oeko-keep-grass-or4",
+      "label": "Beibehaltung / Einführung ab Jahr 3: Grünland mit ÖR 4",
+      "amount": 140,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Beibehaltung bzw. Einführung Jahre 3–5; gleichzeitige ÖR 4, kein Zuschlag auf den regulären Öko-Satz. Förderung nur bei Erfüllung aller Voraussetzungen; datierter SEPL-Stand 24.06.2026, keine automatische Bewilligung.",
+      "source_refs": [
+        "a-sl-oeko-visual-beibehaltung-heading",
+        "a-sl-oeko-4329b1d6f4c51256",
+        "a-sl-oeko-9a88bcf1634e494c"
+      ]
+    },
+    {
+      "id": "pay-sl-oeko-keep-grass-or4-n2k",
+      "label": "Beibehaltung / Einführung ab Jahr 3: Grünland mit ÖR 4 und Natura-2000-Ausgleich",
+      "amount": 165.54,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Genau die im SEPL genannte Dreifachkombination; nicht aus Einzelabzügen ableiten. Förderung nur bei Erfüllung aller Voraussetzungen; datierter SEPL-Stand 24.06.2026, keine automatische Bewilligung.",
+      "source_refs": [
+        "a-sl-oeko-visual-beibehaltung-heading",
+        "a-sl-oeko-ef445b2206714241",
+        "a-sl-oeko-9a88bcf1634e494c"
+      ]
+    },
+    {
+      "id": "pay-sl-oeko-keep-grass-or5-n2k",
+      "label": "Beibehaltung / Einführung ab Jahr 3: Grünland mit ÖR 5 und Natura-2000-Ausgleich",
+      "amount": 190,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Genau die im SEPL genannte Kombination mit ÖR 5 und EL-0301. Förderung nur bei Erfüllung aller Voraussetzungen; datierter SEPL-Stand 24.06.2026, keine automatische Bewilligung.",
+      "source_refs": [
+        "a-sl-oeko-visual-beibehaltung-heading",
+        "a-sl-oeko-52c4f12660f11750",
+        "a-sl-oeko-9a88bcf1634e494c"
+      ]
+    },
+    {
+      "id": "pay-sl-oeko-keep-horticulture",
+      "label": "Beibehaltung / Einführung ab Jahr 3: Gemüse, Blumen und Zierpflanzen",
+      "amount": 485,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Gemüse-, Blumen- und Zierpflanzenanbauflächen; Beibehaltung bzw. Einführung Jahre 3–5. Förderung nur bei Erfüllung aller Voraussetzungen; datierter SEPL-Stand 24.06.2026, keine automatische Bewilligung.",
+      "source_refs": [
+        "a-sl-oeko-visual-beibehaltung-heading",
+        "a-sl-oeko-207641cb6d10c41c",
+        "a-sl-oeko-9a88bcf1634e494c"
+      ]
+    },
+    {
+      "id": "pay-sl-oeko-keep-permanent",
+      "label": "Beibehaltung / Einführung ab Jahr 3: Dauer- und Baumschulkulturen",
+      "amount": 987,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Dauer- und Baumschulkulturen; Beibehaltung bzw. Einführung Jahre 3–5. Förderung nur bei Erfüllung aller Voraussetzungen; datierter SEPL-Stand 24.06.2026, keine automatische Bewilligung.",
+      "source_refs": [
+        "a-sl-oeko-visual-beibehaltung-heading",
+        "a-sl-oeko-7e75371dd44bea64",
+        "a-sl-oeko-9a88bcf1634e494c"
+      ]
+    },
+    {
+      "id": "pay-sl-oeko-transaction",
+      "label": "Transaktionskostenzuschuss",
+      "amount": 40,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "conditions": "Auf Antrag; Einführung Jahre 1–5 sowie Beibehaltung. Insgesamt höchstens 600 Euro je Unternehmen und Jahr; keine gesonderte Förderung je Kulturgruppe.",
+      "source_refs": [
+        "a-sl-oeko-b709fc5140bd618b",
+        "a-sl-oeko-f1087e451fd5b6a5",
+        "a-sl-oeko-1ec1d5e02ecdeeb9"
+      ]
+    },
+    {
+      "id": "pay-sl-oeko-transaction-cap",
+      "label": "Höchstbetrag des Transaktionskostenzuschusses",
+      "amount": 600,
+      "currency": "EUR",
+      "unit": "operation",
+      "basis": "operation",
+      "period": "year",
+      "kind": "cap",
+      "conditions": "Jährliche Obergrenze des Zuschusses von 40 Euro je Hektar; kein zusätzlicher pauschaler Zuschuss von 600 Euro.",
+      "source_refs": [
+        "a-sl-oeko-b709fc5140bd618b",
+        "a-sl-oeko-f1087e451fd5b6a5",
+        "a-sl-oeko-1ec1d5e02ecdeeb9"
+      ]
+    },
+    {
+      "id": "pay-sl-oeko-or1-zero",
+      "label": "ÖR1a/1b auf derselben Fläche: keine Ökoprämie",
+      "amount": 0,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Öko-Bestimmungen gelten auf der Fläche weiterhin. Betriebsebene grundsätzlich kombinierbar; kein Wegfall der Ökobewirtschaftungspflicht.",
+      "source_refs": [
+        "a-sl-oeko-37b65a71b9f7300d",
+        "a-sl-oeko-8256b91bdb14995f",
+        "a-sl-oeko-03d10a1a40f53d0e"
+      ]
+    }
+  ],
+  "requirement_ids": [
+    "req-sl-oeko-gesamtbetrieb-2026",
+    "req-sl-oeko-beibehalter-definition-2026",
+    "req-sl-oeko-kontrollverfahren-2026",
+    "req-sl-oeko-flaechenlage-2026",
+    "req-sl-oeko-foerderempfaenger-2026",
+    "req-sl-oeko-antrag-und-bewilligung-2026",
+    "req-sl-oeko-auszahlungsantrag-2026",
+    "req-sl-oeko-bestehende-verpflichtung-2026-2026",
+    "req-sl-oeko-neueinstieg-2027-2026",
+    "req-sl-oeko-beginn-antrag-2026",
+    "req-sl-oeko-kontrollblatt-erstantrag-2026",
+    "req-sl-oeko-kontrollblatt-jaehrlich-2026",
+    "req-sl-oeko-digitale-schlagangaben-2026",
+    "req-sl-oeko-futtermittel-2026",
+    "req-sl-oeko-weiterbildung-personen-2026",
+    "req-sl-oeko-weiterbildung-umfang-2026",
+    "req-sl-oeko-gruenland-viehbesatz-2026",
+    "req-sl-oeko-bagatellgrenze-2026",
+    "req-sl-oeko-praemien-einfuehrung-2026",
+    "req-sl-oeko-praemien-beibehaltung-2026",
+    "req-sl-oeko-transaktionskosten-2026",
+    "req-sl-oeko-auswahlverfahren-2026-2026",
+    "req-sl-oeko-antragspause-2026",
+    "req-sl-oeko-auswahl-pflanzlich-2026",
+    "req-sl-oeko-auswahl-tierisch-2026",
+    "req-sl-oeko-auswahl-milch-2026",
+    "req-sl-oeko-auswahl-gefluegel-schweine-2026",
+    "req-sl-oeko-auswahl-direktvermarktung-2026",
+    "req-sl-oeko-auswahl-fruehere-oekobewirtschaftung-2026",
+    "req-sl-oeko-auswahl-fruehere-sanktionen-2026",
+    "req-sl-oeko-auswahl-wildtierarten-frl-2026",
+    "req-sl-oeko-auszahlungsflaeche-2026",
+    "req-sl-oeko-flaechenzugang-2026",
+    "req-sl-oeko-flaechenabgang-2026",
+    "req-sl-oeko-unvorhersehbare-flaechenkuendigung-2026",
+    "req-sl-oeko-kulturgruppenwechsel-2026",
+    "req-sl-oeko-kombination-oer4-oer5-2026",
+    "req-sl-oeko-kombination-oer1-2026",
+    "req-sl-oeko-kombination-akul-mblueh-2026",
+    "req-sl-oeko-saatgut-ausnahme-2026",
+    "req-sl-oeko-kombination-ebdg-natura-2026",
+    "req-sl-oeko-sepl-verfahren-2026",
+    "req-sl-oeko-fachrechtverweise-2026",
+    "req-sl-common-sepl-vorrang-2026",
+    "req-sl-common-foerderermessen-2026",
+    "req-sl-common-baselines-2026",
+    "req-sl-common-ga-2026-einreichung-2026",
+    "req-sl-common-ga-fristversaeumnis-2026",
+    "req-sl-common-antragsaenderungen-2026-2026",
+    "req-sl-common-mitteilungen-2026",
+    "req-sl-common-aufbewahrung-2026",
+    "req-sl-common-evaluierung-publizitaet-2026",
+    "req-sl-common-kontrollen-2026",
+    "req-sl-common-sanktionen-und-fehlender-auszahlungsantrag-2026",
+    "req-sl-common-verpflichtungsuebertragung-2026",
+    "req-sl-common-hoehere-gewalt-2026",
+    "req-sl-common-ueberpruefungsklausel-2026",
+    "req-sl-common-flaechen-andere-laender-2026",
+    "req-sl-common-direktzahlungsgrenze-abgrenzen-2026",
+    "req-sl-common-kombinationsmatrix-2026",
+    "req-sl-common-mehrfachkombinationen-2026"
+  ],
+  "source_documents": [
+    "doc-sl-sepl-2023-2027-v4",
+    "doc-sl-oeko-2026",
+    "doc-sl-frl-oeko-aukm-2023",
+    "doc-sl-ebdg-2026",
+    "doc-sl-ga-2026",
+    "doc-sl-stob-2026"
+  ],
+  "title_source_refs": [
+    "a-sl-oeko-93e1c637909be325"
+  ],
+  "code_source_refs": [
+    "a-sl-oeko-d936bc13e56e3d14"
+  ],
+  "summary_source_refs": [
+    "a-sl-oeko-0f9f3a5061e2681d",
+    "a-sl-oeko-c1d6b0de663edfb4",
+    "a-sl-oeko-visual-einfuehrung-heading",
+    "a-sl-oeko-visual-beibehaltung-heading"
+  ],
+  "status": "recorded",
+  "record_scope": "measure",
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Ein Programm; Einführung/Beibehaltung, Kulturgruppen, Jahresphasen und Kombinationen sind Varianten und keine zusätzlichen Programme.",
+    "SEPL-Version 4.0 vom 24.06.2026 konkretisiert die Einführung auf die Jahre 1–2; in den Jahren 3–5 gelten die Beibehaltungssätze. Das Fachmerkblatt allein nennt diese Staffelung in seiner Prämientabelle nicht.",
+    "Antragsjahr 2026: bestehende Verpflichtungen und beantragbarer Neueinstieg 2027–2031 sind getrennt. Die dortige Frist 15.05.2026 ist verstrichen; kein aktuell offenes Antragsangebot behauptet.",
+    "Auswahlmatrix: fünf Mindestpunkte sind keine Bewilligungsgarantie. Tierarten/GVE, Kulturanteile und Direktvermarktung sind bedingte Auswahlkriterien, keine universellen Betriebs- oder Haltungspflichten.",
+    "Eine Mindestbesatzpflicht von 0,3 RGV/ha Dauergrünland betrifft nur Betriebe mit Dauergrünlandanteil über 50 %; SEPL nennt Beginn und Durchschnitt des Verpflichtungszeitraums, keine Tagesgrenze.",
+    "Flächenzugang von exakt 10 % ist in SEPL und Merkblatt sprachlich beiden Verfahrensoptionen zugeordnet. Keine automatische Grenzwertentscheidung; weitere Mindestumstellungszeiten von zwei bzw. drei Jahren bleiben maßgeblich.",
+    "FRL 2023 und Merkblatt 2026 unterscheiden sich bei Wildtierarten im 5-GVE-Auswahlkriterium. Die Differenz ist offen dokumentiert; keine stillschweigende Vereinigung.",
+    "Ausnahmen, behördliche Zustimmung, Prämienbegrenzungen und externe Rechtsverweise bleiben beim jeweiligen Fakt. Strukturierte Daten sind eine Teilformalisierung; keine menschliche oder behördliche Freigabe.",
+    "SEPL-Bildzeilen wurden visuell transkribiert und als solche mit Absatzgeometrie gekennzeichnet; keine künstlichen Text-Runs. Quellenkopien stammen unverändert aus dem Nutzerarchiv."
+  ]
+}
