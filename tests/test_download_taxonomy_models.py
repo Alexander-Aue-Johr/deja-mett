@@ -46,6 +46,14 @@ class TaxonomyModelDownloadTests(unittest.TestCase):
         temp = tempfile.TemporaryDirectory(); self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)/'web'; self.asset = asset()
 
+    def symlink(self, link, target, *, directory=False):
+        try:
+            link.symlink_to(target, target_is_directory=directory)
+        except OSError as error:
+            if os.name == 'nt' and error.winerror == 1314:
+                self.skipTest('Windows does not grant permission to create symbolic links')
+            raise
+
     def download(self, payload, **kwargs):
         return install_asset(self.asset, self.root, attempts=1,
                              opener=lambda *_args, **_kwargs: Response(payload), **kwargs)
@@ -146,19 +154,21 @@ class TaxonomyModelDownloadTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Originalmodell erforderlich'):
             install_asset(legacy, self.root)
 
-    def test_symlinks_and_path_escape_cannot_write_outside_web(self):
+    def test_symlink_directory_cannot_write_outside_web(self):
         outside = self.root.parent/'outside'; outside.mkdir()
         (self.root/'assets').mkdir(parents=True)
-        (self.root/'assets/taxonomy-models').symlink_to(outside, target_is_directory=True)
+        self.symlink(self.root/'assets/taxonomy-models', outside, directory=True)
         with self.assertRaisesRegex(ValueError, 'Symlink'): self.download(glb())
         self.assertEqual([], list(outside.iterdir()))
+
+    def test_path_escape_cannot_write_outside_web(self):
         for path in ['../escape.glb', '/tmp/escape.glb', 'assets/../escape.glb', 'assets/%2e%2e/escape.glb']:
             with self.assertRaises(ValueError): target_path(self.root, path)
 
     def test_final_file_symlink_is_rejected_even_if_bytes_match(self):
         outside = self.root.parent/'original.glb'; outside.write_bytes(glb())
         target = target_path(self.root, self.asset['entry_path']); target.parent.mkdir(parents=True)
-        target.symlink_to(outside)
+        self.symlink(target, outside)
         with self.assertRaisesRegex(ValueError, 'Symlink'): self.download(glb())
         self.assertEqual(glb(), outside.read_bytes())
 
