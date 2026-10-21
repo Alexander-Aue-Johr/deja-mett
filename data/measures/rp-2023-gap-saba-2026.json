@@ -1,0 +1,118 @@
+{
+  "id": "rp-2023-gap-saba-2026",
+  "version": "0.10",
+  "region": "RP",
+  "period_id": "p2023",
+  "edition": "GAP-SP 2023–2027; Grundsätze Titelseite März 2023, inhaltlich April 2023; Prämienübersicht September 2024; Abruf 21.10.2026",
+  "program": "GAP-Strategieplan Rheinland-Pfalz – Agrarumwelt- und Klimamaßnahmen",
+  "code": "SaBa",
+  "title": "Saum- und Bandstrukturen im Ackerbau",
+  "family_id": "rp-gap-saba",
+  "summary": "Mehrjährige Saum- und Bandstrukturen auf Ackerland, als Streifen oder auf ganzen Flurstücken/Schlägen; Neueinsaat und behördlich anerkannte Folgeverpflichtung ohne Neueinsaat mit unterschiedlichen jährlichen Prämien.",
+  "payments": [
+    {
+      "id": "pay-rp-saba-neueinsaat",
+      "label": "Mehrjährige Begrünungsmischungen – Neueinsaat",
+      "amount": 780,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "source_refs": [
+        "a-rp-saba-praemien-jahresbezug",
+        "a-rp-saba-praemien-varianten"
+      ],
+      "conditions": "Jährlicher Grundbetrag laut Prämienübersicht September 2024 bei erfüllter Neueinsaatvariante und bewilligter förderfähiger Fläche. Keine Addition mit dem alternativen Grundbetrag 690 EUR/ha; Kombinationsregeln gesondert prüfen."
+    },
+    {
+      "id": "pay-rp-saba-folgeverpflichtung",
+      "label": "Folgeverpflichtung ohne Neueinsaat",
+      "amount": 690,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "source_refs": [
+        "a-rp-saba-praemien-jahresbezug",
+        "a-rp-saba-praemien-varianten",
+        "a-rp-saba-folgeverpflichtung"
+      ],
+      "conditions": "Alternativer jährlicher Grundbetrag für bereits in derselben Maßnahme geförderte Fläche, nach fachlicher Begutachtung und Anerkennung mit Genehmigung der Kreisverwaltung; unerwünschte Bestände ausgeschlossen. Keine Addition mit 780 EUR/ha."
+    }
+  ],
+  "requirement_ids": [
+    "req-rp-saba-fassung",
+    "req-rp-saba-fachrecht",
+    "req-rp-saba-publizitaet",
+    "req-rp-saba-foerderumfang",
+    "req-rp-saba-geometrie",
+    "req-rp-saba-folgeverpflichtung",
+    "req-rp-saba-duengung",
+    "req-rp-saba-pflanzenschutz-schroepfschnitt",
+    "req-rp-saba-schroepftabelle-ungraeser",
+    "req-rp-saba-schroepftabelle-disteln-kreuzkraeuter",
+    "req-rp-saba-schroepftabelle-ampfer-melde-raps",
+    "req-rp-saba-sonstige-nutzungen",
+    "req-rp-saba-folgekultur",
+    "req-rp-saba-neueinsaat",
+    "req-rp-saba-saatverfahren-hinweise",
+    "req-rp-saba-mindestsaatstaerke-nachweis",
+    "req-rp-saba-pflegeumfang",
+    "req-rp-saba-pflege-hinweise",
+    "req-rp-saba-maehgut",
+    "req-rp-saba-aufzeichnungen",
+    "req-rp-saba-mischungsauswahl",
+    "req-rp-saba-fuellstoffe",
+    "req-rp-saba-mischung-abweichungen",
+    "req-rp-saba-mischung-m-1",
+    "req-rp-saba-mischung-m-2",
+    "req-rp-saba-mischung-m-3",
+    "req-rp-saba-mischung-m-4",
+    "req-rp-saba-mischung-m-8",
+    "req-rp-saba-mischung-m-9",
+    "req-rp-saba-mischung-m-12",
+    "req-rp-saba-mischung-m-14",
+    "req-rp-saba-mischung-m-15",
+    "req-rp-saba-mischung-m-16",
+    "req-rp-saba-aufzeichnungsmuster",
+    "req-rp-saba-aufzeichnungsformular",
+    "req-rp-saba-praemien",
+    "req-rp-context-vertraege-und-jahresantrag-2026",
+    "req-rp-context-neuverpflichtung-2027-2026",
+    "req-rp-context-mindestgroessen-kontext-2026",
+    "req-rp-context-doppelfoerderung-2026"
+  ],
+  "source_documents": [
+    "doc-supp-rp-saba-2023-03",
+    "doc-supp-rp-praemien-2024-09",
+    "doc-supp-rp-auk-allgemein-2026-09",
+    "doc-supp-rp-auk-fragen-2026-09",
+    "doc-supp-rp-kombination-2026-01"
+  ],
+  "title_source_refs": [
+    "a-rp-saba-titel"
+  ],
+  "code_source_refs": [
+    "a-rp-context-7d1531b8899d0604"
+  ],
+  "summary_source_refs": [
+    "a-rp-saba-titel",
+    "a-rp-saba-geometrie",
+    "a-rp-saba-folgeverpflichtung",
+    "a-rp-saba-praemien-varianten"
+  ],
+  "status": "recorded",
+  "record_scope": "measure",
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Ein Programm mit zwei alternativen Grundzahlungsvarianten und zehn auswählbaren Saatmischungen; keine künstliche Vervielfachung der Maßnahmenzahl.",
+    "Titelseite und Impressum unterscheiden März/April 2023. Originalbytes vollständig gelesen, Tabellen und kritische Seiten zusätzlich visuell geprüft.",
+    "Saatstärken sind an die gewählte Mischung gebunden. 70 % Ökosaatgut ist die Definition gekennzeichneter Ökoqualität, keine pauschale Pflicht. Firmenbeschreibungen und Musterformulare begründen keine weiteren unbedingten Auflagen.",
+    "Widersprüche in M-3/M-4 und doppelte Tabellenzeilen bei M-14 bleiben offene Quellenfragen. Keine stillschweigende Rezeptkorrektur.",
+    "Anträge, Förderfähigkeit, Genehmigungen und Kombinationen bleiben einzelfallabhängig. Die Jahreszahl 2026 bezeichnet den Erfassungsstand, keine Zusage einer aktuell offenen Antragstellung. Alle Klassifikationen proposed und human:not_reviewed.",
+    "SaBa ist in der Fußnote der amtlichen Kombinationstabelle belegt. Der dortige Zeilentitel Saum- und Baumstrukturen weicht von den Grundsätzen ab und ist als offene redaktionelle Quellenfrage dokumentiert; daraus folgt keine Baumförderung.",
+    "Antragskontext, Abruf 21.10.2026: Das amtliche Erstantragsverfahren 04.–18.09.2026 war auf Vertragsnaturschutz Grünland und Ökologische Wirtschaftsweise beschränkt und ist geschlossen. Dieser Programmteil wird als datierte Grundlage bestehender Verpflichtungen erfasst, ohne einen aktuell offenen Neueinstieg zu behaupten. Portal: https://www.agrarumwelt.rlp.de/Agrarumwelt/Agrarumweltprogramm-EULLa/Antragsverfahren"
+  ]
+}

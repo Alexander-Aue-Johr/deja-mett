@@ -176,6 +176,9 @@ UNITS = {
     'EUR/ha_point': '€/(ha × Punkt)',
     'g': 'g',
     'count/ha': 'Stück/ha',
+    # Rheinland-Pfalz uses shoots per square metre and hectares per dairy cow.
+    # Preserve these source denominators without reciprocal conversions.
+    'shoot/m2': 'Triebe/m²', 'ha/head': 'ha/Tier',
 }
 UNIT_ALIASES = {
     'head': ['animal'], '100_head': ['100 head'], 'gv': ['GV', 'GVE', 'gve'], 'rgv': ['RGV', 'RGVE', 'rgve'],

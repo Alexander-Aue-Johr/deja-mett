@@ -104080,5 +104080,519 @@
       "mode": "not_determined",
       "note": "Bewilligte Baumzahl und förderfähige Unterwuchsfläche separat berechnen; jeweilige Bedingungen bleiben erforderlich."
     }
+  },
+  {
+    "id": "rel-rp-eg-oeww-holding-2026",
+    "from": "rp-2023-gap-eg-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_holding",
+    "description": "Extensive Grünlandbewirtschaftung und Ökologische Wirtschaftsweise können nach FAQ nicht parallel als unternehmensbezogene Förderungen bestehen. Ein behördlich geklärter Wechsel ist davon getrennt.",
+    "source_refs": [
+      "a-rp-context-c1bd6d9562e40715"
+    ],
+    "edition": "Fragenkatalog 10.09.2026",
+    "target_external": {
+      "code": "ÖWW",
+      "title": "Ökologische Wirtschaftsweise im Unternehmen",
+      "program": "GAP-SP Rheinland-Pfalz 2023–2027"
+    }
+  },
+  {
+    "id": "rel-rp-internal-uag-eg-2026",
+    "from": "rp-2023-gap-uag-2026",
+    "to": "rp-2023-gap-eg-2026",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "Die graue Zelle der amtlichen Matrix bedeutet nach der Legende: Kombination schließt sich fachlich aus. Der Bezug ist dieselbe Fläche, nicht die gleichzeitige Anwendung auf verschiedenen Flächen eines Unternehmens.",
+    "source_refs": [
+      "a-rp-context-cell-0-1",
+      "a-rp-context-c358663fb9c98293",
+      "a-rp-context-acbe893cca3b6e43",
+      "a-rp-context-b066f081f9555fb5",
+      "a-rp-context-c0372a01d55669ae"
+    ],
+    "edition": "Amtliche Matrix, Dateinamensstand 202601",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine Prämienaddition auf derselben Fläche; keine Aussage über verschiedene Flächen."
+    }
+  },
+  {
+    "id": "rel-rp-internal-uag-btw-2026",
+    "from": "rp-2023-gap-uag-2026",
+    "to": "rp-2023-gap-btw-2026",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "Die graue Zelle der amtlichen Matrix bedeutet nach der Legende: Kombination schließt sich fachlich aus. Der Bezug ist dieselbe Fläche, nicht die gleichzeitige Anwendung auf verschiedenen Flächen eines Unternehmens.",
+    "source_refs": [
+      "a-rp-context-cell-0-2",
+      "a-rp-context-c358663fb9c98293",
+      "a-rp-context-c6b8baefe25844a9",
+      "a-rp-context-b066f081f9555fb5",
+      "a-rp-context-c0372a01d55669ae"
+    ],
+    "edition": "Amtliche Matrix, Dateinamensstand 202601",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine Prämienaddition auf derselben Fläche; keine Aussage über verschiedene Flächen."
+    }
+  },
+  {
+    "id": "rel-rp-internal-uag-saba-2026",
+    "from": "rp-2023-gap-uag-2026",
+    "to": "rp-2023-gap-saba-2026",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "Die graue Zelle der amtlichen Matrix bedeutet nach der Legende: Kombination schließt sich fachlich aus. Der Bezug ist dieselbe Fläche, nicht die gleichzeitige Anwendung auf verschiedenen Flächen eines Unternehmens.",
+    "source_refs": [
+      "a-rp-context-cell-0-8",
+      "a-rp-context-c358663fb9c98293",
+      "a-rp-context-d608b48bee758af0",
+      "a-rp-context-b066f081f9555fb5",
+      "a-rp-context-c0372a01d55669ae"
+    ],
+    "edition": "Amtliche Matrix, Dateinamensstand 202601",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine Prämienaddition auf derselben Fläche; keine Aussage über verschiedene Flächen."
+    }
+  },
+  {
+    "id": "rel-rp-internal-eg-btw-2026",
+    "from": "rp-2023-gap-eg-2026",
+    "to": "rp-2023-gap-btw-2026",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "Die graue Zelle der amtlichen Matrix bedeutet nach der Legende: Kombination schließt sich fachlich aus. Der Bezug ist dieselbe Fläche, nicht die gleichzeitige Anwendung auf verschiedenen Flächen eines Unternehmens.",
+    "source_refs": [
+      "a-rp-context-cell-1-2",
+      "a-rp-context-973b9becd0109d87",
+      "a-rp-context-c6b8baefe25844a9",
+      "a-rp-context-b066f081f9555fb5",
+      "a-rp-context-c0372a01d55669ae"
+    ],
+    "edition": "Amtliche Matrix, Dateinamensstand 202601",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine Prämienaddition auf derselben Fläche; keine Aussage über verschiedene Flächen."
+    }
+  },
+  {
+    "id": "rel-rp-internal-eg-saba-2026",
+    "from": "rp-2023-gap-eg-2026",
+    "to": "rp-2023-gap-saba-2026",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "Die graue Zelle der amtlichen Matrix bedeutet nach der Legende: Kombination schließt sich fachlich aus. Der Bezug ist dieselbe Fläche, nicht die gleichzeitige Anwendung auf verschiedenen Flächen eines Unternehmens.",
+    "source_refs": [
+      "a-rp-context-cell-1-8",
+      "a-rp-context-973b9becd0109d87",
+      "a-rp-context-d608b48bee758af0",
+      "a-rp-context-b066f081f9555fb5",
+      "a-rp-context-c0372a01d55669ae"
+    ],
+    "edition": "Amtliche Matrix, Dateinamensstand 202601",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine Prämienaddition auf derselben Fläche; keine Aussage über verschiedene Flächen."
+    }
+  },
+  {
+    "id": "rel-rp-internal-btw-saba-2026",
+    "from": "rp-2023-gap-btw-2026",
+    "to": "rp-2023-gap-saba-2026",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "Die graue Zelle der amtlichen Matrix bedeutet nach der Legende: Kombination schließt sich fachlich aus. Der Bezug ist dieselbe Fläche, nicht die gleichzeitige Anwendung auf verschiedenen Flächen eines Unternehmens.",
+    "source_refs": [
+      "a-rp-context-cell-2-8",
+      "a-rp-context-678bfcc7945bd4a1",
+      "a-rp-context-d608b48bee758af0",
+      "a-rp-context-b066f081f9555fb5",
+      "a-rp-context-c0372a01d55669ae"
+    ],
+    "edition": "Amtliche Matrix, Dateinamensstand 202601",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine Prämienaddition auf derselben Fläche; keine Aussage über verschiedene Flächen."
+    }
+  },
+  {
+    "id": "rel-rp-external-01-2026",
+    "from": "rp-2023-gap-uag-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-rp-context-160860086f4069a2",
+      "a-rp-context-c358663fb9c98293",
+      "a-rp-context-c7745db38fcf5c4f",
+      "a-rp-context-f02a07832b3e1709"
+    ],
+    "edition": "Amtliche Matrix, Dateinamensstand 202601",
+    "target_external": {
+      "title": "Ökolandbau Ackerbau",
+      "program": "GAP-SP Rheinland-Pfalz 2023–2027"
+    },
+    "description": "Fußnote #3: Auszahlung nur der höherwertigen Prämie; keine Addition.",
+    "combination": {
+      "mode": "higher_only",
+      "note": "Nur höherwertige Prämie laut Fußnote #3. Externe Zielmaßnahme nicht importiert; kein Gesamtbetrag erfunden."
+    }
+  },
+  {
+    "id": "rel-rp-external-02-2026",
+    "from": "rp-2023-gap-uag-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-rp-context-1fe8c11265c49e64",
+      "a-rp-context-c358663fb9c98293",
+      "a-rp-context-c786a7483069324b",
+      "a-rp-context-024051bd7242fbe4"
+    ],
+    "edition": "Amtliche Matrix, Dateinamensstand 202601",
+    "target_external": {
+      "title": "VN Streuobst",
+      "program": "GAP-SP Rheinland-Pfalz 2023–2027"
+    },
+    "description": "Ausdrückliches Ausschlusssymbol: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-rp-external-03-2026",
+    "from": "rp-2023-gap-eg-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-rp-context-34207d06c0498b8f",
+      "a-rp-context-973b9becd0109d87",
+      "a-rp-context-7b163f82c5e5bebd",
+      "a-rp-context-f02a07832b3e1709"
+    ],
+    "edition": "Amtliche Matrix, Dateinamensstand 202601",
+    "target_external": {
+      "title": "VN Grünland – Mähwiesen und Weiden",
+      "program": "GAP-SP Rheinland-Pfalz 2023–2027"
+    },
+    "description": "Fußnote #3: Auszahlung nur der höherwertigen Prämie; keine Addition.",
+    "combination": {
+      "mode": "higher_only",
+      "note": "Nur höherwertige Prämie laut Fußnote #3. Externe Zielmaßnahme nicht importiert; kein Gesamtbetrag erfunden."
+    }
+  },
+  {
+    "id": "rel-rp-external-04-2026",
+    "from": "rp-2023-gap-eg-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-rp-context-6a9f2a8914de0f79",
+      "a-rp-context-973b9becd0109d87",
+      "a-rp-context-cd8e399c930cf1f7",
+      "a-rp-context-f02a07832b3e1709"
+    ],
+    "edition": "Amtliche Matrix, Dateinamensstand 202601",
+    "target_external": {
+      "title": "VN Grünland – Artenreiches Grünland",
+      "program": "GAP-SP Rheinland-Pfalz 2023–2027"
+    },
+    "description": "Fußnote #3: Auszahlung nur der höherwertigen Prämie; keine Addition.",
+    "combination": {
+      "mode": "higher_only",
+      "note": "Nur höherwertige Prämie laut Fußnote #3. Externe Zielmaßnahme nicht importiert; kein Gesamtbetrag erfunden."
+    }
+  },
+  {
+    "id": "rel-rp-external-05-2026",
+    "from": "rp-2023-gap-eg-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-rp-context-7af7c2ada467b1a5",
+      "a-rp-context-973b9becd0109d87",
+      "a-rp-context-7376af19c08ad96a",
+      "a-rp-context-f02a07832b3e1709"
+    ],
+    "edition": "Amtliche Matrix, Dateinamensstand 202601",
+    "target_external": {
+      "title": "VN Grünland – Umwandlung Acker in artenreiches Grünland",
+      "program": "GAP-SP Rheinland-Pfalz 2023–2027"
+    },
+    "description": "Fußnote #3: Auszahlung nur der höherwertigen Prämie; keine Addition.",
+    "combination": {
+      "mode": "higher_only",
+      "note": "Nur höherwertige Prämie laut Fußnote #3. Externe Zielmaßnahme nicht importiert; kein Gesamtbetrag erfunden."
+    }
+  },
+  {
+    "id": "rel-rp-external-06-2026",
+    "from": "rp-2023-gap-eg-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-rp-context-2cc1cd7a2e8648f9",
+      "a-rp-context-973b9becd0109d87",
+      "a-rp-context-bac96d7079c94d43",
+      "a-rp-context-f02a07832b3e1709"
+    ],
+    "edition": "Amtliche Matrix, Dateinamensstand 202601",
+    "target_external": {
+      "title": "VN Kennarten",
+      "program": "GAP-SP Rheinland-Pfalz 2023–2027"
+    },
+    "description": "Fußnote #3: Auszahlung nur der höherwertigen Prämie; keine Addition.",
+    "combination": {
+      "mode": "higher_only",
+      "note": "Nur höherwertige Prämie laut Fußnote #3. Externe Zielmaßnahme nicht importiert; kein Gesamtbetrag erfunden."
+    }
+  },
+  {
+    "id": "rel-rp-external-07-2026",
+    "from": "rp-2023-gap-eg-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-rp-context-9f0a4b459e19acd1",
+      "a-rp-context-973b9becd0109d87",
+      "a-rp-context-bc2cbc387c1439aa",
+      "a-rp-context-f02a07832b3e1709"
+    ],
+    "edition": "Amtliche Matrix, Dateinamensstand 202601",
+    "target_external": {
+      "title": "Grünlandbewirtschaftung Talauen Südpfalz",
+      "program": "GAP-SP Rheinland-Pfalz 2023–2027"
+    },
+    "description": "Fußnote #3: Auszahlung nur der höherwertigen Prämie; keine Addition.",
+    "combination": {
+      "mode": "higher_only",
+      "note": "Nur höherwertige Prämie laut Fußnote #3. Externe Zielmaßnahme nicht importiert; kein Gesamtbetrag erfunden."
+    }
+  },
+  {
+    "id": "rel-rp-external-08-2026",
+    "from": "rp-2023-gap-eg-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-rp-context-16337a5169fa3b37",
+      "a-rp-context-973b9becd0109d87",
+      "a-rp-context-c786a7483069324b",
+      "a-rp-context-b5e82f3a483bfd61",
+      "a-rp-context-b79144e455373497"
+    ],
+    "edition": "Amtliche Matrix, Dateinamensstand 202601",
+    "target_external": {
+      "title": "VN Streuobst",
+      "program": "GAP-SP Rheinland-Pfalz 2023–2027"
+    },
+    "description": "Pluszelle: Kombination auf der Fläche möglich. Der vorliegende Verweis allein wird nicht zu einem Gesamtbetrag verrechnet.",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Fachliche Kombinierbarkeit belegt. Fördergegenstände, Einheiten und allgemeines Doppelförderungsverbot beachten; kein automatisches Addieren."
+    }
+  },
+  {
+    "id": "rel-rp-external-09-2026",
+    "from": "rp-2023-gap-btw-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-rp-context-7a678fed093d7637",
+      "a-rp-context-678bfcc7945bd4a1",
+      "a-rp-context-a4343cbe4e282564",
+      "a-rp-context-b5e82f3a483bfd61",
+      "a-rp-context-b79144e455373497"
+    ],
+    "edition": "Amtliche Matrix, Dateinamensstand 202601",
+    "target_external": {
+      "title": "Umweltschonender Steil-/Steilstlagenweinbau",
+      "program": "GAP-SP Rheinland-Pfalz 2023–2027"
+    },
+    "description": "Pluszelle: Kombination auf der Fläche möglich. Der vorliegende Verweis allein wird nicht zu einem Gesamtbetrag verrechnet.",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Fachliche Kombinierbarkeit belegt. Fördergegenstände, Einheiten und allgemeines Doppelförderungsverbot beachten; kein automatisches Addieren."
+    }
+  },
+  {
+    "id": "rel-rp-external-10-2026",
+    "from": "rp-2023-gap-btw-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-rp-context-6e85891ff96a4d6c",
+      "a-rp-context-678bfcc7945bd4a1",
+      "a-rp-context-402c820377c839ea",
+      "a-rp-context-024051bd7242fbe4"
+    ],
+    "edition": "Amtliche Matrix, Dateinamensstand 202601",
+    "target_external": {
+      "title": "Ökolandbau Weinbau",
+      "program": "GAP-SP Rheinland-Pfalz 2023–2027"
+    },
+    "description": "Ausdrückliches Ausschlusssymbol: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-rp-external-11-2026",
+    "from": "rp-2023-gap-btw-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-rp-context-1426c71aec8b98e1",
+      "a-rp-context-678bfcc7945bd4a1",
+      "a-rp-context-1cd48cced1357c2b",
+      "a-rp-context-024051bd7242fbe4"
+    ],
+    "edition": "Amtliche Matrix, Dateinamensstand 202601",
+    "target_external": {
+      "title": "VN Weinberg",
+      "program": "GAP-SP Rheinland-Pfalz 2023–2027"
+    },
+    "description": "Ausdrückliches Ausschlusssymbol: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-rp-external-12-2026",
+    "from": "rp-2023-gap-saba-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-rp-context-593a682e68b5da93",
+      "a-rp-context-08b071f3d2760c09",
+      "a-rp-context-64a011c99ee3afd8",
+      "a-rp-context-024051bd7242fbe4"
+    ],
+    "edition": "Amtliche Matrix, Dateinamensstand 202601",
+    "target_external": {
+      "title": "VN Acker – Mehrjährige Ackerbrache",
+      "program": "GAP-SP Rheinland-Pfalz 2023–2027"
+    },
+    "description": "Ausdrückliches Ausschlusssymbol: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-rp-external-13-2026",
+    "from": "rp-2023-gap-saba-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-rp-context-872c217738b50279",
+      "a-rp-context-08b071f3d2760c09",
+      "a-rp-context-c7745db38fcf5c4f",
+      "a-rp-context-f02a07832b3e1709"
+    ],
+    "edition": "Amtliche Matrix, Dateinamensstand 202601",
+    "target_external": {
+      "title": "Ökolandbau Ackerbau",
+      "program": "GAP-SP Rheinland-Pfalz 2023–2027"
+    },
+    "description": "Fußnote #3: Auszahlung nur der höherwertigen Prämie; keine Addition.",
+    "combination": {
+      "mode": "higher_only",
+      "note": "Nur höherwertige Prämie laut Fußnote #3. Externe Zielmaßnahme nicht importiert; kein Gesamtbetrag erfunden."
+    }
+  },
+  {
+    "id": "rel-rp-external-14-2026",
+    "from": "rp-2023-gap-saba-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-rp-context-c0f04ab86c385aa9",
+      "a-rp-context-08b071f3d2760c09",
+      "a-rp-context-8373f7b3437cc3ed",
+      "a-rp-context-024051bd7242fbe4"
+    ],
+    "edition": "Amtliche Matrix, Dateinamensstand 202601",
+    "target_external": {
+      "title": "Alternative Pflanzenschutzverfahren – Apfelwickler",
+      "program": "GAP-SP Rheinland-Pfalz 2023–2027"
+    },
+    "description": "Ausdrückliches Ausschlusssymbol: Kombination auf derselben Fläche ausgeschlossen."
+  },
+  {
+    "id": "rel-rp-uag-vk-assessment-2026",
+    "from": "rp-2023-gap-uag-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-rp-context-9f1f22f024c7922b",
+      "a-rp-context-c358663fb9c98293",
+      "a-rp-context-664f6234355289cc",
+      "a-rp-context-7bbd51e6bb8df1e4",
+      "a-rp-context-be5dcaa1058415db"
+    ],
+    "edition": "Amtliche Matrix, Dateinamensstand 202601",
+    "target_external": {
+      "code": "VK",
+      "title": "Vielfältige Kulturen im Ackerbau",
+      "program": "GAP-SP Rheinland-Pfalz 2023–2027"
+    },
+    "description": "Fußnote #2: Umwandlungsflächen zählen zur Bemessungsgrundlage von Vielfältige Kulturen im Ackerbau (VK). Die Fußnote wird als Bemessungsregel erhalten; VK ist kein zusätzlich importierter Programmteil.",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Fußnote #2: Umwandlungsflächen zählen zur Bemessungsgrundlage von Vielfältige Kulturen im Ackerbau (VK). Kein Gesamtbetrag und keine Prämienaddition aus dieser Fußnote abgeleitet."
+    }
+  },
+  {
+    "id": "rel-rp-saba-vk-assessment-2026",
+    "from": "rp-2023-gap-saba-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "source_refs": [
+      "a-rp-context-3c5c6b03a654b2db",
+      "a-rp-context-1c2573f342b2c493",
+      "a-rp-context-d608b48bee758af0",
+      "a-rp-context-f4efce6ecfa069cf",
+      "a-rp-context-7d1531b8899d0604"
+    ],
+    "edition": "Amtliche Matrix, Dateinamensstand 202601",
+    "target_external": {
+      "code": "VK",
+      "title": "Vielfältige Kulturen im Ackerbau",
+      "program": "GAP-SP Rheinland-Pfalz 2023–2027"
+    },
+    "description": "Fußnote #1: SaBa-Flächen zählen nicht zur Bemessungsgrundlage von Vielfältige Kulturen im Ackerbau (VK). Die Fußnote wird als Bemessungsregel erhalten; VK ist kein zusätzlich importierter Programmteil.",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Fußnote #1: SaBa-Flächen zählen nicht zur Bemessungsgrundlage von Vielfältige Kulturen im Ackerbau (VK). Kein Gesamtbetrag und keine Prämienaddition aus dieser Fußnote abgeleitet."
+    }
   }
 ]

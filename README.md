@@ -67,12 +67,24 @@ zum Agrarantragsverfahren 2026. Die zwei Zuschläge, bedingte Prämienabzüge un
 alternativen Bewirtschaftungsformen bleiben gesondert nachvollziehbar.
 [Mecklenburg-Vorpommern: Dauergrünland](docs/MECKLENBURG_VORPOMMERN_DGL_2026.md).
 
-Die zweite Runde ergänzt **20 Datensätze**. Insgesamt sind damit **639
+Die zweite Runde ergänzte **20 Datensätze**. Nach dieser Runde waren **639
 Maßnahmenfassungen aus zehn Bundesländern** durchsuchbar. Die fünf bereits
 vorhandenen Platzhalter bleiben außerhalb der Suche. Alle neuen Landesbestände
 sind ausdrücklich begrenzte Teilbestände; die strukturierte Erfassung und
 Klassifikation bedeuten keine vollständige Prüfung der Förderfähigkeit.
 [Zweiter Erweiterungsbericht](docs/BUNDESLAENDER_ERWEITERUNG_RUNDE2_2026.md).
+
+Rheinland-Pfalz ergänzt nun **vier landwirtschaftliche GAP-SP-Programme**:
+Umwandlung einzelner Ackerflächen in Grünland, extensive Grünlandbewirtschaftung
+im Unternehmen, biotechnische Pflanzenschutzverfahren im Weinbau sowie Saum-
+und Bandstrukturen im Ackerbau. Acht amtliche Original-PDFs mit 96 Seiten
+belegen die Grundsätze, Zahlungen und ausdrücklich begrenzte gemeinsame Kontexte.
+Saatmischungen, Zahlungsalternativen und Umrechnungskoeffizienten bleiben innerhalb
+der jeweiligen Maßnahme. Der aktuelle Bestand umfasst **643 durchsuchbare
+Maßnahmenfassungen aus elf Bundesländern**; fünf alte Platzhalter bleiben außerhalb
+der Suche. Das veröffentlichte Erstantragsverfahren 2026 bot diese vier Programme
+nicht an; der Bestand dokumentiert datierte Grundlagen laufender Verpflichtungen.
+[Rheinland-Pfalz: GAP-SP, Quellen und Erfassungsgrenzen](docs/RHEINLAND_PFALZ_GAP_2026.md).
 
 ## Starten
 

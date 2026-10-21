@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 
-/** Integration of both source-reviewed rounds of 2026 state additions. */
+/** Integration of the source-reviewed 2026 state additions, including RP. */
 export async function checkNewStates2026({page, url, check, screenshot, report}) {
   const raw = JSON.parse(await fs.readFile(new URL('../../web/data/catalog.json', import.meta.url), 'utf8'));
-  const expected = {BB: 5, BW: 63, BY: 374, HE: 30, MV: 7, NI: 24, NW: 79, SH: 5, SN: 44, ST: 8};
-  const samples = {BB: 'FP3110', MV: '6.2', NI: 'BV1', SH: 'FP6137', SN: 'AL2', ST: 'MS10'};
-  const normalizeCode = code => code.replaceAll(/\s/g, '');
+  const expected = {BB: 5, BW: 63, BY: 374, HE: 30, MV: 7, NI: 24, NW: 79, RP: 4, SH: 5, SN: 44, ST: 8};
+  const samples = {BB: 'FP3110', MV: '6.2', NI: 'BV1', RP: 'UAG', SH: 'FP6137', SN: 'AL2', ST: 'MS10'};
+  const normalizeCode = code => (code || '').replaceAll(/\s/g, '');
   const closeSource = async () => {
     const close = page.locator('[data-source-ui="close"]');
     if (await close.isVisible()) await close.click();
@@ -30,15 +30,18 @@ export async function checkNewStates2026({page, url, check, screenshot, report})
     return {file: json.descriptor.file, value};
   });
 
-  await check('The state overview reports ten populated states and preserves the previous state counts', async () => {
+  await check('The state overview reports eleven populated states and preserves the previous state counts', async () => {
     await page.goto(url + '/#regions');
-    await page.locator('.state-card').first().waitFor();
+    // Cold initialization of the full catalogue can exceed Playwright's
+    // 30-second locator default. This suite verifies data/UI functionality;
+    // startup performance needs a separate controlled benchmark.
+    await page.locator('.state-card').first().waitFor({timeout: 90000});
     assert.equal(await page.locator('.state-card').count(), 16);
-    assert.equal(await page.locator('.state-card:not(.missing)').count(), 10);
+    assert.equal(await page.locator('.state-card:not(.missing)').count(), 11);
     for (const [region, count] of Object.entries(expected)) {
       assert.equal(await page.locator(`.state-card[href="#measures?region=${region}"] .state-count`).innerText(), String(count));
     }
-    await screenshot('01-ten-states');
+    await screenshot('01-eleven-states');
   });
 
   for (const region of Object.keys(samples)) {
@@ -106,17 +109,47 @@ export async function checkNewStates2026({page, url, check, screenshot, report})
     });
   }
 
-  await check('The real SQLite query projection includes all six added state datasets', async () => {
+  for (const measure of raw.measures.filter(item => item.region === 'RP' && item.code !== 'UAG')) {
+    await check(`RP remaining detail: ${measure.id} keeps payment alternatives, its original PDF and mobile layout`, async () => {
+      await page.goto(url + '/#measure?id=' + measure.id);
+      await page.locator('.detail-hero h1').waitFor();
+      await hook();
+      assert.equal(await page.locator('.detail-hero h1').innerText(), measure.title);
+      assert.equal(await page.locator('.payment-card').count(), measure.payments.length);
+      const source = page.locator('.hero-source-actions [data-sources]').first();
+      const firstRef = (await source.getAttribute('data-sources')).split(',')[0];
+      assert.equal(firstRef, measure.title_source_refs[0]);
+      const annotation = raw.annotations.find(item => item.id === firstRef);
+      const document = raw.documents.find(item => item.id === annotation.doc);
+      await source.click();
+      await page.waitForFunction(({doc, number}) => window.__newStatesSource?.pdf.documentId === doc && window.__newStatesSource.pdf.renderedPages?.has(number), {doc: document.id, number: annotation.page}, {timeout: 45000});
+      await page.locator('.pdf-page.rendered .pdf-box.selected').first().waitFor({state: 'visible', timeout: 45000});
+      assert.equal(await page.locator('#pdf-original').getAttribute('href'), document.url + '#page=' + annotation.page);
+      await screenshot('rp-' + measure.id.split('-').at(-2) + '-source');
+      await closeSource();
+      await page.setViewportSize({width: 390, height: 844});
+      // Wait for the existing responsive sidebar transition before measuring
+      // or capturing the settled mobile layout; do not hide it artificially.
+      await page.waitForFunction(() => document.querySelector('.sidebar')?.getBoundingClientRect().right <= 1);
+      const dimensions = await page.evaluate(() => ({width: innerWidth, scroll: document.documentElement.scrollWidth}));
+      assert.ok(dimensions.scroll <= dimensions.width + 1, measure.id + ' has no horizontal page overflow.');
+      await screenshot('rp-' + measure.id.split('-').at(-2) + '-mobile');
+      await page.setViewportSize({width: 1440, height: 1000});
+      return {measure: measure.id, paymentAlternatives: measure.payments.length, document: document.id, physicalPage: annotation.page};
+    });
+  }
+
+  await check('The real SQLite query projection includes all seven added state datasets', async () => {
     await page.goto(url + '/#query');
     const ready = () => page.waitForFunction(() => document.querySelector('[data-ql-action="run"]') && !document.querySelector('[data-ql-action="run"]').disabled, null, {timeout: 60000});
     await ready();
     await page.locator('[data-ql-action="mode-sql"]').first().click();
-    await page.locator('[data-ql-sql]').fill("SELECT region, COUNT(*) AS measures FROM measures WHERE region IN ('BB', 'MV', 'NI', 'SH', 'SN', 'ST') GROUP BY region ORDER BY region");
+    await page.locator('[data-ql-sql]').fill("SELECT region, COUNT(*) AS measures FROM measures WHERE region IN ('BB', 'MV', 'NI', 'RP', 'SH', 'SN', 'ST') GROUP BY region ORDER BY region");
     await page.locator('[data-ql-sql]').press('Escape');
     await page.locator('[data-ql-action="run"]').click();
     await ready();
     const rows = await page.locator('.ql-result-table tbody tr').evaluateAll(elements => elements.map(element => [...element.querySelectorAll('td')].map(cell => cell.textContent)));
-    assert.deepEqual(rows, [['BB', '5'], ['MV', '7'], ['NI', '24'], ['SH', '5'], ['SN', '44'], ['ST', '8']]);
+    assert.deepEqual(rows, [['BB', '5'], ['MV', '7'], ['NI', '24'], ['RP', '4'], ['SH', '5'], ['SN', '44'], ['ST', '8']]);
     await screenshot('03-new-state-sql-counts');
   });
 

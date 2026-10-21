@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0.0",
   "method": "original_pdf_statement_review_shared_context",
-  "scope_note": "Gemeinsames Kontextmodell pro belegter Klassifikationsaussage in vier unveränderten Taxonomien. Der aktuelle gezielte Restdurchgang bearbeitet 149 im Ausgangsstand offene oder blockierte Maßnahme-System-Paare und notwendige Folgewirkungen gemeinsam genutzter Belege. Quellen sind an die tatsächliche Dokument- und Maßnahmenfassung gebunden; ergänzende spätere Quellen ersetzen keine historischen Auflagen. Die frühere Gesamtprüfung der 458 Maßnahmen bleibt ein gesonderter Ausgangsstand. Quellenlektüre und taxonomischer Abgleich durch KI sind keine menschliche Freigabe. Taxonomische Grenzen und zwingend individuelle Entscheidungen bleiben ausdrücklich ausgewiesen. Zweite Erweiterung am 21.10.2026: Brandenburg, Sachsen-Anhalt und Mecklenburg-Vorpommern ergänzen quellengebundene Vorschläge. Optionale Bewirtschaftungszweige, Verbote, erlaubte Tieralternativen und Duldungspflichten bleiben unterscheidbar. Wildvögel, bloße Umrechnungstabellen und unspezifische Rindernennungen erzeugen keine unbelegten Produktionsklassen; alle neuen Klassifikationen bleiben proposed und human:not_reviewed.",
+  "scope_note": "Gemeinsames Kontextmodell pro belegter Klassifikationsaussage in vier unveränderten Taxonomien. Der aktuelle gezielte Restdurchgang bearbeitet 149 im Ausgangsstand offene oder blockierte Maßnahme-System-Paare und notwendige Folgewirkungen gemeinsam genutzter Belege. Quellen sind an die tatsächliche Dokument- und Maßnahmenfassung gebunden; ergänzende spätere Quellen ersetzen keine historischen Auflagen. Die frühere Gesamtprüfung der 458 Maßnahmen bleibt ein gesonderter Ausgangsstand. Quellenlektüre und taxonomischer Abgleich durch KI sind keine menschliche Freigabe. Taxonomische Grenzen und zwingend individuelle Entscheidungen bleiben ausdrücklich ausgewiesen. Zweite Erweiterung am 21.10.2026: Brandenburg, Sachsen-Anhalt und Mecklenburg-Vorpommern ergänzen quellengebundene Vorschläge. Optionale Bewirtschaftungszweige, Verbote, erlaubte Tieralternativen und Duldungspflichten bleiben unterscheidbar. Wildvögel, bloße Umrechnungstabellen und unspezifische Rindernennungen erzeugen keine unbelegten Produktionsklassen; alle neuen Klassifikationen bleiben proposed und human:not_reviewed. Rheinland-Pfalz 21.10.2026: quellengebundene Vorschläge für vier Programmteile. Ausgangsacker und Zielgrünland, alternative Nutzungen, Berechnungskoeffizienten und genehmigungspflichtige Ausnahmen bleiben unterscheidbar. Alle Ergänzungen proposed und human:not_reviewed.",
   "assertions": [
     {
       "id": "cla-16b5e51e8e251ffc",
@@ -211788,6 +211788,1776 @@
         "conditional": true
       },
       "rationale": "Nur der ausdrücklich belegte Gegenstand dieses Fakts, einschließlich seines Verbots-, Erlaubnis-, Alternativ- oder Ausnahmebezugs; keine Ableitung weiterer Produktionsrichtungen."
+    },
+    {
+      "id": "cla-rp-uag-aac5d4c24e3cbe3d",
+      "scheme": "jrc",
+      "class_id": "jrc:G27",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "rp-2023-gap-uag-2026"
+      ],
+      "requirement_id": "req-rp-uag-foerdergegenstand-2026",
+      "fact_id": "fact-rp-uag-umwandlung-2026",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-rp-uag-7bd1bcbe789b1a27"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "obligation",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Der Titel und die Flächenvoraussetzung belegen ausdrücklich die Umwandlung von Ackerland in Grünland; keine Gleichsetzung mit VN GUAA."
+    },
+    {
+      "id": "cla-rp-uag-94cf00d481a73a79",
+      "scheme": "capri",
+      "class_id": "capri:landuse_aggregate:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "rp-2023-gap-uag-2026"
+      ],
+      "requirement_id": "req-rp-uag-foerdergegenstand-2026",
+      "fact_id": "fact-rp-uag-ackerstatus-2026",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-rp-uag-be3123e1f8e7d3d2"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "condition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Ackerland ist die Ausgangsnutzung; Grünland bezeichnet das Bewirtschaftungsziel. Die Zuordnung behauptet keinen neu entstandenen Dauergrünlandstatus."
+      },
+      "rationale": "Ausgangsfläche und Zielnutzung der Umwandlung bleiben getrennte Aussagen. Keine Ableitung einer Tierart oder Produktionsrichtung."
+    },
+    {
+      "id": "cla-rp-uag-7914be3d954c2255",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "rp-2023-gap-uag-2026"
+      ],
+      "requirement_id": "req-rp-uag-foerdergegenstand-2026",
+      "fact_id": "fact-rp-uag-ackerstatus-2026",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-rp-uag-be3123e1f8e7d3d2"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "condition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Ackerland ist die Ausgangsnutzung; Grünland bezeichnet das Bewirtschaftungsziel. Die Zuordnung behauptet keinen neu entstandenen Dauergrünlandstatus."
+      },
+      "rationale": "Ausgangsfläche und Zielnutzung der Umwandlung bleiben getrennte Aussagen. Keine Ableitung einer Tierart oder Produktionsrichtung."
+    },
+    {
+      "id": "cla-rp-uag-ff9e0a19bbdc6604",
+      "scheme": "capri",
+      "class_id": "capri:landuse_aggregate:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "rp-2023-gap-uag-2026"
+      ],
+      "requirement_id": "req-rp-uag-foerdergegenstand-2026",
+      "fact_id": "fact-rp-uag-zielnutzung-2026",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-rp-uag-7bd1bcbe789b1a27"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "definition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Ackerland ist die Ausgangsnutzung; Grünland bezeichnet das Bewirtschaftungsziel. Die Zuordnung behauptet keinen neu entstandenen Dauergrünlandstatus."
+      },
+      "rationale": "Ausgangsfläche und Zielnutzung der Umwandlung bleiben getrennte Aussagen. Keine Ableitung einer Tierart oder Produktionsrichtung."
+    },
+    {
+      "id": "cla-rp-uag-428e2916d2deedff",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "rp-2023-gap-uag-2026"
+      ],
+      "requirement_id": "req-rp-uag-foerdergegenstand-2026",
+      "fact_id": "fact-rp-uag-zielnutzung-2026",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-rp-uag-7bd1bcbe789b1a27"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "definition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Ackerland ist die Ausgangsnutzung; Grünland bezeichnet das Bewirtschaftungsziel. Die Zuordnung behauptet keinen neu entstandenen Dauergrünlandstatus."
+      },
+      "rationale": "Ausgangsfläche und Zielnutzung der Umwandlung bleiben getrennte Aussagen. Keine Ableitung einer Tierart oder Produktionsrichtung."
+    },
+    {
+      "id": "cla-rp-uag-4b7a10e369274e74",
+      "scheme": "jrc",
+      "class_id": "jrc:P23",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "rp-2023-gap-uag-2026"
+      ],
+      "requirement_id": "req-rp-uag-pflanzenschutz-2026",
+      "fact_id": "fact-rp-uag-psm-verbot-2026",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-rp-uag-4af232a1ab738738"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Genehmigungspflichtige nesterweise Problemunkraut- und Schadnagerbekämpfung bleibt als Ausnahme sichtbar; kein ausnahmsloses Totalverbot."
+      },
+      "rationale": "Beschränkung für die gesamte UAG-Vertragsfläche mit behördlich zugelassenen Sonderbehandlungen. P23 erfasst sonstige Beschränkungen; die strengere Totalverbotsklasse P21X ist wegen dieser nicht auf Ökomittel begrenzten Ausnahmen nicht belegt."
+    },
+    {
+      "id": "cla-rp-uag-b2a4edc6f29a9105",
+      "scheme": "jrc",
+      "class_id": "jrc:G21",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "rp-2023-gap-uag-2026"
+      ],
+      "requirement_id": "req-rp-uag-jaehrliche-nutzung-2026",
+      "fact_id": "fact-rp-uag-mahd-2026",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-rp-uag-edaeac0982c1a4eb"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-rp-uag-nutzungsalternativen-2026",
+          "branch": "args",
+          "negated": false,
+          "alternative": true
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "conditional",
+        "position": "alternative",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true
+      },
+      "rationale": "Mahd mit Abfuhr ODER Beweidung; beide sind möglich, aber nicht beide zugleich verpflichtend."
+    },
+    {
+      "id": "cla-rp-uag-c0535db1e0a30092",
+      "scheme": "jrc",
+      "class_id": "jrc:G1X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "rp-2023-gap-uag-2026"
+      ],
+      "requirement_id": "req-rp-uag-jaehrliche-nutzung-2026",
+      "fact_id": "fact-rp-uag-beweidung-2026",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-rp-uag-edaeac0982c1a4eb"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-rp-uag-nutzungsalternativen-2026",
+          "branch": "args",
+          "negated": false,
+          "alternative": true
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "conditional",
+        "position": "alternative",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true
+      },
+      "rationale": "Mahd mit Abfuhr ODER Beweidung; beide sind möglich, aber nicht beide zugleich verpflichtend."
+    },
+    {
+      "id": "cla-rp-uag-a309ed0c92f411ca",
+      "scheme": "jrc",
+      "class_id": "jrc:G25",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "rp-2023-gap-uag-2026"
+      ],
+      "requirement_id": "req-rp-uag-umbruch-und-ausnahmen-2026",
+      "fact_id": "fact-rp-uag-umbruchverbot-2026",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-rp-uag-003a3e1a19b05882"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Wildschadensbeseitigung und Vorbereitung der Folgekultur im letzten Vertragsjahr sind nur nach Maßgabe der jeweiligen Genehmigung ausgenommen."
+      },
+      "rationale": "Ausdrückliches Umbruchverbot mit zwei eng begrenzten behördlichen Ausnahmen."
+    },
+    {
+      "id": "cla-rp-eg-b3a4489676e74bac",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "requirement_id": "req-rp-eg-dauergruenland",
+      "fact_id": "fact-rp-eg-land-use",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-rp-eg-46d609fc835a1719"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "definition",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Zuordnung nur für den ausdrücklich belegten Gegenstand dieses Fakts; Modalität und lokale Bedingungs-/Alternativstruktur bleiben erhalten."
+    },
+    {
+      "id": "cla-rp-eg-897ca95eae9cfdf9",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "requirement_id": "req-rp-eg-dauergruenland",
+      "fact_id": "fact-rp-eg-land-use",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-rp-eg-46d609fc835a1719"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "definition",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Zuordnung nur für den ausdrücklich belegten Gegenstand dieses Fakts; Modalität und lokale Bedingungs-/Alternativstruktur bleiben erhalten."
+    },
+    {
+      "id": "cla-rp-eg-1e9d744a96e1cd88",
+      "scheme": "jrc",
+      "class_id": "jrc:G21",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "requirement_id": "req-rp-eg-nutzung",
+      "fact_id": "fact-rp-eg-maehen",
+      "facet_fact_ids": [
+        "fact-rp-eg-nutzung-jaehrlich"
+      ],
+      "status": "proposed",
+      "source_refs": [
+        "a-rp-eg-91340dff5227cdb2"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-rp-eg-mahd-oder-weide",
+          "branch": "args",
+          "negated": false,
+          "alternative": true
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "applicability": "conditional",
+        "position": "alternative"
+      },
+      "rationale": "Zuordnung nur für den ausdrücklich belegten Gegenstand dieses Fakts; Modalität und lokale Bedingungs-/Alternativstruktur bleiben erhalten."
+    },
+    {
+      "id": "cla-rp-eg-c13b8575c2d32b0d",
+      "scheme": "jrc",
+      "class_id": "jrc:G1X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "requirement_id": "req-rp-eg-nutzung",
+      "fact_id": "fact-rp-eg-beweiden",
+      "facet_fact_ids": [
+        "fact-rp-eg-nutzung-jaehrlich"
+      ],
+      "status": "proposed",
+      "source_refs": [
+        "a-rp-eg-58644903dde511da"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-rp-eg-mahd-oder-weide",
+          "branch": "args",
+          "negated": false,
+          "alternative": true
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "applicability": "conditional",
+        "position": "alternative"
+      },
+      "rationale": "Zuordnung nur für den ausdrücklich belegten Gegenstand dieses Fakts; Modalität und lokale Bedingungs-/Alternativstruktur bleiben erhalten."
+    },
+    {
+      "id": "cla-rp-eg-6d40a604399d5c12",
+      "scheme": "jrc",
+      "class_id": "jrc:P23",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "requirement_id": "req-rp-eg-pflanzenschutz",
+      "fact_id": "fact-rp-eg-psm-verbot",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-rp-eg-cf4967ad448e4c2c",
+        "a-rp-eg-a8c6c4377d248a05"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Beschränkung auf sämtlichen Grünlandflächen mit behördlich zugelassener nesterweiser Problemunkraut- und Schadnagerbekämpfung; diese Ausnahmen sind nicht auf ökozugelassene Mittel begrenzt. Kein ausnahmsloses Totalverbot."
+      },
+      "rationale": "P23 erfasst sonstige Beschränkungen des Pflanzenschutzmitteleinsatzes. Das Grundverbot und beide genehmigungspflichtigen Ausnahmen werden gemeinsam belegt; die strengere Definition von P21X ist nicht erfüllt."
+    },
+    {
+      "id": "cla-rp-eg-ff7634a684617ee7",
+      "scheme": "eurostat_animals",
+      "class_id": "eurostat:animals:A2000",
+      "relation": "animal_reference",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "requirement_id": "req-rp-eg-mindestflaeche",
+      "fact_id": "fact-rp-eg-betrieb-rinder",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-rp-eg-cdb0c1f068ea395a"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-rp-eg-tierhaltung-flaeche",
+          "branch": "condition",
+          "negated": false,
+          "alternative": true
+        }
+      ],
+      "context": {
+        "role": "stocking_requirement",
+        "meaning": "condition",
+        "scope": "branch",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "applicability": "conditional",
+        "position": "condition"
+      },
+      "rationale": "Zuordnung nur für den ausdrücklich belegten Gegenstand dieses Fakts; Modalität und lokale Bedingungs-/Alternativstruktur bleiben erhalten.",
+      "taxonomy_version": "ESTAT:ANIMALS(7.0)"
+    },
+    {
+      "id": "cla-rp-eg-0f46826b44283ca1",
+      "scheme": "eurostat_animals",
+      "class_id": "eurostat:animals:A4100",
+      "relation": "animal_reference",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "requirement_id": "req-rp-eg-mindestflaeche",
+      "fact_id": "fact-rp-eg-betrieb-schafe",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-rp-eg-cdb0c1f068ea395a"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-rp-eg-tierhaltung-flaeche",
+          "branch": "condition",
+          "negated": false,
+          "alternative": true
+        }
+      ],
+      "context": {
+        "role": "stocking_requirement",
+        "meaning": "condition",
+        "scope": "branch",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "applicability": "conditional",
+        "position": "condition"
+      },
+      "rationale": "Zuordnung nur für den ausdrücklich belegten Gegenstand dieses Fakts; Modalität und lokale Bedingungs-/Alternativstruktur bleiben erhalten.",
+      "taxonomy_version": "ESTAT:ANIMALS(7.0)"
+    },
+    {
+      "id": "cla-rp-eg-1717c816506df886",
+      "scheme": "eurostat_animals",
+      "class_id": "eurostat:animals:A4200",
+      "relation": "animal_reference",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "requirement_id": "req-rp-eg-mindestflaeche",
+      "fact_id": "fact-rp-eg-betrieb-ziegen",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-rp-eg-cdb0c1f068ea395a"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-rp-eg-tierhaltung-flaeche",
+          "branch": "condition",
+          "negated": false,
+          "alternative": true
+        }
+      ],
+      "context": {
+        "role": "stocking_requirement",
+        "meaning": "condition",
+        "scope": "branch",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "applicability": "conditional",
+        "position": "condition"
+      },
+      "rationale": "Zuordnung nur für den ausdrücklich belegten Gegenstand dieses Fakts; Modalität und lokale Bedingungs-/Alternativstruktur bleiben erhalten.",
+      "taxonomy_version": "ESTAT:ANIMALS(7.0)"
+    },
+    {
+      "id": "cla-rp-eg-2be52cc30a116503",
+      "scheme": "eurostat_animals",
+      "class_id": "eurostat:animals:A1100",
+      "relation": "animal_reference",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "requirement_id": "req-rp-eg-mindestflaeche",
+      "fact_id": "fact-rp-eg-betrieb-pferde",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-rp-eg-cdb0c1f068ea395a"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-rp-eg-tierhaltung-flaeche",
+          "branch": "condition",
+          "negated": false,
+          "alternative": true
+        }
+      ],
+      "context": {
+        "role": "stocking_requirement",
+        "meaning": "condition",
+        "scope": "branch",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "applicability": "conditional",
+        "position": "condition"
+      },
+      "rationale": "Zuordnung nur für den ausdrücklich belegten Gegenstand dieses Fakts; Modalität und lokale Bedingungs-/Alternativstruktur bleiben erhalten.",
+      "taxonomy_version": "ESTAT:ANIMALS(7.0)"
+    },
+    {
+      "id": "cla-rp-eg-1a0288538c15ebda",
+      "scheme": "jrc",
+      "class_id": "jrc:A8",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "requirement_id": "req-rp-eg-viehbesatz",
+      "fact_id": "fact-rp-eg-rgv-jahresmittel",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-rp-eg-04272a7c82b15fe8"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "measure",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Zuordnung nur für den ausdrücklich belegten Gegenstand dieses Fakts; Modalität und lokale Bedingungs-/Alternativstruktur bleiben erhalten."
+    },
+    {
+      "id": "cla-rp-eg-65e2d2ca38569210",
+      "scheme": "eurostat_animals",
+      "class_id": "eurostat:animals:A2000",
+      "relation": "animal_reference",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "requirement_id": "req-rp-eg-rgv-schluessel",
+      "fact_id": "fact-rp-eg-rgv-rinder-ueber2",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-rp-eg-a3f70f94a38c9cb3"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "calculation",
+        "meaning": "definition",
+        "scope": "branch",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur übergeordnete Tiergruppe der RGV-Berechnung. Die engere Originalgruppe („Bullen, Kühe und sonstige Rinder über 2 Jahre“) bleibt maßgeblich; abweichende Eurostat-Altersgrenzen werden nicht übernommen."
+      },
+      "rationale": "Nur übergeordnete Tiergruppe der RGV-Berechnung. Die engere Originalgruppe („Bullen, Kühe und sonstige Rinder über 2 Jahre“) bleibt maßgeblich; abweichende Eurostat-Altersgrenzen werden nicht übernommen.",
+      "taxonomy_version": "ESTAT:ANIMALS(7.0)"
+    },
+    {
+      "id": "cla-rp-eg-8414f00beb14a4de",
+      "scheme": "eurostat_animals",
+      "class_id": "eurostat:animals:A2000",
+      "relation": "animal_reference",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "requirement_id": "req-rp-eg-rgv-schluessel",
+      "fact_id": "fact-rp-eg-rgv-rinder-6bis24",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-rp-eg-93e681982937db44"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "calculation",
+        "meaning": "definition",
+        "scope": "branch",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur übergeordnete Tiergruppe der RGV-Berechnung. Die engere Originalgruppe („Rinder von 6 Monaten bis 2 Jahren“) bleibt maßgeblich; abweichende Eurostat-Altersgrenzen werden nicht übernommen."
+      },
+      "rationale": "Nur übergeordnete Tiergruppe der RGV-Berechnung. Die engere Originalgruppe („Rinder von 6 Monaten bis 2 Jahren“) bleibt maßgeblich; abweichende Eurostat-Altersgrenzen werden nicht übernommen.",
+      "taxonomy_version": "ESTAT:ANIMALS(7.0)"
+    },
+    {
+      "id": "cla-rp-eg-3eeb675bb48a1a96",
+      "scheme": "eurostat_animals",
+      "class_id": "eurostat:animals:A2000",
+      "relation": "animal_reference",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "requirement_id": "req-rp-eg-rgv-schluessel",
+      "fact_id": "fact-rp-eg-rgv-rinder-unter6",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-rp-eg-b4e66fe8587a615c"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "calculation",
+        "meaning": "definition",
+        "scope": "branch",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur übergeordnete Tiergruppe der RGV-Berechnung. Die engere Originalgruppe („Rinder unter 6 Monaten“) bleibt maßgeblich; abweichende Eurostat-Altersgrenzen werden nicht übernommen."
+      },
+      "rationale": "Nur übergeordnete Tiergruppe der RGV-Berechnung. Die engere Originalgruppe („Rinder unter 6 Monaten“) bleibt maßgeblich; abweichende Eurostat-Altersgrenzen werden nicht übernommen.",
+      "taxonomy_version": "ESTAT:ANIMALS(7.0)"
+    },
+    {
+      "id": "cla-rp-eg-5a658af3c18d9bd8",
+      "scheme": "eurostat_animals",
+      "class_id": "eurostat:animals:A1000",
+      "relation": "animal_reference",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "requirement_id": "req-rp-eg-rgv-schluessel",
+      "fact_id": "fact-rp-eg-rgv-equiden-ueber6",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-rp-eg-9b63e804e6a40e89"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "calculation",
+        "meaning": "definition",
+        "scope": "branch",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur übergeordnete Tiergruppe der RGV-Berechnung. Die engere Originalgruppe („Pferde & Equiden (ohne Ponys) von mehr als 6 Monaten“) bleibt maßgeblich; abweichende Eurostat-Altersgrenzen werden nicht übernommen."
+      },
+      "rationale": "Nur übergeordnete Tiergruppe der RGV-Berechnung. Die engere Originalgruppe („Pferde & Equiden (ohne Ponys) von mehr als 6 Monaten“) bleibt maßgeblich; abweichende Eurostat-Altersgrenzen werden nicht übernommen.",
+      "taxonomy_version": "ESTAT:ANIMALS(7.0)"
+    },
+    {
+      "id": "cla-rp-eg-0c5f7933aca49974",
+      "scheme": "eurostat_animals",
+      "class_id": "eurostat:animals:A1100",
+      "relation": "animal_reference",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "requirement_id": "req-rp-eg-rgv-schluessel",
+      "fact_id": "fact-rp-eg-rgv-ponys-ueber6",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-rp-eg-67aaed587a36c710"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "calculation",
+        "meaning": "definition",
+        "scope": "branch",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur übergeordnete Tiergruppe der RGV-Berechnung. Die engere Originalgruppe („Ponys von mehr als 6 Monaten“) bleibt maßgeblich; abweichende Eurostat-Altersgrenzen werden nicht übernommen."
+      },
+      "rationale": "Nur übergeordnete Tiergruppe der RGV-Berechnung. Die engere Originalgruppe („Ponys von mehr als 6 Monaten“) bleibt maßgeblich; abweichende Eurostat-Altersgrenzen werden nicht übernommen.",
+      "taxonomy_version": "ESTAT:ANIMALS(7.0)"
+    },
+    {
+      "id": "cla-rp-eg-8caa6e6b985029af",
+      "scheme": "eurostat_animals",
+      "class_id": "eurostat:animals:A4100",
+      "relation": "animal_reference",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "requirement_id": "req-rp-eg-rgv-schluessel",
+      "fact_id": "fact-rp-eg-rgv-schafe",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-rp-eg-f3a1663af8b0083e"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "calculation",
+        "meaning": "definition",
+        "scope": "branch",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur übergeordnete Tiergruppe der RGV-Berechnung. Die engere Originalgruppe („Mutterschafe & Schafe über 1 Jahr“) bleibt maßgeblich; abweichende Eurostat-Altersgrenzen werden nicht übernommen."
+      },
+      "rationale": "Nur übergeordnete Tiergruppe der RGV-Berechnung. Die engere Originalgruppe („Mutterschafe & Schafe über 1 Jahr“) bleibt maßgeblich; abweichende Eurostat-Altersgrenzen werden nicht übernommen.",
+      "taxonomy_version": "ESTAT:ANIMALS(7.0)"
+    },
+    {
+      "id": "cla-rp-eg-7b413d5b35eadcf3",
+      "scheme": "eurostat_animals",
+      "class_id": "eurostat:animals:A4200",
+      "relation": "animal_reference",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "requirement_id": "req-rp-eg-rgv-schluessel",
+      "fact_id": "fact-rp-eg-rgv-ziegen",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-rp-eg-426a3b43b62bb73d"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "calculation",
+        "meaning": "definition",
+        "scope": "branch",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur übergeordnete Tiergruppe der RGV-Berechnung. Die engere Originalgruppe („Mutterziegen & Ziegen über 1 Jahr“) bleibt maßgeblich; abweichende Eurostat-Altersgrenzen werden nicht übernommen."
+      },
+      "rationale": "Nur übergeordnete Tiergruppe der RGV-Berechnung. Die engere Originalgruppe („Mutterziegen & Ziegen über 1 Jahr“) bleibt maßgeblich; abweichende Eurostat-Altersgrenzen werden nicht übernommen.",
+      "taxonomy_version": "ESTAT:ANIMALS(7.0)"
+    },
+    {
+      "id": "cla-rp-eg-dad7fc1a3c0f2ada",
+      "scheme": "eurostat_animals",
+      "class_id": "eurostat:animals:A6210",
+      "relation": "animal_reference",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "requirement_id": "req-rp-eg-rgv-schluessel",
+      "fact_id": "fact-rp-eg-rgv-damwild",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-rp-eg-1cc69401d1019e9f"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "calculation",
+        "meaning": "definition",
+        "scope": "branch",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur übergeordnete Tiergruppe der RGV-Berechnung. Die engere Originalgruppe („Damwild“) bleibt maßgeblich; abweichende Eurostat-Altersgrenzen werden nicht übernommen."
+      },
+      "rationale": "Nur übergeordnete Tiergruppe der RGV-Berechnung. Die engere Originalgruppe („Damwild“) bleibt maßgeblich; abweichende Eurostat-Altersgrenzen werden nicht übernommen.",
+      "taxonomy_version": "ESTAT:ANIMALS(7.0)"
+    },
+    {
+      "id": "cla-rp-eg-f500e62cac961703",
+      "scheme": "eurostat_animals",
+      "class_id": "eurostat:animals:A6210",
+      "relation": "animal_reference",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "requirement_id": "req-rp-eg-rgv-schluessel",
+      "fact_id": "fact-rp-eg-rgv-rotwild",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-rp-eg-cf11767783e39a66"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "calculation",
+        "meaning": "definition",
+        "scope": "branch",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur übergeordnete Tiergruppe der RGV-Berechnung. Die engere Originalgruppe („Rotwild“) bleibt maßgeblich; abweichende Eurostat-Altersgrenzen werden nicht übernommen."
+      },
+      "rationale": "Nur übergeordnete Tiergruppe der RGV-Berechnung. Die engere Originalgruppe („Rotwild“) bleibt maßgeblich; abweichende Eurostat-Altersgrenzen werden nicht übernommen.",
+      "taxonomy_version": "ESTAT:ANIMALS(7.0)"
+    },
+    {
+      "id": "cla-rp-eg-5b91a1ca60127086",
+      "scheme": "jrc",
+      "class_id": "jrc:G141",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "requirement_id": "req-rp-eg-wandertiere-dritter",
+      "fact_id": "fact-rp-eg-wandertiere-hueten",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-rp-eg-37a4a6755d4de461"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-rp-eg-wandertiere-hueten",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "permission",
+        "scope": "option",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "applicability": "conditional"
+      },
+      "rationale": "Zuordnung nur für den ausdrücklich belegten Gegenstand dieses Fakts; Modalität und lokale Bedingungs-/Alternativstruktur bleiben erhalten."
+    },
+    {
+      "id": "cla-rp-eg-3df631f48dfa022f",
+      "scheme": "eurostat_animals",
+      "class_id": "eurostat:animals:A4100",
+      "relation": "animal_reference",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "requirement_id": "req-rp-eg-wandertiere-dritter",
+      "fact_id": "fact-rp-eg-wandertiere-dritte",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-rp-eg-9831b5647f674037"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-rp-eg-wandertiere-hueten",
+          "branch": "condition",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "condition",
+        "scope": "option",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "applicability": "conditional"
+      },
+      "rationale": "Zuordnung nur für den ausdrücklich belegten Gegenstand dieses Fakts; Modalität und lokale Bedingungs-/Alternativstruktur bleiben erhalten.",
+      "taxonomy_version": "ESTAT:ANIMALS(7.0)"
+    },
+    {
+      "id": "cla-rp-eg-ce54827177383819",
+      "scheme": "eurostat_animals",
+      "class_id": "eurostat:animals:A4200",
+      "relation": "animal_reference",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "requirement_id": "req-rp-eg-wandertiere-dritter",
+      "fact_id": "fact-rp-eg-wandertiere-dritte",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-rp-eg-9831b5647f674037"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-rp-eg-wandertiere-hueten",
+          "branch": "condition",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "condition",
+        "scope": "option",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "applicability": "conditional"
+      },
+      "rationale": "Zuordnung nur für den ausdrücklich belegten Gegenstand dieses Fakts; Modalität und lokale Bedingungs-/Alternativstruktur bleiben erhalten.",
+      "taxonomy_version": "ESTAT:ANIMALS(7.0)"
+    },
+    {
+      "id": "cla-rp-eg-085caa4e61259694",
+      "scheme": "jrc",
+      "class_id": "jrc:A12X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "requirement_id": "req-rp-eg-grundfutter",
+      "fact_id": "fact-rp-eg-grundfutter-eigen",
+      "facet_fact_ids": [
+        "fact-rp-eg-wandertier-winter"
+      ],
+      "status": "proposed",
+      "source_refs": [
+        "a-rp-eg-e65e6fd3835081e7"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-rp-eg-grundfutter-ausnahmen",
+          "branch": "body",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "measure",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur Grundfutter der raufutterfressenden Tiere; ausdrücklich erlaubte Zukaufsgruppen und Gleichstellung winterlicher Fremdflächen bleiben ausgenommen. Kein pauschaler Nachweis vollständiger Futterautarkie."
+      },
+      "rationale": "Nur Grundfutter der raufutterfressenden Tiere; ausdrücklich erlaubte Zukaufsgruppen und Gleichstellung winterlicher Fremdflächen bleiben ausgenommen. Kein pauschaler Nachweis vollständiger Futterautarkie."
+    },
+    {
+      "id": "cla-rp-eg-5fe1a147f50447b4",
+      "scheme": "jrc",
+      "class_id": "jrc:F122",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "requirement_id": "req-rp-eg-organische-duengung",
+      "fact_id": "fact-rp-eg-org-duenger-rgv-grenze",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-rp-eg-d0445db92db6a27b"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Zuordnung nur für den ausdrücklich belegten Gegenstand dieses Fakts; Modalität und lokale Bedingungs-/Alternativstruktur bleiben erhalten."
+    },
+    {
+      "id": "cla-rp-eg-63c41cf02adc0093",
+      "scheme": "jrc",
+      "class_id": "jrc:F112",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "requirement_id": "req-rp-eg-mineralischer-stickstoff",
+      "fact_id": "fact-rp-eg-mineral-n-verbot",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-rp-eg-959c45e954343f57"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Die Grundsätze verbieten hier mineralische Stickstoffdünger. Die übergeordnete JRC-Klasse bezeichnet mineralische Dünger; ein Verbot jedes mineralischen Düngers wird daraus nicht abgeleitet."
+      },
+      "rationale": "Die Grundsätze verbieten hier mineralische Stickstoffdünger. Die übergeordnete JRC-Klasse bezeichnet mineralische Dünger; ein Verbot jedes mineralischen Düngers wird daraus nicht abgeleitet."
+    },
+    {
+      "id": "cla-rp-eg-89f51383c02bab0b",
+      "scheme": "jrc",
+      "class_id": "jrc:F122",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "requirement_id": "req-rp-eg-n-berechnung",
+      "fact_id": "fact-rp-eg-n-obergrenze-dgl",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-rp-eg-545f6abcdf9972bf"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Zuordnung nur für den ausdrücklich belegten Gegenstand dieses Fakts; Modalität und lokale Bedingungs-/Alternativstruktur bleiben erhalten."
+    },
+    {
+      "id": "cla-rp-eg-86d858d9914e0379",
+      "scheme": "jrc",
+      "class_id": "jrc:G11",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "requirement_id": "req-rp-eg-milchkuhweide",
+      "fact_id": "fact-rp-eg-milchkuehe-weidemonate",
+      "facet_fact_ids": [
+        "fact-rp-eg-milchkuehe-weidegang"
+      ],
+      "status": "proposed",
+      "source_refs": [
+        "a-rp-eg-1f27d61b232690db"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-rp-eg-milchkuhhaltung-anforderungen",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        },
+        {
+          "rule_id": "rule-rp-eg-milchkuhweide-witterung",
+          "branch": "body",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "branch",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "applicability": "conditional"
+      },
+      "rationale": "Zuordnung nur für den ausdrücklich belegten Gegenstand dieses Fakts; Modalität und lokale Bedingungs-/Alternativstruktur bleiben erhalten."
+    },
+    {
+      "id": "cla-rp-eg-defe5a865ab6e2e8",
+      "scheme": "eurostat_animals",
+      "class_id": "eurostat:animals:A2300F",
+      "relation": "animal_reference",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "requirement_id": "req-rp-eg-milchkuhweide",
+      "fact_id": "fact-rp-eg-milchkuehe-weidegang",
+      "facet_fact_ids": [
+        "fact-rp-eg-milchkuehe-weidefenster",
+        "fact-rp-eg-milchkuehe-weidemonate"
+      ],
+      "status": "proposed",
+      "source_refs": [
+        "a-rp-eg-d2f5be5280880146"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-rp-eg-milchkuhhaltung-anforderungen",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        },
+        {
+          "rule_id": "rule-rp-eg-milchkuhweide-witterung",
+          "branch": "body",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "branch",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "applicability": "conditional"
+      },
+      "rationale": "Zuordnung nur für den ausdrücklich belegten Gegenstand dieses Fakts; Modalität und lokale Bedingungs-/Alternativstruktur bleiben erhalten.",
+      "taxonomy_version": "ESTAT:ANIMALS(7.0)"
+    },
+    {
+      "id": "cla-rp-eg-c4c77dbeec3cde70",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:DCOW",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "requirement_id": "req-rp-eg-milchkuhweide",
+      "fact_id": "fact-rp-eg-milchkuehe-weidegang",
+      "facet_fact_ids": [
+        "fact-rp-eg-milchkuehe-weidefenster",
+        "fact-rp-eg-milchkuehe-weidemonate"
+      ],
+      "status": "proposed",
+      "source_refs": [
+        "a-rp-eg-d2f5be5280880146"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-rp-eg-milchkuhhaltung-anforderungen",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        },
+        {
+          "rule_id": "rule-rp-eg-milchkuhweide-witterung",
+          "branch": "body",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "branch",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "applicability": "conditional"
+      },
+      "rationale": "Zuordnung nur für den ausdrücklich belegten Gegenstand dieses Fakts; Modalität und lokale Bedingungs-/Alternativstruktur bleiben erhalten."
+    },
+    {
+      "id": "cla-rp-eg-2e3df4e1c6978225",
+      "scheme": "jrc",
+      "class_id": "jrc:G25",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "requirement_id": "req-rp-eg-umbruch",
+      "fact_id": "fact-rp-eg-gruenlandumbruch",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-rp-eg-c017d55be8922297"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-rp-eg-umbruch-ausnahme",
+          "branch": "body",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Ausdrückliches Grünlandumbruchsverbot mit genehmigungspflichtigen Ausnahmen. Keine Übertragung auf jede mechanische Pflegemaßnahme."
+      },
+      "rationale": "Ausdrückliches Grünlandumbruchsverbot mit genehmigungspflichtigen Ausnahmen. Keine Übertragung auf jede mechanische Pflegemaßnahme."
+    },
+    {
+      "id": "cla-rp-eg-8191cd6d33ea0dde",
+      "scheme": "jrc",
+      "class_id": "jrc:G24",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "requirement_id": "req-rp-eg-umbruch",
+      "fact_id": "fact-rp-eg-umbruch-unverzueglich",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-rp-eg-f0d530306eb9f0d8"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-rp-eg-umbruch-wiederansaat",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "option",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Wiedereinsaat nach genehmigter Bodenbearbeitung; nur die im Text geregelte Ausnahme, keine allgemeine Nachsaatpflicht auf allen Flächen.",
+        "conditional": true,
+        "applicability": "conditional"
+      },
+      "rationale": "Wiedereinsaat nach genehmigter Bodenbearbeitung; nur die im Text geregelte Ausnahme, keine allgemeine Nachsaatpflicht auf allen Flächen."
+    },
+    {
+      "id": "cla-rp-btw-capri-vine-2026",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:VINE",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "rp-2023-gap-btw-2026"
+      ],
+      "requirement_id": "req-rp-btw-eligible-vineyard-2026",
+      "fact_id": "fact-rp-btw-vineyard-land-2026",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-rp-btw-area"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rp-btw-rule-eligible-vineyard-all-2026",
+          "branch": "args",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "condition",
+        "scope": "measure",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "condition",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Die Fördervoraussetzung bezeichnet Rebfläche ausdrücklich; keine Übertragung auf Obstbau oder andere Dauerkulturen."
+      },
+      "rationale": "Die Fördervoraussetzung bezeichnet Rebfläche ausdrücklich; keine Übertragung auf Obstbau oder andere Dauerkulturen."
+    },
+    {
+      "id": "cla-rp-btw-csp-vine-2026",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:VINE",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "rp-2023-gap-btw-2026"
+      ],
+      "requirement_id": "req-rp-btw-eligible-vineyard-2026",
+      "fact_id": "fact-rp-btw-vineyard-land-2026",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-rp-btw-area"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rp-btw-rule-eligible-vineyard-all-2026",
+          "branch": "args",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "condition",
+        "scope": "measure",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "condition",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Ausdrücklich Rebfläche im Programm Weinbau; JRC-CSP Weinbau, keine zusätzliche Tiergruppe."
+      },
+      "rationale": "Ausdrücklich Rebfläche im Programm Weinbau; JRC-CSP Weinbau, keine zusätzliche Tiergruppe."
+    },
+    {
+      "id": "cla-rp-btw-nonchemical-pheromone-2026",
+      "scheme": "jrc",
+      "class_id": "jrc:P1X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "rp-2023-gap-btw-2026"
+      ],
+      "requirement_id": "req-rp-btw-procedure-and-exceptions-2026",
+      "fact_id": "fact-rp-btw-listed-pheromone-procedure-2026",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-rp-btw-products",
+        "a-rp-btw-product-list-2024-12",
+        "a-rp-btw-exception-previous-year"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rp-btw-rule-listed-procedure-exceptions-2026",
+          "branch": "body",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "measure",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Die gelisteten Pheromonpräparate und explizite Pheromon-Verwirrungsmethode belegen nichtchemische Traubenwicklerbekämpfung als Grundverfahren. JRC-P1X bleibt breiter als P11 (Organismen/Metabolite). Genehmigte zusätzliche Insektizidbehandlungen bleiben als Ausnahmen erhalten."
+      },
+      "rationale": "Die gelisteten Pheromonpräparate und explizite Pheromon-Verwirrungsmethode belegen nichtchemische Traubenwicklerbekämpfung als Grundverfahren. JRC-P1X bleibt breiter als P11 (Organismen/Metabolite). Genehmigte zusätzliche Insektizidbehandlungen bleiben als Ausnahmen erhalten."
+    },
+    {
+      "id": "cla-rp-btw-pesticide-limitation-2026",
+      "scheme": "jrc",
+      "class_id": "jrc:P23",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "rp-2023-gap-btw-2026"
+      ],
+      "requirement_id": "req-rp-btw-procedure-and-exceptions-2026",
+      "fact_id": "fact-rp-btw-listed-pheromone-procedure-2026",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-rp-btw-products",
+        "a-rp-btw-exception-regional-start",
+        "a-rp-btw-exception-regional-end",
+        "a-rp-btw-exception-previous-year",
+        "a-rp-btw-product-list-2024-12"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rp-btw-rule-listed-procedure-exceptions-2026",
+          "branch": "body",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "measure",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Beschränkung des Traubenwicklerverfahrens auf gelistete Präparate mit zwei engen genehmigungspflichtigen Ausnahmen. Kein vollständiges Verbot aller Pestizide oder aller Insektizide, daher weder P21X noch P213."
+      },
+      "rationale": "Beschränkung des Traubenwicklerverfahrens auf gelistete Präparate mit zwei engen genehmigungspflichtigen Ausnahmen. Kein vollständiges Verbot aller Pestizide oder aller Insektizide, daher weder P21X noch P213."
+    },
+    {
+      "id": "cla-rp-saba-1",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "rp-2023-gap-saba-2026"
+      ],
+      "requirement_id": "req-rp-saba-foerderumfang",
+      "fact_id": "fact-rp-saba-ackerland",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-rp-saba-foerderumfang"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "eligibility",
+        "scope": "measure",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Nur der ausdrücklich belegte Gegenstand; keine Ableitung weiterer Kulturen, Tierhaltung oder Produktionsrichtungen."
+    },
+    {
+      "id": "cla-rp-saba-2",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "rp-2023-gap-saba-2026"
+      ],
+      "requirement_id": "req-rp-saba-foerderumfang",
+      "fact_id": "fact-rp-saba-ackerland",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-rp-saba-foerderumfang"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "eligibility",
+        "scope": "measure",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Nur der ausdrücklich belegte Gegenstand; keine Ableitung weiterer Kulturen, Tierhaltung oder Produktionsrichtungen."
+    },
+    {
+      "id": "cla-rp-saba-3",
+      "scheme": "jrc",
+      "class_id": "jrc:F1X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "rp-2023-gap-saba-2026"
+      ],
+      "requirement_id": "req-rp-saba-duengung",
+      "fact_id": "fact-rp-saba-duengung",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-rp-saba-duengung"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Das Verbot gilt für Vertragsflächen, die Streifen oder ganze Schläge sein können. Daher allgemeine Oberkategorie statt unbelegter Festlegung auf ausschließlich Teilflächen oder Gewässerrandstreifen."
+      },
+      "rationale": "Das Verbot gilt für Vertragsflächen, die Streifen oder ganze Schläge sein können. Daher allgemeine Oberkategorie statt unbelegter Festlegung auf ausschließlich Teilflächen oder Gewässerrandstreifen."
+    },
+    {
+      "id": "cla-rp-saba-4",
+      "scheme": "jrc",
+      "class_id": "jrc:P2X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "rp-2023-gap-saba-2026"
+      ],
+      "requirement_id": "req-rp-saba-pflanzenschutz-schroepfschnitt",
+      "fact_id": "fact-rp-saba-pflanzenschutzverbot",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-rp-saba-pflanzenschutz"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Pflanzenschutzverbot mit eng begrenzter zulassungsabhängiger Schadnagerausnahme; Vertragsflächen können Streifen oder ganze Schläge sein. Keine unbelegte Wasserlauf- oder reine Teilflächeneigenschaft."
+      },
+      "rationale": "Pflanzenschutzverbot mit eng begrenzter zulassungsabhängiger Schadnagerausnahme; Vertragsflächen können Streifen oder ganze Schläge sein. Keine unbelegte Wasserlauf- oder reine Teilflächeneigenschaft."
+    },
+    {
+      "id": "cla-rp-saba-5",
+      "scheme": "jrc",
+      "class_id": "jrc:L21X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "rp-2023-gap-saba-2026"
+      ],
+      "requirement_id": "req-rp-saba-neueinsaat",
+      "fact_id": "fact-rp-saba-neueinsaat",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-rp-saba-neueinsaat"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Erst- bzw. Neueinsaat der mehrjährigen Begrünungsmischung; anerkannte Folgeverpflichtung ohne Neueinsaat ausgenommen. Breite Kategorie, da Anlage 4.1 unterschiedliche Blüh- und Kräuter-/Grasmischungen zulässt.",
+        "conditional": true
+      },
+      "rationale": "Erst- bzw. Neueinsaat der mehrjährigen Begrünungsmischung; anerkannte Folgeverpflichtung ohne Neueinsaat ausgenommen. Breite Kategorie, da Anlage 4.1 unterschiedliche Blüh- und Kräuter-/Grasmischungen zulässt."
     }
   ],
   "reviewed_fact_bundles": [

@@ -1,5 +1,25 @@
 # Deja METT – Changelog
 
+## Rheinland-Pfalz vom 21.10.2026 zur Katalogversion 0.10
+
+Vier landwirtschaftliche GAP-SP-Programmteile ergänzt: Umwandlung einzelner
+Ackerflächen in Grünland, extensive Grünlandbewirtschaftung im Unternehmen,
+biotechnische Pflanzenschutzverfahren im Weinbau sowie Saum- und Bandstrukturen
+im Ackerbau. Damit sind 643 Maßnahmenfassungen aus elf Bundesländern
+durchsuchbar. Zahlungsalternativen und zehn Saatmischungen bleiben innerhalb
+der jeweiligen Maßnahme; alle vorhandenen Datensätze bleiben erhalten.
+
+Acht amtliche Original-PDFs mit 96 Seiten, 92 Auflagen-/Kontextabschnitte,
+270 strukturierte Fakten, 49 Regeln und 257 Quellenanker ergänzen den Bestand.
+49 Klassifikationsvorschläge bleiben nicht menschlich freigegeben.
+23 Kombinationsrelationen trennen Flächen- und Betriebsbezug, höhere Einzelprämie
+und Bemessungsregeln. Quellenwidersprüche und das 2026 fehlende Erstantragsangebot
+für diese Programme sind ausdrücklich dokumentiert.
+
+Die Quelleneinheiten Triebe/m² und ha/Tier sind ergänzt. Fachliche Regressionen
+und der erweiterte Länder-Browsertest prüfen die neue Integration.
+[Quellen, Erfassung, Grenzen und Prüfstand](RHEINLAND_PFALZ_GAP_2026.md).
+
 ## Ländererweiterung vom 21.10.2026 zur Katalogversion 0.10
 
 Niedersachsen, Sachsen und Schleswig-Holstein ergänzen den bisherigen Bestand

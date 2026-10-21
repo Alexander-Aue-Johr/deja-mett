@@ -3,7 +3,7 @@
   "status": "complete",
   "reviewed_at": "2026-10-08",
   "method": "pdf_assignment_audit_v5",
-  "scope_note": "Complete means that every existing measure/requirement link has an explicit presentation scope. It does not assert complete source extraction or legal validation.",
+  "scope_note": "Complete means that every existing measure/requirement link has an explicit presentation scope. It does not assert complete source extraction or legal validation. Rheinland-Pfalz 21.10.2026: eigene Programmauflagen und gemeinsame Quellenkontexte sind ausdrücklich zugeordnet; Kontextfolie bedeutet keine universelle Voraussetzung für die vier Bestandsprogramme.",
   "review_inputs": [],
   "groups": [
     {
@@ -11380,6 +11380,66 @@
       "method": "source_review_he_halm2_2026",
       "reviewed_at": "2026-10-21",
       "reason": "Die Richtlinie benennt die Grundverpflichtung und die darauf aufbauenden Varianten ausdrücklich. Fachliche Kombinationen mit anderen Förderverfahren begründen keine solche Vererbung."
+    },
+    {
+      "id": "scope-rp-context-vertraege-und-jahresantrag-2026",
+      "kind": "shared_source",
+      "label": "Gemeinsamer Quellenkontext Rheinland-Pfalz: vertraege-und-jahresantrag",
+      "measure_ids": [
+        "rp-2023-gap-uag-2026",
+        "rp-2023-gap-eg-2026",
+        "rp-2023-gap-btw-2026",
+        "rp-2023-gap-saba-2026"
+      ],
+      "source_refs": [
+        "a-rp-context-479ede66a20a7420"
+      ],
+      "edition": "Quellenstand 2026"
+    },
+    {
+      "id": "scope-rp-context-neuverpflichtung-2027-2026",
+      "kind": "shared_source",
+      "label": "Gemeinsamer Quellenkontext Rheinland-Pfalz: neuverpflichtung-2027",
+      "measure_ids": [
+        "rp-2023-gap-uag-2026",
+        "rp-2023-gap-eg-2026",
+        "rp-2023-gap-btw-2026",
+        "rp-2023-gap-saba-2026"
+      ],
+      "source_refs": [
+        "a-rp-context-ef3bd018bb6caccd"
+      ],
+      "edition": "Quellenstand 2026"
+    },
+    {
+      "id": "scope-rp-context-mindestgroessen-kontext-2026",
+      "kind": "shared_source",
+      "label": "Gemeinsamer Quellenkontext Rheinland-Pfalz: mindestgroessen-kontext",
+      "measure_ids": [
+        "rp-2023-gap-uag-2026",
+        "rp-2023-gap-eg-2026",
+        "rp-2023-gap-btw-2026",
+        "rp-2023-gap-saba-2026"
+      ],
+      "source_refs": [
+        "a-rp-context-1c2da2031e918234"
+      ],
+      "edition": "Quellenstand 2026"
+    },
+    {
+      "id": "scope-rp-context-doppelfoerderung-2026",
+      "kind": "shared_source",
+      "label": "Gemeinsamer Quellenkontext Rheinland-Pfalz: doppelfoerderung",
+      "measure_ids": [
+        "rp-2023-gap-uag-2026",
+        "rp-2023-gap-eg-2026",
+        "rp-2023-gap-btw-2026",
+        "rp-2023-gap-saba-2026"
+      ],
+      "source_refs": [
+        "a-rp-context-b79144e455373497"
+      ],
+      "edition": "Quellenstand 2026"
     }
   ],
   "assignments": [
@@ -115779,6 +115839,1243 @@
       "method": "source_review_mv_dgl_2026",
       "source_refs": [
         "a-mv-76b1b4f3d6653f4af8"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-uag-allgemeines-fachrecht-2026",
+      "measure_ids": [
+        "rp-2023-gap-uag-2026"
+      ],
+      "scope": "direct",
+      "reason": "Allgemeines Fachrecht gilt im gesamten Unternehmen bzw. auf allen bewirtschafteten Flächen; daraus werden keine ungenannten Mindestmengen oder Anwendungsverbote abgeleitet.",
+      "method": "source_review_rp_uag_2026",
+      "source_refs": [
+        "a-rp-uag-43bbb0e299e76ed7"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-uag-publizitaet-2026",
+      "measure_ids": [
+        "rp-2023-gap-uag-2026"
+      ],
+      "scope": "direct",
+      "reason": "Geltungsbereich aus dem benannten Programmteil und Abschnitt, ohne Übertragung auf andere Programme.",
+      "method": "source_review_rp_uag_2026",
+      "source_refs": [
+        "a-rp-uag-35da9fa01f317d43"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-uag-foerdergegenstand-2026",
+      "measure_ids": [
+        "rp-2023-gap-uag-2026"
+      ],
+      "scope": "direct",
+      "reason": "Geltungsbereich aus dem benannten Programmteil und Abschnitt, ohne Übertragung auf andere Programme.",
+      "method": "source_review_rp_uag_2026",
+      "source_refs": [
+        "a-rp-uag-7bd1bcbe789b1a27",
+        "a-rp-uag-be3123e1f8e7d3d2"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-uag-ansaat-und-ausnahmen-2026",
+      "measure_ids": [
+        "rp-2023-gap-uag-2026"
+      ],
+      "scope": "direct",
+      "reason": "Saatpflicht, erster Verpflichtungszeitraum und zwei verschiedene Ausnahmen werden zusammen gehalten: genehmigter vorgezogener Bestand sowie behördlich gesetzte Nachfrist.",
+      "method": "source_review_rp_uag_2026",
+      "source_refs": [
+        "a-rp-uag-c032e5fd8ee973ae",
+        "a-rp-uag-88696cdb0a3b31e0",
+        "a-rp-uag-5c00147b6fdcdcb2"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-uag-begruenungsmischung-2026",
+      "measure_ids": [
+        "rp-2023-gap-uag-2026"
+      ],
+      "scope": "direct",
+      "reason": "Geltungsbereich aus dem benannten Programmteil und Abschnitt, ohne Übertragung auf andere Programme.",
+      "method": "source_review_rp_uag_2026",
+      "source_refs": [
+        "a-rp-uag-767b3d41fdb9b566",
+        "a-rp-uag-8efd1bc6361c03e6",
+        "a-rp-uag-e4ec2a690ba85f3c"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-uag-pflanzenschutz-2026",
+      "measure_ids": [
+        "rp-2023-gap-uag-2026"
+      ],
+      "scope": "direct",
+      "reason": "Geltungsbereich aus dem benannten Programmteil und Abschnitt, ohne Übertragung auf andere Programme.",
+      "method": "source_review_rp_uag_2026",
+      "source_refs": [
+        "a-rp-uag-4af232a1ab738738"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-uag-jaehrliche-nutzung-2026",
+      "measure_ids": [
+        "rp-2023-gap-uag-2026"
+      ],
+      "scope": "direct",
+      "reason": "Geltungsbereich aus dem benannten Programmteil und Abschnitt, ohne Übertragung auf andere Programme.",
+      "method": "source_review_rp_uag_2026",
+      "source_refs": [
+        "a-rp-uag-edaeac0982c1a4eb"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-uag-sonstige-nutzungen-2026",
+      "measure_ids": [
+        "rp-2023-gap-uag-2026"
+      ],
+      "scope": "direct",
+      "reason": "Geltungsbereich aus dem benannten Programmteil und Abschnitt, ohne Übertragung auf andere Programme.",
+      "method": "source_review_rp_uag_2026",
+      "source_refs": [
+        "a-rp-uag-e71dbe877a8c8391"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-uag-umbruch-und-ausnahmen-2026",
+      "measure_ids": [
+        "rp-2023-gap-uag-2026"
+      ],
+      "scope": "direct",
+      "reason": "Geltungsbereich aus dem benannten Programmteil und Abschnitt, ohne Übertragung auf andere Programme.",
+      "method": "source_review_rp_uag_2026",
+      "source_refs": [
+        "a-rp-uag-003a3e1a19b05882",
+        "a-rp-uag-bf5e85a243dffec3"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-uag-praemie-2026",
+      "measure_ids": [
+        "rp-2023-gap-uag-2026"
+      ],
+      "scope": "direct",
+      "reason": "Geltungsbereich aus dem benannten Programmteil und Abschnitt, ohne Übertragung auf andere Programme.",
+      "method": "source_review_rp_uag_2026",
+      "source_refs": [
+        "a-rp-uag-f680befb0244a4fa",
+        "a-rp-uag-34e01d8d4dd94ef5"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-uag-kein-neueinstieg-2026-2026",
+      "measure_ids": [
+        "rp-2023-gap-uag-2026"
+      ],
+      "scope": "direct",
+      "reason": "Der Fragenkatalog benennt UAG ausdrücklich als 2026 nicht angeboten; VN GUAA ist ein anderes Programm und wird nicht in UAG übernommen.",
+      "method": "source_review_rp_uag_2026",
+      "source_refs": [
+        "a-rp-uag-cbe12a4c1865c970"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-eg-baseline",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "scope": "direct",
+      "reason": "Programmgrundsätze EG; bedingte Sonderfälle bleiben am Fakt bzw. in den lokalen Regeln.",
+      "method": "source_review_rp_eg_2026",
+      "source_refs": [
+        "a-rp-eg-97fa9105aae10e91"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-eg-publizitaet",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "scope": "direct",
+      "reason": "Programmgrundsätze EG; bedingte Sonderfälle bleiben am Fakt bzw. in den lokalen Regeln.",
+      "method": "source_review_rp_eg_2026",
+      "source_refs": [
+        "a-rp-eg-eda472cc964489e6"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-eg-dauergruenland",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "scope": "direct",
+      "reason": "Programmgrundsätze EG; bedingte Sonderfälle bleiben am Fakt bzw. in den lokalen Regeln.",
+      "method": "source_review_rp_eg_2026",
+      "source_refs": [
+        "a-rp-eg-46d609fc835a1719"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-eg-nutzung",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "scope": "direct",
+      "reason": "Programmgrundsätze EG; bedingte Sonderfälle bleiben am Fakt bzw. in den lokalen Regeln.",
+      "method": "source_review_rp_eg_2026",
+      "source_refs": [
+        "a-rp-eg-a2ae047d0da9ff91"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-eg-pflanzenschutz",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "scope": "direct",
+      "reason": "Programmgrundsätze EG; bedingte Sonderfälle bleiben am Fakt bzw. in den lokalen Regeln.",
+      "method": "source_review_rp_eg_2026",
+      "source_refs": [
+        "a-rp-eg-3264a5faba980bb5"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-eg-mindestflaeche",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "scope": "direct",
+      "reason": "Programmgrundsätze EG; bedingte Sonderfälle bleiben am Fakt bzw. in den lokalen Regeln.",
+      "method": "source_review_rp_eg_2026",
+      "source_refs": [
+        "a-rp-eg-d6cb37bf1153cc88"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-eg-viehbesatz",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "scope": "direct",
+      "reason": "Programmgrundsätze EG; bedingte Sonderfälle bleiben am Fakt bzw. in den lokalen Regeln.",
+      "method": "source_review_rp_eg_2026",
+      "source_refs": [
+        "a-rp-eg-04272a7c82b15fe8"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-eg-bestandsregister-abgabe",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "scope": "direct",
+      "reason": "Programmgrundsätze EG; bedingte Sonderfälle bleiben am Fakt bzw. in den lokalen Regeln.",
+      "method": "source_review_rp_eg_2026",
+      "source_refs": [
+        "a-rp-eg-be1ce1791400846d"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-eg-rgv-schluessel",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "scope": "direct",
+      "reason": "Programmgrundsätze EG; bedingte Sonderfälle bleiben am Fakt bzw. in den lokalen Regeln.",
+      "method": "source_review_rp_eg_2026",
+      "source_refs": [
+        "a-rp-eg-b1a3e97426e6d957"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-eg-pensionsvieh",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "scope": "direct",
+      "reason": "Programmgrundsätze EG; bedingte Sonderfälle bleiben am Fakt bzw. in den lokalen Regeln.",
+      "method": "source_review_rp_eg_2026",
+      "source_refs": [
+        "a-rp-eg-131e5b235b86dda2"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-eg-wandertiere-dritter",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "scope": "direct",
+      "reason": "Programmgrundsätze EG; bedingte Sonderfälle bleiben am Fakt bzw. in den lokalen Regeln.",
+      "method": "source_review_rp_eg_2026",
+      "source_refs": [
+        "a-rp-eg-2903d435e43a37dd"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-eg-grundfutter",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "scope": "direct",
+      "reason": "Programmgrundsätze EG; bedingte Sonderfälle bleiben am Fakt bzw. in den lokalen Regeln.",
+      "method": "source_review_rp_eg_2026",
+      "source_refs": [
+        "a-rp-eg-e65e6fd3835081e7",
+        "a-rp-eg-f61e52fcdf3cedb5"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-eg-organische-duengung",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "scope": "direct",
+      "reason": "Programmgrundsätze EG; bedingte Sonderfälle bleiben am Fakt bzw. in den lokalen Regeln.",
+      "method": "source_review_rp_eg_2026",
+      "source_refs": [
+        "a-rp-eg-622e84923984f3a6"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-eg-mineralischer-stickstoff",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "scope": "direct",
+      "reason": "Programmgrundsätze EG; bedingte Sonderfälle bleiben am Fakt bzw. in den lokalen Regeln.",
+      "method": "source_review_rp_eg_2026",
+      "source_refs": [
+        "a-rp-eg-959c45e954343f57"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-eg-n-berechnung",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "scope": "direct",
+      "reason": "Programmgrundsätze EG; bedingte Sonderfälle bleiben am Fakt bzw. in den lokalen Regeln.",
+      "method": "source_review_rp_eg_2026",
+      "source_refs": [
+        "a-rp-eg-f4e24cfa6cf34101",
+        "a-rp-eg-6523c963f6cb4830"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-eg-n-rechenbeispiel",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "scope": "direct",
+      "reason": "Programmgrundsätze EG; bedingte Sonderfälle bleiben am Fakt bzw. in den lokalen Regeln.",
+      "method": "source_review_rp_eg_2026",
+      "source_refs": [
+        "a-rp-eg-17bc05053982f370"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-eg-milchkuhweide",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "scope": "direct",
+      "reason": "Programmgrundsätze EG; bedingte Sonderfälle bleiben am Fakt bzw. in den lokalen Regeln.",
+      "method": "source_review_rp_eg_2026",
+      "source_refs": [
+        "a-rp-eg-c08ff8df4d53dff5"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-eg-umbruch",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "scope": "direct",
+      "reason": "Programmgrundsätze EG; bedingte Sonderfälle bleiben am Fakt bzw. in den lokalen Regeln.",
+      "method": "source_review_rp_eg_2026",
+      "source_refs": [
+        "a-rp-eg-f25c1ea78465749f"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-eg-flaechenzugang",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "scope": "direct",
+      "reason": "Programmgrundsätze EG; bedingte Sonderfälle bleiben am Fakt bzw. in den lokalen Regeln.",
+      "method": "source_review_rp_eg_2026",
+      "source_refs": [
+        "a-rp-eg-94b90920c0e11703"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-eg-register-equiden",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "scope": "direct",
+      "reason": "Programmgrundsätze EG; bedingte Sonderfälle bleiben am Fakt bzw. in den lokalen Regeln.",
+      "method": "source_review_rp_eg_2026",
+      "source_refs": [
+        "a-rp-eg-ab08846050db1d5d"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-eg-register-paarhufer",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "scope": "direct",
+      "reason": "Programmgrundsätze EG; bedingte Sonderfälle bleiben am Fakt bzw. in den lokalen Regeln.",
+      "method": "source_review_rp_eg_2026",
+      "source_refs": [
+        "a-rp-eg-335a5c286fea56f2"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-eg-register-gehegewild",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "scope": "direct",
+      "reason": "Programmgrundsätze EG; bedingte Sonderfälle bleiben am Fakt bzw. in den lokalen Regeln.",
+      "method": "source_review_rp_eg_2026",
+      "source_refs": [
+        "a-rp-eg-359f00cea0f69126"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-eg-register-schafe",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "scope": "direct",
+      "reason": "Programmgrundsätze EG; bedingte Sonderfälle bleiben am Fakt bzw. in den lokalen Regeln.",
+      "method": "source_review_rp_eg_2026",
+      "source_refs": [
+        "a-rp-eg-caeaf30f27cb4ba2"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-eg-register-ziegen",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "scope": "direct",
+      "reason": "Programmgrundsätze EG; bedingte Sonderfälle bleiben am Fakt bzw. in den lokalen Regeln.",
+      "method": "source_review_rp_eg_2026",
+      "source_refs": [
+        "a-rp-eg-b467c898295a62e7"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-eg-weidetagebuch-anlage",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "scope": "direct",
+      "reason": "Programmgrundsätze EG; bedingte Sonderfälle bleiben am Fakt bzw. in den lokalen Regeln.",
+      "method": "source_review_rp_eg_2026",
+      "source_refs": [
+        "a-rp-eg-85598b1f20e819b1"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-eg-praemie",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "scope": "direct",
+      "reason": "Programmgrundsätze EG; bedingte Sonderfälle bleiben am Fakt bzw. in den lokalen Regeln.",
+      "method": "source_review_rp_eg_2026",
+      "source_refs": [
+        "a-rp-eg-36902f370d625afd",
+        "a-rp-eg-9804977d58ec3090"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-btw-legal-baseline-2026",
+      "measure_ids": [
+        "rp-2023-gap-btw-2026"
+      ],
+      "scope": "direct",
+      "reason": "Eigene Programmgrundsätze einschließlich Anlage 5.1 bzw. ausdrücklich bezeichnete Prämienzeile dieses Programmteils.",
+      "method": "source_review_rp_btw_2026",
+      "source_refs": [
+        "a-rp-btw-legal"
+      ]
+    },
+    {
+      "requirement_id": "req-rp-btw-publicity-voluntary-2026",
+      "measure_ids": [
+        "rp-2023-gap-btw-2026"
+      ],
+      "scope": "direct",
+      "reason": "Eigene Programmgrundsätze einschließlich Anlage 5.1 bzw. ausdrücklich bezeichnete Prämienzeile dieses Programmteils.",
+      "method": "source_review_rp_btw_2026",
+      "source_refs": [
+        "a-rp-btw-publicity"
+      ]
+    },
+    {
+      "requirement_id": "req-rp-btw-eligible-vineyard-2026",
+      "measure_ids": [
+        "rp-2023-gap-btw-2026"
+      ],
+      "scope": "direct",
+      "reason": "Eigene Programmgrundsätze einschließlich Anlage 5.1 bzw. ausdrücklich bezeichnete Prämienzeile dieses Programmteils.",
+      "method": "source_review_rp_btw_2026",
+      "source_refs": [
+        "a-rp-btw-area"
+      ]
+    },
+    {
+      "requirement_id": "req-rp-btw-procedure-and-exceptions-2026",
+      "measure_ids": [
+        "rp-2023-gap-btw-2026"
+      ],
+      "scope": "direct",
+      "reason": "Eigene Programmgrundsätze einschließlich Anlage 5.1 bzw. ausdrücklich bezeichnete Prämienzeile dieses Programmteils.",
+      "method": "source_review_rp_btw_2026",
+      "source_refs": [
+        "a-rp-btw-products",
+        "a-rp-btw-exception-regional-start",
+        "a-rp-btw-exception-regional-end",
+        "a-rp-btw-exception-previous-year",
+        "a-rp-btw-exception-records",
+        "a-rp-btw-product-list-2024-12",
+        "a-rp-btw-product-instructions-updates"
+      ]
+    },
+    {
+      "requirement_id": "req-rp-btw-application-quantity-proof-2026",
+      "measure_ids": [
+        "rp-2023-gap-btw-2026"
+      ],
+      "scope": "direct",
+      "reason": "Eigene Programmgrundsätze einschließlich Anlage 5.1 bzw. ausdrücklich bezeichnete Prämienzeile dieses Programmteils.",
+      "method": "source_review_rp_btw_2026",
+      "source_refs": [
+        "a-rp-btw-quantity-proof"
+      ]
+    },
+    {
+      "requirement_id": "req-rp-btw-empty-dispensers-2026",
+      "measure_ids": [
+        "rp-2023-gap-btw-2026"
+      ],
+      "scope": "direct",
+      "reason": "Eigene Programmgrundsätze einschließlich Anlage 5.1 bzw. ausdrücklich bezeichnete Prämienzeile dieses Programmteils.",
+      "method": "source_review_rp_btw_2026",
+      "source_refs": [
+        "a-rp-btw-empty-dispensers"
+      ]
+    },
+    {
+      "requirement_id": "req-rp-btw-success-monitoring-2026",
+      "measure_ids": [
+        "rp-2023-gap-btw-2026"
+      ],
+      "scope": "direct",
+      "reason": "Eigene Programmgrundsätze einschließlich Anlage 5.1 bzw. ausdrücklich bezeichnete Prämienzeile dieses Programmteils.",
+      "method": "source_review_rp_btw_2026",
+      "source_refs": [
+        "a-rp-btw-monitoring"
+      ]
+    },
+    {
+      "requirement_id": "req-rp-btw-record-all-measures-2026",
+      "measure_ids": [
+        "rp-2023-gap-btw-2026"
+      ],
+      "scope": "direct",
+      "reason": "Eigene Programmgrundsätze einschließlich Anlage 5.1 bzw. ausdrücklich bezeichnete Prämienzeile dieses Programmteils.",
+      "method": "source_review_rp_btw_2026",
+      "source_refs": [
+        "a-rp-btw-records"
+      ]
+    },
+    {
+      "requirement_id": "req-rp-btw-record-identifiers-2026",
+      "measure_ids": [
+        "rp-2023-gap-btw-2026"
+      ],
+      "scope": "direct",
+      "reason": "Eigene Programmgrundsätze einschließlich Anlage 5.1 bzw. ausdrücklich bezeichnete Prämienzeile dieses Programmteils.",
+      "method": "source_review_rp_btw_2026",
+      "source_refs": [
+        "a-rp-btw-record-company",
+        "a-rp-btw-record-parcels"
+      ]
+    },
+    {
+      "requirement_id": "req-rp-btw-weekly-moth-monitoring-2026",
+      "measure_ids": [
+        "rp-2023-gap-btw-2026"
+      ],
+      "scope": "direct",
+      "reason": "Eigene Programmgrundsätze einschließlich Anlage 5.1 bzw. ausdrücklich bezeichnete Prämienzeile dieses Programmteils.",
+      "method": "source_review_rp_btw_2026",
+      "source_refs": [
+        "a-rp-btw-monitoring-weekly",
+        "a-rp-btw-moths-per-trap",
+        "a-rp-btw-generation1-start",
+        "a-rp-btw-generation2-start",
+        "a-rp-btw-pest-abbreviations"
+      ]
+    },
+    {
+      "requirement_id": "req-rp-btw-control-stations-2026",
+      "measure_ids": [
+        "rp-2023-gap-btw-2026"
+      ],
+      "scope": "direct",
+      "reason": "Eigene Programmgrundsätze einschließlich Anlage 5.1 bzw. ausdrücklich bezeichnete Prämienzeile dieses Programmteils.",
+      "method": "source_review_rp_btw_2026",
+      "source_refs": [
+        "a-rp-btw-stations-30ha",
+        "a-rp-btw-pest-abbreviations"
+      ]
+    },
+    {
+      "requirement_id": "req-rp-btw-infestation-monitoring-2026",
+      "measure_ids": [
+        "rp-2023-gap-btw-2026"
+      ],
+      "scope": "direct",
+      "reason": "Eigene Programmgrundsätze einschließlich Anlage 5.1 bzw. ausdrücklich bezeichnete Prämienzeile dieses Programmteils.",
+      "method": "source_review_rp_btw_2026",
+      "source_refs": [
+        "a-rp-btw-infestation-record",
+        "a-rp-btw-infestation-unit",
+        "a-rp-btw-infestation-generation1",
+        "a-rp-btw-infestation-generation2",
+        "a-rp-btw-infestation-10ha"
+      ]
+    },
+    {
+      "requirement_id": "req-rp-btw-optional-excel-2026",
+      "measure_ids": [
+        "rp-2023-gap-btw-2026"
+      ],
+      "scope": "direct",
+      "reason": "Eigene Programmgrundsätze einschließlich Anlage 5.1 bzw. ausdrücklich bezeichnete Prämienzeile dieses Programmteils.",
+      "method": "source_review_rp_btw_2026",
+      "source_refs": [
+        "a-rp-btw-excel-optional"
+      ]
+    },
+    {
+      "requirement_id": "req-rp-btw-annual-payment-2026",
+      "measure_ids": [
+        "rp-2023-gap-btw-2026"
+      ],
+      "scope": "direct",
+      "reason": "Eigene Programmgrundsätze einschließlich Anlage 5.1 bzw. ausdrücklich bezeichnete Prämienzeile dieses Programmteils.",
+      "method": "source_review_rp_btw_2026",
+      "source_refs": [
+        "a-rp-btw-annual-payment-heading",
+        "a-rp-btw-payment-80"
+      ]
+    },
+    {
+      "requirement_id": "req-rp-saba-fassung",
+      "measure_ids": [
+        "rp-2023-gap-saba-2026"
+      ],
+      "scope": "direct",
+      "reason": "Titelseite März 2023; Impressum letzte inhaltliche Aktualisierung April 2023. Beide Angaben gehören zu denselben Originalbytes.",
+      "method": "source_review_rp_saba_2026",
+      "source_refs": [
+        "a-rp-saba-stand-titel",
+        "a-rp-saba-stand-impressum"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-saba-fachrecht",
+      "measure_ids": [
+        "rp-2023-gap-saba-2026"
+      ],
+      "scope": "direct",
+      "reason": "Allgemeine fachrechtliche Grundanforderungen des Programms, keine neue inhaltliche Rekonstruktion externer Rechtsvorschriften.",
+      "method": "source_review_rp_saba_2026",
+      "source_refs": [
+        "a-rp-saba-fachrecht"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-saba-publizitaet",
+      "measure_ids": [
+        "rp-2023-gap-saba-2026"
+      ],
+      "scope": "direct",
+      "reason": "Der Förderhinweis auf gewerblich genutzten Internetseiten ist in diesem Stand freiwillig. Noch zu erstellendes Informationsblatt nicht als vorliegend ausgegeben.",
+      "method": "source_review_rp_saba_2026",
+      "source_refs": [
+        "a-rp-saba-publizitaet"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-saba-foerderumfang",
+      "measure_ids": [
+        "rp-2023-gap-saba-2026"
+      ],
+      "scope": "direct",
+      "reason": "20-Prozent-Grenze bezieht sich auf die Gesamtackerfläche des Unternehmens. Bei Betrieben bis einschließlich 10 ha Ackerland gilt die gesonderte Möglichkeit bis 2 ha, keine einzelflächenbezogene 20-Prozent-Regel.",
+      "method": "source_review_rp_saba_2026",
+      "source_refs": [
+        "a-rp-saba-foerderumfang"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-saba-geometrie",
+      "measure_ids": [
+        "rp-2023-gap-saba-2026"
+      ],
+      "scope": "direct",
+      "reason": "Streifen benötigen auf der überwiegenden Länge mindestens 6 m Breite. Die 2-ha-Grenze betrifft ganze Flurstücke/Schläge und ist keine allgemein behauptete Obergrenze jedes Streifens.",
+      "method": "source_review_rp_saba_2026",
+      "source_refs": [
+        "a-rp-saba-geometrie"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-saba-folgeverpflichtung",
+      "measure_ids": [
+        "rp-2023-gap-saba-2026"
+      ],
+      "scope": "direct",
+      "reason": "Anerkennung bestehender Flächen ohne Saat setzt Vorförderung derselben Maßnahme, fachliche Begutachtung und tatsächliche behördliche Genehmigung voraus. Unerwünschter Pflanzenbestand ist ein Ausschlussgrund.",
+      "method": "source_review_rp_saba_2026",
+      "source_refs": [
+        "a-rp-saba-folgeverpflichtung"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-saba-duengung",
+      "measure_ids": [
+        "rp-2023-gap-saba-2026"
+      ],
+      "scope": "direct",
+      "reason": "Vollständiges Düngeverbot umfasst organische, chemisch-synthetische und mineralische Düngung sowie Bodenhilfsstoffe einschließlich Kalkung.",
+      "method": "source_review_rp_saba_2026",
+      "source_refs": [
+        "a-rp-saba-duengung"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-saba-pflanzenschutz-schroepfschnitt",
+      "measure_ids": [
+        "rp-2023-gap-saba-2026"
+      ],
+      "scope": "direct",
+      "reason": "Pflanzenschutz und mechanische Unkrautbekämpfung grundsätzlich verboten. Behördlich zugelassene Schadnagerbekämpfung, verpflichtender Schröpfschnitt und empfohlene Einzelpflanzenentfernung sind eng begrenzte Sonderfälle. Anträge ersetzen keine erteilte Zulassung; empfohlene Schnitthöhe ist kein harter Zahlenwert.",
+      "method": "source_review_rp_saba_2026",
+      "source_refs": [
+        "a-rp-saba-pflanzenschutz",
+        "a-rp-saba-schroepfschnitt-pflicht",
+        "a-rp-saba-schroepfschnitt-empfehlung"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-saba-schroepftabelle-ungraeser",
+      "measure_ids": [
+        "rp-2023-gap-saba-2026"
+      ],
+      "scope": "direct",
+      "reason": "Alternativ 10 % Deckung einer genannten Einzelart beziehungsweise 30 % einjährige Ungräser; Tabellenbeispiele sind keine abschließende Liste aller Konkurrenzpflanzen. Optimaler Zeitpunkt Beginn der Blüte ist als Optimierungshinweis erhalten.",
+      "method": "source_review_rp_saba_2026",
+      "source_refs": [
+        "a-rp-saba-schroepftabelle-kopf",
+        "a-rp-saba-schroepftabelle-ungraeser"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-saba-schroepftabelle-disteln-kreuzkraeuter",
+      "measure_ids": [
+        "rp-2023-gap-saba-2026"
+      ],
+      "scope": "direct",
+      "reason": "Strikt mehr als 5 Triebe/m². Kein Umdeuten in mindestens 5. Optimal vor Samenreife, gegebenenfalls wiederholt; keine fixe jährliche Wiederholungszahl.",
+      "method": "source_review_rp_saba_2026",
+      "source_refs": [
+        "a-rp-saba-schroepftabelle-kopf",
+        "a-rp-saba-schroepftabelle-disteln-kreuzkraeuter"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-saba-schroepftabelle-ampfer-melde-raps",
+      "measure_ids": [
+        "rp-2023-gap-saba-2026"
+      ],
+      "scope": "direct",
+      "reason": "30 % Deckung; Ansaatjahr bezieht sich auf die ausdrücklich gekennzeichneten Melde-/Gänsefuß- und Ausfallrapsbeispiele, nicht pauschal auf Ampfer.",
+      "method": "source_review_rp_saba_2026",
+      "source_refs": [
+        "a-rp-saba-schroepftabelle-kopf",
+        "a-rp-saba-schroepftabelle-ampfer-melde-raps"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-saba-sonstige-nutzungen",
+      "measure_ids": [
+        "rp-2023-gap-saba-2026"
+      ],
+      "scope": "direct",
+      "reason": "Verbot sonstiger Flächennutzungen mit konkreten Beispielen; kein unbelegtes Verbot einer in diesem Absatz nicht benannten Aufwuchsverwertung.",
+      "method": "source_review_rp_saba_2026",
+      "source_refs": [
+        "a-rp-saba-sonstige-nutzungen"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-saba-folgekultur",
+      "measure_ids": [
+        "rp-2023-gap-saba-2026"
+      ],
+      "scope": "direct",
+      "reason": "Ackerbauliche Vorbereitung und Saat der Folgekultur nur im letzten Verpflichtungsjahr ab 1. Oktober in begründeten Einzelfällen mit Genehmigung. Keine allgemeine Freigabe zum 1. Oktober.",
+      "method": "source_review_rp_saba_2026",
+      "source_refs": [
+        "a-rp-saba-folgekultur"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-saba-neueinsaat",
+      "measure_ids": [
+        "rp-2023-gap-saba-2026"
+      ],
+      "scope": "direct",
+      "reason": "Nur Neueinsaatvariante: Mischung aus Anlage 4.1 und Saat spätestens 15. Mai im ersten Verpflichtungsjahr. Angemessene Nachfrist kann erst nach Verlangen, fachlicher Begründung und Entscheidung der Kreisverwaltung gelten.",
+      "method": "source_review_rp_saba_2026",
+      "source_refs": [
+        "a-rp-saba-neueinsaat"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-saba-saatverfahren-hinweise",
+      "measure_ids": [
+        "rp-2023-gap-saba-2026"
+      ],
+      "scope": "direct",
+      "reason": "Drillsaat, etwa 0–1 cm Tiefe und Anwalzen sind ausdrücklich Empfehlungen, nicht als harte Pflichten formalisiert. Oberflächlich verbleibender Samen ist ausdrücklich zulässig.",
+      "method": "source_review_rp_saba_2026",
+      "source_refs": [
+        "a-rp-saba-saattiefe-empfehlung",
+        "a-rp-saba-walzen-empfehlung-anfang",
+        "a-rp-saba-walzen-empfehlung-ende"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-saba-mindestsaatstaerke-nachweis",
+      "measure_ids": [
+        "rp-2023-gap-saba-2026"
+      ],
+      "scope": "direct",
+      "reason": "Einzuhalten sind die Mindestsaatstärken der ausgewählten Mischung; die obere Zahl einer angegebenen Spanne wird nicht als selbständiges Aussaatverbot interpretiert.",
+      "method": "source_review_rp_saba_2026",
+      "source_refs": [
+        "a-rp-saba-mindestsaatstaerke-nachweis"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-saba-pflegeumfang",
+      "measure_ids": [
+        "rp-2023-gap-saba-2026"
+      ],
+      "scope": "direct",
+      "reason": "Regelinhalt ist in 2.6.2 und 2.7.1 für beide Varianten belegt und wird einmal strukturiert. Mahd und Mulchen sind Alternativen; die 50–70 % betreffen jede Einzelfläche. Teilflächenaufteilung und jährlicher Wechsel sind Empfehlungen.",
+      "method": "source_review_rp_saba_2026",
+      "source_refs": [
+        "a-rp-saba-pflege-neueinsaat",
+        "a-rp-saba-pflege-ohne-neueinsaat"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-saba-pflege-hinweise",
+      "measure_ids": [
+        "rp-2023-gap-saba-2026"
+      ],
+      "scope": "direct",
+      "reason": "Etwa 15 cm Stoppelhöhe, von innen nach außen, langsame Geschwindigkeit und möglichst Wildretter sind Empfehlungen. Keine G21/G22-Grünlandzuordnung für den Acker-Programmteil allein aufgrund der Mahd.",
+      "method": "source_review_rp_saba_2026",
+      "source_refs": [
+        "a-rp-saba-pflege-empfehlung",
+        "a-rp-saba-pflege-empfehlung-folge"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-saba-maehgut",
+      "measure_ids": [
+        "rp-2023-gap-saba-2026"
+      ],
+      "scope": "direct",
+      "reason": "Nur bei gewählter Mahd: Mähgut spätestens nach 14 Tagen gleichmäßig auf der gemähten Fläche verteilen ODER entfernen. Keine obligatorische Abfuhr bei zulässiger Verteilung; keine Übertragung auf Mulchen.",
+      "method": "source_review_rp_saba_2026",
+      "source_refs": [
+        "a-rp-saba-maehgut",
+        "a-rp-saba-maehgut-folge"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-saba-aufzeichnungen",
+      "measure_ids": [
+        "rp-2023-gap-saba-2026"
+      ],
+      "scope": "direct",
+      "reason": "Alle durchgeführten Maßnahmen nach Punkt 2 unverzüglich nach Anlage 4.2 dokumentieren; unverzüglich wird nicht in eine erfundene Tageszahl umgerechnet.",
+      "method": "source_review_rp_saba_2026",
+      "source_refs": [
+        "a-rp-saba-aufzeichnungen"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-saba-mischungsauswahl",
+      "measure_ids": [
+        "rp-2023-gap-saba-2026"
+      ],
+      "scope": "direct",
+      "reason": "Zehn auswählbare Mischungen sind Alternativen, keine zehn parallel vorgeschriebenen Kulturen. X in Wildarten/Ökoqualität ist spaltenbezogen. Mindestanteil 70 % zertifiziertes Ökosaatgut definiert die markierte Ökoqualität, keine allgemeine Öko-Saatgutpflicht aller Teilnehmer.",
+      "method": "source_review_rp_saba_2026",
+      "source_refs": [
+        "a-rp-saba-mischungsliste"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-saba-fuellstoffe",
+      "measure_ids": [
+        "rp-2023-gap-saba-2026"
+      ],
+      "scope": "direct",
+      "reason": "Füllstoffe zur Dosierung und gegen Entmischung sind zulässig; aus der Verwendung folgt keine Pflicht.",
+      "method": "source_review_rp_saba_2026",
+      "source_refs": [
+        "a-rp-saba-fuellstoffe"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-saba-mischung-abweichungen",
+      "measure_ids": [
+        "rp-2023-gap-saba-2026"
+      ],
+      "scope": "direct",
+      "reason": "Geringfügige Verhältnisabweichungen der gleichen aufgeführten Arten sind bei gleichem Namen und gleicher Bestellnummer zulässig. Änderungen der Artenzusammensetzung bleiben genehmigungspflichtig.",
+      "method": "source_review_rp_saba_2026",
+      "source_refs": [
+        "a-rp-saba-mischung-abweichungen"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-saba-mischung-m-1",
+      "measure_ids": [
+        "rp-2023-gap-saba-2026"
+      ],
+      "scope": "direct",
+      "reason": "Original-Anlagenseite zur auswählbaren Mischung M-1 einschließlich Firmenbeschreibung, Artenliste, Prozenten und Bezugshinweisen. Kein eigenständiger Maßnahmen-Datensatz und keine unbedingte Anbaupflicht aller genannten Arten. Nur die belegte Mindestsaatstärke wird als bedingter Kernwert formalisiert.",
+      "method": "source_review_rp_saba_2026",
+      "source_refs": [
+        "a-rp-saba-mischung-m-1"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-saba-mischung-m-2",
+      "measure_ids": [
+        "rp-2023-gap-saba-2026"
+      ],
+      "scope": "direct",
+      "reason": "Original-Anlagenseite zur auswählbaren Mischung M-2 einschließlich Firmenbeschreibung, Artenliste, Prozenten und Bezugshinweisen. Kein eigenständiger Maßnahmen-Datensatz und keine unbedingte Anbaupflicht aller genannten Arten. Nur die belegte Mindestsaatstärke wird als bedingter Kernwert formalisiert.",
+      "method": "source_review_rp_saba_2026",
+      "source_refs": [
+        "a-rp-saba-mischung-m-2"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-saba-mischung-m-3",
+      "measure_ids": [
+        "rp-2023-gap-saba-2026"
+      ],
+      "scope": "direct",
+      "reason": "Original-Anlagenseite zur auswählbaren Mischung M-3 einschließlich Firmenbeschreibung, Artenliste, Prozenten und Bezugshinweisen. Kein eigenständiger Maßnahmen-Datensatz und keine unbedingte Anbaupflicht aller genannten Arten. Nur die belegte Mindestsaatstärke wird als bedingter Kernwert formalisiert. Die Quelle widerspricht sich bei Kulturartenanteilen: Beschreibung 56 %, Zusammensetzungszeile und Tabelle 60 %. Kein Wert wird stillschweigend berichtigt.",
+      "method": "source_review_rp_saba_2026",
+      "source_refs": [
+        "a-rp-saba-mischung-m-3"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-saba-mischung-m-4",
+      "measure_ids": [
+        "rp-2023-gap-saba-2026"
+      ],
+      "scope": "direct",
+      "reason": "Original-Anlagenseite zur auswählbaren Mischung M-4 einschließlich Firmenbeschreibung, Artenliste, Prozenten und Bezugshinweisen. Kein eigenständiger Maßnahmen-Datensatz und keine unbedingte Anbaupflicht aller genannten Arten. Nur die belegte Mindestsaatstärke wird als bedingter Kernwert formalisiert. Die Quelle widerspricht sich bei Kulturartenanteilen: Beschreibung 56 %, Zusammensetzungszeile und Tabelle 60 %. Kein Wert wird stillschweigend berichtigt.",
+      "method": "source_review_rp_saba_2026",
+      "source_refs": [
+        "a-rp-saba-mischung-m-4"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-saba-mischung-m-8",
+      "measure_ids": [
+        "rp-2023-gap-saba-2026"
+      ],
+      "scope": "direct",
+      "reason": "Original-Anlagenseite zur auswählbaren Mischung M-8 einschließlich Firmenbeschreibung, Artenliste, Prozenten und Bezugshinweisen. Kein eigenständiger Maßnahmen-Datensatz und keine unbedingte Anbaupflicht aller genannten Arten. Nur die belegte Mindestsaatstärke wird als bedingter Kernwert formalisiert.",
+      "method": "source_review_rp_saba_2026",
+      "source_refs": [
+        "a-rp-saba-mischung-m-8"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-saba-mischung-m-9",
+      "measure_ids": [
+        "rp-2023-gap-saba-2026"
+      ],
+      "scope": "direct",
+      "reason": "Original-Anlagenseite zur auswählbaren Mischung M-9 einschließlich Firmenbeschreibung, Artenliste, Prozenten und Bezugshinweisen. Kein eigenständiger Maßnahmen-Datensatz und keine unbedingte Anbaupflicht aller genannten Arten. Nur die belegte Mindestsaatstärke wird als bedingter Kernwert formalisiert.",
+      "method": "source_review_rp_saba_2026",
+      "source_refs": [
+        "a-rp-saba-mischung-m-9"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-saba-mischung-m-12",
+      "measure_ids": [
+        "rp-2023-gap-saba-2026"
+      ],
+      "scope": "direct",
+      "reason": "Original-Anlagenseite zur auswählbaren Mischung M-12 einschließlich Firmenbeschreibung, Artenliste, Prozenten und Bezugshinweisen. Kein eigenständiger Maßnahmen-Datensatz und keine unbedingte Anbaupflicht aller genannten Arten. Nur die belegte Mindestsaatstärke wird als bedingter Kernwert formalisiert.",
+      "method": "source_review_rp_saba_2026",
+      "source_refs": [
+        "a-rp-saba-mischung-m-12"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-saba-mischung-m-14",
+      "measure_ids": [
+        "rp-2023-gap-saba-2026"
+      ],
+      "scope": "direct",
+      "reason": "Original-Anlagenseite zur auswählbaren Mischung M-14 einschließlich Firmenbeschreibung, Artenliste, Prozenten und Bezugshinweisen. Kein eigenständiger Maßnahmen-Datensatz und keine unbedingte Anbaupflicht aller genannten Arten. Nur die belegte Mindestsaatstärke wird als bedingter Kernwert formalisiert. Ägyptischer Klee und Borretsch stehen zweimal in der Originaltabelle. Der unveränderte Tabelleninhalt wird nicht automatisch als konsistente Prozentrezeptur interpretiert.",
+      "method": "source_review_rp_saba_2026",
+      "source_refs": [
+        "a-rp-saba-mischung-m-14"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-saba-mischung-m-15",
+      "measure_ids": [
+        "rp-2023-gap-saba-2026"
+      ],
+      "scope": "direct",
+      "reason": "Original-Anlagenseite zur auswählbaren Mischung M-15 einschließlich Firmenbeschreibung, Artenliste, Prozenten und Bezugshinweisen. Kein eigenständiger Maßnahmen-Datensatz und keine unbedingte Anbaupflicht aller genannten Arten. Nur die belegte Mindestsaatstärke wird als bedingter Kernwert formalisiert.",
+      "method": "source_review_rp_saba_2026",
+      "source_refs": [
+        "a-rp-saba-mischung-m-15"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-saba-mischung-m-16",
+      "measure_ids": [
+        "rp-2023-gap-saba-2026"
+      ],
+      "scope": "direct",
+      "reason": "Original-Anlagenseite zur auswählbaren Mischung M-16 einschließlich Firmenbeschreibung, Artenliste, Prozenten und Bezugshinweisen. Kein eigenständiger Maßnahmen-Datensatz und keine unbedingte Anbaupflicht aller genannten Arten. Nur die belegte Mindestsaatstärke wird als bedingter Kernwert formalisiert.",
+      "method": "source_review_rp_saba_2026",
+      "source_refs": [
+        "a-rp-saba-mischung-m-16"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-saba-aufzeichnungsmuster",
+      "measure_ids": [
+        "rp-2023-gap-saba-2026"
+      ],
+      "scope": "direct",
+      "reason": "Anlage 4.2: ausgefülltes MUSTER mit fiktiven Beispielwerten; keine zusätzlichen Fristen oder Saatmengen daraus abgeleitet.",
+      "method": "source_review_rp_saba_2026",
+      "source_refs": [
+        "a-rp-saba-aufzeichnungsmuster"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-saba-aufzeichnungsformular",
+      "measure_ids": [
+        "rp-2023-gap-saba-2026"
+      ],
+      "scope": "direct",
+      "reason": "Anlage 4.2: unbefülltes Dokumentationsformular mit Schlagnummer, Fläche, Mischung, Saatmenge/-datum und Art/Umfang/Datum der Pflege.",
+      "method": "source_review_rp_saba_2026",
+      "source_refs": [
+        "a-rp-saba-aufzeichnungsformular"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-saba-praemien",
+      "measure_ids": [
+        "rp-2023-gap-saba-2026"
+      ],
+      "scope": "direct",
+      "reason": "Prämienübersicht September 2024: jährlich 780 EUR/ha für mehrjährige Begrünungsmischungen oder 690 EUR/ha für Folgeverpflichtung ohne Neueinsaat. Alternative Grundbeträge, nicht additiv. Anerkennungsvoraussetzungen nach 2.1 bleiben bestehen.",
+      "method": "source_review_rp_saba_2026",
+      "source_refs": [
+        "a-rp-saba-praemien-jahresbezug",
+        "a-rp-saba-praemien-varianten"
+      ],
+      "reviewed_at": "2026-10-21"
+    },
+    {
+      "requirement_id": "req-rp-context-vertraege-und-jahresantrag-2026",
+      "measure_ids": [
+        "rp-2023-gap-uag-2026",
+        "rp-2023-gap-eg-2026",
+        "rp-2023-gap-btw-2026",
+        "rp-2023-gap-saba-2026"
+      ],
+      "scope": "common",
+      "reason": "Die FAQ erläutert ausschließlich das Beispiel eines Erstantrags 2025. Jahresantrag und mehrjähriger Vertrag werden getrennt; keine allgemeine Laufzeit für sämtliche vorhandenen Verträge.",
+      "method": "source_review_rp_context_2026",
+      "source_refs": [
+        "a-rp-context-479ede66a20a7420"
+      ],
+      "reviewed_at": "2026-10-21",
+      "group_id": "scope-rp-context-vertraege-und-jahresantrag-2026"
+    },
+    {
+      "requirement_id": "req-rp-context-neuverpflichtung-2027-2026",
+      "measure_ids": [
+        "rp-2023-gap-uag-2026",
+        "rp-2023-gap-eg-2026",
+        "rp-2023-gap-btw-2026",
+        "rp-2023-gap-saba-2026"
+      ],
+      "scope": "common",
+      "reason": "Die Folie betrifft das Neu-/Anschlussverfahren 2026 mit 2027–2029. Für die vier hier aufgenommenen Bestandsprogramme wird keine dreijährige Vertragslaufzeit gesetzt.",
+      "method": "source_review_rp_context_2026",
+      "source_refs": [
+        "a-rp-context-ef3bd018bb6caccd"
+      ],
+      "reviewed_at": "2026-10-21",
+      "group_id": "scope-rp-context-neuverpflichtung-2027-2026"
+    },
+    {
+      "requirement_id": "req-rp-context-mindestgroessen-kontext-2026",
+      "measure_ids": [
+        "rp-2023-gap-uag-2026",
+        "rp-2023-gap-eg-2026",
+        "rp-2023-gap-btw-2026",
+        "rp-2023-gap-saba-2026"
+      ],
+      "scope": "common",
+      "reason": "Die Folie sagt ausdrücklich ausgewählte Programmteile. Ohne genaue Zuordnung werden 8 ha, 2 ha und 2,2 ha nicht als allgemeine oder schlagbezogene Mindestflächen dieser Maßnahmen formalisiert.",
+      "method": "source_review_rp_context_2026",
+      "source_refs": [
+        "a-rp-context-1c2da2031e918234"
+      ],
+      "reviewed_at": "2026-10-21",
+      "group_id": "scope-rp-context-mindestgroessen-kontext-2026"
+    },
+    {
+      "requirement_id": "req-rp-context-doppelfoerderung-2026",
+      "measure_ids": [
+        "rp-2023-gap-uag-2026",
+        "rp-2023-gap-eg-2026",
+        "rp-2023-gap-btw-2026",
+        "rp-2023-gap-saba-2026"
+      ],
+      "scope": "common",
+      "reason": "Ausschluss der Doppelförderung auf derselben Fläche; ausdrücklich genanntes Streuobst-Beispiel bleibt erhalten. Eine Pluszelle wird nicht ohne eigene Rechenregel als Prämienaddition verwendet.",
+      "method": "source_review_rp_context_2026",
+      "source_refs": [
+        "a-rp-context-b79144e455373497"
+      ],
+      "reviewed_at": "2026-10-21",
+      "group_id": "scope-rp-context-doppelfoerderung-2026"
+    },
+    {
+      "requirement_id": "req-rp-context-eg-oeko-wechsel-2026",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "scope": "direct",
+      "reason": "Die FAQ unterscheidet das ausdrückliche Verbot paralleler unternehmensbezogener Teilnahme vom möglichen Vertragswechsel; eine mögliche Umstellung ist keine Kumulationsfreigabe.",
+      "method": "source_review_rp_context_2026",
+      "source_refs": [
+        "a-rp-context-c1bd6d9562e40715"
       ],
       "reviewed_at": "2026-10-21"
     }
