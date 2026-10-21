@@ -1,0 +1,109 @@
+{
+  "id": "he-2023-halm2-h-1-a-2026",
+  "version": "0.10",
+  "region": "HE",
+  "period_id": "p2023",
+  "edition": "HALM 2, Richtlinie 02.06.2025; Antragsstand 2026 (Überblick 10.08.2026)",
+  "program": "HALM 2",
+  "code": "H.1 A",
+  "title": "Naturschutzfachliche Sonderleistungen auf Grünland",
+  "family_id": "he-halm2-h-1-a",
+  "summary": "Naturschutzfachliche Sonderleistungen auf Grünland",
+  "payments": [
+    {
+      "id": "pay-he-h-1-a-nsl-range-2026",
+      "label": "NSL-Bausteine zusätzlich zur Basisförderung",
+      "amount": 60,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "source_refs": [
+        "a-he-2026-5b64c37d85888e7c"
+      ],
+      "amount_max": 300,
+      "conditions": "60EUR bei einem NSL-Baustein; Summe gewählter Bausteine höchstens300EUR/ha. Kein pauschaler Höchstsatz für jede Fläche. Eigenständige H.1-Prämie zusätzlich zur gewählten Basismaßnahme."
+    }
+  ],
+  "source_documents": [
+    "doc-supp-he-halm2-richtlinie-2025",
+    "doc-supp-he-halm2-uebersicht-2026",
+    "doc-supp-he-halm2-nutzcodes-2026"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "NSL-Bausteine sind wählbare, bescheidabhängige Zusatzleistungen. Ohne konkrete Baustein-/Terminauswahl werden die belegten Optionen nicht als tatsächlich vorhandene Betriebs- oder Tiermerkmale dargestellt.",
+    "Eurostat: Keine globale Tierhaltungszuordnung. Nur ausgewählte Schaf-/Ziegenbausteine haben ausdrücklich benannte Arten; Raufutterfresser bleiben ein Oberbegriff.",
+    "CAPRI-Quellenprüfung: SHEP/GOAT sind im Original-Annex (Tabellen1/3) ausdrücklich die Tierbestandszeilen. SHGO ist dort separat im Produktionsblock geführt und wird nicht als gemeinsame Bestandsklasse verwendet. Explizite Schaf-/Ziegenbeweidung bleibt als inklusive Artenalternative strukturiert; H.1 nur im gewählten NSL-Baustein, H.2.SB nach GA2026 S.60. Der gemeinsame Besatzwert wird keiner Einzelart als eigenständiges Minimum zugeschrieben.",
+    "Quellenabgleich: Überblick2026 S.21 nennt B.1 bereits in der Kurzbeschreibung; die maßgeblichen RL-Ziffern H.1.1/H.1.3a auf S.24–25 verlangen dagegen die dort bezeichnete D.1-/D.2-Basisverpflichtung. B.1 wird im RL-Zahlungsabsatz mitgenannt und ersetzt diese Voraussetzung nicht. Überblick S.22 verortet Ziegen-Landschaftspflege irrtümlich bei Spalte3; die visuell geprüfte Anlage8.1 S.54–55 führt sie in Spalte2/Stufe2. Der in der Kurzfassung fehlende Ausschluss Spalte6 mit Spalte7/Stufen1,3,4 bleibt nach RL S.54 wirksam.",
+    "Erfasst ist die HALM-2-Richtlinie vom 02.06.2025 mit ausdrücklich zugeordneten Originalhinweisen zum Antragsstand 2026. Frühere Verpflichtungsfassungen werden nicht ersetzt. Individuelle Kulissen, Bescheide und Genehmigungen gelten nur, wenn ihre Bedingungen tatsächlich erfüllt sind; keine menschliche Freigabe behauptet."
+  ],
+  "requirement_ids": [
+    "req-he-h-1-a-available-options-2026",
+    "req-he-a-1-common-edition-2026",
+    "req-he-a-1-common-application-2026",
+    "req-he-b-1-common-hessian-area-2026",
+    "req-he-b-1-common-five-years-2026",
+    "req-he-a-1-common-active-farmer-2026",
+    "req-he-b-1-common-large-company-2026",
+    "req-he-a-1-common-legal-overlap-2026",
+    "req-he-a-1-common-public-funding-cap-2026",
+    "req-he-b-1-common-conditionality-2026",
+    "req-he-a-1-common-controls-2026",
+    "req-he-a-1-common-retention-2026",
+    "req-he-b-1-common-application-october-2026",
+    "req-he-c-1-common-application-min-cdh-2026",
+    "req-he-b-1-common-annual-payment-2026",
+    "req-he-c-3-2-common-same-parcels-2026",
+    "req-he-b-1-common-missing-annual-payment-2026",
+    "req-he-a-1-common-force-majeure-2026",
+    "req-he-c-1-common-minimum-payment-c-h-2026",
+    "req-he-a-1-common-backpayment-2026",
+    "req-he-b-1-common-combinations-2026",
+    "req-he-b-1-common-matrix-2026",
+    "req-he-h-1-common-nc-col-21-x-2026",
+    "req-he-h-1-purpose-2026",
+    "req-he-h-1-selection-and-continuity-2026",
+    "req-he-h-1-approved-exceptions-2026",
+    "req-he-h-1-matrix-selection-rules-2026",
+    "req-he-h-1-nsl-c1-s1-2026",
+    "req-he-h-1-nsl-c1-s2-2026",
+    "req-he-h-1-nsl-c1-s3-2026",
+    "req-he-h-1-nsl-c1-s4-2026",
+    "req-he-h-1-nsl-c1-s5-2026",
+    "req-he-h-1-nsl-c2-s1-2026",
+    "req-he-h-1-nsl-c2-s3-2026",
+    "req-he-h-1-nsl-c2-s5-2026",
+    "req-he-h-1-nsl-c2-s2-2026",
+    "req-he-h-1-nsl-c3-s1-2026",
+    "req-he-h-1-nsl-c3-s2-2026",
+    "req-he-h-1-nsl-c3-s3-2026",
+    "req-he-h-1-nsl-c3-s4-2026",
+    "req-he-h-1-nsl-c4-s1-2026",
+    "req-he-h-1-nsl-c4-s3-2026",
+    "req-he-h-1-nsl-c4-s5-2026",
+    "req-he-h-1-nsl-c5-s1-2026",
+    "req-he-h-1-nsl-c5-s3-2026",
+    "req-he-h-1-nsl-c5-s4-2026",
+    "req-he-h-1-nsl-c5-s5-2026",
+    "req-he-h-1-nsl-c6-s2-2026",
+    "req-he-h-1-nsl-c6-s3-2026",
+    "req-he-h-1-nsl-c6-s4-2026",
+    "req-he-h-1-nsl-c6-s5-2026",
+    "req-he-h-1-matrix-footnotes-2026",
+    "req-he-h-1-nsl-price-levels-2026",
+    "req-he-c-3-2-common-kulisse-context-2026"
+  ],
+  "title_source_refs": [
+    "a-he-2026-98ebde2a10ebc06c"
+  ],
+  "code_source_refs": [
+    "a-he-2026-98ebde2a10ebc06c"
+  ],
+  "summary_source_refs": [
+    "a-he-2026-98ebde2a10ebc06c"
+  ],
+  "status": "recorded",
+  "record_scope": "measure"
+}

@@ -14238,6 +14238,11 @@
         "id": "category",
         "label": "Kategorien / Merkmale",
         "aliases": []
+      },
+      {
+        "id": "electric_voltage",
+        "label": "Elektrische Spannung",
+        "aliases": []
       }
     ],
     "animals": [
@@ -14728,6 +14733,11 @@
         "aliases": []
       },
       {
+        "id": "species",
+        "label": "Arten",
+        "aliases": []
+      },
+      {
         "id": "m2/head",
         "label": "m²/Tier",
         "aliases": []
@@ -14770,9 +14780,11 @@
         ]
       },
       {
-        "id": "species",
-        "label": "Arten",
-        "aliases": []
+        "id": "V",
+        "label": "V",
+        "aliases": [
+          "Volt"
+        ]
       }
     ]
   },

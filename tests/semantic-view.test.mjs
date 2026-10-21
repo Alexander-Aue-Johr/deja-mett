@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {requirementStructuredView, evaluateAst, structuredRuleText, factText} from '../web/js/semantics.js';
-import {paymentText} from '../web/js/model.js';
+import {paymentText, constraintText, valueSatisfies} from '../web/js/model.js';
 
 const requirements=JSON.parse(fs.readFileSync(new URL('../data/requirements.json',import.meta.url),'utf8'));
 
@@ -59,4 +59,13 @@ test('Animal welfare quantities display their exact denominator without converti
 test('Per-hundred-head payments retain the original amount and denominator',()=>{
  assert.equal(paymentText({amount:25,unit:'100_head',period:'year'}),'25 € / 100 Tiere / Jahr');
  assert.equal(paymentText({amount:25,unit:'head',period:'year'}),'25 € / Tiere / Stück / Jahr');
+});
+
+test('Fence voltage remains a numeric minimum and cannot be compared with a length',()=>{
+ const fact={subject:{label:'Hütespannung'},kind:'quantity',dimension:'electric_voltage',operator:'gte',value:3000,unit:'V',modality:'obligation'};
+ assert.match(factText(fact),/mindestens 3\.000 V/);
+ assert.match(constraintText({...fact,subject:undefined}),/^Elektrische Spannung: mindestens 3\.000 V$/);
+ assert.equal(valueSatisfies(fact,3500,'V'),true);
+ assert.equal(valueSatisfies(fact,2999,'V'),false);
+ assert.equal(valueSatisfies(fact,3500,'m'),false);
 });

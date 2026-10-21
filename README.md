@@ -18,6 +18,12 @@ einschließlich der C3-Sammelposition und ihrer 22 Rassevarianten. Umfang,
 Originalfassungen und verbleibende Detailfragen erklärt
 [Baden-Württemberg: FAKT II 2026](docs/BADEN_WUERTTEMBERG_FAKT_2026.md).
 
+Hessen ist mit **HALM 2, Richtlinie 02.06.2025 und Quellenstand 2026** ergänzt:
+30 Datensätze einschließlich der drei tatsächlichen Grundmaßnahmen C.1, D.1
+und H.1 sowie ihrer zwölf Varianten. Quellen, strukturierte Nutzcodes und
+konkrete Grenzen der Erfassung stehen unter
+[Hessen: HALM 2](docs/HESSEN_HALM2_2026.md).
+
 ## Starten
 
 Unter Windows gibt es in VS Code den Task **„Deja METT: Windows alle lokalen

@@ -1,0 +1,91 @@
+{
+  "id": "he-2023-halm2-e-2-1-2026",
+  "version": "0.10",
+  "region": "HE",
+  "period_id": "p2023",
+  "edition": "HALM 2, Richtlinie 02.06.2025; Antragsstand 2026 (Überblick 10.08.2026)",
+  "program": "HALM 2",
+  "code": "E.2.1",
+  "title": "Erhaltung von Streuobstbeständen – Erhaltungsschnitt",
+  "family_id": "he-halm2-e-2-1",
+  "summary": "Pflege extensiver Hochstammobstbestände; 2026 keine Neuantragstellung im HALM-2-Verfahren E.2.",
+  "payments": [
+    {
+      "id": "pay-he-e-2-1-base-2026",
+      "label": "Erhaltungsschnitt je im Verpflichtungszeitraum gepflegtem Baum",
+      "amount": 9,
+      "currency": "EUR",
+      "unit": "tree",
+      "basis": "tree",
+      "period": "year",
+      "kind": "base",
+      "source_refs": [
+        "a-he-2026-41d32e8edd85f115"
+      ]
+    }
+  ],
+  "source_documents": [
+    "doc-supp-he-halm2-richtlinie-2025",
+    "doc-supp-he-halm2-uebersicht-2026",
+    "doc-supp-he-halm2-nistkaesten",
+    "doc-supp-he-halm2-nutzcodes-2026",
+    "doc-supp-he-ga-2026"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Bestandsregelung für laufende HALM-2-Verpflichtungen. Die amtliche Übersicht vom 10.08.2026 setzt Neuanträge für E.2 wegen der neuen Streuobstrichtlinie aus; daraus wird kein Ende bereits bestehender Verpflichtungen abgeleitet.",
+    "Eurostat-Tierkategorien: geprüfter Negativbefund anhand RL 02.06.2025, physische Seiten 21. Die beispielhaft genannten Streuobstwiesenvögel sind Naturschutzzielarten. Bedingter Verbissschutz bei Beweidung verlangt keine tatsächliche Tierhaltung und nennt keine Nutztierart.",
+    "CAPRI: die breite Original-Landnutzungsaggregation FRUN (fruits, nursery and other permanent crops) erfasst den Obstbaumbestand; weder jede Obstart noch eine Baumschulnutzung wird daraus abgeleitet. JRC-CSP ORCH bezeichnet die Obstnutzung; konkrete Sorten der Anlage 7 bleiben Auswahlmöglichkeiten.",
+    "Erfasst ist die HALM-2-Richtlinie vom 02.06.2025 mit ausdrücklich zugeordneten Originalhinweisen zum Antragsstand 2026. Frühere Verpflichtungsfassungen werden nicht ersetzt. Individuelle Kulissen, Bescheide und Genehmigungen gelten nur, wenn ihre Bedingungen tatsächlich erfüllt sind; keine menschliche Freigabe behauptet."
+  ],
+  "requirement_ids": [
+    "req-he-e-2-1-new-applications-suspended-2026",
+    "req-he-e-2-1-object-2026",
+    "req-he-e-2-1-pruning-2026",
+    "req-he-e-2-1-trees-2026",
+    "req-he-e-2-1-pruner-qualification-2026",
+    "req-he-e-2-1-nests-2026",
+    "req-he-e-2-1-undergrowth-health-2026",
+    "req-he-e-2-1-nest-guidance-2026",
+    "req-he-a-1-common-edition-2026",
+    "req-he-a-1-common-application-2026",
+    "req-he-b-1-common-hessian-area-2026",
+    "req-he-b-1-common-five-years-2026",
+    "req-he-a-1-common-active-farmer-2026",
+    "req-he-a-1-common-sme-2026",
+    "req-he-a-1-common-legal-overlap-2026",
+    "req-he-a-1-common-public-funding-cap-2026",
+    "req-he-b-1-common-conditionality-2026",
+    "req-he-a-1-common-controls-2026",
+    "req-he-a-1-common-retention-2026",
+    "req-he-b-1-common-application-october-2026",
+    "req-he-c-1-common-application-min-cdh-2026",
+    "req-he-b-1-common-annual-payment-2026",
+    "req-he-c-3-2-common-same-parcels-2026",
+    "req-he-b-1-common-missing-annual-payment-2026",
+    "req-he-a-1-common-force-majeure-2026",
+    "req-he-c-1-common-minimum-payment-c-h-2026",
+    "req-he-a-1-common-backpayment-2026",
+    "req-he-b-1-common-combinations-2026",
+    "req-he-b-1-common-matrix-2026",
+    "req-he-e-2-1-common-nc-col-19-x-2026",
+    "req-he-e-2-1-common-nc-col-19-x2-2026",
+    "req-he-e-2-1-common-nc-col-19-xb-2026",
+    "req-he-e-2-1-common-nc-col-19-xa-2026",
+    "req-he-c-3-2-common-kulisse-context-2026"
+  ],
+  "title_source_refs": [
+    "a-he-2026-f42dd7f76822c570",
+    "a-he-2026-d1d94e28d017622b"
+  ],
+  "code_source_refs": [
+    "a-he-2026-f42dd7f76822c570",
+    "a-he-2026-d1d94e28d017622b"
+  ],
+  "summary_source_refs": [
+    "a-he-2026-f42dd7f76822c570",
+    "a-he-2026-d1d94e28d017622b"
+  ],
+  "status": "recorded",
+  "record_scope": "measure"
+}

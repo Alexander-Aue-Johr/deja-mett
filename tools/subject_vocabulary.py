@@ -119,6 +119,7 @@ DIMENSIONS = {
     'control_share': 'Kontrollanteil', 'width': 'Streifenbreite',
     'canopy_share': 'Beschirmungsanteil', 'sanction_rate': 'Sanktionssatz',
     'action': 'Tätigkeiten', 'category': 'Kategorien / Merkmale',
+    'electric_voltage': 'Elektrische Spannung',
 }
 DIMENSION_ALIASES = {
     'livestock_units': ['animal_equivalent'],
@@ -168,12 +169,14 @@ UNITS = {
     'm2/head': 'm²/Tier', 'ha/rgv': 'ha/RGV', 'kg/m2': 'kg/m²',
     'head/m2': 'Tiere/m²', 'g/day': 'g/Tag', 'degree': '°',
     'm/1000head': 'm/1000 Tiere', '100_head': '100 Tiere',
+    'V': 'V',
 }
 UNIT_ALIASES = {
     'head': ['animal'], '100_head': ['100 head'], 'gv': ['GV', 'GVE', 'gve'], 'rgv': ['RGV', 'RGVE', 'rgve'],
     'gv/ha': ['GV/ha', 'GVE/ha', 'gve/ha'],
     'rgv/ha': ['RGV/ha', 'RGVE/ha', 'rgve/ha'],
     'm2': ['m²'], 'm3': ['m³'], 'percent': ['%'], 'EUR': ['€'],
+    'V': ['Volt'],
 }
 
 

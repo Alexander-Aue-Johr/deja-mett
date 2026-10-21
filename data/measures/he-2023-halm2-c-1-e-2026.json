@@ -1,0 +1,99 @@
+{
+  "id": "he-2023-halm2-c-1-e-2026",
+  "version": "0.10",
+  "region": "HE",
+  "period_id": "p2023",
+  "edition": "HALM 2, Richtlinie 02.06.2025; Antragsstand 2026 (Überblick 10.08.2026)",
+  "program": "HALM 2",
+  "code": "C.1 E",
+  "title": "Vielfältige Kulturen im Ackerbau – Humusmehrende Kulturen",
+  "family_id": "he-halm2-c-1-e",
+  "summary": "Vielfältige Kulturen im Ackerbau – Humusmehrende Kulturen",
+  "payments": [
+    {
+      "id": "pay-he-c-1-e-base-2026",
+      "label": "Humusmehrende Kulturen",
+      "amount": 65,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "source_refs": [
+        "a-he-2026-69d80b28459fe841"
+      ],
+      "conditions": "Je Hektar förderfähige Ackerfläche"
+    }
+  ],
+  "source_documents": [
+    "doc-supp-he-halm2-richtlinie-2025",
+    "doc-supp-he-halm2-nutzcodes-2026",
+    "doc-supp-he-halm2-c1-handreichung"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Eigene Aufbauverpflichtung zusätzlich zur Grundverpflichtung C.1; keine taxonomische Vererbung. Konkrete Nutzcodes sind optionsbezogene Quelle und belegen keinen Anbau jeder aufgeführten Kultur.",
+    "Eurostat-Tierkategorien: geprüfter Negativbefund anhand RL 02.06.2025, physische Seiten 10–11. Die Aufbauverpflichtung regelt Ackerkulturen oder Bodenmanagement; auch Anfall/Aufnahme organischer Dünger in Modul E identifiziert keine Tierart.",
+    "Erfasst ist die HALM-2-Richtlinie vom 02.06.2025 mit ausdrücklich zugeordneten Originalhinweisen zum Antragsstand 2026. Frühere Verpflichtungsfassungen werden nicht ersetzt. Individuelle Kulissen, Bescheide und Genehmigungen gelten nur, wenn ihre Bedingungen tatsächlich erfüllt sind; keine menschliche Freigabe behauptet.",
+    "Die Handreichung C.1 nennt Erosionsschutz in ihrem Rechenbeispiel auf phys.2 als Modul D. Die maßgebliche Richtlinie, C.1.3/C.1.4 auf phys.12–13, bezeichnet Erosionsschutz als Modul E; D bezeichnet humusmehrende Kulturen. Beispielbeschriftungen werden nicht als neue oder umbenannte Maßnahmencodes übernommen."
+  ],
+  "requirement_ids": [
+    "req-he-c-1-e-module-2026",
+    "req-he-a-1-common-edition-2026",
+    "req-he-a-1-common-application-2026",
+    "req-he-b-1-common-hessian-area-2026",
+    "req-he-b-1-common-five-years-2026",
+    "req-he-a-1-common-active-farmer-2026",
+    "req-he-a-1-common-sme-2026",
+    "req-he-a-1-common-legal-overlap-2026",
+    "req-he-a-1-common-public-funding-cap-2026",
+    "req-he-b-1-common-conditionality-2026",
+    "req-he-a-1-common-controls-2026",
+    "req-he-a-1-common-retention-2026",
+    "req-he-b-1-common-application-october-2026",
+    "req-he-c-1-common-application-min-cdh-2026",
+    "req-he-b-1-common-annual-payment-2026",
+    "req-he-c-1-common-committed-area-seventyfive-2026",
+    "req-he-b-1-common-missing-annual-payment-2026",
+    "req-he-a-1-common-force-majeure-2026",
+    "req-he-c-1-common-minimum-payment-c-h-2026",
+    "req-he-a-1-common-backpayment-2026",
+    "req-he-c-1-e-common-fertiliser-definition-2026",
+    "req-he-b-1-common-combinations-2026",
+    "req-he-b-1-common-matrix-2026",
+    "req-he-c-1-common-nc-col-6-xg-2026",
+    "req-he-c-1-common-nc-col-6-x-2026",
+    "req-he-c-1-common-nc-col-6-xl-2026",
+    "req-he-c-1-e-common-nc-col-11-0-1-2026",
+    "req-he-c-1-e-common-nc-col-11-0-14-2026",
+    "req-he-c-1-e-common-nc-col-11-0-12-2026",
+    "req-he-c-1-e-common-nc-col-11-0-16-2026",
+    "req-he-c-1-e-common-nc-col-11-0-17-2026",
+    "req-he-c-1-e-common-nc-col-11-0-07-2026",
+    "req-he-c-1-e-common-nc-col-11-0-35-2026",
+    "req-he-c-1-e-common-nc-col-11-0-2-2026",
+    "req-he-c-1-e-common-nc-col-11-0-24-2026",
+    "req-he-c-1-e-common-nc-col-11-0-3-2026",
+    "req-he-c-1-e-common-nc-col-11-0-21-2026",
+    "req-he-c-1-e-common-nc-col-11-0-32-2026",
+    "req-he-c-1-e-common-nc-col-11-0-085-2026",
+    "req-he-c-1-e-common-nc-col-11-0-03-2026",
+    "req-he-c-1-e-common-nc-col-11-0-29-2026",
+    "req-he-c-1-e-common-nc-col-11-0-26-2026",
+    "req-he-c-1-e-common-nc-col-11-0-02-2026",
+    "req-he-c-1-object-2026",
+    "req-he-c-1-base-count-2026",
+    "req-he-c-1-module-combination-2026"
+  ],
+  "title_source_refs": [
+    "a-he-2026-4557022398f727ff"
+  ],
+  "code_source_refs": [
+    "a-he-2026-4557022398f727ff"
+  ],
+  "summary_source_refs": [
+    "a-he-2026-4557022398f727ff"
+  ],
+  "status": "recorded",
+  "record_scope": "measure"
+}

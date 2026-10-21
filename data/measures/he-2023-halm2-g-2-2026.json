@@ -1,0 +1,208 @@
+{
+  "id": "he-2023-halm2-g-2-2026",
+  "version": "0.10",
+  "region": "HE",
+  "period_id": "p2023",
+  "edition": "HALM 2, Richtlinie 02.06.2025; Antragsstand 2026 (Überblick 10.08.2026)",
+  "program": "HALM 2",
+  "code": "G.2",
+  "title": "Tiergenetische Ressourcen",
+  "family_id": "he-halm2-g-2",
+  "summary": "Tiergenetische Ressourcen",
+  "payments": [
+    {
+      "id": "pay-he-g-2-cattle-2026",
+      "label": "Rind",
+      "amount": 200,
+      "currency": "EUR",
+      "unit": "head",
+      "basis": "animal",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-he-2026-95454de80fc6ab2c"
+      ],
+      "conditions": "Nur förderfähiges Tier nach Anlage12 in der gewählten Rasseoption."
+    },
+    {
+      "id": "pay-he-g-2-cattle-male-2026",
+      "label": "Vatertierzuschlag Bulle",
+      "amount": 200,
+      "currency": "EUR",
+      "unit": "head",
+      "basis": "animal",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-he-2026-95454de80fc6ab2c"
+      ],
+      "conditions": "Zusätzlich zur Tiergrundprämie; nur förderfähiges männliches Vatertier nach Anlage12."
+    },
+    {
+      "id": "pay-he-g-2-horse-2026",
+      "label": "Pferd",
+      "amount": 200,
+      "currency": "EUR",
+      "unit": "head",
+      "basis": "animal",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-he-2026-95454de80fc6ab2c"
+      ],
+      "conditions": "Nur förderfähiges Tier nach Anlage12 in der gewählten Rasseoption."
+    },
+    {
+      "id": "pay-he-g-2-horse-male-2026",
+      "label": "Vatertierzuschlag Hengst",
+      "amount": 200,
+      "currency": "EUR",
+      "unit": "head",
+      "basis": "animal",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-he-2026-95454de80fc6ab2c"
+      ],
+      "conditions": "Zusätzlich zur Tiergrundprämie; nur förderfähiges männliches Vatertier nach Anlage12."
+    },
+    {
+      "id": "pay-he-g-2-sheep-2026",
+      "label": "Schaf",
+      "amount": 30,
+      "currency": "EUR",
+      "unit": "head",
+      "basis": "animal",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-he-2026-95454de80fc6ab2c"
+      ],
+      "conditions": "Nur förderfähiges Tier nach Anlage12 in der gewählten Rasseoption."
+    },
+    {
+      "id": "pay-he-g-2-sheep-male-2026",
+      "label": "Vatertierzuschlag Bock (Schaf)",
+      "amount": 30,
+      "currency": "EUR",
+      "unit": "head",
+      "basis": "animal",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-he-2026-95454de80fc6ab2c"
+      ],
+      "conditions": "Zusätzlich zur Tiergrundprämie; nur förderfähiges männliches Vatertier nach Anlage12."
+    },
+    {
+      "id": "pay-he-g-2-goat-2026",
+      "label": "Ziege",
+      "amount": 30,
+      "currency": "EUR",
+      "unit": "head",
+      "basis": "animal",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-he-2026-95454de80fc6ab2c"
+      ],
+      "conditions": "Nur förderfähiges Tier nach Anlage12 in der gewählten Rasseoption."
+    },
+    {
+      "id": "pay-he-g-2-goat-male-2026",
+      "label": "Vatertierzuschlag Bock (Ziege)",
+      "amount": 30,
+      "currency": "EUR",
+      "unit": "head",
+      "basis": "animal",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-he-2026-95454de80fc6ab2c"
+      ],
+      "conditions": "Zusätzlich zur Tiergrundprämie; nur förderfähiges männliches Vatertier nach Anlage12."
+    },
+    {
+      "id": "pay-he-g-2-pig-2026",
+      "label": "Schwein",
+      "amount": 60,
+      "currency": "EUR",
+      "unit": "head",
+      "basis": "animal",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-he-2026-95454de80fc6ab2c"
+      ],
+      "conditions": "Nur förderfähiges Tier nach Anlage12 in der gewählten Rasseoption."
+    },
+    {
+      "id": "pay-he-g-2-pig-male-2026",
+      "label": "Vatertierzuschlag Eber",
+      "amount": 60,
+      "currency": "EUR",
+      "unit": "head",
+      "basis": "animal",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-he-2026-95454de80fc6ab2c"
+      ],
+      "conditions": "Zusätzlich zur Tiergrundprämie; nur förderfähiges männliches Vatertier nach Anlage12."
+    }
+  ],
+  "source_documents": [
+    "doc-supp-he-halm2-richtlinie-2025"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Eine Maßnahme mit 18 in Anlage12 genannten Rasseoptionen; keine erfundenen Rasse-Untermaßnahmencodes. Die Tierartenoptionen begründen keine Pflicht, sämtliche Arten gleichzeitig zu halten.",
+    "CAPRI: Die ausdrücklich belegten Pferderassen in Anlage12 S.65 werden unter der offiziellen Bestandszeile EUQI (Equidae total; Original-Annex Tabelle1) abgebildet. Diese Klassenmitgliedschaft begründet weder Förderung anderer Equiden noch eine Eselhaltung; die Rasseauswahl bleibt bedingt.",
+    "JRC-CSP: Für Rinder insgesamt gibt es hier keine passende ungeteilte Rinderklasse. Ohne Funktions-/Geschlechtsbezug werden weder DCOW noch OCAT für alle Tiere behauptet. Pferde werden qualifiziert unter OANI abgebildet; Schweine und Schafe/Ziegen unter den definierten Kategorien.",
+    "Erfasst ist die HALM-2-Richtlinie vom 02.06.2025 mit ausdrücklich zugeordneten Originalhinweisen zum Antragsstand 2026. Frühere Verpflichtungsfassungen werden nicht ersetzt. Individuelle Kulissen, Bescheide und Genehmigungen gelten nur, wenn ihre Bedingungen tatsächlich erfüllt sind; keine menschliche Freigabe behauptet."
+  ],
+  "requirement_ids": [
+    "req-he-g-2-purpose-2026",
+    "req-he-g-2-eligibility-2026",
+    "req-he-g-2-breeding-and-stock-2026",
+    "req-he-g-2-breed-cattle-2026",
+    "req-he-g-2-breed-sheep-dual-2026",
+    "req-he-g-2-breed-pig-2026",
+    "req-he-g-2-breed-sheep-milk-2026",
+    "req-he-g-2-breed-goat-2026",
+    "req-he-g-2-breed-horse-2026",
+    "req-he-g-2-breedbook-proof-2026",
+    "req-he-g-2-stock-date-2026",
+    "req-he-g-2-register-classes-2026",
+    "req-he-g-2-application-minimum-2026",
+    "req-he-g-2-extension-minimum-2026",
+    "req-he-g-2-payout-minimum-2026",
+    "req-he-a-1-common-edition-2026",
+    "req-he-a-1-common-application-2026",
+    "req-he-b-1-common-five-years-2026",
+    "req-he-a-1-common-active-farmer-2026",
+    "req-he-a-1-common-sme-2026",
+    "req-he-a-1-common-legal-overlap-2026",
+    "req-he-a-1-common-public-funding-cap-2026",
+    "req-he-b-1-common-conditionality-2026",
+    "req-he-a-1-common-controls-2026",
+    "req-he-a-1-common-retention-2026",
+    "req-he-b-1-common-application-october-2026",
+    "req-he-b-1-common-annual-payment-2026",
+    "req-he-a-1-common-force-majeure-2026",
+    "req-he-a-1-common-backpayment-2026",
+    "req-he-b-1-common-combinations-2026",
+    "req-he-b-1-common-matrix-2026"
+  ],
+  "title_source_refs": [
+    "a-he-2026-77041390baa8000a"
+  ],
+  "code_source_refs": [
+    "a-he-2026-77041390baa8000a"
+  ],
+  "summary_source_refs": [
+    "a-he-2026-77041390baa8000a"
+  ],
+  "status": "recorded",
+  "record_scope": "measure"
+}

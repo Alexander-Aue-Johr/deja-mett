@@ -44,6 +44,28 @@ class StructuredLandUseCodeTests(unittest.TestCase):
         fact.update(operator='not_in', value=['020', '441–443'])
         self.assertEqual(structured_land_use_codes(fact, requirement), (['020', '441–443'], []))
 
+    def test_official_culture_and_use_heading_identifies_its_code_column(self):
+        requirement, fact = fixture('573')
+        text = 'Kulturart / Nutzung* Code\nUferrandstreifenprogramm (HALM 2 C.3.6) 573'
+        requirement['text'] = text
+        fact['evidence'].update(quote=text, source_span={'start': 0, 'end': len(text)})
+        self.assertEqual(structured_land_use_codes(fact, requirement), (['573'], []))
+        self.assertEqual(_land_use_codes({'fact_id': fact['id']}, requirement, {}), ['573'])
+
+        # A correct heading elsewhere in the requirement cannot repair an
+        # unbound fact quotation; the evidence must still include the heading.
+        start = text.index('Uferrand')
+        fact['evidence'].update(quote=text[start:], source_span={'start': start, 'end': len(text)})
+        self.assertTrue(structured_land_use_codes(fact, requirement)[1])
+
+    def test_generic_code_heading_does_not_prove_a_land_use_code(self):
+        requirement, fact = fixture('573')
+        text = 'Code\nProgrammvariante 573'
+        requirement['text'] = text
+        fact['evidence'].update(quote=text, source_span={'start': 0, 'end': len(text)})
+        self.assertEqual(structured_land_use_codes(fact, requirement)[0], [])
+        self.assertTrue(structured_land_use_codes(fact, requirement)[1])
+
     def test_invalid_mapping_never_replaces_exact_evidence(self):
         for mutate in [
             lambda f: f.update(kind='quantity'),

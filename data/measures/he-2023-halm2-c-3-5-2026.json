@@ -1,0 +1,91 @@
+{
+  "id": "he-2023-halm2-c-3-5-2026",
+  "version": "0.10",
+  "region": "HE",
+  "period_id": "p2023",
+  "edition": "HALM 2, Richtlinie 02.06.2025; Antragsstand 2026 (Überblick 10.08.2026)",
+  "program": "HALM 2",
+  "code": "C.3.5",
+  "title": "Ackerwildkrautflächen",
+  "family_id": "he-halm2-c-3-5",
+  "summary": "Ackerwildkrautflächen",
+  "payments": [
+    {
+      "id": "pay-he-c-3-5-base-2026",
+      "label": "Ackerwildkrautflächen",
+      "amount": 800,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "source_refs": [
+        "a-he-2026-76b611d0164436bb"
+      ],
+      "conditions": "Keine Auszahlung in Jahren mit Mais, Brache, Ackerfutter oder Energiepflanzen gemäß C.3.5.5.a."
+    }
+  ],
+  "source_documents": [
+    "doc-supp-he-halm2-richtlinie-2025",
+    "doc-supp-he-halm2-nutzcodes-2026",
+    "doc-supp-he-ga-2026"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Erfasst ist die eigene Maßnahmenfassung der HALM-2-Richtlinie vom 02.06.2025, keine Übertragung von Pflichten älterer Zuwendungsanträge. Die maßgeblichen Nutzcodes werden mit der eigenen Antragsfassung 2026 verbunden.",
+    "Eurostat-Tierkategorien: geprüfter Negativbefund anhand RL 02.06.2025, physische Seiten 14–15. Arten der Feldflur, Bienen und andere Wildtiere sind gegebenenfalls Naturschutznutznießer; die Auflagen belegen keine Nutztierhaltung. Arten in Saatmischungen sind Pflanzenoptionen, keine Tierarten.",
+    "GA März 2026 S.57–58 unterscheidet Verpflichtungen nach Antrag 2022 von 2023–2025. Erfasst wird die RL-2025-Fassung einschließlich Ganzpflanzensilageverbot samt ausdrücklich verwiesener Ausnahme. Die zwei Bewirtschaftungsvarianten bleiben Teile dieser Maßnahme.",
+    "Quellenabweichung bei Energiepflanzen: Die Übersicht Stand 10.08.2026, physisch S.10, beschränkt die Darstellung der Auszahlungsausschlüsse und der Ganzpflanzensilage-Ausnahme auf hochwüchsige Energiepflanzen. Die maßgebliche RL 02.06.2025, physisch S.15, C.3.5.5.a, nennt Energiepflanzen ohne Höhenqualifikation. Die strukturierte Erfassung folgt diesem weiteren Richtlinienwortlaut und verengt ihn nicht anhand der Übersicht.",
+    "Erfasst ist die HALM-2-Richtlinie vom 02.06.2025 mit ausdrücklich zugeordneten Originalhinweisen zum Antragsstand 2026. Frühere Verpflichtungsfassungen werden nicht ersetzt. Individuelle Kulissen, Bescheide und Genehmigungen gelten nur, wenn ihre Bedingungen tatsächlich erfüllt sind; keine menschliche Freigabe behauptet."
+  ],
+  "requirement_ids": [
+    "req-he-c-3-5-object-2026",
+    "req-he-c-3-5-weed-control-2026",
+    "req-he-c-3-5-inputs-2026",
+    "req-he-c-3-5-tillage-2026",
+    "req-he-c-3-5-use-and-payment-exclusion-2026",
+    "req-he-c-3-5-alternatives-2026",
+    "req-he-a-1-common-edition-2026",
+    "req-he-a-1-common-application-2026",
+    "req-he-b-1-common-hessian-area-2026",
+    "req-he-b-1-common-five-years-2026",
+    "req-he-a-1-common-active-farmer-2026",
+    "req-he-a-1-common-sme-2026",
+    "req-he-a-1-common-legal-overlap-2026",
+    "req-he-a-1-common-public-funding-cap-2026",
+    "req-he-b-1-common-conditionality-2026",
+    "req-he-a-1-common-controls-2026",
+    "req-he-a-1-common-retention-2026",
+    "req-he-b-1-common-application-october-2026",
+    "req-he-c-1-common-application-min-cdh-2026",
+    "req-he-b-1-common-annual-payment-2026",
+    "req-he-c-3-2-common-same-parcels-2026",
+    "req-he-b-1-common-missing-annual-payment-2026",
+    "req-he-a-1-common-force-majeure-2026",
+    "req-he-c-1-common-minimum-payment-c-h-2026",
+    "req-he-a-1-common-backpayment-2026",
+    "req-he-c-1-e-common-fertiliser-definition-2026",
+    "req-he-c-3-2-common-psm-definition-2026",
+    "req-he-b-1-common-combinations-2026",
+    "req-he-b-1-common-matrix-2026",
+    "req-he-c-3-5-common-nc-col-14-f-g-2026",
+    "req-he-c-3-5-common-nc-col-14-ft-gt-2026",
+    "req-he-c-3-5-common-nc-col-14-fta-gta-2026",
+    "req-he-c-3-5-common-nc-col-14-fa-ga-2026",
+    "req-he-c-3-2-common-kulisse-context-2026"
+  ],
+  "title_source_refs": [
+    "a-he-2026-7178f28f5e75fedc",
+    "a-he-2026-37b0c1ec29936dd1"
+  ],
+  "code_source_refs": [
+    "a-he-2026-7178f28f5e75fedc",
+    "a-he-2026-37b0c1ec29936dd1"
+  ],
+  "summary_source_refs": [
+    "a-he-2026-7178f28f5e75fedc",
+    "a-he-2026-37b0c1ec29936dd1"
+  ],
+  "status": "recorded",
+  "record_scope": "measure"
+}

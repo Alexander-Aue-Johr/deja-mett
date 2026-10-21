@@ -9,6 +9,10 @@ import re
 CODE_TOKEN = r'\d{3,4}[A-Za-z]?(?:\s*[–—-]\s*\d{3,4}[A-Za-z]?)?'
 _TOKEN = re.compile(r'(?<![\w–—-])' + CODE_TOKEN + r'(?![\w–—-])')
 _HEADER = re.compile(r'\b(?:NC|Nutzcodes?|Nutzungscodes?)\b', re.I)
+# Some official culture tables use the literal two-column heading
+# "Kulturart / Nutzung*  Code". The qualifier is required: an arbitrary
+# "Code" column could denote a payment, programme or breed instead.
+_CULTURE_HEADER = re.compile(r'\bKulturart\s*/\s*Nutzung\s*\*?\s+Code\b', re.I)
 
 
 def normalize_land_use_code(value):
@@ -39,7 +43,7 @@ def structured_land_use_codes(fact, requirement):
     if not exact:
         errors.append('structured NC requires an exact bound source span and quotation')
     quote = text[start:end] if exact else ''
-    if not _HEADER.search(quote):
+    if not (_HEADER.search(quote) or _CULTURE_HEADER.search(quote)):
         errors.append('structured NC requires its NC/Nutzcode column heading in the bound quotation')
     if errors:
         return [], errors

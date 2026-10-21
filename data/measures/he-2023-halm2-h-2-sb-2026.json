@@ -1,0 +1,78 @@
+{
+  "id": "he-2023-halm2-h-2-sb-2026",
+  "version": "0.10",
+  "region": "HE",
+  "period_id": "p2023",
+  "edition": "HALM 2, Richtlinie 02.06.2025; Antragsstand 2026 (Überblick 10.08.2026)",
+  "program": "HALM 2",
+  "code": "H.2.SB",
+  "title": "Sichere Schaf- und Ziegenbeweidung",
+  "family_id": "he-halm2-h-2-sb",
+  "summary": "Sichere Schaf- und Ziegenbeweidung",
+  "payments": [
+    {
+      "id": "pay-he-h-2-sb-annual-2026",
+      "label": "Jährliche Herdenschutzprämie",
+      "amount": 40,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "source_refs": [
+        "a-he-2026-55bdfeec2d62d5a3"
+      ],
+      "conditions": "Förderfähige Verpflichtungsfläche; jährlich mindestens ein Beweidungsgang."
+    }
+  ],
+  "source_documents": [
+    "doc-supp-he-halm2-uebersicht-2026",
+    "doc-supp-he-ga-2026",
+    "doc-supp-he-halm2-richtlinie-2025",
+    "doc-supp-he-halm2-nutzcodes-2026"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Eigenständig bezeichneter H.2.SB-Förderweg im amtlichen Überblick2026 S.24 und GA2026 S.54–55. Kein Gleichsetzen mit der separaten Weidetierschutz-Richtlinie.",
+    "Nutzcode577: Die Liste im Überblick S.24 erwähnt ihn nicht. GA2026 S.55 verweist ausdrücklich auf Anlage10; die maßgebliche Nutzcodetabelle März2026 nennt Dauergrünland mit PV-Anlagen (nur HALM2SB). Keine Behauptung, die verkürzte Übersicht hebe diese positive Anlagezuordnung auf.",
+    "CAPRI-Quellenprüfung: SHEP/GOAT sind im Original-Annex (Tabellen1/3) ausdrücklich die Tierbestandszeilen. SHGO ist dort separat im Produktionsblock geführt und wird nicht als gemeinsame Bestandsklasse verwendet. Explizite Schaf-/Ziegenbeweidung bleibt als inklusive Artenalternative strukturiert; H.1 nur im gewählten NSL-Baustein, H.2.SB nach GA2026 S.60. Der gemeinsame Besatzwert wird keiner Einzelart als eigenständiges Minimum zugeschrieben.",
+    "JRC: Der Mindesttierbesatz0,3RGV/haDauergrünland ist als eigener Zahlenfakt gesichert. Da die Quelle die Bezugsfläche nicht ausdrücklich als Einzelschlagdichte benennt, wird G131 nicht gesetzt. Die ausdrücklich geregelte Beweidung G1X und der Herdenschutz Z12 bleiben belegt.",
+    "Erfasst ist die HALM-2-Richtlinie vom 02.06.2025 mit ausdrücklich zugeordneten Originalhinweisen zum Antragsstand 2026. Frühere Verpflichtungsfassungen werden nicht ersetzt. Individuelle Kulissen, Bescheide und Genehmigungen gelten nur, wenn ihre Bedingungen tatsächlich erfüllt sind; keine menschliche Freigabe behauptet."
+  ],
+  "requirement_ids": [
+    "req-he-h-2-sb-grazing-2026",
+    "req-he-h-2-sb-fences-2026",
+    "req-he-h-2-sb-commitment-2026",
+    "req-he-h-2-sb-eligible-annual-parcels-2026",
+    "req-he-h-2-sb-annual-stock-evidence-2026",
+    "req-he-h-2-sb-fence-detail-options-2026",
+    "req-he-a-1-common-edition-2026",
+    "req-he-a-1-common-application-2026",
+    "req-he-b-1-common-hessian-area-2026",
+    "req-he-a-1-common-active-farmer-2026",
+    "req-he-b-1-common-large-company-2026",
+    "req-he-a-1-common-legal-overlap-2026",
+    "req-he-a-1-common-public-funding-cap-2026",
+    "req-he-b-1-common-conditionality-2026",
+    "req-he-a-1-common-controls-2026",
+    "req-he-a-1-common-retention-2026",
+    "req-he-a-1-common-force-majeure-2026",
+    "req-he-c-1-common-minimum-payment-c-h-2026",
+    "req-he-a-1-common-backpayment-2026",
+    "req-he-h-1-common-rgv-table-2026",
+    "req-he-b-1-common-combinations-2026",
+    "req-he-b-1-common-matrix-2026",
+    "req-he-h-2-sb-common-nc-col-24-x-2026"
+  ],
+  "title_source_refs": [
+    "a-he-2026-8d7e2474fb61cf79"
+  ],
+  "code_source_refs": [
+    "a-he-2026-8d7e2474fb61cf79"
+  ],
+  "summary_source_refs": [
+    "a-he-2026-8d7e2474fb61cf79"
+  ],
+  "status": "recorded",
+  "record_scope": "measure"
+}

@@ -1,0 +1,101 @@
+{
+  "id": "he-2023-halm2-a-2-2026",
+  "version": "0.10",
+  "region": "HE",
+  "period_id": "p2023",
+  "edition": "HALM 2, Richtlinie 02.06.2025; Antragsstand 2026 (Überblick 10.08.2026)",
+  "program": "HALM 2",
+  "code": "A.2",
+  "title": "Umsetzung und Begleitung von Konzepten",
+  "family_id": "he-halm2-a-2",
+  "summary": "Umsetzung und Begleitung von Konzepten",
+  "payments": [
+    {
+      "id": "pay-he-a-2-rate-2026",
+      "label": "Regulärer Zuschuss bis",
+      "amount": 80,
+      "currency": "EUR",
+      "unit": "percent",
+      "basis": "cost",
+      "period": "year",
+      "kind": "cap",
+      "source_refs": [
+        "a-he-2026-ef307f04b739df44"
+      ],
+      "conditions": "Anteilfinanzierung; zugleich maximal90.000Euro jeJahr und höchstenssechsJahre."
+    },
+    {
+      "id": "pay-he-a-2-special-rate-2026",
+      "label": "Besondere Bedeutung: Zuschuss bis",
+      "amount": 100,
+      "currency": "EUR",
+      "unit": "percent",
+      "basis": "cost",
+      "period": "year",
+      "kind": "cap",
+      "source_refs": [
+        "a-he-2026-ef307f04b739df44"
+      ],
+      "conditions": "Nur bei besonderer Umwelt-, Natur- und Klimaschutzbedeutung; Obergrenze bleibt bestehen."
+    },
+    {
+      "id": "pay-he-a-2-annual-cap-2026",
+      "label": "Jährlicher Höchstbetrag",
+      "amount": 90000,
+      "currency": "EUR",
+      "unit": "operation",
+      "basis": "concept",
+      "period": "year",
+      "kind": "cap",
+      "source_refs": [
+        "a-he-2026-ef307f04b739df44"
+      ],
+      "conditions": "Maximal sechsJahre; keine pauschal zugesicherte Zahlung."
+    }
+  ],
+  "source_documents": [
+    "doc-supp-he-halm2-richtlinie-2025",
+    "doc-supp-he-halm2-uebersicht-2026"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "CAPRI, JRC-CSP und Eurostat-Tierkategorien: keine belegte konkrete Kultur- oder Nutztierklasse. RL phys.6–8 A.2 fördert Konzept-/Kooperationsleistungen; die thematische Erwähnung von Umwelt-, Natur- und Tierschutz belegt keine bestimmte landwirtschaftliche Produktion.",
+    "Erfasst ist die HALM-2-Richtlinie vom 02.06.2025 mit ausdrücklich zugeordneten Originalhinweisen zum Antragsstand 2026. Frühere Verpflichtungsfassungen werden nicht ersetzt. Individuelle Kulissen, Bescheide und Genehmigungen gelten nur, wenn ihre Bedingungen tatsächlich erfüllt sind; keine menschliche Freigabe behauptet."
+  ],
+  "requirement_ids": [
+    "req-he-a-2-implementation-2026",
+    "req-he-a-2-exclusions-2026",
+    "req-he-a-2-recipients-2026",
+    "req-he-a-2-external-management-2026",
+    "req-he-a-2-funding-2026",
+    "req-he-a-2-documentation-2026",
+    "req-he-a-1-common-edition-2026",
+    "req-he-a-1-common-application-2026",
+    "req-he-a-1-common-active-farmer-2026",
+    "req-he-a-1-common-sme-2026",
+    "req-he-a-1-common-legal-overlap-2026",
+    "req-he-a-1-common-public-funding-cap-2026",
+    "req-he-a-1-common-controls-2026",
+    "req-he-a-1-common-retention-2026",
+    "req-he-a-1-common-application-min-ab-2026",
+    "req-he-a-1-common-concept-sketch-2026",
+    "req-he-a-1-common-a-payment-proof-2026",
+    "req-he-a-1-common-force-majeure-2026",
+    "req-he-a-1-common-minimum-payment-ab-2026",
+    "req-he-a-1-common-backpayment-2026"
+  ],
+  "title_source_refs": [
+    "a-he-2026-c4e1e83f15b9655a",
+    "a-he-2026-de632ca76652ff54"
+  ],
+  "code_source_refs": [
+    "a-he-2026-c4e1e83f15b9655a",
+    "a-he-2026-de632ca76652ff54"
+  ],
+  "summary_source_refs": [
+    "a-he-2026-c4e1e83f15b9655a",
+    "a-he-2026-de632ca76652ff54"
+  ],
+  "status": "recorded",
+  "record_scope": "measure"
+}

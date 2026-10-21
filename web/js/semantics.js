@@ -3,6 +3,7 @@ const numberFormat = new Intl.NumberFormat('de-DE', {maximumFractionDigits: 5});
 const units = {ha:'ha',ar:'ar',m2:'m²',m3:'m³',m:'m',cm:'cm',mm:'mm',km:'km',head:'Tiere / Stück',animal:'Tiere',count:'Stück',tree:'Bäume',gv:'GV',rgv:'RGV',percent:'%',day:'Tage',week:'Wochen',month:'Monate',year:'Jahre',hour:'Stunden',minute:'Minuten',kg:'kg',t:'t','kg/ha':'kg/ha','kgN/ha':'kg N/ha','t/ha':'t/ha','gv/ha':'GV/ha','rgv/ha':'RGV/ha','head/ha':'Tiere/ha','tree/ha':'Bäume/ha',operation:'Betrieb',event:'Vorgänge',cut:'Schnitte',working_day:'Arbeitstage',EUR:'€',EMZ:'EMZ'};
 Object.assign(units, {factor:'Faktor',period:'Perioden',summer:'Sommer',crop_species:'Kulturarten',person:'Personen',calendar_year:'Kalenderjahr',daily_fine_unit:'Tagessätze','kg_P2O5/ha/year':'kg P₂O₅/ha/Jahr','kg_N/ha/year':'kg N/ha/Jahr','kg_N/year':'kg N/Jahr','EUR/year':'€/Jahr','EUR/ha/year':'€/ha/Jahr','EUR/ha':'€/ha'});
 Object.assign(units, {'m2/head':'m²/Tier','ha/rgv':'ha/RGV','kg/m2':'kg/m²','head/m2':'Tiere/m²','g/day':'g/Tag',degree:'°','m/1000head':'m/1000 Tiere','100_head':'100 Tiere',species:'Arten'});
+Object.assign(units, {V:'V',Volt:'V'});
 const roles = {obligation:'Pflicht',prohibition:'Verbot',permission:'Erlaubnis',condition:'Voraussetzung',consequence:'Folge',definition:'Bezug',exception:'Ausnahme'};
 const ops = {gte:'mindestens',gt:'mehr als',lte:'höchstens',lt:'weniger als',eq:'genau',between:'zwischen',neq:'ungleich',in:'aus',not_in:'nicht aus'};
 const asList = value => value == null ? [] : Array.isArray(value) ? value : [value];

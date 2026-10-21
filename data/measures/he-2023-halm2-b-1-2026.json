@@ -1,0 +1,271 @@
+{
+  "id": "he-2023-halm2-b-1-2026",
+  "version": "0.10",
+  "region": "HE",
+  "period_id": "p2023",
+  "edition": "HALM 2, Richtlinie 02.06.2025; Antragsstand 2026 (Überblick 10.08.2026)",
+  "program": "HALM 2",
+  "code": "B.1",
+  "title": "Ökologischer Landbau",
+  "family_id": "he-halm2-b-1",
+  "summary": "Ökologischer Landbau",
+  "payments": [
+    {
+      "id": "pay-he-b-1-einf-hrung-0-2026",
+      "label": "Einführung · Ackerfläche",
+      "amount": 350,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-he-2026-371e004baf376728",
+        "a-he-2026-2240c1f2a5f25781"
+      ],
+      "conditions": "Einführung in der ersten fünfjährigen Einführungsphase. Nur für die genannte Flächenkultur."
+    },
+    {
+      "id": "pay-he-b-1-einf-hrung-1-2026",
+      "label": "Einführung · Dauergrünland",
+      "amount": 220,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-he-2026-371e004baf376728",
+        "a-he-2026-6cc771562e24bd54"
+      ],
+      "conditions": "Einführung in der ersten fünfjährigen Einführungsphase. Nur für die genannte Flächenkultur. Der ÖR-4-Satz ersetzt bei gleichzeitiger ÖR-4-Förderung den regulären Grünlandsatz."
+    },
+    {
+      "id": "pay-he-b-1-einf-hrung-2-2026",
+      "label": "Einführung · Dauergrünland mit ÖR 4",
+      "amount": 170,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-he-2026-371e004baf376728",
+        "a-he-2026-7ff0dbdd256348fa"
+      ],
+      "conditions": "Einführung in der ersten fünfjährigen Einführungsphase. Nur für die genannte Flächenkultur. Der ÖR-4-Satz ersetzt bei gleichzeitiger ÖR-4-Förderung den regulären Grünlandsatz."
+    },
+    {
+      "id": "pay-he-b-1-einf-hrung-3-2026",
+      "label": "Einführung · Gemüse",
+      "amount": 550,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-he-2026-371e004baf376728",
+        "a-he-2026-5978491228b09633"
+      ],
+      "conditions": "Einführung in der ersten fünfjährigen Einführungsphase. Nur für die genannte Flächenkultur."
+    },
+    {
+      "id": "pay-he-b-1-einf-hrung-4-2026",
+      "label": "Einführung · Dauer- und Baumschulkulturen",
+      "amount": 1325,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-he-2026-371e004baf376728",
+        "a-he-2026-08c362e1023e84ef"
+      ],
+      "conditions": "Einführung in der ersten fünfjährigen Einführungsphase. Nur für die genannte Flächenkultur."
+    },
+    {
+      "id": "pay-he-b-1-beibehaltung-0-2026",
+      "label": "Beibehaltung · Ackerfläche",
+      "amount": 300,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-he-2026-41019c1bcc5a2201",
+        "a-he-2026-25e2875c684e0747"
+      ],
+      "conditions": "Beibehaltung. Nur für die genannte Flächenkultur."
+    },
+    {
+      "id": "pay-he-b-1-beibehaltung-1-2026",
+      "label": "Beibehaltung · Dauergrünland",
+      "amount": 200,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-he-2026-41019c1bcc5a2201",
+        "a-he-2026-f18fc8e818041f7b"
+      ],
+      "conditions": "Beibehaltung. Nur für die genannte Flächenkultur. Der ÖR-4-Satz ersetzt bei gleichzeitiger ÖR-4-Förderung den regulären Grünlandsatz."
+    },
+    {
+      "id": "pay-he-b-1-beibehaltung-2-2026",
+      "label": "Beibehaltung · Dauergrünland mit ÖR 4",
+      "amount": 150,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-he-2026-41019c1bcc5a2201",
+        "a-he-2026-fdada83c588a0269"
+      ],
+      "conditions": "Beibehaltung. Nur für die genannte Flächenkultur. Der ÖR-4-Satz ersetzt bei gleichzeitiger ÖR-4-Förderung den regulären Grünlandsatz."
+    },
+    {
+      "id": "pay-he-b-1-beibehaltung-3-2026",
+      "label": "Beibehaltung · Gemüse",
+      "amount": 500,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-he-2026-41019c1bcc5a2201",
+        "a-he-2026-5adb709754cb259f"
+      ],
+      "conditions": "Beibehaltung. Nur für die genannte Flächenkultur."
+    },
+    {
+      "id": "pay-he-b-1-beibehaltung-4-2026",
+      "label": "Beibehaltung · Dauer- und Baumschulkulturen",
+      "amount": 1000,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-he-2026-41019c1bcc5a2201",
+        "a-he-2026-d6a6e5da1cf0f218"
+      ],
+      "conditions": "Beibehaltung. Nur für die genannte Flächenkultur."
+    },
+    {
+      "id": "pay-he-b-1-transaction-2026",
+      "label": "Transaktionskostenzuschuss bis",
+      "amount": 40,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-he-2026-c014097cbf6f0b90"
+      ],
+      "conditions": "Betriebssitz Hessen; höchstens 600 Euro je Unternehmen und Jahr; begrenzt auf den genannten Zusatzaufwand."
+    },
+    {
+      "id": "pay-he-b-1-transaction-cap-2026",
+      "label": "Transaktionskostenzuschuss: Betriebsobergrenze",
+      "amount": 600,
+      "currency": "EUR",
+      "unit": "operation",
+      "basis": "holding",
+      "period": "year",
+      "kind": "cap",
+      "source_refs": [
+        "a-he-2026-c014097cbf6f0b90"
+      ],
+      "conditions": "Obergrenze des 40-Euro/ha-Zuschusses, keine zusätzliche zweite Prämie."
+    }
+  ],
+  "source_documents": [
+    "doc-supp-he-halm2-richtlinie-2025",
+    "doc-supp-he-halm2-uebersicht-2026",
+    "doc-supp-he-halm2-nutzcodes-2026",
+    "doc-supp-he-ga-2026"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Eurostat-Tierkategorien: keine belegte konkrete Tierförderung. B.1.3 nennt den Gesamtbetrieb; B.1.5a (RL phys.10) erlaubt Abweichungen für Bienenhaltung/Aquakultur, ohne diese zum Fördergegenstand zu machen. Dauerkulturen werden nicht pauschal auf eine CSP-Restklasse reduziert.",
+    "Erfasst ist die HALM-2-Richtlinie vom 02.06.2025 mit ausdrücklich zugeordneten Originalhinweisen zum Antragsstand 2026. Frühere Verpflichtungsfassungen werden nicht ersetzt. Individuelle Kulissen, Bescheide und Genehmigungen gelten nur, wenn ihre Bedingungen tatsächlich erfüllt sind; keine menschliche Freigabe behauptet."
+  ],
+  "requirement_ids": [
+    "req-he-b-1-organic-object-2026",
+    "req-he-b-1-arable-vegetable-2026",
+    "req-he-b-1-to-grassland-2026",
+    "req-he-b-1-permanent-definition-2026",
+    "req-he-b-1-orchard-meadow-2026",
+    "req-he-b-1-nurseries-2026",
+    "req-he-b-1-forest-exclusion-2026",
+    "req-he-b-1-non-payable-grassland-2026",
+    "req-he-b-1-whole-holding-2026",
+    "req-he-b-1-conversion-period-2026",
+    "req-he-b-1-control-contract-2026",
+    "req-he-b-1-control-certificate-2026",
+    "req-he-b-1-eco-no-deduction-2026",
+    "req-he-b-1-eco4-deduction-2026",
+    "req-he-b-1-eco-no-payment-2026",
+    "req-he-b-1-eco-commitment-2026",
+    "req-he-b-1-rates-einf-hrung-2026",
+    "req-he-b-1-rates-beibehaltung-2026",
+    "req-he-b-1-transaction-2026",
+    "req-he-b-1-bee-aquaculture-exception-2026",
+    "req-he-b-1-plot-switch-2026",
+    "req-he-a-1-common-edition-2026",
+    "req-he-a-1-common-application-2026",
+    "req-he-b-1-common-hessian-area-2026",
+    "req-he-b-1-common-five-years-2026",
+    "req-he-a-1-common-active-farmer-2026",
+    "req-he-b-1-common-large-company-2026",
+    "req-he-a-1-common-legal-overlap-2026",
+    "req-he-a-1-common-public-funding-cap-2026",
+    "req-he-b-1-common-conditionality-2026",
+    "req-he-a-1-common-controls-2026",
+    "req-he-a-1-common-retention-2026",
+    "req-he-b-1-common-application-october-2026",
+    "req-he-a-1-common-application-min-ab-2026",
+    "req-he-b-1-common-annual-payment-2026",
+    "req-he-b-1-common-committed-area-ninety-2026",
+    "req-he-b-1-common-missing-annual-payment-2026",
+    "req-he-a-1-common-force-majeure-2026",
+    "req-he-a-1-common-minimum-payment-ab-2026",
+    "req-he-a-1-common-backpayment-2026",
+    "req-he-b-1-common-combinations-2026",
+    "req-he-b-1-common-matrix-2026",
+    "req-he-b-1-common-nc-col-2-x-2026",
+    "req-he-b-1-common-nc-col-2-vf-2026",
+    "req-he-b-1-common-nc-col-3-x-2026",
+    "req-he-b-1-common-nc-col-3-vf-2026",
+    "req-he-b-1-common-nc-col-4-x-2026",
+    "req-he-b-1-common-nc-col-4-vf-2026",
+    "req-he-b-1-common-nc-col-5-b-2026",
+    "req-he-b-1-common-nc-col-5-vf-2026",
+    "req-he-b-1-common-nc-col-5-x-2026",
+    "req-he-b-1-common-nc-b1-maincrop-2026"
+  ],
+  "title_source_refs": [
+    "a-he-2026-695e7c4d7d66de86",
+    "a-he-2026-92302a7831291441"
+  ],
+  "code_source_refs": [
+    "a-he-2026-695e7c4d7d66de86",
+    "a-he-2026-92302a7831291441"
+  ],
+  "summary_source_refs": [
+    "a-he-2026-695e7c4d7d66de86",
+    "a-he-2026-92302a7831291441"
+  ],
+  "status": "recorded",
+  "record_scope": "measure"
+}

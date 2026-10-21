@@ -1,0 +1,84 @@
+{
+  "id": "he-2023-halm2-d-1-a-2026",
+  "version": "0.10",
+  "region": "HE",
+  "period_id": "p2023",
+  "edition": "HALM 2, Richtlinie 02.06.2025; Antragsstand 2026 (Überblick 10.08.2026)",
+  "program": "HALM 2",
+  "code": "D.1 A",
+  "title": "Grünlandextensivierung – Verzicht auf jegliche Düngung",
+  "family_id": "he-halm2-d-1-a",
+  "summary": "Grünlandextensivierung – Verzicht auf jegliche Düngung",
+  "payments": [
+    {
+      "id": "pay-he-d-1-a-annual-2026",
+      "label": "Jährliche Grünlandprämie",
+      "amount": 150,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "source_refs": [
+        "a-he-2026-b89b4477b461ee6a"
+      ],
+      "conditions": "Keine Zahlung während einer Kombination mit B.1 gemäß D.1.1f."
+    }
+  ],
+  "source_documents": [
+    "doc-supp-he-halm2-richtlinie-2025",
+    "doc-supp-he-halm2-nutzcodes-2026"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Eigene Düngungsvariante der Richtlinie 02.06.2025; gemeinsame Grünland-, PSM- und Nutzungsregeln stammen vom direkten Maßnahmen-Parent D.1.",
+    "Eurostat: RL S.17–19 belegt keine Tierart als Fördergegenstand; eine Beweidungsalternative und gegebenenfalls Festmistherkunft begründen keine Einzelartenzuordnung.",
+    "Erfasst ist die HALM-2-Richtlinie vom 02.06.2025 mit ausdrücklich zugeordneten Originalhinweisen zum Antragsstand 2026. Frühere Verpflichtungsfassungen werden nicht ersetzt. Individuelle Kulissen, Bescheide und Genehmigungen gelten nur, wenn ihre Bedingungen tatsächlich erfüllt sind; keine menschliche Freigabe behauptet."
+  ],
+  "requirement_ids": [
+    "req-he-d-1-a-fertiliser-2026",
+    "req-he-a-1-common-edition-2026",
+    "req-he-a-1-common-application-2026",
+    "req-he-b-1-common-hessian-area-2026",
+    "req-he-b-1-common-five-years-2026",
+    "req-he-a-1-common-active-farmer-2026",
+    "req-he-b-1-common-large-company-2026",
+    "req-he-a-1-common-legal-overlap-2026",
+    "req-he-a-1-common-public-funding-cap-2026",
+    "req-he-b-1-common-conditionality-2026",
+    "req-he-a-1-common-controls-2026",
+    "req-he-a-1-common-retention-2026",
+    "req-he-b-1-common-application-october-2026",
+    "req-he-c-1-common-application-min-cdh-2026",
+    "req-he-b-1-common-annual-payment-2026",
+    "req-he-c-3-2-common-same-parcels-2026",
+    "req-he-b-1-common-missing-annual-payment-2026",
+    "req-he-a-1-common-force-majeure-2026",
+    "req-he-c-1-common-minimum-payment-c-h-2026",
+    "req-he-a-1-common-backpayment-2026",
+    "req-he-c-1-e-common-fertiliser-definition-2026",
+    "req-he-b-1-common-combinations-2026",
+    "req-he-b-1-common-matrix-2026",
+    "req-he-d-1-common-nc-col-16-x-2026",
+    "req-he-d-1-funding-object-2026",
+    "req-he-d-1-combinations-2026",
+    "req-he-d-1-pesticides-2026",
+    "req-he-d-1-soil-water-2026",
+    "req-he-d-1-annual-use-2026",
+    "req-he-d-1-mulching-2026",
+    "req-he-d-1-records-fixed-area-2026",
+    "req-he-d-1-other-exceptions-2026",
+    "req-he-c-3-2-common-kulisse-context-2026"
+  ],
+  "title_source_refs": [
+    "a-he-2026-35e4dae5ad865b96"
+  ],
+  "code_source_refs": [
+    "a-he-2026-35e4dae5ad865b96"
+  ],
+  "summary_source_refs": [
+    "a-he-2026-35e4dae5ad865b96"
+  ],
+  "status": "recorded",
+  "record_scope": "measure"
+}

@@ -1,0 +1,119 @@
+{
+  "id": "he-2023-halm2-a-1-2026",
+  "version": "0.10",
+  "region": "HE",
+  "period_id": "p2023",
+  "edition": "HALM 2, Richtlinie 02.06.2025; Antragsstand 2026 (Überblick 10.08.2026)",
+  "program": "HALM 2",
+  "code": "A.1",
+  "title": "Erarbeitung von Konzepten",
+  "family_id": "he-halm2-a-1",
+  "summary": "Erarbeitung von Konzepten",
+  "payments": [
+    {
+      "id": "pay-he-a-1-rate-2026",
+      "label": "Regulärer Zuschuss bis",
+      "amount": 80,
+      "currency": "EUR",
+      "unit": "percent",
+      "basis": "cost",
+      "period": "once",
+      "kind": "cap",
+      "source_refs": [
+        "a-he-2026-6ef32031063c21bb"
+      ],
+      "conditions": "Bis zu 80 % förderfähiger Ausgaben; zugleich einmalige Obergrenze 90.000 Euro je Konzept."
+    },
+    {
+      "id": "pay-he-a-1-special-rate-2026",
+      "label": "Besondere Bedeutung: Zuschuss bis",
+      "amount": 100,
+      "currency": "EUR",
+      "unit": "percent",
+      "basis": "cost",
+      "period": "once",
+      "kind": "cap",
+      "source_refs": [
+        "a-he-2026-6ef32031063c21bb"
+      ],
+      "conditions": "Nur bei besonderer Bedeutung für Umwelt-, Natur- und Klimaschutz; keine automatische Vollfinanzierung."
+    },
+    {
+      "id": "pay-he-a-1-concept-cap-2026",
+      "label": "Höchstbetrag je Konzept",
+      "amount": 90000,
+      "currency": "EUR",
+      "unit": "operation",
+      "basis": "concept",
+      "period": "once",
+      "kind": "cap",
+      "source_refs": [
+        "a-he-2026-6ef32031063c21bb"
+      ],
+      "conditions": "Einmalige Obergrenze, keine zusätzliche Zahlung zum Prozentzuschuss."
+    },
+    {
+      "id": "pay-he-a-1-update-cap-2026",
+      "label": "Fortschreibung: Höchstbetrag",
+      "amount": 20000,
+      "currency": "EUR",
+      "unit": "operation",
+      "basis": "concept",
+      "period": "once",
+      "kind": "cap",
+      "source_refs": [
+        "a-he-2026-6ef32031063c21bb"
+      ],
+      "conditions": "Fortschreibung frühestens nach fünf Jahren; gesonderter Höchstzuschuss."
+    }
+  ],
+  "source_documents": [
+    "doc-supp-he-halm2-richtlinie-2025",
+    "doc-supp-he-halm2-uebersicht-2026"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "CAPRI, JRC-CSP und Eurostat-Tierkategorien: keine belegte konkrete Kultur- oder Nutztierklasse. RL phys.6–8 A.1 fördert Konzept-/Kooperationsleistungen; die thematische Erwähnung von Umwelt-, Natur- und Tierschutz belegt keine bestimmte landwirtschaftliche Produktion.",
+    "Erfasst ist die HALM-2-Richtlinie vom 02.06.2025 mit ausdrücklich zugeordneten Originalhinweisen zum Antragsstand 2026. Frühere Verpflichtungsfassungen werden nicht ersetzt. Individuelle Kulissen, Bescheide und Genehmigungen gelten nur, wenn ihre Bedingungen tatsächlich erfüllt sind; keine menschliche Freigabe behauptet."
+  ],
+  "requirement_ids": [
+    "req-he-a-1-concept-2026",
+    "req-he-a-1-exclusions-2026",
+    "req-he-a-1-recipients-2026",
+    "req-he-a-1-concept-scope-2026",
+    "req-he-a-1-concept-elements-2026",
+    "req-he-a-1-thematic-focus-2026",
+    "req-he-a-1-cooperation-2026",
+    "req-he-a-1-new-cooperation-2026",
+    "req-he-a-1-funding-2026",
+    "req-he-a-1-overview-duration-2026",
+    "req-he-a-1-common-edition-2026",
+    "req-he-a-1-common-application-2026",
+    "req-he-a-1-common-active-farmer-2026",
+    "req-he-a-1-common-sme-2026",
+    "req-he-a-1-common-legal-overlap-2026",
+    "req-he-a-1-common-public-funding-cap-2026",
+    "req-he-a-1-common-controls-2026",
+    "req-he-a-1-common-retention-2026",
+    "req-he-a-1-common-application-min-ab-2026",
+    "req-he-a-1-common-concept-sketch-2026",
+    "req-he-a-1-common-a-payment-proof-2026",
+    "req-he-a-1-common-force-majeure-2026",
+    "req-he-a-1-common-minimum-payment-ab-2026",
+    "req-he-a-1-common-backpayment-2026"
+  ],
+  "title_source_refs": [
+    "a-he-2026-2a4a29c77a631116",
+    "a-he-2026-c58cc0ab10779997"
+  ],
+  "code_source_refs": [
+    "a-he-2026-2a4a29c77a631116",
+    "a-he-2026-c58cc0ab10779997"
+  ],
+  "summary_source_refs": [
+    "a-he-2026-2a4a29c77a631116",
+    "a-he-2026-c58cc0ab10779997"
+  ],
+  "status": "recorded",
+  "record_scope": "measure"
+}

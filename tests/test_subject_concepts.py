@@ -102,6 +102,16 @@ class SubjectConceptTests(unittest.TestCase):
         self.assertNotIn('Geflügel', chicken['aliases'])
         self.assertEqual(chicken['parents'], [])
 
+    def test_electric_fence_voltage_is_a_numeric_dimension_with_its_own_unit(self):
+        data = self.vocabulary_data()
+        vocabulary = data['vocabularies']['filter_vocabulary']
+        units = {row['id']: row for row in vocabulary['units']}
+        dimensions = {row['id']: row for row in vocabulary['dimensions']}
+        self.assertEqual(dimensions['electric_voltage']['label'], 'Elektrische Spannung')
+        self.assertEqual(units['V']['aliases'], ['Volt'])
+        self.assertNotIn('V', units['count']['aliases'])
+        self.assertEqual(validate_subject_model(data), [])
+
     def test_parent_edges_are_explicit_directional_and_cycle_checked(self):
         data = self.vocabulary_data()
         rows = {x['id']: x for x in data['vocabularies']['subject_model']['materials']}

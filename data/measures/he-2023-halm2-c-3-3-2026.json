@@ -1,0 +1,88 @@
+{
+  "id": "he-2023-halm2-c-3-3-2026",
+  "version": "0.10",
+  "region": "HE",
+  "period_id": "p2023",
+  "edition": "HALM 2, Richtlinie 02.06.2025; Antragsstand 2026 (Überblick 10.08.2026)",
+  "program": "HALM 2",
+  "code": "C.3.3",
+  "title": "Erosionsschutzstreifen",
+  "family_id": "he-halm2-c-3-3",
+  "summary": "Erosionsschutzstreifen",
+  "payments": [
+    {
+      "id": "pay-he-c-3-3-base-2026",
+      "label": "Erosionsschutzstreifen",
+      "amount": 700,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "source_refs": [
+        "a-he-2026-8f41d0f3de885a2b"
+      ]
+    }
+  ],
+  "source_documents": [
+    "doc-supp-he-halm2-richtlinie-2025",
+    "doc-supp-he-halm2-kulturarten-2026",
+    "doc-supp-he-halm2-nutzcodes-2026"
+  ],
+  "extraction_status": "structured",
+  "quality_notes": [
+    "Erfasst ist die eigene Maßnahmenfassung der HALM-2-Richtlinie vom 02.06.2025, keine Übertragung von Pflichten älterer Zuwendungsanträge. Die maßgeblichen Nutzcodes werden mit der eigenen Antragsfassung 2026 verbunden.",
+    "Eurostat-Tierkategorien: geprüfter Negativbefund anhand RL 02.06.2025, physische Seiten 13–14. Arten der Feldflur, Bienen und andere Wildtiere sind gegebenenfalls Naturschutznutznießer; die Auflagen belegen keine Nutztierhaltung. Arten in Saatmischungen sind Pflanzenoptionen, keine Tierarten.",
+    "Quellenabweichung zur Lage: Die Übersicht Stand 10.08.2026, physisch S.9, nennt quer zur Hangneigung bzw. zur Hauptwindrichtung. Die maßgebliche RL 02.06.2025, physisch S.14, C.3.3.3.e, nennt quer zur Hangneigung oder in den Tiefenlinien. Die strukturierte Anforderung folgt der Richtlinie; die Übersicht ersetzt deren genaue räumliche Alternativen nicht.",
+    "Erfasst ist die HALM-2-Richtlinie vom 02.06.2025 mit ausdrücklich zugeordneten Originalhinweisen zum Antragsstand 2026. Frühere Verpflichtungsfassungen werden nicht ersetzt. Individuelle Kulissen, Bescheide und Genehmigungen gelten nur, wenn ihre Bedingungen tatsächlich erfüllt sind; keine menschliche Freigabe behauptet."
+  ],
+  "requirement_ids": [
+    "req-he-c-3-3-object-2026",
+    "req-he-c-3-3-dimensions-2026",
+    "req-he-c-3-3-inputs-2026",
+    "req-he-c-3-3-seed-2026",
+    "req-he-c-3-3-placement-2026",
+    "req-he-c-3-3-sward-and-storage-2026",
+    "req-he-c-3-3-biomass-2026",
+    "req-he-c-3-3-annex6c-2026",
+    "req-he-a-1-common-edition-2026",
+    "req-he-a-1-common-application-2026",
+    "req-he-b-1-common-hessian-area-2026",
+    "req-he-b-1-common-five-years-2026",
+    "req-he-a-1-common-active-farmer-2026",
+    "req-he-a-1-common-sme-2026",
+    "req-he-a-1-common-legal-overlap-2026",
+    "req-he-a-1-common-public-funding-cap-2026",
+    "req-he-b-1-common-conditionality-2026",
+    "req-he-a-1-common-controls-2026",
+    "req-he-a-1-common-retention-2026",
+    "req-he-b-1-common-application-october-2026",
+    "req-he-c-1-common-application-min-cdh-2026",
+    "req-he-b-1-common-annual-payment-2026",
+    "req-he-c-3-2-common-same-parcels-2026",
+    "req-he-b-1-common-missing-annual-payment-2026",
+    "req-he-a-1-common-force-majeure-2026",
+    "req-he-c-1-common-minimum-payment-c-h-2026",
+    "req-he-a-1-common-backpayment-2026",
+    "req-he-c-1-e-common-fertiliser-definition-2026",
+    "req-he-c-3-2-common-psm-definition-2026",
+    "req-he-b-1-common-combinations-2026",
+    "req-he-b-1-common-matrix-2026",
+    "req-he-c-3-3-common-nc-col-13-x-2026",
+    "req-he-c-3-2-common-kulisse-context-2026"
+  ],
+  "title_source_refs": [
+    "a-he-2026-285482c62671124f",
+    "a-he-2026-0c450e19632f1ee0"
+  ],
+  "code_source_refs": [
+    "a-he-2026-285482c62671124f",
+    "a-he-2026-0c450e19632f1ee0"
+  ],
+  "summary_source_refs": [
+    "a-he-2026-285482c62671124f",
+    "a-he-2026-0c450e19632f1ee0"
+  ],
+  "status": "recorded",
+  "record_scope": "measure"
+}
