@@ -157,6 +157,7 @@ UNITS = {
     't/ha': 't/ha', 'm3': 'm³', 'l': 'Liter', 'tree/ha': 'Bäume/ha',
     'head/ha': 'Tiere/ha', 'head/100m2': 'Tiere/100 m²', 'kg': 'kg', 't': 't',
     'kg/rgv': 'kg/RGV', 'g/m2': 'g/m²', 'kg/m3': 'kg/m³',
+    'mg/kg': 'mg/kg',
     'cut': 'Schnitte', 'event': 'Vorgänge', 'working_day': 'Arbeitstage',
     'EUR': '€', 'EMZ': 'Ertragsmesszahl (EMZ)', 'factor': 'Faktor',
     'period': 'Perioden', 'summer': 'Sommer', 'crop_species': 'Kulturarten',
@@ -199,12 +200,25 @@ UNIT_ALIASES = {
 }
 
 
+# NiB-AUM 2021 preserves quantity denominators and ordinal commitment years.
+FILTER_TERM_METADATA = {}
+UNITS['EUR/gv/year'] = '€/GVE/Jahr'
+FILTER_TERM_METADATA[('units', 'EUR/gv/year')] = {'definition': 'Jährlicher Fördersatz für die nachgewiesene Wirtschaftsdüngermenge entsprechend einer Standard-Großvieheinheit.', 'scope_note': 'Der BV2-Satz bezieht sich auf ein Güllemengenäquivalent; keine Zahlung allein für den Tierbestand.'}
+UNITS['m3/year'] = 'm³/Jahr'
+FILTER_TERM_METADATA[('units', 'm3/year')] = {'definition': 'Volumen innerhalb eines Jahres.', 'scope_note': 'Jährliche Ausbringungs- oder Erzeugungsmenge; nicht automatisch Hektarbezug.'}
+UNITS['gv/head'] = 'GVE/Tier'
+FILTER_TERM_METADATA[('units', 'gv/head')] = {'definition': 'Umrechnungsfaktor einer in der Quelle abgegrenzten Tiergruppe in Großvieheinheiten je Tier.', 'scope_note': 'Berechnungsfaktor, weder Bestandsgröße noch Tierhaltungspflicht.'}
+UNITS['m3/gv/year'] = 'm³/GVE/Jahr'
+FILTER_TERM_METADATA[('units', 'm3/gv/year')] = {'definition': 'Jährlicher Standard-Wirtschaftsdüngeranfall in Kubikmetern je Großvieheinheit.', 'scope_note': 'Der Standardanfall bleibt von GVE je Tier und tatsächlich ausgebrachter Menge getrennt.'}
+DIMENSIONS['commitment_year'] = 'Verpflichtungsjahr'
+FILTER_TERM_METADATA[('dimensions', 'commitment_year')] = {'definition': 'Ordinale Nummer eines Jahres innerhalb der Verpflichtung oder ihrer Umstellungsphase.', 'scope_note': 'Keine Dauer und kein Kalenderjahr; zum Beispiel Umstellungsjahre 1–2 oder 3–5.'}
+
 def filter_vocabulary():
     return {
-        'dimensions': [{'id': key, 'label': label, 'aliases': DIMENSION_ALIASES.get(key, [])}
+        'dimensions': [{'id': key, 'label': label, 'aliases': DIMENSION_ALIASES.get(key, []), **FILTER_TERM_METADATA.get(('dimensions', key), {})}
                        for key, label in DIMENSIONS.items()],
         'animals': ANIMALS,
-        'units': [{'id': key, 'label': label, 'aliases': UNIT_ALIASES.get(key, [])}
+        'units': [{'id': key, 'label': label, 'aliases': UNIT_ALIASES.get(key, []), **FILTER_TERM_METADATA.get(('units', key), {})}
                   for key, label in UNITS.items()],
     }
 
@@ -678,6 +692,33 @@ METHODS['slurry_injection'] = 'Gülleinjektion'
 METHOD_DEFINITIONS['slurry_injection'] = 'Direkte Einarbeitung oder Einleitung von Gülle in den Boden; Einbringungstiefe und Gerätevorgaben bleiben quellengebunden.'
 SCOPE_NOTES[('methods', 'slurry_injection')] = 'Verfahren der Gülleausbringung; die Herkunft des Betriebsmittels begründet keine Tierhaltung. Technische Grenzen, zulässige Geräte und Nachweise bleiben am Quellenfakt. Beleg: NAU/BAU 2010, Anlage 6, physische Seiten 40–41.'
 ALIASES.setdefault('methods', {})['slurry_injection'] = ['Injektionsverfahren']
+
+# NiB-AUM 2021: source-defined methods and actions; conditions remain on facts.
+METHODS['cultan_injection'] = 'Cultanverfahren'
+METHOD_DEFINITIONS['cultan_injection'] = 'Unterfußdüngung mittels Ammoniumdüngerinjektion, bei der Dünger als Depot im Boden abgelegt wird.'
+SCOPE_NOTES[('methods', 'cultan_injection')] = 'Verfahren zur mineralischen Stickstoffdüngung nach der konkret belegten Richtlinienfassung; keine gewöhnliche Oberflächendüngung, Gülleinjektion oder automatische Aussage über Injektionstiefe.'
+ALIASES.setdefault('methods', {})['cultan_injection'] = ['CULTAN']
+METHODS['mobile_fence_daily'] = 'Täglich versetzter mobiler Weidezaun'
+METHOD_DEFINITIONS['mobile_fence_daily'] = 'Beweidung unter Einsatz mobiler Weidezäune, deren Standort täglich umgesetzt wird.'
+SCOPE_NOTES[('methods', 'mobile_fence_daily')] = 'Bedingte Bewirtschaftungsalternative; belegt keine Tierart und keine vorgeschriebene Beweidung.'
+ALIASES.setdefault('methods', {})['mobile_fence_daily'] = ['Täglich umgesetzte mobile Weidezäune']
+METHODS['intensive_portion_grazing'] = 'Intensive Portionsweide'
+METHOD_DEFINITIONS['intensive_portion_grazing'] = 'Intensiv genutzte Standweide mit so hoher Weideintensität, dass mindestens einmal täglich eine neue Futterfläche zugeteilt werden muss; historische NiB-AUM-Anlage 13.'
+SCOPE_NOTES[('methods', 'intensive_portion_grazing')] = 'Die Definition beschreibt die Methode. Ob sie erlaubt oder untersagt ist, bestimmt die einzelne Quellenauflage. Keine automatische Tierart- oder Besatzzuordnung.'
+METHODS['starter_fertilisation'] = 'Startdüngung'
+METHOD_DEFINITIONS['starter_fertilisation'] = 'Zur Etablierung des Pflanzenbestandes zugelassene Startdüngung ohne hieraus abgeleitete konkrete Menge oder Nährstoffart.'
+SCOPE_NOTES[('methods', 'starter_fertilisation')] = 'Ausnahme von einem Düngeverzicht nur im belegten Umfang; strengere Fristen oder Kulturbedingungen bleiben an der Einzelregel.'
+ACTIONS['terminate_crop_stand'] = 'Pflanzenbestand aktiv beseitigen'
+ACTION_DEFINITIONS['terminate_crop_stand'] = 'Einen stehenden Pflanzenbestand durch Umbruch oder andere aktive Verfahren beenden.'
+SCOPE_NOTES[('actions', 'terminate_crop_stand')] = 'Oberbegriff für die quellenbelegte Beseitigung; legt weder Bodenbearbeitung noch chemische Verfahren fest. Gesonderte Methodenverbote und Termine bleiben an der Einzelregel.'
+ALIASES.setdefault('actions', {})['terminate_crop_stand'] = ['Aufwuchs aktiv beseitigen']
+ACTIONS['drive_on_land'] = 'Fläche befahren'
+ACTION_DEFINITIONS['drive_on_land'] = 'Eine landwirtschaftliche Fläche mit Fahrzeugen oder Maschinen befahren.'
+SCOPE_NOTES[('actions', 'drive_on_land')] = 'Modalität, Zeitraum und Teilflächenbezug stehen an der Quellenauflage; kein Verbot des Betretens zu Fuß.'
+ACTIONS['destroy_stubbles'] = 'Stoppeln zerstören'
+ACTION_DEFINITIONS['destroy_stubbles'] = 'Nach der Ernte verbliebene Pflanzenstoppeln durch eine geeignete Maßnahme zerstören.'
+SCOPE_NOTES[('actions', 'destroy_stubbles')] = 'Die Zerstörung verlangt weder Abtransport noch Bodenbearbeitung. Verfahrensbeispiele und ein ausdrücklich geregelter Bodenbearbeitungsverzicht bleiben an der Einzelregel.'
+ALIASES.setdefault('actions', {})['destroy_stubbles'] = ['Maisstoppeln zerstören']
 
 ROLE_GROUPS = {
     'topic': 'topics', 'action': 'actions', 'object': 'objects', 'property': 'properties',

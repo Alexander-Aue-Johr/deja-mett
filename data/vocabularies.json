@@ -12507,6 +12507,40 @@
         "aliases": [],
         "hidden_aliases": [],
         "parents": []
+      },
+      {
+        "id": "terminate_crop_stand",
+        "role": "action",
+        "label": "Pflanzenbestand aktiv beseitigen",
+        "definition": "Einen stehenden Pflanzenbestand durch Umbruch oder andere aktive Verfahren beenden.",
+        "scope_note": "Oberbegriff für die quellenbelegte Beseitigung; legt weder Bodenbearbeitung noch chemische Verfahren fest. Gesonderte Methodenverbote und Termine bleiben an der Einzelregel.",
+        "aliases": [
+          "Aufwuchs aktiv beseitigen"
+        ],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "destroy_stubbles",
+        "role": "action",
+        "label": "Stoppeln zerstören",
+        "definition": "Nach der Ernte verbliebene Pflanzenstoppeln durch eine geeignete Maßnahme zerstören.",
+        "scope_note": "Die Zerstörung verlangt weder Abtransport noch Bodenbearbeitung. Verfahrensbeispiele und ein ausdrücklich geregelter Bodenbearbeitungsverzicht bleiben an der Einzelregel.",
+        "aliases": [
+          "Maisstoppeln zerstören"
+        ],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "drive_on_land",
+        "role": "action",
+        "label": "Fläche befahren",
+        "definition": "Eine landwirtschaftliche Fläche mit Fahrzeugen oder Maschinen befahren.",
+        "scope_note": "Modalität, Zeitraum und Teilflächenbezug stehen an der Quellenauflage; kein Verbot des Betretens zu Fuß.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       }
     ],
     "objects": [
@@ -13679,6 +13713,50 @@
         ],
         "hidden_aliases": [],
         "parents": []
+      },
+      {
+        "id": "cultan_injection",
+        "role": "method",
+        "label": "Cultanverfahren",
+        "definition": "Unterfußdüngung mittels Ammoniumdüngerinjektion, bei der Dünger als Depot im Boden abgelegt wird.",
+        "scope_note": "Verfahren zur mineralischen Stickstoffdüngung nach der konkret belegten Richtlinienfassung; keine gewöhnliche Oberflächendüngung, Gülleinjektion oder automatische Aussage über Injektionstiefe.",
+        "aliases": [
+          "CULTAN"
+        ],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "mobile_fence_daily",
+        "role": "method",
+        "label": "Täglich versetzter mobiler Weidezaun",
+        "definition": "Beweidung unter Einsatz mobiler Weidezäune, deren Standort täglich umgesetzt wird.",
+        "scope_note": "Bedingte Bewirtschaftungsalternative; belegt keine Tierart und keine vorgeschriebene Beweidung.",
+        "aliases": [
+          "Täglich umgesetzte mobile Weidezäune"
+        ],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "starter_fertilisation",
+        "role": "method",
+        "label": "Startdüngung",
+        "definition": "Zur Etablierung des Pflanzenbestandes zugelassene Startdüngung ohne hieraus abgeleitete konkrete Menge oder Nährstoffart.",
+        "scope_note": "Ausnahme von einem Düngeverzicht nur im belegten Umfang; strengere Fristen oder Kulturbedingungen bleiben an der Einzelregel.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "intensive_portion_grazing",
+        "role": "method",
+        "label": "Intensive Portionsweide",
+        "definition": "Intensiv genutzte Standweide mit so hoher Weideintensität, dass mindestens einmal täglich eine neue Futterfläche zugeteilt werden muss; historische NiB-AUM-Anlage 13.",
+        "scope_note": "Die Definition beschreibt die Methode. Ob sie erlaubt oder untersagt ist, bestimmt die einzelne Quellenauflage. Keine automatische Tierart- oder Besatzzuordnung.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       }
     ],
     "events": [
@@ -14438,6 +14516,13 @@
         "id": "agricultural_comparative_value",
         "label": "Landwirtschaftliche Vergleichszahl (LVZ)",
         "aliases": []
+      },
+      {
+        "id": "commitment_year",
+        "label": "Verpflichtungsjahr",
+        "aliases": [],
+        "definition": "Ordinale Nummer eines Jahres innerhalb der Verpflichtung oder ihrer Umstellungsphase.",
+        "scope_note": "Keine Dauer und kein Kalenderjahr; zum Beispiel Umstellungsjahre 1–2 oder 3–5."
       }
     ],
     "animals": [
@@ -15054,6 +15139,39 @@
       {
         "id": "calendar_week",
         "label": "Kalenderwoche",
+        "aliases": []
+      },
+      {
+        "id": "EUR/gv/year",
+        "label": "€/GVE/Jahr",
+        "aliases": [],
+        "definition": "Jährlicher Fördersatz für die nachgewiesene Wirtschaftsdüngermenge entsprechend einer Standard-Großvieheinheit.",
+        "scope_note": "Der BV2-Satz bezieht sich auf ein Güllemengenäquivalent; keine Zahlung allein für den Tierbestand."
+      },
+      {
+        "id": "m3/year",
+        "label": "m³/Jahr",
+        "aliases": [],
+        "definition": "Volumen innerhalb eines Jahres.",
+        "scope_note": "Jährliche Ausbringungs- oder Erzeugungsmenge; nicht automatisch Hektarbezug."
+      },
+      {
+        "id": "gv/head",
+        "label": "GVE/Tier",
+        "aliases": [],
+        "definition": "Umrechnungsfaktor einer in der Quelle abgegrenzten Tiergruppe in Großvieheinheiten je Tier.",
+        "scope_note": "Berechnungsfaktor, weder Bestandsgröße noch Tierhaltungspflicht."
+      },
+      {
+        "id": "m3/gv/year",
+        "label": "m³/GVE/Jahr",
+        "aliases": [],
+        "definition": "Jährlicher Standard-Wirtschaftsdüngeranfall in Kubikmetern je Großvieheinheit.",
+        "scope_note": "Der Standardanfall bleibt von GVE je Tier und tatsächlich ausgebrachter Menge getrennt."
+      },
+      {
+        "id": "mg/kg",
+        "label": "mg/kg",
         "aliases": []
       }
     ]

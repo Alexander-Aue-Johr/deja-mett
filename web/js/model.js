@@ -25,14 +25,15 @@ Object.assign(DIMENSIONS, {agricultural_comparative_value:'Landwirtschaftliche V
 Object.assign(DIMENSIONS, {calendar_year:'Kalenderjahr eines Vorgangs', administrative_publication:'Veröffentlichung von Förderangaben', width_ratio:'Breitenverhältnis', area_share:'Flächenanteil', density:'Dichte / Aufwand je Fläche', grant_amount:'Zuwendungsbetrag', livestock_units:'Großvieheinheiten', machine_capability:'Technische Eignung der Maschine', manure_equivalent_density:'Wirtschaftsdünger je Fläche', manure_reference_stocking:'Tierbesatz als Bezug für Wirtschaftsdünger', mass_per_area:'Menge je Fläche', organism_density:'Nützlinge je Fläche', payment_threshold:'Zahlungsgrenze', quantity:'Menge', species_growth_capability:'Wuchseigenschaft der Art', tree_density:'Baumdichte', employee_count:'Beschäftigtenzahl', feed_composition:'Futterzusammensetzung', fertilizer_composition:'Düngemittelzusammensetzung', money:'Geldbetrag', nutrient_application:'Nährstoffausbringung', payment_discrepancy:'Abweichung beim Zahlungsbetrag', payment_rate:'Fördersatz', payment_reduction:'Kürzung der Zahlung', slope:'Hangneigung'});
 export const ANIMALS = { sheep:'Schaf', goat:'Ziege', cattle:'Rind', cow:'Kuh', horse:'Pferd', pony:'Pony', pig:'Schwein', chicken:'Huhn', poultry:'Geflügel', goose:'Gans', duck:'Ente', turkey:'Pute', deer:'Wild / Gehegewild', donkey:'Esel', buffalo:'Wasserbüffel', bee:'Biene', fish:'Fisch', carp:'Karpfen', tench:'Schleie', water_buffalo:'Wasserbüffel', camel:'Kamelartige',camelid:'Kamelartige',camelids:'Kamelartige',ewe:'Mutterschaf',mother_goat:'Mutterziege' };
 export const REL_LABELS = { combinable:'Kombinierbar', incompatible:'Nicht kombinierbar', extends:'Ergänzung', modifies:'Anpassung', requires:'Voraussetzung', same_measure:'Weitere Förderperiode', successor:'Nachfolgende Maßnahme' };
+export function relationLabel(relation) { return relation.type==='incompatible'&&relation.conditional?'Bedingter Ausschluss':REL_LABELS[relation.type]||relation.type; }
 export function norm(value='') { return String(value).normalize('NFKD').replace(/[\u0300-\u036f\u00ad]/g,'').replace(/ß/g,'ss').toLowerCase().replace(/\s+/g,' ').trim(); }
 export function num(value) { if (value === '' || value == null) return null; const n = Number(String(value).replace(',','.')); return Number.isFinite(n) ? n : null; }
 export function escapeHTML(value) { return String(value ?? '').replace(/[&<>"']/g, x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x])); }
 export function displayDate(value) { if (!value) return ''; const p=String(value).split('-'); return p.length===2?`${p[1]}.${p[0]}.`:p.length===3?`${p[2]}.${p[1]}.${p[0]}`:String(value); }
-export function paymentText(p) { if(p.amount==null) return p.amount_max!=null?'Bis zu '+DE.format(p.amount_max)+' € / '+(UNIT_LABELS[p.unit]||p.unit)+(p.period==='year'?' / Jahr':'')+(p.kind==='cap'?'':' · Einzelfallbetrag'):p.display_text || 'Betrag nicht beziffert'; const range=p.amount_max!=null && p.amount_max!==p.amount?`–${DE.format(p.amount_max)}`:''; if(p.unit==='percent'||p.unit==='cost') return `${DE.format(p.amount)}${range} % der förderfähigen Kosten`; return `${DE.format(p.amount)}${range} € / ${UNIT_LABELS[p.unit]||p.unit||'Einheit'}${p.period==='year'?' / Jahr':p.period==='once'?' · einmalig':''}`; }
-export function isPayable(p) { return !['cap','deduction','reduction'].includes(p.kind) && p.amount!=null; }
-export function mainPayments(measure) { const main=measure.payments.filter(p=>isPayable(p)&&p.kind!=='addon');return main.length?main:measure.payments.filter(isPayable); }
-export function paymentSummary(measure) { const pay=mainPayments(measure); if(!pay.length) {const caps=measure.payments.filter(p=>p.kind==='cap'&&p.amount!=null);return caps.length?caps.map(p=>'Höchstbetrag: '+paymentText(p)):'Prämie siehe Details';} const groups=new Map(); for(const p of pay) { const k=p.unit+'|'+p.period; if(!groups.has(k))groups.set(k,[]); groups.get(k).push(p); } return [...groups.values()].map(g=>paymentText({...g[0],amount:Math.min(...g.map(p=>p.amount)),amount_max:Math.max(...g.map(p=>p.amount_max??p.amount))})); }
+export function paymentText(p) { if(p.amount==null) return p.amount_max!=null?'Bis zu '+DE.format(p.amount_max)+' € / '+(UNIT_LABELS[p.unit]||p.unit)+(p.period==='year'?' / Jahr':'')+(p.kind==='cap'?'':' · Einzelfallbetrag'):p.display_text || (p.kind==='calculated'?'Förderbetrag nach individueller Berechnung':'Betrag nicht beziffert'); const range=p.amount_max!=null && p.amount_max!==p.amount?`–${DE.format(p.amount_max)}`:''; if(p.unit==='percent'||p.unit==='cost') return `${DE.format(p.amount)}${range} % der förderfähigen Kosten`; return `${DE.format(p.amount)}${range} € / ${UNIT_LABELS[p.unit]||p.unit||'Einheit'}${p.period==='year'?' / Jahr':p.period==='once'?' · einmalig':''}`; }
+export function isPayable(p) { return !['cap','deduction','reduction','calculation_coefficient'].includes(p.kind) && p.amount!=null; }
+export function mainPayments(measure) { const main=measure.payments.filter(p=>isPayable(p)&&p.kind!=='addon');return main.length||measure.payments.some(p=>p.kind==='calculated')?main:measure.payments.filter(isPayable); }
+export function paymentSummary(measure) { const pay=mainPayments(measure); if(!pay.length) {if(measure.payments.some(p=>p.kind==='calculated'))return ['Förderbetrag nach Berechnung'];const caps=measure.payments.filter(p=>p.kind==='cap'&&p.amount!=null);return caps.length?caps.map(p=>'Höchstbetrag: '+paymentText(p)):'Prämie siehe Details';} const groups=new Map(); for(const p of pay) { const k=p.unit+'|'+p.period; if(!groups.has(k))groups.set(k,[]); groups.get(k).push(p); } return [...groups.values()].map(g=>paymentText({...g[0],amount:Math.min(...g.map(p=>p.amount)),amount_max:Math.max(...g.map(p=>p.amount_max??p.amount))})); }
 export function constraintText(c) {
  const year=c.dimension==='calendar_year',date=c.dimension==='date';
  const ops=year?{gte:'ab',gt:'nach',lte:'bis einschließlich',lt:'vor',eq:'im Jahr',between:'zwischen'}:{gte:'mindestens',gt:'mehr als',lte:'höchstens',lt:'weniger als',eq:'genau',between:'zwischen'};
@@ -146,14 +147,35 @@ export function relationCategory(catalogue,currentId,ownerId) {
  if(rs.some(r=>r.type==='combinable')&&!rs.some(r=>r.type==='incompatible'))return 'compatible';
  return 'other';
 }
+/** A conditional exclusion is not an unconditional refusal or a permission. */
+export function pairState(relations) {
+ if(!relations.length)return 'unknown';
+ const documented=relations.filter(r=>r.status==='documented');
+ const yes=documented.some(r=>['combinable','extends','modifies','requires'].includes(r.type));
+ const exclusions=documented.filter(r=>r.type==='incompatible');
+ if(yes&&exclusions.length)return 'conditional';
+ if(exclusions.length)return exclusions.some(r=>!r.conditional)?'no':'conditional';
+ if(yes){
+  if(relations.some(r=>r.status!=='documented'||r.conditional||r.conflict||['deduction','max','higher_only','only_higher','not_determined'].includes(r.combination?.mode)))return 'conditional';
+  return 'yes';
+ }
+ return relations.some(r=>r.status!=='documented')?'conditional':'unknown';
+}
 /** Never infer a legal total solely from a compatible pair. */
 export function calculateCombination(relation, pa, pb) {
- if(relation.type==='incompatible')return {kind:'blocked',label:'Auf dieser Bezugsfläche ausgeschlossen'};
+ if(relation.type==='incompatible'){
+  if(relation.conditional){
+   const condition=relation.combination?.note||relation.description||'';
+   return {kind:'conditional',label:condition?'Bedingter Ausschluss: '+condition:'Bedingter Ausschluss – Quellenbedingung prüfen',condition};
+  }
+  return {kind:'blocked',label:'Auf dieser Bezugsfläche ausgeschlossen'};
+ }
  const c=relation.combination;
  if(relation.status!=='documented')return {kind:'unknown',label:'Noch nicht bestätigte Paarregel – keine gesicherte Gesamtprämie'};
  if(!c || c.mode==='not_determined')return {kind:'unknown',label:'Gesamtprämie in der Quelle nicht beziffert'};
  if(c.mode==='explicit_total' && c.total!=null && relation.status==='documented')return {kind:'value',amount:c.total,unit:c.unit,period:c.period,label:paymentText({amount:c.total,unit:c.unit,period:c.period})};
  if(!pa||!pb||pa.amount==null||pb.amount==null)return {kind:'unknown',label:'Zwei bezifferte Varianten auswählen'};
+ if(!isPayable(pa)||!isPayable(pb))return {kind:'unknown',label:'Berechnungskoeffizienten, Grenzen und Abzüge sind keine addierbaren Förderbeträge'};
  if(pa.unit!==pb.unit||pa.period!==pb.period||pa.currency!==pb.currency)return {kind:'unknown',label:'Unterschiedliche Prämienbasen – kein addierbarer Gesamtbetrag'};
  if(pa.amount_max!=null&&pa.amount_max!==pa.amount||pb.amount_max!=null&&pb.amount_max!==pb.amount)return {kind:'unknown',label:'Betragsspanne – kein eindeutiger Gesamtbetrag'};
  if(c.payment_ids && (!c.payment_ids.includes(pa.id)||!c.payment_ids.includes(pb.id)))return {kind:'unknown',label:'Diese Varianten sind durch die Kombinationsregel nicht gedeckt'};

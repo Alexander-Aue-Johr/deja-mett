@@ -31,6 +31,12 @@ der jeweiligen Maßnahme. Gemeinsame Dokumente mit Bremen und Hamburg erzeugen
 keine zusätzlichen Landesbestände.
 [Niedersachsen: AUKM 2026](docs/NIEDERSACHSEN_AUKM_2026.md).
 
+Die historische **NiB-AUM-Fassung vom 01.03.2021** ist mit ihrem vollständigen
+Dokumentinventar BV, AL, BS, GL, BB und NG erschlossen: 43 Einträge einschließlich
+der sieben Sammelgruppen. Die Anlagen werden in ihrer zeitlich passenden
+Fassung zugeordnet; individuelle Pläne und Entscheidungen bleiben als solche
+offen. [NiB-AUM 2021: Quellen und Umfang](docs/NI_NIB_AUM_2021.md).
+
 Sachsen ist mit **FRL AUK/2023, Quellenstand 2026** ergänzt: 44 Datensätze
 für 18 AL-, 18 GL- und sieben GLB-Codes sowie EA_PSM. Verpflichtungsbeginn,
 Auszahlungsjahr, verkürzte Laufzeiten und der geschlossene GLB-Neueinstieg

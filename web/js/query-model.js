@@ -304,7 +304,7 @@ function blockWhere(g, bind, selectedRegion = '') {
     const target = bind.add(g.laterPeriod), identity = g.matchBy === 'code' ? 'later.code = m.code AND later.program = m.program' : 'later.family_id = m.family_id';
     const present = g.matchBy === 'code' ? "m.code <> ''" : "m.family_id IS NOT NULL AND m.family_id <> ''";
     const sameScope = selectedRegion ? regionWhere('later', bind.add(selectedRegion)) : `(later.region = m.region OR EXISTS (SELECT 1 FROM measure_regions old_scope JOIN measure_regions later_scope ON later_scope.region = old_scope.region WHERE old_scope.measure_id = m.id AND later_scope.measure_id = later.id))`;
-    return `(${present}\n    AND p.start_year < (SELECT start_year FROM periods WHERE id = ${target})\n    AND NOT EXISTS (SELECT 1 FROM measures later WHERE ${sameScope} AND ${identity}\n      AND later.period_id = ${target} AND later.status NOT IN ('placeholder', 'external'))) `;
+    return `(${present}\n    AND p.start_year < (SELECT start_year FROM periods WHERE id = ${target})\n    AND NOT EXISTS (SELECT 1 FROM measures later WHERE ${sameScope} AND ${identity}\n      AND later.period_id = ${target} AND COALESCE(later.status, '') NOT IN ('placeholder', 'external'))) `;
   }
   throw new QueryValidationError(['Unbekannter Baustein.']);
 }
@@ -350,7 +350,8 @@ export function compileQuery(input, facets) {
   facets = facets?.facets || facets;
   const state = normalizeQueryState(input, facets), bind = binder();
   if (!facets) validateState(state);
-  const where = ["m.status NOT IN ('placeholder', 'external')"];
+  // Match the catalogue's live scope: only explicit excluded statuses disappear.
+  const where = ["COALESCE(m.status, '') NOT IN ('placeholder', 'external')"];
   if (state.region) where.push(regionWhere('m', bind.add(state.region)));
   if (state.period) where.push('m.period_id = ' + bind.add(state.period));
   if (state.program) where.push('m.program = ' + bind.add(state.program));
@@ -445,7 +446,7 @@ FROM measures m
 JOIN measure_regions mr ON mr.measure_id = m.id
 JOIN regions r ON r.id = mr.region
 JOIN periods p ON p.id = m.period_id
-WHERE m.status NOT IN ('placeholder', 'external')
+WHERE COALESCE(m.status, '') NOT IN ('placeholder', 'external')
 GROUP BY r.id, p.id
 ORDER BY r.name, p.start_year`},
   {id: 'count-fertilisation-ban', label: 'Düngungsverbote im Periodenvergleich', description: 'Jede Maßnahmenfassung wird nur einmal gezählt, auch bei mehreren passenden Auflagen.', sql: `SELECT r.name AS bundesland, p.label AS foerderperiode,
@@ -454,7 +455,7 @@ FROM measures m
 JOIN measure_regions mr ON mr.measure_id = m.id
 JOIN regions r ON r.id = mr.region
 JOIN periods p ON p.id = m.period_id
-WHERE m.status NOT IN ('placeholder', 'external')
+WHERE COALESCE(m.status, '') NOT IN ('placeholder', 'external')
   AND EXISTS (
     SELECT 1 FROM measure_facts mf
     JOIN facts f ON f.requirement_id = mf.requirement_id AND f.id = mf.fact_id

@@ -1,0 +1,167 @@
+{
+  "id": "ni-2014-nib-aum-al1-2021",
+  "version": "0.10",
+  "region": "NI",
+  "region_ids": [
+    "NI",
+    "HB"
+  ],
+  "period_id": "p2014",
+  "edition": "NiB-AUM: Erlass vom 15.07.2015, Fassung vom 01.03.2021",
+  "program": "NiB-AUM",
+  "code": "AL1",
+  "title": "Anbau vielfältiger Kulturen im Ackerbau",
+  "geographic_scope": "Niedersachsen und entsprechende Anwendung in Bremen gemäß AbschnittI; maßnahmenspezifische Wasserschutz-Kulissenvoraussetzungen bleiben erhalten.",
+  "family_id": "ni-hb-nib-aum-al1",
+  "summary": "Jährliche Vielfalt mit mindestens fünf Hauptfruchtarten, Leguminosenanteil und Getreideobergrenze; vier alternative Prämiensätze nach Leguminosenform und Ökoförderung.",
+  "payments": [
+    {
+      "id": "pay-ni-nib-2021-al1-standard",
+      "label": "Standard: vielfältige Kulturen",
+      "amount": 100,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Alternativer Jahresbetrag; gilt bei fehlender Ökoförderung, sofern nicht die erhöhte Großleguminosenvariante gewählt wird. Nur ein AL1-Satz je Fläche.",
+      "source_refs": [
+        "a-ni21-al-e42f40ee80085b87ba"
+      ]
+    },
+    {
+      "id": "pay-ni-nib-2021-al1-organic",
+      "label": "Bei Förderung ökologischer Anbauverfahren",
+      "amount": 44,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Ersetzt 100 EUR/ha bei Ökoförderung. Nur ein AL1-Satz je Fläche; zusätzlich ein gegebenenfalls zutreffender Öko-Grundsatz, keine doppelte AL1-Zahlung.",
+      "source_refs": [
+        "a-ni21-al-e42f40ee80085b87ba"
+      ]
+    },
+    {
+      "id": "pay-ni-nib-2021-al1-large-legume",
+      "label": "Gesamter erforderlicher Anteil aus großkörnigen Leguminosen/Gemengen",
+      "amount": 119,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Vollständiger erforderlicher Leguminosenanteil nach 28.1.3 mit großkörnigen Leguminosen/Gemengen nach 28.4; keine Ökoförderung. Ersetzt 100 EUR/ha.",
+      "source_refs": [
+        "a-ni21-al-a458dd663006d05c9c"
+      ]
+    },
+    {
+      "id": "pay-ni-nib-2021-al1-large-legume-organic",
+      "label": "Großkörnige Leguminosen/Gemenge bei Ökoförderung",
+      "amount": 90,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Gleiche Großleguminosenvoraussetzung; Ökoförderung vorhanden. Ersetzt 44 EUR/ha; keine Addition der AL1-Sätze.",
+      "source_refs": [
+        "a-ni21-al-a458dd663006d05c9c"
+      ]
+    }
+  ],
+  "requirement_ids": [
+    "req-ni-nib-2021-al1-25",
+    "req-ni-nib-2021-al1-26-1",
+    "req-ni-nib-2021-al1-26-2",
+    "req-ni-nib-2021-al1-27-1",
+    "req-ni-nib-2021-al1-27-2",
+    "req-ni-nib-2021-al1-28-1",
+    "req-ni-nib-2021-al1-28-1-1",
+    "req-ni-nib-2021-al1-28-1-2",
+    "req-ni-nib-2021-al1-28-1-3",
+    "req-ni-nib-2021-al1-28-1-4",
+    "req-ni-nib-2021-al1-28-1-5",
+    "req-ni-nib-2021-al1-28-2",
+    "req-ni-nib-2021-al1-28-3",
+    "req-ni-nib-2021-al1-28-4",
+    "req-ni-nib-2021-al-common-purpose",
+    "req-ni-nib-2021-common-priority",
+    "req-ni-nib-2021-common-bremen",
+    "req-ni-nib-2021-common-authorities",
+    "req-ni-nib-2021-common-legal-purpose",
+    "req-ni-nib-2021-common-no-entitlement",
+    "req-ni-nib-2021-common-excluded-measures",
+    "req-ni-nib-2021-common-excluded-eu-purchase",
+    "req-ni-nib-2021-common-beneficiaries",
+    "req-ni-nib-2021-common-holding",
+    "req-ni-nib-2021-common-manager-definition",
+    "req-ni-nib-2021-common-eligibility",
+    "req-ni-nib-2021-common-baseline",
+    "req-ni-nib-2021-common-minimum-payments",
+    "req-ni-nib-2021-common-single-commitment",
+    "req-ni-nib-2021-common-financing",
+    "req-ni-nib-2021-common-payment-basis",
+    "req-ni-nib-2021-common-annual-payment",
+    "req-ni-nib-2021-common-duration",
+    "req-ni-nib-2021-common-start",
+    "req-ni-nib-2021-common-growth",
+    "req-ni-nib-2021-common-extension",
+    "req-ni-nib-2021-common-conversion",
+    "req-ni-nib-2021-common-adjustment",
+    "req-ni-nib-2021-common-renewal-term",
+    "req-ni-nib-2021-common-transfer",
+    "req-ni-nib-2021-common-force-majeure",
+    "req-ni-nib-2021-common-no-double-funding",
+    "req-ni-nib-2021-common-annual-combination-table",
+    "req-ni-nib-2021-common-notification-retention-access",
+    "req-ni-nib-2021-common-temporary-authorisation",
+    "req-ni-nib-2021-common-baseline-adjustment",
+    "req-ni-nib-2021-common-procedure-framework",
+    "req-ni-nib-2021-common-iacs",
+    "req-ni-nib-2021-common-application",
+    "req-ni-nib-2021-common-receipt",
+    "req-ni-nib-2021-common-grant-authority",
+    "req-ni-nib-2021-common-budget-priority",
+    "req-ni-nib-2021-common-paying-agency",
+    "req-ni-nib-2021-common-payment-application",
+    "req-ni-nib-2021-common-controls",
+    "req-ni-nib-2021-common-evaluation",
+    "req-ni-nib-2021-common-sanction-framework",
+    "req-ni-nib-2021-common-area-sanctions",
+    "req-ni-nib-2021-common-unreported-areas",
+    "req-ni-nib-2021-common-management-sanctions",
+    "req-ni-nib-2021-common-validity",
+    "req-ni-nib-2021-common-edition"
+  ],
+  "source_documents": [
+    "doc-ni-nib-aum-2014-fassung-2021"
+  ],
+  "title_source_refs": [
+    "a-ni21-al-f52a6935c37674cf06"
+  ],
+  "code_source_refs": [
+    "a-ni21-al-f52a6935c37674cf06"
+  ],
+  "summary_source_refs": [
+    "a-ni21-al-f52a6935c37674cf06"
+  ],
+  "record_scope": "measure",
+  "status": "recorded",
+  "extraction_status": "complete",
+  "quality_notes": [
+    "Historische NiB-AUM-Fassung vom 01.03.2021 zum Erlass 15.07.2015; Förderperiode 2014–2022 und Rechtsfassung sind getrennt. Kein aktuelles Antragsangebot für 2026.",
+    "KI-gestützte Quellen- und Klassifikationsprüfung; keine menschliche Freigabe.",
+    "Eurostat-Tierprüfung: keine belegte Nutztierart im eigenen Maßnahmenkapitel. Aus Saatmischungen, Pflanzennamen oder der bloßen Düngung wird keine Tierhaltung abgeleitet."
+  ],
+  "legal_metadata": {
+    "enactment_date": "2015-07-15",
+    "version_date": "2021-03-01",
+    "version_valid_from": "2021-03-01",
+    "version_valid_to": "2023-12-31",
+    "funding_period_id": "p2014",
+    "source_document_id": "doc-ni-nib-aum-2014-fassung-2021"
+  }
+}

@@ -18,7 +18,7 @@ const appSource=readFileSync(new URL('../web/js/app.js',import.meta.url),'utf8')
  .replace(/^import .*;\s*$/gm,'')
  .replace(/^boot\(\);\s*$/gm,'');
 const catalog=JSON.parse(readFileSync(new URL('../web/data/catalog.json',import.meta.url),'utf8'));
-const liveRegions=new Set(catalog.measures.filter(m=>!['placeholder','external'].includes(m.status)).map(m=>m.region));
+const liveRegions=new Set(catalog.measures.filter(m=>!['placeholder','external'].includes(m.status)).flatMap(model.measureRegionIds));
 const expectedRegionIds=catalog.regions.filter(r=>liveRegions.has(r.id)).map(r=>r.id);
 const context=vm.createContext({hierarchyGlyph,TaxonomyDialog:TaxonomyDialogFixture,
  ...model,...locator,...classificationConfig,...factSegments,...taxonomyLabels,...animalModel, ...animalControls,h:model.escapeHTML,URLSearchParams,console,setTimeout,clearTimeout,
@@ -61,14 +61,14 @@ test('Ein Bundeslandwechsel entfernt eine ungültige Periode, ein Programm und M
 });
 
 test('Eine Direktroute in ein leeres Bundesland gibt keine fremden Programme frei',()=>{
- ui.setCombo({region:'BE',period:'p2023',program:'KULAP'});ui.normalizeCombo();
- assert.equal(ui.combo().region,'BE');
+ ui.setCombo({region:'HH',period:'p2023',program:'KULAP'});ui.normalizeCombo();
+ assert.equal(ui.combo().region,'HH');
  assert.equal(ui.combo().period,'');
  assert.equal(ui.combo().program,'');
  assert.equal(ui.facets().periods.length,0);
  assert.equal(ui.facets().programs.length,0);
  const html=ui.comboHTML();
- assert.match(html,/Berlin · keine Daten/);
+ assert.match(html,/Hamburg · keine Daten/);
  assert.match(selectHTML(html,'period'),/<select disabled/);
  assert.match(selectHTML(html,'program'),/<select disabled/);
  assert.doesNotMatch(html,/KULAP/);

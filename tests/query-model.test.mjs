@@ -93,6 +93,24 @@ test('The same fact and subject member must satisfy the whole scientific card', 
   assert.deepEqual(ids(organic), ['direct', 'siblings']);
 });
 
+test('Missing measure status remains visible; only explicit placeholder and external records are excluded', () => {
+  const rows = fixture();
+  delete rows.measures.find(m => m.id === 'direct').status;
+  rows.measures.find(m => m.id === 'conditional').status = null;
+  rows.measures.find(m => m.id === 'no_exception').status = '';
+  rows.measures.find(m => m.id === 'split').status = 'placeholder';
+  rows.measures.find(m => m.id === 'siblings').status = 'external';
+  rows.measure_regions = rows.measures.map(m => ({measure_id: m.id, region: m.region}));
+  const [all, bans, totals, banTotals] = execute([
+    compileQuery(state()), compileQuery(state(factBlock())), SQL_EXAMPLES[0], SQL_EXAMPLES[1]
+  ], rows);
+  const live = rows.measures.filter(m => m.status !== 'placeholder' && m.status !== 'external');
+  assert.deepEqual(ids(all).sort(), live.map(m => m.id).sort());
+  assert.deepEqual(ids(bans), ['conditional', 'direct', 'no_exception']);
+  assert.equal(totals[0].massnahmenfassungen, live.length);
+  assert.equal(banTotals[0].massnahmen_mit_duengungsverbot, bans.length);
+});
+
 test('An exception is bound to its local subject and never becomes the main material', () => {
   const q = state(factBlock({exceptionRole: 'action', exceptionId: 'lime', exceptionMode: 'has'}));
   const [hits, evidence, noException] = execute([compileQuery(q), compileEvidenceQuery(q, 'direct'),
@@ -216,12 +234,12 @@ test('Later-period absence uses a declared family and never identifies reused co
   const rows = fixture();
   rows.measures = [
     {id: 'old-a', code: 'A1', title: 'A', region: 'BY', period_id: 'old', program: 'P', family_id: 'family-a', status: 'extracted'},
-    {id: 'new-a', code: 'B4', title: 'A neu', region: 'BY', period_id: 'new', program: 'P', family_id: 'family-a', status: 'extracted'},
+    {id: 'new-a', code: 'B4', title: 'A neu', region: 'BY', period_id: 'new', program: 'P', family_id: 'family-a'},
     {id: 'old-b', code: 'X1', title: 'B', region: 'BY', period_id: 'old', program: 'P', family_id: 'family-b', status: 'extracted'},
     {id: 'new-c', code: 'X1', title: 'C', region: 'BY', period_id: 'new', program: 'P', family_id: 'unrelated', status: 'extracted'},
   ];
   const q = compileQuery(state({kind: 'later_absence', laterPeriod: 'new'}));
-  assert.deepEqual(ids(execute([q], rows)[0]), ['old-b']);
+  assert.deepEqual(ids(execute([q], rows)[0]), ['old-b'], 'A later edition with missing status still disproves absence.');
   assert.match(q.warnings.join(' '), /nicht abgeschafft/);
 });
 

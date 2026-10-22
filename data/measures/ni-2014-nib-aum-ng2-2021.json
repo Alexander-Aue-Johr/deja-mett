@@ -1,0 +1,173 @@
+{
+  "id": "ni-2014-nib-aum-ng2-2021",
+  "version": "0.10",
+  "region": "NI",
+  "region_ids": [
+    "NI"
+  ],
+  "period_id": "p2014",
+  "edition": "NiB-AUM: Erlass vom 15.07.2015, Fassung vom 01.03.2021",
+  "program": "NiB-AUM",
+  "code": "NG2",
+  "title": "Anbau von winterharten Zwischenfrüchten",
+  "geographic_scope": "Förderkulisse in den ausdrücklich genannten niedersächsischen Gebieten; allgemeine entsprechende Anwendung in Bremen nach Abschnitt I erzeugt ohne belegte Bremer Zone keinen zusätzlichen Landesbestand.",
+  "family_id": "ni-hb-nib-aum-ng2",
+  "summary": "Winterharte Zwischenfrüchte als störungsarme Gastvogelnahrung auf binnendeichs gelegenen Flächen der Zone1; acht Kulturgruppen als Alternativen, ohne Beweidung.",
+  "payments": [
+    {
+      "id": "pay-ni-nib-2021-ng2-standard",
+      "label": "Standardbetrag",
+      "amount": 160,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "Alternativer Grundbetrag für Betriebe ohne ökologische Anbauverfahren; nicht zusätzlich zum Ökobetrag.",
+      "source_refs": [
+        "a-ni21-ng-05ba376621f12d1356",
+        "a-ni21-ng-e158bad6727b7627a1"
+      ]
+    },
+    {
+      "id": "pay-ni-nib-2021-ng2-organic",
+      "label": "Betriebe mit ökologischen Anbauverfahren",
+      "amount": 140,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "Alternativer Grundbetrag für Ökobetriebe; nicht zusätzlich zu160 EUR/ha.",
+      "source_refs": [
+        "a-ni21-ng-4b79c7b0ba6aa5191c",
+        "a-ni21-ng-e158bad6727b7627a1"
+      ]
+    },
+    {
+      "id": "pay-ni-nib-2021-ng2-oevf-deduction",
+      "label": "Abzug bei gleichzeitiger Anrechnung als ökologische Vorrangfläche",
+      "amount": 75,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "reduction",
+      "conditions": "Nr.5.5: gleiche Fläche im Auszahlungsantrag zugleich als ÖVF nach Art.46 VO(EU)1307/2013 gemeldet; keine zusätzliche Grundzahlung.",
+      "source_refs": [
+        "a-ni21-common-ecological-focus-deduction-winter-p12"
+      ]
+    }
+  ],
+  "requirement_ids": [
+    "req-ni-nib-2021-ng-common-purpose",
+    "req-ni-nib-2021-ng-common-134-1",
+    "req-ni-nib-2021-ng-common-134-2",
+    "req-ni-nib-2021-ng-common-134-3",
+    "req-ni-nib-2021-ng2-139",
+    "req-ni-nib-2021-ng2-140",
+    "req-ni-nib-2021-ng2-141-1",
+    "req-ni-nib-2021-ng2-141-2",
+    "req-ni-nib-2021-ng2-141-3",
+    "req-ni-nib-2021-ng2-141-4",
+    "req-ni-nib-2021-ng2-142-1",
+    "req-ni-nib-2021-ng2-142-2",
+    "req-ni-nib-2021-ng2-142-3",
+    "req-ni-nib-2021-ng2-142-4",
+    "req-ni-nib-2021-ng2-142-5",
+    "req-ni-nib-2021-ng2-142-6",
+    "req-ni-nib-2021-ng2-142-7",
+    "req-ni-nib-2021-common-edition",
+    "req-ni-nib-2021-common-bremen",
+    "req-ni-nib-2021-common-conservation-area",
+    "req-ni-nib-2021-common-priority",
+    "req-ni-nib-2021-common-authorities",
+    "req-ni-nib-2021-common-legal-purpose",
+    "req-ni-nib-2021-common-no-entitlement",
+    "req-ni-nib-2021-common-excluded-measures",
+    "req-ni-nib-2021-common-excluded-eu-purchase",
+    "req-ni-nib-2021-common-beneficiaries",
+    "req-ni-nib-2021-common-holding",
+    "req-ni-nib-2021-common-manager-definition",
+    "req-ni-nib-2021-common-eligibility",
+    "req-ni-nib-2021-common-baseline",
+    "req-ni-nib-2021-common-minimum-payments",
+    "req-ni-nib-2021-common-single-commitment",
+    "req-ni-nib-2021-common-financing",
+    "req-ni-nib-2021-common-payment-basis",
+    "req-ni-nib-2021-common-annual-payment",
+    "req-ni-nib-2021-common-revision",
+    "req-ni-nib-2021-common-ecological-focus-deduction",
+    "req-ni-nib-2021-common-duration",
+    "req-ni-nib-2021-common-start",
+    "req-ni-nib-2021-common-growth",
+    "req-ni-nib-2021-common-extension",
+    "req-ni-nib-2021-common-conversion",
+    "req-ni-nib-2021-common-adjustment",
+    "req-ni-nib-2021-common-renewal-term",
+    "req-ni-nib-2021-common-transfer",
+    "req-ni-nib-2021-common-force-majeure",
+    "req-ni-nib-2021-common-no-double-funding",
+    "req-ni-nib-2021-common-annual-combination-table",
+    "req-ni-nib-2021-common-regional-strategy",
+    "req-ni-nib-2021-common-notification-retention-access",
+    "req-ni-nib-2021-common-temporary-authorisation",
+    "req-ni-nib-2021-common-baseline-adjustment",
+    "req-ni-nib-2021-common-procedure-framework",
+    "req-ni-nib-2021-common-nature-authorities",
+    "req-ni-nib-2021-common-iacs",
+    "req-ni-nib-2021-common-application",
+    "req-ni-nib-2021-common-receipt",
+    "req-ni-nib-2021-common-grant-authority",
+    "req-ni-nib-2021-common-budget-priority",
+    "req-ni-nib-2021-common-paying-agency",
+    "req-ni-nib-2021-common-payment-application",
+    "req-ni-nib-2021-common-controls",
+    "req-ni-nib-2021-common-evaluation",
+    "req-ni-nib-2021-common-nature-evaluation",
+    "req-ni-nib-2021-common-sanction-framework",
+    "req-ni-nib-2021-common-area-sanctions",
+    "req-ni-nib-2021-common-unreported-areas",
+    "req-ni-nib-2021-common-management-sanctions",
+    "req-ni-nib-2021-common-validity",
+    "req-ni-nib-2021-common-annex-edition-chain"
+  ],
+  "source_documents": [
+    "doc-ni-nib-aum-2014-fassung-2021",
+    "doc-supp-ni-nib-aum-aenderung-2020",
+    "doc-supp-ni-nib-aum-aenderung-2021",
+    "doc-supp-ni-nib-aum-anlagen-2019"
+  ],
+  "title_source_refs": [
+    "a-ni21-ng-71bb9677f7dd86a6df"
+  ],
+  "code_source_refs": [
+    "a-ni21-ng-71bb9677f7dd86a6df"
+  ],
+  "summary_source_refs": [
+    "a-ni21-ng-71bb9677f7dd86a6df",
+    "a-ni21-ng-257868d0b596240c50",
+    "a-ni21-ng-e247ea375f0a7f9a1e",
+    "a-ni21-ng-303ce9bb3397f3d25a",
+    "a-ni21-ng-4e21eb5efd784e8330",
+    "a-ni21-ng-38093cdde4b84ff999",
+    "a-ni21-ng-d2c4a5b278a91fd88c"
+  ],
+  "record_scope": "measure",
+  "status": "recorded",
+  "extraction_status": "complete",
+  "quality_notes": [
+    "Historische NiB-AUM-Fassung vom 01.03.2021 zum Erlass vom 15.07.2015; Gültigkeit 01.03.2021–31.12.2023. Kein aktuelles Antragsangebot.",
+    "KI-gestützte Quellen- und Klassifikationsprüfung; keine menschliche Freigabe.",
+    "Nordische Gastvögel sind wildlebende Schutz- und Habitatbezüge. Daraus wird keine landwirtschaftliche Geflügelhaltung oder einzelne Raufutterfresserart abgeleitet.",
+    "Individuelle Anträge, Bewilligungen, aktuelle Kartengeometrien, Bestandserfassungen und bestätigte Einstaupläne liegen nicht vor. Allgemeine Anforderungen und historische Gebietsnamen sind belegt; keine konkrete Fläche oder Einzelfallgenehmigung erfunden."
+  ],
+  "legal_metadata": {
+    "enactment_date": "2015-07-15",
+    "version_date": "2021-03-01",
+    "version_valid_from": "2021-03-01",
+    "version_valid_to": "2023-12-31",
+    "funding_period_id": "p2014",
+    "source_document_id": "doc-ni-nib-aum-2014-fassung-2021"
+  }
+}

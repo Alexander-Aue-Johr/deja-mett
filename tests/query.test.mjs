@@ -60,8 +60,15 @@ test('Real B10+B35 2015 reduction gives 273 + 70 - 30 = 313, without double redu
  assert.equal(calculateCombination(r,pa,pb).amount,313);
  const reduced=b.payments.find(p=>p.amount===40);if(reduced)assert.equal(calculateCombination(r,pa,reduced).kind,'unknown');
 });
-test('All 16 states are present and empty periods remain filterable',()=>{
- assert.equal(catalogue.regions.length,16);assert.equal(filterMeasures(catalogue.measures,{region:'BE'}).length,0);
+test('All 16 states include the documented BB/BE editions; empty states and periods remain filterable',()=>{
+ assert.equal(catalogue.regions.length,16);
+ const berlin=filterMeasures(catalogue.measures,{region:'BE'});
+ assert.deepEqual(berlin.map(m=>m.id).sort(),[
+  'bb-2007-kulap-a1-2007','bb-2007-kulap-a2-2007','bb-2007-kulap-a3-2007',
+  'bb-2007-kulap-a4-2007','bb-2007-kulap-a5-2007','bb-2007-kulap-b2-2007','bb-2007-kulap-c1-2007'
+ ]);
+ for(const m of berlin)assert.deepEqual(m.region_ids,['BB','BE']);
+ assert.equal(filterMeasures(catalogue.measures,{region:'HH'}).length,0);
  assert.ok(catalogue.periods.some(p=>p.id==='p2000'));assert.equal(filterMeasures(catalogue.measures,{period:'p2000'}).length,0);
 });
 test('Classification status belongs to the selected scheme and code',()=>{
