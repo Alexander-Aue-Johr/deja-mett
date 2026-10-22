@@ -2110,6 +2110,16 @@
           "type": "string",
           "pattern": "^(?:0|[1-9]\\d*)\\.(?:0|[1-9]\\d*)$",
           "description": "Katalog-Datenversion als Text, z.B. 0.10; unabhängig von Förderperiode und Dokumentfassung."
+        },
+        "region_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Ausdrücklich belegte Länder derselben Maßnahmenfassung. Enthält die primäre region; ohne dieses Feld gilt ausschließlich [region]. Mehrere Länder erzeugen keine weiteren Maßnahmen."
         }
       }
     },
@@ -3979,7 +3989,8 @@
             "repay_funding",
             "use_biomass",
             "herd",
-            "crop_diversity"
+            "crop_diversity",
+            "thin_fruit"
           ],
           "description": "Was wird getan? Keine Modalität oder Stoffherkunft."
         },
@@ -4012,7 +4023,9 @@
             "payment",
             "machine",
             "person",
-            "feed"
+            "feed",
+            "indicator_species",
+            "survey_transect"
           ],
           "description": "Gegenstand der einzelnen Aussage, getrennt von Tätigkeit und Material."
         },
@@ -4076,7 +4089,8 @@
             "herbicide",
             "fungicide_seed_treatment",
             "rodenticide",
-            "straw_hay_bales"
+            "straw_hay_bales",
+            "chemical_synthetic_nitrogen_fertiliser"
           ],
           "description": "Eindeutiges Hauptmaterial; mehrere Stoffalternativen bleiben in subject.items oder der Originalaussage."
         },
@@ -4096,7 +4110,9 @@
             "loosening_tillage",
             "bar_mower",
             "double_knife_mower",
-            "sectional_mowing"
+            "sectional_mowing",
+            "frost_protection_irrigation",
+            "transect_survey"
           ],
           "description": "Eindeutige Hauptmethode; keine Ableitung einer Pflicht oder Erlaubnis."
         },
@@ -5854,7 +5870,8 @@
                 "repay_funding",
                 "use_biomass",
                 "herd",
-                "crop_diversity"
+                "crop_diversity",
+                "thin_fruit"
               ]
             }
           }
@@ -5895,7 +5912,8 @@
                 "herbicide",
                 "fungicide_seed_treatment",
                 "rodenticide",
-                "straw_hay_bales"
+                "straw_hay_bales",
+                "chemical_synthetic_nitrogen_fertiliser"
               ]
             }
           }
@@ -5927,7 +5945,9 @@
                 "loosening_tillage",
                 "bar_mower",
                 "double_knife_mower",
-                "sectional_mowing"
+                "sectional_mowing",
+                "frost_protection_irrigation",
+                "transect_survey"
               ]
             }
           }

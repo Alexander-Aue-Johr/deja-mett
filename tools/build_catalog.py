@@ -26,7 +26,7 @@ try:
     from .validate_developer_data import validate_developer_data
     from .validate_source_references import validate_source_references, validate_annotation_reachability
     from .validate_current_data import validate_current_data
-    from .catalog_projection import project_annotation_owners, validate_annotation_owners, project_catalog_stats
+    from .catalog_projection import project_annotation_owners, validate_annotation_owners, project_catalog_stats, validate_measure_regions
     from .relation_contexts import expand_relations, validate_relation_contexts
 except ImportError:
     from validate_applicability import validate_applicability
@@ -43,7 +43,7 @@ except ImportError:
     from validate_developer_data import validate_developer_data
     from validate_source_references import validate_source_references, validate_annotation_reachability
     from validate_current_data import validate_current_data
-    from catalog_projection import project_annotation_owners, validate_annotation_owners, project_catalog_stats
+    from catalog_projection import project_annotation_owners, validate_annotation_owners, project_catalog_stats, validate_measure_regions
     from relation_contexts import expand_relations, validate_relation_contexts
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -124,7 +124,7 @@ def validate(data, root=ROOT, verify_pdf=False):
         from .build_taxonomies import validate_taxonomies
     except ImportError:
         from build_taxonomies import validate_taxonomies
-    validators = (validate_taxonomies, validate_taxonomy_models, validate_applicability,
+    validators = (validate_measure_regions, validate_taxonomies, validate_taxonomy_models, validate_applicability,
                   validate_requirement_lifecycle, validate_subject_model, validate_fact_search_index,
                   validate_classification_assertions, validate_classification_context_index,
                   validate_classification_review, validate_source_supplements, validate_compact_facts,

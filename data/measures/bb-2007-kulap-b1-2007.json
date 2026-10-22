@@ -1,0 +1,164 @@
+{
+  "id": "bb-2007-kulap-b1-2007",
+  "version": "0.10",
+  "region": "BB",
+  "region_ids": [
+    "BB"
+  ],
+  "period_id": "p2007",
+  "edition": "Richtlinie vom 20. November 2007 (ABl./07, Nr. 51, S. 2703); Geltung 01.01.2007–31.12.2010",
+  "program": "KULAP 2007 Brandenburg und Berlin",
+  "code": "B1",
+  "title": "Kontrolliert-integrierter Gartenbau",
+  "family_id": "bb-kulap-b1",
+  "summary": "Kontrolliert-integrierter Gartenbau im gesamten Betriebsteil Gartenbau; drei Anbauvarianten und ein Herbizidverzichtszuschlag für Dauerkulturen.",
+  "payments": [
+    {
+      "id": "pay-bb-2007-b1-a",
+      "label": "B1 a – Obst-/Weinanbau und Baumschulproduktion",
+      "amount": 300,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "B1 a; gesamter Betriebsteil Gartenbau nach den zugehörigen Grund- und Zusatzbedingungen.",
+      "source_refs": [
+        "a-bb-kulap-2007-bc-b1-payment-a-1-p10"
+      ]
+    },
+    {
+      "id": "pay-bb-2007-b1-a-herbicide-addon",
+      "label": "B1 a – Zusatz bei Herbizidverzicht im Betriebszweig Dauerkulturen",
+      "amount": 150,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "conditions": "Zusätzlich zur B1-a-Prämie nur bei Verzicht auf Herbizide im Betriebszweig Dauerkulturen.",
+      "source_refs": [
+        "a-bb-kulap-2007-bc-b1-payment-a-herbicide-addon-1-p11"
+      ]
+    },
+    {
+      "id": "pay-bb-2007-b1-b",
+      "label": "B1 b – Freilandanbau",
+      "amount": 75,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Freilandanbau von Gemüse, Beerenobst, Heil-, Gewürz- und Zierpflanzen; nur B1 b.",
+      "source_refs": [
+        "a-bb-kulap-2007-bc-b1-payment-b-1-p11"
+      ]
+    },
+    {
+      "id": "pay-bb-2007-b1-c",
+      "label": "B1 c – Geschützter Anbau",
+      "amount": 510,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Geschützter Anbau von Gemüse, Heil-, Gewürz- und Zierpflanzen sowie Beerenobst; nur B1 c.",
+      "source_refs": [
+        "a-bb-kulap-2007-bc-b1-payment-c-1-p11"
+      ]
+    }
+  ],
+  "requirement_ids": [
+    "req-bb-2007-b1-purpose",
+    "req-bb-2007-b1-funding-scope",
+    "req-bb-2007-b1-whole-horticulture",
+    "req-bb-2007-b1-product-guidelines-control",
+    "req-bb-2007-b1-plot-records",
+    "req-bb-2007-b1-additional-water",
+    "req-bb-2007-b1-starter-nitrogen",
+    "req-bb-2007-b1-external-biowaste-compost",
+    "req-bb-2007-b1-soil-disinfection",
+    "req-bb-2007-b1-training",
+    "req-bb-2007-b1-a-growth-regulators",
+    "req-bb-2007-b1-a-nitrogen-analysis",
+    "req-bb-2007-b1-a-single-rows",
+    "req-bb-2007-b1-a-preplant-fertilisation",
+    "req-bb-2007-b1-a-installations",
+    "req-bb-2007-b1-a-bird-support",
+    "req-bb-2007-b1-b-noncrop-greening",
+    "req-bb-2007-b1-b-winter-greening",
+    "req-bb-2007-b1-b-monitoring-prediction",
+    "req-bb-2007-b1-b-beneficial-organisms",
+    "req-bb-2007-b1-c-beneficial-organisms",
+    "req-bb-2007-b1-payment-a",
+    "req-bb-2007-b1-payment-a-herbicide-addon",
+    "req-bb-2007-b1-payment-b",
+    "req-bb-2007-b1-payment-c",
+    "req-bb-2007-b1-herbicide-addon-condition",
+    "req-bb-kulap-2007-common-document-edition",
+    "req-bb-kulap-2007-common-i1",
+    "req-bb-kulap-2007-common-i2-1",
+    "req-bb-kulap-2007-common-i2-2",
+    "req-bb-kulap-2007-common-i3-1-1",
+    "req-bb-kulap-2007-common-i3-1-2-land",
+    "req-bb-kulap-2007-common-i3-1-2-changed-land",
+    "req-bb-kulap-2007-common-i3-1-2-owner",
+    "req-bb-kulap-2007-common-i3-1-2-definitions",
+    "req-bb-kulap-2007-common-i3-1-2-other",
+    "req-bb-kulap-2007-common-i3-1-2-excluded",
+    "req-bb-kulap-2007-common-i3-1-3",
+    "req-bb-kulap-2007-common-i3-1-4",
+    "req-bb-kulap-2007-common-i3-2-1",
+    "req-bb-kulap-2007-common-i3-2-2",
+    "req-bb-kulap-2007-common-i3-2-3",
+    "req-bb-kulap-2007-common-i4",
+    "req-bb-kulap-2007-common-i5-1",
+    "req-bb-kulap-2007-common-i5-2",
+    "req-bb-kulap-2007-common-i5-3",
+    "req-bb-kulap-2007-common-i5-4",
+    "req-bb-kulap-2007-common-i5-5",
+    "req-bb-kulap-2007-common-i5-6",
+    "req-bb-kulap-2007-common-i5-7",
+    "req-bb-kulap-2007-common-iii1-1",
+    "req-bb-kulap-2007-common-iii1-2",
+    "req-bb-kulap-2007-common-iii1-3",
+    "req-bb-kulap-2007-common-iii1-4-area",
+    "req-bb-kulap-2007-common-iii1-4-controls",
+    "req-bb-kulap-2007-common-iii1-5",
+    "req-bb-kulap-2007-common-iii2",
+    "req-bb-kulap-2007-common-annex-1-dgl",
+    "req-bb-kulap-2007-common-annex-1-permanent-crops",
+    "req-bb-kulap-2007-common-annex-1-nursery-exclusion",
+    "req-bb-kulap-2007-common-annex-2-records",
+    "req-bb-kulap-2007-common-annex-2-grazing",
+    "req-bb-kulap-2007-common-annex-3-rgv",
+    "req-bb-kulap-2007-common-annex-4-gve",
+    "req-bb-kulap-2007-common-footnote-1",
+    "req-bb-kulap-2007-common-print-metadata"
+  ],
+  "source_documents": [
+    "doc-bb-kulap-2007-fassung-2007"
+  ],
+  "title_source_refs": [
+    "a-bb-kulap-2007-bc-b1-title"
+  ],
+  "code_source_refs": [
+    "a-bb-kulap-2007-bc-b1-title"
+  ],
+  "summary_source_refs": [
+    "a-bb-kulap-2007-bc-b1-purpose-1-p9",
+    "a-bb-kulap-2007-bc-b1-funding-scope-1-p9"
+  ],
+  "status": "recorded",
+  "record_scope": "measure",
+  "extraction_status": "complete",
+  "quality_notes": [
+    "Die Förderperiode 2007–2013, die Richtlinienfassung vom 20.11.2007 und der sichtbare Druckzeitpunkt 28.01.2026 sind getrennt. Die Geltung dieser Richtlinie endet nach III.2 am 31.12.2010; das Archiv nennt die Aufhebung durch Bekanntmachung vom 06.01.2011.",
+    "Diese Maßnahme ist nur in Brandenburg förderfähig. Die gemeinsame Richtlinie erzeugt keine zweite Kopie der Maßnahme.",
+    "Der vollständige eigene Maßnahmenabschnitt ist einschließlich Zahlungsvarianten und Verzweigungen erfasst; allgemeine Regeln und zutreffende Anlagen werden über explizite gemeinsame Auflagenzuordnungen eingebunden. Die Datenerfassung ist keine menschliche oder behördliche Freigabe.",
+    "Historische kulturspezifische Produktrichtlinien, Kontrollordnung sowie die damals unter mluv.brandenburg.de genannten Listen für Prognosemodelle und Nützlingseinsatz sind in der PDF nicht abgedruckt. Die dokumentierten Verweispflichten bleiben erhalten; externe Inhalte wurden nicht aus aktuellen Fassungen ergänzt.",
+    "B1 a, b und c sind Anbau-/Prämienvarianten desselben Datensatzes. Der Herbizidverzicht ist eine Zusatzoption nur für den Betriebszweig Dauerkulturen."
+  ]
+}

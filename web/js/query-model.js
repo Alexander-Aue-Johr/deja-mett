@@ -287,7 +287,13 @@ UNION SELECT pay.measure_id, '', '', pay.id, '', ps.source_id, 'Prämienbeleg' F
 UNION SELECT rel.from_measure_id, '', '', rel.id, '', rs.source_id, 'Beziehungsbeleg' FROM relations rel JOIN relation_sources rs ON rs.relation_id = rel.id
 UNION SELECT rel.to_measure_id, '', '', rel.id, '', rs.source_id, 'Beziehungsbeleg' FROM relations rel JOIN relation_sources rs ON rs.relation_id = rel.id`;
 
-function blockWhere(g, bind) {
+// The primary country is always in the validated membership set. The direct
+// check also keeps legacy SQL fixtures without membership rows readable.
+function regionWhere(alias, parameter) {
+  return `(${alias}.region = ${parameter} OR EXISTS (SELECT 1 FROM measure_regions region_scope WHERE region_scope.measure_id = ${alias}.id AND region_scope.region = ${parameter}))`;
+}
+
+function blockWhere(g, bind, selectedRegion = '') {
   if (g.kind === 'fact') return `EXISTS (\n    SELECT 1 FROM ${factFrom(g)}\n    WHERE ${factWhere(g, bind)}\n  )`;
   if (g.kind === 'classification') return `EXISTS (SELECT 1 FROM measure_classes mc JOIN assertions a ON a.id = mc.assertion_id WHERE ${classWhere(g, bind)})`;
   if (g.kind === 'usecode') return `EXISTS (SELECT 1 FROM land_use_codes lc WHERE ${usecodeWhere(g, bind)})`;
@@ -297,7 +303,8 @@ function blockWhere(g, bind) {
   if (g.kind === 'later_absence') {
     const target = bind.add(g.laterPeriod), identity = g.matchBy === 'code' ? 'later.code = m.code AND later.program = m.program' : 'later.family_id = m.family_id';
     const present = g.matchBy === 'code' ? "m.code <> ''" : "m.family_id IS NOT NULL AND m.family_id <> ''";
-    return `(${present}\n    AND p.start_year < (SELECT start_year FROM periods WHERE id = ${target})\n    AND NOT EXISTS (SELECT 1 FROM measures later WHERE later.region = m.region AND ${identity}\n      AND later.period_id = ${target} AND later.status NOT IN ('placeholder', 'external'))) `;
+    const sameScope = selectedRegion ? regionWhere('later', bind.add(selectedRegion)) : `(later.region = m.region OR EXISTS (SELECT 1 FROM measure_regions old_scope JOIN measure_regions later_scope ON later_scope.region = old_scope.region WHERE old_scope.measure_id = m.id AND later_scope.measure_id = later.id))`;
+    return `(${present}\n    AND p.start_year < (SELECT start_year FROM periods WHERE id = ${target})\n    AND NOT EXISTS (SELECT 1 FROM measures later WHERE ${sameScope} AND ${identity}\n      AND later.period_id = ${target} AND later.status NOT IN ('placeholder', 'external'))) `;
   }
   throw new QueryValidationError(['Unbekannter Baustein.']);
 }
@@ -344,11 +351,11 @@ export function compileQuery(input, facets) {
   const state = normalizeQueryState(input, facets), bind = binder();
   if (!facets) validateState(state);
   const where = ["m.status NOT IN ('placeholder', 'external')"];
-  if (state.region) where.push('m.region = ' + bind.add(state.region));
+  if (state.region) where.push(regionWhere('m', bind.add(state.region)));
   if (state.period) where.push('m.period_id = ' + bind.add(state.period));
   if (state.program) where.push('m.program = ' + bind.add(state.program));
-  if (state.groups.length) where.push('(\n  ' + state.groups.map(g => blockWhere(g, bind)).join(state.combine === 'any' ? '\n  OR ' : '\n  AND ') + '\n)');
-  const sql = `SELECT m.id AS measure_id, m.code, m.title,\n       r.name AS region, p.label AS period, m.edition\nFROM measures m\nJOIN regions r ON r.id = m.region\nJOIN periods p ON p.id = m.period_id\nWHERE ${where.join('\n  AND ')}\nORDER BY r.name, p.start_year, m.code, m.edition, m.id`;
+  if (state.groups.length) where.push('(\n  ' + state.groups.map(g => blockWhere(g, bind, state.region)).join(state.combine === 'any' ? '\n  OR ' : '\n  AND ') + '\n)');
+  const sql = `SELECT m.id AS measure_id, m.code, m.title,\n       COALESCE((SELECT group_concat(name, ', ') FROM (SELECT rr.name FROM measure_regions mr JOIN regions rr ON rr.id = mr.region WHERE mr.measure_id = m.id ORDER BY rr.name)), r.name) AS region,\n       p.label AS period, m.edition, m.geographic_scope\nFROM measures m\nJOIN regions r ON r.id = m.region\nJOIN periods p ON p.id = m.period_id\nWHERE ${where.join('\n  AND ')}\nORDER BY r.name, p.start_year, m.code, m.edition, m.id`;
   const warnings = [];
   if (state.groups.some(g => ['fact', 'classification', 'usecode'].includes(g.kind))) warnings.push('Bedingt anwendbare und gemeinsame Vorschriften bleiben erkennbar. Ein Treffer behauptet keine tatsächliche Betroffenheit eines Betriebs.');
   if (state.groups.some(g => g.kind === 'fact' && (g.quantityMin || g.quantityMax || g.dateFrom || g.dateTo))) warnings.push('Verglichen wird der erfasste Zahlenwert bzw. Termin. Operator, Bedingungen und Ausnahmen im Beleg entscheiden über die fachliche Bedeutung; dies ist keine Förderfähigkeitsprüfung.');
@@ -432,18 +439,20 @@ export const QUERY_PRESETS = [
 ];
 
 export const SQL_EXAMPLES = [
-  {id: 'count-period', label: 'Maßnahmen je Bundesland und Periode', description: 'Zählt Maßnahmenfassungen, nicht Belege oder automatische historische Nachfolger.', sql: `SELECT r.name AS bundesland, p.label AS foerderperiode,
-       COUNT(*) AS massnahmenfassungen
+  {id: 'count-period', label: 'Maßnahmen je Bundesland und Periode', description: 'Zählt jede Maßnahmenfassung einmal je geltendem Land und Periode. Länderübergreifende Maßnahmen bleiben im Gesamtkatalog ein Datensatz; Länderzahlen sind deshalb nicht zu einer Gesamtzahl zu addieren.', sql: `SELECT r.name AS bundesland, p.label AS foerderperiode,
+       COUNT(DISTINCT m.id) AS massnahmenfassungen
 FROM measures m
-JOIN regions r ON r.id = m.region
+JOIN measure_regions mr ON mr.measure_id = m.id
+JOIN regions r ON r.id = mr.region
 JOIN periods p ON p.id = m.period_id
 WHERE m.status NOT IN ('placeholder', 'external')
 GROUP BY r.id, p.id
 ORDER BY r.name, p.start_year`},
   {id: 'count-fertilisation-ban', label: 'Düngungsverbote im Periodenvergleich', description: 'Jede Maßnahmenfassung wird nur einmal gezählt, auch bei mehreren passenden Auflagen.', sql: `SELECT r.name AS bundesland, p.label AS foerderperiode,
-       COUNT(*) AS massnahmen_mit_duengungsverbot
+       COUNT(DISTINCT m.id) AS massnahmen_mit_duengungsverbot
 FROM measures m
-JOIN regions r ON r.id = m.region
+JOIN measure_regions mr ON mr.measure_id = m.id
+JOIN regions r ON r.id = mr.region
 JOIN periods p ON p.id = m.period_id
 WHERE m.status NOT IN ('placeholder', 'external')
   AND EXISTS (

@@ -1,0 +1,161 @@
+{
+  "id": "bb-2007-kulap-c2-2007",
+  "version": "0.10",
+  "region": "BB",
+  "region_ids": [
+    "BB"
+  ],
+  "period_id": "p2007",
+  "edition": "Richtlinie vom 20. November 2007 (ABl./07, Nr. 51, S. 2703); Geltung 01.01.2007–31.12.2010",
+  "program": "KULAP 2007 Brandenburg und Berlin",
+  "code": "C2",
+  "title": "Erhaltung regionaltypischer Kulturpflanzenarten und -sorten",
+  "family_id": "bb-kulap-c2",
+  "summary": "Erhaltungsanbau alter regionaltypischer Getreide- und Hirsesorten mit belegter Herkunft sowie ein gedeckelter Zuschlag für kleine Partien.",
+  "payments": [
+    {
+      "id": "pay-bb-2007-c2-a",
+      "label": "C2 a – Anbau von Getreide- und Hirsesorten",
+      "amount": 150,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "Zugelassene Sorten/Sortengruppen der Anlage 5; bis zur je Sorte und Unternehmen fachlich festgelegten Flächenobergrenze.",
+      "source_refs": [
+        "a-bb-kulap-2007-bc-c2-payment-a-1-p14"
+      ]
+    },
+    {
+      "id": "pay-bb-2007-c2-b-small-lots",
+      "label": "C2 b – Mehraufwand für kleine Partien",
+      "amount": 300,
+      "currency": "EUR",
+      "unit": "ha_variety",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "conditions": "Je Sorte/Art und Hektar für Aussaat, Aufbereitung und Qualitätssicherung kleiner Partien; insgesamt höchstens 400 EUR je Betrieb. Auszahlung je Verpflichtungsjahr gemäß III.1.3.",
+      "source_refs": [
+        "a-bb-kulap-2007-bc-c2-payment-b-small-lots-1-p14",
+        "a-bb-kulap-2007-bc-annual-payment"
+      ]
+    },
+    {
+      "id": "pay-bb-2007-c2-b-cap",
+      "label": "C2 b – Höchstbetrag für den Mehraufwandsausgleich",
+      "amount": 400,
+      "currency": "EUR",
+      "unit": "operation",
+      "basis": "operation",
+      "period": "year",
+      "kind": "cap",
+      "conditions": "Betrieblicher Höchstbetrag ausschließlich für C2 b; keine Obergrenze der C2-a-Flächenprämie und keine Obergrenze je Sorte.",
+      "source_refs": [
+        "a-bb-kulap-2007-bc-c2-payment-b-cap-1-p14",
+        "a-bb-kulap-2007-bc-annual-payment"
+      ]
+    }
+  ],
+  "requirement_ids": [
+    "req-bb-2007-c2-purpose",
+    "req-bb-2007-c2-funding-scope",
+    "req-bb-2007-c2-eligible-historical-varieties",
+    "req-bb-2007-c2-provenance-proof",
+    "req-bb-2007-c2-field-inspection",
+    "req-bb-2007-c2-variety-list-area-cap",
+    "req-bb-2007-c2-payment-a",
+    "req-bb-2007-c2-payment-b-small-lots",
+    "req-bb-2007-c2-payment-b-cap",
+    "req-bb-kulap-2007-common-document-edition",
+    "req-bb-kulap-2007-common-i1",
+    "req-bb-kulap-2007-common-i2-1",
+    "req-bb-kulap-2007-common-i2-2",
+    "req-bb-kulap-2007-common-i3-1-1",
+    "req-bb-kulap-2007-common-i3-1-2-land",
+    "req-bb-kulap-2007-common-i3-1-2-changed-land",
+    "req-bb-kulap-2007-common-i3-1-2-owner",
+    "req-bb-kulap-2007-common-i3-1-2-definitions",
+    "req-bb-kulap-2007-common-i3-1-2-other",
+    "req-bb-kulap-2007-common-i3-1-2-excluded",
+    "req-bb-kulap-2007-common-i3-1-3",
+    "req-bb-kulap-2007-common-i3-1-4",
+    "req-bb-kulap-2007-common-i3-2-1",
+    "req-bb-kulap-2007-common-i3-2-2",
+    "req-bb-kulap-2007-common-i3-2-3",
+    "req-bb-kulap-2007-common-i4",
+    "req-bb-kulap-2007-common-i5-1",
+    "req-bb-kulap-2007-common-i5-2",
+    "req-bb-kulap-2007-common-i5-3",
+    "req-bb-kulap-2007-common-i5-4",
+    "req-bb-kulap-2007-common-i5-5",
+    "req-bb-kulap-2007-common-i5-6",
+    "req-bb-kulap-2007-common-i5-7",
+    "req-bb-kulap-2007-common-iii1-1",
+    "req-bb-kulap-2007-common-iii1-2",
+    "req-bb-kulap-2007-common-iii1-3",
+    "req-bb-kulap-2007-common-iii1-4-area",
+    "req-bb-kulap-2007-common-iii1-4-controls",
+    "req-bb-kulap-2007-common-iii1-5",
+    "req-bb-kulap-2007-common-iii2",
+    "req-bb-kulap-2007-common-annex-1-dgl",
+    "req-bb-kulap-2007-common-annex-1-nursery-exclusion",
+    "req-bb-kulap-2007-common-annex-2-records",
+    "req-bb-kulap-2007-common-annex-2-grazing",
+    "req-bb-kulap-2007-common-annex-3-rgv",
+    "req-bb-kulap-2007-common-annex-4-gve",
+    "req-bb-kulap-2007-common-annex-5-variety-01",
+    "req-bb-kulap-2007-common-annex-5-variety-02",
+    "req-bb-kulap-2007-common-annex-5-variety-03",
+    "req-bb-kulap-2007-common-annex-5-variety-04",
+    "req-bb-kulap-2007-common-annex-5-variety-05",
+    "req-bb-kulap-2007-common-annex-5-variety-06",
+    "req-bb-kulap-2007-common-annex-5-variety-07",
+    "req-bb-kulap-2007-common-annex-5-variety-08",
+    "req-bb-kulap-2007-common-annex-5-variety-09",
+    "req-bb-kulap-2007-common-annex-5-variety-10",
+    "req-bb-kulap-2007-common-annex-5-variety-11",
+    "req-bb-kulap-2007-common-annex-5-variety-12",
+    "req-bb-kulap-2007-common-annex-5-variety-13",
+    "req-bb-kulap-2007-common-annex-5-variety-14",
+    "req-bb-kulap-2007-common-annex-5-variety-15",
+    "req-bb-kulap-2007-common-annex-5-variety-16",
+    "req-bb-kulap-2007-common-annex-5-variety-17",
+    "req-bb-kulap-2007-common-annex-5-variety-18",
+    "req-bb-kulap-2007-common-annex-5-variety-19",
+    "req-bb-kulap-2007-common-annex-5-variety-20",
+    "req-bb-kulap-2007-common-annex-5-variety-21",
+    "req-bb-kulap-2007-common-annex-5-variety-22",
+    "req-bb-kulap-2007-common-annex-5-variety-23",
+    "req-bb-kulap-2007-common-annex-5-variety-24",
+    "req-bb-kulap-2007-common-annex-5-variety-25",
+    "req-bb-kulap-2007-common-annex-5-variety-26",
+    "req-bb-kulap-2007-common-annex-5-variety-27",
+    "req-bb-kulap-2007-common-footnote-1",
+    "req-bb-kulap-2007-common-print-metadata"
+  ],
+  "source_documents": [
+    "doc-bb-kulap-2007-fassung-2007"
+  ],
+  "title_source_refs": [
+    "a-bb-kulap-2007-bc-c2-title"
+  ],
+  "code_source_refs": [
+    "a-bb-kulap-2007-bc-c2-title"
+  ],
+  "summary_source_refs": [
+    "a-bb-kulap-2007-bc-c2-purpose-1-p14",
+    "a-bb-kulap-2007-bc-c2-funding-scope-1-p14"
+  ],
+  "status": "recorded",
+  "record_scope": "measure",
+  "extraction_status": "complete",
+  "quality_notes": [
+    "Die Förderperiode 2007–2013, die Richtlinienfassung vom 20.11.2007 und der sichtbare Druckzeitpunkt 28.01.2026 sind getrennt. Die Geltung dieser Richtlinie endet nach III.2 am 31.12.2010; das Archiv nennt die Aufhebung durch Bekanntmachung vom 06.01.2011.",
+    "Diese Maßnahme ist nur in Brandenburg förderfähig. Die gemeinsame Richtlinie erzeugt keine zweite Kopie der Maßnahme.",
+    "Der vollständige eigene Maßnahmenabschnitt ist einschließlich Zahlungsvarianten und Verzweigungen erfasst; allgemeine Regeln und zutreffende Anlagen werden über explizite gemeinsame Auflagenzuordnungen eingebunden. Die Datenerfassung ist keine menschliche oder behördliche Freigabe.",
+    "Anlage 5 ist die Liste förderfähiger Sorten/Sortengruppen; deren bekannte Anbauumfänge sind historische Angaben und keine Förderobergrenzen. Die individuelle Obergrenze wird je Sorte und Unternehmen festgelegt, in der Richtlinie nicht beziffert.",
+    "C2 b ist ein Mehraufwandszuschlag von 300 EUR je Sorte/Art und Hektar mit insgesamt höchstens 400 EUR je Betrieb; der Deckel betrifft nicht die C2-a-Grundprämie."
+  ]
+}

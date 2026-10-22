@@ -123,6 +123,12 @@ HTTP-/HTTPS-Export. Ein weiterer Server, externer Abfragedienst oder laufender
 CDN-Zugriff ist nicht erforderlich. `python start.py` baut auch diese Abbildung
 neu. Die laufende Seite erhält den neuen Stand beim nächsten Laden.
 
+Mehrere ausdrücklich belegte Länder einer Maßnahmenfassung stehen in
+`measure_regions(measure_id, region)`. Länderfilter verwenden `EXISTS`, damit
+eine gemeinsame BB/BE-Maßnahme nur einmal als Treffer erscheint. `measures.region`
+bleibt die primäre Datensatzregion und reicht allein für solche Länderabfragen
+nicht aus.
+
 ### Hauptbeziehungen
 
 - `measures` → `measure_requirements` → `requirements`: anwendbarer

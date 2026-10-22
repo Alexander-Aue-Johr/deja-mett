@@ -16,11 +16,13 @@ try:
     from .classification_rules import fact_applies
     from .fact_search import build_fact_search_index
     from .subject_vocabulary import concept_token
+    from .catalog_projection import measure_region_ids
 except ImportError:
     from classification_context import _indexes, _origin_from_assignment, _land_use_codes
     from classification_rules import fact_applies
     from fact_search import build_fact_search_index
     from subject_vocabulary import concept_token
+    from catalog_projection import measure_region_ids
 
 VERSION = '1'
 ROLES = {'topics': 'topic', 'actions': 'action', 'objects': 'object',
@@ -56,6 +58,9 @@ SCHEMA = [
  ('measures', 'Maßnahmenfassungen', 'Eine Zeile je vorhandener Maßnahmenfassung, keine Zusammenlegung ähnlicher Codes.',
   'id TEXT, code TEXT, title TEXT, region TEXT, period_id TEXT, edition TEXT, program TEXT, family_id TEXT, status TEXT, record_scope TEXT, extraction_status TEXT, summary TEXT, geographic_scope TEXT',
   'PRIMARY KEY(id), FOREIGN KEY(region) REFERENCES regions(id), FOREIGN KEY(period_id) REFERENCES periods(id)'),
+ ('measure_regions', 'Ländergeltung je Maßnahme', 'Explizite Länder derselben Maßnahmenfassung; ohne region_ids wird die primäre region übernommen. Länderzeilen erzeugen keine weiteren Maßnahmen.',
+  'measure_id TEXT, region TEXT',
+  'PRIMARY KEY(measure_id,region), FOREIGN KEY(measure_id) REFERENCES measures(id), FOREIGN KEY(region) REFERENCES regions(id)'),
  ('documents', 'Originaldokumente', 'Katalogisierte PDF-Fassungen mit Prüfsumme und physischer Seitenzahl.',
   'id TEXT, title TEXT, short_title TEXT, url TEXT, sha256 TEXT, page_count INTEGER, region TEXT, publisher TEXT, original_title TEXT, edition TEXT, original_url TEXT, download_url TEXT, retrieved_at TEXT', 'PRIMARY KEY(id)'),
  ('sources', 'Fundstellen', 'Originale Quellenanker; page bezeichnet die physische PDF-Seite.',
@@ -413,6 +418,8 @@ def build_relational_projection(data):
     for measure in data.get('measures', []):
         mid = measure['id']
         add('measures', **{k: measure.get(k) for k in columns['measures']})
+        for region in measure_region_ids(measure):
+            add('measure_regions', measure_id=mid, region=region)
         for field in ('title', 'code', 'summary'):
             source_links('measure_sources', measure.get(field + '_source_refs'), measure_id=mid, field=field)
         for did in dict.fromkeys(measure.get('source_documents', [])):
@@ -517,6 +524,7 @@ def build_relational_projection(data):
     indexes = [
         ('measure_context', 'measures', 'region,period_id,program'),
         ('measure_family', 'measures', 'family_id,period_id'),
+        ('measure_regions', 'measure_regions', 'region,measure_id'),
         ('facts_semantics', 'facts', 'modality,kind,indexable'),
         ('subjects_action', 'fact_subjects', 'action,material,requirement_id,fact_id'),
         ('subjects_topic', 'fact_subjects', 'topic,object,requirement_id,fact_id'),
@@ -541,11 +549,11 @@ def build_relational_projection(data):
         if key not in seen_nc_measures:
             use_codes[row['code']]['count'] += 1; seen_nc_measures.add(key)
         measure = measures[row['measure_id']]
-        use_codes[row['code']]['regions'].add(measure.get('region'))
+        use_codes[row['code']]['regions'].update(measure_region_ids(measure))
         use_codes[row['code']]['periods'].add(measure.get('period_id'))
     assertion_records = records('assertions'); relation_records = records('relations')
     facets = {
-        'regions': [{'id': r['id'], 'label': r['name']} for r in data.get('regions', []) if any(m.get('region') == r['id'] for m in measures.values())],
+        'regions': [{'id': r['id'], 'label': r['name']} for r in data.get('regions', []) if any(r['id'] in measure_region_ids(m) for m in measures.values())],
         'periods': [{'id': p['id'], 'label': p['label'], 'start_year': p.get('start_year'), 'end_year': p.get('end_year')} for p in data.get('periods', []) if any(m.get('period_id') == p['id'] for m in measures.values())],
         'programs': _options(m.get('program') for m in measures.values()),
         'concepts': sorted(all_concepts, key=lambda row: (row['role'], row['id'])),

@@ -2,7 +2,7 @@
 import {prepareRequirementScopes} from './requirement-scope.js';
 import {createFilterEngine} from './filter-model.js';
 import {createClassificationEngine,CLASSIFICATION_SCHEMES,CLASSIFICATION_FACET_LABELS,normalizeClassificationFacets,normalizeClassificationHierarchy} from './classification-model.js';
-import {factText} from './semantics.js';
+import {factText,configureSemanticVocabulary} from './semantics.js';
 import {isActiveRequirement,prepareRequirementHistory} from './requirement-lifecycle.js';
 import {measureMatchesDeveloperFilters,buildDeveloperFilterOptions} from './developer-filters.js';
 export {DEVELOPER_FILTER_KEYS,developerFilterDefaults,normalizeDeveloperFilters,coverageNoteValue,coverageNoteLabel,matchingDeveloperRequirements} from './developer-filters.js';
@@ -17,7 +17,7 @@ export const UNIT_LABELS = { ha:'ha', ar:'ar', m2:'m²', head:'Tiere / Stück', 
 export const DIMENSIONS = { animal_count:'Tierzahl', animal_equivalent:'Großvieheinheiten', area:'Fläche', stocking_density:'Besatzdichte', date:'Datum', duration:'Dauer', percentage:'Anteil', length:'Länge / Breite', count:'Anzahl', frequency:'Häufigkeit', nutrient:'Nährstoffmenge', mass:'Masse', volume:'Volumen', crop_count:'Zahl der Hauptfruchtarten', crop_species_count:'Zahl der Hauptfruchtarten', soil_quality:'Ertragsmesszahl', application_count:'Zahl der Anträge', funding_amount:'Mindestförderbetrag', investment_amount:'Investitionsbetrag', distance:'Entfernung' };
 Object.assign(UNIT_LABELS, {factor:'Faktor', period:'Perioden', summer:'Sommer', crop_species:'Kulturarten', person:'Personen', calendar_year:'Kalenderjahr', daily_fine_unit:'Tagessätze', 'kg_P2O5/ha/year':'kg P₂O₅/ha/Jahr', 'kg_N/ha/year':'kg N/ha/Jahr', 'kg_N/year':'kg N/Jahr', 'EUR/year':'€/Jahr', 'EUR/ha/year':'€/ha/Jahr', 'EUR/ha':'€/ha'});
 Object.assign(UNIT_LABELS, {'m2/head':'m²/Tier','ha/rgv':'ha/RGV','kg/m2':'kg/m²','head/m2':'Tiere/m²','g/day':'g/Tag',degree:'°','m/1000head':'m/1000 Tiere','100_head':'100 Tiere',species:'Arten'});
-Object.assign(UNIT_LABELS, {V:'V',Volt:'V'});
+Object.assign(UNIT_LABELS, {V:'V',Volt:'V',litter:'Wurf','mm/day':'mm/Tag',ha_variety:'(ha × Sorte/Art)',workday:'Werktage'});
 Object.assign(UNIT_LABELS, {point:'Punkte',ha_point:'(ha × Punkt)','EUR/ha_point':'€/(ha × Punkt)',g:'g','count/ha':'Stück/ha'});
 Object.assign(DIMENSIONS, {electric_voltage:'Elektrische Spannung'});
 Object.assign(DIMENSIONS, {calendar_year:'Kalenderjahr eines Vorgangs', administrative_publication:'Veröffentlichung von Förderangaben', width_ratio:'Breitenverhältnis', area_share:'Flächenanteil', density:'Dichte / Aufwand je Fläche', grant_amount:'Zuwendungsbetrag', livestock_units:'Großvieheinheiten', machine_capability:'Technische Eignung der Maschine', manure_equivalent_density:'Wirtschaftsdünger je Fläche', manure_reference_stocking:'Tierbesatz als Bezug für Wirtschaftsdünger', mass_per_area:'Menge je Fläche', organism_density:'Nützlinge je Fläche', payment_threshold:'Zahlungsgrenze', quantity:'Menge', species_growth_capability:'Wuchseigenschaft der Art', tree_density:'Baumdichte', employee_count:'Beschäftigtenzahl', feed_composition:'Futterzusammensetzung', fertilizer_composition:'Düngemittelzusammensetzung', money:'Geldbetrag', nutrient_application:'Nährstoffausbringung', payment_discrepancy:'Abweichung beim Zahlungsbetrag', payment_rate:'Fördersatz', payment_reduction:'Kürzung der Zahlung', slope:'Hangneigung'});
@@ -83,12 +83,18 @@ const classificationFilters=createClassificationEngine({norm,factText,displayDat
 export const {filterOptionLabel,subjectConcept,searchSubjectConcepts,factSearchStatus,createRule,normalizeRule,ruleIsActive,ruleExpressionSummary,ruleGroups,animalMatches,matchingRequirements,ruleOptions,sanitizeRule,normalizedSubjectParts}=semanticFilters;
 export const {classificationFacetOptions,classificationHierarchyOptions,classificationDefinitionOptions,classificationCountOptions,classificationCodes,classificationEvidence,matchingClassificationEvidence}=classificationFilters;
 export function developerFilterOptions(measures,filters) {return buildDeveloperFilterOptions(measures,filters,filterMeasures);}
+/** One canonical measure can explicitly apply in several countries. */
+export function measureRegionIds(measure) {
+ const ids=Array.isArray(measure?.region_ids)?measure.region_ids:[measure?.region];
+ return [...new Set(ids.filter(id=>typeof id==='string'&&id))];
+}
+export function measureHasRegion(measure,region) {return measureRegionIds(measure).includes(region);}
 export function filterMeasures(measures, f) {
  const q=norm(f.q||'');
  const matchesRules=semanticFilters.compileRuleMatcher(f.rules||[]);
  const matchesClasses=classificationFilters.compileMatcher(f);
  return measures.filter(m=>{
-  if(f.region && m.region!==f.region)return false;
+  if(f.region && !measureHasRegion(m,f.region))return false;
   if(f.period && m.period_id!==f.period)return false;
   if(f.program && m.program!==f.program)return false;
   if(f.edition && m.edition!==f.edition)return false;
@@ -110,6 +116,7 @@ export function filterMeasures(measures, f) {
  });
 }
 export function prepareCatalogue(data) {
+ configureSemanticVocabulary(data.vocabularies||{});
  semanticFilters.configureFilterVocabulary(data.vocabularies||{});
  semanticFilters.configureFactSearch(data.fact_search_index);
  const requirementMap=new Map((data.requirements||[]).map(r=>[r.id,r]));

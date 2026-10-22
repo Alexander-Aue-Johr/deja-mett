@@ -12,6 +12,36 @@ except ImportError:
     from classification_rules import ast_occurrences, fact_applies
 
 
+def measure_region_ids(measure):
+    """Country membership of one measure; legacy records retain their primary region."""
+    values = measure.get('region_ids')
+    if not isinstance(values, list):
+        values = [measure.get('region')]
+    return list(dict.fromkeys(value for value in values if isinstance(value, str) and value))
+
+
+def validate_measure_regions(data):
+    """Reject an explicit scope that is empty, duplicated, unknown or loses region."""
+    known = {row['id'] for row in data.get('regions', [])}
+    errors = []
+    for measure in data.get('measures', []):
+        if 'region_ids' not in measure:
+            continue
+        label = measure.get('id', '<measure>') + ': region_ids'
+        values = measure['region_ids']
+        if not isinstance(values, list) or not values:
+            errors.append(label + ' must be a non-empty array')
+            continue
+        if any(not isinstance(value, str) or value not in known for value in values):
+            errors.append(label + ' contains an unknown region')
+        strings = [value for value in values if isinstance(value, str)]
+        if len(strings) != len(set(strings)):
+            errors.append(label + ' contains duplicate regions')
+        if measure.get('region') not in values:
+            errors.append(label + ' must contain the primary region')
+    return errors
+
+
 def _active(value):
     return value.get('lifecycle', {}).get('status') != 'superseded'
 

@@ -107920,5 +107920,31 @@
       "mode": "not_determined",
       "note": "Die Matrix belegt die Kombinierbarkeit. Kein unzitierter Gesamtbetrag oder zusätzlicher Fördersatz für das externe Zielprogramm berechnet."
     }
+  },
+  {
+    "id": "rel-bb-kulap-2007-a2-excludes-a1",
+    "from": "bb-2007-kulap-a2-2007",
+    "to": "bb-2007-kulap-a1-2007",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_operation",
+    "edition": "Richtlinie vom 20. November 2007; Geltungsdauer 01.01.2007–31.12.2010",
+    "description": "A2 ist nur anwendbar, wenn keine Verpflichtung in A1 besteht. Die Quelle beschränkt diesen Ausschluss nicht auf dieselbe Fläche.",
+    "source_refs": [
+      "a-bb-kulap07-a-561509df184fa594"
+    ]
+  },
+  {
+    "id": "rel-bb-kulap-2007-a2-excludes-b2",
+    "from": "bb-2007-kulap-a2-2007",
+    "to": "bb-2007-kulap-b2-2007",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_operation",
+    "edition": "Richtlinie vom 20. November 2007; Geltungsdauer 01.01.2007–31.12.2010",
+    "description": "A2 ist nur anwendbar, wenn keine Verpflichtung in B2 besteht. Die Quelle beschränkt diesen Ausschluss nicht auf dieselbe Fläche.",
+    "source_refs": [
+      "a-bb-kulap07-a-561509df184fa594"
+    ]
   }
 ]

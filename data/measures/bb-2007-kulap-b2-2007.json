@@ -1,0 +1,162 @@
+{
+  "id": "bb-2007-kulap-b2-2007",
+  "version": "0.10",
+  "region": "BB",
+  "region_ids": [
+    "BB",
+    "BE"
+  ],
+  "period_id": "p2007",
+  "edition": "Richtlinie vom 20. November 2007 (ABl./07, Nr. 51, S. 2703); Geltung 01.01.2007–31.12.2010",
+  "program": "KULAP 2007 Brandenburg und Berlin",
+  "code": "B2",
+  "title": "Ökologischer Landbau",
+  "family_id": "bb-kulap-b2",
+  "summary": "Ökologischer Landbau im gesamten landwirtschaftlichen Unternehmen; unterschiedliche Voraussetzungen und Prämiensätze für Dauergrünland, Ackerland, gärtnerische Kulturen und Dauerkulturen.",
+  "payments": [
+    {
+      "id": "pay-bb-2007-b2-a",
+      "label": "B2 a – Dauergrünland",
+      "amount": 131,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Nur Förderflächen der Variante B2 a; die zugehörigen Zusatzbedingungen sind einzuhalten.",
+      "source_refs": [
+        "a-bb-kulap-2007-bc-b2-payment-a-1-p12"
+      ]
+    },
+    {
+      "id": "pay-bb-2007-b2-b",
+      "label": "B2 b – Ackerland",
+      "amount": 137,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Nur Förderflächen der Variante B2 b; die zugehörigen Zusatzbedingungen sind einzuhalten.",
+      "source_refs": [
+        "a-bb-kulap-2007-bc-b2-payment-b-1-p12"
+      ]
+    },
+    {
+      "id": "pay-bb-2007-b2-c",
+      "label": "B2 c – Gemüse, Beerenobst, Heil-/Gewürz- und Zierpflanzen",
+      "amount": 308,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Nur Förderflächen der Variante B2 c; die zugehörigen Zusatzbedingungen sind einzuhalten.",
+      "source_refs": [
+        "a-bb-kulap-2007-bc-b2-payment-c-1-p12"
+      ]
+    },
+    {
+      "id": "pay-bb-2007-b2-d",
+      "label": "B2 d – Dauerkulturen",
+      "amount": 588,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Nur Förderflächen der Variante B2 d; die zugehörigen Zusatzbedingungen sind einzuhalten.",
+      "source_refs": [
+        "a-bb-kulap-2007-bc-b2-payment-d-1-p12"
+      ]
+    }
+  ],
+  "requirement_ids": [
+    "req-bb-2007-b2-purpose",
+    "req-bb-2007-b2-funding-scope",
+    "req-bb-2007-b2-registration-control",
+    "req-bb-2007-b2-whole-holding-organic",
+    "req-bb-2007-b2-a-nutrient-removal",
+    "req-bb-2007-b2-a-manure-limit",
+    "req-bb-2007-b2-a-water-melioration",
+    "req-bb-2007-b2-a-holding-stocking",
+    "req-bb-2007-b2-a-pasture-stocking",
+    "req-bb-2007-b2-a-grassland-conversion",
+    "req-bb-2007-b2-a-annual-use",
+    "req-bb-2007-b2-a-withdraw-production",
+    "req-bb-2007-b2-b-arable-fodder-use",
+    "req-bb-2007-b2-b-green-fallow",
+    "req-bb-2007-b2-c-berry-density",
+    "req-bb-2007-b2-d-definition",
+    "req-bb-2007-b2-d-commercial-use",
+    "req-bb-2007-b2-d-weeding-pruning",
+    "req-bb-2007-b2-d-tree-density",
+    "req-bb-2007-b2-payment-a",
+    "req-bb-2007-b2-payment-b",
+    "req-bb-2007-b2-payment-c",
+    "req-bb-2007-b2-payment-d",
+    "req-bb-kulap-2007-common-document-edition",
+    "req-bb-kulap-2007-common-i1",
+    "req-bb-kulap-2007-common-i2-1",
+    "req-bb-kulap-2007-common-i2-2",
+    "req-bb-kulap-2007-common-i3-1-1",
+    "req-bb-kulap-2007-common-i3-1-2-land",
+    "req-bb-kulap-2007-common-i3-1-2-changed-land",
+    "req-bb-kulap-2007-common-i3-1-2-owner",
+    "req-bb-kulap-2007-common-i3-1-2-definitions",
+    "req-bb-kulap-2007-common-i3-1-2-other",
+    "req-bb-kulap-2007-common-i3-1-2-excluded",
+    "req-bb-kulap-2007-common-i3-1-3",
+    "req-bb-kulap-2007-common-i3-1-4",
+    "req-bb-kulap-2007-common-i3-2-1",
+    "req-bb-kulap-2007-common-i3-2-2",
+    "req-bb-kulap-2007-common-i3-2-3",
+    "req-bb-kulap-2007-common-i4",
+    "req-bb-kulap-2007-common-i5-1",
+    "req-bb-kulap-2007-common-i5-2",
+    "req-bb-kulap-2007-common-i5-3",
+    "req-bb-kulap-2007-common-i5-4",
+    "req-bb-kulap-2007-common-i5-5",
+    "req-bb-kulap-2007-common-i5-6",
+    "req-bb-kulap-2007-common-i5-7",
+    "req-bb-kulap-2007-common-iii1-1",
+    "req-bb-kulap-2007-common-iii1-2",
+    "req-bb-kulap-2007-common-iii1-3",
+    "req-bb-kulap-2007-common-iii1-4-area",
+    "req-bb-kulap-2007-common-iii1-4-controls",
+    "req-bb-kulap-2007-common-iii1-5",
+    "req-bb-kulap-2007-common-iii2",
+    "req-bb-kulap-2007-common-annex-1-dgl",
+    "req-bb-kulap-2007-common-annex-1-permanent-crops",
+    "req-bb-kulap-2007-common-annex-1-nursery-exclusion",
+    "req-bb-kulap-2007-common-annex-2-records",
+    "req-bb-kulap-2007-common-annex-2-grazing",
+    "req-bb-kulap-2007-common-annex-3-rgv",
+    "req-bb-kulap-2007-common-annex-4-gve",
+    "req-bb-kulap-2007-common-footnote-1",
+    "req-bb-kulap-2007-common-print-metadata"
+  ],
+  "source_documents": [
+    "doc-bb-kulap-2007-fassung-2007"
+  ],
+  "title_source_refs": [
+    "a-bb-kulap-2007-bc-b2-title"
+  ],
+  "code_source_refs": [
+    "a-bb-kulap-2007-bc-b2-title"
+  ],
+  "summary_source_refs": [
+    "a-bb-kulap-2007-bc-b2-purpose-1-p11",
+    "a-bb-kulap-2007-bc-b2-funding-scope-1-p11"
+  ],
+  "status": "recorded",
+  "record_scope": "measure",
+  "extraction_status": "complete",
+  "quality_notes": [
+    "Die Förderperiode 2007–2013, die Richtlinienfassung vom 20.11.2007 und der sichtbare Druckzeitpunkt 28.01.2026 sind getrennt. Die Geltung dieser Richtlinie endet nach III.2 am 31.12.2010; das Archiv nennt die Aufhebung durch Bekanntmachung vom 06.01.2011.",
+    "Diese Maßnahme ist in Brandenburg und Berlin förderfähig. Die gemeinsame Richtlinie erzeugt keine zweite Kopie der Maßnahme.",
+    "Der vollständige eigene Maßnahmenabschnitt ist einschließlich Zahlungsvarianten und Verzweigungen erfasst; allgemeine Regeln und zutreffende Anlagen werden über explizite gemeinsame Auflagenzuordnungen eingebunden. Die Datenerfassung ist keine menschliche oder behördliche Freigabe.",
+    "Die Verordnung (EG) Nr. 2092/1991 und das in dieser Fassung genannte EU-Folgerecht sind als historische Verweise erhalten; deren Volltexte sind nicht Teil dieser PDF.",
+    "Die Zusätze a–d gelten nur für ihre jeweilige Flächen-/Kulturvariante. Ein RGV-Umrechnungsschlüssel belegt keine Haltung aller darin genannten Tierarten. Beim Dunganfall gilt GVE, bei den Besatzgrenzen RGV."
+  ]
+}

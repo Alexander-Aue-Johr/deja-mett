@@ -94,9 +94,16 @@ Erstveröffentlichung 2023. Die Änderung vom 14.05.2024 ist nicht eingearbeitet
 die Daten sind keine aktuelle Förderauskunft für 2026.** Zehn vom Nutzer
 bereitgestellte PDFs sind unverändert eingebunden, einschließlich dreier
 historischer Vergleichsquellen. Varianten und historische PDFs erzeugen keine
-weiteren Programmdatensätze. Der aktuelle Bestand umfasst **650 durchsuchbare
-Maßnahmenfassungen aus 13 Bundesländern**; fünf alte Platzhalter bleiben ausgeschlossen.
+weiteren Programmdatensätze. Nach dieser Ergänzung waren **650 Maßnahmenfassungen aus 13 Bundesländern**
+durchsuchbar; fünf alte Platzhalter bleiben ausgeschlossen.
 [Saarland/Thüringen: Quellenstände, Erfassung und Prüfungen](docs/SAARLAND_THUERINGEN_2026.md).
+
+Brandenburg und Berlin sind historisch mit **zehn Maßnahmen des KULAP 2007,
+Richtlinienfassung vom 20.11.2007**, ergänzt. Sieben gelten in beiden Ländern,
+drei ausschließlich in Brandenburg; gemeinsame Länderzugehörigkeit erzeugt
+keine zusätzlichen Maßnahmen. Varianten, alle fünf Anlagen und die ergänzende
+historische Kennartenquelle sind innerhalb dieser Fassungen verknüpft.
+[Brandenburg/Berlin: KULAP 2007](docs/BRANDENBURG_BERLIN_KULAP_2007.md).
 
 ## Starten
 

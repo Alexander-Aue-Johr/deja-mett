@@ -1,5 +1,5 @@
 /** Excel-friendly export of the complete filtered measure selection. */
-import { CLASSIFICATION_SCHEMES, classificationCodes, classificationEvidence } from './model.js';
+import { CLASSIFICATION_SCHEMES, classificationCodes, classificationEvidence, measureRegionIds } from './model.js';
 import { classificationContextText, CONTEXT_APPLICABILITY_LABELS, CONTEXT_POSITION_LABELS,
   CONTEXT_EVIDENCE_LABELS, CONTEXT_MAPPING_LABELS, CONTEXT_SOURCE_REVIEW_LABELS,
   CONTEXT_TAXONOMY_REVIEW_LABELS, CONTEXT_HUMAN_REVIEW_LABELS } from './classification-context.js';
@@ -96,7 +96,7 @@ export function measuresToCSV(measures,catalogue={}){
   const rows=[],columns=[...CSV_COLUMNS],continuations=new Map(),seen=new Set();
   for(const measure of measures||[]){
     const identity=measure.id||measure;if(seen.has(identity))continue;seen.add(identity);
-    const row={id:measure.id,title:measure.title,region:regions.get(measure.region)||measure.region,
+    const row={id:measure.id,title:measure.title,region:measureRegionIds(measure).map(id=>regions.get(id)||id).join(', '),
       period:periods.get(measure.period_id)||measure.period_id,code:measure.code,program:measure.program,edition:measure.edition};
     for(const {id} of CLASSIFICATION_SCHEMES){
       const codes=[...new Set(classificationCodes(measure,id))].sort(compare);

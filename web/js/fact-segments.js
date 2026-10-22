@@ -1,5 +1,5 @@
 /** Small, addressable parts of a canonical fact. Never infer a JSON path from text. */
-import {escapeHTML as h,UNIT_LABELS,ANIMALS,DIMENSIONS,displayDate} from './model.js';
+import {escapeHTML as h,UNIT_LABELS,ANIMALS,DIMENSIONS,displayDate,subjectConcept} from './model.js';
 import {pointerTokens,jsonPointer,valueAtPointer} from './json-viewer.js';
 
 const numberFormat=new Intl.NumberFormat('de-DE',{maximumFractionDigits:10});
@@ -10,7 +10,7 @@ Object.assign(concepts,{holding:'Betrieb',operation:'Betrieb',parcel:'Feldstück
 const own=(object,key)=>object!==null&&typeof object==='object'&&Object.hasOwn(object,key);
 const partPath=(...keys)=>jsonPointer(keys);
 const labelKey=value=>value&&typeof value==='object'?['label','name','id'].find(key=>own(value,key)&&value[key]!=null):null;
-const readable=value=>typeof value==='number'?numberFormat.format(value):typeof value==='boolean'?(value?'ja':'nein'):concepts[value]||ANIMALS[value]||String(value??'');
+const readable=value=>typeof value==='number'?numberFormat.format(value):typeof value==='boolean'?(value?'ja':'nein'):concepts[value]||ANIMALS[value]||subjectConcept('basis',value)?.label||String(value??'');
 const conditionalHint='Zusätzliche Bedingung im Auflagentext; in den Daten als bedingt gekennzeichnet.';
 
 /** Each pointer is relative to the *whole* canonical fact, including old constraints. */

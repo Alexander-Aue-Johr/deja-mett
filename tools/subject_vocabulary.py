@@ -179,6 +179,11 @@ UNITS = {
     # Rheinland-Pfalz uses shoots per square metre and hectares per dairy cow.
     # Preserve these source denominators without reciprocal conversions.
     'shoot/m2': 'Triebe/m²', 'ha/head': 'ha/Tier',
+    # A litter and a daily irrigation depth have distinct source denominators.
+    'litter': 'Würfe', 'mm/day': 'mm/Tag',
+    'ha_variety': '(ha × Sorte/Art)',
+    # Keep the source word Werktage distinct from existing Arbeitstage records.
+    'workday': 'Werktage',
 }
 UNIT_ALIASES = {
     'head': ['animal'], '100_head': ['100 head'], 'gv': ['GV', 'GVE', 'gve'], 'rgv': ['RGV', 'RGVE', 'rgve'],
@@ -594,6 +599,41 @@ SCOPE_NOTES = {
     ('bases', 'main_fodder_area'): 'Welche Flächen zur Hauptfutterfläche zählen, richtet sich nach der jeweiligen Dokumentfassung.',
     ('bases', 'seed_mixture_total'): 'Anteil nach Samenanzahl, Masse oder anderer Basis nur übernehmen, wenn diese ausdrücklich feststeht.',
 }
+
+# Preserve narrower source terms instead of widening prohibitions or denominators.
+MATERIALS['chemical_synthetic_nitrogen_fertiliser'] = 'Chemisch-synthetische Stickstoffdüngemittel'
+MATERIAL_DEFINITIONS['chemical_synthetic_nitrogen_fertiliser'] = 'Stickstoffdüngemittel chemisch-synthetischer Herkunft, wenn die Quelle diese Stoffgruppe ausdrücklich so abgrenzt.'
+ALIASES.setdefault('materials', {})['chemical_synthetic_nitrogen_fertiliser'] = ['chemisch-synthetischer Stickstoffdünger']
+PARENTS['materials']['chemical_synthetic_nitrogen_fertiliser'] = ['chemical_synthetic_fertiliser', 'nitrogen_fertiliser']
+SCOPE_NOTES[('materials', 'chemical_synthetic_nitrogen_fertiliser')] = 'Kein Synonym aller Stickstoffdünger und keine Gleichsetzung mit sämtlichen mineralischen Stickstoffdüngern.'
+
+BASES['fodder_area'] = 'Futterfläche'
+BASE_DEFINITIONS['fodder_area'] = 'In der Quelle als Futterfläche bezeichnete Fläche als Bezugsgröße, ohne eine unbelegte Eingrenzung auf Hauptfutterfläche.'
+SCOPE_NOTES[('bases', 'fodder_area')] = 'Enthaltene Flächen und mögliche zusätzliche Pflegeflächen folgen dem jeweiligen Fakt; nicht automatisch mit Hauptfutterfläche gleichzusetzen.'
+
+METHODS['frost_protection_irrigation'] = 'Frostschutzberegnung'
+METHOD_DEFINITIONS['frost_protection_irrigation'] = 'Gezielte Beregnung von Pflanzen zur Abwehr von Frostschäden.'
+SCOPE_NOTES[('methods', 'frost_protection_irrigation')] = 'Verfahrenszweck des Bewässerns; keine generelle Ausnahme von Bewässerungsauflagen. Eine Ausnahme gilt nur für die konkret belegte Regel.'
+
+ACTIONS['thin_fruit'] = 'Früchte ausdünnen'
+ACTION_DEFINITIONS['thin_fruit'] = 'Gezieltes Entfernen oder Verringern des Fruchtansatzes zur Regulierung des Fruchtbehangs.'
+ALIASES['actions']['thin_fruit'] = ['Fruchtausdünnung']
+SCOPE_NOTES[('actions', 'thin_fruit')] = 'Von Baumschnitt, Bodenbearbeitung und allgemeinen Pflanzenschutzmaßnahmen getrennt. Ob chemische Mittel zulässig sind, folgt nur aus der konkreten Aussage.'
+
+
+# Indicator-survey concepts express the A2 method without implying cultivation.
+OBJECTS['indicator_species'] = 'Kennart oder Kennartengruppe'
+OBJECT_DEFINITIONS['indicator_species'] = 'Eine in der Quelle als Indikator für einen Lebensraum oder Zustand definierte Pflanzenart bzw. gemeinsam gezählte Artengruppe.'
+SCOPE_NOTES[('objects', 'indicator_species')] = 'Katalogmitgliedschaft, tatsächliches Vorkommen und Anbaupflicht bleiben verschiedene Aussagen. Eine Artengruppe ist keine Aussage, dass jede enthaltene Art vorkommen muss.'
+OBJECTS['survey_transect'] = 'Aufnahmetransekt oder Transektabschnitt'
+OBJECT_DEFINITIONS['survey_transect'] = 'Eine für eine biologische oder ökologische Erfassung festgelegte Linie oder der ausdrücklich abgegrenzte Abschnitt dieser Linie.'
+SCOPE_NOTES[('objects', 'survey_transect')] = 'Der einzelne Fakt unterscheidet ganze Diagonale, einzelne Aufnahmestrecke und Erfassungsbreite. Keine automatische Gleichsetzung mit Schlaglänge, Feldrand oder Pflichtstreifen.'
+METHODS['transect_survey'] = 'Transektmethode zur Artenerfassung'
+METHOD_DEFINITIONS['transect_survey'] = 'Nachweis von Arten entlang einer in der Quelle festgelegten Linie und ihrer Erfassungsabschnitte.'
+SCOPE_NOTES[('methods', 'transect_survey')] = 'Anzahl, Länge, Breite, räumliche Anordnung und Nachweisschwellen werden am jeweiligen Fakt oder Regelbaum erfasst; der Methodenbegriff legt keine universellen Werte fest.'
+BASES['each_transect_section'] = 'Jeder einzelne Transektabschnitt'
+BASE_DEFINITIONS['each_transect_section'] = 'Jeder ausdrücklich definierte Erfassungsabschnitt eines Aufnahmetransekts als eigenständige Bezugsgröße.'
+SCOPE_NOTES[('bases', 'each_transect_section')] = 'Artzahlen werden je Abschnitt geprüft und nicht über den ganzen Schlag zusammengezählt. Keine Gleichsetzung mit einem eigenständigen Nutzungsschlag.'
 
 ROLE_GROUPS = {
     'topic': 'topics', 'action': 'actions', 'object': 'objects', 'property': 'properties',

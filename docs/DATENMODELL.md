@@ -100,7 +100,8 @@ Ein Maßnahmen-Datensatz steht für eine konkrete inhaltliche Fassung einer Maß
 | --- | --- |
 | `id` | Eindeutige Kennung aus Kleinbuchstaben, Ziffern, Bindestrichen oder Unterstrichen; passender Dateiname empfohlen. |
 | `title`, `code`, `program`, `summary` | Titel, Originalcode, Programm und redaktionelle Kurzbeschreibung. |
-| `region` | Verweis auf ein Bundesland, beispielsweise `BY` oder `NW`. |
+| `region` | Primäres Bundesland der Datensatzidentität, beispielsweise `BY` oder `NW`. Ohne `region_ids` zugleich der alleinige Länderumfang. |
+| `region_ids` | Optionale, nichtleere Liste ausdrücklich belegter Länder derselben Maßnahmenfassung; enthält `region`, ohne Duplikate. Mehrere Länder erzeugen keine zusätzlichen Maßnahmen. |
 | `period_id` | Verweis auf die Förderperiode, beispielsweise `p2014`. |
 | `edition` | Konkrete Quellfassung, einschließlich Datum oder dokumentierter Übergangsregel. |
 | `commitment_period` | Optionaler Verpflichtungszeitraum, sofern gesondert bekannt. |
@@ -110,6 +111,8 @@ Ein Maßnahmen-Datensatz steht für eine konkrete inhaltliche Fassung einer Maß
 | `source_documents` | IDs der für diese Maßnahme verwendeten PDF-Dokumente. |
 | `title_source_refs`, `code_source_refs`, `summary_source_refs` | Fundstellen der jeweiligen Angaben. |
 | `extraction_status`, `quality_notes` | Erfassungsstand und konkrete Einschränkungen, beispielsweise fehlende ergänzende Belege. |
+
+Länderfilter, Länderübersichten und CSV verwenden dieselbe Funktion zur Länderzugehörigkeit. Die SQL-Projektion führt dazu `measure_regions(measure_id, region)`; `measures` enthält weiterhin genau eine Zeile je Maßnahme. Eine gemeinsame Richtlinienüberschrift genügt nicht, um alle Einzelmaßnahmen auf sämtliche genannten Länder auszuweiten.
 
 Eine Förderperiode ist eine fachliche Gruppierung. Ein Erlassdatum, ein Antragsjahr und ein Verpflichtungsende sind unterschiedliche Zeitangaben. So können Übergangsjahre als `transition_years` zur Periode gehören, während eine Verpflichtung darüber hinausläuft. Der Dateiname eines PDFs bestimmt weder die Förderperiode noch die Gültigkeit sämtlicher darin enthaltenen Anlagen.
 
@@ -254,7 +257,9 @@ Für Mengenfilter sind folgende Umrechnungen implementiert:
 
 Andere unterschiedliche Einheiten werden nicht automatisch umgerechnet. Insbesondere bleiben GV und RGV, Tiere und Großvieheinheiten, Bäume und Tiere sowie Bestandszahlen und Besatzdichten getrennt. `tree/ha` ist weder `tree` noch `head`; `gv/ha` ist nicht `rgv/ha`. Kalendermonate und Kalenderjahre werden wegen ihrer unterschiedlichen tatsächlichen Länge nicht in Tage umgerechnet. Neue Einheiten erfordern bewusst ergänzte Anzeige- und Vergleichsregeln in `model.js`.
 
-`working_day` bezeichnet **Werktage**. Diese Einheit bleibt von `day` für Tage getrennt und wird auch nicht in Wochen, Stunden oder Minuten umgerechnet. Eine Ausnahme „höchstens fünf Werktage vor dem Tabellentermin“ trägt deshalb `kind: "duration"`, `operator: "lte"`, `value: 5` und `unit: "working_day"`, verbunden mit ihrem relativen Termin und den Genehmigungsbedingungen. Ein Kalenderdatum wird daraus nur dann ableitbar, wenn die für den konkreten Fall maßgeblichen Kalenderregeln zusätzlich bestimmt sind; der Mengenfilter führt diese Kalenderberechnung nicht durch.
+`workday` bewahrt ausdrücklich **Werktage** als Quellenbegriff. `working_day` bleibt die vorhandene Einheit mit dem Anzeigelabel **Arbeitstage**; ältere Datensätze werden durch diese Ergänzung nicht umgedeutet. Beide Einheiten bleiben von `day` für Kalendertage getrennt. Sie werden weder ineinander noch in Wochen, Stunden oder Minuten umgerechnet. Die konkrete kalendarische Definition, Feiertage und Fristberechnung lassen sich erst mit den jeweils geltenden Rechtsgrundlagen bestimmen. Der Mengenfilter führt diese Kalenderberechnung nicht durch. Für die zehn Werktage der Richtlinie KULAP 2007 ist deshalb `unit: "workday"` mit dem ausdrücklich belegten Fristbeginn bei Handlungsfähigkeit gespeichert.
+
+`litter` bezeichnet einen Wurf und wird nicht in Tiere umgerechnet. `ha_variety` bewahrt den zusammengesetzten Zahlungsnenner Hektar × Sorte/Art. Eine zusätzliche betriebliche Obergrenze bleibt eine eigene, belegte Zahlungszeile.
 
 ### 4.5 Wiederkehrende und absolute Termine
 

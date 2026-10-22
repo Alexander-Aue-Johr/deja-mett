@@ -12465,6 +12465,18 @@
         "aliases": [],
         "hidden_aliases": [],
         "parents": []
+      },
+      {
+        "id": "thin_fruit",
+        "role": "action",
+        "label": "Früchte ausdünnen",
+        "definition": "Gezieltes Entfernen oder Verringern des Fruchtansatzes zur Regulierung des Fruchtbehangs.",
+        "scope_note": "Von Baumschnitt, Bodenbearbeitung und allgemeinen Pflanzenschutzmaßnahmen getrennt. Ob chemische Mittel zulässig sind, folgt nur aus der konkreten Aussage.",
+        "aliases": [
+          "Fruchtausdünnung"
+        ],
+        "hidden_aliases": [],
+        "parents": []
       }
     ],
     "objects": [
@@ -12764,6 +12776,26 @@
         "label": "Futtermittel",
         "definition": "Futtermittel als Gegenstand der Aussage, etwa ihrer Zusammensetzung.",
         "scope_note": "Gegenstand der einzelnen Aussage. Förderfähigkeit, Nutzungspflicht und Ober-/Unterbegriffe werden nicht aus der Bezeichnung allein abgeleitet.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "indicator_species",
+        "role": "object",
+        "label": "Kennart oder Kennartengruppe",
+        "definition": "Eine in der Quelle als Indikator für einen Lebensraum oder Zustand definierte Pflanzenart bzw. gemeinsam gezählte Artengruppe.",
+        "scope_note": "Katalogmitgliedschaft, tatsächliches Vorkommen und Anbaupflicht bleiben verschiedene Aussagen. Eine Artengruppe ist keine Aussage, dass jede enthaltene Art vorkommen muss.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "survey_transect",
+        "role": "object",
+        "label": "Aufnahmetransekt oder Transektabschnitt",
+        "definition": "Eine für eine biologische oder ökologische Erfassung festgelegte Linie oder der ausdrücklich abgegrenzte Abschnitt dieser Linie.",
+        "scope_note": "Der einzelne Fakt unterscheidet ganze Diagonale, einzelne Aufnahmestrecke und Erfassungsbreite. Keine automatische Gleichsetzung mit Schlaglänge, Feldrand oder Pflichtstreifen.",
         "aliases": [],
         "hidden_aliases": [],
         "parents": []
@@ -13334,6 +13366,21 @@
         ],
         "hidden_aliases": [],
         "parents": []
+      },
+      {
+        "id": "chemical_synthetic_nitrogen_fertiliser",
+        "role": "material",
+        "label": "Chemisch-synthetische Stickstoffdüngemittel",
+        "definition": "Stickstoffdüngemittel chemisch-synthetischer Herkunft, wenn die Quelle diese Stoffgruppe ausdrücklich so abgrenzt.",
+        "scope_note": "Kein Synonym aller Stickstoffdünger und keine Gleichsetzung mit sämtlichen mineralischen Stickstoffdüngern.",
+        "aliases": [
+          "chemisch-synthetischer Stickstoffdünger"
+        ],
+        "hidden_aliases": [],
+        "parents": [
+          "chemical_synthetic_fertiliser",
+          "nitrogen_fertiliser"
+        ]
       }
     ],
     "methods": [
@@ -13506,6 +13553,26 @@
         "label": "Abschnittweise Mahd",
         "definition": "Räumlich abschnittweise durchgeführte Mahd; Lage, Umfang und zeitlicher Wechsel bleiben an der Aussage.",
         "scope_note": "Verfahren der einzelnen Aussage; Bedingungen, Alternativen und Gerätevorgaben bleiben am Fakt beziehungsweise in der Regel.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "frost_protection_irrigation",
+        "role": "method",
+        "label": "Frostschutzberegnung",
+        "definition": "Gezielte Beregnung von Pflanzen zur Abwehr von Frostschäden.",
+        "scope_note": "Verfahrenszweck des Bewässerns; keine generelle Ausnahme von Bewässerungsauflagen. Eine Ausnahme gilt nur für die konkret belegte Regel.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "transect_survey",
+        "role": "method",
+        "label": "Transektmethode zur Artenerfassung",
+        "definition": "Nachweis von Arten entlang einer in der Quelle festgelegten Linie und ihrer Erfassungsabschnitte.",
+        "scope_note": "Anzahl, Länge, Breite, räumliche Anordnung und Nachweisschwellen werden am jeweiligen Fakt oder Regelbaum erfasst; der Methodenbegriff legt keine universellen Werte fest.",
         "aliases": [],
         "hidden_aliases": [],
         "parents": []
@@ -13947,6 +14014,26 @@
         "label": "Dauerkulturfläche als Bezugsbasis",
         "definition": "Die ausdrücklich als Dauerkulturen bezeichnete Fläche als Nenner oder Bezugsgröße.",
         "scope_note": "Bezugsgröße der konkreten Aussage; Ein- und Ausschlüsse ergeben sich aus der Quellenfassung. Keine tatsächliche Flächenausstattung eines Betriebs behaupten.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "fodder_area",
+        "role": "basis",
+        "label": "Futterfläche",
+        "definition": "In der Quelle als Futterfläche bezeichnete Fläche als Bezugsgröße, ohne eine unbelegte Eingrenzung auf Hauptfutterfläche.",
+        "scope_note": "Enthaltene Flächen und mögliche zusätzliche Pflegeflächen folgen dem jeweiligen Fakt; nicht automatisch mit Hauptfutterfläche gleichzusetzen.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "each_transect_section",
+        "role": "basis",
+        "label": "Jeder einzelne Transektabschnitt",
+        "definition": "Jeder ausdrücklich definierte Erfassungsabschnitt eines Aufnahmetransekts als eigenständige Bezugsgröße.",
+        "scope_note": "Artzahlen werden je Abschnitt geprüft und nicht über den ganzen Schlag zusammengezählt. Keine Gleichsetzung mit einem eigenständigen Nutzungsschlag.",
         "aliases": [],
         "hidden_aliases": [],
         "parents": []
@@ -14819,6 +14906,26 @@
       {
         "id": "ha/head",
         "label": "ha/Tier",
+        "aliases": []
+      },
+      {
+        "id": "litter",
+        "label": "Würfe",
+        "aliases": []
+      },
+      {
+        "id": "mm/day",
+        "label": "mm/Tag",
+        "aliases": []
+      },
+      {
+        "id": "ha_variety",
+        "label": "(ha × Sorte/Art)",
+        "aliases": []
+      },
+      {
+        "id": "workday",
+        "label": "Werktage",
         "aliases": []
       }
     ]

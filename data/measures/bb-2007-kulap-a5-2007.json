@@ -1,0 +1,160 @@
+{
+  "id": "bb-2007-kulap-a5-2007",
+  "version": "0.10",
+  "region": "BB",
+  "region_ids": [
+    "BB",
+    "BE"
+  ],
+  "geographic_scope": "Brandenburg und Berlin; maßnahmenspezifische Gebietskulissen bleiben zusätzlich verbindlich.",
+  "period_id": "p2007",
+  "edition": "Richtlinie vom 20. November 2007; Geltungsdauer 01.01.2007–31.12.2010",
+  "program": "KULAP 2007",
+  "code": "A5",
+  "title": "Pflege von Streuobstwiesen",
+  "family_id": "bb-be-kulap-a5",
+  "summary": "Gefördert wird die Pflege von Streuobstwiesen (EPLR Num-mer 5.3.2.1.4, A 5; förderfähig in Brandenburg und Berlin).",
+  "payments": [
+    {
+      "id": "pay-bb-kulap-2007-a5-understorey",
+      "label": "Extensive Nutzung des Unterwuchses durch Mahd oder Beweidung",
+      "amount": 50,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "Jährliche flächenbezogene Zahlung für Unterwuchsnutzung; vom Cap der Baumpflege b–d getrennt.",
+      "source_refs": [
+        "a-bb-kulap07-a-f7d1414c2aab14da"
+      ]
+    },
+    {
+      "id": "pay-bb-kulap-2007-a5-young-tree-care",
+      "label": "Baumpflege bis Ende des 15. Standjahres",
+      "amount": 10,
+      "currency": "EUR",
+      "unit": "tree",
+      "basis": "tree",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Einzelbaum bis Ende des 15. Standjahres; Alternative zur Altersstufe ab 16. Standjahr; gemeinsam mit c und d auf 850 EUR/ha/Jahr begrenzt.",
+      "source_refs": [
+        "a-bb-kulap07-a-760df61a45e1a15e"
+      ]
+    },
+    {
+      "id": "pay-bb-kulap-2007-a5-mature-tree-care",
+      "label": "Baumpflege ab dem 16. Standjahr",
+      "amount": 15,
+      "currency": "EUR",
+      "unit": "tree",
+      "basis": "tree",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Einzelbaum ab 16. Standjahr; Alternative zur Altersstufe bis 15. Standjahr; gemeinsam mit b und d auf 850 EUR/ha/Jahr begrenzt.",
+      "source_refs": [
+        "a-bb-kulap07-a-f061d16da7190e8b"
+      ]
+    },
+    {
+      "id": "pay-bb-kulap-2007-a5-replacement",
+      "label": "Nachpflanzung von Einzelbäumen in Altanlagen",
+      "amount": 38,
+      "currency": "EUR",
+      "unit": "tree",
+      "basis": "tree",
+      "period": "once",
+      "kind": "addon",
+      "conditions": "Einmalige Zahlung pro nachgepflanztem Einzelbaum in Altanlagen; gemeinsam mit b und c auf 850 EUR/ha/Jahr begrenzt.",
+      "source_refs": [
+        "a-bb-kulap07-a-12e0bace914fd4b1"
+      ]
+    },
+    {
+      "id": "pay-bb-kulap-2007-a5-tree-care-cap",
+      "label": "Obergrenze Baumpflege einschließlich Nachpflanzungen b, c und d",
+      "amount": 850,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "cap",
+      "conditions": "Obergrenze ausschließlich für Baumpflege und Nachpflanzung nach b–d; die Unterwuchszahlung a fällt nicht unter diese Obergrenze.",
+      "source_refs": [
+        "a-bb-kulap07-a-0bed5dfd1c99a748"
+      ]
+    }
+  ],
+  "requirement_ids": [
+    "req-bb-kulap-2007-a5-purpose",
+    "req-bb-kulap-2007-a5-funding-subject",
+    "req-bb-kulap-2007-a5-orchard-size",
+    "req-bb-kulap-2007-a5-understorey-use",
+    "req-bb-kulap-2007-a5-chemical-input-ban",
+    "req-bb-kulap-2007-a5-replace-dead-trees",
+    "req-bb-kulap-2007-a5-young-tree-pruning",
+    "req-bb-kulap-2007-a5-mature-tree-pruning",
+    "req-bb-kulap-2007-a5-young-tree-care",
+    "req-bb-kulap-2007-common-document-edition",
+    "req-bb-kulap-2007-common-i1",
+    "req-bb-kulap-2007-common-i2-1",
+    "req-bb-kulap-2007-common-i2-2",
+    "req-bb-kulap-2007-common-i3-1-1",
+    "req-bb-kulap-2007-common-i3-1-2-land",
+    "req-bb-kulap-2007-common-i3-1-2-changed-land",
+    "req-bb-kulap-2007-common-i3-1-2-owner",
+    "req-bb-kulap-2007-common-i3-1-2-definitions",
+    "req-bb-kulap-2007-common-i3-1-2-other",
+    "req-bb-kulap-2007-common-i3-1-2-excluded",
+    "req-bb-kulap-2007-common-i3-1-3",
+    "req-bb-kulap-2007-common-i3-1-4",
+    "req-bb-kulap-2007-common-i3-2-1",
+    "req-bb-kulap-2007-common-i3-2-2",
+    "req-bb-kulap-2007-common-i3-2-3",
+    "req-bb-kulap-2007-common-i4",
+    "req-bb-kulap-2007-common-i5-1",
+    "req-bb-kulap-2007-common-i5-2",
+    "req-bb-kulap-2007-common-i5-3",
+    "req-bb-kulap-2007-common-i5-4",
+    "req-bb-kulap-2007-common-i5-5",
+    "req-bb-kulap-2007-common-i5-6",
+    "req-bb-kulap-2007-common-i5-7",
+    "req-bb-kulap-2007-common-iii1-1",
+    "req-bb-kulap-2007-common-iii1-2",
+    "req-bb-kulap-2007-common-iii1-3",
+    "req-bb-kulap-2007-common-iii1-4-area",
+    "req-bb-kulap-2007-common-iii1-4-controls",
+    "req-bb-kulap-2007-common-iii1-5",
+    "req-bb-kulap-2007-common-iii2",
+    "req-bb-kulap-2007-common-annex-1-dgl",
+    "req-bb-kulap-2007-common-annex-1-nursery-exclusion",
+    "req-bb-kulap-2007-common-annex-1-orchards",
+    "req-bb-kulap-2007-common-annex-2-records",
+    "req-bb-kulap-2007-common-annex-2-grazing",
+    "req-bb-kulap-2007-common-annex-3-rgv",
+    "req-bb-kulap-2007-common-annex-4-gve",
+    "req-bb-kulap-2007-common-footnote-1",
+    "req-bb-kulap-2007-common-print-metadata"
+  ],
+  "source_documents": [
+    "doc-bb-kulap-2007-fassung-2007"
+  ],
+  "title_source_refs": [
+    "a-bb-kulap07-a-bf617097ac4dee2e"
+  ],
+  "code_source_refs": [
+    "a-bb-kulap07-a-7f99a2bc5ebe3b88"
+  ],
+  "summary_source_refs": [
+    "a-bb-kulap07-a-1a902586b6b16847",
+    "a-bb-kulap07-a-7fcd649fbe02c108"
+  ],
+  "record_scope": "measure",
+  "status": "recorded",
+  "extraction_status": "complete",
+  "quality_notes": [
+    "Erfasst ist ausschließlich die Richtlinienfassung vom 20. November 2007 einschließlich der zugehörigen Anlagen. 28.01.2026 bezeichnet den sichtbaren Druckzeitpunkt der PDF (das tatsächliche Abrufdatum ist nicht belegt); daraus folgt keine Geltung im Jahr 2026.",
+    "Strukturierte Angaben dokumentieren Quelleninhalt und Bedingungen; eine individuelle Förderentscheidung und menschliche Freigabe werden nicht behauptet."
+  ]
+}
