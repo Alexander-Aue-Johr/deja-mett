@@ -30,7 +30,10 @@ export function createDetailIndex(catalogue){
  for(const m of catalogue.measures){
   const file=`data/measures/${m.id}.json`;
   add(m.id,'measure',{file,pointer:'',kind:'measure',label:m.title,refs:m.title_source_refs,section:'main'});
-  for(const field of ['title','code','summary'])add(m.id,field,{file,pointer:`/${field}`,kind:field,label:({title:'Titel',code:'Code',summary:'Beschreibung'}[field])+': '+(m[field]||'ohne Angabe'),claim:m[field],refs:m[field+'_source_refs'],section:'main'});
+  for(const field of ['title','code','summary']){
+   if(!Object.hasOwn(m,field))continue;
+   add(m.id,field,{file,pointer:`/${field}`,kind:field,label:({title:'Titel',code:'Code',summary:'Beschreibung'}[field])+': '+(m[field]||'ohne Angabe'),claim:m[field],refs:m[field+'_source_refs'],section:'main'});
+  }
   (m.payments||[]).forEach((p,i)=>add(m.id,p.id,{file,pointer:`/payments/${i}`,kind:'payment',label:'Förderprämie: '+(p.label||'Variante'),claim:p.label,refs:p.source_refs,section:'premiums'}));
   for(const r of m.requirements||[]){
    const pointer='/'+reqIndex.get(r.id),reqFile='data/requirements.json',view=requirementStructuredView(r),context=r.role==='source_context';

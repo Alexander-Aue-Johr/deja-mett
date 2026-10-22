@@ -26,6 +26,20 @@ test('Jede indizierte Dashboardangabe adressiert einen tatsächlich gespeicherte
  assert.ok(fields>10000,'Auch gemeinsam genutzte Auflagen müssen je Maßnahme adressierbar sein.');
 });
 
+test('Fehlende optionale Maßnahmentexte führen zum gespeicherten Maßnahmenobjekt',()=>{
+ const measure={id:'without-summary',title:'Titel',code:'X'};
+ const fixture={measures:[measure],requirements:[],relations:[],documents:[]};
+ const details=createDetailIndex(fixture);
+ assert.equal(details.get(measure.id,'summary'),undefined);
+ const fallback=details.resolve({measureId:measure.id,fieldId:'summary'});
+ assert.equal(fallback.kind,'measure');
+ assert.equal(fallback.pointer,'');
+ assert.equal(fallback.file,'data/measures/without-summary.json');
+ // An explicitly stored empty value still has a valid JSON address.
+ measure.summary='';
+ assert.equal(createDetailIndex(fixture).get(measure.id,'summary').pointer,'/summary');
+});
+
 test('Auflage, Einzelfakt und Prüfstatus führen in dasselbe kanonische Auflagenobjekt',()=>{
  const mid='by-2014-f22-2015',rid='req-34b3acb45b33fb9d';
  const req=index.get(mid,rid),r=stored(req),f=r.structured.facts[0],fd=index.get(mid,f.id);
