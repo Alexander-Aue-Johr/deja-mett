@@ -83,7 +83,7 @@ class BrandenburgBerlinKULAP2007ATests(unittest.TestCase):
         self.assertEqual(ban['exception_status'], 'documented')
         ex = ban['exceptions'][0]
         self.assertEqual(ex['applies_to'], [ban['subject']['id']])
-        self.assertEqual(len(ex['condition_fact_ids']), 3)
+        self.assertEqual(len(ex['condition_fact_ids']), 4)
         condition_ids = set(ex['condition_fact_ids'])
         rule = next(x for x in r['structured']['rules'] if x['kind'] == 'unless')
         self.assertTrue(evaluate(rule['exception'], condition_ids))

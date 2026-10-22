@@ -110,6 +110,41 @@ class BrandenburgKULAP2007ClassificationTests(unittest.TestCase):
         self.assertTrue(bulls)
         self.assertTrue(all(a['context']['role'] == 'payment_variant' and not c['default_visible'] for a, c in bulls))
 
+    def test_b2_company_stocking_and_c1_breeds_keep_their_variant_scope(self):
+        # B2 p. 11 applies this company-level density only "Zusätzlich für a".
+        # Its denominator is the company's fodder area, not a production branch.
+        density_id = 'fact-bb-2007-b2-a-holding-stocking-holding-density'
+        density = self.records('b2', fact_id=density_id)
+        self.assertEqual(2, len(density))
+        for assertion, context in density:
+            self.assertEqual('variant', assertion['context']['scope'])
+            self.assertEqual('variant', context['scope'])
+            self.assertTrue(assertion['context']['conditional'])
+            self.assertEqual('conditional', context['applicability'])
+            qualification = assertion['context']['qualification']
+            for source_basis in ('B2 a', 'gesamte Unternehmen', 'Futterfläche'):
+                self.assertIn(source_basis, qualification)
+        fact = next(f for f in self.requirements['req-bb-2007-b2-a-holding-stocking']['structured']['facts']
+                    if f['id'] == density_id)
+        self.assertEqual('Unternehmen', fact['scope']['holding'])
+        self.assertEqual('Futterfläche', fact['scope']['denominator'])
+
+        # C1 p. 13 lists four breed alternatives, not four whole business branches.
+        for suffix in ('a', 'b', 'c', 'd'):
+            rows = self.records('c1', fact_id=f'fact-bb-2007-c1-funding-scope-option-{suffix}')
+            self.assertEqual({'capri', 'jrc_csp', 'eurostat_animals'}, {a['scheme'] for a, _ in rows})
+            self.assertEqual(3, len(rows))
+            for assertion, context in rows:
+                self.assertEqual('variant', assertion['context']['scope'])
+                self.assertEqual('variant', context['scope'])
+                self.assertTrue(assertion['context']['conditional'])
+                self.assertEqual('conditional', context['applicability'])
+                self.assertEqual('alternative', context['position'])
+        premiums = [(a, c) for a, c in self.records('c1') if a['context']['role'] == 'payment_variant']
+        self.assertTrue(premiums)
+        self.assertTrue(all(a['context']['scope'] == 'option' and c['scope'] == 'option'
+                            for a, c in premiums))
+
     def test_organic_land_categories_are_options_and_historic_law_is_qualified(self):
         organic = self.records('b2', 'jrc:O1X')
         self.assertTrue(organic)

@@ -623930,7 +623930,7 @@
           "exceptions": [
             {
               "id": "ban-exception",
-              "label": "Genehmigter Pflanzenschutzmitteleinsatz im begründeten Fall",
+              "label": "Tatsächlich genehmigter Pflanzenschutzmitteleinsatz nach Antrag und Fachbehördenzustimmung im begründeten Fall",
               "applies_to": [
                 "a1_pesticides_ban"
               ],
@@ -623957,7 +623957,8 @@
               "condition_fact_ids": [
                 "fact-bb-kulap-2007-a1-pesticides-reason",
                 "fact-bb-kulap-2007-a1-pesticides-request",
-                "fact-bb-kulap-2007-a1-pesticides-approval"
+                "fact-bb-kulap-2007-a1-pesticides-approval",
+                "fact-bb-kulap-2007-a1-pesticides-permit-issued"
               ],
               "rule_ids": [
                 "rule-bb-kulap-2007-a1-pesticides-exception"
@@ -624089,7 +624090,7 @@
           "kind": "action",
           "subject": {
             "id": "a1_pesticides_permit",
-            "label": "Pflanzenschutzmitteleinsatz kann genehmigt werden",
+            "label": "Pflanzenschutzmittel im tatsächlich genehmigten Ausnahmefall einsetzen",
             "normalized": {
               "version": "2",
               "status": "decomposed",
@@ -624123,7 +624124,90 @@
           },
           "conditional": true,
           "scope": {
-            "applies_when": "Begründeter Ausnahmefall; Fachbehördenzustimmung und Antrag erforderlich."
+            "applies_when": "Begründeter Ausnahmefall, Antrag und Fachbehördenzustimmung sowie tatsächlich erteilte Einzelfallgenehmigung zum Pflanzenschutzmitteleinsatz."
+          }
+        },
+        {
+          "id": "fact-bb-kulap-2007-a1-pesticides-permit-issued",
+          "kind": "category",
+          "subject": {
+            "id": "a1_pesticides_permit_issued",
+            "label": "Pflanzenschutzmitteleinsatz im Einzelfall tatsächlich genehmigt",
+            "normalized": {
+              "version": "2",
+              "status": "decomposed",
+              "mapping_status": "mapped",
+              "topic": "approvals",
+              "action": "obtain_approval"
+            }
+          },
+          "operator": "eq",
+          "modality": "condition",
+          "value": true,
+          "evidence": {
+            "quote": "ein Einsatz von Pflanzenschutzmitteln genehmigt werden.",
+            "source_span": {
+              "start": 229,
+              "end": 284
+            },
+            "source_refs": [
+              "a-bb-kulap07-a-dcf0e787ca48c649"
+            ],
+            "parent_source_refs": [
+              "a-bb-kulap07-a-eeb9dd2a6c146c3a"
+            ],
+            "locator_status": "source_glyphs",
+            "alignment_coverage": 1
+          },
+          "exception_status": "reviewed_none",
+          "extraction": {
+            "method": "pdf_text_and_layout_bb_kulap_2007",
+            "confidence": "high"
+          },
+          "scope": {
+            "interpretation": "Erforderlicher Einzelfallzustand für die Ausnahme vom Verbot; die Daten behaupten keine tatsächlich ergangene Genehmigung."
+          }
+        },
+        {
+          "id": "fact-bb-kulap-2007-a1-pesticides-authorization-possible",
+          "kind": "action",
+          "subject": {
+            "id": "a1_pesticides_authorization_possible",
+            "label": "Erteilung einer Einzelfallgenehmigung ist möglich",
+            "normalized": {
+              "version": "2",
+              "status": "decomposed",
+              "mapping_status": "mapped",
+              "topic": "approvals",
+              "action": "obtain_approval"
+            }
+          },
+          "operator": "permitted",
+          "modality": "permission",
+          "evidence": {
+            "quote": "In begründeten Fällen kann nach Zustimmung durch die zuständige Fachbehörde (Landesamt für Verbraucherschutz, Landwirtschaft und Flurneuordnung, Abteilung 3) auf Antrag ein Einsatz von Pflanzenschutzmitteln genehmigt werden.",
+            "source_span": {
+              "start": 60,
+              "end": 284
+            },
+            "source_refs": [
+              "a-bb-kulap07-a-014c7ae0c07f284f"
+            ],
+            "parent_source_refs": [
+              "a-bb-kulap07-a-eeb9dd2a6c146c3a"
+            ],
+            "locator_status": "source_glyphs",
+            "alignment_coverage": 1
+          },
+          "exception_status": "reviewed_none",
+          "extraction": {
+            "method": "pdf_text_and_layout_bb_kulap_2007",
+            "confidence": "high"
+          },
+          "conditional": true,
+          "scope": {
+            "applies_when": "Begründeter Ausnahmefall; Fachbehördenzustimmung und Antrag erforderlich.",
+            "interpretation": "Administrative Genehmigungsmöglichkeit; weder tatsächlich ergangene Genehmigung noch unmittelbare Erlaubnis zum Pflanzenschutzmitteleinsatz."
           }
         }
       ],
@@ -624165,6 +624249,10 @@
               {
                 "op": "fact",
                 "fact_id": "fact-bb-kulap-2007-a1-pesticides-approval"
+              },
+              {
+                "op": "fact",
+                "fact_id": "fact-bb-kulap-2007-a1-pesticides-permit-issued"
               }
             ]
           }
@@ -624202,6 +624290,10 @@
               {
                 "op": "fact",
                 "fact_id": "fact-bb-kulap-2007-a1-pesticides-approval"
+              },
+              {
+                "op": "fact",
+                "fact_id": "fact-bb-kulap-2007-a1-pesticides-permit-issued"
               }
             ]
           },
@@ -624209,17 +624301,58 @@
             "op": "fact",
             "fact_id": "fact-bb-kulap-2007-a1-pesticides-permit"
           }
+        },
+        {
+          "id": "rule-bb-kulap-2007-a1-pesticides-authorization-possible",
+          "kind": "if",
+          "status": "curated",
+          "evidence": {
+            "quote": "In begründeten Fällen kann nach Zustimmung durch die zuständige Fachbehörde (Landesamt für Verbraucherschutz, Landwirtschaft und Flurneuordnung, Abteilung 3) auf Antrag ein Einsatz von Pflanzenschutzmitteln genehmigt werden.",
+            "source_span": {
+              "start": 60,
+              "end": 284
+            },
+            "source_refs": [
+              "a-bb-kulap07-a-014c7ae0c07f284f"
+            ],
+            "parent_source_refs": [
+              "a-bb-kulap07-a-eeb9dd2a6c146c3a"
+            ],
+            "locator_status": "source_glyphs",
+            "alignment_coverage": 1
+          },
+          "condition": {
+            "op": "all",
+            "args": [
+              {
+                "op": "fact",
+                "fact_id": "fact-bb-kulap-2007-a1-pesticides-reason"
+              },
+              {
+                "op": "fact",
+                "fact_id": "fact-bb-kulap-2007-a1-pesticides-request"
+              },
+              {
+                "op": "fact",
+                "fact_id": "fact-bb-kulap-2007-a1-pesticides-approval"
+              }
+            ]
+          },
+          "then": {
+            "op": "fact",
+            "fact_id": "fact-bb-kulap-2007-a1-pesticides-authorization-possible"
+          }
         }
       ],
       "residual_spans": [],
-      "coverage_note": "Originalabsatz vollständig erhalten; die vorhandenen Aussagen sind an tatsächliche PDF-Zeichen und ihre lokalen Bedingungen gebunden."
+      "coverage_note": "Der Wortlaut bleibt vollständig erhalten. Begründeter Ausnahmefall, Antrag und Fachbehördenzustimmung eröffnen die Genehmigungsmöglichkeit; erst eine tatsächlich erteilte Einzelfallgenehmigung trägt die Ausnahme vom Pflanzenschutzmittelverbot. Keine konkrete Genehmigung wird behauptet."
     },
     "review": {
       "status": "reviewed_structured",
       "method": "pdf_text_and_layout_bb_kulap_2007",
       "reviewer": "ChatGPT",
       "reviewed_at": "2026-10-22",
-      "reason": "Der konkrete Absatz der Fassung vom 20.11.2007 wurde an PDF-Text und Seitenbild geprüft; keine menschliche Freigabe.",
+      "reason": "Originalseite 6 geprüft: Genehmigungsmöglichkeit und tatsächlich erteilte Ausnahme sind im Regelbaum getrennt; ein Antrag oder die Fachbehördenzustimmung allein hebt das Verbot nicht auf. Keine menschliche Freigabe.",
       "input_sha256": "b28291d12d20003a153ceab86bf331395da7d4fd0550e8f23dd4d07e0cfbf7a5"
     },
     "source_fidelity": {
@@ -627508,6 +627641,48 @@
       "status": "curated",
       "facts": [
         {
+          "id": "fact-bb-kulap-2007-a3-mowing-blocks-mowing-operation",
+          "kind": "category",
+          "subject": {
+            "id": "a3_mowing_blocks_mowing_operation",
+            "label": "Eine Mahd wird durchgeführt",
+            "normalized": {
+              "version": "2",
+              "status": "decomposed",
+              "mapping_status": "mapped",
+              "topic": "mowing",
+              "action": "mow",
+              "object": "land_parcel"
+            }
+          },
+          "operator": "eq",
+          "modality": "condition",
+          "value": true,
+          "evidence": {
+            "quote": "erfolgt die Mahd",
+            "source_span": {
+              "start": 67,
+              "end": 83
+            },
+            "source_refs": [
+              "a-bb-kulap07-a3-mowing-operation-p7"
+            ],
+            "parent_source_refs": [
+              "a-bb-kulap07-a-d4a8347e9c1f13ff"
+            ],
+            "locator_status": "source_glyphs",
+            "alignment_coverage": 1
+          },
+          "exception_status": "reviewed_none",
+          "extraction": {
+            "method": "pdf_text_and_layout_bb_kulap_2007",
+            "confidence": "high"
+          },
+          "scope": {
+            "interpretation": "Bedingung für die Mahdgestaltung; die alternative Nutzung durch Beweidung bleibt zulässig."
+          }
+        },
+        {
           "id": "fact-bb-kulap-2007-a3-mowing-blocks-trigger-width",
           "kind": "quantity",
           "subject": {
@@ -627589,7 +627764,7 @@
           },
           "conditional": true,
           "scope": {
-            "applies_when": "Schlagbreite in Bewirtschaftungsrichtung größer als 100 m"
+            "applies_when": "Eine Mahd wird durchgeführt und die Schlagbreite in Bewirtschaftungsrichtung ist größer als 100 m"
           }
         },
         {
@@ -627632,7 +627807,7 @@
           "unit": "m",
           "scope": {
             "basis": "einzelner Mahdblock",
-            "applies_when": "Schlagbreite in Bewirtschaftungsrichtung größer als 100 m"
+            "applies_when": "Eine Mahd wird durchgeführt und die Schlagbreite in Bewirtschaftungsrichtung ist größer als 100 m"
           },
           "conditional": true
         },
@@ -627676,7 +627851,7 @@
           "unit": "m",
           "scope": {
             "basis": "zwischen den Mahdblöcken verbleibender Streifen",
-            "applies_when": "Schlagbreite in Bewirtschaftungsrichtung größer als 100 m"
+            "applies_when": "Eine Mahd wird durchgeführt und die Schlagbreite in Bewirtschaftungsrichtung ist größer als 100 m"
           },
           "conditional": true
         },
@@ -627723,7 +627898,7 @@
           },
           "scope": {
             "area": "Zwischen den Mahdblöcken",
-            "applies_when": "Schlagbreite in Bewirtschaftungsrichtung größer als 100 m"
+            "applies_when": "Eine Mahd wird durchgeführt und die Schlagbreite in Bewirtschaftungsrichtung ist größer als 100 m"
           },
           "conditional": true
         },
@@ -627766,8 +627941,10 @@
           },
           "scope": {
             "basis": "Schläge beziehungsweise Mahdblöcke",
-            "interpretation": "Die eigenständige Vorgabe gilt auch für den Schlag ohne Blockunterteilung."
-          }
+            "interpretation": "Die eigenständige Vorgabe gilt auch für den Schlag ohne Blockunterteilung.",
+            "applies_when": "Eine Mahd wird durchgeführt; auch beim Schlag ohne Blockunterteilung"
+          },
+          "conditional": true
         }
       ],
       "rules": [
@@ -627791,8 +627968,17 @@
             "alignment_coverage": 1
           },
           "condition": {
-            "op": "fact",
-            "fact_id": "fact-bb-kulap-2007-a3-mowing-blocks-trigger-width"
+            "op": "all",
+            "args": [
+              {
+                "op": "fact",
+                "fact_id": "fact-bb-kulap-2007-a3-mowing-blocks-mowing-operation"
+              },
+              {
+                "op": "fact",
+                "fact_id": "fact-bb-kulap-2007-a3-mowing-blocks-trigger-width"
+              }
+            ]
           },
           "then": {
             "op": "all",
@@ -627818,7 +628004,7 @@
         },
         {
           "id": "rule-bb-kulap-2007-a3-mowing-blocks-direction",
-          "kind": "require",
+          "kind": "if",
           "status": "curated",
           "evidence": {
             "quote": "Bei Schlagbreiten in Bewirtschaftungsrichtung von größer als 100 m erfolgt die Mahd in Blöcken mit einer maximalen Breite von 80 m. Zwischen den Blöcken ist bis zur nächsten Nutzung ein Streifen in einer Breite von mindestens 3 m stehen zu lassen. Die Schläge beziehungsweise Blöcke sind von innen nach außen zu mähen.",
@@ -627835,21 +628021,25 @@
             "locator_status": "source_glyphs",
             "alignment_coverage": 1
           },
-          "body": {
+          "condition": {
+            "op": "fact",
+            "fact_id": "fact-bb-kulap-2007-a3-mowing-blocks-mowing-operation"
+          },
+          "then": {
             "op": "fact",
             "fact_id": "fact-bb-kulap-2007-a3-mowing-blocks-inside-out"
           }
         }
       ],
       "residual_spans": [],
-      "coverage_note": "Originalabsatz vollständig erhalten; die vorhandenen Aussagen sind an tatsächliche PDF-Zeichen und ihre lokalen Bedingungen gebunden."
+      "coverage_note": "Der Absatz regelt die Gestaltung einer tatsächlich durchgeführten Mahd. Blockunterteilung und Zwischenstreifen verlangen zusätzlich eine Schlagbreite über 100 m; die Mahdrichtung gilt bei Mahd unabhängig von dieser Breite. Aus dem Absatz entsteht keine Mahdpflicht für die Beweidungsalternative."
     },
     "review": {
       "status": "reviewed_structured",
       "method": "pdf_text_and_layout_bb_kulap_2007",
       "reviewer": "ChatGPT",
       "reviewed_at": "2026-10-22",
-      "reason": "Der konkrete Absatz der Fassung vom 20.11.2007 wurde an PDF-Text und Seitenbild geprüft; keine menschliche Freigabe.",
+      "reason": "Originalseite 7 mit jährlicher Mahd-/Beweidungsalternative und Mahdgestaltungsabsatz geprüft; Mahd als Handlungsbedingung im AST erhalten. Keine menschliche Freigabe.",
       "input_sha256": "62f0da422a4f14c5ed66934b1a2c168b3d1be8355f844780d4d9c0d6b7d9923c"
     },
     "source_fidelity": {
@@ -628260,6 +628450,47 @@
       "status": "curated",
       "facts": [
         {
+          "id": "fact-bb-kulap-2007-a3-mower-addon-addon-selected",
+          "kind": "category",
+          "subject": {
+            "id": "a3_mower_addon_selected",
+            "label": "Zusätzliche Mähwerksprämie wird in Anspruch genommen",
+            "normalized": {
+              "version": "2",
+              "status": "decomposed",
+              "mapping_status": "mapped",
+              "topic": "payments",
+              "object": "payment"
+            }
+          },
+          "operator": "eq",
+          "modality": "condition",
+          "value": true,
+          "evidence": {
+            "quote": "zusätzlich 20 Euro je Hektar und Jahr",
+            "source_span": {
+              "start": 73,
+              "end": 110
+            },
+            "source_refs": [
+              "a-bb-kulap07-a3-mower-addon-selected-p8"
+            ],
+            "parent_source_refs": [
+              "a-bb-kulap07-a-2b2c199e7d858265"
+            ],
+            "locator_status": "source_glyphs",
+            "alignment_coverage": 1
+          },
+          "exception_status": "reviewed_none",
+          "extraction": {
+            "method": "pdf_text_and_layout_bb_kulap_2007",
+            "confidence": "high"
+          },
+          "scope": {
+            "basis": "optionaler Zuschlag von 20 EUR je Hektar und Jahr"
+          }
+        },
+        {
           "id": "fact-bb-kulap-2007-a3-mower-addon-double",
           "kind": "category",
           "subject": {
@@ -628347,7 +628578,7 @@
       "rules": [
         {
           "id": "rule-bb-kulap-2007-a3-mower-addon-equipment-alternatives",
-          "kind": "require",
+          "kind": "if",
           "status": "curated",
           "evidence": {
             "quote": "b. bei Nutzung eines Doppelmessers beziehungsweise Fingerbalkenmähwerkes zusätzlich 20 Euro je Hektar und Jahr",
@@ -628364,7 +628595,12 @@
             "locator_status": "source_glyphs",
             "alignment_coverage": 1
           },
-          "body": {
+          "implication": "necessary_condition",
+          "condition": {
+            "op": "fact",
+            "fact_id": "fact-bb-kulap-2007-a3-mower-addon-addon-selected"
+          },
+          "then": {
             "op": "any",
             "args": [
               {
@@ -628380,14 +628616,14 @@
         }
       ],
       "residual_spans": [],
-      "coverage_note": "Originalabsatz vollständig erhalten; die vorhandenen Aussagen sind an tatsächliche PDF-Zeichen und ihre lokalen Bedingungen gebunden."
+      "coverage_note": "Die Verwendung eines Doppelmesser- oder Fingerbalkenmähwerks ist eine notwendige Bedingung ausschließlich des optionalen Zuschlags. Ohne diesen Zuschlag entsteht aus der Prämienzeile keine Gerätepflicht; die Regel begründet keine Förderzusage."
     },
     "review": {
       "status": "reviewed_structured",
       "method": "pdf_text_and_layout_bb_kulap_2007",
       "reviewer": "ChatGPT",
       "reviewed_at": "2026-10-22",
-      "reason": "Der konkrete Absatz der Fassung vom 20.11.2007 wurde an PDF-Text und Seitenbild geprüft; keine menschliche Freigabe.",
+      "reason": "Originalseite 8 geprüft: Der Zuschlag bleibt optional, die beiden Gerätetypen bleiben Alternativen. Die Richtung Zuschlag => Mähwerksbedingung verhindert eine automatische Förderzusage. Keine menschliche Freigabe.",
       "input_sha256": "0a09a4f2037c6409680ce36a0c1305ba8252189dcae5c5ed6c50a5803696782d"
     },
     "source_fidelity": {
@@ -668043,7 +668279,7 @@
       "facts": [
         {
           "id": "fact-bb-kulap-2007-a2-supp-option-start-start-2008",
-          "kind": "quantity",
+          "kind": "date",
           "subject": {
             "id": "bb_kennarten_option_start_start_2008",
             "label": "Im Flyer angekündigter Beginn der Kennartenoption ab 2008",
@@ -668084,7 +668320,8 @@
             "method": "pdf_text_and_layout_bb_kennarten_2007",
             "confidence": "high"
           },
-          "unit": "calendar_year"
+          "unit": "calendar_year",
+          "dimension": "calendar_year"
         }
       ],
       "rules": [],
@@ -1086330,6 +1086567,48 @@
       "method": "original_pdf_glyphs",
       "reviewed_at": "2026-10-22",
       "reason": "Originalwortlaut mit normalisiertem Leerraum/Zeilenumbruch; Belege aus Originalglyphen."
+    }
+  },
+  {
+    "id": "req-bb-kulap-2007-a2-supp-grazing-wording",
+    "text": "Bei extensiver Wei- dehaltung ist die zusätzliche Ausbringung von Wirtschafts- düngern tierischer Herkunft verboten.",
+    "kind": "general",
+    "role": "source_context",
+    "source_refs": [
+      "a-bb-kennarten07-grazing-wording-p1",
+      "a-bb-kulap07-a-7a28956b16dc4873"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 116,
+        "source_refs": [
+          "a-bb-kennarten07-grazing-wording-p1"
+        ]
+      }
+    ],
+    "constraints": [],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "curated",
+      "facts": [],
+      "rules": [],
+      "residual_spans": [],
+      "coverage_note": "Der ergänzende Flyer (1. Auflage 2007, physische Seite 1) nennt „extensive Weidehaltung“. Die Richtlinie vom 20.11.2007, II.A 2.3 auf physischer Seite 7, knüpft das zusätzliche Wirtschaftsdüngerverbot dagegen an „besonders extensive Verfahren der Weidehaltung“. Die verkürzte Flyerformulierung ist als Quellenabweichung erhalten; sie erweitert weder die einmal gespeicherte Hauptregel noch deren Geltungsbereich."
+    },
+    "review": {
+      "status": "reviewed_context",
+      "method": "pdf_text_and_layout_bb_kennarten_2007",
+      "reviewer": "ChatGPT",
+      "reviewed_at": "2026-10-22",
+      "reason": "Der ergänzende Flyer (1. Auflage 2007, physische Seite 1) nennt „extensive Weidehaltung“. Die Richtlinie vom 20.11.2007, II.A 2.3 auf physischer Seite 7, knüpft das zusätzliche Wirtschaftsdüngerverbot dagegen an „besonders extensive Verfahren der Weidehaltung“. Die verkürzte Flyerformulierung ist als Quellenabweichung erhalten; sie erweitert weder die einmal gespeicherte Hauptregel noch deren Geltungsbereich. Keine menschliche Freigabe.",
+      "input_sha256": "ef19cb565bcad3da64b7ec0434811c02d5028e2423707f84d66e516f53c3e968"
+    },
+    "source_fidelity": {
+      "status": "source_transcription",
+      "method": "pdf_text_and_layout_bb_kennarten_2007",
+      "reviewed_at": "2026-10-22",
+      "reason": "Originalwortlaut aus Flyer-Seite 1; nur Leerraum normalisiert, gedruckte Trennstriche erhalten. Die Hauptquellenreferenz dient dem Vergleich, nicht einer zweiten Regel."
     }
   }
 ]

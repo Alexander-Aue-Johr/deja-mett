@@ -216062,12 +216062,12 @@
           "human": "not_reviewed"
         },
         "meaning": "permission",
-        "qualification": "Nur auf Antrag, in begründetem Fall und nach Zustimmung der zuständigen Fachbehörde genehmigbarer Pflanzenschutzmitteleinsatz; keine allgemeine Erlaubnis.",
+        "qualification": "Der Pflanzenschutzmitteleinsatz ist nur im tatsächlich genehmigten Einzelfall nach Antrag, Begründung und Zustimmung der zuständigen Fachbehörde erlaubt. Die administrative Genehmigungsmöglichkeit allein ist keine Einsatzfreigabe.",
         "conditional": true,
         "applicability": "conditional",
         "position": "exception"
       },
-      "rationale": "KULAP-Fassung 20.11.2007, physische Seite(n) 6: Nur auf Antrag, in begründetem Fall und nach Zustimmung der zuständigen Fachbehörde genehmigbarer Pflanzenschutzmitteleinsatz; keine allgemeine Erlaubnis. Taxonomiebezug: This class includes practices where there are limitations or complete ban in the use of plant protection products (excluding on buffer strips).",
+      "rationale": "KULAP-Fassung 20.11.2007, physische Seite 6: Der Pflanzenschutzmitteleinsatz ist nur im tatsächlich genehmigten Einzelfall nach Antrag, Begründung und Zustimmung der zuständigen Fachbehörde erlaubt. Die administrative Genehmigungsmöglichkeit allein ist keine Einsatzfreigabe.",
       "requirement_id": "req-bb-kulap-2007-a1-pesticides",
       "fact_id": "fact-bb-kulap-2007-a1-pesticides-permit"
     },
@@ -216123,7 +216123,7 @@
       "rule_context": [],
       "context": {
         "role": "stocking_requirement",
-        "scope": "branch",
+        "scope": "measure",
         "evidence_kind": "explicit_mention",
         "mapping_status": "qualified",
         "review": {
@@ -216131,9 +216131,9 @@
           "taxonomy": "machine_reviewed",
           "human": "not_reviewed"
         },
-        "qualification": "Betrieblicher Tierbesatz von 0,30 bis 1,40 RGV je ha Futterfläche; A8 betrifft die Betriebsebene. G131/G132 sind dagegen feldbezogen."
+        "qualification": "Innerhalb A1 verbindlicher Nachweis auf Ebene des gesamten Unternehmens bezogen auf dessen Futterfläche; keine Beschränkung auf eine geförderte Weideparzelle oder einen abgegrenzten Betriebszweig. Betrieblicher Tierbesatz von 0,30 bis 1,40 RGV je ha Futterfläche; A8 betrifft die Betriebsebene. G131/G132 sind dagegen feldbezogen."
       },
-      "rationale": "KULAP-Fassung 20.11.2007, physische Seite(n) 6: Betrieblicher Tierbesatz von 0,30 bis 1,40 RGV je ha Futterfläche; A8 betrifft die Betriebsebene. G131/G132 sind dagegen feldbezogen. Taxonomiebezug: This class reports interventions establishing limitations in the density of animals in the farm (i.e. livestock units/ha at farm level). If the limitation in density refers to animals that are allowed to graze on a piece of land, this should be reported in the appropriate class \"Livestock density limitation (extensive grasslands)\".",
+      "rationale": "KULAP-Fassung 20.11.2007, physische Seite(n) 6: Betrieblicher Tierbesatz von 0,30 bis 1,40 RGV je ha Futterfläche; A8 betrifft die Betriebsebene. G131/G132 sind dagegen feldbezogen. Taxonomiebezug: This class reports interventions establishing limitations in the density of animals in the farm (i.e. livestock units/ha at farm level). If the limitation in density refers to animals that are allowed to graze on a piece of land, this should be reported in the appropriate class \"Livestock density limitation (extensive grasslands)\". Geltungsbereich: Innerhalb A1 verbindlicher Nachweis auf Ebene des gesamten Unternehmens bezogen auf dessen Futterfläche; keine Beschränkung auf eine geförderte Weideparzelle oder einen abgegrenzten Betriebszweig.",
       "requirement_id": "req-bb-kulap-2007-a1-holding-stocking",
       "fact_id": "fact-bb-kulap-2007-a1-holding-stocking-range"
     },
@@ -216911,11 +216911,11 @@
           "taxonomy": "machine_reviewed",
           "human": "not_reviewed"
         },
-        "qualification": "Blockmahd mit Breiten- und Zwischenstreifenregeln ist nur bei Schlagbreiten in Bewirtschaftungsrichtung über 100 m verpflichtend.",
+        "qualification": "Blockmahd mit Breiten- und Zwischenstreifenregeln ist bei Durchführung einer Mahd und Schlagbreiten in Bewirtschaftungsrichtung über 100 m verpflichtend. Die Beweidungsalternative wird dadurch nicht zur Mahd verpflichtet.",
         "conditional": true,
         "applicability": "conditional"
       },
-      "rationale": "KULAP-Fassung 20.11.2007, physische Seite(n) 7: Blockmahd mit Breiten- und Zwischenstreifenregeln ist nur bei Schlagbreiten in Bewirtschaftungsrichtung über 100 m verpflichtend. Taxonomiebezug: This class reports interventions establishing other restrictions that may refer for instance to the use of specific machinery or when a certain share or strip on grassland shall be unmown etc.",
+      "rationale": "KULAP-Fassung 20.11.2007, physische Seite 7: Blockmahd mit Breiten- und Zwischenstreifenregeln ist bei Durchführung einer Mahd und Schlagbreiten in Bewirtschaftungsrichtung über 100 m verpflichtend. Die Beweidungsalternative wird dadurch nicht zur Mahd verpflichtet.",
       "requirement_id": "req-bb-kulap-2007-a3-mowing-blocks",
       "fact_id": "fact-bb-kulap-2007-a3-mowing-blocks-blocks"
     },
@@ -216935,7 +216935,7 @@
       "rule_context": [
         {
           "rule_id": "rule-bb-kulap-2007-a3-mowing-blocks-direction",
-          "branch": "body",
+          "branch": "then",
           "negated": false,
           "alternative": false
         }
@@ -216950,9 +216950,11 @@
           "taxonomy": "machine_reviewed",
           "human": "not_reviewed"
         },
-        "qualification": "Die konkrete Mahdrichtung von innen nach außen ist eine eigenständige Mahdbeschränkung; die übrigen bedingten Blockgeometrien bleiben im Regelbaum."
+        "qualification": "Die Mahdrichtung von innen nach außen gilt bei Durchführung einer Mahd auch ohne Blockunterteilung. Sie begründet keine Mahdpflicht bei alleiniger Beweidung; die weiteren Blockgeometrien setzen zusätzlich eine Schlagbreite über 100 m voraus.",
+        "conditional": true,
+        "applicability": "conditional"
       },
-      "rationale": "KULAP-Fassung 20.11.2007, physische Seite(n) 7: Die konkrete Mahdrichtung von innen nach außen ist eine eigenständige Mahdbeschränkung; die übrigen bedingten Blockgeometrien bleiben im Regelbaum. Taxonomiebezug: This class reports interventions establishing other restrictions that may refer for instance to the use of specific machinery or when a certain share or strip on grassland shall be unmown etc.",
+      "rationale": "KULAP-Fassung 20.11.2007, physische Seite 7: Die Mahdrichtung von innen nach außen gilt bei Durchführung einer Mahd auch ohne Blockunterteilung. Sie begründet keine Mahdpflicht bei alleiniger Beweidung; die weiteren Blockgeometrien setzen zusätzlich eine Schlagbreite über 100 m voraus.",
       "requirement_id": "req-bb-kulap-2007-a3-mowing-blocks",
       "fact_id": "fact-bb-kulap-2007-a3-mowing-blocks-inside-out"
     },
@@ -217011,7 +217013,7 @@
       "rule_context": [
         {
           "rule_id": "rule-bb-kulap-2007-a3-mower-addon-equipment-alternatives",
-          "branch": "body",
+          "branch": "then",
           "negated": false,
           "alternative": true
         }
@@ -217052,7 +217054,7 @@
       "rule_context": [
         {
           "rule_id": "rule-bb-kulap-2007-a3-mower-addon-equipment-alternatives",
-          "branch": "body",
+          "branch": "then",
           "negated": false,
           "alternative": true
         }
@@ -217337,7 +217339,7 @@
       ],
       "context": {
         "role": "stocking_requirement",
-        "scope": "branch",
+        "scope": "measure",
         "evidence_kind": "explicit_mention",
         "mapping_status": "qualified",
         "review": {
@@ -217345,9 +217347,9 @@
           "taxonomy": "machine_reviewed",
           "human": "not_reviewed"
         },
-        "qualification": "Betrieblicher Mindestbesatz von 0,20 RGV je ha Futterfläche einschließlich Pflegefläche. Keine feldbezogene Mindestweidedichte G131."
+        "qualification": "Innerhalb A4 verbindlicher Mindestbesatz auf Ebene des gesamten Unternehmens bezogen auf dessen Futterfläche einschließlich der beantragten Pflegefläche; keine Beschränkung auf eine einzelne Pflegeparzelle oder einen abgegrenzten Betriebszweig. Betrieblicher Mindestbesatz von 0,20 RGV je ha Futterfläche einschließlich Pflegefläche. Keine feldbezogene Mindestweidedichte G131."
       },
-      "rationale": "KULAP-Fassung 20.11.2007, physische Seite(n) 8: Betrieblicher Mindestbesatz von 0,20 RGV je ha Futterfläche einschließlich Pflegefläche. Keine feldbezogene Mindestweidedichte G131. Taxonomiebezug: This class reports interventions establishing limitations in the density of animals in the farm (i.e. livestock units/ha at farm level). If the limitation in density refers to animals that are allowed to graze on a piece of land, this should be reported in the appropriate class \"Livestock density limitation (extensive grasslands)\".",
+      "rationale": "KULAP-Fassung 20.11.2007, physische Seite(n) 8: Betrieblicher Mindestbesatz von 0,20 RGV je ha Futterfläche einschließlich Pflegefläche. Keine feldbezogene Mindestweidedichte G131. Taxonomiebezug: This class reports interventions establishing limitations in the density of animals in the farm (i.e. livestock units/ha at farm level). If the limitation in density refers to animals that are allowed to graze on a piece of land, this should be reported in the appropriate class \"Livestock density limitation (extensive grasslands)\". Geltungsbereich: Innerhalb A4 verbindlicher Mindestbesatz auf Ebene des gesamten Unternehmens bezogen auf dessen Futterfläche einschließlich der beantragten Pflegefläche; keine Beschränkung auf eine einzelne Pflegeparzelle oder einen abgegrenzten Betriebszweig.",
       "requirement_id": "req-bb-kulap-2007-a4-stocking",
       "fact_id": "fact-bb-kulap-2007-a4-stocking-holding-min"
     },
@@ -217920,7 +217922,7 @@
       "rule_context": [],
       "context": {
         "role": "stocking_requirement",
-        "scope": "plot",
+        "scope": "measure",
         "evidence_kind": "explicit_mention",
         "mapping_status": "unmapped",
         "review": {
@@ -217928,12 +217930,12 @@
           "taxonomy": "machine_reviewed",
           "human": "not_reviewed"
         },
-        "qualification": "Es ist keine konkrete Nutztierart in dieser Aussage bestimmt. RGV beziehungsweise Beweidung und die Tierlisten der Umrechnungsanlagen belegen keine Haltung jeder dort aufgeführten Art; deshalb keine konkrete Tierklasse.",
-        "conditional": true,
-        "applicability": "conditional",
+        "qualification": "Innerhalb A1 verbindlicher Nachweis auf Ebene des gesamten Unternehmens bezogen auf dessen Futterfläche; keine Beschränkung auf eine geförderte Weideparzelle oder einen abgegrenzten Betriebszweig. Es ist keine konkrete Nutztierart in dieser Aussage bestimmt. RGV beziehungsweise Beweidung und die Tierlisten der Umrechnungsanlagen belegen keine Haltung jeder dort aufgeführten Art; deshalb keine konkrete Tierklasse.",
+        "conditional": false,
+        "applicability": "applicable",
         "mention": "RGV / nicht nach Tierart bestimmte Beweidung"
       },
-      "rationale": "KULAP-Fassung 20.11.2007, physische Seite(n) 6: Es ist keine konkrete Nutztierart in dieser Aussage bestimmt. RGV beziehungsweise Beweidung und die Tierlisten der Umrechnungsanlagen belegen keine Haltung jeder dort aufgeführten Art; deshalb keine konkrete Tierklasse.",
+      "rationale": "KULAP-Fassung 20.11.2007, physische Seite(n) 6: Es ist keine konkrete Nutztierart in dieser Aussage bestimmt. RGV beziehungsweise Beweidung und die Tierlisten der Umrechnungsanlagen belegen keine Haltung jeder dort aufgeführten Art; deshalb keine konkrete Tierklasse. Geltungsbereich: Innerhalb A1 verbindlicher Nachweis auf Ebene des gesamten Unternehmens bezogen auf dessen Futterfläche; keine Beschränkung auf eine geförderte Weideparzelle oder einen abgegrenzten Betriebszweig.",
       "taxonomy_version": "ESTAT:ANIMALS(7.0)",
       "requirement_id": "req-bb-kulap-2007-a1-holding-stocking",
       "fact_id": "fact-bb-kulap-2007-a1-holding-stocking-range"
@@ -217954,7 +217956,7 @@
       "rule_context": [],
       "context": {
         "role": "stocking_requirement",
-        "scope": "plot",
+        "scope": "measure",
         "evidence_kind": "explicit_mention",
         "mapping_status": "unmapped",
         "review": {
@@ -217962,12 +217964,12 @@
           "taxonomy": "machine_reviewed",
           "human": "not_reviewed"
         },
-        "qualification": "Es ist keine konkrete Nutztierart in dieser Aussage bestimmt. RGV beziehungsweise Beweidung und die Tierlisten der Umrechnungsanlagen belegen keine Haltung jeder dort aufgeführten Art; deshalb keine konkrete Tierklasse.",
-        "conditional": true,
-        "applicability": "conditional",
+        "qualification": "Innerhalb A1 verbindlicher Nachweis auf Ebene des gesamten Unternehmens bezogen auf dessen Futterfläche; keine Beschränkung auf eine geförderte Weideparzelle oder einen abgegrenzten Betriebszweig. Es ist keine konkrete Nutztierart in dieser Aussage bestimmt. RGV beziehungsweise Beweidung und die Tierlisten der Umrechnungsanlagen belegen keine Haltung jeder dort aufgeführten Art; deshalb keine konkrete Tierklasse.",
+        "conditional": false,
+        "applicability": "applicable",
         "mention": "RGV / nicht nach Tierart bestimmte Beweidung"
       },
-      "rationale": "KULAP-Fassung 20.11.2007, physische Seite(n) 6: Es ist keine konkrete Nutztierart in dieser Aussage bestimmt. RGV beziehungsweise Beweidung und die Tierlisten der Umrechnungsanlagen belegen keine Haltung jeder dort aufgeführten Art; deshalb keine konkrete Tierklasse.",
+      "rationale": "KULAP-Fassung 20.11.2007, physische Seite(n) 6: Es ist keine konkrete Nutztierart in dieser Aussage bestimmt. RGV beziehungsweise Beweidung und die Tierlisten der Umrechnungsanlagen belegen keine Haltung jeder dort aufgeführten Art; deshalb keine konkrete Tierklasse. Geltungsbereich: Innerhalb A1 verbindlicher Nachweis auf Ebene des gesamten Unternehmens bezogen auf dessen Futterfläche; keine Beschränkung auf eine geförderte Weideparzelle oder einen abgegrenzten Betriebszweig.",
       "requirement_id": "req-bb-kulap-2007-a1-holding-stocking",
       "fact_id": "fact-bb-kulap-2007-a1-holding-stocking-range"
     },
@@ -218172,8 +218174,8 @@
           "human": "not_reviewed"
         },
         "qualification": "Es ist keine konkrete Nutztierart in dieser Aussage bestimmt. RGV beziehungsweise Beweidung und die Tierlisten der Umrechnungsanlagen belegen keine Haltung jeder dort aufgeführten Art; deshalb keine konkrete Tierklasse.",
-        "conditional": true,
-        "applicability": "conditional",
+        "conditional": false,
+        "applicability": "applicable",
         "mention": "RGV / nicht nach Tierart bestimmte Beweidung"
       },
       "rationale": "KULAP-Fassung 20.11.2007, physische Seite(n) 8: Es ist keine konkrete Nutztierart in dieser Aussage bestimmt. RGV beziehungsweise Beweidung und die Tierlisten der Umrechnungsanlagen belegen keine Haltung jeder dort aufgeführten Art; deshalb keine konkrete Tierklasse.",
@@ -218216,8 +218218,8 @@
           "human": "not_reviewed"
         },
         "qualification": "Es ist keine konkrete Nutztierart in dieser Aussage bestimmt. RGV beziehungsweise Beweidung und die Tierlisten der Umrechnungsanlagen belegen keine Haltung jeder dort aufgeführten Art; deshalb keine konkrete Tierklasse.",
-        "conditional": true,
-        "applicability": "conditional",
+        "conditional": false,
+        "applicability": "applicable",
         "mention": "RGV / nicht nach Tierart bestimmte Beweidung"
       },
       "rationale": "KULAP-Fassung 20.11.2007, physische Seite(n) 8: Es ist keine konkrete Nutztierart in dieser Aussage bestimmt. RGV beziehungsweise Beweidung und die Tierlisten der Umrechnungsanlagen belegen keine Haltung jeder dort aufgeführten Art; deshalb keine konkrete Tierklasse.",
@@ -220136,7 +220138,7 @@
       ],
       "context": {
         "role": "funding_object",
-        "scope": "branch",
+        "scope": "variant",
         "evidence_kind": "verified_synonym",
         "mapping_status": "qualified",
         "review": {
@@ -220177,7 +220179,7 @@
       ],
       "context": {
         "role": "funding_object",
-        "scope": "branch",
+        "scope": "variant",
         "evidence_kind": "verified_synonym",
         "mapping_status": "qualified",
         "review": {
@@ -220218,7 +220220,7 @@
       ],
       "context": {
         "role": "funding_object",
-        "scope": "branch",
+        "scope": "variant",
         "evidence_kind": "verified_synonym",
         "mapping_status": "qualified",
         "review": {
@@ -220259,7 +220261,7 @@
       ],
       "context": {
         "role": "funding_object",
-        "scope": "branch",
+        "scope": "variant",
         "evidence_kind": "verified_synonym",
         "mapping_status": "qualified",
         "review": {
@@ -220300,7 +220302,7 @@
       ],
       "context": {
         "role": "funding_object",
-        "scope": "branch",
+        "scope": "variant",
         "evidence_kind": "verified_synonym",
         "mapping_status": "qualified",
         "review": {
@@ -220341,7 +220343,7 @@
       ],
       "context": {
         "role": "funding_object",
-        "scope": "branch",
+        "scope": "variant",
         "evidence_kind": "verified_synonym",
         "mapping_status": "qualified",
         "review": {
@@ -220382,7 +220384,7 @@
       ],
       "context": {
         "role": "funding_object",
-        "scope": "branch",
+        "scope": "variant",
         "evidence_kind": "verified_synonym",
         "mapping_status": "qualified",
         "review": {
@@ -220423,7 +220425,7 @@
       ],
       "context": {
         "role": "funding_object",
-        "scope": "branch",
+        "scope": "variant",
         "evidence_kind": "verified_synonym",
         "mapping_status": "qualified",
         "review": {
@@ -220465,7 +220467,7 @@
       ],
       "context": {
         "role": "funding_object",
-        "scope": "branch",
+        "scope": "variant",
         "evidence_kind": "verified_synonym",
         "mapping_status": "qualified",
         "review": {
@@ -220507,7 +220509,7 @@
       ],
       "context": {
         "role": "funding_object",
-        "scope": "branch",
+        "scope": "variant",
         "evidence_kind": "verified_synonym",
         "mapping_status": "qualified",
         "review": {
@@ -220549,7 +220551,7 @@
       ],
       "context": {
         "role": "funding_object",
-        "scope": "branch",
+        "scope": "variant",
         "evidence_kind": "verified_synonym",
         "mapping_status": "qualified",
         "review": {
@@ -220591,7 +220593,7 @@
       ],
       "context": {
         "role": "funding_object",
-        "scope": "branch",
+        "scope": "variant",
         "evidence_kind": "explicit_mention",
         "mapping_status": "unmapped",
         "review": {
@@ -220720,7 +220722,7 @@
       "rule_context": [],
       "context": {
         "role": "stocking_requirement",
-        "scope": "branch",
+        "scope": "measure",
         "evidence_kind": "justified_inference",
         "mapping_status": "qualified",
         "review": {
@@ -220728,9 +220730,9 @@
           "taxonomy": "machine_reviewed",
           "human": "not_reviewed"
         },
-        "qualification": "Die positive betriebliche RGV-Mindestbesatzpflicht belegt Nutztiere allgemein. Anlage 3 umfasst auch Dam-/Rotwild und Kamelartige; darum keine Gleichsetzung mit Eurostat A0011 und keine Einzelarten-Ableitung."
+        "qualification": "Innerhalb A1 verbindlicher Nachweis auf Ebene des gesamten Unternehmens bezogen auf dessen Futterfläche; keine Beschränkung auf eine geförderte Weideparzelle oder einen abgegrenzten Betriebszweig. Die positive betriebliche RGV-Mindestbesatzpflicht belegt Nutztiere allgemein. Anlage 3 umfasst auch Dam-/Rotwild und Kamelartige; darum keine Gleichsetzung mit Eurostat A0011 und keine Einzelarten-Ableitung."
       },
-      "rationale": "KULAP-Fassung 20.11.2007, physische Seite(n) 6, 18: Die positive betriebliche RGV-Mindestbesatzpflicht belegt Nutztiere allgemein. Anlage 3 umfasst auch Dam-/Rotwild und Kamelartige; darum keine Gleichsetzung mit Eurostat A0011 und keine Einzelarten-Ableitung. Taxonomiebezug: Livestock (farm animals)",
+      "rationale": "KULAP-Fassung 20.11.2007, physische Seite(n) 6, 18: Die positive betriebliche RGV-Mindestbesatzpflicht belegt Nutztiere allgemein. Anlage 3 umfasst auch Dam-/Rotwild und Kamelartige; darum keine Gleichsetzung mit Eurostat A0011 und keine Einzelarten-Ableitung. Taxonomiebezug: Livestock (farm animals) Geltungsbereich: Innerhalb A1 verbindlicher Nachweis auf Ebene des gesamten Unternehmens bezogen auf dessen Futterfläche; keine Beschränkung auf eine geförderte Weideparzelle oder einen abgegrenzten Betriebszweig.",
       "taxonomy_version": "ESTAT:ANIMALS(7.0)",
       "requirement_id": "req-bb-kulap-2007-a1-holding-stocking",
       "fact_id": "fact-bb-kulap-2007-a1-holding-stocking-range"
@@ -220762,7 +220764,7 @@
       ],
       "context": {
         "role": "stocking_requirement",
-        "scope": "branch",
+        "scope": "measure",
         "evidence_kind": "justified_inference",
         "mapping_status": "qualified",
         "review": {
@@ -220770,9 +220772,9 @@
           "taxonomy": "machine_reviewed",
           "human": "not_reviewed"
         },
-        "qualification": "Die positive betriebliche RGV-Mindestbesatzpflicht belegt Nutztiere allgemein. Anlage 3 umfasst auch Dam-/Rotwild und Kamelartige; darum keine Gleichsetzung mit Eurostat A0011 und keine Einzelarten-Ableitung."
+        "qualification": "Innerhalb A4 verbindlicher Mindestbesatz auf Ebene des gesamten Unternehmens bezogen auf dessen Futterfläche einschließlich der beantragten Pflegefläche; keine Beschränkung auf eine einzelne Pflegeparzelle oder einen abgegrenzten Betriebszweig. Die positive betriebliche RGV-Mindestbesatzpflicht belegt Nutztiere allgemein. Anlage 3 umfasst auch Dam-/Rotwild und Kamelartige; darum keine Gleichsetzung mit Eurostat A0011 und keine Einzelarten-Ableitung."
       },
-      "rationale": "KULAP-Fassung 20.11.2007, physische Seite(n) 8, 18: Die positive betriebliche RGV-Mindestbesatzpflicht belegt Nutztiere allgemein. Anlage 3 umfasst auch Dam-/Rotwild und Kamelartige; darum keine Gleichsetzung mit Eurostat A0011 und keine Einzelarten-Ableitung. Taxonomiebezug: Livestock (farm animals)",
+      "rationale": "KULAP-Fassung 20.11.2007, physische Seite(n) 8, 18: Die positive betriebliche RGV-Mindestbesatzpflicht belegt Nutztiere allgemein. Anlage 3 umfasst auch Dam-/Rotwild und Kamelartige; darum keine Gleichsetzung mit Eurostat A0011 und keine Einzelarten-Ableitung. Taxonomiebezug: Livestock (farm animals) Geltungsbereich: Innerhalb A4 verbindlicher Mindestbesatz auf Ebene des gesamten Unternehmens bezogen auf dessen Futterfläche einschließlich der beantragten Pflegefläche; keine Beschränkung auf eine einzelne Pflegeparzelle oder einen abgegrenzten Betriebszweig.",
       "taxonomy_version": "ESTAT:ANIMALS(7.0)",
       "requirement_id": "req-bb-kulap-2007-a4-stocking",
       "fact_id": "fact-bb-kulap-2007-a4-stocking-holding-min"
@@ -221216,7 +221218,7 @@
       ],
       "context": {
         "role": "stocking_requirement",
-        "scope": "branch",
+        "scope": "variant",
         "evidence_kind": "justified_inference",
         "mapping_status": "qualified",
         "review": {
@@ -221224,7 +221226,7 @@
           "taxonomy": "machine_reviewed",
           "human": "not_reviewed"
         },
-        "qualification": "Bei Teilnahme an der Dauergrünlandvariante belegt die betriebliche RGV-Mindestbesatzpflicht Nutztiere allgemein. Der programmspezifische Schlüssel umfasst auch Wild und Kamelartige, daher keine Gleichsetzung mit A0011 oder Zuordnung aller Einzelarten.",
+        "qualification": "Bei Teilnahme an der Dauergrünlandvariante belegt die betriebliche RGV-Mindestbesatzpflicht Nutztiere allgemein. Der programmspezifische Schlüssel umfasst auch Wild und Kamelartige, daher keine Gleichsetzung mit A0011 oder Zuordnung aller Einzelarten. Geltungsbereich ist die Dauergrünlandvariante B2 a; der Tierbesatz bezieht sich auf das gesamte Unternehmen mit dessen Futterfläche als Nenner.",
         "conditional": true,
         "applicability": "conditional"
       },
@@ -221256,7 +221258,7 @@
       ],
       "context": {
         "role": "stocking_requirement",
-        "scope": "branch",
+        "scope": "variant",
         "evidence_kind": "explicit_mention",
         "mapping_status": "unmapped",
         "review": {
@@ -221264,7 +221266,7 @@
           "taxonomy": "machine_reviewed",
           "human": "not_reviewed"
         },
-        "qualification": "RGV bezeichnet einen programmspezifischen Umrechnungsschlüssel ohne bestimmte Tierart. Die 14 CSP-Kategorien bieten kein genaues Aggregat für diese Bedingung; keine erzwungene Aufspaltung auf Milchkühe, andere Rinder, Schafe/Ziegen und weitere Tiere.",
+        "qualification": "RGV bezeichnet einen programmspezifischen Umrechnungsschlüssel ohne bestimmte Tierart. Die 14 CSP-Kategorien bieten kein genaues Aggregat für diese Bedingung; keine erzwungene Aufspaltung auf Milchkühe, andere Rinder, Schafe/Ziegen und weitere Tiere. Geltungsbereich ist die Dauergrünlandvariante B2 a; der Tierbesatz bezieht sich auf das gesamte Unternehmen mit dessen Futterfläche als Nenner.",
         "conditional": true,
         "applicability": "conditional"
       },
