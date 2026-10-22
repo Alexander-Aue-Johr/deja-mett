@@ -3,7 +3,7 @@
   "status": "complete",
   "reviewed_at": "2026-10-22",
   "method": "pdf_assignment_audit_v5",
-  "scope_note": "Complete means that every existing measure/requirement link has an explicit presentation scope. It does not assert complete source extraction or legal validation. Rheinland-Pfalz 21.10.2026: eigene Programmauflagen und gemeinsame Quellenkontexte sind ausdrücklich zugeordnet; Kontextfolie bedeutet keine universelle Voraussetzung für die vier Bestandsprogramme. Saarland/Thüringen, Erfassung 21.10.2026: drei SEPL-Programme des Saarlandes mit datiertem Stand 2026 und vier KULAP-Maßnahmen aus der Thüringer Erstfassung 2023. Varianten sind keine zusätzlichen Programme. Thüringens Änderung vom 14.05.2024 ist nicht eingearbeitet; keine aktuelle Förderauskunft für 2026.",
+  "scope_note": "Complete means that every existing measure/requirement link has an explicit presentation scope. It does not assert complete source extraction or legal validation. Rheinland-Pfalz 21.10.2026: eigene Programmauflagen und gemeinsame Quellenkontexte sind ausdrücklich zugeordnet; Kontextfolie bedeutet keine universelle Voraussetzung für die vier Bestandsprogramme. Saarland/Thüringen, Erfassung 21.10.2026: drei SEPL-Programme des Saarlandes mit datiertem Stand 2026 und vier KULAP-Maßnahmen aus der Thüringer Erstfassung 2023. Varianten sind keine zusätzlichen Programme. Thüringens Änderung vom 14.05.2024 ist nicht eingearbeitet; keine aktuelle Förderauskunft für 2026. NAU/BAU 2010: 14 gemeinsame NI/HB-Maßnahmenfassungen; eigene Abschnitte, Abschnitts-Parents, allgemeine Bestimmungen und Anlagen besitzen explizite Anwendbarkeiten. Faktbezogene Teilbedingungen bleiben lokal.",
   "review_inputs": [],
   "groups": [
     {
@@ -12735,6 +12735,109 @@
         "a-he-hiap07-nc-legend"
       ],
       "document_id": "doc-he-hiap-agz-2007-fassung-2007"
+    },
+    {
+      "id": "ni-nau-2010-common",
+      "label": "NAU/BAU2010 – gemeinsame Bestimmungen, geänderte Fassung 02.12.2010",
+      "kind": "program",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010",
+        "ni-2007-nau-a3-2010",
+        "ni-2007-nau-a5-2010",
+        "ni-2007-nau-a6-2010",
+        "ni-2007-nau-a7-2010",
+        "ni-2007-nau-b0-2010",
+        "ni-2007-nau-b1-2010",
+        "ni-2007-nau-b2-2010",
+        "ni-2007-nau-b3-2010",
+        "ni-2007-nau-c-2010",
+        "ni-2007-nau-w2-2010",
+        "ni-2007-nau-w3-2010",
+        "ni-2007-nau-w4-2010",
+        "ni-2007-nau-w5-2010"
+      ],
+      "source_refs": [
+        "a-ni10-5bbf9e74d7821afb69",
+        "a-ni10-ad8cbb7c907704d4d9"
+      ],
+      "document_id": "doc-ni-nau-bau-2010-fassung-2010",
+      "pages": [
+        1
+      ],
+      "reason": "Gemeinsamer Abschnitt I mit ausdrücklicher Anwendung auf Niedersachsen und entsprechend Bremen; besondere Bestimmungen bleiben vorrangig.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010"
+    },
+    {
+      "id": "ni-nau-2010-w2",
+      "label": "W2 – Anbau von winterharten Zwischenfrüchten oder Untersaaten auf Ackerflächen des Betriebes",
+      "kind": "measure",
+      "document_id": "doc-ni-nau-bau-2010-fassung-2010",
+      "source_refs": [
+        "a-ni10-fc4c795d2f33977aae"
+      ]
+    },
+    {
+      "id": "ni-nau-2010-w3",
+      "label": "W3 – Verzicht auf Bodenbearbeitung nach Mais bei nachfolgendem Anbau einer Sommerung",
+      "kind": "measure",
+      "document_id": "doc-ni-nau-bau-2010-fassung-2010",
+      "source_refs": [
+        "a-ni10-a5257997dc96ef89ae"
+      ]
+    },
+    {
+      "id": "ni-nau-2010-w4",
+      "label": "W4 – Verzicht auf Bodenbearbeitung nach Raps",
+      "kind": "measure",
+      "document_id": "doc-ni-nau-bau-2010-fassung-2010",
+      "source_refs": [
+        "a-ni10-80a7e656de7cc327e1"
+      ]
+    },
+    {
+      "id": "ni-nau-2010-w5",
+      "label": "W5 – Anbau von Winterrübsen vor Wintergetreide",
+      "kind": "measure",
+      "document_id": "doc-ni-nau-bau-2010-fassung-2010",
+      "source_refs": [
+        "a-ni10-2bb653fbb123c991cb"
+      ]
+    },
+    {
+      "id": "ni-nau-2010-w-common",
+      "label": "Abschnitt W – gemeinsame WRRL-Voraussetzungen (NAU/BAU 2010, geändert 02.12.2010)",
+      "kind": "source_parent",
+      "document_id": "doc-ni-nau-bau-2010-fassung-2010",
+      "source_refs": [
+        "a-ni10-321f8468f2970b3462"
+      ]
+    },
+    {
+      "id": "ni-nau-2010-w2-annex7c",
+      "label": "Anlage 7c – Winterharte Zwischenfrüchte/Untersaaten nach Nr. 52.1.1",
+      "kind": "shared_source",
+      "document_id": "doc-ni-nau-bau-2010-fassung-2010",
+      "source_refs": [
+        "a-ni10-e82724fd5c807affbe"
+      ]
+    },
+    {
+      "id": "ni-nau-2010-annex2",
+      "kind": "shared_source",
+      "label": "Anlage 2 – historische Dauergrünlanddefinition",
+      "document_id": "doc-ni-nau-bau-2010-fassung-2010",
+      "source_refs": [
+        "a-ni10-0b2f0ad58752bda288"
+      ]
+    },
+    {
+      "id": "ni-nau-2010-annex1",
+      "kind": "shared_source",
+      "label": "Anlage 1 – Tierumrechnung und standardisierter Gülleanfall",
+      "document_id": "doc-ni-nau-bau-2010-fassung-2010",
+      "source_refs": [
+        "a-ni10-8f2a0a0a9167e8ca09"
+      ]
     }
   ],
   "assignments": [
@@ -130307,6 +130410,3103 @@
         "a-he-hiap07-nc-996-B6",
         "a-he-hiap07-nc-legend",
         "a-he-hiap07-nc-row-996"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-common-edition",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010",
+        "ni-2007-nau-a3-2010",
+        "ni-2007-nau-a5-2010",
+        "ni-2007-nau-a6-2010",
+        "ni-2007-nau-a7-2010",
+        "ni-2007-nau-b0-2010",
+        "ni-2007-nau-b1-2010",
+        "ni-2007-nau-b2-2010",
+        "ni-2007-nau-b3-2010",
+        "ni-2007-nau-c-2010",
+        "ni-2007-nau-w2-2010",
+        "ni-2007-nau-w3-2010",
+        "ni-2007-nau-w4-2010",
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "common",
+      "group_id": "ni-nau-2010-common",
+      "reason": "RdErl. 01.10.2010, geändert 02.12.2010. Die Änderungsfundstelle im Nds. MBl. ist im Dokument nicht ausgefüllt; kein Ausgabe-/Seitenwert erfunden.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-5bbf9e74d7821afb69"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-common-priority",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010",
+        "ni-2007-nau-a3-2010",
+        "ni-2007-nau-a5-2010",
+        "ni-2007-nau-a6-2010",
+        "ni-2007-nau-a7-2010",
+        "ni-2007-nau-b0-2010",
+        "ni-2007-nau-b1-2010",
+        "ni-2007-nau-b2-2010",
+        "ni-2007-nau-b3-2010",
+        "ni-2007-nau-c-2010",
+        "ni-2007-nau-w2-2010",
+        "ni-2007-nau-w3-2010",
+        "ni-2007-nau-w4-2010",
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "common",
+      "group_id": "ni-nau-2010-common",
+      "reason": "Allgemeine Bestimmung der Richtlinie; besondere und lokale Voraussetzungen bleiben vorrangig.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-aee637afa7b883c50c"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-common-bremen",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010",
+        "ni-2007-nau-a3-2010",
+        "ni-2007-nau-a5-2010",
+        "ni-2007-nau-a6-2010",
+        "ni-2007-nau-a7-2010",
+        "ni-2007-nau-b0-2010",
+        "ni-2007-nau-b1-2010",
+        "ni-2007-nau-b2-2010",
+        "ni-2007-nau-b3-2010",
+        "ni-2007-nau-c-2010",
+        "ni-2007-nau-w2-2010",
+        "ni-2007-nau-w3-2010",
+        "ni-2007-nau-w4-2010",
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "common",
+      "group_id": "ni-nau-2010-common",
+      "reason": "Ausdrückliche entsprechende Anwendung auf Bremer Antragsteller und Flächen, keine bloße Folgerung aus gemeinsamer Überschrift.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-ad8cbb7c907704d4d9"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-common-legal-purpose",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010",
+        "ni-2007-nau-a3-2010",
+        "ni-2007-nau-a5-2010",
+        "ni-2007-nau-a6-2010",
+        "ni-2007-nau-a7-2010",
+        "ni-2007-nau-b0-2010",
+        "ni-2007-nau-b1-2010",
+        "ni-2007-nau-b2-2010",
+        "ni-2007-nau-b3-2010",
+        "ni-2007-nau-c-2010",
+        "ni-2007-nau-w2-2010",
+        "ni-2007-nau-w3-2010",
+        "ni-2007-nau-w4-2010",
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "common",
+      "group_id": "ni-nau-2010-common",
+      "reason": "Allgemeine Bestimmung der Richtlinie; besondere und lokale Voraussetzungen bleiben vorrangig.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-cdf04c61180554bb66"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-common-no-entitlement",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010",
+        "ni-2007-nau-a3-2010",
+        "ni-2007-nau-a5-2010",
+        "ni-2007-nau-a6-2010",
+        "ni-2007-nau-a7-2010",
+        "ni-2007-nau-b0-2010",
+        "ni-2007-nau-b1-2010",
+        "ni-2007-nau-b2-2010",
+        "ni-2007-nau-b3-2010",
+        "ni-2007-nau-c-2010",
+        "ni-2007-nau-w2-2010",
+        "ni-2007-nau-w3-2010",
+        "ni-2007-nau-w4-2010",
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "common",
+      "group_id": "ni-nau-2010-common",
+      "reason": "Allgemeine Bestimmung der Richtlinie; besondere und lokale Voraussetzungen bleiben vorrangig.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-09b0031988c60d411d"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-common-objectives-abc",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010",
+        "ni-2007-nau-a3-2010",
+        "ni-2007-nau-a5-2010",
+        "ni-2007-nau-a6-2010",
+        "ni-2007-nau-a7-2010",
+        "ni-2007-nau-b0-2010",
+        "ni-2007-nau-b1-2010",
+        "ni-2007-nau-b2-2010",
+        "ni-2007-nau-b3-2010",
+        "ni-2007-nau-c-2010"
+      ],
+      "scope": "common",
+      "group_id": "ni-nau-2010-common",
+      "reason": "Allgemeine Bestimmung der Richtlinie; besondere und lokale Voraussetzungen bleiben vorrangig.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-d7929f00edff76be5d"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-common-objectives-water",
+      "measure_ids": [
+        "ni-2007-nau-w2-2010",
+        "ni-2007-nau-w3-2010",
+        "ni-2007-nau-w4-2010",
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "common",
+      "group_id": "ni-nau-2010-common",
+      "reason": "Allgemeine Bestimmung der Richtlinie; besondere und lokale Voraussetzungen bleiben vorrangig.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-4133a39776e348e280"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-common-programme-evaluation",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010",
+        "ni-2007-nau-a3-2010",
+        "ni-2007-nau-a5-2010",
+        "ni-2007-nau-a6-2010",
+        "ni-2007-nau-a7-2010",
+        "ni-2007-nau-b0-2010",
+        "ni-2007-nau-b1-2010",
+        "ni-2007-nau-b2-2010",
+        "ni-2007-nau-b3-2010",
+        "ni-2007-nau-c-2010",
+        "ni-2007-nau-w2-2010",
+        "ni-2007-nau-w3-2010",
+        "ni-2007-nau-w4-2010",
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "common",
+      "group_id": "ni-nau-2010-common",
+      "reason": "Allgemeine Bestimmung der Richtlinie; besondere und lokale Voraussetzungen bleiben vorrangig.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-1a36c70e31d6ecb194"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-common-beneficiaries",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010",
+        "ni-2007-nau-a3-2010",
+        "ni-2007-nau-a5-2010",
+        "ni-2007-nau-a6-2010",
+        "ni-2007-nau-a7-2010",
+        "ni-2007-nau-b0-2010",
+        "ni-2007-nau-b1-2010",
+        "ni-2007-nau-b2-2010",
+        "ni-2007-nau-b3-2010",
+        "ni-2007-nau-c-2010",
+        "ni-2007-nau-w2-2010",
+        "ni-2007-nau-w3-2010",
+        "ni-2007-nau-w4-2010",
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "common",
+      "group_id": "ni-nau-2010-common",
+      "reason": "Allgemeine Bestimmung der Richtlinie; besondere und lokale Voraussetzungen bleiben vorrangig.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-340d47c35fb3912d47"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-common-holding-definition",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010",
+        "ni-2007-nau-a3-2010",
+        "ni-2007-nau-a5-2010",
+        "ni-2007-nau-a6-2010",
+        "ni-2007-nau-a7-2010",
+        "ni-2007-nau-b0-2010",
+        "ni-2007-nau-b1-2010",
+        "ni-2007-nau-b2-2010",
+        "ni-2007-nau-b3-2010",
+        "ni-2007-nau-c-2010",
+        "ni-2007-nau-w2-2010",
+        "ni-2007-nau-w3-2010",
+        "ni-2007-nau-w4-2010",
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "common",
+      "group_id": "ni-nau-2010-common",
+      "reason": "Allgemeine Bestimmung der Richtlinie; besondere und lokale Voraussetzungen bleiben vorrangig.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-09c02e4d7223eda77a"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-common-eligibility",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010",
+        "ni-2007-nau-a3-2010",
+        "ni-2007-nau-a5-2010",
+        "ni-2007-nau-a6-2010",
+        "ni-2007-nau-a7-2010",
+        "ni-2007-nau-b0-2010",
+        "ni-2007-nau-b1-2010",
+        "ni-2007-nau-b2-2010",
+        "ni-2007-nau-b3-2010",
+        "ni-2007-nau-c-2010",
+        "ni-2007-nau-w2-2010",
+        "ni-2007-nau-w3-2010",
+        "ni-2007-nau-w4-2010",
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "common",
+      "group_id": "ni-nau-2010-common",
+      "reason": "Allgemeine Bestimmung der Richtlinie; besondere und lokale Voraussetzungen bleiben vorrangig.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-2764227c5f8fc80107",
+        "a-ni10-992bdabddb947be073"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-common-nitrogen-derogation",
+      "measure_ids": [
+        "ni-2007-nau-a3-2010",
+        "ni-2007-nau-b0-2010",
+        "ni-2007-nau-b1-2010",
+        "ni-2007-nau-b2-2010",
+        "ni-2007-nau-b3-2010",
+        "ni-2007-nau-c-2010"
+      ],
+      "scope": "common",
+      "group_id": "ni-nau-2010-common",
+      "reason": "Betriebsausschluss A3 und B; bei C ausschließlich Förderung von Grünlandflächen. Eine normale 170-kg-Grenze wird nicht als zusätzliche Bewirtschaftungsauflage erfunden.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-7315dfd23fa5e31d0f"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-common-minimum-payments",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010",
+        "ni-2007-nau-a3-2010",
+        "ni-2007-nau-a5-2010",
+        "ni-2007-nau-a6-2010",
+        "ni-2007-nau-a7-2010",
+        "ni-2007-nau-b0-2010",
+        "ni-2007-nau-b1-2010",
+        "ni-2007-nau-b2-2010",
+        "ni-2007-nau-b3-2010",
+        "ni-2007-nau-c-2010",
+        "ni-2007-nau-w2-2010",
+        "ni-2007-nau-w3-2010",
+        "ni-2007-nau-w4-2010",
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "common",
+      "group_id": "ni-nau-2010-common",
+      "reason": "Strikte Bagatellgrenzen: Neuantrag über 500 EUR/Jahr, Erhöhung über 250 EUR/Jahr; keine Mindestsätze je Hektar und keine Zahlungsvarianten.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-c48c37f8907d898c5b"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-common-single-commitment",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010",
+        "ni-2007-nau-a3-2010",
+        "ni-2007-nau-a5-2010",
+        "ni-2007-nau-a6-2010",
+        "ni-2007-nau-a7-2010",
+        "ni-2007-nau-b0-2010",
+        "ni-2007-nau-b1-2010",
+        "ni-2007-nau-b2-2010",
+        "ni-2007-nau-b3-2010",
+        "ni-2007-nau-c-2010",
+        "ni-2007-nau-w2-2010",
+        "ni-2007-nau-w3-2010",
+        "ni-2007-nau-w4-2010",
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "common",
+      "group_id": "ni-nau-2010-common",
+      "reason": "Allgemeine Bestimmung der Richtlinie; besondere und lokale Voraussetzungen bleiben vorrangig.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-045269f32980740ea4"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-common-baseline",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010",
+        "ni-2007-nau-a3-2010",
+        "ni-2007-nau-a5-2010",
+        "ni-2007-nau-a6-2010",
+        "ni-2007-nau-a7-2010",
+        "ni-2007-nau-b0-2010",
+        "ni-2007-nau-b1-2010",
+        "ni-2007-nau-b2-2010",
+        "ni-2007-nau-b3-2010",
+        "ni-2007-nau-c-2010",
+        "ni-2007-nau-w2-2010",
+        "ni-2007-nau-w3-2010",
+        "ni-2007-nau-w4-2010",
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "common",
+      "group_id": "ni-nau-2010-common",
+      "reason": "Allgemeine Bestimmung der Richtlinie; besondere und lokale Voraussetzungen bleiben vorrangig.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-126d9d3cac668f84e3"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-common-grant",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010",
+        "ni-2007-nau-a3-2010",
+        "ni-2007-nau-a5-2010",
+        "ni-2007-nau-a6-2010",
+        "ni-2007-nau-a7-2010",
+        "ni-2007-nau-b0-2010",
+        "ni-2007-nau-b1-2010",
+        "ni-2007-nau-b2-2010",
+        "ni-2007-nau-b3-2010",
+        "ni-2007-nau-c-2010",
+        "ni-2007-nau-w2-2010",
+        "ni-2007-nau-w3-2010",
+        "ni-2007-nau-w4-2010",
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "common",
+      "group_id": "ni-nau-2010-common",
+      "reason": "Allgemeine Bestimmung der Richtlinie; besondere und lokale Voraussetzungen bleiben vorrangig.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-480534023afe67e482"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-common-duration",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010",
+        "ni-2007-nau-a3-2010",
+        "ni-2007-nau-a5-2010",
+        "ni-2007-nau-a6-2010",
+        "ni-2007-nau-a7-2010",
+        "ni-2007-nau-b0-2010",
+        "ni-2007-nau-b1-2010",
+        "ni-2007-nau-b2-2010",
+        "ni-2007-nau-b3-2010",
+        "ni-2007-nau-c-2010",
+        "ni-2007-nau-w2-2010",
+        "ni-2007-nau-w3-2010",
+        "ni-2007-nau-w4-2010",
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "common",
+      "group_id": "ni-nau-2010-common",
+      "reason": "Allgemeine Bestimmung der Richtlinie; besondere und lokale Voraussetzungen bleiben vorrangig.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-d2a26ab789f0473b5f"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-common-start",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010",
+        "ni-2007-nau-a3-2010",
+        "ni-2007-nau-a5-2010",
+        "ni-2007-nau-a6-2010",
+        "ni-2007-nau-a7-2010",
+        "ni-2007-nau-b0-2010",
+        "ni-2007-nau-b1-2010",
+        "ni-2007-nau-b2-2010",
+        "ni-2007-nau-b3-2010",
+        "ni-2007-nau-c-2010",
+        "ni-2007-nau-w2-2010",
+        "ni-2007-nau-w3-2010",
+        "ni-2007-nau-w4-2010",
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "common",
+      "group_id": "ni-nau-2010-common",
+      "reason": "Allgemeine Bestimmung der Richtlinie; besondere und lokale Voraussetzungen bleiben vorrangig.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-0117b1d1b2cfdc649f"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-common-extension",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010",
+        "ni-2007-nau-a3-2010",
+        "ni-2007-nau-a5-2010",
+        "ni-2007-nau-a6-2010",
+        "ni-2007-nau-a7-2010",
+        "ni-2007-nau-b0-2010",
+        "ni-2007-nau-b1-2010",
+        "ni-2007-nau-b2-2010",
+        "ni-2007-nau-b3-2010",
+        "ni-2007-nau-c-2010",
+        "ni-2007-nau-w2-2010",
+        "ni-2007-nau-w3-2010",
+        "ni-2007-nau-w4-2010",
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "common",
+      "group_id": "ni-nau-2010-common",
+      "reason": "Antragserweiterung: neue fünfjährige Verpflichtung ODER Einbeziehung für Restlaufzeit mit vier kumulativen Voraussetzungen. Keine erfundene numerische Grenze für deutlich geringere Fläche.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-c91b472336e888697e"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-common-transfer",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010",
+        "ni-2007-nau-a3-2010",
+        "ni-2007-nau-a5-2010",
+        "ni-2007-nau-a6-2010",
+        "ni-2007-nau-a7-2010",
+        "ni-2007-nau-b0-2010",
+        "ni-2007-nau-b1-2010",
+        "ni-2007-nau-b2-2010",
+        "ni-2007-nau-b3-2010",
+        "ni-2007-nau-c-2010",
+        "ni-2007-nau-w2-2010",
+        "ni-2007-nau-w3-2010",
+        "ni-2007-nau-w4-2010",
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "common",
+      "group_id": "ni-nau-2010-common",
+      "reason": "Rückzahlung, Übernahmeverfahren und voneinander unabhängige Ausnahmen bleiben gemeinsam lokal gebunden; Drei-Jahres-Ausnahme hat drei kumulative Voraussetzungen, Flächenminderung strikt unter 5%.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-a4715778d5039f4b4c",
+        "a-ni10-f17c6f4f5c8fd47c1a",
+        "a-ni10-e976af2b1d04fab42b"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-common-reduction-extent",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010",
+        "ni-2007-nau-a3-2010",
+        "ni-2007-nau-a5-2010",
+        "ni-2007-nau-a6-2010",
+        "ni-2007-nau-a7-2010",
+        "ni-2007-nau-b0-2010",
+        "ni-2007-nau-b1-2010",
+        "ni-2007-nau-b2-2010",
+        "ni-2007-nau-b3-2010",
+        "ni-2007-nau-c-2010",
+        "ni-2007-nau-w2-2010",
+        "ni-2007-nau-w3-2010",
+        "ni-2007-nau-w4-2010",
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "common",
+      "group_id": "ni-nau-2010-common",
+      "reason": "Allgemeine Bestimmung der Richtlinie; besondere und lokale Voraussetzungen bleiben vorrangig.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-69327f05e2b842c980"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-common-force-majeure",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010",
+        "ni-2007-nau-a3-2010",
+        "ni-2007-nau-a5-2010",
+        "ni-2007-nau-a6-2010",
+        "ni-2007-nau-a7-2010",
+        "ni-2007-nau-b0-2010",
+        "ni-2007-nau-b1-2010",
+        "ni-2007-nau-b2-2010",
+        "ni-2007-nau-b3-2010",
+        "ni-2007-nau-c-2010",
+        "ni-2007-nau-w2-2010",
+        "ni-2007-nau-w3-2010",
+        "ni-2007-nau-w4-2010",
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "common",
+      "group_id": "ni-nau-2010-common",
+      "reason": "Nicht abschließende Beispiele; behördlich zugelassene Ausnahme und Nachweispflicht, zehn Werktage ab Handlungsfähigkeit.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-8b204d4f7b308160ac",
+        "a-ni10-f87ab90962398ed2bb"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-common-conversion",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010",
+        "ni-2007-nau-a3-2010",
+        "ni-2007-nau-a5-2010",
+        "ni-2007-nau-a6-2010",
+        "ni-2007-nau-a7-2010",
+        "ni-2007-nau-b0-2010",
+        "ni-2007-nau-b1-2010",
+        "ni-2007-nau-b2-2010",
+        "ni-2007-nau-b3-2010",
+        "ni-2007-nau-c-2010",
+        "ni-2007-nau-w2-2010",
+        "ni-2007-nau-w3-2010",
+        "ni-2007-nau-w4-2010",
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "common",
+      "group_id": "ni-nau-2010-common",
+      "reason": "Allgemeine Bestimmung der Richtlinie; besondere und lokale Voraussetzungen bleiben vorrangig.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-e6a2ecad8864f07c47"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-common-land-exclusions",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010",
+        "ni-2007-nau-a3-2010",
+        "ni-2007-nau-a5-2010",
+        "ni-2007-nau-a6-2010",
+        "ni-2007-nau-a7-2010",
+        "ni-2007-nau-b0-2010",
+        "ni-2007-nau-b1-2010",
+        "ni-2007-nau-b2-2010",
+        "ni-2007-nau-b3-2010",
+        "ni-2007-nau-c-2010",
+        "ni-2007-nau-w2-2010",
+        "ni-2007-nau-w3-2010",
+        "ni-2007-nau-w4-2010",
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "common",
+      "group_id": "ni-nau-2010-common",
+      "reason": "Die Aufzählung nennt ausgeschlossene Flächentypen. Produktionsnutzung betrifft B/C; EG-Ankauf und zugehörige Einzelfallausnahme werden separat gehalten, ohne neue Nutzcodeoptionen.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-28e3114e8df055ba05",
+        "a-ni10-5be69d9ac2f005298d"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-common-no-double-funding",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010",
+        "ni-2007-nau-a3-2010",
+        "ni-2007-nau-a5-2010",
+        "ni-2007-nau-a6-2010",
+        "ni-2007-nau-a7-2010",
+        "ni-2007-nau-b0-2010",
+        "ni-2007-nau-b1-2010",
+        "ni-2007-nau-b2-2010",
+        "ni-2007-nau-b3-2010",
+        "ni-2007-nau-c-2010",
+        "ni-2007-nau-w2-2010",
+        "ni-2007-nau-w3-2010",
+        "ni-2007-nau-w4-2010",
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "common",
+      "group_id": "ni-nau-2010-common",
+      "reason": "Allgemeine Bestimmung der Richtlinie; besondere und lokale Voraussetzungen bleiben vorrangig.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-741481ed1a8dc7c61e"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-common-combination-table",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010",
+        "ni-2007-nau-a3-2010",
+        "ni-2007-nau-a5-2010",
+        "ni-2007-nau-a6-2010",
+        "ni-2007-nau-a7-2010",
+        "ni-2007-nau-b0-2010",
+        "ni-2007-nau-b1-2010",
+        "ni-2007-nau-b2-2010",
+        "ni-2007-nau-b3-2010",
+        "ni-2007-nau-c-2010",
+        "ni-2007-nau-w2-2010",
+        "ni-2007-nau-w3-2010",
+        "ni-2007-nau-w4-2010",
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "common",
+      "group_id": "ni-nau-2010-common",
+      "reason": "Die jährliche Kombinationstabelle regelt Kombinationen auf derselben Fläche im selben Jahr. Sie ist nicht Bestandteil dieser 49-seitigen Quelle; Einzelbelege ersetzen keine vollständige historische Matrix.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-f1f8a94c7a1dcbf978"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-common-access-controls",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010",
+        "ni-2007-nau-a3-2010",
+        "ni-2007-nau-a5-2010",
+        "ni-2007-nau-a6-2010",
+        "ni-2007-nau-a7-2010",
+        "ni-2007-nau-b0-2010",
+        "ni-2007-nau-b1-2010",
+        "ni-2007-nau-b2-2010",
+        "ni-2007-nau-b3-2010",
+        "ni-2007-nau-c-2010",
+        "ni-2007-nau-w2-2010",
+        "ni-2007-nau-w3-2010",
+        "ni-2007-nau-w4-2010",
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "common",
+      "group_id": "ni-nau-2010-common",
+      "reason": "Allgemeine Bestimmung der Richtlinie; besondere und lokale Voraussetzungen bleiben vorrangig.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-8fe63cf2ae4833bf59"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-common-baseline-adjustment",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010",
+        "ni-2007-nau-a3-2010",
+        "ni-2007-nau-a5-2010",
+        "ni-2007-nau-a6-2010",
+        "ni-2007-nau-a7-2010",
+        "ni-2007-nau-b0-2010",
+        "ni-2007-nau-b1-2010",
+        "ni-2007-nau-b2-2010",
+        "ni-2007-nau-b3-2010",
+        "ni-2007-nau-c-2010",
+        "ni-2007-nau-w2-2010",
+        "ni-2007-nau-w3-2010",
+        "ni-2007-nau-w4-2010",
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "common",
+      "group_id": "ni-nau-2010-common",
+      "reason": "Allgemeine Bestimmung der Richtlinie; besondere und lokale Voraussetzungen bleiben vorrangig.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-e00dd6659bd9a77943",
+        "a-ni10-8bb00d632ba9188e9f"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-common-procedure",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010",
+        "ni-2007-nau-a3-2010",
+        "ni-2007-nau-a5-2010",
+        "ni-2007-nau-a6-2010",
+        "ni-2007-nau-a7-2010",
+        "ni-2007-nau-b0-2010",
+        "ni-2007-nau-b1-2010",
+        "ni-2007-nau-b2-2010",
+        "ni-2007-nau-b3-2010",
+        "ni-2007-nau-c-2010",
+        "ni-2007-nau-w2-2010",
+        "ni-2007-nau-w3-2010",
+        "ni-2007-nau-w4-2010",
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "common",
+      "group_id": "ni-nau-2010-common",
+      "reason": "Allgemeine Bestimmung der Richtlinie; besondere und lokale Voraussetzungen bleiben vorrangig.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-47aac7fe17b69ad672"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-common-application",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010",
+        "ni-2007-nau-a3-2010",
+        "ni-2007-nau-a5-2010",
+        "ni-2007-nau-a6-2010",
+        "ni-2007-nau-a7-2010",
+        "ni-2007-nau-b0-2010",
+        "ni-2007-nau-b1-2010",
+        "ni-2007-nau-b2-2010",
+        "ni-2007-nau-b3-2010",
+        "ni-2007-nau-c-2010",
+        "ni-2007-nau-w2-2010",
+        "ni-2007-nau-w3-2010",
+        "ni-2007-nau-w4-2010",
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "common",
+      "group_id": "ni-nau-2010-common",
+      "reason": "Allgemeine Bestimmung der Richtlinie; besondere und lokale Voraussetzungen bleiben vorrangig.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-b4b634cbfaee767eb2"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-common-application-receipt",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010",
+        "ni-2007-nau-a3-2010",
+        "ni-2007-nau-a5-2010",
+        "ni-2007-nau-a6-2010",
+        "ni-2007-nau-a7-2010",
+        "ni-2007-nau-b0-2010",
+        "ni-2007-nau-b1-2010",
+        "ni-2007-nau-b2-2010",
+        "ni-2007-nau-b3-2010",
+        "ni-2007-nau-c-2010",
+        "ni-2007-nau-w2-2010",
+        "ni-2007-nau-w3-2010",
+        "ni-2007-nau-w4-2010",
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "common",
+      "group_id": "ni-nau-2010-common",
+      "reason": "Allgemeine Bestimmung der Richtlinie; besondere und lokale Voraussetzungen bleiben vorrangig.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-8e7c542b389d161ad7"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-common-authority",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010",
+        "ni-2007-nau-a3-2010",
+        "ni-2007-nau-a5-2010",
+        "ni-2007-nau-a6-2010",
+        "ni-2007-nau-a7-2010",
+        "ni-2007-nau-b0-2010",
+        "ni-2007-nau-b1-2010",
+        "ni-2007-nau-b2-2010",
+        "ni-2007-nau-b3-2010",
+        "ni-2007-nau-c-2010",
+        "ni-2007-nau-w2-2010",
+        "ni-2007-nau-w3-2010",
+        "ni-2007-nau-w4-2010",
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "common",
+      "group_id": "ni-nau-2010-common",
+      "reason": "Allgemeine Bestimmung der Richtlinie; besondere und lokale Voraussetzungen bleiben vorrangig.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-66b9b6c3479e8f89d7"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-common-budget-priorities",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010",
+        "ni-2007-nau-a3-2010",
+        "ni-2007-nau-a5-2010",
+        "ni-2007-nau-a6-2010",
+        "ni-2007-nau-a7-2010",
+        "ni-2007-nau-b0-2010",
+        "ni-2007-nau-b1-2010",
+        "ni-2007-nau-b2-2010",
+        "ni-2007-nau-b3-2010",
+        "ni-2007-nau-c-2010",
+        "ni-2007-nau-w2-2010",
+        "ni-2007-nau-w3-2010",
+        "ni-2007-nau-w4-2010",
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "common",
+      "group_id": "ni-nau-2010-common",
+      "reason": "Nur Möglichkeiten bei Haushaltsknappheit, keine generellen Mindestflächen; fünf Hektar gelten nur für Wassergebietspriorität. Flächenanteilsbeschränkung betrifft nur die acht ausdrücklich genannten Codes.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-eb50bbdd316e05b425",
+        "a-ni10-a399e384b0c3f7dc97"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-common-payment-application",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010",
+        "ni-2007-nau-a3-2010",
+        "ni-2007-nau-a5-2010",
+        "ni-2007-nau-a6-2010",
+        "ni-2007-nau-a7-2010",
+        "ni-2007-nau-b0-2010",
+        "ni-2007-nau-b1-2010",
+        "ni-2007-nau-b2-2010",
+        "ni-2007-nau-b3-2010",
+        "ni-2007-nau-c-2010",
+        "ni-2007-nau-w2-2010",
+        "ni-2007-nau-w3-2010",
+        "ni-2007-nau-w4-2010",
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "common",
+      "group_id": "ni-nau-2010-common",
+      "reason": "Zahlungszeit nach 30. September bis 28. Februar; 1% je verspätetem Werktag, Anspruchsverlust erst bei mehr als 25 Tagen. Zeiteinheiten ausdrücklich getrennt.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-f5287a3a7f87ccad95",
+        "a-ni10-2a02b1b2bf97dad136"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-common-control",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010",
+        "ni-2007-nau-a3-2010",
+        "ni-2007-nau-a5-2010",
+        "ni-2007-nau-a6-2010",
+        "ni-2007-nau-a7-2010",
+        "ni-2007-nau-b0-2010",
+        "ni-2007-nau-b1-2010",
+        "ni-2007-nau-b2-2010",
+        "ni-2007-nau-b3-2010",
+        "ni-2007-nau-c-2010",
+        "ni-2007-nau-w2-2010",
+        "ni-2007-nau-w3-2010",
+        "ni-2007-nau-w4-2010",
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "common",
+      "group_id": "ni-nau-2010-common",
+      "reason": "Allgemeine Bestimmung der Richtlinie; besondere und lokale Voraussetzungen bleiben vorrangig.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-0ea7ec05739e4232c8"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-common-sanction-framework",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010",
+        "ni-2007-nau-a3-2010",
+        "ni-2007-nau-a5-2010",
+        "ni-2007-nau-a6-2010",
+        "ni-2007-nau-a7-2010",
+        "ni-2007-nau-b0-2010",
+        "ni-2007-nau-b1-2010",
+        "ni-2007-nau-b2-2010",
+        "ni-2007-nau-b3-2010",
+        "ni-2007-nau-c-2010",
+        "ni-2007-nau-w2-2010",
+        "ni-2007-nau-w3-2010",
+        "ni-2007-nau-w4-2010",
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "common",
+      "group_id": "ni-nau-2010-common",
+      "reason": "Allgemeine Bestimmung der Richtlinie; besondere und lokale Voraussetzungen bleiben vorrangig.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-ae7e1a9664b50f5d0d"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-common-area-sanctions",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010",
+        "ni-2007-nau-a3-2010",
+        "ni-2007-nau-a5-2010",
+        "ni-2007-nau-a6-2010",
+        "ni-2007-nau-a7-2010",
+        "ni-2007-nau-b0-2010",
+        "ni-2007-nau-b1-2010",
+        "ni-2007-nau-b2-2010",
+        "ni-2007-nau-b3-2010",
+        "ni-2007-nau-c-2010",
+        "ni-2007-nau-w2-2010",
+        "ni-2007-nau-w3-2010",
+        "ni-2007-nau-w4-2010",
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "common",
+      "group_id": "ni-nau-2010-common",
+      "reason": "Berechnung je Kulturgruppe auf ermittelter Fläche; Differenz>3% ODER>2 ha UND≤20% führt zu doppeltem Differenzabzug. >20%,>50%, Vorsatz und Teilnahme-Antragsablehnung gesondert.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-7e89268ff9be2e0901",
+        "a-ni10-f0e64175ccaf252b0c"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-common-management-sanctions",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010",
+        "ni-2007-nau-a3-2010",
+        "ni-2007-nau-a5-2010",
+        "ni-2007-nau-a6-2010",
+        "ni-2007-nau-a7-2010",
+        "ni-2007-nau-b0-2010",
+        "ni-2007-nau-b1-2010",
+        "ni-2007-nau-b2-2010",
+        "ni-2007-nau-b3-2010",
+        "ni-2007-nau-c-2010",
+        "ni-2007-nau-w2-2010",
+        "ni-2007-nau-w3-2010",
+        "ni-2007-nau-w4-2010",
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "common",
+      "group_id": "ni-nau-2010-common",
+      "reason": "Sanktionsstufen gelten für betroffene Jahre; Wiederholung über gesamte Verpflichtung, auch bei anderem Verstoß derselben Kategorie. Vergangenheitsrückforderung/Zukunftsrücknahme ist getrennt.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-584855557224c20b64",
+        "a-ni10-fbf01c1dd828f64c01"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-common-grassland-sanctions",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010",
+        "ni-2007-nau-a3-2010",
+        "ni-2007-nau-a5-2010",
+        "ni-2007-nau-a6-2010",
+        "ni-2007-nau-a7-2010",
+        "ni-2007-nau-b0-2010",
+        "ni-2007-nau-b1-2010",
+        "ni-2007-nau-b2-2010",
+        "ni-2007-nau-b3-2010",
+        "ni-2007-nau-c-2010",
+        "ni-2007-nau-w2-2010",
+        "ni-2007-nau-w3-2010",
+        "ni-2007-nau-w4-2010",
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "common",
+      "group_id": "ni-nau-2010-common",
+      "reason": "Allgemeine Rechtsfolge einer Verringerung des betrieblichen DGL; kein eigener Grünland-Fördergegenstand aller Maßnahmen. Ausnahmen Besitzwechsel/mehrjährige Stilllegung/Erstaufforstung bleiben lokal.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-fed16977d012de03ac"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-common-force-payment",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010",
+        "ni-2007-nau-a3-2010",
+        "ni-2007-nau-a5-2010",
+        "ni-2007-nau-a6-2010",
+        "ni-2007-nau-a7-2010",
+        "ni-2007-nau-b0-2010",
+        "ni-2007-nau-b1-2010",
+        "ni-2007-nau-b2-2010",
+        "ni-2007-nau-b3-2010",
+        "ni-2007-nau-c-2010",
+        "ni-2007-nau-w2-2010",
+        "ni-2007-nau-w3-2010",
+        "ni-2007-nau-w4-2010",
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "common",
+      "group_id": "ni-nau-2010-common",
+      "reason": "Allgemeine Bestimmung der Richtlinie; besondere und lokale Voraussetzungen bleiben vorrangig.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-b43f37c2262dfb87fc"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-common-validity",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010",
+        "ni-2007-nau-a3-2010",
+        "ni-2007-nau-a5-2010",
+        "ni-2007-nau-a6-2010",
+        "ni-2007-nau-a7-2010",
+        "ni-2007-nau-b0-2010",
+        "ni-2007-nau-b1-2010",
+        "ni-2007-nau-b2-2010",
+        "ni-2007-nau-b3-2010",
+        "ni-2007-nau-c-2010",
+        "ni-2007-nau-w2-2010",
+        "ni-2007-nau-w3-2010",
+        "ni-2007-nau-w4-2010",
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "common",
+      "group_id": "ni-nau-2010-common",
+      "reason": "Inkrafttreten 01.03.2010 und Außerkrafttreten 31.12.2015 sind von Erlass 01.10.2010, Änderung 02.12.2010 und Förderperiode 2007–2013 getrennt.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-18fff480b2d4089b58"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-common-annex4-sanction-categories",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010",
+        "ni-2007-nau-a3-2010",
+        "ni-2007-nau-a5-2010",
+        "ni-2007-nau-a6-2010",
+        "ni-2007-nau-a7-2010",
+        "ni-2007-nau-b0-2010",
+        "ni-2007-nau-b1-2010",
+        "ni-2007-nau-b2-2010",
+        "ni-2007-nau-b3-2010",
+        "ni-2007-nau-c-2010",
+        "ni-2007-nau-w2-2010",
+        "ni-2007-nau-w3-2010",
+        "ni-2007-nau-w4-2010",
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "common",
+      "group_id": "ni-nau-2010-common",
+      "reason": "Enthaltene Anlage 4: leichte, mittlere und schwere maßnahmebezogene Verstöße. Die fehlende Nummer 3 ist kein hier verwendeter Verweis.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-3370680be88d89fc5d"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a2-object",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-afafb0471ead6e2794"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a2-area-basis",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-37dee09e0cfa0eef92"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a2-minimum-and-alternatives",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-264e5b26b4bc08d0d0"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a2-payment-request",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-680fcedb1ea4868b89"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a2-mandatory-baseline-exclusion",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-05cfff38ed7d415283"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a2-erosion-ceiling",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-77d3a18c7c9113e4b7"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a2-annex5",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010"
+      ],
+      "scope": "common",
+      "reason": "Ausdrücklich referenzierte Anlage oder gemeinsam verwendeter Quellenkontext.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-5460786a515f1cad2f"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a3-object",
+      "measure_ids": [
+        "ni-2007-nau-a3-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-a6c62cdff16c25cc05"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a3-payment-ceiling",
+      "measure_ids": [
+        "ni-2007-nau-a3-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-159e3fd1ba4376732a"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a3-minimum-volume",
+      "measure_ids": [
+        "ni-2007-nau-a3-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-d9d9f93c38e2d59667"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a3-duration",
+      "measure_ids": [
+        "ni-2007-nau-a3-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-20e12e1b14113567b2"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a3-contractor",
+      "measure_ids": [
+        "ni-2007-nau-a3-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-075d95f58e14188c01"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a3-contractor-proof",
+      "measure_ids": [
+        "ni-2007-nau-a3-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-8e2efa026ed0a83903"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a3-nutrient-balance",
+      "measure_ids": [
+        "ni-2007-nau-a3-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-c01e6f4fffa6801500"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a3-animal-register",
+      "measure_ids": [
+        "ni-2007-nau-a3-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-33c386157cfc170011"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a3-laboratory",
+      "measure_ids": [
+        "ni-2007-nau-a3-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-b67354400b771c90c8"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a3-reduced-stock",
+      "measure_ids": [
+        "ni-2007-nau-a3-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-25534110b8ad8f1e8b"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a3-eu-reserved-exception",
+      "measure_ids": [
+        "ni-2007-nau-a3-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-cd88348d515cec6990"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a3-retain-proof",
+      "measure_ids": [
+        "ni-2007-nau-a3-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-12cb7b564658ac46fc"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a3-double-funding",
+      "measure_ids": [
+        "ni-2007-nau-a3-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-767d69804ce9cbf671"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a3-proof-deadline",
+      "measure_ids": [
+        "ni-2007-nau-a3-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-e785a8928d94be46b7"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a5-object",
+      "measure_ids": [
+        "ni-2007-nau-a5-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-d0ce447922cbf43dc9"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a5-area-basis",
+      "measure_ids": [
+        "ni-2007-nau-a5-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-701c63faa3fa312249"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a5-duration",
+      "measure_ids": [
+        "ni-2007-nau-a5-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-d5c51ad9b4f0b5537a"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a5-geometry",
+      "measure_ids": [
+        "ni-2007-nau-a5-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-bf5830fbd920a819a3"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a5-sowing",
+      "measure_ids": [
+        "ni-2007-nau-a5-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-1d890c2e2afed2f6dc"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a5-seed-receipts",
+      "measure_ids": [
+        "ni-2007-nau-a5-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-b01b3011c0eb448280"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a6-seed-receipts",
+      "measure_ids": [
+        "ni-2007-nau-a6-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-f83c66d7f06950ea6a"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a5-no-inputs",
+      "measure_ids": [
+        "ni-2007-nau-a5-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-da17a4826892276096"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a6-no-inputs",
+      "measure_ids": [
+        "ni-2007-nau-a6-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-6c7e31564cc8d6e7ec"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a5-no-other-work",
+      "measure_ids": [
+        "ni-2007-nau-a5-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-78f451ee9b83cec86e"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a5-no-use",
+      "measure_ids": [
+        "ni-2007-nau-a5-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-5b414b970f6ef4fc95"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a6-no-use",
+      "measure_ids": [
+        "ni-2007-nau-a6-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-da49889b1a1eb4db96"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a5-annex7a-reference",
+      "measure_ids": [
+        "ni-2007-nau-a5-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-4bbeeb79ca652df8ee"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a5-total-strip-share",
+      "measure_ids": [
+        "ni-2007-nau-a5-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-5f337dc8fbae8932cd"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a6-total-strip-share",
+      "measure_ids": [
+        "ni-2007-nau-a6-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-a3f0a1e1f6599034d5"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a5-autumn-removal",
+      "measure_ids": [
+        "ni-2007-nau-a5-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-551d2018d07ee6e19d"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a6-autumn-removal",
+      "measure_ids": [
+        "ni-2007-nau-a6-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-3b4748cb923229315b"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a5-no-dgl-status",
+      "measure_ids": [
+        "ni-2007-nau-a5-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-f6c17c5700336c2c6b"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a6-no-dgl-status",
+      "measure_ids": [
+        "ni-2007-nau-a6-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-6f4a17289bce97f5d9"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a5-care-exception",
+      "measure_ids": [
+        "ni-2007-nau-a5-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-465052e87914592114"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a5-accompanied-exception",
+      "measure_ids": [
+        "ni-2007-nau-a5-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-91c73512f6e06e3dec"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a6-object",
+      "measure_ids": [
+        "ni-2007-nau-a6-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-266201d63ab19badf9",
+        "a-ni10-fdeadf34d4736d6db0"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a6-area-basis",
+      "measure_ids": [
+        "ni-2007-nau-a6-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-26243e6e2e84f9e203"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a6-duration",
+      "measure_ids": [
+        "ni-2007-nau-a6-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-a3f88c0205176cd088"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a6-geometry",
+      "measure_ids": [
+        "ni-2007-nau-a6-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-5ab9c733cb9ec1632e"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a6-sowing",
+      "measure_ids": [
+        "ni-2007-nau-a6-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-efc98230aef3125832"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a6-maintenance",
+      "measure_ids": [
+        "ni-2007-nau-a6-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-ef00633786872b9d10",
+        "a-ni10-d9dbe84c204e8a19b7"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a6-no-other-work",
+      "measure_ids": [
+        "ni-2007-nau-a6-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-0347879b4a175d602f"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a7-object",
+      "measure_ids": [
+        "ni-2007-nau-a7-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-a2146b315e9ccd5820"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a7-payment-alternative",
+      "measure_ids": [
+        "ni-2007-nau-a7-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-9548af2b96893e839d",
+        "a-ni10-e0449ca698113a9c0a"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a7-area-basis",
+      "measure_ids": [
+        "ni-2007-nau-a7-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-d894c117923ac030c4"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a7-duration",
+      "measure_ids": [
+        "ni-2007-nau-a7-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-882b337ce917b29d4c"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a7-minimum-alternatives",
+      "measure_ids": [
+        "ni-2007-nau-a7-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-687de3c89bef700bed"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a7-sowing-deadline",
+      "measure_ids": [
+        "ni-2007-nau-a7-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-5d16cb825366d5e6b4"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a7-retention-date",
+      "measure_ids": [
+        "ni-2007-nau-a7-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-698e5b0899333a2fa5"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a7-following-crop",
+      "measure_ids": [
+        "ni-2007-nau-a7-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-38e1c42eb2c1b2e65d"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a7-customary-sowing",
+      "measure_ids": [
+        "ni-2007-nau-a7-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-888132837a28915fd0"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a7-payment-maximum",
+      "measure_ids": [
+        "ni-2007-nau-a7-2010"
+      ],
+      "scope": "direct",
+      "reason": "Eigener Maßnahmenabschnitt; keine Ableitung aus ähnlichem Code oder anderer Förderperiode.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-44172e6b7349178316"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a-dgl-retention",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010",
+        "ni-2007-nau-a3-2010",
+        "ni-2007-nau-a5-2010",
+        "ni-2007-nau-a6-2010",
+        "ni-2007-nau-a7-2010"
+      ],
+      "scope": "common",
+      "reason": "Ausdrücklich referenzierte Anlage oder gemeinsam verwendeter Quellenkontext.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-554f9ea995b2bf9b3a",
+        "a-ni10-3d8c4a3d2a79d094d2",
+        "a-ni10-6260fecba5513c76e1",
+        "a-ni10-e1a2e00eb1422d42b3",
+        "a-ni10-f7c4bd0ffe1910bbbf"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a3-annex6-methods",
+      "measure_ids": [
+        "ni-2007-nau-a3-2010"
+      ],
+      "scope": "common",
+      "reason": "Ausdrücklich referenzierte Anlage oder gemeinsam verwendeter Quellenkontext.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-0df2f7edbaa9059bcd"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a3-annex6-hose",
+      "measure_ids": [
+        "ni-2007-nau-a3-2010"
+      ],
+      "scope": "common",
+      "reason": "Ausdrücklich referenzierte Anlage oder gemeinsam verwendeter Quellenkontext.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-61a729f29ffdb9535f"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a3-annex6-shoe",
+      "measure_ids": [
+        "ni-2007-nau-a3-2010"
+      ],
+      "scope": "common",
+      "reason": "Ausdrücklich referenzierte Anlage oder gemeinsam verwendeter Quellenkontext.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-3e6a8e6ffb826d395b"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a3-annex6-injection",
+      "measure_ids": [
+        "ni-2007-nau-a3-2010"
+      ],
+      "scope": "common",
+      "reason": "Ausdrücklich referenzierte Anlage oder gemeinsam verwendeter Quellenkontext.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-076fad60dcc994c29a"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a3-annex6-proof",
+      "measure_ids": [
+        "ni-2007-nau-a3-2010"
+      ],
+      "scope": "common",
+      "reason": "Ausdrücklich referenzierte Anlage oder gemeinsam verwendeter Quellenkontext.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-c588073515acf53949"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a5-annex7a",
+      "measure_ids": [
+        "ni-2007-nau-a5-2010"
+      ],
+      "scope": "common",
+      "reason": "Ausdrücklich referenzierte Anlage oder gemeinsam verwendeter Quellenkontext.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-f361660c1c728ecc8d"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-a6-annex7b",
+      "measure_ids": [
+        "ni-2007-nau-a6-2010",
+        "ni-2007-nau-a5-2010"
+      ],
+      "scope": "common",
+      "reason": "Ausdrücklich referenzierte Anlage oder gemeinsam verwendeter Quellenkontext.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-54ed080e344613893b",
+        "a-ni10-bf9624f77831796ed1"
+      ]
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-annex1-conversion",
+      "measure_ids": [
+        "ni-2007-nau-a3-2010",
+        "ni-2007-nau-b3-2010"
+      ],
+      "scope": "common",
+      "reason": "A3 verweist für Standardgülleanfall und GVE auf Anlage 1; B3 Nr. 43.1.1 nennt eine alternative Besatzgrenze in GVE; dafür wird die allgemeine Tierumrechnung der Anlage 1 als Berechnungsdefinition zugeordnet. Dort steht kein ausdrücklicher Anlagenverweis. Gülleanfallfakten gelten ausschließlich A3, Tierarten sind Umrechnungskategorien und keine Haltungspflicht.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "reviewed_at": "2026-10-22",
+      "source_refs": [
+        "a-ni10-8f2a0a0a9167e8ca09",
+        "a-ni10-7306adf67ba15bc7ca"
+      ],
+      "group_id": "ni-nau-2010-annex1"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-b0-object",
+      "measure_ids": [
+        "ni-2007-nau-b0-2010"
+      ],
+      "scope": "direct",
+      "reason": "Ausdrücklich maßnahmenspezifischer Quellenabschnitt dieser historischen Fassung; keine Maßnahmenvererbung.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-366c60f7a04a6eebe0"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-b1-object",
+      "measure_ids": [
+        "ni-2007-nau-b1-2010"
+      ],
+      "scope": "direct",
+      "reason": "Ausdrücklich maßnahmenspezifischer Quellenabschnitt dieser historischen Fassung; keine Maßnahmenvererbung.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-f350636f30a2f00210"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-b2-object",
+      "measure_ids": [
+        "ni-2007-nau-b2-2010"
+      ],
+      "scope": "direct",
+      "reason": "Ausdrücklich maßnahmenspezifischer Quellenabschnitt dieser historischen Fassung; keine Maßnahmenvererbung.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-4eb909b72f124c7857"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-b3-object",
+      "measure_ids": [
+        "ni-2007-nau-b3-2010"
+      ],
+      "scope": "direct",
+      "reason": "Ausdrücklich maßnahmenspezifischer Quellenabschnitt dieser historischen Fassung; keine Maßnahmenvererbung.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-6fa99569ada26378af"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-c-object",
+      "measure_ids": [
+        "ni-2007-nau-c-2010"
+      ],
+      "scope": "direct",
+      "reason": "Ausdrücklich maßnahmenspezifischer Quellenabschnitt dieser historischen Fassung; keine Maßnahmenvererbung.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-e30ee5b4e7f3cd2331"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-b0-duration",
+      "measure_ids": [
+        "ni-2007-nau-b0-2010"
+      ],
+      "scope": "direct",
+      "reason": "Ausdrücklich maßnahmenspezifischer Quellenabschnitt dieser historischen Fassung; keine Maßnahmenvererbung.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-638bf37cb9e6674248"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-b1-duration",
+      "measure_ids": [
+        "ni-2007-nau-b1-2010"
+      ],
+      "scope": "direct",
+      "reason": "Ausdrücklich maßnahmenspezifischer Quellenabschnitt dieser historischen Fassung; keine Maßnahmenvererbung.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-cf56f352bbe30e5b14"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-b2-duration",
+      "measure_ids": [
+        "ni-2007-nau-b2-2010"
+      ],
+      "scope": "direct",
+      "reason": "Ausdrücklich maßnahmenspezifischer Quellenabschnitt dieser historischen Fassung; keine Maßnahmenvererbung.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-905010166ce1666eba"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-b3-duration",
+      "measure_ids": [
+        "ni-2007-nau-b3-2010"
+      ],
+      "scope": "direct",
+      "reason": "Ausdrücklich maßnahmenspezifischer Quellenabschnitt dieser historischen Fassung; keine Maßnahmenvererbung.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-eb3ba234d7bb199975"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-c-duration",
+      "measure_ids": [
+        "ni-2007-nau-c-2010"
+      ],
+      "scope": "direct",
+      "reason": "Ausdrücklich maßnahmenspezifischer Quellenabschnitt dieser historischen Fassung; keine Maßnahmenvererbung.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-b5193e036991ff22fc"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-b0-tillage",
+      "measure_ids": [
+        "ni-2007-nau-b0-2010"
+      ],
+      "scope": "direct",
+      "reason": "Ausdrücklich maßnahmenspezifischer Quellenabschnitt dieser historischen Fassung; keine Maßnahmenvererbung.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-be155d8ee499bb4f73"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-b0-totalherbicides",
+      "measure_ids": [
+        "ni-2007-nau-b0-2010"
+      ],
+      "scope": "direct",
+      "reason": "Ausdrücklich maßnahmenspezifischer Quellenabschnitt dieser historischen Fassung; keine Maßnahmenvererbung.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-8037018f4482121e90"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-b0-conversion",
+      "measure_ids": [
+        "ni-2007-nau-b0-2010"
+      ],
+      "scope": "direct",
+      "reason": "Ausdrücklich maßnahmenspezifischer Quellenabschnitt dieser historischen Fassung; keine Maßnahmenvererbung.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-266dff77ff1daca5f9"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-b0-milk-quota",
+      "measure_ids": [
+        "ni-2007-nau-b0-2010"
+      ],
+      "scope": "direct",
+      "reason": "Ausdrücklich maßnahmenspezifischer Quellenabschnitt dieser historischen Fassung; keine Maßnahmenvererbung.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-4b002c386a265ee93c"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-b3-milk-quota",
+      "measure_ids": [
+        "ni-2007-nau-b3-2010"
+      ],
+      "scope": "direct",
+      "reason": "Ausdrücklich maßnahmenspezifischer Quellenabschnitt dieser historischen Fassung; keine Maßnahmenvererbung.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-af7b9e8d9c94ff04ed"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-b0-transfer-quota",
+      "measure_ids": [
+        "ni-2007-nau-b0-2010"
+      ],
+      "scope": "direct",
+      "reason": "Ausdrücklich maßnahmenspezifischer Quellenabschnitt dieser historischen Fassung; keine Maßnahmenvererbung.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-b5ba7513ba2b2d601e"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-b-excluded-areas",
+      "measure_ids": [
+        "ni-2007-nau-b0-2010",
+        "ni-2007-nau-b1-2010",
+        "ni-2007-nau-b2-2010",
+        "ni-2007-nau-b3-2010"
+      ],
+      "scope": "direct",
+      "reason": "Wortgleiche Flächenausschlüsse Nr. 31.3/35.2/39.3/43.3 einmal kanonisch gespeichert; gesetzlich geschützte Biotope nur bei vorliegendem Erschwernisausgleichsantrag ausgeschlossen.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-f9e4f30007d6c8e378",
+        "a-ni10-05484cf42b85edd253",
+        "a-ni10-1c538ab4b2396b83f7",
+        "a-ni10-f7468602ab52a9152f"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-b0-annual-use",
+      "measure_ids": [
+        "ni-2007-nau-b0-2010"
+      ],
+      "scope": "direct",
+      "reason": "Mindestens eine jährliche Nutzung ist verpflichtend; Grünfutterwerbung oder Beweidung sind ausdrücklich Beispiele, keine Pflicht beider Tätigkeiten und keine vollständige Optionsliste.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-cc171a4520a0851acb"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-b123-annual-use",
+      "measure_ids": [
+        "ni-2007-nau-b1-2010",
+        "ni-2007-nau-b2-2010",
+        "ni-2007-nau-b3-2010"
+      ],
+      "scope": "direct",
+      "reason": "Mindestens eine jährliche Nutzung ist verpflichtend; Grünfutterwerbung oder Beweidung sind ausdrücklich Beispiele, keine Pflicht beider Tätigkeiten und keine vollständige Optionsliste.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-3cbb44fdfbe44acdc8",
+        "a-ni10-337376fbc8742db811",
+        "a-ni10-24fa0f25d9b7ed1974"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-b1-dgl-area",
+      "measure_ids": [
+        "ni-2007-nau-b1-2010"
+      ],
+      "scope": "direct",
+      "reason": "Ausdrücklich maßnahmenspezifischer Quellenabschnitt dieser historischen Fassung; keine Maßnahmenvererbung.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-84b60bdf9c013e3237"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-b2-dgl-area",
+      "measure_ids": [
+        "ni-2007-nau-b2-2010"
+      ],
+      "scope": "direct",
+      "reason": "Ausdrücklich maßnahmenspezifischer Quellenabschnitt dieser historischen Fassung; keine Maßnahmenvererbung.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-4d40aa600d287f7ef7"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-c-dgl-area",
+      "measure_ids": [
+        "ni-2007-nau-c-2010"
+      ],
+      "scope": "direct",
+      "reason": "Ausdrücklich maßnahmenspezifischer Quellenabschnitt dieser historischen Fassung; keine Maßnahmenvererbung.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-fbeb940870869d37e1"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-b1-input-ban",
+      "measure_ids": [
+        "ni-2007-nau-b1-2010"
+      ],
+      "scope": "direct",
+      "reason": "Chemisch-synthetische Düngemittel und Pflanzenschutzmittel sind getrennte Verbote. Anlage 8 enthält auch zugelassene Mineralstoffe; daher kein vollständiger Mineral- oder Gesamtdüngerbann. Die Genehmigungsausnahme betrifft nur gezielten Pflanzenschutz.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-6193bd9ba65b9046b1"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-b1-mowing-date",
+      "measure_ids": [
+        "ni-2007-nau-b1-2010"
+      ],
+      "scope": "direct",
+      "reason": "25. Mai ist phänologischer Referenztag, nicht automatisch der jährliche kalendarische Freigabetermin. Jährliche Festlegung durch ML ausdrücklich für ganz Niedersachsen; entsprechende Bremer Anwendung folgt Allgemeinteil, kein Bremer Bekanntmachungstermin erfunden.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-4af30b3b57c4d35881"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-b1-irrigation",
+      "measure_ids": [
+        "ni-2007-nau-b1-2010"
+      ],
+      "scope": "direct",
+      "reason": "Ausdrücklich maßnahmenspezifischer Quellenabschnitt dieser historischen Fassung; keine Maßnahmenvererbung.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-df6806a66d2c93a84d"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-b1-records",
+      "measure_ids": [
+        "ni-2007-nau-b1-2010"
+      ],
+      "scope": "direct",
+      "reason": "Ausdrücklich maßnahmenspezifischer Quellenabschnitt dieser historischen Fassung; keine Maßnahmenvererbung.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-ac3b3dcbf798fdfea9"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-b2-indicators",
+      "measure_ids": [
+        "ni-2007-nau-b2-2010"
+      ],
+      "scope": "direct",
+      "reason": "Mindestens vier Kennarten auf JEDER der zwei Transekthälften, jährlich. Katalograhmen 20–40 ist keine Mindestzahl auf dem Schlag; tatsächliche Anlage 9 enthält 31 Kennarten/-gruppen.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-9510ced0dcb6e82f1e"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-b2-uniform",
+      "measure_ids": [
+        "ni-2007-nau-b2-2010"
+      ],
+      "scope": "direct",
+      "reason": "Ausdrücklich maßnahmenspezifischer Quellenabschnitt dieser historischen Fassung; keine Maßnahmenvererbung.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-1f5b9bfc19d28cdf90"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-b23-records",
+      "measure_ids": [
+        "ni-2007-nau-b2-2010",
+        "ni-2007-nau-b3-2010"
+      ],
+      "scope": "direct",
+      "reason": "Wortgleiche Dokumentationspflicht aus Nr. 39.1.4 und 43.1.5 einmal gespeichert; im Gegensatz zu B1 keine eigenständig genannte Am-selben-Tag-Frist.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-2658f65a483bc427ef",
+        "a-ni10-97204789f20aca4237"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-b3-spring-rest",
+      "measure_ids": [
+        "ni-2007-nau-b3-2010"
+      ],
+      "scope": "direct",
+      "reason": "Ruhezeit: nach 20. März bis einschließlich 20. Mai. Weidebesatz ausdrücklich höchstens 3 Tiere ODER maximal 1,5 GVE je ha; keine UND-Umdeutung. Zeit gilt für alle hier genannten Verbote und Besatzoptionen.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-7306adf67ba15bc7ca"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-b3-strip",
+      "measure_ids": [
+        "ni-2007-nau-b3-2010"
+      ],
+      "scope": "direct",
+      "reason": "Schonstreifen: Breite und Umfanganteil gelten kumulativ; erster Schnitt ist Anknüpfungspunkt. Ernte oder Abweiden erst 05. Juni. Ein halber Schlagumfang ist kein Flächenanteil.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-9b37a6414082374813",
+        "a-ni10-3ca25c442e33406f65"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-b3-pesticides",
+      "measure_ids": [
+        "ni-2007-nau-b3-2010"
+      ],
+      "scope": "direct",
+      "reason": "Ausdrücklich maßnahmenspezifischer Quellenabschnitt dieser historischen Fassung; keine Maßnahmenvererbung.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-7c08783c0f3db15f0d"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-c-maintainer",
+      "measure_ids": [
+        "ni-2007-nau-c-2010"
+      ],
+      "scope": "direct",
+      "reason": "Ausdrücklich maßnahmenspezifischer Quellenabschnitt dieser historischen Fassung; keine Maßnahmenvererbung.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-6a4a7488bb85ef176a"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-c-payment-phases",
+      "measure_ids": [
+        "ni-2007-nau-c-2010"
+      ],
+      "scope": "direct",
+      "reason": "Ausdrücklich maßnahmenspezifischer Quellenabschnitt dieser historischen Fassung; keine Maßnahmenvererbung.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-cf1a743ab074883f34"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-c-production-area",
+      "measure_ids": [
+        "ni-2007-nau-c-2010"
+      ],
+      "scope": "direct",
+      "reason": "Ausdrücklich maßnahmenspezifischer Quellenabschnitt dieser historischen Fassung; keine Maßnahmenvererbung.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-fc19ebc572d6da5484"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-c-vegetable-definition",
+      "measure_ids": [
+        "ni-2007-nau-c-2010"
+      ],
+      "scope": "direct",
+      "reason": "Ausdrücklich maßnahmenspezifischer Quellenabschnitt dieser historischen Fassung; keine Maßnahmenvererbung.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-b42f616e15ec40edb6"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-c-permanent-definition",
+      "measure_ids": [
+        "ni-2007-nau-c-2010"
+      ],
+      "scope": "direct",
+      "reason": "Ausdrücklich maßnahmenspezifischer Quellenabschnitt dieser historischen Fassung; keine Maßnahmenvererbung.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-dd6da16b8a6cb94f66"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-c-control-payment",
+      "measure_ids": [
+        "ni-2007-nau-c-2010"
+      ],
+      "scope": "direct",
+      "reason": "Ausdrücklich maßnahmenspezifischer Quellenabschnitt dieser historischen Fassung; keine Maßnahmenvererbung.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-9768ecaf5a60feb3ab"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-c-base-area",
+      "measure_ids": [
+        "ni-2007-nau-c-2010"
+      ],
+      "scope": "direct",
+      "reason": "Ausdrücklich maßnahmenspezifischer Quellenabschnitt dieser historischen Fassung; keine Maßnahmenvererbung.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-137327cf5cf99c4bcc"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-c-transfer",
+      "measure_ids": [
+        "ni-2007-nau-c-2010"
+      ],
+      "scope": "direct",
+      "reason": "Ausdrücklich maßnahmenspezifischer Quellenabschnitt dieser historischen Fassung; keine Maßnahmenvererbung.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-5a9904873a043e2b14"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-c-expansion",
+      "measure_ids": [
+        "ni-2007-nau-c-2010"
+      ],
+      "scope": "direct",
+      "reason": "Ausdrücklich maßnahmenspezifischer Quellenabschnitt dieser historischen Fassung; keine Maßnahmenvererbung.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-b5771fd0da976d85f0"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-c-crop-expansion",
+      "measure_ids": [
+        "ni-2007-nau-c-2010"
+      ],
+      "scope": "direct",
+      "reason": "Ausdrücklich maßnahmenspezifischer Quellenabschnitt dieser historischen Fassung; keine Maßnahmenvererbung.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-6cd179d5f172d10f8b"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-c-lower-vegetable-area",
+      "measure_ids": [
+        "ni-2007-nau-c-2010"
+      ],
+      "scope": "direct",
+      "reason": "Ausdrücklich maßnahmenspezifischer Quellenabschnitt dieser historischen Fassung; keine Maßnahmenvererbung.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-19173fcfd8600e6110"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-c-unproductive-exclusion",
+      "measure_ids": [
+        "ni-2007-nau-c-2010"
+      ],
+      "scope": "direct",
+      "reason": "Ausdrücklich maßnahmenspezifischer Quellenabschnitt dieser historischen Fassung; keine Maßnahmenvererbung.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-add1722a4d01a05003"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-c-organic",
+      "measure_ids": [
+        "ni-2007-nau-c-2010"
+      ],
+      "scope": "direct",
+      "reason": "Ausdrücklich maßnahmenspezifischer Quellenabschnitt dieser historischen Fassung; keine Maßnahmenvererbung.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-291c93861c9108a9e0"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-c-control",
+      "measure_ids": [
+        "ni-2007-nau-c-2010"
+      ],
+      "scope": "direct",
+      "reason": "Ausdrücklich maßnahmenspezifischer Quellenabschnitt dieser historischen Fassung; keine Maßnahmenvererbung.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-89e512e0a9b9dbf238"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-annex2-dauergruenland",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010",
+        "ni-2007-nau-a3-2010",
+        "ni-2007-nau-a5-2010",
+        "ni-2007-nau-a6-2010",
+        "ni-2007-nau-a7-2010",
+        "ni-2007-nau-b0-2010",
+        "ni-2007-nau-b1-2010",
+        "ni-2007-nau-b2-2010",
+        "ni-2007-nau-b3-2010",
+        "ni-2007-nau-c-2010",
+        "ni-2007-nau-w2-2010",
+        "ni-2007-nau-w3-2010",
+        "ni-2007-nau-w4-2010",
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "common",
+      "reason": "Anlage 2 definiert Dauergrünland; allgemeine Nr. 6.5.3 und die jeweiligen Erhaltungs-/Förderauflagen verweisen darauf. Die Zuordnung ist kein eigener Grünland-Fördergegenstand aller Maßnahmen.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-0b2f0ad58752bda288",
+        "a-ni10-fed16977d012de03ac"
+      ],
+      "reviewed_at": "2026-10-22",
+      "group_id": "ni-nau-2010-annex2"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-annex8-fertilisers",
+      "measure_ids": [
+        "ni-2007-nau-b1-2010"
+      ],
+      "scope": "direct",
+      "reason": "Vollständige historische Positivliste zu Nr. 35.1.2, Anlage 8, S. 44–47. Alle Stoffe und Nebenprodukte bleiben Optionen. Die Betriebsmittelherkunft begründet keine Tierhaltung; neuere Öko-Anhänge werden nicht übernommen.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-ae75c0a2e2503131b0",
+        "a-ni10-a6dd4aeb65b70d357b",
+        "a-ni10-8116b596852f4c9745",
+        "a-ni10-8f771a8a9753f5eb00"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-annex9-indicators",
+      "measure_ids": [
+        "ni-2007-nau-b2-2010"
+      ],
+      "scope": "direct",
+      "reason": "31 Kennarten und Kennartengruppen der historischen Anlage 9. Seggen-, Klee-, Dolden- und Labkrautgruppen bleiben jeweils ein Tabelleneintrag. Der Ausschluss von Galium aparine steht auf physischer Seite 49.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-1691fa3e98b77662b6",
+        "a-ni10-d91911cf95b02a513e",
+        "a-ni10-f3f812b2807aafa65e"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-w-purpose",
+      "measure_ids": [
+        "ni-2007-nau-w2-2010",
+        "ni-2007-nau-w3-2010",
+        "ni-2007-nau-w4-2010",
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "common",
+      "group_id": "ni-nau-2010-w-common",
+      "reason": "Abschnitt W: ausdrücklich gemeinsam für W2–W5 geltende Regel.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-83c247b26f4df6c654"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-w-funding-object",
+      "measure_ids": [
+        "ni-2007-nau-w2-2010",
+        "ni-2007-nau-w3-2010",
+        "ni-2007-nau-w4-2010",
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "common",
+      "group_id": "ni-nau-2010-w-common",
+      "reason": "Abschnitt W: ausdrücklich gemeinsam für W2–W5 geltende Regel.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-321f8468f2970b3462"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-w-wrrl-application",
+      "measure_ids": [
+        "ni-2007-nau-w2-2010",
+        "ni-2007-nau-w3-2010",
+        "ni-2007-nau-w4-2010",
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "common",
+      "group_id": "ni-nau-2010-w-common",
+      "reason": "Abschnitt W: ausdrücklich gemeinsam für W2–W5 geltende Regel.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-ff7795f61d3dd07e04"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-w-wrrl-transfer",
+      "measure_ids": [
+        "ni-2007-nau-w2-2010",
+        "ni-2007-nau-w3-2010",
+        "ni-2007-nau-w4-2010",
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "common",
+      "group_id": "ni-nau-2010-w-common",
+      "reason": "Abschnitt W: ausdrücklich gemeinsam für W2–W5 geltende Regel.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-f0a6182c6d86f733bf"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-w2-five-year-term",
+      "measure_ids": [
+        "ni-2007-nau-w2-2010"
+      ],
+      "scope": "direct",
+      "group_id": "ni-nau-2010-w2",
+      "reason": "Maßnahmenspezifischer Wortlaut im Kapitel W2.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-7e600f7ef45bf36160"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-w2-payment",
+      "measure_ids": [
+        "ni-2007-nau-w2-2010"
+      ],
+      "scope": "direct",
+      "group_id": "ni-nau-2010-w2",
+      "reason": "Maßnahmenspezifischer Wortlaut im Kapitel W2.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-8e94a9aec30fd6b982"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-w2-crop-and-minimum",
+      "measure_ids": [
+        "ni-2007-nau-w2-2010"
+      ],
+      "scope": "direct",
+      "group_id": "ni-nau-2010-w2",
+      "reason": "Maßnahmenspezifischer Wortlaut im Kapitel W2.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-7e600f7ef45bf36160",
+        "a-ni10-2a28edc78984750b40"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-w2-sowing-date",
+      "measure_ids": [
+        "ni-2007-nau-w2-2010"
+      ],
+      "scope": "direct",
+      "group_id": "ni-nau-2010-w2",
+      "reason": "Maßnahmenspezifischer Wortlaut im Kapitel W2.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-7e600f7ef45bf36160",
+        "a-ni10-0d20ba20cc49f1380c"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-w2-nitrogen-after-crops",
+      "measure_ids": [
+        "ni-2007-nau-w2-2010"
+      ],
+      "scope": "direct",
+      "group_id": "ni-nau-2010-w2",
+      "reason": "Maßnahmenspezifischer Wortlaut im Kapitel W2.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-7e600f7ef45bf36160",
+        "a-ni10-6bccbee64fed0d9e2c"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-w2-removal-date",
+      "measure_ids": [
+        "ni-2007-nau-w2-2010"
+      ],
+      "scope": "direct",
+      "group_id": "ni-nau-2010-w2",
+      "reason": "Maßnahmenspezifischer Wortlaut im Kapitel W2.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-7e600f7ef45bf36160",
+        "a-ni10-9fb02e4724f49f759d"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-w2-following-use",
+      "measure_ids": [
+        "ni-2007-nau-w2-2010"
+      ],
+      "scope": "direct",
+      "group_id": "ni-nau-2010-w2",
+      "reason": "Maßnahmenspezifischer Wortlaut im Kapitel W2.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-7e600f7ef45bf36160",
+        "a-ni10-9fbdb3a64fe7f93739"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-w2-grazing-and-biomass",
+      "measure_ids": [
+        "ni-2007-nau-w2-2010"
+      ],
+      "scope": "direct",
+      "group_id": "ni-nau-2010-w2",
+      "reason": "Maßnahmenspezifischer Wortlaut im Kapitel W2.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-7e600f7ef45bf36160",
+        "a-ni10-e907dae1fec5fca048"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-w2-permanent-grassland",
+      "measure_ids": [
+        "ni-2007-nau-w2-2010"
+      ],
+      "scope": "direct",
+      "group_id": "ni-nau-2010-w2",
+      "reason": "Maßnahmenspezifischer Wortlaut im Kapitel W2.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-0bf72b2c8d872e7f25"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-w2-annex7c",
+      "measure_ids": [
+        "ni-2007-nau-w2-2010"
+      ],
+      "scope": "common",
+      "group_id": "ni-nau-2010-w2-annex7c",
+      "reason": "Abschnitt W: ausdrücklich gemeinsam für W2–W5 geltende Regel.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-e82724fd5c807affbe"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-w3-payment",
+      "measure_ids": [
+        "ni-2007-nau-w3-2010"
+      ],
+      "scope": "direct",
+      "group_id": "ni-nau-2010-w3",
+      "reason": "Maßnahmenspezifischer Wortlaut im Kapitel W3.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-58c938d87e83983c56"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-w3-five-year-term",
+      "measure_ids": [
+        "ni-2007-nau-w3-2010"
+      ],
+      "scope": "direct",
+      "group_id": "ni-nau-2010-w3",
+      "reason": "Maßnahmenspezifischer Wortlaut im Kapitel W3.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-e1f9d24a20986cadcf"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-w3-tillage",
+      "measure_ids": [
+        "ni-2007-nau-w3-2010"
+      ],
+      "scope": "direct",
+      "group_id": "ni-nau-2010-w3",
+      "reason": "Maßnahmenspezifischer Wortlaut im Kapitel W3.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-e1f9d24a20986cadcf",
+        "a-ni10-d784c4a38c663caec2"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-w3-nitrogen",
+      "measure_ids": [
+        "ni-2007-nau-w3-2010"
+      ],
+      "scope": "direct",
+      "group_id": "ni-nau-2010-w3",
+      "reason": "Maßnahmenspezifischer Wortlaut im Kapitel W3.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-e1f9d24a20986cadcf",
+        "a-ni10-4c161bb0eb5bd5bd69"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-w3-area-reduction-eu",
+      "measure_ids": [
+        "ni-2007-nau-w3-2010"
+      ],
+      "scope": "direct",
+      "group_id": "ni-nau-2010-w3",
+      "reason": "Maßnahmenspezifischer Wortlaut im Kapitel W3.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-77b82850da56c1833e",
+        "a-ni10-6f971c58ae1140880b"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-w3-following-spring-crop",
+      "measure_ids": [
+        "ni-2007-nau-w3-2010"
+      ],
+      "scope": "direct",
+      "group_id": "ni-nau-2010-w3",
+      "reason": "Maßnahmenspezifischer Wortlaut im Kapitel W3.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-a5257997dc96ef89ae"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-w4-payment",
+      "measure_ids": [
+        "ni-2007-nau-w4-2010"
+      ],
+      "scope": "direct",
+      "group_id": "ni-nau-2010-w4",
+      "reason": "Maßnahmenspezifischer Wortlaut im Kapitel W4.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-4c863738da4e4e8185"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-w4-five-year-term",
+      "measure_ids": [
+        "ni-2007-nau-w4-2010"
+      ],
+      "scope": "direct",
+      "group_id": "ni-nau-2010-w4",
+      "reason": "Maßnahmenspezifischer Wortlaut im Kapitel W4.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-a7b4fe24f02af578a3"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-w4-tillage-and-successor",
+      "measure_ids": [
+        "ni-2007-nau-w4-2010"
+      ],
+      "scope": "direct",
+      "group_id": "ni-nau-2010-w4",
+      "reason": "Maßnahmenspezifischer Wortlaut im Kapitel W4.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-a7b4fe24f02af578a3",
+        "a-ni10-92e1d0bce79bc4082d"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-w4-area-reduction-eu",
+      "measure_ids": [
+        "ni-2007-nau-w4-2010"
+      ],
+      "scope": "direct",
+      "group_id": "ni-nau-2010-w4",
+      "reason": "Maßnahmenspezifischer Wortlaut im Kapitel W4.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-737c9650a5668c8812",
+        "a-ni10-1f982e47565ab0eee6"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-w5-payment",
+      "measure_ids": [
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "direct",
+      "group_id": "ni-nau-2010-w5",
+      "reason": "Maßnahmenspezifischer Wortlaut im Kapitel W5.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-90500ff6b8460f8b39"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-w5-five-year-term",
+      "measure_ids": [
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "direct",
+      "group_id": "ni-nau-2010-w5",
+      "reason": "Maßnahmenspezifischer Wortlaut im Kapitel W5.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-ce583432290f0c645d"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-w5-crop-sequence",
+      "measure_ids": [
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "direct",
+      "group_id": "ni-nau-2010-w5",
+      "reason": "Maßnahmenspezifischer Wortlaut im Kapitel W5.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-ce583432290f0c645d",
+        "a-ni10-b0206b2bc409ded3aa"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-w5-sowing",
+      "measure_ids": [
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "direct",
+      "group_id": "ni-nau-2010-w5",
+      "reason": "Maßnahmenspezifischer Wortlaut im Kapitel W5.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-ce583432290f0c645d",
+        "a-ni10-60b7105f60508caa87"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-w5-retain",
+      "measure_ids": [
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "direct",
+      "group_id": "ni-nau-2010-w5",
+      "reason": "Maßnahmenspezifischer Wortlaut im Kapitel W5.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-ce583432290f0c645d",
+        "a-ni10-8d702eaaab2fcf1830"
+      ],
+      "reviewed_at": "2026-10-22"
+    },
+    {
+      "requirement_id": "req-ni-nau-2010-w5-nitrogen",
+      "measure_ids": [
+        "ni-2007-nau-w5-2010"
+      ],
+      "scope": "direct",
+      "group_id": "ni-nau-2010-w5",
+      "reason": "Maßnahmenspezifischer Wortlaut im Kapitel W5.",
+      "method": "pdf_text_and_layout_ni_nau_bau_2010",
+      "source_refs": [
+        "a-ni10-ce583432290f0c645d",
+        "a-ni10-cb1bf50f94ba7e4623"
       ],
       "reviewed_at": "2026-10-22"
     }

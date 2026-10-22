@@ -111229,5 +111229,59 @@
       "program": "Agrarumweltmaßnahmen 2000–2006",
       "edition": "In Anlage 7 der HIAP-Richtlinie historisch referenzierte Verpflichtung"
     }
+  },
+  {
+    "id": "rel-ni-nau-2010-a7-c",
+    "from": "ni-2007-nau-a7-2010",
+    "to": "ni-2007-nau-c-2010",
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_operation",
+    "source_refs": [
+      "a-ni10-9548af2b96893e839d",
+      "a-ni10-e0449ca698113a9c0a"
+    ],
+    "description": "Bei Förderung des Betriebs nach C beträgt A7 ausdrücklich 45 EUR/ha statt 70 EUR/ha; andere allgemeine Kombinationsvoraussetzungen bleiben bestehen.",
+    "combination": {
+      "mode": "not_determined",
+      "description": "A7-Zahlung 45 EUR/ha für die A7-Fläche; C-Zahlung nach ihren eigenen Kulturgruppen. Kein universeller Summenbetrag."
+    }
+  },
+  {
+    "id": "rel-ni-nau-2010-b0-c",
+    "from": "ni-2007-nau-b0-2010",
+    "to": "ni-2007-nau-c-2010",
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_operation",
+    "edition": "NAU/BAU 2010: RdErl. vom 01.10.2010, geändert durch RdErl. vom 02.12.2010 (vorliegende geänderte Lesefassung)",
+    "description": "Nummer 30.2 belegt B0 für nach Fördergrundsatz C geförderte Betriebe mit reduziertem B0-Satz von 30 EUR/ha statt 45 EUR/ha. Keine pauschale Addition sämtlicher Zahlungsvarianten von C.",
+    "source_refs": [
+      "a-ni10-d01e8dcb2749fe3152"
+    ],
+    "combination": {
+      "mode": "not_determined",
+      "note": "Bei Förderung nach C gilt für B0 der Satz von 30 EUR/ha. Kulturgruppen, Phasen und Kontrollkostengrenze von C sind gesondert zu prüfen."
+    }
+  },
+  {
+    "id": "rel-ni-nau-2010-w2-c",
+    "from": "ni-2007-nau-w2-2010",
+    "to": "ni-2007-nau-c-2010",
+    "type": "combinable",
+    "scope": "same_operation",
+    "status": "documented",
+    "source_status": "explicit",
+    "evidence_status": "explicit",
+    "source_refs": [
+      "a-ni10-0b7c9bc3d89d9d4d67"
+    ],
+    "conditions": "W2-Fördersatz 85 statt 110 EUR/ha/Jahr bei Förderung des Betriebes nach C. Kein Beleg für die gesamte jahresbezogene Kombinationsmatrix oder eine automatisch zu addierende Gesamtprämie.",
+    "edition": "NAU/BAU 2010, Änderung 02.12.2010",
+    "description": "W2 ist für nach C geförderte Betriebe mit reduziertem Fördersatz von 85 EUR/ha/Jahr vorgesehen.",
+    "combination": {
+      "mode": "not_determined"
+    },
+    "note": "Nr. 51 belegt den kombinationsabhängigen W2-Satz, nicht einen einheitlichen Gesamtbetrag aus W2 und den nutzungs-/phasenabhängigen C-Sätzen."
   }
 ]

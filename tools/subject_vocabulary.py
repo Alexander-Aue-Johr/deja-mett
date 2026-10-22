@@ -661,6 +661,24 @@ ALIASES.setdefault('materials', {})['bt_preparation'] = ['Bt', 'Bacillus thuring
 SCOPE_NOTES[('materials', 'bt_preparation')] = 'Die Stoffnennung ist keine allgemeine Zulassung. Beim historischen HIAP-Pheromonverfahren ist der Einsatz ausdrücklich vom Genehmigungsvorbehalt für Mittel mit gleichem Bekämpfungsziel ausgenommen; diese Ausnahme bleibt lokal an der Regel.'
 PARENTS.setdefault('materials', {})['bt_preparation'] = ['pesticide']
 
+# NAU/BAU 2010 methods (physical pages 39–41).
+METHODS['mulch_planting'] = 'Mulchpflanzverfahren'
+METHOD_DEFINITIONS['mulch_planting'] = 'Pflanzen in eine mit Ernteresten bedeckte Bodenoberfläche ohne wendende Bodenbearbeitung; von Mulchsaat und Direktsaat als Verfahren unterschieden.'
+SCOPE_NOTES[('methods', 'mulch_planting')] = 'Verfahren der einzelnen Tätigkeit; von Aussaat und Direktsaat getrennt. Eine Zulassung und standortbezogene Details folgen dem Quellenfakt. Beleg: NAU/BAU 2010, Anlage 5, physische Seite 39.'
+ALIASES.setdefault('methods', {})['mulch_planting'] = ['Mulchpflanzen']
+METHODS['trailing_hose'] = 'Schleppschlauchverfahren'
+METHOD_DEFINITIONS['trailing_hose'] = 'Gülleausbringung in bodennah geführten Schläuchen; technische Abstände bleiben in der jeweiligen Quellenregel.'
+SCOPE_NOTES[('methods', 'trailing_hose')] = 'Verfahren der Gülleausbringung; die Herkunft des Betriebsmittels begründet keine Tierhaltung. Technische Grenzen, zulässige Geräte und Nachweise bleiben am Quellenfakt. Beleg: NAU/BAU 2010, Anlage 6, physische Seiten 40–41.'
+ALIASES.setdefault('methods', {})['trailing_hose'] = ['Schleppschlauchverteiler']
+METHODS['trailing_shoe'] = 'Schleppschuhverfahren'
+METHOD_DEFINITIONS['trailing_shoe'] = 'Gülleablage mit druckbelasteten Kufen oder Scheiben im obersten Bodenbereich; keine Aussage über eine bestimmte Arbeitstiefe.'
+SCOPE_NOTES[('methods', 'trailing_shoe')] = 'Verfahren der Gülleausbringung; die Herkunft des Betriebsmittels begründet keine Tierhaltung. Technische Grenzen, zulässige Geräte und Nachweise bleiben am Quellenfakt. Beleg: NAU/BAU 2010, Anlage 6, physische Seiten 40–41.'
+ALIASES.setdefault('methods', {})['trailing_shoe'] = ['Schleppschuhverteiler']
+METHODS['slurry_injection'] = 'Gülleinjektion'
+METHOD_DEFINITIONS['slurry_injection'] = 'Direkte Einarbeitung oder Einleitung von Gülle in den Boden; Einbringungstiefe und Gerätevorgaben bleiben quellengebunden.'
+SCOPE_NOTES[('methods', 'slurry_injection')] = 'Verfahren der Gülleausbringung; die Herkunft des Betriebsmittels begründet keine Tierhaltung. Technische Grenzen, zulässige Geräte und Nachweise bleiben am Quellenfakt. Beleg: NAU/BAU 2010, Anlage 6, physische Seiten 40–41.'
+ALIASES.setdefault('methods', {})['slurry_injection'] = ['Injektionsverfahren']
+
 ROLE_GROUPS = {
     'topic': 'topics', 'action': 'actions', 'object': 'objects', 'property': 'properties',
     'reference': 'references', 'material': 'materials', 'method': 'methods',

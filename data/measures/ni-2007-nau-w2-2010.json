@@ -1,0 +1,126 @@
+{
+  "id": "ni-2007-nau-w2-2010",
+  "version": "0.10",
+  "region": "NI",
+  "region_ids": [
+    "NI",
+    "HB"
+  ],
+  "period_id": "p2007",
+  "edition": "NAU/BAU 2010: RdErl. vom 01.10.2010, geändert durch RdErl. vom 02.12.2010",
+  "program": "NAU/BAU 2010",
+  "code": "W2",
+  "title": "Anbau von winterharten Zwischenfrüchten oder Untersaaten auf Ackerflächen des Betriebes",
+  "family_id": "ni-hb-nau-2010-w2",
+  "summary": "Anbau von winterharten Zwischenfrüchten oder Untersaaten auf Ackerflächen des Betriebes; historische Grundwasserschutzmaßnahme mit mindestens 25 % der betrieblichen Ackerfläche in der WRRL-Zielkulisse.",
+  "geographic_scope": "Niedersachsen und entsprechende Anwendung für Antragstellende/Flächen in Bremen gemäß Abschnitt I; mindestens 25 % der betrieblichen Ackerfläche in WRRL-Zielkulisse bei Antragstellung bzw. Verpflichtungsübertragung. Kein Nachweis einer konkreten tatsächlichen Teilnahme oder aktuell geöffneten Antragstellung.",
+  "payments": [
+    {
+      "id": "pay-ni-nau-2010-w2-110",
+      "label": "Regelfördersatz",
+      "amount": 110,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Außer Betrieben, die nach Fördergrundsatz C gefördert werden.",
+      "source_refs": [
+        "a-ni10-bcbca70806a2d0d324"
+      ]
+    },
+    {
+      "id": "pay-ni-nau-2010-w2-85",
+      "label": "Nach Fördergrundsatz C geförderter Betrieb",
+      "amount": 85,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Betrieb erhält Förderung nach C; ersetzt 110 EUR/ha/Jahr.",
+      "source_refs": [
+        "a-ni10-9018db0df48ffe250a"
+      ]
+    }
+  ],
+  "requirement_ids": [
+    "req-ni-nau-2010-w-purpose",
+    "req-ni-nau-2010-w-funding-object",
+    "req-ni-nau-2010-w-wrrl-application",
+    "req-ni-nau-2010-w-wrrl-transfer",
+    "req-ni-nau-2010-w2-five-year-term",
+    "req-ni-nau-2010-w2-payment",
+    "req-ni-nau-2010-w2-crop-and-minimum",
+    "req-ni-nau-2010-w2-sowing-date",
+    "req-ni-nau-2010-w2-nitrogen-after-crops",
+    "req-ni-nau-2010-w2-removal-date",
+    "req-ni-nau-2010-w2-following-use",
+    "req-ni-nau-2010-w2-grazing-and-biomass",
+    "req-ni-nau-2010-w2-permanent-grassland",
+    "req-ni-nau-2010-w2-annex7c",
+    "req-ni-nau-2010-common-edition",
+    "req-ni-nau-2010-common-priority",
+    "req-ni-nau-2010-common-bremen",
+    "req-ni-nau-2010-common-legal-purpose",
+    "req-ni-nau-2010-common-no-entitlement",
+    "req-ni-nau-2010-common-objectives-water",
+    "req-ni-nau-2010-common-programme-evaluation",
+    "req-ni-nau-2010-common-beneficiaries",
+    "req-ni-nau-2010-common-holding-definition",
+    "req-ni-nau-2010-common-eligibility",
+    "req-ni-nau-2010-common-minimum-payments",
+    "req-ni-nau-2010-common-single-commitment",
+    "req-ni-nau-2010-common-baseline",
+    "req-ni-nau-2010-common-grant",
+    "req-ni-nau-2010-common-duration",
+    "req-ni-nau-2010-common-start",
+    "req-ni-nau-2010-common-extension",
+    "req-ni-nau-2010-common-transfer",
+    "req-ni-nau-2010-common-reduction-extent",
+    "req-ni-nau-2010-common-force-majeure",
+    "req-ni-nau-2010-common-conversion",
+    "req-ni-nau-2010-common-land-exclusions",
+    "req-ni-nau-2010-common-no-double-funding",
+    "req-ni-nau-2010-common-combination-table",
+    "req-ni-nau-2010-common-access-controls",
+    "req-ni-nau-2010-common-baseline-adjustment",
+    "req-ni-nau-2010-common-procedure",
+    "req-ni-nau-2010-common-application",
+    "req-ni-nau-2010-common-application-receipt",
+    "req-ni-nau-2010-common-authority",
+    "req-ni-nau-2010-common-budget-priorities",
+    "req-ni-nau-2010-common-payment-application",
+    "req-ni-nau-2010-common-control",
+    "req-ni-nau-2010-common-sanction-framework",
+    "req-ni-nau-2010-common-area-sanctions",
+    "req-ni-nau-2010-common-management-sanctions",
+    "req-ni-nau-2010-common-grassland-sanctions",
+    "req-ni-nau-2010-common-force-payment",
+    "req-ni-nau-2010-common-validity",
+    "req-ni-nau-2010-common-annex4-sanction-categories",
+    "req-ni-nau-2010-annex2-dauergruenland"
+  ],
+  "source_documents": [
+    "doc-ni-nau-bau-2010-fassung-2010"
+  ],
+  "title_source_refs": [
+    "a-ni10-fc4c795d2f33977aae"
+  ],
+  "code_source_refs": [
+    "a-ni10-8814977d298e8922ea"
+  ],
+  "summary_source_refs": [
+    "a-ni10-fc4c795d2f33977aae",
+    "a-ni10-ff7795f61d3dd07e04"
+  ],
+  "record_scope": "measure",
+  "status": "recorded",
+  "extraction_status": "complete",
+  "quality_notes": [
+    "Historische, ausdrücklich am 02.12.2010 geänderte NAU/BAU-Fassung. Kein aktuelles Förderangebot; die leere MBl.-Fundstelle der Änderung auf der Titelseite wird nicht ergänzt.",
+    "Niedersachsen und Bremen sind durch die ausdrückliche Entsprechungsklausel und Nr.3.1.1 belegt; die gemeinsame Landeszuordnung erzeugt keinen zweiten Datensatz.",
+    "Nr.5.10 verweist auf eine externe jahresbezogene Kombinationstabelle. Eine passende vollständige Jahresmatrix 2010/2011 konnte nicht gesichert werden; es werden ausschließlich Einzelkombinationen aus dieser Richtlinie behauptet.",
+    "KI-gestützte Quellen- und Klassifikationsprüfung; keine menschliche Freigabe."
+  ]
+}

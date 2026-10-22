@@ -1,0 +1,217 @@
+{
+  "id": "ni-2007-nau-c-2010",
+  "version": "0.10",
+  "region": "NI",
+  "region_ids": [
+    "NI",
+    "HB"
+  ],
+  "period_id": "p2007",
+  "edition": "NAU/BAU 2010: RdErl. vom 01.10.2010, geändert durch RdErl. vom 02.12.2010 (vorliegende geänderte Lesefassung)",
+  "program": "NAU/BAU 2010",
+  "code": "C",
+  "title": "Ökologische Anbauverfahren",
+  "family_id": "ni-hb-nau-c-2010",
+  "geographic_scope": "Niedersachsen und Bremen. Abschnitt I auf physischer Seite 1 erklärt die entsprechende Anwendung auf Bremer Antragsteller und Flächen; Nummer 3.1.1 auf Seite 3 bestätigt den Gebietsumfang. Maßnahmenspezifische Flächenausschlüsse bleiben erhalten.",
+  "summary": "Ökologische Anbauverfahren nach der historischen geänderten Richtlinie 2010; keine aktuelle Förderregelung.",
+  "requirement_ids": [
+    "req-ni-nau-2010-c-object",
+    "req-ni-nau-2010-c-duration",
+    "req-ni-nau-2010-c-dgl-area",
+    "req-ni-nau-2010-c-maintainer",
+    "req-ni-nau-2010-c-payment-phases",
+    "req-ni-nau-2010-c-production-area",
+    "req-ni-nau-2010-c-vegetable-definition",
+    "req-ni-nau-2010-c-permanent-definition",
+    "req-ni-nau-2010-c-control-payment",
+    "req-ni-nau-2010-c-base-area",
+    "req-ni-nau-2010-c-transfer",
+    "req-ni-nau-2010-c-expansion",
+    "req-ni-nau-2010-c-crop-expansion",
+    "req-ni-nau-2010-c-lower-vegetable-area",
+    "req-ni-nau-2010-c-unproductive-exclusion",
+    "req-ni-nau-2010-c-organic",
+    "req-ni-nau-2010-c-control",
+    "req-ni-nau-2010-annex2-dauergruenland",
+    "req-ni-nau-2010-common-edition",
+    "req-ni-nau-2010-common-priority",
+    "req-ni-nau-2010-common-bremen",
+    "req-ni-nau-2010-common-legal-purpose",
+    "req-ni-nau-2010-common-no-entitlement",
+    "req-ni-nau-2010-common-objectives-abc",
+    "req-ni-nau-2010-common-programme-evaluation",
+    "req-ni-nau-2010-common-beneficiaries",
+    "req-ni-nau-2010-common-holding-definition",
+    "req-ni-nau-2010-common-eligibility",
+    "req-ni-nau-2010-common-nitrogen-derogation",
+    "req-ni-nau-2010-common-minimum-payments",
+    "req-ni-nau-2010-common-single-commitment",
+    "req-ni-nau-2010-common-baseline",
+    "req-ni-nau-2010-common-grant",
+    "req-ni-nau-2010-common-duration",
+    "req-ni-nau-2010-common-start",
+    "req-ni-nau-2010-common-extension",
+    "req-ni-nau-2010-common-transfer",
+    "req-ni-nau-2010-common-reduction-extent",
+    "req-ni-nau-2010-common-force-majeure",
+    "req-ni-nau-2010-common-conversion",
+    "req-ni-nau-2010-common-land-exclusions",
+    "req-ni-nau-2010-common-no-double-funding",
+    "req-ni-nau-2010-common-combination-table",
+    "req-ni-nau-2010-common-access-controls",
+    "req-ni-nau-2010-common-baseline-adjustment",
+    "req-ni-nau-2010-common-procedure",
+    "req-ni-nau-2010-common-application",
+    "req-ni-nau-2010-common-application-receipt",
+    "req-ni-nau-2010-common-authority",
+    "req-ni-nau-2010-common-budget-priorities",
+    "req-ni-nau-2010-common-payment-application",
+    "req-ni-nau-2010-common-control",
+    "req-ni-nau-2010-common-sanction-framework",
+    "req-ni-nau-2010-common-area-sanctions",
+    "req-ni-nau-2010-common-management-sanctions",
+    "req-ni-nau-2010-common-grassland-sanctions",
+    "req-ni-nau-2010-common-force-payment",
+    "req-ni-nau-2010-common-validity",
+    "req-ni-nau-2010-common-annex4-sanction-categories"
+  ],
+  "payments": [
+    {
+      "id": "pay-ni-nau-2010-c-arable-grass-maintenance",
+      "label": "Ackerfläche und Grünland – Beibehaltung und Jahre 3–5",
+      "amount": 137,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Jährlicher kulturabhängiger Satz. Für Beibehalter sowie im dritten bis fünften Verpflichtungsjahr bei Einführung. Nicht zusätzlich zum Einführungssatz derselben Fläche.",
+      "source_refs": [
+        "a-ni10-105b4304fa01e79a76",
+        "a-ni10-31b1d83e7fcb8b7d16"
+      ]
+    },
+    {
+      "id": "pay-ni-nau-2010-c-arable-grass-introduction",
+      "label": "Ackerfläche und Grünland – Einführung, Jahre 1–2",
+      "amount": 262,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Jährlicher kulturabhängiger Satz. Nur bei Einführung in den ersten beiden Verpflichtungsjahren.",
+      "source_refs": [
+        "a-ni10-c3493f2a2f77ea6b00",
+        "a-ni10-2403d60620c2bd63fb"
+      ]
+    },
+    {
+      "id": "pay-ni-nau-2010-c-vegetables-maintenance",
+      "label": "Gemüsebau – Beibehaltung und Jahre 3–5",
+      "amount": 271,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Jährlicher kulturabhängiger Satz. Für Beibehalter sowie im dritten bis fünften Verpflichtungsjahr bei Einführung. Nicht zusätzlich zum Einführungssatz derselben Fläche.",
+      "source_refs": [
+        "a-ni10-733987d465159b4ff0",
+        "a-ni10-31b1d83e7fcb8b7d16"
+      ]
+    },
+    {
+      "id": "pay-ni-nau-2010-c-vegetables-introduction",
+      "label": "Gemüsebau – Einführung, Jahre 1–2",
+      "amount": 693,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Jährlicher kulturabhängiger Satz. Nur bei Einführung in den ersten beiden Verpflichtungsjahren.",
+      "source_refs": [
+        "a-ni10-5cf7c6df85103664d2",
+        "a-ni10-2403d60620c2bd63fb"
+      ]
+    },
+    {
+      "id": "pay-ni-nau-2010-c-permanent-nursery-maintenance",
+      "label": "Dauer- und Baumschulkulturen – Beibehaltung und Jahre 3–5",
+      "amount": 662,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Jährlicher kulturabhängiger Satz. Für Beibehalter sowie im dritten bis fünften Verpflichtungsjahr bei Einführung. Nicht zusätzlich zum Einführungssatz derselben Fläche.",
+      "source_refs": [
+        "a-ni10-e60abd93bde4e8028d",
+        "a-ni10-31b1d83e7fcb8b7d16"
+      ]
+    },
+    {
+      "id": "pay-ni-nau-2010-c-permanent-nursery-introduction",
+      "label": "Dauer- und Baumschulkulturen – Einführung, Jahre 1–2",
+      "amount": 1107,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Jährlicher kulturabhängiger Satz. Nur bei Einführung in den ersten beiden Verpflichtungsjahren.",
+      "source_refs": [
+        "a-ni10-c4e0b987a6af8fa559",
+        "a-ni10-2403d60620c2bd63fb"
+      ]
+    },
+    {
+      "id": "pay-ni-nau-2010-c-control",
+      "label": "Kontrollkostenzuschlag",
+      "amount": 35,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "conditions": "35 EUR je Hektar und Jahr, insgesamt höchstens 530 EUR je Zuwendungsempfänger und Jahr; zusätzlich zu den kulturabhängigen Flächenprämien.",
+      "source_refs": [
+        "a-ni10-9768ecaf5a60feb3ab"
+      ]
+    },
+    {
+      "id": "pay-ni-nau-2010-c-control-cap",
+      "label": "Höchstbetrag des Kontrollkostenzuschlags",
+      "amount": 530,
+      "currency": "EUR",
+      "unit": "operation",
+      "basis": "operation",
+      "period": "year",
+      "kind": "cap",
+      "conditions": "Jährliche Obergrenze ausschließlich für den Kontrollkostenzuschlag, nicht für die gesamte Förderung nach C.",
+      "source_refs": [
+        "a-ni10-9768ecaf5a60feb3ab"
+      ]
+    }
+  ],
+  "source_documents": [
+    "doc-ni-nau-bau-2010-fassung-2010"
+  ],
+  "title_source_refs": [
+    "a-ni10-34861c4a38bab72e2f"
+  ],
+  "code_source_refs": [
+    "a-ni10-34861c4a38bab72e2f"
+  ],
+  "summary_source_refs": [
+    "a-ni10-34861c4a38bab72e2f"
+  ],
+  "extraction_status": "complete",
+  "quality_notes": [
+    "Die Änderungsfundstelle im Nds.MBl. ist auf der Titelseite nicht ausgefüllt. Datumsangaben, Förderperiode und heutige Antragsmöglichkeit werden nicht gleichgesetzt.",
+    "Klassifikationen maschinell anhand Originaltext und vorhandener Definitionen geprüft; keine menschliche Freigabe.",
+    "Nr. 5.10 verweist auf eine externe jährliche Kombinationstabelle zum Sammelantrag. Die passende Originalausgabe 2010/2011 konnte nicht gesichert werden; ausschließlich im vorliegenden PDF ausdrücklich belegte Kombinationen werden ausgewiesen."
+  ],
+  "record_scope": "measure"
+}

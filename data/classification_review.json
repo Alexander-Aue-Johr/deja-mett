@@ -2,7 +2,7 @@
   "schema_version": "1.1.0",
   "reviewed_at": "2026-10-22",
   "method": "targeted_original_pdf_statement_review",
-  "scope_note": "Der bestehende Bestand Bayern, Nordrhein-Westfalen und Baden-Württemberg bleibt erhalten. Neu erfasst: Hessen HALM 2, Richtlinie 02.06.2025 und ausdrücklich zugeordnete Quellen 2026, 30 Datensätze einschließlich drei echter Basisgruppen und ihrer zwölf Varianten. Tatsächliche PDF-Lektüre ist über Seitenbereiche dokumentiert; daraus folgt weder vollständige Formalisierung aller Verwaltungsfolgen noch eine menschliche Freigabe. Andere Programme im GA-PDF sind ausschließlich vorgemerkt. Ergänzung 21.10.2026: Niedersachsen AUKM mit 24 Grundmaßnahmen, Sachsen FRL AUK/2023 mit 44 amtlichen Codes und Schleswig-Holstein mit fünf GAK-Vertragsmustern. 57 weitere Original-PDFs werden mit eigenen Fassungen, tatsächlichen Seitenbereichen und Quellenankern geführt; alle 73 neuen Maßnahmen behalten einen partiellen Formalisierungsstatus. Zweite Ländererweiterung 21.10.2026: fünf Brandenburger Programme, acht sachsen-anhaltische MSUL-Codes und sieben mecklenburg-vorpommersche Grünlandvarianten. Zwölf zusätzliche Original-PDFs werden mit tatsächlich gelesenen Seitenbereichen dokumentiert. Die 20 neuen Maßnahmen bleiben teilweise formalisiert und sind nicht menschlich freigegeben. Rheinland-Pfalz 21.10.2026: vier echte Programmteile, acht amtliche Original-PDFs mit 96 vollständig textlich gelesenen Seiten. Kritische Tabellen, Formulare und Regelungsseiten zusätzlich visuell geprüft. Quellenwidersprüche, Programmgrenzen und konkrete Genehmigungen bleiben offen; vollständige Lektüre bedeutet keine vollständige Formalisierung. Saarland/Thüringen, Erfassung 21.10.2026: drei SEPL-Programme des Saarlandes mit datiertem Stand 2026 und vier KULAP-Maßnahmen aus der Thüringer Erstfassung 2023. Varianten sind keine zusätzlichen Programme. Thüringens Änderung vom 14.05.2024 ist nicht eingearbeitet; keine aktuelle Förderauskunft für 2026.",
+  "scope_note": "Der bestehende Bestand Bayern, Nordrhein-Westfalen und Baden-Württemberg bleibt erhalten. Neu erfasst: Hessen HALM 2, Richtlinie 02.06.2025 und ausdrücklich zugeordnete Quellen 2026, 30 Datensätze einschließlich drei echter Basisgruppen und ihrer zwölf Varianten. Tatsächliche PDF-Lektüre ist über Seitenbereiche dokumentiert; daraus folgt weder vollständige Formalisierung aller Verwaltungsfolgen noch eine menschliche Freigabe. Andere Programme im GA-PDF sind ausschließlich vorgemerkt. Ergänzung 21.10.2026: Niedersachsen AUKM mit 24 Grundmaßnahmen, Sachsen FRL AUK/2023 mit 44 amtlichen Codes und Schleswig-Holstein mit fünf GAK-Vertragsmustern. 57 weitere Original-PDFs werden mit eigenen Fassungen, tatsächlichen Seitenbereichen und Quellenankern geführt; alle 73 neuen Maßnahmen behalten einen partiellen Formalisierungsstatus. Zweite Ländererweiterung 21.10.2026: fünf Brandenburger Programme, acht sachsen-anhaltische MSUL-Codes und sieben mecklenburg-vorpommersche Grünlandvarianten. Zwölf zusätzliche Original-PDFs werden mit tatsächlich gelesenen Seitenbereichen dokumentiert. Die 20 neuen Maßnahmen bleiben teilweise formalisiert und sind nicht menschlich freigegeben. Rheinland-Pfalz 21.10.2026: vier echte Programmteile, acht amtliche Original-PDFs mit 96 vollständig textlich gelesenen Seiten. Kritische Tabellen, Formulare und Regelungsseiten zusätzlich visuell geprüft. Quellenwidersprüche, Programmgrenzen und konkrete Genehmigungen bleiben offen; vollständige Lektüre bedeutet keine vollständige Formalisierung. Saarland/Thüringen, Erfassung 21.10.2026: drei SEPL-Programme des Saarlandes mit datiertem Stand 2026 und vier KULAP-Maßnahmen aus der Thüringer Erstfassung 2023. Varianten sind keine zusätzlichen Programme. Thüringens Änderung vom 14.05.2024 ist nicht eingearbeitet; keine aktuelle Förderauskunft für 2026. Historische Erweiterung NAU/BAU 2010: 14 Maßnahmen aus 49 physischen PDF-Seiten, vorliegende Lesefassung geändert 02.12.2010; ausdrückliche entsprechende Anwendung in Bremen. Vier Taxonomien je Maßnahme kontextbezogen geprüft, einschließlich begründeter negativer Entscheidungen. Keine menschliche Freigabe.",
   "documents": [
     {
       "document_id": "doc-01",
@@ -2095,6 +2095,18 @@
         ]
       ],
       "note": "Alle59 physischen Seiten einschließlich gedrehter Tabellen und wiederholter Anlagen textlich und visuell geprüft. Anlagen34–38/53–57 sowie41–42/58–59 kanonisch einmal, beide Darstellungen belegt. S.52 ist bis auf die Seitenzahl leer. Originale Personen-/Kontaktdaten aus Kontrollstellen-/Lieferantenverzeichnissen nicht als strukturierte Projektlisten übernommen. Prüfung durch KI, keine menschliche Freigabe."
+    },
+    {
+      "document_id": "doc-ni-nau-bau-2010-fassung-2010",
+      "source_status": "available_original",
+      "review_status": "pdf_text_and_layout",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          49
+        ]
+      ],
+      "note": "Vollständiger Originaltext einschließlich gemeinsamer Bestimmungen und aller enthaltenen Anlagen gelesen. Tabellen, Fußnoten und abweichende Anlagenfolge visuell geprüft. Maßgeblich ist die im Dokument ausdrücklich genannte Änderung vom 02.12.2010. Historische Förderregelung."
     }
   ],
   "open_contexts": [
@@ -5085,6 +5097,37 @@
       "secured": "Fördergrundlagen, ein-/mehrjährige Sonderlaufzeit, Habitatkataloge und dokumentierte Kalkulationsabweichung sind erhalten.",
       "dependency": "Editionsgerechter Einzelvertrag und zugehörige Standardkalkulation.",
       "resolution": "Keine universelle Mahd-, Weide- oder Tierhaltungspflicht und kein fiktiver Eurobetrag; nur ausdrücklich belegte Ziel- und Teilkontexte klassifizieren."
+    },
+    {
+      "id": "open-ni-nau-2010-annual-combinations",
+      "status": "source_missing",
+      "scheme": "jrc",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010",
+        "ni-2007-nau-a3-2010",
+        "ni-2007-nau-a5-2010",
+        "ni-2007-nau-a6-2010",
+        "ni-2007-nau-a7-2010",
+        "ni-2007-nau-b0-2010",
+        "ni-2007-nau-b1-2010",
+        "ni-2007-nau-b2-2010",
+        "ni-2007-nau-b3-2010",
+        "ni-2007-nau-c-2010",
+        "ni-2007-nau-w2-2010",
+        "ni-2007-nau-w3-2010",
+        "ni-2007-nau-w4-2010",
+        "ni-2007-nau-w5-2010"
+      ],
+      "requirement_ids": [
+        "req-ni-nau-2010-common-combination-table"
+      ],
+      "source_refs": [
+        "a-ni10-f1f8a94c7a1dcbf978"
+      ],
+      "reason": "Nr. 5.10 verweist auf eine jährlich geregelte Kombinationstabelle zum Sammelantrag Agrarförderung/Agrarumweltmaßnahmen; die passende Originalausgabe 2010/2011 ist nicht enthalten und konnte in der gezielten Recherche nicht gesichert werden.",
+      "secured": "Alle 14 Maßnahmenkapitel, die gemeinsamen Bestimmungen und sämtliche im PDF verwendeten nummerierten Anlagen sind erfasst. Die im PDF ausdrücklich belegten Einzelkombinationen sind mit Bedingungen erfasst.",
+      "dependency": "Zeitlich passende amtliche Kombinationstabelle zum Sammelantrag 2010/2011 für NAU/BAU 2010. Neuere NiB-AUM-/AUKM-Tabellen ersetzen diesen Beleg nicht.",
+      "resolution": "Nur ausdrücklich belegte Kombinationen darstellen. Die vollständige Jahresmatrix bleibt offen; aus der fehlenden Anlage 3 wird keine Quellenlücke abgeleitet."
     }
   ],
   "coverage_limits": [
@@ -5105,6 +5148,7 @@
     "Rheinland-Pfalz: begrenzter Teilbestand aus UAG, extensiver Grünlandbewirtschaftung, biotechnischem Pflanzenschutz im Weinbau und SaBa. Das Erstantragsangebot September 2026 betraf andere Programme; bestehende Verpflichtungen werden nicht zu offenen Neuanträgen. Allgemeine Bewilligungsvorschriften, ÖR-Matrix und nicht erfasste Programme sind nicht vollständig erschlossen. Dokumentierte Saatmischungs- und Befallsgrenzenkonflikte nicht automatisch auflösen; keine menschliche Freigabe.",
     "Saarland: begrenzter Teilbestand EBDG (425), Streuobst (424) und Ökolandbau (426). SEPL 4.0, Fachmerkblätter 2026, allgemeiner Antrag und Richtlinie werden mit ihren konkreten Geltungsbereichen verwendet. Widersprüche und Einzelfallentscheidungen sind sichtbar dokumentiert; andere SEPL-Programme und externe Rechtsgrundlagen sind nicht vollständig erfasst.",
     "Thüringen: vier Maßnahmen B, ST, R und U aus der Erstveröffentlichung 2023. Die Änderung 14.05.2024 und spätere Regelstände fehlen; insbesondere keine konsolidierte Auskunft zur Förderfähigkeit, Verpflichtungsdauer oder Antragstellung 2026. Historische Kopien 2008 und 2020 dienen dem Quellenbestand und erzeugen keine zusätzlichen Maßnahmen oder vermeintlich aktuelle Regeln.",
-    "Zehn Quellenkopien wurden vom Nutzer bereitgestellt und mit den Prüfsummen des Archivinhalts eingebunden. Eine Bereitstellung ist kein Nachweis eines eigenen Online-Downloads. Dokumentierte Lektürebereiche und strukturierte Teilerfassung sind voneinander zu unterscheiden; keine menschliche oder behördliche Freigabe."
+    "Zehn Quellenkopien wurden vom Nutzer bereitgestellt und mit den Prüfsummen des Archivinhalts eingebunden. Eine Bereitstellung ist kein Nachweis eines eigenen Online-Downloads. Dokumentierte Lektürebereiche und strukturierte Teilerfassung sind voneinander zu unterscheiden; keine menschliche oder behördliche Freigabe.",
+    "NAU/BAU 2010: historische Lesefassung geändert 02.12.2010. Die externe Jahreskombinationstabelle nach Nr. 5.10 bleibt fehlend. Erforderliche Genehmigungen (etwa der EU-Vorbehalt bei W3/W4) sind als Bedingungen erfasst; ihre Erteilung ist nicht belegt."
   ]
 }
