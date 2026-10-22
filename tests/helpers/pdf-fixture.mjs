@@ -1,3 +1,4 @@
+import {pdfRepresentationLabel,pdfRepresentationNote,pdfResourceURL} from '../../web/js/pdf-representation.js';
 /** Small deterministic DOM/PDF double for actual SourceViewer lifecycle tests.
  * It models node identity and geometry, not a browser's rendering performance.
  */
@@ -72,7 +73,7 @@ export function makePdfFixture(data=null,{viewerSource=null}={}){
  const host=new Node(),dashboard=new Node(),body=new Node();
  document={activeElement:null,baseURI:'http://localhost/',body,createElement:tag=>new Node(tag),getElementById:id=>id==='source-host'?host:id==='app'?dashboard:host.querySelector('#'+id),addEventListener(){}};
  const window={innerWidth:1440,scrollY:0,devicePixelRatio:1,matchMedia:()=>({matches:false}),scrollTo(){}};
- const context=vm.createContext({h:escapeHTML,relationCategory,PdfHighlightIndex,groupPageAnnotations,HIGHLIGHT_PRIORITY,document,console,URL,setTimeout,clearTimeout,CSS:{escape:s=>s},window,getComputedStyle:()=>({paddingLeft:'10',paddingRight:'10'}),requestAnimationFrame:callback=>{queueMicrotask(callback);return 1;},IntersectionObserver:class{constructor(callback,options){this.callback=callback;this.options=options;this.targets=[];observers.push(this);}observe(target){this.targets.push(target);}disconnect(){this.disconnected=true;}},ResizeObserver:class{constructor(callback){this.callback=callback;resizers.push(this);}observe(){}disconnect(){this.disconnected=true;}}});
+ const context=vm.createContext({pdfRepresentationLabel,pdfRepresentationNote,pdfResourceURL,h:escapeHTML,relationCategory,PdfHighlightIndex,groupPageAnnotations,HIGHLIGHT_PRIORITY,document,console,URL,setTimeout,clearTimeout,CSS:{escape:s=>s},window,getComputedStyle:()=>({paddingLeft:'10',paddingRight:'10'}),requestAnimationFrame:callback=>{queueMicrotask(callback);return 1;},IntersectionObserver:class{constructor(callback,options){this.callback=callback;this.options=options;this.targets=[];observers.push(this);}observe(target){this.targets.push(target);}disconnect(){this.disconnected=true;}},ResizeObserver:class{constructor(callback){this.callback=callback;resizers.push(this);}observe(){}disconnect(){this.disconnected=true;}}});
  let source=viewerSource||readFileSync(new URL('../../web/js/pdf-viewer.js',import.meta.url),'utf8');
  source=source.replace(/^import .*;\s*$/gm,'').replace(/^GlobalWorkerOptions\.workerSrc.*;\s*$/gm,'').replace('export class SourceViewer','class SourceViewer');
  vm.runInContext(source+'\nglobalThis.Viewer=SourceViewer;',context);

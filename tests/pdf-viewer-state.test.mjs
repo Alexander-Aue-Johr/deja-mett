@@ -1,3 +1,4 @@
+import {pdfRepresentationLabel,pdfRepresentationNote,pdfResourceURL} from '../web/js/pdf-representation.js';
 /** Targeted viewer regressions with controlled PDF promises and page geometry.
  * These tests exercise JavaScript state and scroll mathematics, not browser layout.
  */
@@ -20,7 +21,7 @@ function fixture(){
  const host=node({querySelector:s=>{const token=s.match(/^\[data-annotations~=["']([^"']+)["']\]$/)?.[1];return token?boxes().find(b=>b.dataset.annotations.split(' ').includes(token))||null:elements.get(s)||null;},querySelectorAll:s=>s==='.pdf-page'?pages:s==='.pdf-box'?boxes():[]});
  const dashboard=node({scrollTop:0});
  const document={activeElement:null,createElement:()=>node(),getElementById:id=>id==='source-host'?host:dashboard,addEventListener(){},body:{classList:{add(){},remove(){},toggle(){}},style:{setProperty(){}}}};
- const context=vm.createContext({h:escapeHTML,relationCategory,PdfHighlightIndex,groupPageAnnotations,HIGHLIGHT_PRIORITY,document,console,URL,setTimeout,clearTimeout,CSS:{escape:s=>s},window:{innerWidth:1440,scrollY:0,matchMedia:()=>({matches:true}),scrollTo(){}}});
+ const context=vm.createContext({pdfRepresentationLabel,pdfRepresentationNote,pdfResourceURL,h:escapeHTML,relationCategory,PdfHighlightIndex,groupPageAnnotations,HIGHLIGHT_PRIORITY,document,console,URL,setTimeout,clearTimeout,CSS:{escape:s=>s},window:{innerWidth:1440,scrollY:0,matchMedia:()=>({matches:true}),scrollTo(){}}});
  vm.runInContext(source+'\nglobalThis.Viewer=SourceViewer;',context);
  const documents=['a','b','c'].map(id=>({id,title:id,url:id+'.pdf',page_count:3,pages:[1,2,3].map(number=>({number,width:600,height:1000}))}));
  const annotations=[{id:'aa',doc:'a',page:1,boxes:[[10,100,200,110]],owners:[],quote:'a'}, {id:'bb',doc:'b',page:1,boxes:[[10,200,200,210]],owners:[],quote:'b'}, {id:'cc',doc:'b',page:2,boxes:[[10,300,200,310]],owners:[],quote:'c'}];

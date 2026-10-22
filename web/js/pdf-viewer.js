@@ -1,3 +1,4 @@
+import {pdfRepresentationLabel,pdfRepresentationNote,pdfResourceURL} from './pdf-representation.js';
 import { getDocument, GlobalWorkerOptions } from '../vendor/pdfjs/pdf.min.mjs';
 import { escapeHTML as h, relationCategory } from './model.js';
 import { PdfHighlightIndex, groupPageAnnotations, HIGHLIGHT_PRIORITY } from './pdf-highlight-index.js';
@@ -51,7 +52,8 @@ export class SourceViewer {
     <div class="pdf-head"><div class="pdf-head-main"><strong id="pdf-heading">${h(doc.title)}</strong><small>${m?h(m.code||'')+' · '+h(m.title):'Original-PDF mit zugeordneten Fundstellen'}</small></div>
      ${this.embedded?'':`<button class="btn icon-only wide-toggle" data-pdf="wide" title="PDF allein anzeigen" aria-label="PDF allein anzeigen" aria-pressed="false">${icon('expand')}</button>`}
      <button class="btn icon-only" data-pdf="close" title="${this.embedded?'PDF ausblenden':'PDF schließen (Escape)'}" aria-label="${this.embedded?'PDF ausblenden':'PDF schließen'}">${icon('x')}</button></div>
-    <div class="pdf-controls"><label>Seite <input id="pdf-page-input" aria-label="PDF-Seite" type="number" min="1" max="${doc.page_count}" value="${this.pageNo}"> / <span id="pdf-page-count">${doc.page_count}</span></label><button class="btn icon-only small" data-pdf="zoom-out" aria-label="Verkleinern">${icon('minus')}</button><span id="pdf-zoom">100 %</span><button class="btn icon-only small" data-pdf="zoom-in" aria-label="Vergrößern">${icon('plus')}</button><button class="btn small" data-pdf="fit">Einpassen</button><span class="spacer"></span>${docs.length>1?`<select id="pdf-document" aria-label="Quelldokument">${docs.map(id=>`<option value="${h(id)}" ${id===this.documentId?'selected':''}>${h(this.data.byDoc.get(id)?.short_title||id)}</option>`).join('')}</select>`:''}<a class="btn small" id="pdf-original" href="${h(doc.url)}#page=${this.pageNo}" target="_blank" rel="noopener">Original-PDF</a></div>
+    <div class="pdf-controls"><label>Seite <input id="pdf-page-input" aria-label="PDF-Seite" type="number" min="1" max="${doc.page_count}" value="${this.pageNo}"> / <span id="pdf-page-count">${doc.page_count}</span></label><button class="btn icon-only small" data-pdf="zoom-out" aria-label="Verkleinern">${icon('minus')}</button><span id="pdf-zoom">100 %</span><button class="btn icon-only small" data-pdf="zoom-in" aria-label="Vergrößern">${icon('plus')}</button><button class="btn small" data-pdf="fit">Einpassen</button><span class="spacer"></span>${docs.length>1?`<select id="pdf-document" aria-label="Quelldokument">${docs.map(id=>`<option value="${h(id)}" ${id===this.documentId?'selected':''}>${h(this.data.byDoc.get(id)?.short_title||id)}</option>`).join('')}</select>`:''}<a class="btn small" id="pdf-original" href="${h(doc.representation?pdfResourceURL(doc,document.baseURI).href:doc.url)}#page=${this.pageNo}" target="_blank" rel="noopener">${h(pdfRepresentationLabel(doc))}</a></div>
+    <p class="pdf-representation-note" ${doc.representation?'':'hidden'}>${h(pdfRepresentationNote(doc))}</p>
     <details class="pdf-legend-wrap" ${this.embedded||window.matchMedia('(max-width: 800px)').matches?'':'open'}><summary>Markierungen & Farben</summary><div class="pdf-legend">${Object.entries(labels).map(([key,label])=>`<label><input type="checkbox" data-category="${key}" ${this.enabled.has(key)?'checked':''}><i class="swatch ${key}"></i>${label}</label>`).join('')}</div></details>
     <div class="pdf-selected" ${this.selectedIds.length?'':'hidden'}><div class="quote" tabindex="0" aria-label="Vollständige ausgewählte Angabe">${h(this.label||this.data.annotationById.get(this.selectedIds[0])?.quote||'')}</div><button class="btn small" data-pdf="target">Zur Fundstelle</button><button class="btn small" data-pdf="next-target" title="Nächste Fundstelle dieser Angabe">Weitere Fundstelle</button>${this.onOpenJson?'<button class="btn small pdf-detail-json" data-pdf="json" title="Diesen Datensatz im JSON ansehen">JSON ansehen</button>':''}</div>
     <div class="pdf-viewport"><div class="pdf-scroll" tabindex="0" aria-label="PDF-Seiten"><div class="pdf-pages"><div class="empty">PDF wird geladen …</div></div></div><div class="pdf-target-overlay" aria-label="Weitere Fundstellen der ausgewählten Angabe"></div></div>
@@ -75,7 +77,7 @@ export class SourceViewer {
   this.setupPaneResize();
   this.host.querySelector('[data-pdf="close"]').focus({preventScroll:true});
  }
- async pdf(id){if(this.pdfCache.has(id))return this.pdfCache.get(id);const doc=this.data.byDoc.get(id);const promise=getDocument({url:new URL(doc.url,document.baseURI).href,cMapUrl:new URL('vendor/pdfjs/cmaps/',document.baseURI).href,cMapPacked:true,useSystemFonts:true,wasmUrl:new URL('vendor/pdfjs/wasm/',document.baseURI).href,isEvalSupported:false,enableXfa:false}).promise;this.pdfCache.set(id,promise);try{return await promise;}catch(error){this.pdfCache.delete(id);throw error;}}
+ async pdf(id){if(this.pdfCache.has(id))return this.pdfCache.get(id);const doc=this.data.byDoc.get(id);const promise=getDocument({url:pdfResourceURL(doc,document.baseURI).href,cMapUrl:new URL('vendor/pdfjs/cmaps/',document.baseURI).href,cMapPacked:true,useSystemFonts:true,wasmUrl:new URL('vendor/pdfjs/wasm/',document.baseURI).href,isEvalSupported:false,enableXfa:false}).promise;this.pdfCache.set(id,promise);try{return await promise;}catch(error){this.pdfCache.delete(id);throw error;}}
  async loadDocument(id,page=1,jump=false){
   const request=this.targetNavigation;
   let loaded=Boolean(this.pdfDocument&&this.documentId===id);
@@ -84,7 +86,8 @@ export class SourceViewer {
     const gen=++this.generation;this.cancelRenders();this.cancelPulses();this.observer?.disconnect();this.pdfDocument=null;this.highlightGroups=[];this.pageHighlights=new Map();this.pageHolders=null;this.clearTargetGuides();this.host.querySelector('.pdf-popover')?.remove();
     this.host.querySelector('.pdf-pages').innerHTML='<div class="empty">PDF wird geladen …</div>';
     const d=this.data.byDoc.get(id);this.documentId=id;this.pageNo=Math.max(1,Math.min(d.page_count,page));
-    this.host.querySelector('#pdf-heading').textContent=d.title;this.host.querySelector('#pdf-original').href=d.url+'#page='+this.pageNo;
+    this.host.querySelector('#pdf-heading').textContent=d.title;this.host.querySelector('#pdf-original').href=(d.representation?pdfResourceURL(d,document.baseURI).href:d.url)+'#page='+this.pageNo;this.host.querySelector('#pdf-original').textContent=pdfRepresentationLabel(d);
+    const note=this.host.querySelector('.pdf-representation-note');if(note){note.textContent=pdfRepresentationNote(d);note.hidden=!d.representation;}
     this.host.querySelector('#pdf-page-count').textContent=d.page_count;this.host.querySelector('#pdf-page-input').max=d.page_count;
     this.docAnnotations=this.highlightIndex.document(id);this.prepareHighlightDocument();
     const loading={id,generation:gen,promise:null};this.loadingDocument=loading;
@@ -370,7 +373,7 @@ export class SourceViewer {
  }
  updateCurrentPage(){if(!this.opened)return;const anchor=this.captureView();if(anchor){this.pageNo=anchor.page;this.updatePageControl();}}
 
- updatePageControl(){const input=this.host.querySelector('#pdf-page-input');if(input&&document.activeElement!==input)input.value=this.pageNo;const a=this.host.querySelector('#pdf-original');if(a)a.href=this.data.byDoc.get(this.documentId).url+'#page='+this.pageNo;}
+ updatePageControl(){const input=this.host.querySelector('#pdf-page-input');if(input&&document.activeElement!==input)input.value=this.pageNo;const a=this.host.querySelector('#pdf-original');if(a){const doc=this.data.byDoc.get(this.documentId);a.href=(doc.representation?pdfResourceURL(doc,document.baseURI).href:doc.url)+'#page='+this.pageNo;}}
  changeZoom(z){if(z===this.zoom)return;this.zoom=z;if(!this.pdfDocument)return;clearTimeout(this.resizeTimer);const anchor=this.captureView();this.generation++;this.buildPages();if(anchor)this.restoreView(anchor);else this.goPage(this.pageNo);}
  ownerTarget(owner){return {measureId:owner.measure_id,fieldId:owner.field_id||null,annotationIds:[...(owner.annotationIds||[])],kind:owner.kind||'',label:owner.label||''};}
  openOwnerJson(owner){if(owner)this.onOpenJson?.(this.ownerTarget(owner));}

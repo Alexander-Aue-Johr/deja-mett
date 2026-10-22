@@ -11,3 +11,6 @@
 
 # PDF source documents are binary, including PDFs with long ASCII streams.
 *.pdf binary
+
+# Keep reference originals out of git archive exports and default code reviews.
+/source_archive/** export-ignore linguist-vendored=true

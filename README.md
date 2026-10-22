@@ -114,6 +114,10 @@ Die zeitgenössischen EU-Genehmigungsvorbehalte und Abweichungen zwischen
 Regeltext und Anlagen sind erhalten; daraus folgt keine heutige Antragsmöglichkeit.
 [Hessen: HIAP und AGZ 2007](docs/HESSEN_HIAP_AGZ_2007.md).
 
+Die SEPL-4.0-PDF liegt als durchsuchbare, technisch aufbereitete Arbeitsfassung
+vor. Das unveränderte Original bleibt separat archiviert; Quellen-ID und
+Förderfassung bleiben erhalten. [Herkunft und Prüfung](docs/SEPL_V4_ARBEITSFASSUNG.md).
+
 ## Starten
 
 Unter Windows gibt es in VS Code den Task **„Deja METT: Windows alle lokalen

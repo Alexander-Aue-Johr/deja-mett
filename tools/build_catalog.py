@@ -121,6 +121,10 @@ def load_catalogue(root=ROOT):
 
 def validate(data, root=ROOT, verify_pdf=False):
     try:
+        from .document_representations import validate_document_representation
+    except ImportError:
+        from document_representations import validate_document_representation
+    try:
         from .build_taxonomies import validate_taxonomies
     except ImportError:
         from build_taxonomies import validate_taxonomies
@@ -284,6 +288,7 @@ def validate(data, root=ROOT, verify_pdf=False):
             a=r['combination'].get('adjustment')
             require(a is None or a>=0,r['id']+': deduction must be a positive amount to subtract')
     for d in data['documents']:
+        problems.extend(validate_document_representation(d, root, verify_pdf))
         path=Path(root)/'web'/d['url']
         require(path.is_file(),d['id']+': original PDF missing')
         require(len(d['pages'])==d['page_count'],d['id']+': page metadata count mismatch')
