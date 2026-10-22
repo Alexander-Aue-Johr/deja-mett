@@ -105,6 +105,15 @@ keine zusätzlichen Maßnahmen. Varianten, alle fünf Anlagen und die ergänzend
 historische Kennartenquelle sind innerhalb dieser Fassungen verknüpft.
 [Brandenburg/Berlin: KULAP 2007](docs/BRANDENBURG_BERLIN_KULAP_2007.md).
 
+Hessen ist zusätzlich mit den **sieben HIAP-Förderverfahren B1–B7 und der
+eigenständigen AGZ** nach den Beihilferichtlinien vom **22.12.2007**, veröffentlicht
+im **Staatsanzeiger 05/2008**, erfasst. Zahlungsvarianten, naturschutzfachliche
+Sonderleistungen, Saatmischungen, Habitatlisten und das historische
+Gebiets-/LVZ-Verzeichnis bleiben Bestandteile dieser acht Verfahren.
+Die zeitgenössischen EU-Genehmigungsvorbehalte und Abweichungen zwischen
+Regeltext und Anlagen sind erhalten; daraus folgt keine heutige Antragsmöglichkeit.
+[Hessen: HIAP und AGZ 2007](docs/HESSEN_HIAP_AGZ_2007.md).
+
 ## Starten
 
 Unter Windows gibt es in VS Code den Task **„Deja METT: Windows alle lokalen

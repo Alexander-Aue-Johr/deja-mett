@@ -3990,7 +3990,10 @@
             "use_biomass",
             "herd",
             "crop_diversity",
-            "thin_fruit"
+            "thin_fruit",
+            "transfer_land",
+            "afforest",
+            "waive_recovery"
           ],
           "description": "Was wird getan? Keine Modalität oder Stoffherkunft."
         },
@@ -4051,7 +4054,8 @@
             "soil_quality",
             "growth_capability",
             "technical_capability",
-            "circumference"
+            "circumference",
+            "agricultural_comparative_value"
           ],
           "description": "Gemessene Eigenschaft; Wert und Einheit stehen am Fakt."
         },
@@ -4090,7 +4094,8 @@
             "fungicide_seed_treatment",
             "rodenticide",
             "straw_hay_bales",
-            "chemical_synthetic_nitrogen_fertiliser"
+            "chemical_synthetic_nitrogen_fertiliser",
+            "bt_preparation"
           ],
           "description": "Eindeutiges Hauptmaterial; mehrere Stoffalternativen bleiben in subject.items oder der Originalaussage."
         },
@@ -5871,7 +5876,10 @@
                 "use_biomass",
                 "herd",
                 "crop_diversity",
-                "thin_fruit"
+                "thin_fruit",
+                "transfer_land",
+                "afforest",
+                "waive_recovery"
               ]
             }
           }
@@ -5913,7 +5921,8 @@
                 "fungicide_seed_treatment",
                 "rodenticide",
                 "straw_hay_bales",
-                "chemical_synthetic_nitrogen_fertiliser"
+                "chemical_synthetic_nitrogen_fertiliser",
+                "bt_preparation"
               ]
             }
           }

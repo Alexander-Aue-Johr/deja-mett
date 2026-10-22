@@ -4,6 +4,7 @@ const units = {ha:'ha',ar:'ar',m2:'m²',m3:'m³',m:'m',cm:'cm',mm:'mm',km:'km',h
 Object.assign(units, {factor:'Faktor',period:'Perioden',summer:'Sommer',crop_species:'Kulturarten',person:'Personen',calendar_year:'Kalenderjahr',daily_fine_unit:'Tagessätze','kg_P2O5/ha/year':'kg P₂O₅/ha/Jahr','kg_N/ha/year':'kg N/ha/Jahr','kg_N/year':'kg N/Jahr','EUR/year':'€/Jahr','EUR/ha/year':'€/ha/Jahr','EUR/ha':'€/ha'});
 Object.assign(units, {'m2/head':'m²/Tier','ha/rgv':'ha/RGV','kg/m2':'kg/m²','head/m2':'Tiere/m²','g/day':'g/Tag',degree:'°','m/1000head':'m/1000 Tiere','100_head':'100 Tiere',species:'Arten'});
 Object.assign(units, {V:'V',Volt:'V',litter:'Würfe','mm/day':'mm/Tag',ha_variety:'(ha × Sorte/Art)',workday:'Werktage'});
+Object.assign(units, {lvz:'LVZ',percentage_point:'Prozentpunkte',contract:'Vertrag',calendar_week:'Kalenderwoche'});
 const roles = {obligation:'Pflicht',prohibition:'Verbot',permission:'Erlaubnis',condition:'Voraussetzung',consequence:'Folge',definition:'Bezug',exception:'Ausnahme'};
 const ops = {gte:'mindestens',gt:'mehr als',lte:'höchstens',lt:'weniger als',eq:'genau',between:'zwischen',neq:'ungleich',in:'aus',not_in:'nicht aus'};
 const asList = value => value == null ? [] : Array.isArray(value) ? value : [value];

@@ -120,6 +120,7 @@ DIMENSIONS = {
     'canopy_share': 'Beschirmungsanteil', 'sanction_rate': 'Sanktionssatz',
     'action': 'Tätigkeiten', 'category': 'Kategorien / Merkmale',
     'electric_voltage': 'Elektrische Spannung',
+    'agricultural_comparative_value': 'Landwirtschaftliche Vergleichszahl (LVZ)',
 }
 DIMENSION_ALIASES = {
     'livestock_units': ['animal_equivalent'],
@@ -184,6 +185,10 @@ UNITS = {
     'ha_variety': '(ha × Sorte/Art)',
     # Keep the source word Werktage distinct from existing Arbeitstage records.
     'workday': 'Werktage',
+    # Historical HIAP/AGZ uses a dimensionless regional LVZ, a relative
+    # interest margin and an individual contract; none is a conversion alias.
+    'lvz': 'LVZ', 'percentage_point': 'Prozentpunkte',
+    'contract': 'Vertrag', 'calendar_week': 'Kalenderwoche',
 }
 UNIT_ALIASES = {
     'head': ['animal'], '100_head': ['100 head'], 'gv': ['GV', 'GVE', 'gve'], 'rgv': ['RGV', 'RGVE', 'rgve'],
@@ -634,6 +639,27 @@ SCOPE_NOTES[('methods', 'transect_survey')] = 'Anzahl, Länge, Breite, räumlich
 BASES['each_transect_section'] = 'Jeder einzelne Transektabschnitt'
 BASE_DEFINITIONS['each_transect_section'] = 'Jeder ausdrücklich definierte Erfassungsabschnitt eines Aufnahmetransekts als eigenständige Bezugsgröße.'
 SCOPE_NOTES[('bases', 'each_transect_section')] = 'Artzahlen werden je Abschnitt geprüft und nicht über den ganzen Schlag zusammengezählt. Keine Gleichsetzung mit einem eigenständigen Nutzungsschlag.'
+
+# Source-specific gaps in the otherwise shared controlled concepts.
+PROPERTIES['agricultural_comparative_value'] = 'Landwirtschaftliche Vergleichszahl (LVZ)'
+PROPERTY_DEFINITIONS['agricultural_comparative_value'] = 'Dimensionslose landwirtschaftliche Vergleichszahl einer in der Quelle abgegrenzten Gebietseinheit als Bemessungsgrundlage des Gebietsausgleichs.'
+SCOPE_NOTES[('properties', 'agricultural_comparative_value')] = 'Gebietsstand, Gemarkungsbezug und Wert folgen der jeweiligen historischen Tabelle. Keine Ertragsmesszahl, kein Auszahlungssatz und keine automatische Interpolation zwischen Fördergrenzen.'
+
+ACTIONS['transfer_land'] = 'Flächen oder Betrieb übertragen'
+ACTION_DEFINITIONS['transfer_land'] = 'Vollständige oder teilweise Übertragung einer bewirtschafteten Fläche oder eines Betriebs auf einen anderen Inhaber.'
+SCOPE_NOTES[('actions', 'transfer_land')] = 'Die Übertragung allein behauptet keine Übernahme von Förderpflichten. Nachfolge, Rückforderung und Ausnahmen bleiben am konkreten Quellenfakt.'
+ACTIONS['afforest'] = 'Aufforsten'
+ACTION_DEFINITIONS['afforest'] = 'Anlage von Wald auf einer zuvor anders genutzten Fläche.'
+SCOPE_NOTES[('actions', 'afforest')] = 'Eine erforderliche Genehmigung und die Folgen für laufende Förderpflichten werden gesondert am Quellenfakt erfasst.'
+ACTIONS['waive_recovery'] = 'Auf Rückforderung verzichten'
+ACTION_DEFINITIONS['waive_recovery'] = 'Behördliche Entscheidung, von der Rückforderung einer bereits gewährten Förderung ganz oder teilweise abzusehen.'
+SCOPE_NOTES[('actions', 'waive_recovery')] = 'Die konkrete Quelle begrenzt Ermessen, Voraussetzungen und erlassenen Anteil. Eine mögliche Entscheidung ist kein tatsächlich gewährter Verzicht und beseitigt keinen verbleibenden Rückzahlungsbetrag.'
+
+MATERIALS['bt_preparation'] = 'Bt-Präparat'
+MATERIAL_DEFINITIONS['bt_preparation'] = 'Präparat auf Basis von Bacillus thuringiensis, das in der Quelle ausdrücklich als biologisches Schädlingsbekämpfungsmittel bezeichnet wird.'
+ALIASES.setdefault('materials', {})['bt_preparation'] = ['Bt', 'Bacillus thuringiensis']
+SCOPE_NOTES[('materials', 'bt_preparation')] = 'Die Stoffnennung ist keine allgemeine Zulassung. Beim historischen HIAP-Pheromonverfahren ist der Einsatz ausdrücklich vom Genehmigungsvorbehalt für Mittel mit gleichem Bekämpfungsziel ausgenommen; diese Ausnahme bleibt lokal an der Regel.'
+PARENTS.setdefault('materials', {})['bt_preparation'] = ['pesticide']
 
 ROLE_GROUPS = {
     'topic': 'topics', 'action': 'actions', 'object': 'objects', 'property': 'properties',

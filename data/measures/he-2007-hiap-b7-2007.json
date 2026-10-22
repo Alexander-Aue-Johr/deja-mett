@@ -1,0 +1,197 @@
+{
+  "id": "he-2007-hiap-b7-2007",
+  "version": "0.10",
+  "region": "HE",
+  "period_id": "p2007",
+  "edition": "Beihilferichtlinien vom 22.12.2007; veröffentlicht im Staatsanzeiger 05/2008 S.278",
+  "program": "HIAP",
+  "code": "B7",
+  "title": "Weinbau in Steillagen",
+  "geographic_scope": "Hessen; spezifische Flächen- und Gebietsvoraussetzungen des jeweiligen Förderverfahrens gelten zusätzlich.",
+  "family_id": "he-hiap-b7",
+  "summary": "Bewirtschaftung von bestockten Rebflächen in hessischen Steillagen mit Prämien nach Hangneigung und Flurbereinigung; der damalige EU-Genehmigungsvorbehalt bleibt sichtbar.",
+  "payments": [
+    {
+      "id": "pay-he-hiap-2007-b7-low-consolidated",
+      "label": "> 30% bis < 40% flurbereinigte Flächen",
+      "amount": 0,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Alternative Hangneigungs-/Flurbereinigungsstufe; obere Grenzen <40% bzw. <45% sind ausschließlich, die untere Grenze bei der ersten Stufe ist >30%.",
+      "source_refs": [
+        "a-he07-2dbbd8b9b71a4d30e4"
+      ]
+    },
+    {
+      "id": "pay-he-hiap-2007-b7-low-unconsolidated",
+      "label": "> 30% bis < 40% nicht flurbereinigte Flächen",
+      "amount": 1534,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Alternative Hangneigungs-/Flurbereinigungsstufe; obere Grenzen <40% bzw. <45% sind ausschließlich, die untere Grenze bei der ersten Stufe ist >30%.",
+      "source_refs": [
+        "a-he07-925e82c5c84df150f2"
+      ]
+    },
+    {
+      "id": "pay-he-hiap-2007-b7-middle-consolidated",
+      "label": "≥ 40% bis < 45% flurbereinigte Flächen",
+      "amount": 1636,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Alternative Hangneigungs-/Flurbereinigungsstufe; obere Grenzen <40% bzw. <45% sind ausschließlich, die untere Grenze bei der ersten Stufe ist >30%.",
+      "source_refs": [
+        "a-he07-5edea50fc58ffe77b8"
+      ]
+    },
+    {
+      "id": "pay-he-hiap-2007-b7-middle-unconsolidated",
+      "label": "≥ 40% bis < 45% nicht flurbereinigte Flächen",
+      "amount": 1943,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Alternative Hangneigungs-/Flurbereinigungsstufe; obere Grenzen <40% bzw. <45% sind ausschließlich, die untere Grenze bei der ersten Stufe ist >30%.",
+      "source_refs": [
+        "a-he07-87a88cdbcc5541493c"
+      ]
+    },
+    {
+      "id": "pay-he-hiap-2007-b7-high-consolidated",
+      "label": "≥ 45% flurbereinigte Flächen",
+      "amount": 2045,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Alternative Hangneigungs-/Flurbereinigungsstufe; obere Grenzen <40% bzw. <45% sind ausschließlich, die untere Grenze bei der ersten Stufe ist >30%.",
+      "source_refs": [
+        "a-he07-531e55f6d6783f9849"
+      ]
+    },
+    {
+      "id": "pay-he-hiap-2007-b7-high-unconsolidated",
+      "label": "≥ 45% nicht flurbereinigte Flächen",
+      "amount": 2352,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Alternative Hangneigungs-/Flurbereinigungsstufe; obere Grenzen <40% bzw. <45% sind ausschließlich, die untere Grenze bei der ersten Stufe ist >30%.",
+      "source_refs": [
+        "a-he07-8f64a74ba82d7eadbc"
+      ]
+    }
+  ],
+  "requirement_ids": [
+    "req-he-hiap-2007-b7-funding-object",
+    "req-he-hiap-2007-b7-culture",
+    "req-he-hiap-2007-b7-cultivation",
+    "req-he-hiap-2007-b7-eligible-area",
+    "req-he-hiap-2007-b7-participation-application",
+    "req-he-hiap-2007-b7-payment-application",
+    "req-he-hiap-2007-b7-payment-low-consolidated",
+    "req-he-hiap-2007-b7-payment-low-unconsolidated",
+    "req-he-hiap-2007-b7-payment-middle-consolidated",
+    "req-he-hiap-2007-b7-payment-middle-unconsolidated",
+    "req-he-hiap-2007-b7-payment-high-consolidated",
+    "req-he-hiap-2007-b7-payment-high-unconsolidated",
+    "req-he-hiap-2007-b7-voluntary-land-exchange",
+    "req-he-hiap-2007-b7-sanctions",
+    "req-he-hiap-2007-annex7-withdrawn-b7",
+    "req-he-hiap-2007-common-edition",
+    "req-he-hiap-2007-common-legal-purpose",
+    "req-he-hiap-2007-common-eu-approval-pending",
+    "req-he-hiap-2007-common-programme-objectives",
+    "req-he-hiap-2007-common-cross-compliance-baseline",
+    "req-he-hiap-2007-common-definition-general-terms",
+    "req-he-hiap-2007-common-definition-operation",
+    "req-he-hiap-2007-common-definition-parcels",
+    "req-he-hiap-2007-common-definition-hiap-year",
+    "req-he-hiap-2007-common-definition-abbreviations",
+    "req-he-hiap-2007-common-definition-cooperation-culture",
+    "req-he-hiap-2007-common-definition-landscape-elements",
+    "req-he-hiap-2007-common-definition-key-terms",
+    "req-he-hiap-2007-common-definition-programme-terms",
+    "req-he-hiap-2007-common-definition-vines",
+    "req-he-hiap-2007-common-definition-schlag",
+    "req-he-hiap-2007-common-definition-steep",
+    "req-he-hiap-2007-common-definition-setaside",
+    "req-he-hiap-2007-common-definition-commitment",
+    "req-he-hiap-2007-common-definition-hiap-applicant",
+    "req-he-hiap-2007-common-definition-authority",
+    "req-he-hiap-2007-common-no-legal-entitlement",
+    "req-he-hiap-2007-common-force-majeure",
+    "req-he-hiap-2007-common-control-scope",
+    "req-he-hiap-2007-common-administrative-controls",
+    "req-he-hiap-2007-common-on-site-controls",
+    "req-he-hiap-2007-common-control-rates",
+    "req-he-hiap-2007-common-control-report-tolerance",
+    "req-he-hiap-2007-common-sanction-types",
+    "req-he-hiap-2007-common-cross-compliance-controls",
+    "req-he-hiap-2007-common-cross-compliance-sanctions",
+    "req-he-hiap-2007-common-prevent-control",
+    "req-he-hiap-2007-common-reduction-order",
+    "req-he-hiap-2007-common-sanction-exceptions",
+    "req-he-hiap-2007-common-repayment-interest",
+    "req-he-hiap-2007-common-minimum-payments",
+    "req-he-hiap-2007-common-small-balances-interest",
+    "req-he-hiap-2007-common-subsidy-relevance",
+    "req-he-hiap-2007-common-hiap-eligibility",
+    "req-he-hiap-2007-common-hiap-application-types",
+    "req-he-hiap-2007-common-hiap-participation-application",
+    "req-he-hiap-2007-common-hiap-change-deadlines",
+    "req-he-hiap-2007-common-hiap-conversion",
+    "req-he-hiap-2007-common-hiap-expansion",
+    "req-he-hiap-2007-common-hiap-term",
+    "req-he-hiap-2007-common-regional-concept",
+    "req-he-hiap-2007-common-equal-obligations-exclusion",
+    "req-he-hiap-2007-common-setaside-exclusion",
+    "req-he-hiap-2007-common-nitrogen-derogation-exclusion",
+    "req-he-hiap-2007-common-hiap-territory",
+    "req-he-hiap-2007-common-hiap-combination-framework",
+    "req-he-hiap-2007-common-hiap-contract",
+    "req-he-hiap-2007-common-hiap-annual-decision",
+    "req-he-hiap-2007-common-hiap-obligations",
+    "req-he-hiap-2007-common-retain-documents",
+    "req-he-hiap-2007-common-transfer-commitment",
+    "req-he-hiap-2007-common-parcel-exchange",
+    "req-he-hiap-2007-common-transition",
+    "req-he-hiap-2007-common-legal-references",
+    "req-he-hiap-2007-common-entry-into-force",
+    "req-he-hiap-2007-annex-nc-855"
+  ],
+  "source_documents": [
+    "doc-he-hiap-agz-2007-fassung-2007"
+  ],
+  "title_source_refs": [
+    "a-he07-0276f4d1aba5e37746"
+  ],
+  "code_source_refs": [
+    "a-he07-99c9ffc29a61fb1bc5"
+  ],
+  "summary_source_refs": [
+    "a-he07-616c42d06729fd7cb9"
+  ],
+  "record_scope": "measure",
+  "status": "recorded",
+  "extraction_status": "complete",
+  "quality_notes": [
+    "Historische Beihilferichtlinien vom 22.12.2007, veröffentlicht 2008. Veröffentlichung, Förderperiode und spätere PDF-Erstellung sind keine neue Förderfassung.",
+    "KI-gestützte Quellen- und Datenprüfung; keine menschliche Freigabe und keine Aussage über eine aktuelle Antragsmöglichkeit.",
+    "B4, B6 und B7 befinden sich laut dieser historischen Quelle noch in der EU-beihilferechtlichen Genehmigungsphase. Eine spätere Genehmigung oder heutige Antragseröffnung ist nicht belegt."
+  ]
+}

@@ -1,0 +1,289 @@
+{
+  "id": "he-2007-hiap-b5-2007",
+  "version": "0.10",
+  "region": "HE",
+  "period_id": "p2007",
+  "edition": "Beihilferichtlinien vom 22.12.2007; veröffentlicht im Staatsanzeiger 05/2008 S.278",
+  "program": "HIAP",
+  "code": "B5",
+  "title": "Standortangepasste Grünlandextensivierung",
+  "family_id": "he-hiap-b5",
+  "summary": "Einzelflächenbezogene Grünlandextensivierung mit alternativer Mahd- oder Weideverpflichtung und optional vereinbarten naturschutzfachlichen Sonderleistungen. Grundprämien, reduzierte Sätze und NSL-Stufen bleiben getrennt; alle NSL zusammen höchstens100Euro je Hektar und Jahr.",
+  "geographic_scope": "Hessen; verfahrens- und vertragsbezogene Flächenabgrenzungen bleiben maßgeblich.",
+  "payments": [
+    {
+      "id": "pay-he-hiap-2007-b5-mowing",
+      "label": "Mahd",
+      "amount": 110,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Mahdvariante, ohne ordnungsrechtliche Beschränkungen; keine zusätzliche Weidegrundprämie. Ökobetriebe erhalten nur NSL.",
+      "source_refs": [
+        "a-he-hiap07-b56-7c7948d2deba961d"
+      ]
+    },
+    {
+      "id": "pay-he-hiap-2007-b5-mowing-restricted",
+      "label": "Mahd – ordnungsrechtliche Beschränkungen",
+      "amount": 90,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Alternative zur Mahdgrundprämie110 auf Flächen mit ordnungsrechtlichen Beschränkungen; Ökobetriebe nur NSL.",
+      "source_refs": [
+        "a-he-hiap07-b56-877ec685bf84b0f5"
+      ]
+    },
+    {
+      "id": "pay-he-hiap-2007-b5-grazing",
+      "label": "Weidehaltung",
+      "amount": 200,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Weidevariante, ohne ordnungsrechtliche Beschränkungen; Alternative zur Mahdvariante. Ökobetriebe nur NSL.",
+      "source_refs": [
+        "a-he-hiap07-b56-dac38a5e97135bcc"
+      ]
+    },
+    {
+      "id": "pay-he-hiap-2007-b5-grazing-restricted",
+      "label": "Weidehaltung – ordnungsrechtliche Beschränkungen",
+      "amount": 140,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Alternative zur Weidegrundprämie200 auf Flächen mit ordnungsrechtlichen Beschränkungen; Ökobetriebe nur NSL.",
+      "source_refs": [
+        "a-he-hiap07-b56-aa06b078616c015b"
+      ]
+    },
+    {
+      "id": "pay-he-hiap-2007-b5-nsl-first-use-1",
+      "label": "NSL 1 · Erstnutzung Stufe I",
+      "amount": 25,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "conditions": "Alternative Leistungsstufe der optional vereinbarten Terminierung: erste Mahd/Beweidung nicht vor dem individuell vereinbarten Termin im Fenster 01.06.–15.06.; dokumentierte fachliche Terminabweichung im Einzelfall möglich. Nicht mit anderen Erstnutzungsstufen addieren; alle NSL zusammen höchstens100€/ha/Jahr.",
+      "source_refs": [
+        "a-he-hiap07-b56-a3b9321cd2904e26",
+        "a-he-hiap07-b56-416e539d87f23268"
+      ]
+    },
+    {
+      "id": "pay-he-hiap-2007-b5-nsl-workload-1",
+      "label": "NSL 2–6 · gemeinsamer Aufwand Stufe I",
+      "amount": 25,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "conditions": "Eine alternative Leistungsstufe für die kumulative/ausgewählte Gruppe2–6, nicht 25€ je Einzelkategorie. Originalschwelle: (leicht erhöhte Zeitaufwände: >1 (bis 3) Stunden für Kategorien 2–6 kummulativ bzw. Auswahl 2–6 maximal): 25 €/ha Die auffälligen Vor-/Klammerwerte sind ungeklärt; alle NSL zusammen höchstens100€/ha/Jahr.",
+      "source_refs": [
+        "a-he-hiap07-b56-9f4ad2ab2b6893f6"
+      ]
+    },
+    {
+      "id": "pay-he-hiap-2007-b5-nsl-first-use-2",
+      "label": "NSL 1 · Erstnutzung Stufe II",
+      "amount": 50,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "conditions": "Alternative Leistungsstufe der optional vereinbarten Terminierung: erste Mahd/Beweidung nicht vor dem individuell vereinbarten Termin im Fenster 16.06.–30.06.; dokumentierte fachliche Terminabweichung im Einzelfall möglich. Nicht mit anderen Erstnutzungsstufen addieren; alle NSL zusammen höchstens100€/ha/Jahr.",
+      "source_refs": [
+        "a-he-hiap07-b56-de2e1610f3eae834",
+        "a-he-hiap07-b56-416e539d87f23268"
+      ]
+    },
+    {
+      "id": "pay-he-hiap-2007-b5-nsl-workload-2",
+      "label": "NSL 2–6 · gemeinsamer Aufwand Stufe II",
+      "amount": 50,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "conditions": "Eine alternative Leistungsstufe für die kumulative/ausgewählte Gruppe2–6, nicht 50€ je Einzelkategorie. Originalschwelle: (deutlich erhöhte Zeitaufwände: 2 (>3 bis zu 6) Stunden für Kategorien 2–6 kummulativ bzw. Auswahl 2–6 maximal): 50 €/ha Die auffälligen Vor-/Klammerwerte sind ungeklärt; alle NSL zusammen höchstens100€/ha/Jahr.",
+      "source_refs": [
+        "a-he-hiap07-b56-a8d63a54ee98901a"
+      ]
+    },
+    {
+      "id": "pay-he-hiap-2007-b5-nsl-first-use-3",
+      "label": "NSL 1 · Erstnutzung Stufe III",
+      "amount": 75,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "conditions": "Alternative Leistungsstufe der optional vereinbarten Terminierung: erste Mahd/Beweidung nicht vor dem individuell vereinbarten Termin im Fenster 01.07.–15.07.; dokumentierte fachliche Terminabweichung im Einzelfall möglich. Nicht mit anderen Erstnutzungsstufen addieren; alle NSL zusammen höchstens100€/ha/Jahr.",
+      "source_refs": [
+        "a-he-hiap07-b56-b1249d909a865b30",
+        "a-he-hiap07-b56-416e539d87f23268"
+      ]
+    },
+    {
+      "id": "pay-he-hiap-2007-b5-nsl-workload-3",
+      "label": "NSL 2–6 · gemeinsamer Aufwand Stufe III",
+      "amount": 75,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "conditions": "Eine alternative Leistungsstufe für die kumulative/ausgewählte Gruppe2–6, nicht 75€ je Einzelkategorie. Originalschwelle: (stark erhöhte Zeitaufwände: >2 (> 6) Stunden für Kategorien 2–6 kummulativ bzw Auswahl 2–6 maximal): 75 €/ha Die auffälligen Vor-/Klammerwerte sind ungeklärt; alle NSL zusammen höchstens100€/ha/Jahr.",
+      "source_refs": [
+        "a-he-hiap07-b56-d099ab443981d4aa"
+      ]
+    },
+    {
+      "id": "pay-he-hiap-2007-b5-nsl-total-cap",
+      "label": "NSL · Gesamtobergrenze",
+      "amount": 100,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "cap",
+      "conditions": "Obergrenze aller NSL-Kategorien1–6 zusammen je Hektar/Jahr, keine zusätzliche Auszahlung. Kategorien2–6 bilden eine gemeinsame Aufwandstufe.",
+      "source_refs": [
+        "a-he-hiap07-b56-e72d521316c50bfa"
+      ]
+    }
+  ],
+  "requirement_ids": [
+    "req-he-hiap-2007-b5-funding-object",
+    "req-he-hiap-2007-b5-culture-and-variants",
+    "req-he-hiap-2007-b5-general-management",
+    "req-he-hiap-2007-b5-field-records",
+    "req-he-hiap-2007-b5-mowing-variant-inputs",
+    "req-he-hiap-2007-b5-grazing-variant",
+    "req-he-hiap-2007-b5-nsl-eligibility",
+    "req-he-hiap-2007-b5-rgv-reference",
+    "req-he-hiap-2007-b5-payments",
+    "req-he-hiap-2007-b5-sanctions-common-reference",
+    "req-he-hiap-2007-b5-sanctions-area",
+    "req-he-hiap-2007-b5-sanctions-stocking",
+    "req-he-hiap-2007-b5-sanctions-deviations-added",
+    "req-he-hiap-2007-b5-sanctions-records",
+    "req-he-hiap-2007-b5-nsl-category-1",
+    "req-he-hiap-2007-b5-nsl-category-2",
+    "req-he-hiap-2007-b5-nsl-category-3",
+    "req-he-hiap-2007-b5-nsl-category-4",
+    "req-he-hiap-2007-b5-nsl-category-5",
+    "req-he-hiap-2007-b5-nsl-category-6",
+    "req-he-hiap-2007-b5-nsl-workload-tier-1",
+    "req-he-hiap-2007-b5-nsl-workload-tier-2",
+    "req-he-hiap-2007-b5-nsl-workload-tier-3",
+    "req-he-hiap-2007-b5-nsl-total-cap",
+    "req-he-hiap-2007-common-edition",
+    "req-he-hiap-2007-common-legal-purpose",
+    "req-he-hiap-2007-common-programme-objectives",
+    "req-he-hiap-2007-common-cross-compliance-baseline",
+    "req-he-hiap-2007-common-definition-general-terms",
+    "req-he-hiap-2007-common-definition-operation",
+    "req-he-hiap-2007-common-definition-dgl",
+    "req-he-hiap-2007-common-definition-parcels",
+    "req-he-hiap-2007-common-definition-hiap-year",
+    "req-he-hiap-2007-common-definition-abbreviations",
+    "req-he-hiap-2007-common-definition-cooperation-culture",
+    "req-he-hiap-2007-common-definition-landscape-elements",
+    "req-he-hiap-2007-common-definition-key-terms",
+    "req-he-hiap-2007-common-definition-programme-terms",
+    "req-he-hiap-2007-common-definition-schlag",
+    "req-he-hiap-2007-common-definition-setaside",
+    "req-he-hiap-2007-common-definition-commitment",
+    "req-he-hiap-2007-common-definition-hiap-applicant",
+    "req-he-hiap-2007-common-definition-authority",
+    "req-he-hiap-2007-common-no-legal-entitlement",
+    "req-he-hiap-2007-common-force-majeure",
+    "req-he-hiap-2007-common-control-scope",
+    "req-he-hiap-2007-common-administrative-controls",
+    "req-he-hiap-2007-common-on-site-controls",
+    "req-he-hiap-2007-common-control-rates",
+    "req-he-hiap-2007-common-control-report-tolerance",
+    "req-he-hiap-2007-common-sanction-types",
+    "req-he-hiap-2007-common-overdeclared-area",
+    "req-he-hiap-2007-common-intentional-area-misstatement",
+    "req-he-hiap-2007-common-management-breach-sanctions",
+    "req-he-hiap-2007-common-repeated-management-breach",
+    "req-he-hiap-2007-common-cross-compliance-controls",
+    "req-he-hiap-2007-common-cross-compliance-sanctions",
+    "req-he-hiap-2007-common-prevent-control",
+    "req-he-hiap-2007-common-reduction-order",
+    "req-he-hiap-2007-common-sanction-exceptions",
+    "req-he-hiap-2007-common-repayment-interest",
+    "req-he-hiap-2007-common-minimum-payments",
+    "req-he-hiap-2007-common-small-balances-interest",
+    "req-he-hiap-2007-common-subsidy-relevance",
+    "req-he-hiap-2007-common-hiap-eligibility",
+    "req-he-hiap-2007-common-hiap-application-types",
+    "req-he-hiap-2007-common-hiap-participation-application",
+    "req-he-hiap-2007-common-hiap-participation-area",
+    "req-he-hiap-2007-common-hiap-payment-application",
+    "req-he-hiap-2007-common-hiap-change-deadlines",
+    "req-he-hiap-2007-common-hiap-conversion",
+    "req-he-hiap-2007-common-hiap-expansion",
+    "req-he-hiap-2007-common-hiap-term",
+    "req-he-hiap-2007-common-regional-concept",
+    "req-he-hiap-2007-common-equal-obligations-exclusion",
+    "req-he-hiap-2007-common-setaside-exclusion",
+    "req-he-hiap-2007-common-nitrogen-derogation-exclusion",
+    "req-he-hiap-2007-common-hiap-territory",
+    "req-he-hiap-2007-common-hiap-combination-framework",
+    "req-he-hiap-2007-common-hiap-contract",
+    "req-he-hiap-2007-common-hiap-annual-decision",
+    "req-he-hiap-2007-common-hiap-obligations",
+    "req-he-hiap-2007-common-retain-documents",
+    "req-he-hiap-2007-common-transfer-commitment",
+    "req-he-hiap-2007-common-parcel-exchange",
+    "req-he-hiap-2007-common-transition",
+    "req-he-hiap-2007-common-legal-references",
+    "req-he-hiap-2007-common-entry-into-force",
+    "req-he-hiap-2007-annex7-withdrawn-b5-mow",
+    "req-he-hiap-2007-annex7-withdrawn-b5-graze",
+    "req-he-hiap-2007-annex7-withdrawn-b5-nsl",
+    "req-he-hiap-2007-annex-rgv-gv",
+    "req-he-hiap-2007-annex-nc-459"
+  ],
+  "source_documents": [
+    "doc-he-hiap-agz-2007-fassung-2007"
+  ],
+  "title_source_refs": [
+    "a-he-hiap07-b56-a1543e64ee4e85db"
+  ],
+  "summary_source_refs": [
+    "a-he-hiap07-b56-9e65bf832008b78d"
+  ],
+  "record_scope": "measure",
+  "status": "recorded",
+  "extraction_status": "complete",
+  "quality_notes": [
+    "Historische Förderfassung22.12.2007, veröffentlicht2008. Der PDF-Erstellungszeitpunkt2025 ist keine Förderfassung und belegt keine heutige Antragsmöglichkeit.",
+    "Maschinelle Quellen-/Layout- und Taxonomieprüfung; keine menschliche Prüfung/Freigabe und keine individuelle Förderentscheidung.",
+    "Mahd/Weide sind alternative Grundleistungen. NSL1 und NSL2–6 besitzen jeweils alternative Leistungsstufen; Kategorien2–6 bilden eine gemeinsame Aufwandsermittlung. Keine Addition aller Tabellenzellen; Gesamt-NSL-Deckel100€/ha.",
+    "NSL-Tabelle S.33 enthält die Original-Stundenangaben >1(bis3), 2(>3biszu6), >2(>6). Die erklärungsbedürftigen Vor-/Klammerwerte werden unverändert erhalten und nicht als eindeutige numerische Zeitformel dargestellt.",
+    "Ökologisch wirtschaftende Betriebe erhalten innerhalb B5 ausschließlich NSL; der Sonderfall unter0,3RGV/haDGL betrifft die Förderfähigkeit der Mahdvariante, keine allgemeine Mindestbesatzpflicht."
+  ],
+  "code_source_refs": [
+    "a-he-hiap07-code-B5-p2"
+  ]
+}

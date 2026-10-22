@@ -12477,6 +12477,36 @@
         ],
         "hidden_aliases": [],
         "parents": []
+      },
+      {
+        "id": "transfer_land",
+        "role": "action",
+        "label": "Flächen oder Betrieb übertragen",
+        "definition": "Vollständige oder teilweise Übertragung einer bewirtschafteten Fläche oder eines Betriebs auf einen anderen Inhaber.",
+        "scope_note": "Die Übertragung allein behauptet keine Übernahme von Förderpflichten. Nachfolge, Rückforderung und Ausnahmen bleiben am konkreten Quellenfakt.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "afforest",
+        "role": "action",
+        "label": "Aufforsten",
+        "definition": "Anlage von Wald auf einer zuvor anders genutzten Fläche.",
+        "scope_note": "Eine erforderliche Genehmigung und die Folgen für laufende Förderpflichten werden gesondert am Quellenfakt erfasst.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
+      },
+      {
+        "id": "waive_recovery",
+        "role": "action",
+        "label": "Auf Rückforderung verzichten",
+        "definition": "Behördliche Entscheidung, von der Rückforderung einer bereits gewährten Förderung ganz oder teilweise abzusehen.",
+        "scope_note": "Die konkrete Quelle begrenzt Ermessen, Voraussetzungen und erlassenen Anteil. Eine mögliche Entscheidung ist kein tatsächlich gewährter Verzicht und beseitigt keinen verbleibenden Rückzahlungsbetrag.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       }
     ],
     "objects": [
@@ -13026,6 +13056,16 @@
         "aliases": [],
         "hidden_aliases": [],
         "parents": []
+      },
+      {
+        "id": "agricultural_comparative_value",
+        "role": "property",
+        "label": "Landwirtschaftliche Vergleichszahl (LVZ)",
+        "definition": "Dimensionslose landwirtschaftliche Vergleichszahl einer in der Quelle abgegrenzten Gebietseinheit als Bemessungsgrundlage des Gebietsausgleichs.",
+        "scope_note": "Gebietsstand, Gemarkungsbezug und Wert folgen der jeweiligen historischen Tabelle. Keine Ertragsmesszahl, kein Auszahlungssatz und keine automatische Interpolation zwischen Fördergrenzen.",
+        "aliases": [],
+        "hidden_aliases": [],
+        "parents": []
       }
     ],
     "references": [
@@ -13380,6 +13420,21 @@
         "parents": [
           "chemical_synthetic_fertiliser",
           "nitrogen_fertiliser"
+        ]
+      },
+      {
+        "id": "bt_preparation",
+        "role": "material",
+        "label": "Bt-Präparat",
+        "definition": "Präparat auf Basis von Bacillus thuringiensis, das in der Quelle ausdrücklich als biologisches Schädlingsbekämpfungsmittel bezeichnet wird.",
+        "scope_note": "Die Stoffnennung ist keine allgemeine Zulassung. Beim historischen HIAP-Pheromonverfahren ist der Einsatz ausdrücklich vom Genehmigungsvorbehalt für Mittel mit gleichem Bekämpfungsziel ausgenommen; diese Ausnahme bleibt lokal an der Regel.",
+        "aliases": [
+          "Bt",
+          "Bacillus thuringiensis"
+        ],
+        "hidden_aliases": [],
+        "parents": [
+          "pesticide"
         ]
       }
     ],
@@ -14330,6 +14385,11 @@
         "id": "electric_voltage",
         "label": "Elektrische Spannung",
         "aliases": []
+      },
+      {
+        "id": "agricultural_comparative_value",
+        "label": "Landwirtschaftliche Vergleichszahl (LVZ)",
+        "aliases": []
       }
     ],
     "animals": [
@@ -14926,6 +14986,26 @@
       {
         "id": "workday",
         "label": "Werktage",
+        "aliases": []
+      },
+      {
+        "id": "lvz",
+        "label": "LVZ",
+        "aliases": []
+      },
+      {
+        "id": "percentage_point",
+        "label": "Prozentpunkte",
+        "aliases": []
+      },
+      {
+        "id": "contract",
+        "label": "Vertrag",
+        "aliases": []
+      },
+      {
+        "id": "calendar_week",
+        "label": "Kalenderwoche",
         "aliases": []
       }
     ]
