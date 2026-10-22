@@ -102,6 +102,26 @@ class RelationalProjectionTests(unittest.TestCase):
         self.assertEqual(self.db.execute("SELECT COUNT(*) FROM fact_subjects WHERE fact_id='grouped' AND action='lime'").fetchone()[0], 0)
         self.assertEqual(self.db.execute("SELECT s.document_id,s.page FROM exception_sources e JOIN sources s ON s.id=e.source_id WHERE exception_id='lime-exception'").fetchall(), [('annex', 2)])
 
+    def test_fact_context_footnote_is_queryable_without_parent_evidence(self):
+        data = copy.deepcopy(self.data)
+        data['annotations'].append({'id': 's-context', 'doc': 'doc', 'page': 2,
+                                    'quote': 'Fußnote zur Reichweite der bestehenden Regel'})
+        fact = next(f for f in data['requirements'][0]['structured']['facts'] if f['id'] == 'ruled')
+        fact['evidence']['context_source_refs'] = ['s-own', 's-context', 's-context']
+        fact['evidence']['parent_source_refs'] = ['s-foreign']
+        db = open_projection_database(build_relational_projection(data))
+        self.addCleanup(db.close)
+        sources = db.execute('''
+            SELECT s.id,s.document_id,s.page
+            FROM measure_facts mf
+            JOIN fact_sources fs ON fs.requirement_id=mf.requirement_id AND fs.fact_id=mf.fact_id
+            JOIN sources s ON s.id=fs.source_id
+            WHERE mf.measure_id='base' AND mf.fact_id='ruled'
+            ORDER BY s.id
+        ''').fetchall()
+        self.assertEqual(sources, [('s-context', 'doc', 2), ('s-own', 'doc', 1)])
+        self.assertFalse(db.execute("SELECT 1 FROM fact_sources WHERE fact_id='ruled' AND source_id='s-foreign'").fetchall())
+
     def test_rule_branches_alternatives_and_negation_survive(self):
         self.assertEqual(self.db.execute("SELECT branch,alternative,negated FROM fact_positions WHERE fact_id='grouped'").fetchall(), [('then', 1, 1)])
         self.assertEqual(self.db.execute("SELECT branch FROM fact_positions WHERE fact_id='condition'").fetchone()[0], 'condition')

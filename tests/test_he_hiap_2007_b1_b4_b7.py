@@ -64,6 +64,69 @@ class HessianHiap2007B1B4B7(unittest.TestCase):
         self.assertTrue(all(a['relation'] == 'animal_reference' for a in sanctions))
         self.assertFalse(self.measures['b1'].get('animal_types'))
 
+    def test_organic_llh_gv_alternative_fulfils_rgv_rule_only_with_both_conditions(self):
+        # Physical pages 15–16: other outdoor animals may fulfil the minimum.
+        # Prior LLH confirmation and 0.3 GV/ha are conjunctive; neither alone
+        # removes the ordinary 0.3 RGV/ha branch. This checks the authored
+        # logical statement, not individual eligibility or a payment decision.
+        req = self.req('b1-minimum-stocking')
+        rule = next(r for r in req['structured']['rules']
+                    if r['id'] == 'rule-he07-b1-stocking-unless-ban')
+
+        def evaluate(node, true_facts):
+            if node['op'] == 'fact':
+                return node['fact_id'] in true_facts
+            values = [evaluate(child, true_facts) for child in node['args']]
+            if node['op'] == 'all':
+                return all(values)
+            if node['op'] == 'any':
+                return any(values)
+            self.fail('Unexpected rule operator: ' + node['op'])
+
+        ordinary = 'fact-he07-b1-stocking-rgv'
+        legal_ban = 'fact-he07-b1-stocking-law-exception'
+        confirmation = 'fact-he07-b1-other-animals-confirmation'
+        alternative_gv = 'fact-he07-b1-other-animals-gv'
+        scenarios = [
+            ('ordinary minimum', {ordinary}, True),
+            ('statutory exclusion', {legal_ban}, True),
+            ('confirmed GV alternative without RGV', {confirmation, alternative_gv}, True),
+            ('confirmation without minimum', {confirmation}, False),
+            ('GV without prior confirmation', {alternative_gv}, False),
+            ('neither branch', set(), False),
+        ]
+        self.assertEqual(rule['kind'], 'unless')
+        for label, true_facts, expected in scenarios:
+            with self.subTest(case=label):
+                self.assertEqual(evaluate(rule['body'], true_facts)
+                                 or evaluate(rule['exception'], true_facts), expected)
+        approval = self.fact('b1-other-animals-confirmation')
+        self.assertEqual(approval.get('temporal'),
+                         {'relative_to': 'Verpflichtungsbeginn', 'direction': 'before'})
+        self.assertTrue(self.fact('b1-stocking-rgv')['conditional'])
+        conversion = next(r for r in req['structured']['rules']
+                          if r['id'] == 'rule-he07-b1-control-unless-conversion')
+        self.assertEqual(conversion['body']['fact_id'], 'fact-he07-b1-counted-organic-animals')
+        self.assertEqual(conversion['exception']['fact_id'], 'fact-he07-b1-conversion-counting')
+        self.assertEqual({self.annotations[a]['page'] for a in rule['evidence']['source_refs']},
+                         {15, 16})
+
+    def test_organic_rgv_scope_includes_held_deer_without_redefining_eurostat_group(self):
+        # Annex 1 includes Damwild in programme RGV. Eurostat A0011 is the
+        # narrower cattle/sheep/goats/equidae group, so the full RGV statement
+        # is represented by qualified livestock context, not group identity.
+        assertion = next(a for a in self.assertions
+                         if a['id'] == 'cla-he07-0d823328b6ea0525e3')
+        self.assertEqual(assertion['class_id'], 'eurostat:animals:A0010')
+        self.assertEqual(assertion['context']['role'], 'stocking_requirement')
+        self.assertEqual(assertion['context']['mapping_status'], 'qualified')
+        self.assertTrue(assertion['context']['conditional'])
+        self.assertEqual(assertion['context']['review']['human'], 'not_reviewed')
+        deer = self.facts['fact-he-hiap-2007-annex-rgv-gv-11-rgv']
+        self.assertEqual(deer['value'], 0.08)
+        self.assertTrue(set(assertion['source_refs']) & set(deer['evidence']['source_refs']))
+        self.assertIn(28, {self.annotations[a]['page'] for a in assertion['source_refs']})
+
     def test_winter_cover_both_minima_and_following_year_stay_explicit(self):
         req = self.req('b2-minimum-and-cover')
         rule = next(r for r in req['structured']['rules'] if r['id'] == 'rule-he07-b2-two-minima')

@@ -222354,14 +222354,17 @@
     {
       "id": "cla-he07-0d823328b6ea0525e3",
       "scheme": "eurostat_animals",
-      "class_id": "eurostat:animals:A0011",
+      "class_id": "eurostat:animals:A0010",
       "relation": "animal_reference",
       "measure_ids": [
         "he-2007-hiap-b1-2007"
       ],
       "status": "proposed",
       "source_refs": [
-        "a-he07-d9ee74ac7951497b8b"
+        "a-he07-d9ee74ac7951497b8b",
+        "a-he07-9a7b1de79c98619176",
+        "a-he-hiap07-annex1-header",
+        "a-he-hiap07-annex1-row-11"
       ],
       "facet_fact_ids": [],
       "rule_context": [
@@ -222385,9 +222388,9 @@
         "meaning": "condition",
         "conditional": true,
         "applicability": "conditional",
-        "qualification": "Raufutterfressende Großvieheinheiten werden als weiter Weidetierbezug behandelt; daraus folgen keine einzelnen verpflichtenden Nutztierarten und keine tatsächliche Weidepflicht."
+        "qualification": "RGV bezeichnet nach Anlage 1 programmbezogene Raufutterfresser einschließlich gehaltenem Damwild. Die breite Eurostat-Klasse A0010 (Viehbestand/Nutztiere) bildet diesen Tierbestandsbezug qualifiziert ab; A0011 (Weidetierbestand) umfasst nach der festgelegten Definition Rinder, Schafe, Ziegen und Equiden und ist mit dem vollständigen HIAP-RGV-Kreis nicht gleichzusetzen. Keine Pflicht zur Haltung einzelner Arten und keine tatsächliche Weidepflicht. Der gesetzliche Befreiungsfall und die vor Verpflichtungsbeginn vom LLH zu bestätigende Erfüllungsalternative mit mindestens 0,3 GV/ha bleiben erhalten; 0,3 RGV/ha und 0,3 GV/ha sind keine kumulativen Anforderungen."
       },
-      "rationale": "Raufutterfressende Großvieheinheiten werden als weiter Weidetierbezug behandelt; daraus folgen keine einzelnen verpflichtenden Nutztierarten und keine tatsächliche Weidepflicht.",
+      "rationale": "Physische S. 15 bezeichnet die Mindestbesatzanforderung als 0,3 RGV/ha; Anlage 1 auf physischer S. 28 zählt gehaltenes Damwild mit 0,08 RGV je Tier mit. Damit ist der programmbezogene Kreis weiter als A0011. A0010 ist nach unveränderter Taxonomiedefinition die breite Klasse für Nutztiere; die Zuordnung ist qualifiziert und bezeichnet nur den Mindestbesatzbezug.",
       "requirement_id": "req-he-hiap-2007-b1-minimum-stocking",
       "fact_id": "fact-he07-b1-stocking-rgv",
       "taxonomy_version": "ESTAT:ANIMALS(7.0)"
@@ -222406,6 +222409,12 @@
       ],
       "facet_fact_ids": [],
       "rule_context": [
+        {
+          "rule_id": "rule-he07-b1-stocking-unless-ban",
+          "branch": "exception",
+          "negated": false,
+          "alternative": true
+        },
         {
           "rule_id": "rule-he07-b1-alternative-other-animals",
           "branch": "condition",
@@ -222426,9 +222435,9 @@
         "meaning": "example",
         "conditional": true,
         "applicability": "conditional",
-        "qualification": "Geflügel ist ausschließlich Beispiel der bestätigungspflichtigen Ausnahme für andere Freilandtiere; keine allgemeine Geflügelhaltungspflicht."
+        "qualification": "Geflügel ist ausschließlich Beispiel der bestätigungspflichtigen Ausnahme für andere Freilandtiere; keine allgemeine Geflügelhaltungspflicht. Die Alternative verlangt sowohl die LLH-Bestätigung vor Verpflichtungsbeginn als auch mindestens 0,3 GV/ha Dauergrünland."
       },
-      "rationale": "Geflügel ist ausschließlich Beispiel der bestätigungspflichtigen Ausnahme für andere Freilandtiere; keine allgemeine Geflügelhaltungspflicht.",
+      "rationale": "Geflügel ist ausschließlich Beispiel der bestätigungspflichtigen Ausnahme für andere Freilandtiere; keine allgemeine Geflügelhaltungspflicht. Die Alternative verlangt sowohl die LLH-Bestätigung vor Verpflichtungsbeginn als auch mindestens 0,3 GV/ha Dauergrünland.",
       "requirement_id": "req-he-hiap-2007-b1-minimum-stocking",
       "fact_id": "fact-he07-b1-other-animals-confirmation",
       "taxonomy_version": "ESTAT:ANIMALS(7.0)"

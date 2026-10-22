@@ -118,6 +118,66 @@ class HessenHIAP2007CommonTests(unittest.TestCase):
         self.assertIn('B6', self.effective_codes(self.req('cross-compliance-baseline')))
         self.assertIn('B6', self.effective_codes(self.requirements['req-he-hiap-2007-b6-contract-controls']))
 
+    def test_footnotes_support_selective_application_of_general_provisions(self):
+        # The body headings alone do not establish these source-specific exceptions.
+        # Keep the exception evidence with the assignment that limits each rule.
+        cases = [
+            ('control-scope', 6, '4 Gilt nicht', {'B6'}),
+            ('management-breach-sanctions', 7, '5 Regelungen', {'B4', 'B7'}),
+            ('hiap-participation-application', 10, '7 Gilt nicht', {'B6'}),
+            ('hiap-payment-application', 11, '8 Regelungen', {'B4', 'B7'}),
+            ('hiap-contract', 13, '10 Für Förderverfahren B6', {'B6'}),
+        ]
+        for slug, page, beginning, excluded in cases:
+            with self.subTest(provision=slug):
+                requirement = self.req(slug)
+                references = {ref for assignment in self.assignments
+                              if assignment['requirement_id'] == requirement['id']
+                              for ref in assignment.get('source_refs', [])}
+                self.assertTrue(any(self.annotations[ref]['page'] == page and
+                                    self.annotations[ref]['quote'].startswith(beginning)
+                                    for ref in references))
+                self.assertTrue(excluded.isdisjoint(self.effective_codes(requirement)))
+        # The B6 contract exception means individual contracts, not no contract.
+        self.assertIn('Einzelverträge geschlossen', self.req('hiap-contract')['text'])
+
+    def test_footnotes_preserve_cross_compliance_and_limitation_context(self):
+        cases = [
+            ('cross-compliance-baseline', 'standards', 2,
+             '3 Insbesondere:', 'Direktzahlungen-Verpflichtungengesetz'),
+            ('repayment-interest', 'good-faith', 9,
+             '6 Verjährungszeitraum', '§§195 und 199 BGB'),
+        ]
+        for slug, key, page, beginning, wording in cases:
+            with self.subTest(provision=slug):
+                fact = self.fact(slug, key)
+                references = fact['evidence'].get('context_source_refs', [])
+                self.assertTrue(any(self.annotations[ref]['page'] == page and
+                                    self.annotations[ref]['quote'].startswith(beginning) and
+                                    wording in self.annotations[ref]['quote']
+                                    for ref in references))
+                self.assertIn(wording, self.req(slug)['text'])
+        good_faith = self.fact('repayment-interest', 'good-faith')
+        self.assertEqual((good_faith['value'], good_faith['unit']), (3, 'year'))
+
+    def test_b6_duration_footnote_marks_its_exception_without_five_year_body(self):
+        individual = self.fact('definition-commitment', 'b6-exception')
+        self.assertTrue(any(self.annotations[ref]['page'] == 2 and
+                            self.annotations[ref]['quote'].startswith('2 Für das Förderverfahren B6')
+                            for ref in individual['evidence'].get('context_source_refs', [])))
+        duration = self.annotations['a-he-hiap07-b6-specific-duration-footnote-p11']
+        wine = self.annotations['a-he-hiap07-footnote-8-p11']
+        self.assertEqual(duration['page'], 11)
+        self.assertTrue(duration['quote'].endswith('ein oder mehrere Jahre'))
+        self.assertNotIn('mindestens fünf Jahre', duration['quote'])
+        self.assertNotIn('B4 und B7', duration['quote'])
+        # Footnote 9 is below footnote 8 on this page. The mark must not include
+        # the five-year body paragraph or the separate wine-procedure footnote.
+        self.assertTrue(all(box[1] > max(other[3] for other in wine['boxes'])
+                            for box in duration['boxes']))
+        self.assertEqual(' '.join(run['text'] for run in duration['text_runs']),
+                         duration['quote'])
+
     def test_recovery_waivers_are_ten_euros_generally_and_one_hundred_for_b6(self):
         r = self.req('small-balances-interest')
         small = self.fact('small-balances-interest', 'repayment-waiver')
@@ -180,6 +240,41 @@ class HessenHIAP2007CommonTests(unittest.TestCase):
         self.assertTrue(rules_hold(r, self.true_facts(slug, 'repayment')))
         for key in ('force-majeure', 'retirement', 'small-change', 'land-reordering'):
             self.assertTrue(rules_hold(r, self.true_facts(slug, key)), key)
+
+    def test_management_breach_above_fifty_excludes_current_and_following_year(self):
+        # I.5.2.2.2, physical page 8: "auch im Folgejahr" adds the next year
+        # to the current-year exclusion. It does not replace the current year.
+        slug = 'management-breach-sanctions'; r = self.req(slug)
+        cases = [
+            (5, {'low-effect'}),
+            (10, {'low-effect'}),
+            (10.01, {'middle-effect'}),
+            (30, {'middle-effect'}),
+            (30.01, {'high-effect'}),
+            (50, {'high-effect'}),
+            (50.01, {'high-effect', 'nextyear-effect'}),
+            (60, {'high-effect', 'nextyear-effect'}),
+        ]
+        for deviation, consequences in cases:
+            with self.subTest(deviation=deviation):
+                conditions = set()
+                for fact in r['structured']['facts']:
+                    if fact.get('modality') != 'condition':
+                        continue
+                    self.assertIn(fact['operator'], {'gt', 'lte'})
+                    matches = (deviation > fact['value'] if fact['operator'] == 'gt'
+                               else deviation <= fact['value'])
+                    if matches:
+                        conditions.add(fact['id'])
+                complete = conditions | self.true_facts(slug, *consequences)
+                self.assertTrue(rules_hold(r, complete))
+                for consequence in consequences:
+                    self.assertFalse(rules_hold(
+                        r, complete - self.true_facts(slug, consequence)), consequence)
+        next_year = self.fact(slug, 'nextyear-effect')
+        self.assertIn('auch im Folgejahr', next_year['evidence']['quote'])
+        self.assertEqual({self.annotations[a]['page']
+                          for a in next_year['evidence']['source_refs']}, {8})
 
     def matrix(self):
         return {r['id'].removeprefix(ANNEX + 'nc-'): r for r in self.raw_requirements

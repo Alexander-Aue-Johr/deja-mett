@@ -350,7 +350,9 @@ def build_relational_projection(data):
                 for ordinal, qualifier in enumerate(model.get('qualifiers', [])):
                     add('subject_qualifiers', requirement_id=rid, fact_id=fid, subject_id=item['id'], ordinal=ordinal,
                         **{k: qualifier.get(k) for k in ('role', 'operator', 'value', 'max_value', 'unit', 'reference')})
-            source_links('fact_sources', fact.get('evidence', {}).get('source_refs'), requirement_id=rid, fact_id=fid)
+            fact_evidence = fact.get('evidence', {})
+            source_links('fact_sources', (fact_evidence.get('source_refs') or []) +
+                         (fact_evidence.get('context_source_refs') or []), requirement_id=rid, fact_id=fid)
             for vi, v in enumerate(value if isinstance(value, list) else []):
                 add('fact_values', requirement_id=rid, fact_id=fid, ordinal=vi, value=_text(v), value_type=type(v).__name__)
             for domain in ('scope', 'temporal'):

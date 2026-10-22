@@ -107955,19 +107955,29 @@
     "status": "documented",
     "scope": "same_area",
     "edition": "Beihilferichtlinien vom 22.12.2007; Staatsanzeiger 2008; historische HIAP-Fassung einschließlich Anlagen",
-    "description": "B1 ↔ B2 Winterbegrünung: Prämien werden nach Tabelle addiert, soweit alle jeweiligen Fördervoraussetzungen erfüllt sind.",
+    "description": "B1 ↔ B2 Winterbegrünung: Prämien werden nach Tabelle addiert, soweit alle jeweiligen Fördervoraussetzungen erfüllt sind. Bei ökologisch wirtschaftenden Betrieben gilt für B2 ausschließlich der Satz 45 EUR/ha/Jahr nach II.B 2.4; der Satz 70 EUR für sonstige Betriebe gehört nicht zu dieser Kombination.",
     "source_refs": [
       "a-he07-2949eadca21e0c4625",
       "a-he07-b28ffe96da7d5be7fa",
       "a-he07-d6aa494a613e093a4a",
       "a-he07-7773be00737df1404f",
-      "a-he07-4e74082e462adefd89"
+      "a-he07-4e74082e462adefd89",
+      "a-he07-c3aa5f467c3fc379f4"
     ],
     "combination": {
       "mode": "sum",
-      "note": "B1 ↔ B2 Winterbegrünung: Prämien werden nach Tabelle addiert, soweit alle jeweiligen Fördervoraussetzungen erfüllt sind.",
+      "note": "B1 ↔ B2 Winterbegrünung: Prämien werden nach Tabelle addiert, soweit alle jeweiligen Fördervoraussetzungen erfüllt sind. Bei ökologisch wirtschaftenden Betrieben gilt für B2 ausschließlich der Satz 45 EUR/ha/Jahr nach II.B 2.4; der Satz 70 EUR für sonstige Betriebe gehört nicht zu dieser Kombination.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b1-arable",
+        "pay-he-hiap-2007-b1-arable-restricted",
+        "pay-he-hiap-2007-b1-grass",
+        "pay-he-hiap-2007-b1-grass-restricted",
+        "pay-he-hiap-2007-b1-vegetable",
+        "pay-he-hiap-2007-b1-permanent",
+        "pay-he-hiap-2007-b2-organic"
+      ]
     }
   },
   {
@@ -107990,7 +108000,16 @@
       "mode": "higher_only",
       "note": "B1 ↔ B3 Blühflächen: Kombination möglich, nur höhere Prämie wird gewährt.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b1-arable",
+        "pay-he-hiap-2007-b1-arable-restricted",
+        "pay-he-hiap-2007-b1-grass",
+        "pay-he-hiap-2007-b1-grass-restricted",
+        "pay-he-hiap-2007-b1-vegetable",
+        "pay-he-hiap-2007-b1-permanent",
+        "pay-he-hiap-2007-b3-flowers"
+      ]
     }
   },
   {
@@ -108014,7 +108033,16 @@
       "mode": "higher_only",
       "note": "B1 ↔ B3 Schonstreifen mit besonderer Einsaat (Tabellenspalte a): Kombination möglich, nur höhere Prämie wird gewährt.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b1-arable",
+        "pay-he-hiap-2007-b1-arable-restricted",
+        "pay-he-hiap-2007-b1-grass",
+        "pay-he-hiap-2007-b1-grass-restricted",
+        "pay-he-hiap-2007-b1-vegetable",
+        "pay-he-hiap-2007-b1-permanent",
+        "pay-he-hiap-2007-b3-mixture"
+      ]
     }
   },
   {
@@ -108038,7 +108066,16 @@
       "mode": "higher_only",
       "note": "B1 ↔ B3 Schonstreifen mit gleicher Frucht wie Gesamtschlag (Tabellenspalte b): Kombination möglich, nur höhere Prämie wird gewährt.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b1-arable",
+        "pay-he-hiap-2007-b1-arable-restricted",
+        "pay-he-hiap-2007-b1-grass",
+        "pay-he-hiap-2007-b1-grass-restricted",
+        "pay-he-hiap-2007-b1-vegetable",
+        "pay-he-hiap-2007-b1-permanent",
+        "pay-he-hiap-2007-b3-same-crop"
+      ]
     }
   },
   {
@@ -108085,7 +108122,17 @@
       "mode": "not_determined",
       "note": "B1 ↔ B5 Grundvariante Mahd: B5 kann beantragt werden; die Grundprämie wird erst nach Abschluss der Grundverpflichtungen gewährt. Während der Grundverpflichtung sind nur NSL kumulierbar; keine sofortige Addition der B5-Grundprämie.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b1-arable",
+        "pay-he-hiap-2007-b1-arable-restricted",
+        "pay-he-hiap-2007-b1-grass",
+        "pay-he-hiap-2007-b1-grass-restricted",
+        "pay-he-hiap-2007-b1-vegetable",
+        "pay-he-hiap-2007-b1-permanent",
+        "pay-he-hiap-2007-b5-mowing",
+        "pay-he-hiap-2007-b5-mowing-restricted"
+      ]
     }
   },
   {
@@ -108109,7 +108156,17 @@
       "mode": "not_determined",
       "note": "B1 ↔ B5 Grundvariante Beweidung: B5 kann beantragt werden; die Grundprämie wird erst nach Abschluss der Grundverpflichtungen gewährt. Während der Grundverpflichtung sind nur NSL kumulierbar; keine sofortige Addition der B5-Grundprämie.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b1-arable",
+        "pay-he-hiap-2007-b1-arable-restricted",
+        "pay-he-hiap-2007-b1-grass",
+        "pay-he-hiap-2007-b1-grass-restricted",
+        "pay-he-hiap-2007-b1-vegetable",
+        "pay-he-hiap-2007-b1-permanent",
+        "pay-he-hiap-2007-b5-grazing",
+        "pay-he-hiap-2007-b5-grazing-restricted"
+      ]
     }
   },
   {
@@ -108132,7 +108189,21 @@
       "mode": "sum",
       "note": "B1 ↔ B5 Naturschutzfachliche Sonderleistungen: Prämien werden nach Tabelle addiert, soweit alle jeweiligen Fördervoraussetzungen erfüllt sind.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b1-arable",
+        "pay-he-hiap-2007-b1-arable-restricted",
+        "pay-he-hiap-2007-b1-grass",
+        "pay-he-hiap-2007-b1-grass-restricted",
+        "pay-he-hiap-2007-b1-vegetable",
+        "pay-he-hiap-2007-b1-permanent",
+        "pay-he-hiap-2007-b5-nsl-first-use-1",
+        "pay-he-hiap-2007-b5-nsl-workload-1",
+        "pay-he-hiap-2007-b5-nsl-first-use-2",
+        "pay-he-hiap-2007-b5-nsl-workload-2",
+        "pay-he-hiap-2007-b5-nsl-first-use-3",
+        "pay-he-hiap-2007-b5-nsl-workload-3"
+      ]
     }
   },
   {
@@ -108202,7 +108273,12 @@
       "mode": "not_determined",
       "note": "B2 ↔ B3 Blühflächen: auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b2-organic",
+        "pay-he-hiap-2007-b2-other",
+        "pay-he-hiap-2007-b3-flowers"
+      ]
     }
   },
   {
@@ -108226,7 +108302,12 @@
       "mode": "not_determined",
       "note": "B2 ↔ B3 Schonstreifen mit besonderer Einsaat (Tabellenspalte a): auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b2-organic",
+        "pay-he-hiap-2007-b2-other",
+        "pay-he-hiap-2007-b3-mixture"
+      ]
     },
     "conflict_group": "he-hiap07-b2-b3-special-scope"
   },
@@ -108251,7 +108332,12 @@
       "mode": "sum",
       "note": "B2 ↔ B3 Schonstreifen mit gleicher Frucht wie Gesamtschlag (Tabellenspalte b): Prämien werden nach Tabelle addiert, soweit alle jeweiligen Fördervoraussetzungen erfüllt sind.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b2-organic",
+        "pay-he-hiap-2007-b2-other",
+        "pay-he-hiap-2007-b3-same-crop"
+      ]
     }
   },
   {
@@ -108297,7 +108383,13 @@
       "mode": "not_determined",
       "note": "B2 ↔ B5 Grundvariante Mahd: auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b2-organic",
+        "pay-he-hiap-2007-b2-other",
+        "pay-he-hiap-2007-b5-mowing",
+        "pay-he-hiap-2007-b5-mowing-restricted"
+      ]
     }
   },
   {
@@ -108320,7 +108412,13 @@
       "mode": "not_determined",
       "note": "B2 ↔ B5 Grundvariante Beweidung: auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b2-organic",
+        "pay-he-hiap-2007-b2-other",
+        "pay-he-hiap-2007-b5-grazing",
+        "pay-he-hiap-2007-b5-grazing-restricted"
+      ]
     }
   },
   {
@@ -108343,7 +108441,17 @@
       "mode": "not_determined",
       "note": "B2 ↔ B5 Naturschutzfachliche Sonderleistungen: auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b2-organic",
+        "pay-he-hiap-2007-b2-other",
+        "pay-he-hiap-2007-b5-nsl-first-use-1",
+        "pay-he-hiap-2007-b5-nsl-workload-1",
+        "pay-he-hiap-2007-b5-nsl-first-use-2",
+        "pay-he-hiap-2007-b5-nsl-workload-2",
+        "pay-he-hiap-2007-b5-nsl-first-use-3",
+        "pay-he-hiap-2007-b5-nsl-workload-3"
+      ]
     }
   },
   {
@@ -108436,7 +108544,14 @@
       "mode": "not_determined",
       "note": "B3 ↔ B5 Grundvariante Mahd: auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b3-flowers",
+        "pay-he-hiap-2007-b3-same-crop",
+        "pay-he-hiap-2007-b3-mixture",
+        "pay-he-hiap-2007-b5-mowing",
+        "pay-he-hiap-2007-b5-mowing-restricted"
+      ]
     }
   },
   {
@@ -108459,7 +108574,14 @@
       "mode": "not_determined",
       "note": "B3 ↔ B5 Grundvariante Beweidung: auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b3-flowers",
+        "pay-he-hiap-2007-b3-same-crop",
+        "pay-he-hiap-2007-b3-mixture",
+        "pay-he-hiap-2007-b5-grazing",
+        "pay-he-hiap-2007-b5-grazing-restricted"
+      ]
     }
   },
   {
@@ -108482,7 +108604,18 @@
       "mode": "not_determined",
       "note": "B3 ↔ B5 Naturschutzfachliche Sonderleistungen: auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b3-flowers",
+        "pay-he-hiap-2007-b3-same-crop",
+        "pay-he-hiap-2007-b3-mixture",
+        "pay-he-hiap-2007-b5-nsl-first-use-1",
+        "pay-he-hiap-2007-b5-nsl-workload-1",
+        "pay-he-hiap-2007-b5-nsl-first-use-2",
+        "pay-he-hiap-2007-b5-nsl-workload-2",
+        "pay-he-hiap-2007-b5-nsl-first-use-3",
+        "pay-he-hiap-2007-b5-nsl-workload-3"
+      ]
     }
   },
   {
@@ -108552,7 +108685,12 @@
       "mode": "not_determined",
       "note": "B4 ↔ B5 Grundvariante Mahd: auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b4-base",
+        "pay-he-hiap-2007-b5-mowing",
+        "pay-he-hiap-2007-b5-mowing-restricted"
+      ]
     }
   },
   {
@@ -108575,7 +108713,12 @@
       "mode": "not_determined",
       "note": "B4 ↔ B5 Grundvariante Beweidung: auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b4-base",
+        "pay-he-hiap-2007-b5-grazing",
+        "pay-he-hiap-2007-b5-grazing-restricted"
+      ]
     }
   },
   {
@@ -108598,7 +108741,16 @@
       "mode": "not_determined",
       "note": "B4 ↔ B5 Naturschutzfachliche Sonderleistungen: auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b4-base",
+        "pay-he-hiap-2007-b5-nsl-first-use-1",
+        "pay-he-hiap-2007-b5-nsl-workload-1",
+        "pay-he-hiap-2007-b5-nsl-first-use-2",
+        "pay-he-hiap-2007-b5-nsl-workload-2",
+        "pay-he-hiap-2007-b5-nsl-first-use-3",
+        "pay-he-hiap-2007-b5-nsl-workload-3"
+      ]
     }
   },
   {
@@ -108778,19 +108930,23 @@
     "status": "documented",
     "scope": "same_area",
     "edition": "Beihilferichtlinien vom 22.12.2007; Staatsanzeiger 2008; historische HIAP-Fassung einschließlich Anlagen",
-    "description": "Öko-Landbau (HEKUL) ↔ B2 Winterbegrünung: Prämien werden nach Tabelle addiert, soweit alle jeweiligen Fördervoraussetzungen erfüllt sind.",
+    "description": "Öko-Landbau (HEKUL) ↔ B2 Winterbegrünung: Prämien werden nach Tabelle addiert, soweit alle jeweiligen Fördervoraussetzungen erfüllt sind. Bei ökologisch wirtschaftenden Betrieben gilt für B2 ausschließlich der Satz 45 EUR/ha/Jahr nach II.B 2.4; der Satz 70 EUR für sonstige Betriebe gehört nicht zu dieser Kombination.",
     "source_refs": [
       "a-he07-2949eadca21e0c4625",
       "a-he07-89b226c042f7c63869",
       "a-he07-d6aa494a613e093a4a",
       "a-he07-8938e4070777548fb8",
-      "a-he07-4e74082e462adefd89"
+      "a-he07-4e74082e462adefd89",
+      "a-he07-c3aa5f467c3fc379f4"
     ],
     "combination": {
       "mode": "sum",
-      "note": "Öko-Landbau (HEKUL) ↔ B2 Winterbegrünung: Prämien werden nach Tabelle addiert, soweit alle jeweiligen Fördervoraussetzungen erfüllt sind.",
+      "note": "Öko-Landbau (HEKUL) ↔ B2 Winterbegrünung: Prämien werden nach Tabelle addiert, soweit alle jeweiligen Fördervoraussetzungen erfüllt sind. Bei ökologisch wirtschaftenden Betrieben gilt für B2 ausschließlich der Satz 45 EUR/ha/Jahr nach II.B 2.4; der Satz 70 EUR für sonstige Betriebe gehört nicht zu dieser Kombination.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b2-organic"
+      ]
     },
     "target_external": {
       "title": "Öko-Landbau (HEKUL)",
@@ -108818,7 +108974,10 @@
       "mode": "higher_only",
       "note": "Öko-Landbau (HEKUL) ↔ B3 Blühflächen: Kombination möglich, nur höhere Prämie wird gewährt.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b3-flowers"
+      ]
     },
     "target_external": {
       "title": "Öko-Landbau (HEKUL)",
@@ -108847,7 +109006,10 @@
       "mode": "higher_only",
       "note": "Öko-Landbau (HEKUL) ↔ B3 Schonstreifen mit besonderer Einsaat (Tabellenspalte a): Kombination möglich, nur höhere Prämie wird gewährt.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b3-mixture"
+      ]
     },
     "target_external": {
       "title": "Öko-Landbau (HEKUL)",
@@ -108876,7 +109038,10 @@
       "mode": "higher_only",
       "note": "Öko-Landbau (HEKUL) ↔ B3 Schonstreifen mit gleicher Frucht wie Gesamtschlag (Tabellenspalte b): Kombination möglich, nur höhere Prämie wird gewährt.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b3-same-crop"
+      ]
     },
     "target_external": {
       "title": "Öko-Landbau (HEKUL)",
@@ -108932,7 +109097,11 @@
       "mode": "not_determined",
       "note": "Öko-Landbau (HEKUL) ↔ B5 Grundvariante Mahd: B5 kann beantragt werden; die Grundprämie wird erst nach Abschluss der Grundverpflichtungen gewährt. Während der Grundverpflichtung sind nur NSL kumulierbar; keine sofortige Addition der B5-Grundprämie.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b5-mowing",
+        "pay-he-hiap-2007-b5-mowing-restricted"
+      ]
     },
     "target_external": {
       "title": "Öko-Landbau (HEKUL)",
@@ -108960,7 +109129,11 @@
       "mode": "not_determined",
       "note": "Öko-Landbau (HEKUL) ↔ B5 Grundvariante Beweidung: B5 kann beantragt werden; die Grundprämie wird erst nach Abschluss der Grundverpflichtungen gewährt. Während der Grundverpflichtung sind nur NSL kumulierbar; keine sofortige Addition der B5-Grundprämie.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b5-grazing",
+        "pay-he-hiap-2007-b5-grazing-restricted"
+      ]
     },
     "target_external": {
       "title": "Öko-Landbau (HEKUL)",
@@ -108988,7 +109161,15 @@
       "mode": "sum",
       "note": "Öko-Landbau (HEKUL) ↔ B5 Naturschutzfachliche Sonderleistungen: Prämien werden nach Tabelle addiert, soweit alle jeweiligen Fördervoraussetzungen erfüllt sind.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b5-nsl-first-use-1",
+        "pay-he-hiap-2007-b5-nsl-workload-1",
+        "pay-he-hiap-2007-b5-nsl-first-use-2",
+        "pay-he-hiap-2007-b5-nsl-workload-2",
+        "pay-he-hiap-2007-b5-nsl-first-use-3",
+        "pay-he-hiap-2007-b5-nsl-workload-3"
+      ]
     },
     "target_external": {
       "title": "Öko-Landbau (HEKUL)",
@@ -109089,17 +109270,18 @@
     "status": "documented",
     "scope": "same_area",
     "edition": "Beihilferichtlinien vom 22.12.2007; Staatsanzeiger 2008; historische HIAP-Fassung einschließlich Anlagen",
-    "description": "Grünlandextensivierung (HEKUL) ↔ B2 Winterbegrünung: auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
+    "description": "Grünlandextensivierung (HEKUL) ↔ B2 Winterbegrünung: auf derselben Fläche nach Anlage 7 nicht kombinierbar. Offene Bezugsfläche: II.A 1.6.2 f) 2. auf S.13 nennt eine uneingeschränkte Kombination von HEKUL-Grünlandextensivierung mit B2, B3, B4, B6 und B7, ohne im abschließenden Satz Betrieb und Fläche ausdrücklich zu unterscheiden. Diese Matrixzelle auf S.40 schließt die Kombination auf derselben Fläche aus. Aus dem Haupttext wird weder eine flächenbezogene Freigabe noch aus der Matrix ein Ausschluss auf Betriebsebene abgeleitet.",
     "source_refs": [
       "a-he07-2949eadca21e0c4625",
       "a-he07-076140253fd31bd6c0",
       "a-he07-d6aa494a613e093a4a",
       "a-he07-f5f5b01c39f5328fca",
-      "a-he07-4e74082e462adefd89"
+      "a-he07-4e74082e462adefd89",
+      "a-he-hiap07-hiap-combination-framework-1-p13"
     ],
     "combination": {
       "mode": "not_determined",
-      "note": "Grünlandextensivierung (HEKUL) ↔ B2 Winterbegrünung: auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
+      "note": "Grünlandextensivierung (HEKUL) ↔ B2 Winterbegrünung: auf derselben Fläche nach Anlage 7 nicht kombinierbar. Offene Bezugsfläche: II.A 1.6.2 f) 2. auf S.13 nennt eine uneingeschränkte Kombination von HEKUL-Grünlandextensivierung mit B2, B3, B4, B6 und B7, ohne im abschließenden Satz Betrieb und Fläche ausdrücklich zu unterscheiden. Diese Matrixzelle auf S.40 schließt die Kombination auf derselben Fläche aus. Aus dem Haupttext wird weder eine flächenbezogene Freigabe noch aus der Matrix ein Ausschluss auf Betriebsebene abgeleitet.",
       "unit": "EUR/ha",
       "period": "year"
     },
@@ -109107,7 +109289,8 @@
       "title": "Grünlandextensivierung (HEKUL)",
       "program": "Agrarumweltmaßnahmen 2000–2006",
       "edition": "In Anlage 7 der HIAP-Richtlinie historisch referenzierte Verpflichtung"
-    }
+    },
+    "conflict_group": "he-hiap07-hekul-grass-maintext-matrix-scope"
   },
   {
     "id": "rel-he-hiap07-gr-nlandextensivierung-hekul--b3-flowers",
@@ -109117,25 +109300,30 @@
     "status": "documented",
     "scope": "same_area",
     "edition": "Beihilferichtlinien vom 22.12.2007; Staatsanzeiger 2008; historische HIAP-Fassung einschließlich Anlagen",
-    "description": "Grünlandextensivierung (HEKUL) ↔ B3 Blühflächen: auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
+    "description": "Grünlandextensivierung (HEKUL) ↔ B3 Blühflächen: auf derselben Fläche nach Anlage 7 nicht kombinierbar. Offene Bezugsfläche: II.A 1.6.2 f) 2. auf S.13 nennt eine uneingeschränkte Kombination von HEKUL-Grünlandextensivierung mit B2, B3, B4, B6 und B7, ohne im abschließenden Satz Betrieb und Fläche ausdrücklich zu unterscheiden. Diese Matrixzelle auf S.40 schließt die Kombination auf derselben Fläche aus. Aus dem Haupttext wird weder eine flächenbezogene Freigabe noch aus der Matrix ein Ausschluss auf Betriebsebene abgeleitet.",
     "source_refs": [
       "a-he07-2949eadca21e0c4625",
       "a-he07-076140253fd31bd6c0",
       "a-he07-693e501dfe7c230ccf",
       "a-he07-1414b1a039fbaebd07",
-      "a-he07-4e74082e462adefd89"
+      "a-he07-4e74082e462adefd89",
+      "a-he-hiap07-hiap-combination-framework-1-p13"
     ],
     "combination": {
       "mode": "not_determined",
-      "note": "Grünlandextensivierung (HEKUL) ↔ B3 Blühflächen: auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
+      "note": "Grünlandextensivierung (HEKUL) ↔ B3 Blühflächen: auf derselben Fläche nach Anlage 7 nicht kombinierbar. Offene Bezugsfläche: II.A 1.6.2 f) 2. auf S.13 nennt eine uneingeschränkte Kombination von HEKUL-Grünlandextensivierung mit B2, B3, B4, B6 und B7, ohne im abschließenden Satz Betrieb und Fläche ausdrücklich zu unterscheiden. Diese Matrixzelle auf S.40 schließt die Kombination auf derselben Fläche aus. Aus dem Haupttext wird weder eine flächenbezogene Freigabe noch aus der Matrix ein Ausschluss auf Betriebsebene abgeleitet.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b3-flowers"
+      ]
     },
     "target_external": {
       "title": "Grünlandextensivierung (HEKUL)",
       "program": "Agrarumweltmaßnahmen 2000–2006",
       "edition": "In Anlage 7 der HIAP-Richtlinie historisch referenzierte Verpflichtung"
-    }
+    },
+    "conflict_group": "he-hiap07-hekul-grass-maintext-matrix-scope"
   },
   {
     "id": "rel-he-hiap07-gr-nlandextensivierung-hekul--b3-special",
@@ -109145,26 +109333,31 @@
     "status": "documented",
     "scope": "same_area",
     "edition": "Beihilferichtlinien vom 22.12.2007; Staatsanzeiger 2008; historische HIAP-Fassung einschließlich Anlagen",
-    "description": "Grünlandextensivierung (HEKUL) ↔ B3 Schonstreifen mit besonderer Einsaat (Tabellenspalte a): auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
+    "description": "Grünlandextensivierung (HEKUL) ↔ B3 Schonstreifen mit besonderer Einsaat (Tabellenspalte a): auf derselben Fläche nach Anlage 7 nicht kombinierbar. Offene Bezugsfläche: II.A 1.6.2 f) 2. auf S.13 nennt eine uneingeschränkte Kombination von HEKUL-Grünlandextensivierung mit B2, B3, B4, B6 und B7, ohne im abschließenden Satz Betrieb und Fläche ausdrücklich zu unterscheiden. Diese Matrixzelle auf S.40 schließt die Kombination auf derselben Fläche aus. Aus dem Haupttext wird weder eine flächenbezogene Freigabe noch aus der Matrix ein Ausschluss auf Betriebsebene abgeleitet.",
     "source_refs": [
       "a-he07-2949eadca21e0c4625",
       "a-he07-076140253fd31bd6c0",
       "a-he07-e371733ee036684292",
       "a-he07-18e1b703062d04fdd5",
       "a-he07-df070303db2cfc8f6c",
-      "a-he07-4e74082e462adefd89"
+      "a-he07-4e74082e462adefd89",
+      "a-he-hiap07-hiap-combination-framework-1-p13"
     ],
     "combination": {
       "mode": "not_determined",
-      "note": "Grünlandextensivierung (HEKUL) ↔ B3 Schonstreifen mit besonderer Einsaat (Tabellenspalte a): auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
+      "note": "Grünlandextensivierung (HEKUL) ↔ B3 Schonstreifen mit besonderer Einsaat (Tabellenspalte a): auf derselben Fläche nach Anlage 7 nicht kombinierbar. Offene Bezugsfläche: II.A 1.6.2 f) 2. auf S.13 nennt eine uneingeschränkte Kombination von HEKUL-Grünlandextensivierung mit B2, B3, B4, B6 und B7, ohne im abschließenden Satz Betrieb und Fläche ausdrücklich zu unterscheiden. Diese Matrixzelle auf S.40 schließt die Kombination auf derselben Fläche aus. Aus dem Haupttext wird weder eine flächenbezogene Freigabe noch aus der Matrix ein Ausschluss auf Betriebsebene abgeleitet.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b3-mixture"
+      ]
     },
     "target_external": {
       "title": "Grünlandextensivierung (HEKUL)",
       "program": "Agrarumweltmaßnahmen 2000–2006",
       "edition": "In Anlage 7 der HIAP-Richtlinie historisch referenzierte Verpflichtung"
-    }
+    },
+    "conflict_group": "he-hiap07-hekul-grass-maintext-matrix-scope"
   },
   {
     "id": "rel-he-hiap07-gr-nlandextensivierung-hekul--b3-same",
@@ -109174,26 +109367,31 @@
     "status": "documented",
     "scope": "same_area",
     "edition": "Beihilferichtlinien vom 22.12.2007; Staatsanzeiger 2008; historische HIAP-Fassung einschließlich Anlagen",
-    "description": "Grünlandextensivierung (HEKUL) ↔ B3 Schonstreifen mit gleicher Frucht wie Gesamtschlag (Tabellenspalte b): auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
+    "description": "Grünlandextensivierung (HEKUL) ↔ B3 Schonstreifen mit gleicher Frucht wie Gesamtschlag (Tabellenspalte b): auf derselben Fläche nach Anlage 7 nicht kombinierbar. Offene Bezugsfläche: II.A 1.6.2 f) 2. auf S.13 nennt eine uneingeschränkte Kombination von HEKUL-Grünlandextensivierung mit B2, B3, B4, B6 und B7, ohne im abschließenden Satz Betrieb und Fläche ausdrücklich zu unterscheiden. Diese Matrixzelle auf S.40 schließt die Kombination auf derselben Fläche aus. Aus dem Haupttext wird weder eine flächenbezogene Freigabe noch aus der Matrix ein Ausschluss auf Betriebsebene abgeleitet.",
     "source_refs": [
       "a-he07-2949eadca21e0c4625",
       "a-he07-076140253fd31bd6c0",
       "a-he07-e371733ee036684292",
       "a-he07-630500ff631ef59018",
       "a-he07-5c42e3cac1bc743049",
-      "a-he07-4e74082e462adefd89"
+      "a-he07-4e74082e462adefd89",
+      "a-he-hiap07-hiap-combination-framework-1-p13"
     ],
     "combination": {
       "mode": "not_determined",
-      "note": "Grünlandextensivierung (HEKUL) ↔ B3 Schonstreifen mit gleicher Frucht wie Gesamtschlag (Tabellenspalte b): auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
+      "note": "Grünlandextensivierung (HEKUL) ↔ B3 Schonstreifen mit gleicher Frucht wie Gesamtschlag (Tabellenspalte b): auf derselben Fläche nach Anlage 7 nicht kombinierbar. Offene Bezugsfläche: II.A 1.6.2 f) 2. auf S.13 nennt eine uneingeschränkte Kombination von HEKUL-Grünlandextensivierung mit B2, B3, B4, B6 und B7, ohne im abschließenden Satz Betrieb und Fläche ausdrücklich zu unterscheiden. Diese Matrixzelle auf S.40 schließt die Kombination auf derselben Fläche aus. Aus dem Haupttext wird weder eine flächenbezogene Freigabe noch aus der Matrix ein Ausschluss auf Betriebsebene abgeleitet.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b3-same-crop"
+      ]
     },
     "target_external": {
       "title": "Grünlandextensivierung (HEKUL)",
       "program": "Agrarumweltmaßnahmen 2000–2006",
       "edition": "In Anlage 7 der HIAP-Richtlinie historisch referenzierte Verpflichtung"
-    }
+    },
+    "conflict_group": "he-hiap07-hekul-grass-maintext-matrix-scope"
   },
   {
     "id": "rel-he-hiap07-gr-nlandextensivierung-hekul--b4",
@@ -109203,17 +109401,18 @@
     "status": "documented",
     "scope": "same_area",
     "edition": "Beihilferichtlinien vom 22.12.2007; Staatsanzeiger 2008; historische HIAP-Fassung einschließlich Anlagen",
-    "description": "Grünlandextensivierung (HEKUL) ↔ B4 Pheromoneinsatz: auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
+    "description": "Grünlandextensivierung (HEKUL) ↔ B4 Pheromoneinsatz: auf derselben Fläche nach Anlage 7 nicht kombinierbar. Offene Bezugsfläche: II.A 1.6.2 f) 2. auf S.13 nennt eine uneingeschränkte Kombination von HEKUL-Grünlandextensivierung mit B2, B3, B4, B6 und B7, ohne im abschließenden Satz Betrieb und Fläche ausdrücklich zu unterscheiden. Diese Matrixzelle auf S.40 schließt die Kombination auf derselben Fläche aus. Aus dem Haupttext wird weder eine flächenbezogene Freigabe noch aus der Matrix ein Ausschluss auf Betriebsebene abgeleitet.",
     "source_refs": [
       "a-he07-2949eadca21e0c4625",
       "a-he07-076140253fd31bd6c0",
       "a-he07-08c6bb2b554903f4b2",
       "a-he07-b39ba58833e06bf9d3",
-      "a-he07-4e74082e462adefd89"
+      "a-he07-4e74082e462adefd89",
+      "a-he-hiap07-hiap-combination-framework-1-p13"
     ],
     "combination": {
       "mode": "not_determined",
-      "note": "Grünlandextensivierung (HEKUL) ↔ B4 Pheromoneinsatz: auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
+      "note": "Grünlandextensivierung (HEKUL) ↔ B4 Pheromoneinsatz: auf derselben Fläche nach Anlage 7 nicht kombinierbar. Offene Bezugsfläche: II.A 1.6.2 f) 2. auf S.13 nennt eine uneingeschränkte Kombination von HEKUL-Grünlandextensivierung mit B2, B3, B4, B6 und B7, ohne im abschließenden Satz Betrieb und Fläche ausdrücklich zu unterscheiden. Diese Matrixzelle auf S.40 schließt die Kombination auf derselben Fläche aus. Aus dem Haupttext wird weder eine flächenbezogene Freigabe noch aus der Matrix ein Ausschluss auf Betriebsebene abgeleitet.",
       "unit": "EUR/ha",
       "period": "year"
     },
@@ -109221,7 +109420,8 @@
       "title": "Grünlandextensivierung (HEKUL)",
       "program": "Agrarumweltmaßnahmen 2000–2006",
       "edition": "In Anlage 7 der HIAP-Richtlinie historisch referenzierte Verpflichtung"
-    }
+    },
+    "conflict_group": "he-hiap07-hekul-grass-maintext-matrix-scope"
   },
   {
     "id": "rel-he-hiap07-gr-nlandextensivierung-hekul--b5-mow",
@@ -109243,7 +109443,11 @@
       "mode": "not_determined",
       "note": "Grünlandextensivierung (HEKUL) ↔ B5 Grundvariante Mahd: B5 kann beantragt werden; die Grundprämie wird erst nach Abschluss der Grundverpflichtungen gewährt. Während der Grundverpflichtung sind nur NSL kumulierbar; keine sofortige Addition der B5-Grundprämie.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b5-mowing",
+        "pay-he-hiap-2007-b5-mowing-restricted"
+      ]
     },
     "target_external": {
       "title": "Grünlandextensivierung (HEKUL)",
@@ -109271,7 +109475,11 @@
       "mode": "not_determined",
       "note": "Grünlandextensivierung (HEKUL) ↔ B5 Grundvariante Beweidung: B5 kann beantragt werden; die Grundprämie wird erst nach Abschluss der Grundverpflichtungen gewährt. Während der Grundverpflichtung sind nur NSL kumulierbar; keine sofortige Addition der B5-Grundprämie.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b5-grazing",
+        "pay-he-hiap-2007-b5-grazing-restricted"
+      ]
     },
     "target_external": {
       "title": "Grünlandextensivierung (HEKUL)",
@@ -109299,7 +109507,15 @@
       "mode": "sum",
       "note": "Grünlandextensivierung (HEKUL) ↔ B5 Naturschutzfachliche Sonderleistungen: Prämien werden nach Tabelle addiert, soweit alle jeweiligen Fördervoraussetzungen erfüllt sind.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b5-nsl-first-use-1",
+        "pay-he-hiap-2007-b5-nsl-workload-1",
+        "pay-he-hiap-2007-b5-nsl-first-use-2",
+        "pay-he-hiap-2007-b5-nsl-workload-2",
+        "pay-he-hiap-2007-b5-nsl-first-use-3",
+        "pay-he-hiap-2007-b5-nsl-workload-3"
+      ]
     },
     "target_external": {
       "title": "Grünlandextensivierung (HEKUL)",
@@ -109344,17 +109560,18 @@
     "status": "documented",
     "scope": "same_area",
     "edition": "Beihilferichtlinien vom 22.12.2007; Staatsanzeiger 2008; historische HIAP-Fassung einschließlich Anlagen",
-    "description": "Grünlandextensivierung (HEKUL) ↔ B7 Weinbau in Steillagen: auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
+    "description": "Grünlandextensivierung (HEKUL) ↔ B7 Weinbau in Steillagen: auf derselben Fläche nach Anlage 7 nicht kombinierbar. Offene Bezugsfläche: II.A 1.6.2 f) 2. auf S.13 nennt eine uneingeschränkte Kombination von HEKUL-Grünlandextensivierung mit B2, B3, B4, B6 und B7, ohne im abschließenden Satz Betrieb und Fläche ausdrücklich zu unterscheiden. Diese Matrixzelle auf S.40 schließt die Kombination auf derselben Fläche aus. Aus dem Haupttext wird weder eine flächenbezogene Freigabe noch aus der Matrix ein Ausschluss auf Betriebsebene abgeleitet.",
     "source_refs": [
       "a-he07-2949eadca21e0c4625",
       "a-he07-076140253fd31bd6c0",
       "a-he07-7ade8a33117bf8a773",
       "a-he07-d5092aac8860d68559",
-      "a-he07-4e74082e462adefd89"
+      "a-he07-4e74082e462adefd89",
+      "a-he-hiap07-hiap-combination-framework-1-p13"
     ],
     "combination": {
       "mode": "not_determined",
-      "note": "Grünlandextensivierung (HEKUL) ↔ B7 Weinbau in Steillagen: auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
+      "note": "Grünlandextensivierung (HEKUL) ↔ B7 Weinbau in Steillagen: auf derselben Fläche nach Anlage 7 nicht kombinierbar. Offene Bezugsfläche: II.A 1.6.2 f) 2. auf S.13 nennt eine uneingeschränkte Kombination von HEKUL-Grünlandextensivierung mit B2, B3, B4, B6 und B7, ohne im abschließenden Satz Betrieb und Fläche ausdrücklich zu unterscheiden. Diese Matrixzelle auf S.40 schließt die Kombination auf derselben Fläche aus. Aus dem Haupttext wird weder eine flächenbezogene Freigabe noch aus der Matrix ein Ausschluss auf Betriebsebene abgeleitet.",
       "unit": "EUR/ha",
       "period": "year"
     },
@@ -109362,7 +109579,8 @@
       "title": "Grünlandextensivierung (HEKUL)",
       "program": "Agrarumweltmaßnahmen 2000–2006",
       "edition": "In Anlage 7 der HIAP-Richtlinie historisch referenzierte Verpflichtung"
-    }
+    },
+    "conflict_group": "he-hiap07-hekul-grass-maintext-matrix-scope"
   },
   {
     "id": "rel-he-hiap07-mulch-direktsaat-und-mulchpflanzverfahren-hekul--b1",
@@ -109440,7 +109658,10 @@
       "mode": "not_determined",
       "note": "Mulch-, Direktsaat- und Mulchpflanzverfahren (HEKUL) ↔ B3 Blühflächen: auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b3-flowers"
+      ]
     },
     "target_external": {
       "title": "Mulch-, Direktsaat- und Mulchpflanzverfahren (HEKUL)",
@@ -109469,7 +109690,10 @@
       "mode": "not_determined",
       "note": "Mulch-, Direktsaat- und Mulchpflanzverfahren (HEKUL) ↔ B3 Schonstreifen mit besonderer Einsaat (Tabellenspalte a): auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b3-mixture"
+      ]
     },
     "target_external": {
       "title": "Mulch-, Direktsaat- und Mulchpflanzverfahren (HEKUL)",
@@ -109498,7 +109722,10 @@
       "mode": "not_determined",
       "note": "Mulch-, Direktsaat- und Mulchpflanzverfahren (HEKUL) ↔ B3 Schonstreifen mit gleicher Frucht wie Gesamtschlag (Tabellenspalte b): auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b3-same-crop"
+      ]
     },
     "target_external": {
       "title": "Mulch-, Direktsaat- und Mulchpflanzverfahren (HEKUL)",
@@ -109554,7 +109781,11 @@
       "mode": "not_determined",
       "note": "Mulch-, Direktsaat- und Mulchpflanzverfahren (HEKUL) ↔ B5 Grundvariante Mahd: auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b5-mowing",
+        "pay-he-hiap-2007-b5-mowing-restricted"
+      ]
     },
     "target_external": {
       "title": "Mulch-, Direktsaat- und Mulchpflanzverfahren (HEKUL)",
@@ -109582,7 +109813,11 @@
       "mode": "not_determined",
       "note": "Mulch-, Direktsaat- und Mulchpflanzverfahren (HEKUL) ↔ B5 Grundvariante Beweidung: auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b5-grazing",
+        "pay-he-hiap-2007-b5-grazing-restricted"
+      ]
     },
     "target_external": {
       "title": "Mulch-, Direktsaat- und Mulchpflanzverfahren (HEKUL)",
@@ -109610,7 +109845,15 @@
       "mode": "not_determined",
       "note": "Mulch-, Direktsaat- und Mulchpflanzverfahren (HEKUL) ↔ B5 Naturschutzfachliche Sonderleistungen: auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b5-nsl-first-use-1",
+        "pay-he-hiap-2007-b5-nsl-workload-1",
+        "pay-he-hiap-2007-b5-nsl-first-use-2",
+        "pay-he-hiap-2007-b5-nsl-workload-2",
+        "pay-he-hiap-2007-b5-nsl-first-use-3",
+        "pay-he-hiap-2007-b5-nsl-workload-3"
+      ]
     },
     "target_external": {
       "title": "Mulch-, Direktsaat- und Mulchpflanzverfahren (HEKUL)",
@@ -109751,7 +109994,10 @@
       "mode": "not_determined",
       "note": "Zwischenfruchtanbau (HEKUL) ↔ B3 Blühflächen: auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b3-flowers"
+      ]
     },
     "target_external": {
       "title": "Zwischenfruchtanbau (HEKUL)",
@@ -109780,7 +110026,10 @@
       "mode": "higher_only",
       "note": "Zwischenfruchtanbau (HEKUL) ↔ B3 Schonstreifen mit besonderer Einsaat (Tabellenspalte a): Kombination möglich, nur höhere Prämie wird gewährt.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b3-mixture"
+      ]
     },
     "target_external": {
       "title": "Zwischenfruchtanbau (HEKUL)",
@@ -109809,7 +110058,10 @@
       "mode": "not_determined",
       "note": "Zwischenfruchtanbau (HEKUL) ↔ B3 Schonstreifen mit gleicher Frucht wie Gesamtschlag (Tabellenspalte b): auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b3-same-crop"
+      ]
     },
     "target_external": {
       "title": "Zwischenfruchtanbau (HEKUL)",
@@ -109865,7 +110117,11 @@
       "mode": "not_determined",
       "note": "Zwischenfruchtanbau (HEKUL) ↔ B5 Grundvariante Mahd: auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b5-mowing",
+        "pay-he-hiap-2007-b5-mowing-restricted"
+      ]
     },
     "target_external": {
       "title": "Zwischenfruchtanbau (HEKUL)",
@@ -109893,7 +110149,11 @@
       "mode": "not_determined",
       "note": "Zwischenfruchtanbau (HEKUL) ↔ B5 Grundvariante Beweidung: auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b5-grazing",
+        "pay-he-hiap-2007-b5-grazing-restricted"
+      ]
     },
     "target_external": {
       "title": "Zwischenfruchtanbau (HEKUL)",
@@ -109921,7 +110181,15 @@
       "mode": "not_determined",
       "note": "Zwischenfruchtanbau (HEKUL) ↔ B5 Naturschutzfachliche Sonderleistungen: auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b5-nsl-first-use-1",
+        "pay-he-hiap-2007-b5-nsl-workload-1",
+        "pay-he-hiap-2007-b5-nsl-first-use-2",
+        "pay-he-hiap-2007-b5-nsl-workload-2",
+        "pay-he-hiap-2007-b5-nsl-first-use-3",
+        "pay-he-hiap-2007-b5-nsl-workload-3"
+      ]
     },
     "target_external": {
       "title": "Zwischenfruchtanbau (HEKUL)",
@@ -109994,17 +110262,18 @@
     "status": "documented",
     "scope": "same_area",
     "edition": "Beihilferichtlinien vom 22.12.2007; Staatsanzeiger 2008; historische HIAP-Fassung einschließlich Anlagen",
-    "description": "Grünlandförderung (HELP) ↔ B1 Ökologischer Landbau: Kombination möglich, nur höhere Prämie wird gewährt.",
+    "description": "Grünlandförderung (HELP) ↔ B1 Ökologischer Landbau: Kombination möglich, nur höhere Prämie wird gewährt. Quellenabweichung: II.A 1.6.2 e) auf S.13 erlaubt die Kombination auf einem Betrieb, bestimmt für bereits nach HELP verpflichtete Flächen jedoch ausschließlich Beihilfen gemäß HELP. Die Matrix auf S.40 bezeichnet ausdrücklich dieselbe Fläche und nennt hier die höhere Prämie (+). Beide Aussagen bleiben erhalten; diese Matrixregel klärt den Widerspruch zur ausschließlichen HELP-Zahlung nicht.",
     "source_refs": [
       "a-he07-2949eadca21e0c4625",
       "a-he07-dea07d5c309614eb6f",
       "a-he07-a600a848d0c2335a91",
       "a-he07-c347bfeed26a4fe303",
-      "a-he07-4e74082e462adefd89"
+      "a-he07-4e74082e462adefd89",
+      "a-he-hiap07-hiap-combination-framework-1-p13"
     ],
     "combination": {
       "mode": "higher_only",
-      "note": "Grünlandförderung (HELP) ↔ B1 Ökologischer Landbau: Kombination möglich, nur höhere Prämie wird gewährt.",
+      "note": "Grünlandförderung (HELP) ↔ B1 Ökologischer Landbau: Kombination möglich, nur höhere Prämie wird gewährt. Quellenabweichung: II.A 1.6.2 e) auf S.13 erlaubt die Kombination auf einem Betrieb, bestimmt für bereits nach HELP verpflichtete Flächen jedoch ausschließlich Beihilfen gemäß HELP. Die Matrix auf S.40 bezeichnet ausdrücklich dieselbe Fläche und nennt hier die höhere Prämie (+). Beide Aussagen bleiben erhalten; diese Matrixregel klärt den Widerspruch zur ausschließlichen HELP-Zahlung nicht.",
       "unit": "EUR/ha",
       "period": "year"
     },
@@ -110012,7 +110281,8 @@
       "title": "Grünlandförderung (HELP)",
       "program": "Agrarumweltmaßnahmen 2000–2006",
       "edition": "In Anlage 7 der HIAP-Richtlinie historisch referenzierte Verpflichtung"
-    }
+    },
+    "conflict_group": "he-hiap07-help-maintext-matrix-payment"
   },
   {
     "id": "rel-he-hiap07-gr-nlandf-rderung-help--b2",
@@ -110062,7 +110332,10 @@
       "mode": "not_determined",
       "note": "Grünlandförderung (HELP) ↔ B3 Blühflächen: auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b3-flowers"
+      ]
     },
     "target_external": {
       "title": "Grünlandförderung (HELP)",
@@ -110091,7 +110364,10 @@
       "mode": "not_determined",
       "note": "Grünlandförderung (HELP) ↔ B3 Schonstreifen mit besonderer Einsaat (Tabellenspalte a): auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b3-mixture"
+      ]
     },
     "target_external": {
       "title": "Grünlandförderung (HELP)",
@@ -110120,7 +110396,10 @@
       "mode": "not_determined",
       "note": "Grünlandförderung (HELP) ↔ B3 Schonstreifen mit gleicher Frucht wie Gesamtschlag (Tabellenspalte b): auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b3-same-crop"
+      ]
     },
     "target_external": {
       "title": "Grünlandförderung (HELP)",
@@ -110176,7 +110455,11 @@
       "mode": "not_determined",
       "note": "Grünlandförderung (HELP) ↔ B5 Grundvariante Mahd: auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b5-mowing",
+        "pay-he-hiap-2007-b5-mowing-restricted"
+      ]
     },
     "target_external": {
       "title": "Grünlandförderung (HELP)",
@@ -110204,7 +110487,11 @@
       "mode": "not_determined",
       "note": "Grünlandförderung (HELP) ↔ B5 Grundvariante Beweidung: auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b5-grazing",
+        "pay-he-hiap-2007-b5-grazing-restricted"
+      ]
     },
     "target_external": {
       "title": "Grünlandförderung (HELP)",
@@ -110232,7 +110519,15 @@
       "mode": "not_determined",
       "note": "Grünlandförderung (HELP) ↔ B5 Naturschutzfachliche Sonderleistungen: auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b5-nsl-first-use-1",
+        "pay-he-hiap-2007-b5-nsl-workload-1",
+        "pay-he-hiap-2007-b5-nsl-first-use-2",
+        "pay-he-hiap-2007-b5-nsl-workload-2",
+        "pay-he-hiap-2007-b5-nsl-first-use-3",
+        "pay-he-hiap-2007-b5-nsl-workload-3"
+      ]
     },
     "target_external": {
       "title": "Grünlandförderung (HELP)",
@@ -110248,18 +110543,19 @@
     "status": "documented",
     "scope": "same_area",
     "edition": "Beihilferichtlinien vom 22.12.2007; Staatsanzeiger 2008; historische HIAP-Fassung einschließlich Anlagen",
-    "description": "Grünlandförderung (HELP) ↔ B6 Besondere Lebensräume und Habitate: Prämien werden nach Tabelle addiert, soweit alle jeweiligen Fördervoraussetzungen erfüllt sind. Bei B6 muss die kalkulierte Leistung über die Leistung der anderen Maßnahme hinausgehen; Doppelförderung ausgeschlossen.",
+    "description": "Grünlandförderung (HELP) ↔ B6 Besondere Lebensräume und Habitate: Prämien werden nach Tabelle addiert, soweit alle jeweiligen Fördervoraussetzungen erfüllt sind. Bei B6 muss die kalkulierte Leistung über die Leistung der anderen Maßnahme hinausgehen; Doppelförderung ausgeschlossen. Quellenabweichung: II.A 1.6.2 e) auf S.13 erlaubt die Kombination auf einem Betrieb, bestimmt für bereits nach HELP verpflichtete Flächen jedoch ausschließlich Beihilfen gemäß HELP. Die Matrix auf S.40 bezeichnet ausdrücklich dieselbe Fläche und nennt hier addierte Prämien (++). Beide Aussagen bleiben erhalten; diese Matrixregel klärt den Widerspruch zur ausschließlichen HELP-Zahlung nicht.",
     "source_refs": [
       "a-he07-2949eadca21e0c4625",
       "a-he07-dea07d5c309614eb6f",
       "a-he07-a2a376e7f38e7ec99e",
       "a-he07-3698b841fdcbc77fe1",
       "a-he07-4e74082e462adefd89",
-      "a-he07-2110799e9febb6138a"
+      "a-he07-2110799e9febb6138a",
+      "a-he-hiap07-hiap-combination-framework-1-p13"
     ],
     "combination": {
       "mode": "sum",
-      "note": "Grünlandförderung (HELP) ↔ B6 Besondere Lebensräume und Habitate: Prämien werden nach Tabelle addiert, soweit alle jeweiligen Fördervoraussetzungen erfüllt sind. Bei B6 muss die kalkulierte Leistung über die Leistung der anderen Maßnahme hinausgehen; Doppelförderung ausgeschlossen.",
+      "note": "Grünlandförderung (HELP) ↔ B6 Besondere Lebensräume und Habitate: Prämien werden nach Tabelle addiert, soweit alle jeweiligen Fördervoraussetzungen erfüllt sind. Bei B6 muss die kalkulierte Leistung über die Leistung der anderen Maßnahme hinausgehen; Doppelförderung ausgeschlossen. Quellenabweichung: II.A 1.6.2 e) auf S.13 erlaubt die Kombination auf einem Betrieb, bestimmt für bereits nach HELP verpflichtete Flächen jedoch ausschließlich Beihilfen gemäß HELP. Die Matrix auf S.40 bezeichnet ausdrücklich dieselbe Fläche und nennt hier addierte Prämien (++). Beide Aussagen bleiben erhalten; diese Matrixregel klärt den Widerspruch zur ausschließlichen HELP-Zahlung nicht.",
       "unit": "EUR/ha",
       "period": "year"
     },
@@ -110267,7 +110563,8 @@
       "title": "Grünlandförderung (HELP)",
       "program": "Agrarumweltmaßnahmen 2000–2006",
       "edition": "In Anlage 7 der HIAP-Richtlinie historisch referenzierte Verpflichtung"
-    }
+    },
+    "conflict_group": "he-hiap07-help-maintext-matrix-payment"
   },
   {
     "id": "rel-he-hiap07-gr-nlandf-rderung-help--b7",
@@ -110305,17 +110602,18 @@
     "status": "documented",
     "scope": "same_area",
     "edition": "Beihilferichtlinien vom 22.12.2007; Staatsanzeiger 2008; historische HIAP-Fassung einschließlich Anlagen",
-    "description": "Ackerrandstreifen (HELP) ↔ B1 Ökologischer Landbau: Kombination möglich, nur höhere Prämie wird gewährt.",
+    "description": "Ackerrandstreifen (HELP) ↔ B1 Ökologischer Landbau: Kombination möglich, nur höhere Prämie wird gewährt. Quellenabweichung: II.A 1.6.2 e) auf S.13 erlaubt die Kombination auf einem Betrieb, bestimmt für bereits nach HELP verpflichtete Flächen jedoch ausschließlich Beihilfen gemäß HELP. Die Matrix auf S.40 bezeichnet ausdrücklich dieselbe Fläche und nennt hier die höhere Prämie (+). Beide Aussagen bleiben erhalten; diese Matrixregel klärt den Widerspruch zur ausschließlichen HELP-Zahlung nicht.",
     "source_refs": [
       "a-he07-2949eadca21e0c4625",
       "a-he07-6b74b90d2ab44029c7",
       "a-he07-a600a848d0c2335a91",
       "a-he07-3380bb1b1451dcbb61",
-      "a-he07-4e74082e462adefd89"
+      "a-he07-4e74082e462adefd89",
+      "a-he-hiap07-hiap-combination-framework-1-p13"
     ],
     "combination": {
       "mode": "higher_only",
-      "note": "Ackerrandstreifen (HELP) ↔ B1 Ökologischer Landbau: Kombination möglich, nur höhere Prämie wird gewährt.",
+      "note": "Ackerrandstreifen (HELP) ↔ B1 Ökologischer Landbau: Kombination möglich, nur höhere Prämie wird gewährt. Quellenabweichung: II.A 1.6.2 e) auf S.13 erlaubt die Kombination auf einem Betrieb, bestimmt für bereits nach HELP verpflichtete Flächen jedoch ausschließlich Beihilfen gemäß HELP. Die Matrix auf S.40 bezeichnet ausdrücklich dieselbe Fläche und nennt hier die höhere Prämie (+). Beide Aussagen bleiben erhalten; diese Matrixregel klärt den Widerspruch zur ausschließlichen HELP-Zahlung nicht.",
       "unit": "EUR/ha",
       "period": "year"
     },
@@ -110323,7 +110621,8 @@
       "title": "Ackerrandstreifen (HELP)",
       "program": "Agrarumweltmaßnahmen 2000–2006",
       "edition": "In Anlage 7 der HIAP-Richtlinie historisch referenzierte Verpflichtung"
-    }
+    },
+    "conflict_group": "he-hiap07-help-maintext-matrix-payment"
   },
   {
     "id": "rel-he-hiap07-ackerrandstreifen-help--b2",
@@ -110373,7 +110672,10 @@
       "mode": "not_determined",
       "note": "Ackerrandstreifen (HELP) ↔ B3 Blühflächen: auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b3-flowers"
+      ]
     },
     "target_external": {
       "title": "Ackerrandstreifen (HELP)",
@@ -110402,7 +110704,10 @@
       "mode": "not_determined",
       "note": "Ackerrandstreifen (HELP) ↔ B3 Schonstreifen mit besonderer Einsaat (Tabellenspalte a): auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b3-mixture"
+      ]
     },
     "target_external": {
       "title": "Ackerrandstreifen (HELP)",
@@ -110431,7 +110736,10 @@
       "mode": "not_determined",
       "note": "Ackerrandstreifen (HELP) ↔ B3 Schonstreifen mit gleicher Frucht wie Gesamtschlag (Tabellenspalte b): auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b3-same-crop"
+      ]
     },
     "target_external": {
       "title": "Ackerrandstreifen (HELP)",
@@ -110487,7 +110795,11 @@
       "mode": "not_determined",
       "note": "Ackerrandstreifen (HELP) ↔ B5 Grundvariante Mahd: auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b5-mowing",
+        "pay-he-hiap-2007-b5-mowing-restricted"
+      ]
     },
     "target_external": {
       "title": "Ackerrandstreifen (HELP)",
@@ -110515,7 +110827,11 @@
       "mode": "not_determined",
       "note": "Ackerrandstreifen (HELP) ↔ B5 Grundvariante Beweidung: auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b5-grazing",
+        "pay-he-hiap-2007-b5-grazing-restricted"
+      ]
     },
     "target_external": {
       "title": "Ackerrandstreifen (HELP)",
@@ -110543,7 +110859,15 @@
       "mode": "not_determined",
       "note": "Ackerrandstreifen (HELP) ↔ B5 Naturschutzfachliche Sonderleistungen: auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b5-nsl-first-use-1",
+        "pay-he-hiap-2007-b5-nsl-workload-1",
+        "pay-he-hiap-2007-b5-nsl-first-use-2",
+        "pay-he-hiap-2007-b5-nsl-workload-2",
+        "pay-he-hiap-2007-b5-nsl-first-use-3",
+        "pay-he-hiap-2007-b5-nsl-workload-3"
+      ]
     },
     "target_external": {
       "title": "Ackerrandstreifen (HELP)",
@@ -110559,18 +110883,19 @@
     "status": "documented",
     "scope": "same_area",
     "edition": "Beihilferichtlinien vom 22.12.2007; Staatsanzeiger 2008; historische HIAP-Fassung einschließlich Anlagen",
-    "description": "Ackerrandstreifen (HELP) ↔ B6 Besondere Lebensräume und Habitate: Prämien werden nach Tabelle addiert, soweit alle jeweiligen Fördervoraussetzungen erfüllt sind. Bei B6 muss die kalkulierte Leistung über die Leistung der anderen Maßnahme hinausgehen; Doppelförderung ausgeschlossen.",
+    "description": "Ackerrandstreifen (HELP) ↔ B6 Besondere Lebensräume und Habitate: Prämien werden nach Tabelle addiert, soweit alle jeweiligen Fördervoraussetzungen erfüllt sind. Bei B6 muss die kalkulierte Leistung über die Leistung der anderen Maßnahme hinausgehen; Doppelförderung ausgeschlossen. Quellenabweichung: II.A 1.6.2 e) auf S.13 erlaubt die Kombination auf einem Betrieb, bestimmt für bereits nach HELP verpflichtete Flächen jedoch ausschließlich Beihilfen gemäß HELP. Die Matrix auf S.40 bezeichnet ausdrücklich dieselbe Fläche und nennt hier addierte Prämien (++). Beide Aussagen bleiben erhalten; diese Matrixregel klärt den Widerspruch zur ausschließlichen HELP-Zahlung nicht.",
     "source_refs": [
       "a-he07-2949eadca21e0c4625",
       "a-he07-6b74b90d2ab44029c7",
       "a-he07-a2a376e7f38e7ec99e",
       "a-he07-18983e6b02ba8acc5f",
       "a-he07-4e74082e462adefd89",
-      "a-he07-2110799e9febb6138a"
+      "a-he07-2110799e9febb6138a",
+      "a-he-hiap07-hiap-combination-framework-1-p13"
     ],
     "combination": {
       "mode": "sum",
-      "note": "Ackerrandstreifen (HELP) ↔ B6 Besondere Lebensräume und Habitate: Prämien werden nach Tabelle addiert, soweit alle jeweiligen Fördervoraussetzungen erfüllt sind. Bei B6 muss die kalkulierte Leistung über die Leistung der anderen Maßnahme hinausgehen; Doppelförderung ausgeschlossen.",
+      "note": "Ackerrandstreifen (HELP) ↔ B6 Besondere Lebensräume und Habitate: Prämien werden nach Tabelle addiert, soweit alle jeweiligen Fördervoraussetzungen erfüllt sind. Bei B6 muss die kalkulierte Leistung über die Leistung der anderen Maßnahme hinausgehen; Doppelförderung ausgeschlossen. Quellenabweichung: II.A 1.6.2 e) auf S.13 erlaubt die Kombination auf einem Betrieb, bestimmt für bereits nach HELP verpflichtete Flächen jedoch ausschließlich Beihilfen gemäß HELP. Die Matrix auf S.40 bezeichnet ausdrücklich dieselbe Fläche und nennt hier addierte Prämien (++). Beide Aussagen bleiben erhalten; diese Matrixregel klärt den Widerspruch zur ausschließlichen HELP-Zahlung nicht.",
       "unit": "EUR/ha",
       "period": "year"
     },
@@ -110578,7 +110903,8 @@
       "title": "Ackerrandstreifen (HELP)",
       "program": "Agrarumweltmaßnahmen 2000–2006",
       "edition": "In Anlage 7 der HIAP-Richtlinie historisch referenzierte Verpflichtung"
-    }
+    },
+    "conflict_group": "he-hiap07-help-maintext-matrix-payment"
   },
   {
     "id": "rel-he-hiap07-ackerrandstreifen-help--b7",
@@ -110684,7 +111010,10 @@
       "mode": "not_determined",
       "note": "Pheromoneinsatz im Weinbau (2000–2006) ↔ B3 Blühflächen: auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b3-flowers"
+      ]
     },
     "target_external": {
       "title": "Pheromoneinsatz im Weinbau (2000–2006)",
@@ -110713,7 +111042,10 @@
       "mode": "not_determined",
       "note": "Pheromoneinsatz im Weinbau (2000–2006) ↔ B3 Schonstreifen mit besonderer Einsaat (Tabellenspalte a): auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b3-mixture"
+      ]
     },
     "target_external": {
       "title": "Pheromoneinsatz im Weinbau (2000–2006)",
@@ -110742,7 +111074,10 @@
       "mode": "not_determined",
       "note": "Pheromoneinsatz im Weinbau (2000–2006) ↔ B3 Schonstreifen mit gleicher Frucht wie Gesamtschlag (Tabellenspalte b): auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b3-same-crop"
+      ]
     },
     "target_external": {
       "title": "Pheromoneinsatz im Weinbau (2000–2006)",
@@ -110798,7 +111133,11 @@
       "mode": "not_determined",
       "note": "Pheromoneinsatz im Weinbau (2000–2006) ↔ B5 Grundvariante Mahd: auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b5-mowing",
+        "pay-he-hiap-2007-b5-mowing-restricted"
+      ]
     },
     "target_external": {
       "title": "Pheromoneinsatz im Weinbau (2000–2006)",
@@ -110826,7 +111165,11 @@
       "mode": "not_determined",
       "note": "Pheromoneinsatz im Weinbau (2000–2006) ↔ B5 Grundvariante Beweidung: auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b5-grazing",
+        "pay-he-hiap-2007-b5-grazing-restricted"
+      ]
     },
     "target_external": {
       "title": "Pheromoneinsatz im Weinbau (2000–2006)",
@@ -110854,7 +111197,15 @@
       "mode": "not_determined",
       "note": "Pheromoneinsatz im Weinbau (2000–2006) ↔ B5 Naturschutzfachliche Sonderleistungen: auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b5-nsl-first-use-1",
+        "pay-he-hiap-2007-b5-nsl-workload-1",
+        "pay-he-hiap-2007-b5-nsl-first-use-2",
+        "pay-he-hiap-2007-b5-nsl-workload-2",
+        "pay-he-hiap-2007-b5-nsl-first-use-3",
+        "pay-he-hiap-2007-b5-nsl-workload-3"
+      ]
     },
     "target_external": {
       "title": "Pheromoneinsatz im Weinbau (2000–2006)",
@@ -110995,7 +111346,10 @@
       "mode": "not_determined",
       "note": "Weinbau in Steillagen (2000–2006) ↔ B3 Blühflächen: auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b3-flowers"
+      ]
     },
     "target_external": {
       "title": "Weinbau in Steillagen (2000–2006)",
@@ -111024,7 +111378,10 @@
       "mode": "not_determined",
       "note": "Weinbau in Steillagen (2000–2006) ↔ B3 Schonstreifen mit besonderer Einsaat (Tabellenspalte a): auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b3-mixture"
+      ]
     },
     "target_external": {
       "title": "Weinbau in Steillagen (2000–2006)",
@@ -111053,7 +111410,10 @@
       "mode": "not_determined",
       "note": "Weinbau in Steillagen (2000–2006) ↔ B3 Schonstreifen mit gleicher Frucht wie Gesamtschlag (Tabellenspalte b): auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b3-same-crop"
+      ]
     },
     "target_external": {
       "title": "Weinbau in Steillagen (2000–2006)",
@@ -111109,7 +111469,11 @@
       "mode": "not_determined",
       "note": "Weinbau in Steillagen (2000–2006) ↔ B5 Grundvariante Mahd: auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b5-mowing",
+        "pay-he-hiap-2007-b5-mowing-restricted"
+      ]
     },
     "target_external": {
       "title": "Weinbau in Steillagen (2000–2006)",
@@ -111137,7 +111501,11 @@
       "mode": "not_determined",
       "note": "Weinbau in Steillagen (2000–2006) ↔ B5 Grundvariante Beweidung: auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b5-grazing",
+        "pay-he-hiap-2007-b5-grazing-restricted"
+      ]
     },
     "target_external": {
       "title": "Weinbau in Steillagen (2000–2006)",
@@ -111165,7 +111533,15 @@
       "mode": "not_determined",
       "note": "Weinbau in Steillagen (2000–2006) ↔ B5 Naturschutzfachliche Sonderleistungen: auf derselben Fläche nach Anlage 7 nicht kombinierbar.",
       "unit": "EUR/ha",
-      "period": "year"
+      "period": "year",
+      "payment_ids": [
+        "pay-he-hiap-2007-b5-nsl-first-use-1",
+        "pay-he-hiap-2007-b5-nsl-workload-1",
+        "pay-he-hiap-2007-b5-nsl-first-use-2",
+        "pay-he-hiap-2007-b5-nsl-workload-2",
+        "pay-he-hiap-2007-b5-nsl-first-use-3",
+        "pay-he-hiap-2007-b5-nsl-workload-3"
+      ]
     },
     "target_external": {
       "title": "Weinbau in Steillagen (2000–2006)",

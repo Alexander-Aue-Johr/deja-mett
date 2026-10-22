@@ -163,6 +163,8 @@ export function pairState(relations) {
 }
 /** Never infer a legal total solely from a compatible pair. */
 export function calculateCombination(relation, pa, pb) {
+ const c=relation.combination;
+ if(c?.payment_ids && (pa&&!c.payment_ids.includes(pa.id)||pb&&!c.payment_ids.includes(pb.id)))return {kind:'unknown',label:'Diese Varianten sind durch die Kombinationsregel nicht gedeckt'};
  if(relation.type==='incompatible'){
   if(relation.conditional){
    const condition=relation.combination?.note||relation.description||'';
@@ -170,7 +172,6 @@ export function calculateCombination(relation, pa, pb) {
   }
   return {kind:'blocked',label:'Auf dieser Bezugsfläche ausgeschlossen'};
  }
- const c=relation.combination;
  if(relation.status!=='documented')return {kind:'unknown',label:'Noch nicht bestätigte Paarregel – keine gesicherte Gesamtprämie'};
  if(!c || c.mode==='not_determined')return {kind:'unknown',label:'Gesamtprämie in der Quelle nicht beziffert'};
  if(c.mode==='explicit_total' && c.total!=null && relation.status==='documented')return {kind:'value',amount:c.total,unit:c.unit,period:c.period,label:paymentText({amount:c.total,unit:c.unit,period:c.period})};
@@ -178,7 +179,6 @@ export function calculateCombination(relation, pa, pb) {
  if(!isPayable(pa)||!isPayable(pb))return {kind:'unknown',label:'Berechnungskoeffizienten, Grenzen und Abzüge sind keine addierbaren Förderbeträge'};
  if(pa.unit!==pb.unit||pa.period!==pb.period||pa.currency!==pb.currency)return {kind:'unknown',label:'Unterschiedliche Prämienbasen – kein addierbarer Gesamtbetrag'};
  if(pa.amount_max!=null&&pa.amount_max!==pa.amount||pb.amount_max!=null&&pb.amount_max!==pb.amount)return {kind:'unknown',label:'Betragsspanne – kein eindeutiger Gesamtbetrag'};
- if(c.payment_ids && (!c.payment_ids.includes(pa.id)||!c.payment_ids.includes(pb.id)))return {kind:'unknown',label:'Diese Varianten sind durch die Kombinationsregel nicht gedeckt'};
  if(c.mode==='higher_only'||c.mode==='only_higher'||c.mode==='max'){const total=Math.max(pa.amount,pb.amount);return {kind:'value',amount:total,unit:pa.unit,period:pa.period,label:paymentText({...pa,amount:total})};}
  if(c.mode==='sum'||c.mode==='deduction'){
   if(c.mode==='deduction'&&c.adjustment==null)return {kind:'unknown',label:'Abzug ist in der Quelle nicht beziffert'};
