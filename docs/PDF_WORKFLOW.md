@@ -95,3 +95,17 @@ Metadaten nach `sources/pdf/`. Build-Ausgaben sind lokal erneut zu erzeugen.
 Für eine statische Veröffentlichung ist hingegen das **gebaute** `web/`
 einschließlich `web/pdf/` nötig. Der Browser erhält keine Quellenordner oder
 privaten Prüfberichte. Die systemd-/VS-Code-Startbefehle bleiben unverändert.
+
+## Weitere Kompressionen vom 23.10.2026
+
+Nach einer technischen Bestandsaufnahme von 168 eingebundenen PDFs wurden fünf
+weitere Dokumente in kompakte LLM-Arbeitsfassungen und unveränderte hochwertige
+Viewer-Originale aufgeteilt: RP GAP-SP AUK allgemein, NI GeoBerichte 19,
+HE Gemeinsamer Antrag 2026, BW Gemeinsamer Antrag 2026 und BB/BE Agrarförderantrag 2026.
+Zusammen sind die fünf PDFs unter `sources/pdf/` 12.869.608 Bytes kleiner.
+Die Ausgangsdateien liegen byteidentisch unter `sources/pdf-viewer/`.
+Text, Textkoordinaten, Seitenzahlen und Seitengeometrien wurden mit PyMuPDF
+vollständig abgeglichen. Die Bilddetails dürfen ausdrücklich von den Originalen
+abweichen. Fundstellen mit kleinteiligen Beschriftungen weiterhin im Viewer prüfen.
+Die Einzelbefunde, Prüfgrenzen und weiteren Kandidaten stehen in
+[PDF-Kompressionsprüfung 2026-10](PDF_KOMPRESSION_2026-10.md).
