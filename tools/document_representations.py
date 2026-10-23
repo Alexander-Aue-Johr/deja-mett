@@ -26,14 +26,15 @@ def validate_document_representation(document, root, verify_pdf=False):
         errors.append(label + 'invalid original checksum')
     if original_hash == document.get('sha256'):
         errors.append(label + 'original and derived checksums must differ')
-    if not archive.is_file():
+    if not archive.is_file() and not document.get('pdf_files'):
         errors.append(label + 'original archive missing')
-    else:
+    elif archive.is_file():
         if archive.stat().st_size != representation.get('original_bytes'):
             errors.append(label + 'original byte count mismatch')
         if verify_pdf and hashlib.sha256(archive.read_bytes()).hexdigest() != original_hash:
             errors.append(label + 'original archive checksum mismatch')
-    active = root / 'web' / document['url']
+    active = (root / 'sources/pdf' / Path(document['url']).name
+              if document.get('pdf_files') else root / 'web' / document['url'])
     if active.is_file() and active.stat().st_size != representation.get('derived_bytes'):
         errors.append(label + 'derived byte count mismatch')
     pages = representation.get('changed_pages', [])

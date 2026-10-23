@@ -45,13 +45,25 @@ def target_path(root, document):
     relative = document.get('url', '')
     if not re.fullmatch(r'pdf/doc-supp-[a-z0-9-]+\.pdf', relative):
         raise ValueError('Ungültiger Ergänzungs-PDF-Pfad: ' + relative)
-    target = root / 'web' / PurePosixPath(relative)
-    for part in (root / 'web', root / 'web' / 'pdf', target):
+    if document.get('pdf_files'):
+        from tools.pdf_files import source_path
+        variant = 'viewer' if document['pdf_files'].get('viewer') else 'source'
+        target = source_path(root, document, variant)
+        parts = (root/'sources', target.parent, target)
+    else:
+        target = root / 'web' / PurePosixPath(relative)
+        parts = (root/'web', root/'web/pdf', target)
+    for part in parts:
         if part.is_symlink():
             raise ValueError('Symbolischer Link wird nicht beschrieben: ' + str(part))
     if not re.fullmatch(r'[a-f0-9]{64}', document.get('sha256', '')):
         raise ValueError('Ungültiger erwarteter SHA-256: ' + document.get('id', '?'))
     return target
+
+
+def download_checksum(document):
+    files = document.get('pdf_files', {})
+    return files.get('viewer', files.get('source', {})).get('sha256', document['sha256'])
 
 
 def source_documents(root, selected=()):
@@ -158,7 +170,7 @@ def transfer_pdf(url, output, *, opener, timeout):
 def download_document(root, document, *, attempts=3, opener=urllib.request.urlopen,
                       sleep=time.sleep, timeout=45):
     target = target_path(root, document)
-    expected = document['sha256']
+    expected = download_checksum(document)
     if verify_existing(target, expected):
         return 'vorhanden'
     provenance = document['provenance']
@@ -212,7 +224,7 @@ def main(argv=None):
     for document in documents:
         try:
             if args.check:
-                if not verify_existing(target_path(root, document), document['sha256']):
+                if not verify_existing(target_path(root, document), download_checksum(document)):
                     raise ValueError('PDF fehlt: ' + document['url'])
                 result = 'geprüft'
             else:

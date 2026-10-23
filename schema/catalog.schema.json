@@ -2515,6 +2515,88 @@
               "type": "boolean"
             }
           }
+        },
+        "pdf_files": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source"
+          ],
+          "properties": {
+            "source": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "sha256",
+                "bytes",
+                "kind"
+              ],
+              "properties": {
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "bytes": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "kind": {
+                  "enum": [
+                    "original",
+                    "compressed",
+                    "text_reconstruction"
+                  ]
+                },
+                "limitations": {
+                  "type": "string"
+                },
+                "compatible_with": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              }
+            },
+            "viewer": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "sha256",
+                "bytes",
+                "kind",
+                "compatible_with"
+              ],
+              "properties": {
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "bytes": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "kind": {
+                  "enum": [
+                    "original",
+                    "compressed",
+                    "text_reconstruction"
+                  ]
+                },
+                "limitations": {
+                  "type": "string"
+                },
+                "compatible_with": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              }
+            }
+          }
+        },
+        "pdf_variant": {
+          "enum": [
+            "source",
+            "viewer"
+          ]
         }
       }
     },

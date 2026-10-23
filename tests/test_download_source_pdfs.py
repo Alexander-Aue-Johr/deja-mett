@@ -39,6 +39,20 @@ class PdfDownloadTests(unittest.TestCase):
         return download_document(self.root, self.doc, opener=lambda *_args, **_kwargs: Response(content),
                                  attempts=1, sleep=lambda _seconds: None, **kwargs)
 
+    def test_original_download_targets_optional_viewer_not_compressed_source(self):
+        small = b'%PDF-small working copy'
+        self.doc['sha256'] = hashlib.sha256(small).hexdigest()
+        self.doc['pdf_files'] = {
+            'source': {'sha256': self.doc['sha256'], 'bytes': len(small), 'kind': 'compressed'},
+            'viewer': {'sha256': hashlib.sha256(PDF).hexdigest(), 'bytes': len(PDF),
+                       'kind': 'original', 'compatible_with': self.doc['sha256']}}
+        source = self.root/'sources/pdf/doc-supp-test.pdf'
+        source.parent.mkdir(parents=True)
+        source.write_bytes(small)
+        self.assertEqual(self.download(PDF), 'geladen')
+        self.assertEqual(source.read_bytes(), small)
+        self.assertEqual((self.root/'sources/pdf-viewer/doc-supp-test.pdf').read_bytes(), PDF)
+
     def test_verified_download_and_repeat_use_exact_same_bytes(self):
         self.assertEqual('geladen', self.download(PDF))
         self.assertEqual(PDF, target_path(self.root, self.doc).read_bytes())

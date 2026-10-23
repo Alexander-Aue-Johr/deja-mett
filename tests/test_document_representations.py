@@ -54,3 +54,13 @@ class DocumentRepresentationTests(unittest.TestCase):
         self.document['representation']['changed_pages'] = [2]
         self.document['representation']['derived_bytes'] += 1
         self.assertTrue(validate_document_representation(self.document, self.root))
+
+    def test_source_only_export_can_omit_archive_but_never_ignore_present_corruption(self):
+        source = self.root/'sources/pdf/example.pdf'
+        source.parent.mkdir(parents=True)
+        source.write_bytes(b'%PDF-derived')
+        self.document['pdf_files'] = {'source': {'kind': 'text_reconstruction'}}
+        self.archive.unlink()
+        self.assertEqual([], validate_document_representation(self.document, self.root, True))
+        self.archive.write_bytes(b'corrupted archive')
+        self.assertTrue(validate_document_representation(self.document, self.root, True))

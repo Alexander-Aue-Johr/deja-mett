@@ -121,6 +121,10 @@ def load_catalogue(root=ROOT):
 
 def validate(data, root=ROOT, verify_pdf=False):
     try:
+        from .pdf_files import validate_pdf_files
+    except ImportError:
+        from pdf_files import validate_pdf_files
+    try:
         from .document_representations import validate_document_representation
     except ImportError:
         from document_representations import validate_document_representation
@@ -289,16 +293,19 @@ def validate(data, root=ROOT, verify_pdf=False):
             require(a is None or a>=0,r['id']+': deduction must be a positive amount to subtract')
     for d in data['documents']:
         problems.extend(validate_document_representation(d, root, verify_pdf))
-        path=Path(root)/'web'/d['url']
-        require(path.is_file(),d['id']+': original PDF missing')
+        problems.extend(validate_pdf_files(d, root, verify_pdf))
         require(len(d['pages'])==d['page_count'],d['id']+': page metadata count mismatch')
-        if verify_pdf and path.is_file():require(hashlib.sha256(path.read_bytes()).hexdigest()==d['sha256'],d['id']+': original PDF checksum mismatch')
     return problems
 
 def build(root=ROOT, verify_pdf=False):
     data=load_catalogue(root)
     problems=validate(data,root,verify_pdf)
     if problems: raise ValueError('Catalogue validation failed:\n'+'\n'.join(problems[:40]))
+    try:
+        from .pdf_files import publish_pdfs
+    except ImportError:
+        from pdf_files import publish_pdfs
+    publish_pdfs(root, data['documents'])
     publish_canonical_files(root,data)
     target=Path(root)/'web/data/catalog.json';target.parent.mkdir(parents=True,exist_ok=True)
     temp=target.with_suffix('.tmp')

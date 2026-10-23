@@ -120,8 +120,13 @@ Die zeitgenössischen EU-Genehmigungsvorbehalte und Abweichungen zwischen
 Regeltext und Anlagen sind erhalten; daraus folgt keine heutige Antragsmöglichkeit.
 [Hessen: HIAP und AGZ 2007](docs/HESSEN_HIAP_AGZ_2007.md).
 
-Die SEPL-4.0-PDF liegt als durchsuchbare, technisch aufbereitete Arbeitsfassung
-vor. Das unveränderte Original bleibt separat archiviert; Quellen-ID und
+PDF-Quellen liegen unter `sources/pdf/`; optionale hochwertige Viewer-Fassungen
+unter `sources/pdf-viewer/`. Der Katalogbau erzeugt daraus `web/pdf/` und bevorzugt
+die geprüfte hochwertige Fassung, sofern vorhanden. Für SCE genügt der kleine
+Quellenbestand. [PDF-Workflow und Exportregeln](docs/PDF_WORKFLOW.md).
+
+Die SEPL-V2-/V4-PDFs liegen als durchsuchbare, technisch aufbereitete Arbeitsfassungen
+vor. Die unveränderten Originale bleiben separat archiviert; Quellen-ID und
 Förderfassung bleiben erhalten. [Herkunft und Prüfung](docs/SEPL_V4_ARBEITSFASSUNG.md).
 
 ## Starten

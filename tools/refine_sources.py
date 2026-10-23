@@ -173,7 +173,7 @@ def geometry_repairs(root, annotations, report, scale):
     exceptions, changed = [], []
     for (docid, pageno), anns in sorted(groups.items()):
         if docid not in docs:
-            docs[docid] = fitz.open(root / "web/pdf" / (docid + ".pdf"))
+            docs[docid] = fitz.open(root / "sources/pdf" / (docid + ".pdf"))
         page = docs[docid][pageno - 1]
         lines = page_lines(page)
         pix = page.get_pixmap(matrix=fitz.Matrix(scale, scale), colorspace=fitz.csGRAY, alpha=False)

@@ -18,7 +18,12 @@ Extraktionen weiterhin fachlich zu prüfen.
 Der Viewer kennzeichnet die Datei als PDF-Arbeitsfassung und verwendet ihre
 Prüfsumme im Ladepfad gegen veraltete Browsercaches. Andere Original-PDFs
 behalten ihre Kennzeichnung. Der Katalogbau prüft die aktive Datei sowie
-Referenzpfad und Größen; mit `--verify-pdfs` auch die Originalarchivprüfsumme.
+Referenzpfad und Größen; mit `--verify-pdfs` auch die Prüfsumme eines lokal
+vorhandenen Originalarchivs. In SCE-Exporten darf dieses Archiv fehlen.
+
+Die Arbeitsfassungen werden aus `sources/pdf/` nach `web/pdf/` gebaut;
+sie benötigen keine zusätzliche hochwertige Viewer-Datei.
+Siehe [PDF-Workflow](PDF_WORKFLOW.md).
 
 Archiv und umfangreiche private Aufbereitungsnachweise gehören nicht in
 Routine-LLM-Kontexte. Der statische Export und der Server verwenden `web/`;
