@@ -1,0 +1,382 @@
+{
+  "id": "th-2023-kulap-oel2-2023",
+  "version": "0.10",
+  "title": "Beibehaltung des ökologischen Landbaus im Gesamtbetrieb",
+  "code": "ÖL2",
+  "region": "TH",
+  "period_id": "p2023",
+  "edition": "Erstveröffentlichung 2023; Richtlinie vom 21.12.2022; ThürStAnz Nr. 6/2023 S. 299–354; Änderung vom 14.05.2024 nicht eingearbeitet",
+  "program": "Thüringer Programm KULAP 2022 – Erstveröffentlichung 2023",
+  "family_id": "th-kulap-oel",
+  "status": "recorded",
+  "record_scope": "measure",
+  "extraction_status": "partial",
+  "payments": [
+    {
+      "id": "pay-th-p01-öl2-al-base-2023",
+      "label": "ÖL2AL – Grundbetrag Ackerfläche",
+      "amount": 242,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "source_refs": [
+        "a-th-p01-payment--l2-al-base-p21"
+      ],
+      "conditions": "Nur ohne einschlägigen ÖR4-/ÖR6-Satz auf derselben Fläche; pro Kulturgruppe alternative Basisprämie."
+    },
+    {
+      "id": "pay-th-p01-öl2-gl-base-2023",
+      "label": "ÖL2GL – Grundbetrag Grünland",
+      "amount": 219,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "source_refs": [
+        "a-th-p01-payment--l2-gl-base-p21"
+      ],
+      "conditions": "Nur ohne einschlägigen ÖR4-/ÖR6-Satz auf derselben Fläche; pro Kulturgruppe alternative Basisprämie."
+    },
+    {
+      "id": "pay-th-p01-öl2-fh-base-2023",
+      "label": "ÖL2FH – Grundbetrag Gemüse-, Blumen- und Zierpflanzenfläche",
+      "amount": 485,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "source_refs": [
+        "a-th-p01-payment--l2-fh-base-p21"
+      ],
+      "conditions": "Nur ohne einschlägigen ÖR4-/ÖR6-Satz auf derselben Fläche; pro Kulturgruppe alternative Basisprämie."
+    },
+    {
+      "id": "pay-th-p01-öl2-dk-base-2023",
+      "label": "ÖL2DK – Grundbetrag Dauer-/Baumschulkulturen",
+      "amount": 987,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "source_refs": [
+        "a-th-p01-payment--l2-dk-base-p21"
+      ],
+      "conditions": "Nur ohne einschlägigen ÖR4-/ÖR6-Satz auf derselben Fläche; pro Kulturgruppe alternative Basisprämie."
+    },
+    {
+      "id": "pay-th-p01-öl2-tx-2023",
+      "label": "Transaktionskosten – erste 15 ha",
+      "amount": 40,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "supplement",
+      "source_refs": [
+        "a-th-p01-payment--l2-tx-p21"
+      ],
+      "conditions": "Zuschuss von 40€/ha nur bis maximal 15ha je Betrieb, Betriebsstätte und Fläche in Thüringen, kein neuer Fördercode."
+    },
+    {
+      "id": "pay-th-p01-öl2-al-oer6-1-2023-2023",
+      "label": "ÖL2AL – ÖR6 Stufe 1, 2023",
+      "amount": 112,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "alternative",
+      "source_refs": [
+        "a-th-p01-payment--l2-al-oer6-1-2023-p21"
+      ],
+      "conditions": "Abweichender ÖL-AL-Satz bei ÖR6 Stufe 1 auf derselben Fläche, Kalenderjahr 2023 nach Erstfassung 2023. Nicht plus Grundbetrag."
+    },
+    {
+      "id": "pay-th-p01-öl2-al-oer6-2-2023-2023",
+      "label": "ÖL2AL – ÖR6 Stufe 2, 2023",
+      "amount": 192,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "alternative",
+      "source_refs": [
+        "a-th-p01-payment--l2-al-oer6-1-2023-p21"
+      ],
+      "conditions": "Abweichender ÖL-AL-Satz bei ÖR6 Stufe 2 auf derselben Fläche, Kalenderjahr 2023 nach Erstfassung 2023. Nicht plus Grundbetrag."
+    },
+    {
+      "id": "pay-th-p01-öl2-gl-oer4-2023-2023",
+      "label": "ÖL2GL – ÖR4, 2023",
+      "amount": 169,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "alternative",
+      "source_refs": [
+        "a-th-p01-payment--l2-gl-oer4-2023-p21"
+      ],
+      "conditions": "Abweichender Satz mit ÖR4 auf derselben Grünlandfläche (2023), statt Grundbetrag."
+    },
+    {
+      "id": "pay-th-p01-öl2-fh-oer6-2023-2023",
+      "label": "ÖL2FH – ÖR6, 2023",
+      "amount": 355,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "alternative",
+      "source_refs": [
+        "a-th-p01-payment--l2-fh-oer6-2023-p21"
+      ],
+      "conditions": "Abweichender Satz bei ÖR6 auf derselben Kulturfläche (2023), statt Grundbetrag."
+    },
+    {
+      "id": "pay-th-p01-öl2-dk-oer6-2023-2023",
+      "label": "ÖL2DK – ÖR6, 2023",
+      "amount": 857,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "alternative",
+      "source_refs": [
+        "a-th-p01-payment--l2-dk-oer6-2023-p21"
+      ],
+      "conditions": "Abweichender Satz bei ÖR6 auf derselben Kulturfläche (2023), statt Grundbetrag."
+    },
+    {
+      "id": "pay-th-p01-öl2-al-oer6-1-2024-2023",
+      "label": "ÖL2AL – ÖR6 Stufe 1, 2024",
+      "amount": 122,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "alternative",
+      "source_refs": [
+        "a-th-p01-payment--l2-al-oer6-1-2024-p21"
+      ],
+      "conditions": "Abweichender ÖL-AL-Satz bei ÖR6 Stufe 1 auf derselben Fläche, Kalenderjahr 2024 nach Erstfassung 2023. Nicht plus Grundbetrag."
+    },
+    {
+      "id": "pay-th-p01-öl2-al-oer6-2-2024-2023",
+      "label": "ÖL2AL – ÖR6 Stufe 2, 2024",
+      "amount": 192,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "alternative",
+      "source_refs": [
+        "a-th-p01-payment--l2-al-oer6-1-2024-p21"
+      ],
+      "conditions": "Abweichender ÖL-AL-Satz bei ÖR6 Stufe 2 auf derselben Fläche, Kalenderjahr 2024 nach Erstfassung 2023. Nicht plus Grundbetrag."
+    },
+    {
+      "id": "pay-th-p01-öl2-gl-oer4-2024-2023",
+      "label": "ÖL2GL – ÖR4, 2024",
+      "amount": 169,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "alternative",
+      "source_refs": [
+        "a-th-p01-payment--l2-gl-oer4-2024-p21"
+      ],
+      "conditions": "Abweichender Satz mit ÖR4 auf derselben Grünlandfläche (2024), statt Grundbetrag."
+    },
+    {
+      "id": "pay-th-p01-öl2-fh-oer6-2024-2023",
+      "label": "ÖL2FH – ÖR6, 2024",
+      "amount": 365,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "alternative",
+      "source_refs": [
+        "a-th-p01-payment--l2-fh-oer6-2024-p21"
+      ],
+      "conditions": "Abweichender Satz bei ÖR6 auf derselben Kulturfläche (2024), statt Grundbetrag."
+    },
+    {
+      "id": "pay-th-p01-öl2-dk-oer6-2024-2023",
+      "label": "ÖL2DK – ÖR6, 2024",
+      "amount": 867,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "alternative",
+      "source_refs": [
+        "a-th-p01-payment--l2-dk-oer6-2024-p21"
+      ],
+      "conditions": "Abweichender Satz bei ÖR6 auf derselben Kulturfläche (2024), statt Grundbetrag."
+    },
+    {
+      "id": "pay-th-p01-öl2-al-oer6-1-2025-2023",
+      "label": "ÖL2AL – ÖR6 Stufe 1, ab 2025 laut Erstfassung",
+      "amount": 132,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "alternative",
+      "source_refs": [
+        "a-th-p01-payment--l2-al-oer6-1-2025-p21"
+      ],
+      "conditions": "Abweichender ÖL-AL-Satz bei ÖR6 Stufe 1 auf derselben Fläche, Kalenderjahr ab 2025 laut Erstfassung nach Erstfassung 2023. Nicht plus Grundbetrag."
+    },
+    {
+      "id": "pay-th-p01-öl2-al-oer6-2-2025-2023",
+      "label": "ÖL2AL – ÖR6 Stufe 2, ab 2025 laut Erstfassung",
+      "amount": 192,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "alternative",
+      "source_refs": [
+        "a-th-p01-payment--l2-al-oer6-1-2025-p21"
+      ],
+      "conditions": "Abweichender ÖL-AL-Satz bei ÖR6 Stufe 2 auf derselben Fläche, Kalenderjahr ab 2025 laut Erstfassung nach Erstfassung 2023. Nicht plus Grundbetrag."
+    },
+    {
+      "id": "pay-th-p01-öl2-gl-oer4-2025-2023",
+      "label": "ÖL2GL – ÖR4, ab 2025 laut Erstfassung",
+      "amount": 169,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "alternative",
+      "source_refs": [
+        "a-th-p01-payment--l2-gl-oer4-2025-p21"
+      ],
+      "conditions": "Abweichender Satz mit ÖR4 auf derselben Grünlandfläche (ab 2025 laut Erstfassung), statt Grundbetrag."
+    },
+    {
+      "id": "pay-th-p01-öl2-fh-oer6-2025-2023",
+      "label": "ÖL2FH – ÖR6, ab 2025 laut Erstfassung",
+      "amount": 375,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "alternative",
+      "source_refs": [
+        "a-th-p01-payment--l2-fh-oer6-2025-p21"
+      ],
+      "conditions": "Abweichender Satz bei ÖR6 auf derselben Kulturfläche (ab 2025 laut Erstfassung), statt Grundbetrag."
+    },
+    {
+      "id": "pay-th-p01-öl2-dk-oer6-2025-2023",
+      "label": "ÖL2DK – ÖR6, ab 2025 laut Erstfassung",
+      "amount": 877,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "alternative",
+      "source_refs": [
+        "a-th-p01-payment--l2-dk-oer6-2025-p21"
+      ],
+      "conditions": "Abweichender Satz bei ÖR6 auf derselben Kulturfläche (ab 2025 laut Erstfassung), statt Grundbetrag."
+    }
+  ],
+  "requirement_ids": [
+    "req-th-p01-öl2-gegenstand-2023",
+    "req-th-p01-öl2-bewilligung-2023",
+    "req-th-p01-öl2-gesamtbetrieb-2023",
+    "req-th-p01-öl2-auswahl-2023",
+    "req-th-p01-öl2-grundpramie-2023",
+    "req-th-p01-öl2-transaktion-2023",
+    "req-th-p01-öl2-oer4-oer6-kondition-2023",
+    "req-th-p01-öl2-oer4-oer6-2023-2023",
+    "req-th-p01-öl2-oer4-oer6-2024-2023",
+    "req-th-p01-öl2-oer4-oer6-2025ff-2023",
+    "req-th-p01-kulap-kombination-hoechster-satz-2023",
+    "req-th-p01-kulap-kombination-f2-blueh-2023",
+    "req-th-p01-kulap-kombination-oelgl-be-2023",
+    "req-th-p01-oer-oel6-abgesenkt-2023",
+    "req-th-p01-oer-oel4-abgesenkt-2023",
+    "req-th-rechtsgrundlagen-erstfassung-2023",
+    "req-th-ziele-indikatoren-2023",
+    "req-th-ermessen-budget-2023",
+    "req-th-beguenstigte-eigenbewirtschaftung-2023",
+    "req-th-unternehmensausschluesse-2023",
+    "req-th-foerderform-und-bemessung-2023",
+    "req-th-ueberobligatorische-verpflichtungen-2023",
+    "req-th-anbest-p-2023",
+    "req-th-verpflichtungszeitraum-2023",
+    "req-th-vorzeitiger-ausstieg-2023",
+    "req-th-foerderflaechen-thueringen-2023",
+    "req-th-mindestgroesse-foerderobjekt-2023",
+    "req-th-massnahmenwechsel-ausdehnung-2023",
+    "req-th-uebertragung-flaechenabgang-2023",
+    "req-th-betriebsuebertragung-anzeige-2023",
+    "req-th-hoehere-gewalt-2023",
+    "req-th-doppelfoerderung-altprogramme-2023",
+    "req-th-konditionalitaet-2023",
+    "req-th-soziale-konditionalitaet-2023",
+    "req-th-revisionsklausel-2023",
+    "req-th-antrag-zustaendig-vollstaendig-2023",
+    "req-th-antrag-erklaerung-ausgleich-ersatz-2023",
+    "req-th-antrag-erklaerung-gesetzliche-vertraege-2023",
+    "req-th-antrag-erklaerung-erzeugerorganisation-2023",
+    "req-th-antrag-erklaerung-andere-finanzierung-2023",
+    "req-th-private-beschraenkungen-2023",
+    "req-th-antrag-mindestbetrag-versagung-2023",
+    "req-th-antragsverfahren-edition-2023",
+    "req-th-ausnahmeverfahren-2023",
+    "req-th-finanzmanagement-auswahl-2023",
+    "req-th-bescheid-2023",
+    "req-th-auszahlung-2023",
+    "req-th-antragsruecknahme-2023",
+    "req-th-rueckforderungen-2023",
+    "req-th-kuerzungen-sanktionen-2023",
+    "req-th-sanktionen-ausnahmen-2023",
+    "req-th-kontrollen-2023",
+    "req-th-rechtliche-verfahrensbestimmungen-2023",
+    "req-th-veroeffentlichung-2023",
+    "req-th-verwendungsnachweis-2023",
+    "req-th-monitoring-pruefungsrechte-2023",
+    "req-th-quellenedition-2023",
+    "req-th-definitionen-antrag-kulisse-2023",
+    "req-th-definitionen-ackerland-2023",
+    "req-th-definitionen-nachweis-uebertragung-2023",
+    "req-th-anlage-4-massnahmenwechsel-2023",
+    "req-th-dokumentation-acker-2023",
+    "req-th-sanktionen-begriffe-2023",
+    "req-th-sanktionen-stufenanpassung-2023",
+    "req-th-sanktionen-abzugsstufen-2023",
+    "req-th-anschlussfoerderung-2023"
+  ],
+  "source_documents": [
+    "doc-th-kulap-2022-erstfassung-2023"
+  ],
+  "title_source_refs": [
+    "a-th-p01-title--l2-p21"
+  ],
+  "code_source_refs": [
+    "a-th-p01-title--l2-p21"
+  ],
+  "summary_source_refs": [
+    "a-th-p01-title--l2-p21"
+  ],
+  "quality_notes": [
+    "Nur Erstfassung vom 21.12.2022 / ThürStAnz 6/2023, spätere Änderung 14.05.2024 ausdrücklich ausgeschlossen; keine aktuelle Förderauskunft.",
+    "Fachliche Teilbedingungen und Rechtsausnahmen wurden quellengebunden transkribiert; atomare Regeln/Klassifikationen bleiben teilweise offen.",
+    "Eingereichte Institutskopie; keine externe amtliche Byteidentität oder menschliche Prüfung behauptet.",
+    "Kombinationen nur nach konkretem Anlage-3-/Öko-Regelungsbeleg; Matrix und Fußnoten gemeinsam lesen."
+  ]
+}

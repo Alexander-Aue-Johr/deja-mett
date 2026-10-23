@@ -19,6 +19,7 @@ from tools.classification_rules import rule_context, fact_applies
 from tools.validate_compact_facts import validate_compact_facts
 from tools.validate_classification_assertions import validate_classification_assertions
 from tools.relation_contexts import expand_relations
+from tools.pdf_files import source_path
 
 MIDS = {code: 'th-2023-kulap-'+code.lower()+'-2023' for code in ['B','ST','R','U']}
 DOC = 'doc-th-kulap-2022-erstfassung-2023'
@@ -156,13 +157,18 @@ class ThueringenKULAPFirstPublication2023Tests(unittest.TestCase):
 
     def test_original_bytes_and_date_separation(self):
         d=self.documents[DOC]
-        raw=(ROOT/'web'/d['url']).read_bytes()
+        raw=source_path(ROOT,d).read_bytes()
         self.assertEqual((len(raw),hashlib.sha256(raw).hexdigest()),(694693,SHA256))
         self.assertEqual(d['sha256'],SHA256)
         self.assertEqual(d['page_count'],56)
-        for r in self.reqs.values():
-            self.assertEqual(r['review']['reviewed_at'],'2026-10-21')
-            self.assertEqual(r['review']['human'],'not_reviewed')
+        # Scope dates to these two batches, not future TH imports. Shared
+        # requirements retain their original review date when reused by package 01.
+        dates = {key: '2026-10-21' for m in self.own for key in m['requirement_ids']}
+        dates.update({key: '2026-10-23' for key in self.reqs if key.startswith('req-th-p01-')})
+        for key, expected in dates.items():
+            with self.subTest(requirement=key):
+                self.assertEqual(self.reqs[key]['review']['reviewed_at'], expected)
+                self.assertEqual(self.reqs[key]['review']['human'],'not_reviewed')
         self.assertTrue(any(x['id']=='open-th-edition-2023-2023' for x in self.snapshot['open_contexts']))
 
     def test_payment_cards_cite_annual_basis_and_catalogue_amount(self):
