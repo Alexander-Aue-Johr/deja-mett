@@ -215,6 +215,62 @@ class GrasslandTests(GrasslandData, unittest.TestCase):
 
 
 
+class UNBScopeTests(AuditData, unittest.TestCase):
+    def test_grazing_consultation_depends_on_actual_permitted_grazing_and_k2(self):
+        requirement_id = 'req-th-unb-beweidung-2023'
+        requirement = self.reqs[requirement_id]
+        expected = {'ST', 'U', 'W', 'H', 'G', 'M', 'BE', 'K'}
+        actual = {code for code, measure in self.measures.items()
+                  if requirement_id in measure['requirement_ids']}
+        self.assertEqual(actual, expected)
+        fact = requirement['structured']['facts'][0]
+        self.assertTrue(fact['conditional'])
+        self.assertEqual(set(fact['applies_to']['measure_ids']),
+                         {self.measures[code]['id'] for code in expected})
+        self.assertIn('K2, nicht K1', fact['scope']['applies_when'])
+        self.assertIn('zulässige Beweidung', fact['scope']['applies_when'])
+        self.assertIn('gewählten M-/W-/H-Grundmaßnahme', fact['scope']['interpretation'])
+        self.assertIn('Schonflächenbeweidung', fact['scope']['interpretation'])
+        self.assertIn('kein', fact['scope']['interpretation'].lower())
+
+    def test_agreed_parameter_changes_only_take_effect_in_the_following_year(self):
+        requirement_id = 'req-th-leistungsparameter-aenderung-2023'
+        requirement = self.reqs[requirement_id]
+        expected = {'B', 'RA', 'ST', 'U', 'M', 'W', 'H', 'BE', 'G', 'S'}
+        actual = {code for code, measure in self.measures.items()
+                  if requirement_id in measure['requirement_ids']}
+        self.assertEqual(actual, expected)
+        fact = requirement['structured']['facts'][0]
+        self.assertEqual((fact['operator'], fact['modality']), ('permitted', 'permission'))
+        self.assertTrue(fact['conditional'])
+        self.assertEqual(set(fact['applies_to']['measure_ids']),
+                         {self.measures[code]['id'] for code in expected})
+        self.assertIn('tatsächlich vereinbarte Leistungsparameter', fact['scope']['applies_when'])
+        self.assertIn('vorgegebenen Regelungsoptionen', fact['scope']['applies_when'])
+        self.assertIn('nächsten Verpflichtungsjahr', fact['scope']['interpretation'])
+
+
+class DocumentationScopeTests(AuditData, unittest.TestCase):
+    def test_annex12_details_reach_grassland_requirements_without_animal_duties(self):
+        for requirement_id in ['req-th-dokumentation-u-gruenland-2023',
+                               'req-th-dokumentation-u-weidecodes-2023']:
+            with self.subTest(requirement_id=requirement_id):
+                actual = {code for code, measure in self.measures.items()
+                          if requirement_id in measure['requirement_ids']}
+                self.assertEqual(actual, {'U', 'M', 'W', 'H', 'G', 'K', 'BE'})
+                assignments = [a for a in self.assignments
+                               if a['requirement_id'] == requirement_id]
+                self.assertEqual(len(assignments), 1)
+                self.assertEqual(assignments[0]['scope'], 'common')
+                self.assertIn('Grundmaßnahme', assignments[0]['reason'])
+        codes = self.reqs['req-th-dokumentation-u-weidecodes-2023']['structured']['facts']
+        self.assertTrue(all(fact['modality'] == 'definition' for fact in codes))
+        self.assertEqual(len(codes[0]['value']), 5)
+        self.assertEqual(len(codes[1]['value']), 9)
+        self.assertIn('FOHLEN: Pferde und Esel bis 6 Monate', codes[1]['value'])
+        self.assertIn('PFERD: Pferde und Esel über 6 Monate', codes[1]['value'])
+
+
 class LivestockConversionTests(AuditData, unittest.TestCase):
     def test_h_conversion_uses_anlage6_and_not_k1(self):
         rid=self.request('h-gve-schaf-ziege-anlage6')
@@ -222,6 +278,69 @@ class LivestockConversionTests(AuditData, unittest.TestCase):
         self.assertNotIn(rid,self.measures['K']['requirement_ids'])
         fact=self.reqs[rid]['structured']['facts'][0]
         self.assertEqual((fact['value'],fact['unit']),(.15,'gv/head'))
+
+
+class SpeciesAndDefinitionTests(AuditData, unittest.TestCase):
+    def test_k2_landscape_alternative_is_not_an_unconditional_location_requirement(self):
+        requirement = self.reqs['req-th-p02-k-04-2023']
+        fact = next(f for f in requirement['structured']['facts']
+                    if f['id'] == 'fact-th-p02-k-k2-kulisse-forderung-2023')
+        self.assertEqual((fact['kind'], fact['operator'], fact['modality']),
+                         ('category', 'in', 'condition'))
+        self.assertEqual(len(fact['value']), 2)
+        self.assertIn('Kulissenbezug bei Antragstellung und', fact['value'][0])
+        self.assertEqual(fact['value'][1],
+                         'Bestätigung der Förderwürdigkeit der Fläche durch die UNB')
+        self.assertIn('oder Bestätigung', fact['evidence']['quote'])
+        self.assertEqual(fact['scope']['applies_when'], 'K2, nicht K1')
+        payment = next(p for p in self.measures['K']['payments'] if p['id'] == 'pay-th-p02-k2-2023')
+        self.assertNotIn('innerhalb der nachgewiesenen Kulisse', payment['conditions'])
+        self.assertIn('oder UNB-Bestätigung', payment['conditions'])
+
+    def test_kennarten_lists_preserve_numbered_groups_and_variant_membership(self):
+        requirement_id = self.request('kennartenkatalog-anlage8')
+        self.assertIn(requirement_id, self.measures['K']['requirement_ids'])
+        facts = self.reqs[requirement_id]['structured']['facts']
+        lists = {fact['scope']['variant']: fact for fact in facts}
+        self.assertEqual(set(lists), {'K1', 'K2'})
+        self.assertEqual(len(lists['K1']['value']), 30)
+        self.assertEqual(len(lists['K2']['value']), 42)
+        row_numbers = {
+            variant: {int(value.split('.', 1)[0]) for value in fact['value']}
+            for variant, fact in lists.items()
+        }
+        self.assertEqual(row_numbers['K2'], set(range(1, 43)))
+        self.assertEqual(row_numbers['K2'] - row_numbers['K1'],
+                         {3, 6, 13, 15, 17, 20, 22, 28, 30, 31, 34, 41})
+        for fact in facts:
+            self.assertEqual(fact['modality'], 'definition')
+            self.assertFalse(any('Standorten' in name for name in fact['value']))
+            self.assertIn('10. Thymian-Arten — Thymus spec.', fact['value'])
+            self.assertIn('33. Zaun- und Vogel-Wicke — Vicia sepium, V. cracca', fact['value'])
+            clover = [name for name in fact['value'] if name.startswith('5.')]
+            self.assertEqual(len(clover), 1)
+            self.assertIn('Trifolium campestre', clover[0])
+
+    def test_grassland_definitions_keep_strict_thresholds_and_limited_scope(self):
+        cases = [
+            ('intensive-portionsweide', [(1, 'day')], {'W', 'H'}),
+            ('schonflaeche', [(50, '%')], {'M'}),
+            ('splitterflaeche', [(2, 'ha'), (5, 'ha')], {'M'}),
+        ]
+        for name, expected, families in cases:
+            with self.subTest(definition=name):
+                requirement_id = self.request('definition-' + name + '-anlage9')
+                requirement = self.reqs[requirement_id]
+                actual_families = {code for code, measure in self.measures.items()
+                                   if requirement_id in measure['requirement_ids']}
+                self.assertEqual(actual_families, families)
+                facts = requirement['structured']['facts']
+                self.assertEqual([(f['value'], f['unit']) for f in facts], expected)
+                self.assertTrue(all(f['operator'] == 'lt' for f in facts))
+                self.assertTrue(all(f['modality'] == 'definition' for f in facts))
+        split = self.reqs[self.request('definition-splitterflaeche-anlage9')]['structured']['facts']
+        self.assertEqual([fact['scope']['management'] for fact in split], ['Mahd', 'Weide'])
+        self.assertTrue(all('isolierter Lage' in f['scope']['condition'] for f in split))
 
 
 if __name__ == '__main__':

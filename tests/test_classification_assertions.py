@@ -238,4 +238,79 @@ class ClassificationAssertionsV8Tests(unittest.TestCase):
         fragment={'$schema':schema['$schema'],'$defs':schema['$defs'],'$ref':'#/$defs/classification_assertions'}
         self.assertEqual([],list(jsonschema.Draft202012Validator(fragment).iter_errors(self.index)))
 
+    def test_th_first_publication_has_source_bound_classifications_for_all_families(self):
+        measures = {m['id'] for m in self.canonical_measures
+                    if m['id'].startswith('th-2023-kulap-') and m['id'].endswith('-2023')}
+        self.assertEqual(20, len(measures))
+        records = [a for a in self.index['assertions'] if set(a['measure_ids']) & measures]
+        self.assertEqual(measures, {mid for a in records for mid in a['measure_ids']})
+        annotations = {a['id']: a for a in self.data['annotations']}
+        for assertion in records:
+            with self.subTest(assertion=assertion['id']):
+                self.assertEqual('not_reviewed', assertion['context']['review']['human'])
+                self.assertTrue(all(annotations[ref]['doc'] == 'doc-th-kulap-2022-erstfassung-2023'
+                                    for ref in assertion['source_refs']))
+
+    def test_th_organic_conversion_and_maintenance_keep_original_jrc_codes(self):
+        for suffix, class_id in [('oel1', 'jrc:012'), ('oel2', 'jrc:O11')]:
+            mid = 'th-2023-kulap-' + suffix + '-2023'
+            records = [a for a in self.index['assertions'] if mid in a['measure_ids'] and a['scheme'] == 'jrc']
+            self.assertEqual({class_id}, {a['class_id'] for a in records})
+            self.assertTrue(all(a['context']['role'] == 'funding_object' for a in records))
+            # Practices already covered by organic farming are not duplicated;
+            # the taxonomy's conversion code starts with the digit zero.
+            self.assertFalse(any(a['class_id'] in {'jrc:F1X', 'jrc:P2X', 'jrc:O12'} for a in records))
+
+    def test_th_animals_keep_alternatives_priorities_and_generic_cattle_separate(self):
+        projection = self.catalogue['classification_context_index']['by_measure']
+        for suffix in ['k', 'oel1', 'oel2']:
+            mid = 'th-2023-kulap-' + suffix + '-2023'
+            records = [a for a in self.index['assertions'] if mid in a['measure_ids'] and a['scheme'] == 'eurostat_animals']
+            self.assertTrue(records)
+            for assertion in records:
+                self.assertEqual('other', assertion['context']['role'])
+                self.assertEqual('description', assertion['context']['meaning'])
+                self.assertEqual('conditional', assertion['context']['applicability'])
+                self.assertFalse(projection[mid][assertion['id']]['default_visible'])
+        for suffix in ['m', 'w', 'g']:
+            mid = 'th-2023-kulap-' + suffix + '-2023'
+            csp = [a for a in self.index['assertions'] if mid in a['measure_ids'] and a['scheme'] == 'jrc_csp']
+            self.assertTrue(any(a['class_id'] is None and a['context']['mapping_status'] == 'unmapped' for a in csp))
+            self.assertFalse(any(a['class_id'] in {'jrc-csp:DCOW', 'jrc-csp:OCAT'} for a in csp))
+        h = [a for a in self.index['assertions'] if 'th-2023-kulap-h-2023' in a['measure_ids'] and a['scheme'] == 'eurostat_animals']
+        self.assertEqual({'eurostat:animals:A4000'}, {a['class_id'] for a in h})
+        self.assertTrue(all(a['context']['role'] == 'stocking_requirement' for a in h))
+
+    def test_th_jrc_timing_and_land_use_boundaries_follow_the_definitions(self):
+        assertions = {a['id']: a for a in self.index['assertions']}
+        st = assertions['cla-th-46c8eb13cb92b949']
+        self.assertEqual('jrc:G21', st['class_id'])
+        self.assertEqual('fact-th-st-bc-pflegeschnitt-2023', st['fact_id'])
+        self.assertEqual(['fact-th-st-bc-schnittfenster-2023'], st['facet_fact_ids'])
+        self.assertEqual('conditional', st['context']['applicability'])
+        self.assertEqual('jrc:G25', assertions['cla-th-c483b6b10a354063']['class_id'])
+        for assertion in assertions.values():
+            if not any(mid.startswith('th-2023-kulap-') for mid in assertion['measure_ids']):
+                continue
+            if assertion['class_id'] in {'jrc:F1X', 'jrc:P2X'}:
+                self.assertEqual('conditional', assertion['context']['applicability'])
+                self.assertIn('Gewässerrand', assertion['context']['qualification'])
+
+    def test_th_classification_source_and_taxonomy_wording_independently(self):
+        try:
+            import fitz
+        except ImportError:
+            self.skipTest('PyMuPDF unavailable: original PDF classification check not executed')
+        source = ROOT / 'sources/pdf/doc-th-kulap-2022-erstfassung-2023.pdf'
+        with fitz.open(source) as document:
+            self.assertIn('Pflegeschnitt', document[12].get_text().replace('ﬂ', 'fl'))
+            self.assertIn('VO (EU) 2018/848', document[19].get_text())
+            self.assertIn('Beibehaltung', document[20].get_text())
+            self.assertIn('Stoppelruhe', document[21].get_text())
+        taxonomy = read('data/taxonomies.json')
+        nodes = {node['id']: node for node in taxonomy['schemes']['jrc']['nodes']}
+        self.assertIn('labelled under mowing obligations', nodes['jrc:G221']['description'])
+        self.assertIn('conversion of conventional systems', nodes['jrc:012']['description'])
+        self.assertIn('maintain organic farming', nodes['jrc:O11']['description'])
+
 if __name__=='__main__':unittest.main()

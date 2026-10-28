@@ -14,20 +14,42 @@ const pair=(mid,rid)=>mid+'\0'+rid;
 const assignmentPairs=model.assignments.filter(a=>a.lifecycle?.status!=='superseded')
  .flatMap(a=>a.measure_ids.map(mid=>pair(mid,a.requirement_id)));
 const expectedPairs=new Set(assignmentPairs);
+// Die Erstfassung lässt genau diese Reichweiten offen. Eine Quellenprüfung
+// darf sie nicht für eine globale Null-Statistik zu gesicherten Pflichten machen.
+const expectedUnresolved=new Map([
+ ...['e1','e2','oel1','oel2'].map(code=>[
+  pair(`th-2023-kulap-${code}-2023`,'req-th-dokumentation-acker-2023'),
+  {reason:/Anlage 12.*E1\/E2\/ÖL1\/ÖL2.*Keine gesicherte zusätzliche Pflicht.*kein gesicherter Ausschluss/s,
+   sourceRefs:['a-th-51ca6257ae9037e0']},
+ ]),
+ [pair('th-2023-kulap-k-2023','req-th-review-k-kombinationsmatrix-2023'),
+  {reason:/K1.*6 bzw\. 8 Kennarten.*K2.*offen/s,
+   sourceRefs:['a-th-review-kulap-fullrow-k-p24','a-th-review-oer-fullrow-k-p26']}],
+]);
+const knownSourceRefs=new Set(raw.annotations.map(row=>row.id));
 
 test('Der integrierte Katalog teilt jeden vorhandenen Auflagenlink genau einer Liste zu',()=>{
- const actualPairs=[];
+ const actualPairs=[],actualUnresolved=[];
  assert.equal(assignmentPairs.length,expectedPairs.size,'Kanonische Zuordnungen enthalten keine doppelten Maßnahmen-Auflagen-Paare');
  for(const m of data.measures){
   const buckets=partitionRequirements(m);
   const ids=Object.values(buckets).flat().map(x=>x.requirement.id);
   assert.equal(ids.length,new Set(ids).size,m.id);
   assert.deepEqual([...ids].sort(),[...m.requirement_ids].sort(),m.id);
-  assert.equal(buckets.unresolved.length,0,m.id);
+  for(const {requirement,assignment} of buckets.unresolved){
+   const key=pair(m.id,requirement.id),expected=expectedUnresolved.get(key);
+   assert.ok(expected,`${m.id} / ${requirement.id}: keine weitere ungeklärte Zuordnung erwartet`);
+   assert.match(assignment.reason||'',expected.reason,`${m.id}: fachlicher Grund der offenen Reichweite`);
+   assert.ok(Array.isArray(assignment.source_refs)&&assignment.source_refs.length>0,`${m.id}: Quellenanker fehlen`);
+   for(const ref of assignment.source_refs)assert.ok(knownSourceRefs.has(ref),`${m.id}: unbekannter Quellenanker ${ref}`);
+   for(const ref of expected.sourceRefs)assert.ok(assignment.source_refs.includes(ref),`${m.id}: erforderlicher Quellenanker ${ref}`);
+   actualUnresolved.push(key);
+  }
   for(const row of Object.values(buckets).flat())assert.notEqual(row.assignment.method,'legacy_fallback',m.id);
   actualPairs.push(...ids.map(rid=>pair(m.id,rid)));
  }
  assert.equal(actualPairs.length,new Set(actualPairs).size);
+ assert.deepEqual(new Set(actualUnresolved),new Set(expectedUnresolved.keys()),'Genau die fünf belegten offenen Maßnahmen-Auflagen-Paare bleiben offen; alle anderen sind zugeordnet');
  assert.deepEqual(new Set(actualPairs),expectedPairs,'Jeder aktuelle kanonische Link erscheint genau einmal; keine frühere Statistikzahl ersetzt den Paarvergleich');
  assert.deepEqual(new Set(raw.requirement_applicability.assignments.filter(a=>a.lifecycle?.status!=='superseded')
   .flatMap(a=>a.measure_ids.map(mid=>pair(mid,a.requirement_id)))),expectedPairs,'Katalog und kanonische Quellenzuordnungen stimmen vollständig überein');

@@ -1958,7 +1958,7 @@
           56
         ]
       ],
-      "note": "Die ausdrücklich angegebenen physischen PDF-Seiten wurden im beschriebenen Umfang gelesen. Vollständige Textlektüre der Erstveröffentlichung einschließlich aller 13 Anlagen. Vier bisherige Maßnahmen B/ST/R/U und zehn ergänzte Verfahren aus Paket 01 (RA, SG, E1/E2, F1/F2/F3, S, ÖL1/ÖL2) sowie einschlägige gemeinsame Kontexte werden teilweise formalisiert. Änderung 14.05.2024 und späterer Rechtsstand nicht eingearbeitet. Zusätzlich visuell geprüfte physische Seiten: 6, 7, 12, 13, 14, 15, 24, 26, 33, 38, 41. Erfassung durch KI; keine menschliche oder behördliche Freigabe. Paket 01: zusätzliche quellengebundene Fachprüfung PDF-S. 10–16, 20–28, 32, 46–53; SG-Satz und F2-Auflagenabweichung im Fachbericht dokumentiert."
+      "note": "Die ausdrücklich angegebenen physischen PDF-Seiten wurden im beschriebenen Umfang gelesen. Vollständige Textlektüre der Erstveröffentlichung einschließlich aller 13 Anlagen. Vier bisherige Maßnahmen B/ST/R/U und zehn ergänzte Verfahren aus Paket 01 (RA, SG, E1/E2, F1/F2/F3, S, ÖL1/ÖL2) sowie einschlägige gemeinsame Kontexte werden teilweise formalisiert. Änderung 14.05.2024 und späterer Rechtsstand nicht eingearbeitet. Zusätzlich visuell geprüfte physische Seiten: 6, 7, 12, 13, 14, 15, 24, 26, 33, 38, 41. Erfassung durch KI; keine menschliche oder behördliche Freigabe. Paket 01: zusätzliche quellengebundene Fachprüfung PDF-S. 10–16, 20–28, 32, 46–53; SG-Satz und F2-Auflagenabweichung im Fachbericht dokumentiert. Ergänzende Klassifikationsprüfung 28.10.2026: alle 20 Familien und alle vier Systeme wurden mit begründeten Zuordnungen, bewussten Nichtzuordnungen und offenen Teilentscheidungen geprüft. Für diese Klassifikationsrunde wurden physische PDF-Seiten 12–23 als Text und Seiten 12–15 sowie 22–23 zusätzlich visuell geprüft. 28 bestehende Aussagen einzeln nachgeprüft; Bewirtschaftungsalternativen, Besatzvoraussetzungen, Prioritätsregeln, Flächentypen und wildlebende Naturschutz-Zielarten getrennt. Diese Angabe bescheinigt keine neue Vollprüfung sämtlicher Nebenpflichten oder Tabellen außerhalb dieses Bereichs. Keine menschliche Freigabe. Das nicht exportierte Eurostat-IFS-2020-PDF wurde nicht verwendet."
     },
     {
       "document_id": "doc-sl-sepl-2023-2027-v2",
@@ -5324,6 +5324,59 @@
       "secured": "Alle 14 Maßnahmenkapitel, die gemeinsamen Bestimmungen und sämtliche im PDF verwendeten nummerierten Anlagen sind erfasst. Die im PDF ausdrücklich belegten Einzelkombinationen sind mit Bedingungen erfasst.",
       "dependency": "Zeitlich passende amtliche Kombinationstabelle zum Sammelantrag 2010/2011 für NAU/BAU 2010. Neuere NiB-AUM-/AUKM-Tabellen ersetzen diesen Beleg nicht.",
       "resolution": "Nur ausdrücklich belegte Kombinationen darstellen. Die vollständige Jahresmatrix bleibt offen; aus der fehlenden Anlage 3 wird keine Quellenlücke abgeleitet."
+    },
+    {
+      "id": "open-th-audit28-csp-generic-cattle",
+      "status": "open",
+      "scheme": "jrc_csp",
+      "measure_ids": [
+        "th-2023-kulap-m-2023",
+        "th-2023-kulap-w-2023",
+        "th-2023-kulap-g-2023",
+        "th-2023-kulap-be-2023"
+      ],
+      "source_refs": [
+        "a-th-p02-m-16-p16",
+        "a-th-p02-w-12-p17",
+        "a-th-p02-g-12-p19",
+        "a-th-p02-be-09-p19"
+      ],
+      "reason": "Die Quelle nennt allgemeine Rinder als bedingte Bewirtschaftungsalternative. Die 14 JRC-CSP-Klassen enthalten DCOW (Milchkühe) und OCAT (andere Rinder), aber keine ungeteilte Rinderklasse. Eine Nutzungsrichtung ist in diesen Belegen nicht festgelegt.",
+      "secured": "Eurostat A2000 und CAPRI CATT bilden den belegten Oberbegriff in seinem jeweils bedingten Kontext ab; die drei JRC-CSP-Aussagen bei M/W/G bleiben class_id=null, mapping_status=unmapped, taxonomy=open. BE wird nicht pauschal mit allen Tierarten möglicher Basen belegt.",
+      "dependency": "Ein quellenbelegter konkreter Nutzungszweig oder eine fachlich freigegebene Regel für nicht aufgelöste Tiergruppen in JRC-CSP.",
+      "resolution": "Keine Aufspaltung allgemeiner Rinder in eine behauptete gleichzeitige Milchkuh-/Andere-Rinder-Haltung; die offene Teilentscheidung bei vorhandener GRAS-Zuordnung sichtbar erhalten."
+    },
+    {
+      "id": "open-th-audit28-csp-streuobst",
+      "status": "open",
+      "scheme": "jrc_csp",
+      "measure_ids": [
+        "th-2023-kulap-s-2023"
+      ],
+      "source_refs": [
+        "a-th-p01-s-gegenstand-0-p23"
+      ],
+      "reason": "Die mitgelieferte CSP-Liste nennt ORCH als Orchards und GRAS als Grassland, aber keine verbindliche Abgrenzung von Streuobstwiesen mit Grünlandunternutzung. Der Alias Streuobst alleine ist kein Definitionsbeleg.",
+      "secured": "JRC L41 bildet die Pflege und Erhaltung traditioneller Obstbestände ausdrücklich ab. JRC-CSP GRAS und das CAPRI-Grünlandaggregat bezeichnen lediglich den quellenbelegten Wiesenstandort, keine zusätzliche Nutzpflicht.",
+      "dependency": "Ausdrückliche JRC-CSP-Definition oder freigegebene Projektregel für Streuobstwiesen und überlagerte Flächennutzungen.",
+      "resolution": "ORCH nicht allein aus dem Alias erzeugen; den Fördergegenstand über L41 erhalten und die CSP-Detailfrage offenhalten."
+    },
+    {
+      "id": "open-th-audit28-csp-oel-dk",
+      "status": "open",
+      "scheme": "jrc_csp",
+      "measure_ids": [
+        "th-2023-kulap-oel1-2023",
+        "th-2023-kulap-oel2-2023"
+      ],
+      "source_refs": [
+        "a-th-p01--l1-grundpramie-0-p21",
+        "a-th-p01--l2-grundpramie-0-p21"
+      ],
+      "reason": "Die Zahlungszeile Dauer- oder Baumschulkulturen bezeichnet eine Sammelvariante, die nicht ohne weitere Abgrenzung genau einer der CSP-Klassen ORCH, VINE oder OPRM entspricht.",
+      "secured": "CAPRI NUPC hat den expliziten Begriff nursery and permanent crops. Die gesicherten CSP-Zahlungsvarianten AL/GL/FH sind als ARAB/GRAS/HORT erfasst, jeweils ohne Zwang zum Vorhalten aller Nutzungen.",
+      "dependency": "Konkrete Nutzungsart innerhalb der ÖL-DK-Variante oder belastbare Definition zur Abbildung der Sammelvariante auf CSP-Unterklassen.",
+      "resolution": "Keine pauschale oder kumulative ORCH/VINE/OPRM-Zuordnung aus der Sammelzeile; Detailfrage neben den gesicherten Varianten offenhalten."
     }
   ],
   "coverage_limits": [

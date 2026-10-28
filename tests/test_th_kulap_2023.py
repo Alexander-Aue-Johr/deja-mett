@@ -119,7 +119,15 @@ def domain_errors(data):
     check(f('b-mischung-5-artenangabe')['value']==25
           and sum(x['subject']['id'].startswith('b-mischung-5-art-') and x['subject']['id'].endswith('-base') for x in ff.values())==26
           and any(x['id']=='open-th-b-mischung-5-artenwiderspruch-2023' for x in data['open_contexts']), 'Keep original 25/26 seed-table discrepancy open')
-    check(not any(a['scheme']=='eurostat_animals' or a.get('context',{}).get('role') in {'stocking_requirement','conservation_target','input_origin'}
+    animal_assertions = [a for a in data['assertions'] if a['scheme'] == 'eurostat_animals']
+    check(all(a['measure_ids'] == [MIDS['ST']]
+              and a.get('requirement_id') == 'req-th-st-trift-2023'
+              and a['class_id'] == 'eurostat:animals:A4000'
+              and a['context']['meaning'] == 'permission'
+              and a['context']['applicability'] == 'conditional'
+              for a in animal_assertions),
+          'Only the expressly permitted ST sheep/goat passage creates an animal category')
+    check(not any(a.get('context', {}).get('role') in {'stocking_requirement', 'conservation_target', 'input_origin'}
                   for a in data['assertions']), 'No wild-animal, record-code or seed-ingredient categories')
     check(all(a['status']=='proposed' and a['context']['review']['human']=='not_reviewed' for a in data['assertions']),'Machine proposals are not human approval')
     return errors
@@ -153,10 +161,27 @@ class ThueringenKULAPFirstPublication2023Tests(unittest.TestCase):
         self.assertEqual(domain_errors(self.snapshot),[])
 
     def test_review_dates_remain_separate_from_source_edition(self):
-        # Scope dates to these two batches, not future TH imports. Shared
+        # Scope dates to the documented batches, not future TH imports. Shared
         # requirements retain their original review date when reused by package 01.
         dates = {key: '2026-10-21' for m in self.own for key in m['requirement_ids']}
         dates.update({key: '2026-10-23' for key in self.reqs if key.startswith('req-th-p01-')})
+        rechecked = {
+            'req-th-foerderflaechen-thueringen-2023', 'req-th-unb-abstimmung-2023',
+            'req-th-unb-beweidung-2023', 'req-th-leistungsparameter-aenderung-2023',
+            'req-th-ausnahmeverfahren-2023',
+            'req-th-dokumentation-acker-2023',
+            'req-th-flaechenkonstanz-b-u-2023',
+            'req-th-anlage-4-massnahmenwechsel-2023',
+            'req-th-review-gak-entsprechungen-anlage5-2023',
+            'req-th-dokumentation-u-gruenland-2023', 'req-th-dokumentation-u-weidecodes-2023',
+            'req-th-p01-f1-stoppelruhe-2023', 'req-th-p01-f1-guelle-2023',
+            'req-th-p01-f1-dokumentation-2023', 'req-th-p01-f2-bluehstreifen-2023',
+            'req-th-p01-f2-dokumentation-2023', 'req-th-p01-f3-breite-ansaat-2023',
+            'req-th-p01-f3-wechselhalbe-2023', 'req-th-p01-f3-bewirtschaftungsruhe-2023',
+            'req-th-p01-f3-dokumentation-2023',
+            'req-th-p01-f1-massnahmenwechsel-f2-f3-2023',
+        }
+        dates.update({key: '2026-10-28' for key in rechecked})
         for key, expected in dates.items():
             with self.subTest(requirement=key):
                 self.assertEqual(self.reqs[key]['review']['reviewed_at'], expected)
@@ -207,7 +232,8 @@ class ThueringenKULAPFirstPublication2023Tests(unittest.TestCase):
             for c in choices:self.assertTrue(evaluate(tree,{self.f(c)['id']}))
 
     def test_matrix_pairwise_exclusions_and_oer_special_cases(self):
-        internal=[r for r in self.snapshot['relations'] if r.get('to') in MIDS.values()]
+        internal=[r for r in self.snapshot['relations']
+                  if r.get('from') in MIDS.values() and r.get('to') in MIDS.values()]
         self.assertEqual(len(internal),6)
         self.assertTrue(all(r['type']=='incompatible' and r['scope']=='same_area' for r in internal))
         external={(r['from'],r.get('target_external',{}).get('code')):r for r in self.snapshot['relations'] if r['to'] is None}
@@ -228,7 +254,12 @@ class ThueringenKULAPFirstPublication2023Tests(unittest.TestCase):
             return matches[0]
         for c in ['B','ST','R']:self.assertEqual(mapped(c,'SG')['combination']['mode'],'higher_only')
         for target in ['M','W','H','G','ÖL1GL','ÖL2GL']:self.assertEqual(mapped('U',target)['combination']['mode'],'higher_only')
-        gray=[a for a in self.annotations.values() if a['id'].startswith('a-th-matrix-') and a['quote']=='']
+        # This original regression covers the four B/ST/R/U rows. The complete
+        # later matrix is checked in the combination/applicability test module.
+        row_prefixes=tuple(f'a-th-matrix-{system}-{code.lower()}-'
+                           for system in ['kulap','oer'] for code in MIDS)
+        gray=[a for a in self.annotations.values()
+              if a['id'].startswith(row_prefixes) and a['quote']=='']
         self.assertEqual(len(gray),52)
         self.assertTrue(all(a['text_runs']==[] and a['locator_status']=='visually_verified_table_cell' for a in gray))
 

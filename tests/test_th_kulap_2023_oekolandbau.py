@@ -41,6 +41,44 @@ class OrganicPaymentTests(ArableData, unittest.TestCase):
 
 
 class OrganicConditionTests(AuditData, unittest.TestCase):
+    def test_organic_eligible_cultures_keep_market_alternatives_and_both_principles(self):
+        rid = 'req-th-audit-oel-foerderfaehige-kulturen-2023'
+        requirement = self.reqs[rid]
+        self.assertEqual(
+            {code for code, measure in self.measures.items()
+             if rid in measure['requirement_ids']},
+            {'ÖL1', 'ÖL2'},
+        )
+        rule = requirement['structured']['rules'][0]
+        self.assertEqual(rule['implication'], 'necessary_condition')
+        self.assertEqual(rule['kind'], 'if')
+        self.assertEqual(rule['condition']['fact_id'],
+                         'fact-th-audit-oel-kultur-foerderfaehig-2023')
+        self.assertTrue(all(fact['modality'] == 'condition'
+                            for fact in requirement['structured']['facts']))
+
+        def evaluate(node, true_suffixes):
+            if node['op'] == 'fact':
+                return node['fact_id'] in {
+                    'fact-th-audit-oel-kultur-' + suffix + '-2023'
+                    for suffix in true_suffixes
+                }
+            values = [evaluate(arg, true_suffixes) for arg in node['args']]
+            return all(values) if node['op'] == 'all' else any(values)
+
+        # Nr. 6.3 permits either market branch on its own. The alternative
+        # primary-purpose branch requires both cited principles together.
+        for true_suffixes, expected in [
+            ({'inverkehrgebracht'}, True),
+            ({'inverkehrbringen-bestimmt'}, True),
+            ({'primaerziel-art6a', 'primaerziel-art6d'}, True),
+            ({'primaerziel-art6a'}, False),
+            ({'primaerziel-art6d'}, False),
+            (set(), False),
+        ]:
+            with self.subTest(true_suffixes=true_suffixes):
+                self.assertEqual(evaluate(rule['then'], true_suffixes), expected)
+
     def test_anlage9_mindestnutzung_is_independent_of_certificate_and_has_exception(self):
         rid=self.request('oel-mindestnutzung-anlage9')
         a=self.reqs[rid]
@@ -73,6 +111,32 @@ class OrganicConditionTests(AuditData, unittest.TestCase):
         self.assertEqual(sorted(f['value'] for f in self.reqs[rid]['structured']['facts']),[2,2,3])
         self.assertTrue(all('rückwirkende Verkürzung' in f['scope']['exception']
                             for f in self.reqs[rid]['structured']['facts']))
+
+    def test_annex9_definitions_are_available_without_new_organic_stocking_duty(self):
+        grassland_id = 'req-th-definitionen-dauergruenland-2023'
+        livestock_id = 'req-th-audit-definition-gve-rgv-anlage9-2023'
+        for code in ('ÖL1', 'ÖL2'):
+            with self.subTest(code=code):
+                measure = self.measures[code]
+                self.assertIn(grassland_id, measure['requirement_ids'])
+                self.assertIn(livestock_id, measure['requirement_ids'])
+                assignment = next(
+                    item for item in self.assignments
+                    if item['requirement_id'] == grassland_id
+                    and measure['id'] in item['measure_ids']
+                )
+                self.assertEqual(assignment['scope'], 'common')
+                self.assertIn('ausschließlich Grünlandbezug', assignment['reason'])
+
+        definition = self.reqs[livestock_id]
+        self.assertEqual(definition['kind'], 'definition')
+        self.assertEqual(definition['role'], 'source_context')
+        self.assertIn('mittleren Lebend-', definition['text'])
+        self.assertIn('Raufutter', definition['text'])
+        # These explain the units used in priority criteria; they do not add
+        # a numeric stocking condition to every organic holding.
+        self.assertFalse(definition['structured']['facts'])
+        self.assertFalse(definition['structured']['rules'])
 
 
 

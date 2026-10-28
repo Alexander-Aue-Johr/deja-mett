@@ -65,3 +65,47 @@ class OriginalPDFTests(unittest.TestCase):
 
     def test_combination_legend(self):
         self.assertIn('Zahlung nur der höheren Zuwendung', self.page(25))
+
+    def test_hamster_text_boundaries_are_supported_by_original_numbered_points(self):
+        f1 = self.doc[21].get_text(clip=pymupdf.Rect(40, 500, 300, 640))
+        self.assertIn('4. Verzicht auf die Ausbringung von Gülle und Jauche.', f1)
+        self.assertRegex(f1, r'5\. Dokumentation von Art und Datum')
+        f3 = self.doc[22].get_text(clip=pymupdf.Rect(40, 535, 305, 605))
+        self.assertRegex(f3, r'5\. Bewirtschaftungsruhe im Zeitraum vom 21\. April bis zum\s+31\. Januar des darauffolgenden Kalenderjahres\.')
+        self.assertRegex(f3, r'6\. Dokumentation von Art und Datum')
+
+    def test_common_land_rule_has_two_explicit_hamster_flower_strip_cases(self):
+        source = self.page(4)
+        self.assertRegex(source, r'Blühmischung der Maßnahme F2 oder F3')
+        self.assertRegex(source, r'16\. November eines jeden Kalenderjahres')
+
+    def test_annex12_records_keep_units_and_boundary_ages(self):
+        source = self.page(53)
+        for token in ['Menge in dt/ha', 'Reinnährstoff in Kg je ha',
+                      'Ammonium jeweils Angabe in % OS', 'alle Tierarten']:
+            self.assertIn(token, source)
+        source = self.page(54)
+        self.assertRegex(source, r'PFERD\s+Pferde und Esel über 6 Monate')
+        self.assertRegex(source, r'FOHLEN\s+Pferde und Esel bis 6 Monate')
+
+    def test_kennarten_original_x_columns_distinguish_all_42_source_rows(self):
+        words = self.doc[41].get_text('words')
+        numbers = [word for word in words
+                   if word[4].isdigit() and 1 <= int(word[4]) <= 42
+                   and 80 <= word[0] < 100 and word[1] > 210]
+        self.assertEqual({int(word[4]) for word in numbers}, set(range(1, 43)))
+        self.assertEqual(len(numbers), 42)
+        marked = {'A': set(), 'B': set()}
+        for number in numbers:
+            row_y = (number[1] + number[3]) / 2
+            for word in words:
+                if word[4] != 'X' or abs((word[1] + word[3]) / 2 - row_y) > 5:
+                    continue
+                if 415 <= word[0] < 465:
+                    marked['A'].add(int(number[4]))
+                elif 475 <= word[0] < 515:
+                    marked['B'].add(int(number[4]))
+        self.assertEqual(marked['B'], set(range(1, 43)))
+        self.assertEqual(len(marked['A']), 30)
+        self.assertEqual(marked['B'] - marked['A'],
+                         {3, 6, 13, 15, 17, 20, 22, 28, 30, 31, 34, 41})

@@ -14587,6 +14587,37 @@
       ],
       "reason": "Nr133–134 sind ausschließlich auf NG1–NG4 anwendbar; Anlagen18/19 behalten ihren ausdrücklich engeren Geltungsbereich.",
       "method": "pdf_text_and_layout_nib_aum_2021"
+    },
+    {
+      "id": "scope-th-audit28-dokumentation-u-gruenland-2023",
+      "label": "Anlage 12: gemeinsam verwendete Grünland-Dokumentation",
+      "kind": "shared_source",
+      "source_refs": [
+        "a-th-3158e908b01cdb6f",
+        "a-th-4051b09110afeae9",
+        "a-th-p02-m-21-p16",
+        "a-th-p02-w-22-p17",
+        "a-th-p02-h-24-p18",
+        "a-th-p02-g-22-p19",
+        "a-th-p02-k-11-p20",
+        "a-th-p02-be-07-p19"
+      ]
+    },
+    {
+      "id": "scope-th-audit28-dokumentation-u-weidecodes-2023",
+      "label": "Anlage 12: gemeinsam verwendete Grünland-Dokumentation",
+      "kind": "shared_source",
+      "source_refs": [
+        "a-th-49c6a2c2123ded27",
+        "a-th-25f2a0fa8ae0b4a1",
+        "a-th-4051b09110afeae9",
+        "a-th-p02-m-21-p16",
+        "a-th-p02-w-22-p17",
+        "a-th-p02-h-24-p18",
+        "a-th-p02-g-22-p19",
+        "a-th-p02-k-11-p20",
+        "a-th-p02-be-07-p19"
+      ]
     }
   ],
   "assignments": [
@@ -122635,15 +122666,20 @@
         "th-2023-kulap-ra-2023",
         "th-2023-kulap-sg-2023",
         "th-2023-kulap-e1-2023",
-        "th-2023-kulap-e2-2023"
+        "th-2023-kulap-e2-2023",
+        "th-2023-kulap-f1-2023",
+        "th-2023-kulap-f2-2023",
+        "th-2023-kulap-f3-2023",
+        "th-2023-kulap-oel1-2023",
+        "th-2023-kulap-oel2-2023"
       ],
       "scope": "common",
-      "reason": "Für kulturbezogene Voraussetzungen ist die Hauptfrucht gemäß Sammelantrag maßgeblich. Die ausdrücklich nur für Teil 2 genannte Spanne 1. Juni–15. Juli wird für die vier Teil-1-Maßnahmen nicht als zusätzliche Frist formalisiert.",
-      "method": "source_review_th_2026",
+      "reason": "Bedingter Kulturbezug gemäß Nr. 4. Die überwiegende Kultur vom 1. Juni bis 15. Juli gilt ausschließlich für kulturbezogene Voraussetzungen in Teil 2 (F1/F2/F3), nicht als zusätzliche Frist für Teil 1.",
+      "method": "pdf_gap_audit_th_2026_10_28",
       "source_refs": [
         "a-th-371c61be389f32b9"
       ],
-      "reviewed_at": "2026-10-21",
+      "reviewed_at": "2026-10-28",
       "group_id": "scope-th-kultur-hauptfruchtstellung-2023"
     },
     {
@@ -123025,12 +123061,14 @@
         "th-2023-kulap-s-2023"
       ],
       "scope": "direct",
-      "reason": "B und U ohne die speziellen ST/R-Rotationssätze; keine Übernahme der 15-%-Schwellen anderer Maßnahmen. / Neu 23.10.2026: §6.9 schließt SG/E2/ÖL ausdrücklich von der Flächenkonstanz aus.",
+      "reason": "B und U ohne die speziellen ST/R-Rotationssätze; keine Übernahme der 15-%-Schwellen anderer Maßnahmen. / Neu 23.10.2026: §6.9 schließt SG/E2/ÖL ausdrücklich von der Flächenkonstanz aus. RA-Neuabstimmung und F1-Zustimmung gelten ausschließlich für diese zwei Familien; dokumentierte Ausnahmen und unless-Regel beachten.",
       "method": "source_review_th_2026",
       "source_refs": [
-        "a-th-411dabc422039d17"
+        "a-th-411dabc422039d17",
+        "a-th-p01-ra-bewilligung-kulisse-0-p12",
+        "a-th-p01-f1-bewilligung-betrag-0-p22"
       ],
-      "reviewed_at": "2026-10-21"
+      "reviewed_at": "2026-10-28"
     },
     {
       "requirement_id": "req-th-konditionalitaet-2023",
@@ -124072,49 +124110,73 @@
         "th-2023-kulap-u-2023",
         "th-2023-kulap-ra-2023",
         "th-2023-kulap-sg-2023",
-        "th-2023-kulap-e1-2023",
-        "th-2023-kulap-e2-2023",
         "th-2023-kulap-f1-2023",
         "th-2023-kulap-f2-2023",
-        "th-2023-kulap-f3-2023",
-        "th-2023-kulap-oel1-2023",
-        "th-2023-kulap-oel2-2023"
+        "th-2023-kulap-f3-2023"
       ],
       "scope": "common",
-      "reason": "Ackerflächenbezogene jährliche Dokumentation, bei U soweit die Arbeitsschritte die Ausgangsackerfläche betreffen. Die Dokumentationsfelder erlauben keine nach der jeweiligen Maßnahme untersagten Dünge-/PSM-Einsätze.",
-      "method": "source_review_th_2026",
+      "reason": "Ausdrückliche Anlage-12-Verweise in B/RA/ST/R/U/SG/F1/F2/F3; allgemeine Formularfelder erlauben keine verbotenen Bewirtschaftungsmaßnahmen.",
+      "method": "pdf_gap_audit_th_2026_10_28",
       "source_refs": [
         "a-th-51ca6257ae9037e0"
       ],
-      "reviewed_at": "2026-10-21",
+      "reviewed_at": "2026-10-28",
       "group_id": "scope-th-dokumentation-acker-2023"
     },
     {
       "requirement_id": "req-th-dokumentation-u-gruenland-2023",
       "measure_ids": [
-        "th-2023-kulap-u-2023"
+        "th-2023-kulap-u-2023",
+        "th-2023-kulap-m-2023",
+        "th-2023-kulap-w-2023",
+        "th-2023-kulap-h-2023",
+        "th-2023-kulap-g-2023",
+        "th-2023-kulap-k-2023",
+        "th-2023-kulap-be-2023"
       ],
-      "scope": "direct",
-      "reason": "Geltungsbereich aus dem benannten Programmteil und Abschnitt, ohne Übertragung auf andere Programme.",
-      "method": "source_review_th_2026",
+      "scope": "common",
+      "reason": "Anlage 12 konkretisiert die ausdrücklich verwiesene Dokumentation bei U/M/W/H/G/K; bei BE nur im Zusammenhang mit der bewilligten M/W/H-Grundmaßnahme. Weide-/Tiercodes nur bei tatsächlich dokumentierter Beweidung; keine Pflicht zur Tierhaltung oder erlaubende Wirkung für verbotene Arbeiten.",
+      "method": "pdf_gap_audit_th_2026_10_28",
       "source_refs": [
-        "a-th-3158e908b01cdb6f"
+        "a-th-3158e908b01cdb6f",
+        "a-th-4051b09110afeae9",
+        "a-th-p02-m-21-p16",
+        "a-th-p02-w-22-p17",
+        "a-th-p02-h-24-p18",
+        "a-th-p02-g-22-p19",
+        "a-th-p02-k-11-p20",
+        "a-th-p02-be-07-p19"
       ],
-      "reviewed_at": "2026-10-21"
+      "reviewed_at": "2026-10-28",
+      "group_id": "scope-th-audit28-dokumentation-u-gruenland-2023"
     },
     {
       "requirement_id": "req-th-dokumentation-u-weidecodes-2023",
       "measure_ids": [
-        "th-2023-kulap-u-2023"
+        "th-2023-kulap-u-2023",
+        "th-2023-kulap-m-2023",
+        "th-2023-kulap-w-2023",
+        "th-2023-kulap-h-2023",
+        "th-2023-kulap-g-2023",
+        "th-2023-kulap-k-2023",
+        "th-2023-kulap-be-2023"
       ],
-      "scope": "direct",
-      "reason": "Reine Formularcodierungen für den Fall einer Beweidung; keine neue Tierhaltungs-, Besatz- oder Kulturklassifikation.",
-      "method": "source_review_th_2026",
+      "scope": "common",
+      "reason": "Anlage 12 konkretisiert die ausdrücklich verwiesene Dokumentation bei U/M/W/H/G/K; bei BE nur im Zusammenhang mit der bewilligten M/W/H-Grundmaßnahme. Weide-/Tiercodes nur bei tatsächlich dokumentierter Beweidung; keine Pflicht zur Tierhaltung oder erlaubende Wirkung für verbotene Arbeiten.",
+      "method": "pdf_gap_audit_th_2026_10_28",
       "source_refs": [
         "a-th-49c6a2c2123ded27",
-        "a-th-25f2a0fa8ae0b4a1"
+        "a-th-25f2a0fa8ae0b4a1",
+        "a-th-4051b09110afeae9",
+        "a-th-p02-m-21-p16",
+        "a-th-p02-w-22-p17",
+        "a-th-p02-h-24-p18",
+        "a-th-p02-g-22-p19",
+        "a-th-p02-k-11-p20",
+        "a-th-p02-be-07-p19"
       ],
-      "reviewed_at": "2026-10-21"
+      "reviewed_at": "2026-10-28",
+      "group_id": "scope-th-audit28-dokumentation-u-weidecodes-2023"
     },
     {
       "requirement_id": "req-th-sanktionen-begriffe-2023",
@@ -149971,11 +150033,11 @@
         "th-2023-kulap-f1-2023"
       ],
       "scope": "direct",
-      "reason": "Quellenwörtliche Verfahrensregel, räumlich/sachlich nur diesem Maßnahmendatensatz zugeordnet.",
-      "method": "pdf_source_review_th_package01",
-      "reviewed_at": "2026-10-23",
+      "reason": "F1 Nr. 2 und 3 bilden den vollständigen Stoppelruhe-/Höhenabschnitt; Gülle/Jauche und Dokumentation stehen in eigenen vorhandenen bzw. ergänzten Anforderungen.",
+      "method": "pdf_gap_audit_th_2026_10_28",
+      "reviewed_at": "2026-10-28",
       "source_refs": [
-        "a-th-p01-f1-stoppelruhe-0-p22"
+        "a-th-audit28-f1-stoppelruhe-p22"
       ]
     },
     {
@@ -149984,11 +150046,11 @@
         "th-2023-kulap-f1-2023"
       ],
       "scope": "direct",
-      "reason": "Quellenwörtliche Verfahrensregel, räumlich/sachlich nur diesem Maßnahmendatensatz zugeordnet.",
-      "method": "pdf_source_review_th_package01",
-      "reviewed_at": "2026-10-23",
+      "reason": "Die stabile Gülle-ID trägt jetzt tatsächlich F1 Nr. 4 statt des Dokumentationsrests. Das Verbot wird nicht aus dem Nachbarabschnitt doppelt übernommen.",
+      "method": "pdf_gap_audit_th_2026_10_28",
+      "reviewed_at": "2026-10-28",
       "source_refs": [
-        "a-th-p01-f1-guelle-0-p22"
+        "a-th-audit28-f1-guelle-p22"
       ]
     },
     {
@@ -150114,11 +150176,11 @@
         "th-2023-kulap-f2-2023"
       ],
       "scope": "direct",
-      "reason": "Quellenwörtliche Verfahrensregel, räumlich/sachlich nur diesem Maßnahmendatensatz zugeordnet.",
-      "method": "pdf_source_review_th_package01",
-      "reviewed_at": "2026-10-23",
+      "reason": "F2 Nr. 7–8 bleiben als Bewirtschaftungsabschnitt erhalten; die bisher doppelte Dokumentation Nr. 9 steht vollständig unter ihrer eigenen ID.",
+      "method": "pdf_gap_audit_th_2026_10_28",
+      "reviewed_at": "2026-10-28",
       "source_refs": [
-        "a-th-p01-f2-bluehstreifen-0-p22"
+        "a-th-audit28-f2-bluehstreifen-p22"
       ]
     },
     {
@@ -150127,11 +150189,11 @@
         "th-2023-kulap-f2-2023"
       ],
       "scope": "direct",
-      "reason": "Quellenwörtliche Verfahrensregel, räumlich/sachlich nur diesem Maßnahmendatensatz zugeordnet.",
-      "method": "pdf_source_review_th_package01",
-      "reviewed_at": "2026-10-23",
+      "reason": "Dokumentationspunkt vollständig am Original gelesen; aus benachbarten Fragmenten ohne Doppelpflicht abgegrenzt.",
+      "method": "pdf_gap_audit_th_2026_10_28",
+      "reviewed_at": "2026-10-28",
       "source_refs": [
-        "a-th-p01-f2-dokumentation-0-p22"
+        "a-th-audit28-f2-dokumentation-p22"
       ]
     },
     {
@@ -150192,11 +150254,11 @@
         "th-2023-kulap-f3-2023"
       ],
       "scope": "direct",
-      "reason": "Quellenwörtliche Verfahrensregel, räumlich/sachlich nur diesem Maßnahmendatensatz zugeordnet.",
-      "method": "pdf_source_review_th_package01",
-      "reviewed_at": "2026-10-23",
+      "reason": "F3 Nr. 1–3 vollständig abgegrenzt; der Satzanfang von Nr. 4 gehört zum jährlichen Wechselumbruch.",
+      "method": "pdf_gap_audit_th_2026_10_28",
+      "reviewed_at": "2026-10-28",
       "source_refs": [
-        "a-th-p01-f3-breite-ansaat-0-p23"
+        "a-th-audit28-f3-breite-ansaat-p23"
       ]
     },
     {
@@ -150205,11 +150267,11 @@
         "th-2023-kulap-f3-2023"
       ],
       "scope": "direct",
-      "reason": "Quellenwörtliche Verfahrensregel, räumlich/sachlich nur diesem Maßnahmendatensatz zugeordnet.",
-      "method": "pdf_source_review_th_package01",
-      "reviewed_at": "2026-10-23",
+      "reason": "F3 Nr. 4 einschließlich Einleitung, 40–60-%-Spanne und Jahresfolge vollständig; Nr. 5 wird nicht doppelt hier geführt.",
+      "method": "pdf_gap_audit_th_2026_10_28",
+      "reviewed_at": "2026-10-28",
       "source_refs": [
-        "a-th-p01-f3-wechselhalbe-0-p23"
+        "a-th-audit28-f3-wechselhalbe-p23"
       ]
     },
     {
@@ -150218,11 +150280,11 @@
         "th-2023-kulap-f3-2023"
       ],
       "scope": "direct",
-      "reason": "Quellenwörtliche Verfahrensregel, räumlich/sachlich nur diesem Maßnahmendatensatz zugeordnet.",
-      "method": "pdf_source_review_th_package01",
-      "reviewed_at": "2026-10-23",
+      "reason": "F3 Nr. 5 ist eine jährliche Ruheperiode bis zum 31. Januar des Folgejahres; der bisherige Dokumentationstext wurde separat erhalten.",
+      "method": "pdf_gap_audit_th_2026_10_28",
+      "reviewed_at": "2026-10-28",
       "source_refs": [
-        "a-th-p01-f3-bewirtschaftungsruhe-0-p23"
+        "a-th-audit28-f3-bewirtschaftungsruhe-p23"
       ]
     },
     {
@@ -152280,12 +152342,14 @@
         "th-2023-kulap-h-2023"
       ],
       "scope": "direct",
-      "reason": "§6.9 Flächenkonstanz bzw. §6.2.1 Anschlussförderung gilt für th-2023-kulap-h-2023 nach dem Wortlaut der Richtlinie; Ausnahmen für SG/E2/ÖL und U sowie Maßnahmenwechsel gemäß Anlage 4 beachten. Bereits bestehende direkte Auswahl anderer Maßnahmen bleibt unverändert.",
+      "reason": "§6.9 Flächenkonstanz bzw. §6.2.1 Anschlussförderung gilt für th-2023-kulap-h-2023 nach dem Wortlaut der Richtlinie; Ausnahmen für SG/E2/ÖL und U sowie Maßnahmenwechsel gemäß Anlage 4 beachten. Bereits bestehende direkte Auswahl anderer Maßnahmen bleibt unverändert. RA-Neuabstimmung und F1-Zustimmung gelten ausschließlich für diese zwei Familien; dokumentierte Ausnahmen und unless-Regel beachten.",
       "method": "pdf_source_review_th_package02_correction",
       "source_refs": [
-        "a-th-411dabc422039d17"
+        "a-th-411dabc422039d17",
+        "a-th-p01-ra-bewilligung-kulisse-0-p12",
+        "a-th-p01-f1-bewilligung-betrag-0-p22"
       ],
-      "reviewed_at": "2026-10-23"
+      "reviewed_at": "2026-10-28"
     },
     {
       "requirement_id": "req-th-anschlussfoerderung-2023",
@@ -153325,12 +153389,14 @@
         "th-2023-kulap-g-2023"
       ],
       "scope": "direct",
-      "reason": "§6.9 Flächenkonstanz bzw. §6.2.1 Anschlussförderung gilt für th-2023-kulap-g-2023 nach dem Wortlaut der Richtlinie; Ausnahmen für SG/E2/ÖL und U sowie Maßnahmenwechsel gemäß Anlage 4 beachten. Bereits bestehende direkte Auswahl anderer Maßnahmen bleibt unverändert.",
+      "reason": "§6.9 Flächenkonstanz bzw. §6.2.1 Anschlussförderung gilt für th-2023-kulap-g-2023 nach dem Wortlaut der Richtlinie; Ausnahmen für SG/E2/ÖL und U sowie Maßnahmenwechsel gemäß Anlage 4 beachten. Bereits bestehende direkte Auswahl anderer Maßnahmen bleibt unverändert. RA-Neuabstimmung und F1-Zustimmung gelten ausschließlich für diese zwei Familien; dokumentierte Ausnahmen und unless-Regel beachten.",
       "method": "pdf_source_review_th_package02_correction",
       "source_refs": [
-        "a-th-411dabc422039d17"
+        "a-th-411dabc422039d17",
+        "a-th-p01-ra-bewilligung-kulisse-0-p12",
+        "a-th-p01-f1-bewilligung-betrag-0-p22"
       ],
-      "reviewed_at": "2026-10-23"
+      "reviewed_at": "2026-10-28"
     },
     {
       "requirement_id": "req-th-anschlussfoerderung-2023",
@@ -154487,12 +154553,14 @@
         "th-2023-kulap-w-2023"
       ],
       "scope": "direct",
-      "reason": "§6.9 Flächenkonstanz bzw. §6.2.1 Anschlussförderung gilt für th-2023-kulap-w-2023 nach dem Wortlaut der Richtlinie; Ausnahmen für SG/E2/ÖL und U sowie Maßnahmenwechsel gemäß Anlage 4 beachten. Bereits bestehende direkte Auswahl anderer Maßnahmen bleibt unverändert.",
+      "reason": "§6.9 Flächenkonstanz bzw. §6.2.1 Anschlussförderung gilt für th-2023-kulap-w-2023 nach dem Wortlaut der Richtlinie; Ausnahmen für SG/E2/ÖL und U sowie Maßnahmenwechsel gemäß Anlage 4 beachten. Bereits bestehende direkte Auswahl anderer Maßnahmen bleibt unverändert. RA-Neuabstimmung und F1-Zustimmung gelten ausschließlich für diese zwei Familien; dokumentierte Ausnahmen und unless-Regel beachten.",
       "method": "pdf_source_review_th_package02_correction",
       "source_refs": [
-        "a-th-411dabc422039d17"
+        "a-th-411dabc422039d17",
+        "a-th-p01-ra-bewilligung-kulisse-0-p12",
+        "a-th-p01-f1-bewilligung-betrag-0-p22"
       ],
-      "reviewed_at": "2026-10-23"
+      "reviewed_at": "2026-10-28"
     },
     {
       "requirement_id": "req-th-anschlussfoerderung-2023",
@@ -155414,12 +155482,14 @@
         "th-2023-kulap-k-2023"
       ],
       "scope": "direct",
-      "reason": "§6.9 Flächenkonstanz bzw. §6.2.1 Anschlussförderung gilt für th-2023-kulap-k-2023 nach dem Wortlaut der Richtlinie; Ausnahmen für SG/E2/ÖL und U sowie Maßnahmenwechsel gemäß Anlage 4 beachten. Bereits bestehende direkte Auswahl anderer Maßnahmen bleibt unverändert.",
+      "reason": "§6.9 Flächenkonstanz bzw. §6.2.1 Anschlussförderung gilt für th-2023-kulap-k-2023 nach dem Wortlaut der Richtlinie; Ausnahmen für SG/E2/ÖL und U sowie Maßnahmenwechsel gemäß Anlage 4 beachten. Bereits bestehende direkte Auswahl anderer Maßnahmen bleibt unverändert. RA-Neuabstimmung und F1-Zustimmung gelten ausschließlich für diese zwei Familien; dokumentierte Ausnahmen und unless-Regel beachten.",
       "method": "pdf_source_review_th_package02_correction",
       "source_refs": [
-        "a-th-411dabc422039d17"
+        "a-th-411dabc422039d17",
+        "a-th-p01-ra-bewilligung-kulisse-0-p12",
+        "a-th-p01-f1-bewilligung-betrag-0-p22"
       ],
-      "reviewed_at": "2026-10-23"
+      "reviewed_at": "2026-10-28"
     },
     {
       "requirement_id": "req-th-anschlussfoerderung-2023",
@@ -156277,12 +156347,14 @@
         "th-2023-kulap-be-2023"
       ],
       "scope": "direct",
-      "reason": "§6.9 Flächenkonstanz bzw. §6.2.1 Anschlussförderung gilt für th-2023-kulap-be-2023 nach dem Wortlaut der Richtlinie; Ausnahmen für SG/E2/ÖL und U sowie Maßnahmenwechsel gemäß Anlage 4 beachten. Bereits bestehende direkte Auswahl anderer Maßnahmen bleibt unverändert.",
+      "reason": "§6.9 Flächenkonstanz bzw. §6.2.1 Anschlussförderung gilt für th-2023-kulap-be-2023 nach dem Wortlaut der Richtlinie; Ausnahmen für SG/E2/ÖL und U sowie Maßnahmenwechsel gemäß Anlage 4 beachten. Bereits bestehende direkte Auswahl anderer Maßnahmen bleibt unverändert. RA-Neuabstimmung und F1-Zustimmung gelten ausschließlich für diese zwei Familien; dokumentierte Ausnahmen und unless-Regel beachten.",
       "method": "pdf_source_review_th_package02_correction",
       "source_refs": [
-        "a-th-411dabc422039d17"
+        "a-th-411dabc422039d17",
+        "a-th-p01-ra-bewilligung-kulisse-0-p12",
+        "a-th-p01-f1-bewilligung-betrag-0-p22"
       ],
-      "reviewed_at": "2026-10-23"
+      "reviewed_at": "2026-10-28"
     },
     {
       "requirement_id": "req-th-anschlussfoerderung-2023",
@@ -157465,12 +157537,14 @@
         "th-2023-kulap-m-2023"
       ],
       "scope": "direct",
-      "reason": "§6.9 Flächenkonstanz bzw. §6.2.1 Anschlussförderung gilt für th-2023-kulap-m-2023 nach dem Wortlaut der Richtlinie; Ausnahmen für SG/E2/ÖL und U sowie Maßnahmenwechsel gemäß Anlage 4 beachten. Bereits bestehende direkte Auswahl anderer Maßnahmen bleibt unverändert.",
+      "reason": "§6.9 Flächenkonstanz bzw. §6.2.1 Anschlussförderung gilt für th-2023-kulap-m-2023 nach dem Wortlaut der Richtlinie; Ausnahmen für SG/E2/ÖL und U sowie Maßnahmenwechsel gemäß Anlage 4 beachten. Bereits bestehende direkte Auswahl anderer Maßnahmen bleibt unverändert. RA-Neuabstimmung und F1-Zustimmung gelten ausschließlich für diese zwei Familien; dokumentierte Ausnahmen und unless-Regel beachten.",
       "method": "pdf_source_review_th_package02_correction",
       "source_refs": [
-        "a-th-411dabc422039d17"
+        "a-th-411dabc422039d17",
+        "a-th-p01-ra-bewilligung-kulisse-0-p12",
+        "a-th-p01-f1-bewilligung-betrag-0-p22"
       ],
-      "reviewed_at": "2026-10-23"
+      "reviewed_at": "2026-10-28"
     },
     {
       "requirement_id": "req-th-anschlussfoerderung-2023",
@@ -157730,6 +157804,544 @@
       "reviewed_at": "2026-10-23",
       "source_refs": [
         "a-th-219c8f213d4cfbf1"
+      ]
+    },
+    {
+      "requirement_id": "req-th-p01-f1-dokumentation-2023",
+      "measure_ids": [
+        "th-2023-kulap-f1-2023"
+      ],
+      "scope": "direct",
+      "source_refs": [
+        "a-th-audit28-f1-dokumentation-p22"
+      ],
+      "method": "pdf_gap_audit_th_2026_10_28",
+      "reviewed_at": "2026-10-28",
+      "reason": "Dokumentationspunkt vollständig am Original gelesen; aus benachbarten Fragmenten ohne Doppelpflicht abgegrenzt."
+    },
+    {
+      "requirement_id": "req-th-p01-f3-dokumentation-2023",
+      "measure_ids": [
+        "th-2023-kulap-f3-2023"
+      ],
+      "scope": "direct",
+      "source_refs": [
+        "a-th-audit28-f3-dokumentation-p23"
+      ],
+      "method": "pdf_gap_audit_th_2026_10_28",
+      "reviewed_at": "2026-10-28",
+      "reason": "Dokumentationspunkt vollständig am Original gelesen; aus benachbarten Fragmenten ohne Doppelpflicht abgegrenzt."
+    },
+    {
+      "requirement_id": "req-th-dokumentation-acker-2023",
+      "measure_ids": [
+        "th-2023-kulap-e1-2023",
+        "th-2023-kulap-e2-2023",
+        "th-2023-kulap-oel1-2023",
+        "th-2023-kulap-oel2-2023"
+      ],
+      "scope": "unresolved",
+      "reason": "Unklare Reichweite: Anlage 12 beschreibt Acker-Förderobjekte allgemein; E1/E2/ÖL1/ÖL2 nennen spezifische Nachweise ohne ausdrücklichen Anlage-12-Verweis. Keine gesicherte zusätzliche Pflicht und kein gesicherter Ausschluss. Verpflichtungsfakten sind für diese Verknüpfungen nicht freigegeben.",
+      "method": "pdf_gap_audit_th_2026_10_28",
+      "reviewed_at": "2026-10-28",
+      "source_refs": [
+        "a-th-51ca6257ae9037e0"
+      ]
+    },
+    {
+      "requirement_id": "req-th-review-oel1-kombinationsmatrix-2023",
+      "measure_ids": [
+        "th-2023-kulap-oel1-2023"
+      ],
+      "scope": "direct",
+      "reason": "Die acht Flächentypen werden nicht in pauschale ÖL-Familienrelationen zusammengezogen. Die gebundene Originaltabelle erhält alle Varianten, Ausschlüsse und Zahlungsfußnoten; keine automatische Berechnung aus diesen Textzellen.",
+      "method": "source_audit_th_annex_3_6_2026_10_28",
+      "reviewed_at": "2026-10-28",
+      "source_refs": [
+        "a-th-review-kulap-fullrow-oel1al-p24",
+        "a-th-review-kulap-fullrow-oel1gl-p24",
+        "a-th-review-kulap-fullrow-oel1fh-p24",
+        "a-th-review-kulap-fullrow-oel1dk-p24",
+        "a-th-888f8e55c4878650",
+        "a-th-4bf8aae5b29cd8a0",
+        "a-th-6125faeda56ae6e2",
+        "a-th-eeee9cd52eb8a794",
+        "a-th-401a10265096f46f",
+        "a-th-2ff2674d7cf6cd10",
+        "a-th-c696ee5936a4d8da",
+        "a-th-d37a450110beabac",
+        "a-th-b0d0b563d303a498",
+        "a-th-8a2e8fdfcb09baed",
+        "a-th-5a5d42ff88b3960c",
+        "a-th-de7fb72bbbef791a",
+        "a-th-89568bc7273cb84c",
+        "a-th-86ef5f3efe53ad7f",
+        "a-th-52e62e15ecbe4525",
+        "a-th-d13d27e6b7fa1a96",
+        "a-th-4d85fca252c496ab",
+        "a-th-edc38c346d15254e",
+        "a-th-d0145b412db0029e",
+        "a-th-a4f49de8dcaba322",
+        "a-th-65c37128ae44b7d9",
+        "a-th-a749fc43e117c5fa",
+        "a-th-bddd66237406b47a",
+        "a-th-eab20347c93e501b",
+        "a-th-72e8eda5cb9ee89f",
+        "a-th-b7f1a11205aee036",
+        "a-th-ae7c334c17d5a3cd",
+        "a-th-be8f5a35da525a3e",
+        "a-th-c4e5361173673008",
+        "a-th-5e8660c4491c8498",
+        "a-th-4bf3390cc16c297d",
+        "a-th-p01-kulap-kombination-f2-blueh-0-p25",
+        "a-th-p01-kulap-kombination-s-be-0-p25",
+        "a-th-p01-kulap-kombination-oelgl-be-0-p25",
+        "a-th-review-oer-fullrow-oel1al-p26",
+        "a-th-review-oer-fullrow-oel1gl-p26",
+        "a-th-review-oer-fullrow-oel1fh-p26",
+        "a-th-review-oer-fullrow-oel1dk-p26",
+        "a-th-6073727ebca71613",
+        "a-th-d4d52b93147f3681",
+        "a-th-02fa2db1b802118b",
+        "a-th-6afb176e5fe620b2",
+        "a-th-235b87130c3f47c3",
+        "a-th-0e4f8a8ffbbc5b74",
+        "a-th-70911a4a4aff3b80",
+        "a-th-df9862c18a026260",
+        "a-th-f6356de7620100b5",
+        "a-th-cbf80214adbb9c84",
+        "a-th-9b238ebe62cc4403",
+        "a-th-7f1d0c4518708fac",
+        "a-th-a803acf48357a9c8",
+        "a-th-60f4e901d9e26893",
+        "a-th-p01-oer-f2-vielfaeltige-kulturen-0-p27",
+        "a-th-review-oer-be-basis-p27",
+        "a-th-p01-oer-oel6-abgesenkt-0-p27",
+        "a-th-p01-oer-oel4-abgesenkt-0-p27"
+      ]
+    },
+    {
+      "requirement_id": "req-th-review-oel2-kombinationsmatrix-2023",
+      "measure_ids": [
+        "th-2023-kulap-oel2-2023"
+      ],
+      "scope": "direct",
+      "reason": "Die acht Flächentypen werden nicht in pauschale ÖL-Familienrelationen zusammengezogen. Die gebundene Originaltabelle erhält alle Varianten, Ausschlüsse und Zahlungsfußnoten; keine automatische Berechnung aus diesen Textzellen.",
+      "method": "source_audit_th_annex_3_6_2026_10_28",
+      "reviewed_at": "2026-10-28",
+      "source_refs": [
+        "a-th-review-kulap-fullrow-oel2al-p24",
+        "a-th-review-kulap-fullrow-oel2gl-p24",
+        "a-th-review-kulap-fullrow-oel2fh-p24",
+        "a-th-review-kulap-fullrow-oel2dk-p24",
+        "a-th-888f8e55c4878650",
+        "a-th-4bf8aae5b29cd8a0",
+        "a-th-6125faeda56ae6e2",
+        "a-th-eeee9cd52eb8a794",
+        "a-th-401a10265096f46f",
+        "a-th-2ff2674d7cf6cd10",
+        "a-th-c696ee5936a4d8da",
+        "a-th-d37a450110beabac",
+        "a-th-b0d0b563d303a498",
+        "a-th-8a2e8fdfcb09baed",
+        "a-th-5a5d42ff88b3960c",
+        "a-th-de7fb72bbbef791a",
+        "a-th-89568bc7273cb84c",
+        "a-th-86ef5f3efe53ad7f",
+        "a-th-52e62e15ecbe4525",
+        "a-th-d13d27e6b7fa1a96",
+        "a-th-4d85fca252c496ab",
+        "a-th-edc38c346d15254e",
+        "a-th-d0145b412db0029e",
+        "a-th-a4f49de8dcaba322",
+        "a-th-65c37128ae44b7d9",
+        "a-th-a749fc43e117c5fa",
+        "a-th-bddd66237406b47a",
+        "a-th-eab20347c93e501b",
+        "a-th-72e8eda5cb9ee89f",
+        "a-th-b7f1a11205aee036",
+        "a-th-ae7c334c17d5a3cd",
+        "a-th-be8f5a35da525a3e",
+        "a-th-c4e5361173673008",
+        "a-th-5e8660c4491c8498",
+        "a-th-4bf3390cc16c297d",
+        "a-th-p01-kulap-kombination-f2-blueh-0-p25",
+        "a-th-p01-kulap-kombination-s-be-0-p25",
+        "a-th-p01-kulap-kombination-oelgl-be-0-p25",
+        "a-th-review-oer-fullrow-oel2al-p26",
+        "a-th-review-oer-fullrow-oel2gl-p26",
+        "a-th-review-oer-fullrow-oel2fh-p26",
+        "a-th-review-oer-fullrow-oel2dk-p26",
+        "a-th-6073727ebca71613",
+        "a-th-d4d52b93147f3681",
+        "a-th-02fa2db1b802118b",
+        "a-th-6afb176e5fe620b2",
+        "a-th-235b87130c3f47c3",
+        "a-th-0e4f8a8ffbbc5b74",
+        "a-th-70911a4a4aff3b80",
+        "a-th-df9862c18a026260",
+        "a-th-f6356de7620100b5",
+        "a-th-cbf80214adbb9c84",
+        "a-th-9b238ebe62cc4403",
+        "a-th-7f1d0c4518708fac",
+        "a-th-a803acf48357a9c8",
+        "a-th-60f4e901d9e26893",
+        "a-th-p01-oer-f2-vielfaeltige-kulturen-0-p27",
+        "a-th-review-oer-be-basis-p27",
+        "a-th-p01-oer-oel6-abgesenkt-0-p27",
+        "a-th-p01-oer-oel4-abgesenkt-0-p27"
+      ]
+    },
+    {
+      "requirement_id": "req-th-review-k-kombinationsmatrix-2023",
+      "measure_ids": [
+        "th-2023-kulap-k-2023"
+      ],
+      "scope": "unresolved",
+      "reason": "Die Quellenzeile nennt K1 und zugleich 6 bzw. 8 Kennarten. Die K2-Reichweite bleibt offen. Die Tabelle ist geprüft, aber kein unbedingter Familienentscheid.",
+      "method": "source_audit_th_annex_3_6_2026_10_28",
+      "reviewed_at": "2026-10-28",
+      "source_refs": [
+        "a-th-review-kulap-fullrow-k-p24",
+        "a-th-888f8e55c4878650",
+        "a-th-4bf8aae5b29cd8a0",
+        "a-th-6125faeda56ae6e2",
+        "a-th-eeee9cd52eb8a794",
+        "a-th-401a10265096f46f",
+        "a-th-2ff2674d7cf6cd10",
+        "a-th-c696ee5936a4d8da",
+        "a-th-d37a450110beabac",
+        "a-th-b0d0b563d303a498",
+        "a-th-8a2e8fdfcb09baed",
+        "a-th-5a5d42ff88b3960c",
+        "a-th-de7fb72bbbef791a",
+        "a-th-89568bc7273cb84c",
+        "a-th-86ef5f3efe53ad7f",
+        "a-th-52e62e15ecbe4525",
+        "a-th-d13d27e6b7fa1a96",
+        "a-th-4d85fca252c496ab",
+        "a-th-edc38c346d15254e",
+        "a-th-d0145b412db0029e",
+        "a-th-a4f49de8dcaba322",
+        "a-th-65c37128ae44b7d9",
+        "a-th-a749fc43e117c5fa",
+        "a-th-bddd66237406b47a",
+        "a-th-eab20347c93e501b",
+        "a-th-72e8eda5cb9ee89f",
+        "a-th-b7f1a11205aee036",
+        "a-th-ae7c334c17d5a3cd",
+        "a-th-be8f5a35da525a3e",
+        "a-th-c4e5361173673008",
+        "a-th-5e8660c4491c8498",
+        "a-th-4bf3390cc16c297d",
+        "a-th-p01-kulap-kombination-f2-blueh-0-p25",
+        "a-th-p01-kulap-kombination-s-be-0-p25",
+        "a-th-p01-kulap-kombination-oelgl-be-0-p25",
+        "a-th-review-oer-fullrow-k-p26",
+        "a-th-6073727ebca71613",
+        "a-th-d4d52b93147f3681",
+        "a-th-02fa2db1b802118b",
+        "a-th-6afb176e5fe620b2",
+        "a-th-235b87130c3f47c3",
+        "a-th-0e4f8a8ffbbc5b74",
+        "a-th-70911a4a4aff3b80",
+        "a-th-df9862c18a026260",
+        "a-th-f6356de7620100b5",
+        "a-th-cbf80214adbb9c84",
+        "a-th-9b238ebe62cc4403",
+        "a-th-7f1d0c4518708fac",
+        "a-th-a803acf48357a9c8",
+        "a-th-60f4e901d9e26893",
+        "a-th-p01-oer-f2-vielfaeltige-kulturen-0-p27",
+        "a-th-review-oer-be-basis-p27",
+        "a-th-p01-oer-oel6-abgesenkt-0-p27",
+        "a-th-p01-oer-oel4-abgesenkt-0-p27"
+      ]
+    },
+    {
+      "requirement_id": "req-th-review-gak-entsprechungen-anlage5-2023",
+      "measure_ids": [
+        "th-2023-kulap-b-2023",
+        "th-2023-kulap-u-2023",
+        "th-2023-kulap-k-2023",
+        "th-2023-kulap-f1-2023",
+        "th-2023-kulap-f2-2023",
+        "th-2023-kulap-f3-2023",
+        "th-2023-kulap-s-2023"
+      ],
+      "scope": "common",
+      "reason": "Entsprechungen zum Förderbereich 4 des GAK-Rahmenplans; keine rechtliche Nachfolge und keine ungeprüfte GAK-Förderpflicht.",
+      "method": "source_audit_th_annex_3_6_2026_10_28",
+      "reviewed_at": "2026-10-28",
+      "source_refs": [
+        "a-th-review-gak-header-p30",
+        "a-th-review-gak-b-p30",
+        "a-th-review-gak-u-p30",
+        "a-th-review-gak-k-p30",
+        "a-th-review-gak-f1-p30",
+        "a-th-review-gak-f2-p30",
+        "a-th-review-gak-f3-p30",
+        "a-th-review-gak-s-p30"
+      ]
+    },
+    {
+      "requirement_id": "req-th-audit-kennartenkatalog-anlage8-2023",
+      "measure_ids": [
+        "th-2023-kulap-k-2023"
+      ],
+      "scope": "direct",
+      "reason": "Anlage 2 K verweist ausdrücklich auf Anlage 8; Quellenkatalog mit getrennten Listen A/B für K1/K2. Die vorhandenen jährlichen Mindestzahlen werden nicht dupliziert.",
+      "method": "independent_pdf_audit_th_2026_10_28",
+      "source_refs": [
+        "a-th-audit-kennarten-anlage8-p42"
+      ],
+      "reviewed_at": "2026-10-28"
+    },
+    {
+      "requirement_id": "req-th-audit-definition-intensive-portionsweide-anlage9-2023",
+      "measure_ids": [
+        "th-2023-kulap-w-2023",
+        "th-2023-kulap-h-2023"
+      ],
+      "scope": "common",
+      "reason": "Anlage 9 definiert Intensive Portionsweide; verknüpft zur Begriffsprüfung der einschlägigen Originalanforderungen, ohne neue universelle Pflicht oder Variante zu erfinden.",
+      "method": "independent_pdf_audit_th_2026_10_28",
+      "source_refs": [
+        "a-th-audit-definition-intensive-portionsweide-p44"
+      ],
+      "reviewed_at": "2026-10-28"
+    },
+    {
+      "requirement_id": "req-th-audit-definition-schonflaeche-anlage9-2023",
+      "measure_ids": [
+        "th-2023-kulap-m-2023"
+      ],
+      "scope": "common",
+      "reason": "Anlage 9 definiert Schonfläche; verknüpft zur Begriffsprüfung der einschlägigen Originalanforderungen, ohne neue universelle Pflicht oder Variante zu erfinden.",
+      "method": "independent_pdf_audit_th_2026_10_28",
+      "source_refs": [
+        "a-th-audit-definition-schonflaeche-p44"
+      ],
+      "reviewed_at": "2026-10-28"
+    },
+    {
+      "requirement_id": "req-th-audit-definition-splitterflaeche-anlage9-2023",
+      "measure_ids": [
+        "th-2023-kulap-m-2023"
+      ],
+      "scope": "common",
+      "reason": "Anlage 9 definiert Splitterfläche; verknüpft zur Begriffsprüfung der einschlägigen Originalanforderungen, ohne neue universelle Pflicht oder Variante zu erfinden.",
+      "method": "independent_pdf_audit_th_2026_10_28",
+      "source_refs": [
+        "a-th-audit-definition-splitterflaeche-p44"
+      ],
+      "reviewed_at": "2026-10-28"
+    },
+    {
+      "requirement_id": "req-th-audit-definition-maiseng-breitsaat-anlage9-2023",
+      "measure_ids": [
+        "th-2023-kulap-e1-2023",
+        "th-2023-kulap-e2-2023"
+      ],
+      "scope": "common",
+      "reason": "Anlage 9 definiert Maiseng- und -breitsaat; verknüpft zur Begriffsprüfung der einschlägigen Originalanforderungen, ohne neue universelle Pflicht oder Variante zu erfinden.",
+      "method": "independent_pdf_audit_th_2026_10_28",
+      "source_refs": [
+        "a-th-audit-definition-maiseng-breitsaat-p44"
+      ],
+      "reviewed_at": "2026-10-28"
+    },
+    {
+      "requirement_id": "req-th-audit-definition-begleitpflanzen-anlage9-2023",
+      "measure_ids": [
+        "th-2023-kulap-e1-2023",
+        "th-2023-kulap-e2-2023"
+      ],
+      "scope": "common",
+      "reason": "Anlage 9 definiert Begleitpflanzen; verknüpft zur Begriffsprüfung der einschlägigen Originalanforderungen, ohne neue universelle Pflicht oder Variante zu erfinden.",
+      "method": "independent_pdf_audit_th_2026_10_28",
+      "source_refs": [
+        "a-th-audit-definition-begleitpflanzen-p44"
+      ],
+      "reviewed_at": "2026-10-28"
+    },
+    {
+      "requirement_id": "req-th-audit-definition-belegene-ackerflaeche-anlage9-2023",
+      "measure_ids": [
+        "th-2023-kulap-sg-2023",
+        "th-2023-kulap-e1-2023",
+        "th-2023-kulap-e2-2023"
+      ],
+      "scope": "common",
+      "reason": "Anlage 9 definiert Belegene Ackerfläche; verknüpft zur Begriffsprüfung der einschlägigen Originalanforderungen, ohne neue universelle Pflicht oder Variante zu erfinden.",
+      "method": "independent_pdf_audit_th_2026_10_28",
+      "source_refs": [
+        "a-th-audit-definition-belegene-ackerflaeche-p44"
+      ],
+      "reviewed_at": "2026-10-28"
+    },
+    {
+      "requirement_id": "req-th-audit-definition-gve-rgv-anlage9-2023",
+      "measure_ids": [
+        "th-2023-kulap-h-2023",
+        "th-2023-kulap-g-2023",
+        "th-2023-kulap-k-2023",
+        "th-2023-kulap-oel1-2023",
+        "th-2023-kulap-oel2-2023"
+      ],
+      "scope": "common",
+      "reason": "Anlage 9 definiert GVE und RGV; verknüpft zur Begriffsprüfung der einschlägigen Originalanforderungen, ohne neue universelle Pflicht oder Variante zu erfinden.",
+      "method": "independent_pdf_audit_th_2026_10_28",
+      "source_refs": [
+        "a-th-audit-definition-gve-rgv-p45"
+      ],
+      "reviewed_at": "2026-10-28"
+    },
+    {
+      "requirement_id": "req-th-definitionen-dauergruenland-2023",
+      "measure_ids": [
+        "th-2023-kulap-m-2023",
+        "th-2023-kulap-w-2023",
+        "th-2023-kulap-h-2023",
+        "th-2023-kulap-be-2023",
+        "th-2023-kulap-g-2023",
+        "th-2023-kulap-k-2023",
+        "th-2023-kulap-s-2023",
+        "th-2023-kulap-oel1-2023",
+        "th-2023-kulap-oel2-2023"
+      ],
+      "scope": "common",
+      "reason": "Gemeinsamer Definitionskontext nur für tatsächlich betroffene Dauergrünlandflächen; bei ÖL1/ÖL2 ausschließlich Grünlandbezug. Die verschiedenen Entstehungstatbestände und Ausnahmen bleiben Textkontext, keine neue allgemeine Fünfjahreswartepflicht.",
+      "method": "independent_pdf_audit_th_2026_10_28",
+      "source_refs": [
+        "a-th-61d7d16f1f29c84c",
+        "a-th-2957b46192e8a512"
+      ],
+      "reviewed_at": "2026-10-28"
+    },
+    {
+      "requirement_id": "req-th-definitionen-mahd-weide-2023",
+      "measure_ids": [
+        "th-2023-kulap-m-2023",
+        "th-2023-kulap-w-2023",
+        "th-2023-kulap-h-2023",
+        "th-2023-kulap-g-2023"
+      ],
+      "scope": "common",
+      "reason": "Begriffe zur Erstnutzung, Nachpflege und Boviden/Equiden sind für die jeweils einschlägige Mahd-/Weidebewirtschaftung zugänglich. UNB-Abweichung, Schonflächenparameter und Nachpflegebedarf bleiben bedingt; kein unbedingter Pflichtenimport für jede Maßnahme.",
+      "method": "independent_pdf_audit_th_2026_10_28",
+      "source_refs": [
+        "a-th-4b18ec5defc71ac2"
+      ],
+      "reviewed_at": "2026-10-28"
+    },
+    {
+      "requirement_id": "req-th-audit-oel-foerderfaehige-kulturen-2023",
+      "measure_ids": [
+        "th-2023-kulap-oel1-2023",
+        "th-2023-kulap-oel2-2023"
+      ],
+      "scope": "common",
+      "reason": "Teil 1 Nr. 6.3 nennt ausdrücklich den Ökolandbau; gemeinsame Kulturen-Voraussetzung für ÖL1/ÖL2, ohne Übertragung auf andere Maßnahmen und ohne Verwechslung mit Mindestnutzung/Ernteausnahme aus Anlage 9.",
+      "method": "independent_pdf_audit_th_2026_10_28",
+      "source_refs": [
+        "a-th-audit-oel-foerderfaehige-kulturen-p04"
+      ],
+      "reviewed_at": "2026-10-28"
+    },
+    {
+      "requirement_id": "req-th-unb-beweidung-2023",
+      "measure_ids": [
+        "th-2023-kulap-w-2023",
+        "th-2023-kulap-h-2023",
+        "th-2023-kulap-g-2023",
+        "th-2023-kulap-m-2023",
+        "th-2023-kulap-be-2023",
+        "th-2023-kulap-k-2023"
+      ],
+      "scope": "common",
+      "reason": "Nr.7.3.2 gilt für einschlägige tatsächliche Beweidung: W/H/G; bei M nur zulässige Schonflächen-/Nachbeweidung (S.16 Nr.3.3/3.4), bei BE nur mit gewählter M/W/H-Grundmaßnahme (S.19). Bei K nur K2, ausdrücklich nicht K1 (Nr.7.3.2 und S.20 Nr.3.1). Kein allgemeines Beweidungsgebot.",
+      "method": "independent_pdf_audit_th_2026_10_28",
+      "source_refs": [
+        "a-th-25d2ee1562881e23"
+      ],
+      "reviewed_at": "2026-10-28"
+    },
+    {
+      "requirement_id": "req-th-audit-unb-naturschutzkonzept-teil2-2023",
+      "measure_ids": [
+        "th-2023-kulap-f1-2023",
+        "th-2023-kulap-f2-2023",
+        "th-2023-kulap-f3-2023",
+        "th-2023-kulap-s-2023"
+      ],
+      "scope": "common",
+      "reason": "Nr.7.3.2 benennt für diese UNB-Bestätigung ausdrücklich und ausschließlich F1/F2/F3/S des Teils2. Kein allgemeines Konzeptgebot für alle Familien.",
+      "method": "independent_pdf_audit_th_2026_10_28",
+      "source_refs": [
+        "a-th-audit-unb-naturschutzkonzept-teil2-p06"
+      ],
+      "reviewed_at": "2026-10-28"
+    },
+    {
+      "requirement_id": "req-th-leistungsparameter-aenderung-2023",
+      "measure_ids": [
+        "th-2023-kulap-ra-2023",
+        "th-2023-kulap-m-2023",
+        "th-2023-kulap-w-2023",
+        "th-2023-kulap-h-2023",
+        "th-2023-kulap-be-2023",
+        "th-2023-kulap-g-2023",
+        "th-2023-kulap-s-2023"
+      ],
+      "scope": "common",
+      "reason": "Nr.7.3.2: Ausnahmeänderung nur tatsächlich vereinbarter Leistungsparameter, innerhalb vorgegebener Optionen und erst für das nächste Verpflichtungsjahr. Einschlägiger Kreis B/RA/ST/U/M/W/H/BE/G/S; keine Ausdehnung auf R/F1/F2/F3/K2.",
+      "method": "independent_pdf_audit_th_2026_10_28",
+      "source_refs": [
+        "a-th-c05caf8786baf306"
+      ],
+      "reviewed_at": "2026-10-28"
+    },
+    {
+      "requirement_id": "req-th-audit-sg-e2-jahresumfang-2023",
+      "measure_ids": [
+        "th-2023-kulap-sg-2023",
+        "th-2023-kulap-e2-2023"
+      ],
+      "scope": "common",
+      "reason": "Jährlicher Umfang nur SG/E2: Schwelle der Flächenunterschreitung bezogen auf bewilligte Maßnahmenhektare. Genau 15 % löst die Anpassung wegen mehr als 15 % nicht aus. Quelle nennt auffällig Teils 2; Familienbezug SG/E2 bleibt gemäß expliziter Nennung und Anlage1 Teil1 erhalten.",
+      "method": "pdf_gap_audit_th_2026_10_28",
+      "reviewed_at": "2026-10-28",
+      "source_refs": [
+        "a-th-audit28-sg-e2-jahresumfang-p5"
+      ]
+    },
+    {
+      "requirement_id": "req-th-audit-oel-jahresumfang-2023",
+      "measure_ids": [
+        "th-2023-kulap-oel1-2023",
+        "th-2023-kulap-oel2-2023"
+      ],
+      "scope": "common",
+      "reason": "Jährliche Art und Anzahl der ÖL-Kulturflächen können wechseln; 15-%-Grenze bezieht sich auf bewilligte Gesamtzahl der Maßnahmenhektare, nicht auf jede Zahlungs-Kulturgruppe. Bei größerer Unterschreitung behördliche Anpassung an beantragte Auszahlungsfläche; keine automatische Auszahlung.",
+      "method": "pdf_gap_audit_th_2026_10_28",
+      "reviewed_at": "2026-10-28",
+      "source_refs": [
+        "a-th-audit28-oel-jahresumfang-p5"
+      ]
+    },
+    {
+      "requirement_id": "req-th-audit-oel-ueberschreitungsreihenfolge-2023",
+      "measure_ids": [
+        "th-2023-kulap-oel1-2023",
+        "th-2023-kulap-oel2-2023"
+      ],
+      "scope": "common",
+      "reason": "Nur ÖL1/ÖL2: Überschreiten beantragte Flächen mit verschiedenen Sätzen den bewilligten Gesamtumfang, bezeichnet die Quelle Flächen mit geringstem Satz als nicht beihilfeberechtigt. Keine universelle Flächensperre und kein selbsttätiger Zahlungsrechner. Höhere jährliche Auszahlung bleibt ausdrücklich unter Nr.1.3/Ermessen; diese Rechtsfolge bleibt vollständig textlich.",
+      "method": "pdf_gap_audit_th_2026_10_28",
+      "reviewed_at": "2026-10-28",
+      "source_refs": [
+        "a-th-audit28-oel-ueberschreitungsreihenfolge-p5"
       ]
     }
   ]

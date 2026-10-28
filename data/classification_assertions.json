@@ -214729,16 +214729,17 @@
         "scope": "plot",
         "evidence_kind": "explicit_mention",
         "mapping_status": "qualified",
-        "applicability": "applicable",
+        "applicability": "conditional",
         "position": "fact",
         "review": {
           "source": "pdf_text_and_layout",
           "taxonomy": "machine_reviewed",
           "human": "not_reviewed"
         },
-        "qualification": "Düngeverzicht mit UNB-Ausnahme; keine Aussage, dass sämtliche Flächen außerhalb von Gewässerrandbereichen liegen."
+        "qualification": "Düngeverzicht mit UNB-Ausnahme; keine Aussage, dass sämtliche Flächen außerhalb von Gewässerrandbereichen liegen. Die JRC-Klassendefinition schließt Gewässerrandstreifen aus; diese Zuordnung gilt nur außerhalb dieses ausgeschlossenen Teilkontexts. Die Quelle erlaubt keine pauschale Entscheidung über eine konkrete Flächenlage.",
+        "conditional": true
       },
-      "rationale": "Düngeverzicht mit UNB-Ausnahme; keine Aussage, dass sämtliche Flächen außerhalb von Gewässerrandbereichen liegen."
+      "rationale": "Düngeverzicht mit UNB-Ausnahme; keine Aussage, dass sämtliche Flächen außerhalb von Gewässerrandbereichen liegen. Die JRC-Klassendefinition schließt Gewässerrandstreifen aus; diese Zuordnung gilt nur außerhalb dieses ausgeschlossenen Teilkontexts. Die Quelle erlaubt keine pauschale Entscheidung über eine konkrete Flächenlage."
     },
     {
       "id": "cla-th-977721f95856a65f",
@@ -214769,16 +214770,17 @@
         "scope": "plot",
         "evidence_kind": "explicit_mention",
         "mapping_status": "qualified",
-        "applicability": "applicable",
+        "applicability": "conditional",
         "position": "fact",
         "review": {
           "source": "pdf_text_and_layout",
           "taxonomy": "machine_reviewed",
           "human": "not_reviewed"
         },
-        "qualification": "Pflanzenschutzverzicht mit behördlicher Ausnahme; räumliche Differenzierung der Unterklassen ist nicht allgemein belegt."
+        "qualification": "Pflanzenschutzverzicht mit behördlicher Ausnahme; räumliche Differenzierung der Unterklassen ist nicht allgemein belegt. Die JRC-Klassendefinition schließt Gewässerrandstreifen aus; diese Zuordnung gilt nur außerhalb dieses ausgeschlossenen Teilkontexts. Die Quelle erlaubt keine pauschale Entscheidung über eine konkrete Flächenlage.",
+        "conditional": true
       },
-      "rationale": "Pflanzenschutzverzicht mit behördlicher Ausnahme; räumliche Differenzierung der Unterklassen ist nicht allgemein belegt."
+      "rationale": "Pflanzenschutzverzicht mit behördlicher Ausnahme; räumliche Differenzierung der Unterklassen ist nicht allgemein belegt. Die JRC-Klassendefinition schließt Gewässerrandstreifen aus; diese Zuordnung gilt nur außerhalb dieses ausgeschlossenen Teilkontexts. Die Quelle erlaubt keine pauschale Entscheidung über eine konkrete Flächenlage."
     },
     {
       "id": "cla-th-1fbb1af7fa62577d",
@@ -215041,16 +215043,17 @@
         "scope": "plot",
         "evidence_kind": "explicit_mention",
         "mapping_status": "qualified",
-        "applicability": "applicable",
+        "applicability": "conditional",
         "position": "fact",
         "review": {
           "source": "pdf_text_and_layout",
           "taxonomy": "machine_reviewed",
           "human": "not_reviewed"
         },
-        "qualification": "Düngeverzicht; UNB-Ausnahme und mögliche Gewässerrandlage erhalten."
+        "qualification": "Düngeverzicht; UNB-Ausnahme und mögliche Gewässerrandlage erhalten. Die JRC-Klassendefinition schließt Gewässerrandstreifen aus; diese Zuordnung gilt nur außerhalb dieses ausgeschlossenen Teilkontexts. Die Quelle erlaubt keine pauschale Entscheidung über eine konkrete Flächenlage.",
+        "conditional": true
       },
-      "rationale": "Düngeverzicht; UNB-Ausnahme und mögliche Gewässerrandlage erhalten."
+      "rationale": "Düngeverzicht; UNB-Ausnahme und mögliche Gewässerrandlage erhalten. Die JRC-Klassendefinition schließt Gewässerrandstreifen aus; diese Zuordnung gilt nur außerhalb dieses ausgeschlossenen Teilkontexts. Die Quelle erlaubt keine pauschale Entscheidung über eine konkrete Flächenlage."
     },
     {
       "id": "cla-th-1b727b3bc4ae44ff",
@@ -215081,16 +215084,17 @@
         "scope": "plot",
         "evidence_kind": "explicit_mention",
         "mapping_status": "qualified",
-        "applicability": "applicable",
+        "applicability": "conditional",
         "position": "fact",
         "review": {
           "source": "pdf_text_and_layout",
           "taxonomy": "machine_reviewed",
           "human": "not_reviewed"
         },
-        "qualification": "Pflanzenschutzverzicht; UNB-Ausnahme und mögliche Gewässerrandlage erhalten."
+        "qualification": "Pflanzenschutzverzicht; UNB-Ausnahme und mögliche Gewässerrandlage erhalten. Die JRC-Klassendefinition schließt Gewässerrandstreifen aus; diese Zuordnung gilt nur außerhalb dieses ausgeschlossenen Teilkontexts. Die Quelle erlaubt keine pauschale Entscheidung über eine konkrete Flächenlage.",
+        "conditional": true
       },
-      "rationale": "Pflanzenschutzverzicht; UNB-Ausnahme und mögliche Gewässerrandlage erhalten."
+      "rationale": "Pflanzenschutzverzicht; UNB-Ausnahme und mögliche Gewässerrandlage erhalten. Die JRC-Klassendefinition schließt Gewässerrandstreifen aus; diese Zuordnung gilt nur außerhalb dieses ausgeschlossenen Teilkontexts. Die Quelle erlaubt keine pauschale Entscheidung über eine konkrete Flächenlage."
     },
     {
       "id": "cla-th-06ae469d46d3459c",
@@ -215128,15 +215132,15 @@
     {
       "id": "cla-th-46c8eb13cb92b949",
       "scheme": "jrc",
-      "class_id": "jrc:G221",
+      "class_id": "jrc:G21",
       "relation": "practice_reference",
       "measure_ids": [
         "th-2023-kulap-st-2023"
       ],
       "requirement_id": "req-th-st-pflegeoptionen-2023",
-      "fact_id": "fact-th-st-bc-schnittfenster-2023",
+      "fact_id": "fact-th-st-bc-pflegeschnitt-2023",
       "facet_fact_ids": [
-        "fact-th-st-bc-pflegeschnitt-2023"
+        "fact-th-st-bc-schnittfenster-2023"
       ],
       "status": "proposed",
       "source_refs": [
@@ -215156,7 +215160,7 @@
           "alternative": false
         },
         {
-          "rule_id": "rule-th-st-pflegeregime-ausnahme-st-bc-schnittfenster-2023",
+          "rule_id": "rule-th-st-pflegeregime-ausnahme-st-bc-pflegeschnitt-2023",
           "branch": "body",
           "negated": false,
           "alternative": false
@@ -215176,9 +215180,9 @@
           "human": "not_reviewed"
         },
         "conditional": true,
-        "qualification": "Nur Pflegeoption b/c; keine allgemeine jährliche Mahdpflicht aller ST-Flächen."
+        "qualification": "Mahdpflicht nur bei gewählter Pflegeoption b/c und im vorgegebenen Zeitfenster. Die Originaldefinition von G221 verweist eine solche zeitgebundene Pflicht ausdrücklich nach G21; die übrigen ST-Optionen bleiben Alternativen."
       },
-      "rationale": "Nur Pflegeoption b/c; keine allgemeine jährliche Mahdpflicht aller ST-Flächen."
+      "rationale": "Mahdpflicht nur bei gewählter Pflegeoption b/c und im vorgegebenen Zeitfenster. Die Originaldefinition von G221 verweist eine solche zeitgebundene Pflicht ausdrücklich nach G21; die übrigen ST-Optionen bleiben Alternativen."
     },
     {
       "id": "cla-th-301a1afd293a714b",
@@ -215515,16 +215519,17 @@
         "scope": "plot",
         "evidence_kind": "explicit_mention",
         "mapping_status": "qualified",
-        "applicability": "applicable",
+        "applicability": "conditional",
         "position": "fact",
         "review": {
           "source": "pdf_text_and_layout",
           "taxonomy": "machine_reviewed",
           "human": "not_reviewed"
         },
-        "qualification": "PSM-Verzicht mit UNB-Ausnahme auf den Umwandlungsflächen; kein zusätzliches Düngeverbot."
+        "qualification": "PSM-Verzicht mit UNB-Ausnahme auf den Umwandlungsflächen; kein zusätzliches Düngeverbot. Die JRC-Klassendefinition schließt Gewässerrandstreifen aus; diese Zuordnung gilt nur außerhalb dieses ausgeschlossenen Teilkontexts. Die Quelle erlaubt keine pauschale Entscheidung über eine konkrete Flächenlage.",
+        "conditional": true
       },
-      "rationale": "PSM-Verzicht mit UNB-Ausnahme auf den Umwandlungsflächen; kein zusätzliches Düngeverbot."
+      "rationale": "PSM-Verzicht mit UNB-Ausnahme auf den Umwandlungsflächen; kein zusätzliches Düngeverbot. Die JRC-Klassendefinition schließt Gewässerrandstreifen aus; diese Zuordnung gilt nur außerhalb dieses ausgeschlossenen Teilkontexts. Die Quelle erlaubt keine pauschale Entscheidung über eine konkrete Flächenlage."
     },
     {
       "id": "cla-th-b8360172404a7d5e",
@@ -215669,7 +215674,7 @@
     {
       "id": "cla-th-c483b6b10a354063",
       "scheme": "jrc",
-      "class_id": "jrc:S1X",
+      "class_id": "jrc:G25",
       "relation": "practice_reference",
       "measure_ids": [
         "th-2023-kulap-u-2023"
@@ -215695,9 +215700,9 @@
           "taxonomy": "machine_reviewed",
           "human": "not_reviewed"
         },
-        "qualification": "Verbot der zwei genannten Bodenbearbeitungsarten bei Grünlanderneuerung; die Quelle nennt keinen pauschalen Ausschluss jeder Pflege."
+        "qualification": "Verbot wendender oder lockernder Bodenbearbeitung bei der Grünlanderneuerung. G25 ist die ausdrücklich für Grünland bestimmte Klasse; keine Direktsaat- oder Nachsaatpflicht abgeleitet."
       },
-      "rationale": "Verbot der zwei genannten Bodenbearbeitungsarten bei Grünlanderneuerung; die Quelle nennt keinen pauschalen Ausschluss jeder Pflege."
+      "rationale": "Verbot wendender oder lockernder Bodenbearbeitung bei der Grünlanderneuerung. G25 ist die ausdrücklich für Grünland bestimmte Klasse; keine Direktsaat- oder Nachsaatpflicht abgeleitet."
     },
     {
       "id": "cla-bb-kulap-2007-6045eb232292a068",
@@ -248669,6 +248674,3995 @@
         "conditional": true
       },
       "rationale": "Die Schonfläche ist eine ungemähte Teilfläche als Bedingung der vorgezogenen Schnittnutzung bei Milcherzeugern; G223 umfasst ungemähte Teilflächen, G23 nur ganze Schläge."
+    },
+    {
+      "id": "cla-th-audit-ra-capri-regio_row-arab-p01-ra-bewilligung-betrag-gebiet",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-ra-2023"
+      ],
+      "requirement_id": "req-th-p01-ra-bewilligung-betrag-gebiet-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01-ra-bewilligung-betrag-gebiet-0-p12"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "eligibility",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Die Maßnahme bezieht sich ausdrücklich auf Ackerland. Taxonomiebeleg: capri:regio_row:ARAB (Arable land; data/taxonomies.json#/schemes/capri/nodes/10)."
+    },
+    {
+      "id": "cla-th-audit-ra-jrc-csp-arab-p01-ra-bewilligung-betrag-gebiet",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-ra-2023"
+      ],
+      "requirement_id": "req-th-p01-ra-bewilligung-betrag-gebiet-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01-ra-bewilligung-betrag-gebiet-0-p12"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "eligibility",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Die Maßnahme bezieht sich ausdrücklich auf Ackerland. Taxonomiebeleg: jrc-csp:ARAB (Arable land; data/taxonomies.json#/schemes/jrc_csp/nodes/2)."
+    },
+    {
+      "id": "cla-th-audit-sg-capri-regio_row-arab-p01-sg-gegenstand",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-sg-2023"
+      ],
+      "requirement_id": "req-th-p01-sg-gegenstand-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01-sg-gegenstand-0-p13"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "eligibility",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Die Maßnahme bezieht sich ausdrücklich auf Ackerland. Taxonomiebeleg: capri:regio_row:ARAB (Arable land; data/taxonomies.json#/schemes/capri/nodes/10)."
+    },
+    {
+      "id": "cla-th-audit-sg-jrc-csp-arab-p01-sg-gegenstand",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-sg-2023"
+      ],
+      "requirement_id": "req-th-p01-sg-gegenstand-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01-sg-gegenstand-0-p13"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "eligibility",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Die Maßnahme bezieht sich ausdrücklich auf Ackerland. Taxonomiebeleg: jrc-csp:ARAB (Arable land; data/taxonomies.json#/schemes/jrc_csp/nodes/2)."
+    },
+    {
+      "id": "cla-th-audit-e1-capri-regio_row-arab-p01-e1-gegenstand",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-e1-2023"
+      ],
+      "requirement_id": "req-th-p01-e1-gegenstand-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01-e1-gegenstand-0-p15"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "eligibility",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Die Maßnahme bezieht sich ausdrücklich auf Ackerland. Taxonomiebeleg: capri:regio_row:ARAB (Arable land; data/taxonomies.json#/schemes/capri/nodes/10)."
+    },
+    {
+      "id": "cla-th-audit-e1-jrc-csp-arab-p01-e1-gegenstand",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-e1-2023"
+      ],
+      "requirement_id": "req-th-p01-e1-gegenstand-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01-e1-gegenstand-0-p15"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "eligibility",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Die Maßnahme bezieht sich ausdrücklich auf Ackerland. Taxonomiebeleg: jrc-csp:ARAB (Arable land; data/taxonomies.json#/schemes/jrc_csp/nodes/2)."
+    },
+    {
+      "id": "cla-th-audit-e2-capri-regio_row-arab-p01-e2-gegenstand",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-e2-2023"
+      ],
+      "requirement_id": "req-th-p01-e2-gegenstand-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01-e2-gegenstand-0-p15"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "eligibility",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Die Maßnahme bezieht sich ausdrücklich auf Ackerland. Taxonomiebeleg: capri:regio_row:ARAB (Arable land; data/taxonomies.json#/schemes/capri/nodes/10)."
+    },
+    {
+      "id": "cla-th-audit-e2-jrc-csp-arab-p01-e2-gegenstand",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-e2-2023"
+      ],
+      "requirement_id": "req-th-p01-e2-gegenstand-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01-e2-gegenstand-0-p15"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "eligibility",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Die Maßnahme bezieht sich ausdrücklich auf Ackerland. Taxonomiebeleg: jrc-csp:ARAB (Arable land; data/taxonomies.json#/schemes/jrc_csp/nodes/2)."
+    },
+    {
+      "id": "cla-th-audit-f1-capri-regio_row-arab-p01-f1-gegenstand",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-f1-2023"
+      ],
+      "requirement_id": "req-th-p01-f1-gegenstand-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01-f1-gegenstand-0-p22"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "eligibility",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Die Maßnahme bezieht sich ausdrücklich auf Ackerland. Taxonomiebeleg: capri:regio_row:ARAB (Arable land; data/taxonomies.json#/schemes/capri/nodes/10)."
+    },
+    {
+      "id": "cla-th-audit-f1-jrc-csp-arab-p01-f1-gegenstand",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-f1-2023"
+      ],
+      "requirement_id": "req-th-p01-f1-gegenstand-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01-f1-gegenstand-0-p22"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "eligibility",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Die Maßnahme bezieht sich ausdrücklich auf Ackerland. Taxonomiebeleg: jrc-csp:ARAB (Arable land; data/taxonomies.json#/schemes/jrc_csp/nodes/2)."
+    },
+    {
+      "id": "cla-th-audit-f2-capri-regio_row-arab-p01-f2-gegenstand",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-f2-2023"
+      ],
+      "requirement_id": "req-th-p01-f2-gegenstand-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01-f2-gegenstand-0-p22"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "eligibility",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Die Maßnahme bezieht sich ausdrücklich auf Ackerland. Taxonomiebeleg: capri:regio_row:ARAB (Arable land; data/taxonomies.json#/schemes/capri/nodes/10)."
+    },
+    {
+      "id": "cla-th-audit-f2-jrc-csp-arab-p01-f2-gegenstand",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-f2-2023"
+      ],
+      "requirement_id": "req-th-p01-f2-gegenstand-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01-f2-gegenstand-0-p22"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "eligibility",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Die Maßnahme bezieht sich ausdrücklich auf Ackerland. Taxonomiebeleg: jrc-csp:ARAB (Arable land; data/taxonomies.json#/schemes/jrc_csp/nodes/2)."
+    },
+    {
+      "id": "cla-th-audit-f3-capri-regio_row-arab-p01-f3-gegenstand",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-f3-2023"
+      ],
+      "requirement_id": "req-th-p01-f3-gegenstand-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01-f3-gegenstand-0-p23"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "eligibility",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Die Maßnahme bezieht sich ausdrücklich auf Ackerland. Taxonomiebeleg: capri:regio_row:ARAB (Arable land; data/taxonomies.json#/schemes/capri/nodes/10)."
+    },
+    {
+      "id": "cla-th-audit-f3-jrc-csp-arab-p01-f3-gegenstand",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-f3-2023"
+      ],
+      "requirement_id": "req-th-p01-f3-gegenstand-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01-f3-gegenstand-0-p23"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "eligibility",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Die Maßnahme bezieht sich ausdrücklich auf Ackerland. Taxonomiebeleg: jrc-csp:ARAB (Arable land; data/taxonomies.json#/schemes/jrc_csp/nodes/2)."
+    },
+    {
+      "id": "cla-th-audit-m-jrc-csp-gras-p02-m-02",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-m-2023"
+      ],
+      "requirement_id": "req-th-p02-m-02-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-m-02-p16"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "description",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Die Quelle nennt Grünland beziehungsweise die Streuobstwiese als betroffenen Flächentyp. Taxonomiebeleg: jrc-csp:GRAS (Grassland; data/taxonomies.json#/schemes/jrc_csp/nodes/3)."
+    },
+    {
+      "id": "cla-th-audit-m-capri-landuse_aggregate-gras-p02-m-02",
+      "scheme": "capri",
+      "class_id": "capri:landuse_aggregate:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-m-2023"
+      ],
+      "requirement_id": "req-th-p02-m-02-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-m-02-p16"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "description",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Zuordnung zum belegten CAPRI-Flächennutzungsaggregat Grünland; keine Behauptung einer zusätzlichen Fruchtfolge-, Dauer- oder Nutzungsverpflichtung."
+      },
+      "rationale": "Die Quelle nennt (Biotop-)Grünland beziehungsweise eine Streuobstwiese. Zuordnung zum belegten CAPRI-Flächennutzungsaggregat Grünland; keine Behauptung einer zusätzlichen Fruchtfolge-, Dauer- oder Nutzungsverpflichtung. Taxonomiebeleg: capri:landuse_aggregate:GRAS (grassland (already defined); data/taxonomies.json#/schemes/capri/nodes/459)."
+    },
+    {
+      "id": "cla-th-audit-w-jrc-csp-gras-p02-w-02",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-w-2023"
+      ],
+      "requirement_id": "req-th-p02-w-02-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-w-02-p17"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "description",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Die Quelle nennt Grünland beziehungsweise die Streuobstwiese als betroffenen Flächentyp. Taxonomiebeleg: jrc-csp:GRAS (Grassland; data/taxonomies.json#/schemes/jrc_csp/nodes/3)."
+    },
+    {
+      "id": "cla-th-audit-w-capri-landuse_aggregate-gras-p02-w-02",
+      "scheme": "capri",
+      "class_id": "capri:landuse_aggregate:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-w-2023"
+      ],
+      "requirement_id": "req-th-p02-w-02-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-w-02-p17"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "description",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Zuordnung zum belegten CAPRI-Flächennutzungsaggregat Grünland; keine Behauptung einer zusätzlichen Fruchtfolge-, Dauer- oder Nutzungsverpflichtung."
+      },
+      "rationale": "Die Quelle nennt (Biotop-)Grünland beziehungsweise eine Streuobstwiese. Zuordnung zum belegten CAPRI-Flächennutzungsaggregat Grünland; keine Behauptung einer zusätzlichen Fruchtfolge-, Dauer- oder Nutzungsverpflichtung. Taxonomiebeleg: capri:landuse_aggregate:GRAS (grassland (already defined); data/taxonomies.json#/schemes/capri/nodes/459)."
+    },
+    {
+      "id": "cla-th-audit-h-jrc-csp-gras-p02-h-02",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-h-2023"
+      ],
+      "requirement_id": "req-th-p02-h-02-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-h-02-p18"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "description",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Die Quelle nennt Grünland beziehungsweise die Streuobstwiese als betroffenen Flächentyp. Taxonomiebeleg: jrc-csp:GRAS (Grassland; data/taxonomies.json#/schemes/jrc_csp/nodes/3)."
+    },
+    {
+      "id": "cla-th-audit-h-capri-landuse_aggregate-gras-p02-h-02",
+      "scheme": "capri",
+      "class_id": "capri:landuse_aggregate:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-h-2023"
+      ],
+      "requirement_id": "req-th-p02-h-02-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-h-02-p18"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "description",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Zuordnung zum belegten CAPRI-Flächennutzungsaggregat Grünland; keine Behauptung einer zusätzlichen Fruchtfolge-, Dauer- oder Nutzungsverpflichtung."
+      },
+      "rationale": "Die Quelle nennt (Biotop-)Grünland beziehungsweise eine Streuobstwiese. Zuordnung zum belegten CAPRI-Flächennutzungsaggregat Grünland; keine Behauptung einer zusätzlichen Fruchtfolge-, Dauer- oder Nutzungsverpflichtung. Taxonomiebeleg: capri:landuse_aggregate:GRAS (grassland (already defined); data/taxonomies.json#/schemes/capri/nodes/459)."
+    },
+    {
+      "id": "cla-th-audit-be-jrc-csp-gras-p02-be-02",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-be-2023"
+      ],
+      "requirement_id": "req-th-p02-be-02-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-be-02-p19"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "description",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Die Quelle nennt Grünland beziehungsweise die Streuobstwiese als betroffenen Flächentyp. Taxonomiebeleg: jrc-csp:GRAS (Grassland; data/taxonomies.json#/schemes/jrc_csp/nodes/3)."
+    },
+    {
+      "id": "cla-th-audit-be-capri-landuse_aggregate-gras-p02-be-02",
+      "scheme": "capri",
+      "class_id": "capri:landuse_aggregate:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-be-2023"
+      ],
+      "requirement_id": "req-th-p02-be-02-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-be-02-p19"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "description",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Zuordnung zum belegten CAPRI-Flächennutzungsaggregat Grünland; keine Behauptung einer zusätzlichen Fruchtfolge-, Dauer- oder Nutzungsverpflichtung."
+      },
+      "rationale": "Die Quelle nennt (Biotop-)Grünland beziehungsweise eine Streuobstwiese. Zuordnung zum belegten CAPRI-Flächennutzungsaggregat Grünland; keine Behauptung einer zusätzlichen Fruchtfolge-, Dauer- oder Nutzungsverpflichtung. Taxonomiebeleg: capri:landuse_aggregate:GRAS (grassland (already defined); data/taxonomies.json#/schemes/capri/nodes/459)."
+    },
+    {
+      "id": "cla-th-audit-g-jrc-csp-gras-p02-g-04",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-g-2023"
+      ],
+      "requirement_id": "req-th-p02-g-04-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-g-04-p19"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "description",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Die Quelle nennt Grünland beziehungsweise die Streuobstwiese als betroffenen Flächentyp. Taxonomiebeleg: jrc-csp:GRAS (Grassland; data/taxonomies.json#/schemes/jrc_csp/nodes/3)."
+    },
+    {
+      "id": "cla-th-audit-g-capri-landuse_aggregate-gras-p02-g-04",
+      "scheme": "capri",
+      "class_id": "capri:landuse_aggregate:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-g-2023"
+      ],
+      "requirement_id": "req-th-p02-g-04-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-g-04-p19"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "description",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Zuordnung zum belegten CAPRI-Flächennutzungsaggregat Grünland; keine Behauptung einer zusätzlichen Fruchtfolge-, Dauer- oder Nutzungsverpflichtung."
+      },
+      "rationale": "Die Quelle nennt (Biotop-)Grünland beziehungsweise eine Streuobstwiese. Zuordnung zum belegten CAPRI-Flächennutzungsaggregat Grünland; keine Behauptung einer zusätzlichen Fruchtfolge-, Dauer- oder Nutzungsverpflichtung. Taxonomiebeleg: capri:landuse_aggregate:GRAS (grassland (already defined); data/taxonomies.json#/schemes/capri/nodes/459)."
+    },
+    {
+      "id": "cla-th-audit-k-jrc-csp-gras-p02-k-02",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-k-2023"
+      ],
+      "requirement_id": "req-th-p02-k-02-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-k-02-p20"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "description",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Die Quelle nennt Grünland beziehungsweise die Streuobstwiese als betroffenen Flächentyp. Taxonomiebeleg: jrc-csp:GRAS (Grassland; data/taxonomies.json#/schemes/jrc_csp/nodes/3)."
+    },
+    {
+      "id": "cla-th-audit-k-capri-regio_row-gras-p02-k-02",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-k-2023"
+      ],
+      "requirement_id": "req-th-p02-k-02-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-k-02-p20"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "description",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Die Quelle nennt Dauergrünland. Taxonomiebeleg: capri:regio_row:GRAS (Permanent grassland; data/taxonomies.json#/schemes/capri/nodes/6)."
+    },
+    {
+      "id": "cla-th-audit-s-jrc-csp-gras-p01-s-gegenstand",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-s-2023"
+      ],
+      "requirement_id": "req-th-p01-s-gegenstand-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01-s-gegenstand-0-p23"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "description",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Bei S ist der Fördergegenstand die Baumpflege; die Grünlandklasse beschreibt den Standort, keine zusätzliche Mahd- oder Weidepflicht."
+      },
+      "rationale": "Die Quelle nennt Grünland beziehungsweise die Streuobstwiese als betroffenen Flächentyp. Bei S ist der Fördergegenstand die Baumpflege; die Grünlandklasse beschreibt den Standort, keine zusätzliche Mahd- oder Weidepflicht. Taxonomiebeleg: jrc-csp:GRAS (Grassland; data/taxonomies.json#/schemes/jrc_csp/nodes/3)."
+    },
+    {
+      "id": "cla-th-audit-s-capri-landuse_aggregate-gras-p01-s-gegenstand",
+      "scheme": "capri",
+      "class_id": "capri:landuse_aggregate:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-s-2023"
+      ],
+      "requirement_id": "req-th-p01-s-gegenstand-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01-s-gegenstand-0-p23"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "description",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Zuordnung zum belegten CAPRI-Flächennutzungsaggregat Grünland; keine Behauptung einer zusätzlichen Fruchtfolge-, Dauer- oder Nutzungsverpflichtung."
+      },
+      "rationale": "Die Quelle nennt (Biotop-)Grünland beziehungsweise eine Streuobstwiese. Zuordnung zum belegten CAPRI-Flächennutzungsaggregat Grünland; keine Behauptung einer zusätzlichen Fruchtfolge-, Dauer- oder Nutzungsverpflichtung. Taxonomiebeleg: capri:landuse_aggregate:GRAS (grassland (already defined); data/taxonomies.json#/schemes/capri/nodes/459)."
+    },
+    {
+      "id": "cla-th-audit-ra-jrc-w141-p01-ra-bewirtschaftung-kultur",
+      "scheme": "jrc",
+      "class_id": "jrc:W141",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "th-2023-kulap-ra-2023"
+      ],
+      "requirement_id": "req-th-p01-ra-bewirtschaftung-kultur-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01-ra-bewirtschaftung-kultur-0-p12"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "RA verlangt den Verzicht auf Beregnung. Taxonomiebeleg: jrc:W141 (No irrigation; data/taxonomies.json#/schemes/jrc/nodes/325)."
+    },
+    {
+      "id": "cla-th-audit-ra-jrc-r18-p01-ra-bewirtschaftung-kultur",
+      "scheme": "jrc",
+      "class_id": "jrc:R18",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "th-2023-kulap-ra-2023"
+      ],
+      "requirement_id": "req-th-p01-ra-bewirtschaftung-kultur-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01-ra-bewirtschaftung-kultur-0-p12"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Verbotene Kulturen sind kein positiver Anbaunachweis; die aufgezählten Kulturen werden nicht als eigene Flächentypen zugeordnet."
+      },
+      "rationale": "RA verbietet Untersaaten sowie mehrjähriges Feldfutter, Raps und die genannten Hackfrüchte. Verbotene Kulturen sind kein positiver Anbaunachweis; die aufgezählten Kulturen werden nicht als eigene Flächentypen zugeordnet. Taxonomiebeleg: jrc:R18 (Ban of some crop species; data/taxonomies.json#/schemes/jrc/nodes/138)."
+    },
+    {
+      "id": "cla-th-audit-sg-jrc-l61-p01-sg-gegenstand",
+      "scheme": "jrc",
+      "class_id": "jrc:L61",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "th-2023-kulap-sg-2023"
+      ],
+      "requirement_id": "req-th-p01-sg-gegenstand-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01-sg-gegenstand-0-p13"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "description",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "SG fördert die Unterteilung zusammenhängender Ackerflächen in Schläge mit verschiedenen Ackerkulturen. Taxonomiebeleg: jrc:L61 (Splitting fields; data/taxonomies.json#/schemes/jrc/nodes/215)."
+    },
+    {
+      "id": "cla-th-audit-e1-jrc-s12-p01-e1-erosionsoptionen",
+      "scheme": "jrc",
+      "class_id": "jrc:S12",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "th-2023-kulap-e1-2023"
+      ],
+      "requirement_id": "req-th-p01-e1-erosionsoptionen-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01-e1-erosionsoptionen-0-p15"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "permission",
+        "scope": "option",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "alternative",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Eine oder mehrere Optionen werden zur jährlichen Zielminderung gewählt; diese Praxis ist keine kumulative Pflicht auf jeder Fläche. Die Zuordnung gilt nur für die ausdrücklich genannte Option.",
+        "conditional": true
+      },
+      "rationale": "Die Quelle nennt Direktsaat als auswählbare Erosionsminderungsoption. Eine oder mehrere Optionen werden zur jährlichen Zielminderung gewählt; diese Praxis ist keine kumulative Pflicht auf jeder Fläche. Die Zuordnung gilt nur für die ausdrücklich genannte Option. Taxonomiebeleg: jrc:S12 (No tillage; data/taxonomies.json#/schemes/jrc/nodes/108)."
+    },
+    {
+      "id": "cla-th-audit-e1-jrc-l222-p01-e1-erosionsoptionen",
+      "scheme": "jrc",
+      "class_id": "jrc:L222",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "th-2023-kulap-e1-2023"
+      ],
+      "requirement_id": "req-th-p01-e1-erosionsoptionen-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01-e1-erosionsoptionen-0-p15"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "permission",
+        "scope": "option",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "alternative",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Eine oder mehrere Optionen werden zur jährlichen Zielminderung gewählt; diese Praxis ist keine kumulative Pflicht auf jeder Fläche. Die Zuordnung gilt nur für die ausdrücklich genannte Option.",
+        "conditional": true
+      },
+      "rationale": "Die Quelle nennt Erosionsschutzstreifen und Begrünung von Abflussbahnen als auswählbare Erosionsminderungsoption. Eine oder mehrere Optionen werden zur jährlichen Zielminderung gewählt; diese Praxis ist keine kumulative Pflicht auf jeder Fläche. Die Zuordnung gilt nur für die ausdrücklich genannte Option. Taxonomiebeleg: jrc:L222 (Buffer strips against soil erosion; data/taxonomies.json#/schemes/jrc/nodes/191)."
+    },
+    {
+      "id": "cla-th-audit-e1-jrc-s11-p01-e1-erosionsoptionen",
+      "scheme": "jrc",
+      "class_id": "jrc:S11",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "th-2023-kulap-e1-2023"
+      ],
+      "requirement_id": "req-th-p01-e1-erosionsoptionen-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01-e1-erosionsoptionen-0-p15"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "permission",
+        "scope": "option",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "alternative",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Eine oder mehrere Optionen werden zur jährlichen Zielminderung gewählt; diese Praxis ist keine kumulative Pflicht auf jeder Fläche. Die Zuordnung gilt nur für die ausdrücklich genannte Option.",
+        "conditional": true
+      },
+      "rationale": "Die Quelle nennt Strip-Tillage als auswählbare Erosionsminderungsoption. Eine oder mehrere Optionen werden zur jährlichen Zielminderung gewählt; diese Praxis ist keine kumulative Pflicht auf jeder Fläche. Die Zuordnung gilt nur für die ausdrücklich genannte Option. Taxonomiebeleg: jrc:S11 (Low tillage; data/taxonomies.json#/schemes/jrc/nodes/107)."
+    },
+    {
+      "id": "cla-th-audit-e2-jrc-s12-p01-e2-erosionsoptionen",
+      "scheme": "jrc",
+      "class_id": "jrc:S12",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "th-2023-kulap-e2-2023"
+      ],
+      "requirement_id": "req-th-p01-e2-erosionsoptionen-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01-e2-erosionsoptionen-0-p16"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "permission",
+        "scope": "option",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "alternative",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Eine oder mehrere Optionen werden zur jährlichen Zielminderung gewählt; diese Praxis ist keine kumulative Pflicht auf jeder Fläche. Die Zuordnung gilt nur für die ausdrücklich genannte Option.",
+        "conditional": true
+      },
+      "rationale": "Die Quelle nennt Direktsaat als auswählbare Erosionsminderungsoption. Eine oder mehrere Optionen werden zur jährlichen Zielminderung gewählt; diese Praxis ist keine kumulative Pflicht auf jeder Fläche. Die Zuordnung gilt nur für die ausdrücklich genannte Option. Taxonomiebeleg: jrc:S12 (No tillage; data/taxonomies.json#/schemes/jrc/nodes/108)."
+    },
+    {
+      "id": "cla-th-audit-e2-jrc-l222-p01-e2-erosionsoptionen",
+      "scheme": "jrc",
+      "class_id": "jrc:L222",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "th-2023-kulap-e2-2023"
+      ],
+      "requirement_id": "req-th-p01-e2-erosionsoptionen-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01-e2-erosionsoptionen-0-p16"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "permission",
+        "scope": "option",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "alternative",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Eine oder mehrere Optionen werden zur jährlichen Zielminderung gewählt; diese Praxis ist keine kumulative Pflicht auf jeder Fläche. Die Zuordnung gilt nur für die ausdrücklich genannte Option.",
+        "conditional": true
+      },
+      "rationale": "Die Quelle nennt Erosionsschutzstreifen und Begrünung von Abflussbahnen als auswählbare Erosionsminderungsoption. Eine oder mehrere Optionen werden zur jährlichen Zielminderung gewählt; diese Praxis ist keine kumulative Pflicht auf jeder Fläche. Die Zuordnung gilt nur für die ausdrücklich genannte Option. Taxonomiebeleg: jrc:L222 (Buffer strips against soil erosion; data/taxonomies.json#/schemes/jrc/nodes/191)."
+    },
+    {
+      "id": "cla-th-audit-e2-jrc-s11-p01-e2-erosionsoptionen",
+      "scheme": "jrc",
+      "class_id": "jrc:S11",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "th-2023-kulap-e2-2023"
+      ],
+      "requirement_id": "req-th-p01-e2-erosionsoptionen-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01-e2-erosionsoptionen-0-p16"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "permission",
+        "scope": "option",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "alternative",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Eine oder mehrere Optionen werden zur jährlichen Zielminderung gewählt; diese Praxis ist keine kumulative Pflicht auf jeder Fläche. Die Zuordnung gilt nur für die ausdrücklich genannte Option.",
+        "conditional": true
+      },
+      "rationale": "Die Quelle nennt Strip-Tillage als auswählbare Erosionsminderungsoption. Eine oder mehrere Optionen werden zur jährlichen Zielminderung gewählt; diese Praxis ist keine kumulative Pflicht auf jeder Fläche. Die Zuordnung gilt nur für die ausdrücklich genannte Option. Taxonomiebeleg: jrc:S11 (Low tillage; data/taxonomies.json#/schemes/jrc/nodes/107)."
+    },
+    {
+      "id": "cla-th-audit-m-jrc-g21-p02-m-12",
+      "scheme": "jrc",
+      "class_id": "jrc:G21",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "th-2023-kulap-m-2023"
+      ],
+      "requirement_id": "req-th-p02-m-12-2023",
+      "fact_id": "fact-th-p02-m-erstnutzung-mahd-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-m-12-p16"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "M verlangt mindestens jährliche Nutzung und Erstnutzung durch Mahd. Taxonomiebeleg: jrc:G21 (Mowing obligations; data/taxonomies.json#/schemes/jrc/nodes/241)."
+    },
+    {
+      "id": "cla-th-audit-w-jrc-g11-p02-w-12",
+      "scheme": "jrc",
+      "class_id": "jrc:G11",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "th-2023-kulap-w-2023"
+      ],
+      "requirement_id": "req-th-p02-w-12-2023",
+      "fact_id": "fact-th-p02-w-nutzung-frequenz-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-w-12-p17"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Die UNB darf ausnahmsweise Erstnutzung durch Mahd zulassen; die Tierarten sind Alternativen."
+      },
+      "rationale": "W verlangt mindestens jährliche Erstnutzung durch Beweidung. Die UNB darf ausnahmsweise Erstnutzung durch Mahd zulassen; die Tierarten sind Alternativen. Taxonomiebeleg: jrc:G11 (Minimum grazing period; data/taxonomies.json#/schemes/jrc/nodes/229)."
+    },
+    {
+      "id": "cla-th-audit-h-jrc-g11-p02-h-13",
+      "scheme": "jrc",
+      "class_id": "jrc:G11",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "th-2023-kulap-h-2023"
+      ],
+      "requirement_id": "req-th-p02-h-13-2023",
+      "fact_id": "fact-th-p02-h-erstnutzung-frequenz-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-h-13-p18"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Die ausdrücklich zugelassene Ausnahme einer Erstnutzung durch Mahd bleibt erhalten; Hütehaltung umfasst auch Netze und wird nicht als unbedingte Präsenz eines Hirten (G141) interpretiert."
+      },
+      "rationale": "H verlangt jährliche Erstnutzung durch Hütehaltung betriebseigener Schafe oder Ziegen bis 30. August. Die ausdrücklich zugelassene Ausnahme einer Erstnutzung durch Mahd bleibt erhalten; Hütehaltung umfasst auch Netze und wird nicht als unbedingte Präsenz eines Hirten (G141) interpretiert. Taxonomiebeleg: jrc:G11 (Minimum grazing period; data/taxonomies.json#/schemes/jrc/nodes/229)."
+    },
+    {
+      "id": "cla-th-audit-g-jrc-g11-p02-g-12",
+      "scheme": "jrc",
+      "class_id": "jrc:G11",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "th-2023-kulap-g-2023"
+      ],
+      "requirement_id": "req-th-p02-g-12-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-g-12-p19"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Keine ausnahmslose zwölfmonatige Beweidung in Hochlagen; die Höhenregel und Tierartenalternativen bleiben an der Quelle."
+      },
+      "rationale": "G verlangt ganzjährige Beweidung; oberhalb 400 m gilt der ausdrücklich verkürzte Mindestzeitraum. Keine ausnahmslose zwölfmonatige Beweidung in Hochlagen; die Höhenregel und Tierartenalternativen bleiben an der Quelle. Taxonomiebeleg: jrc:G11 (Minimum grazing period; data/taxonomies.json#/schemes/jrc/nodes/229)."
+    },
+    {
+      "id": "cla-th-audit-m-jrc-g25-p02-m-19",
+      "scheme": "jrc",
+      "class_id": "jrc:G25",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "th-2023-kulap-m-2023"
+      ],
+      "requirement_id": "req-th-p02-m-19-2023",
+      "fact_id": "fact-th-p02-m-verbot-boden-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-m-19-p16"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Ein Umbruchverbot ist keine gesonderte Beweidungs-, Nachsaat- oder Anbaupflicht; die quellenbelegten Pflege- und Ausnahmebedingungen bleiben erhalten."
+      },
+      "rationale": "Die Quelle verbietet die wendende/lockernde Bodenbearbeitung beziehungsweise den Umbruch auf Grünland. Ein Umbruchverbot ist keine gesonderte Beweidungs-, Nachsaat- oder Anbaupflicht; die quellenbelegten Pflege- und Ausnahmebedingungen bleiben erhalten. Taxonomiebeleg: jrc:G25 (Ban of ploughing of grassland; data/taxonomies.json#/schemes/jrc/nodes/248)."
+    },
+    {
+      "id": "cla-th-audit-w-jrc-g25-p02-w-20",
+      "scheme": "jrc",
+      "class_id": "jrc:G25",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "th-2023-kulap-w-2023"
+      ],
+      "requirement_id": "req-th-p02-w-20-2023",
+      "fact_id": "fact-th-p02-w-verbot-boden-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-w-20-p17"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Ein Umbruchverbot ist keine gesonderte Beweidungs-, Nachsaat- oder Anbaupflicht; die quellenbelegten Pflege- und Ausnahmebedingungen bleiben erhalten."
+      },
+      "rationale": "Die Quelle verbietet die wendende/lockernde Bodenbearbeitung beziehungsweise den Umbruch auf Grünland. Ein Umbruchverbot ist keine gesonderte Beweidungs-, Nachsaat- oder Anbaupflicht; die quellenbelegten Pflege- und Ausnahmebedingungen bleiben erhalten. Taxonomiebeleg: jrc:G25 (Ban of ploughing of grassland; data/taxonomies.json#/schemes/jrc/nodes/248)."
+    },
+    {
+      "id": "cla-th-audit-h-jrc-g25-p02-h-22",
+      "scheme": "jrc",
+      "class_id": "jrc:G25",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "th-2023-kulap-h-2023"
+      ],
+      "requirement_id": "req-th-p02-h-22-2023",
+      "fact_id": "fact-th-p02-h-verbot-boden-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-h-22-p18"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Ein Umbruchverbot ist keine gesonderte Beweidungs-, Nachsaat- oder Anbaupflicht; die quellenbelegten Pflege- und Ausnahmebedingungen bleiben erhalten."
+      },
+      "rationale": "Die Quelle verbietet die wendende/lockernde Bodenbearbeitung beziehungsweise den Umbruch auf Grünland. Ein Umbruchverbot ist keine gesonderte Beweidungs-, Nachsaat- oder Anbaupflicht; die quellenbelegten Pflege- und Ausnahmebedingungen bleiben erhalten. Taxonomiebeleg: jrc:G25 (Ban of ploughing of grassland; data/taxonomies.json#/schemes/jrc/nodes/248)."
+    },
+    {
+      "id": "cla-th-audit-g-jrc-g25-p02-g-20",
+      "scheme": "jrc",
+      "class_id": "jrc:G25",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "th-2023-kulap-g-2023"
+      ],
+      "requirement_id": "req-th-p02-g-20-2023",
+      "fact_id": "fact-th-p02-g-verbot-boden-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-g-20-p19"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Ein Umbruchverbot ist keine gesonderte Beweidungs-, Nachsaat- oder Anbaupflicht; die quellenbelegten Pflege- und Ausnahmebedingungen bleiben erhalten."
+      },
+      "rationale": "Die Quelle verbietet die wendende/lockernde Bodenbearbeitung beziehungsweise den Umbruch auf Grünland. Ein Umbruchverbot ist keine gesonderte Beweidungs-, Nachsaat- oder Anbaupflicht; die quellenbelegten Pflege- und Ausnahmebedingungen bleiben erhalten. Taxonomiebeleg: jrc:G25 (Ban of ploughing of grassland; data/taxonomies.json#/schemes/jrc/nodes/248)."
+    },
+    {
+      "id": "cla-th-audit-k-jrc-g25-p02-k-10",
+      "scheme": "jrc",
+      "class_id": "jrc:G25",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "th-2023-kulap-k-2023"
+      ],
+      "requirement_id": "req-th-p02-k-10-2023",
+      "fact_id": "fact-th-p02-k-bodenbearbeitung-untersagt-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-k-10-p20"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Ein Umbruchverbot ist keine gesonderte Beweidungs-, Nachsaat- oder Anbaupflicht; die quellenbelegten Pflege- und Ausnahmebedingungen bleiben erhalten."
+      },
+      "rationale": "Die Quelle verbietet die wendende/lockernde Bodenbearbeitung beziehungsweise den Umbruch auf Grünland. Ein Umbruchverbot ist keine gesonderte Beweidungs-, Nachsaat- oder Anbaupflicht; die quellenbelegten Pflege- und Ausnahmebedingungen bleiben erhalten. Taxonomiebeleg: jrc:G25 (Ban of ploughing of grassland; data/taxonomies.json#/schemes/jrc/nodes/248)."
+    },
+    {
+      "id": "cla-th-audit-k-jrc-z23-p02-k-02",
+      "scheme": "jrc",
+      "class_id": "jrc:Z23",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "th-2023-kulap-k-2023"
+      ],
+      "requirement_id": "req-th-p02-k-02-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-k-02-p20"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "conservation_target",
+        "meaning": "description",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Kennarten sind Nachweis bestehender Vegetation und keine Verpflichtung, jede Art anzubauen."
+      },
+      "rationale": "K fördert die Erhaltung pflanzengenetisch wertvoller Grünlandvegetation durch Nachweis von Kennarten. Kennarten sind Nachweis bestehender Vegetation und keine Verpflichtung, jede Art anzubauen. Taxonomiebeleg: jrc:Z23 (Conservation of valuable grassland species; data/taxonomies.json#/schemes/jrc/nodes/307)."
+    },
+    {
+      "id": "cla-th-audit-be-jrc-l41-p02-be-12",
+      "scheme": "jrc",
+      "class_id": "jrc:L41",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "th-2023-kulap-be-2023"
+      ],
+      "requirement_id": "req-th-p02-be-12-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-be-12-p19"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur der Fall mit Streuobstbaumbestand; neu ersteingerichtete Flächen ohne diesen Bestand werden nicht pauschal zu Obstbeständen erklärt. BE setzt zusätzlich bewilligte M-, W- oder H-Förderung voraus.",
+        "conditional": true
+      },
+      "rationale": "Bei der Baumbestandsvariante des BE ist ein Streuobstbaumbestand zu erhalten. Nur der Fall mit Streuobstbaumbestand; neu ersteingerichtete Flächen ohne diesen Bestand werden nicht pauschal zu Obstbeständen erklärt. BE setzt zusätzlich bewilligte M-, W- oder H-Förderung voraus. Taxonomiebeleg: jrc:L41 (Conservation of traditional orchards; data/taxonomies.json#/schemes/jrc/nodes/201)."
+    },
+    {
+      "id": "cla-th-audit-s-jrc-l41-p01-s-gegenstand",
+      "scheme": "jrc",
+      "class_id": "jrc:L41",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "th-2023-kulap-s-2023"
+      ],
+      "requirement_id": "req-th-p01-s-gegenstand-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01-s-gegenstand-0-p23"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "description",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "S fördert die Pflege von Streuobstbäumen zur Erhaltung der Streuobstwiese. Taxonomiebeleg: jrc:L41 (Conservation of traditional orchards; data/taxonomies.json#/schemes/jrc/nodes/201)."
+    },
+    {
+      "id": "cla-th-audit-f1-jrc-s13-p01-f1-stoppelruhe",
+      "scheme": "jrc",
+      "class_id": "jrc:S13",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "th-2023-kulap-f1-2023"
+      ],
+      "requirement_id": "req-th-p01-f1-stoppelruhe-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-audit28-f1-stoppelruhe-p22"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Saisonale Bodenbearbeitungsbeschränkung, keine Direktsaatpflicht und keine vollständige Brache über ein ganzes Kulturjahr."
+      },
+      "rationale": "F1 verlangt Stoppelruhe ohne Bodenbearbeitung bis 30. September beziehungsweise bis 10. September vor Wintergerste. Saisonale Bodenbearbeitungsbeschränkung, keine Direktsaatpflicht und keine vollständige Brache über ein ganzes Kulturjahr. Taxonomiebeleg: jrc:S13 (Restriction on tillage (timing, direction in slopes); data/taxonomies.json#/schemes/jrc/nodes/109)."
+    },
+    {
+      "id": "cla-th-audit-f1-jrc-z14-p01-f1-f12-zusatz",
+      "scheme": "jrc",
+      "class_id": "jrc:Z14",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "th-2023-kulap-f1-2023"
+      ],
+      "requirement_id": "req-th-p01-f1-f12-zusatz-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01-f1-f12-zusatz-0-p22"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur die zusätzliche Variante F12; die Pflicht wird nicht auf F11 übertragen. Wildlebende Feldhamster werden nicht zu Eurostat-Nutztieren.",
+        "conditional": true
+      },
+      "rationale": "F12 verlangt auf mindestens 5 % der Maßnahmenfläche einen zeitlich befristeten Ernteverzicht für den Feldhamster. Nur die zusätzliche Variante F12; die Pflicht wird nicht auf F11 übertragen. Wildlebende Feldhamster werden nicht zu Eurostat-Nutztieren. Taxonomiebeleg: jrc:Z14 (Non-harvested crops for wildlife; data/taxonomies.json#/schemes/jrc/nodes/299)."
+    },
+    {
+      "id": "cla-th-audit-f2-jrc-r14-p01-f2-streifen",
+      "scheme": "jrc",
+      "class_id": "jrc:R14",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "th-2023-kulap-f2-2023"
+      ],
+      "requirement_id": "req-th-p01-f2-streifen-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01-f2-streifen-0-p22"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Räumliche Kulturdiversifizierung, keine erfundene zeitliche Fruchtfolge."
+      },
+      "rationale": "F2 verlangt mehrere Kulturstreifen; benachbarte Streifen dürfen nicht dieselbe Kulturgruppe tragen. Räumliche Kulturdiversifizierung, keine erfundene zeitliche Fruchtfolge. Taxonomiebeleg: jrc:R14 (Crop diversification; data/taxonomies.json#/schemes/jrc/nodes/134)."
+    },
+    {
+      "id": "cla-th-audit-f2-jrc-l211-p01-f2-bluehstreifen",
+      "scheme": "jrc",
+      "class_id": "jrc:L211",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "th-2023-kulap-f2-2023"
+      ],
+      "requirement_id": "req-th-p01-f2-bluehstreifen-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-audit28-f2-bluehstreifen-p22"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Zuordnung ausschließlich für den Blühstreifenanteil, nicht für alle Kulturstreifen der Feldhamsterparzelle."
+      },
+      "rationale": "F2 schreibt Anlage und Erhaltung hamsterfreundlicher Blühstreifen innerhalb der Parzelle vor. Zuordnung ausschließlich für den Blühstreifenanteil, nicht für alle Kulturstreifen der Feldhamsterparzelle. Taxonomiebeleg: jrc:L211 (Seeded flower areas/strips; data/taxonomies.json#/schemes/jrc/nodes/188)."
+    },
+    {
+      "id": "cla-th-audit-f3-jrc-l211-p01-f3-gegenstand",
+      "scheme": "jrc",
+      "class_id": "jrc:L211",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "th-2023-kulap-f3-2023"
+      ],
+      "requirement_id": "req-th-p01-f3-gegenstand-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01-f3-gegenstand-0-p23"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "description",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "F3 fördert einen mehrjährigen hamsterfreundlichen Blühstreifen auf Ackerland. Taxonomiebeleg: jrc:L211 (Seeded flower areas/strips; data/taxonomies.json#/schemes/jrc/nodes/188)."
+    },
+    {
+      "id": "cla-th-audit-oel1-jrc-012-p01-öl1-gegenstand",
+      "scheme": "jrc",
+      "class_id": "jrc:012",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "th-2023-kulap-oel1-2023"
+      ],
+      "requirement_id": "req-th-p01-öl1-gegenstand-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01--l1-gegenstand-0-p20"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "description",
+        "scope": "measure",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Die Ausnahme für Bienenhaltung/Aquakultur bleibt bestehen; die JRC-Definition schließt die Doppelklassifikation automatisch durch Ökolandbau abgedeckter Einzelpraktiken aus. Der originale Klassencode 012 verwendet eine führende Ziffer Null."
+      },
+      "rationale": "Gefördert wird die Einführung des ökologischen Landbaus nach VO (EU) 2018/848 im gesamten Betrieb. Die Ausnahme für Bienenhaltung/Aquakultur bleibt bestehen; die JRC-Definition schließt die Doppelklassifikation automatisch durch Ökolandbau abgedeckter Einzelpraktiken aus. Der originale Klassencode 012 verwendet eine führende Ziffer Null. Taxonomiebeleg: jrc:012 (Conversion to organic farming practices; data/taxonomies.json#/schemes/jrc/nodes/380)."
+    },
+    {
+      "id": "cla-th-audit-oel1-capri-regio_row-arab-p01-öl1-grundpramie",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-oel1-2023"
+      ],
+      "requirement_id": "req-th-p01-öl1-grundpramie-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01--l1-grundpramie-0-p21"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "payment_variant",
+        "meaning": "eligibility",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Diese Flächennutzung betrifft nur die jeweilige Zahlungsvariante und ist keine Pflicht, alle Nutzungen im Betrieb vorzuhalten.",
+        "conditional": true
+      },
+      "rationale": "Die Grundprämientabelle unterscheidet Ackerfläche, Grünland, Gemüsebau und Dauer-/Baumschulkulturen. Diese Flächennutzung betrifft nur die jeweilige Zahlungsvariante und ist keine Pflicht, alle Nutzungen im Betrieb vorzuhalten. Taxonomiebeleg: capri:regio_row:ARAB (Arable land; data/taxonomies.json#/schemes/capri/nodes/10)."
+    },
+    {
+      "id": "cla-th-audit-oel1-capri-landuse_aggregate-gras-p01-öl1-grundpramie",
+      "scheme": "capri",
+      "class_id": "capri:landuse_aggregate:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-oel1-2023"
+      ],
+      "requirement_id": "req-th-p01-öl1-grundpramie-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01--l1-grundpramie-0-p21"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "payment_variant",
+        "meaning": "eligibility",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Diese Flächennutzung betrifft nur die jeweilige Zahlungsvariante und ist keine Pflicht, alle Nutzungen im Betrieb vorzuhalten.",
+        "conditional": true
+      },
+      "rationale": "Die Grundprämientabelle unterscheidet Ackerfläche, Grünland, Gemüsebau und Dauer-/Baumschulkulturen. Diese Flächennutzung betrifft nur die jeweilige Zahlungsvariante und ist keine Pflicht, alle Nutzungen im Betrieb vorzuhalten. Taxonomiebeleg: capri:landuse_aggregate:GRAS (grassland (already defined); data/taxonomies.json#/schemes/capri/nodes/459)."
+    },
+    {
+      "id": "cla-th-audit-oel1-capri-landuse-nupc-p01-öl1-grundpramie",
+      "scheme": "capri",
+      "class_id": "capri:landuse:NUPC",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-oel1-2023"
+      ],
+      "requirement_id": "req-th-p01-öl1-grundpramie-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01--l1-grundpramie-0-p21"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "payment_variant",
+        "meaning": "eligibility",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Diese Flächennutzung betrifft nur die jeweilige Zahlungsvariante und ist keine Pflicht, alle Nutzungen im Betrieb vorzuhalten.",
+        "conditional": true
+      },
+      "rationale": "Die Grundprämientabelle unterscheidet Ackerfläche, Grünland, Gemüsebau und Dauer-/Baumschulkulturen. Diese Flächennutzung betrifft nur die jeweilige Zahlungsvariante und ist keine Pflicht, alle Nutzungen im Betrieb vorzuhalten. Taxonomiebeleg: capri:landuse:NUPC (nursery and permanent crops (Note: the aggregate PERM also includes flowers and other vegetables; data/taxonomies.json#/schemes/capri/nodes/435)."
+    },
+    {
+      "id": "cla-th-audit-oel1-jrc-csp-arab-p01-öl1-grundpramie",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-oel1-2023"
+      ],
+      "requirement_id": "req-th-p01-öl1-grundpramie-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01--l1-grundpramie-0-p21"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "payment_variant",
+        "meaning": "eligibility",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Diese Flächennutzung betrifft nur die jeweilige Zahlungsvariante und ist keine Pflicht, alle Nutzungen im Betrieb vorzuhalten.",
+        "conditional": true
+      },
+      "rationale": "Die Grundprämientabelle unterscheidet Ackerfläche, Grünland, Gemüsebau und Dauer-/Baumschulkulturen. Diese Flächennutzung betrifft nur die jeweilige Zahlungsvariante und ist keine Pflicht, alle Nutzungen im Betrieb vorzuhalten. Taxonomiebeleg: jrc-csp:ARAB (Arable land; data/taxonomies.json#/schemes/jrc_csp/nodes/2)."
+    },
+    {
+      "id": "cla-th-audit-oel1-jrc-csp-gras-p01-öl1-grundpramie",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-oel1-2023"
+      ],
+      "requirement_id": "req-th-p01-öl1-grundpramie-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01--l1-grundpramie-0-p21"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "payment_variant",
+        "meaning": "eligibility",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Diese Flächennutzung betrifft nur die jeweilige Zahlungsvariante und ist keine Pflicht, alle Nutzungen im Betrieb vorzuhalten.",
+        "conditional": true
+      },
+      "rationale": "Die Grundprämientabelle unterscheidet Ackerfläche, Grünland, Gemüsebau und Dauer-/Baumschulkulturen. Diese Flächennutzung betrifft nur die jeweilige Zahlungsvariante und ist keine Pflicht, alle Nutzungen im Betrieb vorzuhalten. Taxonomiebeleg: jrc-csp:GRAS (Grassland; data/taxonomies.json#/schemes/jrc_csp/nodes/3)."
+    },
+    {
+      "id": "cla-th-audit-oel1-jrc-csp-hort-p01-öl1-grundpramie",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:HORT",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-oel1-2023"
+      ],
+      "requirement_id": "req-th-p01-öl1-grundpramie-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01--l1-grundpramie-0-p21"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "payment_variant",
+        "meaning": "eligibility",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Diese Flächennutzung betrifft nur die jeweilige Zahlungsvariante und ist keine Pflicht, alle Nutzungen im Betrieb vorzuhalten.",
+        "conditional": true
+      },
+      "rationale": "Die Grundprämientabelle unterscheidet Ackerfläche, Grünland, Gemüsebau und Dauer-/Baumschulkulturen. Diese Flächennutzung betrifft nur die jeweilige Zahlungsvariante und ist keine Pflicht, alle Nutzungen im Betrieb vorzuhalten. Taxonomiebeleg: jrc-csp:HORT (Horticulture; data/taxonomies.json#/schemes/jrc_csp/nodes/8)."
+    },
+    {
+      "id": "cla-th-audit-oel2-jrc-o11-p01-öl2-gegenstand",
+      "scheme": "jrc",
+      "class_id": "jrc:O11",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "th-2023-kulap-oel2-2023"
+      ],
+      "requirement_id": "req-th-p01-öl2-gegenstand-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01--l2-gegenstand-0-p21"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "description",
+        "scope": "measure",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Die Ausnahme für Bienenhaltung/Aquakultur bleibt bestehen; keine zusätzlichen JRC-Labels für bereits automatisch vom Ökolandbau abgedeckte Praktiken."
+      },
+      "rationale": "Gefördert wird die Beibehaltung des ökologischen Landbaus nach VO (EU) 2018/848 im gesamten Betrieb. Die Ausnahme für Bienenhaltung/Aquakultur bleibt bestehen; keine zusätzlichen JRC-Labels für bereits automatisch vom Ökolandbau abgedeckte Praktiken. Taxonomiebeleg: jrc:O11 (Maintenance of Organic farming practices; data/taxonomies.json#/schemes/jrc/nodes/379)."
+    },
+    {
+      "id": "cla-th-audit-oel2-capri-regio_row-arab-p01-öl2-grundpramie",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-oel2-2023"
+      ],
+      "requirement_id": "req-th-p01-öl2-grundpramie-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01--l2-grundpramie-0-p21"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "payment_variant",
+        "meaning": "eligibility",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Diese Flächennutzung betrifft nur die jeweilige Zahlungsvariante und ist keine Pflicht, alle Nutzungen im Betrieb vorzuhalten.",
+        "conditional": true
+      },
+      "rationale": "Die Grundprämientabelle unterscheidet Ackerfläche, Grünland, Gemüsebau und Dauer-/Baumschulkulturen. Diese Flächennutzung betrifft nur die jeweilige Zahlungsvariante und ist keine Pflicht, alle Nutzungen im Betrieb vorzuhalten. Taxonomiebeleg: capri:regio_row:ARAB (Arable land; data/taxonomies.json#/schemes/capri/nodes/10)."
+    },
+    {
+      "id": "cla-th-audit-oel2-capri-landuse_aggregate-gras-p01-öl2-grundpramie",
+      "scheme": "capri",
+      "class_id": "capri:landuse_aggregate:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-oel2-2023"
+      ],
+      "requirement_id": "req-th-p01-öl2-grundpramie-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01--l2-grundpramie-0-p21"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "payment_variant",
+        "meaning": "eligibility",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Diese Flächennutzung betrifft nur die jeweilige Zahlungsvariante und ist keine Pflicht, alle Nutzungen im Betrieb vorzuhalten.",
+        "conditional": true
+      },
+      "rationale": "Die Grundprämientabelle unterscheidet Ackerfläche, Grünland, Gemüsebau und Dauer-/Baumschulkulturen. Diese Flächennutzung betrifft nur die jeweilige Zahlungsvariante und ist keine Pflicht, alle Nutzungen im Betrieb vorzuhalten. Taxonomiebeleg: capri:landuse_aggregate:GRAS (grassland (already defined); data/taxonomies.json#/schemes/capri/nodes/459)."
+    },
+    {
+      "id": "cla-th-audit-oel2-capri-landuse-nupc-p01-öl2-grundpramie",
+      "scheme": "capri",
+      "class_id": "capri:landuse:NUPC",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-oel2-2023"
+      ],
+      "requirement_id": "req-th-p01-öl2-grundpramie-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01--l2-grundpramie-0-p21"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "payment_variant",
+        "meaning": "eligibility",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Diese Flächennutzung betrifft nur die jeweilige Zahlungsvariante und ist keine Pflicht, alle Nutzungen im Betrieb vorzuhalten.",
+        "conditional": true
+      },
+      "rationale": "Die Grundprämientabelle unterscheidet Ackerfläche, Grünland, Gemüsebau und Dauer-/Baumschulkulturen. Diese Flächennutzung betrifft nur die jeweilige Zahlungsvariante und ist keine Pflicht, alle Nutzungen im Betrieb vorzuhalten. Taxonomiebeleg: capri:landuse:NUPC (nursery and permanent crops (Note: the aggregate PERM also includes flowers and other vegetables; data/taxonomies.json#/schemes/capri/nodes/435)."
+    },
+    {
+      "id": "cla-th-audit-oel2-jrc-csp-arab-p01-öl2-grundpramie",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-oel2-2023"
+      ],
+      "requirement_id": "req-th-p01-öl2-grundpramie-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01--l2-grundpramie-0-p21"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "payment_variant",
+        "meaning": "eligibility",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Diese Flächennutzung betrifft nur die jeweilige Zahlungsvariante und ist keine Pflicht, alle Nutzungen im Betrieb vorzuhalten.",
+        "conditional": true
+      },
+      "rationale": "Die Grundprämientabelle unterscheidet Ackerfläche, Grünland, Gemüsebau und Dauer-/Baumschulkulturen. Diese Flächennutzung betrifft nur die jeweilige Zahlungsvariante und ist keine Pflicht, alle Nutzungen im Betrieb vorzuhalten. Taxonomiebeleg: jrc-csp:ARAB (Arable land; data/taxonomies.json#/schemes/jrc_csp/nodes/2)."
+    },
+    {
+      "id": "cla-th-audit-oel2-jrc-csp-gras-p01-öl2-grundpramie",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-oel2-2023"
+      ],
+      "requirement_id": "req-th-p01-öl2-grundpramie-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01--l2-grundpramie-0-p21"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "payment_variant",
+        "meaning": "eligibility",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Diese Flächennutzung betrifft nur die jeweilige Zahlungsvariante und ist keine Pflicht, alle Nutzungen im Betrieb vorzuhalten.",
+        "conditional": true
+      },
+      "rationale": "Die Grundprämientabelle unterscheidet Ackerfläche, Grünland, Gemüsebau und Dauer-/Baumschulkulturen. Diese Flächennutzung betrifft nur die jeweilige Zahlungsvariante und ist keine Pflicht, alle Nutzungen im Betrieb vorzuhalten. Taxonomiebeleg: jrc-csp:GRAS (Grassland; data/taxonomies.json#/schemes/jrc_csp/nodes/3)."
+    },
+    {
+      "id": "cla-th-audit-oel2-jrc-csp-hort-p01-öl2-grundpramie",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:HORT",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-oel2-2023"
+      ],
+      "requirement_id": "req-th-p01-öl2-grundpramie-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01--l2-grundpramie-0-p21"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "payment_variant",
+        "meaning": "eligibility",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Diese Flächennutzung betrifft nur die jeweilige Zahlungsvariante und ist keine Pflicht, alle Nutzungen im Betrieb vorzuhalten.",
+        "conditional": true
+      },
+      "rationale": "Die Grundprämientabelle unterscheidet Ackerfläche, Grünland, Gemüsebau und Dauer-/Baumschulkulturen. Diese Flächennutzung betrifft nur die jeweilige Zahlungsvariante und ist keine Pflicht, alle Nutzungen im Betrieb vorzuhalten. Taxonomiebeleg: jrc-csp:HORT (Horticulture; data/taxonomies.json#/schemes/jrc_csp/nodes/8)."
+    },
+    {
+      "id": "cla-th-audit-st-eurostat-animals-a4000-st-trift",
+      "scheme": "eurostat_animals",
+      "class_id": "eurostat:animals:A4000",
+      "relation": "animal_reference",
+      "measure_ids": [
+        "th-2023-kulap-st-2023"
+      ],
+      "requirement_id": "req-th-st-trift-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-6d0500e4322e0032"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "permission",
+        "scope": "option",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Schaf-/Ziegentrift nur mit UNB-Zustimmung und zeitlichen Einschränkungen; keine Haltungspflicht.",
+        "conditional": true
+      },
+      "rationale": "Die Quelle nennt die betreffende Nutztiergruppe in dem ausdrücklich beschriebenen Zusammenhang. Schaf-/Ziegentrift nur mit UNB-Zustimmung und zeitlichen Einschränkungen; keine Haltungspflicht. Taxonomiebeleg: eurostat:animals:A4000 (Live sheep and goats; data/taxonomies.json#/schemes/eurostat_animals/nodes/99).",
+      "taxonomy_version": "ESTAT:ANIMALS(7.0)"
+    },
+    {
+      "id": "cla-th-audit-st-jrc-csp-shgt-st-trift",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:SHGT",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-st-2023"
+      ],
+      "requirement_id": "req-th-st-trift-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-6d0500e4322e0032"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "permission",
+        "scope": "option",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Schaf-/Ziegentrift nur mit UNB-Zustimmung und zeitlichen Einschränkungen; keine Haltungspflicht.",
+        "conditional": true
+      },
+      "rationale": "Die Quelle nennt Schafe und/oder Ziegen ausdrücklich. Schaf-/Ziegentrift nur mit UNB-Zustimmung und zeitlichen Einschränkungen; keine Haltungspflicht. Taxonomiebeleg: jrc-csp:SHGT (Sheep and goats; data/taxonomies.json#/schemes/jrc_csp/nodes/13)."
+    },
+    {
+      "id": "cla-th-audit-st-capri-regio_row-shgo-st-trift",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:SHGO",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-st-2023"
+      ],
+      "requirement_id": "req-th-st-trift-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-6d0500e4322e0032"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "permission",
+        "scope": "option",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Schaf-/Ziegentrift nur mit UNB-Zustimmung und zeitlichen Einschränkungen; keine Haltungspflicht.",
+        "conditional": true
+      },
+      "rationale": "Die Quelle nennt die betreffende Tiergruppe ausdrücklich in diesem eingeschränkten Zusammenhang. Schaf-/Ziegentrift nur mit UNB-Zustimmung und zeitlichen Einschränkungen; keine Haltungspflicht. Taxonomiebeleg: capri:regio_row:SHGO (Sheep and goats; data/taxonomies.json#/schemes/capri/nodes/81)."
+    },
+    {
+      "id": "cla-th-audit-m-eurostat-animals-a2000-p02-m-16",
+      "scheme": "eurostat_animals",
+      "class_id": "eurostat:animals:A2000",
+      "relation": "animal_reference",
+      "measure_ids": [
+        "th-2023-kulap-m-2023"
+      ],
+      "requirement_id": "req-th-p02-m-16-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-m-16-p16"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "permission",
+        "scope": "option",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Beweidung der Schonfläche nach dem jeweiligen Juli-Termin und UNB-Abstimmung ist eine Alternative zu Mahd/Mulchen; keine allgemeine M-Tierhaltungspflicht.",
+        "conditional": true
+      },
+      "rationale": "Die Quelle nennt die betreffende Nutztiergruppe in dem ausdrücklich beschriebenen Zusammenhang. Beweidung der Schonfläche nach dem jeweiligen Juli-Termin und UNB-Abstimmung ist eine Alternative zu Mahd/Mulchen; keine allgemeine M-Tierhaltungspflicht. Taxonomiebeleg: eurostat:animals:A2000 (Live bovine animals; data/taxonomies.json#/schemes/eurostat_animals/nodes/20).",
+      "taxonomy_version": "ESTAT:ANIMALS(7.0)"
+    },
+    {
+      "id": "cla-th-audit-m-eurostat-animals-a1100-p02-m-16",
+      "scheme": "eurostat_animals",
+      "class_id": "eurostat:animals:A1100",
+      "relation": "animal_reference",
+      "measure_ids": [
+        "th-2023-kulap-m-2023"
+      ],
+      "requirement_id": "req-th-p02-m-16-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-m-16-p16"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "permission",
+        "scope": "option",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Beweidung der Schonfläche nach dem jeweiligen Juli-Termin und UNB-Abstimmung ist eine Alternative zu Mahd/Mulchen; keine allgemeine M-Tierhaltungspflicht.",
+        "conditional": true
+      },
+      "rationale": "Die Quelle nennt die betreffende Nutztiergruppe in dem ausdrücklich beschriebenen Zusammenhang. Beweidung der Schonfläche nach dem jeweiligen Juli-Termin und UNB-Abstimmung ist eine Alternative zu Mahd/Mulchen; keine allgemeine M-Tierhaltungspflicht. Taxonomiebeleg: eurostat:animals:A1100 (Live horses; data/taxonomies.json#/schemes/eurostat_animals/nodes/11).",
+      "taxonomy_version": "ESTAT:ANIMALS(7.0)"
+    },
+    {
+      "id": "cla-th-audit-m-eurostat-animals-a4000-p02-m-16",
+      "scheme": "eurostat_animals",
+      "class_id": "eurostat:animals:A4000",
+      "relation": "animal_reference",
+      "measure_ids": [
+        "th-2023-kulap-m-2023"
+      ],
+      "requirement_id": "req-th-p02-m-16-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-m-16-p16"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "permission",
+        "scope": "option",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Beweidung der Schonfläche nach dem jeweiligen Juli-Termin und UNB-Abstimmung ist eine Alternative zu Mahd/Mulchen; keine allgemeine M-Tierhaltungspflicht.",
+        "conditional": true
+      },
+      "rationale": "Die Quelle nennt die betreffende Nutztiergruppe in dem ausdrücklich beschriebenen Zusammenhang. Beweidung der Schonfläche nach dem jeweiligen Juli-Termin und UNB-Abstimmung ist eine Alternative zu Mahd/Mulchen; keine allgemeine M-Tierhaltungspflicht. Taxonomiebeleg: eurostat:animals:A4000 (Live sheep and goats; data/taxonomies.json#/schemes/eurostat_animals/nodes/99).",
+      "taxonomy_version": "ESTAT:ANIMALS(7.0)"
+    },
+    {
+      "id": "cla-th-audit-m-jrc-csp-shgt-p02-m-16",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:SHGT",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-m-2023"
+      ],
+      "requirement_id": "req-th-p02-m-16-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-m-16-p16"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "permission",
+        "scope": "option",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Beweidung der Schonfläche nach dem jeweiligen Juli-Termin und UNB-Abstimmung ist eine Alternative zu Mahd/Mulchen; keine allgemeine M-Tierhaltungspflicht.",
+        "conditional": true
+      },
+      "rationale": "Die Quelle nennt Schafe und/oder Ziegen ausdrücklich. Beweidung der Schonfläche nach dem jeweiligen Juli-Termin und UNB-Abstimmung ist eine Alternative zu Mahd/Mulchen; keine allgemeine M-Tierhaltungspflicht. Taxonomiebeleg: jrc-csp:SHGT (Sheep and goats; data/taxonomies.json#/schemes/jrc_csp/nodes/13)."
+    },
+    {
+      "id": "cla-th-audit-m-jrc-csp-oani-p02-m-16",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:OANI",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-m-2023"
+      ],
+      "requirement_id": "req-th-p02-m-16-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-m-16-p16"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "permission",
+        "scope": "option",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "alternative",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Beweidung der Schonfläche nach dem jeweiligen Juli-Termin und UNB-Abstimmung ist eine Alternative zu Mahd/Mulchen; keine allgemeine M-Tierhaltungspflicht. OANI ist die breite Kategorie anderer Tiere; damit werden keine weiteren Tierarten aus dieser Gruppe behauptet.",
+        "conditional": true
+      },
+      "rationale": "Die Quelle nennt Pferde als zulässige Weidetiere. Beweidung der Schonfläche nach dem jeweiligen Juli-Termin und UNB-Abstimmung ist eine Alternative zu Mahd/Mulchen; keine allgemeine M-Tierhaltungspflicht. OANI ist die breite Kategorie anderer Tiere; damit werden keine weiteren Tierarten aus dieser Gruppe behauptet. Taxonomiebeleg: jrc-csp:OANI (Other animal categories; data/taxonomies.json#/schemes/jrc_csp/nodes/12)."
+    },
+    {
+      "id": "cla-th-audit-m-unmapped-p02-m-16",
+      "scheme": "jrc_csp",
+      "class_id": null,
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-m-2023"
+      ],
+      "requirement_id": "req-th-p02-m-16-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-m-16-p16"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "permission",
+        "scope": "option",
+        "evidence_kind": "uncertain_mapping",
+        "mapping_status": "unmapped",
+        "applicability": "conditional",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "open",
+          "human": "not_reviewed"
+        },
+        "qualification": "Die 14 vorhandenen JRC-CSP-Codes haben keine allgemeine Rinderklasse. DCOW verlangt Milchkühe, OCAT andere Rinder. Aus der ungeteilten Rindernennung folgt weder Zuordnung noch Aufspaltung; Eurostat A2000 bildet den belegten Oberbegriff ab.",
+        "conditional": true
+      },
+      "rationale": "Die Quelle nennt Rinder ohne Nutzungsrichtung. Die 14 vorhandenen JRC-CSP-Codes haben keine allgemeine Rinderklasse. DCOW verlangt Milchkühe, OCAT andere Rinder. Aus der ungeteilten Rindernennung folgt weder Zuordnung noch Aufspaltung; Eurostat A2000 bildet den belegten Oberbegriff ab. "
+    },
+    {
+      "id": "cla-th-audit-m-capri-regio_row-catt-p02-m-16",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:CATT",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-m-2023"
+      ],
+      "requirement_id": "req-th-p02-m-16-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-m-16-p16"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "permission",
+        "scope": "option",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Beweidung der Schonfläche nach dem jeweiligen Juli-Termin und UNB-Abstimmung ist eine Alternative zu Mahd/Mulchen; keine allgemeine M-Tierhaltungspflicht.",
+        "conditional": true
+      },
+      "rationale": "Die Quelle nennt die betreffende Tiergruppe ausdrücklich in diesem eingeschränkten Zusammenhang. Beweidung der Schonfläche nach dem jeweiligen Juli-Termin und UNB-Abstimmung ist eine Alternative zu Mahd/Mulchen; keine allgemeine M-Tierhaltungspflicht. Taxonomiebeleg: capri:regio_row:CATT (Cattle (total); data/taxonomies.json#/schemes/capri/nodes/24)."
+    },
+    {
+      "id": "cla-th-audit-m-capri-regio_row-shgo-p02-m-16",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:SHGO",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-m-2023"
+      ],
+      "requirement_id": "req-th-p02-m-16-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-m-16-p16"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "permission",
+        "scope": "option",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Beweidung der Schonfläche nach dem jeweiligen Juli-Termin und UNB-Abstimmung ist eine Alternative zu Mahd/Mulchen; keine allgemeine M-Tierhaltungspflicht.",
+        "conditional": true
+      },
+      "rationale": "Die Quelle nennt die betreffende Tiergruppe ausdrücklich in diesem eingeschränkten Zusammenhang. Beweidung der Schonfläche nach dem jeweiligen Juli-Termin und UNB-Abstimmung ist eine Alternative zu Mahd/Mulchen; keine allgemeine M-Tierhaltungspflicht. Taxonomiebeleg: capri:regio_row:SHGO (Sheep and goats; data/taxonomies.json#/schemes/capri/nodes/81)."
+    },
+    {
+      "id": "cla-th-audit-w-eurostat-animals-a2000-p02-w-12",
+      "scheme": "eurostat_animals",
+      "class_id": "eurostat:animals:A2000",
+      "relation": "animal_reference",
+      "measure_ids": [
+        "th-2023-kulap-w-2023"
+      ],
+      "requirement_id": "req-th-p02-w-12-2023",
+      "fact_id": "fact-th-p02-w-weidetiere-alternativ-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-w-12-p17"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "condition",
+        "scope": "option",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "alternative",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Rinder, Pferde, Schafe oder Ziegen sind alternative zulässige Weidetiere; keine gemeinsame Haltung aller Arten.",
+        "conditional": true
+      },
+      "rationale": "Die Quelle nennt die betreffende Nutztiergruppe in dem ausdrücklich beschriebenen Zusammenhang. Rinder, Pferde, Schafe oder Ziegen sind alternative zulässige Weidetiere; keine gemeinsame Haltung aller Arten. Taxonomiebeleg: eurostat:animals:A2000 (Live bovine animals; data/taxonomies.json#/schemes/eurostat_animals/nodes/20).",
+      "taxonomy_version": "ESTAT:ANIMALS(7.0)"
+    },
+    {
+      "id": "cla-th-audit-w-eurostat-animals-a1100-p02-w-12",
+      "scheme": "eurostat_animals",
+      "class_id": "eurostat:animals:A1100",
+      "relation": "animal_reference",
+      "measure_ids": [
+        "th-2023-kulap-w-2023"
+      ],
+      "requirement_id": "req-th-p02-w-12-2023",
+      "fact_id": "fact-th-p02-w-weidetiere-alternativ-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-w-12-p17"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "condition",
+        "scope": "option",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "alternative",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Rinder, Pferde, Schafe oder Ziegen sind alternative zulässige Weidetiere; keine gemeinsame Haltung aller Arten.",
+        "conditional": true
+      },
+      "rationale": "Die Quelle nennt die betreffende Nutztiergruppe in dem ausdrücklich beschriebenen Zusammenhang. Rinder, Pferde, Schafe oder Ziegen sind alternative zulässige Weidetiere; keine gemeinsame Haltung aller Arten. Taxonomiebeleg: eurostat:animals:A1100 (Live horses; data/taxonomies.json#/schemes/eurostat_animals/nodes/11).",
+      "taxonomy_version": "ESTAT:ANIMALS(7.0)"
+    },
+    {
+      "id": "cla-th-audit-w-eurostat-animals-a4000-p02-w-12",
+      "scheme": "eurostat_animals",
+      "class_id": "eurostat:animals:A4000",
+      "relation": "animal_reference",
+      "measure_ids": [
+        "th-2023-kulap-w-2023"
+      ],
+      "requirement_id": "req-th-p02-w-12-2023",
+      "fact_id": "fact-th-p02-w-weidetiere-alternativ-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-w-12-p17"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "condition",
+        "scope": "option",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "alternative",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Rinder, Pferde, Schafe oder Ziegen sind alternative zulässige Weidetiere; keine gemeinsame Haltung aller Arten.",
+        "conditional": true
+      },
+      "rationale": "Die Quelle nennt die betreffende Nutztiergruppe in dem ausdrücklich beschriebenen Zusammenhang. Rinder, Pferde, Schafe oder Ziegen sind alternative zulässige Weidetiere; keine gemeinsame Haltung aller Arten. Taxonomiebeleg: eurostat:animals:A4000 (Live sheep and goats; data/taxonomies.json#/schemes/eurostat_animals/nodes/99).",
+      "taxonomy_version": "ESTAT:ANIMALS(7.0)"
+    },
+    {
+      "id": "cla-th-audit-w-jrc-csp-shgt-p02-w-12",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:SHGT",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-w-2023"
+      ],
+      "requirement_id": "req-th-p02-w-12-2023",
+      "fact_id": "fact-th-p02-w-weidetiere-alternativ-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-w-12-p17"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "condition",
+        "scope": "option",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "alternative",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Rinder, Pferde, Schafe oder Ziegen sind alternative zulässige Weidetiere; keine gemeinsame Haltung aller Arten.",
+        "conditional": true
+      },
+      "rationale": "Die Quelle nennt Schafe und/oder Ziegen ausdrücklich. Rinder, Pferde, Schafe oder Ziegen sind alternative zulässige Weidetiere; keine gemeinsame Haltung aller Arten. Taxonomiebeleg: jrc-csp:SHGT (Sheep and goats; data/taxonomies.json#/schemes/jrc_csp/nodes/13)."
+    },
+    {
+      "id": "cla-th-audit-w-jrc-csp-oani-p02-w-12",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:OANI",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-w-2023"
+      ],
+      "requirement_id": "req-th-p02-w-12-2023",
+      "fact_id": "fact-th-p02-w-weidetiere-alternativ-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-w-12-p17"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "condition",
+        "scope": "option",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "alternative",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Rinder, Pferde, Schafe oder Ziegen sind alternative zulässige Weidetiere; keine gemeinsame Haltung aller Arten. OANI ist die breite Kategorie anderer Tiere; damit werden keine weiteren Tierarten aus dieser Gruppe behauptet.",
+        "conditional": true
+      },
+      "rationale": "Die Quelle nennt Pferde als zulässige Weidetiere. Rinder, Pferde, Schafe oder Ziegen sind alternative zulässige Weidetiere; keine gemeinsame Haltung aller Arten. OANI ist die breite Kategorie anderer Tiere; damit werden keine weiteren Tierarten aus dieser Gruppe behauptet. Taxonomiebeleg: jrc-csp:OANI (Other animal categories; data/taxonomies.json#/schemes/jrc_csp/nodes/12)."
+    },
+    {
+      "id": "cla-th-audit-w-unmapped-p02-w-12",
+      "scheme": "jrc_csp",
+      "class_id": null,
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-w-2023"
+      ],
+      "requirement_id": "req-th-p02-w-12-2023",
+      "fact_id": "fact-th-p02-w-weidetiere-alternativ-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-w-12-p17"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "condition",
+        "scope": "option",
+        "evidence_kind": "uncertain_mapping",
+        "mapping_status": "unmapped",
+        "applicability": "conditional",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "open",
+          "human": "not_reviewed"
+        },
+        "qualification": "Die 14 vorhandenen JRC-CSP-Codes haben keine allgemeine Rinderklasse. DCOW verlangt Milchkühe, OCAT andere Rinder. Aus der ungeteilten Rindernennung folgt weder Zuordnung noch Aufspaltung; Eurostat A2000 bildet den belegten Oberbegriff ab.",
+        "conditional": true
+      },
+      "rationale": "Die Quelle nennt Rinder ohne Nutzungsrichtung. Die 14 vorhandenen JRC-CSP-Codes haben keine allgemeine Rinderklasse. DCOW verlangt Milchkühe, OCAT andere Rinder. Aus der ungeteilten Rindernennung folgt weder Zuordnung noch Aufspaltung; Eurostat A2000 bildet den belegten Oberbegriff ab. "
+    },
+    {
+      "id": "cla-th-audit-w-capri-regio_row-catt-p02-w-12",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:CATT",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-w-2023"
+      ],
+      "requirement_id": "req-th-p02-w-12-2023",
+      "fact_id": "fact-th-p02-w-weidetiere-alternativ-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-w-12-p17"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "condition",
+        "scope": "option",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "alternative",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Rinder, Pferde, Schafe oder Ziegen sind alternative zulässige Weidetiere; keine gemeinsame Haltung aller Arten.",
+        "conditional": true
+      },
+      "rationale": "Die Quelle nennt die betreffende Tiergruppe ausdrücklich in diesem eingeschränkten Zusammenhang. Rinder, Pferde, Schafe oder Ziegen sind alternative zulässige Weidetiere; keine gemeinsame Haltung aller Arten. Taxonomiebeleg: capri:regio_row:CATT (Cattle (total); data/taxonomies.json#/schemes/capri/nodes/24)."
+    },
+    {
+      "id": "cla-th-audit-w-capri-regio_row-shgo-p02-w-12",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:SHGO",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-w-2023"
+      ],
+      "requirement_id": "req-th-p02-w-12-2023",
+      "fact_id": "fact-th-p02-w-weidetiere-alternativ-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-w-12-p17"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "condition",
+        "scope": "option",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "alternative",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Rinder, Pferde, Schafe oder Ziegen sind alternative zulässige Weidetiere; keine gemeinsame Haltung aller Arten.",
+        "conditional": true
+      },
+      "rationale": "Die Quelle nennt die betreffende Tiergruppe ausdrücklich in diesem eingeschränkten Zusammenhang. Rinder, Pferde, Schafe oder Ziegen sind alternative zulässige Weidetiere; keine gemeinsame Haltung aller Arten. Taxonomiebeleg: capri:regio_row:SHGO (Sheep and goats; data/taxonomies.json#/schemes/capri/nodes/81)."
+    },
+    {
+      "id": "cla-th-audit-h-eurostat-animals-a4000-p02-h-08",
+      "scheme": "eurostat_animals",
+      "class_id": "eurostat:animals:A4000",
+      "relation": "animal_reference",
+      "measure_ids": [
+        "th-2023-kulap-h-2023"
+      ],
+      "requirement_id": "req-th-p02-h-08-2023",
+      "fact_id": "fact-th-p02-h-schafe-ziegen-alternativ-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-h-08-p18"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "stocking_requirement",
+        "meaning": "condition",
+        "scope": "measure",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Schafe und/oder Ziegen teilen sich den gemeinsamen Mindesttierbestand; keine Verdopplung des Mindestbestands und keine Aufteilung in je einen artspezifischen Mindestbestand."
+      },
+      "rationale": "Die Quelle nennt die betreffende Nutztiergruppe in dem ausdrücklich beschriebenen Zusammenhang. Schafe und/oder Ziegen teilen sich den gemeinsamen Mindesttierbestand; keine Verdopplung des Mindestbestands und keine Aufteilung in je einen artspezifischen Mindestbestand. Taxonomiebeleg: eurostat:animals:A4000 (Live sheep and goats; data/taxonomies.json#/schemes/eurostat_animals/nodes/99).",
+      "taxonomy_version": "ESTAT:ANIMALS(7.0)"
+    },
+    {
+      "id": "cla-th-audit-h-jrc-csp-shgt-p02-h-08",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:SHGT",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-h-2023"
+      ],
+      "requirement_id": "req-th-p02-h-08-2023",
+      "fact_id": "fact-th-p02-h-schafe-ziegen-alternativ-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-h-08-p18"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "stocking_requirement",
+        "meaning": "condition",
+        "scope": "measure",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Schafe und/oder Ziegen teilen sich den gemeinsamen Mindesttierbestand; keine Verdopplung des Mindestbestands und keine Aufteilung in je einen artspezifischen Mindestbestand."
+      },
+      "rationale": "Die Quelle nennt Schafe und/oder Ziegen ausdrücklich. Schafe und/oder Ziegen teilen sich den gemeinsamen Mindesttierbestand; keine Verdopplung des Mindestbestands und keine Aufteilung in je einen artspezifischen Mindestbestand. Taxonomiebeleg: jrc-csp:SHGT (Sheep and goats; data/taxonomies.json#/schemes/jrc_csp/nodes/13)."
+    },
+    {
+      "id": "cla-th-audit-h-capri-regio_row-shgo-p02-h-08",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:SHGO",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-h-2023"
+      ],
+      "requirement_id": "req-th-p02-h-08-2023",
+      "fact_id": "fact-th-p02-h-schafe-ziegen-alternativ-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-h-08-p18"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "stocking_requirement",
+        "meaning": "condition",
+        "scope": "measure",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Schafe und/oder Ziegen teilen sich den gemeinsamen Mindesttierbestand; keine Verdopplung des Mindestbestands und keine Aufteilung in je einen artspezifischen Mindestbestand."
+      },
+      "rationale": "Die Quelle nennt die betreffende Tiergruppe ausdrücklich in diesem eingeschränkten Zusammenhang. Schafe und/oder Ziegen teilen sich den gemeinsamen Mindesttierbestand; keine Verdopplung des Mindestbestands und keine Aufteilung in je einen artspezifischen Mindestbestand. Taxonomiebeleg: capri:regio_row:SHGO (Sheep and goats; data/taxonomies.json#/schemes/capri/nodes/81)."
+    },
+    {
+      "id": "cla-th-audit-g-eurostat-animals-a2000-p02-g-12",
+      "scheme": "eurostat_animals",
+      "class_id": "eurostat:animals:A2000",
+      "relation": "animal_reference",
+      "measure_ids": [
+        "th-2023-kulap-g-2023"
+      ],
+      "requirement_id": "req-th-p02-g-12-2023",
+      "fact_id": "fact-th-p02-g-weidetiere-alternativ-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-g-12-p19"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "condition",
+        "scope": "option",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "alternative",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Rinder oder Pferde sind Alternativen; allgemeine Rinder sind kein belegter Milchkuh- oder Mutterkuhbestand.",
+        "conditional": true
+      },
+      "rationale": "Die Quelle nennt die betreffende Nutztiergruppe in dem ausdrücklich beschriebenen Zusammenhang. Rinder oder Pferde sind Alternativen; allgemeine Rinder sind kein belegter Milchkuh- oder Mutterkuhbestand. Taxonomiebeleg: eurostat:animals:A2000 (Live bovine animals; data/taxonomies.json#/schemes/eurostat_animals/nodes/20).",
+      "taxonomy_version": "ESTAT:ANIMALS(7.0)"
+    },
+    {
+      "id": "cla-th-audit-g-eurostat-animals-a1100-p02-g-12",
+      "scheme": "eurostat_animals",
+      "class_id": "eurostat:animals:A1100",
+      "relation": "animal_reference",
+      "measure_ids": [
+        "th-2023-kulap-g-2023"
+      ],
+      "requirement_id": "req-th-p02-g-12-2023",
+      "fact_id": "fact-th-p02-g-weidetiere-alternativ-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-g-12-p19"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "condition",
+        "scope": "option",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "alternative",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Rinder oder Pferde sind Alternativen; allgemeine Rinder sind kein belegter Milchkuh- oder Mutterkuhbestand.",
+        "conditional": true
+      },
+      "rationale": "Die Quelle nennt die betreffende Nutztiergruppe in dem ausdrücklich beschriebenen Zusammenhang. Rinder oder Pferde sind Alternativen; allgemeine Rinder sind kein belegter Milchkuh- oder Mutterkuhbestand. Taxonomiebeleg: eurostat:animals:A1100 (Live horses; data/taxonomies.json#/schemes/eurostat_animals/nodes/11).",
+      "taxonomy_version": "ESTAT:ANIMALS(7.0)"
+    },
+    {
+      "id": "cla-th-audit-g-jrc-csp-oani-p02-g-12",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:OANI",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-g-2023"
+      ],
+      "requirement_id": "req-th-p02-g-12-2023",
+      "fact_id": "fact-th-p02-g-weidetiere-alternativ-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-g-12-p19"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "condition",
+        "scope": "option",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "alternative",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Rinder oder Pferde sind Alternativen; allgemeine Rinder sind kein belegter Milchkuh- oder Mutterkuhbestand. OANI ist die breite Kategorie anderer Tiere; damit werden keine weiteren Tierarten aus dieser Gruppe behauptet.",
+        "conditional": true
+      },
+      "rationale": "Die Quelle nennt Pferde als zulässige Weidetiere. Rinder oder Pferde sind Alternativen; allgemeine Rinder sind kein belegter Milchkuh- oder Mutterkuhbestand. OANI ist die breite Kategorie anderer Tiere; damit werden keine weiteren Tierarten aus dieser Gruppe behauptet. Taxonomiebeleg: jrc-csp:OANI (Other animal categories; data/taxonomies.json#/schemes/jrc_csp/nodes/12)."
+    },
+    {
+      "id": "cla-th-audit-g-unmapped-p02-g-12",
+      "scheme": "jrc_csp",
+      "class_id": null,
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-g-2023"
+      ],
+      "requirement_id": "req-th-p02-g-12-2023",
+      "fact_id": "fact-th-p02-g-weidetiere-alternativ-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-g-12-p19"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "condition",
+        "scope": "option",
+        "evidence_kind": "uncertain_mapping",
+        "mapping_status": "unmapped",
+        "applicability": "conditional",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "open",
+          "human": "not_reviewed"
+        },
+        "qualification": "Die 14 vorhandenen JRC-CSP-Codes haben keine allgemeine Rinderklasse. DCOW verlangt Milchkühe, OCAT andere Rinder. Aus der ungeteilten Rindernennung folgt weder Zuordnung noch Aufspaltung; Eurostat A2000 bildet den belegten Oberbegriff ab.",
+        "conditional": true
+      },
+      "rationale": "Die Quelle nennt Rinder ohne Nutzungsrichtung. Die 14 vorhandenen JRC-CSP-Codes haben keine allgemeine Rinderklasse. DCOW verlangt Milchkühe, OCAT andere Rinder. Aus der ungeteilten Rindernennung folgt weder Zuordnung noch Aufspaltung; Eurostat A2000 bildet den belegten Oberbegriff ab. "
+    },
+    {
+      "id": "cla-th-audit-g-capri-regio_row-catt-p02-g-12",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:CATT",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-g-2023"
+      ],
+      "requirement_id": "req-th-p02-g-12-2023",
+      "fact_id": "fact-th-p02-g-weidetiere-alternativ-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-g-12-p19"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "condition",
+        "scope": "option",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "alternative",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Rinder oder Pferde sind Alternativen; allgemeine Rinder sind kein belegter Milchkuh- oder Mutterkuhbestand.",
+        "conditional": true
+      },
+      "rationale": "Die Quelle nennt die betreffende Tiergruppe ausdrücklich in diesem eingeschränkten Zusammenhang. Rinder oder Pferde sind Alternativen; allgemeine Rinder sind kein belegter Milchkuh- oder Mutterkuhbestand. Taxonomiebeleg: capri:regio_row:CATT (Cattle (total); data/taxonomies.json#/schemes/capri/nodes/24)."
+    },
+    {
+      "id": "cla-th-audit-k-eurostat-animals-a4000-p02-k-15",
+      "scheme": "eurostat_animals",
+      "class_id": "eurostat:animals:A4000",
+      "relation": "animal_reference",
+      "measure_ids": [
+        "th-2023-kulap-k-2023"
+      ],
+      "requirement_id": "req-th-p02-k-15-2023",
+      "fact_id": "fact-th-p02-k-prioritaet-tierzahl-15-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-k-15-p20"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "other",
+        "meaning": "description",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur ein K1-Prioritätskriterium (Schafe/Ziegen ab zehn Monaten), keine Mindestbesatz-Fördervoraussetzung und kein K2-Kriterium. Die Obergruppe A4000 erfindet keine engere Eurostat-Altersklasse.",
+        "conditional": true
+      },
+      "rationale": "Die Quelle nennt die betreffende Nutztiergruppe in dem ausdrücklich beschriebenen Zusammenhang. Nur ein K1-Prioritätskriterium (Schafe/Ziegen ab zehn Monaten), keine Mindestbesatz-Fördervoraussetzung und kein K2-Kriterium. Die Obergruppe A4000 erfindet keine engere Eurostat-Altersklasse. Taxonomiebeleg: eurostat:animals:A4000 (Live sheep and goats; data/taxonomies.json#/schemes/eurostat_animals/nodes/99).",
+      "taxonomy_version": "ESTAT:ANIMALS(7.0)"
+    },
+    {
+      "id": "cla-th-audit-k-jrc-csp-shgt-p02-k-15",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:SHGT",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-k-2023"
+      ],
+      "requirement_id": "req-th-p02-k-15-2023",
+      "fact_id": "fact-th-p02-k-prioritaet-tierzahl-15-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-k-15-p20"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "other",
+        "meaning": "description",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur ein K1-Prioritätskriterium (Schafe/Ziegen ab zehn Monaten), keine Mindestbesatz-Fördervoraussetzung und kein K2-Kriterium. Die Obergruppe A4000 erfindet keine engere Eurostat-Altersklasse.",
+        "conditional": true
+      },
+      "rationale": "Die Quelle nennt Schafe und/oder Ziegen ausdrücklich. Nur ein K1-Prioritätskriterium (Schafe/Ziegen ab zehn Monaten), keine Mindestbesatz-Fördervoraussetzung und kein K2-Kriterium. Die Obergruppe A4000 erfindet keine engere Eurostat-Altersklasse. Taxonomiebeleg: jrc-csp:SHGT (Sheep and goats; data/taxonomies.json#/schemes/jrc_csp/nodes/13)."
+    },
+    {
+      "id": "cla-th-audit-k-capri-regio_row-shgo-p02-k-15",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:SHGO",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-k-2023"
+      ],
+      "requirement_id": "req-th-p02-k-15-2023",
+      "fact_id": "fact-th-p02-k-prioritaet-tierzahl-15-2023",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-k-15-p20"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "other",
+        "meaning": "description",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur ein K1-Prioritätskriterium (Schafe/Ziegen ab zehn Monaten), keine Mindestbesatz-Fördervoraussetzung und kein K2-Kriterium. Die Obergruppe A4000 erfindet keine engere Eurostat-Altersklasse.",
+        "conditional": true
+      },
+      "rationale": "Die Quelle nennt die betreffende Tiergruppe ausdrücklich in diesem eingeschränkten Zusammenhang. Nur ein K1-Prioritätskriterium (Schafe/Ziegen ab zehn Monaten), keine Mindestbesatz-Fördervoraussetzung und kein K2-Kriterium. Die Obergruppe A4000 erfindet keine engere Eurostat-Altersklasse. Taxonomiebeleg: capri:regio_row:SHGO (Sheep and goats; data/taxonomies.json#/schemes/capri/nodes/81)."
+    },
+    {
+      "id": "cla-th-audit-be-eurostat-animals-a2000-p02-be-09",
+      "scheme": "eurostat_animals",
+      "class_id": "eurostat:animals:A2000",
+      "relation": "animal_reference",
+      "measure_ids": [
+        "th-2023-kulap-be-2023"
+      ],
+      "requirement_id": "req-th-p02-be-09-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-be-09-p19"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "condition",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "alternative",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur BE mit bewilligter Basis W und deren Beweidungsalternative; BE mit Basis M oder zulässiger Mahdausnahme verlangt keinen pauschalen Tierbestand.",
+        "conditional": true
+      },
+      "rationale": "BE verweist bei W auf die alternative Erstbeweidung mit Rindern, Pferden, Schafen oder Ziegen. Nur BE mit bewilligter Basis W und deren Beweidungsalternative; BE mit Basis M oder zulässiger Mahdausnahme verlangt keinen pauschalen Tierbestand. Taxonomiebeleg: eurostat:animals:A2000 (Live bovine animals; data/taxonomies.json#/schemes/eurostat_animals/nodes/20).",
+      "taxonomy_version": "ESTAT:ANIMALS(7.0)"
+    },
+    {
+      "id": "cla-th-audit-be-eurostat-animals-a1100-p02-be-09",
+      "scheme": "eurostat_animals",
+      "class_id": "eurostat:animals:A1100",
+      "relation": "animal_reference",
+      "measure_ids": [
+        "th-2023-kulap-be-2023"
+      ],
+      "requirement_id": "req-th-p02-be-09-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-be-09-p19"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "condition",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "alternative",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur BE mit bewilligter Basis W und deren Beweidungsalternative; BE mit Basis M oder zulässiger Mahdausnahme verlangt keinen pauschalen Tierbestand.",
+        "conditional": true
+      },
+      "rationale": "BE verweist bei W auf die alternative Erstbeweidung mit Rindern, Pferden, Schafen oder Ziegen. Nur BE mit bewilligter Basis W und deren Beweidungsalternative; BE mit Basis M oder zulässiger Mahdausnahme verlangt keinen pauschalen Tierbestand. Taxonomiebeleg: eurostat:animals:A1100 (Live horses; data/taxonomies.json#/schemes/eurostat_animals/nodes/11).",
+      "taxonomy_version": "ESTAT:ANIMALS(7.0)"
+    },
+    {
+      "id": "cla-th-audit-be-eurostat-animals-a4000-p02-be-09",
+      "scheme": "eurostat_animals",
+      "class_id": "eurostat:animals:A4000",
+      "relation": "animal_reference",
+      "measure_ids": [
+        "th-2023-kulap-be-2023"
+      ],
+      "requirement_id": "req-th-p02-be-09-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-be-09-p19"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "condition",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "alternative",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur BE mit bewilligter Basis W und deren Beweidungsalternative; BE mit Basis M oder zulässiger Mahdausnahme verlangt keinen pauschalen Tierbestand.",
+        "conditional": true
+      },
+      "rationale": "BE verweist bei W auf die alternative Erstbeweidung mit Rindern, Pferden, Schafen oder Ziegen. Nur BE mit bewilligter Basis W und deren Beweidungsalternative; BE mit Basis M oder zulässiger Mahdausnahme verlangt keinen pauschalen Tierbestand. Taxonomiebeleg: eurostat:animals:A4000 (Live sheep and goats; data/taxonomies.json#/schemes/eurostat_animals/nodes/99).",
+      "taxonomy_version": "ESTAT:ANIMALS(7.0)"
+    },
+    {
+      "id": "cla-th-audit-be-capri-regio_row-catt-p02-be-09",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:CATT",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-be-2023"
+      ],
+      "requirement_id": "req-th-p02-be-09-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-be-09-p19"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "condition",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "alternative",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur BE mit bewilligter Basis W; kein selbständiges Tierhaltungsgebot für alle BE-Flächen.",
+        "conditional": true
+      },
+      "rationale": "BE verweist bei W auf Rinder, Schafe oder Ziegen als alternative Erstweidetiere. Nur BE mit bewilligter Basis W; kein selbständiges Tierhaltungsgebot für alle BE-Flächen. Taxonomiebeleg: capri:regio_row:CATT (Cattle (total); data/taxonomies.json#/schemes/capri/nodes/24)."
+    },
+    {
+      "id": "cla-th-audit-be-capri-regio_row-shgo-p02-be-09",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:SHGO",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-be-2023"
+      ],
+      "requirement_id": "req-th-p02-be-09-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p02-be-09-p19"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "condition",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "alternative",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur BE mit bewilligter Basis W; kein selbständiges Tierhaltungsgebot für alle BE-Flächen.",
+        "conditional": true
+      },
+      "rationale": "BE verweist bei W auf Rinder, Schafe oder Ziegen als alternative Erstweidetiere. Nur BE mit bewilligter Basis W; kein selbständiges Tierhaltungsgebot für alle BE-Flächen. Taxonomiebeleg: capri:regio_row:SHGO (Sheep and goats; data/taxonomies.json#/schemes/capri/nodes/81)."
+    },
+    {
+      "id": "cla-th-audit-oel1-eurostat-animals-a3000-p01-öl1-auswahl",
+      "scheme": "eurostat_animals",
+      "class_id": "eurostat:animals:A3000",
+      "relation": "animal_reference",
+      "measure_ids": [
+        "th-2023-kulap-oel1-2023"
+      ],
+      "requirement_id": "req-th-p01-öl1-auswahl-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01--l1-auswahl-0-p21"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "other",
+        "meaning": "description",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Tierhaltung dient hier der Reihung geeigneter Anträge. Kein allgemeines ÖL-Tierhaltungsgebot, kein Nachweis jeder Geflügelunterart und keine Verteilung der GVE-Schwelle auf Einzelarten.",
+        "conditional": true
+      },
+      "rationale": "Die Reihenfolge innerhalb der fachlichen Prioritäten nennt Schweine, Geflügel und Schafe. Tierhaltung dient hier der Reihung geeigneter Anträge. Kein allgemeines ÖL-Tierhaltungsgebot, kein Nachweis jeder Geflügelunterart und keine Verteilung der GVE-Schwelle auf Einzelarten. Taxonomiebeleg: eurostat:animals:A3000 (Live swine; data/taxonomies.json#/schemes/eurostat_animals/nodes/77).",
+      "taxonomy_version": "ESTAT:ANIMALS(7.0)"
+    },
+    {
+      "id": "cla-th-audit-oel1-eurostat-animals-a5000-p01-öl1-auswahl",
+      "scheme": "eurostat_animals",
+      "class_id": "eurostat:animals:A5000",
+      "relation": "animal_reference",
+      "measure_ids": [
+        "th-2023-kulap-oel1-2023"
+      ],
+      "requirement_id": "req-th-p01-öl1-auswahl-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01--l1-auswahl-0-p21"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "other",
+        "meaning": "description",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Tierhaltung dient hier der Reihung geeigneter Anträge. Kein allgemeines ÖL-Tierhaltungsgebot, kein Nachweis jeder Geflügelunterart und keine Verteilung der GVE-Schwelle auf Einzelarten.",
+        "conditional": true
+      },
+      "rationale": "Die Reihenfolge innerhalb der fachlichen Prioritäten nennt Schweine, Geflügel und Schafe. Tierhaltung dient hier der Reihung geeigneter Anträge. Kein allgemeines ÖL-Tierhaltungsgebot, kein Nachweis jeder Geflügelunterart und keine Verteilung der GVE-Schwelle auf Einzelarten. Taxonomiebeleg: eurostat:animals:A5000 (Live poultry; data/taxonomies.json#/schemes/eurostat_animals/nodes/120).",
+      "taxonomy_version": "ESTAT:ANIMALS(7.0)"
+    },
+    {
+      "id": "cla-th-audit-oel1-eurostat-animals-a4100-p01-öl1-auswahl",
+      "scheme": "eurostat_animals",
+      "class_id": "eurostat:animals:A4100",
+      "relation": "animal_reference",
+      "measure_ids": [
+        "th-2023-kulap-oel1-2023"
+      ],
+      "requirement_id": "req-th-p01-öl1-auswahl-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01--l1-auswahl-0-p21"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "other",
+        "meaning": "description",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Tierhaltung dient hier der Reihung geeigneter Anträge. Kein allgemeines ÖL-Tierhaltungsgebot, kein Nachweis jeder Geflügelunterart und keine Verteilung der GVE-Schwelle auf Einzelarten.",
+        "conditional": true
+      },
+      "rationale": "Die Reihenfolge innerhalb der fachlichen Prioritäten nennt Schweine, Geflügel und Schafe. Tierhaltung dient hier der Reihung geeigneter Anträge. Kein allgemeines ÖL-Tierhaltungsgebot, kein Nachweis jeder Geflügelunterart und keine Verteilung der GVE-Schwelle auf Einzelarten. Taxonomiebeleg: eurostat:animals:A4100 (Live sheep; data/taxonomies.json#/schemes/eurostat_animals/nodes/101).",
+      "taxonomy_version": "ESTAT:ANIMALS(7.0)"
+    },
+    {
+      "id": "cla-th-audit-oel1-jrc-csp-pigs-p01-öl1-auswahl",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:PIGS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-oel1-2023"
+      ],
+      "requirement_id": "req-th-p01-öl1-auswahl-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01--l1-auswahl-0-p21"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "other",
+        "meaning": "description",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur Prioritätsbezug; bei SHGT ist ausschließlich die ausdrücklich genannte Schaf-Komponente belegt, keine zusätzliche Ziegenhaltung.",
+        "conditional": true
+      },
+      "rationale": "Die Prioritätsrangfolge nennt ausdrücklich Schweine beziehungsweise Schafe. Nur Prioritätsbezug; bei SHGT ist ausschließlich die ausdrücklich genannte Schaf-Komponente belegt, keine zusätzliche Ziegenhaltung. Taxonomiebeleg: jrc-csp:PIGS (Swine; data/taxonomies.json#/schemes/jrc_csp/nodes/14)."
+    },
+    {
+      "id": "cla-th-audit-oel1-jrc-csp-shgt-p01-öl1-auswahl",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:SHGT",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-oel1-2023"
+      ],
+      "requirement_id": "req-th-p01-öl1-auswahl-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01--l1-auswahl-0-p21"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "other",
+        "meaning": "description",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur Prioritätsbezug; bei SHGT ist ausschließlich die ausdrücklich genannte Schaf-Komponente belegt, keine zusätzliche Ziegenhaltung.",
+        "conditional": true
+      },
+      "rationale": "Die Prioritätsrangfolge nennt ausdrücklich Schweine beziehungsweise Schafe. Nur Prioritätsbezug; bei SHGT ist ausschließlich die ausdrücklich genannte Schaf-Komponente belegt, keine zusätzliche Ziegenhaltung. Taxonomiebeleg: jrc-csp:SHGT (Sheep and goats; data/taxonomies.json#/schemes/jrc_csp/nodes/13)."
+    },
+    {
+      "id": "cla-th-audit-oel1-capri-regio_row-pigs-p01-öl1-auswahl",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:PIGS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-oel1-2023"
+      ],
+      "requirement_id": "req-th-p01-öl1-auswahl-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01--l1-auswahl-0-p21"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "other",
+        "meaning": "description",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur Reihung von Anträgen; keine allgemeine Haltungspflicht oder Auflösung von Geflügel in einzelne Haltungszweige.",
+        "conditional": true
+      },
+      "rationale": "Die Prioritätsrangfolge nennt Schweine, Geflügel und Schafe ausdrücklich. Nur Reihung von Anträgen; keine allgemeine Haltungspflicht oder Auflösung von Geflügel in einzelne Haltungszweige. Taxonomiebeleg: capri:regio_row:PIGS (Total pigs (total); data/taxonomies.json#/schemes/capri/nodes/39)."
+    },
+    {
+      "id": "cla-th-audit-oel1-capri-regio_row-poul-p01-öl1-auswahl",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:POUL",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-oel1-2023"
+      ],
+      "requirement_id": "req-th-p01-öl1-auswahl-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01--l1-auswahl-0-p21"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "other",
+        "meaning": "description",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur Reihung von Anträgen; keine allgemeine Haltungspflicht oder Auflösung von Geflügel in einzelne Haltungszweige.",
+        "conditional": true
+      },
+      "rationale": "Die Prioritätsrangfolge nennt Schweine, Geflügel und Schafe ausdrücklich. Nur Reihung von Anträgen; keine allgemeine Haltungspflicht oder Auflösung von Geflügel in einzelne Haltungszweige. Taxonomiebeleg: capri:regio_row:POUL (Poultry (total); data/taxonomies.json#/schemes/capri/nodes/52)."
+    },
+    {
+      "id": "cla-th-audit-oel1-capri-regio_row-shep-p01-öl1-auswahl",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:SHEP",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-oel1-2023"
+      ],
+      "requirement_id": "req-th-p01-öl1-auswahl-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01--l1-auswahl-0-p21"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "other",
+        "meaning": "description",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur Reihung von Anträgen; keine allgemeine Haltungspflicht oder Auflösung von Geflügel in einzelne Haltungszweige.",
+        "conditional": true
+      },
+      "rationale": "Die Prioritätsrangfolge nennt Schweine, Geflügel und Schafe ausdrücklich. Nur Reihung von Anträgen; keine allgemeine Haltungspflicht oder Auflösung von Geflügel in einzelne Haltungszweige. Taxonomiebeleg: capri:regio_row:SHEP (Sheep total); data/taxonomies.json#/schemes/capri/nodes/49)."
+    },
+    {
+      "id": "cla-th-audit-oel2-eurostat-animals-a3000-p01-öl2-auswahl",
+      "scheme": "eurostat_animals",
+      "class_id": "eurostat:animals:A3000",
+      "relation": "animal_reference",
+      "measure_ids": [
+        "th-2023-kulap-oel2-2023"
+      ],
+      "requirement_id": "req-th-p01-öl2-auswahl-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01--l2-auswahl-0-p21"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "other",
+        "meaning": "description",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Tierhaltung dient hier der Reihung geeigneter Anträge. Kein allgemeines ÖL-Tierhaltungsgebot, kein Nachweis jeder Geflügelunterart und keine Verteilung der GVE-Schwelle auf Einzelarten.",
+        "conditional": true
+      },
+      "rationale": "Die Reihenfolge innerhalb der fachlichen Prioritäten nennt Schweine, Geflügel und Schafe. Tierhaltung dient hier der Reihung geeigneter Anträge. Kein allgemeines ÖL-Tierhaltungsgebot, kein Nachweis jeder Geflügelunterart und keine Verteilung der GVE-Schwelle auf Einzelarten. Taxonomiebeleg: eurostat:animals:A3000 (Live swine; data/taxonomies.json#/schemes/eurostat_animals/nodes/77).",
+      "taxonomy_version": "ESTAT:ANIMALS(7.0)"
+    },
+    {
+      "id": "cla-th-audit-oel2-eurostat-animals-a5000-p01-öl2-auswahl",
+      "scheme": "eurostat_animals",
+      "class_id": "eurostat:animals:A5000",
+      "relation": "animal_reference",
+      "measure_ids": [
+        "th-2023-kulap-oel2-2023"
+      ],
+      "requirement_id": "req-th-p01-öl2-auswahl-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01--l2-auswahl-0-p21"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "other",
+        "meaning": "description",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Tierhaltung dient hier der Reihung geeigneter Anträge. Kein allgemeines ÖL-Tierhaltungsgebot, kein Nachweis jeder Geflügelunterart und keine Verteilung der GVE-Schwelle auf Einzelarten.",
+        "conditional": true
+      },
+      "rationale": "Die Reihenfolge innerhalb der fachlichen Prioritäten nennt Schweine, Geflügel und Schafe. Tierhaltung dient hier der Reihung geeigneter Anträge. Kein allgemeines ÖL-Tierhaltungsgebot, kein Nachweis jeder Geflügelunterart und keine Verteilung der GVE-Schwelle auf Einzelarten. Taxonomiebeleg: eurostat:animals:A5000 (Live poultry; data/taxonomies.json#/schemes/eurostat_animals/nodes/120).",
+      "taxonomy_version": "ESTAT:ANIMALS(7.0)"
+    },
+    {
+      "id": "cla-th-audit-oel2-eurostat-animals-a4100-p01-öl2-auswahl",
+      "scheme": "eurostat_animals",
+      "class_id": "eurostat:animals:A4100",
+      "relation": "animal_reference",
+      "measure_ids": [
+        "th-2023-kulap-oel2-2023"
+      ],
+      "requirement_id": "req-th-p01-öl2-auswahl-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01--l2-auswahl-0-p21"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "other",
+        "meaning": "description",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Tierhaltung dient hier der Reihung geeigneter Anträge. Kein allgemeines ÖL-Tierhaltungsgebot, kein Nachweis jeder Geflügelunterart und keine Verteilung der GVE-Schwelle auf Einzelarten.",
+        "conditional": true
+      },
+      "rationale": "Die Reihenfolge innerhalb der fachlichen Prioritäten nennt Schweine, Geflügel und Schafe. Tierhaltung dient hier der Reihung geeigneter Anträge. Kein allgemeines ÖL-Tierhaltungsgebot, kein Nachweis jeder Geflügelunterart und keine Verteilung der GVE-Schwelle auf Einzelarten. Taxonomiebeleg: eurostat:animals:A4100 (Live sheep; data/taxonomies.json#/schemes/eurostat_animals/nodes/101).",
+      "taxonomy_version": "ESTAT:ANIMALS(7.0)"
+    },
+    {
+      "id": "cla-th-audit-oel2-jrc-csp-pigs-p01-öl2-auswahl",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:PIGS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-oel2-2023"
+      ],
+      "requirement_id": "req-th-p01-öl2-auswahl-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01--l2-auswahl-0-p21"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "other",
+        "meaning": "description",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur Prioritätsbezug; bei SHGT ist ausschließlich die ausdrücklich genannte Schaf-Komponente belegt, keine zusätzliche Ziegenhaltung.",
+        "conditional": true
+      },
+      "rationale": "Die Prioritätsrangfolge nennt ausdrücklich Schweine beziehungsweise Schafe. Nur Prioritätsbezug; bei SHGT ist ausschließlich die ausdrücklich genannte Schaf-Komponente belegt, keine zusätzliche Ziegenhaltung. Taxonomiebeleg: jrc-csp:PIGS (Swine; data/taxonomies.json#/schemes/jrc_csp/nodes/14)."
+    },
+    {
+      "id": "cla-th-audit-oel2-jrc-csp-shgt-p01-öl2-auswahl",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:SHGT",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-oel2-2023"
+      ],
+      "requirement_id": "req-th-p01-öl2-auswahl-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01--l2-auswahl-0-p21"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "other",
+        "meaning": "description",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur Prioritätsbezug; bei SHGT ist ausschließlich die ausdrücklich genannte Schaf-Komponente belegt, keine zusätzliche Ziegenhaltung.",
+        "conditional": true
+      },
+      "rationale": "Die Prioritätsrangfolge nennt ausdrücklich Schweine beziehungsweise Schafe. Nur Prioritätsbezug; bei SHGT ist ausschließlich die ausdrücklich genannte Schaf-Komponente belegt, keine zusätzliche Ziegenhaltung. Taxonomiebeleg: jrc-csp:SHGT (Sheep and goats; data/taxonomies.json#/schemes/jrc_csp/nodes/13)."
+    },
+    {
+      "id": "cla-th-audit-oel2-capri-regio_row-pigs-p01-öl2-auswahl",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:PIGS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-oel2-2023"
+      ],
+      "requirement_id": "req-th-p01-öl2-auswahl-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01--l2-auswahl-0-p21"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "other",
+        "meaning": "description",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur Reihung von Anträgen; keine allgemeine Haltungspflicht oder Auflösung von Geflügel in einzelne Haltungszweige.",
+        "conditional": true
+      },
+      "rationale": "Die Prioritätsrangfolge nennt Schweine, Geflügel und Schafe ausdrücklich. Nur Reihung von Anträgen; keine allgemeine Haltungspflicht oder Auflösung von Geflügel in einzelne Haltungszweige. Taxonomiebeleg: capri:regio_row:PIGS (Total pigs (total); data/taxonomies.json#/schemes/capri/nodes/39)."
+    },
+    {
+      "id": "cla-th-audit-oel2-capri-regio_row-poul-p01-öl2-auswahl",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:POUL",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-oel2-2023"
+      ],
+      "requirement_id": "req-th-p01-öl2-auswahl-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01--l2-auswahl-0-p21"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "other",
+        "meaning": "description",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur Reihung von Anträgen; keine allgemeine Haltungspflicht oder Auflösung von Geflügel in einzelne Haltungszweige.",
+        "conditional": true
+      },
+      "rationale": "Die Prioritätsrangfolge nennt Schweine, Geflügel und Schafe ausdrücklich. Nur Reihung von Anträgen; keine allgemeine Haltungspflicht oder Auflösung von Geflügel in einzelne Haltungszweige. Taxonomiebeleg: capri:regio_row:POUL (Poultry (total); data/taxonomies.json#/schemes/capri/nodes/52)."
+    },
+    {
+      "id": "cla-th-audit-oel2-capri-regio_row-shep-p01-öl2-auswahl",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:SHEP",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-oel2-2023"
+      ],
+      "requirement_id": "req-th-p01-öl2-auswahl-2023",
+      "fact_id": null,
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-th-p01--l2-auswahl-0-p21"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "other",
+        "meaning": "description",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur Reihung von Anträgen; keine allgemeine Haltungspflicht oder Auflösung von Geflügel in einzelne Haltungszweige.",
+        "conditional": true
+      },
+      "rationale": "Die Prioritätsrangfolge nennt Schweine, Geflügel und Schafe ausdrücklich. Nur Reihung von Anträgen; keine allgemeine Haltungspflicht oder Auflösung von Geflügel in einzelne Haltungszweige. Taxonomiebeleg: capri:regio_row:SHEP (Sheep total); data/taxonomies.json#/schemes/capri/nodes/49)."
     }
   ],
   "reviewed_fact_bundles": [

@@ -15173,6 +15173,27 @@
         "id": "mg/kg",
         "label": "mg/kg",
         "aliases": []
+      },
+      {
+        "id": "rgv/head",
+        "label": "RGV/Tier",
+        "aliases": [],
+        "definition": "Umrechnungsfaktor einer in der Quelle abgegrenzten Tier-/Altersgruppe in raufutterverzehrende Großvieheinheiten je Tier.",
+        "scope_note": "Berechnungsfaktor im ausdrücklich belegten Tiergruppen-/Verfahrenskontext, weder Bestandsgröße noch Tierhaltungspflicht."
+      },
+      {
+        "id": "gv/production_unit",
+        "label": "GVE/Produktionseinheit",
+        "aliases": [],
+        "definition": "Quellengebundener Großvieheinheiten-Faktor je Produktionseinheit; keine Gleichsetzung der Produktionseinheit mit einem einzelnen Tier.",
+        "scope_note": "Berechnungsfaktor im ausdrücklich belegten Tiergruppen-/Verfahrenskontext, weder Bestandsgröße noch Tierhaltungspflicht."
+      },
+      {
+        "id": "rgv/production_unit",
+        "label": "RGV/Produktionseinheit",
+        "aliases": [],
+        "definition": "Quellengebundener Faktor raufutterverzehrender Großvieheinheiten je Produktionseinheit; keine Gleichsetzung mit einem einzelnen Tier.",
+        "scope_note": "Berechnungsfaktor im ausdrücklich belegten Tiergruppen-/Verfahrenskontext, weder Bestandsgröße noch Tierhaltungspflicht."
       }
     ]
   },
