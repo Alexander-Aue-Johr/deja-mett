@@ -1107807,5 +1107807,1166 @@
       "reviewed_at": "2026-10-23",
       "reason": "Quelldatei im SCE-Export, PDF-S. 20; Abschnitt K spaltenweise mit PDF-Textlayer abgeglichen. Textübernahme bewahrt in „5. Höhe der Zuwendung K1: 60 €/ha K2: 120 €/ha“ die Originalumschreibungen/Trennungen; keine fremde Fassung oder externe Genehmigung."
     }
+  },
+  {
+    "id": "req-th-audit-oel1-umstellung-anlage9-2023",
+    "text": "Umstellungszeiten bei der Einführung des ökologischen Landbaus Sofern gemäß Absätzen 1 und 2 des Artikels 10 der Verordnung (EU) 2018/848 des Europäischen Parlaments und des Rates vom 30. Mai 2018 über die ökologische/biologische Produktion und die Kennzeichnung von ökologischen/biologischen Erzeugnissen und zur Aufhebung der Verordnung (EG) Nr. 834/2007 des Rates (ABl. L 150 vom 14. Juni 2018, S.1) in Verbindung mit der Nummer 1.7. des Teiles I des Anhang II der Verordnung (EU) 2018/848 keine rück- wirkende Verkürzung des Umstellungszeitraumes anerkannt wurde, sind die unter Nummer 1.7.1. in Teil I des Anhangs II der Verordnung (EU) 2018/848 genannten Mindestumstellungszeiträume zu beach- ten. Diese sind: zwei Jahre vor der Aussaat oder Pﬂanzung bei ein- oder überjäh- rigen Kulturen, zwei Jahre bei Grünland und mehrjährigen Futterkulturen vor der Verwertung als Futtermittel aus ökologischer Erzeugung, drei Jahre bei anderen mehrjährigen Kulturen vor der ersten Ernte ökologischer/biologischer Erzeugnisse.",
+    "kind": "eligibility",
+    "source_refs": [
+      "a-th-audit-oel1-umstellung-p45"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 1020,
+        "source_refs": [
+          "a-th-audit-oel1-umstellung-p45"
+        ]
+      }
+    ],
+    "constraints": [],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [
+        {
+          "id": "fact-th-audit-oel1-umstellung-acker-2023",
+          "kind": "quantity",
+          "subject": {
+            "id": "th-audit-oel1-umstellung-acker",
+            "label": "oel1 umstellung acker",
+            "normalized": {
+              "version": "2",
+              "status": "decomposed",
+              "mapping_status": "partial",
+              "topic": "organic_farming",
+              "property": "duration"
+            }
+          },
+          "operator": "gte",
+          "modality": "obligation",
+          "evidence": {
+            "quote": "zwei Jahre vor der Aussaat oder Pﬂanzung bei ein- oder überjäh- rigen Kulturen",
+            "source_span": {
+              "start": 716,
+              "end": 794
+            },
+            "source_refs": [
+              "a-th-audit-oel1-umstellung-p45"
+            ]
+          },
+          "extraction": {
+            "method": "independent_pdf_audit_th_2026_10_23",
+            "confidence": "high"
+          },
+          "exception_status": "unreviewed",
+          "value": 2,
+          "unit": "year",
+          "scope": {
+            "applies_to": "ÖL1-Einführung",
+            "crop_scope": "Ein-/überjährige Kulturen, vor Aussaat oder Pflanzung",
+            "exception": "Anerkannte rückwirkende Verkürzung nach Artikel 10/Anhang II VO (EU) 2018/848"
+          },
+          "conditional": true
+        },
+        {
+          "id": "fact-th-audit-oel1-umstellung-gruenland-2023",
+          "kind": "quantity",
+          "subject": {
+            "id": "th-audit-oel1-umstellung-gruenland",
+            "label": "oel1 umstellung gruenland",
+            "normalized": {
+              "version": "2",
+              "status": "decomposed",
+              "mapping_status": "partial",
+              "topic": "organic_farming",
+              "property": "duration"
+            }
+          },
+          "operator": "gte",
+          "modality": "obligation",
+          "evidence": {
+            "quote": "zwei Jahre bei Grünland und mehrjährigen Futterkulturen vor der Verwertung als Futtermittel",
+            "source_span": {
+              "start": 796,
+              "end": 887
+            },
+            "source_refs": [
+              "a-th-audit-oel1-umstellung-p45"
+            ]
+          },
+          "extraction": {
+            "method": "independent_pdf_audit_th_2026_10_23",
+            "confidence": "high"
+          },
+          "exception_status": "unreviewed",
+          "value": 2,
+          "unit": "year",
+          "scope": {
+            "applies_to": "ÖL1-Einführung",
+            "crop_scope": "Grünland und mehrjährige Futterkulturen vor Bio-Futternutzung",
+            "exception": "Anerkannte rückwirkende Verkürzung nach Artikel 10/Anhang II VO (EU) 2018/848"
+          },
+          "conditional": true
+        },
+        {
+          "id": "fact-th-audit-oel1-umstellung-dauerkultur-2023",
+          "kind": "quantity",
+          "subject": {
+            "id": "th-audit-oel1-umstellung-dauerkultur",
+            "label": "oel1 umstellung dauerkultur",
+            "normalized": {
+              "version": "2",
+              "status": "decomposed",
+              "mapping_status": "partial",
+              "topic": "organic_farming",
+              "property": "duration"
+            }
+          },
+          "operator": "gte",
+          "modality": "obligation",
+          "evidence": {
+            "quote": "drei Jahre bei anderen mehrjährigen Kulturen vor der ersten Ernte",
+            "source_span": {
+              "start": 916,
+              "end": 981
+            },
+            "source_refs": [
+              "a-th-audit-oel1-umstellung-p45"
+            ]
+          },
+          "extraction": {
+            "method": "independent_pdf_audit_th_2026_10_23",
+            "confidence": "high"
+          },
+          "exception_status": "unreviewed",
+          "value": 3,
+          "unit": "year",
+          "scope": {
+            "applies_to": "ÖL1-Einführung",
+            "crop_scope": "Andere mehrjährige Kulturen vor Bio-Ernte",
+            "exception": "Anerkannte rückwirkende Verkürzung nach Artikel 10/Anhang II VO (EU) 2018/848"
+          },
+          "conditional": true
+        }
+      ],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 1020,
+          "reason": "Kontext, bedingte Ausnahmen und Quellenwortlaut bleiben erhalten; keine vollständige automatische Förderprüfung."
+        }
+      ],
+      "coverage_note": "Gezielte unabhängige Quellenabnahme: ÖL1: Mindestumstellungszeiten 2/2/3 Jahre gelten nur wenn keine rückwirkende Verkürzung nach EU-Regelung anerkannt ist."
+    },
+    "review": {
+      "status": "reviewed_structured",
+      "method": "independent_pdf_audit_th_2026_10_23",
+      "reviewed_at": "2026-10-23",
+      "reviewer": "ChatGPT",
+      "human": "not_reviewed",
+      "reason": "ÖL1: Mindestumstellungszeiten 2/2/3 Jahre gelten nur wenn keine rückwirkende Verkürzung nach EU-Regelung anerkannt ist.",
+      "scope": "Nachprüfung dieser konkreten Quelle, keine vollständige amtliche Rechtsauskunft."
+    },
+    "source_fidelity": {
+      "status": "source_transcription",
+      "method": "independent_pdf_audit_th_2026_10_23",
+      "reviewed_at": "2026-10-23",
+      "reason": "Wörtliche PDF-Zeilen in physischer Lesereihenfolge; separat verankerte Textspannen."
+    },
+    "role": "source_context"
+  },
+  {
+    "id": "req-th-audit-oel-mindestnutzung-anlage9-2023",
+    "text": "Zuwendungsvoraussetzung – Gewährleistung einer Mindestnutzung auf den Förderﬂächen Mindestkriterien für die Flächenbewirtschaftung im Ökobetrieb sind in der Verordnung (EU) 2018/848 nicht abschließend beschrieben. Deshalb ist die Mindestnutzung als eigenes Förderkriterium zu über- prüfen und kann nicht aus dem Nachweis der erfolgreichen Teilnahme am Öko-Kontrollverfahren abgeleitet werden. Dabei werden fol- gende Kriterien zugrunde gelegt: Allgemein · Ziel ist die nachhaltige ökologische/biologische Produktion von lebenden oder unverarbeiteten landwirtschaftlichen Erzeugnissen verarbeiteten landwirtschaftlichen Erzeugnissen, die zur Ver- wendung als Lebensmittel bestimmt sind Futtermitteln vegetativem Vermehrungsmaterial und Saatgut für den Anbau · Die Bewirtschaftung der Flächen muss erkennbar sein und eine Ernte durchgeführt werden. Ausgenommen von der Pflicht zur Ernte sind solche Flächen, deren primäres Ziel es ist, die spezi- ﬁschen Grundsätze für landwirtschaftliche Tätigkeiten gemäß Arti- kel 6 Buchstabe a) und d) der Verordnung (EU) 2018/848 zu erfüllen. · Die erforderlichen acker- und pﬂanzenbaulichen Maßnahmen müssen dem Standort angepasst und entsprechend üblicher Bewirtschaf- tungsmethoden des ökologischen Landbaus durchgeführt werden. · Die Durchführung von Düngungs- und Pﬂanzenschutzmaßnahmen sind bei Bedarf auf der Grundlage der jeweils geltenden Richtlinien vorzunehmen. Zu Acker- und Grünlandﬂächen mit Futternutzung: · Die Nutzung des Futters muss sichergestellt werden und ist nach- zuweisen (bei Verkauf sind entsprechende Belege vorzulegen). · Sind mehrere Schnitte möglich, muss mindestens ein Aufwuchs genutzt werden.",
+    "kind": "management",
+    "source_refs": [
+      "a-th-audit-oel-mindestnutzung-p45"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 1662,
+        "source_refs": [
+          "a-th-audit-oel-mindestnutzung-p45"
+        ]
+      }
+    ],
+    "constraints": [],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [
+        {
+          "id": "fact-th-audit-oel-mindestnutzung-nicht-nur-kontrollzertifikat-2023",
+          "kind": "category",
+          "subject": {
+            "id": "th-audit-oel-mindestnutzung-nicht-nur-kontrollzertifikat",
+            "label": "oel mindestnutzung nicht nur kontrollzertifikat",
+            "normalized": {
+              "version": "2",
+              "status": "grouped",
+              "mapping_status": "partial",
+              "topic": "organic_farming"
+            }
+          },
+          "operator": "eq",
+          "modality": "condition",
+          "evidence": {
+            "quote": "Mindestnutzung als eigenes Förderkriterium zu über- prüfen und kann nicht aus dem Nachweis der erfolgreichen Teilnahme am Öko-Kontrollverfahren abgeleitet werden",
+            "source_span": {
+              "start": 230,
+              "end": 391
+            },
+            "source_refs": [
+              "a-th-audit-oel-mindestnutzung-p45"
+            ]
+          },
+          "extraction": {
+            "method": "independent_pdf_audit_th_2026_10_23",
+            "confidence": "high"
+          },
+          "exception_status": "unreviewed",
+          "value": "Eigenständig zu prüfendes Förderkriterium, nicht allein aus Öko-Kontrollverfahren ableitbar"
+        },
+        {
+          "id": "fact-th-audit-oel-mindestnutzung-ernte-2023",
+          "kind": "action",
+          "subject": {
+            "id": "th-audit-oel-mindestnutzung-ernte",
+            "label": "oel mindestnutzung ernte",
+            "normalized": {
+              "version": "2",
+              "status": "decomposed",
+              "mapping_status": "partial",
+              "topic": "crop_management",
+              "action": "harvest"
+            }
+          },
+          "operator": "required",
+          "modality": "obligation",
+          "evidence": {
+            "quote": "Die Bewirtschaftung der Flächen muss erkennbar sein und eine Ernte durchgeführt werden",
+            "source_span": {
+              "start": 759,
+              "end": 845
+            },
+            "source_refs": [
+              "a-th-audit-oel-mindestnutzung-p45"
+            ]
+          },
+          "extraction": {
+            "method": "independent_pdf_audit_th_2026_10_23",
+            "confidence": "high"
+          },
+          "exception_status": "unreviewed",
+          "scope": {
+            "exception": "Flächen, deren primäres Ziel Tätigkeiten gemäß Art. 6 Buchst. a und d VO (EU) 2018/848 sind"
+          }
+        },
+        {
+          "id": "fact-th-audit-oel-mindestnutzung-ernte-ausnahme-2023",
+          "kind": "category",
+          "subject": {
+            "id": "th-audit-oel-mindestnutzung-ernte-ausnahme",
+            "label": "oel mindestnutzung ernte ausnahme",
+            "normalized": {
+              "version": "2",
+              "status": "grouped",
+              "mapping_status": "partial",
+              "topic": "organic_farming"
+            }
+          },
+          "operator": "eq",
+          "modality": "exception",
+          "evidence": {
+            "quote": "Ausgenommen von der Pflicht zur Ernte sind solche Flächen, deren primäres Ziel es ist, die spezi- ﬁschen Grundsätze für landwirtschaftliche Tätigkeiten gemäß Arti- kel 6 Buchstabe a) und d) der Verordnung (EU) 2018/848 zu erfüllen",
+            "source_span": {
+              "start": 847,
+              "end": 1077
+            },
+            "source_refs": [
+              "a-th-audit-oel-mindestnutzung-p45"
+            ]
+          },
+          "extraction": {
+            "method": "independent_pdf_audit_th_2026_10_23",
+            "confidence": "high"
+          },
+          "exception_status": "unreviewed",
+          "value": "Ausnahme der Erntepflicht bei Hauptziel nach Artikel 6(a)/(d)"
+        },
+        {
+          "id": "fact-th-audit-oel-mindestnutzung-futter-nachweis-2023",
+          "kind": "action",
+          "subject": {
+            "id": "th-audit-oel-mindestnutzung-futter-nachweis",
+            "label": "oel mindestnutzung futter nachweis",
+            "normalized": {
+              "version": "2",
+              "status": "decomposed",
+              "mapping_status": "partial",
+              "topic": "crop_management",
+              "action": "document"
+            }
+          },
+          "operator": "required",
+          "modality": "obligation",
+          "evidence": {
+            "quote": "Die Nutzung des Futters muss sichergestellt werden und ist nach- zuweisen (bei Verkauf sind entsprechende Belege vorzulegen)",
+            "source_span": {
+              "start": 1459,
+              "end": 1583
+            },
+            "source_refs": [
+              "a-th-audit-oel-mindestnutzung-p45"
+            ]
+          },
+          "extraction": {
+            "method": "independent_pdf_audit_th_2026_10_23",
+            "confidence": "high"
+          },
+          "exception_status": "unreviewed",
+          "scope": {
+            "applies_to": "Acker- und Grünlandflächen mit Futternutzung",
+            "evidence": "Verkaufsbelege bei Verkauf"
+          },
+          "conditional": true
+        },
+        {
+          "id": "fact-th-audit-oel-mindestnutzung-mehrfachschnitt-2023",
+          "kind": "quantity",
+          "subject": {
+            "id": "th-audit-oel-mindestnutzung-mehrfachschnitt",
+            "label": "oel mindestnutzung mehrfachschnitt",
+            "normalized": {
+              "version": "2",
+              "status": "decomposed",
+              "mapping_status": "partial",
+              "topic": "crop_management",
+              "property": "count"
+            }
+          },
+          "operator": "gte",
+          "modality": "obligation",
+          "evidence": {
+            "quote": "Sind mehrere Schnitte möglich, muss mindestens ein Aufwuchs genutzt werden",
+            "source_span": {
+              "start": 1587,
+              "end": 1661
+            },
+            "source_refs": [
+              "a-th-audit-oel-mindestnutzung-p45"
+            ]
+          },
+          "extraction": {
+            "method": "independent_pdf_audit_th_2026_10_23",
+            "confidence": "high"
+          },
+          "exception_status": "unreviewed",
+          "value": 1,
+          "unit": "count",
+          "scope": {
+            "applies_when": "Mehrere Schnitte sind möglich",
+            "counted_object": "tatsächlich genutzte Aufwüchse"
+          },
+          "conditional": true
+        }
+      ],
+      "rules": [
+        {
+          "id": "rule-th-audit-oel-ernte-ausnahme-2023",
+          "kind": "unless",
+          "status": "curated",
+          "body": {
+            "op": "fact",
+            "fact_id": "fact-th-audit-oel-mindestnutzung-ernte-2023"
+          },
+          "exception": {
+            "op": "fact",
+            "fact_id": "fact-th-audit-oel-mindestnutzung-ernte-ausnahme-2023"
+          },
+          "evidence": {
+            "quote": "Die Bewirtschaftung der Flächen muss erkennbar sein und eine Ernte durchgeführt werden",
+            "source_span": {
+              "start": 759,
+              "end": 845
+            },
+            "source_refs": [
+              "a-th-audit-oel-mindestnutzung-p45"
+            ]
+          }
+        }
+      ],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 1662,
+          "reason": "Kontext, bedingte Ausnahmen und Quellenwortlaut bleiben erhalten; keine vollständige automatische Förderprüfung."
+        }
+      ],
+      "coverage_note": "Gezielte unabhängige Quellenabnahme: ÖL1 und ÖL2: Mindestnutzung ist eigenständiges Förderkriterium; erforderliche Ernte, ausdrücklich normierte Ausnahme, Futternutzungsnachweis und mind. ein genutzter Aufwuchs bei mehreren Schnitten."
+    },
+    "review": {
+      "status": "reviewed_structured",
+      "method": "independent_pdf_audit_th_2026_10_23",
+      "reviewed_at": "2026-10-23",
+      "reviewer": "ChatGPT",
+      "human": "not_reviewed",
+      "reason": "ÖL1 und ÖL2: Mindestnutzung ist eigenständiges Förderkriterium; erforderliche Ernte, ausdrücklich normierte Ausnahme, Futternutzungsnachweis und mind. ein genutzter Aufwuchs bei mehreren Schnitten.",
+      "scope": "Nachprüfung dieser konkreten Quelle, keine vollständige amtliche Rechtsauskunft."
+    },
+    "source_fidelity": {
+      "status": "source_transcription",
+      "method": "independent_pdf_audit_th_2026_10_23",
+      "reviewed_at": "2026-10-23",
+      "reason": "Wörtliche PDF-Zeilen in physischer Lesereihenfolge; separat verankerte Textspannen."
+    },
+    "role": "source_context"
+  },
+  {
+    "id": "req-th-audit-oel-dauerkulturen-anlage9-2023",
+    "text": "· Geschlossene Obstbestände einer oder mehrerer Obstarten wer- den zu den Dauerkulturen gezählt. · Bei Neuanpﬂanzungen sind bei allen Obstarten, bei denen durch Veredlung auf geeignete Unterlagen das Verhältnis von Fruchten und Wachstum positiv beeinﬂusst wird, veredeltes Pﬂanzgut zu verwenden. Mindestbaum- bzw. Strauchzahl in Stück je Hektar: · Walnüsse 44 · Süßkirsche 100 · Birne, Pﬂaume, Mirabelle, Reneklode, Apfel, baumartig wachsendes Wildobst 200 · Holunder 300 · Sauerkirsche, Haselnüsse, Quitte als Apfel- und Birnenquitte (Cydonia oblonga var. maliformis und C.o. var. oblonga) 400 · Strauchbeerenobst, strauchartig wachsendes Wildobst, Zier-/Scheinquitten als Wildobst (Chaenomeles japonica aber auch Chaenomeles x superba und Hybriden) 1.900 Wildobst: Baum- bzw. strauchartig wachsende seltene bzw. züchterisch nicht oder wenig bearbeitete Obstarten bzw. Gehölze, deren Früchte verarbeitet oder frisch verwendet werden können. Die oben aufgeführten Mindestbaum- bzw. Strauchzahlen in Stück je Hektar beziehen sich jeweils auf die mit diesen Kulturarten bebaute Fläche, ohne die technologisch bedingt für Vorgewende erforderliche Fläche. Bei Quitte als Apfel- und Birnenquitte ist die Verwendung von Säm- lingen nicht förderfähig. Zu Pﬂege: · Regelmäßiger, der Obstart und dem Anbausystem entsprechender Schnitt der Gehölze mit dem Ziel eines ausgeglichenen Verhält- nisses zwischen Wachsen und Fruchten und zur Gesunderhaltung des Obstbestandes. · Anwendung des Grasmulchverfahrens und/oder entsprechend periodisches Abmähen bzw. Abweiden unter und zwischen den Bäumen bzw. Sträuchern. · Beseitigung der Wurzel- bzw. Stammausschläge und sonstigen Unterwuchses.",
+    "kind": "eligibility",
+    "source_refs": [
+      "a-th-audit-oel-dauerkultur-p45"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 1675,
+        "source_refs": [
+          "a-th-audit-oel-dauerkultur-p45"
+        ]
+      }
+    ],
+    "constraints": [],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [
+        {
+          "id": "fact-th-audit-oel-dauerkultur-dichte-walnuss-2023",
+          "kind": "quantity",
+          "subject": {
+            "id": "th-audit-oel-dauerkultur-dichte-walnuss",
+            "label": "oel dauerkultur dichte walnuss",
+            "normalized": {
+              "version": "2",
+              "status": "decomposed",
+              "mapping_status": "partial",
+              "topic": "tree_management",
+              "property": "density_per_area"
+            }
+          },
+          "operator": "gte",
+          "modality": "obligation",
+          "evidence": {
+            "quote": "Walnüsse 44",
+            "source_span": {
+              "start": 348,
+              "end": 359
+            },
+            "source_refs": [
+              "a-th-audit-oel-dauerkultur-p45"
+            ]
+          },
+          "extraction": {
+            "method": "independent_pdf_audit_th_2026_10_23",
+            "confidence": "high"
+          },
+          "exception_status": "unreviewed",
+          "value": 44,
+          "unit": "count/ha",
+          "scope": {
+            "applies_to": "ÖL1/ÖL2, förderfähige Dauerkulturflächen",
+            "species_group": "Walnüsse",
+            "area_basis": "Nur tatsächlich mit den Kulturarten bebaute Fläche, ohne technologisch notwendiges Vorgewende"
+          },
+          "conditional": true
+        },
+        {
+          "id": "fact-th-audit-oel-dauerkultur-dichte-suesskirsche-2023",
+          "kind": "quantity",
+          "subject": {
+            "id": "th-audit-oel-dauerkultur-dichte-suesskirsche",
+            "label": "oel dauerkultur dichte suesskirsche",
+            "normalized": {
+              "version": "2",
+              "status": "decomposed",
+              "mapping_status": "partial",
+              "topic": "tree_management",
+              "property": "density_per_area"
+            }
+          },
+          "operator": "gte",
+          "modality": "obligation",
+          "evidence": {
+            "quote": "Süßkirsche 100",
+            "source_span": {
+              "start": 362,
+              "end": 376
+            },
+            "source_refs": [
+              "a-th-audit-oel-dauerkultur-p45"
+            ]
+          },
+          "extraction": {
+            "method": "independent_pdf_audit_th_2026_10_23",
+            "confidence": "high"
+          },
+          "exception_status": "unreviewed",
+          "value": 100,
+          "unit": "count/ha",
+          "scope": {
+            "applies_to": "ÖL1/ÖL2, förderfähige Dauerkulturflächen",
+            "species_group": "Süßkirsche",
+            "area_basis": "Nur tatsächlich mit den Kulturarten bebaute Fläche, ohne technologisch notwendiges Vorgewende"
+          },
+          "conditional": true
+        },
+        {
+          "id": "fact-th-audit-oel-dauerkultur-dichte-baumobst-2023",
+          "kind": "quantity",
+          "subject": {
+            "id": "th-audit-oel-dauerkultur-dichte-baumobst",
+            "label": "oel dauerkultur dichte baumobst",
+            "normalized": {
+              "version": "2",
+              "status": "decomposed",
+              "mapping_status": "partial",
+              "topic": "tree_management",
+              "property": "density_per_area"
+            }
+          },
+          "operator": "gte",
+          "modality": "obligation",
+          "evidence": {
+            "quote": "baumartig wachsendes Wildobst 200",
+            "source_span": {
+              "start": 423,
+              "end": 456
+            },
+            "source_refs": [
+              "a-th-audit-oel-dauerkultur-p45"
+            ]
+          },
+          "extraction": {
+            "method": "independent_pdf_audit_th_2026_10_23",
+            "confidence": "high"
+          },
+          "exception_status": "unreviewed",
+          "value": 200,
+          "unit": "count/ha",
+          "scope": {
+            "applies_to": "ÖL1/ÖL2, förderfähige Dauerkulturflächen",
+            "species_group": "Birne, Pflaume, Mirabelle, Reneklode, Apfel und baumartig wachsendes Wildobst",
+            "area_basis": "Nur tatsächlich mit den Kulturarten bebaute Fläche, ohne technologisch notwendiges Vorgewende"
+          },
+          "conditional": true
+        },
+        {
+          "id": "fact-th-audit-oel-dauerkultur-dichte-holunder-2023",
+          "kind": "quantity",
+          "subject": {
+            "id": "th-audit-oel-dauerkultur-dichte-holunder",
+            "label": "oel dauerkultur dichte holunder",
+            "normalized": {
+              "version": "2",
+              "status": "decomposed",
+              "mapping_status": "partial",
+              "topic": "tree_management",
+              "property": "density_per_area"
+            }
+          },
+          "operator": "gte",
+          "modality": "obligation",
+          "evidence": {
+            "quote": "Holunder 300",
+            "source_span": {
+              "start": 459,
+              "end": 471
+            },
+            "source_refs": [
+              "a-th-audit-oel-dauerkultur-p45"
+            ]
+          },
+          "extraction": {
+            "method": "independent_pdf_audit_th_2026_10_23",
+            "confidence": "high"
+          },
+          "exception_status": "unreviewed",
+          "value": 300,
+          "unit": "count/ha",
+          "scope": {
+            "applies_to": "ÖL1/ÖL2, förderfähige Dauerkulturflächen",
+            "species_group": "Holunder",
+            "area_basis": "Nur tatsächlich mit den Kulturarten bebaute Fläche, ohne technologisch notwendiges Vorgewende"
+          },
+          "conditional": true
+        },
+        {
+          "id": "fact-th-audit-oel-dauerkultur-dichte-sauerkirsche-haselnuss-quitte-2023",
+          "kind": "quantity",
+          "subject": {
+            "id": "th-audit-oel-dauerkultur-dichte-sauerkirsche-haselnuss-quitte",
+            "label": "oel dauerkultur dichte sauerkirsche haselnuss quitte",
+            "normalized": {
+              "version": "2",
+              "status": "decomposed",
+              "mapping_status": "partial",
+              "topic": "tree_management",
+              "property": "density_per_area"
+            }
+          },
+          "operator": "gte",
+          "modality": "obligation",
+          "evidence": {
+            "quote": "(Cydonia oblonga var. maliformis und C.o. var. oblonga) 400",
+            "source_span": {
+              "start": 535,
+              "end": 594
+            },
+            "source_refs": [
+              "a-th-audit-oel-dauerkultur-p45"
+            ]
+          },
+          "extraction": {
+            "method": "independent_pdf_audit_th_2026_10_23",
+            "confidence": "high"
+          },
+          "exception_status": "unreviewed",
+          "value": 400,
+          "unit": "count/ha",
+          "scope": {
+            "applies_to": "ÖL1/ÖL2, förderfähige Dauerkulturflächen",
+            "species_group": "Sauerkirsche, Haselnüsse, Quitte als Apfel-/Birnenquitte",
+            "area_basis": "Nur tatsächlich mit den Kulturarten bebaute Fläche, ohne technologisch notwendiges Vorgewende"
+          },
+          "conditional": true
+        },
+        {
+          "id": "fact-th-audit-oel-dauerkultur-dichte-strauchobst-2023",
+          "kind": "quantity",
+          "subject": {
+            "id": "th-audit-oel-dauerkultur-dichte-strauchobst",
+            "label": "oel dauerkultur dichte strauchobst",
+            "normalized": {
+              "version": "2",
+              "status": "decomposed",
+              "mapping_status": "partial",
+              "topic": "tree_management",
+              "property": "density_per_area"
+            }
+          },
+          "operator": "gte",
+          "modality": "obligation",
+          "evidence": {
+            "quote": "superba und Hybriden) 1.900",
+            "source_span": {
+              "start": 729,
+              "end": 756
+            },
+            "source_refs": [
+              "a-th-audit-oel-dauerkultur-p45"
+            ]
+          },
+          "extraction": {
+            "method": "independent_pdf_audit_th_2026_10_23",
+            "confidence": "high"
+          },
+          "exception_status": "unreviewed",
+          "value": 1900,
+          "unit": "count/ha",
+          "scope": {
+            "applies_to": "ÖL1/ÖL2, förderfähige Dauerkulturflächen",
+            "species_group": "Strauchbeerenobst, strauchartiges Wildobst, Zier-/Scheinquitten",
+            "area_basis": "Nur tatsächlich mit den Kulturarten bebaute Fläche, ohne technologisch notwendiges Vorgewende"
+          },
+          "conditional": true
+        },
+        {
+          "id": "fact-th-audit-oel-dauerkultur-veredeltes-pflanzgut-2023",
+          "kind": "action",
+          "subject": {
+            "id": "th-audit-oel-dauerkultur-veredeltes-pflanzgut",
+            "label": "oel dauerkultur veredeltes pflanzgut",
+            "normalized": {
+              "version": "2",
+              "status": "decomposed",
+              "mapping_status": "partial",
+              "topic": "tree_management",
+              "action": "plant"
+            }
+          },
+          "operator": "required",
+          "modality": "obligation",
+          "evidence": {
+            "quote": "Bei Neuanpﬂanzungen sind bei allen Obstarten, bei denen durch Veredlung auf geeignete Unterlagen das Verhältnis von Fruchten und Wachstum positiv beeinﬂusst wird, veredeltes Pﬂanzgut zu verwenden",
+            "source_span": {
+              "start": 99,
+              "end": 294
+            },
+            "source_refs": [
+              "a-th-audit-oel-dauerkultur-p45"
+            ]
+          },
+          "extraction": {
+            "method": "independent_pdf_audit_th_2026_10_23",
+            "confidence": "high"
+          },
+          "exception_status": "unreviewed",
+          "scope": {
+            "applies_when": "Neuanpflanzung einer Obstart, bei der Veredlung diesen positiven Effekt hat"
+          },
+          "conditional": true
+        },
+        {
+          "id": "fact-th-audit-oel-dauerkultur-quitten-saemlinge-2023",
+          "kind": "action",
+          "subject": {
+            "id": "th-audit-oel-dauerkultur-quitten-saemlinge",
+            "label": "oel dauerkultur quitten saemlinge",
+            "normalized": {
+              "version": "2",
+              "status": "decomposed",
+              "mapping_status": "partial",
+              "topic": "tree_management",
+              "action": "plant"
+            }
+          },
+          "operator": "prohibited",
+          "modality": "prohibition",
+          "evidence": {
+            "quote": "Bei Quitte als Apfel- und Birnenquitte ist die Verwendung von Säm- lingen nicht förderfähig",
+            "source_span": {
+              "start": 1152,
+              "end": 1243
+            },
+            "source_refs": [
+              "a-th-audit-oel-dauerkultur-p45"
+            ]
+          },
+          "extraction": {
+            "method": "independent_pdf_audit_th_2026_10_23",
+            "confidence": "high"
+          },
+          "exception_status": "unreviewed",
+          "scope": {
+            "applies_to": "Quitten als Apfel-/Birnenquitte"
+          }
+        }
+      ],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 1675,
+          "reason": "Kontext, bedingte Ausnahmen und Quellenwortlaut bleiben erhalten; keine vollständige automatische Förderprüfung."
+        }
+      ],
+      "coverage_note": "Gezielte unabhängige Quellenabnahme: ÖL1/ÖL2: Dauerkultur-Pflanzdichten sind kulturartabhängig; Flächenbasis ohne Vorgewende; Veredlung, Sämlingsverbot bei Quitten und Pflegeschritte ebenfalls im Originaltext."
+    },
+    "review": {
+      "status": "reviewed_structured",
+      "method": "independent_pdf_audit_th_2026_10_23",
+      "reviewed_at": "2026-10-23",
+      "reviewer": "ChatGPT",
+      "human": "not_reviewed",
+      "reason": "ÖL1/ÖL2: Dauerkultur-Pflanzdichten sind kulturartabhängig; Flächenbasis ohne Vorgewende; Veredlung, Sämlingsverbot bei Quitten und Pflegeschritte ebenfalls im Originaltext.",
+      "scope": "Nachprüfung dieser konkreten Quelle, keine vollständige amtliche Rechtsauskunft."
+    },
+    "source_fidelity": {
+      "status": "source_transcription",
+      "method": "independent_pdf_audit_th_2026_10_23",
+      "reviewed_at": "2026-10-23",
+      "reason": "Wörtliche PDF-Zeilen in physischer Lesereihenfolge; separat verankerte Textspannen."
+    },
+    "role": "source_context"
+  },
+  {
+    "id": "req-th-audit-sanktion-stufe5-gesamtbewilligung-2023",
+    "text": "Wird in der ermittelten Bewertung des Verstoßes die Stufe 5 erreicht, bezieht sich diese bei den Maßnahmen SG, E2 sowie ÖL1 und ÖL2 auf die Gesamtbewilligung des Betriebes für diese Maßnahme, mit der Folge, dass die Maßnahme im Betrieb beendet wird und die Rückforderung der jeweils in den Vorjahren für diese Maßnahme geleisteten Zahlung erfolgt.",
+    "kind": "sanction",
+    "source_refs": [
+      "a-th-audit-sanktion5-gesamtbetrieb-p56"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 347,
+        "source_refs": [
+          "a-th-audit-sanktion5-gesamtbetrieb-p56"
+        ]
+      }
+    ],
+    "constraints": [],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [
+        {
+          "id": "fact-th-audit-sanktion-stufe5-trigger-2023",
+          "kind": "quantity",
+          "subject": {
+            "id": "th-audit-sanktion-stufe5-trigger",
+            "label": "sanktion stufe5 trigger",
+            "normalized": {
+              "version": "2",
+              "status": "decomposed",
+              "mapping_status": "partial",
+              "topic": "legal_sanctions",
+              "property": "count"
+            }
+          },
+          "operator": "eq",
+          "modality": "condition",
+          "evidence": {
+            "quote": "die Stufe 5 erreicht",
+            "source_span": {
+              "start": 48,
+              "end": 68
+            },
+            "source_refs": [
+              "a-th-audit-sanktion5-gesamtbetrieb-p56"
+            ]
+          },
+          "extraction": {
+            "method": "independent_pdf_audit_th_2026_10_23",
+            "confidence": "high"
+          },
+          "exception_status": "unreviewed",
+          "value": 5,
+          "unit": "count",
+          "scope": {
+            "basis": "Ermittelte Bewertung des Verstoßes"
+          },
+          "conditional": true
+        },
+        {
+          "id": "fact-th-audit-sanktion-stufe5-bewilligung-beendet-2023",
+          "kind": "category",
+          "subject": {
+            "id": "th-audit-sanktion-stufe5-bewilligung-beendet",
+            "label": "sanktion stufe5 bewilligung beendet",
+            "normalized": {
+              "version": "2",
+              "status": "grouped",
+              "mapping_status": "partial",
+              "topic": "legal_sanctions"
+            }
+          },
+          "operator": "eq",
+          "modality": "consequence",
+          "evidence": {
+            "quote": "dass die Maßnahme im Betrieb beendet wird",
+            "source_span": {
+              "start": 207,
+              "end": 248
+            },
+            "source_refs": [
+              "a-th-audit-sanktion5-gesamtbetrieb-p56"
+            ]
+          },
+          "extraction": {
+            "method": "independent_pdf_audit_th_2026_10_23",
+            "confidence": "high"
+          },
+          "exception_status": "unreviewed",
+          "value": "Ende der Gesamtbewilligung für diese Maßnahme im Betrieb",
+          "scope": {
+            "only_measures": [
+              "SG",
+              "E2",
+              "ÖL1",
+              "ÖL2"
+            ],
+            "area_basis": "Gesamtbewilligung des Betriebs für die Maßnahme"
+          },
+          "conditional": true
+        },
+        {
+          "id": "fact-th-audit-sanktion-stufe5-vorjahre-rueckforderung-2023",
+          "kind": "category",
+          "subject": {
+            "id": "th-audit-sanktion-stufe5-vorjahre-rueckforderung",
+            "label": "sanktion stufe5 vorjahre rueckforderung",
+            "normalized": {
+              "version": "2",
+              "status": "grouped",
+              "mapping_status": "partial",
+              "topic": "legal_sanctions"
+            }
+          },
+          "operator": "eq",
+          "modality": "consequence",
+          "evidence": {
+            "quote": "Rückforderung der jeweils in den Vorjahren für diese Maßnahme geleisteten Zahlung erfolgt",
+            "source_span": {
+              "start": 257,
+              "end": 346
+            },
+            "source_refs": [
+              "a-th-audit-sanktion5-gesamtbetrieb-p56"
+            ]
+          },
+          "extraction": {
+            "method": "independent_pdf_audit_th_2026_10_23",
+            "confidence": "high"
+          },
+          "exception_status": "unreviewed",
+          "value": "Rückforderung der für dieselbe Maßnahme in Vorjahren gezahlten Förderung",
+          "scope": {
+            "only_measures": [
+              "SG",
+              "E2",
+              "ÖL1",
+              "ÖL2"
+            ],
+            "time_scope": "Vorjahre derselben Maßnahme"
+          },
+          "conditional": true
+        }
+      ],
+      "rules": [
+        {
+          "id": "rule-th-audit-sanktion-stufe5-gesamtbewilligung-2023",
+          "kind": "if",
+          "status": "curated",
+          "condition": {
+            "op": "fact",
+            "fact_id": "fact-th-audit-sanktion-stufe5-trigger-2023"
+          },
+          "then": {
+            "op": "all",
+            "args": [
+              {
+                "op": "fact",
+                "fact_id": "fact-th-audit-sanktion-stufe5-bewilligung-beendet-2023"
+              },
+              {
+                "op": "fact",
+                "fact_id": "fact-th-audit-sanktion-stufe5-vorjahre-rueckforderung-2023"
+              }
+            ]
+          },
+          "evidence": {
+            "quote": "Wird in der ermittelten Bewertung des Verstoßes die Stufe 5 erreicht, bezieht sich diese bei den Maßnahmen SG, E2 sowie ÖL1 und ÖL2 auf die Gesamtbewilligung des Betriebes für diese Maßnahme, mit der Folge, dass die Maßnahme im Betrieb beendet wird und die Rückforderung der jeweils in den Vorjahren für diese Maßnahme geleisteten Zahlung erfolgt.",
+            "source_span": {
+              "start": 0,
+              "end": 347
+            },
+            "source_refs": [
+              "a-th-audit-sanktion5-gesamtbetrieb-p56"
+            ]
+          }
+        }
+      ],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 347,
+          "reason": "Kontext, bedingte Ausnahmen und Quellenwortlaut bleiben erhalten; keine vollständige automatische Förderprüfung."
+        }
+      ],
+      "coverage_note": "Gezielte unabhängige Quellenabnahme: Nur SG, E2, ÖL1, ÖL2: Stufe 5 bezieht sich auf Gesamtbewilligung des Betriebs; Maßnahme endet und Zahlungen aus Vorjahren für diese Maßnahme werden zurückgefordert."
+    },
+    "review": {
+      "status": "reviewed_structured",
+      "method": "independent_pdf_audit_th_2026_10_23",
+      "reviewed_at": "2026-10-23",
+      "reviewer": "ChatGPT",
+      "human": "not_reviewed",
+      "reason": "Nur SG, E2, ÖL1, ÖL2: Stufe 5 bezieht sich auf Gesamtbewilligung des Betriebs; Maßnahme endet und Zahlungen aus Vorjahren für diese Maßnahme werden zurückgefordert.",
+      "scope": "Nachprüfung dieser konkreten Quelle, keine vollständige amtliche Rechtsauskunft."
+    },
+    "source_fidelity": {
+      "status": "source_transcription",
+      "method": "independent_pdf_audit_th_2026_10_23",
+      "reviewed_at": "2026-10-23",
+      "reason": "Wörtliche PDF-Zeilen in physischer Lesereihenfolge; separat verankerte Textspannen."
+    },
+    "role": "source_context"
+  },
+  {
+    "id": "req-th-audit-h-gve-schaf-ziege-anlage6-2023",
+    "text": "für die Maßnahme H (Hüteschafhaltung Biotop – Grünland) Schafe und Ziegen der Altersklasse über 0,15 GVE zehn Monate",
+    "kind": "definition",
+    "source_refs": [
+      "a-th-audit-h-gve-schaf-ziege-p31"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 116,
+        "source_refs": [
+          "a-th-audit-h-gve-schaf-ziege-p31"
+        ]
+      }
+    ],
+    "constraints": [],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [
+        {
+          "id": "fact-th-audit-h-gve-schaf-ziege-ueber10monate-2023",
+          "kind": "quantity",
+          "subject": {
+            "id": "th-audit-h-gve-schaf-ziege-ueber10monate",
+            "label": "h gve schaf ziege ueber10monate",
+            "normalized": {
+              "version": "2",
+              "status": "decomposed",
+              "mapping_status": "partial",
+              "topic": "livestock_husbandry",
+              "property": "amount"
+            }
+          },
+          "operator": "eq",
+          "modality": "definition",
+          "evidence": {
+            "quote": "0,15 GVE",
+            "source_span": {
+              "start": 96,
+              "end": 104
+            },
+            "source_refs": [
+              "a-th-audit-h-gve-schaf-ziege-p31"
+            ]
+          },
+          "extraction": {
+            "method": "independent_pdf_audit_th_2026_10_23",
+            "confidence": "high"
+          },
+          "exception_status": "unreviewed",
+          "value": 0.15,
+          "unit": "gv/head",
+          "scope": {
+            "applies_to": "H-Hüteschafhaltung",
+            "species": [
+              "Schafe",
+              "Ziegen"
+            ],
+            "min_age": "über 10 Monate",
+            "counted_object": "GVE pro Tier"
+          },
+          "conditional": true
+        }
+      ],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 116,
+          "reason": "Kontext, bedingte Ausnahmen und Quellenwortlaut bleiben erhalten; keine vollständige automatische Förderprüfung."
+        }
+      ],
+      "coverage_note": "Gezielte unabhängige Quellenabnahme: Nur H: Schafe und Ziegen älter als zehn Monate sind mit 0,15 GVE je Tier für den Mindesttierbestand umzurechnen; nicht blind auf K1-Schlüssel übertragen."
+    },
+    "review": {
+      "status": "reviewed_structured",
+      "method": "independent_pdf_audit_th_2026_10_23",
+      "reviewed_at": "2026-10-23",
+      "reviewer": "ChatGPT",
+      "human": "not_reviewed",
+      "reason": "Nur H: Schafe und Ziegen älter als zehn Monate sind mit 0,15 GVE je Tier für den Mindesttierbestand umzurechnen; nicht blind auf K1-Schlüssel übertragen.",
+      "scope": "Nachprüfung dieser konkreten Quelle, keine vollständige amtliche Rechtsauskunft."
+    },
+    "source_fidelity": {
+      "status": "source_transcription",
+      "method": "independent_pdf_audit_th_2026_10_23",
+      "reviewed_at": "2026-10-23",
+      "reason": "Wörtliche PDF-Zeilen in physischer Lesereihenfolge; separat verankerte Textspannen."
+    },
+    "role": "source_context"
+  },
+  {
+    "id": "req-th-audit-k2-unb-abstimmung-variantenbindung-2023",
+    "text": "Zu Anträgen für die Naturschutzmaßnahmen B, RA, ST, R, U sowie M, W, H, BE, G, K2, F1, F2, F3 und S der Anlage 2 die- ser Richtlinie ist zwischen Antragsteller und der für die jewei- lige Fläche örtlich zuständigen UNB vor der Antragstellung ein Abstimmungsverfahren zur Naturschutzprüfung durch- zuführen,",
+    "kind": "approvals",
+    "source_refs": [
+      "a-th-219c8f213d4cfbf1"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 306,
+        "source_refs": [
+          "a-th-219c8f213d4cfbf1"
+        ]
+      }
+    ],
+    "constraints": [],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [
+        {
+          "id": "fact-th-audit-k2-unb-abstimmung-vorab-2023",
+          "kind": "action",
+          "subject": {
+            "id": "th-audit-k2-unb-abstimmung-vorab",
+            "label": "k2 unb abstimmung vorab",
+            "normalized": {
+              "version": "2",
+              "status": "decomposed",
+              "mapping_status": "partial",
+              "topic": "approvals",
+              "action": "obtain_approval"
+            }
+          },
+          "operator": "required",
+          "modality": "obligation",
+          "evidence": {
+            "quote": "vor der Antragstellung ein Abstimmungsverfahren zur Naturschutzprüfung durch- zuführen",
+            "source_span": {
+              "start": 219,
+              "end": 305
+            },
+            "source_refs": [
+              "a-th-219c8f213d4cfbf1"
+            ]
+          },
+          "extraction": {
+            "method": "independent_pdf_audit_th_2026_10_23",
+            "confidence": "high"
+          },
+          "exception_status": "unreviewed",
+          "scope": {
+            "applies_when_variant": "K2",
+            "not_applicable_variant": "K1",
+            "source": "§7.3.2, Annex2 K a) separate"
+          },
+          "conditional": true
+        }
+      ],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 306,
+          "reason": "Kontext, bedingte Ausnahmen und Quellenwortlaut bleiben erhalten; keine vollständige automatische Förderprüfung."
+        }
+      ],
+      "coverage_note": "Gezielte unabhängige Quellenabnahme: §7.3.2 PDF-S.6: Die UNB-Vorabstimmung nennt K2 ausdrücklich, nicht K1; K1 hat eigene Kulissen-Sonderbestätigung nach Anlage2 S.20."
+    },
+    "review": {
+      "status": "reviewed_structured",
+      "method": "independent_pdf_audit_th_2026_10_23",
+      "reviewed_at": "2026-10-23",
+      "reviewer": "ChatGPT",
+      "human": "not_reviewed",
+      "reason": "§7.3.2 PDF-S.6: Die UNB-Vorabstimmung nennt K2 ausdrücklich, nicht K1; K1 hat eigene Kulissen-Sonderbestätigung nach Anlage2 S.20.",
+      "scope": "Nachprüfung dieser konkreten Quelle, keine vollständige amtliche Rechtsauskunft."
+    },
+    "source_fidelity": {
+      "status": "source_transcription",
+      "method": "independent_pdf_audit_th_2026_10_23",
+      "reviewed_at": "2026-10-23",
+      "reason": "Wörtliche PDF-Zeilen in physischer Lesereihenfolge; separat verankerte Textspannen."
+    },
+    "role": "source_context"
   }
 ]

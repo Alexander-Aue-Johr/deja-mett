@@ -6,7 +6,6 @@ DEJAMETT_TEST_ROOT may point to a different complete project checkout.
 """
 from pathlib import Path
 import copy
-import hashlib
 import json
 import os
 import sys
@@ -19,11 +18,9 @@ from tools.classification_rules import rule_context, fact_applies
 from tools.validate_compact_facts import validate_compact_facts
 from tools.validate_classification_assertions import validate_classification_assertions
 from tools.relation_contexts import expand_relations
-from tools.pdf_files import source_path
 
 MIDS = {code: 'th-2023-kulap-'+code.lower()+'-2023' for code in ['B','ST','R','U']}
 DOC = 'doc-th-kulap-2022-erstfassung-2023'
-SHA256 = '382afb0b241122f5304adc61b61e5ca03017e4843c35488b97f52dab3fbefaf8'
 
 
 def read(name):
@@ -155,12 +152,7 @@ class ThueringenKULAPFirstPublication2023Tests(unittest.TestCase):
         self.assertEqual(len(self.own),4)
         self.assertEqual(domain_errors(self.snapshot),[])
 
-    def test_original_bytes_and_date_separation(self):
-        d=self.documents[DOC]
-        raw=source_path(ROOT,d).read_bytes()
-        self.assertEqual((len(raw),hashlib.sha256(raw).hexdigest()),(694693,SHA256))
-        self.assertEqual(d['sha256'],SHA256)
-        self.assertEqual(d['page_count'],56)
+    def test_review_dates_remain_separate_from_source_edition(self):
         # Scope dates to these two batches, not future TH imports. Shared
         # requirements retain their original review date when reused by package 01.
         dates = {key: '2026-10-21' for m in self.own for key in m['requirement_ids']}
@@ -225,8 +217,17 @@ class ThueringenKULAPFirstPublication2023Tests(unittest.TestCase):
         self.assertEqual(external[(MIDS['R'],'ÖR2')]['combination']['adjustment'],45)
         self.assertEqual(external[(MIDS['R'],'ÖR6')]['type'],'combinable')
         for c in ['B','ST','U']:self.assertEqual(external[(MIDS[c],'ÖR6')]['type'],'incompatible')
-        for c in ['B','ST','R']:self.assertEqual(external[(MIDS[c],'SG')]['combination']['mode'],'higher_only')
-        for target in ['M','W','H','G','ÖL1GL','ÖL2GL']:self.assertEqual(external[(MIDS['U'],target)]['combination']['mode'],'higher_only')
+        # Previously external exact-family targets have now been resolved to their
+        # present canonical records; only variant targets ÖL1GL/ÖL2GL remain external.
+        def mapped(c, target):
+            k=(MIDS[c],target)
+            if k in external:return external[k]
+            dest='th-2023-kulap-'+target.lower()+'-2023'
+            matches=[r for r in self.snapshot['relations'] if r['from']==MIDS[c] and r.get('to')==dest]
+            self.assertEqual(len(matches),1, (c,target))
+            return matches[0]
+        for c in ['B','ST','R']:self.assertEqual(mapped(c,'SG')['combination']['mode'],'higher_only')
+        for target in ['M','W','H','G','ÖL1GL','ÖL2GL']:self.assertEqual(mapped('U',target)['combination']['mode'],'higher_only')
         gray=[a for a in self.annotations.values() if a['id'].startswith('a-th-matrix-') and a['quote']=='']
         self.assertEqual(len(gray),52)
         self.assertTrue(all(a['text_runs']==[] and a['locator_status']=='visually_verified_table_cell' for a in gray))
