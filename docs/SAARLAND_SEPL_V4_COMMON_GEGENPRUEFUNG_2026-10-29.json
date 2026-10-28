@@ -1,0 +1,943 @@
+{
+  "review_date": "2026-10-29",
+  "scope": "Paket 1: Saarland SEPL 4.0, gemeinsame Bestimmungen fuer die neu erfassten Verfahren 421, 422, 423 und 427",
+  "source": {
+    "path": "sources/pdf/doc-sl-sepl-2023-2027-v4.pdf",
+    "sha256": "c9047ee4d98cd44fe74a3ced3562122b129ff1661f54b103c63bc54e8a1d18fe",
+    "pages_reviewed": [
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      86,
+      87,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      250,
+      251
+    ]
+  },
+  "requirements_snapshot_sha256": "0d93dffae0aa5fc314b4e05820cfdd8d1e70cb53513dd1261a72b9f64b8f34b8",
+  "method": "Eigenstaendiger Abgleich mit den einschlaegigen allgemeinen PDF-Abschnitten; Kontrolle saemtlicher gemeinsamer Fakten und Regeln, der Verfahrenszuordnung und des Vorrangs spezifischer Bestimmungen. Matrixbeziehungen wurden bereits in Paketen 2 bis 5 einzeln gegengeprueft.",
+  "counts": {
+    "requirements": 35,
+    "facts": 53,
+    "rules": 6,
+    "assignment_records": 35,
+    "measure_requirement_links": 135,
+    "facts_with_wording_findings": 2,
+    "requirements_with_source_truncation": 1
+  },
+  "result": "Keine fehlerhafte Verfahrenszuordnung und kein Fehler in den sechs geprueften Regeln festgestellt. Zwei Fakten schwaechen verbindliche Folgen sprachlich ab; ein Quellentext bricht mitten im Satz ab.",
+  "findings": [
+    {
+      "id": "common-offset-wording",
+      "severity": "low",
+      "fact_id": "fact-sl-v4-common-verrechnung",
+      "requirement_id": "req-sl-v4-common-rueckforderung",
+      "source_page": 103,
+      "problem": "Der Fakt sagt, Rueckzahlungsansprueche koennten vorhabenuebergreifend verrechnet werden. Abschnitt 4.1.2.8.6 schreibt fuer die dort bezeichneten Ansprueche vor: werden ... verrechnet. Die Zusammenfassung schwaecht die verbindliche Folge zu einer blossen Moeglichkeit ab.",
+      "recommendation": "Die Verrechnung fuer die in 4.1.2.8.6 bezeichneten EAGFL-/EGFL-/ELER-Ansprueche als verbindliche Folge formulieren; den dortigen sachlichen Geltungsbereich erhalten.",
+      "status": "corrected",
+      "resolution_date": "2026-10-29"
+    },
+    {
+      "id": "common-sanction-wording",
+      "severity": "low",
+      "fact_id": "fact-sl-v4-common-kuerzung",
+      "requirement_id": "req-sl-v4-common-sanktionen",
+      "source_page": 103,
+      "problem": "Der Fakt fasst Kuerzungen und zusaetzliche Verwaltungssanktionen mit koennen ... fuehren zusammen. Die konkreten Abschnitte 4.1.2.9.1 und 4.1.2.9.2 formulieren wird ... gekuerzt und werden ... verhaengt. Der gesonderte Foerderausschluss nach 4.1.2.9.3 ist dagegen tatsaechlich optional.",
+      "recommendation": "Die verbindlichen Folgen bei den bezeichneten Verstoessen quellengetreu wiedergeben; Details des Sanktionsleitfadens offenlassen und Foerderausschluss weiterhin getrennt als Moeglichkeit erhalten.",
+      "status": "corrected",
+      "resolution_date": "2026-10-29"
+    },
+    {
+      "id": "common-proof-truncated-source-text",
+      "severity": "low",
+      "requirement_id": "req-sl-v4-common-verwendungsnachweis-vorrang",
+      "source_page": 98,
+      "problem": "Der Anforderungstext endet mitten im Satz bei Sachberichte als Teil eines Zwischenverwendungsnachweises gemaess Kapitel. Die Fortsetzung zur Verbindung mit dem naechstfaelligen Sachbericht bei einem Berichtszeitraum von hoechstens drei Monaten fehlt.",
+      "recommendation": "Quellenausschnitt und Anforderungstext bis zum Ende von 4.1.2.6.1 vervollstaendigen, einschliesslich zugehoeriger Textlaengen, Quellensegmente und Pruefmetadaten. Keine neue pauschale Frist fuer Flaechenverfahren daraus ableiten.",
+      "status": "corrected",
+      "resolution_date": "2026-10-29"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "req-sl-v4-common-definitionen",
+      "text_review": "source_consistent_in_recorded_scope",
+      "facts": [],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-common-gak-baseline",
+      "text_review": "source_consistent_in_recorded_scope",
+      "facts": [
+        {
+          "id": "fact-sl-v4-common-gak-ausschluesse",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-common-konditionalitaet",
+      "text_review": "source_consistent_in_recorded_scope",
+      "facts": [
+        {
+          "id": "fact-sl-v4-common-konditionalitaet",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-common-nur-ueber-baseline",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-common-doppelfoerderung",
+      "text_review": "source_consistent_in_recorded_scope",
+      "facts": [
+        {
+          "id": "fact-sl-v4-common-doppelfoerderung",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-common-matrix-eler",
+      "text_review": "source_consistent_in_recorded_scope",
+      "facts": [],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-common-matrix-oer",
+      "text_review": "source_consistent_in_recorded_scope",
+      "facts": [],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-common-mehrfachkombinationen",
+      "text_review": "source_consistent_in_recorded_scope",
+      "facts": [
+        {
+          "id": "fact-sl-v4-common-gap-sp-vorrang",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-common-abzuege-addieren",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-common-vorschuesse",
+      "text_review": "source_consistent_in_recorded_scope",
+      "facts": [
+        {
+          "id": "fact-sl-v4-common-vorschuss-nur-ausdruecklich",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-common-kleinstbetraege",
+      "text_review": "source_consistent_in_recorded_scope",
+      "facts": [
+        {
+          "id": "fact-sl-v4-common-rueckforderungsschwelle",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-common-zinsschwelle",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-common-ivks-ha-schwelle",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-common-vorhabensbeginn-kontext",
+      "text_review": "source_consistent_in_recorded_scope",
+      "facts": [],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-common-betriebssitzprinzip",
+      "text_review": "source_consistent_in_recorded_scope",
+      "facts": [
+        {
+          "id": "fact-sl-v4-common-rlp-zustimmung",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-common-umgehungsverbot",
+      "text_review": "source_consistent_in_recorded_scope",
+      "facts": [
+        {
+          "id": "fact-sl-v4-common-keine-kuenstlichen-voraussetzungen",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-common-hoehere-gewalt-hoechstgrenzen",
+      "text_review": "source_consistent_in_recorded_scope",
+      "facts": [],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-common-anlagenverweise",
+      "text_review": "source_consistent_in_recorded_scope",
+      "facts": [],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-common-subsidiaritaet",
+      "text_review": "source_consistent_in_recorded_scope",
+      "facts": [
+        {
+          "id": "fact-sl-v4-common-vorrang",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-common-zweckbindung",
+      "text_review": "source_consistent_in_recorded_scope",
+      "facts": [
+        {
+          "id": "fact-sl-v4-common-foerderzweck",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-common-wirtschaftlichkeit",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-common-weitergabe",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-common-abtretung",
+      "text_review": "source_consistent_in_recorded_scope",
+      "facts": [
+        {
+          "id": "fact-sl-v4-common-abtretungsverbot",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-common-abtretungszustimmung",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-common-abtretung-zweck-ungefaehrdet",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": [
+        {
+          "id": "rule-sl-v4-common-abtretung-ausnahme",
+          "review": "source_consistent"
+        }
+      ]
+    },
+    {
+      "id": "req-sl-v4-common-bewilligungsrahmen",
+      "text_review": "source_consistent_in_recorded_scope",
+      "facts": [],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-common-widerruf-zweck",
+      "text_review": "source_consistent_in_recorded_scope",
+      "facts": [
+        {
+          "id": "fact-sl-v4-common-widerruf-zweck",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-common-datenverarbeitung",
+      "text_review": "source_consistent_in_recorded_scope",
+      "facts": [
+        {
+          "id": "fact-sl-v4-common-datenweitergabe",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-common-veroeffentlichung",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-common-publizitaet",
+      "text_review": "source_consistent_in_recorded_scope",
+      "facts": [
+        {
+          "id": "fact-sl-v4-common-publizitaet-hinweis",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-common-publizitaet-nachweis",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-common-publizitaet-mitwirkung",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-common-mitteilungen",
+      "text_review": "source_consistent_in_recorded_scope",
+      "facts": [
+        {
+          "id": "fact-sl-v4-common-weitere-zuwendung",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-common-umstaende-geaendert",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-common-zweck-unerreichbar",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-common-insolvenz",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-common-unverzueglich-anzeigen",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": [
+        {
+          "id": "rule-sl-v4-common-mitteilungen-ausloeser",
+          "review": "source_consistent"
+        }
+      ]
+    },
+    {
+      "id": "req-sl-v4-common-buchfuehrung",
+      "text_review": "source_consistent_in_recorded_scope",
+      "facts": [
+        {
+          "id": "fact-sl-v4-common-buchfuehrung-system",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-common-buchfuehrung-code",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": [
+        {
+          "id": "rule-sl-v4-common-buchfuehrung-alternativen",
+          "review": "source_consistent"
+        }
+      ]
+    },
+    {
+      "id": "req-sl-v4-common-berichte-evaluierung",
+      "text_review": "source_consistent_in_recorded_scope",
+      "facts": [
+        {
+          "id": "fact-sl-v4-common-berichte-evaluierung",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-common-datenanforderungen",
+      "text_review": "source_consistent_in_recorded_scope",
+      "facts": [
+        {
+          "id": "fact-sl-v4-common-datenanforderungen",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-common-pruefungsmitwirkung",
+      "text_review": "source_consistent_in_recorded_scope",
+      "facts": [
+        {
+          "id": "fact-sl-v4-common-pruefungsmitwirkung",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-common-sonstige-mitwirkung",
+      "text_review": "source_consistent_in_recorded_scope",
+      "facts": [
+        {
+          "id": "fact-sl-v4-common-sonstige-mitwirkung",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-common-verwendungsnachweis-vorrang",
+      "text_review": "truncated_sentence",
+      "facts": [],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-common-festbetrag-ausgabennachweis",
+      "text_review": "source_consistent_in_recorded_scope",
+      "facts": [
+        {
+          "id": "fact-sl-v4-common-einheiten-festbetrag",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-common-ausgabennachweis-entfaellt",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-common-festbetrag-bescheidbelege",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": [
+        {
+          "id": "rule-sl-v4-common-festbetrag-nachweise",
+          "review": "source_consistent"
+        }
+      ]
+    },
+    {
+      "id": "req-sl-v4-common-aufbewahrung",
+      "text_review": "source_consistent_in_recorded_scope",
+      "facts": [
+        {
+          "id": "fact-sl-v4-common-aufbewahrung-fuenf-jahre",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-common-aufbewahrung-mindestdatum",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-common-aufbewahrung-zweckbindung",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-common-aufbewahrung-laenger-vorgegeben",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-common-aufbewahrung-laenger-beachten",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-common-elektronische-unterlagen",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": [
+        {
+          "id": "rule-sl-v4-common-aufbewahrung-minima",
+          "review": "source_consistent"
+        },
+        {
+          "id": "rule-sl-v4-common-laengere-aufbewahrung",
+          "review": "source_consistent"
+        }
+      ]
+    },
+    {
+      "id": "req-sl-v4-common-pruefung",
+      "text_review": "source_consistent_in_recorded_scope",
+      "facts": [
+        {
+          "id": "fact-sl-v4-common-pruefung-unterlagen",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-common-pruefung-zugang",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-common-pruefung-digital",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-common-rueckforderung",
+      "text_review": "source_consistent_in_recorded_scope",
+      "facts": [
+        {
+          "id": "fact-sl-v4-common-rueckforderung-grund",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-common-rueckforderung-sollfrist",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-common-verrechnung",
+          "review": "wording_finding"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-common-sanktionen",
+      "text_review": "source_consistent_in_recorded_scope",
+      "facts": [
+        {
+          "id": "fact-sl-v4-common-kuerzung",
+          "review": "wording_finding"
+        },
+        {
+          "id": "fact-sl-v4-common-ausschluss-hoechstdauer",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-common-finanzielle-berichtigung",
+      "text_review": "source_consistent_in_recorded_scope",
+      "facts": [],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-common-nebenbestimmungen-aendern",
+      "text_review": "source_consistent_in_recorded_scope",
+      "facts": [],
+      "rules": []
+    }
+  ],
+  "assignments": [
+    {
+      "requirement_id": "req-sl-v4-common-definitionen",
+      "measure_ids": [
+        "sl-2023-akul-2026",
+        "sl-2023-mblueh-2026",
+        "sl-2023-legu-2026",
+        "sl-2023-n2k-2026"
+      ],
+      "review": "source_scope_consistent_and_measure_links_match"
+    },
+    {
+      "requirement_id": "req-sl-v4-common-gak-baseline",
+      "measure_ids": [
+        "sl-2023-akul-2026",
+        "sl-2023-mblueh-2026",
+        "sl-2023-legu-2026"
+      ],
+      "review": "source_scope_consistent_and_measure_links_match"
+    },
+    {
+      "requirement_id": "req-sl-v4-common-konditionalitaet",
+      "measure_ids": [
+        "sl-2023-akul-2026",
+        "sl-2023-mblueh-2026",
+        "sl-2023-legu-2026",
+        "sl-2023-n2k-2026"
+      ],
+      "review": "source_scope_consistent_and_measure_links_match"
+    },
+    {
+      "requirement_id": "req-sl-v4-common-doppelfoerderung",
+      "measure_ids": [
+        "sl-2023-akul-2026",
+        "sl-2023-mblueh-2026",
+        "sl-2023-legu-2026",
+        "sl-2023-n2k-2026"
+      ],
+      "review": "source_scope_consistent_and_measure_links_match"
+    },
+    {
+      "requirement_id": "req-sl-v4-common-matrix-eler",
+      "measure_ids": [
+        "sl-2023-akul-2026",
+        "sl-2023-mblueh-2026",
+        "sl-2023-legu-2026",
+        "sl-2023-n2k-2026"
+      ],
+      "review": "source_scope_consistent_and_measure_links_match"
+    },
+    {
+      "requirement_id": "req-sl-v4-common-matrix-oer",
+      "measure_ids": [
+        "sl-2023-akul-2026",
+        "sl-2023-mblueh-2026",
+        "sl-2023-legu-2026",
+        "sl-2023-n2k-2026"
+      ],
+      "review": "source_scope_consistent_and_measure_links_match"
+    },
+    {
+      "requirement_id": "req-sl-v4-common-mehrfachkombinationen",
+      "measure_ids": [
+        "sl-2023-akul-2026",
+        "sl-2023-mblueh-2026",
+        "sl-2023-legu-2026",
+        "sl-2023-n2k-2026"
+      ],
+      "review": "source_scope_consistent_and_measure_links_match"
+    },
+    {
+      "requirement_id": "req-sl-v4-common-vorschuesse",
+      "measure_ids": [
+        "sl-2023-akul-2026",
+        "sl-2023-mblueh-2026",
+        "sl-2023-legu-2026",
+        "sl-2023-n2k-2026"
+      ],
+      "review": "source_scope_consistent_and_measure_links_match"
+    },
+    {
+      "requirement_id": "req-sl-v4-common-kleinstbetraege",
+      "measure_ids": [
+        "sl-2023-akul-2026",
+        "sl-2023-mblueh-2026",
+        "sl-2023-legu-2026",
+        "sl-2023-n2k-2026"
+      ],
+      "review": "source_scope_consistent_and_measure_links_match"
+    },
+    {
+      "requirement_id": "req-sl-v4-common-vorhabensbeginn-kontext",
+      "measure_ids": [
+        "sl-2023-akul-2026",
+        "sl-2023-mblueh-2026",
+        "sl-2023-legu-2026"
+      ],
+      "review": "source_scope_consistent_and_measure_links_match"
+    },
+    {
+      "requirement_id": "req-sl-v4-common-betriebssitzprinzip",
+      "measure_ids": [
+        "sl-2023-legu-2026"
+      ],
+      "review": "source_scope_consistent_and_measure_links_match"
+    },
+    {
+      "requirement_id": "req-sl-v4-common-umgehungsverbot",
+      "measure_ids": [
+        "sl-2023-akul-2026",
+        "sl-2023-mblueh-2026",
+        "sl-2023-legu-2026",
+        "sl-2023-n2k-2026"
+      ],
+      "review": "source_scope_consistent_and_measure_links_match"
+    },
+    {
+      "requirement_id": "req-sl-v4-common-hoehere-gewalt-hoechstgrenzen",
+      "measure_ids": [
+        "sl-2023-akul-2026",
+        "sl-2023-mblueh-2026",
+        "sl-2023-legu-2026",
+        "sl-2023-n2k-2026"
+      ],
+      "review": "source_scope_consistent_and_measure_links_match"
+    },
+    {
+      "requirement_id": "req-sl-v4-common-anlagenverweise",
+      "measure_ids": [
+        "sl-2023-akul-2026",
+        "sl-2023-mblueh-2026",
+        "sl-2023-legu-2026",
+        "sl-2023-n2k-2026"
+      ],
+      "review": "source_scope_consistent_and_measure_links_match"
+    },
+    {
+      "requirement_id": "req-sl-v4-common-subsidiaritaet",
+      "measure_ids": [
+        "sl-2023-akul-2026",
+        "sl-2023-mblueh-2026",
+        "sl-2023-legu-2026",
+        "sl-2023-n2k-2026"
+      ],
+      "review": "source_scope_consistent_and_measure_links_match"
+    },
+    {
+      "requirement_id": "req-sl-v4-common-zweckbindung",
+      "measure_ids": [
+        "sl-2023-akul-2026",
+        "sl-2023-mblueh-2026",
+        "sl-2023-legu-2026",
+        "sl-2023-n2k-2026"
+      ],
+      "review": "source_scope_consistent_and_measure_links_match"
+    },
+    {
+      "requirement_id": "req-sl-v4-common-abtretung",
+      "measure_ids": [
+        "sl-2023-akul-2026",
+        "sl-2023-mblueh-2026",
+        "sl-2023-legu-2026",
+        "sl-2023-n2k-2026"
+      ],
+      "review": "source_scope_consistent_and_measure_links_match"
+    },
+    {
+      "requirement_id": "req-sl-v4-common-bewilligungsrahmen",
+      "measure_ids": [
+        "sl-2023-akul-2026",
+        "sl-2023-mblueh-2026",
+        "sl-2023-legu-2026",
+        "sl-2023-n2k-2026"
+      ],
+      "review": "source_scope_consistent_and_measure_links_match"
+    },
+    {
+      "requirement_id": "req-sl-v4-common-widerruf-zweck",
+      "measure_ids": [
+        "sl-2023-akul-2026",
+        "sl-2023-mblueh-2026",
+        "sl-2023-legu-2026",
+        "sl-2023-n2k-2026"
+      ],
+      "review": "source_scope_consistent_and_measure_links_match"
+    },
+    {
+      "requirement_id": "req-sl-v4-common-datenverarbeitung",
+      "measure_ids": [
+        "sl-2023-akul-2026",
+        "sl-2023-mblueh-2026",
+        "sl-2023-legu-2026",
+        "sl-2023-n2k-2026"
+      ],
+      "review": "source_scope_consistent_and_measure_links_match"
+    },
+    {
+      "requirement_id": "req-sl-v4-common-publizitaet",
+      "measure_ids": [
+        "sl-2023-akul-2026",
+        "sl-2023-mblueh-2026",
+        "sl-2023-legu-2026",
+        "sl-2023-n2k-2026"
+      ],
+      "review": "source_scope_consistent_and_measure_links_match"
+    },
+    {
+      "requirement_id": "req-sl-v4-common-mitteilungen",
+      "measure_ids": [
+        "sl-2023-akul-2026",
+        "sl-2023-mblueh-2026",
+        "sl-2023-legu-2026",
+        "sl-2023-n2k-2026"
+      ],
+      "review": "source_scope_consistent_and_measure_links_match"
+    },
+    {
+      "requirement_id": "req-sl-v4-common-buchfuehrung",
+      "measure_ids": [
+        "sl-2023-akul-2026",
+        "sl-2023-mblueh-2026",
+        "sl-2023-legu-2026",
+        "sl-2023-n2k-2026"
+      ],
+      "review": "source_scope_consistent_and_measure_links_match"
+    },
+    {
+      "requirement_id": "req-sl-v4-common-berichte-evaluierung",
+      "measure_ids": [
+        "sl-2023-akul-2026",
+        "sl-2023-mblueh-2026",
+        "sl-2023-legu-2026",
+        "sl-2023-n2k-2026"
+      ],
+      "review": "source_scope_consistent_and_measure_links_match"
+    },
+    {
+      "requirement_id": "req-sl-v4-common-datenanforderungen",
+      "measure_ids": [
+        "sl-2023-akul-2026",
+        "sl-2023-mblueh-2026",
+        "sl-2023-legu-2026",
+        "sl-2023-n2k-2026"
+      ],
+      "review": "source_scope_consistent_and_measure_links_match"
+    },
+    {
+      "requirement_id": "req-sl-v4-common-pruefungsmitwirkung",
+      "measure_ids": [
+        "sl-2023-akul-2026",
+        "sl-2023-mblueh-2026",
+        "sl-2023-legu-2026",
+        "sl-2023-n2k-2026"
+      ],
+      "review": "source_scope_consistent_and_measure_links_match"
+    },
+    {
+      "requirement_id": "req-sl-v4-common-sonstige-mitwirkung",
+      "measure_ids": [
+        "sl-2023-akul-2026",
+        "sl-2023-mblueh-2026",
+        "sl-2023-legu-2026",
+        "sl-2023-n2k-2026"
+      ],
+      "review": "source_scope_consistent_and_measure_links_match"
+    },
+    {
+      "requirement_id": "req-sl-v4-common-verwendungsnachweis-vorrang",
+      "measure_ids": [
+        "sl-2023-akul-2026",
+        "sl-2023-mblueh-2026",
+        "sl-2023-legu-2026",
+        "sl-2023-n2k-2026"
+      ],
+      "review": "source_scope_consistent_and_measure_links_match"
+    },
+    {
+      "requirement_id": "req-sl-v4-common-festbetrag-ausgabennachweis",
+      "measure_ids": [
+        "sl-2023-akul-2026",
+        "sl-2023-mblueh-2026",
+        "sl-2023-legu-2026",
+        "sl-2023-n2k-2026"
+      ],
+      "review": "source_scope_consistent_and_measure_links_match"
+    },
+    {
+      "requirement_id": "req-sl-v4-common-aufbewahrung",
+      "measure_ids": [
+        "sl-2023-akul-2026",
+        "sl-2023-mblueh-2026",
+        "sl-2023-legu-2026",
+        "sl-2023-n2k-2026"
+      ],
+      "review": "source_scope_consistent_and_measure_links_match"
+    },
+    {
+      "requirement_id": "req-sl-v4-common-pruefung",
+      "measure_ids": [
+        "sl-2023-akul-2026",
+        "sl-2023-mblueh-2026",
+        "sl-2023-legu-2026",
+        "sl-2023-n2k-2026"
+      ],
+      "review": "source_scope_consistent_and_measure_links_match"
+    },
+    {
+      "requirement_id": "req-sl-v4-common-rueckforderung",
+      "measure_ids": [
+        "sl-2023-akul-2026",
+        "sl-2023-mblueh-2026",
+        "sl-2023-legu-2026",
+        "sl-2023-n2k-2026"
+      ],
+      "review": "source_scope_consistent_and_measure_links_match"
+    },
+    {
+      "requirement_id": "req-sl-v4-common-sanktionen",
+      "measure_ids": [
+        "sl-2023-akul-2026",
+        "sl-2023-mblueh-2026",
+        "sl-2023-legu-2026",
+        "sl-2023-n2k-2026"
+      ],
+      "review": "source_scope_consistent_and_measure_links_match"
+    },
+    {
+      "requirement_id": "req-sl-v4-common-finanzielle-berichtigung",
+      "measure_ids": [
+        "sl-2023-akul-2026",
+        "sl-2023-mblueh-2026",
+        "sl-2023-legu-2026",
+        "sl-2023-n2k-2026"
+      ],
+      "review": "source_scope_consistent_and_measure_links_match"
+    },
+    {
+      "requirement_id": "req-sl-v4-common-nebenbestimmungen-aendern",
+      "measure_ids": [
+        "sl-2023-akul-2026",
+        "sl-2023-mblueh-2026",
+        "sl-2023-legu-2026",
+        "sl-2023-n2k-2026"
+      ],
+      "review": "source_scope_consistent_and_measure_links_match"
+    }
+  ],
+  "important_checks": [
+    "GAK-Baseline und GAK-Ausschluesse nur fuer 421/422/423; 427 liegt ausserhalb der GAK.",
+    "Gemeinsamer Vorbeginnkontext nur fuer 421/422/423, mit Vorrang ihrer Fachregeln. Verfahren 427 ist ausdruecklich ausgenommen.",
+    "Betriebssitzprinzip mit RLP-Flaechen nur Verfahren 423 zugeordnet; konkrete Zustimmung des Regionalen ELER-Begleitausschusses bleibt unbelegt.",
+    "Subsidiaritaet ist erfasst: EU-Recht, GAP-SP, 4.1.1, 4.2 und spezifische Foerderrichtlinien gehen 4.1.2 vor. Keine pauschale Uebertragung von Investitions- oder Ausgabennachweisregeln auf Flaechenpraemien.",
+    "Rueckforderungsverzicht bis einschliesslich 250 EUR ohne Zinsen mit EU-Vorbehalt; Zinsverzicht dagegen nur unter 250 EUR. Der externe IVKS-ha-Schwellenwert bleibt unbekannt.",
+    "Mehr als zwei Praemien: Einzelabzuege addieren, ausser besonderer Kombinationssatz. Abweichende landesbezogene GAP-SP-Tabelle hat Vorrang.",
+    "Abtretung/Verpfaendung nur mit konkreter Behoerdenzustimmung UND ungefaehrdetem Foerderzweck; keine Ausnahme allein durch abstrakte Behoerdenbefugnis.",
+    "Buchfuehrung: separates System ODER geeigneter Code, keine doppelte kumulative Pflicht.",
+    "Mitteilungsregel bildet vier allgemeine Anlaesse als Alternativen ab; ausgaben- und investitionsbezogene Anlaesse bleiben bewusst im bedingten Resttext. Keine erfundene Tagesfrist fuer unverzueglich.",
+    "Einheitenbezogene Festbetraege sind vom Nachweis tatsaechlicher Ausgaben ausgenommen; im Bescheid verlangte Festbetragsnachweise bleiben erforderlich.",
+    "Aufbewahrung: mindestens fuenf Jahre nach Verwendungsnachweis UND mindestens bis 31.12.2032 UND fuer die einschlaegige Zweckbindung; laengere Vorschriften oder Bescheidfristen bleiben bestehen. Kein universelles Vernichtungsdatum.",
+    "Elektronische Unterlagen sind bedingt zulaessig; daraus folgt keine Pflicht zu ausschliesslich digitaler Buchfuehrung.",
+    "60 Tage ist eine Sollobergrenze fuer die behoerdliche Zahlungsfrist, kein selbststaendiger automatisch berechneter Faelligkeitstermin.",
+    "Optionaler Foerderausschluss maximal drei aufeinanderfolgende Jahre, bei Wiederholung erneut moeglich; keine erfundene feste Sanktionstabelle.",
+    "Hoehere Gewalt erlaubt nur unter den genannten Voraussetzungen eine weitere Schadensbeseitigungsfoerderung; keine allgemeine Aufhebung von Flaechenauflagen.",
+    "Angekuendigte Kontrollbestaetigungen und Praemienherleitungen werden nicht als inhaltlich verifiziert ausgegeben."
+  ],
+  "limitations": [
+    "Externe EU-/Bundesrechtsvolltexte, aktuelle GAP-SP-Tabellen, Sanktions- und Sichtbarkeitsleitfaden sowie konkrete Bescheide wurden nicht verifiziert.",
+    "Bewusste partielle Formalisierung: nicht jede Bestimmung des allgemeinen Kapitels ist als eigener strukturierter Fakt vorhanden.",
+    "Keine aktuelle rechtliche Anwendbarkeit oder konkrete Foerderentscheidung bestaetigt."
+  ],
+  "verification": {
+    "command": "python -m unittest discover -s tests -p test_sl_sepl_v4_*.py",
+    "result": "passed",
+    "qualification": "Bestehende Tests bestehen, erkennen die zwei sprachlichen Abschwaechungen und den abgebrochenen Quellensatz jedoch nicht.",
+    "tests": 61,
+    "post_correction_source_check": "All 11 annotation text runs independently match PDF clips; requirement text hash and span ends verified.",
+    "post_correction": {
+      "tests": 63,
+      "result": "passed",
+      "catalogue_check": "python -m tools.build_catalog --check --verify-pdfs: passed",
+      "diff_check": "git diff --check: passed"
+    }
+  },
+  "data_modified": true,
+  "post_correction_requirements_sha256": "bde1b8d6f1cdefc2423cd684209d1d3d306680e9bafe364dfa25b95006fa0a1d"
+}

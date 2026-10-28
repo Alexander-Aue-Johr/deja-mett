@@ -154151,5 +154151,1341 @@
       "mode": "not_determined",
       "note": "Die konkrete Zulässigkeit, Teilflächen, Varianten und gegebenenfalls Grundbewilligungen stehen in der Beschreibung und den Quellen. Aus dem Matrixsymbol allein wird keine unbedingte additive Gesamtprämie berechnet."
     }
+  },
+  {
+    "id": "rel-sl-v4-akul-mblueh",
+    "from": "sl-2023-akul-2026",
+    "to": "sl-2023-mblueh-2026",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AKul und mBlüh: auf derselben Fläche nicht kombinierbar bzw. keine Kombination gegeben (Matrixzeichen –).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-akul-mblueh-p77",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Matrix belegt Kombinierbarkeit, keine automatisch summierbare Gesamtzahlung; spezielle Bezugsgrößen, Abzüge und GAP-SP-Vorrang bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-akul-legu",
+    "from": "sl-2023-akul-2026",
+    "to": "sl-2023-legu-2026",
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AKul und Legu: auf derselben Fläche mit eigener Prämie kombinierbar (Matrixzeichen X).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-akul-legu-p77",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Matrix belegt Kombinierbarkeit, keine automatisch summierbare Gesamtzahlung; spezielle Bezugsgrößen, Abzüge und GAP-SP-Vorrang bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-akul-n2k",
+    "from": "sl-2023-akul-2026",
+    "to": "sl-2023-n2k-2026",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AKul und N2k: auf derselben Fläche nicht kombinierbar bzw. keine Kombination gegeben (Matrixzeichen –).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-akul-n2k-p77",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Matrix belegt Kombinierbarkeit, keine automatisch summierbare Gesamtzahlung; spezielle Bezugsgrößen, Abzüge und GAP-SP-Vorrang bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-mblueh-legu",
+    "from": "sl-2023-mblueh-2026",
+    "to": "sl-2023-legu-2026",
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "mBlüh und Legu: auf derselben Fläche mit eigener Prämie kombinierbar (Matrixzeichen X).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-mblueh-legu-p77",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Matrix belegt Kombinierbarkeit, keine automatisch summierbare Gesamtzahlung; spezielle Bezugsgrößen, Abzüge und GAP-SP-Vorrang bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-mblueh-n2k",
+    "from": "sl-2023-mblueh-2026",
+    "to": "sl-2023-n2k-2026",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "mBlüh und N2k: auf derselben Fläche nicht kombinierbar bzw. keine Kombination gegeben (Matrixzeichen –).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-mblueh-n2k-p77",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Matrix belegt Kombinierbarkeit, keine automatisch summierbare Gesamtzahlung; spezielle Bezugsgrößen, Abzüge und GAP-SP-Vorrang bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-legu-n2k",
+    "from": "sl-2023-legu-2026",
+    "to": "sl-2023-n2k-2026",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "Legu und N2k: auf derselben Fläche nicht kombinierbar bzw. keine Kombination gegeben (Matrixzeichen –).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-legu-n2k-p77",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Matrix belegt Kombinierbarkeit, keine automatisch summierbare Gesamtzahlung; spezielle Bezugsgrößen, Abzüge und GAP-SP-Vorrang bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-akul-stob",
+    "from": "sl-2023-akul-2026",
+    "to": "sl-2023-stob-2026",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AKul und StOb: auf derselben Fläche nicht kombinierbar bzw. keine Kombination gegeben (Matrixzeichen –).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-akul-stob-p77",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Matrix belegt Kombinierbarkeit, keine automatisch summierbare Gesamtzahlung; spezielle Bezugsgrößen, Abzüge und GAP-SP-Vorrang bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-akul-ebdg",
+    "from": "sl-2023-akul-2026",
+    "to": "sl-2023-ebdg-2026",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AKul und EBDG: auf derselben Fläche nicht kombinierbar bzw. keine Kombination gegeben (Matrixzeichen –).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-akul-ebdg-p77",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Matrix belegt Kombinierbarkeit, keine automatisch summierbare Gesamtzahlung; spezielle Bezugsgrößen, Abzüge und GAP-SP-Vorrang bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-akul-oeko",
+    "from": "sl-2023-akul-2026",
+    "to": "sl-2023-oeko-2026",
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AKul und Öko: auf derselben Fläche mit eigener Prämie kombinierbar (Matrixzeichen X).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-akul-oeko-p77",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Matrix belegt Kombinierbarkeit, keine automatisch summierbare Gesamtzahlung; spezielle Bezugsgrößen, Abzüge und GAP-SP-Vorrang bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-mblueh-stob",
+    "from": "sl-2023-mblueh-2026",
+    "to": "sl-2023-stob-2026",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "mBlüh und StOb: auf derselben Fläche nicht kombinierbar bzw. keine Kombination gegeben (Matrixzeichen –).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-mblueh-stob-p77",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Matrix belegt Kombinierbarkeit, keine automatisch summierbare Gesamtzahlung; spezielle Bezugsgrößen, Abzüge und GAP-SP-Vorrang bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-mblueh-ebdg",
+    "from": "sl-2023-mblueh-2026",
+    "to": "sl-2023-ebdg-2026",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "mBlüh und EBDG: auf derselben Fläche nicht kombinierbar bzw. keine Kombination gegeben (Matrixzeichen –).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-mblueh-ebdg-p77",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Matrix belegt Kombinierbarkeit, keine automatisch summierbare Gesamtzahlung; spezielle Bezugsgrößen, Abzüge und GAP-SP-Vorrang bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-mblueh-oeko",
+    "from": "sl-2023-mblueh-2026",
+    "to": "sl-2023-oeko-2026",
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "mBlüh und Öko: auf derselben Fläche mit eigener Prämie kombinierbar (Matrixzeichen X).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-mblueh-oeko-p77",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Matrix belegt Kombinierbarkeit, keine automatisch summierbare Gesamtzahlung; spezielle Bezugsgrößen, Abzüge und GAP-SP-Vorrang bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-legu-stob",
+    "from": "sl-2023-legu-2026",
+    "to": "sl-2023-stob-2026",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "Legu und StOb: auf derselben Fläche nicht kombinierbar bzw. keine Kombination gegeben (Matrixzeichen –).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-legu-stob-p77",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Matrix belegt Kombinierbarkeit, keine automatisch summierbare Gesamtzahlung; spezielle Bezugsgrößen, Abzüge und GAP-SP-Vorrang bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-legu-ebdg",
+    "from": "sl-2023-legu-2026",
+    "to": "sl-2023-ebdg-2026",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "Legu und EBDG: auf derselben Fläche nicht kombinierbar bzw. keine Kombination gegeben (Matrixzeichen –).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-legu-ebdg-p77",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Matrix belegt Kombinierbarkeit, keine automatisch summierbare Gesamtzahlung; spezielle Bezugsgrößen, Abzüge und GAP-SP-Vorrang bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-legu-oeko",
+    "from": "sl-2023-legu-2026",
+    "to": "sl-2023-oeko-2026",
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "Legu und Öko: auf derselben Fläche mit eigener Prämie kombinierbar (Matrixzeichen X).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-legu-oeko-p77",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Matrix belegt Kombinierbarkeit, keine automatisch summierbare Gesamtzahlung; spezielle Bezugsgrößen, Abzüge und GAP-SP-Vorrang bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-n2k-stob",
+    "from": "sl-2023-n2k-2026",
+    "to": "sl-2023-stob-2026",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "N2k und StOb: auf derselben Fläche nicht kombinierbar bzw. keine Kombination gegeben (Matrixzeichen –).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-n2k-stob-p77",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Matrix belegt Kombinierbarkeit, keine automatisch summierbare Gesamtzahlung; spezielle Bezugsgrößen, Abzüge und GAP-SP-Vorrang bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-n2k-ebdg",
+    "from": "sl-2023-n2k-2026",
+    "to": "sl-2023-ebdg-2026",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "N2k und EBDG: auf derselben Fläche nicht kombinierbar bzw. keine Kombination gegeben (Matrixzeichen –).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-n2k-ebdg-p77",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Matrix belegt Kombinierbarkeit, keine automatisch summierbare Gesamtzahlung; spezielle Bezugsgrößen, Abzüge und GAP-SP-Vorrang bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-n2k-oeko",
+    "from": "sl-2023-n2k-2026",
+    "to": "sl-2023-oeko-2026",
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "N2k und Öko: auf derselben Fläche mit Prämienabzug kombinierbar (Matrixzeichen a); N2k-Abzug 50 EUR/ha, alternativ150 EUR/ha/Jahr.",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-n2k-oeko-p77",
+      "a-sl-v4-mehrfachkombinationen-p78",
+      "a-sl-v4-4-2-7-2-3-p149",
+      "a-sl-v4-4-2-7-2-3-p150",
+      "a-sl-v4-4-2-7-5-2-1-p152"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Matrix belegt Kombinierbarkeit, keine automatisch summierbare Gesamtzahlung; spezielle Bezugsgrößen, Abzüge und GAP-SP-Vorrang bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-akul-oer1a-matrix",
+    "from": "sl-2023-akul-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AKul und ÖR 1a: Kombination mit Prämienabzug (a).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-akul-oer1a-p78",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "target_external": {
+      "code": "ÖR 1a",
+      "title": "Öko-Regelung 1a",
+      "program": "GAP-Direktzahlungen"
+    },
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Gesamtzahlung; externe ÖR-Bedingungen und GAP-SP-Vorrang sowie spezielle Abzüge bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-akul-oer1b-matrix",
+    "from": "sl-2023-akul-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AKul und ÖR 1b: nicht kombinierbar bzw. keine Kombination gegeben (–).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-akul-oer1b-p78",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "target_external": {
+      "code": "ÖR 1b",
+      "title": "Öko-Regelung 1b",
+      "program": "GAP-Direktzahlungen"
+    },
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Gesamtzahlung; externe ÖR-Bedingungen und GAP-SP-Vorrang sowie spezielle Abzüge bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-akul-oer1c-matrix",
+    "from": "sl-2023-akul-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AKul und ÖR 1c: nicht kombinierbar bzw. keine Kombination gegeben (–).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-akul-oer1c-p78",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "target_external": {
+      "code": "ÖR 1c",
+      "title": "Öko-Regelung 1c",
+      "program": "GAP-Direktzahlungen"
+    },
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Gesamtzahlung; externe ÖR-Bedingungen und GAP-SP-Vorrang sowie spezielle Abzüge bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-akul-oer1d-matrix",
+    "from": "sl-2023-akul-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AKul und ÖR 1d: nicht kombinierbar bzw. keine Kombination gegeben (–).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-akul-oer1d-p78",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "target_external": {
+      "code": "ÖR 1d",
+      "title": "Öko-Regelung 1d",
+      "program": "GAP-Direktzahlungen"
+    },
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Gesamtzahlung; externe ÖR-Bedingungen und GAP-SP-Vorrang sowie spezielle Abzüge bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-akul-oer2-matrix",
+    "from": "sl-2023-akul-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AKul und ÖR 2: mit eigener Prämie kombinierbar (X).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-akul-oer2-p78",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "target_external": {
+      "code": "ÖR 2",
+      "title": "Öko-Regelung 2",
+      "program": "GAP-Direktzahlungen"
+    },
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Gesamtzahlung; externe ÖR-Bedingungen und GAP-SP-Vorrang sowie spezielle Abzüge bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-akul-oer3-matrix",
+    "from": "sl-2023-akul-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AKul und ÖR 3: nicht kombinierbar bzw. keine Kombination gegeben (–).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-akul-oer3-p78",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "target_external": {
+      "code": "ÖR 3",
+      "title": "Öko-Regelung 3",
+      "program": "GAP-Direktzahlungen"
+    },
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Gesamtzahlung; externe ÖR-Bedingungen und GAP-SP-Vorrang sowie spezielle Abzüge bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-akul-oer4-matrix",
+    "from": "sl-2023-akul-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AKul und ÖR 4: nicht kombinierbar bzw. keine Kombination gegeben (–).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-akul-oer4-p78",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "target_external": {
+      "code": "ÖR 4",
+      "title": "Öko-Regelung 4",
+      "program": "GAP-Direktzahlungen"
+    },
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Gesamtzahlung; externe ÖR-Bedingungen und GAP-SP-Vorrang sowie spezielle Abzüge bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-akul-oer5-matrix",
+    "from": "sl-2023-akul-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AKul und ÖR 5: nicht kombinierbar bzw. keine Kombination gegeben (–).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-akul-oer5-p78",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "target_external": {
+      "code": "ÖR 5",
+      "title": "Öko-Regelung 5",
+      "program": "GAP-Direktzahlungen"
+    },
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Gesamtzahlung; externe ÖR-Bedingungen und GAP-SP-Vorrang sowie spezielle Abzüge bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-akul-oer6-matrix",
+    "from": "sl-2023-akul-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AKul und ÖR 6: nicht kombinierbar bzw. keine Kombination gegeben (–).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-akul-oer6-p78",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "target_external": {
+      "code": "ÖR 6",
+      "title": "Öko-Regelung 6",
+      "program": "GAP-Direktzahlungen"
+    },
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Gesamtzahlung; externe ÖR-Bedingungen und GAP-SP-Vorrang sowie spezielle Abzüge bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-akul-oer7-matrix",
+    "from": "sl-2023-akul-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AKul und ÖR 7: mit eigener Prämie kombinierbar (X).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-akul-oer7-p78",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "target_external": {
+      "code": "ÖR 7",
+      "title": "Öko-Regelung 7",
+      "program": "GAP-Direktzahlungen"
+    },
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Gesamtzahlung; externe ÖR-Bedingungen und GAP-SP-Vorrang sowie spezielle Abzüge bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-mblueh-oer1a-matrix",
+    "from": "sl-2023-mblueh-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "mBlüh und ÖR 1a: Kombination mit Prämienabzug (a).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-mblueh-oer1a-p78",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "target_external": {
+      "code": "ÖR 1a",
+      "title": "Öko-Regelung 1a",
+      "program": "GAP-Direktzahlungen"
+    },
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Gesamtzahlung; externe ÖR-Bedingungen und GAP-SP-Vorrang sowie spezielle Abzüge bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-mblueh-oer1b-matrix",
+    "from": "sl-2023-mblueh-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "mBlüh und ÖR 1b: nicht kombinierbar bzw. keine Kombination gegeben (–).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-mblueh-oer1b-p78",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "target_external": {
+      "code": "ÖR 1b",
+      "title": "Öko-Regelung 1b",
+      "program": "GAP-Direktzahlungen"
+    },
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Gesamtzahlung; externe ÖR-Bedingungen und GAP-SP-Vorrang sowie spezielle Abzüge bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-mblueh-oer1c-matrix",
+    "from": "sl-2023-mblueh-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "mBlüh und ÖR 1c: nicht kombinierbar bzw. keine Kombination gegeben (–).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-mblueh-oer1c-p78",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "target_external": {
+      "code": "ÖR 1c",
+      "title": "Öko-Regelung 1c",
+      "program": "GAP-Direktzahlungen"
+    },
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Gesamtzahlung; externe ÖR-Bedingungen und GAP-SP-Vorrang sowie spezielle Abzüge bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-mblueh-oer1d-matrix",
+    "from": "sl-2023-mblueh-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "mBlüh und ÖR 1d: nicht kombinierbar bzw. keine Kombination gegeben (–).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-mblueh-oer1d-p78",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "target_external": {
+      "code": "ÖR 1d",
+      "title": "Öko-Regelung 1d",
+      "program": "GAP-Direktzahlungen"
+    },
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Gesamtzahlung; externe ÖR-Bedingungen und GAP-SP-Vorrang sowie spezielle Abzüge bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-mblueh-oer2-matrix",
+    "from": "sl-2023-mblueh-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "mBlüh und ÖR 2: mit eigener Prämie kombinierbar (X). Widerspruch: Fachabschnitt4.2.2.2.3 S. 113 schließt dieselbe Kombination aus. Keine Auflösung behauptet.",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-mblueh-oer2-p78",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "target_external": {
+      "code": "ÖR 2",
+      "title": "Öko-Regelung 2",
+      "program": "GAP-Direktzahlungen"
+    },
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Gesamtzahlung; externe ÖR-Bedingungen und GAP-SP-Vorrang sowie spezielle Abzüge bleiben maßgeblich."
+    },
+    "conflict_group": "conflict-sl-v4-mblueh-oer2"
+  },
+  {
+    "id": "rel-sl-v4-mblueh-oer3-matrix",
+    "from": "sl-2023-mblueh-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "mBlüh und ÖR 3: nicht kombinierbar bzw. keine Kombination gegeben (–).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-mblueh-oer3-p78",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "target_external": {
+      "code": "ÖR 3",
+      "title": "Öko-Regelung 3",
+      "program": "GAP-Direktzahlungen"
+    },
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Gesamtzahlung; externe ÖR-Bedingungen und GAP-SP-Vorrang sowie spezielle Abzüge bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-mblueh-oer4-matrix",
+    "from": "sl-2023-mblueh-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "mBlüh und ÖR 4: nicht kombinierbar bzw. keine Kombination gegeben (–).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-mblueh-oer4-p78",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "target_external": {
+      "code": "ÖR 4",
+      "title": "Öko-Regelung 4",
+      "program": "GAP-Direktzahlungen"
+    },
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Gesamtzahlung; externe ÖR-Bedingungen und GAP-SP-Vorrang sowie spezielle Abzüge bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-mblueh-oer5-matrix",
+    "from": "sl-2023-mblueh-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "mBlüh und ÖR 5: nicht kombinierbar bzw. keine Kombination gegeben (–).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-mblueh-oer5-p78",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "target_external": {
+      "code": "ÖR 5",
+      "title": "Öko-Regelung 5",
+      "program": "GAP-Direktzahlungen"
+    },
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Gesamtzahlung; externe ÖR-Bedingungen und GAP-SP-Vorrang sowie spezielle Abzüge bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-mblueh-oer6-matrix",
+    "from": "sl-2023-mblueh-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "mBlüh und ÖR 6: nicht kombinierbar bzw. keine Kombination gegeben (–).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-mblueh-oer6-p78",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "target_external": {
+      "code": "ÖR 6",
+      "title": "Öko-Regelung 6",
+      "program": "GAP-Direktzahlungen"
+    },
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Gesamtzahlung; externe ÖR-Bedingungen und GAP-SP-Vorrang sowie spezielle Abzüge bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-mblueh-oer7-matrix",
+    "from": "sl-2023-mblueh-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "mBlüh und ÖR 7: mit eigener Prämie kombinierbar (X).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-mblueh-oer7-p78",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "target_external": {
+      "code": "ÖR 7",
+      "title": "Öko-Regelung 7",
+      "program": "GAP-Direktzahlungen"
+    },
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Gesamtzahlung; externe ÖR-Bedingungen und GAP-SP-Vorrang sowie spezielle Abzüge bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-legu-oer1a-matrix",
+    "from": "sl-2023-legu-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "Legu und ÖR 1a: nicht kombinierbar bzw. keine Kombination gegeben (–).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-legu-oer1a-p78",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "target_external": {
+      "code": "ÖR 1a",
+      "title": "Öko-Regelung 1a",
+      "program": "GAP-Direktzahlungen"
+    },
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Gesamtzahlung; externe ÖR-Bedingungen und GAP-SP-Vorrang sowie spezielle Abzüge bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-legu-oer1b-matrix",
+    "from": "sl-2023-legu-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "Legu und ÖR 1b: nicht kombinierbar bzw. keine Kombination gegeben (–).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-legu-oer1b-p78",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "target_external": {
+      "code": "ÖR 1b",
+      "title": "Öko-Regelung 1b",
+      "program": "GAP-Direktzahlungen"
+    },
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Gesamtzahlung; externe ÖR-Bedingungen und GAP-SP-Vorrang sowie spezielle Abzüge bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-legu-oer1c-matrix",
+    "from": "sl-2023-legu-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "Legu und ÖR 1c: nicht kombinierbar bzw. keine Kombination gegeben (–).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-legu-oer1c-p78",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "target_external": {
+      "code": "ÖR 1c",
+      "title": "Öko-Regelung 1c",
+      "program": "GAP-Direktzahlungen"
+    },
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Gesamtzahlung; externe ÖR-Bedingungen und GAP-SP-Vorrang sowie spezielle Abzüge bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-legu-oer1d-matrix",
+    "from": "sl-2023-legu-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "Legu und ÖR 1d: nicht kombinierbar bzw. keine Kombination gegeben (–).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-legu-oer1d-p78",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "target_external": {
+      "code": "ÖR 1d",
+      "title": "Öko-Regelung 1d",
+      "program": "GAP-Direktzahlungen"
+    },
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Gesamtzahlung; externe ÖR-Bedingungen und GAP-SP-Vorrang sowie spezielle Abzüge bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-legu-oer2-matrix",
+    "from": "sl-2023-legu-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "Legu und ÖR 2: mit eigener Prämie kombinierbar (X).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-legu-oer2-p78",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "target_external": {
+      "code": "ÖR 2",
+      "title": "Öko-Regelung 2",
+      "program": "GAP-Direktzahlungen"
+    },
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Gesamtzahlung; externe ÖR-Bedingungen und GAP-SP-Vorrang sowie spezielle Abzüge bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-legu-oer3-matrix",
+    "from": "sl-2023-legu-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "Legu und ÖR 3: nicht kombinierbar bzw. keine Kombination gegeben (–).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-legu-oer3-p78",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "target_external": {
+      "code": "ÖR 3",
+      "title": "Öko-Regelung 3",
+      "program": "GAP-Direktzahlungen"
+    },
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Gesamtzahlung; externe ÖR-Bedingungen und GAP-SP-Vorrang sowie spezielle Abzüge bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-legu-oer4-matrix",
+    "from": "sl-2023-legu-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "Legu und ÖR 4: nicht kombinierbar bzw. keine Kombination gegeben (–).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-legu-oer4-p78",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "target_external": {
+      "code": "ÖR 4",
+      "title": "Öko-Regelung 4",
+      "program": "GAP-Direktzahlungen"
+    },
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Gesamtzahlung; externe ÖR-Bedingungen und GAP-SP-Vorrang sowie spezielle Abzüge bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-legu-oer5-matrix",
+    "from": "sl-2023-legu-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "Legu und ÖR 5: nicht kombinierbar bzw. keine Kombination gegeben (–).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-legu-oer5-p78",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "target_external": {
+      "code": "ÖR 5",
+      "title": "Öko-Regelung 5",
+      "program": "GAP-Direktzahlungen"
+    },
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Gesamtzahlung; externe ÖR-Bedingungen und GAP-SP-Vorrang sowie spezielle Abzüge bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-legu-oer6-matrix",
+    "from": "sl-2023-legu-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "Legu und ÖR 6: nicht kombinierbar bzw. keine Kombination gegeben (–).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-legu-oer6-p78",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "target_external": {
+      "code": "ÖR 6",
+      "title": "Öko-Regelung 6",
+      "program": "GAP-Direktzahlungen"
+    },
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Gesamtzahlung; externe ÖR-Bedingungen und GAP-SP-Vorrang sowie spezielle Abzüge bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-legu-oer7-matrix",
+    "from": "sl-2023-legu-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "Legu und ÖR 7: mit eigener Prämie kombinierbar (X).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-legu-oer7-p78",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "target_external": {
+      "code": "ÖR 7",
+      "title": "Öko-Regelung 7",
+      "program": "GAP-Direktzahlungen"
+    },
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Gesamtzahlung; externe ÖR-Bedingungen und GAP-SP-Vorrang sowie spezielle Abzüge bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-n2k-oer1a-matrix",
+    "from": "sl-2023-n2k-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "N2k und ÖR 1a: nicht kombinierbar bzw. keine Kombination gegeben (–).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-n2k-oer1a-p78",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "target_external": {
+      "code": "ÖR 1a",
+      "title": "Öko-Regelung 1a",
+      "program": "GAP-Direktzahlungen"
+    },
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Gesamtzahlung; externe ÖR-Bedingungen und GAP-SP-Vorrang sowie spezielle Abzüge bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-n2k-oer1b-matrix",
+    "from": "sl-2023-n2k-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "N2k und ÖR 1b: nicht kombinierbar bzw. keine Kombination gegeben (–).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-n2k-oer1b-p78",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "target_external": {
+      "code": "ÖR 1b",
+      "title": "Öko-Regelung 1b",
+      "program": "GAP-Direktzahlungen"
+    },
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Gesamtzahlung; externe ÖR-Bedingungen und GAP-SP-Vorrang sowie spezielle Abzüge bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-n2k-oer1c-matrix",
+    "from": "sl-2023-n2k-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "N2k und ÖR 1c: nicht kombinierbar bzw. keine Kombination gegeben (–).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-n2k-oer1c-p78",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "target_external": {
+      "code": "ÖR 1c",
+      "title": "Öko-Regelung 1c",
+      "program": "GAP-Direktzahlungen"
+    },
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Gesamtzahlung; externe ÖR-Bedingungen und GAP-SP-Vorrang sowie spezielle Abzüge bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-n2k-oer1d-matrix",
+    "from": "sl-2023-n2k-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "N2k und ÖR 1d: nicht kombinierbar bzw. keine Kombination gegeben (–).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-n2k-oer1d-p78",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "target_external": {
+      "code": "ÖR 1d",
+      "title": "Öko-Regelung 1d",
+      "program": "GAP-Direktzahlungen"
+    },
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Gesamtzahlung; externe ÖR-Bedingungen und GAP-SP-Vorrang sowie spezielle Abzüge bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-n2k-oer2-matrix",
+    "from": "sl-2023-n2k-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "N2k und ÖR 2: nicht kombinierbar bzw. keine Kombination gegeben (–).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-n2k-oer2-p78",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "target_external": {
+      "code": "ÖR 2",
+      "title": "Öko-Regelung 2",
+      "program": "GAP-Direktzahlungen"
+    },
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Gesamtzahlung; externe ÖR-Bedingungen und GAP-SP-Vorrang sowie spezielle Abzüge bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-n2k-oer3-matrix",
+    "from": "sl-2023-n2k-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "N2k und ÖR 3: nicht kombinierbar bzw. keine Kombination gegeben (–).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-n2k-oer3-p78",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "target_external": {
+      "code": "ÖR 3",
+      "title": "Öko-Regelung 3",
+      "program": "GAP-Direktzahlungen"
+    },
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Gesamtzahlung; externe ÖR-Bedingungen und GAP-SP-Vorrang sowie spezielle Abzüge bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-n2k-oer4-matrix",
+    "from": "sl-2023-n2k-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "N2k und ÖR 4: Kombination mit Prämienabzug (a). N2k-Abzug 75 EUR/ha bzw. 125 EUR/ha/Jahr erst ab entsprechender GAP-SP-Änderung; Eintrittszeitpunkt offen.",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-n2k-oer4-p78",
+      "a-sl-v4-mehrfachkombinationen-p78",
+      "a-sl-v4-4-2-7-2-3-p149",
+      "a-sl-v4-4-2-7-2-3-p150",
+      "a-sl-v4-4-2-7-5-2-1-p152"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "target_external": {
+      "code": "ÖR 4",
+      "title": "Öko-Regelung 4",
+      "program": "GAP-Direktzahlungen"
+    },
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Gesamtzahlung; externe ÖR-Bedingungen und GAP-SP-Vorrang sowie spezielle Abzüge bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-n2k-oer5-matrix",
+    "from": "sl-2023-n2k-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "N2k und ÖR 5: Kombination mit Prämienabzug (a). N2k-Abzug 50 EUR/ha bzw. 150 EUR/ha/Jahr; bei weiteren Prämien Mehrfachabzugsregel beachten.",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-n2k-oer5-p78",
+      "a-sl-v4-mehrfachkombinationen-p78",
+      "a-sl-v4-4-2-7-2-3-p149",
+      "a-sl-v4-4-2-7-2-3-p150",
+      "a-sl-v4-4-2-7-5-2-1-p152"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "target_external": {
+      "code": "ÖR 5",
+      "title": "Öko-Regelung 5",
+      "program": "GAP-Direktzahlungen"
+    },
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Gesamtzahlung; externe ÖR-Bedingungen und GAP-SP-Vorrang sowie spezielle Abzüge bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-n2k-oer6-matrix",
+    "from": "sl-2023-n2k-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "N2k und ÖR 6: nicht kombinierbar bzw. keine Kombination gegeben (–).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-n2k-oer6-p78",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "target_external": {
+      "code": "ÖR 6",
+      "title": "Öko-Regelung 6",
+      "program": "GAP-Direktzahlungen"
+    },
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Gesamtzahlung; externe ÖR-Bedingungen und GAP-SP-Vorrang sowie spezielle Abzüge bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-n2k-oer7-matrix",
+    "from": "sl-2023-n2k-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "N2k und ÖR 7: mit eigener Prämie kombinierbar (X).",
+    "source_refs": [
+      "a-sl-v4-matrix-legende-p76",
+      "a-sl-v4-matrix-n2k-oer7-p78",
+      "a-sl-v4-mehrfachkombinationen-p78"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "target_external": {
+      "code": "ÖR 7",
+      "title": "Öko-Regelung 7",
+      "program": "GAP-Direktzahlungen"
+    },
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Gesamtzahlung; externe ÖR-Bedingungen und GAP-SP-Vorrang sowie spezielle Abzüge bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-sl-v4-mblueh-oer2-fachtext",
+    "from": "sl-2023-mblueh-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "Fachabschnitt4.2.2.2.3 schließt ÖR2, ÖR3 und ÖR6 wegen fehlender landwirtschaftlicher Produktion auf mBlüh-Flächen aus; ÖR2 widerspricht dem X in Matrix S. 78.",
+    "source_refs": [
+      "a-sl-v4-4-2-2-2-3-p113",
+      "a-sl-v4-4-2-2-2-3-p114"
+    ],
+    "edition": "SEPL 4.0, Stand 24.06.2026",
+    "conflict_group": "conflict-sl-v4-mblueh-oer2",
+    "target_external": {
+      "code": "ÖR 2",
+      "title": "Öko-Regelung 2",
+      "program": "GAP-Direktzahlungen"
+    },
+    "combination": {
+      "mode": "not_determined",
+      "note": "Quellenkonflikt ungeklärt; keine automatische Kombination."
+    }
   }
 ]

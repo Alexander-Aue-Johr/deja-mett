@@ -1,0 +1,688 @@
+{
+  "review_date": "2026-10-29",
+  "scope": "Paket 3: Saarland SEPL 4.0, Verfahren 422, Bluehflaechen zum mehrjaehrigen Bestand",
+  "source": {
+    "path": "sources/pdf/doc-sl-sepl-2023-2027-v4.pdf",
+    "sha256": "c9047ee4d98cd44fe74a3ced3562122b129ff1661f54b103c63bc54e8a1d18fe",
+    "section_pages_reviewed": [
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119
+    ],
+    "combination_matrix_pages": [
+      76,
+      77,
+      78
+    ]
+  },
+  "requirements_snapshot_sha256": "0d93dffae0aa5fc314b4e05820cfdd8d1e70cb53513dd1261a72b9f64b8f34b8",
+  "measure_snapshot_sha256": "fa5bcab9e38e491c2680837e9caab4fac9919fb383dd8489e6720b68b4638a3e",
+  "method": "Eigenstaendiger Abgleich aller direkten Anforderungen, Fakten und Regeln mit dem vollstaendigen Fachabschnitt; Abgleich von Praemien und Kombinationen sowie der verwendeten Taxonomiedefinitionen.",
+  "counts": {
+    "direct_requirements": 33,
+    "facts": 57,
+    "rules": 10,
+    "payments": 2,
+    "classification_records": 6,
+    "relations": 17
+  },
+  "result": "Strukturierte Fakten und Regeln fachlich quellenkonform; eine ungenaue Aussage in der Kurzbeschreibung. Dokumentierter Quellenkonflikt zu OER2 bleibt offen.",
+  "findings": [
+    {
+      "severity": "low",
+      "location": "data/measures/sl-2023-mblueh-2026.json:summary",
+      "problem": "Die Kurzbeschreibung sagt, Laufzeit und Einsaatfrist richteten sich nach der besonderen Beginnkohorte. Die Quelle staffelt nur die Laufzeit; die Einsaatfrist ist fuer alle Kohorten der 31. Mai des ersten Verpflichtungsjahres.",
+      "source_pages": [
+        116,
+        117
+      ],
+      "structured_fact_id": "fact-sl-v4-mblueh-einsaatfrist",
+      "structured_fact_review": "correct",
+      "recommendation": "Kurzbeschreibung trennen: Die Laufzeit richtet sich nach der Beginnkohorte. Die Einsaat muss bis zum 31. Mai des ersten Verpflichtungsjahres erfolgen.",
+      "status": "corrected",
+      "resolution": "Kurzbeschreibung trennt nun kohortenabhaengige Laufzeit und einheitliche Einsaatfrist zum 31. Mai des ersten Verpflichtungsjahres."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "req-sl-v4-mblueh-foerderzweck",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-mblueh-habitatziel",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-mblueh-gegenstand",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-mblueh-anlage-erhalt",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-mblueh-gak-verweis",
+      "text_review": "source_consistent",
+      "facts": [],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-mblueh-kombinationsabgrenzung",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-mblueh-oer2-textausschluss",
+          "review": "source_consistent_with_explicit_source_conflict"
+        },
+        {
+          "id": "fact-sl-v4-mblueh-oer3-oer6-ausschluss",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-mblueh-oer1a-abzug",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-mblueh-oeko-saatmehrkosten",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-mblueh-empfaenger",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-mblueh-empfaenger",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-mblueh-flaecheneignung-ausschluesse",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-mblueh-ackerland",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-mblueh-ausgleichspflicht-ausschluss",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-mblueh-oekovorrang-ausschluss",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-mblueh-bagatellgrenze",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-mblueh-bagatellgrenze",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-mblueh-mindestgeometrie",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-mblueh-mindestbreite",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-mblueh-mindestflaeche",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": [
+        {
+          "id": "rule-sl-v4-mblueh-mindestgeometrie",
+          "review": "source_consistent"
+        }
+      ]
+    },
+    {
+      "id": "req-sl-v4-mblueh-vorhabenbeginn",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-mblueh-vorbeginnverbot",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-mblueh-vorbeginn-genehmigt",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-mblueh-vorbeginn-jahre",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-mblueh-vorbeginn-antrag",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-mblueh-vorbeginn-ab-januar",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": [
+        {
+          "id": "rule-sl-v4-mblueh-vorbeginn-jahresausnahme",
+          "review": "source_consistent"
+        },
+        {
+          "id": "rule-sl-v4-mblueh-vorbeginn-ausnahmen",
+          "review": "source_consistent"
+        }
+      ]
+    },
+    {
+      "id": "req-sl-v4-mblueh-ganze-schlaege",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-mblueh-ganze-schlaege",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-mblueh-doppelfoerderung",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-mblueh-doppelfoerderung",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-mblueh-finanzierungsform",
+      "text_review": "source_consistent",
+      "facts": [],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-mblueh-praemiensaetze",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-mblueh-praemie-standard",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-mblueh-praemie-oer1a",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-mblueh-foerderflaechen-obergrenzen",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-mblueh-flaechenanteil-max",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-mblueh-flaeche-max",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-mblueh-uebernahme",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-mblueh-schlag-zahlungsflaeche",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": [
+        {
+          "id": "rule-sl-v4-mblueh-obergrenzen-uebernahme",
+          "review": "source_consistent"
+        }
+      ]
+    },
+    {
+      "id": "req-sl-v4-mblueh-kalkulation",
+      "text_review": "source_consistent",
+      "facts": [],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-mblueh-pauschalflaechenfoerderung",
+      "text_review": "source_consistent",
+      "facts": [],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-mblueh-laufzeit-und-einsaat",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-mblueh-laufzeit-standard",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-mblueh-beginn-2025",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-mblueh-laufzeit-2025",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-mblueh-beginn-ab2026",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-mblueh-laufzeit-ab2026",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-mblueh-einsaatfrist",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": [
+        {
+          "id": "rule-sl-v4-mblueh-dauer-2025",
+          "review": "source_consistent"
+        },
+        {
+          "id": "rule-sl-v4-mblueh-dauer-ab2026",
+          "review": "source_consistent"
+        },
+        {
+          "id": "rule-sl-v4-mblueh-standarddauer-ausnahme",
+          "review": "source_consistent"
+        }
+      ]
+    },
+    {
+      "id": "req-sl-v4-mblueh-saatmischung",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-mblueh-mehrjaehrige-saat",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-mblueh-stoffverbote",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-mblueh-psmverbot",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-mblueh-stickstoffverbot",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-mblueh-etablierung-und-neuansaat",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-mblueh-neuansaat-pflicht",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-mblueh-vegetationsproblem",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-mblueh-gegenmassnahme-zustimmung",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-mblueh-gegenmassnahmen-erlaubt",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": [
+        {
+          "id": "rule-sl-v4-mblueh-gegenmassnahmen",
+          "review": "source_consistent"
+        }
+      ]
+    },
+    {
+      "id": "req-sl-v4-mblueh-flaechentausch",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-mblueh-flaechentauschverbot",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-mblueh-aufwuchs",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-mblueh-ernteverbot",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-mblueh-nutzungsverbot",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-mblueh-saatgutnachweis",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-mblueh-etikett",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-mblueh-rechnung",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-mblueh-saatnachweis-aufbewahren",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-mblueh-saatnachweis-vorlegen",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": [
+        {
+          "id": "rule-sl-v4-mblueh-nachweisalternative",
+          "review": "source_consistent"
+        }
+      ]
+    },
+    {
+      "id": "req-sl-v4-mblueh-problemarten",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-mblueh-invasive-beseitigen",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-mblueh-bearbeitung-befahrung",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-mblueh-ruhe-soll",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-mblueh-oekosaat-ausnahme",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-mblueh-oekosaat-fehlt",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-mblueh-oekosaat-zulassung",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-mblueh-oekobetrieb-ausnahme",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-mblueh-nichtoekosaat-erlaubt",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": [
+        {
+          "id": "rule-sl-v4-mblueh-oekosaat-ausnahme",
+          "review": "source_consistent"
+        }
+      ]
+    },
+    {
+      "id": "req-sl-v4-mblueh-ausgabensteigerung",
+      "text_review": "source_consistent",
+      "facts": [],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-mblueh-zweckbindung",
+      "text_review": "source_consistent",
+      "facts": [],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-mblueh-sanktionen",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-mblueh-sanktionsleitfaden",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-mblueh-antrag",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-mblueh-antragsfrist",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-mblueh-auswahl",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-mblueh-auswahl-optional",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-mblueh-kontrolle",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-mblueh-kontrollierbarkeit",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-mblueh-ivks",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-mblueh-ivks-kontext",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    }
+  ],
+  "payments": [
+    {
+      "id": "pay-sl-v4-mblueh-standard",
+      "review": "source_consistent"
+    },
+    {
+      "id": "pay-sl-v4-mblueh-oer1a",
+      "review": "source_consistent"
+    }
+  ],
+  "classifications": [
+    {
+      "id": "cla-sl-v4-mblueh-arable-capri",
+      "review": "source_and_taxonomy_consistent_with_recorded_qualifications"
+    },
+    {
+      "id": "cla-sl-v4-mblueh-arable-csp",
+      "review": "source_and_taxonomy_consistent_with_recorded_qualifications"
+    },
+    {
+      "id": "cla-sl-v4-mblueh-flower-areas-jrc",
+      "review": "source_and_taxonomy_consistent_with_recorded_qualifications"
+    },
+    {
+      "id": "cla-sl-v4-mblueh-nitrogen-fertiliser-ban-jrc",
+      "review": "source_and_taxonomy_consistent_with_recorded_qualifications"
+    },
+    {
+      "id": "cla-sl-v4-mblueh-pesticide-ban-jrc",
+      "review": "source_and_taxonomy_consistent_with_recorded_qualifications"
+    },
+    {
+      "id": "cla-sl-v4-mblueh-invasive-control-jrc",
+      "review": "source_and_taxonomy_consistent_with_recorded_qualifications"
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel-sl-v4-akul-mblueh",
+      "review": "matrix_consistent_subject_to_specific_measure_conditions"
+    },
+    {
+      "id": "rel-sl-v4-mblueh-legu",
+      "review": "matrix_consistent_subject_to_specific_measure_conditions"
+    },
+    {
+      "id": "rel-sl-v4-mblueh-n2k",
+      "review": "matrix_consistent_subject_to_specific_measure_conditions"
+    },
+    {
+      "id": "rel-sl-v4-mblueh-stob",
+      "review": "matrix_consistent_subject_to_specific_measure_conditions"
+    },
+    {
+      "id": "rel-sl-v4-mblueh-ebdg",
+      "review": "matrix_consistent_subject_to_specific_measure_conditions"
+    },
+    {
+      "id": "rel-sl-v4-mblueh-oeko",
+      "review": "matrix_consistent_subject_to_specific_measure_conditions"
+    },
+    {
+      "id": "rel-sl-v4-mblueh-oer1a-matrix",
+      "review": "matrix_consistent_subject_to_specific_measure_conditions"
+    },
+    {
+      "id": "rel-sl-v4-mblueh-oer1b-matrix",
+      "review": "matrix_consistent_subject_to_specific_measure_conditions"
+    },
+    {
+      "id": "rel-sl-v4-mblueh-oer1c-matrix",
+      "review": "matrix_consistent_subject_to_specific_measure_conditions"
+    },
+    {
+      "id": "rel-sl-v4-mblueh-oer1d-matrix",
+      "review": "matrix_consistent_subject_to_specific_measure_conditions"
+    },
+    {
+      "id": "rel-sl-v4-mblueh-oer2-matrix",
+      "review": "source_consistent_with_explicit_source_conflict"
+    },
+    {
+      "id": "rel-sl-v4-mblueh-oer3-matrix",
+      "review": "matrix_consistent_subject_to_specific_measure_conditions"
+    },
+    {
+      "id": "rel-sl-v4-mblueh-oer4-matrix",
+      "review": "matrix_consistent_subject_to_specific_measure_conditions"
+    },
+    {
+      "id": "rel-sl-v4-mblueh-oer5-matrix",
+      "review": "matrix_consistent_subject_to_specific_measure_conditions"
+    },
+    {
+      "id": "rel-sl-v4-mblueh-oer6-matrix",
+      "review": "matrix_consistent_subject_to_specific_measure_conditions"
+    },
+    {
+      "id": "rel-sl-v4-mblueh-oer7-matrix",
+      "review": "matrix_consistent_subject_to_specific_measure_conditions"
+    },
+    {
+      "id": "rel-sl-v4-mblueh-oer2-fachtext",
+      "review": "source_consistent_with_explicit_source_conflict"
+    }
+  ],
+  "important_checks": [
+    "767 bzw. 267 EUR/ha/Jahr sind alternative Saetze; OER1a reduziert die Praemie um 500 EUR/ha/Jahr.",
+    "267 EUR pro Jahr ist die anfaengliche Bagatellgrenze; eine spaetere Unterschreitung im Verpflichtungszeitraum bleibt unbeachtlich.",
+    "Mindestbreite 5 m UND Mindestflaeche 0,1 ha. Nur ganze Schlaege; fuer Teilbeantragung vorherige entsprechende Aufteilung.",
+    "Maximal 25 Prozent der landwirtschaftlichen Betriebsflaeche und 5 ha pro Empfaenger, mit Uebernahmeausnahme. Die nachfolgende 1-ha-Grenze betrifft die bezahlte Flaeche je Schlag und bleibt bei groesseren Schlaegen bestehen.",
+    "Regulaer 5 Jahre; Beginn am 01.01.2025 mindestens 4 Jahre; ab 01.01.2026 mindestens 3 Jahre. Einsaat bis 31. Mai im ersten Verpflichtungsjahr.",
+    "Behoerdliche Zulassung und Jahresausnahme sind getrennte Ausnahmezweige. Der Genehmigungstatbestand behauptet eine Zulassung und nicht lediglich eine abstrakte Behoerdenbefugnis.",
+    "Pflanzenschutzmittel und stickstoffhaltige Duengemittel sind verboten; kein unbelegtes Verbot saemtlicher Duengemittel.",
+    "Misslungene Etablierung erfordert Neuansaat unabhaengig von der Ursache. Spaetere Gegenmassnahmen setzen Vegetationsproblem und Ministeriumszustimmung voraus und heben Stoffverbote nicht automatisch auf.",
+    "Kein Flaechentausch; keine Ernte oder anderweitige Aufwuchsnutzung. Die zusaetzliche Aussage zum Verbleib des Aufwuchses steht im Anforderungstext, ist aber nicht separat strukturiert; Datensatz ist ausdruecklich partiell.",
+    "Saatgutetikett ODER Rechnung aufbewahren und auf Verlangen vorlegen; invasive Arten oder Jakobskreuzkraut unverzueglich nichtchemisch beseitigen. Jakobskreuzkraut wird nicht pauschal als invasiv klassifiziert.",
+    "Die Soll-Vorgabe zur uebrigen Bearbeitung/Befahrung wird nicht zum unbedingten Totalverbot verstaerkt.",
+    "Nichtoekologisches Saatgut setzt Oekobetrieb, fehlende ausreichende Verfuegbarkeit geeigneter zertifizierter Mischungen und Ministeriumszulassung voraus.",
+    "OER2: Matrix S. 78 erlaubt Kombination, Fachtext S. 113 schliesst sie aus. Beide Aussagen samt Konfliktgruppe bleiben erhalten; keine abschliessende Kombinationsentscheidung.",
+    "Oekokombination: Matrix-X ist keine uneingeschraenkte volle Oekopraemie. Fachtext beschraenkt die zusaetzliche Praemie auf bedingte Zertifizierungsmehrkosten; Zahlungsmodus bleibt unbestimmt.",
+    "Fehlerhafter interner Quellenverweis 4.2.2.6.2.11 ist dokumentiert; Saatgutklausel steht unter 4.2.2.6.1.10.",
+    "Klassifikationen ARAB, L211, F1X, P21X und Z13 stimmen mit den jeweiligen Definitionen und den erfassten Einschraenkungen der Zuordnung ueberein."
+  ],
+  "limitations": [
+    "Gemeinsame Bestimmungen sind vollstaendig Gegenstand von Paket 1; hier nur verfahrensbezogene Abgrenzungen.",
+    "Ministerielle Saatmischungsliste, externe GAK-Grundsaetze, Oekoregelungsregeln, vorrangige GAP-SP-Tabellen und Sanktionsleitfaden wurden nicht extern verifiziert.",
+    "Keine Bestaetigung eines aktuellen Antragsfensters oder einer konkreten Behoerdenzulassung."
+  ],
+  "verification": {
+    "command": "python -m unittest discover -s tests -p test_sl_sepl_v4_421_422.py",
+    "tests": 13,
+    "result": "passed",
+    "qualification": "Gemeinsame Testsuite 421/422; fachliche Gegenpruefung dieses Protokolls nur 422. Die Kurzbeschreibungsungenauigkeit wird durch die bestehenden Tests nicht erkannt."
+  },
+  "data_modified": true
+}

@@ -1,0 +1,141 @@
+{
+  "id": "sl-2023-n2k-2026",
+  "version": "0.10",
+  "region": "SL",
+  "period_id": "p2023",
+  "edition": "SEPL 4.0, Stand 24.06.2026; ausschließlich die bereitgestellte Programmfassung",
+  "program": "SEPL Saarland 2023–2027",
+  "code": "427",
+  "title": "NATURA-2000-Ausgleichszahlungen (N2k)",
+  "family_id": "sl-n2k",
+  "summary": "Jährlicher Ausgleich für rechtsverbindliche gebietsspezifische Bewirtschaftungsbeschränkungen auf saarländischen Acker- und Grünlandflächen in Natura 2000- oder entsprechenden nationalen Naturschutzgebieten.200 Euro je Hektar und Jahr, alternative gekürzte Sätze bei Kombinationen. Konkrete Verordnungen/Managementpläne bestimmen die Pflichten.",
+  "payments": [
+    {
+      "id": "pay-sl-v4-n2k-base",
+      "label": "Ohne gesonderte Kombinationsabzüge",
+      "amount": 200,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "Ohne zusätzliche Öko-/ÖR4-/ÖR5-Abzüge. Bei mehr als zwei Prämien Einzelabzüge addieren, sofern kein besonderer Satz; keine Addition dieser alternativen Zahlbeträge.",
+      "source_refs": [
+        "a-sl-v4-4-2-7-5-2-1-p152",
+        "a-sl-v4-mehrfachkombinationen-p78"
+      ]
+    },
+    {
+      "id": "pay-sl-v4-n2k-oeko-or-oer5",
+      "label": "Mit Ökolandbau oder ÖR5",
+      "amount": 150,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Genau einer der Kombinationsfälle Ökolandbau oder ÖR5 auf derselben Fläche; ersetzt200 Euro, kein Zuschlag. Bei mehr als zwei Prämien Einzelabzüge addieren, sofern kein besonderer Satz; keine Addition dieser alternativen Zahlbeträge.",
+      "source_refs": [
+        "a-sl-v4-4-2-7-5-2-1-p152",
+        "a-sl-v4-mehrfachkombinationen-p78"
+      ]
+    },
+    {
+      "id": "pay-sl-v4-n2k-oer4",
+      "label": "Mit ÖR4 – vorbehaltlich GAP-SP-Änderung",
+      "amount": 125,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "Erst ab entsprechender Änderung des GAP-SP; Eintrittszeitpunkt nicht in Quelle datiert. Mit ÖR4 auf derselben Fläche; ersetzt200 Euro, kein Zuschlag. Bei mehr als zwei Prämien Einzelabzüge addieren, sofern kein besonderer Satz; keine Addition dieser alternativen Zahlbeträge.",
+      "source_refs": [
+        "a-sl-v4-4-2-7-5-2-1-p152",
+        "a-sl-v4-mehrfachkombinationen-p78"
+      ]
+    }
+  ],
+  "requirement_ids": [
+    "req-sl-v4-n2k-zweck",
+    "req-sl-v4-n2k-gegenstand-und-arrondierung",
+    "req-sl-v4-n2k-ausserhalb-gak",
+    "req-sl-v4-n2k-kombinationsabzuege",
+    "req-sl-v4-n2k-empfaenger",
+    "req-sl-v4-n2k-kulisse-und-puffer",
+    "req-sl-v4-n2k-bagatelle",
+    "req-sl-v4-n2k-vorhabensbeginn-ausnahme",
+    "req-sl-v4-n2k-finanzierung",
+    "req-sl-v4-n2k-praemien",
+    "req-sl-v4-n2k-kalkulation",
+    "req-sl-v4-n2k-pauschale-ausgaben",
+    "req-sl-v4-n2k-bewirtschaftung-und-dokumentation",
+    "req-sl-v4-n2k-ausgabensteigerungen",
+    "req-sl-v4-n2k-sanktionen",
+    "req-sl-v4-n2k-auswahl",
+    "req-sl-v4-n2k-ivks",
+    "req-sl-v4-n2k-jaehrliche-foerderung",
+    "req-sl-v4-n2k-antrag",
+    "req-sl-v4-n2k-kontrolle-vorlage",
+    "req-sl-v4-common-definitionen",
+    "req-sl-v4-common-konditionalitaet",
+    "req-sl-v4-common-doppelfoerderung",
+    "req-sl-v4-common-matrix-eler",
+    "req-sl-v4-common-matrix-oer",
+    "req-sl-v4-common-mehrfachkombinationen",
+    "req-sl-v4-common-vorschuesse",
+    "req-sl-v4-common-kleinstbetraege",
+    "req-sl-v4-common-umgehungsverbot",
+    "req-sl-v4-common-hoehere-gewalt-hoechstgrenzen",
+    "req-sl-v4-common-anlagenverweise",
+    "req-sl-v4-common-subsidiaritaet",
+    "req-sl-v4-common-zweckbindung",
+    "req-sl-v4-common-abtretung",
+    "req-sl-v4-common-bewilligungsrahmen",
+    "req-sl-v4-common-widerruf-zweck",
+    "req-sl-v4-common-datenverarbeitung",
+    "req-sl-v4-common-publizitaet",
+    "req-sl-v4-common-mitteilungen",
+    "req-sl-v4-common-buchfuehrung",
+    "req-sl-v4-common-berichte-evaluierung",
+    "req-sl-v4-common-datenanforderungen",
+    "req-sl-v4-common-pruefungsmitwirkung",
+    "req-sl-v4-common-sonstige-mitwirkung",
+    "req-sl-v4-common-verwendungsnachweis-vorrang",
+    "req-sl-v4-common-festbetrag-ausgabennachweis",
+    "req-sl-v4-common-aufbewahrung",
+    "req-sl-v4-common-pruefung",
+    "req-sl-v4-common-rueckforderung",
+    "req-sl-v4-common-sanktionen",
+    "req-sl-v4-common-finanzielle-berichtigung",
+    "req-sl-v4-common-nebenbestimmungen-aendern"
+  ],
+  "source_documents": [
+    "doc-sl-sepl-2023-2027-v4"
+  ],
+  "title_source_refs": [
+    "a-sl-v4-n2k-titel-code-p148"
+  ],
+  "code_source_refs": [
+    "a-sl-v4-n2k-titel-code-p148"
+  ],
+  "summary_source_refs": [
+    "a-sl-v4-4-2-7-2-1-p148",
+    "a-sl-v4-4-2-7-2-1-p149",
+    "a-sl-v4-4-2-7-4-1-p151",
+    "a-sl-v4-4-2-7-5-2-1-p152",
+    "a-sl-v4-4-2-7-6-4-p153"
+  ],
+  "status": "recorded",
+  "record_scope": "measure",
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Ein jährliches Ausgleichsverfahren, keine drei- bis fünfjährige AUKM-Verpflichtung. Gebietskulissen, Nutzungsarten und Zahlungsalternativen bleiben innerhalb dieses Verfahrens.",
+    "Nur saarländische Förderflächen; kein aus anderen Verfahren übernommenes Saarland-Betriebssitzerfordernis. Förderung ausdrücklich außerhalb GAK.",
+    "Konkrete Schutzgebietsverordnungen, Managementpläne und Geodaten fehlen. Beispielnennungen zu Mahd, Beweidung, Düngung oder Pflanzenschutz begründen keine allgemein gültigen Verbote.",
+    "125Euro bei ÖR4 erst ab entsprechender GAP-SP-Änderung; Eintrittsdatum ungeklärt. Mehrfachkombinationen erfordern Beachtung aller Abzüge und GAP-SP-Vorrang.",
+    "Pufferbreite ist LRT-/Arthabitatfläche geteilt durch Umfang mal 3,33; keine feste 3,33-Meter-Breite.",
+    "Dokumentation von Art und Datum sämtlicher Bewirtschaftungsmaßnahmen sowie Vorlage auf Verlangen erforderlich.",
+    "Quellengeprüfte Teilerfassung; keine menschliche Freigabe und keine vollständige Förderfähigkeitsentscheidung."
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "id": "sl-2023-akul-2026",
+  "version": "0.10",
+  "region": "SL",
+  "period_id": "p2023",
+  "edition": "SEPL 4.0, Änderungsstand 24.06.2026",
+  "program": "SEPL Saarland 2023–2027",
+  "code": "421",
+  "title": "Artenreiche Kulturlandschaft (AKul)",
+  "family_id": "sl-akul",
+  "summary": "Anlage und Erhalt eines nichtproduktiven Habitatmosaiks auf zuvor als Ackerland genutzten Flächen mit zwei Rotklee-Randstreifen, zwei Blühstreifen und einem Sonnenblumen-Lichtacker. Optionale Vegetationstypen bleiben Bestandteile derselben Maßnahme. Die jährliche Prämie beträgt 850 Euro je Hektar oder 350 Euro bei ÖR-1a-Kombination; besondere Beginnkohorten verkürzen die reguläre fünfjährige Bindung auf mindestens vier oder drei Jahre.",
+  "payments": [
+    {
+      "id": "pay-sl-v4-akul-standard",
+      "label": "Ohne Kombination mit ÖR 1a",
+      "amount": 850,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "Alternative zur Prämie bei ÖR-1a-Kombination; je förderfähigem Hektar und Jahr. Weitere Förderbedingungen und Flächenobergrenzen gelten.",
+      "source_refs": [
+        "a-sl-v4-4-2-1-5-2-1-p107"
+      ]
+    },
+    {
+      "id": "pay-sl-v4-akul-oer1a",
+      "label": "Bei Kombination mit ÖR 1a",
+      "amount": 350,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "Ersetzt den Standardsatz auf derselben Fläche bei ÖR-1a-Kombination; keine Addition beider Sätze. Weitere Förderbedingungen und Flächenobergrenzen gelten.",
+      "source_refs": [
+        "a-sl-v4-4-2-1-5-2-1-p107"
+      ]
+    }
+  ],
+  "requirement_ids": [
+    "req-sl-v4-akul-foerderzweck",
+    "req-sl-v4-akul-gegenstand",
+    "req-sl-v4-akul-gak-verweis",
+    "req-sl-v4-akul-kombinationsabgrenzung",
+    "req-sl-v4-akul-empfaenger",
+    "req-sl-v4-akul-bagatellgrenze",
+    "req-sl-v4-akul-mindestgeometrie",
+    "req-sl-v4-akul-acker-vorjahr",
+    "req-sl-v4-akul-vorhabenbeginn",
+    "req-sl-v4-akul-finanzierungsform",
+    "req-sl-v4-akul-praemiensaetze",
+    "req-sl-v4-akul-foerderflaechen-obergrenzen",
+    "req-sl-v4-akul-kalkulation",
+    "req-sl-v4-akul-pauschalflaechenfoerderung",
+    "req-sl-v4-akul-pflichtbestandteile",
+    "req-sl-v4-akul-optionale-vegetation",
+    "req-sl-v4-akul-allgemeine-bewirtschaftung",
+    "req-sl-v4-akul-vegetationstypen-details",
+    "req-sl-v4-akul-oekosaat-ausnahme",
+    "req-sl-v4-akul-ausgabensteigerung",
+    "req-sl-v4-akul-verpflichtungsdauer",
+    "req-sl-v4-akul-sanktionen",
+    "req-sl-v4-akul-antrag",
+    "req-sl-v4-akul-auswahl",
+    "req-sl-v4-akul-kontrolle",
+    "req-sl-v4-akul-ivks",
+    "req-sl-v4-common-definitionen",
+    "req-sl-v4-common-gak-baseline",
+    "req-sl-v4-common-konditionalitaet",
+    "req-sl-v4-common-doppelfoerderung",
+    "req-sl-v4-common-matrix-eler",
+    "req-sl-v4-common-matrix-oer",
+    "req-sl-v4-common-mehrfachkombinationen",
+    "req-sl-v4-common-vorschuesse",
+    "req-sl-v4-common-kleinstbetraege",
+    "req-sl-v4-common-vorhabensbeginn-kontext",
+    "req-sl-v4-common-umgehungsverbot",
+    "req-sl-v4-common-hoehere-gewalt-hoechstgrenzen",
+    "req-sl-v4-common-anlagenverweise",
+    "req-sl-v4-common-subsidiaritaet",
+    "req-sl-v4-common-zweckbindung",
+    "req-sl-v4-common-abtretung",
+    "req-sl-v4-common-bewilligungsrahmen",
+    "req-sl-v4-common-widerruf-zweck",
+    "req-sl-v4-common-datenverarbeitung",
+    "req-sl-v4-common-publizitaet",
+    "req-sl-v4-common-mitteilungen",
+    "req-sl-v4-common-buchfuehrung",
+    "req-sl-v4-common-berichte-evaluierung",
+    "req-sl-v4-common-datenanforderungen",
+    "req-sl-v4-common-pruefungsmitwirkung",
+    "req-sl-v4-common-sonstige-mitwirkung",
+    "req-sl-v4-common-verwendungsnachweis-vorrang",
+    "req-sl-v4-common-festbetrag-ausgabennachweis",
+    "req-sl-v4-common-aufbewahrung",
+    "req-sl-v4-common-pruefung",
+    "req-sl-v4-common-rueckforderung",
+    "req-sl-v4-common-sanktionen",
+    "req-sl-v4-common-finanzielle-berichtigung",
+    "req-sl-v4-common-nebenbestimmungen-aendern"
+  ],
+  "source_documents": [
+    "doc-sl-sepl-2023-2027-v4"
+  ],
+  "title_source_refs": [
+    "a-sl-v4-akul-titelcode-p105"
+  ],
+  "code_source_refs": [
+    "a-sl-v4-akul-titelcode-p105"
+  ],
+  "summary_source_refs": [
+    "a-sl-v4-4-2-1-2-1-p105",
+    "a-sl-v4-4-2-1-5-2-1-p107",
+    "a-sl-v4-4-2-1-6-4-p111"
+  ],
+  "status": "recorded",
+  "record_scope": "measure",
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Offenbereich: allgemeine optionale Mindestbreite 5 m (S108) gegenüber spezieller Mindestbreite 3 m (S110); ungelöster Quellengegensatz.",
+    "Lichtacker: 10–12 kg/ha jährliche Sonnenblumenansaat (S108) und halbe Saatstärke ab zweitem Verpflichtungsjahr (S110); kein bestimmter Bezugswert für die Halbierung angegeben.",
+    "Ökoprämienverweis 4.2.1.6.2.5 existiert nicht; einschlägige Saatgutregel steht in 4.2.1.6.1.5. Wortlaut und bedingter Mehrkostenausgleich bleiben sichtbar.",
+    "Saat-/Pflanzlisten, GAK-Regeln einschließlich Schonstreifenstand 2022, Sanktionsleitfaden und angekündigte Kalkulationsanlagen sind nicht im PDF enthalten und nicht geprüft.",
+    "Genau ein Verfahren; Vegetationstypen, Zahlungsalternativen und Beginnkohorten erzeugen keine zusätzlichen Maßnahmen.",
+    "Datierte Grundlage aus der bereitgestellten technisch aufbereiteten SEPL-V4-Arbeitsfassung. Keine aktuelle Antragsöffnung, menschliche Freigabe oder vollständige Einzelfallprüfung behauptet."
+  ]
+}

@@ -1,0 +1,430 @@
+{
+  "review_date": "2026-10-28",
+  "scope": "Paket 5: Saarland SEPL 4.0, Verfahren 427, Natura-2000-Ausgleichszahlungen",
+  "source": {
+    "path": "sources/pdf/doc-sl-sepl-2023-2027-v4.pdf",
+    "sha256": "c9047ee4d98cd44fe74a3ced3562122b129ff1661f54b103c63bc54e8a1d18fe",
+    "pages_reviewed": [
+      76,
+      77,
+      78,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154
+    ]
+  },
+  "requirements_snapshot_sha256": "b5eec47d5535b6e0914999d20e8bc08045a352e056d1a1e43531f5a2bac54472",
+  "method": "Eigenstaendiger semantischer Abgleich aller direkten Anforderungen, Fakten und Regeln mit dem vollstaendigen Abschnitt 427; Abgleich von Praemien und Beziehungen mit Text und Kombinationstabellen; Pruefung der verwendeten Taxonomiedefinitionen.",
+  "result": "Keine fachliche Fehluebertragung im geprueften Umfang festgestellt; keine Aussage ueber vollstaendige externe Foerdervoraussetzungen.",
+  "counts": {
+    "direct_requirements": 20,
+    "facts": 32,
+    "rules": 1,
+    "payments": 3,
+    "classification_records": 5,
+    "positive_classification_assignments": 4,
+    "relations": 16
+  },
+  "findings": [],
+  "requirements": [
+    {
+      "id": "req-sl-v4-n2k-zweck",
+      "text_review": "source_consistent",
+      "facts": [],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-n2k-gegenstand-und-arrondierung",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-n2k-nutzungsarten",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-n2k-ausgleichsgegenstand",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-n2k-gebietsspezifische-auflagen",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-n2k-arrondierung-auflagen",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-n2k-hoeherwertiger-lebensraum",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-n2k-ausserhalb-gak",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-n2k-keine-gak",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-n2k-kombinationsabzuege",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-n2k-abzug-oer5",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-n2k-abzug-oer4",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-n2k-abzug-oeko",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-n2k-empfaenger",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-n2k-selbstbewirtschaftung",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-n2k-empfaengergruppen",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-n2k-kulisse-und-puffer",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-n2k-land-saarland",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-n2k-schutzgebietskulisse",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-n2k-ordnungsrechtliche-beschraenkung",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-n2k-flaechentypen",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-n2k-pufferformel",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-n2k-pufferfaktor",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-n2k-pufferbegrenzung",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": [
+        {
+          "id": "rule-sl-v4-n2k-kulisse-und-beschraenkung",
+          "review": "source_consistent"
+        }
+      ]
+    },
+    {
+      "id": "req-sl-v4-n2k-bagatelle",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-n2k-bagatelle",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-n2k-vorhabensbeginn-ausnahme",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-n2k-vorhabensbeginn-ausnahme",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-n2k-finanzierung",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-n2k-finanzierung",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-n2k-praemien",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-n2k-praemie-standard",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-n2k-praemie-oeko-oder-oer5",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-n2k-praemie-oer4",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-n2k-oer4-aenderungsvorbehalt",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-n2k-kalkulation",
+      "text_review": "source_consistent",
+      "facts": [],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-n2k-pauschale-ausgaben",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-n2k-pauschale",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-n2k-bewirtschaftung-und-dokumentation",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-n2k-plan-einhalten",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-n2k-kein-zusatzausgleich",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-n2k-art-datum-dokumentation",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-n2k-ausgabensteigerungen",
+      "text_review": "source_consistent",
+      "facts": [],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-n2k-sanktionen",
+      "text_review": "source_consistent",
+      "facts": [],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-n2k-auswahl",
+      "text_review": "source_consistent",
+      "facts": [],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-n2k-ivks",
+      "text_review": "source_consistent",
+      "facts": [],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-n2k-jaehrliche-foerderung",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-n2k-jaehrlich",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-n2k-antrag",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-n2k-antragsfrist",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-n2k-kontrolle-vorlage",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-n2k-dokumentation-vorlegen",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    }
+  ],
+  "payments": [
+    {
+      "id": "pay-sl-v4-n2k-base",
+      "review": "source_consistent"
+    },
+    {
+      "id": "pay-sl-v4-n2k-oeko-or-oer5",
+      "review": "source_consistent"
+    },
+    {
+      "id": "pay-sl-v4-n2k-oer4",
+      "review": "source_consistent"
+    }
+  ],
+  "classifications": [
+    {
+      "id": "cla-sl-v4-n2k-arable-option-capri",
+      "review": "source_and_taxonomy_consistent"
+    },
+    {
+      "id": "cla-sl-v4-n2k-grassland-duration-open-capri",
+      "review": "open_status_justified"
+    },
+    {
+      "id": "cla-sl-v4-n2k-arable-option-csp",
+      "review": "source_and_taxonomy_consistent"
+    },
+    {
+      "id": "cla-sl-v4-n2k-grassland-option-csp",
+      "review": "source_and_taxonomy_consistent"
+    },
+    {
+      "id": "cla-sl-v4-n2k-natura-area-option-jrc",
+      "review": "source_and_taxonomy_consistent"
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel-sl-v4-akul-n2k",
+      "review": "source_consistent"
+    },
+    {
+      "id": "rel-sl-v4-mblueh-n2k",
+      "review": "source_consistent"
+    },
+    {
+      "id": "rel-sl-v4-legu-n2k",
+      "review": "source_consistent"
+    },
+    {
+      "id": "rel-sl-v4-n2k-stob",
+      "review": "source_consistent"
+    },
+    {
+      "id": "rel-sl-v4-n2k-ebdg",
+      "review": "source_consistent"
+    },
+    {
+      "id": "rel-sl-v4-n2k-oeko",
+      "review": "source_consistent"
+    },
+    {
+      "id": "rel-sl-v4-n2k-oer1a-matrix",
+      "review": "source_consistent"
+    },
+    {
+      "id": "rel-sl-v4-n2k-oer1b-matrix",
+      "review": "source_consistent"
+    },
+    {
+      "id": "rel-sl-v4-n2k-oer1c-matrix",
+      "review": "source_consistent"
+    },
+    {
+      "id": "rel-sl-v4-n2k-oer1d-matrix",
+      "review": "source_consistent"
+    },
+    {
+      "id": "rel-sl-v4-n2k-oer2-matrix",
+      "review": "source_consistent"
+    },
+    {
+      "id": "rel-sl-v4-n2k-oer3-matrix",
+      "review": "source_consistent"
+    },
+    {
+      "id": "rel-sl-v4-n2k-oer4-matrix",
+      "review": "source_consistent"
+    },
+    {
+      "id": "rel-sl-v4-n2k-oer5-matrix",
+      "review": "source_consistent"
+    },
+    {
+      "id": "rel-sl-v4-n2k-oer6-matrix",
+      "review": "source_consistent"
+    },
+    {
+      "id": "rel-sl-v4-n2k-oer7-matrix",
+      "review": "source_consistent"
+    }
+  ],
+  "important_checks": [
+    "Natura 2000 und nationale Naturschutzgebiete sind alternative Gebietskulissen; Saarland und ordnungsrechtliche Beschraenkungen sind kumulative Bedingungen.",
+    "Acker und Gruenland sind Nutzungsalternativen. Der allgemeine Gruenlandbegriff begruendet keinen sicheren CAPRI-Dauergruenlandstatus; die offene Zuordnung ist angemessen.",
+    "Beispiele fuer Duenge-, Mahd- oder Beweidungsbeschraenkungen werden nicht als allgemein verbindliche Einzelverbote klassifiziert.",
+    "Arrondierung bleibt im selben Schlag; die hoeherwertige LRT-/Habitatflaeche bestimmt bei mehreren Typen die einschlaegigen Nutzungseinschraenkungen.",
+    "Pufferbreite = Habitatflaeche / Umfang * 3,33; Begrenzung durch die bezeichneten Natura-2000-Gebietsgrenzen und Verwendung der gepufferten Flaeche als Beihilfebasis bleiben erhalten.",
+    "Bagatellgrenze mindestens 150 EUR pro Jahr; spaetere Unterschreitung nach Bescheid unbeachtlich. Keine erfundene Flaechenmindestgroesse.",
+    "Jaehliche Gewaehrung ohne weitergehende Zweckbindungsfrist; keine mehrjaehrige freiwillige AUKM-Mindestbindung. Allgemeines Verbot vorzeitigen Beginns ausdruecklich nicht anwendbar.",
+    "Saetze 200/150/125 EUR je Hektar und Jahr sind Alternativen. 125 EUR mit OER4 erst ab entsprechender GAP-SP-Aenderung, deren Eintritt hier nicht belegt ist.",
+    "Oeko und OER5 jeweils 50 EUR/ha Abzug; OER4 75 EUR/ha. Bei Mehrfachkombinationen gemeinsame Abzugsregel und besondere Saetze beachten; keine automatische Addition der Zahlbetraege.",
+    "Art und Datum saemtlicher Bewirtschaftungsmassnahmen dokumentieren; Dokumentation auf Verlangen vorlegen. Antrag zum 15. Mai.",
+    "Auswahlverfahren ist eine Einrichtungsoption der Behoerde, kein Nachweis eines tatsaechlich eingerichteten Verfahrens."
+  ],
+  "limitations": [
+    "Gebietsspezifische Schutzgebietsverordnungen und Managementplaene wurden nicht geprueft.",
+    "Externe GAP-SP-Fassung, Inkrafttreten der OER4-Aenderung, Oekoregelungsbedingungen, Sanktionsleitfaden und externe IVKS-Regelungen sind durch diesen Quellenabgleich nicht bestaetigt.",
+    "Vollstaendige gemeinsame Bestimmungen bleiben Gegenstand von Paket 1.",
+    "Der gesonderte Regelbefund aus Paket 4 bleibt offen; Paket 5 hebt ihn nicht auf."
+  ],
+  "verification": {
+    "command": "python -m unittest discover -s tests -p test_sl_sepl_v4_423_427.py",
+    "tests": 27,
+    "result": "passed",
+    "qualification": "Gemeinsame Testsuite fuer 423/427; fachlicher Umfang dieses Protokolls ausschliesslich 427. Tests ersetzen den Quellenabgleich nicht."
+  },
+  "data_modified": false
+}

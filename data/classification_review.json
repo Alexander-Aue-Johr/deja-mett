@@ -1979,18 +1979,18 @@
       "pdf_reviewed_ranges": [
         [
           1,
-          8
+          17
         ],
         [
           74,
-          104
+          154
         ],
         [
-          125,
-          147
+          250,
+          255
         ]
       ],
-      "note": "Die ausdrücklich angegebenen physischen PDF-Seiten wurden im beschriebenen Umfang gelesen. Gelesene Bereiche umfassen Titel/Inhaltsübersicht, den allgemeinen Rahmen und die Abschnitte zu Streuobst, EBDG und Ökolandbau. Bildabsätze in den angegebenen Seitenbereichen wurden am unveränderten Original zusätzlich visuell geprüft; fehlende Textschichten werden nicht als vorhandene PDF-Textspannen ausgegeben. Die gemeinsamen AUKM-Regeln verwenden nur den jeweils einschlägigen Geltungsbereich. Nicht alle 255 Seiten des Gesamtplans sind inhaltlich erschlossen oder formalisiert. Zusätzlich visuell geprüfte physische Seiten: 1, 6, 7, 77, 78, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147. Erfassung durch KI; keine menschliche oder behördliche Freigabe."
+      "note": "Die ausdrücklich angegebenen physischen PDF-Seiten wurden im beschriebenen Umfang gelesen. Gelesene Bereiche umfassen Titel/Inhaltsübersicht, den allgemeinen Rahmen und die Abschnitte zu Streuobst, EBDG und Ökolandbau. Bildabsätze in den angegebenen Seitenbereichen wurden am unveränderten Original zusätzlich visuell geprüft; fehlende Textschichten werden nicht als vorhandene PDF-Textspannen ausgegeben. Die gemeinsamen AUKM-Regeln verwenden nur den jeweils einschlägigen Geltungsbereich. Nicht alle 255 Seiten des Gesamtplans sind inhaltlich erschlossen oder formalisiert. Zusätzlich visuell geprüfte physische Seiten: 1, 6, 7, 77, 78, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147. Erfassung durch KI; keine menschliche oder behördliche Freigabe. Ergänzung am 28.10.2026 ausschließlich anhand der exportierten Arbeitsfassung V4 (Änderungsstand 24.06.2026): Verfahren 421 S.105–112, 422 S.113–119, 423 S.120–124 und 427 S.148–154 vollständig textlich gelesen; gemeinsame Bestimmungen S.74–104, deren ausdrücklicher Verweis auf Kapitel 1.2 S.8–17 und Anlagenverweise/Übergang S.250–255 geprüft. Zusätzliche Layout-/Bildprüfung in diesem Durchgang: S.1, 8–17 (einschließlich aller Ortslisten), 77, 78, 108, 110, 117, 120, 148, 152, 250–255. Frühere Prüfbereiche bleiben erhalten und werden nicht als erneute vollständige Prüfung der Verfahren 424–426 ausgegeben. Angekündigte Anlagen und externe Regelwerke fehlen innerhalb dieser PDF; ihre Detailinhalte sind ungeprüft. Quellenkonflikte und Grenzen stehen im Saarland-V4-Prüfinventar und bei den betroffenen Daten. Keine vollständige Digitalisierung aller 255 Seiten und keine menschliche oder behördliche Freigabe."
     },
     {
       "document_id": "doc-sl-ebdg-2026",
@@ -5377,6 +5377,43 @@
       "secured": "CAPRI NUPC hat den expliziten Begriff nursery and permanent crops. Die gesicherten CSP-Zahlungsvarianten AL/GL/FH sind als ARAB/GRAS/HORT erfasst, jeweils ohne Zwang zum Vorhalten aller Nutzungen.",
       "dependency": "Konkrete Nutzungsart innerhalb der ÖL-DK-Variante oder belastbare Definition zur Abbildung der Sammelvariante auf CSP-Unterklassen.",
       "resolution": "Keine pauschale oder kumulative ORCH/VINE/OPRM-Zuordnung aus der Sammelzeile; Detailfrage neben den gesicherten Varianten offenhalten."
+    },
+    {
+      "id": "open-sl-v4-n2k-capri-gruenlanddauer",
+      "status": "mapping_open",
+      "scheme": "capri",
+      "measure_ids": [
+        "sl-2023-n2k-2026"
+      ],
+      "requirement_ids": [
+        "req-sl-v4-n2k-gegenstand-und-arrondierung"
+      ],
+      "source_refs": [
+        "a-sl-v4-4-2-7-2-1-p148",
+        "a-sl-v4-4-2-7-2-1-p149"
+      ],
+      "reason": "Allgemeines Grünland ist im SEPL belegt; seine pauschale Gleichsetzung mit CAPRI Permanent grassland wäre enger als die Quelle.",
+      "secured": "CSP GRAS und ARAB sowie der eigene Ackerfall in CAPRI sind quellengebunden erfasst.",
+      "dependency": "Belastbare Begriffs- oder Flächendefinition, die für den betroffenen N2k-Grünlandfall den Dauerstatus gegenüber vorübergehendem Grünland festlegt.",
+      "resolution": "Bei entsprechender Quelle die konkrete, passend begrenzte CAPRI-Zuordnung prüfen; keinen Dauerstatus aus Habitatbeispielen oder ähnlichen Kürzeln ableiten."
+    },
+    {
+      "id": "open-sl-v4-legu-capri-kulturabgrenzung",
+      "status": "source_missing",
+      "scheme": "capri",
+      "measure_ids": [
+        "sl-2023-legu-2026"
+      ],
+      "requirement_ids": [
+        "req-sl-v4-legu-grosskorn-und-gemenge"
+      ],
+      "source_refs": [
+        "a-sl-v4-4-2-3-6-1-2-p123"
+      ],
+      "reason": "Die ministerielle Liste der zulässigen großkörnigen Leguminosen liegt im SEPL nicht vor. CAPRI trennt Pulses (PULS) und Soya (SOYA); aus dem Sammelbegriff folgt keine einzige vollständige CAPRI-Erzeugnisklasse.",
+      "secured": "Ackerland sowie die verpflichtende Proteinfruchtpraxis R121 und Diversifizierung R14 sind unabhängig von einer artspezifischen CAPRI-Unterteilung erfasst.",
+      "dependency": "Zur maßgeblichen SEPL-Fassung passende Ministeriumsliste sowie bei einer konkreten Betriebszuordnung die tatsächlich gewählten Kulturen.",
+      "resolution": "Nach Vorlage nur die tatsächlich belegten Arten oder Wahloptionen passend zu den unveränderten CAPRI-Namensräumen zuordnen; keine PULS-/SOYA-Pflicht aller Teilnehmer."
     }
   ],
   "coverage_limits": [
@@ -5399,6 +5436,7 @@
     "Thüringen: vier Maßnahmen B, ST, R und U aus der Erstveröffentlichung 2023. Die Änderung 14.05.2024 und spätere Regelstände fehlen; insbesondere keine konsolidierte Auskunft zur Förderfähigkeit, Verpflichtungsdauer oder Antragstellung 2026. Historische Kopien 2008 und 2020 dienen dem Quellenbestand und erzeugen keine zusätzlichen Maßnahmen oder vermeintlich aktuelle Regeln.",
     "Zehn Quellenkopien wurden vom Nutzer bereitgestellt und mit den Prüfsummen des Archivinhalts eingebunden. Eine Bereitstellung ist kein Nachweis eines eigenen Online-Downloads. Dokumentierte Lektürebereiche und strukturierte Teilerfassung sind voneinander zu unterscheiden; keine menschliche oder behördliche Freigabe.",
     "NAU/BAU 2010: historische Lesefassung geändert 02.12.2010. Die externe Jahreskombinationstabelle nach Nr. 5.10 bleibt fehlend. Erforderliche Genehmigungen (etwa der EU-Vorbehalt bei W3/W4) sind als Bedingungen erfasst; ihre Erteilung ist nicht belegt.",
-    "NiB-AUM01.03.2021: Dokumentinventar BV/AL/BS/GL/BB/NG vollständig im vereinbarten Umfang integriert. Individuelle Pläne, Bescheide, konkrete jährliche Gebietskarten und Jahresfestlegungen werden nicht erfunden. Die dokumentübergreifende Gesamtprüfung bleibt ein gesonderter Arbeitsschritt. Keine menschliche Freigabe."
+    "NiB-AUM01.03.2021: Dokumentinventar BV/AL/BS/GL/BB/NG vollständig im vereinbarten Umfang integriert. Individuelle Pläne, Bescheide, konkrete jährliche Gebietskarten und Jahresfestlegungen werden nicht erfunden. Die dokumentübergreifende Gesamtprüfung bleibt ein gesonderter Arbeitsschritt. Keine menschliche Freigabe.",
+    "Saarland SEPL V4, Ergänzung 28.10.2026: genau die vier Verfahren 421/422/423/427, mit gemeinsamen Bestimmungen und tatsächlichen Varianten innerhalb ihrer Datensätze. Offen bleiben insbesondere 5 m/3 m Offenbereich und Lichtacker-Saatstärke (421), ÖR2-Text/Matrix-Widerspruch (422), verbindliche externe Arten-/GAK-/ÖR2-Unterlagen, Natura-2000-Gebietspläne sowie der Eintritt der GAP-SP-Änderung für den 125-EUR-Satz (427). Die in Kapitel 8 angekündigten Anlagen sind nicht Bestandteil der bereitgestellten 255-seitigen Datei. Keine Vollständigkeitsbehauptung aus bestandenen Tests."
   ]
 }

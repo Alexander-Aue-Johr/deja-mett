@@ -252663,6 +252663,844 @@
         "conditional": true
       },
       "rationale": "Die Prioritätsrangfolge nennt Schweine, Geflügel und Schafe ausdrücklich. Nur Reihung von Anträgen; keine allgemeine Haltungspflicht oder Auflösung von Geflügel in einzelne Haltungszweige. Taxonomiebeleg: capri:regio_row:SHEP (Sheep total); data/taxonomies.json#/schemes/capri/nodes/49)."
+    },
+    {
+      "id": "cla-sl-v4-akul-arable-capri",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "sl-2023-akul-2026"
+      ],
+      "requirement_id": "req-sl-v4-akul-acker-vorjahr",
+      "fact_id": "fact-sl-v4-akul-acker-vorjahr",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-v4-4-2-1-4-3-p106"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "condition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "SEPL 4.2.1.4.3 verlangt die im Vorjahr als Ackerland genutzte und codierte Fläche. ARAB beschreibt diese ausdrücklich belegte Ausgangs- und Förderflächenvoraussetzung; keine produktive Nutzung oder Umwandlung in Dauergrünland wird daraus abgeleitet."
+      },
+      "rationale": "SEPL 4.2.1.4.3 verlangt die im Vorjahr als Ackerland genutzte und codierte Fläche. ARAB beschreibt diese ausdrücklich belegte Ausgangs- und Förderflächenvoraussetzung; keine produktive Nutzung oder Umwandlung in Dauergrünland wird daraus abgeleitet."
+    },
+    {
+      "id": "cla-sl-v4-akul-arable-csp",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "sl-2023-akul-2026"
+      ],
+      "requirement_id": "req-sl-v4-akul-acker-vorjahr",
+      "fact_id": "fact-sl-v4-akul-acker-vorjahr",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-v4-4-2-1-4-3-p106"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "condition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "SEPL 4.2.1.4.3 verlangt die im Vorjahr als Ackerland genutzte und codierte Fläche. ARAB beschreibt diese ausdrücklich belegte Ausgangs- und Förderflächenvoraussetzung; keine produktive Nutzung oder Umwandlung in Dauergrünland wird daraus abgeleitet."
+      },
+      "rationale": "SEPL 4.2.1.4.3 verlangt die im Vorjahr als Ackerland genutzte und codierte Fläche. ARAB beschreibt diese ausdrücklich belegte Ausgangs- und Förderflächenvoraussetzung; keine produktive Nutzung oder Umwandlung in Dauergrünland wird daraus abgeleitet."
+    },
+    {
+      "id": "cla-sl-v4-akul-flower-strips-jrc",
+      "scheme": "jrc",
+      "class_id": "jrc:L211",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "sl-2023-akul-2026"
+      ],
+      "requirement_id": "req-sl-v4-akul-pflichtbestandteile",
+      "fact_id": "fact-sl-v4-akul-blueh-saat",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-v4-4-2-1-6-1-1-p108",
+        "a-sl-v4-4-2-1-6-1-3-p108",
+        "a-sl-v4-4-2-1-6-1-3-p109"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "obligation",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "SEPL 4.2.1.6.1.1 verlangt zwei mehrjährige Blühstreifen; 4.2.1.6.1.3 untersagt die Nutzung des Aufwuchses. Das erfüllt L211: gezielt angesäte nichtproduktive Blühvegetation für Biodiversität. Rotklee und Sonnenblumen begründen keine zusätzlichen Erzeugnis- oder Futterklassen."
+    },
+    {
+      "id": "cla-sl-v4-akul-optional-grass-strip-jrc",
+      "scheme": "jrc",
+      "class_id": "jrc:L21X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "sl-2023-akul-2026"
+      ],
+      "requirement_id": "req-sl-v4-akul-vegetationstypen-details",
+      "fact_id": "fact-sl-v4-akul-grasschutz-anlage",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-v4-4-2-1-6-1-4-p109",
+        "a-sl-v4-4-2-1-6-1-4-p110",
+        "a-sl-v4-4-2-1-6-1-2-p108",
+        "a-sl-v4-4-2-1-6-1-3-p108",
+        "a-sl-v4-4-2-1-6-1-3-p109"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "option",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "alternative",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "qualification": "Der grasbetonte Schutzstreifen wird nur bei Wahl dieses optionalen Vegetationstyps mehrjährig angelegt. L21X erfasst diese angesäte nichtproduktive Vegetation; es handelt sich weder um eine allgemeine Pflicht zu Grasstreifen noch um Dauergrünland oder Futterproduktion."
+      },
+      "rationale": "Der grasbetonte Schutzstreifen wird nur bei Wahl dieses optionalen Vegetationstyps mehrjährig angelegt. L21X erfasst diese angesäte nichtproduktive Vegetation; es handelt sich weder um eine allgemeine Pflicht zu Grasstreifen noch um Dauergrünland oder Futterproduktion."
+    },
+    {
+      "id": "cla-sl-v4-akul-fertiliser-ban-jrc",
+      "scheme": "jrc",
+      "class_id": "jrc:F11X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "sl-2023-akul-2026"
+      ],
+      "requirement_id": "req-sl-v4-akul-allgemeine-bewirtschaftung",
+      "fact_id": "fact-sl-v4-akul-duengeverbot",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-v4-4-2-1-6-1-3-p108",
+        "a-sl-v4-4-2-1-6-1-3-p109"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "qualification": "SEPL 4.2.1.6.1.3 verbietet Düngung auf der gesamten geförderten Fläche; auch eine Nutzung des Aufwuchses ist untersagt. F11X erfasst das vollständige Düngeverbot im von seiner Definition gedeckten Bereich. Die JRC-Definition verweist Gewässerrandpuffer und bloße Teilflächenregeln in andere Klassen. Diese Aussage ist daher eine taxonomische Teilklassifikation für reguläre Verpflichtungsflächen außerhalb dieser Sonderkontexte. Das Quellenverbot bleibt unverändert auf allen Förderflächen gültig; die Taxonomiegrenze ist keine zusätzliche Förderbedingung."
+      },
+      "rationale": "SEPL 4.2.1.6.1.3 verbietet Düngung auf der gesamten geförderten Fläche; auch eine Nutzung des Aufwuchses ist untersagt. F11X erfasst das vollständige Düngeverbot im von seiner Definition gedeckten Bereich. Die JRC-Definition verweist Gewässerrandpuffer und bloße Teilflächenregeln in andere Klassen. Diese Aussage ist daher eine taxonomische Teilklassifikation für reguläre Verpflichtungsflächen außerhalb dieser Sonderkontexte. Das Quellenverbot bleibt unverändert auf allen Förderflächen gültig; die Taxonomiegrenze ist keine zusätzliche Förderbedingung."
+    },
+    {
+      "id": "cla-sl-v4-akul-synthetic-pesticides-jrc",
+      "scheme": "jrc",
+      "class_id": "jrc:P2X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "sl-2023-akul-2026"
+      ],
+      "requirement_id": "req-sl-v4-akul-allgemeine-bewirtschaftung",
+      "fact_id": "fact-sl-v4-akul-psmverbot",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-v4-4-2-1-6-1-3-p108",
+        "a-sl-v4-4-2-1-6-1-3-p109"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "qualification": "SEPL 4.2.1.6.1.3 verbietet chemisch-synthetischen Pflanzenschutz. P2X erfasst diesen Teilverzicht; ein Totalverbot sämtlicher Pflanzenschutzmittel wird nicht behauptet. P2X nimmt Pufferstreifen aus: die Zuordnung ist auf den taxonomisch erfassten regulären Flächenkontext begrenzt. Das SEPL-Verbot wird dadurch weder räumlich eingeschränkt noch um eine Fördervoraussetzung ergänzt; eine konkrete Pufferstreifenlage ist nicht belegt."
+      },
+      "rationale": "SEPL 4.2.1.6.1.3 verbietet chemisch-synthetischen Pflanzenschutz. P2X erfasst diesen Teilverzicht; ein Totalverbot sämtlicher Pflanzenschutzmittel wird nicht behauptet. P2X nimmt Pufferstreifen aus: die Zuordnung ist auf den taxonomisch erfassten regulären Flächenkontext begrenzt. Das SEPL-Verbot wird dadurch weder räumlich eingeschränkt noch um eine Fördervoraussetzung ergänzt; eine konkrete Pufferstreifenlage ist nicht belegt."
+    },
+    {
+      "id": "cla-sl-v4-akul-flower-strip-tillage-jrc",
+      "scheme": "jrc",
+      "class_id": "jrc:S13",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "sl-2023-akul-2026"
+      ],
+      "requirement_id": "req-sl-v4-akul-pflichtbestandteile",
+      "fact_id": "fact-sl-v4-akul-blueh-wendeverbot",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-v4-4-2-1-6-1-1-p108"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-sl-v4-akul-blueh-neuansaat-ausnahme",
+          "branch": "body",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "qualification": "Das Verbot wendender Bodenbearbeitung betrifft die zwei verpflichtenden Blühstreifen. Eine genehmigte Neuansaat bleibt als gebundene Ausnahme erhalten. S13 erfasst diese Bearbeitungsbeschränkung; sie gilt nicht pauschal für Lichtacker oder sämtliche Vegetationstypen und ist keine Behauptung einer Direktsaat nach S12."
+      },
+      "rationale": "Das Verbot wendender Bodenbearbeitung betrifft die zwei verpflichtenden Blühstreifen. Eine genehmigte Neuansaat bleibt als gebundene Ausnahme erhalten. S13 erfasst diese Bearbeitungsbeschränkung; sie gilt nicht pauschal für Lichtacker oder sämtliche Vegetationstypen und ist keine Behauptung einer Direktsaat nach S12."
+    },
+    {
+      "id": "cla-sl-v4-akul-invasive-control-jrc",
+      "scheme": "jrc",
+      "class_id": "jrc:Z13",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "sl-2023-akul-2026"
+      ],
+      "requirement_id": "req-sl-v4-akul-allgemeine-bewirtschaftung",
+      "fact_id": "fact-sl-v4-akul-invasive-beseitigen",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-v4-4-2-1-6-1-3-p108",
+        "a-sl-v4-4-2-1-6-1-3-p109"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "qualification": "SEPL 4.2.1.6.1.3 verpflichtet bei Auftreten invasiver Arten zur unverzüglichen mechanischen Beseitigung. Z13 klassifiziert nur diesen invasiven Teil des gemeinsamen Quellfakts. Die gesonderte Alternative Jakobskreuzkraut wird dadurch nicht als invasive Art eingestuft."
+      },
+      "rationale": "SEPL 4.2.1.6.1.3 verpflichtet bei Auftreten invasiver Arten zur unverzüglichen mechanischen Beseitigung. Z13 klassifiziert nur diesen invasiven Teil des gemeinsamen Quellfakts. Die gesonderte Alternative Jakobskreuzkraut wird dadurch nicht als invasive Art eingestuft."
+    },
+    {
+      "id": "cla-sl-v4-mblueh-arable-capri",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "sl-2023-mblueh-2026"
+      ],
+      "requirement_id": "req-sl-v4-mblueh-flaecheneignung-ausschluesse",
+      "fact_id": "fact-sl-v4-mblueh-ackerland",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-v4-4-2-2-4-1-p114",
+        "a-sl-v4-4-2-2-4-1-p115"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "condition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "SEPL 4.2.2.4.1 benennt Ackerland als förderfähigen Flächentyp. ARAB beschreibt diese Flächenvoraussetzung; eine produktive Blumenkultur wird nicht unterstellt."
+    },
+    {
+      "id": "cla-sl-v4-mblueh-arable-csp",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "sl-2023-mblueh-2026"
+      ],
+      "requirement_id": "req-sl-v4-mblueh-flaecheneignung-ausschluesse",
+      "fact_id": "fact-sl-v4-mblueh-ackerland",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-v4-4-2-2-4-1-p114",
+        "a-sl-v4-4-2-2-4-1-p115"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "condition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "SEPL 4.2.2.4.1 benennt Ackerland als förderfähigen Flächentyp. ARAB beschreibt diese Flächenvoraussetzung; eine produktive Blumenkultur wird nicht unterstellt."
+    },
+    {
+      "id": "cla-sl-v4-mblueh-flower-areas-jrc",
+      "scheme": "jrc",
+      "class_id": "jrc:L211",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "sl-2023-mblueh-2026"
+      ],
+      "requirement_id": "req-sl-v4-mblueh-gegenstand",
+      "fact_id": "fact-sl-v4-mblueh-anlage-erhalt",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-v4-4-2-2-2-1-p113",
+        "a-sl-v4-4-2-2-6-1-2-p117",
+        "a-sl-v4-4-2-2-6-1-6-p117"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "obligation",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "SEPL 4.2.2.2.1 verlangt die Anlage, Pflege und Unterhaltung mehrjähriger Blühflächen; 4.2.2.6.1.2 bindet sie an Saatmischungen und 4.2.2.6.1.6 untersagt die Aufwuchsnutzung. Das entspricht L211: angesäte nichtproduktive Blühvegetation für Biodiversität."
+    },
+    {
+      "id": "cla-sl-v4-mblueh-nitrogen-fertiliser-ban-jrc",
+      "scheme": "jrc",
+      "class_id": "jrc:F1X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "sl-2023-mblueh-2026"
+      ],
+      "requirement_id": "req-sl-v4-mblueh-stoffverbote",
+      "fact_id": "fact-sl-v4-mblueh-stickstoffverbot",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-v4-4-2-2-6-1-3-p117"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "qualification": "SEPL 4.2.2.6.1.3 verbietet ausdrücklich stickstoffhaltige Düngemittel für die Verpflichtungsdauer. F1X erfasst diese Stoffbeschränkung; weder F11X (alle Dünger) noch F13 (bloße Zeitbeschränkung) beschreibt sie genauer. F1X nimmt Pufferstreifen aus: die Zuordnung ist eine taxonomische Teilklassifikation regulärer Förderflächen außerhalb dieser Sonderkontexte. Das SEPL-Verbot selbst gilt unverändert auf sämtlichen Förderflächen; keine neue Förderbedingung oder konkrete Gewässerlage wird behauptet."
+      },
+      "rationale": "SEPL 4.2.2.6.1.3 verbietet ausdrücklich stickstoffhaltige Düngemittel für die Verpflichtungsdauer. F1X erfasst diese Stoffbeschränkung; weder F11X (alle Dünger) noch F13 (bloße Zeitbeschränkung) beschreibt sie genauer. F1X nimmt Pufferstreifen aus: die Zuordnung ist eine taxonomische Teilklassifikation regulärer Förderflächen außerhalb dieser Sonderkontexte. Das SEPL-Verbot selbst gilt unverändert auf sämtlichen Förderflächen; keine neue Förderbedingung oder konkrete Gewässerlage wird behauptet."
+    },
+    {
+      "id": "cla-sl-v4-mblueh-pesticide-ban-jrc",
+      "scheme": "jrc",
+      "class_id": "jrc:P21X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "sl-2023-mblueh-2026"
+      ],
+      "requirement_id": "req-sl-v4-mblueh-stoffverbote",
+      "fact_id": "fact-sl-v4-mblueh-psmverbot",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-v4-4-2-2-6-1-3-p117"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "qualification": "SEPL 4.2.2.6.1.3 verbietet sämtliche Pflanzenschutzmittel über die Verpflichtungsdauer. P21X erfasst diesen ganzflächigen und ganzzeitigen Verzicht im regulären Verpflichtungsflächenkontext; für Gewässerrandpuffer oder bloße Landschaftsteilflächen verlangt die JRC-Definition andere Klassen. Diese Taxonomiegrenze ist keine Förderbedingung und begrenzt das Quellenverbot nicht. Eine Zustimmung zu Gegenmaßnahmen wird nicht als automatische Ausnahme vom Pflanzenschutzmittelverbot ausgelegt."
+      },
+      "rationale": "SEPL 4.2.2.6.1.3 verbietet sämtliche Pflanzenschutzmittel über die Verpflichtungsdauer. P21X erfasst diesen ganzflächigen und ganzzeitigen Verzicht im regulären Verpflichtungsflächenkontext; für Gewässerrandpuffer oder bloße Landschaftsteilflächen verlangt die JRC-Definition andere Klassen. Diese Taxonomiegrenze ist keine Förderbedingung und begrenzt das Quellenverbot nicht. Eine Zustimmung zu Gegenmaßnahmen wird nicht als automatische Ausnahme vom Pflanzenschutzmittelverbot ausgelegt."
+    },
+    {
+      "id": "cla-sl-v4-mblueh-invasive-control-jrc",
+      "scheme": "jrc",
+      "class_id": "jrc:Z13",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "sl-2023-mblueh-2026"
+      ],
+      "requirement_id": "req-sl-v4-mblueh-problemarten",
+      "fact_id": "fact-sl-v4-mblueh-invasive-beseitigen",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-v4-4-2-2-6-1-8-p117"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "qualification": "SEPL 4.2.2.6.1.8 verlangt bei Auftreten invasiver Arten deren unverzügliche nichtchemische Beseitigung. Z13 klassifiziert nur diesen Teil; Jakobskreuzkraut ist eine gesonderte Quellalternative und wird nicht pauschal als invasiv eingestuft. Nichtchemisch ist hier nicht auf ausschließlich mechanisch verengt."
+      },
+      "rationale": "SEPL 4.2.2.6.1.8 verlangt bei Auftreten invasiver Arten deren unverzügliche nichtchemische Beseitigung. Z13 klassifiziert nur diesen Teil; Jakobskreuzkraut ist eine gesonderte Quellalternative und wird nicht pauschal als invasiv eingestuft. Nichtchemisch ist hier nicht auf ausschließlich mechanisch verengt."
+    },
+    {
+      "id": "cla-sl-v4-legu-arable-capri",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "sl-2023-legu-2026"
+      ],
+      "requirement_id": "req-sl-v4-legu-gegenstand",
+      "fact_id": "fact-sl-v4-legu-ackerland",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-v4-4-2-3-2-1-p120"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "definition",
+        "scope": "branch",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "SEPL 4.2.3.2.1 benennt die gesamte Ackerfläche des Betriebs als Gegenstand. ARAB bezeichnet den Ackerzweig; aus Getreidehöchstanteilen oder dem generischen Begriff großkörnige Leguminosen werden keine einzelnen Erzeugnisarten abgeleitet."
+    },
+    {
+      "id": "cla-sl-v4-legu-arable-csp",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "sl-2023-legu-2026"
+      ],
+      "requirement_id": "req-sl-v4-legu-gegenstand",
+      "fact_id": "fact-sl-v4-legu-ackerland",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-v4-4-2-3-2-1-p120"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "definition",
+        "scope": "branch",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "SEPL 4.2.3.2.1 benennt die gesamte Ackerfläche des Betriebs als Gegenstand. ARAB bezeichnet den Ackerzweig; aus Getreidehöchstanteilen oder dem generischen Begriff großkörnige Leguminosen werden keine einzelnen Erzeugnisarten abgeleitet."
+    },
+    {
+      "id": "cla-sl-v4-legu-crop-diversification-jrc",
+      "scheme": "jrc",
+      "class_id": "jrc:R14",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "sl-2023-legu-2026"
+      ],
+      "requirement_id": "req-sl-v4-legu-kulturen-und-laufzeit",
+      "fact_id": "fact-sl-v4-legu-hauptfruchtanzahl",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-v4-4-2-3-6-1-1-p122",
+        "a-sl-v4-4-2-3-6-1-1-p123"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "branch",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "SEPL 4.2.3.6.1.1 verlangt jährlich mindestens fünf Hauptfruchtarten auf der betrieblichen Ackerfläche. R14 definiert verschiedene Hauptkulturen in demselben Jahr und Betrieb. Die Regel ist keine nachgewiesene zeitliche Fruchtfolgesequenz auf derselben Parzelle und erhält deshalb keinen R11-Code."
+    },
+    {
+      "id": "cla-sl-v4-legu-protein-crops-jrc",
+      "scheme": "jrc",
+      "class_id": "jrc:R121",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "sl-2023-legu-2026"
+      ],
+      "requirement_id": "req-sl-v4-legu-grosskorn-und-gemenge",
+      "fact_id": "fact-sl-v4-legu-grosskornanteil",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-v4-4-2-3-6-1-2-p123"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "branch",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "SEPL 4.2.3.6.1.2 verpflichtet zum Anbau großkörniger Leguminosen einschließlich zulässiger Gemenge auf mindestens zehn Prozent der Ackerfläche. R121 beschreibt verpflichtende stickstofffixierende oder Proteinfrüchte. Eine bestimmte Art wird nicht erfunden; Anteil und Gemengebedingungen bleiben in ihren eigenen Fakten."
+    },
+    {
+      "id": "cla-sl-v4-legu-mixture-option-jrc",
+      "scheme": "jrc",
+      "class_id": "jrc:R15",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "sl-2023-legu-2026"
+      ],
+      "requirement_id": "req-sl-v4-legu-grosskorn-und-gemenge",
+      "fact_id": "fact-sl-v4-legu-gemengeoption",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-v4-4-2-3-6-1-2-p123"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-sl-v4-legu-gemenge-bedingungen",
+          "branch": "condition",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "permission",
+        "scope": "option",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "alternative",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "qualification": "SEPL 4.2.3.6.1.2 lässt Gemenge mit großkörnigen Leguminosen als Erfüllungsform zu. R15 erfasst diesen gleichzeitigen Mischanbau auf derselben Fläche. Die Gemengeoption ist keine Pflicht aller Teilnehmer; Mindestanteil und Dokumentationspflicht bleiben notwendige Bedingungen der gewählten Option."
+      },
+      "rationale": "SEPL 4.2.3.6.1.2 lässt Gemenge mit großkörnigen Leguminosen als Erfüllungsform zu. R15 erfasst diesen gleichzeitigen Mischanbau auf derselben Fläche. Die Gemengeoption ist keine Pflicht aller Teilnehmer; Mindestanteil und Dokumentationspflicht bleiben notwendige Bedingungen der gewählten Option."
+    },
+    {
+      "id": "cla-sl-v4-n2k-arable-option-capri",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "sl-2023-n2k-2026"
+      ],
+      "requirement_id": "req-sl-v4-n2k-gegenstand-und-arrondierung",
+      "fact_id": "fact-sl-v4-n2k-nutzungsarten",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-v4-4-2-7-2-1-p148",
+        "a-sl-v4-4-2-7-2-1-p149"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "definition",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "alternative",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "qualification": "SEPL 4.2.7.2.1 nennt Ackerflächen neben Grünland. ARAB erfasst ausschließlich den Ackerfall als förderfähige Nutzungsalternative; kein Betrieb muss beide Nutzungsarten gleichzeitig aufweisen."
+      },
+      "rationale": "SEPL 4.2.7.2.1 nennt Ackerflächen neben Grünland. ARAB erfasst ausschließlich den Ackerfall als förderfähige Nutzungsalternative; kein Betrieb muss beide Nutzungsarten gleichzeitig aufweisen."
+    },
+    {
+      "id": "cla-sl-v4-n2k-grassland-duration-open-capri",
+      "scheme": "capri",
+      "class_id": null,
+      "relation": "category_assignment",
+      "measure_ids": [
+        "sl-2023-n2k-2026"
+      ],
+      "requirement_id": "req-sl-v4-n2k-gegenstand-und-arrondierung",
+      "fact_id": "fact-sl-v4-n2k-nutzungsarten",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-v4-4-2-7-2-1-p148",
+        "a-sl-v4-4-2-7-2-1-p149"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "definition",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "open",
+        "applicability": "conditional",
+        "position": "alternative",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "open",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "qualification": "SEPL 4.2.7.2.1 nennt lediglich Grünland. CAPRI regio_row:GRAS bedeutet ausdrücklich Permanent grassland; der alternative GRAS-Aggregatcode verweist mit already defined auf die vorherige Definition. Der allgemeine Quellenbegriff belegt keinen Dauergrünlandstatus für sämtliche förderfähigen Grünlandflächen. Daher keine positive CAPRI-GRAS-Zuordnung; die breitere CSP-Klasse GRAS bleibt separat belegt.",
+        "mention": "Grünland ohne ausdrücklichen Dauerstatus"
+      },
+      "rationale": "SEPL 4.2.7.2.1 nennt lediglich Grünland. CAPRI regio_row:GRAS bedeutet ausdrücklich Permanent grassland; der alternative GRAS-Aggregatcode verweist mit already defined auf die vorherige Definition. Der allgemeine Quellenbegriff belegt keinen Dauergrünlandstatus für sämtliche förderfähigen Grünlandflächen. Daher keine positive CAPRI-GRAS-Zuordnung; die breitere CSP-Klasse GRAS bleibt separat belegt."
+    },
+    {
+      "id": "cla-sl-v4-n2k-arable-option-csp",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "sl-2023-n2k-2026"
+      ],
+      "requirement_id": "req-sl-v4-n2k-gegenstand-und-arrondierung",
+      "fact_id": "fact-sl-v4-n2k-nutzungsarten",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-v4-4-2-7-2-1-p148",
+        "a-sl-v4-4-2-7-2-1-p149"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "definition",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "alternative",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "qualification": "SEPL 4.2.7.2.1 nennt Ackerflächen als förderfähige Nutzungsalternative. Die CSP-Definition passt zum ausdrücklich bezeichneten Flächentyp. Die Quelle verlangt nicht beide Nutzungsarten gleichzeitig; sie legt damit auch keine konkrete Tierhaltung oder Bewirtschaftungspraktik fest."
+      },
+      "rationale": "SEPL 4.2.7.2.1 nennt Ackerflächen als förderfähige Nutzungsalternative. Die CSP-Definition passt zum ausdrücklich bezeichneten Flächentyp. Die Quelle verlangt nicht beide Nutzungsarten gleichzeitig; sie legt damit auch keine konkrete Tierhaltung oder Bewirtschaftungspraktik fest."
+    },
+    {
+      "id": "cla-sl-v4-n2k-grassland-option-csp",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "sl-2023-n2k-2026"
+      ],
+      "requirement_id": "req-sl-v4-n2k-gegenstand-und-arrondierung",
+      "fact_id": "fact-sl-v4-n2k-nutzungsarten",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-v4-4-2-7-2-1-p148",
+        "a-sl-v4-4-2-7-2-1-p149"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "definition",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "alternative",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "qualification": "SEPL 4.2.7.2.1 nennt Grünland als förderfähige Nutzungsalternative. Die CSP-Definition passt zum ausdrücklich bezeichneten Flächentyp. Die Quelle verlangt nicht beide Nutzungsarten gleichzeitig; sie legt damit auch keine konkrete Tierhaltung oder Bewirtschaftungspraktik fest."
+      },
+      "rationale": "SEPL 4.2.7.2.1 nennt Grünland als förderfähige Nutzungsalternative. Die CSP-Definition passt zum ausdrücklich bezeichneten Flächentyp. Die Quelle verlangt nicht beide Nutzungsarten gleichzeitig; sie legt damit auch keine konkrete Tierhaltung oder Bewirtschaftungspraktik fest."
+    },
+    {
+      "id": "cla-sl-v4-n2k-natura-area-option-jrc",
+      "scheme": "jrc",
+      "class_id": "jrc:Z17",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "sl-2023-n2k-2026"
+      ],
+      "requirement_id": "req-sl-v4-n2k-kulisse-und-puffer",
+      "fact_id": "fact-sl-v4-n2k-schutzgebietskulisse",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-sl-v4-4-2-7-4-1-p151"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-sl-v4-n2k-kulisse-und-beschraenkung",
+          "branch": "body",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "condition",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "alternative",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "qualification": "SEPL 4.2.7.4.1 lässt eine Fläche in einem saarländischen Natura-2000-Gebiet oder einem nationalen Naturschutzgebiet mit den genannten Beschränkungen zu. Z17 erfasst nur die Natura-2000-Alternative. Nationale Naturschutzgebiete, Trittsteine und Kohärenzgebiete werden dadurch nicht zu Natura-2000-Gebieten. Beispielhafte Dünge-, Mahd- oder Beweidungsbeschränkungen werden nicht als allgemein geltende Einzelpraktiken klassifiziert."
+      },
+      "rationale": "SEPL 4.2.7.4.1 lässt eine Fläche in einem saarländischen Natura-2000-Gebiet oder einem nationalen Naturschutzgebiet mit den genannten Beschränkungen zu. Z17 erfasst nur die Natura-2000-Alternative. Nationale Naturschutzgebiete, Trittsteine und Kohärenzgebiete werden dadurch nicht zu Natura-2000-Gebieten. Beispielhafte Dünge-, Mahd- oder Beweidungsbeschränkungen werden nicht als allgemein geltende Einzelpraktiken klassifiziert."
     }
   ],
   "reviewed_fact_bundles": [

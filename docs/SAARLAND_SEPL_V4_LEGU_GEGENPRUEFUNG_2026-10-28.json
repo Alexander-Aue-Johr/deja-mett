@@ -1,0 +1,460 @@
+{
+  "review_date": "2026-10-28",
+  "scope": "Paket 4: Saarland SEPL 4.0, Verfahren 423, grosskoernige Leguminosen",
+  "source": {
+    "path": "sources/pdf/doc-sl-sepl-2023-2027-v4.pdf",
+    "sha256": "c9047ee4d98cd44fe74a3ced3562122b129ff1661f54b103c63bc54e8a1d18fe",
+    "pages_reviewed": [
+      76,
+      77,
+      78,
+      80,
+      81,
+      120,
+      121,
+      122,
+      123,
+      124
+    ],
+    "matrix_pages_visually_reviewed": [
+      77,
+      78
+    ]
+  },
+  "requirements_snapshot_sha256": "b5eec47d5535b6e0914999d20e8bc08045a352e056d1a1e43531f5a2bac54472",
+  "method": "Eigenstaendiger Abgleich mit dem vollstaendigen Abschnitt 423 und den einschlaegigen allgemeinen Bestimmungen; visuelle Kontrolle der Kombinationsmatrizen und Abgleich der verwendeten Taxonomiedefinitionen.",
+  "counts": {
+    "direct_requirements": 27,
+    "facts": 41,
+    "rules": 7,
+    "rules_with_finding": 1,
+    "payments": 1,
+    "classification_assertions": 5,
+    "relations": 16
+  },
+  "finding": {
+    "rule_id": "rule-sl-v4-legu-beginn-ausnahme",
+    "source_page": 121,
+    "problem": "Die Ausnahme vom Verbot des Beginns vor Antragstellung verwendet die Befugnis der Behoerde zur Genehmigung als Bedingung. Die Befugnis allein belegt keine erteilte Genehmigung.",
+    "counterexample": {
+      "only_true_fact": "fact-sl-v4-legu-fruehbeginn-behoerde",
+      "exception_evaluates_to": true,
+      "actual_authorization_demonstrated": false
+    },
+    "recommendation": "Eine tatsaechlich erteilte Genehmigung als eigene Voraussetzung der Einzelfallausnahme modellieren. Die blosse Genehmigungsbefugnis weiterhin als Quelleninformation erhalten. Die allgemeine Ausnahme fuer die genannten Jahre mit fristgerechtem Antrag beibehalten.",
+    "test_issue": "tests/test_sl_sepl_v4_423_427.py:165 bestaetigt derzeit die unzureichende Ausnahmebedingung; kuenftig Befugnis allein und tatsaechlich erteilte Genehmigung getrennt pruefen.",
+    "resolution": {
+      "status": "corrected",
+      "date": "2026-10-28",
+      "condition_fact_id": "fact-sl-v4-legu-fruehbeginn-zulassung-erteilt",
+      "description": "Separate condition for an effective authorization covering the project and its early start; authority discretion alone no longer satisfies the exception. The PDF does not establish any particular authorization.",
+      "regression_cases": [
+        "no exception facts: false",
+        "authority discretion alone: false",
+        "effective applicable authorization: true",
+        "listed year and timely application: true",
+        "only one general prerequisite: false"
+      ]
+    }
+  },
+  "requirements": [
+    {
+      "id": "req-sl-v4-legu-zweck",
+      "text_review": "source_consistent",
+      "facts": [],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-legu-gegenstand",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-legu-kulturvielfalt",
+          "review": "source_consistent_as_standalone_assertion"
+        },
+        {
+          "id": "fact-sl-v4-legu-ackerland",
+          "review": "source_consistent_as_standalone_assertion"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-legu-gak-verweis",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-legu-gak",
+          "review": "source_consistent_as_standalone_assertion"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-legu-abgrenzung",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-legu-oer2-topup",
+          "review": "source_consistent_as_standalone_assertion"
+        },
+        {
+          "id": "fact-sl-v4-legu-oeko-ohne-abzug",
+          "review": "source_consistent_as_standalone_assertion"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-legu-empfaenger",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-legu-betriebssitz",
+          "review": "source_consistent_as_standalone_assertion"
+        },
+        {
+          "id": "fact-sl-v4-legu-selbstbewirtschaftung",
+          "review": "source_consistent_as_standalone_assertion"
+        },
+        {
+          "id": "fact-sl-v4-legu-empfaengergruppen",
+          "review": "source_consistent_as_standalone_assertion"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-legu-flaechen",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-legu-flaechenlaender",
+          "review": "source_consistent_as_standalone_assertion"
+        },
+        {
+          "id": "fact-sl-v4-legu-ackerdefinition",
+          "review": "source_consistent_as_standalone_assertion"
+        },
+        {
+          "id": "fact-sl-v4-legu-ausgleichsausschluss",
+          "review": "source_consistent_as_standalone_assertion"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-legu-bagatelle",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-legu-bagatelle",
+          "review": "source_consistent_as_standalone_assertion"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-legu-oer2-bedingungen",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-legu-oer2-immer",
+          "review": "source_consistent_as_standalone_assertion"
+        },
+        {
+          "id": "fact-sl-v4-legu-ohne-oer2",
+          "review": "source_consistent_as_standalone_assertion"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-legu-beginn",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-legu-beginn-vor-antrag",
+          "review": "source_consistent_as_standalone_assertion"
+        },
+        {
+          "id": "fact-sl-v4-legu-fruehbeginn-jahre",
+          "review": "source_consistent_as_standalone_assertion"
+        },
+        {
+          "id": "fact-sl-v4-legu-fruehbeginn-datum",
+          "review": "source_consistent_as_standalone_assertion"
+        },
+        {
+          "id": "fact-sl-v4-legu-fruehbeginn-antrag",
+          "review": "source_consistent_as_standalone_assertion"
+        },
+        {
+          "id": "fact-sl-v4-legu-fruehbeginn-behoerde",
+          "review": "source_consistent_as_standalone_assertion"
+        }
+      ],
+      "rules": [
+        {
+          "id": "rule-sl-v4-legu-fruehbeginn-voraussetzungen",
+          "review": "source_consistent"
+        },
+        {
+          "id": "rule-sl-v4-legu-beginn-ausnahme",
+          "review": "finding"
+        }
+      ]
+    },
+    {
+      "id": "req-sl-v4-legu-finanzierung",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-legu-finanzierung",
+          "review": "source_consistent_as_standalone_assertion"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-legu-praemie",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-legu-praemie",
+          "review": "source_consistent_as_standalone_assertion"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-legu-praemienflaeche",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-legu-praemienflaeche",
+          "review": "source_consistent_as_standalone_assertion"
+        },
+        {
+          "id": "fact-sl-v4-legu-gloez8-ausschluss",
+          "review": "source_consistent_as_standalone_assertion"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-legu-kalkulation",
+      "text_review": "source_consistent",
+      "facts": [],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-legu-pauschale-ausgaben",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-legu-pauschale",
+          "review": "source_consistent_as_standalone_assertion"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-legu-kulturen-und-laufzeit",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-legu-hauptfruchtanzahl",
+          "review": "source_consistent_as_standalone_assertion"
+        },
+        {
+          "id": "fact-sl-v4-legu-laufzeit-regulaer",
+          "review": "source_consistent_as_standalone_assertion"
+        },
+        {
+          "id": "fact-sl-v4-legu-kohorte-2025",
+          "review": "source_consistent_as_standalone_assertion"
+        },
+        {
+          "id": "fact-sl-v4-legu-kohorte-ab-2026",
+          "review": "source_consistent_as_standalone_assertion"
+        },
+        {
+          "id": "fact-sl-v4-legu-laufzeit-2025",
+          "review": "source_consistent_as_standalone_assertion"
+        },
+        {
+          "id": "fact-sl-v4-legu-laufzeit-ab-2026",
+          "review": "source_consistent_as_standalone_assertion"
+        }
+      ],
+      "rules": [
+        {
+          "id": "rule-sl-v4-legu-laufzeit-2025",
+          "review": "source_consistent"
+        },
+        {
+          "id": "rule-sl-v4-legu-laufzeit-ab-2026",
+          "review": "source_consistent"
+        },
+        {
+          "id": "rule-sl-v4-legu-laufzeit-regelausnahme",
+          "review": "source_consistent"
+        }
+      ]
+    },
+    {
+      "id": "req-sl-v4-legu-grosskorn-und-gemenge",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-legu-grosskornanteil",
+          "review": "source_consistent_as_standalone_assertion"
+        },
+        {
+          "id": "fact-sl-v4-legu-gemengeoption",
+          "review": "source_consistent_as_standalone_assertion"
+        },
+        {
+          "id": "fact-sl-v4-legu-gemengeanteil",
+          "review": "source_consistent_as_standalone_assertion"
+        },
+        {
+          "id": "fact-sl-v4-legu-gemenge-dokumentation",
+          "review": "source_consistent_as_standalone_assertion"
+        },
+        {
+          "id": "fact-sl-v4-legu-ministerielle-artenliste",
+          "review": "source_consistent_as_standalone_assertion"
+        }
+      ],
+      "rules": [
+        {
+          "id": "rule-sl-v4-legu-gemenge-bedingungen",
+          "review": "source_consistent"
+        }
+      ]
+    },
+    {
+      "id": "req-sl-v4-legu-hauptfruchtanteile",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-legu-hauptfruchtanteil",
+          "review": "source_consistent_as_standalone_assertion"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-legu-getreide-raufutter",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-legu-getreideanteil",
+          "review": "source_consistent_as_standalone_assertion"
+        },
+        {
+          "id": "fact-sl-v4-legu-raufutteranteil",
+          "review": "source_consistent_as_standalone_assertion"
+        }
+      ],
+      "rules": [
+        {
+          "id": "rule-sl-v4-legu-getreide-raufutter-grenzen",
+          "review": "source_consistent"
+        }
+      ]
+    },
+    {
+      "id": "req-sl-v4-legu-nichtproduktion",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-legu-nichtproduktive-hauptfrucht",
+          "review": "source_consistent_as_standalone_assertion"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-legu-zusaetzliche-regeln",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-legu-oer2-und-gak",
+          "review": "source_consistent_as_standalone_assertion"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-legu-ausgabensteigerungen",
+      "text_review": "source_consistent",
+      "facts": [],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-legu-sanktionen",
+      "text_review": "source_consistent",
+      "facts": [],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-legu-zweckbindung",
+      "text_review": "source_consistent",
+      "facts": [],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-legu-auswahl",
+      "text_review": "source_consistent",
+      "facts": [],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-legu-kontrolle",
+      "text_review": "source_consistent",
+      "facts": [],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-legu-ivks",
+      "text_review": "source_consistent",
+      "facts": [],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-legu-antrag",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-legu-antragsfrist",
+          "review": "source_consistent_as_standalone_assertion"
+        }
+      ],
+      "rules": []
+    }
+  ],
+  "other_results": {
+    "payment": "29 EUR je Hektar und Jahr fuer die gesamte foerderfaehige Ackerflaeche; nicht nur Leguminosenflaechen. Unproduktive GLOEZ-8-Flaechen sind von der Praemienflaeche ausgeschlossen.",
+    "classifications": "Alle fuenf geprueften Zuordnungen entsprechen den Taxonomiedefinitionen. Jaehrliche Kulturvielfalt ist keine mehrjaehrige Fruchtfolge; Gemenge bleiben eine bedingte Option.",
+    "relations": "Alle 16 Beziehungen stimmen mit Text und Matrizen ueberein. Oeko ohne Abzug; OER 2 und 7 kombinierbar. Keine automatische Addition unbestimmter Praemien.",
+    "thresholds": "Mindestens 5 Hauptfruchtarten; je 10 bis 30 Prozent; mindestens 10 Prozent grosskoernige Leguminosen; mindestens 50 Prozent Leguminosen im Gemenge; Getreide maximal 66 Prozent und entsprechende Raufuttergemenge maximal 40 Prozent.",
+    "duration": "Regulaer 5 Jahre; Beginn 2025 mindestens 4 Jahre, ab 2026 mindestens 3 Jahre."
+  },
+  "limitations": [
+    "Vollstaendige Gegenpruefung aller gemeinsamen Bestimmungen gehoert zu Paket 1.",
+    "Externe OER-2- und GAK-Bestimmungen, ministerielle Artenliste, Sanktionsleitfaden und konkrete Zustimmung zur laenderuebergreifenden Foerderung sind durch diesen PDF-Abgleich nicht nachgewiesen.",
+    "Die fachliche Pruefung betrifft Verfahren 423; weitere Verfahren sind trotz gemeinsamer Testdatei nicht Teil dieses Pakets."
+  ],
+  "verification": {
+    "command": "python -m unittest discover -s tests -p test_sl_sepl_v4_423_427.py",
+    "tests": 27,
+    "result": "passed",
+    "qualification": "Bestehende Tests erkennen den dokumentierten Regelmodellierungsfehler nicht; ein separater Gegenbeispielcheck reproduziert ihn."
+  },
+  "data_modified": true,
+  "post_correction_requirements_sha256": "0d93dffae0aa5fc314b4e05820cfdd8d1e70cb53513dd1261a72b9f64b8f34b8",
+  "post_correction_fact_count": 42
+}

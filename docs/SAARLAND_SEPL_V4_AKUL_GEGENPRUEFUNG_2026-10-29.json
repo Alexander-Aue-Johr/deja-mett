@@ -1,0 +1,763 @@
+{
+  "review_date": "2026-10-29",
+  "scope": "Paket 2: Saarland SEPL 4.0, Verfahren 421, Artenreiche Kulturlandschaft",
+  "source": {
+    "path": "sources/pdf/doc-sl-sepl-2023-2027-v4.pdf",
+    "sha256": "c9047ee4d98cd44fe74a3ced3562122b129ff1661f54b103c63bc54e8a1d18fe",
+    "section_pages_reviewed": [
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112
+    ],
+    "combination_matrix_pages": [
+      76,
+      77,
+      78
+    ]
+  },
+  "requirements_snapshot_sha256": "0d93dffae0aa5fc314b4e05820cfdd8d1e70cb53513dd1261a72b9f64b8f34b8",
+  "measure_snapshot_sha256": "206940f1db23b6111ff582d94ddd8ef446a6efad2a37b11b19aa14ea7e03bce0",
+  "method": "Eigenstaendiger semantischer Abgleich aller direkten Anforderungen, Fakten und Regeln mit dem vollstaendigen Fachabschnitt; Kontrolle der Praemienalternativen, Kombinationstabellen und verwendeten Taxonomiedefinitionen.",
+  "counts": {
+    "direct_requirements": 26,
+    "facts": 88,
+    "rules": 11,
+    "payments": 2,
+    "classification_records": 8,
+    "relations": 16
+  },
+  "result": "Keine fachliche Fehluebertragung im geprueften Umfang festgestellt. Bereits dokumentierte Quellenunterschiede und fehlende externe Nachweise bleiben offen.",
+  "findings": [],
+  "requirements": [
+    {
+      "id": "req-sl-v4-akul-foerderzweck",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-akul-biodiversitaetsziel",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-akul-gegenstand",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-akul-habitat-anlegen",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-vegetationstypen-mindestzahl",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-akul-gak-verweis",
+      "text_review": "source_consistent",
+      "facts": [],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-akul-kombinationsabgrenzung",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-akul-oer1a-kombination",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-oeko-saatmehrkosten",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-akul-empfaenger",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-akul-empfaenger",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-akul-bagatellgrenze",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-akul-bagatellgrenze",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-akul-mindestgeometrie",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-akul-mindestbreite",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-mindestlaenge",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-mindestflaeche",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": [
+        {
+          "id": "rule-sl-v4-akul-mindestgeometrie",
+          "review": "source_consistent"
+        }
+      ]
+    },
+    {
+      "id": "req-sl-v4-akul-acker-vorjahr",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-akul-acker-vorjahr",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-akul-vorhabenbeginn",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-akul-vorbeginnverbot",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-vorbeginn-genehmigt",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-vorbeginn-jahre",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-vorbeginn-antrag",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-vorbeginn-ab-januar",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-vorbeginn-projekte",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": [
+        {
+          "id": "rule-sl-v4-akul-vorbeginn-jahresausnahme",
+          "review": "source_consistent"
+        },
+        {
+          "id": "rule-sl-v4-akul-vorbeginn-ausnahmen",
+          "review": "source_consistent"
+        }
+      ]
+    },
+    {
+      "id": "req-sl-v4-akul-finanzierungsform",
+      "text_review": "source_consistent",
+      "facts": [],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-akul-praemiensaetze",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-akul-praemie-standard",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-praemie-oer1a",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-akul-foerderflaechen-obergrenzen",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-akul-flaechenanteil-max",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-flaeche-max",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-uebernahme",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": [
+        {
+          "id": "rule-sl-v4-akul-obergrenzen-uebernahme",
+          "review": "source_consistent"
+        }
+      ]
+    },
+    {
+      "id": "req-sl-v4-akul-kalkulation",
+      "text_review": "source_consistent",
+      "facts": [],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-akul-pauschalflaechenfoerderung",
+      "text_review": "source_consistent",
+      "facts": [],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-akul-pflichtbestandteile",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-akul-pflichtvegetation",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-rand-anzahl",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-rand-breite",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-blueh-anzahl",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-blueh-breite",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-licht-anzahl",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-licht-breite",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-rotklee-saat",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-blueh-saat",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-blueh-mahdverbot",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-blueh-mulchverbot",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-blueh-wendeverbot",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-blueh-neuansaat",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-blueh-zustimmung",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-sonnenblume-saatmenge",
+          "review": "source_consistent_with_documented_ambiguity"
+        },
+        {
+          "id": "fact-sl-v4-akul-sonnenblume-saat",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-lichtacker-ansaatfrist",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-lichtacker-mulch",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-lichtacker-till",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": [
+        {
+          "id": "rule-sl-v4-akul-blueh-neuansaat-ausnahme",
+          "review": "source_consistent"
+        }
+      ]
+    },
+    {
+      "id": "req-sl-v4-akul-optionale-vegetation",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-akul-optionale-typen",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-optionale-breite",
+          "review": "source_consistent_with_documented_ambiguity"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-akul-allgemeine-bewirtschaftung",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-akul-pflichtteile-anlagefrist",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-streifenreihenfolge",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-breitere-flaechen",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-richtanteile",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-randverbreiterung",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-neuansaat-pflicht",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-aufwuchs-nutzungsverbot",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-saatliste",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-keine-gehoelze",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-duengeverbot",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-psmverbot",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-invasive-beseitigen",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-akul-vegetationstypen-details",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-akul-randmulch-nach",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-randmulch-bis",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-rand-sonstige-pflege",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-rand-zustimmung",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-lichtacker-halbe-saatstaerke",
+          "review": "source_consistent_with_documented_ambiguity"
+        },
+        {
+          "id": "fact-sl-v4-akul-grasschutz-anlage",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-grasschutz-mow-verbot",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-grasschutz-mulch-verbot",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-grasschutz-till-verbot",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-schon-mow-verbot",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-schon-mulch-verbot",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-schon-till-verbot",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-grasschutz-neubestellung",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-schon-selbstbegruenung",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-schon-keine-bestellung-pflege",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-offen-selbstbegruenung",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-offenbreite-spezifisch",
+          "review": "source_consistent_with_documented_ambiguity"
+        },
+        {
+          "id": "fact-sl-v4-akul-offen-mulchpflicht",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-offen-mulchhaeufigkeit",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": [
+        {
+          "id": "rule-sl-v4-akul-randmulch-fenster",
+          "review": "source_consistent"
+        },
+        {
+          "id": "rule-sl-v4-akul-rand-pflegeausnahme",
+          "review": "source_consistent"
+        }
+      ]
+    },
+    {
+      "id": "req-sl-v4-akul-oekosaat-ausnahme",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-akul-oekosaat-fehlt",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-oekosaat-zulassung",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-oekobetrieb-ausnahme",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-nichtoekosaat-erlaubt",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": [
+        {
+          "id": "rule-sl-v4-akul-oekosaat-ausnahme",
+          "review": "source_consistent"
+        }
+      ]
+    },
+    {
+      "id": "req-sl-v4-akul-ausgabensteigerung",
+      "text_review": "source_consistent",
+      "facts": [],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-akul-verpflichtungsdauer",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-akul-laufzeit-standard",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-beginn-2025",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-laufzeit-2025",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-beginn-ab2026",
+          "review": "source_consistent"
+        },
+        {
+          "id": "fact-sl-v4-akul-laufzeit-ab2026",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": [
+        {
+          "id": "rule-sl-v4-akul-dauer-2025",
+          "review": "source_consistent"
+        },
+        {
+          "id": "rule-sl-v4-akul-dauer-ab2026",
+          "review": "source_consistent"
+        },
+        {
+          "id": "rule-sl-v4-akul-standarddauer-ausnahme",
+          "review": "source_consistent"
+        }
+      ]
+    },
+    {
+      "id": "req-sl-v4-akul-sanktionen",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-akul-sanktionsleitfaden",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-akul-antrag",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-akul-antragsfrist",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-akul-auswahl",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-akul-auswahl-optional",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-akul-kontrolle",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-akul-kontrollierbarkeit",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "req-sl-v4-akul-ivks",
+      "text_review": "source_consistent",
+      "facts": [
+        {
+          "id": "fact-sl-v4-akul-ivks-kontext",
+          "review": "source_consistent"
+        }
+      ],
+      "rules": []
+    }
+  ],
+  "payments": [
+    {
+      "id": "pay-sl-v4-akul-standard",
+      "review": "source_consistent"
+    },
+    {
+      "id": "pay-sl-v4-akul-oer1a",
+      "review": "source_consistent"
+    }
+  ],
+  "classifications": [
+    {
+      "id": "cla-sl-v4-akul-arable-capri",
+      "review": "source_and_taxonomy_consistent_with_recorded_qualifications"
+    },
+    {
+      "id": "cla-sl-v4-akul-arable-csp",
+      "review": "source_and_taxonomy_consistent_with_recorded_qualifications"
+    },
+    {
+      "id": "cla-sl-v4-akul-flower-strips-jrc",
+      "review": "source_and_taxonomy_consistent_with_recorded_qualifications"
+    },
+    {
+      "id": "cla-sl-v4-akul-optional-grass-strip-jrc",
+      "review": "source_and_taxonomy_consistent_with_recorded_qualifications"
+    },
+    {
+      "id": "cla-sl-v4-akul-fertiliser-ban-jrc",
+      "review": "source_and_taxonomy_consistent_with_recorded_qualifications"
+    },
+    {
+      "id": "cla-sl-v4-akul-synthetic-pesticides-jrc",
+      "review": "source_and_taxonomy_consistent_with_recorded_qualifications"
+    },
+    {
+      "id": "cla-sl-v4-akul-flower-strip-tillage-jrc",
+      "review": "source_and_taxonomy_consistent_with_recorded_qualifications"
+    },
+    {
+      "id": "cla-sl-v4-akul-invasive-control-jrc",
+      "review": "source_and_taxonomy_consistent_with_recorded_qualifications"
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel-sl-v4-akul-mblueh",
+      "review": "matrix_consistent_subject_to_specific_measure_conditions"
+    },
+    {
+      "id": "rel-sl-v4-akul-legu",
+      "review": "matrix_consistent_subject_to_specific_measure_conditions"
+    },
+    {
+      "id": "rel-sl-v4-akul-n2k",
+      "review": "matrix_consistent_subject_to_specific_measure_conditions"
+    },
+    {
+      "id": "rel-sl-v4-akul-stob",
+      "review": "matrix_consistent_subject_to_specific_measure_conditions"
+    },
+    {
+      "id": "rel-sl-v4-akul-ebdg",
+      "review": "matrix_consistent_subject_to_specific_measure_conditions"
+    },
+    {
+      "id": "rel-sl-v4-akul-oeko",
+      "review": "matrix_consistent_subject_to_specific_measure_conditions"
+    },
+    {
+      "id": "rel-sl-v4-akul-oer1a-matrix",
+      "review": "matrix_consistent_subject_to_specific_measure_conditions"
+    },
+    {
+      "id": "rel-sl-v4-akul-oer1b-matrix",
+      "review": "matrix_consistent_subject_to_specific_measure_conditions"
+    },
+    {
+      "id": "rel-sl-v4-akul-oer1c-matrix",
+      "review": "matrix_consistent_subject_to_specific_measure_conditions"
+    },
+    {
+      "id": "rel-sl-v4-akul-oer1d-matrix",
+      "review": "matrix_consistent_subject_to_specific_measure_conditions"
+    },
+    {
+      "id": "rel-sl-v4-akul-oer2-matrix",
+      "review": "matrix_consistent_subject_to_specific_measure_conditions"
+    },
+    {
+      "id": "rel-sl-v4-akul-oer3-matrix",
+      "review": "matrix_consistent_subject_to_specific_measure_conditions"
+    },
+    {
+      "id": "rel-sl-v4-akul-oer4-matrix",
+      "review": "matrix_consistent_subject_to_specific_measure_conditions"
+    },
+    {
+      "id": "rel-sl-v4-akul-oer5-matrix",
+      "review": "matrix_consistent_subject_to_specific_measure_conditions"
+    },
+    {
+      "id": "rel-sl-v4-akul-oer6-matrix",
+      "review": "matrix_consistent_subject_to_specific_measure_conditions"
+    },
+    {
+      "id": "rel-sl-v4-akul-oer7-matrix",
+      "review": "matrix_consistent_subject_to_specific_measure_conditions"
+    }
+  ],
+  "important_checks": [
+    "850 und 350 EUR/ha/Jahr sind alternative Praemiensaetze; bei OER1a ersetzt der reduzierte Satz den Standardsatz. Keine Addition der Alternativen.",
+    "Anfaengliche Bagatellgrenze mindestens 250 EUR pro Jahr; spaetere Unterschreitung im Verpflichtungszeitraum unbeachtlich.",
+    "Mindestbreite 21 m UND Mindestlaenge 21 m UND Flaeche 0,5 ha; Ackerlandnutzung UND entsprechende Codierung im Vorjahr.",
+    "Maximal 25 Prozent der landwirtschaftlichen Betriebsflaeche und 5 ha je Empfaenger; Uebernahme bestehender Verpflichtungen eines anderen Betriebs ist als Ausnahme erfasst. Keine aus Verfahren 422 uebertragene 1-ha-Schlaggrenze.",
+    "Vorbeginn-Ausnahme erfasst beh?rdliche Zulassung, die bezeichneten Jahre mit fristgerechtem Antrag sowie die Fortfuehrung/Verlaengerung der beiden benannten Jaegervereinigungsprojekte getrennt. Der Genehmigungstatbestand behauptet Zulassung statt blosser Befugnis.",
+    "Zwei aeussere Rotklee-Randstreifen je mindestens 3 m, zwei Bluehstreifen je mindestens 6 m und ein Sonnenblumen-Lichtacker mindestens 3 m ueber die gesamte Laenge; Streifenreihenfolge bleibt erhalten.",
+    "Optionale Vegetationstypen sind keine allgemeinen Pflichten oder eigenstaendigen Verfahren. Allgemeine optionale Mindestbreite 5 m gegen spezielle Offenbereichsbreite 3 m ist ausdruecklich als Quellengegensatz markiert.",
+    "Ungefaehre angestrebte Flaechenanteile sind nicht in exakte verbindliche Prozentgrenzen umgedeutet. Randverbreiterung bleibt maschinenbedingt begrenzt.",
+    "Pflichtteile bis 30. April anlegen; jaehrliche Lichtackeransaat bis 30. April. 10 bis 12 kg/ha und halbe Saatst?rke ab Jahr 2 werden beide erhalten, ohne einen unbelegten 5-bis-6-kg-Wert abzuleiten.",
+    "Lichtacker: Mulchen und flache Bodenbearbeitung erst ab Jahr 2 zwischen 15. Maerz und 30. April erlaubt; keine Pflicht zum Mulchen und keine pauschale wendende Bodenbearbeitung daraus abgeleitet.",
+    "Bluehstreifen: Mahd und Mulchen verboten; wendende Bodenbearbeitung mit gesonderter Ausnahme nur bei Neuansaat UND Behoerdenzustimmung.",
+    "Ackerrandstreifen: freiwilliges Mulchen nach dem 1. September bis einschliesslich 15. Oktober. Weitere Pflege setzt Behoerdenzustimmung voraus.",
+    "Grasbetonter Schutzstreifen und Schonstreifen behalten eigene Mahd-, Mulch- und Bodenbearbeitungsverbote; der Offenbereich dagegen muss einmal jaehrlich vom 1. September bis 15. Oktober gemulcht werden.",
+    "Keine Duengung und kein chemisch-synthetischer Pflanzenschutz; die letztere Vorgabe ist nicht zu einem Totalverbot aller Pflanzenschutzmittel erweitert.",
+    "Invasive Arten oder Jakobskreuzkraut unverzueglich mechanisch beseitigen; Jakobskreuzkraut wird nicht pauschal als invasiv klassifiziert.",
+    "Oekosaat-Ausnahme verlangt Oekobetrieb, fehlende ausreichende Verfuegbarkeit geeigneter zertifizierter Mischungen und ministerielle Zulassung. Zusaetzliche Oekopraemie nur als bedingter Zertifizierungsmehrkostenausgleich.",
+    "Regulaer 5 Jahre; Beginn am 01.01.2025 mindestens 4 Jahre, ab 01.01.2026 mindestens 3 Jahre. Keine weitergehende Zweckbindung erfunden.",
+    "Taxonomien erfassen Acker-Ausgangsflaeche, nichtproduktive Saatstreifen, Duenge-/Pflanzenschutzbeschraenkung und spezifische Bodenbearbeitungsbeschraenkung. Rotklee und Sonnenblumen werden nicht als produktive Futter-/Oelsaatkulturen und Wildtiere nicht als Tierhaltungspflichten klassifiziert.",
+    "Alle 16 Beziehungen entsprechen den Matrizen. Kombinierbarkeit mit Oeko bedeutet keine uneingeschraenkte volle zusaetzliche Oekopraemie; Fachtext und unbestimmter Zahlungsmodus bleiben massgeblich.",
+    "Nicht existierender interner Verweis 4.2.1.6.2.5 ist dokumentiert; einschlaegige Saatgutklausel steht unter 4.2.1.6.1.5."
+  ],
+  "limitations": [
+    "Vollstaendige Gegenpruefung gemeinsamer Bestimmungen bleibt Paket 1.",
+    "Ministerielle Saat-/Pflanzlisten, externe GAK-Grundsaetze einschliesslich Schonstreifenstand 2022, Sanktionsleitfaden, Oekoregelungsbedingungen und vorrangige GAP-SP-Kombinationstabellen sind nicht extern verifiziert.",
+    "Quellengegensatz zur Offenbereichsbreite und Bezugswert der halben Saatst?rke bleiben ungekl?rt.",
+    "Keine konkrete Behoerdenzulassung oder aktuelle Antragsoeffnung behauptet."
+  ],
+  "verification": {
+    "command": "python -m unittest discover -s tests -p test_sl_sepl_v4_421_422.py",
+    "tests": 13,
+    "result": "passed",
+    "qualification": "Gemeinsame Testsuite fuer 421/422; fachlicher Umfang dieses Protokolls ausschliesslich 421. Tests ersetzen den Quellenabgleich nicht."
+  },
+  "data_modified": false
+}

@@ -104,6 +104,16 @@ weiteren Programmdatensätze. Nach dieser Ergänzung waren **650 Maßnahmenfassu
 durchsuchbar; fünf alte Platzhalter bleiben ausgeschlossen.
 [Saarland/Thüringen: Quellenstände, Erfassung und Prüfungen](docs/SAARLAND_THUERINGEN_2026.md).
 
+Für Saarland ergänzt SEPL V4, Änderungsstand **24.06.2026**, außerdem die vier
+Verfahren **421 Artenreiche Kulturlandschaft, 422 Mehrjährige Blühflächen,
+423 Großkörnige Leguminosen und 427 Natura-2000-Ausgleich**. Die vorhandenen
+Verfahren 424–426 bleiben erhalten. Varianten, Zahlungsalternativen und
+Verpflichtungsbeginne stehen innerhalb der jeweiligen Maßnahme; gemeinsame
+Bestimmungen und Klassifikationen sind ausdrücklich zugeordnet. Quellenkonflikte,
+fehlende Anlagen und bedingte Geltung bleiben sichtbar. Der
+[Saarland-V4-Bericht](docs/SAARLAND_SEPL_V4_2026.md) enthält Prüfinventar,
+Daten-ID-Abgleich, offene Fragen und tatsächlich durchgeführte Prüfungen.
+
 Brandenburg und Berlin sind historisch mit **zehn Maßnahmen des KULAP 2007,
 Richtlinienfassung vom 20.11.2007**, ergänzt. Sieben gelten in beiden Ländern,
 drei ausschließlich in Brandenburg; gemeinsame Länderzugehörigkeit erzeugt
