@@ -130,6 +130,15 @@ Die zeitgenössischen EU-Genehmigungsvorbehalte und Abweichungen zwischen
 Regeltext und Anlagen sind erhalten; daraus folgt keine heutige Antragsmöglichkeit.
 [Hessen: HIAP und AGZ 2007](docs/HESSEN_HIAP_AGZ_2007.md).
 
+Hamburg ist mit **elf partiell erfassten Maßnahmenfassungen** ergänzt: acht
+ausdrücklich für Hamburg geltende AUKM-Verfahren, Vertragsnaturschutz ab 2024
+mit gebundenen Natura-2000-Zahlungsanteilen, Erschwernisausgleich Pflanzenschutz
+nach der Richtlinie vom 16.01.2023 und Sommerweidehaltung von Milchkühen mit
+Zahlungsstand ab 01.03.2025. Vertragsvarianten und Zuschläge bleiben innerhalb
+dieser Verfahren. Das AUKM-Antragsangebot vom 11.02.2026 und dokumentierte
+Quellenwidersprüche sind gesondert erhalten; daraus folgt kein heute offenes
+Antragsfenster. [Hamburg: Erfassung, Quellen und Prüfgrenzen](docs/HAMBURG_ERFASSUNG_2026-10-29.md).
+
 PDF-Quellen liegen unter `sources/pdf/`; optionale hochwertige Viewer-Fassungen
 unter `sources/pdf-viewer/`. Der Katalogbau erzeugt daraus `web/pdf/` und bevorzugt
 die geprüfte hochwertige Fassung, sofern vorhanden. Für SCE genügt der kleine

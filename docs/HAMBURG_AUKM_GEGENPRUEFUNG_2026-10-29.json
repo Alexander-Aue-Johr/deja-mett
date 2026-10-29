@@ -1,0 +1,100 @@
+{
+  "reviewed_at": "2026-10-29",
+  "scope": "Hamburg AUKM: Landesgeltung, datiertes Angebot, Zahlungen, Kombinationen und wesentliche Bewirtschaftungsbedingungen/Ausnahmen im gelieferten Quellenstand.",
+  "inventory": {
+    "core_measures": [
+      "BV1",
+      "AN2",
+      "AN3",
+      "AN8",
+      "BF1",
+      "BF2",
+      "GN5",
+      "BK1"
+    ],
+    "unique_requirements": 215,
+    "unique_facts_in_scope": 240,
+    "payment_entries_checked": 33,
+    "matrix_cells_checked": 108
+  },
+  "source_checks": {
+    "directive": "doc-supp-ni-aukm-richtlinie-2025",
+    "amendment": "doc-supp-ni-aukm-aenderung-2025",
+    "leaflets": "doc-supp-ni-aukm-merkblaetter-2026",
+    "dated_offer": "doc-supp-ni-aukm-angebot-2026",
+    "combination_matrix": "doc-supp-ni-hh-aukm-oer-kombinationen",
+    "matrix_method": "PDF-Layout angesehen; alle 108 erfassten Zellen anhand unabhaengig aus PDF-Spaltenkoepfen und Zeilenpositionen gelesener Zeichen verglichen. Keine Abweichungen.",
+    "text_evidence": {
+      "annotations": 345,
+      "pdf_pages": 72,
+      "text_runs": 2448,
+      "unmatched_runs": 0,
+      "method": "Jede Belegzeile muss nach Whitespace-Normalisierung auf der angegebenen PDF-Seite vorkommen. Kein geometrischer Test der Rechtecke."
+    }
+  },
+  "corrections": [
+    {
+      "topic": "AN2 Zuschlaege C und D, Richtlinie 26.14/26.15, PDF-Seiten 31/32",
+      "facts": [
+        "fact-ni-an2-26-14-island-rest-2026",
+        "fact-ni-an2-26-15-island-rest-2026"
+      ],
+      "before": "Datum >= 15. August mit negativ formuliertem Taetigkeitsnamen.",
+      "after": "Fruehester Termin fuer Befahren, Bearbeiten oder Pflegen >= 16. August des Folgejahres; year_offset=1 bleibt erhalten.",
+      "shared_with_ni": true
+    },
+    {
+      "topic": "Doppelte Verneinung in Verbotsbezeichnungen",
+      "facts": [
+        "fact-ni-an2-26-6-till-2026",
+        "fact-ni-an3-30-1-convert_grassland-2026",
+        "fact-ni-an3-30-7-renew_grassland-2026",
+        "fact-ni-bf1-59-6-maintain-2026",
+        "fact-ni-bf1-59-9-use_biomass-2026",
+        "fact-ni-bf2-63-5-use_biomass-2026",
+        "fact-ni-gn5-88-2-sow-2026"
+      ],
+      "after": "Taetigkeiten positiv benannt; operator=prohibited und bestehende Ausnahmen unveraendert.",
+      "shared_with_ni": true
+    },
+    {
+      "topic": "AN8/OER2",
+      "relation_id": "rel-hh-aukm-matrix-an8-oer2",
+      "source": "Merkblatt AN8, PDF-Seite 18; a-ni-2026-306801b096936349",
+      "after": "Bedingte Kombination nur bei Leguminoseneinsaat ausdruecklich ergaenzt; keine pauschale Freigabe fuer Stoppelbrache. Berechnungsmodus bleibt not_determined."
+    }
+  ],
+  "confirmed_boundaries": [
+    "Hamburger UNB-Ausschluss; keine BF1/BF2-Zuschlaege A, BF2-Zuschlag B bleibt erhalten.",
+    "NI-/HB-Betriebssitzdeckel werden nicht als pauschale Hamburger Flaechengrenze ausgegeben.",
+    "Richtlinienbestand und datiertes Angebot 11.02.2026 sind getrennt; kein aktuelles offenes Antragsfenster behauptet.",
+    "BV1-Einfuehrungssaetze nur fuer erste zwei Jahre; 40 EUR/ha Transaktionskosten mit 600 EUR je Empfaenger/Jahr begrenzt.",
+    "AN8/BF1/BF2 mit BV1: passende Oeko-Grundsaetze, keine Addition beider Grundpraemien; BK1 nur passende Oeko-/Dauergruenlandsaetze additiv.",
+    "Hamburg UG1; Saatgutmischungen sind Artenauswahlen, keine Pflicht zum Anbau jeder gelisteten Art.",
+    "Mahd und Beweidung bleiben Alternativen; GN5 verlangt Kennartennachweis und verbietet gezielte Ansaat der Kennarten.",
+    "BK1-Wasserstandsbezuege und Nutzungsfenster bleiben getrennt; UWB ist keine UNB."
+  ],
+  "unresolved_source_questions": [
+    "BV1/OER1d: Richtlinie gegen Merkblatt/Matrix.",
+    "AN8 organische Duengemittel: Zusatzverbot im Merkblatt, nicht im gleichen Richtlinienabschnitt.",
+    "Agri-PV: UNB-Zustimmung und Hamburger UNB-Ausschluss.",
+    "Exakt 50 Prozent Flaechenerweiterung: unterschiedliche Grenzformulierungen."
+  ],
+  "verification": {
+    "hamburg_python_tests": {
+      "passed": 49
+    },
+    "ni_aukm_python_tests": {
+      "passed": 31
+    },
+    "diff_check": "passed",
+    "catalogue_check_with_pdf_verification": "passed",
+    "javascript_tests": "Nicht ausgefuehrt: Node.js im aktuellen Umfeld nicht verfuegbar."
+  },
+  "limits": [
+    "Pruefung des gelieferten Quellenstands; keine Aussage ueber spaetere Rechtsaenderungen oder individuelle Bewilligungen.",
+    "Kein vollstaendiger neuer Klassifikationsaudit aller JRC-/Kultur-/Tierzuordnungen.",
+    "VNS, Sommerweide und Erschwernisausgleich sind separate Pruefpakete.",
+    "Massnahmen bleiben partial; weder Vollstaendigkeit der Extraktion noch Behoerdenfreigabe wird behauptet."
+  ]
+}

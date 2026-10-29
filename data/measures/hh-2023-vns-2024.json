@@ -1,0 +1,220 @@
+{
+  "id": "hh-2023-vns-2024",
+  "version": "0.10",
+  "region": "HH",
+  "period_id": "p2023",
+  "edition": "Richtlinie vom 25.07.2023; in Kraft 01.01.2024 bis 31.12.2030; ausschließlich diese bereitgestellte Fassung",
+  "program": "Vertragsnaturschutz und Natura-2000-Ausgleich Hamburg",
+  "code": null,
+  "title": "Vertragsnaturschutz auf Grünland mit gebundenem Natura-2000-Ausgleich",
+  "family_id": "hh-vns",
+  "summary": "Freiwillige extensive Bewirtschaftung Hamburger Grünlandflächen mit vier Vertragsvarianten GC, GD, GH und GI. Jährliche Grundprämien 512,66, 521,75, 440,17 beziehungsweise 637,31 EUR je förderfähigem Hektar; freiwillige Biotop- und Vernässungszuschläge. Natura-2000-Zahlungen sind nur mit VNS-Vertrag und einschlägigen gebietsspezifischen Auflagen möglich und kürzen den VNS-Prämienanteil betragsgleich. Reguläre Bindung fünf bis sieben Jahre; gesonderte unmittelbar anschließende Folgeverpflichtungen ab einem Jahr.",
+  "payments": [
+    {
+      "id": "pay-hh-vns-gc",
+      "label": "GC – extensive Mähweide",
+      "amount": 512.66,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "Genau eine Vertragsvariante je Fläche; je Hektar förderfähiger Grünlandfläche. Bei Natura-2000-Zahlung wird die VNS-Prämie in gleicher Höhe gekürzt; Natura ist kein additiver Zuschlag.",
+      "source_refs": [
+        "a-hh-vns-grundpraemien-p4",
+        "a-hh-vns-auszahlung-p7",
+        "a-hh-vns-natura-verrechnung-p5"
+      ]
+    },
+    {
+      "id": "pay-hh-vns-gd",
+      "label": "GD – zweischürige Wiese, Mahd ab 1. Juli",
+      "amount": 521.75,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "Genau eine Vertragsvariante je Fläche; je Hektar förderfähiger Grünlandfläche. Bei Natura-2000-Zahlung wird die VNS-Prämie in gleicher Höhe gekürzt; Natura ist kein additiver Zuschlag.",
+      "source_refs": [
+        "a-hh-vns-grundpraemien-p4",
+        "a-hh-vns-auszahlung-p7",
+        "a-hh-vns-natura-verrechnung-p5"
+      ]
+    },
+    {
+      "id": "pay-hh-vns-gh",
+      "label": "GH – zweischürige Wiese, Mahd ab 1. Juni",
+      "amount": 440.17,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "Genau eine Vertragsvariante je Fläche; je Hektar förderfähiger Grünlandfläche. Bei Natura-2000-Zahlung wird die VNS-Prämie in gleicher Höhe gekürzt; Natura ist kein additiver Zuschlag.",
+      "source_refs": [
+        "a-hh-vns-grundpraemien-p4",
+        "a-hh-vns-auszahlung-p7",
+        "a-hh-vns-natura-verrechnung-p5"
+      ]
+    },
+    {
+      "id": "pay-hh-vns-gi",
+      "label": "GI – zweischürige Wiese mit Mosaikmahd",
+      "amount": 637.31,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "conditions": "Genau eine Vertragsvariante je Fläche; je Hektar förderfähiger Grünlandfläche. Bei Natura-2000-Zahlung wird die VNS-Prämie in gleicher Höhe gekürzt; Natura ist kein additiver Zuschlag.",
+      "source_refs": [
+        "a-hh-vns-grundpraemien-p4",
+        "a-hh-vns-auszahlung-p7",
+        "a-hh-vns-natura-verrechnung-p5"
+      ]
+    },
+    {
+      "id": "pay-hh-vns-biotop-5",
+      "label": "Option Biotopanlage auf 5 % der Vertragsfläche",
+      "amount": 36.7,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "conditions": "Freiwillig vereinbarter Zuschlag je Hektar Vertragsfläche zur jährlichen Vertragsprämie. 5 % der Vertragsfläche für gesamte Vertragsdauer gebunden. Biotopstufen 5/10/15 % sind Alternativen und nicht addierbar; mit temporärer Vernässung kombinierbar.",
+      "source_refs": [
+        "a-hh-vns-zuschlaege-p4",
+        "a-hh-vns-zuschlaege-p5",
+        "a-hh-vns-auszahlung-p7"
+      ]
+    },
+    {
+      "id": "pay-hh-vns-biotop-10",
+      "label": "Option Biotopanlage auf 10 % der Vertragsfläche",
+      "amount": 73.4,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "conditions": "Freiwillig vereinbarter Zuschlag je Hektar Vertragsfläche zur jährlichen Vertragsprämie. 10 % der Vertragsfläche für gesamte Vertragsdauer gebunden. Biotopstufen 5/10/15 % sind Alternativen und nicht addierbar; mit temporärer Vernässung kombinierbar.",
+      "source_refs": [
+        "a-hh-vns-zuschlaege-p4",
+        "a-hh-vns-zuschlaege-p5",
+        "a-hh-vns-auszahlung-p7"
+      ]
+    },
+    {
+      "id": "pay-hh-vns-biotop-15",
+      "label": "Option Biotopanlage auf 15 % der Vertragsfläche",
+      "amount": 110.1,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "conditions": "Freiwillig vereinbarter Zuschlag je Hektar Vertragsfläche zur jährlichen Vertragsprämie. 15 % der Vertragsfläche für gesamte Vertragsdauer gebunden. Biotopstufen 5/10/15 % sind Alternativen und nicht addierbar; mit temporärer Vernässung kombinierbar.",
+      "source_refs": [
+        "a-hh-vns-zuschlaege-p4",
+        "a-hh-vns-zuschlaege-p5",
+        "a-hh-vns-auszahlung-p7"
+      ]
+    },
+    {
+      "id": "pay-hh-vns-vernaessung",
+      "label": "Option temporäre Vernässung der Vertragsfläche",
+      "amount": 163,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "conditions": "Nur freiwillig vereinbarte temporäre Vernässung. Zuschlag je Vertragshektar auf jährliche Vertragsprämie, mit genau einer oder keiner Biotopstufe kombinierbar; kein allgemeiner Vernässungszwang.",
+      "source_refs": [
+        "a-hh-vns-zuschlaege-p4",
+        "a-hh-vns-zuschlaege-p5",
+        "a-hh-vns-auszahlung-p7"
+      ]
+    }
+  ],
+  "requirement_ids": [
+    "req-hh-vns-zweck",
+    "req-hh-vns-natura-bindung",
+    "req-hh-vns-rechtsgrundlage-ermessen",
+    "req-hh-vns-empfaenger",
+    "req-hh-vns-allgemeine-voraussetzungen",
+    "req-hh-vns-baseline",
+    "req-hh-vns-kumulierung",
+    "req-hh-vns-flaechen",
+    "req-hh-vns-beweidung",
+    "req-hh-vns-bearbeitungsruhe",
+    "req-hh-vns-maehgut-lagerung",
+    "req-hh-vns-gruenlandpflege",
+    "req-hh-vns-grabenrand",
+    "req-hh-vns-pflanzenschutz",
+    "req-hh-vns-kalk-duengung",
+    "req-hh-vns-umbruch-nachsaat",
+    "req-hh-vns-graeben",
+    "req-hh-vns-abstimmung-vergraemung",
+    "req-hh-vns-vertragsvarianten",
+    "req-hh-vns-gd",
+    "req-hh-vns-gh",
+    "req-hh-vns-gi",
+    "req-hh-vns-einzelfallgestattung",
+    "req-hh-vns-natura-voraussetzungen",
+    "req-hh-vns-finanzierungsform",
+    "req-hh-vns-grundpraemien",
+    "req-hh-vns-zuschlaege",
+    "req-hh-vns-natura-betraege",
+    "req-hh-vns-natura-verrechnung",
+    "req-hh-vns-laufzeit",
+    "req-hh-vns-vertragsaenderung",
+    "req-hh-vns-erweiterung",
+    "req-hh-vns-uebertragung",
+    "req-hh-vns-bodenordnung",
+    "req-hh-vns-umwandlung-verpflichtung",
+    "req-hh-vns-hoehere-gewalt",
+    "req-hh-vns-abweichungsanzeige",
+    "req-hh-vns-rueckforderung",
+    "req-hh-vns-kontrollen",
+    "req-hh-vns-antrag",
+    "req-hh-vns-bewilligung",
+    "req-hh-vns-auszahlung",
+    "req-hh-vns-transparenz",
+    "req-hh-vns-pruefungsrecht",
+    "req-hh-vns-ueberpruefungsklausel",
+    "req-hh-vns-geltungsdauer"
+  ],
+  "source_documents": [
+    "doc-supp-hh-vns-richtlinie-2024"
+  ],
+  "title_source_refs": [
+    "a-hh-vns-titel-p1"
+  ],
+  "code_source_refs": [],
+  "summary_source_refs": [
+    "a-hh-vns-flaechen-p3",
+    "a-hh-vns-vertragsvarianten-p3",
+    "a-hh-vns-grundpraemien-p4",
+    "a-hh-vns-zuschlaege-p4",
+    "a-hh-vns-zuschlaege-p5",
+    "a-hh-vns-natura-verrechnung-p5",
+    "a-hh-vns-laufzeit-p5",
+    "a-hh-vns-auszahlung-p7"
+  ],
+  "status": "recorded",
+  "record_scope": "measure",
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Ein Verfahren mit vier Vertragsvarianten und gebundenem Natura-Zahlungsanteil; Zuschläge, Varianten und Zahlungsbestandteile erzeugen keine zusätzlichen Programme.",
+    "Sämtliche acht physischen Seiten der Richtlinie vom 25.07.2023 textlich gelesen; Zahlungstabellen S. 4–5 visuell geprüft. Ältere Richtlinie nicht eingemischt.",
+    "Individuelle Bewirtschaftungsverträge, Zusatzvereinbarungen, Gestattungen und flächenbezogene Schutzgebietsverordnungen liegen nicht vor. Keine konkrete Genehmigung, Flächeneignung oder Auszahlung zugesagt.",
+    "Natura-Zahlung ersetzt gleich hohen VNS-Prämienanteil. Ein Pflanzenschutzmittelverbot allein wird dort nicht monetär berücksichtigt; die Quelle nennt höchstens 257,33 EUR/ha Natura-Anteil bei GD. GI und ergänzende Maßnahmen werden laut Ziffer 4.2 ausschließlich im VNS vergütet.",
+    "GH/GI haben ausdrückliche Ausnahmen vom allgemeinen Mahdtermin; GI verbietet Beweidung ganzjährig. Allgemeine bedingte Weideregulierung begründet keine Tierhaltungspflicht.",
+    "Externe Baseline-Normen und das gesonderte Sanktionssystem nicht vollständig erschlossen. Administrative Texte und nur teilweise strukturierte Bedingungen als Quellenauszug erhalten.",
+    "Richtliniengeltung 2024–2030 ist von der Katalogperiode 2023–2027 und individuellen Vertragslaufzeiten getrennt. Der Satz jederzeitige Antragstellung in der datierten Quelle bestätigt kein aktuell offenes Antragsfenster.",
+    "Partielle fachliche Modellierung und KI-Quellenprüfung, keine menschliche oder behördliche Freigabe."
+  ]
+}

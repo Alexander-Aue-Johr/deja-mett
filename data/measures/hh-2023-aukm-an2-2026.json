@@ -1,0 +1,186 @@
+{
+  "id": "hh-2023-aukm-an2-2026",
+  "version": "0.10",
+  "region": "HH",
+  "period_id": "p2023",
+  "edition": "AUKM 2023–2027; gemeinsame Richtlinie mit Änderung 01.12.2025 wirksam ab 01.01.2026; Merkblatt 01.01.2026; Angebot 11.02.2026",
+  "program": "AUKM",
+  "code": "AN 2",
+  "title": "Extensiver Getreideanbau",
+  "family_id": "hh-aukm-an2",
+  "summary": "Extensiver Getreideanbau auf Hamburger Ackerflächen; datiertes Angebot 11.02.2026: nur Folgeanträge mit bestehender Restlaufzeit.",
+  "payments": [
+    {
+      "id": "pay-hh-an2-1-2026",
+      "label": "Grundförderung – Regelbetrag",
+      "amount": 627,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "base",
+      "source_refs": [
+        "a-ni-2026-220971fcc8b59d1c"
+      ],
+      "conditions": "Regelbetrag; bei gefördertem ökologischem Anbau gilt die gesonderte Variante."
+    },
+    {
+      "id": "pay-hh-an2-2-2026",
+      "label": "Grundförderung – geförderter Ökolandbau",
+      "amount": 551,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "source_refs": [
+        "a-ni-2026-164d09bd85e45652"
+      ],
+      "conditions": "Bei Förderung der Einführung oder Beibehaltung ökologischer Anbauverfahren nach EU 2018/848."
+    },
+    {
+      "id": "pay-hh-an2-3-2026",
+      "label": "Zuschlag A – blühende Untersaat",
+      "amount": 182,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-ni-2026-63b7a3458561cefa"
+      ],
+      "conditions": "Nur bei Wahl, Bewilligung und Einhaltung der jeweiligen Zuschlagsauflagen. Mindestens vier Arten; bis 15. April. Kombinierbar mit B, C oder D; A mit C und D zugleich erlaubt."
+    },
+    {
+      "id": "pay-hh-an2-4-2026",
+      "label": "Zuschlag B – Lerchenfenster",
+      "amount": 30,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-ni-2026-cd78ab403c3eb5a7"
+      ],
+      "conditions": "Nur bei Wahl, Bewilligung und Einhaltung der jeweiligen Zuschlagsauflagen. Nicht mit C oder D kombinierbar."
+    },
+    {
+      "id": "pay-hh-an2-5-2026",
+      "label": "Zuschlag C – Feldvogelinsel Stoppelbrache",
+      "amount": 305,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-ni-2026-d9dedec8c1eed4c2"
+      ],
+      "conditions": "Nur bei Wahl, Bewilligung und Einhaltung der jeweiligen Zuschlagsauflagen. Nicht mit B kombinierbar; alle Flächen-/Ruhebedingungen Nr. 26.14."
+    },
+    {
+      "id": "pay-hh-an2-6-2026",
+      "label": "Zuschlag D – Feldvogelinsel Leguminosen",
+      "amount": 340,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "addon",
+      "source_refs": [
+        "a-ni-2026-db5f31d730bf9278"
+      ],
+      "conditions": "Nur bei Wahl, Bewilligung und Einhaltung der jeweiligen Zuschlagsauflagen. Nicht mit B kombinierbar; alle Flächen-/Ruhebedingungen Nr. 26.15."
+    }
+  ],
+  "source_documents": [
+    "doc-supp-ni-aukm-merkblaetter-2026",
+    "doc-supp-ni-aukm-richtlinie-2025",
+    "doc-supp-ni-aukm-angebot-2026",
+    "doc-supp-ni-aukm-aenderung-2025",
+    "doc-supp-ni-hh-aukm-oer-kombinationen"
+  ],
+  "requirement_ids": [
+    "req-ni-an2-object-2026",
+    "req-ni-common-4-1-1-2026",
+    "req-ni-common-4-1-2-2026",
+    "req-ni-common-5-3-2026",
+    "req-ni-common-5-4-2026",
+    "req-hh-aukm-laufzeit-2026",
+    "req-hh-aukm-erweiterung-2026",
+    "req-ni-common-6-11-2026",
+    "req-ni-common-6-15-2026",
+    "req-ni-common-2-9-2026",
+    "req-ni-common-2-10-2026",
+    "req-ni-common-4-2-2026",
+    "req-ni-common-5-6-2026",
+    "req-ni-common-5-7-2026",
+    "req-ni-common-5-8-2026",
+    "req-ni-common-6-2-2026",
+    "req-hh-aukm-abweichung-2026",
+    "req-hh-aukm-agri-pv-offen-2026",
+    "req-ni-common-7-3-2-2026",
+    "req-ni-an2-26-1-2026",
+    "req-ni-an2-26-3-2026",
+    "req-ni-an2-26-4-2026",
+    "req-ni-an2-26-7-2026",
+    "req-ni-an2-26-8-2026",
+    "req-ni-an2-26-9-2026",
+    "req-ni-an2-26-2-2026",
+    "req-ni-an2-26-5-2026",
+    "req-ni-an2-26-6-2026",
+    "req-ni-an2-26-10-2026",
+    "req-ni-an2-26-12-2026",
+    "req-ni-an2-26-13-2026",
+    "req-ni-an2-26-14-2026",
+    "req-ni-an2-26-15-2026",
+    "req-ni-an2-26-11-2026",
+    "req-ni-an2-24-1-2026",
+    "req-ni-an2-24-2-2026",
+    "req-ni-an2-24-3-2026",
+    "req-ni-an2-24-4-2026",
+    "req-ni-an2-24-5-2026",
+    "req-ni-an2-24-6-2026",
+    "req-ni-an2-24-7-2026",
+    "req-ni-an2-24-8-2026",
+    "req-ni-an2-24-9-2026",
+    "req-ni-an2-24-10-2026",
+    "req-ni-an2-25-2-2026",
+    "req-ni-an2-25-3-2026",
+    "req-ni-an2-annex3-seed-2026",
+    "req-ni-an2-annex4-seed-2026",
+    "req-ni-an2-annex2-chemical-definition-2026",
+    "req-hh-aukm-geltung-2026",
+    "req-hh-aukm-kein-anspruch-2026",
+    "req-hh-aukm-empfaenger-2026",
+    "req-hh-aukm-antrag-2026",
+    "req-hh-aukm-uebertragung-teil1-2026",
+    "req-hh-aukm-doppelfoerderung-2026",
+    "req-hh-aukm-an2-geltung-2026",
+    "req-hh-aukm-an2-bemessung-2026",
+    "req-hh-aukm-an2-angebot-2026"
+  ],
+  "title_source_refs": [
+    "a-ni-2026-860326c9c64c8318"
+  ],
+  "code_source_refs": [
+    "a-ni-2026-860326c9c64c8318"
+  ],
+  "summary_source_refs": [
+    "a-ni-2026-860326c9c64c8318",
+    "a-ni-2026-babd6935f22f7c62",
+    "a-ni-2026-8d95e0a80b257e2d",
+    "a-hh-aukm-hh-ausschluss-p9"
+  ],
+  "status": "recorded",
+  "record_scope": "measure",
+  "extraction_status": "partial",
+  "quality_notes": [
+    "Teilweise Erschließung ausdrücklich Hamburger Geltung. Wiederverwendete NI-benannte Quellen und identische Auflagen werden mit eigener Hamburger Anwendbarkeit verknüpft; daraus folgt keine Übernahme des gesamten niedersächsischen Bestands.",
+    "Dokumentierter Maßnahmenbestand und Antragsangebot vom 11.02.2026 bleiben getrennt. Keine Aussage über heutige Antragsoffenheit, Bewilligung oder tatsächliche Lage einer Einzelfläche.",
+    "Varianten sind Zahlungs-/Bewirtschaftungsalternativen; Zuschläge erfordern ihre eigenen Voraussetzungen. Kombinierbarkeit beweist keine additive Auszahlung.",
+    "Materielle Fachabschnitte und ausdrücklich referenzierte einschlägige Anlagen gelesen; Verwaltungsfolgen, externe Rechtsnormen und fallbezogene Bewilligungen sind nicht vollständig formalisiert. Keine menschliche oder behördliche Freigabe."
+  ]
+}

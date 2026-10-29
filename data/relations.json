@@ -155487,5 +155487,2529 @@
       "mode": "not_determined",
       "note": "Quellenkonflikt ungeklärt; keine automatische Kombination."
     }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bv1-an2",
+    "from": "hh-2023-aukm-bv1-2026",
+    "to": "hh-2023-aukm-an2-2026",
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BV1 / AN2: laut Matrix auf derselben Fläche kombinierbar; das Zeichen allein beziffert keine Gesamtzahlung (+).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bv1-an2-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bv1-an3",
+    "from": "hh-2023-aukm-bv1-2026",
+    "to": "hh-2023-aukm-an3-2026",
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BV1 / AN3: laut Matrix auf derselben Fläche kombinierbar; das Zeichen allein beziffert keine Gesamtzahlung (+).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bv1-an3-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bv1-an8",
+    "from": "hh-2023-aukm-bv1-2026",
+    "to": "hh-2023-aukm-an8-2026",
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BV1 / AN8: auf derselben Fläche kombinierbar; ausschließlich die höhere der passenden Prämien wird gezahlt (D).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bv1-an8-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "higher_only",
+      "note": "Nur passende, eindeutig bestimmte Grundprämien gleicher Fläche, Einheit und Fassung vergleichen; keine Zuschläge oder bereits reduzierten Zahlungssätze erneut verrechnen. Freigegeben sind nur BV1-Ackerprämien und die in der Richtlinie ausdrücklich für geförderte Ökobetriebe bestimmten AN8-/BF-Prämien.",
+      "payment_ids": [
+        "pay-hh-bv1-1-2026",
+        "pay-hh-bv1-5-2026",
+        "pay-hh-an8-2-2026",
+        "pay-hh-an8-4-2026"
+      ]
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bv1-bf1",
+    "from": "hh-2023-aukm-bv1-2026",
+    "to": "hh-2023-aukm-bf1-2026",
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BV1 / BF1: auf derselben Fläche kombinierbar; ausschließlich die höhere der passenden Prämien wird gezahlt (D).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bv1-bf1-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "higher_only",
+      "note": "Nur passende, eindeutig bestimmte Grundprämien gleicher Fläche, Einheit und Fassung vergleichen; keine Zuschläge oder bereits reduzierten Zahlungssätze erneut verrechnen. Freigegeben sind nur BV1-Ackerprämien und die in der Richtlinie ausdrücklich für geförderte Ökobetriebe bestimmten AN8-/BF-Prämien.",
+      "payment_ids": [
+        "pay-hh-bv1-1-2026",
+        "pay-hh-bv1-5-2026",
+        "pay-hh-bf1-2-2026"
+      ]
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bv1-bf2",
+    "from": "hh-2023-aukm-bv1-2026",
+    "to": "hh-2023-aukm-bf2-2026",
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BV1 / BF2: auf derselben Fläche kombinierbar; ausschließlich die höhere der passenden Prämien wird gezahlt (D).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bv1-bf2-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "higher_only",
+      "note": "Nur passende, eindeutig bestimmte Grundprämien gleicher Fläche, Einheit und Fassung vergleichen; keine Zuschläge oder bereits reduzierten Zahlungssätze erneut verrechnen. Freigegeben sind nur BV1-Ackerprämien und die in der Richtlinie ausdrücklich für geförderte Ökobetriebe bestimmten AN8-/BF-Prämien.",
+      "payment_ids": [
+        "pay-hh-bv1-1-2026",
+        "pay-hh-bv1-5-2026",
+        "pay-hh-bf2-2-2026"
+      ]
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bv1-bk1",
+    "from": "hh-2023-aukm-bv1-2026",
+    "to": "hh-2023-aukm-bk1-2026",
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BV1 / BK1: Matrix (+); Richtlinie Nr. 90.3, physische S. 65, erlaubt die zusätzliche BK1-Zahlung ausdrücklich. Für BV1-Betriebe gilt die gesonderte BK1-Ökoprämie, nicht der konventionelle Satz.",
+    "source_refs": [
+      "a-hh-aukm-matrix-bv1-bk1-p1",
+      "a-hh-aukm-matrix-legende-p1",
+      "a-ni-2026-707fa08e65688eb0"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "sum",
+      "payment_ids": [
+        "pay-hh-bv1-2-2026",
+        "pay-hh-bv1-6-2026",
+        "pay-hh-bk1-2-2026"
+      ],
+      "note": "Nur BV1-Grundprämie für Dauergrünland plus BK1-Ökoprämie auf derselben förderfähigen Fläche. Keine Kontrollkosten, weiteren Zuschläge oder zusätzlichen ÖR-Abzüge einbezogen."
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bv1-gn5",
+    "from": "hh-2023-aukm-bv1-2026",
+    "to": "hh-2023-aukm-gn5-2026",
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BV1 / GN5: laut Matrix auf derselben Fläche kombinierbar; das Zeichen allein beziffert keine Gesamtzahlung (+).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bv1-gn5-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-an2-an3",
+    "from": "hh-2023-aukm-an2-2026",
+    "to": "hh-2023-aukm-an3-2026",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AN2 / AN3: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-an2-an3-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-an2-an8",
+    "from": "hh-2023-aukm-an2-2026",
+    "to": "hh-2023-aukm-an8-2026",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AN2 / AN8: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-an2-an8-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-an2-bf1",
+    "from": "hh-2023-aukm-an2-2026",
+    "to": "hh-2023-aukm-bf1-2026",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AN2 / BF1: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-an2-bf1-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-an2-bf2",
+    "from": "hh-2023-aukm-an2-2026",
+    "to": "hh-2023-aukm-bf2-2026",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AN2 / BF2: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-an2-bf2-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-an2-bk1",
+    "from": "hh-2023-aukm-an2-2026",
+    "to": "hh-2023-aukm-bk1-2026",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AN2 / BK1: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-an2-bk1-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-an2-gn5",
+    "from": "hh-2023-aukm-an2-2026",
+    "to": "hh-2023-aukm-gn5-2026",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AN2 / GN5: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-an2-gn5-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-an3-an8",
+    "from": "hh-2023-aukm-an3-2026",
+    "to": "hh-2023-aukm-an8-2026",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AN3 / AN8: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-an3-an8-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-an3-bf1",
+    "from": "hh-2023-aukm-an3-2026",
+    "to": "hh-2023-aukm-bf1-2026",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AN3 / BF1: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-an3-bf1-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-an3-bf2",
+    "from": "hh-2023-aukm-an3-2026",
+    "to": "hh-2023-aukm-bf2-2026",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AN3 / BF2: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-an3-bf2-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-an3-bk1",
+    "from": "hh-2023-aukm-an3-2026",
+    "to": "hh-2023-aukm-bk1-2026",
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AN3 / BK1: laut Matrix auf derselben Fläche kombinierbar; das Zeichen allein beziffert keine Gesamtzahlung (+).",
+    "source_refs": [
+      "a-hh-aukm-matrix-an3-bk1-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-an3-gn5",
+    "from": "hh-2023-aukm-an3-2026",
+    "to": "hh-2023-aukm-gn5-2026",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AN3 / GN5: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-an3-gn5-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-an8-bf1",
+    "from": "hh-2023-aukm-an8-2026",
+    "to": "hh-2023-aukm-bf1-2026",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AN8 / BF1: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-an8-bf1-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-an8-bf2",
+    "from": "hh-2023-aukm-an8-2026",
+    "to": "hh-2023-aukm-bf2-2026",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AN8 / BF2: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-an8-bf2-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-an8-bk1",
+    "from": "hh-2023-aukm-an8-2026",
+    "to": "hh-2023-aukm-bk1-2026",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AN8 / BK1: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-an8-bk1-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-an8-gn5",
+    "from": "hh-2023-aukm-an8-2026",
+    "to": "hh-2023-aukm-gn5-2026",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AN8 / GN5: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-an8-gn5-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bf1-bf2",
+    "from": "hh-2023-aukm-bf1-2026",
+    "to": "hh-2023-aukm-bf2-2026",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BF1 / BF2: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bf1-bf2-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bf1-bk1",
+    "from": "hh-2023-aukm-bf1-2026",
+    "to": "hh-2023-aukm-bk1-2026",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BF1 / BK1: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bf1-bk1-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bf1-gn5",
+    "from": "hh-2023-aukm-bf1-2026",
+    "to": "hh-2023-aukm-gn5-2026",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BF1 / GN5: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bf1-gn5-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bf2-bk1",
+    "from": "hh-2023-aukm-bf2-2026",
+    "to": "hh-2023-aukm-bk1-2026",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BF2 / BK1: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bf2-bk1-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bf2-gn5",
+    "from": "hh-2023-aukm-bf2-2026",
+    "to": "hh-2023-aukm-gn5-2026",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BF2 / GN5: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bf2-gn5-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bk1-gn5",
+    "from": "hh-2023-aukm-bk1-2026",
+    "to": "hh-2023-aukm-gn5-2026",
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BK1 / GN5: laut Matrix auf derselben Fläche kombinierbar; das Zeichen allein beziffert keine Gesamtzahlung (+).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bk1-gn5-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bv1-oer1a",
+    "from": "hh-2023-aukm-bv1-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BV1 / ÖR1a: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bv1-oer1a-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 1a",
+      "title": "Öko-Regelung 1a",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bv1-oer1b",
+    "from": "hh-2023-aukm-bv1-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BV1 / ÖR1b: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bv1-oer1b-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 1b",
+      "title": "Öko-Regelung 1b",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bv1-oer1c",
+    "from": "hh-2023-aukm-bv1-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BV1 / ÖR1c: laut Matrix auf derselben Fläche kombinierbar; das Zeichen allein beziffert keine Gesamtzahlung (+).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bv1-oer1c-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 1c",
+      "title": "Öko-Regelung 1c",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bv1-oer1d",
+    "from": "hh-2023-aukm-bv1-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BV1 / ÖR1d: laut Matrix auf derselben Fläche kombinierbar; das Zeichen allein beziffert keine Gesamtzahlung (+).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bv1-oer1d-p1",
+      "a-hh-aukm-matrix-legende-p1",
+      "a-ni-2026-b81946175cf82a4b",
+      "a-hh-aukm-bv1-oer-merkblatt-p6"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Quellenabweichung: Matrix (+) und Merkblatt S. 6 stehen neben dem BV1-Zahlungsausschluss für ÖR1d-Flächen in Richtlinie Nr. 11.4, PDF-S. 22. Keine Auflösung und keine automatische Auszahlung abgeleitet."
+    },
+    "target_external": {
+      "code": "ÖR 1d",
+      "title": "Öko-Regelung 1d",
+      "program": "GAP-Direktzahlungen"
+    },
+    "conflict_group": "conflict-hh-aukm-bv1-oer1d"
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bv1-oer2",
+    "from": "hh-2023-aukm-bv1-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BV1 / ÖR2: laut Matrix auf derselben Fläche kombinierbar; das Zeichen allein beziffert keine Gesamtzahlung (+).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bv1-oer2-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 2",
+      "title": "Öko-Regelung 2",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bv1-oer3",
+    "from": "hh-2023-aukm-bv1-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BV1 / ÖR3: laut Matrix auf derselben Fläche kombinierbar; das Zeichen allein beziffert keine Gesamtzahlung (+).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bv1-oer3-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 3",
+      "title": "Öko-Regelung 3",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bv1-oer4",
+    "from": "hh-2023-aukm-bv1-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BV1 / ÖR4: auf derselben Fläche kombinierbar; die ÖR-Prämie wird bei der AUKM-Prämie abgezogen (+1).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bv1-oer4-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Bei +1 ist der Abzug belegt, aber hier kein fester Eurobetrag; aktuelle individuelle ÖR-Zahlung und AUKM-Zahlungsvariante prüfen."
+    },
+    "target_external": {
+      "code": "ÖR 4",
+      "title": "Öko-Regelung 4",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bv1-oer5",
+    "from": "hh-2023-aukm-bv1-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BV1 / ÖR5: laut Matrix auf derselben Fläche kombinierbar; das Zeichen allein beziffert keine Gesamtzahlung (+).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bv1-oer5-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 5",
+      "title": "Öko-Regelung 5",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bv1-oer6",
+    "from": "hh-2023-aukm-bv1-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BV1 / ÖR6: auf derselben Fläche kombinierbar; die ÖR-Prämie wird bei der AUKM-Prämie abgezogen (+1).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bv1-oer6-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Bei +1 ist der Abzug belegt, aber hier kein fester Eurobetrag; aktuelle individuelle ÖR-Zahlung und AUKM-Zahlungsvariante prüfen."
+    },
+    "target_external": {
+      "code": "ÖR 6",
+      "title": "Öko-Regelung 6",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bv1-oer7",
+    "from": "hh-2023-aukm-bv1-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BV1 / ÖR7: laut Matrix auf derselben Fläche kombinierbar; das Zeichen allein beziffert keine Gesamtzahlung (+).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bv1-oer7-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 7",
+      "title": "Öko-Regelung 7",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-an2-oer1a",
+    "from": "hh-2023-aukm-an2-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AN2 / ÖR1a: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-an2-oer1a-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 1a",
+      "title": "Öko-Regelung 1a",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-an2-oer1b",
+    "from": "hh-2023-aukm-an2-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AN2 / ÖR1b: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-an2-oer1b-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 1b",
+      "title": "Öko-Regelung 1b",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-an2-oer1c",
+    "from": "hh-2023-aukm-an2-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AN2 / ÖR1c: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-an2-oer1c-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 1c",
+      "title": "Öko-Regelung 1c",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-an2-oer1d",
+    "from": "hh-2023-aukm-an2-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AN2 / ÖR1d: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-an2-oer1d-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 1d",
+      "title": "Öko-Regelung 1d",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-an2-oer2",
+    "from": "hh-2023-aukm-an2-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AN2 / ÖR2: laut Matrix auf derselben Fläche kombinierbar; das Zeichen allein beziffert keine Gesamtzahlung (+).",
+    "source_refs": [
+      "a-hh-aukm-matrix-an2-oer2-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 2",
+      "title": "Öko-Regelung 2",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-an2-oer3",
+    "from": "hh-2023-aukm-an2-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AN2 / ÖR3: laut Matrix auf derselben Fläche kombinierbar; das Zeichen allein beziffert keine Gesamtzahlung (+).",
+    "source_refs": [
+      "a-hh-aukm-matrix-an2-oer3-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 3",
+      "title": "Öko-Regelung 3",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-an2-oer4",
+    "from": "hh-2023-aukm-an2-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AN2 / ÖR4: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-an2-oer4-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 4",
+      "title": "Öko-Regelung 4",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-an2-oer5",
+    "from": "hh-2023-aukm-an2-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AN2 / ÖR5: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-an2-oer5-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 5",
+      "title": "Öko-Regelung 5",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-an2-oer6",
+    "from": "hh-2023-aukm-an2-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AN2 / ÖR6: auf derselben Fläche kombinierbar; die ÖR-Prämie wird bei der AUKM-Prämie abgezogen (+1).",
+    "source_refs": [
+      "a-hh-aukm-matrix-an2-oer6-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Bei +1 ist der Abzug belegt, aber hier kein fester Eurobetrag; aktuelle individuelle ÖR-Zahlung und AUKM-Zahlungsvariante prüfen."
+    },
+    "target_external": {
+      "code": "ÖR 6",
+      "title": "Öko-Regelung 6",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-an2-oer7",
+    "from": "hh-2023-aukm-an2-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AN2 / ÖR7: laut Matrix auf derselben Fläche kombinierbar; das Zeichen allein beziffert keine Gesamtzahlung (+).",
+    "source_refs": [
+      "a-hh-aukm-matrix-an2-oer7-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 7",
+      "title": "Öko-Regelung 7",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-an3-oer1a",
+    "from": "hh-2023-aukm-an3-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AN3 / ÖR1a: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-an3-oer1a-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 1a",
+      "title": "Öko-Regelung 1a",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-an3-oer1b",
+    "from": "hh-2023-aukm-an3-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AN3 / ÖR1b: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-an3-oer1b-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 1b",
+      "title": "Öko-Regelung 1b",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-an3-oer1c",
+    "from": "hh-2023-aukm-an3-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AN3 / ÖR1c: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-an3-oer1c-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 1c",
+      "title": "Öko-Regelung 1c",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-an3-oer1d",
+    "from": "hh-2023-aukm-an3-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AN3 / ÖR1d: laut Matrix auf derselben Fläche kombinierbar; das Zeichen allein beziffert keine Gesamtzahlung (+).",
+    "source_refs": [
+      "a-hh-aukm-matrix-an3-oer1d-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 1d",
+      "title": "Öko-Regelung 1d",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-an3-oer2",
+    "from": "hh-2023-aukm-an3-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AN3 / ÖR2: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-an3-oer2-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 2",
+      "title": "Öko-Regelung 2",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-an3-oer3",
+    "from": "hh-2023-aukm-an3-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AN3 / ÖR3: laut Matrix auf derselben Fläche kombinierbar; das Zeichen allein beziffert keine Gesamtzahlung (+).",
+    "source_refs": [
+      "a-hh-aukm-matrix-an3-oer3-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 3",
+      "title": "Öko-Regelung 3",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-an3-oer4",
+    "from": "hh-2023-aukm-an3-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AN3 / ÖR4: laut Matrix auf derselben Fläche kombinierbar; das Zeichen allein beziffert keine Gesamtzahlung (+).",
+    "source_refs": [
+      "a-hh-aukm-matrix-an3-oer4-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 4",
+      "title": "Öko-Regelung 4",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-an3-oer5",
+    "from": "hh-2023-aukm-an3-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AN3 / ÖR5: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-an3-oer5-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 5",
+      "title": "Öko-Regelung 5",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-an3-oer6",
+    "from": "hh-2023-aukm-an3-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AN3 / ÖR6: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-an3-oer6-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 6",
+      "title": "Öko-Regelung 6",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-an3-oer7",
+    "from": "hh-2023-aukm-an3-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AN3 / ÖR7: laut Matrix auf derselben Fläche kombinierbar; das Zeichen allein beziffert keine Gesamtzahlung (+).",
+    "source_refs": [
+      "a-hh-aukm-matrix-an3-oer7-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 7",
+      "title": "Öko-Regelung 7",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-an8-oer1a",
+    "from": "hh-2023-aukm-an8-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AN8 / ÖR1a: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-an8-oer1a-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 1a",
+      "title": "Öko-Regelung 1a",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-an8-oer1b",
+    "from": "hh-2023-aukm-an8-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AN8 / ÖR1b: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-an8-oer1b-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 1b",
+      "title": "Öko-Regelung 1b",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-an8-oer1c",
+    "from": "hh-2023-aukm-an8-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AN8 / ÖR1c: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-an8-oer1c-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 1c",
+      "title": "Öko-Regelung 1c",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-an8-oer1d",
+    "from": "hh-2023-aukm-an8-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AN8 / ÖR1d: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-an8-oer1d-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 1d",
+      "title": "Öko-Regelung 1d",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-an8-oer2",
+    "from": "hh-2023-aukm-an8-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AN8 / ÖR2: laut Matrix kombinierbar (+); laut Merkblatt vom 01.01.2026 nur bei Leguminoseneinsaat, nicht pauschal für Stoppelbrache.",
+    "source_refs": [
+      "a-hh-aukm-matrix-an8-oer2-p1",
+      "a-hh-aukm-matrix-legende-p1",
+      "a-ni-2026-306801b096936349"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Nur bei Leguminoseneinsaat (Merkblatt AN 8, PDF-Seite 18); keine pauschale Kombinationsfreigabe für Stoppelbrache. Keine automatische Addition oder bezifferte Gesamtzahlung."
+    },
+    "target_external": {
+      "code": "ÖR 2",
+      "title": "Öko-Regelung 2",
+      "program": "GAP-Direktzahlungen"
+    },
+    "conditional": true
+  },
+  {
+    "id": "rel-hh-aukm-matrix-an8-oer3",
+    "from": "hh-2023-aukm-an8-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AN8 / ÖR3: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-an8-oer3-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 3",
+      "title": "Öko-Regelung 3",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-an8-oer4",
+    "from": "hh-2023-aukm-an8-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AN8 / ÖR4: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-an8-oer4-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 4",
+      "title": "Öko-Regelung 4",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-an8-oer5",
+    "from": "hh-2023-aukm-an8-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AN8 / ÖR5: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-an8-oer5-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 5",
+      "title": "Öko-Regelung 5",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-an8-oer6",
+    "from": "hh-2023-aukm-an8-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AN8 / ÖR6: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-an8-oer6-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 6",
+      "title": "Öko-Regelung 6",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-an8-oer7",
+    "from": "hh-2023-aukm-an8-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "AN8 / ÖR7: laut Matrix auf derselben Fläche kombinierbar; das Zeichen allein beziffert keine Gesamtzahlung (+).",
+    "source_refs": [
+      "a-hh-aukm-matrix-an8-oer7-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 7",
+      "title": "Öko-Regelung 7",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bf1-oer1a",
+    "from": "hh-2023-aukm-bf1-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BF1 / ÖR1a: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bf1-oer1a-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 1a",
+      "title": "Öko-Regelung 1a",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bf1-oer1b",
+    "from": "hh-2023-aukm-bf1-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BF1 / ÖR1b: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bf1-oer1b-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 1b",
+      "title": "Öko-Regelung 1b",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bf1-oer1c",
+    "from": "hh-2023-aukm-bf1-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BF1 / ÖR1c: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bf1-oer1c-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 1c",
+      "title": "Öko-Regelung 1c",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bf1-oer1d",
+    "from": "hh-2023-aukm-bf1-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BF1 / ÖR1d: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bf1-oer1d-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 1d",
+      "title": "Öko-Regelung 1d",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bf1-oer2",
+    "from": "hh-2023-aukm-bf1-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BF1 / ÖR2: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bf1-oer2-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 2",
+      "title": "Öko-Regelung 2",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bf1-oer3",
+    "from": "hh-2023-aukm-bf1-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BF1 / ÖR3: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bf1-oer3-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 3",
+      "title": "Öko-Regelung 3",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bf1-oer4",
+    "from": "hh-2023-aukm-bf1-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BF1 / ÖR4: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bf1-oer4-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 4",
+      "title": "Öko-Regelung 4",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bf1-oer5",
+    "from": "hh-2023-aukm-bf1-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BF1 / ÖR5: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bf1-oer5-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 5",
+      "title": "Öko-Regelung 5",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bf1-oer6",
+    "from": "hh-2023-aukm-bf1-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BF1 / ÖR6: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bf1-oer6-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 6",
+      "title": "Öko-Regelung 6",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bf1-oer7",
+    "from": "hh-2023-aukm-bf1-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BF1 / ÖR7: laut Matrix auf derselben Fläche kombinierbar; das Zeichen allein beziffert keine Gesamtzahlung (+).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bf1-oer7-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 7",
+      "title": "Öko-Regelung 7",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bf2-oer1a",
+    "from": "hh-2023-aukm-bf2-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BF2 / ÖR1a: auf derselben Fläche kombinierbar; die ÖR-Prämie wird bei der AUKM-Prämie abgezogen (+1).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bf2-oer1a-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Bei +1 ist der Abzug belegt, aber hier kein fester Eurobetrag; aktuelle individuelle ÖR-Zahlung und AUKM-Zahlungsvariante prüfen."
+    },
+    "target_external": {
+      "code": "ÖR 1a",
+      "title": "Öko-Regelung 1a",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bf2-oer1b",
+    "from": "hh-2023-aukm-bf2-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BF2 / ÖR1b: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bf2-oer1b-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 1b",
+      "title": "Öko-Regelung 1b",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bf2-oer1c",
+    "from": "hh-2023-aukm-bf2-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BF2 / ÖR1c: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bf2-oer1c-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 1c",
+      "title": "Öko-Regelung 1c",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bf2-oer1d",
+    "from": "hh-2023-aukm-bf2-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BF2 / ÖR1d: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bf2-oer1d-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 1d",
+      "title": "Öko-Regelung 1d",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bf2-oer2",
+    "from": "hh-2023-aukm-bf2-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BF2 / ÖR2: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bf2-oer2-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 2",
+      "title": "Öko-Regelung 2",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bf2-oer3",
+    "from": "hh-2023-aukm-bf2-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BF2 / ÖR3: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bf2-oer3-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 3",
+      "title": "Öko-Regelung 3",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bf2-oer4",
+    "from": "hh-2023-aukm-bf2-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BF2 / ÖR4: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bf2-oer4-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 4",
+      "title": "Öko-Regelung 4",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bf2-oer5",
+    "from": "hh-2023-aukm-bf2-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BF2 / ÖR5: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bf2-oer5-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 5",
+      "title": "Öko-Regelung 5",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bf2-oer6",
+    "from": "hh-2023-aukm-bf2-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BF2 / ÖR6: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bf2-oer6-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 6",
+      "title": "Öko-Regelung 6",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bf2-oer7",
+    "from": "hh-2023-aukm-bf2-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BF2 / ÖR7: laut Matrix auf derselben Fläche kombinierbar; das Zeichen allein beziffert keine Gesamtzahlung (+).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bf2-oer7-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 7",
+      "title": "Öko-Regelung 7",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bk1-oer1a",
+    "from": "hh-2023-aukm-bk1-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BK1 / ÖR1a: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bk1-oer1a-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 1a",
+      "title": "Öko-Regelung 1a",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bk1-oer1b",
+    "from": "hh-2023-aukm-bk1-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BK1 / ÖR1b: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bk1-oer1b-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 1b",
+      "title": "Öko-Regelung 1b",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bk1-oer1c",
+    "from": "hh-2023-aukm-bk1-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BK1 / ÖR1c: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bk1-oer1c-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 1c",
+      "title": "Öko-Regelung 1c",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bk1-oer1d",
+    "from": "hh-2023-aukm-bk1-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BK1 / ÖR1d: laut Matrix auf derselben Fläche kombinierbar; das Zeichen allein beziffert keine Gesamtzahlung (+).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bk1-oer1d-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 1d",
+      "title": "Öko-Regelung 1d",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bk1-oer2",
+    "from": "hh-2023-aukm-bk1-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BK1 / ÖR2: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bk1-oer2-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 2",
+      "title": "Öko-Regelung 2",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bk1-oer3",
+    "from": "hh-2023-aukm-bk1-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BK1 / ÖR3: laut Matrix auf derselben Fläche kombinierbar; das Zeichen allein beziffert keine Gesamtzahlung (+).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bk1-oer3-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 3",
+      "title": "Öko-Regelung 3",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bk1-oer4",
+    "from": "hh-2023-aukm-bk1-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BK1 / ÖR4: laut Matrix auf derselben Fläche kombinierbar; das Zeichen allein beziffert keine Gesamtzahlung (+).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bk1-oer4-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 4",
+      "title": "Öko-Regelung 4",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bk1-oer5",
+    "from": "hh-2023-aukm-bk1-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BK1 / ÖR5: laut Matrix auf derselben Fläche kombinierbar; das Zeichen allein beziffert keine Gesamtzahlung (+).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bk1-oer5-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 5",
+      "title": "Öko-Regelung 5",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bk1-oer6",
+    "from": "hh-2023-aukm-bk1-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BK1 / ÖR6: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bk1-oer6-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 6",
+      "title": "Öko-Regelung 6",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-bk1-oer7",
+    "from": "hh-2023-aukm-bk1-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "BK1 / ÖR7: laut Matrix auf derselben Fläche kombinierbar; das Zeichen allein beziffert keine Gesamtzahlung (+).",
+    "source_refs": [
+      "a-hh-aukm-matrix-bk1-oer7-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 7",
+      "title": "Öko-Regelung 7",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-gn5-oer1a",
+    "from": "hh-2023-aukm-gn5-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "GN5 / ÖR1a: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-gn5-oer1a-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 1a",
+      "title": "Öko-Regelung 1a",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-gn5-oer1b",
+    "from": "hh-2023-aukm-gn5-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "GN5 / ÖR1b: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-gn5-oer1b-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 1b",
+      "title": "Öko-Regelung 1b",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-gn5-oer1c",
+    "from": "hh-2023-aukm-gn5-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "GN5 / ÖR1c: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-gn5-oer1c-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 1c",
+      "title": "Öko-Regelung 1c",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-gn5-oer1d",
+    "from": "hh-2023-aukm-gn5-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "GN5 / ÖR1d: laut Matrix auf derselben Fläche kombinierbar; das Zeichen allein beziffert keine Gesamtzahlung (+).",
+    "source_refs": [
+      "a-hh-aukm-matrix-gn5-oer1d-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 1d",
+      "title": "Öko-Regelung 1d",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-gn5-oer2",
+    "from": "hh-2023-aukm-gn5-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "GN5 / ÖR2: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-gn5-oer2-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 2",
+      "title": "Öko-Regelung 2",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-gn5-oer3",
+    "from": "hh-2023-aukm-gn5-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "GN5 / ÖR3: laut Matrix auf derselben Fläche kombinierbar; das Zeichen allein beziffert keine Gesamtzahlung (+).",
+    "source_refs": [
+      "a-hh-aukm-matrix-gn5-oer3-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 3",
+      "title": "Öko-Regelung 3",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-gn5-oer4",
+    "from": "hh-2023-aukm-gn5-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "GN5 / ÖR4: laut Matrix auf derselben Fläche kombinierbar; das Zeichen allein beziffert keine Gesamtzahlung (+).",
+    "source_refs": [
+      "a-hh-aukm-matrix-gn5-oer4-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 4",
+      "title": "Öko-Regelung 4",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-gn5-oer5",
+    "from": "hh-2023-aukm-gn5-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "GN5 / ÖR5: auf derselben Fläche kombinierbar; die ÖR-Prämie wird bei der AUKM-Prämie abgezogen (+1).",
+    "source_refs": [
+      "a-hh-aukm-matrix-gn5-oer5-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Bei +1 ist der Abzug belegt, aber hier kein fester Eurobetrag; aktuelle individuelle ÖR-Zahlung und AUKM-Zahlungsvariante prüfen."
+    },
+    "target_external": {
+      "code": "ÖR 5",
+      "title": "Öko-Regelung 5",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-gn5-oer6",
+    "from": "hh-2023-aukm-gn5-2026",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "GN5 / ÖR6: laut Matrix auf derselben Fläche nicht kombinierbar (-).",
+    "source_refs": [
+      "a-hh-aukm-matrix-gn5-oer6-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 6",
+      "title": "Öko-Regelung 6",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-aukm-matrix-gn5-oer7",
+    "from": "hh-2023-aukm-gn5-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "GN5 / ÖR7: laut Matrix auf derselben Fläche kombinierbar; das Zeichen allein beziffert keine Gesamtzahlung (+).",
+    "source_refs": [
+      "a-hh-aukm-matrix-gn5-oer7-p1",
+      "a-hh-aukm-matrix-legende-p1"
+    ],
+    "edition": "Undatierte Kombinationstabelle; amtlicher Downloadstand 29.10.2026",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Keine automatische Addition. Fachliche Voraussetzungen, Zahlungsvarianten und einschlägige Richtlinien bleiben maßgeblich."
+    },
+    "target_external": {
+      "code": "ÖR 7",
+      "title": "Öko-Regelung 7",
+      "program": "GAP-Direktzahlungen"
+    }
+  },
+  {
+    "id": "rel-hh-ea-aukm-exclusion-hh-2023-aukm-bv1-2026",
+    "from": "hh-2023-ea-pflanzenschutz-2023",
+    "to": "hh-2023-aukm-bv1-2026",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "Hamburger Erschwernisausgleich Pflanzenschutz: Flächen, die bereits eine AUKM-Förderung einschließlich Vertragsnaturschutz erhalten, sind von dieser Förderung ausgeschlossen. Der Ausschluss betrifft denselben Flächenbezug; daraus folgt kein Ausschluss verschiedener Förderungen auf anderen Betriebsflächen.",
+    "source_refs": [
+      "a-hh-ea-flaechenausschluesse-2023-p3"
+    ],
+    "edition": "HH Richtlinie Erschwernisausgleich Pflanzenschutz 16.01.2023; veröffentlicht 24.01.2023",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Kein Doppelbezug auf derselben bereits AUKM-geförderten Fläche."
+    }
+  },
+  {
+    "id": "rel-hh-ea-aukm-exclusion-hh-2023-aukm-an2-2026",
+    "from": "hh-2023-ea-pflanzenschutz-2023",
+    "to": "hh-2023-aukm-an2-2026",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "Hamburger Erschwernisausgleich Pflanzenschutz: Flächen, die bereits eine AUKM-Förderung einschließlich Vertragsnaturschutz erhalten, sind von dieser Förderung ausgeschlossen. Der Ausschluss betrifft denselben Flächenbezug; daraus folgt kein Ausschluss verschiedener Förderungen auf anderen Betriebsflächen.",
+    "source_refs": [
+      "a-hh-ea-flaechenausschluesse-2023-p3"
+    ],
+    "edition": "HH Richtlinie Erschwernisausgleich Pflanzenschutz 16.01.2023; veröffentlicht 24.01.2023",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Kein Doppelbezug auf derselben bereits AUKM-geförderten Fläche."
+    }
+  },
+  {
+    "id": "rel-hh-ea-aukm-exclusion-hh-2023-aukm-an3-2026",
+    "from": "hh-2023-ea-pflanzenschutz-2023",
+    "to": "hh-2023-aukm-an3-2026",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "Hamburger Erschwernisausgleich Pflanzenschutz: Flächen, die bereits eine AUKM-Förderung einschließlich Vertragsnaturschutz erhalten, sind von dieser Förderung ausgeschlossen. Der Ausschluss betrifft denselben Flächenbezug; daraus folgt kein Ausschluss verschiedener Förderungen auf anderen Betriebsflächen.",
+    "source_refs": [
+      "a-hh-ea-flaechenausschluesse-2023-p3"
+    ],
+    "edition": "HH Richtlinie Erschwernisausgleich Pflanzenschutz 16.01.2023; veröffentlicht 24.01.2023",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Kein Doppelbezug auf derselben bereits AUKM-geförderten Fläche."
+    }
+  },
+  {
+    "id": "rel-hh-ea-aukm-exclusion-hh-2023-aukm-an8-2026",
+    "from": "hh-2023-ea-pflanzenschutz-2023",
+    "to": "hh-2023-aukm-an8-2026",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "Hamburger Erschwernisausgleich Pflanzenschutz: Flächen, die bereits eine AUKM-Förderung einschließlich Vertragsnaturschutz erhalten, sind von dieser Förderung ausgeschlossen. Der Ausschluss betrifft denselben Flächenbezug; daraus folgt kein Ausschluss verschiedener Förderungen auf anderen Betriebsflächen.",
+    "source_refs": [
+      "a-hh-ea-flaechenausschluesse-2023-p3"
+    ],
+    "edition": "HH Richtlinie Erschwernisausgleich Pflanzenschutz 16.01.2023; veröffentlicht 24.01.2023",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Kein Doppelbezug auf derselben bereits AUKM-geförderten Fläche."
+    }
+  },
+  {
+    "id": "rel-hh-ea-aukm-exclusion-hh-2023-aukm-bf1-2026",
+    "from": "hh-2023-ea-pflanzenschutz-2023",
+    "to": "hh-2023-aukm-bf1-2026",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "Hamburger Erschwernisausgleich Pflanzenschutz: Flächen, die bereits eine AUKM-Förderung einschließlich Vertragsnaturschutz erhalten, sind von dieser Förderung ausgeschlossen. Der Ausschluss betrifft denselben Flächenbezug; daraus folgt kein Ausschluss verschiedener Förderungen auf anderen Betriebsflächen.",
+    "source_refs": [
+      "a-hh-ea-flaechenausschluesse-2023-p3"
+    ],
+    "edition": "HH Richtlinie Erschwernisausgleich Pflanzenschutz 16.01.2023; veröffentlicht 24.01.2023",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Kein Doppelbezug auf derselben bereits AUKM-geförderten Fläche."
+    }
+  },
+  {
+    "id": "rel-hh-ea-aukm-exclusion-hh-2023-aukm-bf2-2026",
+    "from": "hh-2023-ea-pflanzenschutz-2023",
+    "to": "hh-2023-aukm-bf2-2026",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "Hamburger Erschwernisausgleich Pflanzenschutz: Flächen, die bereits eine AUKM-Förderung einschließlich Vertragsnaturschutz erhalten, sind von dieser Förderung ausgeschlossen. Der Ausschluss betrifft denselben Flächenbezug; daraus folgt kein Ausschluss verschiedener Förderungen auf anderen Betriebsflächen.",
+    "source_refs": [
+      "a-hh-ea-flaechenausschluesse-2023-p3"
+    ],
+    "edition": "HH Richtlinie Erschwernisausgleich Pflanzenschutz 16.01.2023; veröffentlicht 24.01.2023",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Kein Doppelbezug auf derselben bereits AUKM-geförderten Fläche."
+    }
+  },
+  {
+    "id": "rel-hh-ea-aukm-exclusion-hh-2023-aukm-bk1-2026",
+    "from": "hh-2023-ea-pflanzenschutz-2023",
+    "to": "hh-2023-aukm-bk1-2026",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "Hamburger Erschwernisausgleich Pflanzenschutz: Flächen, die bereits eine AUKM-Förderung einschließlich Vertragsnaturschutz erhalten, sind von dieser Förderung ausgeschlossen. Der Ausschluss betrifft denselben Flächenbezug; daraus folgt kein Ausschluss verschiedener Förderungen auf anderen Betriebsflächen.",
+    "source_refs": [
+      "a-hh-ea-flaechenausschluesse-2023-p3"
+    ],
+    "edition": "HH Richtlinie Erschwernisausgleich Pflanzenschutz 16.01.2023; veröffentlicht 24.01.2023",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Kein Doppelbezug auf derselben bereits AUKM-geförderten Fläche."
+    }
+  },
+  {
+    "id": "rel-hh-ea-aukm-exclusion-hh-2023-aukm-gn5-2026",
+    "from": "hh-2023-ea-pflanzenschutz-2023",
+    "to": "hh-2023-aukm-gn5-2026",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "Hamburger Erschwernisausgleich Pflanzenschutz: Flächen, die bereits eine AUKM-Förderung einschließlich Vertragsnaturschutz erhalten, sind von dieser Förderung ausgeschlossen. Der Ausschluss betrifft denselben Flächenbezug; daraus folgt kein Ausschluss verschiedener Förderungen auf anderen Betriebsflächen.",
+    "source_refs": [
+      "a-hh-ea-flaechenausschluesse-2023-p3"
+    ],
+    "edition": "HH Richtlinie Erschwernisausgleich Pflanzenschutz 16.01.2023; veröffentlicht 24.01.2023",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Kein Doppelbezug auf derselben bereits AUKM-geförderten Fläche."
+    }
+  },
+  {
+    "id": "rel-hh-ea-aukm-exclusion-hh-2023-vns-2024",
+    "from": "hh-2023-ea-pflanzenschutz-2023",
+    "to": "hh-2023-vns-2024",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "Hamburger Erschwernisausgleich Pflanzenschutz: Flächen, die bereits eine AUKM-Förderung einschließlich Vertragsnaturschutz erhalten, sind von dieser Förderung ausgeschlossen. Der Ausschluss betrifft denselben Flächenbezug; daraus folgt kein Ausschluss verschiedener Förderungen auf anderen Betriebsflächen.",
+    "source_refs": [
+      "a-hh-ea-flaechenausschluesse-2023-p3"
+    ],
+    "edition": "HH Richtlinie Erschwernisausgleich Pflanzenschutz 16.01.2023; veröffentlicht 24.01.2023",
+    "combination": {
+      "mode": "not_determined",
+      "note": "Kein Doppelbezug auf derselben bereits AUKM-geförderten Fläche."
+    }
   }
 ]

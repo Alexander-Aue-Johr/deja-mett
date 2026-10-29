@@ -1,0 +1,90 @@
+{
+  "id": "hh-2023-ea-pflanzenschutz-2023",
+  "version": "0.10",
+  "region": "HH",
+  "period_id": "p2023",
+  "edition": "Richtlinie vom 16.01.2023; Amtlicher Anzeiger Nr. 7 vom 24.01.2023, S. 105–108; Inkrafttreten mit Veröffentlichung, Bewilligungen nach dokumentierter Fassung bis 31.12.2027",
+  "program": "Erschwernisausgleich Pflanzenschutz Hamburg",
+  "code": null,
+  "title": "Erschwernisausgleich Pflanzenschutz",
+  "family_id": "hh-ea-pflanzenschutz",
+  "summary": "Hamburger Ausgleich für den nach § 4 Absatz 1 PflSchAnwV gebotenen Verzicht auf bestimmte Herbizide und Insektizide auf produktiven Acker- oder Dauerkulturflächen in den genannten Schutzgebieten innerhalb von Natura 2000. Zwei alternative jährliche Flächensätze; Förderausschluss unter anderem bei bereits geförderter AUKM-/Vertragsnaturschutzfläche.",
+  "payments": [
+    {
+      "id": "pay-hh-ea-acker-2023",
+      "label": "Produktiv genutzte Ackerfläche",
+      "amount": 382,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "382 EUR je Hektar und Kalenderjahr, ausschließlich für die produktive Ackerlandalternative; kein Zuschlag zum Dauerkultursatz. Antragbarer Nachteilsausgleich mindestens 300 EUR. Ausschlüsse und Schutzgebietsvoraussetzungen beachten.",
+      "source_refs": [
+        "a-hh-ea-zahlungsvarianten-2023-p4"
+      ]
+    },
+    {
+      "id": "pay-hh-ea-dauerkultur-2023",
+      "label": "Produktiv genutzte Dauerkulturfläche",
+      "amount": 1527,
+      "currency": "EUR",
+      "unit": "ha",
+      "basis": "area",
+      "period": "year",
+      "kind": "variant",
+      "conditions": "1.527 EUR je Hektar und Kalenderjahr, ausschließlich für die produktive Dauerkulturalternative; kein Zuschlag zum Ackersatz. Antragbarer Nachteilsausgleich mindestens 300 EUR. Ausschlüsse und Schutzgebietsvoraussetzungen beachten.",
+      "source_refs": [
+        "a-hh-ea-zahlungsvarianten-2023-p4"
+      ]
+    }
+  ],
+  "source_documents": [
+    "doc-supp-hh-erschwernisausgleich-pflanzenschutz"
+  ],
+  "requirement_ids": [
+    "req-hh-ea-zweck-rechtsgrundlagen-2023",
+    "req-hh-ea-ermessen-2023",
+    "req-hh-ea-gegenstand-2023",
+    "req-hh-ea-beguenstigte-2023",
+    "req-hh-ea-unternehmensausschluesse-2023",
+    "req-hh-ea-verwaltungsvoraussetzungen-2023",
+    "req-hh-ea-grundanforderungen-2023",
+    "req-hh-ea-flaechenbedingungen-2023",
+    "req-hh-ea-flaechenausschluesse-2023",
+    "req-hh-ea-foerderform-2023",
+    "req-hh-ea-zahlungsvarianten-2023",
+    "req-hh-ea-ueber-baseline-2023",
+    "req-hh-ea-erfolgskontrolle-2023",
+    "req-hh-ea-antragsverfahren-2023",
+    "req-hh-ea-bewilligungsbescheid-2023",
+    "req-hh-ea-zahlungsantrag-2023",
+    "req-hh-ea-verwendungsnachweis-2023",
+    "req-hh-ea-verfahrensrecht-2023",
+    "req-hh-ea-transparenz-2023",
+    "req-hh-ea-kontrollen-2023",
+    "req-hh-ea-rueckforderungen-2023",
+    "req-hh-ea-pruefungsrechte-2023",
+    "req-hh-ea-inkrafttreten-befristung-2023"
+  ],
+  "title_source_refs": [
+    "a-hh-ea-pflanzenschutz-title-2023-p2"
+  ],
+  "code_source_refs": [],
+  "summary_source_refs": [
+    "a-hh-ea-gegenstand-2023-p2",
+    "a-hh-ea-flaechenbedingungen-2023-p3",
+    "a-hh-ea-flaechenausschluesse-2023-p3",
+    "a-hh-ea-zahlungsvarianten-2023-p4"
+  ],
+  "extraction_status": "partial",
+  "status": "recorded",
+  "record_scope": "measure",
+  "quality_notes": [
+    "Erfasst ist ausschließlich die veröffentlichte Fassung vom 24.01.2023. Die vorhergehende Forschungsrichtlinie auf physischer Seite 2 und nachfolgende Straßen-/Planungsbekanntmachungen auf Seite 5 gehören nicht zu diesem Verfahren.",
+    "Dokumentierte Laufzeit ist keine heutige Förderzusage. Dynamisch verwiesene spätere GAK-Beschlüsse, Rechtsnormen, aktuelle Vordrucke sowie konkrete Schutzgebiets- und Flächennachweise wurden nicht als vollständig verfügbar behauptet.",
+    "Ackerland und Dauerkulturen sind Zahlungsalternativen je Fläche, keine eigenständigen Verfahren und keine additive Auszahlung. AUKM einschließlich Vertragsnaturschutz auf derselben Fläche ist nach dieser Quelle ausgeschlossen.",
+    "Keine Gleichsetzung des selektiven gesetzlichen Pflanzenschutzverzichts mit vollständigem Pflanzenschutzmittelverbot, Ökolandbau oder Tierhaltung. CSP-Unterteilung der pauschalen Dauerkulturkategorie bleibt offen.",
+    "Materielle Bedingungen und relevante Verwaltungsregeln mit Quellentext erhalten; Formalisierung partiell, Taxonomie maschinell geprüft, keine menschliche Freigabe."
+  ]
+}
