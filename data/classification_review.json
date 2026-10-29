@@ -2545,26 +2545,26 @@
     {
       "document_id": "doc-supp-ni-hh-sommerweide-abweichung",
       "source_status": "available_original",
-      "review_status": "pdf_text",
+      "review_status": "pdf_text_and_layout",
       "pdf_reviewed_ranges": [
         [
           1,
           1
         ]
       ],
-      "note": "Einseitiges Formular vollständig gelesen. Nur konkrete fachlich relevante Anzeige-, Genehmigungs- oder Übernahmehinweise erfasst; leere Felder sind keine Falltatsachen und kein neuer Fördertatbestand."
+      "note": "Einseitiges Formular erneut vollständig textlich und visuell geprüft, einschließlich Stand 28.02.2023 in der Fußzeile und bedingter Ohrmarkenliste bei einzelnen Tieren/Gruppen. Der Formularstand ist vom Abruf 29.10.2026 und von der Zahlungsfassung ab 01.03.2025 getrennt. Keine bestätigte aktuelle Formularpflicht oder erteilte Genehmigung aus den Leerfeldern abgeleitet."
     },
     {
       "document_id": "doc-supp-ni-hh-sommerweide-ausnahme",
       "source_status": "available_original",
-      "review_status": "pdf_text",
+      "review_status": "pdf_text_and_layout",
       "pdf_reviewed_ranges": [
         [
           1,
           1
         ]
       ],
-      "note": "Einseitiges Formular vollständig gelesen. Nur konkrete fachlich relevante Anzeige-, Genehmigungs- oder Übernahmehinweise erfasst; leere Felder sind keine Falltatsachen und kein neuer Fördertatbestand."
+      "note": "Einseitiges Formular erneut vollständig textlich und visuell geprüft, einschließlich Stand 28.02.2023 in der Fußzeile und bedingter Ohrmarkenliste bei einzelnen Tieren/Gruppen. Der Formularstand ist vom Abruf 29.10.2026 und von der Zahlungsfassung ab 01.03.2025 getrennt. Keine bestätigte aktuelle Formularpflicht oder erteilte Genehmigung aus den Leerfeldern abgeleitet."
     },
     {
       "document_id": "doc-supp-ni-hh-sommerweide-tagebuch",
@@ -5870,6 +5870,36 @@
       "secured": "Die 2.000 m² GOG ohne Mais und 1.000 m² Weide je Milchkuh sowie die fünf zulässigen Weidenutzungsarten sind nach Richtlinie erfasst.",
       "dependency": "Zum jeweiligen Antragsjahr geltende ANDI-Nutzcodeliste und Klärung der missverständlichen Merkblattzeile durch die zuständige Stelle.",
       "resolution": "Keine stillschweigende Textkorrektur oder erfundene NC-Liste; später nur ausdrücklich bestätigte Nutzcodes und deren Flächenabgrenzung ergänzen."
+    },
+    {
+      "id": "open-hh-aukm-uebernahme-querverweis",
+      "status": "source_missing",
+      "scheme": "jrc",
+      "measure_ids": [
+        "hh-2023-aukm-bv1-2026",
+        "hh-2023-aukm-an2-2026",
+        "hh-2023-aukm-an3-2026",
+        "hh-2023-aukm-an8-2026",
+        "hh-2023-aukm-bf1-2026",
+        "hh-2023-aukm-bf2-2026",
+        "hh-2023-aukm-gn5-2026",
+        "hh-2023-aukm-bk1-2026"
+      ],
+      "requirement_ids": [
+        "req-hh-aukm-uebergang-ohne-uebernahme-2026",
+        "req-hh-aukm-uebertragung-teil1-2026",
+        "req-hh-aukm-verpflichtungsanpassung-2026"
+      ],
+      "source_refs": [
+        "a-hh-aukm-uebergang-ohne-uebernahme-p15",
+        "a-hh-aukm-uebergang-ohne-uebernahme-p16",
+        "a-hh-aukm-verpflichtungsanpassung-p14",
+        "a-hh-aukm-uebertragung-teil1-p15"
+      ],
+      "reason": "Nr. 6.10 verweist bei der Übertragung auf Nr. 6.8. Nr. 6.8 behandelt jedoch die Laufzeit einer neuen Verpflichtung, während Nr. 6.9 den Betriebs-/Flächenübergang und die Übernahme regelt.",
+      "secured": "Originalverweis und vollständiger Wortlaut bleiben erhalten. Die ausdrückliche AN-3-Sonderfolge bei Nichtübernahme ist getrennt und maßnahmenbezogen strukturiert.",
+      "dependency": "Amtliche Klarstellung des Querverweises für den konkreten Übertragungsfall.",
+      "resolution": "Verweis nicht eigenmächtig in Nr. 6.9 ändern; erst eine amtliche Berichtigung oder fallbezogene verbindliche Klarstellung als neue Quelle verwenden."
     }
   ],
   "coverage_limits": [

@@ -1,158 +1,155 @@
-# Hamburg – quellengebundene Ergänzung vom 29.10.2026
+# Hamburg – Quellenprüfung und Ergänzung vom 29.10.2026
 
-## Ergebnis und Abgrenzung
+## Ergebnis und tatsächlicher Patchumfang
 
-Der Patch ergänzt **elf Maßnahmenfassungen**. Alle erhalten `extraction_status: partial`.
-Die 34 vorbereiteten PDFs sind ein Quellenvorrat, keine Liste eigenständiger Förderprogramme.
-Die vier bereits vorhandenen gemeinsamen AUKM-Kernquellen werden unter ihren bisherigen
-Dokument-IDs wiederverwendet. Ihre NI-Dateinamen beschränken den Inhalt nicht auf Niedersachsen.
-Die PDF-Dateien und ihre Prüfsummen bleiben unverändert.
+Der bereitgestellte Repository-Stand enthält bereits **elf Hamburger Maßnahmenfassungen**.
+Dieser Patch prüft und ergänzt diesen Bestand; er legt keine weiteren Verfahren an.
+Alle elf Datensätze bleiben ausdrücklich `extraction_status: partial`. Die 34 vorbereiteten
+PDFs sind ein Quellenvorrat und werden nicht zu 34 Förderprogrammen umgedeutet.
 
-| Verfahren | Erfasster Gegenstand und Varianten | Maßgeblicher Quellenstand |
-| --- | --- | --- |
-| BV 1 | Ökologischer Landbau; Einführung/Beibehaltung und Flächenkategorien, Transaktionskosten, Grenzen und ÖR-Abzüge | Gemeinsame AUKM-Lesefassung, Änderung 01.12.2025 ab 01.01.2026 |
-| AN 2 | Extensiver Getreideanbau; Zahlungs- und Zuschlagsalternativen, Saat-/Pflege- und Düngebedingungen | AUKM Nr. 23–26 und referenzierte Anlagen |
-| AN 3 | Dauerhafte Umwandlung von Acker in Grünland, Zahlungsalternativen und Bewirtschaftung | AUKM Nr. 27–30 |
-| AN 8 | Feldvogelinseln; Stoppelbrache oder Leguminosenmischung, alternative Öko-/Regelsätze | AUKM Nr. 47–50 und Anlage 4 |
-| BF 1 | Strukturreiche Blüh- und Schutzstreifen mit jährlicher Aussaat | AUKM Nr. 56–59 und Anlagen 6/7 |
-| BF 2 | Mehrjährige Blüh- und Schutzstreifen; zulässiger Zuschlag B getrennt von der Grundprämie | AUKM Nr. 60–63 und Anlagen 6/8 |
-| GN 5 | Artenreiches Grünland; GN56/GN58 als Zahlungsvarianten, Kennarten und Nachweise | AUKM Nr. 85–88 und Anlagen 15/21 |
-| BK 1 | Moorschonender Einstau; Regel-/Ökosatz, Wasserstands- und Flächenbedingungen sowie ergänzende Antragsanlagen | AUKM Nr. 89–92 und ausdrücklich HH-bezogene Anlagen |
-| Vertragsnaturschutz | Vier Vertragsvarianten GC/GD/GH/GI, Biotop-/Vernässungszuschläge und gebundene Natura-2000-Zahlungsaufteilung | Richtlinie 25.07.2023, Geltung 01.01.2024–31.12.2030 |
-| EA Pflanzenschutz | Produktive Acker- oder Dauerkulturflächen; 382 bzw. 1.527 EUR/ha/Kalenderjahr | Richtlinie 16.01.2023, veröffentlicht 24.01.2023 |
-| Sommerweide | Milchkühe; 75 EUR/GVE/Jahr, Durchschnittsbestand und abschließende Rassenanlage | Konsolidierte Richtlinie mit Änderung 09.12.2024, maßgeblicher Zahlungsstand ab 01.03.2025 |
+| Verfahren im geprüften Bestand | Fachliche Abgrenzung |
+| --- | --- |
+| BV 1 | Ökologischer Landbau; Einführung/Beibehaltung, Flächenkategorien, Transaktionskosten und ÖR-Abzüge |
+| AN 2 | Extensiver Getreideanbau; Zahlungs- und Zuschlagsalternativen sowie Bewirtschaftungsbedingungen |
+| AN 3 | Dauerhafte Umwandlung von Acker in Grünland; Zahlungsalternativen, Bewirtschaftung und Verpflichtungsübernahme |
+| AN 8 | Feldvogelinseln; Stoppelbrache oder Leguminosenmischung, alternative Öko-/Regelsätze |
+| BF 1 | Strukturreiche Blüh- und Schutzstreifen mit jährlicher Aussaat |
+| BF 2 | Mehrjährige Blüh- und Schutzstreifen; zulässiger Zuschlag B getrennt von der Grundprämie |
+| GN 5 | Artenreiches Grünland; GN56/GN58 als Zahlungsvarianten, Kennarten und Nachweise |
+| BK 1 | Moorschonender Einstau; Regel-/Ökosatz, Wasserstands- und Flächenbedingungen |
+| Vertragsnaturschutz | Ein Verfahren mit GC/GD/GH/GI, Zuschlägen und gebundener Natura-2000-Zahlungsaufteilung |
+| EA Pflanzenschutz | Alternative Sätze von 382 bzw. 1.527 EUR/ha/Kalenderjahr für produktives Ackerland bzw. produktive Dauerkulturen |
+| Sommerweide | 75 EUR/GVE/Verpflichtungsjahr nach durchschnittlichem förderfähigem Milchkuhbestand im Weidezeitraum |
 
-Vertragsvarianten, Zuschläge, Nutzungsalternativen und Natura-Anteile erzeugen keine zusätzlichen
-Maßnahmen. Beim EA wird nicht die Befristung der benachbarten, fachfremden Richtlinie aus der
-Amtsblattausgabe übernommen: Der EA-Artikel nennt Bewilligungen bis 31.12.2027. Der erfasste
-Dokumentstand ist keine Zusage zur heute geltenden Förderung.
+### Was gegenüber dem gelieferten Stand geändert wird
 
-### Antragsangebot bleibt datiert
+- **AUKM:** Vier zusätzliche, Hamburg zugeordnete Auflagenkontexte zu Flächenzugang,
+  Verpflichtungsanpassung, Übergang ohne Übernahme und Änderung des Rechtsrahmens
+  (Nr. 6.3/6.4, 6.6–6.8, 6.10 und 6.18; physische PDF-S. 13–18). Sechs neue Fakten,
+  zwei Regelbäume und 32 Anwendbarkeitszuordnungen ergänzen die acht Verfahren.
+  Die Rückzahlungsregel aus Nr. 6.10 gilt strukturiert nur für AN 3. Notwendige
+  Anpassungsvoraussetzungen begründen keine automatische Genehmigung. Nicht vollständig
+  strukturierte Bedingungen bleiben als abgegrenzter Originaltext erhalten.
+- **Vertragsnaturschutz:** Die Befugnis zur Zulassung eines höheren Tierbesatzes und eine
+  tatsächlich erteilte Einzelfallzulassung werden getrennt. Eine bedingte Erlaubnis zur
+  Grabenrandmahd wird nicht als jährliche Mahdpflicht ausgegeben. GI bleibt ausschließlich
+  Vertragsnaturschutz; die Natura-Zahlungsaufteilung wird auf die passenden Varianten begrenzt.
+  Die Anzeige bei höherer Gewalt verwendet quellengetreu 15 Werktage. Datumswerte von GH/GI
+  erhalten die vorhandene Einheit `date`; daraus wird kein zuvor falscher Datumsvergleich behauptet.
+  Ein neuer Ausnahmefakt und fünf korrigierte Klassifikationskontexte bewahren diese Grenzen.
+- **EA und Sommerweide:** Die erneute Prüfung bestätigt die vorhandenen materiellen
+  Kernbedingungen. Zwei Sommerweideformulare tragen nachweislich den Stand **28.02.2023**.
+  Ihre Metadaten, Quellenkontexte und vier Belege werden präzisiert. Die Auswahl einzelner
+  Tiere/Gruppen betrifft eine Abweichung und schafft keine frei wählbare Teilherde bei der
+  Programmteilnahme. Eine Ohrmarkenliste wird nur für diese Formularoption verlangt.
+  Es entstehen keine neuen Teilnahme- oder Genehmigungsfakten aus leeren Formularfeldern.
 
-Die Übersicht vom **11.02.2026** führt in der Hamburg-Spalte BV1 mit Erst-, Folge- und Neuantrag,
-AN2, BF1, BF2 sowie GN56/GN58 mit Folgeantrag. AN3 fehlt in dieser Übersicht; AN8 und BK1
-haben darin kein Hamburger Angebot. Der dokumentierte Richtlinienbestand bleibt dennoch
-erhalten. Weder diese Übersicht noch vorhandene Antragsformulare belegen ein heute offenes Fenster.
+Insgesamt kommen **vier Anforderungen, sieben Fakten, zwei Regelbäume und 13 Quellenanker**
+hinzu. Zehn bestehende Anforderungen und fünf bestehende Klassifikationsaussagen werden
+gezielt berichtigt. Die Beträge, Einheiten und Bezugsgrößen sämtlicher Zahlungsdatensätze
+bleiben unverändert; die oben genannte GI-/Natura-Zuordnung wird fachlich eingegrenzt.
 
-## Quellen und fachliche Entscheidungen
+### Gesondert begründete gemeinsame Korrektur
 
-Die primären Quellen sind die gemeinsame [AUKM-Richtlinie](../sources/pdf/doc-supp-ni-aukm-richtlinie-2025.pdf),
-die [Änderungsbekanntmachung](../sources/pdf/doc-supp-ni-aukm-aenderung-2025.pdf), das
-[Antragsangebot](../sources/pdf/doc-supp-ni-aukm-angebot-2026.pdf), die ergänzenden
-[Merkblätter](../sources/pdf/doc-supp-ni-aukm-merkblaetter-2026.pdf), die
-[VNS-Richtlinie ab 2024](../sources/pdf/doc-supp-hh-vns-richtlinie-2024.pdf), der
-[EA-Richtlinienartikel auf PDF-S. 2–5](../sources/pdf/doc-supp-hh-erschwernisausgleich-pflanzenschutz.pdf)
-und die [Sommerweide-Richtlinie einschließlich Rassenanlage](../sources/pdf/doc-supp-ni-hh-sommerweide-richtlinie-2024.pdf).
-Ergänzende Quellen und die tatsächlich gelesenen Seiten sind in den drei Teilberichten und in
-`data/classification_review.json` dokumentiert. Eine Layoutprüfung wird nur für tatsächlich
-gesichtete Seiten ausgewiesen; eine rein textliche Lektüre erhält keine pauschale Layoutfreigabe.
+Die wiederverwendete Anforderung `req-ni-common-6-11-2026` bezeichnet die Anzeige höherer
+Gewalt auf physischer AUKM-PDF-S. 16 ausdrücklich als **fünfzehn Werktage**. Der Fakt
+`fact-ni-common-6-11-force-majeure-notice-2026` verwendete bisher `working_day` (Arbeitstage).
+Er erhält die bereits vorhandene Einheit `workday` (Werktage). Diese eine gemeinsame
+Anforderung wird von acht Hamburger und 24 niedersächsischen Maßnahmen referenziert.
+Die Korrektur erfolgt am gemeinsamen Quellenfakt, damit Hamburg keine widersprüchliche
+regionale Kopie erhält. Andere länderübergreifend verwendete Anforderungen werden nicht geändert.
 
-Hamburgs UNB-Ausschluss nach AUKM Nr. 2.8, physische PDF-S. 9, wird je Verfahren berücksichtigt.
-Der 107-EUR-UNB-Zuschlag von BF1/BF2 wird nicht übernommen. Betriebssitzgebundene NI-/HB-Deckel
-werden nicht zu Hamburger Höchstflächen. LAVES-Zuständigkeiten und NI-EEA-Regeln gelten nicht
-automatisch für Hamburg. Echte gemeinsame Auflagen werden über zusätzliche, ausschließlich
-Hamburg zugeordnete Anwendbarkeiten wiederverwendet; bestehende Länderzuordnungen bleiben erhalten.
+## Quellen, Fassungen und Antragsangebot
 
+| Primäre Quelle | Für diese Prüfung maßgebliche Fassung |
+| --- | --- |
+| [Gemeinsame AUKM-Richtlinie](../sources/pdf/doc-supp-ni-aukm-richtlinie-2025.pdf), [Änderung](../sources/pdf/doc-supp-ni-aukm-aenderung-2025.pdf) | Änderung vom 01.12.2025, Wirkung ab 01.01.2026; ausdrücklich Hamburg betreffende Teile und referenzierte Anlagen |
+| [AUKM-Antragsangebot](../sources/pdf/doc-supp-ni-aukm-angebot-2026.pdf), [Merkblätter](../sources/pdf/doc-supp-ni-aukm-merkblaetter-2026.pdf) | Angebot vom 11.02.2026, Hamburg-Spalte; Merkblätter ergänzend zur Klärung konkreter Fragen |
+| [Vertragsnaturschutz](../sources/pdf/doc-supp-hh-vns-richtlinie-2024.pdf) | Richtlinie vom 25.07.2023, Geltung 01.01.2024–31.12.2030; acht physische Seiten einschließlich Anlagen |
+| [EA Pflanzenschutz](../sources/pdf/doc-supp-hh-erschwernisausgleich-pflanzenschutz.pdf) | Richtlinie vom 16.01.2023, veröffentlicht am 24.01.2023; vollständiger EA-Artikel auf physischen S. 2–5 |
+| [Sommerweide-Richtlinie](../sources/pdf/doc-supp-ni-hh-sommerweide-richtlinie-2024.pdf), [Änderung](../sources/pdf/doc-supp-ni-hh-sommerweide-aenderung-2024.pdf) | Konsolidierte Richtlinie mit Änderung vom 09.12.2024; maßgeblicher Zahlungsstand ab 01.03.2025; vollständige Rassenanlage |
+
+Die vier vorhandenen AUKM-Kernquellen behalten ihre IDs und Metadaten. Ihre NI-Dateinamen
+werden nicht als Landesgrenze gelesen. Die ältere VNS-Richtlinie wird nicht mit dem Stand
+ab 2024 vermischt. Auch Formularstand, Abrufdatum und Zahlungsfassung bleiben getrennt.
+
+Das Angebot vom **11.02.2026** nennt für Hamburg BV1 mit Erst-, Folge- und Neuantrag sowie
+AN2, BF1, BF2 und GN56/GN58 mit Folgeantrag. AN3 fehlt in dieser Übersicht; AN8 und BK1
+haben darin kein Hamburger Angebot. Der dokumentierte Richtlinienbestand bleibt erhalten.
+**Ein heute offenes Antragsfenster wird nicht behauptet.**
+
+Hamburgs UNB-Ausschluss nach AUKM Nr. 2.8, physische S. 9, bleibt berücksichtigt. Insbesondere
+werden die 107-EUR-UNB-Zuschläge von BF1/BF2 nicht übernommen. NI-/HB-Betriebssitzdeckel,
+niedersächsische EEA-Regeln und LAVES-Zuständigkeiten werden nicht auf Hamburg übertragen.
 Die [AUKM-/ÖR-Matrix](../sources/pdf/doc-supp-ni-hh-aukm-oer-kombinationen.pdf), physische S. 1,
-wurde einschließlich Zeilen, Spalten und Legende visuell geprüft. Erfasst sind **28 Paarungen
-der acht Hamburger AUKM und 80 ÖR-Bezüge**. Jede Zelle hat eine eigene Fundstelle; die Legende
-bleibt verknüpft. Hinzu kommen neun EA-Ausschlussrelationen aus der Hamburger EA-Richtlinie,
-physische S. 3, für bereits AUKM-/VNS-geförderte gleiche Flächen.
-
-- Ein einfaches `+` erzeugt keine automatische Addition. Nicht bezifferte ÖR-Abzüge bleiben
-  ohne erfundenen Gesamtsatz.
-- `D` bei BV1 mit AN8/BF1/BF2 bedeutet ausschließlich die höhere passende Prämie. Die
-  Rechenfreigabe umfasst nur BV1-Ackerprämien und die ausdrücklich für geförderte Ökobetriebe
-  bestimmten AN8-/BF-Sätze. Zuschläge, Transaktionskosten und unpassende Nutzungsarten sind ausgeschlossen.
-- BV1 mit BK1 erhält eine eng begrenzte Addition, weil AUKM Nr. 90.3 auf physischer S. 65 die
-  zusätzliche Zahlung ausdrücklich erlaubt: nur BV1-Dauergrünlandgrundprämie plus BK1-Ökosatz
-  436 EUR/ha/Jahr. Der konventionelle BK1-Satz und weitere Zuschläge sind nicht freigegeben.
-- AN3 mit GN5 bleibt auf derselben Fläche ausgeschlossen, obwohl beide einzeln mit BK1 kombinierbar sind.
-- Beim VNS sind Natura-Anteile Bestandteil der Gesamtvergütung. Eine Natura-Zahlung mindert
-  den entsprechenden VNS-Anteil betragsgleich. Natura-Beträge stehen als strukturierte Fakten,
-  nicht als weitere Hauptprämien. Der Prämienfilter verwendet genau die vier vollständigen
-  Vertragsgrundprämien von 440,17 bis 637,31 EUR/ha/Jahr; Zuschläge bleiben `addon`.
-
-Die vorbereitende TWS-Dokumentzuordnung wurde konkret berichtigt: Der tatsächliche Tabellenkopf
-nennt Freiwillige Vereinbarungen nach dem niedersächsischen NWG, das Seitenbild den Stand
-**20.01.2026**. Das Dokument trägt deshalb keine unbelegte Hamburger Länderzuordnung mehr.
-Die EEA-Tabelle verweist auf das NAGBNatSchG. Aus beiden Tabellen werden keine Hamburger
-Kombinationsregeln abgeleitet. Die vier gemeinsamen AUKM-Kernquellen bleiben in ihren
-Dokumentmetadaten unverändert.
-
-Klassifikationen verwenden die vorhandenen CAPRI-, JRC-, JRC-CSP- und Eurostat-Definitionen.
-Vertrags-/Nutzungsalternativen, Erlaubnisse, Verbote und Genehmigungsvorbehalte bleiben
-unterscheidbar. Wildvögel, Saatzutaten, allgemeine Rindernennungen und Formularbeispiele
-begründen keine unbelegte Produktionsklasse oder allgemeine Tierhaltungspflicht.
+wurde erneut visuell einschließlich Zeilen, Spalten und Legende geprüft. Die vorhandenen
+28 internen AUKM-Paarungen, 80 ÖR-Bezüge und neun EA-Ausschlussrelationen bleiben unverändert.
+Kombinierbarkeit allein erzeugt keine Addition; passende Alternativen, Zuschläge und
+Natura-Anteile bleiben getrennt. Die entsprechenden vorhandenen Verhaltenstests wurden erneut ausgeführt.
 
 ## Offene Fragen und Erfassungsgrenzen
 
-- **BV1 / ÖR1d:** Richtlinie Nr. 11.4, PDF-S. 22, nennt keine BV1-Zahlung auf diesen Flächen.
-  Merkblatt S. 6 und Kombinationstabelle weichen davon ab. Alle Belege und der Konflikt bleiben
-  sichtbar; der Patch entscheidet keine zusätzliche Auszahlung.
-- **AN8 / organische Dünger:** Richtlinie Nr. 50.6, PDF-S. 43, nennt chemisch-synthetische
-  Düngemittel; Merkblatt S. 18 nennt zusätzlich organische Düngemittel. Kein unbelegtes
-  allgemeines Organikverbot wird aus der abweichenden Merkblattzeile konstruiert.
-- **UNB / Agri-PV:** Der allgemeine UNB-Zustimmungsbezug nach Nr. 6.17 muss für Hamburg
-  mit dessen Ausnahme nach Nr. 2.8 geklärt werden. Keine zuständige Stelle oder Genehmigung erfunden.
-- **VNS:** Individuelle Bewirtschaftungsverträge, Zusatzvereinbarungen, Schutzgebietsverordnungen,
-  tatsächlich erteilte Gestattungen und das gesonderte Sanktionssystem liegen nicht vollständig vor.
-  Die ältere VNS-Fassung wird nicht in den Stand ab 2024 eingemischt.
-- **Sommerweide:** Abweichende oder mehrdeutige Hinweise im Merkblatt und Tagebuch bleiben
-  Quellenkontext, insbesondere Nutzcodes/Mahdnutzung, Trockensteher, Unwetter und zusätzliche
-  Nachweise. Anzeige, Genehmigung und deren tatsächliche Erteilung sind unterschiedliche Aussagen.
-- **Fallbezug und externe Normen:** Konkrete Förderkulissen, Stauhöhen-/Nachbarunterlagen,
-  individuelle Bescheide und weiterführende Rechtsgrundlagen werden nicht durch allgemeine
-  Formulare ersetzt. EA-Dauerkulturen erhalten ohne konkrete Kultur keine erfundene CSP-Unterklasse.
+- **AUKM Nr. 6.10:** Die Quelle verweist für die Übertragung auf Nr. 6.8, während die
+  Übernahmeregel in Nr. 6.9 steht. Der Originalverweis bleibt erhalten; ein neuer offener
+  Quellenkontext dokumentiert die fehlende amtliche Klarstellung (physische S. 14–16).
+- **BV1 / ÖR1d:** Richtlinie Nr. 11.4, physische S. 22, nennt einen Zahlungsausschluss;
+  Merkblatt S. 6 und Matrix weichen davon ab. Keine zusätzliche Auszahlung wird daraus beschlossen.
+- **AN8 / organische Dünger:** Richtlinie Nr. 50.6, physische S. 43, und Merkblatt S. 18
+  unterscheiden sich. Ein allgemeines Organikverbot wird nicht erfunden.
+- **UNB / Agri-PV und BV1-Erweiterung:** Das Verhältnis von Nr. 6.17 zu Hamburgs Ausnahme
+  nach Nr. 2.8 sowie abweichende Formulierungen bei genau 50 Prozent Flächenerweiterung
+  bleiben offen. Keine Zuständigkeit oder Bewilligung wird unterstellt.
+- **VNS:** Individuelle Bewirtschaftungsverträge, Zusatzvereinbarungen, tatsächlich geltende
+  Schutzgebietsverordnungen, erteilte Gestattungen und das gesonderte Sanktionssystem fehlen
+  als vollständige fallbezogene Unterlagen. Eine Genehmigungsbefugnis ersetzt diese nicht.
+- **Sommerweide:** Die mehrdeutige Nutzcodezeile zur ausdrücklichen Mahdnutzung im Merkblatt,
+  verkürzte Tagebuchhinweise und die heutige Vollzugsgeltung der Formulare von 2023 sind
+  nicht abschließend geklärt. Individuelle Tierdaten, Anzeigen und Genehmigungen fehlen.
+- **Externe und räumliche Voraussetzungen:** Konkrete Förderkulissen, Bescheide, Stauhöhen-/
+  Nachbarunterlagen und dynamisch einbezogene Rechts-/GAK-Fassungen sind nicht vollständig
+  geprüft. Klassifikationen bleiben vorgeschlagen und ohne menschliche Fachfreigabe.
 
 ## Tatsächlich durchgeführte Prüfungen
 
-- **47 gezielte Python-Tests bestanden** auf dem tatsächlich zusammengeführten Stand:
-  `python -m unittest discover -s tests -p 'test_hamburg*.py' -v`.
-- **32 JavaScript-Tests bestanden**, darunter zehn neue Hamburger Verhaltensfälle und 22
-  vorhandene Prüfungen für Kombinationen, Auflagengeltung, Lebenszyklus und Quellenergänzungen.
-  Tatsächliche Filter- und Berechnungsfunktionen wurden verwendet. Ausgeführt mit
-  `node --test --test-isolation=none tests/hamburg-combinations.test.mjs tests/combination-conditions.test.mjs tests/requirement-scope.test.mjs tests/source-supplements.test.mjs tests/requirement-lifecycle.test.mjs`.
-- **268 neue Annotationen / 2.452 Textzeilen-Rechtecke** wurden gegen die tatsächlichen
-  PDF-Seiten und den Text an ihren Koordinaten abgeglichen: keine Abweichung. Diese Prüfung
-  kontrolliert die Verankerung, nicht die fachliche Vollständigkeit.
-- **Katalogprüfung einschließlich PDF-Prüfung ausgeführt:**
-  `python -m tools.build_catalog --check --verify-pdfs`.
-  Ergebnis: ausschließlich dieselben 21 Assetmeldungen wie im unveränderten Export; keine
-  zusätzlich verursachten Validierungsfehler. Sämtliche 197 katalogisierten Original-PDFs
-  sind vorhanden und bestehen die Prüfsummenprüfung.
-- **Bestandsschutz überprüft:** alle 750 vorhandenen Maßnahmen-Dateien sind byteidentisch.
-  Alle 6.649 bisherigen Anforderungen, 26.537 Annotationen, 12.178 Beziehungen,
-  7.102 Klassifikationsaussagen und 7.166 Anwendbarkeitszuordnungen bleiben inhaltlich
-  unverändert erhalten. Bestehende Quellenzuordnungen wurden nicht entfernt.
-- Neu hinzu kommen **155 Anforderungen mit 189 Fakten und 22 Regelbäumen**, 87
-  Klassifikationsaussagen und 117 Beziehungen. Die 171 wiederverwendeten AUKM-Anforderungen
-  werden nicht als neue Anforderungen gezählt. Der Katalog umfasst nun 761 Maßnahmenfassungen.
-- Ein zusätzlicher unabhängiger Review prüfte die regionale AUKM-Abgrenzung, kritische
-  Taxonomiedefinitionen und alle 442 Zahlungsvariantenpaare der 28 internen HH-Beziehungen:
-  genau zehn Variantenpaare liefern einen Betrag, ausschließlich in den vier ausdrücklich
-  freigegebenen Beziehungen. Dies bleibt eine Prüfung ausgewählter Grundprämien,
-  keine individuelle Förderentscheidung.
-- Die vollständige Repository-Testsuite, ein uneingeschränkt erfolgreicher Browserkatalogbau
-  und interaktive Browser-/UI-End-to-End-Tests wurden nicht durchgeführt. Generierte
-  Browserdateien werden nicht als geprüftes Ergebnis mitgeliefert.
+Die einschlägigen Fachabschnitte und Anlagen wurden textlich gelesen; die genauen physischen
+Seiten und die jeweils zusätzlich visuell geprüften Seiten stehen in den drei Teilberichten.
+Tabellen wurden dort visuell geprüft, wo Textauslese allein ihre Zuordnung nicht trägt.
+Die erneute AUKM-Prüfung umfasst keine nochmalige Layoutprüfung der BK1-Formulare;
+entsprechende ältere Prüfvermerke sind vom Nachtrag getrennt. Geometrische Prüfungen ersetzen
+keine rechtliche Bewertung und keine vollständige Sichtprüfung aller PDF-Seiten.
 
-Die Vollprüfung ist wegen zwei ausdrücklich ohne Inhalt exportierter Dateien nicht uneingeschränkt
-grün: `web/assets/animals/gobkit/manifest.json` und
-`web/assets/animals/quaternius/manifest.json`. Sie erzeugen die bereits im unveränderten Export
-vorhandenen 21 Assetmeldungen (zwei fehlende Manifeste und 19 daraus folgende unbekannte Kennungen).
-Es wurden keine Ersatzmanifeste erfunden und keine Prüfungen abgeschaltet. Für eine vollständig
-erfolgreiche Gesamtkatalogprüfung müssen diese beiden Dateien mit **C aktiviert** erneut exportiert
-werden. Quellenverfügbarkeit und bestandene Einzeltests beweisen keine fachliche oder rechtliche Vollabdeckung.
+| Prüfung am zusammengeführten Endstand | Ergebnis |
+| --- | --- |
+| `python3 -m unittest discover -s tests -p 'test_hamburg*.py' -v` | **57 bestanden**, keine übersprungen |
+| Sieben JS-Testsuiten mit `node --test --test-isolation=none` | **41 bestanden**, keine übersprungen |
+| PDF-Textgeometrie für alle 281 Hamburger Anker und den berichtigten gemeinsamen AUKM-Fristanker | **282 Annotationen, 2.539 Textrechtecke, 16 PDFs, 62 physische Seiten; keine Abweichung** |
+| `python3 -m tools.build_catalog --check --verify-pdfs` | Ausgeführt, Exit 1: dieselben **21 Assetmeldungen** wie im unveränderten Export; keine zusätzlichen Meldungen |
+| Abgleich mit dem bereitgestellten Stand | Alle **750 anderen Länder-Maßnahmendateien**, alle **197 PDF-Dateien**, Beziehungen, Taxonomien und Web-Dateien byteidentisch; gemeinsame Ausnahme Nr. 6.11 oben begründet |
+
+Die JS-Prüfung umfasst `hamburg-combinations`, `hamburg-common-rules`,
+`hamburg-vns-followup`, `combination-conditions`, `requirement-scope`,
+`source-supplements` und `requirement-lifecycle` (jeweils `tests/*.test.mjs`). Neue Tests
+prüfen unter anderem echte Regelbaumauswertung, unbekannte Eingaben, tatsächliche
+Einzelfallzulassung statt bloßer Befugnis, Fristeinheiten und Formularoptionen im Faktensuchindex.
+
+Alle 197 katalogisierten Original-PDFs sind vorhanden und bestehen die Prüfsummenprüfung.
+Der Gesamtkatalog bleibt dennoch blockiert: Im SCE-Export fehlen die Inhalte von
+`web/assets/animals/gobkit/manifest.json` und `web/assets/animals/quaternius/manifest.json`.
+Die zwei fehlenden Manifeste und 19 dadurch unbekannten Assetkennungen erzeugen die genannten
+21 Meldungen. Für eine vollständig erfolgreiche Gesamtkatalogprüfung sind **genau diese
+beiden Dateien mit C aktiviert** erneut bereitzustellen. Ersatzdaten werden nicht erfunden.
+
+Die vollständige Repository-Testsuite und Browser-/UI-End-to-End-Tests wurden nicht ausgeführt.
+Es werden keine geprüften Browserbuilds mitgeliefert. WPF-, Windows-PowerShell-5.1-,
+Clipboard- und WebView2-Prüfungen wurden nicht ausgeführt; es gibt keine entsprechenden Änderungen.
+Quellenverfügbarkeit und bestandene Einzeltests belegen keine vollständige rechtliche oder fachliche Abdeckung.
 
 ## Review-Einstieg
 
-- [AUKM-Teilbericht](HAMBURG_AUKM_2026-10-29.md)
+- [AUKM-Teilbericht](HAMBURG_AUKM_2026-10-29.md) und [Gegenprüfung](HAMBURG_AUKM_GEGENPRUEFUNG_2026-10-29.json)
 - [VNS-Teilbericht](HAMBURG_VNS_2026-10-29.md)
 - [EA-/Sommerweide-Teilbericht](HAMBURG_EA_SOMMERWEIDE_2026-10-29.md)
-- Neue Maßnahmen unter `data/measures/hh-*.json`; neue Aussagen in den bestehenden gemeinsamen
-  Auflagen-, Quellen-, Anwendbarkeits-, Klassifikations- und Beziehungstabellen.
-- Gezielte Python-Tests `tests/test_hamburg_*.py` sowie tatsächliche JS-Filter-/Zahlungstests
-  `tests/hamburg-combinations.test.mjs`.
+- Datenänderungen in den bestehenden Auflagen-, Quellen-, Anwendbarkeits- und Klassifikationstabellen;
+  vier neue Testdateien und die gezielte Fristkorrektur in `tests/test_hamburg_vns.py`.
 
-Commit-Vorschlag: feat(data): add Hamburg funding measures
+Commit-Vorschlag: fix(data): refine Hamburg funding conditions

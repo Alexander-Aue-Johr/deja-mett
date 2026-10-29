@@ -190,7 +190,7 @@ class HamburgVnsTests(unittest.TestCase):
 
     def test_notice_and_follow_on_terms_keep_their_special_context(self):
         notice = self.fact('gewalt-anzeigefrist')
-        self.assertEqual((15, 'working_day'), (notice['value'], notice['unit']))
+        self.assertEqual((15, 'workday'), (notice['value'], notice['unit']))
         self.assertIn('in der Lage', notice['temporal']['relative_to'])
         follow = self.fact('folge-laufzeit')
         self.assertEqual((1, 'year'), (follow['value'], follow['unit']))

@@ -13,15 +13,15 @@ Nach Ziffer 7 gilt sie vom **01.01.2024 bis 31.12.2030**. Die ältere, separat
 vorhandene Richtlinie wurde nicht in diese Fassung eingemischt und nicht als
 zusätzliche Förderrichtlinie erschlossen.
 
-Neu ist genau ein Maßnahmen-Datensatz:
+Der Bestand enthält genau einen Maßnahmen-Datensatz:
 [`hh-2023-vns-2024`](../data/measures/hh-2023-vns-2024.json). Die amtlichen
 Vertragsvarianten GC/GD/GH/GI, optionale Zuschläge und Natura-Zahlungsanteile
 bleiben darin enthalten. Ein originaler Gesamtverfahrenscode ist nicht benannt;
 `code` bleibt deshalb `null`. Die Kataloggruppe `p2023` ersetzt weder den
 Richtlinienzeitraum 2024–2030 noch die individuelle Vertragslaufzeit.
 
-Der Zusatz umfasst 46 quellennahe Auflagentexte, 92 strukturierte Fakten,
-15 Regelbäume, 51 Annotationen mit tatsächlichen Textzeilenrechtecken,
+Der nachgeprüfte Bestand umfasst 46 quellennahe Auflagentexte, 93 strukturierte Fakten,
+15 Regelbäume, 53 Annotationen mit tatsächlichen Textzeilenrechtecken,
 vier Grundprämien, vier optionale Zuschläge und 21 kontextbezogene
 Klassifikationsaussagen. Die Natura-Teilbeträge sind ausschließlich als
 strukturierte Berechnungs-/Verrechnungsfakten erfasst.
@@ -37,9 +37,9 @@ sie belegen keine Vollständigkeit.
 | Begünstigte und allgemeine Voraussetzungen | 1–2 | KMU der Primärproduktion, Zusammenschlüsse, Ausschlüsse, Geschäftsführung, Nachweise, externe Baseline; Text erhalten. Kein Bewilligungsanspruch. |
 | Andere Beihilfen und Öko-Regelungen | 2 | Unterschiedliche, widerspruchsfreie Anforderungen und andere bestimmbare Kosten erforderlich; gleiche Kosten nicht doppelt fördern. Keine pauschale Kombinationsfreigabe. |
 | Förderfläche | 3 | Nur Hamburger Grünland, grundsätzlich als Feldblock; Landschaftselemente bedingt, Gräben bis 4 m mitförderbar; eigene Bewirtschaftung und nachweisbare Nutzungsberechtigung. |
-| Beweidung | 3 | Nur soweit gestattet: bis Ende Juni höchstens zwei Rinder oder ein Pferd/ha, Standweide; Juli–November höchstens 2,5 GV/ha ohne Überbeweidung; Einheiten höchstens 10 ha. Winterbeweidung und Zufütterung nur im Sonderfall mit Zustimmung. |
+| Beweidung | 3–4 | Nur soweit gestattet: bis Ende Juni höchstens zwei Rinder oder ein Pferd/ha, Standweide; Juli–November höchstens 2,5 GV/ha ohne Überbeweidung; Einheiten höchstens 10 ha. Winterbeweidung und Zufütterung nur im Sonderfall mit Zustimmung. Die Besatzgrenzen bewahren außerdem die ausdrücklich mögliche, aber nicht belegte konkrete Einzelfallgestattung erhöhten Besatzes. |
 | Grundruhe und Grünlandpflege | 3–4 | Keine maschinelle Bearbeitung/Grabenräumung 01.04.–30.06.; ausdrückliche GH-/GI-Mahdausnahmen angebunden. Regelpflege durch Mahd oder ausreichende Abweidung, Pflegeschnitt bei Beweidung; bis 20 % ungemäht als Option. |
-| Mähgut und Grabenränder | 3 | Mähgut entfernen und verwerten oder ordnungsgemäß kompostieren, Lagerungsverbot; 1-m-Grabenrand einseitig mit jährlichem Wechsel, Schilf/Jungwuchs dagegen beidseitig. |
+| Mähgut und Grabenränder | 3 | Mähgut entfernen und verwerten oder ordnungsgemäß kompostieren, Lagerungsverbot; Grabenrandmahd im 1-m-Streifen nur einseitig mit jährlichem Wechsel erlaubt; daraus entsteht keine eigene jährliche Mähpflicht. Schilf/Jungwuchs dagegen jährlich beidseitig zu mähen. |
 | Pflanzenschutz, Düngung, Kalkung | 3 | PSM-Ausbringung verboten; geringe Düngung nur gestattbar auf Bodenuntersuchungsgrundlage mit Dokumentation; Kalkung im bezeichneten Zeitraum erlaubt. Beispielmittel werden nicht verpflichtend. |
 | Grünlanderhalt und Eingriffe | 3 | Keine Umwandlung, kein Pflegeumbruch und keine Neuansaat; Nachsaat lediglich bei Bedarf gestattbar. Gräben erhalten, Einträge verboten; Eingriffe abstimmen, Vergrämung verboten. |
 | GD/GH | 3–4 | Keine Beweidung vor erster Mahd; danach erst bei Wiederaufwuchs gestattbar. GH erlaubt Mahd ab 1. Juni als Abweichung. |
@@ -143,25 +143,49 @@ konservativ `pdf_text`; diese zusätzliche Sichtprüfung wird in der Notiz
 ausdrücklich auf S. 4–5 begrenzt. Annotationen stammen aus tatsächlichen
 PDF-Textzeilen und enthalten keine geschätzten Ganzseitenrechtecke.
 
-`tests/test_hamburg_vns.py` enthält zwölf gezielte Prüfungen für Grundprämien-
-und Biotopalternativen, Natura-Zugang und Gleichbetragsverrechnung, GI-Termin-
-UND-Regel und Weideverbot, GH-/GI-Ausnahmen, bedingte Tierklassifikation,
-Düngungsgestattung, Fristen sowie unveränderte Quellen-Spans. Die zwölf Tests
-wurden gegen den im Speicher zusammengeführten Ausgangsbestand mit den
-VNS-Ergänzungen erfolgreich ausgeführt. Der abschließende Gesamtlauf nach
-Integration aller Hamburg-Teile wird im Hauptbericht dokumentiert.
-Zusätzlich wurden die unveränderten JavaScript-Funktionen `mainPayments` und
-`paymentSummary` gegen die neue Maßnahmen-JSON ausgeführt: vier Hauptprämien
-440,17/512,66/521,75/637,31 EUR; Zusammenfassung
-`440,17–637,31 € / ha / Jahr`. Zuschläge und Natura-Teilbeträge erscheinen dort
-nicht als selbständige Hauptprämien.
+## Fokussierte Nachprüfung des bereits exportierten Bestands
 
-Die kanonische Katalogvalidierung dieses zusammengeführten VNS-Standes meldete
-keine VNS-bezogenen Fehler. Sie blieb durch 21 bereits exportbedingte
-Legacy-Assetfehler eingeschränkt: Die nicht mit Inhalt exportierten
-`web/assets/animals/gobkit/manifest.json` und
-`web/assets/animals/quaternius/manifest.json` fehlen; daraus folgen die
-unbekannten Legacy-Assetkennungen. Es wurden keine Assetdateien erfunden,
-keine entsprechende Prüfregel abgeschwächt und keine vollständige erfolgreiche
-Katalogabnahme behauptet. Die abschließende Katalogprüfung einschließlich
-PDF-Hashes gehört zur Gesamtintegration.
+Der bereitgestellte Repository-Stand enthielt den oben beschriebenen VNS-Datensatz
+bereits. Die erneute Lektüre aller acht Seiten und Sichtprüfung der Tabellen auf
+S. 4–5 hat folgende gezielte Korrekturen ergeben:
+
+- **Werktage:** Die 15-Werktage-Anzeigefrist bei höherer Gewalt verwendet jetzt
+  `workday`. `working_day` bedeutet im bestehenden Anzeigemodell Arbeitstage;
+  beide bleiben von Kalendertagen getrennt. Ein enger Textanker auf S. 6 belegt
+  die Frist und ihren Beginn bei tatsächlicher Anzeigemöglichkeit.
+- **Besatzausnahme:** Die ausdrücklich mögliche erhöhte Beweidungsdichte auf
+  S. 4 ist jetzt an die drei Besatzgrenzen angebunden. Der Regelbaum für den
+  Juni-Besatz unterscheidet die regulären Alternativen von einer **tatsächlich
+  erteilten**, naturschutzfachlich vertretbaren Einzelfallgestattung. Die bloße
+  behördliche Befugnis erfüllt diese Ausnahmebedingung nicht; weder eine konkrete
+  Gestattung noch eine Ersatzgrenze sind vorhanden. Andere Weidebedingungen
+  werden durch diese Verknüpfung nicht pauschal aufgehoben.
+- **Grabenrand:** Das begrenzte „darf ... nur“ auf S. 3 ist als beschränkte
+  Erlaubnis modelliert. Davon getrennt bleibt die ausdrückliche Pflicht, Schilf
+  und Gehölzjungwuchs jährlich beidseitig zu mähen. Die JRC-G223-Aussage bewahrt
+  dieselbe Modalität und bedingte Geltung.
+- **GI-Zahlung:** Die Prämienzeile erhält die spezielle Aussage aus Ziffer 4.2,
+  dass GI ausschließlich über VNS vergütet wird. Sie verwendet nicht länger
+  den pauschalen Natura-Verrechnungshinweis der übrigen Grundprämien.
+- **Kalendertermine:** GH-/GI-Termine verwenden die vorhandene Einheit `date`
+  mit dem Label „Datum“. Die früheren `month_day`-Werte wurden aufgrund ihrer
+  Datumsdimension bereits richtig verglichen, hatten aber kein passendes
+  Einheitenlabel. Dies ist eine Konventions- und Anzeigekorrektur.
+
+Es bleiben dieselben vier Grundprämien und vier freiwilligen Zuschläge; weder
+Maßnahmenzahl noch Beträge oder die Natura-Gleichbetragsverrechnung wurden
+geändert. Es wurden keine nicht belegten Vertragsentscheidungen ergänzt.
+
+### Prüfungen dieser Nachprüfung
+
+`tests/test_hamburg_vns.py` prüft weiterhin die zwölf fachlichen Fälle zu
+Prämienalternativen, Natura-Zugang und Verrechnung, GI-Terminen, Weideverbot,
+Düngung und Quellen-Spans. Die bisher falsche Erwartung `working_day` wurde
+quellengerecht auf `workday` berichtigt.
+
+`tests/hamburg-vns-followup.test.mjs` ergänzt fünf Verhaltenstests mit den
+bestehenden Modellfunktionen: nicht austauschbare Werktagseinheiten, inklusive
+jährliche Datumsgrenzen, unbekannte gegenüber tatsächlich erteilter
+Besatzausnahme, Modalität der Grabenrandmahd und GI-Zahlungsdarstellung.
+Die endgültigen Testergebnisse und die vollständige Katalogprüfung einschließlich
+PDF-Hashes stehen im zusammenfassenden Bericht dieses Patches.

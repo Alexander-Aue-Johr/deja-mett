@@ -6,7 +6,7 @@ Vollzugsgrundlagen sind unten abgegrenzt. Die Erfassung belegt weder ein heute
 offenes Antragsfenster noch einen individuellen Förderanspruch oder eine
 erteilte Ausnahmegenehmigung.
 
-## Neue Datensätze und Umfang
+## Datensätze und Umfang
 
 | Datensatz | Erfasste Fassung | Zahlung und Bemessung |
 | --- | --- | --- |
@@ -14,7 +14,7 @@ erteilte Ausnahmegenehmigung.
 | [`hh-2023-sommerweide-milchkuehe-2025`](../data/measures/hh-2023-sommerweide-milchkuehe-2025.json) | Hamburg-Anteil der konsolidierten Richtlinie vom 01.03.2023, geändert am 01.06.2024 und 09.12.2024; letzte Zahlungsänderung wirksam ab 01.03.2025, ergänzendes Merkblatt vom 05.03.2025 | 75 EUR/GVE und Verpflichtungsjahr; durchschnittlicher förderfähiger Milchkuhbestand im Weidezeitraum nach HI-Tier; jährlicher Gesamtbetrag je Empfänger strikt über 500 EUR. |
 
 Die Ergänzung umfasst 65 quellennahe Auflagentexte, davon 23 zum
-Erschwernisausgleich und 42 zur Sommerweide, 76 Annotationen, 60 strukturierte
+Erschwernisausgleich und 42 zur Sommerweide, 80 Annotationen, 60 strukturierte
 Fakten, sieben Regelbäume und 14 kontextgebundene Klassifikationsaussagen.
 Zwei offene Klassifikations-/Quellenfragen bleiben ausdrücklich dokumentiert.
 Diese Zahlen beschreiben den Erfassungsumfang und keine fachliche
@@ -38,8 +38,8 @@ Bestand vor; `source_status` lautet `available_original`.
 | [Sommerweide-Richtlinie, konsolidierte Fassung](../sources/pdf/doc-supp-ni-hh-sommerweide-richtlinie-2024.pdf) | S. 1–9 vollständig, einschließlich Rassenanlage | S. 4 und 8–9 | `pdf_text` |
 | [Änderungsrichtlinie vom 09.12.2024](../sources/pdf/doc-supp-ni-hh-sommerweide-aenderung-2024.pdf) | S. 1 vollständig | – | `pdf_text` |
 | [Merkblatt vom 05.03.2025](../sources/pdf/doc-supp-ni-hh-sommerweide-merkblatt-2025.pdf) | S. 1–2 vollständig | S. 1–2 | `pdf_text_and_layout` |
-| [Anzeige einer Abweichung wegen des Flächenzustands](../sources/pdf/doc-supp-ni-hh-sommerweide-abweichung.pdf) | S. 1 vollständig | – | `pdf_text` |
-| [Antrag auf Ausnahmegenehmigung](../sources/pdf/doc-supp-ni-hh-sommerweide-ausnahme.pdf) | S. 1 vollständig | – | `pdf_text` |
+| [Anzeige einer Abweichung wegen des Flächenzustands, Stand 28.02.2023](../sources/pdf/doc-supp-ni-hh-sommerweide-abweichung.pdf) | S. 1 vollständig | S. 1 | `pdf_text_and_layout` |
+| [Antrag auf Ausnahmegenehmigung, Stand 28.02.2023](../sources/pdf/doc-supp-ni-hh-sommerweide-ausnahme.pdf) | S. 1 vollständig | S. 1 | `pdf_text_and_layout` |
 | [Erklärung zur Hofübertragung](../sources/pdf/doc-supp-ni-hh-sommerweide-hofuebertragung.pdf) | S. 1 vollständig | – | `pdf_text` |
 | [Weidetagebuch](../sources/pdf/doc-supp-ni-hh-sommerweide-tagebuch.pdf) | S. 1 vollständig | S. 1 | `pdf_text_and_layout` |
 
@@ -63,7 +63,7 @@ Hamburg voraus. Die Fläche muss sowohl in einer der ausdrücklich genannten
 Schutzgebietskategorien als auch innerhalb von Natura 2000 liegen. Die
 Schutzgebietskategorie und Natura-2000-Lage sind deshalb als gemeinsame
 Voraussetzungen modelliert, nicht als frei austauschbare Alternativen
-(EA-Richtlinie, PDF-S. 3, Ziffer 4).
+(EA-Richtlinie, PDF-S. 3, Ziffer 3).
 
 Der Pflanzenschutzbezug umfasst den in § 4 Absatz 1 PflSchAnwV bezeichneten
 Verzicht auf bestimmte Herbizide und Insektizide. Daraus wird kein vollständiges
@@ -80,13 +80,13 @@ Ein bloßer Ausnahmeantrag erfüllt den zweiten Ausschluss nicht. Für die
 zentrale Verknüpfung mit den übrigen Hamburg-Verfahren steht der gemeinsame
 Quellenanker `a-hh-ea-flaechenausschluesse-2023-p3` zur Verfügung; diese
 Teilerfassung legt keine doppelten internen Kombinationsrelationen an
-(PDF-S. 3, Ziffer 4.3).
+(PDF-S. 3, Ziffer 3).
 
 Die beiden Jahresprämien sind Flächennutzungsalternativen. Sie werden weder
 addiert noch als zwei eigenständige Förderverfahren geführt. Die Schwelle
 von 300 EUR ist einschließlich des Grenzwertes modelliert. Die gesonderte
 10.000-EUR-Grenze betrifft die Transparenzveröffentlichung und ist keine
-Zahlungsobergrenze (PDF-S. 4, Ziffern 5 und 6).
+Zahlungsobergrenze (PDF-S. 4, Ziffern 4.4 und 6.6).
 
 Antragsverfahren, jährliche Zahlungsanträge, Nachweise, Kontrollen,
 Rückforderungen und Prüfungsrechte bleiben als datierter Quellenkontext
@@ -122,7 +122,7 @@ Bemessungsgrundlage ist der durchschnittliche förderfähige Milchkuhbestand
 während des Weidezeitraums nach HI-Tier. Ein Stichtagsbestand oder eine
 kopfbezogene Prämieneinheit wäre unzutreffend. Die jährliche Bagatellgrenze
 lautet **mehr als** 500 EUR; genau 500 EUR reichen nicht aus (Richtlinie,
-PDF-S. 3–4, Ziffern 4.4 und 5.3–5.4).
+PDF-S. 3–4, Ziffern 4.1.5 und 5.2–5.4).
 
 ### Weide, Futterfläche und Ausnahmen
 
@@ -162,6 +162,21 @@ Dokumentation im Weidetagebuch bleiben eigenständige Anforderungen.
 Die bereitgestellten Anzeige- und Genehmigungsformulare konkretisieren
 Vollzugsschritte. Ihre leeren Felder und die Existenz eines Antragsformulars
 belegen keine erfolgte Anzeige oder erteilte Genehmigung.
+
+Die Anzeige nach Nr. 6.4 und der Genehmigungsantrag nach Nr. 6.7 tragen jeweils
+den **Formularstand 28.02.2023** in der Fußzeile von PDF-S. 1. Diese Datierung
+war im Dokumentregister und Downloadinventar bisher nicht bestätigt und ist
+nun mit eigenen Textrechtecken belegt. Der Abruf vom 29.10.2026 und die
+Zahlungsfassung ab 01.03.2025 bleiben davon getrennt; eine aktuelle
+Vollzugsgeltung der älteren Formulare ist damit nicht nachgewiesen.
+
+Beide Formulare unterscheiden Abweichungen für alle Milchkühe und für einzelne
+Tiere/Gruppen. Nur für den zweiten Fall ist eine Liste der Ohrmarkennummern
+anzuhängen. Diese Auswahl bleibt als Formularwortlaut im `source_context`
+erhalten. Sie schafft weder eine allgemeine Ohrmarkenlistenpflicht noch eine
+frei wählbare Teilherde bei der Teilnahme am Förderverfahren. Eine erteilte
+Genehmigung oder eine tatsächlich ausgefüllte Auswahl bleibt eine fehlende
+Einzelfallunterlage.
 
 ### Weitere Vollzugsbedingungen
 
@@ -223,31 +238,29 @@ Genehmigungen und Bewilligungen bleiben Einzelfallnachweise.
 
 ## Prüfung und Integration
 
-Die 13 Tests in
+Der bereitgestellte Repository-Stand enthielt beide Maßnahmen bereits. Die
+erneute Quellenprüfung bestätigt die bisherigen materiellen Kernbedingungen,
+Zahlungen, Ausnahmen und Klassifikationsabgrenzungen. Dieser Nachtrag ändert
+zwei Formularkontexte, ihre Fassungsangaben und vier zusätzliche Quellenanker;
+er erzeugt keine weiteren Verfahren, Förderfakten oder Regelbäume. Die oben
+genannten EA-Ziffernverweise und der Verweis auf das Sommerweide-
+Verpflichtungsjahr wurden am Original berichtigt.
+
+Der ausgeführte Befehl
+`python3 -m unittest discover -s tests -p 'test_hamburg_ea_sommer*.py'`
+ergab **16 bestandene Tests**. Die 13 vorhandenen Tests in
 [`tests/test_hamburg_ea_sommerweide.py`](../tests/test_hamburg_ea_sommerweide.py)
-prüfen fachliche Grenzfälle: kumulative Gebietsvoraussetzungen, alternative
-EA-Ausschlüsse, Zahlungsalternativen und Bagatellgrenzen, GVE-Durchschnitt,
-Wirksamkeitsdatum, Weidezeitraum, Anzeige/Genehmigung, Erkrankungs-/Kalbe-/
-Unwettergrenzen, getrennte Futter- und Weideflächen, Rassenanlage, Fristeinheiten,
-Quellenkonflikte, Klassifikationskontexte und die Abgrenzung benachbarter
-Artikel auf den EA-PDF-Seiten. **Alle 13 Tests bestehen** gegen den im Speicher
-zusammengeführten Ausgangsbestand und diese Ergänzungen.
+decken Zahlungen, Gebietsbedingungen, Ausnahmen und Fristeinheiten ab.
+Die drei zusätzlichen Tests in
+[`tests/test_hamburg_ea_sommer_followup.py`](../tests/test_hamburg_ea_sommer_followup.py)
+prüfen die Trennung von Formular-, Abruf- und Zahlungsfassung, den Ausschluss
+neuer Teilnahme-/Genehmigungsfakten aus den Formularoptionen im tatsächlichen
+Faktensuchindex sowie die neuen Rechtecke gegen die Original-PDF-Textgeometrie.
 
-Die kanonische Katalogvalidierung wurde gegen denselben zusammengeführten
-Stand mit tatsächlicher PDF-Prüfung ausgeführt. Sie meldete keine Fehler der
-neuen EA-/Sommerweide-Records, Quellenanker, Anwendbarkeit oder Klassifikation.
-Der Gesamtlauf bleibt durch 21 exportbedingte Legacy-Assetfehler eingeschränkt:
-Die im SCE-Export nicht mit Inhalt bereitgestellten Dateien
+Der Kataloglauf mit `python3 -m tools.build_catalog --check --verify-pdfs`
+wird mit dem abschließenden Gesamtstand im Hauptbericht ausgewiesen. Die im
+SCE-Export nicht mit Inhalt bereitgestellten Dateien
 `web/assets/animals/gobkit/manifest.json` und
-`web/assets/animals/quaternius/manifest.json` fehlen; daraus folgen 19 unbekannte
-Legacy-Assetkennungen. Es wurden keine Ersatzdateien erfunden und keine
-Prüfregeln abgeschwächt. Dieser Lauf ist daher keine uneingeschränkt erfolgreiche
-Gesamtabnahme.
-
-Die gemeinsamen JSON-Dateien werden in der Gesamtintegration aus getrennten
-Fragmenten zusammengeführt. Dazu gehören Auflagen, Annotationen,
-Anwendbarkeitszuordnungen, Klassifikationsaussagen und Dokument-Reviews mit
-den tatsächlichen Prüfseiten. Der abschließende Test- und Kataloglauf nach
-Zusammenführung aller Hamburg-Teile gehört zum Hauptbericht. Der vorliegende
-Teilbericht bleibt eine partielle quellengebundene Erfassung, keine menschliche
+`web/assets/animals/quaternius/manifest.json` werden durch diesen Nachtrag
+nicht ersetzt. Die Erfassung bleibt partiell und ist keine menschliche
 fachliche Freigabe.

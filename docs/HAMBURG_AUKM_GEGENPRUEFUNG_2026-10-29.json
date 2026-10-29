@@ -12,8 +12,8 @@
       "GN5",
       "BK1"
     ],
-    "unique_requirements": 215,
-    "unique_facts_in_scope": 240,
+    "unique_requirements": 219,
+    "unique_facts_in_scope": 246,
     "payment_entries_checked": 33,
     "matrix_cells_checked": 108
   },
@@ -30,7 +30,8 @@
       "text_runs": 2448,
       "unmatched_runs": 0,
       "method": "Jede Belegzeile muss nach Whitespace-Normalisierung auf der angegebenen PDF-Seite vorkommen. Kein geometrischer Test der Rechtecke."
-    }
+    },
+    "origin": "Vorhandener Prüfbericht im bereitgestellten Export; die tatsächlich wiederholte und ergänzende Prüfung ist unter followup_review getrennt dokumentiert."
   },
   "corrections": [
     {
@@ -78,23 +79,203 @@
     "BV1/OER1d: Richtlinie gegen Merkblatt/Matrix.",
     "AN8 organische Duengemittel: Zusatzverbot im Merkblatt, nicht im gleichen Richtlinienabschnitt.",
     "Agri-PV: UNB-Zustimmung und Hamburger UNB-Ausschluss.",
-    "Exakt 50 Prozent Flaechenerweiterung: unterschiedliche Grenzformulierungen."
+    "Exakt 50 Prozent Flaechenerweiterung: unterschiedliche Grenzformulierungen.",
+    "Nr. 6.10 verweist für die Übertragung auf Nr. 6.8, während der Übernahmetext in Nr. 6.9 steht. Originalverweis unverändert; amtliche Klarstellung fehlt."
   ],
   "verification": {
-    "hamburg_python_tests": {
-      "passed": 49
+    "aukm_python_tests": {
+      "command": "python3 -m unittest tests.test_hamburg_aukm tests.test_hamburg_aukm_followup",
+      "passed": 24,
+      "new_behavior_tests": 5
     },
-    "ni_aukm_python_tests": {
-      "passed": 31
+    "new_source_rectangles": {
+      "annotations": 7,
+      "text_runs": 64,
+      "unmatched_runs": 0,
+      "coordinate_tolerance_pdf_points": 0.001
     },
-    "diff_check": "passed",
-    "catalogue_check_with_pdf_verification": "passed",
-    "javascript_tests": "Nicht ausgefuehrt: Node.js im aktuellen Umfeld nicht verfuegbar."
+    "catalogue_check_with_pdf_verification": {
+      "command": "python3 -m tools.build_catalog --check --verify-pdfs",
+      "status": "blocked_by_existing_export_omissions",
+      "messages": 21,
+      "missing_manifests": [
+        "web/assets/animals/gobkit/manifest.json",
+        "web/assets/animals/quaternius/manifest.json"
+      ],
+      "additional_findings": 0
+    },
+    "diff_check": "Existing requirement/annotation records, original applicability assignments and non-Hamburg measures unchanged in this AUKM followup.",
+    "javascript_tests": "Not run in this AUKM followup; final integrated verification is reported separately."
   },
   "limits": [
     "Pruefung des gelieferten Quellenstands; keine Aussage ueber spaetere Rechtsaenderungen oder individuelle Bewilligungen.",
     "Kein vollstaendiger neuer Klassifikationsaudit aller JRC-/Kultur-/Tierzuordnungen.",
     "VNS, Sommerweide und Erschwernisausgleich sind separate Pruefpakete.",
     "Massnahmen bleiben partial; weder Vollstaendigkeit der Extraktion noch Behoerdenfreigabe wird behauptet."
-  ]
+  ],
+  "previous_verification_as_supplied": {
+    "status": "reported_in_supplied_export_not_reperformed_as_a_whole",
+    "results": {
+      "hamburg_python_tests": {
+        "passed": 49
+      },
+      "ni_aukm_python_tests": {
+        "passed": 31
+      },
+      "diff_check": "passed",
+      "catalogue_check_with_pdf_verification": "passed",
+      "javascript_tests": "Nicht ausgefuehrt: Node.js im aktuellen Umfeld nicht verfuegbar."
+    }
+  },
+  "followup_review": {
+    "reviewed_at": "2026-10-29",
+    "status": "partial",
+    "new_requirements": [
+      "req-hh-aukm-flaechenzugang-2026",
+      "req-hh-aukm-verpflichtungsanpassung-2026",
+      "req-hh-aukm-uebergang-ohne-uebernahme-2026",
+      "req-hh-aukm-aenderung-rechtsrahmen-2026"
+    ],
+    "delta": {
+      "requirements": 4,
+      "facts": 6,
+      "rules": 2,
+      "annotations": 7,
+      "applicability_assignments": 32,
+      "open_contexts": 1,
+      "new_measures": 0
+    },
+    "directive_sections_added": [
+      "6.3",
+      "6.4",
+      "6.6",
+      "6.7",
+      "6.8",
+      "6.10",
+      "6.18"
+    ],
+    "text_review_physical_pages": {
+      "doc-supp-ni-aukm-richtlinie-2025": [
+        3,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        42,
+        43,
+        45,
+        46,
+        47,
+        48,
+        49,
+        63,
+        64,
+        65,
+        66,
+        81,
+        82,
+        83,
+        84,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        116
+      ],
+      "doc-supp-ni-aukm-angebot-2026": [
+        1,
+        2,
+        3
+      ],
+      "doc-supp-ni-aukm-merkblaetter-2026": [
+        1,
+        6,
+        10,
+        12,
+        18,
+        21,
+        28,
+        40,
+        41,
+        42
+      ],
+      "doc-supp-ni-aukm-aenderung-2025": [
+        1
+      ]
+    },
+    "visual_review_physical_pages": {
+      "doc-supp-ni-aukm-richtlinie-2025": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        81,
+        83,
+        88,
+        89,
+        92,
+        93,
+        94,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113
+      ],
+      "doc-supp-ni-aukm-angebot-2026": [
+        1,
+        2,
+        3
+      ]
+    },
+    "not_repeated": [
+      "Separate combination-matrix visual audit",
+      "BK1 form visual audit"
+    ],
+    "existing_classifications": "All 52 current HH AUKM assertions inspected against their actual taxonomy definitions; no new agricultural-practice or species classifications inferred from administrative conditions.",
+    "notes": [
+      "No reusable current requirement for directive 6.7 or 6.10 was present; historical NiB-AUM 6.7 was not reused.",
+      "New AN3 facts are explicitly limited to measure code AN 3; original general context remains available to the eight Hamburg procedures.",
+      "No grant, individual approval or presently open application window is asserted."
+    ]
+  }
 }

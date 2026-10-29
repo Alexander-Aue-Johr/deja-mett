@@ -395753,7 +395753,7 @@
           "operator": "lte",
           "modality": "obligation",
           "value": 15,
-          "unit": "working_day",
+          "unit": "workday",
           "conditional": true,
           "id": "fact-ni-common-6-11-force-majeure-notice-2026",
           "evidence": {
@@ -395778,10 +395778,10 @@
     },
     "review": {
       "status": "reviewed_structured",
-      "method": "source_review_ni_aukm_2026",
-      "reviewed_at": "2026-10-21",
+      "method": "pdf_text_hh_shared_unit_review_2026-10-29",
+      "reviewed_at": "2026-10-29",
       "reviewer": "ChatGPT",
-      "reason": "Allgemeine Bestimmung der Richtlinie; Ausnahmen und tatsächlicher Antrags-/Verpflichtungsfall bleiben im vollständigen Quellenwortlaut. Insbesondere Folgeanträge 2026 begründen nicht pauschal einen neuen fünfjährigen Zeitraum.",
+      "reason": "Erneuter Abgleich der gemeinsamen AUKM-Nr. 6.11 auf physischer PDF-Seite 16 einschließlich aller sieben Textrechtecke: Die Quelle nennt ausdrücklich fünfzehn Werktage. Einheit workday statt working_day (Arbeitstage) korrigiert. Der Quellenwortlaut, der bedingte Anlass und die Verknüpfungen zu Niedersachsen und Hamburg bleiben erhalten; keine konkrete Ausnahmegenehmigung festgestellt.",
       "input_sha256": "af5ea9717117ec289139f193202f4312fcf33f97312d119a6f8ef57cb9b8ca35"
     }
   },
@@ -1138524,10 +1138524,11 @@
   },
   {
     "id": "req-hh-vns-beweidung",
-    "text": "Sofern eine Beweidung gestattet ist, sind höchstens zwei Rinder oder ein Pferd pro Hektar bis Ende Juni gestattet. Es erfolgt eine Nutzung als Standweide. Ab Juli bis November sind max. 2,5 Großvieheinheiten (GV) pro Hektar zugelassen, soweit hierdurch keine Überbeweidung erfolgt. Winterbeweidung in den Monaten Dezember bis März und Zufütterung sind nur in Sonderfällen und nach Zustimmung des Naturschutzamtes zulässig. Einzelne Flächeneinheiten dürfen bei Beweidung 10 ha nicht überschreiten. Gegebenenfalls sind größere Flächen zu trennen, um das Zusammenlaufen der Tiere zu größeren Beweidungseinheiten zu vermeiden.",
+    "text": "Sofern eine Beweidung gestattet ist, sind höchstens zwei Rinder oder ein Pferd pro Hektar bis Ende Juni gestattet. Es erfolgt eine Nutzung als Standweide. Ab Juli bis November sind max. 2,5 Großvieheinheiten (GV) pro Hektar zugelassen, soweit hierdurch keine Überbeweidung erfolgt. Winterbeweidung in den Monaten Dezember bis März und Zufütterung sind nur in Sonderfällen und nach Zustimmung des Naturschutzamtes zulässig. Einzelne Flächeneinheiten dürfen bei Beweidung 10 ha nicht überschreiten. Gegebenenfalls sind größere Flächen zu trennen, um das Zusammenlaufen der Tiere zu größeren Beweidungseinheiten zu vermeiden. Abweichungen von den Vertragsvorgaben – insbesondere eine vorgezogene Mahd oder eine erhöhte Beweidungsdichte – können im Einzelfall gestattet werden, wenn dies naturschutzfachlich vertretbar ist.",
     "kind": "management",
     "source_refs": [
-      "a-hh-vns-beweidung-p3"
+      "a-hh-vns-beweidung-p3",
+      "a-hh-vns-besatz-ausnahme-p4"
     ],
     "source_segments": [
       {
@@ -1138535,6 +1138536,13 @@
         "end": 622,
         "source_refs": [
           "a-hh-vns-beweidung-p3"
+        ]
+      },
+      {
+        "start": 623,
+        "end": 819,
+        "source_refs": [
+          "a-hh-vns-besatz-ausnahme-p4"
         ]
       }
     ],
@@ -1138712,13 +1138720,16 @@
             },
             "source_refs": [
               "a-hh-vns-beweidung-p3"
+            ],
+            "context_source_refs": [
+              "a-hh-vns-besatz-ausnahme-p4"
             ]
           },
           "extraction": {
             "method": "source_review_hh_vns_2024",
             "confidence": "high"
           },
-          "exception_status": "unreviewed",
+          "exception_status": "documented",
           "context": "Höchstens zwei Rinder je Hektar bis Ende Juni bei gestatteter Beweidung",
           "conditional": true,
           "scope": {
@@ -1138733,7 +1138744,35 @@
           "temporal": {
             "end_month_day": "06-30",
             "recurrence": "annual"
-          }
+          },
+          "exceptions": [
+            {
+              "id": "exception-hh-vns-rinder-bis-juni-einzelfall",
+              "label": "Erhöhte Beweidungsdichte nur bei tatsächlicher naturschutzfachlich vertretbarer Einzelfallgestattung",
+              "concept": {
+                "role": "action",
+                "id": "obtain_approval"
+              },
+              "applies_to": [
+                "hh-vns-rinder-bis-juni"
+              ],
+              "conditional": true,
+              "qualifier": "Die behördliche Gestattungsbefugnis genügt nicht; eine konkrete Gestattung und die dann geltende Grenze liegen nicht vor.",
+              "evidence": {
+                "quote": "Abweichungen von den Vertragsvorgaben – insbesondere eine vorgezogene Mahd oder eine erhöhte Beweidungsdichte – können im Einzelfall gestattet werden, wenn dies naturschutzfachlich vertretbar ist.",
+                "source_span": {
+                  "start": 623,
+                  "end": 819
+                },
+                "source_refs": [
+                  "a-hh-vns-besatz-ausnahme-p4"
+                ],
+                "context_source_refs": [
+                  "a-hh-vns-einzelfallgestattung-p4"
+                ]
+              }
+            }
+          ]
         },
         {
           "id": "fact-hh-vns-pferd-bis-juni",
@@ -1138759,13 +1138798,16 @@
             },
             "source_refs": [
               "a-hh-vns-beweidung-p3"
+            ],
+            "context_source_refs": [
+              "a-hh-vns-besatz-ausnahme-p4"
             ]
           },
           "extraction": {
             "method": "source_review_hh_vns_2024",
             "confidence": "high"
           },
-          "exception_status": "unreviewed",
+          "exception_status": "documented",
           "context": "Höchstens ein Pferd je Hektar bis Ende Juni bei gestatteter Beweidung",
           "conditional": true,
           "scope": {
@@ -1138780,7 +1138822,35 @@
           "temporal": {
             "end_month_day": "06-30",
             "recurrence": "annual"
-          }
+          },
+          "exceptions": [
+            {
+              "id": "exception-hh-vns-pferd-bis-juni-einzelfall",
+              "label": "Erhöhte Beweidungsdichte nur bei tatsächlicher naturschutzfachlich vertretbarer Einzelfallgestattung",
+              "concept": {
+                "role": "action",
+                "id": "obtain_approval"
+              },
+              "applies_to": [
+                "hh-vns-pferd-bis-juni"
+              ],
+              "conditional": true,
+              "qualifier": "Die behördliche Gestattungsbefugnis genügt nicht; eine konkrete Gestattung und die dann geltende Grenze liegen nicht vor.",
+              "evidence": {
+                "quote": "Abweichungen von den Vertragsvorgaben – insbesondere eine vorgezogene Mahd oder eine erhöhte Beweidungsdichte – können im Einzelfall gestattet werden, wenn dies naturschutzfachlich vertretbar ist.",
+                "source_span": {
+                  "start": 623,
+                  "end": 819
+                },
+                "source_refs": [
+                  "a-hh-vns-besatz-ausnahme-p4"
+                ],
+                "context_source_refs": [
+                  "a-hh-vns-einzelfallgestattung-p4"
+                ]
+              }
+            }
+          ]
         },
         {
           "id": "fact-hh-vns-standweide",
@@ -1138844,13 +1138914,16 @@
             },
             "source_refs": [
               "a-hh-vns-beweidung-p3"
+            ],
+            "context_source_refs": [
+              "a-hh-vns-besatz-ausnahme-p4"
             ]
           },
           "extraction": {
             "method": "source_review_hh_vns_2024",
             "confidence": "high"
           },
-          "exception_status": "unreviewed",
+          "exception_status": "documented",
           "context": "Höchstens 2,5 GV je Hektar von Juli bis November, ohne Überbeweidung",
           "conditional": true,
           "scope": {
@@ -1138858,7 +1138931,35 @@
           },
           "value": 2.5,
           "unit": "gv/ha",
-          "dimension": "stocking_density"
+          "dimension": "stocking_density",
+          "exceptions": [
+            {
+              "id": "exception-hh-vns-besatz-juli-november-einzelfall",
+              "label": "Erhöhte Beweidungsdichte nur bei tatsächlicher naturschutzfachlich vertretbarer Einzelfallgestattung",
+              "concept": {
+                "role": "action",
+                "id": "obtain_approval"
+              },
+              "applies_to": [
+                "hh-vns-besatz-juli-november"
+              ],
+              "conditional": true,
+              "qualifier": "Die behördliche Gestattungsbefugnis genügt nicht; eine konkrete Gestattung und die dann geltende Grenze liegen nicht vor.",
+              "evidence": {
+                "quote": "Abweichungen von den Vertragsvorgaben – insbesondere eine vorgezogene Mahd oder eine erhöhte Beweidungsdichte – können im Einzelfall gestattet werden, wenn dies naturschutzfachlich vertretbar ist.",
+                "source_span": {
+                  "start": 623,
+                  "end": 819
+                },
+                "source_refs": [
+                  "a-hh-vns-besatz-ausnahme-p4"
+                ],
+                "context_source_refs": [
+                  "a-hh-vns-einzelfallgestattung-p4"
+                ]
+              }
+            }
+          ]
         },
         {
           "id": "fact-hh-vns-weideeinheit",
@@ -1139007,6 +1139108,47 @@
           "scope": {
             "applies_when": "Nur Sonderfall und Zustimmung; keine bereits erteilte Gestattung"
           }
+        },
+        {
+          "id": "fact-hh-vns-besatzabweichung-gestattet",
+          "kind": "action",
+          "subject": {
+            "id": "hh-vns-besatzabweichung-gestattet",
+            "label": "Erhöhte Beweidungsdichte ist naturschutzfachlich vertretbar und im konkreten Einzelfall tatsächlich gestattet",
+            "normalized": {
+              "version": "2",
+              "status": "decomposed",
+              "mapping_status": "partial",
+              "topic": "approvals",
+              "object": "administrative_record",
+              "action": "obtain_approval"
+            }
+          },
+          "operator": "required",
+          "modality": "condition",
+          "evidence": {
+            "quote": "Abweichungen von den Vertragsvorgaben – insbesondere eine vorgezogene Mahd oder eine erhöhte Beweidungsdichte – können im Einzelfall gestattet werden, wenn dies naturschutzfachlich vertretbar ist.",
+            "source_span": {
+              "start": 623,
+              "end": 819
+            },
+            "source_refs": [
+              "a-hh-vns-besatz-ausnahme-p4"
+            ],
+            "context_source_refs": [
+              "a-hh-vns-einzelfallgestattung-p4"
+            ]
+          },
+          "extraction": {
+            "method": "source_review_hh_vns_2024",
+            "confidence": "high"
+          },
+          "exception_status": "unreviewed",
+          "context": "Ausnahme von den Besatzgrenzen nur mit tatsächlicher naturschutzfachlich vertretbarer Einzelfallgestattung; deren Vorliegen und abweichende Grenze sind nicht belegt.",
+          "conditional": true,
+          "scope": {
+            "applies_when": "Nur konkret gestattete erhöhte Beweidungsdichte. Die Richtlinie belegt eine Befugnis, keine erteilte Gestattung und keine bestimmte Ersatzgrenze."
+          }
         }
       ],
       "rules": [
@@ -1139054,6 +1139196,9 @@
             },
             "source_refs": [
               "a-hh-vns-beweidung-p3"
+            ],
+            "context_source_refs": [
+              "a-hh-vns-besatz-ausnahme-p4"
             ]
           },
           "status": "source_bound",
@@ -1139071,6 +1139216,10 @@
               {
                 "op": "fact",
                 "fact_id": "fact-hh-vns-pferd-bis-juni"
+              },
+              {
+                "op": "fact",
+                "fact_id": "fact-hh-vns-besatzabweichung-gestattet"
               }
             ]
           }
@@ -1139081,23 +1139230,28 @@
           "start": 0,
           "end": 622,
           "reason": "Alle Weideregeln gelten nur soweit Beweidung gestattet ist. Keine Weidepflicht für GI; GD/GH erst nach erster Mahd und ausreichendem Wiederaufwuchs. Einzelfallabweichungen bedürfen gesonderter Gestattung."
+        },
+        {
+          "start": 623,
+          "end": 819,
+          "reason": "Die allgemeine Einzelfallklausel ist hier für erhöhte Beweidungsdichte angebunden. Eine tatsächlich erteilte Gestattung, ihre Reichweite und eine konkrete Ersatzgrenze fehlen."
         }
       ],
-      "coverage_note": "Alle Weideregeln gelten nur soweit Beweidung gestattet ist. Keine Weidepflicht für GI; GD/GH erst nach erster Mahd und ausreichendem Wiederaufwuchs. Einzelfallabweichungen bedürfen gesonderter Gestattung."
+      "coverage_note": "Alle Weideregeln gelten nur soweit Beweidung gestattet ist. Keine Weidepflicht für GI; GD/GH erst nach erster Mahd und ausreichendem Wiederaufwuchs. Einzelfallabweichungen bedürfen gesonderter Gestattung. Die Einzelfallklausel auf S. 4 ist den drei Besatzgrenzen ausdrücklich als bedingte Ausnahme zugeordnet; sie liefert keine Genehmigung oder Ersatzgrenze."
     },
     "review": {
       "status": "reviewed_structured",
       "method": "source_review_hh_vns_2024",
       "reviewed_at": "2026-10-29",
       "reviewer": "ChatGPT",
-      "reason": "Alle Weideregeln gelten nur soweit Beweidung gestattet ist. Keine Weidepflicht für GI; GD/GH erst nach erster Mahd und ausreichendem Wiederaufwuchs. Einzelfallabweichungen bedürfen gesonderter Gestattung.",
-      "input_sha256": "ac73c099d3589f8b81569ae2091146407d7215c6ce2f0cf321cdcf854b1a5d0b"
+      "reason": "Alle Weideregeln gelten nur soweit Beweidung gestattet ist. Keine Weidepflicht für GI; GD/GH erst nach erster Mahd und ausreichendem Wiederaufwuchs. Einzelfallabweichungen bedürfen gesonderter Gestattung. Die Einzelfallklausel auf S. 4 ist den drei Besatzgrenzen ausdrücklich als bedingte Ausnahme zugeordnet; sie liefert keine Genehmigung oder Ersatzgrenze.",
+      "input_sha256": "5ad39f7e646263f064d88a8e6f23035fbc2bbfe875009750dd67afe89936033f"
     },
     "source_fidelity": {
-      "status": "source_transcription",
+      "status": "contextual_transcription",
       "method": "source_review_hh_vns_2024",
       "reviewed_at": "2026-10-29",
-      "reason": "Amtliche PDF vom 25.07.2023 vollständig textlich gelesen; Originalzeilen mit tatsächlichen Textrechtecken, Leerraum und Zeilentrennung normalisiert. Zahlungstabellen auf S. 4–5 zusätzlich visuell geprüft."
+      "reason": "Originale Weideabsätze S. 3 mit der ausdrücklich für alle Vertragsvarianten geltenden Einzelfallklausel S. 4 verbunden; beide Teiltexte haben eigene physische Seitenbelege."
     }
   },
   {
@@ -1139889,7 +1140043,7 @@
           "kind": "action",
           "subject": {
             "id": "hh-vns-grabenrand-mahd",
-            "label": "Grabenrandvegetation in einem Meter Breite nur einseitig mähen, Seite jährlich wechseln",
+            "label": "Grabenrandvegetation darf in einem Meter Breite nur einseitig mit jährlich wechselnder Seite gemäht werden",
             "normalized": {
               "version": "2",
               "status": "decomposed",
@@ -1139899,8 +1140053,8 @@
               "action": "mow"
             }
           },
-          "operator": "required",
-          "modality": "obligation",
+          "operator": "permitted",
+          "modality": "permission",
           "evidence": {
             "quote": "Die Grabenrandvegetation darf in einer Breite von 1 Meter ab Böschungsoberkante nur auf einer Seite des Grabens gemäht werden, wobei die Seite jährlich zu wechseln ist. Grabenbegleitender Gehölzjungwuchs und Schilf sind jährlich beidseitig zu mähen.",
             "source_span": {
@@ -1139916,10 +1140070,11 @@
             "confidence": "high"
           },
           "exception_status": "unreviewed",
-          "context": "Grabenrandvegetation in einem Meter Breite nur einseitig mähen, Seite jährlich wechseln",
+          "context": "Grabenrandvegetation darf in einem Meter Breite nur einseitig mit jährlich wechselnder Seite gemäht werden",
           "scope": {
-            "applies_when": "Ein Meter ab Böschungsoberkante"
-          }
+            "applies_when": "Nur soweit Grabenrandvegetation gemäht wird: ein Meter ab Böschungsoberkante, eine Seite und jährlicher Seitenwechsel. Die gesonderte jährliche Pflicht für Schilf und Gehölzjungwuchs bleibt bestehen."
+          },
+          "conditional": true
         },
         {
           "id": "fact-hh-vns-schilf-jungwuchs-mahd",
@@ -1139964,17 +1140119,17 @@
         {
           "start": 0,
           "end": 249,
-          "reason": "Einseitige, jährlich wechselnde Mahd der 1-m-Grabenrandvegetation; Gehölzjungwuchs und Schilf dagegen jährlich beidseitig. Keine allgemeine Pflicht zur vollständigen beidseitigen Randmahd."
+          "reason": "Einseitige Mahd der Grabenrandvegetation ist räumlich beschränkt erlaubt, keine eigenständige jährliche Mähpflicht. Schilf und Gehölzjungwuchs müssen dagegen ausdrücklich jährlich beidseitig gemäht werden."
         }
       ],
-      "coverage_note": "Einseitige, jährlich wechselnde Mahd der 1-m-Grabenrandvegetation; Gehölzjungwuchs und Schilf dagegen jährlich beidseitig. Keine allgemeine Pflicht zur vollständigen beidseitigen Randmahd."
+      "coverage_note": "Einseitige Mahd der Grabenrandvegetation ist räumlich beschränkt erlaubt, keine eigenständige jährliche Mähpflicht. Schilf und Gehölzjungwuchs müssen dagegen ausdrücklich jährlich beidseitig gemäht werden."
     },
     "review": {
       "status": "reviewed_structured",
       "method": "source_review_hh_vns_2024",
       "reviewed_at": "2026-10-29",
       "reviewer": "ChatGPT",
-      "reason": "Einseitige, jährlich wechselnde Mahd der 1-m-Grabenrandvegetation; Gehölzjungwuchs und Schilf dagegen jährlich beidseitig. Keine allgemeine Pflicht zur vollständigen beidseitigen Randmahd.",
+      "reason": "Einseitige Mahd der Grabenrandvegetation ist räumlich beschränkt erlaubt, keine eigenständige jährliche Mähpflicht. Schilf und Gehölzjungwuchs müssen dagegen ausdrücklich jährlich beidseitig gemäht werden.",
       "input_sha256": "560c0190fe3c606c259c046a6e3da6ab4982659febb550703891a48e623ef28c"
     },
     "source_fidelity": {
@@ -1141046,7 +1141201,7 @@
         "subject": "GH: Mahd ab 1. Juni statt allgemeinem Julitermin",
         "operator": "gte",
         "value": "06-01",
-        "unit": "month_day",
+        "unit": "date",
         "context": "GH: Mahd ab 1. Juni statt allgemeinem Julitermin",
         "origin": "source_review_hh_vns_2024",
         "fact_id": "fact-hh-vns-gh-mahdtermin",
@@ -1141109,7 +1141264,7 @@
             "applies_when": "Nur Vertragsvariante GH"
           },
           "value": "06-01",
-          "unit": "month_day",
+          "unit": "date",
           "dimension": "date"
         },
         {
@@ -1141261,7 +1141416,7 @@
         "subject": "GI: erste Mosaikmahd auf 40 Prozent ab 1. Juni",
         "operator": "gte",
         "value": "06-01",
-        "unit": "month_day",
+        "unit": "date",
         "context": "GI: erste Mosaikmahd auf 40 Prozent ab 1. Juni",
         "origin": "source_review_hh_vns_2024",
         "fact_id": "fact-hh-vns-gi-frueher-termin",
@@ -1141311,7 +1141466,7 @@
         "subject": "GI: übrige 60 Prozent frühestens ab 1. Juli mähen",
         "operator": "gte",
         "value": "07-01",
-        "unit": "month_day",
+        "unit": "date",
         "context": "GI: übrige 60 Prozent frühestens ab 1. Juli mähen",
         "origin": "source_review_hh_vns_2024",
         "fact_id": "fact-hh-vns-gi-spaeter-termin",
@@ -1141468,7 +1141623,7 @@
             "applies_when": "GI, 40 Prozent der Fläche"
           },
           "value": "06-01",
-          "unit": "month_day",
+          "unit": "date",
           "dimension": "date"
         },
         {
@@ -1141550,7 +1141705,7 @@
             "applies_when": "GI, übrige 60 Prozent; zusätzlicher Mindestabstand zwei Wochen gilt zugleich"
           },
           "value": "07-01",
-          "unit": "month_day",
+          "unit": "date",
           "dimension": "date"
         },
         {
@@ -1142415,7 +1142570,8 @@
               "a-hh-vns-grundpraemien-p4"
             ],
             "context_source_refs": [
-              "a-hh-vns-auszahlung-p7"
+              "a-hh-vns-auszahlung-p7",
+              "a-hh-vns-natura-betraege-p5"
             ]
           },
           "extraction": {
@@ -1142426,7 +1142582,7 @@
           "context": "Vertragsprämie GI je Hektar förderfähiger Grünlandfläche",
           "conditional": true,
           "scope": {
-            "applies_when": "Alternative Vertragsvariante GI; jährlich nach Ziffer 6.3; vor gegebenenfalls betragsgleicher Natura-Kürzung"
+            "applies_when": "Alternative Vertragsvariante GI; jährlich nach Ziffer 6.3; nach Ziffer 4.2 ausschließlich im Vertragsnaturschutz vergütet."
           },
           "value": 637.31,
           "unit": "EUR/ha",
@@ -1143437,7 +1143593,7 @@
           "context": "Verbot mineralischer Düngemittel und Gülle: Natura-Zahlungsanteil je Hektar",
           "conditional": true,
           "scope": {
-            "applies_when": "Nur bei entsprechender tatsächlich flächenbezogener Schutzgebietsauflage; ersetzt betragsgleich VNS-Anteil nach Ziffer 4.3"
+            "applies_when": "Nur bei entsprechender tatsächlich flächenbezogener Schutzgebietsauflage; ersetzt betragsgleich VNS-Anteil nach Ziffer 4.3; GI und ergänzende Maßnahmen werden nach Ziffer 4.2 ausschließlich im VNS vergütet."
           },
           "value": 87.85,
           "unit": "EUR/ha",
@@ -1143483,7 +1143639,7 @@
           "context": "Verbot aller Düngemittel einschließlich Stallmist: Natura-Zahlungsanteil je Hektar",
           "conditional": true,
           "scope": {
-            "applies_when": "Nur bei entsprechender tatsächlich flächenbezogener Schutzgebietsauflage; ersetzt betragsgleich VNS-Anteil nach Ziffer 4.3"
+            "applies_when": "Nur bei entsprechender tatsächlich flächenbezogener Schutzgebietsauflage; ersetzt betragsgleich VNS-Anteil nach Ziffer 4.3; GI und ergänzende Maßnahmen werden nach Ziffer 4.2 ausschließlich im VNS vergütet."
           },
           "value": 175.75,
           "unit": "EUR/ha",
@@ -1143529,7 +1143685,7 @@
           "context": "Beweidungsdichte- und Mahdbeschränkung bis 20.6. bei GC: Natura-Zahlungsanteil je Hektar",
           "conditional": true,
           "scope": {
-            "applies_when": "Nur bei entsprechender tatsächlich flächenbezogener Schutzgebietsauflage; ersetzt betragsgleich VNS-Anteil nach Ziffer 4.3"
+            "applies_when": "Nur Vertragsvariante GC mit entsprechender tatsächlich flächenbezogener Schutzgebietsauflage zur Beweidungsdichte und Mahd bis 20.6.; ersetzt betragsgleich VNS-Anteil nach Ziffer 4.3."
           },
           "value": 72.49,
           "unit": "EUR/ha",
@@ -1143575,7 +1143731,7 @@
           "context": "Beweidungsdichte- und Mahdbeschränkung bis 20.6. bei GD: Natura-Zahlungsanteil je Hektar",
           "conditional": true,
           "scope": {
-            "applies_when": "Nur bei entsprechender tatsächlich flächenbezogener Schutzgebietsauflage; ersetzt betragsgleich VNS-Anteil nach Ziffer 4.3"
+            "applies_when": "Nur Vertragsvariante GD mit entsprechender tatsächlich flächenbezogener Schutzgebietsauflage zur Beweidungsdichte und Mahd bis 20.6.; ersetzt betragsgleich VNS-Anteil nach Ziffer 4.3."
           },
           "value": 81.58,
           "unit": "EUR/ha",
@@ -1144556,13 +1144712,13 @@
         "subject": "Höhere Gewalt mit notwendigen Nachweisen schriftlich binnen 15 Werktagen ab Anzeigemöglichkeit mitteilen",
         "operator": "lte",
         "value": 15,
-        "unit": "working_day",
+        "unit": "workday",
         "context": "Höhere Gewalt mit notwendigen Nachweisen schriftlich binnen 15 Werktagen ab Anzeigemöglichkeit mitteilen",
         "origin": "source_review_hh_vns_2024",
         "fact_id": "fact-hh-vns-gewalt-anzeigefrist",
         "modality": "obligation",
         "source_refs": [
-          "a-hh-vns-hoehere-gewalt-p6"
+          "a-hh-vns-gewalt-anzeigefrist-p6"
         ],
         "subject_model": {
           "version": "2",
@@ -1144603,13 +1144759,13 @@
           "operator": "lte",
           "modality": "obligation",
           "evidence": {
-            "quote": "5.1.7 In Fällen höherer Gewalt und außergewöhnlicher Umstände kann die Bewilligungsbehörde Ausnahmen von der eingegangenen Verpflichtung zulassen. Können die Bewirtschaftenden infolge höherer Gewalt oder besonderer Umstände ihren Verpflichtungen nicht nachkommen, bleibt der Anspruch auf Auszahlung der Vertragsprämie im betreffenden Verpflichtungsjahr bestehen. Die Verpflichtung kann für die Zukunft aufgehoben werden. Unbeschadet besonderer Umstände des Einzelfalls ist höhere Gewalt bzw. sind außergewöhnliche Umstände insbesondere in folgenden Fällen anzunehmen: bei Todesfall der begünstigten Person, bei länger andauernder Berufsunfähigkeit der begünstigten Person, bei Enteignung des ganzen oder eines wesentlichen Teils des Betriebes, soweit sie am Tage der Unterzeichnung der Bewirtschaftungsvertrags nicht vorherzusehen war, bei schwerer Naturkatastrophe, die den Betrieb erheblich in Mitleidenschaft zieht, bei unfallbedingter Zerstörung von Stallgebäuden des Betriebs, bei Seuchenbefall des ganzen oder eines Teils des Tierbestands des Betriebs. Fälle höherer Gewalt oder außergewöhnliche Umstände sind der Bewilligungsbehörde schriftlich mit den notwendigen Nachweisen innerhalb von 15 Werktagen nach dem Zeitpunkt anzuzeigen, ab dem die begünstigte oder anspruchsberechtigte Person hierzu in der Lage ist.",
+            "quote": "Fälle höherer Gewalt oder außergewöhnliche Umstände sind der Bewilligungsbehörde schriftlich mit den notwendigen Nachweisen innerhalb von 15 Werktagen nach dem Zeitpunkt anzuzeigen, ab dem die begünstigte oder anspruchsberechtigte Person hierzu in der Lage ist.",
             "source_span": {
-              "start": 0,
+              "start": 1059,
               "end": 1320
             },
             "source_refs": [
-              "a-hh-vns-hoehere-gewalt-p6"
+              "a-hh-vns-gewalt-anzeigefrist-p6"
             ]
           },
           "extraction": {
@@ -1144623,7 +1144779,7 @@
             "applies_when": "Nur höhere Gewalt oder außergewöhnliche Umstände"
           },
           "value": 15,
-          "unit": "working_day",
+          "unit": "workday",
           "dimension": "duration",
           "temporal": {
             "relative_to": "Zeitpunkt, ab dem begünstigte oder anspruchsberechtigte Person zur Anzeige in der Lage ist",
@@ -1144646,7 +1144802,7 @@
       "method": "source_review_hh_vns_2024",
       "reviewed_at": "2026-10-29",
       "reviewer": "ChatGPT",
-      "reason": "Ausnahmen und zukünftige Aufhebung sind behördliche Befugnisse; Auszahlung im betroffenen Jahr bleibt nach Maßgabe des Absatzes bestehen. 15 Werktage ab Möglichkeit der Anzeige, nicht ab Ereignistag.",
+      "reason": "Ausnahmen und zukünftige Aufhebung sind behördliche Befugnisse; Auszahlung im betroffenen Jahr bleibt nach Maßgabe des Absatzes bestehen. 15 Werktage ab Möglichkeit der Anzeige, nicht ab Ereignistag. Werktage werden als workday geführt, getrennt von Arbeitstagen und Kalendertagen.",
       "input_sha256": "4843400a95e4e033e94815720d68979974ad05c562b791db54370762c5a8e4c7"
     },
     "source_fidelity": {
@@ -1151035,17 +1151191,40 @@
   },
   {
     "id": "req-hh-sommerweide-anzeigeformular-flaechenzustand-2025",
-    "text": "Anzeige nach Pkt. 6.4 der RL Sommerweide zur vorübergehenden Abweichung aufgrund des Flächenzustands Hiermit zeige ich an, dass der Zustand meiner Weideflächen vorübergehend keine Beweidung zulässt. Begründung/ Erläuterung zum Flächenzustand: ➔ Eine Kopie der Anzeige ist den Aufzeichnungen/dem Weidetagebuch hinzufügen ➔ Die Daten sind in das Weidetagebuch einzutragen",
+    "text": "Anzeige nach Pkt. 6.4 der RL Sommerweide zur vorübergehenden Abweichung aufgrund des Flächenzustands Hiermit zeige ich an, dass der Zustand meiner Weideflächen vorübergehend keine Beweidung zulässt. Begründung/ Erläuterung zum Flächenzustand: Die Anzeige gilt für □ alle Milchkühe □ einzelne Tiere/ Gruppen (eine Auflistung der Ohrmarkennummern ist dann anzuhängen) ➔ Eine Kopie der Anzeige ist den Aufzeichnungen/dem Weidetagebuch hinzufügen ➔ Die Daten sind in das Weidetagebuch einzutragen Stand 28.02.2023",
     "kind": "administrative",
     "source_refs": [
-      "a-hh-sommerweide-anzeigeformular-flaechenzustand-2025-p1"
+      "a-hh-sommerweide-anzeigeformular-flaechenzustand-2025-p1",
+      "a-hh-sommerweide-abweichung-tierumfang-2023-p1",
+      "a-hh-sommerweide-abweichung-formularstand-2023-p1"
     ],
     "source_segments": [
       {
         "start": 0,
-        "end": 369,
+        "end": 242,
         "source_refs": [
           "a-hh-sommerweide-anzeigeformular-flaechenzustand-2025-p1"
+        ]
+      },
+      {
+        "start": 243,
+        "end": 365,
+        "source_refs": [
+          "a-hh-sommerweide-abweichung-tierumfang-2023-p1"
+        ]
+      },
+      {
+        "start": 366,
+        "end": 492,
+        "source_refs": [
+          "a-hh-sommerweide-anzeigeformular-flaechenzustand-2025-p1"
+        ]
+      },
+      {
+        "start": 493,
+        "end": 509,
+        "source_refs": [
+          "a-hh-sommerweide-abweichung-formularstand-2023-p1"
         ]
       }
     ],
@@ -1151058,41 +1151237,64 @@
       "residual_spans": [
         {
           "start": 0,
-          "end": 369,
-          "reason": "Formularstand 28.02.2023 bestätigt die Anzeige nach Nr. 6.4 und Ablage einer Kopie beim Tagebuch. Das leere Formular belegt keinen tatsächlichen Flächenzustand und keine erfolgte Anzeige."
+          "end": 509,
+          "reason": "Formularstand 28.02.2023 auf physischer S. 1 belegt. Die Auswahl aller Milchkühe oder einzelner Tiere/Gruppen betrifft allein die angezeigte beziehungsweise beantragte Abweichung; die Ohrmarkenliste wird nur für den Fall einzelner Tiere/Gruppen verlangt. Keine freie Teilauswahl bei der Teilnahme am Förderverfahren, keine allgemeine Ohrmarkenlistenpflicht und kein Nachweis einer erfolgten Anzeige oder erteilten Genehmigung. Das ältere Formular ersetzt keine spätere Richtlinienfassung; seine aktuelle Vollzugsgeltung ist nicht bestätigt."
         }
       ],
       "coverage_note": "Partielle, quellengebundene Formalisierung; keine umfassende Förderentscheidung und keine Aussage über ein heute offenes Antragsfenster."
     },
     "review": {
       "status": "reviewed_context",
-      "method": "source_review_hh_ea_sommerweide_2026",
+      "method": "source_review_hh_ea_sommerweide_followup_2026",
       "reviewed_at": "2026-10-29",
       "reviewer": "ChatGPT",
-      "reason": "Formularstand 28.02.2023 bestätigt die Anzeige nach Nr. 6.4 und Ablage einer Kopie beim Tagebuch. Das leere Formular belegt keinen tatsächlichen Flächenzustand und keine erfolgte Anzeige.",
-      "input_sha256": "19d590ad1f94b59fa8c9fced0262a8443fab6e201a1f600ceaae9f96cbe2c2a0"
+      "reason": "Formularstand 28.02.2023 auf physischer S. 1 belegt. Die Auswahl aller Milchkühe oder einzelner Tiere/Gruppen betrifft allein die angezeigte beziehungsweise beantragte Abweichung; die Ohrmarkenliste wird nur für den Fall einzelner Tiere/Gruppen verlangt. Keine freie Teilauswahl bei der Teilnahme am Förderverfahren, keine allgemeine Ohrmarkenlistenpflicht und kein Nachweis einer erfolgten Anzeige oder erteilten Genehmigung. Das ältere Formular ersetzt keine spätere Richtlinienfassung; seine aktuelle Vollzugsgeltung ist nicht bestätigt.",
+      "input_sha256": "356b96f8c4ac7b34b70ed85a74e146a378251dea498f0ff4c979c48337d3108a"
     },
     "source_fidelity": {
-      "status": "source_transcription",
-      "method": "source_review_hh_ea_sommerweide_2026",
+      "status": "contextual_transcription",
+      "method": "source_review_hh_ea_sommerweide_followup_2026",
       "reviewed_at": "2026-10-29",
-      "reason": "Originale PDF-Textzeilen; Leerraum und weiche Trennzeichen normalisiert."
+      "reason": "Originalwortlaut der fachlichen Formularpassagen und des Standdatums; ausgelassene Leerfelder begründen keine Tatsachen oder Förderpflichten. Tierauswahl und Standdatum auf S. 1 zusätzlich visuell geprüft."
     },
     "role": "source_context"
   },
   {
     "id": "req-hh-sommerweide-genehmigungsformular-2025",
-    "text": "Antrag auf Genehmigung einer Ausnahme nach Pkt. 6.7. der RL Sommerweide zur vorübergehenden Abweichung von der RL aufgrund □ betriebsspezifischer Verhältnisse □ von Witterungsgründen □ der Vegetationsentwicklung □ sonstiger Gründe Begründung (zwingend erforderlich): ➔ Nach Erhalt der Genehmigung werde ich diese zu den Aufzeichnungen/ zum Weidetagebuch hinzufügen",
+    "text": "Antrag auf Genehmigung einer Ausnahme nach Pkt. 6.7. der RL Sommerweide zur vorübergehenden Abweichung von der RL aufgrund □ betriebsspezifischer Verhältnisse □ von Witterungsgründen □ der Vegetationsentwicklung □ sonstiger Gründe Begründung (zwingend erforderlich): Die Ausnahme wird beantragt für □ alle Milchkühe □ einzelne Tiere/ Gruppen (eine Auflistung der Ohrmarkennummern ist dann anzuhängen) ➔ Nach Erhalt der Genehmigung werde ich diese zu den Aufzeichnungen/ zum Weidetagebuch hinzufügen Stand 28.02.2023",
     "kind": "administrative",
     "source_refs": [
-      "a-hh-sommerweide-genehmigungsformular-2025-p1"
+      "a-hh-sommerweide-genehmigungsformular-2025-p1",
+      "a-hh-sommerweide-ausnahme-tierumfang-2023-p1",
+      "a-hh-sommerweide-ausnahme-formularstand-2023-p1"
     ],
     "source_segments": [
       {
         "start": 0,
-        "end": 364,
+        "end": 266,
         "source_refs": [
           "a-hh-sommerweide-genehmigungsformular-2025-p1"
+        ]
+      },
+      {
+        "start": 267,
+        "end": 400,
+        "source_refs": [
+          "a-hh-sommerweide-ausnahme-tierumfang-2023-p1"
+        ]
+      },
+      {
+        "start": 401,
+        "end": 498,
+        "source_refs": [
+          "a-hh-sommerweide-genehmigungsformular-2025-p1"
+        ]
+      },
+      {
+        "start": 499,
+        "end": 515,
+        "source_refs": [
+          "a-hh-sommerweide-ausnahme-formularstand-2023-p1"
         ]
       }
     ],
@@ -1151105,25 +1151307,25 @@
       "residual_spans": [
         {
           "start": 0,
-          "end": 364,
-          "reason": "Formularstand 28.02.2023; Antrag auf Ausnahme nach Nr. 6.7 und Ablage nach Erhalt der Genehmigung. Auswahlfelder belegen keine erteilte Genehmigung und erweitern die Richtlinie nicht."
+          "end": 515,
+          "reason": "Formularstand 28.02.2023 auf physischer S. 1 belegt. Die Auswahl aller Milchkühe oder einzelner Tiere/Gruppen betrifft allein die angezeigte beziehungsweise beantragte Abweichung; die Ohrmarkenliste wird nur für den Fall einzelner Tiere/Gruppen verlangt. Keine freie Teilauswahl bei der Teilnahme am Förderverfahren, keine allgemeine Ohrmarkenlistenpflicht und kein Nachweis einer erfolgten Anzeige oder erteilten Genehmigung. Das ältere Formular ersetzt keine spätere Richtlinienfassung; seine aktuelle Vollzugsgeltung ist nicht bestätigt."
         }
       ],
       "coverage_note": "Partielle, quellengebundene Formalisierung; keine umfassende Förderentscheidung und keine Aussage über ein heute offenes Antragsfenster."
     },
     "review": {
       "status": "reviewed_context",
-      "method": "source_review_hh_ea_sommerweide_2026",
+      "method": "source_review_hh_ea_sommerweide_followup_2026",
       "reviewed_at": "2026-10-29",
       "reviewer": "ChatGPT",
-      "reason": "Formularstand 28.02.2023; Antrag auf Ausnahme nach Nr. 6.7 und Ablage nach Erhalt der Genehmigung. Auswahlfelder belegen keine erteilte Genehmigung und erweitern die Richtlinie nicht.",
-      "input_sha256": "57ee082eb32c96f983f5362ffbc1da26782fe287ead8bf7187450ff3386c270b"
+      "reason": "Formularstand 28.02.2023 auf physischer S. 1 belegt. Die Auswahl aller Milchkühe oder einzelner Tiere/Gruppen betrifft allein die angezeigte beziehungsweise beantragte Abweichung; die Ohrmarkenliste wird nur für den Fall einzelner Tiere/Gruppen verlangt. Keine freie Teilauswahl bei der Teilnahme am Förderverfahren, keine allgemeine Ohrmarkenlistenpflicht und kein Nachweis einer erfolgten Anzeige oder erteilten Genehmigung. Das ältere Formular ersetzt keine spätere Richtlinienfassung; seine aktuelle Vollzugsgeltung ist nicht bestätigt.",
+      "input_sha256": "dcc532873f686a914102ae153038451a00797a5ada0bcb4d6fabc0bf26a3b3ec"
     },
     "source_fidelity": {
-      "status": "source_transcription",
-      "method": "source_review_hh_ea_sommerweide_2026",
+      "status": "contextual_transcription",
+      "method": "source_review_hh_ea_sommerweide_followup_2026",
       "reviewed_at": "2026-10-29",
-      "reason": "Originale PDF-Textzeilen; Leerraum und weiche Trennzeichen normalisiert."
+      "reason": "Originalwortlaut der fachlichen Formularpassagen und des Standdatums; ausgelassene Leerfelder begründen keine Tatsachen oder Förderpflichten. Tierauswahl und Standdatum auf S. 1 zusätzlich visuell geprüft."
     },
     "role": "source_context"
   },
@@ -1151265,6 +1151467,500 @@
       "method": "source_review_hh_ea_sommerweide_2026",
       "reviewed_at": "2026-10-29",
       "reason": "Originale PDF-Textzeilen; Leerraum und weiche Trennzeichen normalisiert."
+    },
+    "role": "source_context"
+  },
+  {
+    "id": "req-hh-aukm-flaechenzugang-2026",
+    "text": "6.3 Vergrößert sich während der Dauer der Verpflichtung die Fläche des Betriebes, muss die Zuwendungsempfängerin oder der Zuwendungsempfänger im Fall gesamtbetrieblicher Verpflichtungen die zusätzlichen Flächen nach den eingegangenen Verpflichtungen bewirtschaften und kann hierfür eine Zuwendung beantragen. In allen anderen Fällen kann die Zuwendungsempfängerin oder der Zuwendungsempfänger die Fläche vergrößern und hierfür eine Zuwendung beantragen. 6.4 Zusätzliche Flächen nach Nummer 6.3 können auf Antrag entweder 6.4.1 in eine bestehende Verpflichtung für den restlichen Verpflichtungszeitraum einbezogen werden oder 6.4.2 die ursprüngliche Verpflichtung ist durch eine neue Verpflichtung zu ersetzen.",
+    "kind": "general",
+    "source_refs": [
+      "a-hh-aukm-flaechenzugang-p13",
+      "a-hh-aukm-flaechenzugang-p14"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 308,
+        "source_refs": [
+          "a-hh-aukm-flaechenzugang-p13"
+        ]
+      },
+      {
+        "start": 309,
+        "end": 709,
+        "source_refs": [
+          "a-hh-aukm-flaechenzugang-p14"
+        ]
+      }
+    ],
+    "constraints": [],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 709,
+          "reason": "Nr. 6.3/6.4: zusätzliche Flächen bei gesamtbetrieblicher Verpflichtung entsprechend bewirtschaften; eine Zuwendung kann hierfür beantragt werden. Einbeziehung in die Restlaufzeit und Ersatz durch eine neue Verpflichtung bleiben Antragsalternativen, keine Bewilligungszusage. Das datierte Hamburger Antragsangebot ist zusätzlich maßgeblich."
+        }
+      ],
+      "coverage_note": "Nr. 6.3/6.4: zusätzliche Flächen bei gesamtbetrieblicher Verpflichtung entsprechend bewirtschaften; eine Zuwendung kann hierfür beantragt werden. Einbeziehung in die Restlaufzeit und Ersatz durch eine neue Verpflichtung bleiben Antragsalternativen, keine Bewilligungszusage. Das datierte Hamburger Antragsangebot ist zusätzlich maßgeblich."
+    },
+    "review": {
+      "status": "reviewed_context",
+      "method": "source_review_hh_aukm_followup_2026",
+      "reviewed_at": "2026-10-29",
+      "reviewer": "ChatGPT",
+      "reason": "Nr. 6.3/6.4: zusätzliche Flächen bei gesamtbetrieblicher Verpflichtung entsprechend bewirtschaften; eine Zuwendung kann hierfür beantragt werden. Einbeziehung in die Restlaufzeit und Ersatz durch eine neue Verpflichtung bleiben Antragsalternativen, keine Bewilligungszusage. Das datierte Hamburger Antragsangebot ist zusätzlich maßgeblich.",
+      "input_sha256": "a2daa85db9572cd77c487b768127c607919f2034350e3beb81cdd5a6068c547d"
+    },
+    "role": "source_context"
+  },
+  {
+    "id": "req-hh-aukm-verpflichtungsanpassung-2026",
+    "text": "6.6 Die Zuwendungsempfängerin oder der Zuwendungsempfänger kann die Umwandlung einer eingegangenen Verpflichtung in eine neue Verpflichtung beantragen, sofern — die Umwandlung erhebliche Vorteile für die Umwelt und/oder den Tierschutz mit sich bringt, — die bereits eingegangene Verpflichtung wesentlich erweitert wird und — die betreffenden Verpflichtungen in dem genehmigten GAP-Strategieplan enthalten sind. 6.7 Die Zuwendungsempfängerin oder der Zuwendungsempfänger kann die Anpassung einer eingegangenen Verpflichtung für die Restlaufzeit beantragen, sofern — die betreffenden Verpflichtungen in dem genehmigten GAP-Strategieplan enthalten sind und — die Anpassung mit Blick auf die Zielsetzung der ursprünglichen Verpflichtung hinreichend begründet ist. 6.8 Eine neue Verpflichtung nach Nummer 6.4.2 oder 6.6 wird für den gesamten Verpflichtungszeitraum eingegangen, unabhängig vom Zeitraum, in dem die ursprüngliche Verpflichtung bereits umgesetzt wurde.",
+    "kind": "general",
+    "source_refs": [
+      "a-hh-aukm-verpflichtungsanpassung-p14"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 961,
+        "source_refs": [
+          "a-hh-aukm-verpflichtungsanpassung-p14"
+        ]
+      }
+    ],
+    "constraints": [],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [
+        {
+          "id": "fact-hh-aukm-anpassung-beantragen-2026",
+          "kind": "action",
+          "subject": {
+            "id": "anpassung-beantragen",
+            "label": "Anpassung einer eingegangenen Verpflichtung für die Restlaufzeit beantragen",
+            "normalized": {
+              "version": "2",
+              "status": "decomposed",
+              "mapping_status": "mapped",
+              "topic": "applications",
+              "action": "apply_for_funding"
+            }
+          },
+          "operator": "permitted",
+          "modality": "permission",
+          "conditional": true,
+          "evidence": {
+            "quote": "6.7 Die Zuwendungsempfängerin oder der Zuwendungsempfänger kann die Anpassung einer eingegangenen Verpflichtung für die Restlaufzeit beantragen, sofern — die betreffenden Verpflichtungen in dem genehmigten GAP-Strategieplan enthalten sind und — die Anpassung mit Blick auf die Zielsetzung der ursprünglichen Verpflichtung hinreichend begründet ist.",
+            "source_span": {
+              "start": 411,
+              "end": 759
+            },
+            "source_refs": [
+              "a-hh-aukm-verpflichtungsanpassung-p14"
+            ],
+            "locator_status": "source_lines"
+          },
+          "extraction": {
+            "method": "source_review_hh_aukm_followup_2026",
+            "confidence": "source_checked"
+          },
+          "scope": {
+            "applies_when": "Antragsmöglichkeit nach Nr. 6.7; keine Feststellung einer erteilten Genehmigung oder eines offenen Antragsfensters."
+          }
+        },
+        {
+          "id": "fact-hh-aukm-anpassung-strategieplan-2026",
+          "kind": "category",
+          "subject": {
+            "id": "anpassung-strategieplan",
+            "label": "Betreffende Verpflichtungen müssen im genehmigten GAP-Strategieplan enthalten sein",
+            "normalized": {
+              "version": "2",
+              "status": "grouped",
+              "mapping_status": "partial",
+              "topic": "commitment"
+            }
+          },
+          "operator": "required",
+          "modality": "condition",
+          "conditional": true,
+          "evidence": {
+            "quote": "die betreffenden Verpflichtungen in dem genehmigten GAP-Strategieplan enthalten sind und",
+            "source_span": {
+              "start": 565,
+              "end": 653
+            },
+            "source_refs": [
+              "a-hh-aukm-verpflichtungsanpassung-p14"
+            ],
+            "locator_status": "source_lines"
+          },
+          "extraction": {
+            "method": "source_review_hh_aukm_followup_2026",
+            "confidence": "source_checked"
+          },
+          "value": "approved_gap_strategy_plan"
+        },
+        {
+          "id": "fact-hh-aukm-anpassung-begruendung-2026",
+          "kind": "category",
+          "subject": {
+            "id": "anpassung-begruendung",
+            "label": "Anpassung hinsichtlich der Zielsetzung der ursprünglichen Verpflichtung hinreichend begründen",
+            "normalized": {
+              "version": "2",
+              "status": "grouped",
+              "mapping_status": "partial",
+              "topic": "commitment"
+            }
+          },
+          "operator": "required",
+          "modality": "condition",
+          "conditional": true,
+          "evidence": {
+            "quote": "die Anpassung mit Blick auf die Zielsetzung der ursprünglichen Verpflichtung hinreichend begründet ist.",
+            "source_span": {
+              "start": 656,
+              "end": 759
+            },
+            "source_refs": [
+              "a-hh-aukm-verpflichtungsanpassung-p14"
+            ],
+            "locator_status": "source_lines"
+          },
+          "extraction": {
+            "method": "source_review_hh_aukm_followup_2026",
+            "confidence": "source_checked"
+          },
+          "value": "sufficient_original_objective_reason"
+        }
+      ],
+      "rules": [
+        {
+          "id": "rule-hh-aukm-anpassung-notwendige-voraussetzungen-2026",
+          "kind": "if",
+          "condition": {
+            "op": "fact",
+            "fact_id": "fact-hh-aukm-anpassung-beantragen-2026"
+          },
+          "then": {
+            "op": "all",
+            "args": [
+              {
+                "op": "fact",
+                "fact_id": "fact-hh-aukm-anpassung-strategieplan-2026"
+              },
+              {
+                "op": "fact",
+                "fact_id": "fact-hh-aukm-anpassung-begruendung-2026"
+              }
+            ]
+          },
+          "implication": "necessary_condition",
+          "status": "curated",
+          "evidence": {
+            "quote": "6.7 Die Zuwendungsempfängerin oder der Zuwendungsempfänger kann die Anpassung einer eingegangenen Verpflichtung für die Restlaufzeit beantragen, sofern — die betreffenden Verpflichtungen in dem genehmigten GAP-Strategieplan enthalten sind und — die Anpassung mit Blick auf die Zielsetzung der ursprünglichen Verpflichtung hinreichend begründet ist.",
+            "source_span": {
+              "start": 411,
+              "end": 759
+            },
+            "source_refs": [
+              "a-hh-aukm-verpflichtungsanpassung-p14"
+            ],
+            "locator_status": "source_lines"
+          }
+        }
+      ],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 411,
+          "reason": "Nr. 6.6: Voraussetzungen für Umwandlung in eine neue Verpflichtung vollständig als Quellenkontext; keine automatische Gleichsetzung mit der Anpassung nach Nr. 6.7."
+        },
+        {
+          "start": 760,
+          "end": 961,
+          "reason": "Nr. 6.8: Bei neuer Verpflichtung voller Verpflichtungszeitraum unabhängig von bereits absolvierter Laufzeit; tatsächliche Bewilligung und datiertes Angebot bleiben gesondert."
+        }
+      ],
+      "coverage_note": "Nr. 6.6 bis 6.8: Umwandlung und Anpassung bleiben bedingte Antragsmöglichkeiten. Für die Anpassung nach Nr. 6.7 werden die beiden notwendigen Voraussetzungen als UND-Regel erfasst; daraus folgt weder eine erteilte Genehmigung noch ein heute geöffnetes Antragsfenster. Nr. 6.6 und 6.8 bleiben als gesonderter Quellenwortlaut erhalten."
+    },
+    "review": {
+      "status": "reviewed_structured",
+      "method": "source_review_hh_aukm_followup_2026",
+      "reviewed_at": "2026-10-29",
+      "reviewer": "ChatGPT",
+      "reason": "Nr. 6.6 bis 6.8: Umwandlung und Anpassung bleiben bedingte Antragsmöglichkeiten. Für die Anpassung nach Nr. 6.7 werden die beiden notwendigen Voraussetzungen als UND-Regel erfasst; daraus folgt weder eine erteilte Genehmigung noch ein heute geöffnetes Antragsfenster. Nr. 6.6 und 6.8 bleiben als gesonderter Quellenwortlaut erhalten.",
+      "input_sha256": "dfee74746b313e735fe3b2e620eb44f8f4f00556e327df12da88c0e4815d7e69"
+    },
+    "role": "source_context"
+  },
+  {
+    "id": "req-hh-aukm-uebergang-ohne-uebernahme-2026",
+    "text": "6.10 Gehen während des Verpflichtungszeitraums der ganze Betrieb oder einzelne Flächen, für die die Zuwendung gewährt wird, auf andere Personen über und erfolgt keine Übertragung der Verpflichtung nach Nummer 6.8, endet die Verpflichtung im entsprechenden Umfang, ohne dass für den tatsächlichen Verpflichtungszeitraum eine Rückzahlung gefordert wird. Bei den Maßnahmen AN 3 und BF 8 ist die Verpflichtung zwingend zu übernehmen, ansonsten muss der bisher gewährte Zuwendungsbetrag zurückgezahlt werden.",
+    "kind": "general",
+    "source_refs": [
+      "a-hh-aukm-uebergang-ohne-uebernahme-p15",
+      "a-hh-aukm-uebergang-ohne-uebernahme-p16"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 255,
+        "source_refs": [
+          "a-hh-aukm-uebergang-ohne-uebernahme-p15"
+        ]
+      },
+      {
+        "start": 256,
+        "end": 503,
+        "source_refs": [
+          "a-hh-aukm-uebergang-ohne-uebernahme-p16"
+        ]
+      }
+    ],
+    "constraints": [],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [
+        {
+          "id": "fact-hh-aukm-an3-bewirtschafterwechsel-2026",
+          "kind": "category",
+          "subject": {
+            "id": "an3-bewirtschafterwechsel",
+            "label": "Betrieb oder geförderte Fläche geht während der Verpflichtung auf eine andere Person über",
+            "normalized": {
+              "version": "2",
+              "status": "grouped",
+              "mapping_status": "partial",
+              "topic": "commitment"
+            }
+          },
+          "operator": "eq",
+          "modality": "condition",
+          "conditional": true,
+          "evidence": {
+            "quote": "6.10 Gehen während des Verpflichtungszeitraums der ganze Betrieb oder einzelne Flächen, für die die Zuwendung gewährt wird, auf andere Personen über",
+            "source_span": {
+              "start": 0,
+              "end": 148
+            },
+            "source_refs": [
+              "a-hh-aukm-uebergang-ohne-uebernahme-p15"
+            ],
+            "locator_status": "source_lines"
+          },
+          "extraction": {
+            "method": "source_review_hh_aukm_followup_2026",
+            "confidence": "source_checked"
+          },
+          "value": "transfer_during_commitment",
+          "applies_to": {
+            "measure_codes": [
+              "AN 3"
+            ]
+          },
+          "scope": {
+            "applies_when": "Betriebs- oder Flächenübergang während des AN-3-Verpflichtungszeitraums; Rückzahlung nur bei nicht übernommener Verpflichtung. Die allgemeine Ausnahmeregel Nr. 6.11 bleibt gesondert erhalten."
+          }
+        },
+        {
+          "id": "fact-hh-aukm-an3-verpflichtungsuebernahme-2026",
+          "kind": "category",
+          "subject": {
+            "id": "an3-verpflichtungsuebernahme",
+            "label": "AN-3-Verpflichtung bei Betriebs- oder Flächenübergang übernehmen",
+            "normalized": {
+              "version": "2",
+              "status": "grouped",
+              "mapping_status": "partial",
+              "topic": "commitment"
+            }
+          },
+          "operator": "required",
+          "modality": "obligation",
+          "conditional": true,
+          "evidence": {
+            "quote": "Bei den Maßnahmen AN 3 und BF 8 ist die Verpflichtung zwingend zu übernehmen, ansonsten muss der bisher gewährte Zuwendungsbetrag zurückgezahlt werden.",
+            "source_span": {
+              "start": 352,
+              "end": 503
+            },
+            "source_refs": [
+              "a-hh-aukm-uebergang-ohne-uebernahme-p16"
+            ],
+            "locator_status": "source_lines"
+          },
+          "extraction": {
+            "method": "source_review_hh_aukm_followup_2026",
+            "confidence": "source_checked"
+          },
+          "value": "commitment_assumed",
+          "applies_to": {
+            "measure_codes": [
+              "AN 3"
+            ]
+          },
+          "scope": {
+            "applies_when": "Betriebs- oder Flächenübergang während des AN-3-Verpflichtungszeitraums; Rückzahlung nur bei nicht übernommener Verpflichtung. Die allgemeine Ausnahmeregel Nr. 6.11 bleibt gesondert erhalten."
+          }
+        },
+        {
+          "id": "fact-hh-aukm-an3-rueckzahlung-bei-nichtuebernahme-2026",
+          "kind": "action",
+          "subject": {
+            "id": "an3-rueckzahlung-bei-nichtuebernahme",
+            "label": "Bei nicht übernommener AN-3-Verpflichtung den bisher gewährten Zuwendungsbetrag zurückzahlen",
+            "normalized": {
+              "version": "2",
+              "status": "decomposed",
+              "mapping_status": "mapped",
+              "topic": "funding_reductions",
+              "action": "repay_funding",
+              "object": "payment"
+            }
+          },
+          "operator": "required",
+          "modality": "obligation",
+          "conditional": true,
+          "evidence": {
+            "quote": "Bei den Maßnahmen AN 3 und BF 8 ist die Verpflichtung zwingend zu übernehmen, ansonsten muss der bisher gewährte Zuwendungsbetrag zurückgezahlt werden.",
+            "source_span": {
+              "start": 352,
+              "end": 503
+            },
+            "source_refs": [
+              "a-hh-aukm-uebergang-ohne-uebernahme-p16"
+            ],
+            "locator_status": "source_lines"
+          },
+          "extraction": {
+            "method": "source_review_hh_aukm_followup_2026",
+            "confidence": "source_checked"
+          },
+          "applies_to": {
+            "measure_codes": [
+              "AN 3"
+            ]
+          },
+          "scope": {
+            "applies_when": "Betriebs- oder Flächenübergang während des AN-3-Verpflichtungszeitraums; Rückzahlung nur bei nicht übernommener Verpflichtung. Die allgemeine Ausnahmeregel Nr. 6.11 bleibt gesondert erhalten."
+          }
+        }
+      ],
+      "rules": [
+        {
+          "id": "rule-hh-aukm-an3-nichtuebernahme-rueckzahlung-2026",
+          "kind": "if",
+          "condition": {
+            "op": "all",
+            "args": [
+              {
+                "op": "fact",
+                "fact_id": "fact-hh-aukm-an3-bewirtschafterwechsel-2026"
+              },
+              {
+                "op": "not",
+                "arg": {
+                  "op": "fact",
+                  "fact_id": "fact-hh-aukm-an3-verpflichtungsuebernahme-2026"
+                }
+              }
+            ]
+          },
+          "then": {
+            "op": "fact",
+            "fact_id": "fact-hh-aukm-an3-rueckzahlung-bei-nichtuebernahme-2026"
+          },
+          "status": "curated",
+          "evidence": {
+            "quote": "6.10 Gehen während des Verpflichtungszeitraums der ganze Betrieb oder einzelne Flächen, für die die Zuwendung gewährt wird, auf andere Personen über und erfolgt keine Übertragung der Verpflichtung nach Nummer 6.8, endet die Verpflichtung im entsprechenden Umfang, ohne dass für den tatsächlichen Verpflichtungszeitraum eine Rückzahlung gefordert wird. Bei den Maßnahmen AN 3 und BF 8 ist die Verpflichtung zwingend zu übernehmen, ansonsten muss der bisher gewährte Zuwendungsbetrag zurückgezahlt werden.",
+            "source_span": {
+              "start": 0,
+              "end": 503
+            },
+            "source_refs": [
+              "a-hh-aukm-uebergang-ohne-uebernahme-p15",
+              "a-hh-aukm-uebergang-ohne-uebernahme-p16"
+            ],
+            "locator_status": "source_lines"
+          }
+        }
+      ],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 352,
+          "reason": "Grundsatz des Endes ohne Rückzahlung bleibt als Wortlaut erhalten; Originalverweis Nr. 6.8 ist gegenüber der Übernahmeregel Nr. 6.9 ungeklärt und wird nicht stillschweigend berichtigt."
+        }
+      ],
+      "coverage_note": "Nr. 6.10: Grundsatz des Verpflichtungsendes ohne Rückzahlung und ausdrückliche Sonderregel AN 3/BF 8 bleiben getrennt. Strukturierte Übernahme-/Rückzahlungsfolge gilt innerhalb des Hamburger Bestands nur für AN 3 und nur bei Betriebs-/Flächenübergang ohne Übernahme. Der Originalverweis auf Nr. 6.8 wird beibehalten; er passt nicht zum Übernahmetext in Nr. 6.9 und bedarf amtlicher Klärung. Keine Übertragung der historischen NiB-AUM-Regel."
+    },
+    "review": {
+      "status": "reviewed_structured",
+      "method": "source_review_hh_aukm_followup_2026",
+      "reviewed_at": "2026-10-29",
+      "reviewer": "ChatGPT",
+      "reason": "Nr. 6.10: Grundsatz des Verpflichtungsendes ohne Rückzahlung und ausdrückliche Sonderregel AN 3/BF 8 bleiben getrennt. Strukturierte Übernahme-/Rückzahlungsfolge gilt innerhalb des Hamburger Bestands nur für AN 3 und nur bei Betriebs-/Flächenübergang ohne Übernahme. Der Originalverweis auf Nr. 6.8 wird beibehalten; er passt nicht zum Übernahmetext in Nr. 6.9 und bedarf amtlicher Klärung. Keine Übertragung der historischen NiB-AUM-Regel.",
+      "input_sha256": "c398133a2600e9c545573bbef0d17128be700ab6b6f7054768aed802f5cfeb41"
+    },
+    "role": "source_context"
+  },
+  {
+    "id": "req-hh-aukm-aenderung-rechtsrahmen-2026",
+    "text": "6.18 Werden die unter Nummer 4.2 genannten Grundanforderungen so geändert, dass sie auch Verpflichtungsinhalte der Fördermaßnahmen dieser Richtlinie berühren, sind die betroffenen Verpflichtungsinhalte und die Höhe der Zuwendung entsprechend anzupassen. Die Höhe der Zuwendung ist auch anzupassen, wenn sich die dem Klima- und Umweltschutz förderlichen Landbewirtschaftungsmethoden nach § 20 GAPDZG i. V. m. § 17 GAPDZV ändern, um eine Doppelfinanzierung zu vermeiden. Werden diese Anpassungen von der Zuwendungsempfängerin oder vom Zuwendungsempfänger nicht akzeptiert, so endet damit ihre oder seine Verpflichtung, ohne dass eine Rückforderung erfolgt. Die Länder Bremen, Hamburg und Niedersachsen können eine umgehende Änderung der betroffenen Verpflichtungsinhalte, der Höhe der Zuwendung oder der Laufzeit der Verpflichtung verlangen, wenn Änderungen am Rechtsrahmen der Förderung vorgenommen werden. Wird eine solche Anpassung von der Zuwendungsempfängerin oder dem Zuwendungsempfänger nicht akzeptiert, so endet damit ihre oder seine Verpflichtung, ohne dass eine Rückzahlung erfolgt. Die Länder Bremen, Hamburg und Niedersachsen können eine umgehende Änderung der betroffenen Verpflichtungsinhalte und der Höhe der Zuwendung verlangen, soweit diese aufgrund von Kontrollen z. B. der Europäischen Kommission oder aufgrund von generellen Änderungen oder Ergänzungen des genehmigten GAP-Strategieplans nach der Verordnung (EU) 2021/2115 erforderlich sind.",
+    "kind": "general",
+    "source_refs": [
+      "a-hh-aukm-aenderung-rechtsrahmen-p17",
+      "a-hh-aukm-aenderung-rechtsrahmen-p18"
+    ],
+    "source_segments": [
+      {
+        "start": 0,
+        "end": 1091,
+        "source_refs": [
+          "a-hh-aukm-aenderung-rechtsrahmen-p17"
+        ]
+      },
+      {
+        "start": 1092,
+        "end": 1460,
+        "source_refs": [
+          "a-hh-aukm-aenderung-rechtsrahmen-p18"
+        ]
+      }
+    ],
+    "constraints": [],
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 1460,
+          "reason": "Nr. 6.18: behördliche Anpassungen bei geänderten Grundanforderungen, Öko-Regelungen und Förderrechtsrahmen sowie Kontrollen/GAP-Strategieplan vollständig als Quellenwortlaut. Das Ende ohne Rückforderung bei Nichtakzeptanz gilt nur in den ausdrücklich genannten Absätzen; es wird nicht pauschal auf jede Anpassung übertragen. Keine bereits angeordnete Änderung oder individuelle Entscheidung behauptet."
+        }
+      ],
+      "coverage_note": "Nr. 6.18: behördliche Anpassungen bei geänderten Grundanforderungen, Öko-Regelungen und Förderrechtsrahmen sowie Kontrollen/GAP-Strategieplan vollständig als Quellenwortlaut. Das Ende ohne Rückforderung bei Nichtakzeptanz gilt nur in den ausdrücklich genannten Absätzen; es wird nicht pauschal auf jede Anpassung übertragen. Keine bereits angeordnete Änderung oder individuelle Entscheidung behauptet."
+    },
+    "review": {
+      "status": "reviewed_context",
+      "method": "source_review_hh_aukm_followup_2026",
+      "reviewed_at": "2026-10-29",
+      "reviewer": "ChatGPT",
+      "reason": "Nr. 6.18: behördliche Anpassungen bei geänderten Grundanforderungen, Öko-Regelungen und Förderrechtsrahmen sowie Kontrollen/GAP-Strategieplan vollständig als Quellenwortlaut. Das Ende ohne Rückforderung bei Nichtakzeptanz gilt nur in den ausdrücklich genannten Absätzen; es wird nicht pauschal auf jede Anpassung übertragen. Keine bereits angeordnete Änderung oder individuelle Entscheidung behauptet.",
+      "input_sha256": "f7fe909f5d1bef8211dc54b6ec15196f7b79ea896d830bc460dd9db51c2dade2"
     },
     "role": "source_context"
   }

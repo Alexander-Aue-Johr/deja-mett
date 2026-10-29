@@ -255531,20 +255531,20 @@
       "rule_context": [],
       "context": {
         "role": "management",
-        "meaning": "obligation",
+        "meaning": "permission",
         "scope": "plot",
         "evidence_kind": "explicit_mention",
         "mapping_status": "exact",
-        "applicability": "applicable",
+        "applicability": "conditional",
         "position": "fact",
-        "conditional": false,
+        "conditional": true,
         "review": {
           "source": "pdf_text",
           "taxonomy": "machine_reviewed",
           "human": "not_reviewed"
         }
       },
-      "rationale": "Jährlich wechselnde Seite des ein Meter breiten Grabenrandes ist eine räumliche Mahdbeschränkung. Beidseitige Schilf-/Jungwuchsmahd bleibt eigener Kontext."
+      "rationale": "G223 erfasst die einseitige Mahdbeschränkung im ein Meter breiten Grabenrand mit jährlichem Seitenwechsel. Der Quelltext erlaubt diese Mahd begrenzt; er begründet keine eigenständige jährliche Mahdpflicht. Die gesonderte beidseitige Pflicht für Schilf und Jungwuchs bleibt erhalten."
     },
     {
       "id": "cla-hh-vns-schonanteil-option",
@@ -255593,7 +255593,8 @@
       "facet_fact_ids": [],
       "status": "proposed",
       "source_refs": [
-        "a-hh-vns-beweidung-p3"
+        "a-hh-vns-beweidung-p3",
+        "a-hh-vns-besatz-ausnahme-p4"
       ],
       "rule_context": [
         {
@@ -255618,7 +255619,7 @@
           "human": "not_reviewed"
         }
       },
-      "rationale": "Flächenbezogener Höchstbesatz bei überhaupt gestatteter Beweidung; Juni-Rinderalternative begründet keine allgemeine Rinderhaltungspflicht."
+      "rationale": "Flächenbezogener Höchstbesatz bei überhaupt gestatteter Beweidung; Juni-Rinderalternative begründet keine allgemeine Rinderhaltungspflicht. Eine erhöhte Beweidungsdichte kann im naturschutzfachlich vertretbaren Einzelfall gestattet werden; eine solche konkrete Gestattung ist hier nicht belegt."
     },
     {
       "id": "cla-hh-vns-besatz-juli-november",
@@ -255633,7 +255634,8 @@
       "facet_fact_ids": [],
       "status": "proposed",
       "source_refs": [
-        "a-hh-vns-beweidung-p3"
+        "a-hh-vns-beweidung-p3",
+        "a-hh-vns-besatz-ausnahme-p4"
       ],
       "rule_context": [],
       "context": {
@@ -255651,7 +255653,7 @@
           "human": "not_reviewed"
         }
       },
-      "rationale": "Höchstens 2,5 GV je Hektar von Juli bis November nur im gestatteten Weidezweig; keine Gleichsetzung GV mit Tierzahl."
+      "rationale": "Höchstens 2,5 GV je Hektar von Juli bis November nur im gestatteten Weidezweig; keine Gleichsetzung GV mit Tierzahl. Eine erhöhte Beweidungsdichte kann im naturschutzfachlich vertretbaren Einzelfall gestattet werden; eine solche konkrete Gestattung ist hier nicht belegt."
     },
     {
       "id": "cla-hh-vns-gd-weidebeschraenkung",
@@ -255839,7 +255841,8 @@
       "facet_fact_ids": [],
       "status": "proposed",
       "source_refs": [
-        "a-hh-vns-beweidung-p3"
+        "a-hh-vns-beweidung-p3",
+        "a-hh-vns-besatz-ausnahme-p4"
       ],
       "rule_context": [
         {
@@ -255865,7 +255868,7 @@
         },
         "qualification": "Allgemeine Rindernennung im bedingten Höchstbesatz. Keine Eingrenzung auf Milchkühe/Mutterkühe oder andere Produktionskategorien; A2000 ist der geprüfte breite Bovinenbezug."
       },
-      "rationale": "Allgemeine Rindernennung im bedingten Höchstbesatz. Keine Eingrenzung auf Milchkühe/Mutterkühe oder andere Produktionskategorien; A2000 ist der geprüfte breite Bovinenbezug.",
+      "rationale": "Allgemeine Rindernennung im bedingten Höchstbesatz. Keine Eingrenzung auf Milchkühe/Mutterkühe oder andere Produktionskategorien; A2000 ist der geprüfte breite Bovinenbezug. Eine erhöhte Beweidungsdichte kann im naturschutzfachlich vertretbaren Einzelfall gestattet werden; eine solche konkrete Gestattung ist hier nicht belegt.",
       "taxonomy_version": "ESTAT:ANIMALS(7.0)"
     },
     {
@@ -255881,7 +255884,8 @@
       "facet_fact_ids": [],
       "status": "proposed",
       "source_refs": [
-        "a-hh-vns-beweidung-p3"
+        "a-hh-vns-beweidung-p3",
+        "a-hh-vns-besatz-ausnahme-p4"
       ],
       "rule_context": [
         {
@@ -255906,7 +255910,7 @@
           "human": "not_reviewed"
         }
       },
-      "rationale": "Eurostat A1100 bezeichnet Pferde ohne Alters- oder Nutzungsfestlegung; nur bedingte Alternative zum Rinderhöchstbesatz, keine allgemeine Pferdehaltungspflicht.",
+      "rationale": "Eurostat A1100 bezeichnet Pferde ohne Alters- oder Nutzungsfestlegung; nur bedingte Alternative zum Rinderhöchstbesatz, keine allgemeine Pferdehaltungspflicht. Eine erhöhte Beweidungsdichte kann im naturschutzfachlich vertretbaren Einzelfall gestattet werden; eine solche konkrete Gestattung ist hier nicht belegt.",
       "taxonomy_version": "ESTAT:ANIMALS(7.0)"
     },
     {
