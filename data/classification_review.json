@@ -1631,10 +1631,18 @@
       "pdf_reviewed_ranges": [
         [
           1,
+          19
+        ],
+        [
+          25,
+          31
+        ],
+        [
+          33,
           33
         ]
       ],
-      "note": "Original-PDF unverändert heruntergeladen; SHA-256, Seitenzahl und echte Textkoordinaten geprüft. Richtlinie vollständig gelesen; Antragsbroschüre nur in den angegebenen Bereichen geprüft. Sichtprüfung insbesondere Seiten 9, 10, 11, 17, 19, 29, 33. Keine menschliche Freigabe. Differenzen zwischen Fassungen sind als offene Kontexte dokumentiert."
+      "note": "Unabhängige Gegenprüfung am 29.10.2026: allgemeine Abschnitte I/III, Teile II A–E, Anlage 1 und 3. Auf den Randseiten 19 und 25 nur die einschlägigen Abschnitte; F–H und Anlage 2 nicht fachlich geprüft. Sämtliche vorhandenen BB-PDF-Textläufe technisch gegen Originalglyphen kontrolliert. Visuell insbesondere Seiten 9–19, 29–31 und 33. Keine manuelle Einzelabnahme aller Rechtecke und keine menschliche oder behördliche Freigabe."
     },
     {
       "document_id": "doc-supp-bb-agrarfoerderantrag-2026",
@@ -1663,10 +1671,18 @@
         ],
         [
           81,
+          85
+        ],
+        [
+          88,
+          88
+        ],
+        [
+          94,
           97
         ]
       ],
-      "note": "Original-PDF unverändert heruntergeladen; SHA-256, Seitenzahl und echte Textkoordinaten geprüft. Richtlinie vollständig gelesen; Antragsbroschüre nur in den angegebenen Bereichen geprüft. Sichtprüfung insbesondere Seiten 12, 81, 82, 83, 84, 85, 88, 95, 97. Keine menschliche Freigabe. Differenzen zwischen Fassungen sind als offene Kontexte dokumentiert."
+      "note": "Unabhängige Gegenprüfung am 29.10.2026 nur einschlägiger allgemeiner und A–E-Abschnitte; keine Prüfung fremder Programme auf denselben Seiten. Die bereitgestellte Datei ist die korrekt dokumentierte komprimierte Arbeitsfassung. Das unveränderte Original (SHA-256 1e32cd347fd0f77581e7360f94156fdf0e7ca3467737fb3958b01a99c5654bc9) wurde amtlich nachgeladen und für Glyph-/Layoutkontrolle verwendet. Visuell Seiten 12, 81–85, 88, 94, 95, 97. Keine manuelle Einzelabnahme aller Rechtecke und keine Freigabe."
     },
     {
       "document_id": "doc-supp-st-msul-dgl-2027",
@@ -2617,6 +2633,22 @@
       "review_status": "unreviewed",
       "pdf_reviewed_ranges": [],
       "note": "Quellenvorbereitung Hamburg 29.10.2026: amtlicher Download, PDF-Lesbarkeit und SHA-256 geprueft. Einzelne Fassungsangaben gesichtet; keine vollstaendige fachliche oder taxonomische Pruefung. Historische und nur NI-bezogene Referenzquellen nach Dokumenthinweisen abgrenzen."
+    },
+    {
+      "document_id": "doc-supp-bb-lds-maiantrag-2026",
+      "source_status": "available_original",
+      "review_status": "pdf_text_and_layout",
+      "pdf_reviewed_ranges": [
+        [
+          4,
+          4
+        ],
+        [
+          39,
+          39
+        ]
+      ],
+      "note": "Original, SHA-256 und beide ausgewählten physischen Seiten einschließlich Tabellen-/Zeilenlayout geprüft. Örtlicher Vollzugshinweis vom 23.04.2026. Die übrigen Seiten wurden nicht fachlich geprüft. Keine landesweite Auflösung der offenen Fragen abgeleitet."
     }
   ],
   "open_contexts": [
@@ -4406,10 +4438,11 @@
       ],
       "source_refs": [
         "a-bb-2026-fb679ceeefb99f6d5c",
-        "a-bb-2026-9202da34490498746b"
+        "a-bb-2026-9202da34490498746b",
+        "a-bb-2026-64d8084d1798444013"
       ],
-      "reason": "Die beiden amtlichen Fassungen weichen bei der Geltung der Naturschutzberatung für FP 3150 voneinander ab.",
-      "secured": "Beide Originalabschnitte sind vollständig belegt. Die für A–C eindeutige Dreijahresfrist wird nicht pauschal auf FP 3150 übertragen.",
+      "reason": "Die Richtlinie I 6.10 nennt A–C; die ältere Broschüre nennt zusätzlich FP 3150. Die datierte Landkreis-Präsentation vom 23.04.2026 nennt FP 3150 ausdrücklich für Verpflichtungsbeginn 01.01.2024. Unterschiedliche Reichweiten lassen sich nicht allein mit älter/neuer auflösen.",
+      "secured": "Für Beginn 01.01.2024 ist eine örtliche amtliche Vollzugserwartung im Landkreis Dahme-Spreewald belegt. Das ist keine förmliche landesweite Berichtigung und keine universelle Pflicht oder Befreiung für sämtliche Verpflichtungsbeginne.",
       "dependency": "Maßgebliche Fassung, individueller Bewilligungsbescheid und Klärung durch die zuständige Bewilligungsbehörde.",
       "resolution": "Die zuständige Behörde muss bestätigen, ob und unter welchen Verpflichtungsbeginnen die Beratungspflicht für FP 3150 gilt; erst danach als eindeutige Pflicht oder Ausnahme modellieren."
     },
@@ -4428,7 +4461,7 @@
       "reason": "NC 213 steht nur in der älteren Antragsbroschüre; die neuere Richtlinie enthält den Code nicht.",
       "secured": "Zwölf Codes aus II E 4.1 sind strukturiert. Der abweichende dreizehnte Code und sein Wortlaut bleiben im Quellenkontext sichtbar.",
       "dependency": "Verbindliche Bestätigung des maßgeblichen Nutzungscode-Verzeichnisses für den konkreten Verpflichtungs- und Zahlungszeitraum.",
-      "resolution": "NC 213 erst nach amtlicher Auflösung des Fassungsunterschieds als zulässig ergänzen; keine Vereinigung beider Listen allein aufgrund der Erwähnung."
+      "resolution": "NC 213 erst nach amtlicher Auflösung des Fassungsunterschieds als zulässig ergänzen; keine Vereinigung beider Listen und keine endgültige Nichtförderfähigkeit allein aus dem Fehlen in der Richtlinienliste ableiten."
     },
     {
       "id": "open-bb-3210-conversion-6510-2026",
@@ -4442,8 +4475,8 @@
         "a-bb-2026-58e633a9457b0997e8",
         "a-bb-2026-7c9f04980cad75f12d"
       ],
-      "reason": "Geltungszeitraum, Kulisse und Vorlagezeitpunkt der Einzelfallbestätigung für die dauerhafte Umwandlung sind in den beiden amtlichen Quellen unterschiedlich konkretisiert.",
-      "secured": "Die 2026-Broschüre nennt FFH-Lebensraumtyp 6510 und einen Bestätigungsvermerk. Die Richtlinie nennt besondere Verantwortung Brandenburgs und Ausschluss der Kulisse Feuchtgebiete und Moore. Die Originale sind verknüpft; 2216 wird nicht als eigenes Programm erzeugt.",
+      "reason": "Richtlinie II C 4.4.1 betrifft ausdrücklich Beginn 01.01.2024 einschließlich Erweiterungsflächen; die Broschüre konkretisiert zusätzlich ELER-Antragstellung 2026 und LRT 6510. Die fehlende 6510-Nennung im Absatz zur 2024-Kohorte widerlegt die zusätzliche Fallgruppe nicht. Für die überlappende 2024-Kohorte bleibt Förderantrag gegenüber erstem Zahlungsantrag als Bestätigungszeitpunkt unterschiedlich.",
+      "secured": "Kohorten, Gebietskulisse und Nachweiszeitpunkte werden getrennt behandelt. Der Bestätigungsfakt ist an den Quellenwortlaut zu Beginn 2024 gebunden. FFH-/NSG-Lage, Verantwortungs-LRT, Ausschluss Feuchtgebiete/Moore sowie 6510-Hinweis bleiben quellengebunden; 2216 erzeugt kein neues Programm.",
       "dependency": "Aktuelle amtliche Gebietskulisse, naturschutzfachliche Einzelfallprüfung und konkreter Verpflichtungsbeginn.",
       "resolution": "Vor einer Flächenentscheidung Geltung der Einschränkung auf FFH-LRT 6510 und Zeitpunkt des Bestätigungsvermerks amtlich bestätigen. Die im Datensatz strukturierten allgemeinen Voraussetzungen allein reichen nicht aus."
     },
@@ -4458,7 +4491,7 @@
         "a-bb-2026-81ae2c2a39d24b5e22",
         "a-bb-2026-74bb631195b83bc8e6"
       ],
-      "reason": "Die amtlichen Quellen nennen unterschiedliche Zeitpunkte für die Ansaat bei Bindung 3216.",
+      "reason": "Richtlinie II C 4.4.2: Ansaat bis zum ersten Zahlungsantrag; Broschüre Seite 95: Ansaat zum Verpflichtungsbeginn. Für diese beiden Absätze ist keine abweichende Fallkonstellation ausdrücklich belegt; eine nach Verpflichtungsbeginn, aber vor erstem Zahlungsantrag ausgeführte Ansaat würde verschieden beurteilt.",
       "secured": "Die Richtlinienfrist ist als quellengebundener Kernfakt erfasst. Die abweichende Broschürenfrist ist vollständig erhalten.",
       "dependency": "Individueller Bewilligungsbescheid und amtliche Klarstellung des für diesen Verpflichtungsbeginn anzuwendenden Termins.",
       "resolution": "Keinen spätesten Ausführungstermin aus beiden Texten automatisch berechnen. Termin anhand des Bescheides und der zuständigen Behörde festlegen."
@@ -4477,10 +4510,11 @@
       "source_refs": [
         "a-bb-2026-f621a9122c31a447b5",
         "a-bb-2026-a17976a7855cbdb821",
-        "a-bb-2026-34c2186476bceb1f3c"
+        "a-bb-2026-34c2186476bceb1f3c",
+        "a-bb-2026-65499ca46347962ecc"
       ],
-      "reason": "Späteste Zulässigkeit und Tagesbasis der Verspätungskürzung widersprechen sich innerhalb der amtlichen 2026-Quellen.",
-      "secured": "Der fristgerechte elektronische Abgabetermin 15. Mai 2026 ist separat erfasst; alle abweichenden Verspätungsangaben sind unmittelbar nachlesbar.",
+      "reason": "Kalender- und Arbeitstage unterscheiden sich bereits innerhalb der Broschüre (Seiten 12/15). Die allgemeine 25-Kalendertage-Regel der Richtlinie und das konkrete Antragsfenster 2026 bis 31. Mai sind getrennt zu behandeln.",
+      "secured": "Fristgerecht bis 15. Mai 2026. Die örtliche amtliche Präsentation vom 23.04.2026, Seite 4, bestätigt verspätet bis 31. Mai und 1 % je Kalendertag ab 16. Mai. Sie löst den allgemeinen Richtliniensatz und die Arbeitstagpassage nicht ausdrücklich landesweit auf.",
       "dependency": "Für das jeweilige Antragsjahr maßgeblicher Vollzugshinweis und Entscheidung der zuständigen Landwirtschaftsbehörde.",
       "resolution": "Verspätungsfenster und Kürzungssatz erst nach verbindlicher Auflösung als ausführbare Berechnung übernehmen; insbesondere keinen 25-Tage-Schluss aus dem 15. Mai ableiten."
     },
@@ -4500,7 +4534,7 @@
         "a-bb-2026-58e633a9457b0997e8",
         "a-bb-2026-7c9f04980cad75f12d"
       ],
-      "reason": "Einzelne Nachweisformulierungen nennen einen fünfjährigen Verpflichtungszeitraum, obwohl I 4.2.1 für Beginn 2025 vier und Beginn 2026 drei Jahre regelt.",
+      "reason": "Für Beginn 2024 ist die fünfjährige Nachweisformulierung mit I 4.2.1 vereinbar. Für Beginn 2025 gelten vier und für Beginn 2026 drei Jahre; einzelne undifferenzierte Nachweisformulierungen dürfen diese Dauer nicht verlängern.",
       "secured": "Die Laufzeitfakten sind ausschließlich an den ausdrücklich genannten Verpflichtungsbeginn gebunden. Die Nachweisstellen verlängern im Modell keine Verpflichtung.",
       "dependency": "Konkreter Verpflichtungsbeginn, Bescheid und gegebenenfalls Erweiterung/Umstellung.",
       "resolution": "Dauer anhand des individuellen Beginns und Bescheides prüfen; das Wort fünfjährig in den Einzelhinweisen nicht als allgemeine Laufzeit übertragen."
@@ -4519,10 +4553,10 @@
       "source_refs": [
         "a-bb-2026-37410b42139b3c42fd"
       ],
-      "reason": "Die vollständige externe XLSX-Kombinationsmatrix ist nicht als geprüfte Relationstabelle in den Katalog übernommen.",
-      "secured": "Originalreferenz aus I 4.1.3 und ausdrücklich in den beiden PDFs geregelte Einzelkombinationen sind erfasst. Das heruntergeladene XLSX (Stand 11.03.2026) wurde technisch und inhaltlich zur Quellenabgrenzung eingesehen, aber nicht vollständig relationiert.",
-      "dependency": "Amtliche Datei Kombinationstabelle-AUKM-Natura-ÖR.xlsx unter dem Förderportal; konkrete Bindung, Öko-Regelung, Flächen- und Anspruchskombination.",
-      "resolution": "Vor einer Kombinationsentscheidung die entsprechende Zelle einschließlich Legende, Fußnoten und möglicher Prämienanpassungen in der aktuellen XLSX prüfen. Es gibt in diesem Import keine aus der Matrix abgeleiteten relations-Einträge."
+      "reason": "Die relevanten Beziehungen der Original-XLSX sind nun als 93 bedingte Relationen und zwei programm-interne Quellenkontexte erfasst. Offen bleiben individuelle Flächeneignung, externe Förderbedingungen, eindeutig bestimmter Gesamtbetrag und nicht ausdrücklich geregelte Mehrfachkombinationen.",
+      "secured": "Alle sieben Blätter einschließlich Layout, verbundener Zellen und Legenden geprüft; ausgewählte fünf Programme untereinander sowie ÖR-/Natura-Bezüge und erforderlicher Grundförderungsbezug 3182 erschlossen. Jede neue Matrixrelation trägt Dateihash, Blatt und Zellbereiche. Kein erfundener PDF-Anker und keine automatische Prämienaddition.",
+      "dependency": "Amtliche XLSX Kombinationstabelle AUKM Natura ÖR (SHA-256 408ca4f80fe629e9c8a0bd8867e4adfe05df8cce427444a588f387a6727fbdda), konkrete Bindung, gleiche Fläche, jeweilige Zusatzvoraussetzungen und Zahlungsvarianten. XLSX-Fundstelle: Kombi AUKM_AUKM!W25:W25, Z28:AH36, AJ38:AM41, AO43:AU49, AW51:AW51; Fassung: Kombinationstabelle AUKM Natura ÖR, Hauptblätter Stand 11.03.2026; SHA-256 408ca4f80fe629e9c8a0bd8867e4adfe05df8cce427444a588f387a6727fbdda; https://mleuv.brandenburg.de/sixcms/media.php/9/Kombinationstabelle-AUKM-Natura-%C3%96R.xlsx.",
+      "resolution": "Erfasste bedingte Beziehungen verwenden und vor einer individuellen Entscheidung deren Voraussetzungen prüfen. combination.mode bleibt not_determined. Die PDF-Annotationskonvention kann XLSX-Zellen nicht als anklickbare PDF-Rechtecke abbilden; source_locator und der Matrixprüfbericht dokumentieren diese Grenze."
     },
     {
       "id": "open-bb-habitat-and-decisions-2026",
@@ -5900,6 +5934,21 @@
       "secured": "Originalverweis und vollständiger Wortlaut bleiben erhalten. Die ausdrückliche AN-3-Sonderfolge bei Nichtübernahme ist getrennt und maßnahmenbezogen strukturiert.",
       "dependency": "Amtliche Klarstellung des Querverweises für den konkreten Übertragungsfall.",
       "resolution": "Verweis nicht eigenmächtig in Nr. 6.9 ändern; erst eine amtliche Berichtigung oder fallbezogene verbindliche Klarstellung als neue Quelle verwenden."
+    },
+    {
+      "id": "open-bb-3110-natura-or4-2026",
+      "status": "edition_scope_open",
+      "scheme": "jrc",
+      "measure_ids": [
+        "bb-2023-aukm-fp3110-2026"
+      ],
+      "source_refs": [
+        "a-bb-2026-a9009b4210f6c6a974"
+      ],
+      "reason": "Broschüre Seite 84 schließt ÖR 4 mit 11Z aus; XLSX J68 zeigt x) und die Legende erlaubt die Kombination mit Prämienabzug. Der Grundförderungsweg ist für FP 3110 relevant.",
+      "secured": "Beide Aussagen bleiben sichtbar. Der strukturierte Verbotsfakt ist auf den konsistenten Teil ÖR 4 mit 3111 begrenzt. Aus dem Deckblatt-Änderungshinweis vom 14.03.2023 (115 EUR/ha) wird kein gesicherter 2026-Abzug abgeleitet.",
+      "dependency": "Amtliche Klärung der anwendbaren Kombination 11Z/ÖR 4 und der maßgeblichen Zahlungsbedingungen einschließlich möglicher weiterer FP-3110-Zusatzbindung. XLSX-Fundstelle: AUKM u FP 40_NATURA2000 m ÖR!B68, J68, J2:J3, D85:F87; Fassung: B1: Stand 11.03.2026; A1 enthält daneben Stand 27.03.2025; SHA-256 408ca4f80fe629e9c8a0bd8867e4adfe05df8cce427444a588f387a6727fbdda; https://mleuv.brandenburg.de/sixcms/media.php/9/Kombinationstabelle-AUKM-Natura-%C3%96R.xlsx. Gegenkontrolle: Übersicht alles !BO92.",
+      "resolution": "Keine pauschale Freigabe, Sperre oder Dreier-Prämienrechnung aus den widersprechenden Aussagen erzeugen."
     }
   ],
   "coverage_limits": [

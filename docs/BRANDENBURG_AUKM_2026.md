@@ -1,5 +1,7 @@
 # Brandenburg: AUKM Biodiversität und Bodenschutz, Teil II A–E
 
+**Folgeprüfung vom 29.10.2026:** Der folgende Text dokumentiert den Importstand vom 21.10.2026. Die unabhängigen Korrekturen, die erschlossene Kombinationsmatrix und der aktuelle Prüfstatus stehen im [neuen Prüfbericht](BRANDENBURG_AUKM_PRUEFUNG_2026-10-29.md). Frühere Prüfbehauptungen dieses Importberichts wurden dabei nicht als Beweis übernommen.
+
 Stand der Quellenprüfung: **21. Oktober 2026**. Dieser Bericht beschreibt den neuen, bewusst begrenzten Brandenburg-Bestand für Deja-METT. Er dokumentiert die Quellen, die fachlichen Entscheidungen und die verbleibenden Grenzen. Die Erfassung ist maschinell kuratiert und **nicht menschlich oder behördlich freigegeben**.
 
 ## 1. Ergebnis und Abgrenzung

@@ -506981,19 +506981,94 @@
         },
         {
           "id": "fact-bb-all-plot-records-2026-record-fields",
-          "kind": "category",
+          "kind": "action",
           "subject": {
             "id": "record_fields",
-            "label": "Mindestangaben der Schlagdokumentation",
+            "label": "Alle Mindestangaben der Schlagdokumentation erfassen",
             "normalized": {
               "version": "2",
               "status": "decomposed",
               "mapping_status": "mapped",
               "topic": "documentation",
+              "action": "document",
               "object": "administrative_record"
-            }
+            },
+            "items": [
+              {
+                "id": "record_fields_plot_designation",
+                "label": "Schlagbezeichnung (Schlagnummer, Feldblock, ggf. Schlagname)",
+                "normalized": {
+                  "version": "2",
+                  "status": "decomposed",
+                  "mapping_status": "mapped",
+                  "topic": "documentation",
+                  "action": "document",
+                  "object": "administrative_record"
+                }
+              },
+              {
+                "id": "record_fields_funding_measure",
+                "label": "Fördermaßnahme (Förderprogramm, Fördergegenstand)",
+                "normalized": {
+                  "version": "2",
+                  "status": "decomposed",
+                  "mapping_status": "mapped",
+                  "topic": "documentation",
+                  "action": "document",
+                  "object": "administrative_record"
+                }
+              },
+              {
+                "id": "record_fields_soil_and_care",
+                "label": "Bodenbearbeitungs- und Pflegemaßnahmen (Termin, Arbeitsgang)",
+                "normalized": {
+                  "version": "2",
+                  "status": "decomposed",
+                  "mapping_status": "mapped",
+                  "topic": "documentation",
+                  "action": "document",
+                  "object": "administrative_record"
+                }
+              },
+              {
+                "id": "record_fields_fertilisation",
+                "label": "organische und mineralische Düngung (Termin, Art, Menge)",
+                "normalized": {
+                  "version": "2",
+                  "status": "decomposed",
+                  "mapping_status": "mapped",
+                  "topic": "documentation",
+                  "action": "document",
+                  "object": "administrative_record"
+                }
+              },
+              {
+                "id": "record_fields_plant_protection",
+                "label": "Pflanzenschutzmaßnahmen (Termin, Präparat, Menge)",
+                "normalized": {
+                  "version": "2",
+                  "status": "decomposed",
+                  "mapping_status": "mapped",
+                  "topic": "documentation",
+                  "action": "document",
+                  "object": "administrative_record"
+                }
+              },
+              {
+                "id": "record_fields_harvest",
+                "label": "Erntemaßnahmen (Termin, Kulturart, Erntemenge, Art des Erntegutes sowie Nachweis über die Beräumung gemäß Nr. II D 6.5)",
+                "normalized": {
+                  "version": "2",
+                  "status": "decomposed",
+                  "mapping_status": "mapped",
+                  "topic": "documentation",
+                  "action": "document",
+                  "object": "administrative_record"
+                }
+              }
+            ]
           },
-          "operator": "in",
+          "operator": "required",
           "modality": "obligation",
           "evidence": {
             "quote": "I 4.2.2 Schlagdokumentation / Tierbestandsregister Die Einhaltung aller flächen- oder tierbezogenen gesetzlichen Anforderungen sowie aller in den Fördermaßnahmen unter Teil II dieser Richtlinie zusätzlich festgelegten Förderverpflichtungen und sonstigen Bestimmungen sind be- zogen auf den Einzelschlag (gilt für Teil II A bis Teil II G) bzw. auf das Einzeltier (gilt für Teil II H) des Zuwendungs- empfängers / der Zuwendungsempfängerin zu dokumentieren. Zum Nachweis ist die Schlagdokumentation bzw. das Tierbestandsregister vom Zuwendungsempfänger / von der Zuwendungsempfängerin jeweils bis zum 31. Dezember eines Verpflichtungsjahres abzuschließen und für Kon- trollzwecke vorzuhalten. Folgende Mindestangaben sind für den Einzelschlag erforderlich: - Schlagbezeichnung (Schlagnummer, Feldblock, ggf. Schlagname) - Fördermaßnahme (Förderprogramm, Fördergegenstand) - Bodenbearbeitungs- und Pflegemaßnahmen (Termin, Arbeitsgang) - organische und mineralische Düngung (Termin, Art, Menge) - Pflanzenschutzmaßnahmen (Termin, Präparat, Menge) - Erntemaßnahmen (Termin, Kulturart, Erntemenge, Art des Erntegutes sowie Nachweis über die Beräu- mung gemäß Nr. II D 6.5) Bei Dauerkulturen (einschließlich Streuobstbeständen) sind zusätzlich aufzuführen: - Anzahl der ertragsfähigen Bäume und Reihen- bzw. Pflanzabstand - Rodungs- oder Ersatzmaßnahmen (z. B. Angaben zu Nachpflanzungen) Bei Beweidung sind zusätzlich aufzuführen: - Tierart und -anzahl - Auf- und Abtriebstermine\nDie o. g. Angaben zur Beweidung können auch in einem separat geführten Weidetagebuch aufgezeichnet werden. Das Weidetagebuch ist Bestandteil der Schlagdokumentation gemäß Nr. I 4.2.2.",
@@ -507010,15 +507085,7 @@
             "method": "source_review_bb_aukm_2026",
             "confidence": "high"
           },
-          "exception_status": "unreviewed",
-          "value": [
-            "Schlagbezeichnung",
-            "Fördermaßnahme",
-            "Bodenbearbeitung und Pflege",
-            "organische und mineralische Düngung",
-            "Pflanzenschutz",
-            "Ernte einschließlich Beräumungsnachweis II D 6.5"
-          ]
+          "exception_status": "unreviewed"
         },
         {
           "id": "fact-bb-all-plot-records-2026-record-orchards",
@@ -507225,9 +507292,9 @@
     "review": {
       "status": "reviewed_structured",
       "method": "source_review_bb_aukm_2026",
-      "reviewed_at": "2026-10-21",
+      "reviewed_at": "2026-10-29",
       "reviewer": "ChatGPT",
-      "reason": "Nur schlagbezogene Aufzeichnungen und bedingte Zusatzangaben für Dauerkulturen/Beweidung gelten für den ausgewählten A–E-Bestand. Einzeltiereinträge nach Teil H sind nicht auf A–E übertragen.",
+      "reason": "Richtlinie I 4.2.2, physische Seite 4, unabhängig gegengeprüft: alle sechs Mindestangaben sind kumulativ erforderlich und als konjunktive Gegenstände der Dokumentation erfasst. Bedingte Zusatzdokumentation bleibt getrennt.",
       "input_sha256": "e7839316815456e83ab823419a6437b268c1d9aca1c7a8dbd5bcd2b7b1a1b269"
     },
     "source_fidelity": {
@@ -511198,7 +511265,7 @@
   },
   {
     "id": "req-bb-3110-compatible-foundations-2026",
-    "text": "Die Zusatzförderungen unter Nr. II A 2.1, II A 2.2 und II A 2.3 können ausschließlich in Kombination mit einer der beiden Grundförderungen zur „Extensiven Bewirtschaftung bestimmter Dauergrünlandflächen“ (nach Nr. II A 2 die-\nNr. II F 2.2 dieser Richtlinie) gefördert werden oder in Kombination mit der extensiven Grünlandnutzung ohne che- misch-synthetische Stickstoffdünger und Pflanzenschutzmittel gemäß NATURA 2000-Richtlinie oder in Kombina- tion mit der Öko-Regelung 4 (ÖR 4) („Gesamtbetriebliche Extensivierung des Dauergrünlandes“) beantragt werden. Zulässige Kombinationsmöglichkeiten von Grundförderung und Zusatzförderungen sind der Kombinationstabelle zu entnehmen (siehe unter: https://mleuv.brandenburg.de/mleuv/de/service/foerderung/landwirtschaft/foerderung- aukm-biodiversitaet-und-bodenschutz/ ). Auch die Kombination von einzelnen Zusatzförderungen ist gemäß Kom- binationstabelle zulässig. Die Fördergegenstände unter Nr. II A 2.1 und II A 2.2 sind aber nicht miteinander kombi- nierbar.",
+    "text": "Die Zusatzförderungen unter Nr. II A 2.1, II A 2.2 und II A 2.3 können ausschließlich in Kombination mit einer der beiden Grundförderungen zur „Extensiven Bewirtschaftung bestimmter Dauergrünlandflächen“ (nach Nr. II A 2 die- ser Richtlinie) oder zur „Einführung und Beibehaltung ökologischer Anbauverfahren auf Dauergrünland“ (nach\nNr. II F 2.2 dieser Richtlinie) gefördert werden oder in Kombination mit der extensiven Grünlandnutzung ohne che- misch-synthetische Stickstoffdünger und Pflanzenschutzmittel gemäß NATURA 2000-Richtlinie oder in Kombina- tion mit der Öko-Regelung 4 (ÖR 4) („Gesamtbetriebliche Extensivierung des Dauergrünlandes“) beantragt werden. Zulässige Kombinationsmöglichkeiten von Grundförderung und Zusatzförderungen sind der Kombinationstabelle zu entnehmen (siehe unter: https://mleuv.brandenburg.de/mleuv/de/service/foerderung/landwirtschaft/foerderung- aukm-biodiversitaet-und-bodenschutz/ ). Auch die Kombination von einzelnen Zusatzförderungen ist gemäß Kom- binationstabelle zulässig. Die Fördergegenstände unter Nr. II A 2.1 und II A 2.2 sind aber nicht miteinander kombi- nierbar.",
     "kind": "combination",
     "source_refs": [
       "a-bb-2026-a70ce1b3cc888f4c21",
@@ -511207,14 +511274,14 @@
     "source_segments": [
       {
         "start": 0,
-        "end": 225,
+        "end": 332,
         "source_refs": [
           "a-bb-2026-a70ce1b3cc888f4c21"
         ]
       },
       {
-        "start": 226,
-        "end": 1007,
+        "start": 333,
+        "end": 1114,
         "source_refs": [
           "a-bb-2026-8b44b429e8aff26169"
         ]
@@ -511241,10 +511308,10 @@
           "operator": "in",
           "modality": "condition",
           "evidence": {
-            "quote": "Die Zusatzförderungen unter Nr. II A 2.1, II A 2.2 und II A 2.3 können ausschließlich in Kombination mit einer der beiden Grundförderungen zur „Extensiven Bewirtschaftung bestimmter Dauergrünlandflächen“ (nach Nr. II A 2 die-\nNr. II F 2.2 dieser Richtlinie) gefördert werden oder in Kombination mit der extensiven Grünlandnutzung ohne che- misch-synthetische Stickstoffdünger und Pflanzenschutzmittel gemäß NATURA 2000-Richtlinie oder in Kombina- tion mit der Öko-Regelung 4 (ÖR 4) („Gesamtbetriebliche Extensivierung des Dauergrünlandes“) beantragt werden. Zulässige Kombinationsmöglichkeiten von Grundförderung und Zusatzförderungen sind der Kombinationstabelle zu entnehmen (siehe unter: https://mleuv.brandenburg.de/mleuv/de/service/foerderung/landwirtschaft/foerderung- aukm-biodiversitaet-und-bodenschutz/ ). Auch die Kombination von einzelnen Zusatzförderungen ist gemäß Kom- binationstabelle zulässig. Die Fördergegenstände unter Nr. II A 2.1 und II A 2.2 sind aber nicht miteinander kombi- nierbar.",
+            "quote": "Die Zusatzförderungen unter Nr. II A 2.1, II A 2.2 und II A 2.3 können ausschließlich in Kombination mit einer der beiden Grundförderungen zur „Extensiven Bewirtschaftung bestimmter Dauergrünlandflächen“ (nach Nr. II A 2 die- ser Richtlinie) oder zur „Einführung und Beibehaltung ökologischer Anbauverfahren auf Dauergrünland“ (nach\nNr. II F 2.2 dieser Richtlinie) gefördert werden oder in Kombination mit der extensiven Grünlandnutzung ohne che- misch-synthetische Stickstoffdünger und Pflanzenschutzmittel gemäß NATURA 2000-Richtlinie oder in Kombina- tion mit der Öko-Regelung 4 (ÖR 4) („Gesamtbetriebliche Extensivierung des Dauergrünlandes“) beantragt werden. Zulässige Kombinationsmöglichkeiten von Grundförderung und Zusatzförderungen sind der Kombinationstabelle zu entnehmen (siehe unter: https://mleuv.brandenburg.de/mleuv/de/service/foerderung/landwirtschaft/foerderung- aukm-biodiversitaet-und-bodenschutz/ ). Auch die Kombination von einzelnen Zusatzförderungen ist gemäß Kom- binationstabelle zulässig. Die Fördergegenstände unter Nr. II A 2.1 und II A 2.2 sind aber nicht miteinander kombi- nierbar.",
             "source_span": {
               "start": 0,
-              "end": 1007
+              "end": 1114
             },
             "source_refs": [
               "a-bb-2026-a70ce1b3cc888f4c21",
@@ -511282,10 +511349,10 @@
           "operator": "prohibited",
           "modality": "prohibition",
           "evidence": {
-            "quote": "Die Zusatzförderungen unter Nr. II A 2.1, II A 2.2 und II A 2.3 können ausschließlich in Kombination mit einer der beiden Grundförderungen zur „Extensiven Bewirtschaftung bestimmter Dauergrünlandflächen“ (nach Nr. II A 2 die-\nNr. II F 2.2 dieser Richtlinie) gefördert werden oder in Kombination mit der extensiven Grünlandnutzung ohne che- misch-synthetische Stickstoffdünger und Pflanzenschutzmittel gemäß NATURA 2000-Richtlinie oder in Kombina- tion mit der Öko-Regelung 4 (ÖR 4) („Gesamtbetriebliche Extensivierung des Dauergrünlandes“) beantragt werden. Zulässige Kombinationsmöglichkeiten von Grundförderung und Zusatzförderungen sind der Kombinationstabelle zu entnehmen (siehe unter: https://mleuv.brandenburg.de/mleuv/de/service/foerderung/landwirtschaft/foerderung- aukm-biodiversitaet-und-bodenschutz/ ). Auch die Kombination von einzelnen Zusatzförderungen ist gemäß Kom- binationstabelle zulässig. Die Fördergegenstände unter Nr. II A 2.1 und II A 2.2 sind aber nicht miteinander kombi- nierbar.",
+            "quote": "Die Zusatzförderungen unter Nr. II A 2.1, II A 2.2 und II A 2.3 können ausschließlich in Kombination mit einer der beiden Grundförderungen zur „Extensiven Bewirtschaftung bestimmter Dauergrünlandflächen“ (nach Nr. II A 2 die- ser Richtlinie) oder zur „Einführung und Beibehaltung ökologischer Anbauverfahren auf Dauergrünland“ (nach\nNr. II F 2.2 dieser Richtlinie) gefördert werden oder in Kombination mit der extensiven Grünlandnutzung ohne che- misch-synthetische Stickstoffdünger und Pflanzenschutzmittel gemäß NATURA 2000-Richtlinie oder in Kombina- tion mit der Öko-Regelung 4 (ÖR 4) („Gesamtbetriebliche Extensivierung des Dauergrünlandes“) beantragt werden. Zulässige Kombinationsmöglichkeiten von Grundförderung und Zusatzförderungen sind der Kombinationstabelle zu entnehmen (siehe unter: https://mleuv.brandenburg.de/mleuv/de/service/foerderung/landwirtschaft/foerderung- aukm-biodiversitaet-und-bodenschutz/ ). Auch die Kombination von einzelnen Zusatzförderungen ist gemäß Kom- binationstabelle zulässig. Die Fördergegenstände unter Nr. II A 2.1 und II A 2.2 sind aber nicht miteinander kombi- nierbar.",
             "source_span": {
               "start": 0,
-              "end": 1007
+              "end": 1114
             },
             "source_refs": [
               "a-bb-2026-a70ce1b3cc888f4c21",
@@ -511306,7 +511373,7 @@
       "residual_spans": [
         {
           "start": 0,
-          "end": 1007,
+          "end": 1114,
           "reason": "Nicht vollständig formalisiertes Original: einzelne Verfahren, Ausnahmen, externe Normen und individuelle Vollzugsvoraussetzungen verbleiben im Quellentext."
         }
       ],
@@ -511315,16 +511382,16 @@
     "review": {
       "status": "reviewed_structured",
       "method": "source_review_bb_aukm_2026",
-      "reviewed_at": "2026-10-21",
+      "reviewed_at": "2026-10-29",
       "reviewer": "ChatGPT",
       "reason": "Nur ausdrücklich genannte Grundförderungswege. Zulässigkeit einzelner Kombinationen bleibt unter dem Vorbehalt der externen Matrix. Keine Zusage, jede Zusatzförderung sei mit jeder Grundlage vereinbar.",
-      "input_sha256": "787cc79452971971f56fa4376f8a3c75976cd53324629325506d01fbeff24848"
+      "input_sha256": "f4d66c71f0c124447191c88cf11e1e3d52d44e2adce08b978e5192f7f38cd386"
     },
     "source_fidelity": {
       "status": "source_transcription",
       "method": "source_review_bb_aukm_2026",
-      "reviewed_at": "2026-10-21",
-      "reason": "Unveränderte ausgewählte PDF-Textspannen; ausschließlich Leerraum und PDF-Sonderzeichen normalisiert."
+      "reviewed_at": "2026-10-29",
+      "reason": "Fehlende letzte Originalzeile auf physischer PDF-Seite 9 ergänzt; Zeilentext und Rechteck am unveränderten Original vom 31.03.2026 geprüft. Der Seitenübergang nennt nun auch ökologische Anbauverfahren auf Dauergrünland vollständig."
     }
   },
   {
@@ -514333,14 +514400,12 @@
           "kind": "action",
           "subject": {
             "id": "obey_plan",
-            "label": "Vorgegebenen Nutzungsplan einhalten und durch Naturschutzbehörde kontrollieren/bestätigen lassen",
+            "label": "Vorgegebenen Nutzungsplan einhalten",
             "normalized": {
               "version": "2",
-              "status": "decomposed",
-              "mapping_status": "mapped",
-              "topic": "approvals",
-              "action": "obtain_approval",
-              "object": "administrative_record"
+              "status": "grouped",
+              "mapping_status": "partial",
+              "topic": "commitment"
             }
           },
           "operator": "required",
@@ -514523,14 +514588,14 @@
           "reason": "Nicht vollständig formalisiertes Original: einzelne Verfahren, Ausnahmen, externe Normen und individuelle Vollzugsvoraussetzungen verbleiben im Quellentext."
         }
       ],
-      "coverage_note": "Nutzungsplan und Terminabweichungen sind Behördenentscheidungen. Keine pauschale Erlaubnis zur eigenmächtigen Verlegung oder Verkürzung."
+      "coverage_note": "Nutzungsplan und Terminabweichungen sind Behördenentscheidungen. Keine pauschale Erlaubnis zur eigenmächtigen Verlegung oder Verkürzung. Die Einhaltung eines vorgegebenen Nutzungsplans ist keine Pflicht zur Einholung einer Genehmigung. Die Kontrolle und Bestätigung durch die Naturschutzbehörde bleibt im Original erhalten; dieser Behördenvorgang wird nicht als Handlung der Begünstigten normalisiert."
     },
     "review": {
       "status": "reviewed_structured",
       "method": "source_review_bb_aukm_2026",
-      "reviewed_at": "2026-10-21",
+      "reviewed_at": "2026-10-29",
       "reviewer": "ChatGPT",
-      "reason": "Nutzungsplan und Terminabweichungen sind Behördenentscheidungen. Keine pauschale Erlaubnis zur eigenmächtigen Verlegung oder Verkürzung.",
+      "reason": "Nutzungsplan und Terminabweichungen sind Behördenentscheidungen. Keine pauschale Erlaubnis zur eigenmächtigen Verlegung oder Verkürzung. Die Einhaltung eines vorgegebenen Nutzungsplans ist keine Pflicht zur Einholung einer Genehmigung. Die Kontrolle und Bestätigung durch die Naturschutzbehörde bleibt im Original erhalten; dieser Behördenvorgang wird nicht als Handlung der Begünstigten normalisiert.",
       "input_sha256": "9763ebdc354bfa6c142460b35ebf188466cff6a9c398f5041b3c586398d1cd87"
     },
     "source_fidelity": {
@@ -514566,7 +514631,76 @@
           "kind": "category",
           "subject": {
             "id": "pause_adaptation",
-            "label": "Erste Nutzung zeitlich festlegen/aussetzen oder Nutzungspause verkürzen",
+            "label": "Befugnis der Naturschutzbehörde, den Zeitraum der ersten Nutzung zeitlich festzulegen oder auszusetzen",
+            "normalized": {
+              "version": "2",
+              "status": "grouped",
+              "mapping_status": "partial",
+              "topic": "management_timing"
+            }
+          },
+          "operator": "permitted",
+          "modality": "permission",
+          "evidence": {
+            "quote": "6.8.2 In Bezug auf die Nutzungspause gemäß Nr. II A 2.2.3 kann die zuständige Naturschutzbehörde aufgrund besonderer Artenschutzaspekte den Zeitraum der 1. Nutzung zeitlich festlegen oder aus- setzen. Die Nutzungspause kann mit Zustimmung der zuständigen Naturschutzbehörde auch ver- kürzt werden. Diese Abweichungen sind durch die zuständige Naturschutzbehörde der Bewilli- gungsbehörde mitzuteilen.",
+            "source_span": {
+              "start": 0,
+              "end": 400
+            },
+            "source_refs": [
+              "a-bb-2026-7b8598d45490eb52d5"
+            ]
+          },
+          "extraction": {
+            "method": "independent_bb_original_review_2026_10_29",
+            "confidence": "high"
+          },
+          "exception_status": "unreviewed",
+          "conditional": true,
+          "scope": {
+            "applies_when": "Nutzungspause II A 2.2.3; besondere Artenschutzaspekte liegen vor",
+            "interpretation": "Behördliche Befugnis; weder bereits ergangene Entscheidung noch selbständige Erlaubnis der antragstellenden Person."
+          },
+          "actor": "zuständige Naturschutzbehörde"
+        },
+        {
+          "id": "fact-bb-3110-use-pause-exception-2026-pause-authority-condition",
+          "kind": "category",
+          "subject": {
+            "id": "pause_authority_condition",
+            "label": "Nutzungspause II A 2.2.3; besondere Artenschutzaspekte liegen vor",
+            "normalized": {
+              "version": "2",
+              "status": "grouped",
+              "mapping_status": "partial",
+              "topic": "management_timing"
+            }
+          },
+          "operator": "eq",
+          "modality": "condition",
+          "evidence": {
+            "quote": "6.8.2 In Bezug auf die Nutzungspause gemäß Nr. II A 2.2.3 kann die zuständige Naturschutzbehörde aufgrund besonderer Artenschutzaspekte den Zeitraum der 1. Nutzung zeitlich festlegen oder aus- setzen. Die Nutzungspause kann mit Zustimmung der zuständigen Naturschutzbehörde auch ver- kürzt werden. Diese Abweichungen sind durch die zuständige Naturschutzbehörde der Bewilli- gungsbehörde mitzuteilen.",
+            "source_span": {
+              "start": 0,
+              "end": 400
+            },
+            "source_refs": [
+              "a-bb-2026-7b8598d45490eb52d5"
+            ]
+          },
+          "extraction": {
+            "method": "independent_bb_original_review_2026_10_29",
+            "confidence": "high"
+          },
+          "exception_status": "unreviewed",
+          "value": "Nutzungspause II A 2.2.3; besondere Artenschutzaspekte liegen vor"
+        },
+        {
+          "id": "fact-bb-3110-use-pause-exception-2026-pause-shortening",
+          "kind": "category",
+          "subject": {
+            "id": "pause_shortening",
+            "label": "Nutzungspause mit erteilter Zustimmung der Naturschutzbehörde verkürzen",
             "normalized": {
               "version": "2",
               "status": "grouped",
@@ -514587,26 +514721,26 @@
             ]
           },
           "extraction": {
-            "method": "source_review_bb_aukm_2026",
+            "method": "independent_bb_original_review_2026_10_29",
             "confidence": "high"
           },
           "exception_status": "unreviewed",
           "conditional": true,
           "scope": {
-            "applies_when": "Nutzungspause II A 2.2.3; besondere Artenschutzaspekte bzw. Zustimmung der zuständigen Naturschutzbehörde"
+            "applies_when": "Nutzungspause II A 2.2.3; die zuständige Naturschutzbehörde hat der Verkürzung zugestimmt"
           }
         },
         {
-          "id": "fact-bb-3110-use-pause-exception-2026-pause-authority-condition",
+          "id": "fact-bb-3110-use-pause-exception-2026-pause-consent-condition",
           "kind": "category",
           "subject": {
-            "id": "pause_authority_condition",
-            "label": "Nutzungspause II A 2.2.3; besondere Artenschutzaspekte bzw. Zustimmung der zuständigen Naturschutzbehörde",
+            "id": "pause_consent_condition",
+            "label": "Nutzungspause II A 2.2.3; die zuständige Naturschutzbehörde hat der Verkürzung zugestimmt",
             "normalized": {
               "version": "2",
               "status": "grouped",
               "mapping_status": "partial",
-              "topic": "eligibility"
+              "topic": "management_timing"
             }
           },
           "operator": "eq",
@@ -514622,11 +514756,80 @@
             ]
           },
           "extraction": {
-            "method": "source_review_bb_aukm_2026",
+            "method": "independent_bb_original_review_2026_10_29",
             "confidence": "high"
           },
           "exception_status": "unreviewed",
-          "value": "Nutzungspause II A 2.2.3; besondere Artenschutzaspekte bzw. Zustimmung der zuständigen Naturschutzbehörde"
+          "value": "Nutzungspause II A 2.2.3; die zuständige Naturschutzbehörde hat der Verkürzung zugestimmt"
+        },
+        {
+          "id": "fact-bb-3110-use-pause-exception-2026-deviation-notification",
+          "kind": "category",
+          "subject": {
+            "id": "deviation_notification",
+            "label": "Tatsächlich festgelegte Abweichungen der Bewilligungsbehörde mitteilen",
+            "normalized": {
+              "version": "2",
+              "status": "grouped",
+              "mapping_status": "partial",
+              "topic": "management_timing"
+            }
+          },
+          "operator": "required",
+          "modality": "obligation",
+          "evidence": {
+            "quote": "6.8.2 In Bezug auf die Nutzungspause gemäß Nr. II A 2.2.3 kann die zuständige Naturschutzbehörde aufgrund besonderer Artenschutzaspekte den Zeitraum der 1. Nutzung zeitlich festlegen oder aus- setzen. Die Nutzungspause kann mit Zustimmung der zuständigen Naturschutzbehörde auch ver- kürzt werden. Diese Abweichungen sind durch die zuständige Naturschutzbehörde der Bewilli- gungsbehörde mitzuteilen.",
+            "source_span": {
+              "start": 0,
+              "end": 400
+            },
+            "source_refs": [
+              "a-bb-2026-7b8598d45490eb52d5"
+            ]
+          },
+          "extraction": {
+            "method": "independent_bb_original_review_2026_10_29",
+            "confidence": "high"
+          },
+          "exception_status": "unreviewed",
+          "conditional": true,
+          "scope": {
+            "applies_when": "Eine Abweichung nach II A 6.8.2 ist tatsächlich festgelegt: Zeitraum erster Nutzung festgelegt/ausgesetzt oder zugestimmte Verkürzung der Nutzungspause",
+            "recipient": "Bewilligungsbehörde"
+          },
+          "actor": "zuständige Naturschutzbehörde"
+        },
+        {
+          "id": "fact-bb-3110-use-pause-exception-2026-deviation-condition",
+          "kind": "category",
+          "subject": {
+            "id": "deviation_condition",
+            "label": "Eine Abweichung nach II A 6.8.2 ist tatsächlich festgelegt: Zeitraum erster Nutzung festgelegt/ausgesetzt oder zugestimmte Verkürzung der Nutzungspause",
+            "normalized": {
+              "version": "2",
+              "status": "grouped",
+              "mapping_status": "partial",
+              "topic": "management_timing"
+            }
+          },
+          "operator": "eq",
+          "modality": "condition",
+          "evidence": {
+            "quote": "6.8.2 In Bezug auf die Nutzungspause gemäß Nr. II A 2.2.3 kann die zuständige Naturschutzbehörde aufgrund besonderer Artenschutzaspekte den Zeitraum der 1. Nutzung zeitlich festlegen oder aus- setzen. Die Nutzungspause kann mit Zustimmung der zuständigen Naturschutzbehörde auch ver- kürzt werden. Diese Abweichungen sind durch die zuständige Naturschutzbehörde der Bewilli- gungsbehörde mitzuteilen.",
+            "source_span": {
+              "start": 0,
+              "end": 400
+            },
+            "source_refs": [
+              "a-bb-2026-7b8598d45490eb52d5"
+            ]
+          },
+          "extraction": {
+            "method": "independent_bb_original_review_2026_10_29",
+            "confidence": "high"
+          },
+          "exception_status": "unreviewed",
+          "value": "Eine Abweichung nach II A 6.8.2 ist tatsächlich festgelegt: Zeitraum erster Nutzung festgelegt/ausgesetzt oder zugestimmte Verkürzung der Nutzungspause"
         }
       ],
       "rules": [
@@ -514652,6 +514855,52 @@
             "op": "fact",
             "fact_id": "fact-bb-3110-use-pause-exception-2026-pause-adaptation"
           }
+        },
+        {
+          "id": "rule-bb-3110-use-pause-exception-2026-pause-shortening-consent",
+          "kind": "if",
+          "status": "curated",
+          "evidence": {
+            "quote": "6.8.2 In Bezug auf die Nutzungspause gemäß Nr. II A 2.2.3 kann die zuständige Naturschutzbehörde aufgrund besonderer Artenschutzaspekte den Zeitraum der 1. Nutzung zeitlich festlegen oder aus- setzen. Die Nutzungspause kann mit Zustimmung der zuständigen Naturschutzbehörde auch ver- kürzt werden. Diese Abweichungen sind durch die zuständige Naturschutzbehörde der Bewilli- gungsbehörde mitzuteilen.",
+            "source_span": {
+              "start": 0,
+              "end": 400
+            },
+            "source_refs": [
+              "a-bb-2026-7b8598d45490eb52d5"
+            ]
+          },
+          "condition": {
+            "op": "fact",
+            "fact_id": "fact-bb-3110-use-pause-exception-2026-pause-consent-condition"
+          },
+          "then": {
+            "op": "fact",
+            "fact_id": "fact-bb-3110-use-pause-exception-2026-pause-shortening"
+          }
+        },
+        {
+          "id": "rule-bb-3110-use-pause-exception-2026-deviation-notification",
+          "kind": "if",
+          "status": "curated",
+          "evidence": {
+            "quote": "6.8.2 In Bezug auf die Nutzungspause gemäß Nr. II A 2.2.3 kann die zuständige Naturschutzbehörde aufgrund besonderer Artenschutzaspekte den Zeitraum der 1. Nutzung zeitlich festlegen oder aus- setzen. Die Nutzungspause kann mit Zustimmung der zuständigen Naturschutzbehörde auch ver- kürzt werden. Diese Abweichungen sind durch die zuständige Naturschutzbehörde der Bewilli- gungsbehörde mitzuteilen.",
+            "source_span": {
+              "start": 0,
+              "end": 400
+            },
+            "source_refs": [
+              "a-bb-2026-7b8598d45490eb52d5"
+            ]
+          },
+          "condition": {
+            "op": "fact",
+            "fact_id": "fact-bb-3110-use-pause-exception-2026-deviation-condition"
+          },
+          "then": {
+            "op": "fact",
+            "fact_id": "fact-bb-3110-use-pause-exception-2026-deviation-notification"
+          }
         }
       ],
       "residual_spans": [
@@ -514661,14 +514910,14 @@
           "reason": "Nicht vollständig formalisiertes Original: einzelne Verfahren, Ausnahmen, externe Normen und individuelle Vollzugsvoraussetzungen verbleiben im Quellentext."
         }
       ],
-      "coverage_note": "Nur Nutzungspause II A 2.2.3. Festlegung/Aussetzen der ersten Nutzung bzw. Verkürzen der Pause setzen behördliche Entscheidung/Zustimmung voraus."
+      "coverage_note": "Nur Nutzungspause II A 2.2.3. Behördliche Befugnis zur Festlegung/Aussetzung bei besonderen Artenschutzaspekten, Verkürzung bei tatsächlich erteilter Zustimmung und Mitteilungspflicht der Naturschutzbehörde bei festgelegten Abweichungen sind getrennt. Das Vorliegen von Artenschutzaspekten ersetzt keine Entscheidung oder Zustimmung."
     },
     "review": {
       "status": "reviewed_structured",
-      "method": "source_review_bb_aukm_2026",
-      "reviewed_at": "2026-10-21",
+      "method": "independent_bb_original_review_2026_10_29",
+      "reviewed_at": "2026-10-29",
       "reviewer": "ChatGPT",
-      "reason": "Nur Nutzungspause II A 2.2.3. Festlegung/Aussetzen der ersten Nutzung bzw. Verkürzen der Pause setzen behördliche Entscheidung/Zustimmung voraus.",
+      "reason": "Richtlinie II A 6.8.2, physische Seite 11, einschließlich aller drei Sätze und Akteure unabhängig gegengeprüft. Nur Nutzungspause II A 2.2.3. Behördliche Befugnis zur Festlegung/Aussetzung bei besonderen Artenschutzaspekten, Verkürzung bei tatsächlich erteilter Zustimmung und Mitteilungspflicht der Naturschutzbehörde bei festgelegten Abweichungen sind getrennt. Das Vorliegen von Artenschutzaspekten ersetzt keine Entscheidung oder Zustimmung.",
       "input_sha256": "14a97b97554a43235aee26dde622ca40b5ef249e87f7dcda700e1f7e2b83c5c5"
     },
     "source_fidelity": {
@@ -515217,7 +515466,7 @@
           "kind": "category",
           "subject": {
             "id": "prohibited_or4",
-            "label": "Im PDF ausgeschlossene Kombination: ÖR 4 mit Bindung 3111 oder 11Z",
+            "label": "Ausgeschlossene Kombination: ÖR 4 mit Bindung 3111",
             "normalized": {
               "version": "2",
               "status": "grouped",
@@ -515244,9 +515493,10 @@
             "confidence": "high"
           },
           "exception_status": "unreviewed",
-          "value": "ÖR 4 mit Bindung 3111 oder 11Z",
+          "value": "ÖR 4 mit Bindung 3111",
           "scope": {
-            "basis": "dieselbe Fläche"
+            "basis": "dieselbe Fläche",
+            "unresolved": "Die zusätzliche Broschürenaussage zu 11Z widerspricht der XLSX-Zelle J68 (x) mit Prämienabzug). Für 11Z wird hier kein eindeutiger Ausschluss modelliert; siehe open-bb-3110-natura-or4-2026."
           }
         },
         {
@@ -515295,14 +515545,14 @@
           "reason": "Nicht vollständig formalisiertes Original: einzelne Verfahren, Ausnahmen, externe Normen und individuelle Vollzugsvoraussetzungen verbleiben im Quellentext."
         }
       ],
-      "coverage_note": "Aktuelle Bindung 3111 ersetzt ausgelaufenes FP 810/811. Nur die im PDF ausdrücklich genannten Kombinationsausschlüsse werden behauptet; XLSX-Matrix bleibt gesondert extern."
+      "coverage_note": "Aktuelle Bindung 3111 ersetzt ausgelaufenes FP 810/811. Nur die im PDF ausdrücklich genannten Kombinationsausschlüsse werden behauptet; XLSX-Matrix bleibt gesondert extern. Die Matrixzelle ÖR-Blatt J68 erlaubt 11Z mit ÖR 4 unter Prämienabzug; dies widerspricht dem erhaltenen Broschürenwortlaut. Der Verbotsfakt prohibited-or4 ist deshalb auf den beiderseits gesicherten Teil 3111 begrenzt. Mehrfachkombination und Gesamtauszahlung bleiben offen."
     },
     "review": {
       "status": "reviewed_structured",
       "method": "source_review_bb_aukm_2026",
-      "reviewed_at": "2026-10-21",
+      "reviewed_at": "2026-10-29",
       "reviewer": "ChatGPT",
-      "reason": "Aktuelle Bindung 3111 ersetzt ausgelaufenes FP 810/811. Nur die im PDF ausdrücklich genannten Kombinationsausschlüsse werden behauptet; XLSX-Matrix bleibt gesondert extern.",
+      "reason": "Aktuelle Bindung 3111 ersetzt ausgelaufenes FP 810/811. Nur die im PDF ausdrücklich genannten Kombinationsausschlüsse werden behauptet; XLSX-Matrix bleibt gesondert extern. Die Matrixzelle ÖR-Blatt J68 erlaubt 11Z mit ÖR 4 unter Prämienabzug; dies widerspricht dem erhaltenen Broschürenwortlaut. Der Verbotsfakt prohibited-or4 ist deshalb auf den beiderseits gesicherten Teil 3111 begrenzt. Mehrfachkombination und Gesamtauszahlung bleiben offen.",
       "input_sha256": "f387d4565e16072c8ead9fcc73bf679cb51d6fca90ac0adba18bb159736f084b"
     },
     "source_fidelity": {
@@ -517672,14 +517922,12 @@
           "kind": "action",
           "subject": {
             "id": "follow_plan",
-            "label": "Vorgegebenen Nutzungsplan einhalten; Kontrolle und Bestätigung durch Naturschutzbehörde",
+            "label": "Vorgegebenen Nutzungsplan einhalten",
             "normalized": {
               "version": "2",
-              "status": "decomposed",
-              "mapping_status": "mapped",
-              "topic": "approvals",
-              "action": "obtain_approval",
-              "object": "administrative_record"
+              "status": "grouped",
+              "mapping_status": "partial",
+              "topic": "commitment"
             }
           },
           "operator": "required",
@@ -517769,14 +518017,14 @@
           "reason": "Nicht vollständig formalisiertes Original: einzelne Verfahren, Ausnahmen, externe Normen und individuelle Vollzugsvoraussetzungen verbleiben im Quellentext."
         }
       ],
-      "coverage_note": "Gelesener Originalabschnitt mit tatsächlichen PDF-Ankern und ausdrücklich strukturierten Kernfakten; keine vollständige ausführbare Förderentscheidung."
+      "coverage_note": "Gelesener Originalabschnitt mit tatsächlichen PDF-Ankern und ausdrücklich strukturierten Kernfakten; keine vollständige ausführbare Förderentscheidung. Die Einhaltung eines vorgegebenen Nutzungsplans ist keine Pflicht zur Einholung einer Genehmigung. Die Kontrolle und Bestätigung durch die Naturschutzbehörde bleibt im Original erhalten; dieser Behördenvorgang wird nicht als Handlung der Begünstigten normalisiert."
     },
     "review": {
       "status": "reviewed_structured",
       "method": "source_review_bb_aukm_2026",
-      "reviewed_at": "2026-10-21",
+      "reviewed_at": "2026-10-29",
       "reviewer": "ChatGPT",
-      "reason": "Originalabschnitt gelesen und nur den ausdrücklich betroffenen Programmen zugeordnet. Keine menschliche Freigabe.",
+      "reason": "Originalabschnitt gelesen und nur den ausdrücklich betroffenen Programmen zugeordnet. Keine menschliche Freigabe. Die Einhaltung eines vorgegebenen Nutzungsplans ist keine Pflicht zur Einholung einer Genehmigung. Die Kontrolle und Bestätigung durch die Naturschutzbehörde bleibt im Original erhalten; dieser Behördenvorgang wird nicht als Handlung der Begünstigten normalisiert.",
       "input_sha256": "44aead31854eb89ee41e0dd8d717b09f3d8c0411c07a9e8070523fb344e8528c"
     },
     "source_fidelity": {
@@ -519639,14 +519887,14 @@
           "reason": "Nicht vollständig formalisiertes Original: einzelne Verfahren, Ausnahmen, externe Normen und individuelle Vollzugsvoraussetzungen verbleiben im Quellentext."
         }
       ],
-      "coverage_note": "Maßgebliche Überschrift/Anweisung nennt 3151A. Beispiele verwenden 2151A; dieser abweichende Altcode wird nicht als zusätzlicher aktueller Fördergegenstand importiert."
+      "coverage_note": "Maßgebliche Überschrift/Anweisung nennt 3151A. Beispiele verwenden 2151A; dieser abweichende Beispielcode wird nicht als zusätzlicher aktueller Fördergegenstand importiert."
     },
     "review": {
       "status": "reviewed_structured",
       "method": "source_review_bb_aukm_2026",
-      "reviewed_at": "2026-10-21",
+      "reviewed_at": "2026-10-29",
       "reviewer": "ChatGPT",
-      "reason": "Maßgebliche Überschrift/Anweisung nennt 3151A. Beispiele verwenden 2151A; dieser abweichende Altcode wird nicht als zusätzlicher aktueller Fördergegenstand importiert.",
+      "reason": "Maßgebliche Überschrift/Anweisung nennt 3151A. Beispiele verwenden 2151A; dieser abweichende Beispielcode wird nicht als zusätzlicher aktueller Fördergegenstand importiert.",
       "input_sha256": "b33535270de5395692cdab8ffcd24759f2deac29c56a9a6cf239e6f26df3c080"
     },
     "source_fidelity": {
@@ -520183,7 +520431,7 @@
           "scope": {
             "basis": "je Hektar Förderfläche",
             "time_basis": "jährlich",
-            "applies_when": "Nur förderfähige konventionell bewirtschaftete Ackerfläche mit zulässigem Leguminosen-NC und erfüllten Verpflichtungen. Kombination mit ÖR 6 ist nach Quelle möglich; keine automatische Addition eines unbekannten ÖR-Satzes."
+            "applies_when": "Ökologisch wirtschaftende Betriebe sind ausgeschlossen. Nur förderfähige Ackerfläche mit zulässigem Leguminosen-NC und erfüllten Verpflichtungen. Kombination mit ÖR 6 ist nach Quelle möglich; keine automatische Addition eines unbekannten ÖR-Satzes."
           }
         },
         {
@@ -520191,7 +520439,7 @@
           "kind": "category",
           "subject": {
             "id": "rate_base_condition",
-            "label": "Nur förderfähige konventionell bewirtschaftete Ackerfläche mit zulässigem Leguminosen-NC und erfüllten Verpflichtungen. Kombination mit ÖR 6 ist nach Quelle möglich; keine automatische Addition eines unbekannten ÖR-Satzes.",
+            "label": "Ökologisch wirtschaftende Betriebe sind ausgeschlossen. Nur förderfähige Ackerfläche mit zulässigem Leguminosen-NC und erfüllten Verpflichtungen. Kombination mit ÖR 6 ist nach Quelle möglich; keine automatische Addition eines unbekannten ÖR-Satzes.",
             "normalized": {
               "version": "2",
               "status": "grouped",
@@ -520216,7 +520464,7 @@
             "confidence": "high"
           },
           "exception_status": "unreviewed",
-          "value": "Nur förderfähige konventionell bewirtschaftete Ackerfläche mit zulässigem Leguminosen-NC und erfüllten Verpflichtungen. Kombination mit ÖR 6 ist nach Quelle möglich; keine automatische Addition eines unbekannten ÖR-Satzes."
+          "value": "Ökologisch wirtschaftende Betriebe sind ausgeschlossen. Nur förderfähige Ackerfläche mit zulässigem Leguminosen-NC und erfüllten Verpflichtungen. Kombination mit ÖR 6 ist nach Quelle möglich; keine automatische Addition eines unbekannten ÖR-Satzes."
         },
         {
           "id": "fact-bb-3230-payment-2026-or6-combination",
@@ -520291,9 +520539,9 @@
     "review": {
       "status": "reviewed_structured",
       "method": "source_review_bb_aukm_2026",
-      "reviewed_at": "2026-10-21",
+      "reviewed_at": "2026-10-29",
       "reviewer": "ChatGPT",
-      "reason": "Originalabschnitt gelesen und nur den ausdrücklich betroffenen Programmen zugeordnet. Keine menschliche Freigabe.",
+      "reason": "Fördersatz gegen Richtlinie II E 5, physische PDF-Seite 19, und betrieblichen Ausschluss gegen II E 3.2, Seite 18, sowie Broschüre Seite 97 geprüft. Der bereits gesondert erfasste Ökobetriebsausschluss ist auch in der Zahlungsbedingung ausdrücklich genannt.",
       "input_sha256": "bfea37e91f205b66914e53b112c6d99ab564a6ae7f2712bbac42d2b01116c138"
     },
     "source_fidelity": {
@@ -522651,7 +522899,7 @@
           "exception_status": "unreviewed",
           "conditional": true,
           "scope": {
-            "applies_when": "Verpflichtung mit Beginn 01.01.2024 oder neue Flächen aus Erweiterungen nach II C 4.4.1"
+            "applies_when": "Verpflichtungen mit Beginn 01.01.2024 (gilt auch für neue Flächen aus Flächenerweiterungen) nach II C 4.4.1; keine daraus abgeleitete Geltung für andere Verpflichtungsbeginne"
           }
         },
         {
@@ -522659,7 +522907,7 @@
           "kind": "category",
           "subject": {
             "id": "confirmation_2024_condition",
-            "label": "Verpflichtung mit Beginn 01.01.2024 oder neue Flächen aus Erweiterungen nach II C 4.4.1",
+            "label": "Verpflichtungen mit Beginn 01.01.2024 (gilt auch für neue Flächen aus Flächenerweiterungen) nach II C 4.4.1; keine daraus abgeleitete Geltung für andere Verpflichtungsbeginne",
             "normalized": {
               "version": "2",
               "status": "grouped",
@@ -522684,7 +522932,7 @@
             "confidence": "high"
           },
           "exception_status": "unreviewed",
-          "value": "Verpflichtung mit Beginn 01.01.2024 oder neue Flächen aus Erweiterungen nach II C 4.4.1"
+          "value": "Verpflichtungen mit Beginn 01.01.2024 (gilt auch für neue Flächen aus Flächenerweiterungen) nach II C 4.4.1; keine daraus abgeleitete Geltung für andere Verpflichtungsbeginne"
         },
         {
           "id": "fact-bb-3210-permanent-conversion-2026-sward-establish",
@@ -522985,9 +523233,9 @@
     "review": {
       "status": "reviewed_structured",
       "method": "source_review_bb_aukm_2026",
-      "reviewed_at": "2026-10-21",
+      "reviewed_at": "2026-10-29",
       "reviewer": "ChatGPT",
-      "reason": "Einzelfallbestätigung in II C 4.4.1 bezieht sich wörtlich auf Beginn 01.01.2024 einschließlich Erweiterungsflächen. Die zusätzliche 2026-Verengung der älteren Broschüre wird in einem offenen Kontext gesondert dokumentiert.",
+      "reason": "Erneut gegen Richtlinie II C 4.4, physische PDF-Seite 15, gelesen. Die Bestätigungspflicht bleibt an den wörtlich bezeichneten Beginn 01.01.2024 und dessen Klammerzusatz zu Erweiterungsflächen gebunden. Die Broschürenangaben für ELER 2026 bleiben als gesonderte, offene Reichweitenfrage erhalten.",
       "input_sha256": "16431d9184e894bfb96336965a34899cc83fba1f64edec31a29be2156e60adae"
     },
     "source_fidelity": {
@@ -1151963,5 +1152211,119 @@
       "input_sha256": "f7fe909f5d1bef8211dc54b6ec15196f7b79ea896d830bc460dd9db51c2dade2"
     },
     "role": "source_context"
+  },
+  {
+    "id": "req-bb-3110-matrix-internal-combinations-2026",
+    "text": "Amtliche XLSX „Kombinationstabelle AUKM Natura ÖR“, Blatt „Kombi AUKM_AUKM“, Zellen Z28:AH36, Z3:AH4, Legende „AUKM_FP 40_Natura2000“!C82:H86. Matrix Stand 11.03.2026, FP 3110, dieselbe Parzelle: 3111 ist mit jeder der Zusatzbindungen 3111A, 3111B, 3111C, 3115, 3116, 3112, 3113 und 3114 gekreuzt. 3111A ist zusätzlich mit 3115 bzw. 3116 gekreuzt. 3115 und 3116 sind miteinander sowie jeweils mit 3112, 3113 oder 3114 gekreuzt. Die übrigen dargestellten unterschiedlichen Zweierpaare innerhalb dieser neun Bindungen sind leer; nach der Legende nicht zulässig. Die Diagonale bezeichnet keine Kombination zweier unterschiedlicher Bindungen. Es werden weder eigenständige Förderprogramme aus Zuschlägen noch automatisch zulässige Dreierkombinationen oder Gesamtprämien erzeugt.",
+    "kind": "combination",
+    "role": "source_context",
+    "source_refs": [],
+    "constraints": [],
+    "source_locator": {
+      "format": "xlsx",
+      "path": "sources/xlsx/doc-supp-bb-kombinationen-2026.xlsx",
+      "url": "https://mleuv.brandenburg.de/sixcms/media.php/9/Kombinationstabelle-AUKM-Natura-%C3%96R.xlsx",
+      "sha256": "408ca4f80fe629e9c8a0bd8867e4adfe05df8cce427444a588f387a6727fbdda",
+      "edition": "Kombinationstabelle AUKM Natura ÖR, Hauptblätter Stand 11.03.2026",
+      "worksheet": "Kombi AUKM_AUKM",
+      "ranges": [
+        "Z28:AH36",
+        "Z3:AH4"
+      ],
+      "header_ranges": [
+        "A28:B36"
+      ],
+      "legend": [
+        {
+          "worksheet": "AUKM_FP 40_Natura2000",
+          "ranges": [
+            "C82:H86"
+          ],
+          "edition": "Stand 11.03.2026"
+        }
+      ]
+    },
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 774,
+          "reason": "Quellengebundene Zusammenfassung der internen Matrix, keine vollständige Formalisierung einzelner Varianten oder Mehrfachkombinationen."
+        }
+      ],
+      "coverage_note": "Zusammenfassung mit präzisen XLSX-Fundstellen. Keine wörtliche PDF-Transkription, keine neuen produktiven Klassifikationen und keine automatisch auswertbare Gesamtprämie."
+    },
+    "lifecycle": {
+      "status": "active"
+    },
+    "review": {
+      "status": "reviewed_context",
+      "method": "independent_bb_xlsx_source_review_2026_10_29",
+      "reviewer": "ChatGPT",
+      "reviewed_at": "2026-10-29",
+      "input_sha256": "fed616bc4564772d9e3bb619394972d35ee97159855f778a502b4be886cfef12",
+      "reason": "Quellengebundene Zusammenfassung der programm-internen Zweiermatrix mit Original-XLSX-Fundstellen; keine vollständige Formalisierung von Mehrfachkombinationen."
+    }
+  },
+  {
+    "id": "req-bb-3210-matrix-internal-combinations-2026",
+    "text": "Amtliche XLSX „Kombinationstabelle AUKM Natura ÖR“, Blatt „Kombi AUKM_AUKM“, Zellen AO43:AU49, AO3:AU4, Legende „AUKM_FP 40_Natura2000“!C82:H86. Matrix Stand 11.03.2026, FP 3210, dieselbe Parzelle: Gekreuzt sind 3215 mit 3215A sowie 3215 mit 3215B, jeweils in beiden Richtungen. Die übrigen dargestellten unterschiedlichen Zweierpaare unter 3211, 3213A/3213B, 3214, 3216, 3215, 3215A und 3215B sind leer; nach der Legende nicht zulässig. 3213A und 3213B teilen eine Matrixzeile/-spalte und sind dort nicht einzeln gegeneinander bewertet. Die Zelle 3215A/3215B ist leer; daraus wird keine eigenständige Vollprüfung einer Dreierkombination mit 3215 abgeleitet. Keine Prämienaddition.",
+    "kind": "combination",
+    "role": "source_context",
+    "source_refs": [],
+    "constraints": [],
+    "source_locator": {
+      "format": "xlsx",
+      "path": "sources/xlsx/doc-supp-bb-kombinationen-2026.xlsx",
+      "url": "https://mleuv.brandenburg.de/sixcms/media.php/9/Kombinationstabelle-AUKM-Natura-%C3%96R.xlsx",
+      "sha256": "408ca4f80fe629e9c8a0bd8867e4adfe05df8cce427444a588f387a6727fbdda",
+      "edition": "Kombinationstabelle AUKM Natura ÖR, Hauptblätter Stand 11.03.2026",
+      "worksheet": "Kombi AUKM_AUKM",
+      "ranges": [
+        "AO43:AU49",
+        "AO3:AU4"
+      ],
+      "header_ranges": [
+        "A43:B49"
+      ],
+      "legend": [
+        {
+          "worksheet": "AUKM_FP 40_Natura2000",
+          "ranges": [
+            "C82:H86"
+          ],
+          "edition": "Stand 11.03.2026"
+        }
+      ]
+    },
+    "structured": {
+      "schema_version": "2.0",
+      "status": "partial",
+      "facts": [],
+      "rules": [],
+      "residual_spans": [
+        {
+          "start": 0,
+          "end": 681,
+          "reason": "Quellengebundene Zusammenfassung der internen Matrix, keine vollständige Formalisierung einzelner Varianten oder Mehrfachkombinationen."
+        }
+      ],
+      "coverage_note": "Zusammenfassung mit präzisen XLSX-Fundstellen. Keine wörtliche PDF-Transkription, keine neuen produktiven Klassifikationen und keine automatisch auswertbare Gesamtprämie."
+    },
+    "lifecycle": {
+      "status": "active"
+    },
+    "review": {
+      "status": "reviewed_context",
+      "method": "independent_bb_xlsx_source_review_2026_10_29",
+      "reviewer": "ChatGPT",
+      "reviewed_at": "2026-10-29",
+      "input_sha256": "5b9e62705390db87fa14eb55017fc63ac37dea7df9a9cc00d76cfee253ab2f2f",
+      "reason": "Quellengebundene Zusammenfassung der programm-internen Zweiermatrix mit Original-XLSX-Fundstellen; keine vollständige Formalisierung von Mehrfachkombinationen."
+    }
   }
 ]

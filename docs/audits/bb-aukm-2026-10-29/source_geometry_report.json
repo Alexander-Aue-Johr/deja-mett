@@ -1,0 +1,82 @@
+{
+  "counts": {
+    "annotations": 167,
+    "requirements": 135,
+    "runs": 1532,
+    "run_glyph_matches": 1532,
+    "quote_run_matches": 167,
+    "segments": 165,
+    "evidence_spans": 456
+  },
+  "sources": {
+    "doc-supp-bb-aukm-biodiversitaet-2026": {
+      "path": "sources/pdf/doc-supp-bb-aukm-biodiversitaet-2026.pdf",
+      "sha256": "0efda2f85b4604bce3880850d1aad446fba6ddf3846a325cfc4f331bd66afdb7"
+    },
+    "doc-supp-bb-agrarfoerderantrag-2026": {
+      "path": "Amtlicher Originaldownload der Broschüre, SHA-256 wie angegeben; bereitgestellte Arbeitsfassung separat in documents.json.",
+      "sha256": "1e32cd347fd0f77581e7360f94156fdf0e7ca3467737fb3958b01a99c5654bc9"
+    },
+    "doc-supp-bb-lds-maiantrag-2026": {
+      "path": "sources/pdf/doc-supp-bb-lds-maiantrag-2026.pdf",
+      "sha256": "9e8200471883dd71639e5309f60df0125015a226e1c01cbad3dc3dc08c611279"
+    }
+  },
+  "problems": [
+    {
+      "requirement": "req-bb-all-plot-records-2026",
+      "annotation": "a-bb-2026-9b750a8d9bef400eae",
+      "issue": "unquoted_page_end",
+      "page": 4,
+      "missing_lines": [
+        {
+          "text": "Folgende Mindestangaben sind für das Einzeltier erforderlich: ",
+          "box": [
+            70.94400024414062,
+            667.8865356445312,
+            319.2671203613281,
+            680.5383911132812
+          ]
+        },
+        {
+          "text": "- Tiernummer (z. B. Ohrmarkennummer) ",
+          "box": [
+            92.18399810791016,
+            688.2865600585938,
+            264.7671203613281,
+            700.9384155273438
+          ]
+        },
+        {
+          "text": "- Geburtsdatum, Geschlecht und Rasse ",
+          "box": [
+            92.18399810791016,
+            705.9265747070312,
+            261.8871154785156,
+            718.5784301757812
+          ]
+        },
+        {
+          "text": "- Zugang mit Datum und ggf. Vorbesitzer ",
+          "box": [
+            92.18399810791016,
+            723.446533203125,
+            266.3271179199219,
+            736.098388671875
+          ]
+        },
+        {
+          "text": "- Abgang mit Datum und ggf. Übernehmer bzw. bei Verendung „Verendung im Betrieb“ ",
+          "box": [
+            92.18399810791016,
+            740.9625244140625,
+            449.3771057128906,
+            753.6143798828125
+          ]
+        }
+      ]
+    }
+  ],
+  "method": "Unabhängiger Glyphmittelpunktvergleich gegen echte Original-PDF-Zeilen; zusätzlich lokale Spannen/Hashes und Seitenübergänge. Kein manuelles Overlay aller Rechtecke.",
+  "intentional_omission": "Der einzige verbleibende unquoted_page_end-Befund betrifft das Einzeltierregister für Teil H auf S. 4; außerhalb des Prüfauftrags, keine fehlende gemeinsame A–E-Pflicht."
+}

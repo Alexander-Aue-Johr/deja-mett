@@ -1,0 +1,483 @@
+{
+  "checked_at": "2026-10-29T19:37:43.741308+00:00",
+  "request_id": "242866ef2e424e73a4c1880bc3438398",
+  "method": "Read-only comparison of all request-manifest SHA-256 hashes plus ID-level semantic comparison to independently authenticated baseline; no git commands and no repository edits.",
+  "snapshot_limitation": "Final project state before SCE packaging. after_file_hashes authenticates all changed and newly created project files except this self-describing report. Packaging uses verified original bytes plus unified diffs for modified files; the working copies are restored to these final hashes after packaging.",
+  "allowed_measures": [
+    "bb-2023-aukm-fp3110-2026",
+    "bb-2023-aukm-fp3120-2026",
+    "bb-2023-aukm-fp3150-2026",
+    "bb-2023-aukm-fp3210-2026",
+    "bb-2023-aukm-fp3230-2026"
+  ],
+  "files": {
+    "manifest_files": 1360,
+    "changed": [
+      "data/annotations.json",
+      "data/classification_review.json",
+      "data/documents.json",
+      "data/measures/bb-2023-aukm-fp3110-2026.json",
+      "data/measures/bb-2023-aukm-fp3120-2026.json",
+      "data/measures/bb-2023-aukm-fp3150-2026.json",
+      "data/measures/bb-2023-aukm-fp3210-2026.json",
+      "data/measures/bb-2023-aukm-fp3230-2026.json",
+      "data/relations.json",
+      "data/requirement_applicability.json",
+      "data/requirements.json",
+      "data/source_supplements.json",
+      "docs/BRANDENBURG_AUKM_2026.md",
+      "tests/test_bb_aukm_2026.py"
+    ],
+    "missing": [],
+    "unchanged_count": 1346,
+    "new_noncache_files": [
+      "docs/BRANDENBURG_AUKM_PRUEFUNG_2026-10-29.md",
+      "docs/audits/bb-aukm-2026-10-29/matrix_audit.json",
+      "docs/audits/bb-aukm-2026-10-29/matrix_cross_checks.json",
+      "docs/audits/bb-aukm-2026-10-29/matrix_report.md",
+      "docs/audits/bb-aukm-2026-10-29/requirement_audit.json",
+      "docs/audits/bb-aukm-2026-10-29/scope_isolation.json",
+      "docs/audits/bb-aukm-2026-10-29/source_geometry_report.json",
+      "docs/audits/bb-aukm-2026-10-29/verification.json",
+      "sources/pdf/doc-supp-bb-lds-maiantrag-2026.pdf",
+      "sources/xlsx/doc-supp-bb-kombinationen-2026.xlsx",
+      "tests/bb-aukm-matrix-2026.test.mjs",
+      "tests/bb-aukm-original-audit-2026.test.mjs",
+      "tests/test_bb_aukm_2026_cde_audit.py",
+      "tests/test_bb_aukm_matrix_2026.py",
+      "tests/test_bb_aukm_original_audit_2026.py"
+    ],
+    "changed_measure_files": [
+      "data/measures/bb-2023-aukm-fp3110-2026.json",
+      "data/measures/bb-2023-aukm-fp3120-2026.json",
+      "data/measures/bb-2023-aukm-fp3150-2026.json",
+      "data/measures/bb-2023-aukm-fp3210-2026.json",
+      "data/measures/bb-2023-aukm-fp3230-2026.json"
+    ],
+    "other_measure_changes": [],
+    "new_measure_files": [],
+    "baseline_files_checked": 25,
+    "baseline_manifest_mismatches": [],
+    "after_file_hashes": {
+      "data/annotations.json": "3e6b453b6447aa09258b085be683b24b86a2adfa7c1b51805c331f9d69a32559",
+      "data/classification_review.json": "1abd5995334cb552d0235a73ec94f61b6173fabb9fec4d66ef03b70f41fbc4ac",
+      "data/documents.json": "91356c4e7a4c88c2614faac8be5d1e7cd9b2f42a4982d913ddae4d14bda070f4",
+      "data/measures/bb-2023-aukm-fp3110-2026.json": "8fbd43aaa567df7f16f8ac781790d0eefbdf85b2cf7d054c45b641415982dc7f",
+      "data/measures/bb-2023-aukm-fp3120-2026.json": "8756aa26b2e8b5e01db15256b55410caf93b9b8e6dd57330dff033bab15c13ef",
+      "data/measures/bb-2023-aukm-fp3150-2026.json": "e96e05d270c6b8c5c2c087991c4a08c7e9201e78fdc41f8848f9c54f7065dc7a",
+      "data/measures/bb-2023-aukm-fp3210-2026.json": "20f8845ee7cab3c8e0f687bae302bdbc9a17c74366e46487385905d88cc7f224",
+      "data/measures/bb-2023-aukm-fp3230-2026.json": "0e78d6e3b0c48bc8dfcb48e2be63bcfb8859fa2615241d0eb1be8f49bd5542e0",
+      "data/relations.json": "6b695f8201718748b522d2f77b48f92124d443d61a22097760762b81f73b07bb",
+      "data/requirement_applicability.json": "f04095f338800664beb99171bcdff6362de6ee12e0e97b54cbae58ed25a3b07f",
+      "data/requirements.json": "4dfeda0517b0ab5a68dce98b6644648ac36c0cd45579ed8d369f41d2038f74e4",
+      "data/source_supplements.json": "b1e247b53e6547922afb82687ae7009cca71abb50c18a5316fed4122a3d0058a",
+      "docs/BRANDENBURG_AUKM_2026.md": "06c2a0f36687650134a118ea3f87161ec118580bd2d3f37983c30b065a5aa146",
+      "tests/test_bb_aukm_2026.py": "175b4a1cfce5bd5b032f9991256389a8947212e27e19d6e44d04f7af3797aa36",
+      "docs/BRANDENBURG_AUKM_PRUEFUNG_2026-10-29.md": "28b7e8773073c49a6583f70da631fe0cf3d507dc7a47aaaa9ecd2d95b21ae96a",
+      "docs/audits/bb-aukm-2026-10-29/matrix_audit.json": "a2c3ff86192ae941716e3bfdee7e8c53063b0b60c712f48d4a1e4e08b6b9fc3a",
+      "docs/audits/bb-aukm-2026-10-29/matrix_cross_checks.json": "76cc0553e178449ec9d7d725112bc21abfb8b8b6b168e12889b77028d6f19faa",
+      "docs/audits/bb-aukm-2026-10-29/matrix_report.md": "0e22683c573d0a7052e8f7f11223288b51962b48d355c052a49a750d023aa98a",
+      "docs/audits/bb-aukm-2026-10-29/requirement_audit.json": "cbbbfa9f85a6b979041284673b5c2bce0c23057ef77ce27737560e42d62c57d9",
+      "docs/audits/bb-aukm-2026-10-29/source_geometry_report.json": "0a80906d0df628033b341e94e60dea8804729b8c1e8fdbf68da85b8d2b7b9cd4",
+      "docs/audits/bb-aukm-2026-10-29/verification.json": "d33a1592fb83d651273ec4eb38ac6a82bfa9a4fe0f343aeead4f91f1036073f1",
+      "sources/pdf/doc-supp-bb-lds-maiantrag-2026.pdf": "9e8200471883dd71639e5309f60df0125015a226e1c01cbad3dc3dc08c611279",
+      "sources/xlsx/doc-supp-bb-kombinationen-2026.xlsx": "408ca4f80fe629e9c8a0bd8867e4adfe05df8cce427444a588f387a6727fbdda",
+      "tests/bb-aukm-matrix-2026.test.mjs": "d01a621cb5c881ce357687bb005b75c7fdf6136cfdc2991e5f899be6d4274048",
+      "tests/bb-aukm-original-audit-2026.test.mjs": "e3d20711a4dbed06d593eb0507aae54e304385babd19403200ae503a212cf7c9",
+      "tests/test_bb_aukm_2026_cde_audit.py": "b3e470af786933a30a5697467e5c9005ac851fb24121973855b0a7124140f2e3",
+      "tests/test_bb_aukm_matrix_2026.py": "029d55b9ec2a9d7bd7e0e4a3ca8a1500e2185bd98d92ee87abd0806950e996c9",
+      "tests/test_bb_aukm_original_audit_2026.py": "8c8c8d3a983cf21da8fa8f84a4753e13dbb6f710d0128d27cc42c46cea23c9df"
+    }
+  },
+  "requirements": {
+    "before_count": 6808,
+    "after_count": 6810,
+    "duplicate_keys_before": [],
+    "duplicate_keys_after": [],
+    "changed_ids": [
+      "req-bb-3110-bindings-and-pdf-combinations-2026",
+      "req-bb-3110-compatible-foundations-2026",
+      "req-bb-3110-management-plans-2026",
+      "req-bb-3110-use-pause-exception-2026",
+      "req-bb-3120-plan-2026",
+      "req-bb-3150-application-binding-2026",
+      "req-bb-3210-permanent-conversion-2026",
+      "req-bb-3230-payment-2026",
+      "req-bb-all-plot-records-2026"
+    ],
+    "added_ids": [
+      "req-bb-3110-matrix-internal-combinations-2026",
+      "req-bb-3210-matrix-internal-combinations-2026"
+    ],
+    "removed_ids": [],
+    "changed_fields": {
+      "req-bb-3110-bindings-and-pdf-combinations-2026": [
+        "review",
+        "structured"
+      ],
+      "req-bb-3110-compatible-foundations-2026": [
+        "review",
+        "source_fidelity",
+        "source_segments",
+        "structured",
+        "text"
+      ],
+      "req-bb-3110-management-plans-2026": [
+        "review",
+        "structured"
+      ],
+      "req-bb-3110-use-pause-exception-2026": [
+        "review",
+        "structured"
+      ],
+      "req-bb-3120-plan-2026": [
+        "review",
+        "structured"
+      ],
+      "req-bb-3150-application-binding-2026": [
+        "review",
+        "structured"
+      ],
+      "req-bb-3210-permanent-conversion-2026": [
+        "review",
+        "structured"
+      ],
+      "req-bb-3230-payment-2026": [
+        "review",
+        "structured"
+      ],
+      "req-bb-all-plot-records-2026": [
+        "review",
+        "structured"
+      ]
+    },
+    "nonselected_measure_assignments_of_changed_requirements": [],
+    "all_changed_or_added_ids_in_bb_2026": true
+  },
+  "annotations": {
+    "before_count": 26818,
+    "after_count": 26820,
+    "duplicate_keys_before": [],
+    "duplicate_keys_after": [],
+    "changed_ids": [
+      "a-bb-2026-a70ce1b3cc888f4c21"
+    ],
+    "added_ids": [
+      "a-bb-2026-64d8084d1798444013",
+      "a-bb-2026-65499ca46347962ecc"
+    ],
+    "removed_ids": [],
+    "changed_fields": {
+      "a-bb-2026-a70ce1b3cc888f4c21": [
+        "boxes",
+        "quote",
+        "text_runs"
+      ]
+    },
+    "changed_or_added_documents": {
+      "a-bb-2026-64d8084d1798444013": "doc-supp-bb-lds-maiantrag-2026",
+      "a-bb-2026-65499ca46347962ecc": "doc-supp-bb-lds-maiantrag-2026",
+      "a-bb-2026-a70ce1b3cc888f4c21": "doc-supp-bb-aukm-biodiversitaet-2026"
+    },
+    "references_from_unchanged_non_bb_requirements": []
+  },
+  "relations": {
+    "before_count": 12295,
+    "after_count": 12388,
+    "duplicate_keys_before": [],
+    "duplicate_keys_after": [],
+    "changed_ids": [],
+    "added_ids": [
+      "rel-bb-matrix-2026-05a680339c408d78",
+      "rel-bb-matrix-2026-05c969f4b6a232b2",
+      "rel-bb-matrix-2026-0b3cf5fdf4676726",
+      "rel-bb-matrix-2026-0c42fe68ec714164",
+      "rel-bb-matrix-2026-118cd4bd8f5b22c9",
+      "rel-bb-matrix-2026-12606ca4408f61ed",
+      "rel-bb-matrix-2026-140c0e43d8665afb",
+      "rel-bb-matrix-2026-16080e71bb7c66e7",
+      "rel-bb-matrix-2026-16bc307df8afbdfd",
+      "rel-bb-matrix-2026-1ca6fe9cf88e2e8a",
+      "rel-bb-matrix-2026-2335bcaf189d1a29",
+      "rel-bb-matrix-2026-283f92a7ae09b75e",
+      "rel-bb-matrix-2026-28764dc06bfab2f0",
+      "rel-bb-matrix-2026-28b1aaabfa45aae4",
+      "rel-bb-matrix-2026-28dfa8aba79b43cb",
+      "rel-bb-matrix-2026-2daae3209d517631",
+      "rel-bb-matrix-2026-335f1f14230eba35",
+      "rel-bb-matrix-2026-34f00428313bfeba",
+      "rel-bb-matrix-2026-3807d2dd53eb3887",
+      "rel-bb-matrix-2026-3956857fa89471f5",
+      "rel-bb-matrix-2026-399a297c8967907d",
+      "rel-bb-matrix-2026-39e837281f4aa773",
+      "rel-bb-matrix-2026-3a2e0e2b7b5f7abb",
+      "rel-bb-matrix-2026-40ad6a1316e4e3ca",
+      "rel-bb-matrix-2026-40b018f4b53dbdb8",
+      "rel-bb-matrix-2026-48105b4826ed408e",
+      "rel-bb-matrix-2026-4a1cfd4f0f6549a8",
+      "rel-bb-matrix-2026-4b0e3d5606802c64",
+      "rel-bb-matrix-2026-4e189276eff56478",
+      "rel-bb-matrix-2026-4edf6136d0404d44",
+      "rel-bb-matrix-2026-510480ed53356664",
+      "rel-bb-matrix-2026-56d40b88230bc891",
+      "rel-bb-matrix-2026-5d1d681e2e9231e3",
+      "rel-bb-matrix-2026-5e7083061e952e81",
+      "rel-bb-matrix-2026-5fd74707ffda44be",
+      "rel-bb-matrix-2026-6218b4b35b4cc0af",
+      "rel-bb-matrix-2026-66136c29cad0a49c",
+      "rel-bb-matrix-2026-68671ed677e16e65",
+      "rel-bb-matrix-2026-68722e75f5e5acbd",
+      "rel-bb-matrix-2026-6a2b51328bd13749",
+      "rel-bb-matrix-2026-6d83e1a0373ad772",
+      "rel-bb-matrix-2026-75ae782214561cf3",
+      "rel-bb-matrix-2026-79de17f5287e4568",
+      "rel-bb-matrix-2026-7d55f185e40f342a",
+      "rel-bb-matrix-2026-7d8f310b2c51c681",
+      "rel-bb-matrix-2026-846c80a9478f4166",
+      "rel-bb-matrix-2026-880fd2fea0ca31c3",
+      "rel-bb-matrix-2026-8a04d0cd3577318c",
+      "rel-bb-matrix-2026-8a25bad4f8e266d4",
+      "rel-bb-matrix-2026-8cd6751e792da032",
+      "rel-bb-matrix-2026-8df499b05b157ea8",
+      "rel-bb-matrix-2026-8fd589e5cc0b777e",
+      "rel-bb-matrix-2026-91af979552259ce6",
+      "rel-bb-matrix-2026-91e4741b7a20f5e2",
+      "rel-bb-matrix-2026-92d989a104678414",
+      "rel-bb-matrix-2026-9689e75375986a64",
+      "rel-bb-matrix-2026-98eb2a89d319eea2",
+      "rel-bb-matrix-2026-9e7a5d78bf2a5432",
+      "rel-bb-matrix-2026-9fbcd70087f736c7",
+      "rel-bb-matrix-2026-a468a1d63b05a524",
+      "rel-bb-matrix-2026-a5a098edff3517ec",
+      "rel-bb-matrix-2026-aa0d9c38e33b4059",
+      "rel-bb-matrix-2026-aba991d100d36724",
+      "rel-bb-matrix-2026-abdb41eeb3811d9f",
+      "rel-bb-matrix-2026-af313baaa1387444",
+      "rel-bb-matrix-2026-b4973b233e05a6ed",
+      "rel-bb-matrix-2026-b4f24171c56fcaec",
+      "rel-bb-matrix-2026-b5a2a7b2141bafe8",
+      "rel-bb-matrix-2026-b5ae8e116f01f322",
+      "rel-bb-matrix-2026-bec35717bc9801f4",
+      "rel-bb-matrix-2026-c009073f66055578",
+      "rel-bb-matrix-2026-c04b79b11e1854d9",
+      "rel-bb-matrix-2026-c310a96efaaf3b9b",
+      "rel-bb-matrix-2026-ca89fc6f82d32104",
+      "rel-bb-matrix-2026-cfc434573995154e",
+      "rel-bb-matrix-2026-d13db0475b240504",
+      "rel-bb-matrix-2026-d18bff11f81b28f7",
+      "rel-bb-matrix-2026-d240241e21267078",
+      "rel-bb-matrix-2026-d60433af8f1e461c",
+      "rel-bb-matrix-2026-d61155203135e5d3",
+      "rel-bb-matrix-2026-d9347e090d29662b",
+      "rel-bb-matrix-2026-de2dadad29a7b6ac",
+      "rel-bb-matrix-2026-e0b63929ae2fa5ef",
+      "rel-bb-matrix-2026-e0dae6b3622afac3",
+      "rel-bb-matrix-2026-e6c745a2eb7bc9c6",
+      "rel-bb-matrix-2026-e6da57196b4cd3ff",
+      "rel-bb-matrix-2026-e7a18af755662521",
+      "rel-bb-matrix-2026-e8f19f8e0242dd33",
+      "rel-bb-matrix-2026-f380feba1a34f1b8",
+      "rel-bb-matrix-2026-f5a5fc349741ecdd",
+      "rel-bb-matrix-2026-f71aa15d526da05c",
+      "rel-bb-matrix-2026-f8381baf520d66bb",
+      "rel-bb-matrix-2026-fb10bd83302b5e05"
+    ],
+    "removed_ids": [],
+    "changed_fields": {},
+    "existing_entries_exactly_preserved": true,
+    "new_from_outside_scope": [],
+    "new_full_target_outside_scope": [],
+    "all_added_matrix_id_prefix": true,
+    "all_added_same_area_and_conditional": true
+  },
+  "documents": {
+    "before_count": 197,
+    "after_count": 198,
+    "duplicate_keys_before": [],
+    "duplicate_keys_after": [],
+    "changed_ids": [],
+    "added_ids": [
+      "doc-supp-bb-lds-maiantrag-2026"
+    ],
+    "removed_ids": [],
+    "changed_fields": {}
+  },
+  "applicability": {
+    "before_count": 7693,
+    "after_count": 7695,
+    "existing_entries_exactly_preserved": true,
+    "existing_order_prefix_preserved": true,
+    "new_assignments": [
+      {
+        "requirement_id": "req-bb-3110-matrix-internal-combinations-2026",
+        "measure_ids": [
+          "bb-2023-aukm-fp3110-2026"
+        ],
+        "scope": "direct",
+        "reason": "Die PDF-Referenzen belegen ausschließlich die Zuordnung der genannten Bindungen zum vorhandenen Förderprogramm. Der Inhalt der ergänzten Kombinationsmatrix ist über source_locator an der Anforderung belegt, nicht durch diese PDF-Referenzen.",
+        "method": "independent_bb_xlsx_source_review_2026_10_29",
+        "source_refs": [
+          "a-bb-2026-21d808156b7e1c1eb4",
+          "a-bb-2026-cd49500fb428bdfeb8",
+          "a-bb-2026-a9009b4210f6c6a974"
+        ],
+        "reviewed_at": "2026-10-29"
+      },
+      {
+        "requirement_id": "req-bb-3210-matrix-internal-combinations-2026",
+        "measure_ids": [
+          "bb-2023-aukm-fp3210-2026"
+        ],
+        "scope": "direct",
+        "reason": "Die PDF-Referenzen belegen ausschließlich die Zuordnung der genannten Bindungen zum vorhandenen Förderprogramm. Der Inhalt der ergänzten Kombinationsmatrix ist über source_locator an der Anforderung belegt, nicht durch diese PDF-Referenzen.",
+        "method": "independent_bb_xlsx_source_review_2026_10_29",
+        "source_refs": [
+          "a-bb-2026-4f22ba5fdfeefd255a"
+        ],
+        "reviewed_at": "2026-10-29"
+      }
+    ],
+    "removed_or_modified_old_assignments": [],
+    "nonassignment_metadata_unchanged": true
+  },
+  "selected_scope_counts": {
+    "baseline": {
+      "requirements": 133,
+      "facts": 341,
+      "rules": 109
+    },
+    "current": {
+      "requirements": 135,
+      "facts": 345,
+      "rules": 111
+    }
+  },
+  "classification_and_taxonomy_hashes": {
+    "data/classification_assertions.json": {
+      "byte_identical_to_request": true,
+      "sha256": "e1d1af42e7b20bd3909ec53008b293806c59d311f20c9534f45c81cf3f3d9e5f"
+    },
+    "data/classification_filter_policy.json": {
+      "byte_identical_to_request": true,
+      "sha256": "ba526abd6ca20e577d5cd7de23c37591576011931cb79ef07dc424699d60d6fa"
+    },
+    "data/classification_review.json": {
+      "byte_identical_to_request": false,
+      "sha256": "1abd5995334cb552d0235a73ec94f61b6173fabb9fec4d66ef03b70f41fbc4ac"
+    },
+    "data/taxonomies.json": {
+      "byte_identical_to_request": true,
+      "sha256": "07a84462da4426e028ac7048be9b1135ed6c91dc22a0553c76ff2dd0d7fb2b59"
+    },
+    "data/taxonomy_model_assets.json": {
+      "byte_identical_to_request": true,
+      "sha256": "5d4ac43597cf82b1a7a53cc64efc5e42b392bd81adca4d58b98d225dd58db38e"
+    },
+    "data/taxonomy_model_assignments.json": {
+      "byte_identical_to_request": true,
+      "sha256": "4892dc211abb3d26f95f5b357d068690d213438337d234985c73f92adb9a9ab9"
+    }
+  },
+  "classification_review_metadata": {
+    "documents": {
+      "before_count": 197,
+      "after_count": 198,
+      "duplicate_keys_before": [],
+      "duplicate_keys_after": [],
+      "changed_ids": [
+        "doc-supp-bb-agrarfoerderantrag-2026",
+        "doc-supp-bb-aukm-biodiversitaet-2026"
+      ],
+      "added_ids": [
+        "doc-supp-bb-lds-maiantrag-2026"
+      ],
+      "removed_ids": [],
+      "changed_fields": {
+        "doc-supp-bb-agrarfoerderantrag-2026": [
+          "note",
+          "pdf_reviewed_ranges"
+        ],
+        "doc-supp-bb-aukm-biodiversitaet-2026": [
+          "note",
+          "pdf_reviewed_ranges"
+        ]
+      }
+    },
+    "open_contexts": {
+      "before_count": 171,
+      "after_count": 172,
+      "duplicate_keys_before": [],
+      "duplicate_keys_after": [],
+      "changed_ids": [
+        "open-bb-3150-advice-edition-2026",
+        "open-bb-3210-conversion-6510-2026",
+        "open-bb-3210-conversion-sowing-date-2026",
+        "open-bb-3230-nc213-2026",
+        "open-bb-combination-matrix-2026",
+        "open-bb-commitment-duration-confirmation-2026",
+        "open-bb-late-application-2026-2026"
+      ],
+      "added_ids": [
+        "open-bb-3110-natura-or4-2026"
+      ],
+      "removed_ids": [],
+      "changed_fields": {
+        "open-bb-3150-advice-edition-2026": [
+          "reason",
+          "secured",
+          "source_refs"
+        ],
+        "open-bb-3210-conversion-6510-2026": [
+          "reason",
+          "secured"
+        ],
+        "open-bb-3210-conversion-sowing-date-2026": [
+          "reason"
+        ],
+        "open-bb-3230-nc213-2026": [
+          "resolution"
+        ],
+        "open-bb-combination-matrix-2026": [
+          "dependency",
+          "reason",
+          "resolution",
+          "secured"
+        ],
+        "open-bb-commitment-duration-confirmation-2026": [
+          "reason"
+        ],
+        "open-bb-late-application-2026-2026": [
+          "reason",
+          "secured",
+          "source_refs"
+        ]
+      }
+    },
+    "top_level_metadata_unchanged": true
+  },
+  "source_supplements": {
+    "before_count": 165,
+    "after_count": 166,
+    "duplicate_keys_before": [],
+    "duplicate_keys_after": [],
+    "changed_ids": [
+      "doc-supp-bb-aukm-biodiversitaet-2026"
+    ],
+    "added_ids": [
+      "doc-supp-bb-lds-maiantrag-2026"
+    ],
+    "removed_ids": [],
+    "changed_fields": {
+      "doc-supp-bb-aukm-biodiversitaet-2026": [
+        "purpose"
+      ]
+    }
+  },
+  "potential_deviations": [],
+  "notes": [
+    "classification_review.json is intentionally not byte-identical: only two selected BB source-review records, seven selected BB open contexts, one new LDS review record, and one new BB context differ. Classification assertions, taxonomy definitions, filter policy, taxonomy assignments and taxonomy assets are byte-identical.",
+    "New LDS document and two PDF annotations are within the explicitly authorized source-clarification work; XLSX/PDF originals are downloads, not new programme datasets.",
+    "No test execution in this scope check; verification is hash, object equality, scope mapping and record-count comparison."
+  ],
+  "scope_isolation_pass": true
+}

@@ -57,7 +57,11 @@ class BrandenburgAUKM2026Tests(unittest.TestCase):
         self.assertEqual(sum(len(m['payments']) for m in self.measures.values()),22)
         for m in self.measures.values():
             self.assertEqual((m['region'],m['record_scope'],m['extraction_status']),('BB','measure','partial'))
-            self.assertEqual(len(m['source_documents']),2)
+            self.assertEqual(set(m['source_documents']), {
+                'doc-supp-bb-aukm-biodiversitaet-2026',
+                'doc-supp-bb-agrarfoerderantrag-2026',
+                'doc-supp-bb-lds-maiantrag-2026',
+            })
             self.assertTrue(all(p['conditions'] for p in m['payments']))
 
     def test_payment_rates_are_variant_bound_and_tree_payment_is_not_per_hectare(self):
@@ -286,13 +290,20 @@ class BrandenburgAUKM2026Tests(unittest.TestCase):
             self.assertFalse(r['structured']['facts'])
             self.assertEqual(len({self.annotations[a]['doc'] for a in r['source_refs']}),2)
 
-    def test_external_combination_matrix_is_a_real_boundary_not_fabricated_relations(self):
+    def test_matrix_relations_preserve_source_locations_and_unresolved_payment(self):
         issue=next(x for x in self.issues if x['id']=='open-bb-combination-matrix-2026')
         self.assertEqual(issue['status'],'applicability_open')
         self.assertIn('xlsx',issue['dependency'].casefold())
         mids={m['id'] for m in self.measures.values()}
         rows=[r for r in self.relations if any(mid in json.dumps(r,ensure_ascii=False) for mid in mids)]
-        self.assertEqual(rows,[])
+        self.assertEqual(len(rows),93)
+        for row in rows:
+            self.assertEqual(row['source_locator']['format'],'xlsx')
+            self.assertTrue(row['source_locator']['worksheet'])
+            self.assertTrue(row['source_locator']['ranges'])
+            self.assertEqual(row['combination']['mode'],'not_determined')
+            self.assertTrue(row['conditional'])
+            self.assertEqual(row['scope'],'same_area')
 
     def test_evidence_anchors_hashes_and_applicability_stay_on_original_sources(self):
         assigned={(m,a['requirement_id']) for a in self.assignments for m in a.get('measure_ids',[])}

@@ -1,0 +1,84 @@
+{
+  "date": "2026-10-29",
+  "tests": [
+    {
+      "command": "python3 -m unittest discover -s tests -p 'test_bb_aukm_2026.py' -v",
+      "stage": "baseline",
+      "passed": 23,
+      "failed": 0
+    },
+    {
+      "command": "python3 -m unittest discover -s tests -p 'test_bb_aukm*.py' -v",
+      "stage": "final",
+      "passed": 46,
+      "failed": 0
+    },
+    {
+      "command": "node --test tests/bb-aukm-matrix-2026.test.mjs tests/bb-aukm-original-audit-2026.test.mjs tests/combination-conditions.test.mjs tests/hamburg-combinations.test.mjs",
+      "stage": "after matrix and main corrections",
+      "passed_test_files": 4,
+      "failed": 0,
+      "exit_code": 0
+    },
+    {
+      "command": "node tests/bb-aukm-matrix-2026.test.mjs",
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "command": "PYTHONPATH=tests python3 -m unittest test_source_references test_requirement_lifecycle test_applicability test_classification_assertions test_relation_contexts -v",
+      "executed": 57,
+      "passed": 56,
+      "skipped": 1,
+      "failed": 0,
+      "skip_reason": "optional jsonschema development dependency unavailable"
+    },
+    {
+      "command": "python3 tools/build_catalog.py --check",
+      "stage": "final",
+      "exit_code": 1,
+      "errors": [
+        "taxonomy_models: legacy manifest gobkit cannot be read: [Errno 2] No such file or directory: 'web/assets/animals/gobkit/manifest.json'",
+        "taxonomy_models: legacy manifest quaternius cannot be read: [Errno 2] No such file or directory: 'web/assets/animals/quaternius/manifest.json'",
+        "taxonomy_models: unknown legacy asset goat",
+        "taxonomy_models: unknown legacy asset bee",
+        "taxonomy_models: unknown legacy asset sheep",
+        "taxonomy_models: unknown legacy asset pig",
+        "taxonomy_models: unknown legacy asset duck",
+        "taxonomy_models: unknown legacy asset doe",
+        "taxonomy_models: unknown legacy asset goose",
+        "taxonomy_models: unknown legacy asset chick",
+        "taxonomy_models: unknown legacy asset quail",
+        "taxonomy_models: unknown legacy asset boar",
+        "taxonomy_models: unknown legacy asset rat",
+        "taxonomy_models: unknown legacy asset rooster",
+        "taxonomy_models: unknown legacy asset calf",
+        "taxonomy_models: unknown legacy asset highlandcow",
+        "taxonomy_models: unknown legacy asset holsteincow",
+        "taxonomy_models: unknown legacy asset quaternius-horse",
+        "taxonomy_models: unknown legacy asset quaternius-cow",
+        "taxonomy_models: unknown legacy asset quaternius-llama",
+        "taxonomy_models: unknown legacy asset quaternius-pug"
+      ],
+      "assessment": "Same 21 legacy-asset messages as the baseline; two context-only omitted manifests, no additional final validation error from this patch."
+    }
+  ],
+  "source_checks": {
+    "original_glyph_runs_matched": 1532,
+    "annotations_matched": 167,
+    "source_segments": 165,
+    "fact_rule_evidence_spans": 456,
+    "matrix_unique_cells": 1650,
+    "matrix_repeated_comparisons": 2768,
+    "matrix_comparison_mismatches": 0
+  },
+  "not_executed": [
+    "full test suite across unrelated project areas",
+    "interactive browser acceptance",
+    "Microsoft Excel",
+    "all-document --verify-pdfs run",
+    "full generated web-data build"
+  ],
+  "project_dependencies_added": [],
+  "commits_created": false
+}
