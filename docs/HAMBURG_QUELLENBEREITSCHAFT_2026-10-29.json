@@ -1,0 +1,43 @@
+{
+  "date": "2026-10-29",
+  "scope": "Quellenvorbereitung fuer Hamburg: gemeinsame AUKM, Vertragsnaturschutz/Natura 2000, Erschwernisausgleich Pflanzenschutz und Sommerweidehaltung",
+  "new_pdf_count": 34,
+  "existing_shared_pdf_count": 4,
+  "source_manifest": "HAMBURG_QUELLEN_DOWNLOADS_2026-10-29.json",
+  "source_pages": {
+    "vns": "https://www.hamburg.de/politik-und-verwaltung/behoerden/bukea/themen/naturschutz/natur-neu-gestalten/vertragsnaturschutz-172384",
+    "ea": "https://www.hamburg.de/politik-und-verwaltung/behoerden/bukea/themen/agrarwirtschaft/richtlinien-agrarfoerderung-179348",
+    "lwk": "https://lwk-hamburg.de/2025/05/08/foerderspezifische-aufzeichnung-fuer-agrarumwelt-und-klimamassnahmen/",
+    "sla": "https://www.sla.niedersachsen.de/andi/downloads/dokumente-und-formulare-169962.html",
+    "combination": "https://www.sla.niedersachsen.de/andi/hilfe/faq/einschrankungen-der-aukm-bei-betriebssitz-und-antragstypen-231159.html",
+    "summer": "https://www.ml.niedersachsen.de/sommerweide/forderung-der-sommerweidehaltung-von-milchkuhen-219854.html"
+  },
+  "readiness": "Kernquellen und veroeffentlichte einschlaegige Nachweis-/Kombinationsunterlagen lokal verfuegbar; bereit fuer quellengebundene Erschliessung. Keine uneingeschraenkte Vollstaendigkeit saemtlicher externer Normen, individueller Plaene oder Bescheide behauptet.",
+  "interpretation_constraints": [
+    "Bestehende NI-Dokumente bleiben unveraendert und werden als gemeinsame Quelle wiederverwendet; der NI-Dateiname grenzt den Inhalt nicht auf NI ein.",
+    "Hamburg-spezifische Angebote und Ausnahmen anhand Richtlinie und HH-Spalte bestimmen; keine Kopie aller niedersaechsischen Verfahren oder UNB-Zuschlaege.",
+    "VNS-Richtlinie 25.07.2023 gilt laut PDF ab 01.01.2024 bis 31.12.2030. Aeltere Fassung nur historisch fuehren.",
+    "Natura-2000-Ausgleich und Zuschlaege nach ihrer jeweiligen Bindung an den Vertragsnaturschutz erfassen; keine automatische Addition aller Varianten.",
+    "NI-LAVES-Saatgutausnahmeformular und NI-EEA-Kombinationstabelle sind Referenzmaterial, kein Nachweis Hamburger Zustaendigkeit oder Landesrechtsgeltung.",
+    "SLA-Formulare und Hamburger LWK-Formulare sind teilweise unterschiedliche Downloads; undatierte Dokumente nicht eigenmaechtig als Fassung 2026 deklarieren.",
+    "Sommerweide-Richtlinie enthaelt die Rassenanlage auf Seiten 8-9; weitere Nachweise einschliesslich Tagebuch, Abweichung, Ausnahme und Hofuebertragung liegen separat vor.",
+    "Keine heutigen Antragsfenster, konkreten Genehmigungen oder flaechenspezifischen Vertrags-/Schutzgebietsauflagen aus allgemeinen Dokumenten erfinden."
+  ],
+  "remaining_case_dependencies": [
+    "Individuelle VNS-Bewirtschaftungsvertraege und Bescheide sowie konkret vereinbarte Zusaetze.",
+    "Gebietsspezifische Schutzgebietsverordnungen, individuelle Foerderkulisse und konkrete Zustimmung bei genehmigungspflichtigen Ausnahmen.",
+    "Externe Rechtsnormen oder separat verlangte Leitfaeden bei der Erschliessung gezielt nachfordern, soweit eine konkrete Aussage davon abhaengt."
+  ],
+  "excluded_scope": [
+    "Investitions-, Beratungs-, Berufsbildungs-, Absatz- und Forschungsfoerderung sowie Wolfsherdenschutz sind kein Teil dieses Flaechen-/Tierwohl-Quellenpakets."
+  ],
+  "measure_records_created": 0,
+  "verification": {
+    "pdf_open_and_sha256": "passed",
+    "existing_four_remote_hashes": "all_match",
+    "catalogue": "passed: python -m tools.build_catalog --check --verify-pdfs; 750 measures, 6649 requirements, 26537 annotations unchanged",
+    "diff_check": "passed",
+    "distinct_new_pdf_hashes": 34,
+    "source_and_web_copies": "all 34 match recorded SHA-256"
+  }
+}
