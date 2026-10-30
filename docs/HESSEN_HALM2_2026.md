@@ -2,6 +2,11 @@
 
 Stand: 21. Oktober 2026.
 
+Die unabhängige Teilprüfung vom 30.10.2026 für **D.1 einschließlich A–E** steht im
+[D.1-Prüfbericht](HESSEN_HALM2_D1_PRUEFUNG_2026-10-30.md). Er dokumentiert drei
+gezielte Fehlerkorrekturen, bestätigte Aussagen, Quellenunterschiede und die
+verbleibenden Grenzen der Formalisierung sowie des exportbedingten Katalogbaus.
+
 ## Umfang und Auswahl
 
 Hessen besitzt eine zusammenhängende amtliche Quellenbasis: unterschriebene

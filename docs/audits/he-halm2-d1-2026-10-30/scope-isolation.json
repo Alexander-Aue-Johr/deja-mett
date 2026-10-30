@@ -1,0 +1,202 @@
+{
+  "request_id": "cec69ad00be3495d96378a65b4e977ad",
+  "baseline_files": 1392,
+  "baseline_integrity": "All exported original bytes were initially checked against request.json; no mismatch. The request file and supplied SCE builder remain unchanged.",
+  "modified_originals": [
+    {
+      "path": "data/annotations.json",
+      "before_sha256": "ba8d8d4bc68e70e3b02d531f9d73f584f131d6cf5529c4b18d69c16a5a826655",
+      "after_sha256": "fd0146222d4403754734fde2c67761e2db9cff0cd0beb446576e199afc11f3a8",
+      "before_size": 39745611,
+      "after_size": 39745686
+    },
+    {
+      "path": "data/classification_assertions.json",
+      "before_sha256": "89cd6a6aa9e62236d932958a3c438552f587c6747f93da86b986e78c3ddaff7a",
+      "after_sha256": "fa28aab152dfa6856679e7600730ded956703054afe871adcb87af030309dd71",
+      "before_size": 9659291,
+      "after_size": 9659788
+    },
+    {
+      "path": "data/requirements.json",
+      "before_sha256": "cf98cf0e1f836f5d92f8623a1d7b07f8f1997f0c546c301bfb1fd67bf694be80",
+      "after_sha256": "a5cf93147a874be2bc4fe10e515fa3d6af9d0c1af04c79743ec478ac8a4f82d7",
+      "before_size": 45444042,
+      "after_size": 45443805
+    },
+    {
+      "path": "docs/HESSEN_HALM2_2026.md",
+      "before_sha256": "ad76c81ddae215c003ba359d856fd63e300ca9e0a5dac512f9c80bc03a4938b7",
+      "after_sha256": "e361acef0c96a8913091f57b90ebb1a5967a8d46c482e20ba8007f607ed4e5ab",
+      "before_size": 11127,
+      "after_size": 11456
+    }
+  ],
+  "unchanged_original_count": 1388,
+  "objectwise_comparisons": [
+    {
+      "path": "data/requirements.json",
+      "objects_before": 6810,
+      "objects_after": 6810,
+      "object_order_preserved": true,
+      "created_ids": [],
+      "deleted_ids": [],
+      "changed_ids": [
+        "req-he-d-1-e-fertiliser-2026"
+      ],
+      "unchanged_object_count": 6809,
+      "other_root_fields_unchanged": true,
+      "changes": [
+        {
+          "id": "req-he-d-1-e-fertiliser-2026",
+          "fields": [
+            {
+              "path": "/review/method",
+              "before": "source_review_he_halm2_2026",
+              "after": "independent_source_review_he_halm2_d1_2026_10_30"
+            },
+            {
+              "path": "/review/reason",
+              "before": "Die Kalkung ist zunächst verboten und nur nach konkreter Bewilligung ausnahmsweise zulässig. Festmist-Ausnahmen sind Betriebsmittelbezüge, keine Haltung der Herkunftstierarten. Die JRC-Abgrenzung berücksichtigt ausdrücklich zulässige Beweidung.",
+              "after": "RL 02.06.2025, physische S.18, D.1.3.1 E a–d am Text und Seitenbild geprüft. Der abgebrochene Nachweissatz E d ist vollständig wiederhergestellt; Zeitpunkt, Art und Menge bleiben an den vorhandenen Dokumentationsfakt gebunden. Die bestehenden PDF-Zeilen und Rechtecke belegen bereits den vollständigen Satz und bleiben unverändert. Kalkung erfordert eine tatsächlich erteilte Einzelfallgenehmigung; Festmist bezeichnet ein Betriebsmittel, keine Tierhaltung. Der ursprüngliche input_sha256 bleibt gemäß Datenmodell als Bezug der früheren Prüfung erhalten."
+            },
+            {
+              "path": "/review/reviewed_at",
+              "before": "2026-10-21",
+              "after": "2026-10-30"
+            },
+            {
+              "path": "/source_segments/0/end",
+              "before": 739,
+              "after": 813
+            },
+            {
+              "path": "/structured/facts/9/evidence/quote",
+              "before": "E Ökobetriebliche Grünlandextensivierung - Verzicht auf organische Düngemittel, außer Festmist a. Außer Festmist von Huf- und Klauentieren dürfen keine organischen Düngemittel und kein Kalk ausgebracht werden. b. Eine Kalkung kann auf Antrag durch die zuständige Bewilligungsstelle in Einzelfällen, in denen eine ungünstige Bestandsentwicklung vorliegt, genehmigt werden. Die Ausbringung von Branntkalk (CaO) und Mischkalk ist nicht zulässig. c. Auf Mageren Flachland-Mähwiesen (FFH-LRT 6510) und Berg-Mähwiesen (FFH-LRT 6520) dürfen die auf Festmist begrenzten Düngegaben die Höchstmenge von 15 kg Ngesamt /ha/Jahr (FFH-LRT 6510) bzw.10 kg Ngesamt /ha/Jahr (FFH-LRT 6520) grundsätzlich nicht überschreiten. d. In der Schlagkartei nach Zf.",
+              "after": "d. In der Schlagkartei nach Zf. D.1.3.2 g ist die Düngung nach Zeitpunkt, Art und Menge zu dokumentieren."
+            },
+            {
+              "path": "/structured/facts/9/evidence/source_span/end",
+              "before": 739,
+              "after": 813
+            },
+            {
+              "path": "/structured/facts/9/evidence/source_span/start",
+              "before": 0,
+              "after": 708
+            },
+            {
+              "path": "/text",
+              "before": "E Ökobetriebliche Grünlandextensivierung - Verzicht auf organische Düngemittel, außer Festmist a. Außer Festmist von Huf- und Klauentieren dürfen keine organischen Düngemittel und kein Kalk ausgebracht werden. b. Eine Kalkung kann auf Antrag durch die zuständige Bewilligungsstelle in Einzelfällen, in denen eine ungünstige Bestandsentwicklung vorliegt, genehmigt werden. Die Ausbringung von Branntkalk (CaO) und Mischkalk ist nicht zulässig. c. Auf Mageren Flachland-Mähwiesen (FFH-LRT 6510) und Berg-Mähwiesen (FFH-LRT 6520) dürfen die auf Festmist begrenzten Düngegaben die Höchstmenge von 15 kg Ngesamt /ha/Jahr (FFH-LRT 6510) bzw.10 kg Ngesamt /ha/Jahr (FFH-LRT 6520) grundsätzlich nicht überschreiten. d. In der Schlagkartei nach Zf.",
+              "after": "E Ökobetriebliche Grünlandextensivierung - Verzicht auf organische Düngemittel, außer Festmist a. Außer Festmist von Huf- und Klauentieren dürfen keine organischen Düngemittel und kein Kalk ausgebracht werden. b. Eine Kalkung kann auf Antrag durch die zuständige Bewilligungsstelle in Einzelfällen, in denen eine ungünstige Bestandsentwicklung vorliegt, genehmigt werden. Die Ausbringung von Branntkalk (CaO) und Mischkalk ist nicht zulässig. c. Auf Mageren Flachland-Mähwiesen (FFH-LRT 6510) und Berg-Mähwiesen (FFH-LRT 6520) dürfen die auf Festmist begrenzten Düngegaben die Höchstmenge von 15 kg Ngesamt /ha/Jahr (FFH-LRT 6510) bzw.10 kg Ngesamt /ha/Jahr (FFH-LRT 6520) grundsätzlich nicht überschreiten. d. In der Schlagkartei nach Zf. D.1.3.2 g ist die Düngung nach Zeitpunkt, Art und Menge zu dokumentieren."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "data/annotations.json",
+      "objects_before": 26827,
+      "objects_after": 26827,
+      "object_order_preserved": true,
+      "created_ids": [],
+      "deleted_ids": [],
+      "changed_ids": [
+        "a-he-2026-27115dd56f621881"
+      ],
+      "unchanged_object_count": 26826,
+      "other_root_fields_unchanged": true,
+      "changes": [
+        {
+          "id": "a-he-2026-27115dd56f621881",
+          "fields": [
+            {
+              "path": "/quote",
+              "before": "E Ökobetriebliche Grünlandextensivierung - Verzicht auf organische Düngemittel, außer Festmist a. Außer Festmist von Huf- und Klauentieren dürfen keine organischen Düngemittel und kein Kalk ausgebracht werden. b. Eine Kalkung kann auf Antrag durch die zuständige Bewilligungsstelle in Einzelfällen, in denen eine ungünstige Bestandsentwicklung vorliegt, genehmigt werden. Die Ausbringung von Branntkalk (CaO) und Mischkalk ist nicht zulässig. c. Auf Mageren Flachland-Mähwiesen (FFH-LRT 6510) und Berg-Mähwiesen (FFH-LRT 6520) dürfen die auf Festmist begrenzten Düngegaben die Höchstmenge von 15 kg Ngesamt /ha/Jahr (FFH-LRT 6510) bzw.10 kg Ngesamt /ha/Jahr (FFH-LRT 6520) grundsätzlich nicht überschreiten. d. In der Schlagkartei nach Zf.",
+              "after": "E Ökobetriebliche Grünlandextensivierung - Verzicht auf organische Düngemittel, außer Festmist a. Außer Festmist von Huf- und Klauentieren dürfen keine organischen Düngemittel und kein Kalk ausgebracht werden. b. Eine Kalkung kann auf Antrag durch die zuständige Bewilligungsstelle in Einzelfällen, in denen eine ungünstige Bestandsentwicklung vorliegt, genehmigt werden. Die Ausbringung von Branntkalk (CaO) und Mischkalk ist nicht zulässig. c. Auf Mageren Flachland-Mähwiesen (FFH-LRT 6510) und Berg-Mähwiesen (FFH-LRT 6520) dürfen die auf Festmist begrenzten Düngegaben die Höchstmenge von 15 kg Ngesamt /ha/Jahr (FFH-LRT 6510) bzw.10 kg Ngesamt /ha/Jahr (FFH-LRT 6520) grundsätzlich nicht überschreiten. d. In der Schlagkartei nach Zf. D.1.3.2 g ist die Düngung nach Zeitpunkt, Art und Menge zu dokumentieren."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "data/classification_assertions.json",
+      "objects_before": 7189,
+      "objects_after": 7189,
+      "object_order_preserved": true,
+      "created_ids": [],
+      "deleted_ids": [],
+      "changed_ids": [
+        "cla-he-d-1-funding-object-2-2026",
+        "cla-he-d-1-soil-water-2-2026"
+      ],
+      "unchanged_object_count": 7187,
+      "other_root_fields_unchanged": true,
+      "changes": [
+        {
+          "id": "cla-he-d-1-funding-object-2-2026",
+          "fields": [
+            {
+              "path": "/rationale",
+              "before": "RL S.16 nennt Erhaltung und Förderung artenreicher Grünlandbestände ausdrücklich.",
+              "after": "RL S.16, Zuwendungszweck D.1, nennt den Erhalt und die Förderung artenreicher Grünlandbestände sowie von Lebensräumen seltener Arten. Dieser Originalabschnitt belegt das Naturschutzziel nach JRC133862, Tabelle 10, physische S.53 (Z23); D.1.1 auf S.17 allein benennt nur den Flächengegenstand."
+            },
+            {
+              "path": "/source_refs/0",
+              "before": "a-he-2026-c6de3fa073a78af6",
+              "after": "a-he-2026-3ea06a7501a7dd66"
+            }
+          ]
+        },
+        {
+          "id": "cla-he-d-1-soil-water-2-2026",
+          "fields": [
+            {
+              "path": "/class_id",
+              "before": "jrc:W171",
+              "after": "jrc:W172"
+            },
+            {
+              "path": "/rationale",
+              "before": "RL S.18 D.1.3.2b verbietet neue Entwässerung; Unterhaltung vorhandener Anlagen bleibt bedingt erlaubt.",
+              "after": "RL S.18 D.1.3.2b verbietet neue Be- und Entwässerungsmaßnahmen und erlaubt die ordnungsgemäße Unterhaltung vorhandener Einrichtungen, soweit keine anderen Einschränkungen gelten. JRC133862, Tabelle 11, physische S.57, ordnet das Verbot neuer Entwässerungsanlagen W172 zu. W171 verlangt dagegen nach physischer S.56 zusätzlich die Aufgabe der Unterhaltung und ist hier nicht belegt."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "all_measure_files_unchanged": true,
+  "measure_file_count": 761,
+  "all_other_countries_unchanged": true,
+  "applicability_relations_vocabulary_schema_unchanged": true,
+  "existing_test_files_unchanged": true,
+  "all_existing_pdf_files_unchanged": true,
+  "existing_pdf_file_count": 200,
+  "new_project_payload_files": [
+    "docs/HESSEN_HALM2_D1_PRUEFUNG_2026-10-30.md",
+    "docs/audits/he-halm2-d1-2026-10-30/audit-inventory.json",
+    "docs/audits/he-halm2-d1-2026-10-30/source-inventory.json",
+    "docs/audits/he-halm2-d1-2026-10-30/verification.json",
+    "docs/audits/he-halm2-d1-2026-10-30/scope-isolation.json",
+    "tests/he-halm2-d1-rules.test.mjs",
+    "tests/test_he_halm2_d1_classification_review.py",
+    "tests/test_he_halm2_d1_source_review.py"
+  ],
+  "new_downloads": [
+    {
+      "path": "tools/taxonomy_sources/jrc_2024_primary_jrc133862.pdf",
+      "url": "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC133862/JRC133862_01.pdf",
+      "sha256": "b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35",
+      "size": 1276665
+    }
+  ],
+  "deleted_files": [],
+  "global_taxonomy_changes": false,
+  "commits_created": false,
+  "unchanged_f421_ids": [
+    "cla-he-d-1-b-fertiliser-3-2026",
+    "cla-he-d-1-e-fertiliser-2-2026"
+  ],
+  "unchanged_open_mapping_id": "cla-he-d-1-mulching-0-2026"
+}
