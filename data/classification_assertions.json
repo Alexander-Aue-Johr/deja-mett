@@ -208522,7 +208522,7 @@
       ],
       "context": {
         "role": "management",
-        "meaning": "obligation",
+        "meaning": "condition",
         "scope": "variant",
         "evidence_kind": "explicit_mention",
         "mapping_status": "exact",
@@ -209836,12 +209836,6 @@
       "rule_context": [
         {
           "rule_id": "rule-mv-dgl-6-5-2-2026-fence-clear-for-first-mow-end",
-          "branch": "body",
-          "negated": false,
-          "alternative": false
-        },
-        {
-          "rule_id": "rule-mv-dgl-6-5-2-2026-later-approved-for-first-mow-end",
           "branch": "body",
           "negated": false,
           "alternative": false
@@ -211353,7 +211347,7 @@
           "rule_id": "rule-mv-dgl-6-6-inherits-6-3-14-2026-selected-alternative",
           "branch": "then",
           "negated": false,
-          "alternative": false
+          "alternative": true
         }
       ],
       "context": {
@@ -211515,12 +211509,6 @@
       "rule_context": [
         {
           "rule_id": "rule-mv-dgl-6-6-inherits-6-5-2-2026-fence-clear-for-first-mow-end",
-          "branch": "body",
-          "negated": false,
-          "alternative": false
-        },
-        {
-          "rule_id": "rule-mv-dgl-6-6-inherits-6-5-2-2026-later-approved-for-first-mow-end",
           "branch": "body",
           "negated": false,
           "alternative": false

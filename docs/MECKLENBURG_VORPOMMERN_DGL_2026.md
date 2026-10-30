@@ -1,5 +1,9 @@
 # Mecklenburg-Vorpommern: sieben Varianten der Dauergrünlandrichtlinie
 
+## Unabhängige Folgeprüfung vom 29. Oktober 2026
+
+Der aktuelle Prüfstand, bestätigte Fehler und ihre Korrekturen, neue Originalquellen, Kombinationen, tatsächlich ausgeführte Tests und verbleibende Grenzen stehen in [MECKLENBURG_VORPOMMERN_DGL_PRUEFUNG_2026-10-29.md](MECKLENBURG_VORPOMMERN_DGL_PRUEFUNG_2026-10-29.md). Die nachfolgende Erfassungsdokumentation beschreibt den **historischen Ausgangsstand vom 21. Oktober**. Ihre damaligen Prüfbehauptungen und Tests wurden nicht als unabhängige Beweise übernommen; insbesondere wurden konkurrierende Regelpfade und falsche normalisierte Tätigkeiten erst in der Folgeprüfung korrigiert. Die alten Bestandszahlen und der damalige Katalogstatus sind kein Nachweis für den aktuellen Patch.
+
 Stand der Erfassung: **21. Oktober 2026**. Dieser Teilbestand erweitert Deja METT um die sieben tatsächlich nummerierten Verpflichtungsvarianten **6.2 bis 6.8** der Richtlinie zur extensiven und naturschutzgerechten Dauergrünlandbewirtschaftung. Die zwei Zuschläge nach 6.9 und 6.10 sind Zahlungsoptionen innerhalb der sieben Datensätze. Sie werden nicht als zusätzliche Förderprogramme gezählt.
 
 ## Umfang und fachliche Einordnung

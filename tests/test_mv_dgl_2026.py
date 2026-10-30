@@ -149,7 +149,7 @@ class MVDGL2026(unittest.TestCase):
         self.assertEqual(fact('6-7-5','gap')['exception_status'],'documented')
         for name in ['tolerate-disturbance','tolerate-fire']:
             f=fact('6-7-9',name);self.assertIn('dulden',f['subject']['label'])
-            self.assertEqual(f['subject']['normalized']['action'],'maintain')
+            self.assertNotIn('action',f['subject']['normalized'])
         self.assertEqual(fact('6-7-9','area-cap')['value'],20)
         self.assertEqual(fact('6-7-9','period-end')['value'],'02-28')
         self.assertEqual(fact('6-7-9','prior-notice')['value'],1)

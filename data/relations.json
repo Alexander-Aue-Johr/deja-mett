@@ -164829,5 +164829,256 @@
       "region": "BB",
       "period_id": "p2023"
     }
+  },
+  {
+    "id": "rel-mv-dgl-6-2-oer1d-2026",
+    "from": "mv-2023-dgl-6-2-2026",
+    "to": "by-2023-oer1d-reference",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "same_area",
+    "description": "FP 525 (Extensive Dauergrünlandbewirtschaftung, Variante 6.2) und ÖR 1d sind auf derselben Fläche nicht kombinierbar. Die Einbeziehung des Altgrasstreifens in die ungemähten 20 % hebt den Ausschluss nicht auf. Diese FAQ-Beziehung enthält keine Aussage zu FP 526 oder den Varianten 6.3–6.8.",
+    "edition": "StALU Vorpommern, Fragen und Antworten zum Agrarantrag 2026, Stand 24.04.2026",
+    "source_version": "FAQ 24.04.2026, physische PDF-S. 5; Programmbezeichnung im Vortrag 22./23.04.2026, physische S. 56; Richtlinie Nr. 6.2, physische S. 6",
+    "source_refs": [
+      "a-mv-76b1b4f3d6653f4af8",
+      "a-mv-ba34e5411d6a005da2",
+      "a-mv-6bde95a9e476248bc3"
+    ],
+    "combination": {
+      "mode": "not_determined",
+      "note": "Dokumentierter Flächenausschluss; keine Gesamtprämie. Der vorhandene ÖR-1d-Zielknoten ist eine bundesweite Programmreferenz ohne Prämie, keine Übernahme bayerischer Förderbedingungen."
+    }
+  },
+  {
+    "id": "rel-mv-dgl-6-2-fp528-teilnahme-2026",
+    "from": "mv-2023-dgl-6-2-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_operation",
+    "conditional": true,
+    "target_external": {
+      "code": "FP 528",
+      "title": "Ökologischer Landbau",
+      "program": "Einführung und Beibehaltung des ökologisch-biologischen Landbaus",
+      "region": "MV",
+      "period_id": "p2023"
+    },
+    "description": "Gleichzeitige Teilnahme am Ökolandbauprogramm im selben Betrieb nach Nr. 5.3–5.5 dokumentiert. Der DGL-Grundbetrag nach Nr. 5.2 a–g wird grundsätzlich um 30 €/ha/Jahr abgesenkt; bei tatsächlich wirksamer Schutzgebietskürzung entfällt dieser Ökoabzug. Keine Kürzung sämtlicher Zuschläge aus Nr. 5.3 ableiten. Die Zulässigkeit auf derselben Fläche richtet sich zusätzlich nach Nr. 5.7–5.9 und den Kombinationstabellen; diese Beziehung erteilt keine Flächenfreigabe.",
+    "edition": "Richtlinie 14.12.2023, berichtigt AmtsBl. M-V 2024 S. 202; FP-Bezeichnung im StALU-Vortrag 22./23.04.2026",
+    "source_version": "Richtlinie Nr. 5.3–5.5, physische PDF-S. 5–6; Nr. 5.7–5.9, S. 6; Vortrag physische S. 57 (gedruckt 59), Zeile 528",
+    "source_refs": [
+      "a-mv-4ad764db6f5b950f87",
+      "a-mv-f2c8c3699edea5f937",
+      "a-mv-7a66c8011936db89b2",
+      "a-mv-e1f531172f4eb316da",
+      "a-mv-7d3fa0977b7d8403f1",
+      "a-mv-187caede781b1ae4ce",
+      "a-mv-6cb520ef6bfc52867f",
+      "a-mv-dgl-2026-fp528-programm"
+    ],
+    "combination": {
+      "mode": "not_determined",
+      "note": "Nur gemeinsame Programmteilnahme belegt. Öko-Zahlungsvariante, konkrete Flächenkombination und vollständige Rechenregel sind nicht bestimmt; kein additiver Gesamtbetrag. Der DGL-Abzug bleibt an Nr. 5.3–5.5 einschließlich Entfall bei tatsächlich wirksamer Schutzgebietskürzung gebunden."
+    }
+  },
+  {
+    "id": "rel-mv-dgl-6-3-fp528-teilnahme-2026",
+    "from": "mv-2023-dgl-6-3-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_operation",
+    "conditional": true,
+    "target_external": {
+      "code": "FP 528",
+      "title": "Ökologischer Landbau",
+      "program": "Einführung und Beibehaltung des ökologisch-biologischen Landbaus",
+      "region": "MV",
+      "period_id": "p2023"
+    },
+    "description": "Gleichzeitige Teilnahme am Ökolandbauprogramm im selben Betrieb nach Nr. 5.3–5.5 dokumentiert. Der DGL-Grundbetrag nach Nr. 5.2 a–g wird grundsätzlich um 30 €/ha/Jahr abgesenkt; bei tatsächlich wirksamer Schutzgebietskürzung entfällt dieser Ökoabzug. Keine Kürzung sämtlicher Zuschläge aus Nr. 5.3 ableiten. Die Zulässigkeit auf derselben Fläche richtet sich zusätzlich nach Nr. 5.7–5.9 und den Kombinationstabellen; diese Beziehung erteilt keine Flächenfreigabe.",
+    "edition": "Richtlinie 14.12.2023, berichtigt AmtsBl. M-V 2024 S. 202; FP-Bezeichnung im StALU-Vortrag 22./23.04.2026",
+    "source_version": "Richtlinie Nr. 5.3–5.5, physische PDF-S. 5–6; Nr. 5.7–5.9, S. 6; Vortrag physische S. 57 (gedruckt 59), Zeile 528",
+    "source_refs": [
+      "a-mv-4ad764db6f5b950f87",
+      "a-mv-f2c8c3699edea5f937",
+      "a-mv-7a66c8011936db89b2",
+      "a-mv-e1f531172f4eb316da",
+      "a-mv-7d3fa0977b7d8403f1",
+      "a-mv-187caede781b1ae4ce",
+      "a-mv-6cb520ef6bfc52867f",
+      "a-mv-dgl-2026-fp528-programm"
+    ],
+    "combination": {
+      "mode": "not_determined",
+      "note": "Nur gemeinsame Programmteilnahme belegt. Öko-Zahlungsvariante, konkrete Flächenkombination und vollständige Rechenregel sind nicht bestimmt; kein additiver Gesamtbetrag. Der DGL-Abzug bleibt an Nr. 5.3–5.5 einschließlich Entfall bei tatsächlich wirksamer Schutzgebietskürzung gebunden."
+    }
+  },
+  {
+    "id": "rel-mv-dgl-6-4-fp528-teilnahme-2026",
+    "from": "mv-2023-dgl-6-4-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_operation",
+    "conditional": true,
+    "target_external": {
+      "code": "FP 528",
+      "title": "Ökologischer Landbau",
+      "program": "Einführung und Beibehaltung des ökologisch-biologischen Landbaus",
+      "region": "MV",
+      "period_id": "p2023"
+    },
+    "description": "Gleichzeitige Teilnahme am Ökolandbauprogramm im selben Betrieb nach Nr. 5.3–5.5 dokumentiert. Der DGL-Grundbetrag nach Nr. 5.2 a–g wird grundsätzlich um 30 €/ha/Jahr abgesenkt; bei tatsächlich wirksamer Schutzgebietskürzung entfällt dieser Ökoabzug. Keine Kürzung sämtlicher Zuschläge aus Nr. 5.3 ableiten. Die Zulässigkeit auf derselben Fläche richtet sich zusätzlich nach Nr. 5.7–5.9 und den Kombinationstabellen; diese Beziehung erteilt keine Flächenfreigabe.",
+    "edition": "Richtlinie 14.12.2023, berichtigt AmtsBl. M-V 2024 S. 202; FP-Bezeichnung im StALU-Vortrag 22./23.04.2026",
+    "source_version": "Richtlinie Nr. 5.3–5.5, physische PDF-S. 5–6; Nr. 5.7–5.9, S. 6; Vortrag physische S. 57 (gedruckt 59), Zeile 528",
+    "source_refs": [
+      "a-mv-4ad764db6f5b950f87",
+      "a-mv-f2c8c3699edea5f937",
+      "a-mv-7a66c8011936db89b2",
+      "a-mv-e1f531172f4eb316da",
+      "a-mv-7d3fa0977b7d8403f1",
+      "a-mv-187caede781b1ae4ce",
+      "a-mv-6cb520ef6bfc52867f",
+      "a-mv-dgl-2026-fp528-programm"
+    ],
+    "combination": {
+      "mode": "not_determined",
+      "note": "Nur gemeinsame Programmteilnahme belegt. Öko-Zahlungsvariante, konkrete Flächenkombination und vollständige Rechenregel sind nicht bestimmt; kein additiver Gesamtbetrag. Der DGL-Abzug bleibt an Nr. 5.3–5.5 einschließlich Entfall bei tatsächlich wirksamer Schutzgebietskürzung gebunden."
+    }
+  },
+  {
+    "id": "rel-mv-dgl-6-5-fp528-teilnahme-2026",
+    "from": "mv-2023-dgl-6-5-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_operation",
+    "conditional": true,
+    "target_external": {
+      "code": "FP 528",
+      "title": "Ökologischer Landbau",
+      "program": "Einführung und Beibehaltung des ökologisch-biologischen Landbaus",
+      "region": "MV",
+      "period_id": "p2023"
+    },
+    "description": "Gleichzeitige Teilnahme am Ökolandbauprogramm im selben Betrieb nach Nr. 5.3–5.5 dokumentiert. Der DGL-Grundbetrag nach Nr. 5.2 a–g wird grundsätzlich um 30 €/ha/Jahr abgesenkt; bei tatsächlich wirksamer Schutzgebietskürzung entfällt dieser Ökoabzug. Keine Kürzung sämtlicher Zuschläge aus Nr. 5.3 ableiten. Die Zulässigkeit auf derselben Fläche richtet sich zusätzlich nach Nr. 5.7–5.9 und den Kombinationstabellen; diese Beziehung erteilt keine Flächenfreigabe.",
+    "edition": "Richtlinie 14.12.2023, berichtigt AmtsBl. M-V 2024 S. 202; FP-Bezeichnung im StALU-Vortrag 22./23.04.2026",
+    "source_version": "Richtlinie Nr. 5.3–5.5, physische PDF-S. 5–6; Nr. 5.7–5.9, S. 6; Vortrag physische S. 57 (gedruckt 59), Zeile 528",
+    "source_refs": [
+      "a-mv-4ad764db6f5b950f87",
+      "a-mv-f2c8c3699edea5f937",
+      "a-mv-7a66c8011936db89b2",
+      "a-mv-e1f531172f4eb316da",
+      "a-mv-7d3fa0977b7d8403f1",
+      "a-mv-187caede781b1ae4ce",
+      "a-mv-6cb520ef6bfc52867f",
+      "a-mv-dgl-2026-fp528-programm"
+    ],
+    "combination": {
+      "mode": "not_determined",
+      "note": "Nur gemeinsame Programmteilnahme belegt. Öko-Zahlungsvariante, konkrete Flächenkombination und vollständige Rechenregel sind nicht bestimmt; kein additiver Gesamtbetrag. Der DGL-Abzug bleibt an Nr. 5.3–5.5 einschließlich Entfall bei tatsächlich wirksamer Schutzgebietskürzung gebunden."
+    }
+  },
+  {
+    "id": "rel-mv-dgl-6-6-fp528-teilnahme-2026",
+    "from": "mv-2023-dgl-6-6-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_operation",
+    "conditional": true,
+    "target_external": {
+      "code": "FP 528",
+      "title": "Ökologischer Landbau",
+      "program": "Einführung und Beibehaltung des ökologisch-biologischen Landbaus",
+      "region": "MV",
+      "period_id": "p2023"
+    },
+    "description": "Gleichzeitige Teilnahme am Ökolandbauprogramm im selben Betrieb nach Nr. 5.3–5.5 dokumentiert. Der DGL-Grundbetrag nach Nr. 5.2 a–g wird grundsätzlich um 30 €/ha/Jahr abgesenkt; bei tatsächlich wirksamer Schutzgebietskürzung entfällt dieser Ökoabzug. Keine Kürzung sämtlicher Zuschläge aus Nr. 5.3 ableiten. Die Zulässigkeit auf derselben Fläche richtet sich zusätzlich nach Nr. 5.7–5.9 und den Kombinationstabellen; diese Beziehung erteilt keine Flächenfreigabe.",
+    "edition": "Richtlinie 14.12.2023, berichtigt AmtsBl. M-V 2024 S. 202; FP-Bezeichnung im StALU-Vortrag 22./23.04.2026",
+    "source_version": "Richtlinie Nr. 5.3–5.5, physische PDF-S. 5–6; Nr. 5.7–5.9, S. 6; Vortrag physische S. 57 (gedruckt 59), Zeile 528",
+    "source_refs": [
+      "a-mv-4ad764db6f5b950f87",
+      "a-mv-f2c8c3699edea5f937",
+      "a-mv-7a66c8011936db89b2",
+      "a-mv-e1f531172f4eb316da",
+      "a-mv-7d3fa0977b7d8403f1",
+      "a-mv-187caede781b1ae4ce",
+      "a-mv-6cb520ef6bfc52867f",
+      "a-mv-dgl-2026-fp528-programm"
+    ],
+    "combination": {
+      "mode": "not_determined",
+      "note": "Nur gemeinsame Programmteilnahme belegt. Öko-Zahlungsvariante, konkrete Flächenkombination und vollständige Rechenregel sind nicht bestimmt; kein additiver Gesamtbetrag. Der DGL-Abzug bleibt an Nr. 5.3–5.5 einschließlich Entfall bei tatsächlich wirksamer Schutzgebietskürzung gebunden."
+    }
+  },
+  {
+    "id": "rel-mv-dgl-6-7-fp528-teilnahme-2026",
+    "from": "mv-2023-dgl-6-7-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_operation",
+    "conditional": true,
+    "target_external": {
+      "code": "FP 528",
+      "title": "Ökologischer Landbau",
+      "program": "Einführung und Beibehaltung des ökologisch-biologischen Landbaus",
+      "region": "MV",
+      "period_id": "p2023"
+    },
+    "description": "Gleichzeitige Teilnahme am Ökolandbauprogramm im selben Betrieb nach Nr. 5.3–5.5 dokumentiert. Der DGL-Grundbetrag nach Nr. 5.2 a–g wird grundsätzlich um 30 €/ha/Jahr abgesenkt; bei tatsächlich wirksamer Schutzgebietskürzung entfällt dieser Ökoabzug. Keine Kürzung sämtlicher Zuschläge aus Nr. 5.3 ableiten. Die Zulässigkeit auf derselben Fläche richtet sich zusätzlich nach Nr. 5.7–5.9 und den Kombinationstabellen; diese Beziehung erteilt keine Flächenfreigabe.",
+    "edition": "Richtlinie 14.12.2023, berichtigt AmtsBl. M-V 2024 S. 202; FP-Bezeichnung im StALU-Vortrag 22./23.04.2026",
+    "source_version": "Richtlinie Nr. 5.3–5.5, physische PDF-S. 5–6; Nr. 5.7–5.9, S. 6; Vortrag physische S. 57 (gedruckt 59), Zeile 528",
+    "source_refs": [
+      "a-mv-4ad764db6f5b950f87",
+      "a-mv-f2c8c3699edea5f937",
+      "a-mv-7a66c8011936db89b2",
+      "a-mv-e1f531172f4eb316da",
+      "a-mv-7d3fa0977b7d8403f1",
+      "a-mv-187caede781b1ae4ce",
+      "a-mv-6cb520ef6bfc52867f",
+      "a-mv-dgl-2026-fp528-programm"
+    ],
+    "combination": {
+      "mode": "not_determined",
+      "note": "Nur gemeinsame Programmteilnahme belegt. Öko-Zahlungsvariante, konkrete Flächenkombination und vollständige Rechenregel sind nicht bestimmt; kein additiver Gesamtbetrag. Der DGL-Abzug bleibt an Nr. 5.3–5.5 einschließlich Entfall bei tatsächlich wirksamer Schutzgebietskürzung gebunden."
+    }
+  },
+  {
+    "id": "rel-mv-dgl-6-8-fp528-teilnahme-2026",
+    "from": "mv-2023-dgl-6-8-2026",
+    "to": null,
+    "type": "combinable",
+    "status": "documented",
+    "scope": "same_operation",
+    "conditional": true,
+    "target_external": {
+      "code": "FP 528",
+      "title": "Ökologischer Landbau",
+      "program": "Einführung und Beibehaltung des ökologisch-biologischen Landbaus",
+      "region": "MV",
+      "period_id": "p2023"
+    },
+    "description": "Gleichzeitige Teilnahme am Ökolandbauprogramm im selben Betrieb nach Nr. 5.3–5.5 dokumentiert. Der DGL-Grundbetrag nach Nr. 5.2 a–g wird grundsätzlich um 30 €/ha/Jahr abgesenkt; bei tatsächlich wirksamer Schutzgebietskürzung entfällt dieser Ökoabzug. Keine Kürzung sämtlicher Zuschläge aus Nr. 5.3 ableiten. Die Zulässigkeit auf derselben Fläche richtet sich zusätzlich nach Nr. 5.7–5.9 und den Kombinationstabellen; diese Beziehung erteilt keine Flächenfreigabe.",
+    "edition": "Richtlinie 14.12.2023, berichtigt AmtsBl. M-V 2024 S. 202; FP-Bezeichnung im StALU-Vortrag 22./23.04.2026",
+    "source_version": "Richtlinie Nr. 5.3–5.5, physische PDF-S. 5–6; Nr. 5.7–5.9, S. 6; Vortrag physische S. 57 (gedruckt 59), Zeile 528",
+    "source_refs": [
+      "a-mv-4ad764db6f5b950f87",
+      "a-mv-f2c8c3699edea5f937",
+      "a-mv-7a66c8011936db89b2",
+      "a-mv-e1f531172f4eb316da",
+      "a-mv-7d3fa0977b7d8403f1",
+      "a-mv-187caede781b1ae4ce",
+      "a-mv-6cb520ef6bfc52867f",
+      "a-mv-dgl-2026-fp528-programm"
+    ],
+    "combination": {
+      "mode": "not_determined",
+      "note": "Nur gemeinsame Programmteilnahme belegt. Öko-Zahlungsvariante, konkrete Flächenkombination und vollständige Rechenregel sind nicht bestimmt; kein additiver Gesamtbetrag. Der DGL-Abzug bleibt an Nr. 5.3–5.5 einschließlich Entfall bei tatsächlich wirksamer Schutzgebietskürzung gebunden."
+    }
   }
 ]

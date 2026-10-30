@@ -537395,7 +537395,6 @@
               "status": "decomposed",
               "mapping_status": "partial",
               "topic": "commitment",
-              "action": "maintain",
               "object": "permanent_grassland"
             }
           },
@@ -537649,8 +537648,7 @@
               "status": "decomposed",
               "mapping_status": "partial",
               "topic": "water_management",
-              "action": "maintain",
-              "object": "permanent_grassland"
+              "action": "maintain"
             }
           },
           "operator": "permitted",
@@ -538455,7 +538453,8 @@
           "exception_status": "unreviewed",
           "value": "03-01",
           "unit": "month_day",
-          "max_value": "09-30"
+          "max_value": "09-30",
+          "predicate_role": "prohibited_window"
         },
         {
           "id": "fact-mv-dgl-6-2-4-6-2026-care",
@@ -538468,7 +538467,6 @@
               "status": "decomposed",
               "mapping_status": "partial",
               "topic": "grassland_management",
-              "action": "maintain",
               "object": "permanent_grassland"
             }
           },
@@ -538612,8 +538610,20 @@
             ]
           },
           "condition": {
-            "op": "fact",
-            "fact_id": "fact-mv-dgl-6-2-4-6-2026-care-window"
+            "op": "all",
+            "args": [
+              {
+                "op": "fact",
+                "fact_id": "fact-mv-dgl-6-2-4-6-2026-care-window"
+              },
+              {
+                "op": "not",
+                "arg": {
+                  "op": "fact",
+                  "fact_id": "fact-mv-dgl-6-2-4-6-2026-care-exception-for-care"
+                }
+              }
+            ]
           },
           "then": {
             "op": "all",
@@ -538644,8 +538654,20 @@
             "fact_id": "fact-mv-dgl-6-2-4-6-2026-care"
           },
           "exception": {
-            "op": "fact",
-            "fact_id": "fact-mv-dgl-6-2-4-6-2026-care-exception-for-care"
+            "op": "any",
+            "args": [
+              {
+                "op": "not",
+                "arg": {
+                  "op": "fact",
+                  "fact_id": "fact-mv-dgl-6-2-4-6-2026-care-window"
+                }
+              },
+              {
+                "op": "fact",
+                "fact_id": "fact-mv-dgl-6-2-4-6-2026-care-exception-for-care"
+              }
+            ]
           }
         }
       ],
@@ -538863,7 +538885,6 @@
               "status": "decomposed",
               "mapping_status": "partial",
               "topic": "mowing",
-              "action": "mow",
               "property": "share"
             }
           },
@@ -539007,7 +539028,7 @@
               "mapping_status": "partial",
               "topic": "habitat_conservation",
               "action": "maintain",
-              "object": "permanent_grassland"
+              "object": "grass_strip"
             }
           },
           "operator": "permitted",
@@ -539079,7 +539100,7 @@
             }
           },
           "operator": "gte",
-          "modality": "obligation",
+          "modality": "condition",
           "evidence": {
             "quote": "6.2.5 Bei Anwendung der Bewirtschaftungsvariante nach Nummer 6.2.2 Buchstabe a ist a) nach der ersten Mahd ein Bewirtschaftungsruhezeitraum zwischen dem 1. März und 30. September von mindestens zwei Monaten (keine Mahd, keine Nachsaat) einzuhal- ten, b) bei jeder Mahd eine Schonfläche von mindestens 20 Prozent der Parzellengröße anzu- legen und bis zum nächsten Schnitt stehen zu lassen, wobei beim letzten Schnitt im jeweiligen Verpflichtungsjahr diese Auflage entfällt, c) jede Fläche mindestens einmal jährlich zu nutzen; wenn dies erfüllt ist, kann der Schonstreifen auch bis zum nächsten Jahr stehen bleiben; wird nur ein Schnitt im Jahr durchgeführt, so wird die gesamte Fläche als Schonfläche anerkannt, wobei die Vor- aussetzung dafür ist, dass der Schnitt nicht vor dem 1. Juli durchgeführt wird, d) das Mähgut – auch in Ballen gepresstes Mähgut – innerhalb von 21 Tagen von der Flä- che zu räumen; ist das Beräumen des Mähgutes bei besonders nasser Witterung nicht möglich, so ist dies bei der Bewilligungsbehörde anzuzeigen und eine Ausnahme zur späteren Beräumung zu beantragen, e) die Beweidung nach der ersten Mahd (Mähweide) zulässig unter der Vorausset- zung, dass in dem unter Buchstabe a genannten Zeitraum die Beweidungsdichte von höchstens 1,5 Großvieheinheiten je Hektar auf der zuwendungsfähigen Parzelle ein- gehalten wird.",
             "source_span": {
@@ -539099,7 +539120,7 @@
           "unit": "month_day",
           "conditional": true,
           "scope": {
-            "applies_when": "Nur Bewirtschaftungsvariante Mahd oder Mähweide nach 6.2.2 a. Nur ein Schnitt im Jahr."
+            "applies_when": "Bewirtschaftungsvariante Mahd oder Mähweide nach 6.2.2 a; Anerkennung der gesamten Fläche als Schonfläche bei nur einem Schnitt im Jahr."
           }
         },
         {
@@ -539322,6 +539343,42 @@
             "applies_when": "Nur Bewirtschaftungsvariante Mahd oder Mähweide nach 6.2.2 a. Beweidung nach erster Mahd im Ruhezeitraum."
           },
           "conditional": true
+        },
+        {
+          "id": "fact-mv-dgl-6-2-5-2026-whole-area-refuge-recognition",
+          "kind": "category",
+          "subject": {
+            "id": "whole-area-refuge-recognition",
+            "label": "Anerkennung der gesamten Fläche als Schonfläche bei nur einem Schnitt im Verpflichtungsjahr",
+            "normalized": {
+              "version": "2",
+              "status": "grouped",
+              "mapping_status": "partial",
+              "topic": "grassland_management"
+            }
+          },
+          "operator": "eq",
+          "modality": "condition",
+          "evidence": {
+            "quote": "6.2.5 Bei Anwendung der Bewirtschaftungsvariante nach Nummer 6.2.2 Buchstabe a ist a) nach der ersten Mahd ein Bewirtschaftungsruhezeitraum zwischen dem 1. März und 30. September von mindestens zwei Monaten (keine Mahd, keine Nachsaat) einzuhal- ten, b) bei jeder Mahd eine Schonfläche von mindestens 20 Prozent der Parzellengröße anzu- legen und bis zum nächsten Schnitt stehen zu lassen, wobei beim letzten Schnitt im jeweiligen Verpflichtungsjahr diese Auflage entfällt, c) jede Fläche mindestens einmal jährlich zu nutzen; wenn dies erfüllt ist, kann der Schonstreifen auch bis zum nächsten Jahr stehen bleiben; wird nur ein Schnitt im Jahr durchgeführt, so wird die gesamte Fläche als Schonfläche anerkannt, wobei die Vor- aussetzung dafür ist, dass der Schnitt nicht vor dem 1. Juli durchgeführt wird, d) das Mähgut – auch in Ballen gepresstes Mähgut – innerhalb von 21 Tagen von der Flä- che zu räumen; ist das Beräumen des Mähgutes bei besonders nasser Witterung nicht möglich, so ist dies bei der Bewilligungsbehörde anzuzeigen und eine Ausnahme zur späteren Beräumung zu beantragen, e) die Beweidung nach der ersten Mahd (Mähweide) zulässig unter der Vorausset- zung, dass in dem unter Buchstabe a genannten Zeitraum die Beweidungsdichte von höchstens 1,5 Großvieheinheiten je Hektar auf der zuwendungsfähigen Parzelle ein- gehalten wird.",
+            "source_span": {
+              "start": 0,
+              "end": 1348
+            },
+            "source_refs": [
+              "a-mv-9516fb07ff9efedb17"
+            ]
+          },
+          "extraction": {
+            "method": "source_review_mv_dgl_2026",
+            "confidence": "high"
+          },
+          "exception_status": "unreviewed",
+          "value": "Anerkennung der gesamten Fläche als Schonfläche bei nur einem Schnitt im Verpflichtungsjahr",
+          "scope": {
+            "area_basis": "land_use_parcel",
+            "applies_when": "Nur Bewirtschaftungsvariante Mahd oder Mähweide nach 6.2.2 a."
+          }
         }
       ],
       "rules": [
@@ -539364,17 +539421,22 @@
           },
           "condition": {
             "op": "fact",
-            "fact_id": "fact-mv-dgl-6-2-5-2026-single-cut"
+            "fact_id": "fact-mv-dgl-6-2-5-2026-whole-area-refuge-recognition"
           },
           "then": {
             "op": "all",
             "args": [
               {
                 "op": "fact",
+                "fact_id": "fact-mv-dgl-6-2-5-2026-single-cut"
+              },
+              {
+                "op": "fact",
                 "fact_id": "fact-mv-dgl-6-2-5-2026-single-cut-date"
               }
             ]
-          }
+          },
+          "implication": "necessary_condition"
         },
         {
           "id": "rule-mv-dgl-6-2-5-2026-remove-wet-weather-for-remove-deadline",
@@ -540148,7 +540210,6 @@
               "status": "decomposed",
               "mapping_status": "partial",
               "topic": "grassland_management",
-              "action": "maintain",
               "object": "permanent_grassland"
             }
           },
@@ -540207,7 +540268,8 @@
           "exception_status": "unreviewed",
           "value": "03-15",
           "unit": "month_day",
-          "max_value": "07-15"
+          "max_value": "07-15",
+          "predicate_role": "prohibited_window"
         }
       ],
       "rules": [],
@@ -540347,7 +540409,6 @@
               "status": "decomposed",
               "mapping_status": "partial",
               "topic": "habitat_conservation",
-              "action": "maintain",
               "object": "permanent_grassland"
             }
           },
@@ -541250,7 +541311,9 @@
           "unit": "RGV/ha",
           "conditional": true,
           "scope": {
-            "applies_when": "Variante 6.3.12 und naturschutzfachlich genehmigte Ausnahme zur Mindestbesatzabsenkung."
+            "applies_when": "Variante 6.3.12 und naturschutzfachlich genehmigte Ausnahme zur Mindestbesatzabsenkung.",
+            "area_basis": "land_use_parcel",
+            "time_basis": "20.06.–31.08. nach 6.3.8."
           }
         }
       ],
@@ -541272,8 +541335,20 @@
             ]
           },
           "condition": {
-            "op": "fact",
-            "fact_id": "fact-mv-dgl-6-3-12-2026-selected"
+            "op": "all",
+            "args": [
+              {
+                "op": "fact",
+                "fact_id": "fact-mv-dgl-6-3-12-2026-selected"
+              },
+              {
+                "op": "not",
+                "arg": {
+                  "op": "fact",
+                  "fact_id": "fact-mv-dgl-6-3-12-2026-lower-approved-for-minimum"
+                }
+              }
+            ]
           },
           "then": {
             "op": "all",
@@ -541306,8 +541381,20 @@
             "fact_id": "fact-mv-dgl-6-3-12-2026-minimum"
           },
           "exception": {
-            "op": "fact",
-            "fact_id": "fact-mv-dgl-6-3-12-2026-lower-approved-for-minimum"
+            "op": "any",
+            "args": [
+              {
+                "op": "not",
+                "arg": {
+                  "op": "fact",
+                  "fact_id": "fact-mv-dgl-6-3-12-2026-selected"
+                }
+              },
+              {
+                "op": "fact",
+                "fact_id": "fact-mv-dgl-6-3-12-2026-lower-approved-for-minimum"
+              }
+            ]
           }
         }
       ],
@@ -541970,7 +542057,6 @@
               "status": "decomposed",
               "mapping_status": "partial",
               "topic": "machinery",
-              "action": "maintain",
               "object": "machine"
             }
           },
@@ -542070,7 +542156,8 @@
           "max_value": "07-15",
           "scope": {
             "interpretation": "Beseitigung außerhalb dieser Spanne zulässig."
-          }
+          },
+          "predicate_role": "prohibited_window"
         }
       ],
       "rules": [],
@@ -542264,7 +542351,6 @@
               "status": "decomposed",
               "mapping_status": "partial",
               "topic": "soil_management",
-              "action": "maintain",
               "object": "permanent_grassland"
             }
           },
@@ -542725,7 +542811,6 @@
               "status": "decomposed",
               "mapping_status": "partial",
               "topic": "mowing",
-              "action": "mow",
               "property": "share"
             }
           },
@@ -542978,7 +543063,6 @@
               "status": "decomposed",
               "mapping_status": "partial",
               "topic": "water_management",
-              "action": "maintain",
               "object": "permanent_grassland"
             }
           },
@@ -543472,7 +543556,7 @@
                 "fact-mv-dgl-6-5-2-2026-later-approved-for-first-mow-end"
               ],
               "rule_ids": [
-                "rule-mv-dgl-6-5-2-2026-later-approved-for-first-mow-end"
+                "rule-mv-dgl-6-5-2-2026-fence-clear-for-first-mow-end"
               ],
               "evidence": {
                 "quote": "6.5.2 Bei Mähnutzung ist der früheste Mahdtermin der 15. Juni, der späteste Termin für eine erste Mahd ist der 31. August. Diese Mahdtermine gelten nicht für das Freimähen von Zäunen für den Schutz von Gelegen von Wiesenbrütern und Herdenschutzzäunen. Soweit aus naturschutzfachlichen Gründen die erste Mahd erst nach dem 31. August durchge- führt werden soll, so kann dies nach Abstimmung mit der zuständigen Fachbehörde für Naturschutz durch die Zuwendungsempfänger bei der Bewilligungsbehörde beantragt werden.",
@@ -543582,6 +543666,41 @@
           },
           "exception_status": "unreviewed",
           "value": "Erste Mahd aus naturschutzfachlichen Gründen später, nach Abstimmung mit Naturschutzfachbehörde bei Bewilligungsbehörde beantragt und zugelassen."
+        },
+        {
+          "id": "fact-mv-dgl-6-5-2-2026-mowing-use",
+          "kind": "category",
+          "subject": {
+            "id": "mowing-use",
+            "label": "Mähnutzung der betroffenen Verpflichtungsfläche; reine Weidenutzung liegt nicht vor.",
+            "normalized": {
+              "version": "2",
+              "status": "grouped",
+              "mapping_status": "partial",
+              "topic": "mowing"
+            }
+          },
+          "operator": "eq",
+          "modality": "condition",
+          "evidence": {
+            "quote": "6.5.2 Bei Mähnutzung ist der früheste Mahdtermin der 15. Juni, der späteste Termin für eine erste Mahd ist der 31. August.",
+            "source_span": {
+              "start": 0,
+              "end": 122
+            },
+            "source_refs": [
+              "a-mv-923917bd3bb0b6ec48"
+            ]
+          },
+          "extraction": {
+            "method": "source_review_mv_dgl_2026",
+            "confidence": "high"
+          },
+          "exception_status": "unreviewed",
+          "value": "Mähnutzung der betroffenen Verpflichtungsfläche; reine Weidenutzung liegt nicht vor.",
+          "scope": {
+            "area_basis": "land_use_parcel"
+          }
         }
       ],
       "rules": [
@@ -543604,8 +543723,20 @@
             "fact_id": "fact-mv-dgl-6-5-2-2026-mow-start"
           },
           "exception": {
-            "op": "fact",
-            "fact_id": "fact-mv-dgl-6-5-2-2026-fence-clear-for-mow-start"
+            "op": "any",
+            "args": [
+              {
+                "op": "not",
+                "arg": {
+                  "op": "fact",
+                  "fact_id": "fact-mv-dgl-6-5-2-2026-mowing-use"
+                }
+              },
+              {
+                "op": "fact",
+                "fact_id": "fact-mv-dgl-6-5-2-2026-fence-clear-for-mow-start"
+              }
+            ]
           }
         },
         {
@@ -543627,31 +543758,24 @@
             "fact_id": "fact-mv-dgl-6-5-2-2026-first-mow-end"
           },
           "exception": {
-            "op": "fact",
-            "fact_id": "fact-mv-dgl-6-5-2-2026-fence-clear-for-first-mow-end"
-          }
-        },
-        {
-          "id": "rule-mv-dgl-6-5-2-2026-later-approved-for-first-mow-end",
-          "kind": "unless",
-          "status": "curated",
-          "evidence": {
-            "quote": "6.5.2 Bei Mähnutzung ist der früheste Mahdtermin der 15. Juni, der späteste Termin für eine erste Mahd ist der 31. August. Diese Mahdtermine gelten nicht für das Freimähen von Zäunen für den Schutz von Gelegen von Wiesenbrütern und Herdenschutzzäunen. Soweit aus naturschutzfachlichen Gründen die erste Mahd erst nach dem 31. August durchge- führt werden soll, so kann dies nach Abstimmung mit der zuständigen Fachbehörde für Naturschutz durch die Zuwendungsempfänger bei der Bewilligungsbehörde beantragt werden.",
-            "source_span": {
-              "start": 0,
-              "end": 513
-            },
-            "source_refs": [
-              "a-mv-923917bd3bb0b6ec48"
+            "op": "any",
+            "args": [
+              {
+                "op": "not",
+                "arg": {
+                  "op": "fact",
+                  "fact_id": "fact-mv-dgl-6-5-2-2026-mowing-use"
+                }
+              },
+              {
+                "op": "fact",
+                "fact_id": "fact-mv-dgl-6-5-2-2026-fence-clear-for-first-mow-end"
+              },
+              {
+                "op": "fact",
+                "fact_id": "fact-mv-dgl-6-5-2-2026-later-approved-for-first-mow-end"
+              }
             ]
-          },
-          "body": {
-            "op": "fact",
-            "fact_id": "fact-mv-dgl-6-5-2-2026-first-mow-end"
-          },
-          "exception": {
-            "op": "fact",
-            "fact_id": "fact-mv-dgl-6-5-2-2026-later-approved-for-first-mow-end"
           }
         }
       ],
@@ -544088,7 +544212,6 @@
               "status": "decomposed",
               "mapping_status": "partial",
               "topic": "mowing",
-              "action": "mow",
               "property": "share"
             }
           },
@@ -544263,7 +544386,6 @@
               "status": "decomposed",
               "mapping_status": "partial",
               "topic": "machinery",
-              "action": "maintain",
               "object": "machine"
             }
           },
@@ -544363,7 +544485,8 @@
           "max_value": "07-15",
           "scope": {
             "interpretation": "Beseitigung außerhalb dieser Spanne zulässig."
-          }
+          },
+          "predicate_role": "prohibited_window"
         }
       ],
       "rules": [],
@@ -544657,7 +544780,6 @@
               "status": "decomposed",
               "mapping_status": "partial",
               "topic": "water_management",
-              "action": "maintain",
               "object": "permanent_grassland"
             }
           },
@@ -544930,7 +545052,11 @@
             "confidence": "high"
           },
           "exception_status": "unreviewed",
-          "value": "Zuwendungsbestimmungen der Variante 6.3 als gewählte Grundlage des Wiesenbrüterschutzes"
+          "value": "Zuwendungsbestimmungen der Variante 6.3 als gewählte Grundlage des Wiesenbrüterschutzes",
+          "scope": {
+            "area_basis": "land_use_parcel",
+            "applies_when": "Genau eine gewählte Grundlage bzw. Besatzvariante für dieselbe Verpflichtungsfläche im selben Verpflichtungsjahr; andere Parzellen können anders gebunden sein."
+          }
         },
         {
           "id": "fact-mv-dgl-6-6-1-2026-branch-6-5",
@@ -544962,7 +545088,11 @@
             "confidence": "high"
           },
           "exception_status": "unreviewed",
-          "value": "Zuwendungsbestimmungen der Variante 6.5 als gewählte Grundlage des Wiesenbrüterschutzes"
+          "value": "Zuwendungsbestimmungen der Variante 6.5 als gewählte Grundlage des Wiesenbrüterschutzes",
+          "scope": {
+            "area_basis": "land_use_parcel",
+            "applies_when": "Genau eine gewählte Grundlage bzw. Besatzvariante für dieselbe Verpflichtungsfläche im selben Verpflichtungsjahr; andere Parzellen können anders gebunden sein."
+          }
         }
       ],
       "rules": [
@@ -544990,6 +545120,37 @@
               "fact_id": "fact-mv-dgl-6-6-1-2026-branch-6-5"
             }
           ]
+        },
+        {
+          "id": "rule-mv-dgl-6-6-1-2026-inheritance-choice-exclusive",
+          "kind": "require",
+          "status": "curated",
+          "evidence": {
+            "quote": "6.6.1 Es gelten die Zuwendungsbestimmungen nach den Nummern 6.3 oder 6.5.",
+            "source_span": {
+              "start": 0,
+              "end": 73
+            },
+            "source_refs": [
+              "a-mv-7317a229a1e21731ee"
+            ]
+          },
+          "body": {
+            "op": "not",
+            "arg": {
+              "op": "all",
+              "args": [
+                {
+                  "op": "fact",
+                  "fact_id": "fact-mv-dgl-6-6-1-2026-branch-6-3"
+                },
+                {
+                  "op": "fact",
+                  "fact_id": "fact-mv-dgl-6-6-1-2026-branch-6-5"
+                }
+              ]
+            }
+          }
         }
       ],
       "residual_spans": [
@@ -545021,7 +545182,8 @@
     "text": "6.6.2 Zusätzlich und gegebenenfalls abweichend davon gelten folgende Zuwendungsbestim- mungen: a) die Nutzungstermine müssen in betreuten Gebieten mit den Betreuern abgestimmt werden, b) Maßnahmen zum Schutz von Gelegen sind zu dulden, inklusive des Ausmähens von Zäunen und c) die lokale Beregnung zur Schaffung von Nahrungshabitaten ist zu dulden.",
     "kind": "management",
     "source_refs": [
-      "a-mv-5e070b7f53fc278e5e"
+      "a-mv-5e070b7f53fc278e5e",
+      "a-mv-dgl-berichtigung-2024-6-6-2"
     ],
     "source_segments": [
       {
@@ -545062,6 +545224,9 @@
             },
             "source_refs": [
               "a-mv-5e070b7f53fc278e5e"
+            ],
+            "context_source_refs": [
+              "a-mv-dgl-berichtigung-2024-6-6-2"
             ]
           },
           "extraction": {
@@ -545086,7 +545251,6 @@
               "status": "decomposed",
               "mapping_status": "partial",
               "topic": "habitat_conservation",
-              "action": "maintain",
               "object": "permanent_grassland"
             }
           },
@@ -545100,6 +545264,9 @@
             },
             "source_refs": [
               "a-mv-5e070b7f53fc278e5e"
+            ],
+            "context_source_refs": [
+              "a-mv-dgl-berichtigung-2024-6-6-2"
             ]
           },
           "extraction": {
@@ -545119,7 +545286,6 @@
               "status": "decomposed",
               "mapping_status": "partial",
               "topic": "water_management",
-              "action": "maintain",
               "object": "permanent_grassland"
             }
           },
@@ -545133,6 +545299,9 @@
             },
             "source_refs": [
               "a-mv-5e070b7f53fc278e5e"
+            ],
+            "context_source_refs": [
+              "a-mv-dgl-berichtigung-2024-6-6-2"
             ]
           },
           "extraction": {
@@ -545175,7 +545344,8 @@
     "text": "6.6.3 Maßnahmen des Monitorings von Vogelbeständen sind zu dulden.",
     "kind": "management",
     "source_refs": [
-      "a-mv-7f50625e4ea324a0c3"
+      "a-mv-7f50625e4ea324a0c3",
+      "a-mv-dgl-berichtigung-2024-6-6-3"
     ],
     "source_segments": [
       {
@@ -545202,7 +545372,6 @@
               "status": "decomposed",
               "mapping_status": "partial",
               "topic": "habitat_conservation",
-              "action": "maintain",
               "object": "permanent_grassland"
             }
           },
@@ -545216,6 +545385,9 @@
             },
             "source_refs": [
               "a-mv-7f50625e4ea324a0c3"
+            ],
+            "context_source_refs": [
+              "a-mv-dgl-berichtigung-2024-6-6-3"
             ]
           },
           "extraction": {
@@ -545346,7 +545518,8 @@
     "text": "6.7.1 Die Bewirtschaftung erfolgt durch Beweidung.",
     "kind": "management",
     "source_refs": [
-      "a-mv-3b3582b2009c6751b8"
+      "a-mv-3b3582b2009c6751b8",
+      "a-mv-dgl-berichtigung-2024-6-7-1"
     ],
     "source_segments": [
       {
@@ -545387,6 +545560,9 @@
             },
             "source_refs": [
               "a-mv-3b3582b2009c6751b8"
+            ],
+            "context_source_refs": [
+              "a-mv-dgl-berichtigung-2024-6-7-1"
             ]
           },
           "extraction": {
@@ -545426,7 +545602,8 @@
     "text": "6.7.2 Der späteste Auftriebstermin auf jeder zuwendungsfähigen Parzelle ist der 1. Juli eines je- den Jahres.",
     "kind": "management",
     "source_refs": [
-      "a-mv-f25b22d2cdd1b951ec"
+      "a-mv-f25b22d2cdd1b951ec",
+      "a-mv-dgl-berichtigung-2024-6-7-2"
     ],
     "source_segments": [
       {
@@ -545466,6 +545643,9 @@
             },
             "source_refs": [
               "a-mv-f25b22d2cdd1b951ec"
+            ],
+            "context_source_refs": [
+              "a-mv-dgl-berichtigung-2024-6-7-2"
             ]
           },
           "extraction": {
@@ -545507,7 +545687,8 @@
     "text": "6.7.3 Die Beweidungszeit ist mit Ausnahme der Regelung unter Nummer 6.7.5 nicht einge- schränkt, sodass eine Beweidung ganzjährig erfolgen kann.",
     "kind": "management",
     "source_refs": [
-      "a-mv-e721429e31506d1781"
+      "a-mv-e721429e31506d1781",
+      "a-mv-dgl-berichtigung-2024-6-7-3"
     ],
     "source_segments": [
       {
@@ -545548,6 +545729,9 @@
             },
             "source_refs": [
               "a-mv-e721429e31506d1781"
+            ],
+            "context_source_refs": [
+              "a-mv-dgl-berichtigung-2024-6-7-3"
             ]
           },
           "extraction": {
@@ -546324,7 +546508,6 @@
               "status": "decomposed",
               "mapping_status": "partial",
               "topic": "habitat_conservation",
-              "action": "maintain",
               "object": "permanent_grassland"
             }
           },
@@ -546363,7 +546546,6 @@
               "status": "decomposed",
               "mapping_status": "partial",
               "topic": "habitat_conservation",
-              "action": "maintain",
               "object": "permanent_grassland"
             }
           },
@@ -547605,7 +547787,6 @@
               "status": "decomposed",
               "mapping_status": "partial",
               "topic": "water_management",
-              "action": "maintain",
               "object": "permanent_grassland"
             }
           },
@@ -548951,8 +549132,20 @@
             ]
           },
           "condition": {
-            "op": "fact",
-            "fact_id": "fact-mv-dgl-abzuege-2026-organic"
+            "op": "all",
+            "args": [
+              {
+                "op": "fact",
+                "fact_id": "fact-mv-dgl-abzuege-2026-organic"
+              },
+              {
+                "op": "not",
+                "arg": {
+                  "op": "fact",
+                  "fact_id": "fact-mv-dgl-abzuege-2026-no-double-deduction-for-organic-deduction"
+                }
+              }
+            ]
           },
           "then": {
             "op": "all",
@@ -548982,8 +549175,20 @@
             ]
           },
           "condition": {
-            "op": "fact",
-            "fact_id": "fact-mv-dgl-abzuege-2026-protected"
+            "op": "all",
+            "args": [
+              {
+                "op": "fact",
+                "fact_id": "fact-mv-dgl-abzuege-2026-protected"
+              },
+              {
+                "op": "not",
+                "arg": {
+                  "op": "fact",
+                  "fact_id": "fact-mv-dgl-abzuege-2026-natura2000-for-protected-deduction"
+                }
+              }
+            ]
           },
           "then": {
             "op": "all",
@@ -549017,8 +549222,20 @@
             "fact_id": "fact-mv-dgl-abzuege-2026-protected-deduction"
           },
           "exception": {
-            "op": "fact",
-            "fact_id": "fact-mv-dgl-abzuege-2026-natura2000-for-protected-deduction"
+            "op": "any",
+            "args": [
+              {
+                "op": "not",
+                "arg": {
+                  "op": "fact",
+                  "fact_id": "fact-mv-dgl-abzuege-2026-protected"
+                }
+              },
+              {
+                "op": "fact",
+                "fact_id": "fact-mv-dgl-abzuege-2026-natura2000-for-protected-deduction"
+              }
+            ]
           }
         },
         {
@@ -549043,8 +549260,20 @@
             "fact_id": "fact-mv-dgl-abzuege-2026-organic-deduction"
           },
           "exception": {
-            "op": "fact",
-            "fact_id": "fact-mv-dgl-abzuege-2026-no-double-deduction-for-organic-deduction"
+            "op": "any",
+            "args": [
+              {
+                "op": "not",
+                "arg": {
+                  "op": "fact",
+                  "fact_id": "fact-mv-dgl-abzuege-2026-organic"
+                }
+              },
+              {
+                "op": "fact",
+                "fact_id": "fact-mv-dgl-abzuege-2026-no-double-deduction-for-organic-deduction"
+              }
+            ]
           }
         }
       ],
@@ -549059,10 +549288,10 @@
     },
     "review": {
       "status": "reviewed_structured",
-      "method": "source_review_mv_dgl_2026",
-      "reviewed_at": "2026-10-21",
+      "method": "independent_mv_dgl_source_review_2026_10_29",
+      "reviewed_at": "2026-10-29",
       "reviewer": "ChatGPT",
-      "reason": "Original-PDF mit tatsächlicher Geometrie gelesen; Geltungsbereich und Varianten getrennt. Keine menschliche oder behördliche Freigabe.",
+      "reason": "Nr. 5.3–5.5 auf physischen PDF-Seiten 5–6 erneut im Originaltext und Layout geprüft. Die auslösenden IF-Regeln berücksichtigen nun dieselben Ausnahmen wie die belegten UNLESS-Regeln: kein Schutzgebietsabzug innerhalb Natura 2000 und kein zusätzlicher Ökoabzug bei tatsächlich erfolgendem Schutzgebietsabzug. Individuelle Gebietseinstufung bleibt nachweispflichtig; keine menschliche oder behördliche Freigabe.",
       "input_sha256": "ad22f489c4fa4e2ec42a93ad18f8c1987c4dcdb4415f0c942f1db12c15228035"
     },
     "source_fidelity": {
@@ -549923,7 +550152,6 @@
               "status": "decomposed",
               "mapping_status": "partial",
               "topic": "habitat_conservation",
-              "action": "maintain",
               "object": "permanent_grassland"
             }
           },
@@ -549960,7 +550188,6 @@
               "status": "decomposed",
               "mapping_status": "partial",
               "topic": "habitat_conservation",
-              "action": "maintain",
               "object": "permanent_grassland"
             }
           },
@@ -550193,7 +550420,6 @@
               "status": "decomposed",
               "mapping_status": "partial",
               "topic": "commitment",
-              "action": "maintain",
               "object": "permanent_grassland"
             }
           },
@@ -550512,7 +550738,6 @@
               "status": "decomposed",
               "mapping_status": "partial",
               "topic": "legal_framework",
-              "action": "maintain",
               "object": "holding"
             }
           },
@@ -553576,7 +553801,11 @@
             "confidence": "high"
           },
           "exception_status": "unreviewed",
-          "value": "Bei Antrag Verpflichtung nach 6.3.12 wählen"
+          "value": "Bei Antrag Verpflichtung nach 6.3.12 wählen",
+          "scope": {
+            "area_basis": "land_use_parcel",
+            "applies_when": "Genau eine gewählte Grundlage bzw. Besatzvariante für dieselbe Verpflichtungsfläche im selben Verpflichtungsjahr; andere Parzellen können anders gebunden sein."
+          }
         },
         {
           "id": "fact-mv-dgl-salz-variante-antrag-2026-choice-6-3-14",
@@ -553608,7 +553837,11 @@
             "confidence": "high"
           },
           "exception_status": "unreviewed",
-          "value": "Bei Antrag Verpflichtung nach 6.3.14 wählen"
+          "value": "Bei Antrag Verpflichtung nach 6.3.14 wählen",
+          "scope": {
+            "area_basis": "land_use_parcel",
+            "applies_when": "Genau eine gewählte Grundlage bzw. Besatzvariante für dieselbe Verpflichtungsfläche im selben Verpflichtungsjahr; andere Parzellen können anders gebunden sein."
+          }
         },
         {
           "id": "fact-mv-dgl-salz-variante-antrag-2026-switch",
@@ -553621,7 +553854,6 @@
               "status": "decomposed",
               "mapping_status": "partial",
               "topic": "commitment",
-              "action": "maintain",
               "object": "permanent_grassland"
             }
           },
@@ -553706,6 +553938,37 @@
               "fact_id": "fact-mv-dgl-salz-variante-antrag-2026-choice-6-3-14"
             }
           ]
+        },
+        {
+          "id": "rule-mv-dgl-salz-variante-antrag-2026-stocking-choice-exclusive",
+          "kind": "require",
+          "status": "curated",
+          "evidence": {
+            "quote": "7.1.3 Mit dem Antrag auf Zuwendung nach Nummer 7.1.1 ist zu entscheiden, ob eine Verpflich- tung nach Nummer 6.3.12 oder nach Nummer 6.3.14 erfolgt. Die gewählte Variante kann jährlich gewechselt werden. Der Wechsel der Variante ist vor Beginn des nächsten Ver- pflichtungsjahres bei der zuständigen Bewilligungsbehörde anzuzeigen.",
+            "source_span": {
+              "start": 0,
+              "end": 331
+            },
+            "source_refs": [
+              "a-mv-59f06c935a59d15bd8"
+            ]
+          },
+          "body": {
+            "op": "not",
+            "arg": {
+              "op": "all",
+              "args": [
+                {
+                  "op": "fact",
+                  "fact_id": "fact-mv-dgl-salz-variante-antrag-2026-choice-6-3-12"
+                },
+                {
+                  "op": "fact",
+                  "fact_id": "fact-mv-dgl-salz-variante-antrag-2026-choice-6-3-14"
+                }
+              ]
+            }
+          }
         }
       ],
       "residual_spans": [
@@ -553875,14 +554138,42 @@
             "method": "source_review_mv_dgl_2026",
             "confidence": "high"
           },
-          "exception_status": "unreviewed",
+          "exception_status": "documented",
           "value": "08-31",
           "unit": "month_day",
           "conditional": true,
           "scope": {
             "applies_when": "Wiesenbrüterschutz mit gewählter Grundlage 6.3 nach 6.6.1 und vorbehaltlich zusätzlicher/abweichender Regelungen 6.6.2. Nachmahd gewählt.",
             "context_requirement_id": "req-mv-dgl-6-6-1-2026"
-          }
+          },
+          "exceptions": [
+            {
+              "id": "exception-fact-mv-dgl-6-6-inherits-6-3-1-2026-aftermow-start-agreed-deviation",
+              "label": "Der konkret geprüfte Nutzungstermin ist auf dieser Verpflichtungsfläche in einem betreuten Gebiet nach 6.6.2 a tatsächlich abweichend mit den Betreuern abgestimmt; nur dieser vereinbarte Termin gilt.",
+              "concept": {
+                "role": "action",
+                "id": "mow"
+              },
+              "qualifier": "Der konkret geprüfte Nutzungstermin ist auf dieser Verpflichtungsfläche in einem betreuten Gebiet nach 6.6.2 a tatsächlich abweichend mit den Betreuern abgestimmt; nur dieser vereinbarte Termin gilt.",
+              "applies_to": [
+                "aftermow-start"
+              ],
+              "conditional": true,
+              "condition_fact_ids": [
+                "fact-mv-dgl-6-6-inherits-6-3-1-2026-agreed-use-date-deviation"
+              ],
+              "evidence": {
+                "quote": "6.6.2 Zusätzlich und gegebenenfalls abweichend davon gelten folgende Zuwendungsbestim- mungen: a) die Nutzungstermine müssen in betreuten Gebieten mit den Betreuern abgestimmt werden, b) Maßnahmen zum Schutz von Gelegen sind zu dulden, inklusive des Ausmähens von Zäunen und c) die lokale Beregnung zur Schaffung von Nahrungshabitaten ist zu dulden.",
+                "source_span": {
+                  "start": 255,
+                  "end": 604
+                },
+                "source_refs": [
+                  "a-mv-5e070b7f53fc278e5e"
+                ]
+              }
+            }
+          ]
         },
         {
           "id": "fact-mv-dgl-6-6-inherits-6-3-1-2026-aftermow-end",
@@ -553914,7 +554205,7 @@
             "method": "source_review_mv_dgl_2026",
             "confidence": "high"
           },
-          "exception_status": "unreviewed",
+          "exception_status": "documented",
           "value": "03-14",
           "unit": "month_day",
           "scope": {
@@ -553922,7 +554213,35 @@
             "applies_when": "Wiesenbrüterschutz mit gewählter Grundlage 6.3 nach 6.6.1 und vorbehaltlich zusätzlicher/abweichender Regelungen 6.6.2. Nachmahd gewählt.",
             "context_requirement_id": "req-mv-dgl-6-6-1-2026"
           },
-          "conditional": true
+          "conditional": true,
+          "exceptions": [
+            {
+              "id": "exception-fact-mv-dgl-6-6-inherits-6-3-1-2026-aftermow-end-agreed-deviation",
+              "label": "Der konkret geprüfte Nutzungstermin ist auf dieser Verpflichtungsfläche in einem betreuten Gebiet nach 6.6.2 a tatsächlich abweichend mit den Betreuern abgestimmt; nur dieser vereinbarte Termin gilt.",
+              "concept": {
+                "role": "action",
+                "id": "mow"
+              },
+              "qualifier": "Der konkret geprüfte Nutzungstermin ist auf dieser Verpflichtungsfläche in einem betreuten Gebiet nach 6.6.2 a tatsächlich abweichend mit den Betreuern abgestimmt; nur dieser vereinbarte Termin gilt.",
+              "applies_to": [
+                "aftermow-end"
+              ],
+              "conditional": true,
+              "condition_fact_ids": [
+                "fact-mv-dgl-6-6-inherits-6-3-1-2026-agreed-use-date-deviation"
+              ],
+              "evidence": {
+                "quote": "6.6.2 Zusätzlich und gegebenenfalls abweichend davon gelten folgende Zuwendungsbestim- mungen: a) die Nutzungstermine müssen in betreuten Gebieten mit den Betreuern abgestimmt werden, b) Maßnahmen zum Schutz von Gelegen sind zu dulden, inklusive des Ausmähens von Zäunen und c) die lokale Beregnung zur Schaffung von Nahrungshabitaten ist zu dulden.",
+                "source_span": {
+                  "start": 255,
+                  "end": 604
+                },
+                "source_refs": [
+                  "a-mv-5e070b7f53fc278e5e"
+                ]
+              }
+            }
+          ]
         },
         {
           "id": "fact-mv-dgl-6-6-inherits-6-3-1-2026-inherited-branch",
@@ -553955,6 +554274,44 @@
           },
           "exception_status": "unreviewed",
           "value": "Wiesenbrüterschutz mit gewählter Grundlage 6.3 nach 6.6.1"
+        },
+        {
+          "id": "fact-mv-dgl-6-6-inherits-6-3-1-2026-agreed-use-date-deviation",
+          "kind": "category",
+          "subject": {
+            "id": "agreed-use-date-deviation",
+            "label": "Der konkret geprüfte Nutzungstermin ist auf dieser Verpflichtungsfläche in einem betreuten Gebiet nach 6.6.2 a tatsächlich abweichend mit den Betreuern abgestimmt; nur dieser vereinbarte Termin gilt.",
+            "normalized": {
+              "version": "2",
+              "status": "grouped",
+              "mapping_status": "partial",
+              "topic": "management_timing"
+            }
+          },
+          "operator": "eq",
+          "modality": "condition",
+          "evidence": {
+            "quote": "6.6.2 Zusätzlich und gegebenenfalls abweichend davon gelten folgende Zuwendungsbestim- mungen: a) die Nutzungstermine müssen in betreuten Gebieten mit den Betreuern abgestimmt werden, b) Maßnahmen zum Schutz von Gelegen sind zu dulden, inklusive des Ausmähens von Zäunen und c) die lokale Beregnung zur Schaffung von Nahrungshabitaten ist zu dulden.",
+            "source_span": {
+              "start": 255,
+              "end": 604
+            },
+            "source_refs": [
+              "a-mv-5e070b7f53fc278e5e"
+            ]
+          },
+          "extraction": {
+            "method": "source_review_mv_dgl_2026",
+            "confidence": "high"
+          },
+          "exception_status": "unreviewed",
+          "value": "Der konkret geprüfte Nutzungstermin ist auf dieser Verpflichtungsfläche in einem betreuten Gebiet nach 6.6.2 a tatsächlich abweichend mit den Betreuern abgestimmt; nur dieser vereinbarte Termin gilt.",
+          "conditional": true,
+          "scope": {
+            "area_basis": "land_use_parcel",
+            "applies_when": "Wiesenbrüterschutz mit gewählter Grundlage 6.3 nach 6.6.1; der konkret geprüfte Nutzungstermin ist tatsächlich abweichend abgestimmt.",
+            "context_requirement_id": "req-mv-dgl-6-6-2-2026"
+          }
         }
       ],
       "rules": [],
@@ -554336,7 +554693,6 @@
               "status": "decomposed",
               "mapping_status": "partial",
               "topic": "grassland_management",
-              "action": "maintain",
               "object": "permanent_grassland"
             }
           },
@@ -554401,7 +554757,8 @@
           "scope": {
             "applies_when": "Wiesenbrüterschutz mit gewählter Grundlage 6.3 nach 6.6.1 und vorbehaltlich zusätzlicher/abweichender Regelungen 6.6.2. ",
             "context_requirement_id": "req-mv-dgl-6-6-1-2026"
-          }
+          },
+          "predicate_role": "prohibited_window"
         },
         {
           "id": "fact-mv-dgl-6-6-inherits-6-3-4-2026-inherited-branch",
@@ -554642,7 +554999,6 @@
               "status": "decomposed",
               "mapping_status": "partial",
               "topic": "habitat_conservation",
-              "action": "maintain",
               "object": "permanent_grassland"
             }
           },
@@ -554903,7 +555259,7 @@
           "kind": "action",
           "subject": {
             "id": "continuous",
-            "label": "Vom 20. Juni bis 31. August durchgängig beweiden",
+            "label": "Durchgängige Beweidung im Zeitraum der gewählten Grundlage, vorbehaltlich konkret abweichender Nutzungstermine nach 6.6.2 a",
             "normalized": {
               "version": "2",
               "status": "decomposed",
@@ -554967,7 +555323,7 @@
             "method": "source_review_mv_dgl_2026",
             "confidence": "high"
           },
-          "exception_status": "unreviewed",
+          "exception_status": "documented",
           "value": "06-20",
           "unit": "month_day",
           "max_value": "08-31",
@@ -554975,7 +555331,35 @@
           "scope": {
             "applies_when": "Wiesenbrüterschutz mit gewählter Grundlage 6.3 nach 6.6.1 und vorbehaltlich zusätzlicher/abweichender Regelungen 6.6.2. ",
             "context_requirement_id": "req-mv-dgl-6-6-1-2026"
-          }
+          },
+          "exceptions": [
+            {
+              "id": "exception-fact-mv-dgl-6-6-inherits-6-3-8-2026-continuous-period-agreed-deviation",
+              "label": "Der konkret geprüfte Nutzungstermin ist auf dieser Verpflichtungsfläche in einem betreuten Gebiet nach 6.6.2 a tatsächlich abweichend mit den Betreuern abgestimmt; nur dieser vereinbarte Termin gilt.",
+              "concept": {
+                "role": "action",
+                "id": "graze"
+              },
+              "qualifier": "Der konkret geprüfte Nutzungstermin ist auf dieser Verpflichtungsfläche in einem betreuten Gebiet nach 6.6.2 a tatsächlich abweichend mit den Betreuern abgestimmt; nur dieser vereinbarte Termin gilt.",
+              "applies_to": [
+                "continuous-period"
+              ],
+              "conditional": true,
+              "condition_fact_ids": [
+                "fact-mv-dgl-6-6-inherits-6-3-8-2026-agreed-use-date-deviation"
+              ],
+              "evidence": {
+                "quote": "6.6.2 Zusätzlich und gegebenenfalls abweichend davon gelten folgende Zuwendungsbestim- mungen: a) die Nutzungstermine müssen in betreuten Gebieten mit den Betreuern abgestimmt werden, b) Maßnahmen zum Schutz von Gelegen sind zu dulden, inklusive des Ausmähens von Zäunen und c) die lokale Beregnung zur Schaffung von Nahrungshabitaten ist zu dulden.",
+                "source_span": {
+                  "start": 166,
+                  "end": 515
+                },
+                "source_refs": [
+                  "a-mv-5e070b7f53fc278e5e"
+                ]
+              }
+            }
+          ]
         },
         {
           "id": "fact-mv-dgl-6-6-inherits-6-3-8-2026-inherited-branch",
@@ -555008,6 +555392,44 @@
           },
           "exception_status": "unreviewed",
           "value": "Wiesenbrüterschutz mit gewählter Grundlage 6.3 nach 6.6.1"
+        },
+        {
+          "id": "fact-mv-dgl-6-6-inherits-6-3-8-2026-agreed-use-date-deviation",
+          "kind": "category",
+          "subject": {
+            "id": "agreed-use-date-deviation",
+            "label": "Der konkret geprüfte Nutzungstermin ist auf dieser Verpflichtungsfläche in einem betreuten Gebiet nach 6.6.2 a tatsächlich abweichend mit den Betreuern abgestimmt; nur dieser vereinbarte Termin gilt.",
+            "normalized": {
+              "version": "2",
+              "status": "grouped",
+              "mapping_status": "partial",
+              "topic": "management_timing"
+            }
+          },
+          "operator": "eq",
+          "modality": "condition",
+          "evidence": {
+            "quote": "6.6.2 Zusätzlich und gegebenenfalls abweichend davon gelten folgende Zuwendungsbestim- mungen: a) die Nutzungstermine müssen in betreuten Gebieten mit den Betreuern abgestimmt werden, b) Maßnahmen zum Schutz von Gelegen sind zu dulden, inklusive des Ausmähens von Zäunen und c) die lokale Beregnung zur Schaffung von Nahrungshabitaten ist zu dulden.",
+            "source_span": {
+              "start": 166,
+              "end": 515
+            },
+            "source_refs": [
+              "a-mv-5e070b7f53fc278e5e"
+            ]
+          },
+          "extraction": {
+            "method": "source_review_mv_dgl_2026",
+            "confidence": "high"
+          },
+          "exception_status": "unreviewed",
+          "value": "Der konkret geprüfte Nutzungstermin ist auf dieser Verpflichtungsfläche in einem betreuten Gebiet nach 6.6.2 a tatsächlich abweichend mit den Betreuern abgestimmt; nur dieser vereinbarte Termin gilt.",
+          "conditional": true,
+          "scope": {
+            "area_basis": "land_use_parcel",
+            "applies_when": "Wiesenbrüterschutz mit gewählter Grundlage 6.3 nach 6.6.1; der konkret geprüfte Nutzungstermin ist tatsächlich abweichend abgestimmt.",
+            "context_requirement_id": "req-mv-dgl-6-6-2-2026"
+          }
         }
       ],
       "rules": [],
@@ -555903,7 +556325,9 @@
           "conditional": true,
           "scope": {
             "applies_when": "Wiesenbrüterschutz mit gewählter Grundlage 6.3 nach 6.6.1 und vorbehaltlich zusätzlicher/abweichender Regelungen 6.6.2. Variante 6.3.12 und naturschutzfachlich genehmigte Ausnahme zur Mindestbesatzabsenkung.",
-            "context_requirement_id": "req-mv-dgl-6-6-1-2026"
+            "context_requirement_id": "req-mv-dgl-6-6-1-2026",
+            "area_basis": "land_use_parcel",
+            "time_basis": "20.06.–31.08.; Bezug nach 6.3.8, bei 6.6 vorbehaltlich konkret abgestimmter Nutzungstermine."
           }
         },
         {
@@ -555968,6 +556392,13 @@
               {
                 "op": "fact",
                 "fact_id": "fact-mv-dgl-6-6-inherits-6-3-12-2026-selected"
+              },
+              {
+                "op": "not",
+                "arg": {
+                  "op": "fact",
+                  "fact_id": "fact-mv-dgl-6-6-inherits-6-3-12-2026-lower-approved-for-minimum"
+                }
               }
             ]
           },
@@ -556011,6 +556442,13 @@
                 "arg": {
                   "op": "fact",
                   "fact_id": "fact-mv-dgl-6-6-inherits-6-3-12-2026-inherited-branch"
+                }
+              },
+              {
+                "op": "not",
+                "arg": {
+                  "op": "fact",
+                  "fact_id": "fact-mv-dgl-6-6-inherits-6-3-12-2026-selected"
                 }
               },
               {
@@ -556321,7 +556759,7 @@
           "kind": "action",
           "subject": {
             "id": "additional-mow",
-            "label": "Bei gewählter Besatzalternative zusätzliche Mahd ab 1. September",
+            "label": "Zusätzliche Mahd bei gewählter Besatzalternative; Nutzungstermin nach Grundlage oder tatsächlich abweichender Abstimmung nach 6.6.2 a",
             "normalized": {
               "version": "2",
               "status": "decomposed",
@@ -556388,14 +556826,42 @@
             "method": "source_review_mv_dgl_2026",
             "confidence": "high"
           },
-          "exception_status": "unreviewed",
+          "exception_status": "documented",
           "value": "09-01",
           "unit": "month_day",
           "conditional": true,
           "scope": {
             "applies_when": "Wiesenbrüterschutz mit gewählter Grundlage 6.3 nach 6.6.1 und vorbehaltlich zusätzlicher/abweichender Regelungen 6.6.2. Gewählte Variante 6.3.14.",
             "context_requirement_id": "req-mv-dgl-6-6-1-2026"
-          }
+          },
+          "exceptions": [
+            {
+              "id": "exception-fact-mv-dgl-6-6-inherits-6-3-14-2026-mow-date-agreed-deviation",
+              "label": "Der konkret geprüfte Nutzungstermin ist auf dieser Verpflichtungsfläche in einem betreuten Gebiet nach 6.6.2 a tatsächlich abweichend mit den Betreuern abgestimmt; nur dieser vereinbarte Termin gilt.",
+              "concept": {
+                "role": "action",
+                "id": "mow"
+              },
+              "qualifier": "Der konkret geprüfte Nutzungstermin ist auf dieser Verpflichtungsfläche in einem betreuten Gebiet nach 6.6.2 a tatsächlich abweichend mit den Betreuern abgestimmt; nur dieser vereinbarte Termin gilt.",
+              "applies_to": [
+                "mow-date"
+              ],
+              "conditional": true,
+              "condition_fact_ids": [
+                "fact-mv-dgl-6-6-inherits-6-3-14-2026-agreed-use-date-deviation"
+              ],
+              "evidence": {
+                "quote": "6.6.2 Zusätzlich und gegebenenfalls abweichend davon gelten folgende Zuwendungsbestim- mungen: a) die Nutzungstermine müssen in betreuten Gebieten mit den Betreuern abgestimmt werden, b) Maßnahmen zum Schutz von Gelegen sind zu dulden, inklusive des Ausmähens von Zäunen und c) die lokale Beregnung zur Schaffung von Nahrungshabitaten ist zu dulden.",
+                "source_span": {
+                  "start": 753,
+                  "end": 1102
+                },
+                "source_refs": [
+                  "a-mv-5e070b7f53fc278e5e"
+                ]
+              }
+            }
+          ]
         },
         {
           "id": "fact-mv-dgl-6-6-inherits-6-3-14-2026-remove-days",
@@ -556474,6 +556940,44 @@
           },
           "exception_status": "unreviewed",
           "value": "Wiesenbrüterschutz mit gewählter Grundlage 6.3 nach 6.6.1"
+        },
+        {
+          "id": "fact-mv-dgl-6-6-inherits-6-3-14-2026-agreed-use-date-deviation",
+          "kind": "category",
+          "subject": {
+            "id": "agreed-use-date-deviation",
+            "label": "Der konkret geprüfte Nutzungstermin ist auf dieser Verpflichtungsfläche in einem betreuten Gebiet nach 6.6.2 a tatsächlich abweichend mit den Betreuern abgestimmt; nur dieser vereinbarte Termin gilt.",
+            "normalized": {
+              "version": "2",
+              "status": "grouped",
+              "mapping_status": "partial",
+              "topic": "management_timing"
+            }
+          },
+          "operator": "eq",
+          "modality": "condition",
+          "evidence": {
+            "quote": "6.6.2 Zusätzlich und gegebenenfalls abweichend davon gelten folgende Zuwendungsbestim- mungen: a) die Nutzungstermine müssen in betreuten Gebieten mit den Betreuern abgestimmt werden, b) Maßnahmen zum Schutz von Gelegen sind zu dulden, inklusive des Ausmähens von Zäunen und c) die lokale Beregnung zur Schaffung von Nahrungshabitaten ist zu dulden.",
+            "source_span": {
+              "start": 753,
+              "end": 1102
+            },
+            "source_refs": [
+              "a-mv-5e070b7f53fc278e5e"
+            ]
+          },
+          "extraction": {
+            "method": "source_review_mv_dgl_2026",
+            "confidence": "high"
+          },
+          "exception_status": "unreviewed",
+          "value": "Der konkret geprüfte Nutzungstermin ist auf dieser Verpflichtungsfläche in einem betreuten Gebiet nach 6.6.2 a tatsächlich abweichend mit den Betreuern abgestimmt; nur dieser vereinbarte Termin gilt.",
+          "conditional": true,
+          "scope": {
+            "area_basis": "land_use_parcel",
+            "applies_when": "Wiesenbrüterschutz mit gewählter Grundlage 6.3 nach 6.6.1; der konkret geprüfte Nutzungstermin ist tatsächlich abweichend abgestimmt.",
+            "context_requirement_id": "req-mv-dgl-6-6-2-2026"
+          }
         }
       ],
       "rules": [
@@ -556520,8 +557024,17 @@
                 "fact_id": "fact-mv-dgl-6-6-inherits-6-3-14-2026-additional-mow"
               },
               {
-                "op": "fact",
-                "fact_id": "fact-mv-dgl-6-6-inherits-6-3-14-2026-mow-date"
+                "op": "any",
+                "args": [
+                  {
+                    "op": "fact",
+                    "fact_id": "fact-mv-dgl-6-6-inherits-6-3-14-2026-mow-date"
+                  },
+                  {
+                    "op": "fact",
+                    "fact_id": "fact-mv-dgl-6-6-inherits-6-3-14-2026-agreed-use-date-deviation"
+                  }
+                ]
               },
               {
                 "op": "fact",
@@ -556902,6 +557415,35 @@
                   "a-mv-923917bd3bb0b6ec48"
                 ]
               }
+            },
+            {
+              "id": "exception-fact-mv-dgl-6-6-inherits-6-5-2-2026-mow-start-agreed-deviation",
+              "label": "Der konkret geprüfte Nutzungstermin ist auf dieser Verpflichtungsfläche in einem betreuten Gebiet nach 6.6.2 a tatsächlich abweichend mit den Betreuern abgestimmt; nur dieser vereinbarte Termin gilt.",
+              "concept": {
+                "role": "action",
+                "id": "mow"
+              },
+              "qualifier": "Der konkret geprüfte Nutzungstermin ist auf dieser Verpflichtungsfläche in einem betreuten Gebiet nach 6.6.2 a tatsächlich abweichend mit den Betreuern abgestimmt; nur dieser vereinbarte Termin gilt.",
+              "applies_to": [
+                "mow-start"
+              ],
+              "conditional": true,
+              "condition_fact_ids": [
+                "fact-mv-dgl-6-6-inherits-6-5-2-2026-agreed-use-date-deviation"
+              ],
+              "evidence": {
+                "quote": "6.6.2 Zusätzlich und gegebenenfalls abweichend davon gelten folgende Zuwendungsbestim- mungen: a) die Nutzungstermine müssen in betreuten Gebieten mit den Betreuern abgestimmt werden, b) Maßnahmen zum Schutz von Gelegen sind zu dulden, inklusive des Ausmähens von Zäunen und c) die lokale Beregnung zur Schaffung von Nahrungshabitaten ist zu dulden.",
+                "source_span": {
+                  "start": 588,
+                  "end": 937
+                },
+                "source_refs": [
+                  "a-mv-5e070b7f53fc278e5e"
+                ]
+              },
+              "rule_ids": [
+                "rule-mv-dgl-6-6-inherits-6-5-2-2026-fence-clear-for-mow-start"
+              ]
             }
           ]
         },
@@ -556989,7 +557531,7 @@
                 "fact-mv-dgl-6-6-inherits-6-5-2-2026-later-approved-for-first-mow-end"
               ],
               "rule_ids": [
-                "rule-mv-dgl-6-6-inherits-6-5-2-2026-later-approved-for-first-mow-end"
+                "rule-mv-dgl-6-6-inherits-6-5-2-2026-fence-clear-for-first-mow-end"
               ],
               "evidence": {
                 "quote": "6.5.2 Bei Mähnutzung ist der früheste Mahdtermin der 15. Juni, der späteste Termin für eine erste Mahd ist der 31. August. Diese Mahdtermine gelten nicht für das Freimähen von Zäunen für den Schutz von Gelegen von Wiesenbrütern und Herdenschutzzäunen. Soweit aus naturschutzfachlichen Gründen die erste Mahd erst nach dem 31. August durchge- führt werden soll, so kann dies nach Abstimmung mit der zuständigen Fachbehörde für Naturschutz durch die Zuwendungsempfänger bei der Bewilligungsbehörde beantragt werden.",
@@ -557001,6 +557543,35 @@
                   "a-mv-923917bd3bb0b6ec48"
                 ]
               }
+            },
+            {
+              "id": "exception-fact-mv-dgl-6-6-inherits-6-5-2-2026-first-mow-end-agreed-deviation",
+              "label": "Der konkret geprüfte Nutzungstermin ist auf dieser Verpflichtungsfläche in einem betreuten Gebiet nach 6.6.2 a tatsächlich abweichend mit den Betreuern abgestimmt; nur dieser vereinbarte Termin gilt.",
+              "concept": {
+                "role": "action",
+                "id": "mow"
+              },
+              "qualifier": "Der konkret geprüfte Nutzungstermin ist auf dieser Verpflichtungsfläche in einem betreuten Gebiet nach 6.6.2 a tatsächlich abweichend mit den Betreuern abgestimmt; nur dieser vereinbarte Termin gilt.",
+              "applies_to": [
+                "first-mow-end"
+              ],
+              "conditional": true,
+              "condition_fact_ids": [
+                "fact-mv-dgl-6-6-inherits-6-5-2-2026-agreed-use-date-deviation"
+              ],
+              "evidence": {
+                "quote": "6.6.2 Zusätzlich und gegebenenfalls abweichend davon gelten folgende Zuwendungsbestim- mungen: a) die Nutzungstermine müssen in betreuten Gebieten mit den Betreuern abgestimmt werden, b) Maßnahmen zum Schutz von Gelegen sind zu dulden, inklusive des Ausmähens von Zäunen und c) die lokale Beregnung zur Schaffung von Nahrungshabitaten ist zu dulden.",
+                "source_span": {
+                  "start": 588,
+                  "end": 937
+                },
+                "source_refs": [
+                  "a-mv-5e070b7f53fc278e5e"
+                ]
+              },
+              "rule_ids": [
+                "rule-mv-dgl-6-6-inherits-6-5-2-2026-fence-clear-for-first-mow-end"
+              ]
             }
           ]
         },
@@ -557146,6 +557717,81 @@
           },
           "exception_status": "unreviewed",
           "value": "Wiesenbrüterschutz mit gewählter Grundlage 6.5 nach 6.6.1"
+        },
+        {
+          "id": "fact-mv-dgl-6-6-inherits-6-5-2-2026-mowing-use",
+          "kind": "category",
+          "subject": {
+            "id": "mowing-use",
+            "label": "Mähnutzung der betroffenen Verpflichtungsfläche; reine Weidenutzung liegt nicht vor.",
+            "normalized": {
+              "version": "2",
+              "status": "grouped",
+              "mapping_status": "partial",
+              "topic": "mowing"
+            }
+          },
+          "operator": "eq",
+          "modality": "condition",
+          "evidence": {
+            "quote": "6.5.2 Bei Mähnutzung ist der früheste Mahdtermin der 15. Juni, der späteste Termin für eine erste Mahd ist der 31. August.",
+            "source_span": {
+              "start": 0,
+              "end": 122
+            },
+            "source_refs": [
+              "a-mv-923917bd3bb0b6ec48"
+            ]
+          },
+          "extraction": {
+            "method": "source_review_mv_dgl_2026",
+            "confidence": "high"
+          },
+          "exception_status": "unreviewed",
+          "value": "Mähnutzung der betroffenen Verpflichtungsfläche; reine Weidenutzung liegt nicht vor.",
+          "scope": {
+            "area_basis": "land_use_parcel",
+            "applies_when": "Wiesenbrüterschutz mit gewählter Grundlage 6.5 nach 6.6.1."
+          },
+          "conditional": true
+        },
+        {
+          "id": "fact-mv-dgl-6-6-inherits-6-5-2-2026-agreed-use-date-deviation",
+          "kind": "category",
+          "subject": {
+            "id": "agreed-use-date-deviation",
+            "label": "Der konkret geprüfte Nutzungstermin ist auf dieser Verpflichtungsfläche in einem betreuten Gebiet nach 6.6.2 a tatsächlich abweichend mit den Betreuern abgestimmt; nur dieser vereinbarte Termin gilt.",
+            "normalized": {
+              "version": "2",
+              "status": "grouped",
+              "mapping_status": "partial",
+              "topic": "management_timing"
+            }
+          },
+          "operator": "eq",
+          "modality": "condition",
+          "evidence": {
+            "quote": "6.6.2 Zusätzlich und gegebenenfalls abweichend davon gelten folgende Zuwendungsbestim- mungen: a) die Nutzungstermine müssen in betreuten Gebieten mit den Betreuern abgestimmt werden, b) Maßnahmen zum Schutz von Gelegen sind zu dulden, inklusive des Ausmähens von Zäunen und c) die lokale Beregnung zur Schaffung von Nahrungshabitaten ist zu dulden.",
+            "source_span": {
+              "start": 588,
+              "end": 937
+            },
+            "source_refs": [
+              "a-mv-5e070b7f53fc278e5e"
+            ]
+          },
+          "extraction": {
+            "method": "source_review_mv_dgl_2026",
+            "confidence": "high"
+          },
+          "exception_status": "unreviewed",
+          "value": "Der konkret geprüfte Nutzungstermin ist auf dieser Verpflichtungsfläche in einem betreuten Gebiet nach 6.6.2 a tatsächlich abweichend mit den Betreuern abgestimmt; nur dieser vereinbarte Termin gilt.",
+          "conditional": true,
+          "scope": {
+            "area_basis": "land_use_parcel",
+            "applies_when": "Wiesenbrüterschutz mit gewählter Grundlage 6.5 nach 6.6.1; der konkret geprüfte Nutzungstermin ist tatsächlich abweichend abgestimmt.",
+            "context_requirement_id": "req-mv-dgl-6-6-2-2026"
+          }
         }
       ],
       "rules": [
@@ -557173,15 +557819,36 @@
             "op": "any",
             "args": [
               {
-                "op": "not",
-                "arg": {
-                  "op": "fact",
-                  "fact_id": "fact-mv-dgl-6-6-inherits-6-5-2-2026-inherited-branch"
-                }
+                "op": "any",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "fact",
+                      "fact_id": "fact-mv-dgl-6-6-inherits-6-5-2-2026-mowing-use"
+                    }
+                  },
+                  {
+                    "op": "any",
+                    "args": [
+                      {
+                        "op": "not",
+                        "arg": {
+                          "op": "fact",
+                          "fact_id": "fact-mv-dgl-6-6-inherits-6-5-2-2026-inherited-branch"
+                        }
+                      },
+                      {
+                        "op": "fact",
+                        "fact_id": "fact-mv-dgl-6-6-inherits-6-5-2-2026-fence-clear-for-mow-start"
+                      }
+                    ]
+                  }
+                ]
               },
               {
                 "op": "fact",
-                "fact_id": "fact-mv-dgl-6-6-inherits-6-5-2-2026-fence-clear-for-mow-start"
+                "fact_id": "fact-mv-dgl-6-6-inherits-6-5-2-2026-agreed-use-date-deviation"
               }
             ]
           }
@@ -557210,52 +557877,35 @@
             "op": "any",
             "args": [
               {
-                "op": "not",
-                "arg": {
-                  "op": "fact",
-                  "fact_id": "fact-mv-dgl-6-6-inherits-6-5-2-2026-inherited-branch"
-                }
+                "op": "any",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "fact",
+                      "fact_id": "fact-mv-dgl-6-6-inherits-6-5-2-2026-inherited-branch"
+                    }
+                  },
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "fact",
+                      "fact_id": "fact-mv-dgl-6-6-inherits-6-5-2-2026-mowing-use"
+                    }
+                  },
+                  {
+                    "op": "fact",
+                    "fact_id": "fact-mv-dgl-6-6-inherits-6-5-2-2026-fence-clear-for-first-mow-end"
+                  },
+                  {
+                    "op": "fact",
+                    "fact_id": "fact-mv-dgl-6-6-inherits-6-5-2-2026-later-approved-for-first-mow-end"
+                  }
+                ]
               },
               {
                 "op": "fact",
-                "fact_id": "fact-mv-dgl-6-6-inherits-6-5-2-2026-fence-clear-for-first-mow-end"
-              }
-            ]
-          }
-        },
-        {
-          "id": "rule-mv-dgl-6-6-inherits-6-5-2-2026-later-approved-for-first-mow-end",
-          "kind": "unless",
-          "status": "curated",
-          "evidence": {
-            "quote": "6.5.2 Bei Mähnutzung ist der früheste Mahdtermin der 15. Juni, der späteste Termin für eine erste Mahd ist der 31. August. Diese Mahdtermine gelten nicht für das Freimähen von Zäunen für den Schutz von Gelegen von Wiesenbrütern und Herdenschutzzäunen. Soweit aus naturschutzfachlichen Gründen die erste Mahd erst nach dem 31. August durchge- führt werden soll, so kann dies nach Abstimmung mit der zuständigen Fachbehörde für Naturschutz durch die Zuwendungsempfänger bei der Bewilligungsbehörde beantragt werden.\n6.6.1 Es gelten die Zuwendungsbestimmungen nach den Nummern 6.3 oder 6.5.\n6.6.2 Zusätzlich und gegebenenfalls abweichend davon gelten folgende Zuwendungsbestim- mungen: a) die Nutzungstermine müssen in betreuten Gebieten mit den Betreuern abgestimmt werden, b) Maßnahmen zum Schutz von Gelegen sind zu dulden, inklusive des Ausmähens von Zäunen und c) die lokale Beregnung zur Schaffung von Nahrungshabitaten ist zu dulden.",
-            "source_span": {
-              "start": 0,
-              "end": 937
-            },
-            "source_refs": [
-              "a-mv-923917bd3bb0b6ec48",
-              "a-mv-7317a229a1e21731ee",
-              "a-mv-5e070b7f53fc278e5e"
-            ]
-          },
-          "body": {
-            "op": "fact",
-            "fact_id": "fact-mv-dgl-6-6-inherits-6-5-2-2026-first-mow-end"
-          },
-          "exception": {
-            "op": "any",
-            "args": [
-              {
-                "op": "not",
-                "arg": {
-                  "op": "fact",
-                  "fact_id": "fact-mv-dgl-6-6-inherits-6-5-2-2026-inherited-branch"
-                }
-              },
-              {
-                "op": "fact",
-                "fact_id": "fact-mv-dgl-6-6-inherits-6-5-2-2026-later-approved-for-first-mow-end"
+                "fact_id": "fact-mv-dgl-6-6-inherits-6-5-2-2026-agreed-use-date-deviation"
               }
             ]
           }
@@ -557675,14 +558325,42 @@
             "method": "source_review_mv_dgl_2026",
             "confidence": "high"
           },
-          "exception_status": "unreviewed",
+          "exception_status": "documented",
           "value": "07-15",
           "unit": "month_day",
           "conditional": true,
           "scope": {
             "applies_when": "Wiesenbrüterschutz mit gewählter Grundlage 6.5 nach 6.6.1 und vorbehaltlich zusätzlicher/abweichender Regelungen 6.6.2. Nachmahd nach Beweidung.",
             "context_requirement_id": "req-mv-dgl-6-6-1-2026"
-          }
+          },
+          "exceptions": [
+            {
+              "id": "exception-fact-mv-dgl-6-6-inherits-6-5-4-2026-strict-start-agreed-deviation",
+              "label": "Der konkret geprüfte Nutzungstermin ist auf dieser Verpflichtungsfläche in einem betreuten Gebiet nach 6.6.2 a tatsächlich abweichend mit den Betreuern abgestimmt; nur dieser vereinbarte Termin gilt.",
+              "concept": {
+                "role": "action",
+                "id": "mow"
+              },
+              "qualifier": "Der konkret geprüfte Nutzungstermin ist auf dieser Verpflichtungsfläche in einem betreuten Gebiet nach 6.6.2 a tatsächlich abweichend mit den Betreuern abgestimmt; nur dieser vereinbarte Termin gilt.",
+              "applies_to": [
+                "strict-start"
+              ],
+              "conditional": true,
+              "condition_fact_ids": [
+                "fact-mv-dgl-6-6-inherits-6-5-4-2026-agreed-use-date-deviation"
+              ],
+              "evidence": {
+                "quote": "6.6.2 Zusätzlich und gegebenenfalls abweichend davon gelten folgende Zuwendungsbestim- mungen: a) die Nutzungstermine müssen in betreuten Gebieten mit den Betreuern abgestimmt werden, b) Maßnahmen zum Schutz von Gelegen sind zu dulden, inklusive des Ausmähens von Zäunen und c) die lokale Beregnung zur Schaffung von Nahrungshabitaten ist zu dulden.",
+                "source_span": {
+                  "start": 185,
+                  "end": 534
+                },
+                "source_refs": [
+                  "a-mv-5e070b7f53fc278e5e"
+                ]
+              }
+            }
+          ]
         },
         {
           "id": "fact-mv-dgl-6-6-inherits-6-5-4-2026-end",
@@ -557714,7 +558392,7 @@
             "method": "source_review_mv_dgl_2026",
             "confidence": "high"
           },
-          "exception_status": "unreviewed",
+          "exception_status": "documented",
           "value": "03-14",
           "unit": "month_day",
           "scope": {
@@ -557722,7 +558400,35 @@
             "applies_when": "Wiesenbrüterschutz mit gewählter Grundlage 6.5 nach 6.6.1 und vorbehaltlich zusätzlicher/abweichender Regelungen 6.6.2. Nachmahd nach Beweidung.",
             "context_requirement_id": "req-mv-dgl-6-6-1-2026"
           },
-          "conditional": true
+          "conditional": true,
+          "exceptions": [
+            {
+              "id": "exception-fact-mv-dgl-6-6-inherits-6-5-4-2026-end-agreed-deviation",
+              "label": "Der konkret geprüfte Nutzungstermin ist auf dieser Verpflichtungsfläche in einem betreuten Gebiet nach 6.6.2 a tatsächlich abweichend mit den Betreuern abgestimmt; nur dieser vereinbarte Termin gilt.",
+              "concept": {
+                "role": "action",
+                "id": "mow"
+              },
+              "qualifier": "Der konkret geprüfte Nutzungstermin ist auf dieser Verpflichtungsfläche in einem betreuten Gebiet nach 6.6.2 a tatsächlich abweichend mit den Betreuern abgestimmt; nur dieser vereinbarte Termin gilt.",
+              "applies_to": [
+                "end"
+              ],
+              "conditional": true,
+              "condition_fact_ids": [
+                "fact-mv-dgl-6-6-inherits-6-5-4-2026-agreed-use-date-deviation"
+              ],
+              "evidence": {
+                "quote": "6.6.2 Zusätzlich und gegebenenfalls abweichend davon gelten folgende Zuwendungsbestim- mungen: a) die Nutzungstermine müssen in betreuten Gebieten mit den Betreuern abgestimmt werden, b) Maßnahmen zum Schutz von Gelegen sind zu dulden, inklusive des Ausmähens von Zäunen und c) die lokale Beregnung zur Schaffung von Nahrungshabitaten ist zu dulden.",
+                "source_span": {
+                  "start": 185,
+                  "end": 534
+                },
+                "source_refs": [
+                  "a-mv-5e070b7f53fc278e5e"
+                ]
+              }
+            }
+          ]
         },
         {
           "id": "fact-mv-dgl-6-6-inherits-6-5-4-2026-inherited-branch",
@@ -557755,6 +558461,44 @@
           },
           "exception_status": "unreviewed",
           "value": "Wiesenbrüterschutz mit gewählter Grundlage 6.5 nach 6.6.1"
+        },
+        {
+          "id": "fact-mv-dgl-6-6-inherits-6-5-4-2026-agreed-use-date-deviation",
+          "kind": "category",
+          "subject": {
+            "id": "agreed-use-date-deviation",
+            "label": "Der konkret geprüfte Nutzungstermin ist auf dieser Verpflichtungsfläche in einem betreuten Gebiet nach 6.6.2 a tatsächlich abweichend mit den Betreuern abgestimmt; nur dieser vereinbarte Termin gilt.",
+            "normalized": {
+              "version": "2",
+              "status": "grouped",
+              "mapping_status": "partial",
+              "topic": "management_timing"
+            }
+          },
+          "operator": "eq",
+          "modality": "condition",
+          "evidence": {
+            "quote": "6.6.2 Zusätzlich und gegebenenfalls abweichend davon gelten folgende Zuwendungsbestim- mungen: a) die Nutzungstermine müssen in betreuten Gebieten mit den Betreuern abgestimmt werden, b) Maßnahmen zum Schutz von Gelegen sind zu dulden, inklusive des Ausmähens von Zäunen und c) die lokale Beregnung zur Schaffung von Nahrungshabitaten ist zu dulden.",
+            "source_span": {
+              "start": 185,
+              "end": 534
+            },
+            "source_refs": [
+              "a-mv-5e070b7f53fc278e5e"
+            ]
+          },
+          "extraction": {
+            "method": "source_review_mv_dgl_2026",
+            "confidence": "high"
+          },
+          "exception_status": "unreviewed",
+          "value": "Der konkret geprüfte Nutzungstermin ist auf dieser Verpflichtungsfläche in einem betreuten Gebiet nach 6.6.2 a tatsächlich abweichend mit den Betreuern abgestimmt; nur dieser vereinbarte Termin gilt.",
+          "conditional": true,
+          "scope": {
+            "area_basis": "land_use_parcel",
+            "applies_when": "Wiesenbrüterschutz mit gewählter Grundlage 6.5 nach 6.6.1; der konkret geprüfte Nutzungstermin ist tatsächlich abweichend abgestimmt.",
+            "context_requirement_id": "req-mv-dgl-6-6-2-2026"
+          }
         }
       ],
       "rules": [],
@@ -557830,7 +558574,6 @@
               "status": "decomposed",
               "mapping_status": "partial",
               "topic": "mowing",
-              "action": "mow",
               "property": "share"
             }
           },
@@ -558073,7 +558816,6 @@
               "status": "decomposed",
               "mapping_status": "partial",
               "topic": "machinery",
-              "action": "maintain",
               "object": "machine"
             }
           },
@@ -558182,7 +558924,8 @@
             "applies_when": "Wiesenbrüterschutz mit gewählter Grundlage 6.5 nach 6.6.1 und vorbehaltlich zusätzlicher/abweichender Regelungen 6.6.2. ",
             "context_requirement_id": "req-mv-dgl-6-6-1-2026"
           },
-          "conditional": true
+          "conditional": true,
+          "predicate_role": "prohibited_window"
         },
         {
           "id": "fact-mv-dgl-6-6-inherits-6-5-6-2026-inherited-branch",
@@ -558636,7 +559379,6 @@
               "status": "decomposed",
               "mapping_status": "partial",
               "topic": "water_management",
-              "action": "maintain",
               "object": "permanent_grassland"
             }
           },
@@ -558925,8 +559667,9 @@
           "value": "Bei Antrag Verpflichtung nach 6.3.12 wählen",
           "conditional": true,
           "scope": {
-            "applies_when": "Wiesenbrüterschutz mit gewählter Grundlage 6.3 nach 6.6.1 und vorbehaltlich zusätzlicher/abweichender Regelungen 6.6.2. ",
-            "context_requirement_id": "req-mv-dgl-6-6-1-2026"
+            "applies_when": "Wiesenbrüterschutz mit gewählter Grundlage 6.3 nach 6.6.1 und vorbehaltlich zusätzlicher/abweichender Regelungen 6.6.2.  Genau eine gewählte Grundlage bzw. Besatzvariante für dieselbe Verpflichtungsfläche im selben Verpflichtungsjahr; andere Parzellen können anders gebunden sein.",
+            "context_requirement_id": "req-mv-dgl-6-6-1-2026",
+            "area_basis": "land_use_parcel"
           }
         },
         {
@@ -558962,8 +559705,9 @@
           "value": "Bei Antrag Verpflichtung nach 6.3.14 wählen",
           "conditional": true,
           "scope": {
-            "applies_when": "Wiesenbrüterschutz mit gewählter Grundlage 6.3 nach 6.6.1 und vorbehaltlich zusätzlicher/abweichender Regelungen 6.6.2. ",
-            "context_requirement_id": "req-mv-dgl-6-6-1-2026"
+            "applies_when": "Wiesenbrüterschutz mit gewählter Grundlage 6.3 nach 6.6.1 und vorbehaltlich zusätzlicher/abweichender Regelungen 6.6.2.  Genau eine gewählte Grundlage bzw. Besatzvariante für dieselbe Verpflichtungsfläche im selben Verpflichtungsjahr; andere Parzellen können anders gebunden sein.",
+            "context_requirement_id": "req-mv-dgl-6-6-1-2026",
+            "area_basis": "land_use_parcel"
           }
         },
         {
@@ -558977,7 +559721,6 @@
               "status": "decomposed",
               "mapping_status": "partial",
               "topic": "commitment",
-              "action": "maintain",
               "object": "permanent_grassland"
             }
           },
@@ -559108,6 +559851,43 @@
                 "fact_id": "fact-mv-dgl-6-6-inherits-salz-variante-antrag-2026-choice-6-3-14"
               }
             ]
+          }
+        },
+        {
+          "id": "rule-mv-dgl-6-6-inherits-salz-variante-antrag-2026-stocking-choice-exclusive",
+          "kind": "if",
+          "status": "curated",
+          "evidence": {
+            "quote": "7.1.3 Mit dem Antrag auf Zuwendung nach Nummer 7.1.1 ist zu entscheiden, ob eine Verpflich- tung nach Nummer 6.3.12 oder nach Nummer 6.3.14 erfolgt. Die gewählte Variante kann jährlich gewechselt werden. Der Wechsel der Variante ist vor Beginn des nächsten Ver- pflichtungsjahres bei der zuständigen Bewilligungsbehörde anzuzeigen.\n6.6.1 Es gelten die Zuwendungsbestimmungen nach den Nummern 6.3 oder 6.5.\n6.6.2 Zusätzlich und gegebenenfalls abweichend davon gelten folgende Zuwendungsbestim- mungen: a) die Nutzungstermine müssen in betreuten Gebieten mit den Betreuern abgestimmt werden, b) Maßnahmen zum Schutz von Gelegen sind zu dulden, inklusive des Ausmähens von Zäunen und c) die lokale Beregnung zur Schaffung von Nahrungshabitaten ist zu dulden.",
+            "source_span": {
+              "start": 0,
+              "end": 755
+            },
+            "source_refs": [
+              "a-mv-59f06c935a59d15bd8",
+              "a-mv-7317a229a1e21731ee",
+              "a-mv-5e070b7f53fc278e5e"
+            ]
+          },
+          "condition": {
+            "op": "fact",
+            "fact_id": "fact-mv-dgl-6-6-inherits-salz-variante-antrag-2026-inherited-branch"
+          },
+          "then": {
+            "op": "not",
+            "arg": {
+              "op": "all",
+              "args": [
+                {
+                  "op": "fact",
+                  "fact_id": "fact-mv-dgl-6-6-inherits-salz-variante-antrag-2026-choice-6-3-12"
+                },
+                {
+                  "op": "fact",
+                  "fact_id": "fact-mv-dgl-6-6-inherits-salz-variante-antrag-2026-choice-6-3-14"
+                }
+              ]
+            }
           }
         }
       ],
