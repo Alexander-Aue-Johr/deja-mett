@@ -2,6 +2,8 @@
 
 Recherchestand: 21. Oktober 2026. Datenedition: amtliche Kurzinfos vom 11. März 2026, die am Recherchetag dazu verlinkten Richtlinien und der MEKUN-Antragshinweis vom 28. März 2026. Die Quelle wird in jedem Datensatz mit ihrem eigenen Fassungsdatum geführt.
 
+Die [unabhängige Originalprüfung vom 30. Oktober 2026](SCHLESWIG_HOLSTEIN_VNS_UNABHAENGIGE_PRUEFUNG_2026-10-30.md) dokumentiert gezielte Korrekturen an drei Weidezeit-Ausnahmezweigen, sieben Mahdklassifikationen, zwei Ansaatnormalisierungen und zwei abgeschnittenen Quellenabsätzen. Prämien und Maßnahmenzuschnitt bleiben bestätigt; offene Quellen- und Abbildungsfragen sind dort gesondert ausgewiesen.
+
 ## Ergebnis und abgegrenzter Umfang
 
 Erfasst sind fünf fachlich eigenständige Vertragsmuster des schleswig-holsteinischen Vertragsnaturschutzes mit GAK-Finanzierung. Der amtliche [Vertragsnaturschutz-Einstieg](https://www.schleswig-holstein.de/DE/landesregierung/themen/umwelt-naturschutz/vertragsnaturschutz) verlinkt die Kurzinfos und Richtlinien. Die fünf GAK-Vertragsmuster sind dort eine nachvollziehbar abgrenzbare Gruppe. Zahlungsvarianten und Hallig-Bausteine erhöhen die Zahl der Maßnahmen nicht künstlich.
@@ -24,7 +26,7 @@ Die fakultative Biotopgestaltung bei Grünlandrastplätzen beträgt 40 €/ha Ve
 
 ## Erfasste Auflagen und semantische Entscheidungen
 
-Die fünf Maßnahmen haben insgesamt 105 unterschiedliche Auflagenblöcke, 169 strukturierte Fakten, sieben ausdrückliche Nutzungsalternativen und 81 quellengebundene Klassifikationsaussagen. Gemeinsam geltende Auflagen werden über ihre Anwendbarkeitszuordnung geteilt. Die 133 Quellenanker enthalten echte Rechtecke und 1.019 Textläufe aus den Original-PDFs. Diese Zahlen beschreiben den Importumfang; sie sind kein Maß für rechtliche oder semantische Vollständigkeit.
+Die fünf Maßnahmen haben nach der Nachprüfung insgesamt 105 unterschiedliche Auflagenblöcke, 172 strukturierte Fakten, sieben ausdrückliche Nutzungsalternativen und 81 quellengebundene Klassifikationsaussagen. Gemeinsam geltende Auflagen werden über ihre Anwendbarkeitszuordnung geteilt. Die 133 Quellenanker enthalten echte Rechtecke und 1.024 Textläufe aus den Original-PDFs. Diese Zahlen beschreiben den erfassten Umfang; sie sind kein Maß für rechtliche oder semantische Vollständigkeit.
 
 Bei Wertgrünland und Grünlandlebensräumen werden Entwicklung und Erhaltung sowie die einzelnen Entwicklungsjahre getrennt behandelt. Im ersten Entwicklungsjahr und in den Jahren drei bis fünf ist **Beweidung oder (Mahd und Abfuhr)** als `any`-/`all`-Regelbaum erfasst. Im Erhaltungszweig nennt die Quelle dagegen Beweidung oder Mahd; eine zusätzliche Abfuhrpflicht wird nicht aus der Entwicklungsvariante übertragen. Die entsprechenden Zeitfenster hängen nur am gewählten Zweig. Dadurch werden die belegten Beweidungs- und Mahdverpflichtungen unter JRC G1X beziehungsweise G21 auffindbar, ohne beide gleichzeitig als unbedingte Pflichten auszugeben. [Wertgrünland- und Grünlandlebensräume-Kurzinfo, physische Seiten 1–2.]
 

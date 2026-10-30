@@ -494854,12 +494854,40 @@
             "method": "source_review_sh_vns_2026",
             "confidence": "high"
           },
-          "exception_status": "unreviewed",
+          "exception_status": "documented",
           "temporal": {
             "related_action_ids": [
               "fact-sh-wertgruenland-entwicklung-jahre3bis5-graze-2026"
             ]
-          }
+          },
+          "exceptions": [
+            {
+              "id": "abgestimmter-weidezeitraum",
+              "label": "Abweichender Weidezeitraum nach Absprache",
+              "qualifier": "Nur nach Absprache mit der beratenden Stelle; der konkrete abweichende Zeitraum wird nicht vorgegeben.",
+              "concept": {
+                "role": "action",
+                "id": "graze"
+              },
+              "applies_to": [
+                "weidezeitfenster-bei-gew-hlter-beweidung"
+              ],
+              "conditional": true,
+              "condition_fact_ids": [
+                "fact-sh-wertgruenland-entwicklung-jahre3bis5-weidezeit-ausnahme-2026"
+              ],
+              "evidence": {
+                "source_refs": [
+                  "a-sh-2026-43613f7a7cf7161a"
+                ],
+                "quote": "Beweidung (01.05. bis 31.10. bzw. nach Absprache mit der beratenden Stelle)",
+                "source_span": {
+                  "start": 36,
+                  "end": 111
+                }
+              }
+            }
+          ]
         },
         {
           "kind": "date",
@@ -495015,6 +495043,45 @@
             "confidence": "high"
           },
           "exception_status": "unreviewed"
+        },
+        {
+          "id": "fact-sh-wertgruenland-entwicklung-jahre3bis5-weidezeit-ausnahme-2026",
+          "kind": "category",
+          "subject": {
+            "id": "abgesprochener-abweichender-weidezeitraum",
+            "label": "Einhaltung des mit der beratenden Stelle abgestimmten abweichenden Weidezeitraums",
+            "normalized": {
+              "version": "2",
+              "status": "decomposed",
+              "mapping_status": "partial",
+              "topic": "grazing",
+              "object": "pasture"
+            }
+          },
+          "operator": "permitted",
+          "modality": "exception",
+          "conditional": true,
+          "scope": {
+            "applies_when": "Variante Entwicklung; drittes bis fünftes Vertragsjahr; Nur bei gewählter Beweidung; Abweichung nach Absprache möglich; nur bei tatsächlich abgestimmter Abweichung und Einhaltung dieser Absprache"
+          },
+          "affects_fact_ids": [
+            "fact-sh-wertgruenland-entwicklung-jahre3bis5-2-2026"
+          ],
+          "evidence": {
+            "source_refs": [
+              "a-sh-2026-43613f7a7cf7161a"
+            ],
+            "quote": "Beweidung (01.05. bis 31.10. bzw. nach Absprache mit der beratenden Stelle)",
+            "source_span": {
+              "start": 36,
+              "end": 111
+            }
+          },
+          "extraction": {
+            "method": "independent_source_review_sh_vns_2026_10_30",
+            "confidence": "high"
+          },
+          "exception_status": "unreviewed"
         }
       ],
       "rules": [
@@ -495031,8 +495098,17 @@
                   "fact_id": "fact-sh-wertgruenland-entwicklung-jahre3bis5-graze-2026"
                 },
                 {
-                  "op": "fact",
-                  "fact_id": "fact-sh-wertgruenland-entwicklung-jahre3bis5-2-2026"
+                  "op": "any",
+                  "args": [
+                    {
+                      "op": "fact",
+                      "fact_id": "fact-sh-wertgruenland-entwicklung-jahre3bis5-2-2026"
+                    },
+                    {
+                      "op": "fact",
+                      "fact_id": "fact-sh-wertgruenland-entwicklung-jahre3bis5-weidezeit-ausnahme-2026"
+                    }
+                  ]
                 }
               ]
             },
@@ -495073,14 +495149,14 @@
           "reason": "Quellennaher Regelblock: Die expliziten Fakten decken nicht sämtliche Varianten, Ausnahmen, Verwaltungsbedingungen und Verknüpfungen des Textes formal ab."
         }
       ],
-      "coverage_note": "Ausdrücklich formalisiert: Beweidung ODER (Mahd UND Abfuhr des Mähguts). Reguläre Weide- und Mahdtermine gehören nur zum jeweils gewählten Zweig. Variante Entwicklung; drittes bis fünftes Vertragsjahr. Sonstige Pflegeoptionen, Beratungsabweichungen und Ausnahmen bleiben im vollständigen Quellentext; keine Vollformalisierung."
+      "coverage_note": "Ausdrücklich formalisiert: (Beweidung UND (regulärer Weidezeitraum ODER Beweidung nach abgestimmter Terminabweichung)) ODER (Mahd UND Abfuhr UND reguläres Mahdzeitfenster). Die Beratungsausnahme ist an den Weidezeitraum gebunden und im Nutzungsregelpfad erhalten. Individuelle Ersatztermine werden nicht erfunden; sonstige Pflegeoptionen und Ausnahmen bleiben im Quellentext. Keine vollständige Förderentscheidung."
     },
     "review": {
       "status": "reviewed_structured",
-      "method": "source_review_sh_vns_2026",
-      "reviewed_at": "2026-10-21",
+      "method": "independent_source_review_sh_vns_2026_10_30",
+      "reviewed_at": "2026-10-30",
       "reviewer": "ChatGPT",
-      "reason": "Ausdrücklich formalisiert: Beweidung ODER (Mahd UND Abfuhr des Mähguts). Reguläre Weide- und Mahdtermine gehören nur zum jeweils gewählten Zweig. Variante Entwicklung; drittes bis fünftes Vertragsjahr. Sonstige Pflegeoptionen, Beratungsabweichungen und Ausnahmen bleiben im vollständigen Quellentext; keine Vollformalisierung. Keine menschliche Freigabe.",
+      "reason": "Ausdrücklich formalisiert: Beweidung ODER (Mahd UND Abfuhr des Mähguts). Reguläre Weide- und Mahdtermine gehören nur zum jeweils gewählten Zweig. Variante Entwicklung; drittes bis fünftes Vertragsjahr. Sonstige Pflegeoptionen, Beratungsabweichungen und Ausnahmen bleiben im vollständigen Quellentext; keine Vollformalisierung. Keine menschliche Freigabe. Der abgesprochene abweichende Weidezeitraum ist auch im bestehenden Nutzungsalternativen-Regelbaum erhalten; der Mahdzweig bleibt unabhängig.",
       "input_sha256": "a4d53e47e9cd91efb368cbb6e3321489bb6a5595fe26e5b4d9a7abe6cd4afef5"
     },
     "source_fidelity": {
@@ -496451,12 +496527,40 @@
             "method": "source_review_sh_vns_2026",
             "confidence": "high"
           },
-          "exception_status": "unreviewed",
+          "exception_status": "documented",
           "temporal": {
             "related_action_ids": [
               "fact-sh-gruenlandlebensraeume-entwicklung-jahre3bis5-graze-2026"
             ]
-          }
+          },
+          "exceptions": [
+            {
+              "id": "abgestimmter-weidezeitraum",
+              "label": "Abweichender Weidezeitraum nach Absprache",
+              "qualifier": "Nur nach Absprache mit der beratenden Stelle; der konkrete abweichende Zeitraum wird nicht vorgegeben.",
+              "concept": {
+                "role": "action",
+                "id": "graze"
+              },
+              "applies_to": [
+                "weidezeitfenster-bei-gew-hlter-beweidung"
+              ],
+              "conditional": true,
+              "condition_fact_ids": [
+                "fact-sh-gruenlandlebensraeume-entwicklung-jahre3bis5-weidezeit-ausnahme-2026"
+              ],
+              "evidence": {
+                "source_refs": [
+                  "a-sh-2026-49dab2b5e038e2fa"
+                ],
+                "quote": "Beweidung (01.05. bis 31.10. bzw. nach Absprache mit der beratenden Stelle)",
+                "source_span": {
+                  "start": 114,
+                  "end": 189
+                }
+              }
+            }
+          ]
         },
         {
           "kind": "date",
@@ -496612,6 +496716,45 @@
             "confidence": "high"
           },
           "exception_status": "unreviewed"
+        },
+        {
+          "id": "fact-sh-gruenlandlebensraeume-entwicklung-jahre3bis5-weidezeit-ausnahme-2026",
+          "kind": "category",
+          "subject": {
+            "id": "abgesprochener-abweichender-weidezeitraum",
+            "label": "Einhaltung des mit der beratenden Stelle abgestimmten abweichenden Weidezeitraums",
+            "normalized": {
+              "version": "2",
+              "status": "decomposed",
+              "mapping_status": "partial",
+              "topic": "grazing",
+              "object": "pasture"
+            }
+          },
+          "operator": "permitted",
+          "modality": "exception",
+          "conditional": true,
+          "scope": {
+            "applies_when": "Variante Entwicklung; drittes bis fünftes Vertragsjahr; Nur bei gewählter Beweidung; Abweichung nach Absprache möglich; nur bei tatsächlich abgestimmter Abweichung und Einhaltung dieser Absprache"
+          },
+          "affects_fact_ids": [
+            "fact-sh-gruenlandlebensraeume-entwicklung-jahre3bis5-2-2026"
+          ],
+          "evidence": {
+            "source_refs": [
+              "a-sh-2026-49dab2b5e038e2fa"
+            ],
+            "quote": "Beweidung (01.05. bis 31.10. bzw. nach Absprache mit der beratenden Stelle)",
+            "source_span": {
+              "start": 114,
+              "end": 189
+            }
+          },
+          "extraction": {
+            "method": "independent_source_review_sh_vns_2026_10_30",
+            "confidence": "high"
+          },
+          "exception_status": "unreviewed"
         }
       ],
       "rules": [
@@ -496628,8 +496771,17 @@
                   "fact_id": "fact-sh-gruenlandlebensraeume-entwicklung-jahre3bis5-graze-2026"
                 },
                 {
-                  "op": "fact",
-                  "fact_id": "fact-sh-gruenlandlebensraeume-entwicklung-jahre3bis5-2-2026"
+                  "op": "any",
+                  "args": [
+                    {
+                      "op": "fact",
+                      "fact_id": "fact-sh-gruenlandlebensraeume-entwicklung-jahre3bis5-2-2026"
+                    },
+                    {
+                      "op": "fact",
+                      "fact_id": "fact-sh-gruenlandlebensraeume-entwicklung-jahre3bis5-weidezeit-ausnahme-2026"
+                    }
+                  ]
                 }
               ]
             },
@@ -496670,14 +496822,14 @@
           "reason": "Quellennaher Regelblock: Die expliziten Fakten decken nicht sämtliche Varianten, Ausnahmen, Verwaltungsbedingungen und Verknüpfungen des Textes formal ab."
         }
       ],
-      "coverage_note": "Ausdrücklich formalisiert: Beweidung ODER (Mahd UND Abfuhr des Mähguts). Reguläre Weide- und Mahdtermine gehören nur zum jeweils gewählten Zweig. Variante Entwicklung; drittes bis fünftes Vertragsjahr. Sonstige Pflegeoptionen, Beratungsabweichungen und Ausnahmen bleiben im vollständigen Quellentext; keine Vollformalisierung."
+      "coverage_note": "Ausdrücklich formalisiert: (Beweidung UND (regulärer Weidezeitraum ODER Beweidung nach abgestimmter Terminabweichung)) ODER (Mahd UND Abfuhr UND reguläres Mahdzeitfenster). Die Beratungsausnahme ist an den Weidezeitraum gebunden und im Nutzungsregelpfad erhalten. Individuelle Ersatztermine werden nicht erfunden; sonstige Pflegeoptionen und Ausnahmen bleiben im Quellentext. Keine vollständige Förderentscheidung."
     },
     "review": {
       "status": "reviewed_structured",
-      "method": "source_review_sh_vns_2026",
-      "reviewed_at": "2026-10-21",
+      "method": "independent_source_review_sh_vns_2026_10_30",
+      "reviewed_at": "2026-10-30",
       "reviewer": "ChatGPT",
-      "reason": "Ausdrücklich formalisiert: Beweidung ODER (Mahd UND Abfuhr des Mähguts). Reguläre Weide- und Mahdtermine gehören nur zum jeweils gewählten Zweig. Variante Entwicklung; drittes bis fünftes Vertragsjahr. Sonstige Pflegeoptionen, Beratungsabweichungen und Ausnahmen bleiben im vollständigen Quellentext; keine Vollformalisierung. Keine menschliche Freigabe.",
+      "reason": "Ausdrücklich formalisiert: Beweidung ODER (Mahd UND Abfuhr des Mähguts). Reguläre Weide- und Mahdtermine gehören nur zum jeweils gewählten Zweig. Variante Entwicklung; drittes bis fünftes Vertragsjahr. Sonstige Pflegeoptionen, Beratungsabweichungen und Ausnahmen bleiben im vollständigen Quellentext; keine Vollformalisierung. Keine menschliche Freigabe. Der abgesprochene abweichende Weidezeitraum ist auch im bestehenden Nutzungsalternativen-Regelbaum erhalten; der Mahdzweig bleibt unabhängig.",
       "input_sha256": "13bb09a2fd674f2ef2f1c89a737a0fdd6d7edd09c5be91b4f5dd341172192db1"
     },
     "source_fidelity": {
@@ -497803,9 +497955,9 @@
             "normalized": {
               "version": "2",
               "status": "decomposed",
-              "mapping_status": "mapped",
+              "mapping_status": "partial",
               "topic": "sowing",
-              "object": "seed_mixture"
+              "object": "land_parcel"
             }
           },
           "operator": "required",
@@ -497826,7 +497978,7 @@
             }
           },
           "extraction": {
-            "method": "source_review_sh_vns_2026",
+            "method": "independent_source_review_sh_vns_2026_10_30",
             "confidence": "high"
           },
           "exception_status": "unreviewed"
@@ -497878,14 +498030,14 @@
           "reason": "Quellennaher Regelblock: Die expliziten Fakten decken nicht sämtliche Varianten, Ausnahmen, Verwaltungsbedingungen und Verknüpfungen des Textes formal ab."
         }
       ],
-      "coverage_note": "15. Mai ist der reguläre Ansaattermin; eine ausdrücklich geregelte Spätsommer-/Herbstausnahme steht in der Richtlinie und wird getrennt erhalten."
+      "coverage_note": "15. Mai ist der reguläre Ansaattermin; eine ausdrücklich geregelte Spätsommer-/Herbstausnahme steht in der Richtlinie und wird getrennt erhalten. Regiosaatgutmischung und Mahdgutübertragung bleiben Verfahrensalternativen; die gemeinsame Normalisierung bildet nur den Flächenbezug ab."
     },
     "review": {
       "status": "reviewed_structured",
-      "method": "source_review_sh_vns_2026",
-      "reviewed_at": "2026-10-21",
+      "method": "independent_source_review_sh_vns_2026_10_30",
+      "reviewed_at": "2026-10-30",
       "reviewer": "ChatGPT",
-      "reason": "15. Mai ist der reguläre Ansaattermin; eine ausdrücklich geregelte Spätsommer-/Herbstausnahme steht in der Richtlinie und wird getrennt erhalten.",
+      "reason": "15. Mai ist der reguläre Ansaattermin; eine ausdrücklich geregelte Spätsommer-/Herbstausnahme steht in der Richtlinie und wird getrennt erhalten. Regiosaatgutmischung und Mahdgutübertragung bleiben Verfahrensalternativen; die gemeinsame Normalisierung bildet nur den Flächenbezug ab.",
       "input_sha256": "24e5a573acf9f519dfa4c9fd9a746eb8f312563624050925794760d041b10dc4"
     },
     "source_fidelity": {
@@ -498080,12 +498232,40 @@
             "method": "source_review_sh_vns_2026",
             "confidence": "high"
           },
-          "exception_status": "unreviewed",
+          "exception_status": "documented",
           "temporal": {
             "related_action_ids": [
               "fact-sh-umwandlung-jahre2bis5-graze-2026"
             ]
-          }
+          },
+          "exceptions": [
+            {
+              "id": "abgestimmter-weidezeitraum",
+              "label": "Abweichender Weidezeitraum nach Absprache",
+              "qualifier": "Nur nach Absprache mit der beratenden Stelle; der konkrete abweichende Zeitraum wird nicht vorgegeben.",
+              "concept": {
+                "role": "action",
+                "id": "graze"
+              },
+              "applies_to": [
+                "mindestweidezeitraum-bei-beweidung"
+              ],
+              "conditional": true,
+              "condition_fact_ids": [
+                "fact-sh-umwandlung-jahre2bis5-weidezeit-ausnahme-2026"
+              ],
+              "evidence": {
+                "source_refs": [
+                  "a-sh-2026-f5476de5d183ead8"
+                ],
+                "quote": "Beweidung (mindestens vom 01.05. bis 31.10. bzw. nach Absprache mit der beratenden Stelle)",
+                "source_span": {
+                  "start": 336,
+                  "end": 426
+                }
+              }
+            }
+          ]
         },
         {
           "kind": "date",
@@ -498241,6 +498421,45 @@
             "confidence": "high"
           },
           "exception_status": "unreviewed"
+        },
+        {
+          "id": "fact-sh-umwandlung-jahre2bis5-weidezeit-ausnahme-2026",
+          "kind": "category",
+          "subject": {
+            "id": "abgesprochener-abweichender-weidezeitraum",
+            "label": "Einhaltung des mit der beratenden Stelle abgestimmten abweichenden Weidezeitraums",
+            "normalized": {
+              "version": "2",
+              "status": "decomposed",
+              "mapping_status": "partial",
+              "topic": "grazing",
+              "object": "pasture"
+            }
+          },
+          "operator": "permitted",
+          "modality": "exception",
+          "conditional": true,
+          "scope": {
+            "applies_when": "Zweites bis fünftes Vertragsjahr; Nur bei Wahl der Beweidung; Ausnahme nach Absprache möglich; nur bei tatsächlich abgestimmter Abweichung und Einhaltung dieser Absprache"
+          },
+          "affects_fact_ids": [
+            "fact-sh-umwandlung-jahre2bis5-3-2026"
+          ],
+          "evidence": {
+            "source_refs": [
+              "a-sh-2026-f5476de5d183ead8"
+            ],
+            "quote": "Beweidung (mindestens vom 01.05. bis 31.10. bzw. nach Absprache mit der beratenden Stelle)",
+            "source_span": {
+              "start": 336,
+              "end": 426
+            }
+          },
+          "extraction": {
+            "method": "independent_source_review_sh_vns_2026_10_30",
+            "confidence": "high"
+          },
+          "exception_status": "unreviewed"
         }
       ],
       "rules": [
@@ -498257,8 +498476,17 @@
                   "fact_id": "fact-sh-umwandlung-jahre2bis5-graze-2026"
                 },
                 {
-                  "op": "fact",
-                  "fact_id": "fact-sh-umwandlung-jahre2bis5-3-2026"
+                  "op": "any",
+                  "args": [
+                    {
+                      "op": "fact",
+                      "fact_id": "fact-sh-umwandlung-jahre2bis5-3-2026"
+                    },
+                    {
+                      "op": "fact",
+                      "fact_id": "fact-sh-umwandlung-jahre2bis5-weidezeit-ausnahme-2026"
+                    }
+                  ]
                 }
               ]
             },
@@ -498299,14 +498527,14 @@
           "reason": "Quellennaher Regelblock: Die expliziten Fakten decken nicht sämtliche Varianten, Ausnahmen, Verwaltungsbedingungen und Verknüpfungen des Textes formal ab."
         }
       ],
-      "coverage_note": "Ausdrücklich formalisiert: Beweidung ODER (Mahd UND Abfuhr des Mähguts). Reguläre Weide- und Mahdtermine gehören nur zum jeweils gewählten Zweig. Zweites bis fünftes Vertragsjahr. Sonstige Pflegeoptionen, Beratungsabweichungen und Ausnahmen bleiben im vollständigen Quellentext; keine Vollformalisierung."
+      "coverage_note": "Ausdrücklich formalisiert: (Beweidung UND (regulärer Weidezeitraum ODER Beweidung nach abgestimmter Terminabweichung)) ODER (Mahd UND Abfuhr UND reguläres Mahdzeitfenster). Die Beratungsausnahme ist an den Weidezeitraum gebunden und im Nutzungsregelpfad erhalten. Individuelle Ersatztermine werden nicht erfunden; sonstige Pflegeoptionen und Ausnahmen bleiben im Quellentext. Keine vollständige Förderentscheidung."
     },
     "review": {
       "status": "reviewed_structured",
-      "method": "source_review_sh_vns_2026",
-      "reviewed_at": "2026-10-21",
+      "method": "independent_source_review_sh_vns_2026_10_30",
+      "reviewed_at": "2026-10-30",
       "reviewer": "ChatGPT",
-      "reason": "Ausdrücklich formalisiert: Beweidung ODER (Mahd UND Abfuhr des Mähguts). Reguläre Weide- und Mahdtermine gehören nur zum jeweils gewählten Zweig. Zweites bis fünftes Vertragsjahr. Sonstige Pflegeoptionen, Beratungsabweichungen und Ausnahmen bleiben im vollständigen Quellentext; keine Vollformalisierung. Keine menschliche Freigabe.",
+      "reason": "Ausdrücklich formalisiert: Beweidung ODER (Mahd UND Abfuhr des Mähguts). Reguläre Weide- und Mahdtermine gehören nur zum jeweils gewählten Zweig. Zweites bis fünftes Vertragsjahr. Sonstige Pflegeoptionen, Beratungsabweichungen und Ausnahmen bleiben im vollständigen Quellentext; keine Vollformalisierung. Keine menschliche Freigabe. Der abgesprochene abweichende Weidezeitraum ist auch im bestehenden Nutzungsalternativen-Regelbaum erhalten; der Mahdzweig bleibt unabhängig.",
       "input_sha256": "45ce784c869cd3500ae3333d658b54b3486c1ea1d24fa60da5f40157280b45c4"
     },
     "source_fidelity": {
@@ -498751,9 +498979,9 @@
             "normalized": {
               "version": "2",
               "status": "decomposed",
-              "mapping_status": "mapped",
+              "mapping_status": "partial",
               "topic": "sowing",
-              "object": "seed_mixture"
+              "object": "land_parcel"
             }
           },
           "operator": "permitted",
@@ -498774,7 +499002,7 @@
             }
           },
           "extraction": {
-            "method": "source_review_sh_vns_2026",
+            "method": "independent_source_review_sh_vns_2026_10_30",
             "confidence": "high"
           },
           "exception_status": "unreviewed"
@@ -498862,14 +499090,14 @@
           "reason": "Quellennaher Regelblock: Die expliziten Fakten decken nicht sämtliche Varianten, Ausnahmen, Verwaltungsbedingungen und Verknüpfungen des Textes formal ab."
         }
       ],
-      "coverage_note": "Vollständiger spezieller Ausnahmetext aus RL phys.4. Eine vorherige Ackerkultur/Ernte ist nur unter den genannten N-/PSM-Auflagen und nach Absprache möglich; keine pauschale Ausnahme von allen Pflichten."
+      "coverage_note": "Vollständiger spezieller Ausnahmetext aus RL phys.4. Eine vorherige Ackerkultur/Ernte ist nur unter den genannten N-/PSM-Auflagen und nach Absprache möglich; keine pauschale Ausnahme von allen Pflichten. Regiosaatgutmischung und Mahdgutübertragung bleiben Verfahrensalternativen; die gemeinsame Normalisierung bildet nur den Flächenbezug ab."
     },
     "review": {
       "status": "reviewed_structured",
-      "method": "source_review_sh_vns_2026",
-      "reviewed_at": "2026-10-21",
+      "method": "independent_source_review_sh_vns_2026_10_30",
+      "reviewed_at": "2026-10-30",
       "reviewer": "ChatGPT",
-      "reason": "Vollständiger spezieller Ausnahmetext aus RL phys.4. Eine vorherige Ackerkultur/Ernte ist nur unter den genannten N-/PSM-Auflagen und nach Absprache möglich; keine pauschale Ausnahme von allen Pflichten.",
+      "reason": "Vollständiger spezieller Ausnahmetext aus RL phys.4. Eine vorherige Ackerkultur/Ernte ist nur unter den genannten N-/PSM-Auflagen und nach Absprache möglich; keine pauschale Ausnahme von allen Pflichten. Regiosaatgutmischung und Mahdgutübertragung bleiben Verfahrensalternativen; die gemeinsame Normalisierung bildet nur den Flächenbezug ab.",
       "input_sha256": "b136234dd0eaaa57325d51b21fba9c3e0a3d028a0e382bea18be05fa6934eb57"
     },
     "source_fidelity": {
@@ -504154,7 +504382,7 @@
   },
   {
     "id": "req-sh-wertgruenland+gruenlandlebensraeume-gebiets-zugang-2026",
-    "text": "Die zu fördernden Flächen müssen sich in Schleswig-Holstein befinden und in der Fördergebiets kulisse des jeweiligen Vertragsmusters liegen. Die Vertragsmuster (Ziffer 2.1 – 2.4) werden grundsätzlich landesweit angeboten. Ausgenommen sind Flächen in den Fördergebietskulissen der Vertragsmuster „Weidelandschaft Marsch“, „Weidewirtschaft Marsch“ und Betriebe, die be reits am Vertragsnaturschutz in der Förderkulisse „Grünlandwirtschaft Moor“ teilnehmen. Für die einzelnen Vertragsmuster bzw. Varianten gelten weitere spezifische Einschränkungen die Kulis sen betreffend.\n4.1.1 Das Vertragsmuster „Grünlandlebensräume, Variante: Entwicklungspflege von blütenrei chem Grünland“ (Ziffer 2.1), wird landesweit für Grünlandflächen auf überwiegend mine ralischen Böden angeboten. Die Standorteignung ist vorab durch die Beratung zu über prüfen und mit der Antragstellung zu bestätigen.\n4.1.2 Das Vertragsmuster „Grünlandlebensräume, Variante: Erhaltung von blütenreichem Grünland“ (Ziffer 2.2), wird für das blütenreiche Grünland angeboten, welches aus dem vorangegangenen Vertragsmuster „Grünlandlebensräume, Variante: Entwicklungspflege von blütenreichem Grünland“ (Ziffer 2.1), bzw. dem Vertragsmuster „Umwandlung von Ackerland in Grünlandlebensräume“ (gemäß Richtlinie VNS UwAGrl, vom 22.08.2022) entwickelt wurde. Darüber hinaus kann das Vertragsmuster auch angeboten werden für blütenreiches Dauergrünland, welches im Rahmen von Projekten in ähnlicher Weise, durch Ansaat mit Regiosaatgutmischung oder Mahdgutübertragung, entwickelt wurde. 4.1.3 Das Vertragsmuster „Wertgrünland, Variante: Entwicklungspflege von gesetzlich ge schützten Wertgrünlandbiotopen“ (Ziffer 2.3), wird landesweit für Grünlandflächen auf überwiegend mineralischen Böden angeboten. Die Standorteignung ist vorab durch die",
+    "text": "Die zu fördernden Flächen müssen sich in Schleswig-Holstein befinden und in der Fördergebiets kulisse des jeweiligen Vertragsmusters liegen. Die Vertragsmuster (Ziffer 2.1 – 2.4) werden grundsätzlich landesweit angeboten. Ausgenommen sind Flächen in den Fördergebietskulissen der Vertragsmuster „Weidelandschaft Marsch“, „Weidewirtschaft Marsch“ und Betriebe, die be reits am Vertragsnaturschutz in der Förderkulisse „Grünlandwirtschaft Moor“ teilnehmen. Für die einzelnen Vertragsmuster bzw. Varianten gelten weitere spezifische Einschränkungen die Kulis sen betreffend.\n4.1.1 Das Vertragsmuster „Grünlandlebensräume, Variante: Entwicklungspflege von blütenrei chem Grünland“ (Ziffer 2.1), wird landesweit für Grünlandflächen auf überwiegend mine ralischen Böden angeboten. Die Standorteignung ist vorab durch die Beratung zu über prüfen und mit der Antragstellung zu bestätigen.\n4.1.2 Das Vertragsmuster „Grünlandlebensräume, Variante: Erhaltung von blütenreichem Grünland“ (Ziffer 2.2), wird für das blütenreiche Grünland angeboten, welches aus dem vorangegangenen Vertragsmuster „Grünlandlebensräume, Variante: Entwicklungspflege von blütenreichem Grünland“ (Ziffer 2.1), bzw. dem Vertragsmuster „Umwandlung von Ackerland in Grünlandlebensräume“ (gemäß Richtlinie VNS UwAGrl, vom 22.08.2022) entwickelt wurde. Darüber hinaus kann das Vertragsmuster auch angeboten werden für blütenreiches Dauergrünland, welches im Rahmen von Projekten in ähnlicher Weise, durch Ansaat mit Regiosaatgutmischung oder Mahdgutübertragung, entwickelt wurde. 4.1.3 Das Vertragsmuster „Wertgrünland, Variante: Entwicklungspflege von gesetzlich ge schützten Wertgrünlandbiotopen“ (Ziffer 2.3), wird landesweit für Grünlandflächen auf überwiegend mineralischen Böden angeboten. Die Standorteignung ist vorab durch die Beratung zu überprüfen und mit der Antragstellung zu bestätigen.",
     "kind": "eligibility",
     "source_refs": [
       "a-sh-2026-1387516235dbd13d",
@@ -504178,7 +504406,7 @@
       },
       {
         "start": 881,
-        "end": 1796,
+        "end": 1861,
         "source_refs": [
           "a-sh-2026-2f11e76e8904d3e6"
         ]
@@ -504193,7 +504421,7 @@
       "residual_spans": [
         {
           "start": 0,
-          "end": 1796,
+          "end": 1861,
           "reason": "Quellennaher Regelblock: Die expliziten Fakten decken nicht sämtliche Varianten, Ausnahmen, Verwaltungsbedingungen und Verknüpfungen des Textes formal ab."
         }
       ],
@@ -504201,16 +504429,16 @@
     },
     "review": {
       "status": "reviewed_context",
-      "method": "source_review_sh_vns_2026",
-      "reviewed_at": "2026-10-21",
+      "method": "independent_source_review_sh_vns_2026_10_30",
+      "reviewed_at": "2026-10-30",
       "reviewer": "ChatGPT",
-      "reason": "Kulissen und Vorbedingungen differenziert nach Entwicklung/Erhalt. Die Richtlinie lässt bei Grünlandlebensräume-Erhalt zusätzlich entsprechend entwickelte Projektflächen zu; nicht allein Folge eines einzigen bestimmten Vertrags.",
-      "input_sha256": "bf39a3443306f7a8f6a37da4c00e58340bf6fffb52806f329d8b4a1b584965db"
+      "reason": "Kulissen und Vorbedingungen differenziert nach Entwicklung/Erhalt. Die Richtlinie lässt bei Grünlandlebensräume-Erhalt zusätzlich entsprechend entwickelte Projektflächen zu; nicht allein Folge eines einzigen bestimmten Vertrags. Der zuvor abgeschnittene Originalabsatz wurde bis zu seinem belegten Ende ergänzt.",
+      "input_sha256": "06b985841fd9bb6875ad81c8b7c5bd61221553d078783780d438561f2a9d0056"
     },
     "source_fidelity": {
       "status": "source_transcription",
-      "method": "source_review_sh_vns_2026",
-      "reviewed_at": "2026-10-21",
+      "method": "independent_source_review_sh_vns_2026_10_30",
+      "reviewed_at": "2026-10-30",
       "reason": "Wörtliche Textzeilen der ausgewählten physischen PDF-Seiten; Zeilenumbrüche und PDF-Sonderleerzeichen normalisiert."
     }
   },
@@ -505299,7 +505527,7 @@
   },
   {
     "id": "req-sh-halligprogramm-auszahlung-nachweis-2026",
-    "text": "Konto der oder des Begünstigten überwiesen. Als Voraussetzung für die Auszahlungen hat der oder die Begünstigte jährlich zum 15. Mai mit dem für den Flächenabgleich erforderlichen Sammelantrag Agrarförderung (SAT) auch einen Auszahlungsantrag\n„Ausgleichszahlungen für Halligprogramm“ im Onlineverfahren über Profil Inet einzureichen. Ebenso ist bis zum 01.09. eines jeden Jahres zusätzlich ein Bewirtschaftungsnachweis gem. Formblatt nachzureichen, der Auskunft zu nachfolgenden Informationen enthält: • Persönliche Daten einschl. Bankverbindung sowie Bestätigung zum Fortbestand der im Antrag angegebenen Flächen- und Besitzverhältnisse, • Viehbestand auf den Weideflächen (Art und Umfang der Beweidung), • Benennung der Mähflächen einschl. Nettogrößen und",
+    "text": "Konto der oder des Begünstigten überwiesen. Als Voraussetzung für die Auszahlungen hat der oder die Begünstigte jährlich zum 15. Mai mit dem für den Flächenabgleich erforderlichen Sammelantrag Agrarförderung (SAT) auch einen Auszahlungsantrag\n„Ausgleichszahlungen für Halligprogramm“ im Onlineverfahren über Profil Inet einzureichen. Ebenso ist bis zum 01.09. eines jeden Jahres zusätzlich ein Bewirtschaftungsnachweis gem. Formblatt nachzureichen, der Auskunft zu nachfolgenden Informationen enthält: • Persönliche Daten einschl. Bankverbindung sowie Bestätigung zum Fortbestand der im Antrag angegebenen Flächen- und Besitzverhältnisse, • Viehbestand auf den Weideflächen (Art und Umfang der Beweidung), • Benennung der Mähflächen einschl. Nettogrößen und Mähzeitpunkt sowie • ggf. Benennung der Salzwiesenbracheflächen einschl. Nettogrößen",
     "kind": "administration",
     "source_refs": [
       "a-sh-2026-3c8aa3e913d867c2",
@@ -505315,7 +505543,7 @@
       },
       {
         "start": 243,
-        "end": 757,
+        "end": 842,
         "source_refs": [
           "a-sh-2026-9f459605e7357fe8"
         ]
@@ -505350,10 +505578,10 @@
               "a-sh-2026-3c8aa3e913d867c2",
               "a-sh-2026-9f459605e7357fe8"
             ],
-            "quote": "Konto der oder des Begünstigten überwiesen. Als Voraussetzung für die Auszahlungen hat der oder die Begünstigte jährlich zum 15. Mai mit dem für den Flächenabgleich erforderlichen Sammelantrag Agrarförderung (SAT) auch einen Auszahlungsantrag\n„Ausgleichszahlungen für Halligprogramm“ im Onlineverfahren über Profil Inet einzureichen. Ebenso ist bis zum 01.09. eines jeden Jahres zusätzlich ein Bewirtschaftungsnachweis gem. Formblatt nachzureichen, der Auskunft zu nachfolgenden Informationen enthält: • Persönliche Daten einschl. Bankverbindung sowie Bestätigung zum Fortbestand der im Antrag angegebenen Flächen- und Besitzverhältnisse, • Viehbestand auf den Weideflächen (Art und Umfang der Beweidung), • Benennung der Mähflächen einschl. Nettogrößen und",
+            "quote": "Konto der oder des Begünstigten überwiesen. Als Voraussetzung für die Auszahlungen hat der oder die Begünstigte jährlich zum 15. Mai mit dem für den Flächenabgleich erforderlichen Sammelantrag Agrarförderung (SAT) auch einen Auszahlungsantrag\n„Ausgleichszahlungen für Halligprogramm“ im Onlineverfahren über Profil Inet einzureichen. Ebenso ist bis zum 01.09. eines jeden Jahres zusätzlich ein Bewirtschaftungsnachweis gem. Formblatt nachzureichen, der Auskunft zu nachfolgenden Informationen enthält: • Persönliche Daten einschl. Bankverbindung sowie Bestätigung zum Fortbestand der im Antrag angegebenen Flächen- und Besitzverhältnisse, • Viehbestand auf den Weideflächen (Art und Umfang der Beweidung), • Benennung der Mähflächen einschl. Nettogrößen und Mähzeitpunkt sowie • ggf. Benennung der Salzwiesenbracheflächen einschl. Nettogrößen",
             "source_span": {
               "start": 0,
-              "end": 757
+              "end": 842
             }
           },
           "extraction": {
@@ -505386,10 +505614,10 @@
               "a-sh-2026-3c8aa3e913d867c2",
               "a-sh-2026-9f459605e7357fe8"
             ],
-            "quote": "Konto der oder des Begünstigten überwiesen. Als Voraussetzung für die Auszahlungen hat der oder die Begünstigte jährlich zum 15. Mai mit dem für den Flächenabgleich erforderlichen Sammelantrag Agrarförderung (SAT) auch einen Auszahlungsantrag\n„Ausgleichszahlungen für Halligprogramm“ im Onlineverfahren über Profil Inet einzureichen. Ebenso ist bis zum 01.09. eines jeden Jahres zusätzlich ein Bewirtschaftungsnachweis gem. Formblatt nachzureichen, der Auskunft zu nachfolgenden Informationen enthält: • Persönliche Daten einschl. Bankverbindung sowie Bestätigung zum Fortbestand der im Antrag angegebenen Flächen- und Besitzverhältnisse, • Viehbestand auf den Weideflächen (Art und Umfang der Beweidung), • Benennung der Mähflächen einschl. Nettogrößen und",
+            "quote": "Konto der oder des Begünstigten überwiesen. Als Voraussetzung für die Auszahlungen hat der oder die Begünstigte jährlich zum 15. Mai mit dem für den Flächenabgleich erforderlichen Sammelantrag Agrarförderung (SAT) auch einen Auszahlungsantrag\n„Ausgleichszahlungen für Halligprogramm“ im Onlineverfahren über Profil Inet einzureichen. Ebenso ist bis zum 01.09. eines jeden Jahres zusätzlich ein Bewirtschaftungsnachweis gem. Formblatt nachzureichen, der Auskunft zu nachfolgenden Informationen enthält: • Persönliche Daten einschl. Bankverbindung sowie Bestätigung zum Fortbestand der im Antrag angegebenen Flächen- und Besitzverhältnisse, • Viehbestand auf den Weideflächen (Art und Umfang der Beweidung), • Benennung der Mähflächen einschl. Nettogrößen und Mähzeitpunkt sowie • ggf. Benennung der Salzwiesenbracheflächen einschl. Nettogrößen",
             "source_span": {
               "start": 0,
-              "end": 757
+              "end": 842
             }
           },
           "extraction": {
@@ -505403,7 +505631,7 @@
       "residual_spans": [
         {
           "start": 0,
-          "end": 757,
+          "end": 842,
           "reason": "Quellennaher Regelblock: Die expliziten Fakten decken nicht sämtliche Varianten, Ausnahmen, Verwaltungsbedingungen und Verknüpfungen des Textes formal ab."
         }
       ],
@@ -505411,16 +505639,16 @@
     },
     "review": {
       "status": "reviewed_structured",
-      "method": "source_review_sh_vns_2026",
-      "reviewed_at": "2026-10-21",
+      "method": "independent_source_review_sh_vns_2026_10_30",
+      "reviewed_at": "2026-10-30",
       "reviewer": "ChatGPT",
-      "reason": "Auszahlungsantrag bis 15. Mai und eigener Bewirtschaftungsnachweis bis 1. September; im Nachweis Flächen-/Besitzverhältnisse, Viehbestand, Mähflächen und ggf. Salzwiesenbrachen.",
-      "input_sha256": "43332d9382d3fd58947ee70d0232c4776a86b2133d8feba15b687fe2de65154c"
+      "reason": "Auszahlungsantrag bis 15. Mai und eigener Bewirtschaftungsnachweis bis 1. September; im Nachweis Flächen-/Besitzverhältnisse, Viehbestand, Mähflächen und ggf. Salzwiesenbrachen. Der zuvor abgeschnittene Originalabsatz wurde bis zu seinem belegten Ende ergänzt.",
+      "input_sha256": "3bf95d421129ce2eaa7ba755a8837fb87e0cb99299121f6d1544b32a96d7402f"
     },
     "source_fidelity": {
       "status": "source_transcription",
-      "method": "source_review_sh_vns_2026",
-      "reviewed_at": "2026-10-21",
+      "method": "independent_source_review_sh_vns_2026_10_30",
+      "reviewed_at": "2026-10-30",
       "reason": "Wörtliche Textzeilen der ausgewählten physischen PDF-Seiten; Zeilenumbrüche und PDF-Sonderleerzeichen normalisiert."
     }
   },
