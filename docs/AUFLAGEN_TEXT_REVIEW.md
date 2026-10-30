@@ -44,8 +44,9 @@ alle tatsächlichen Maßnahmenzuordnungen, nicht nur den gewählten Ausschnitt.
 ermöglicht reproduzierbare Seiten. Ohne Auswahl wird der ganze aktive Bestand
 gescannt, aber nur die begrenzte Zahl vollständiger Pakete ausgegeben.
 
-JSON steht auf stdout, eine kurze Übersicht auf stderr. `--format text` gibt nur
-die Übersicht aus. Unbekannte IDs, ungültige Optionen, unlesbare Kerndaten und
+JSON steht auf stdout, eine kurze Übersicht auf stderr. `--format text` zeigt
+bei jedem Treffer den vollständigen Auflagentext ohne Kürzung.
+Unbekannte IDs, ungültige Optionen, unlesbare Kerndaten und
 doppelte IDs führen zu Exit 2. Verdachtsfälle und ausdrücklich berichtete
 Quellenlücken führen zu Exit 0: Das bedeutet **Scan abgeschlossen**, keine fachliche
 Freigabe und keine Garantie vollständiger Quellen. `-B` unterdrückt Python-Bytecode-

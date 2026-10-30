@@ -10,7 +10,7 @@ import unittest
 
 from tools.review_requirements import (
     evidence_spans, load_snapshot, make_report, prioritise, review_index,
-    selected_requirements,
+    selected_requirements, overview,
 )
 
 
@@ -219,6 +219,21 @@ class EvidenceAndPriorityTest(unittest.TestCase):
         self.assertEqual(priority['independent_families'], ['length'])
         self.assertIsNone(prioritise([{'kind': 'multiple_list_items', 'family': 'structure', 'strength': 'supporting'}]))
 
+
+class HumanTextOutputTests(unittest.TestCase):
+    def test_full_multiline_text_is_visible_without_expanding_json_summary(self):
+        text = "Erster Satz.\n" + "Weitere Bedingung. " * 100 + "Folgeueberschrift"
+        data = fixture()
+        data['requirements'][0]['text'] = text
+        with tempfile.TemporaryDirectory() as root:
+            report = make_report(root, data, {'missing_context_files': []},
+                                 requirement_ids=['suspect'], pdf=False)
+        compact = overview(report)
+        expanded = overview(report, include_text=True)
+        self.assertNotIn('Folgeueberschrift', compact)
+        for line in text.splitlines():
+            self.assertIn('  ' + line, expanded)
+        self.assertIn('suspect', expanded)
 
 if __name__ == '__main__':
     unittest.main()

@@ -410,8 +410,8 @@ def make_report(root, data, snapshot, *, requirement_ids=(), measure_ids=(), reg
     }
 
 
-def overview(report):
-    """A bounded human overview; JSON remains the complete review deliverable."""
+def overview(report, *, include_text=False):
+    """Show full requirement text on request; keep JSON stderr summaries compact."""
     summary = report['summary']
     lines = [
         f"{summary['selected_requirements']} Auflagentexte gescannt; "
@@ -422,6 +422,9 @@ def overview(report):
         band = (packet['priority'] or {}).get('band', 'Kontext')
         kinds = ', '.join(signal['kind'] for signal in packet['signals']) or 'kein Verdachtssignal'
         lines.append(f"{band} {packet['requirement_id']} ({packet['metrics']['characters']} Zeichen): {kinds}")
+        if include_text:
+            lines.extend('  ' + line for line in packet['requirement']['text'].splitlines())
+            lines.append('')
     if report['snapshot']['missing_context_files']:
         lines.append('Fehlende Kontextdateien: ' + ', '.join(report['snapshot']['missing_context_files']))
     if summary['source_issues_in_returned_packets']:
@@ -469,7 +472,7 @@ def main(argv=None):
         print(json.dumps(report, ensure_ascii=False, indent=2))
         print(overview(report), file=sys.stderr, end='')
     else:
-        print(overview(report), end='')
+        print(overview(report, include_text=True), end='')
     return 0
 
 
