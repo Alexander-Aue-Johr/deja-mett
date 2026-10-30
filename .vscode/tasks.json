@@ -153,6 +153,41 @@
       },
       "problemMatcher": [],
       "detail": "Nur Windows lokal: erkannte Deja-METT-Pythonserver stoppen und mit Portabfrage neu starten. Linux/systemd bleibt unberührt."
+    },
+    {
+      "label": "Deja METT: Klassifikationskandidaten suchen (Nachtlauf)",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "windows": {
+        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+      },
+      "args": [
+        "-u",
+        "-B",
+        "-m",
+        "tools.candidate_review_exchange",
+        "batch",
+        "--system",
+        "jrc",
+        "--system",
+        "capri",
+        "--top-k",
+        "20"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": false
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "problemMatcher": [],
+      "detail": "JRC/CAPRI, lexikalisch, 20 Kandidaten je System. Speichert lokal in SQLite und setzt beim erneuten Start fort. Nutzt direkt die projektlokale .venv."
     }
   ],
   "inputs": [

@@ -244,3 +244,10 @@ Die Zusammensetzung und Begründung des kleinen Prüfsets stehen in
 [CLASSIFICATION_CANDIDATE_REFERENCE_CASES.md](CLASSIFICATION_CANDIDATE_REFERENCE_CASES.md),
 tatsächliche Qualitätswerte, Befehle, Laufzeiten und Grenzen in
 [CLASSIFICATION_CANDIDATES_EVALUATION.md](CLASSIFICATION_CANDIDATES_EVALUATION.md).
+
+## Persistente Pruefliste
+
+Die separate [Pruefliste](CANDIDATE_REVIEW_QUEUE.md) speichert Kandidaten und
+begruendete Entscheidungen mit Inhaltsfingerabdruecken. `sync` erweitert die
+Liste, `list` zeigt offene oder veraltete Faelle, `decide` protokolliert ein
+Urteil. Kanonische Zuordnungen werden dabei nicht automatisch geaendert.

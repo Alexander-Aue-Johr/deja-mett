@@ -336,6 +336,13 @@ zehn JSON-Prüfpakete; `--limit 0` nur Verteilung und Anzahlen. Es ändert keine
 Fachdaten und benötigt weder Git-Historie noch Netzwerk oder einen Katalogbuild.
 [Bedienung, Heuristiken und Prüfgrenzen](docs/AUFLAGEN_TEXT_REVIEW.md).
 
+Die [Klassifikationskandidatensuche](docs/CLASSIFICATION_CANDIDATES.md) liefert
+Vorschlaege fuer die fachliche Pruefung. Die separate
+[Pruefliste mit Nachtlauf und JSONL-Austausch](docs/CANDIDATE_REVIEW_QUEUE.md)
+speichert Kandidaten und begruendete Entscheidungen in einer lokalen SQLite-Datei.
+Pruefpakete und Entscheidungshistorie lassen sich fuer SCE exportieren;
+kanonische Klassifikationszuordnungen werden nicht automatisch geaendert.
+
 ```sh
 python -m unittest discover -s tests
 npm test
