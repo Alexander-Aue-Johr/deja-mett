@@ -1,0 +1,93 @@
+{
+  "schema_version": "1",
+  "source_path": "sources/pdf/doc-supp-csp-methodology.pdf",
+  "source_sha256": "b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35",
+  "purpose": "Seven visible image-rendered text lines missing from the PDF text layer; supplement only the derived retrieval transcription.",
+  "verification": {
+    "method": "Visual comparison with original rendered PDF pages; F34 inspected at scale 5.0. Direct transcription of visible wording; no external OCR, inferred expansion or paraphrase.",
+    "date": "2026-10-30",
+    "scope": "All seven embedded-image overlaps detected within the 365 JRC class source-cell sequences; six affected classes.",
+    "changes": "Line breaks and whitespace normalized; visible punctuation, words and formula notation transcribed.",
+    "limitations": "These fragments reproduce visible source text; they do not correct source terminology, spelling or class references."
+  },
+  "fragments": [
+    {
+      "physical_page": 24,
+      "bbox": [
+        225.05,
+        283.25,
+        373.57,
+        293.81
+      ],
+      "text": "·2H₂O). Gypsum is a neutral salt. It can",
+      "verification": "visual_transcription",
+      "note": "Hydratpunkt und tiefgestellte 2 anhand 5-facher PDF-Rasterung geprüft; als · und ₂ transkribiert. Keine Ergänzung aus chemischem Vorwissen."
+    },
+    {
+      "physical_page": 34,
+      "bbox": [
+        414.67,
+        551.95,
+        497.415,
+        562.51
+      ],
+      "text": "Creation of new field",
+      "verification": "visual_transcription"
+    },
+    {
+      "physical_page": 34,
+      "bbox": [
+        384.19,
+        655.42,
+        513.04,
+        665.98
+      ],
+      "text": "and maintenance of field borders",
+      "verification": "visual_transcription"
+    },
+    {
+      "physical_page": 39,
+      "bbox": [
+        261.65,
+        117.62,
+        378.73,
+        128.18
+      ],
+      "text": "consist of one or more “steps”",
+      "verification": "visual_transcription"
+    },
+    {
+      "physical_page": 39,
+      "bbox": [
+        261.65,
+        164.3,
+        348.675,
+        174.86
+      ],
+      "text": "and “land blocks” (flat",
+      "verification": "visual_transcription"
+    },
+    {
+      "physical_page": 50,
+      "bbox": [
+        127.82,
+        105.98,
+        223.941,
+        116.54
+      ],
+      "text": "to improve the animals’",
+      "verification": "visual_transcription"
+    },
+    {
+      "physical_page": 62,
+      "bbox": [
+        179.42,
+        361.73,
+        420.98,
+        372.29
+      ],
+      "text": "in food, to reduce the farmer’s overall risk, and to increase both",
+      "verification": "visual_transcription"
+    }
+  ]
+}

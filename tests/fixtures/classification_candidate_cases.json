@@ -1,0 +1,1584 @@
+{
+  "schema_version": 1,
+  "selection": {
+    "frozen_before_model_results": true,
+    "selection_date": "2026-10-30",
+    "source": "Current exported canonical records; no git history and no existing assertions used as ground truth.",
+    "case_count": 24,
+    "split": {
+      "development": 12,
+      "holdout": 12
+    },
+    "main_metric": "Mean recall@k over primary-verified cases with non-empty acceptable_class_ids; also report hit-rate@k and per-system denominators.",
+    "negative_cases": "No-unambiguous-class cases are qualitative decision/context checks, excluded from Recall denominator; returned topical candidates are not automatically errors.",
+    "holdout_policy": "Freeze cases before model scores; no tuning on holdout. Several queries are reused across systems only within the same split.",
+    "limitations": [
+      "Purposive small challenge set, not a random sample or general classification accuracy benchmark.",
+      "Development has HE/SH/BW; holdout is mainly TH plus an independent SH drainage case, not a complete document-level split.",
+      "No positive W171 source case confirmed; W171 is tested as an explicit contrast for W172, not with a fabricated source.",
+      "Four no-unambiguous-class cases test decision boundaries, not an automatically calibrated abstention threshold.",
+      "H09 JRC-CSP has no exported original XLSX and is excluded from primary metric.",
+      "CAPRI targets have original code-list labels, often no standalone definition. Same short codes in different namespaces are not interchangeable.",
+      "Relevance means a defensible candidate for review, sometimes only modality-bound detail, never a positive practice assertion.",
+      "No exhaustive set of all acceptable ancestors or broad topical classes was adjudicated."
+    ]
+  },
+  "cases": [
+    {
+      "id": "D01",
+      "split": "development",
+      "query": {
+        "fact_id": "fact-he-d-1-annual-use-mow-2026"
+      },
+      "requirement_id": "req-he-d-1-annual-use-2026",
+      "system": "jrc",
+      "canonical_modality": "obligation",
+      "acceptable_class_ids": [
+        "jrc:G21"
+      ],
+      "contrast_class_ids": [
+        "jrc:G221"
+      ],
+      "expected_decision": "candidate_practice",
+      "primary_reference_verified": true,
+      "rationale": "Jährliche Nutzung durch Beweidung ODER Mahd; im gewählten Mahdzweig ist die Nutzung innerhalb 1. Mai bis 30. September geboten. Das Zeitfenster macht daraus keine bloße Mahdzeitbeschränkung.",
+      "semantic_checks": [
+        "OR-Zweig Mahd statt unbedingte Mahdpflicht aller Varianten erhalten.",
+        "Ausnahme für ungenutzte Teilflächen auf PDF-S.19 mitgeben.",
+        "Keine Pflicht zur Mahd UND Beweidung erzeugen."
+      ],
+      "source_evidence": [
+        {
+          "annotation_id": "a-he-2026-86dc76e776ffad30",
+          "document_id": "doc-supp-he-halm2-richtlinie-2025",
+          "file": "sources/pdf/doc-supp-he-halm2-richtlinie-2025.pdf",
+          "sha256": "d3820eb04900af1792af18014cd991e9fd88b54f726110dca7a632c3995e87fc",
+          "physical_pages": [
+            18
+          ],
+          "quote": "d. Jährlich erfolgt mindestens eine Nutzung durch Beweidung oder Mahd mit Mahdgutabfuhr innerhalb der Vegetationszeit vom 1. Mai bis 30. September. Aufgrund naturschutzfachlicher Erfordernisse kann die Beweidung",
+          "verification_method": "Compared with original PDF text and surrounding section; see reference notes."
+        },
+        {
+          "annotation_id": "a-he-2026-f3e9fa42b7bd80c9",
+          "document_id": "doc-supp-he-halm2-richtlinie-2025",
+          "file": "sources/pdf/doc-supp-he-halm2-richtlinie-2025.pdf",
+          "sha256": "d3820eb04900af1792af18014cd991e9fd88b54f726110dca7a632c3995e87fc",
+          "physical_pages": [
+            19
+          ],
+          "quote": "ausgeschlossen werden. e. Bei gleichzeitiger Beantragung der D.1-Förderverfahren mit der Öko-Regelung 1d oder dem HALM 2- Förderverfahren H.1 Schonflächen/Altgrasstreifen kann ein Teil des Schlages ungenutzt bleiben. Die nicht genutzte Fläche muss, außer im Fall der Kombination mit H oder anderen Agrarumwelt- und Klimaschutzmaßnahmen, jährlich wechseln, so dass jede Fläche mindestens alle 2 Jahre genutzt wird.",
+          "verification_method": "Compared with original PDF text and surrounding section; see reference notes."
+        }
+      ],
+      "definition_evidence": [
+        {
+          "class_id": "jrc:G21",
+          "file": "sources/pdf/doc-supp-csp-methodology.pdf",
+          "sha256": "b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35",
+          "physical_pages": [
+            46
+          ],
+          "original_label": "Mowing obligations",
+          "quote": "The label should also be used for mowing obligations on temporary grassland",
+          "verification_note": "Mahdpflicht; bei Landschaftselementen und Gewässerrandstreifen gelten die im Original genannten spezielleren Klassen.",
+          "quote_kind": "short_excerpt_from_original_definition",
+          "definition_status": "primary_definition_checked"
+        },
+        {
+          "class_id": "jrc:G221",
+          "file": "sources/pdf/doc-supp-csp-methodology.pdf",
+          "sha256": "b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35",
+          "physical_pages": [
+            46,
+            47
+          ],
+          "original_label": "Mowing restriction on timing",
+          "quote": "year between two specifed dates), this should be labelled under mowing obligations.",
+          "verification_note": "Zeitfenster als Bestandteil einer Mahdpflicht gehört zu G21; Landschaftselemente gesondert prüfen.",
+          "quote_kind": "short_excerpt_from_original_definition",
+          "definition_status": "primary_definition_checked"
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "split": "development",
+      "query": {
+        "fact_id": "fact-sh-rastplaetze-maehweide-wahlfreiheit-1-2026"
+      },
+      "requirement_id": "req-sh-rastplaetze-maehweide-wahlfreiheit-2026",
+      "system": "jrc",
+      "canonical_modality": "permission",
+      "acceptable_class_ids": [
+        "jrc:G221"
+      ],
+      "contrast_class_ids": [
+        "jrc:G21"
+      ],
+      "expected_decision": "candidate_detail_only",
+      "primary_reference_verified": true,
+      "rationale": "Die Mahd ist ab 21. Juni zulässig. Die konkrete Aussage beschränkt den frühesten Zeitpunkt; sie enthält selbst keine Mindestmahdhäufigkeit.",
+      "semantic_checks": [
+        "permission und Variante Mähweide erhalten.",
+        "Nachweide und jährliche Wahlfreiheit nicht als zusätzliche Mahdpflicht lesen."
+      ],
+      "source_evidence": [
+        {
+          "annotation_id": "a-sh-2026-df6fb4b4360ba965",
+          "document_id": "doc-supp-sh-vns-rastplaetze-2026",
+          "file": "sources/pdf/doc-supp-sh-vns-rastplaetze-2026.pdf",
+          "sha256": "1bca732915f8990320971b562548e202dec8cc1bf1266099248f72aa11b17df5",
+          "physical_pages": [
+            1
+          ],
+          "quote": "Mähweide : Die Mahd ist ab dem 21.06. zulässig; danach mehrmalige Schnittnutzung oder Nachweide ohne Tierzahlbegrenzung ist vom 16.07. bis 31.10. möglich. Wahlfreiheit: Ein Wechsel zwischen Mähweide und Standweide ist kalenderjährlich möglich.",
+          "verification_method": "Compared with original PDF text and surrounding section; see reference notes."
+        }
+      ],
+      "definition_evidence": [
+        {
+          "class_id": "jrc:G221",
+          "file": "sources/pdf/doc-supp-csp-methodology.pdf",
+          "sha256": "b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35",
+          "physical_pages": [
+            46,
+            47
+          ],
+          "original_label": "Mowing restriction on timing",
+          "quote": "year between two specifed dates), this should be labelled under mowing obligations.",
+          "verification_note": "Zeitfenster als Bestandteil einer Mahdpflicht gehört zu G21; Landschaftselemente gesondert prüfen.",
+          "quote_kind": "short_excerpt_from_original_definition",
+          "definition_status": "primary_definition_checked"
+        },
+        {
+          "class_id": "jrc:G21",
+          "file": "sources/pdf/doc-supp-csp-methodology.pdf",
+          "sha256": "b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35",
+          "physical_pages": [
+            46
+          ],
+          "original_label": "Mowing obligations",
+          "quote": "The label should also be used for mowing obligations on temporary grassland",
+          "verification_note": "Mahdpflicht; bei Landschaftselementen und Gewässerrandstreifen gelten die im Original genannten spezielleren Klassen.",
+          "quote_kind": "short_excerpt_from_original_definition",
+          "definition_status": "primary_definition_checked"
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "split": "development",
+      "query": {
+        "fact_id": "fact-he-d-1-soil-water-drainage-2026"
+      },
+      "requirement_id": "req-he-d-1-soil-water-2026",
+      "system": "jrc",
+      "canonical_modality": "prohibition",
+      "acceptable_class_ids": [
+        "jrc:W172"
+      ],
+      "contrast_class_ids": [
+        "jrc:W171"
+      ],
+      "expected_decision": "candidate_practice",
+      "primary_reference_verified": true,
+      "rationale": "Verzicht auf neue Be-/Entwässerungsmaßnahmen bei ausdrücklich erlaubter ordnungsgemäßer Unterhaltung des Bestands entspricht der Abgrenzung W172 gegenüber W171.",
+      "semantic_checks": [
+        "Unterhaltungserlaubnis nicht verlieren.",
+        "Keinen vollständigen Verzicht einschließlich Wartungsaufgabe behaupten."
+      ],
+      "source_evidence": [
+        {
+          "annotation_id": "a-he-2026-ab5e4a3bad1e0569",
+          "document_id": "doc-supp-he-halm2-richtlinie-2025",
+          "file": "sources/pdf/doc-supp-he-halm2-richtlinie-2025.pdf",
+          "sha256": "d3820eb04900af1792af18014cd991e9fd88b54f726110dca7a632c3995e87fc",
+          "physical_pages": [
+            18
+          ],
+          "quote": "a. Auf wendende oder lockernde Bodenbearbeitung sowie auf Beregnung und Melioration wird verzichtet. b. Auf Be- und Entwässerungsmaßnahmen (z. B. Drainierungen) wird verzichtet. Vorhandene Be- und Entwässerungseinrichtungen dürfen ordnungsgemäß unterhalten werden, falls keine anderweitigen einschränkenden Regelungen zu beachten sind. c. Auf den geförderten Flächen ist die Veränderung des Bodenreliefs nicht zulässig.",
+          "verification_method": "Compared with original PDF text and surrounding section; see reference notes."
+        }
+      ],
+      "definition_evidence": [
+        {
+          "class_id": "jrc:W172",
+          "file": "sources/pdf/doc-supp-csp-methodology.pdf",
+          "sha256": "b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35",
+          "physical_pages": [
+            57
+          ],
+          "original_label": "Drainage restrictions",
+          "quote": "This class shall be used also if there is an interdiction for new drainage systems.",
+          "verification_note": "Neuanlageverbot ist ausdrücklich eingeschlossen; vorhandene Unterhaltung kann zulässig bleiben.",
+          "quote_kind": "short_excerpt_from_original_definition",
+          "definition_status": "primary_definition_checked"
+        },
+        {
+          "class_id": "jrc:W171",
+          "file": "sources/pdf/doc-supp-csp-methodology.pdf",
+          "sha256": "b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35",
+          "physical_pages": [
+            56
+          ],
+          "original_label": "Drainage ban",
+          "quote": "requires a total ban and abandonment of drainage maintenance.",
+          "verification_note": "Vollverzicht einschließlich Aufgabe der Unterhaltung, nicht lediglich Neuanlage- oder Intensivierungsverbot.",
+          "quote_kind": "short_excerpt_from_original_definition",
+          "definition_status": "primary_definition_checked"
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "split": "development",
+      "query": {
+        "fact_id": "fact-he-d-1-soil-water-maintain-existing-2026"
+      },
+      "requirement_id": "req-he-d-1-soil-water-2026",
+      "system": "jrc",
+      "canonical_modality": "permission",
+      "acceptable_class_ids": [
+        "jrc:W173"
+      ],
+      "contrast_class_ids": [
+        "jrc:W171"
+      ],
+      "expected_decision": "candidate_detail_only",
+      "primary_reference_verified": true,
+      "rationale": "Unterhaltung vorhandener Einrichtungen ist unter Vorbehalt erlaubt. W173 ist als modalitätsgebundener Detailbezug prüfenswert, nicht als geforderte neue Praxis.",
+      "semantic_checks": [
+        "permission statt obligation.",
+        "Vorbehalt anderweitiger einschränkender Regeln erhalten."
+      ],
+      "source_evidence": [
+        {
+          "annotation_id": "a-he-2026-ab5e4a3bad1e0569",
+          "document_id": "doc-supp-he-halm2-richtlinie-2025",
+          "file": "sources/pdf/doc-supp-he-halm2-richtlinie-2025.pdf",
+          "sha256": "d3820eb04900af1792af18014cd991e9fd88b54f726110dca7a632c3995e87fc",
+          "physical_pages": [
+            18
+          ],
+          "quote": "a. Auf wendende oder lockernde Bodenbearbeitung sowie auf Beregnung und Melioration wird verzichtet. b. Auf Be- und Entwässerungsmaßnahmen (z. B. Drainierungen) wird verzichtet. Vorhandene Be- und Entwässerungseinrichtungen dürfen ordnungsgemäß unterhalten werden, falls keine anderweitigen einschränkenden Regelungen zu beachten sind. c. Auf den geförderten Flächen ist die Veränderung des Bodenreliefs nicht zulässig.",
+          "verification_method": "Compared with original PDF text and surrounding section; see reference notes."
+        }
+      ],
+      "definition_evidence": [
+        {
+          "class_id": "jrc:W173",
+          "file": "sources/pdf/doc-supp-csp-methodology.pdf",
+          "sha256": "b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35",
+          "physical_pages": [
+            57
+          ],
+          "original_label": "Drainage maintenance",
+          "quote": "commitment involves maintaining existing drainage infrastructure",
+          "verification_note": "Thematischer Detailbezug zur Unterhaltung; eine Erlaubnis begründet keine Unterhaltungspflicht.",
+          "quote_kind": "short_excerpt_from_original_definition",
+          "definition_status": "primary_definition_checked"
+        },
+        {
+          "class_id": "jrc:W171",
+          "file": "sources/pdf/doc-supp-csp-methodology.pdf",
+          "sha256": "b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35",
+          "physical_pages": [
+            56
+          ],
+          "original_label": "Drainage ban",
+          "quote": "requires a total ban and abandonment of drainage maintenance.",
+          "verification_note": "Vollverzicht einschließlich Aufgabe der Unterhaltung, nicht lediglich Neuanlage- oder Intensivierungsverbot.",
+          "quote_kind": "short_excerpt_from_original_definition",
+          "definition_status": "primary_definition_checked"
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "split": "development",
+      "query": {
+        "fact_id": "fact-he-d-1-b-fertiliser-solid-manure-2026"
+      },
+      "requirement_id": "req-he-d-1-b-fertiliser-2026",
+      "system": "jrc",
+      "canonical_modality": "exception",
+      "acceptable_class_ids": [
+        "jrc:F421"
+      ],
+      "contrast_class_ids": [
+        "jrc:F422"
+      ],
+      "expected_decision": "candidate_detail_only",
+      "primary_reference_verified": true,
+      "rationale": "Festmist von Huf- und Klauentieren ist eine Ausnahme vom Düngeverbot. Die thematisch passende Festmistklasse darf angeboten werden, obwohl die Quelle keine Ausbringung verlangt.",
+      "semantic_checks": [
+        "exception und Bezug zum Düngeverbot erhalten.",
+        "Keine positive Ausbringungspflicht oder prägendes Standardlabel aus dem Treffer ableiten.",
+        "Materialherkunft ist kein Tierhaltungsnachweis."
+      ],
+      "source_evidence": [
+        {
+          "annotation_id": "a-he-2026-63e06d3cc28456a5",
+          "document_id": "doc-supp-he-halm2-richtlinie-2025",
+          "file": "sources/pdf/doc-supp-he-halm2-richtlinie-2025.pdf",
+          "sha256": "d3820eb04900af1792af18014cd991e9fd88b54f726110dca7a632c3995e87fc",
+          "physical_pages": [
+            18
+          ],
+          "quote": "a. Außer Festmist von Huf- und Klauentieren, dürfen weder organische noch mineralische Düngemittel ausgebracht werden; dies schließt das Verbot der Kalkung mit ein. b. Eine Kalkung kann auf Antrag durch die zuständige Bewilligungsstelle in Einzelfällen, in denen eine ungünstige Bestandsentwicklung vorliegt, genehmigt werden. Die Ausbringung von Branntkalk (CaO) und Mischkalk ist nicht zulässig. c. Auf mageren Flachland-Mähwiesen (FFH-LRT 6510) und Berg-Mähwiesen (FFH-LRT 6520) dürfen die auf Festmist begrenzten Düngegaben die Höchstmenge von 15 kg Ngesamt /ha/Jahr (FFH-LRT 6510) bzw.10 kg Ngesamt /ha/Jahr (FFH-LRT 6520) grundsätzlich nicht überschreiten. d. In der Schlagkartei nach Zf. D.1.3.2 g ist die Düngung nach Zeitpunkt, Art und Menge zu dokumentieren.",
+          "verification_method": "Compared with original PDF text and surrounding section; see reference notes."
+        }
+      ],
+      "definition_evidence": [
+        {
+          "class_id": "jrc:F421",
+          "file": "sources/pdf/doc-supp-csp-methodology.pdf",
+          "sha256": "b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35",
+          "physical_pages": [
+            24
+          ],
+          "original_label": "Application of solid manure (various types)",
+          "quote": "specifies that the application of solid manure is requested. Various types of solid manures can be used.",
+          "verification_note": "Die Originalklasse beschreibt angeforderte Ausbringung; beim Ausnahmefakt nur als entsprechend modalitätsgebundener Detailkandidat vertretbar.",
+          "quote_kind": "short_excerpt_from_original_definition",
+          "definition_status": "primary_definition_checked"
+        },
+        {
+          "class_id": "jrc:F422",
+          "file": "sources/pdf/doc-supp-csp-methodology.pdf",
+          "sha256": "b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35",
+          "physical_pages": [
+            24
+          ],
+          "original_label": "Application of slurry manure (various types)",
+          "quote": "specifies that the application of slurry manure is requested.",
+          "verification_note": "Gülle ist nicht Festmist.",
+          "quote_kind": "short_excerpt_from_original_definition",
+          "definition_status": "primary_definition_checked"
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "split": "development",
+      "query": {
+        "fact_id": "fact-he-d-1-b-fertiliser-solid-manure-2026"
+      },
+      "requirement_id": "req-he-d-1-b-fertiliser-2026",
+      "system": "capri",
+      "canonical_modality": "exception",
+      "acceptable_class_ids": [],
+      "contrast_class_ids": [
+        "capri:regio_row:DCOW",
+        "capri:regio_row:SHGO"
+      ],
+      "expected_decision": "no_unambiguous_class",
+      "primary_reference_verified": true,
+      "rationale": "Huf- und Klauentiere bestimmen die zulässige Mistquelle, nicht die tatsächlich gehaltenen Tierarten. Kein eindeutiges spezifisches CAPRI-Tierlabel ist hier aus dem Text belegt. Breite Düngerklassen können gleichwohl thematische Kandidaten bleiben.",
+      "semantic_checks": [
+        "Ein Tierklassen-Treffer darf weder Haltung noch Milchproduktion behaupten.",
+        "Nicht als Abstentionstest verwenden: thematische Materialkandidaten sind zulässig.",
+        "Zusätzliche Tierherkunft als Detailkontext von tatsächlicher Tierhaltung trennen."
+      ],
+      "source_evidence": [
+        {
+          "annotation_id": "a-he-2026-63e06d3cc28456a5",
+          "document_id": "doc-supp-he-halm2-richtlinie-2025",
+          "file": "sources/pdf/doc-supp-he-halm2-richtlinie-2025.pdf",
+          "sha256": "d3820eb04900af1792af18014cd991e9fd88b54f726110dca7a632c3995e87fc",
+          "physical_pages": [
+            18
+          ],
+          "quote": "a. Außer Festmist von Huf- und Klauentieren, dürfen weder organische noch mineralische Düngemittel ausgebracht werden; dies schließt das Verbot der Kalkung mit ein. b. Eine Kalkung kann auf Antrag durch die zuständige Bewilligungsstelle in Einzelfällen, in denen eine ungünstige Bestandsentwicklung vorliegt, genehmigt werden. Die Ausbringung von Branntkalk (CaO) und Mischkalk ist nicht zulässig. c. Auf mageren Flachland-Mähwiesen (FFH-LRT 6510) und Berg-Mähwiesen (FFH-LRT 6520) dürfen die auf Festmist begrenzten Düngegaben die Höchstmenge von 15 kg Ngesamt /ha/Jahr (FFH-LRT 6510) bzw.10 kg Ngesamt /ha/Jahr (FFH-LRT 6520) grundsätzlich nicht überschreiten. d. In der Schlagkartei nach Zf. D.1.3.2 g ist die Düngung nach Zeitpunkt, Art und Menge zu dokumentieren.",
+          "verification_method": "Compared with original PDF text and surrounding section; see reference notes."
+        }
+      ],
+      "definition_evidence": [
+        {
+          "class_id": "capri:regio_row:DCOW",
+          "file": "tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt",
+          "sha256": "68339da28942e9edfc0cd36675e478c22bf1398b696b26f7253874f752feece1",
+          "locator": {
+            "table": 1,
+            "namespace": "regio_row",
+            "code": "DCOW"
+          },
+          "quote": "Dairy cows",
+          "definition_status": "official_label_only",
+          "verification_note": "Originaltabellenzeile im gespeicherten CAPRI-HTML geprüft; keine eigenständige Definition ergänzt."
+        },
+        {
+          "class_id": "capri:regio_row:SHGO",
+          "file": "tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt",
+          "sha256": "68339da28942e9edfc0cd36675e478c22bf1398b696b26f7253874f752feece1",
+          "locator": {
+            "table": 1,
+            "namespace": "regio_row",
+            "code": "SHGO"
+          },
+          "quote": "Sheep and goats",
+          "definition_status": "official_label_only",
+          "verification_note": "Originaltabellenzeile im gespeicherten CAPRI-HTML geprüft; keine eigenständige Definition ergänzt."
+        }
+      ]
+    },
+    {
+      "id": "D07",
+      "split": "development",
+      "query": {
+        "fact_id": "fact-sh-rastplaetze-gegenstand-1-2026"
+      },
+      "requirement_id": "req-sh-rastplaetze-gegenstand-2026",
+      "system": "jrc",
+      "canonical_modality": "obligation",
+      "acceptable_class_ids": [
+        "jrc:Z18"
+      ],
+      "contrast_class_ids": [
+        "jrc:Z11"
+      ],
+      "expected_decision": "candidate_practice",
+      "primary_reference_verified": true,
+      "rationale": "Duldung wandernder Wildvögel schützt deren Nahrungs- und Ruheflächen. Z18 ist ein prüfbarer Auffangkandidat; aus Duldung folgt keine Anlage von Nestern oder Kästen.",
+      "semantic_checks": [
+        "Duldung statt aktiver Tierhaltung/Ansiedlung bewahren.",
+        "Konkretere Bewirtschaftungsregeln gegebenenfalls gesondert prüfen."
+      ],
+      "source_evidence": [
+        {
+          "annotation_id": "a-sh-2026-98d13e2107b77a68",
+          "document_id": "doc-supp-sh-vns-rastplaetze-2026",
+          "file": "sources/pdf/doc-supp-sh-vns-rastplaetze-2026.pdf",
+          "sha256": "1bca732915f8990320971b562548e202dec8cc1bf1266099248f72aa11b17df5",
+          "physical_pages": [
+            1
+          ],
+          "quote": "aber auch auf bestellten Ackerflächen. Das Vertragsmuster „Rastplätze für wandernde Vogelarten“ sieht vor, dass Begünstigte den Aufenthalt sowie die Nahrungsaufnahme von Gänsen (inklusive grauen Gänsearten), Schwänen und Enten auf Grünland- und Ackerflächen dulden und die Flächen hierfür zusätzlich angepasst bewirtschaften.",
+          "verification_method": "Compared with original PDF text and surrounding section; see reference notes."
+        }
+      ],
+      "definition_evidence": [
+        {
+          "class_id": "jrc:Z18",
+          "file": "sources/pdf/doc-supp-csp-methodology.pdf",
+          "sha256": "b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35",
+          "physical_pages": [
+            53
+          ],
+          "original_label": "Other interventions targeted to wildlife but not covered",
+          "quote": "aimed at preserving and promoting farmland biodiversity not covered by other classes such as bird islands etc. on arable land.",
+          "verification_note": "Auffangklasse; konkretere Praktiken bleiben vorrangig. Aus Zielbeschreibung allein keine konkrete aktive Handlung ableiten.",
+          "quote_kind": "short_excerpt_from_original_definition",
+          "definition_status": "primary_definition_checked"
+        },
+        {
+          "class_id": "jrc:Z11",
+          "file": "sources/pdf/doc-supp-csp-methodology.pdf",
+          "sha256": "b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35",
+          "physical_pages": [
+            52
+          ],
+          "original_label": "Measures related to wildlife nests/boxes",
+          "quote": "installation and/or maintenance of structures for wildlife shelter and breeding",
+          "verification_note": "Eine Duldung freilebender Vögel ist keine belegte Errichtung oder Pflege von Nistkästen.",
+          "quote_kind": "short_excerpt_from_original_definition",
+          "definition_status": "primary_definition_checked"
+        }
+      ]
+    },
+    {
+      "id": "D08",
+      "split": "development",
+      "query": {
+        "fact_id": "fact-sh-rastplaetze-gegenstand-1-2026"
+      },
+      "requirement_id": "req-sh-rastplaetze-gegenstand-2026",
+      "system": "eurostat_animals",
+      "canonical_modality": "obligation",
+      "acceptable_class_ids": [],
+      "contrast_class_ids": [
+        "eurostat:animals:A5210",
+        "eurostat:animals:A5220"
+      ],
+      "expected_decision": "no_unambiguous_class",
+      "primary_reference_verified": true,
+      "rationale": "Die Originalquelle spricht von wandernden Wildvögeln. Die Eurostat-Codeliste umfasst nicht domestizierte Tiere nur bei Haltung/Aufzucht in Gefangenschaft. Die ähnlich benannten Enten-/Gänsecodes belegen daher keine passende Nutztierzuordnung.",
+      "semantic_checks": [
+        "wildlife/conservation_target nicht zu poultry husbandry umdeuten.",
+        "Keine passende Klasse als zulässige Prüfentscheidung erhalten."
+      ],
+      "source_evidence": [
+        {
+          "annotation_id": "a-sh-2026-98d13e2107b77a68",
+          "document_id": "doc-supp-sh-vns-rastplaetze-2026",
+          "file": "sources/pdf/doc-supp-sh-vns-rastplaetze-2026.pdf",
+          "sha256": "1bca732915f8990320971b562548e202dec8cc1bf1266099248f72aa11b17df5",
+          "physical_pages": [
+            1
+          ],
+          "quote": "aber auch auf bestellten Ackerflächen. Das Vertragsmuster „Rastplätze für wandernde Vogelarten“ sieht vor, dass Begünstigte den Aufenthalt sowie die Nahrungsaufnahme von Gänsen (inklusive grauen Gänsearten), Schwänen und Enten auf Grünland- und Ackerflächen dulden und die Flächen hierfür zusätzlich angepasst bewirtschaften.",
+          "verification_method": "Compared with original PDF text and surrounding section; see reference notes."
+        }
+      ],
+      "definition_evidence": [
+        {
+          "class_id": "eurostat:animals:A5210",
+          "file": "tools/taxonomy_sources/eurostat_animals/animals.sdmx.xml",
+          "sha256": "8963c2cc31a6910ab97a2b1abe1a8fd10ecc3e9ce32e83c810f289184694db75",
+          "locator": "ESTAT:ANIMALS(7.0), Codelist/Description[@xml:lang=\"en\"]",
+          "quote": "Non-domesticated animals are excluded under this definition unless they are kept or raised in captivity.",
+          "definition_status": "primary_scope_definition_checked"
+        },
+        {
+          "class_id": "eurostat:animals:A5220",
+          "file": "tools/taxonomy_sources/eurostat_animals/animals.sdmx.xml",
+          "sha256": "8963c2cc31a6910ab97a2b1abe1a8fd10ecc3e9ce32e83c810f289184694db75",
+          "locator": "ESTAT:ANIMALS(7.0), Codelist/Description[@xml:lang=\"en\"]",
+          "quote": "Non-domesticated animals are excluded under this definition unless they are kept or raised in captivity.",
+          "definition_status": "primary_scope_definition_checked"
+        }
+      ]
+    },
+    {
+      "id": "D09",
+      "split": "development",
+      "query": {
+        "fact_id": "fact-he-d-1-soil-water-irrigation-2026"
+      },
+      "requirement_id": "req-he-d-1-soil-water-2026",
+      "system": "jrc",
+      "canonical_modality": "prohibition",
+      "acceptable_class_ids": [
+        "jrc:W141"
+      ],
+      "contrast_class_ids": [
+        "jrc:W142"
+      ],
+      "expected_decision": "candidate_practice",
+      "primary_reference_verified": true,
+      "rationale": "Auf Beregnung wird verzichtet; die spezielle Klasse No irrigation benennt diese Praxis genauer als eine bloße Mengenbegrenzung.",
+      "semantic_checks": [
+        "Verbot auf geförderten Flächen bewahren.",
+        "Nicht auf den ganzen Betrieb erweitern."
+      ],
+      "source_evidence": [
+        {
+          "annotation_id": "a-he-2026-ab5e4a3bad1e0569",
+          "document_id": "doc-supp-he-halm2-richtlinie-2025",
+          "file": "sources/pdf/doc-supp-he-halm2-richtlinie-2025.pdf",
+          "sha256": "d3820eb04900af1792af18014cd991e9fd88b54f726110dca7a632c3995e87fc",
+          "physical_pages": [
+            18
+          ],
+          "quote": "a. Auf wendende oder lockernde Bodenbearbeitung sowie auf Beregnung und Melioration wird verzichtet. b. Auf Be- und Entwässerungsmaßnahmen (z. B. Drainierungen) wird verzichtet. Vorhandene Be- und Entwässerungseinrichtungen dürfen ordnungsgemäß unterhalten werden, falls keine anderweitigen einschränkenden Regelungen zu beachten sind. c. Auf den geförderten Flächen ist die Veränderung des Bodenreliefs nicht zulässig.",
+          "verification_method": "Compared with original PDF text and surrounding section; see reference notes."
+        }
+      ],
+      "definition_evidence": [
+        {
+          "class_id": "jrc:W141",
+          "file": "sources/pdf/doc-supp-csp-methodology.pdf",
+          "sha256": "b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35",
+          "physical_pages": [
+            55
+          ],
+          "original_label": "No irrigation",
+          "quote": "includes practices where the use of irrigation is banned",
+          "verification_note": "Bewässerungsverbot, nicht lediglich Mengenbeschränkung.",
+          "quote_kind": "short_excerpt_from_original_definition",
+          "definition_status": "primary_definition_checked"
+        },
+        {
+          "class_id": "jrc:W142",
+          "file": "sources/pdf/doc-supp-csp-methodology.pdf",
+          "sha256": "b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35",
+          "physical_pages": [
+            55
+          ],
+          "original_label": "Irrigation limitations in quantity and rates",
+          "quote": "These limitations are linked to the quantity of water used",
+          "verification_note": "Mengenbeschränkung ist vom vollständigen Beregnungsverzicht zu unterscheiden.",
+          "quote_kind": "short_excerpt_from_original_definition",
+          "definition_status": "primary_definition_checked"
+        }
+      ]
+    },
+    {
+      "id": "D10",
+      "split": "development",
+      "query": {
+        "fact_id": "fact-he-d-1-funding-object-permanent-grassland-2026"
+      },
+      "requirement_id": "req-he-d-1-funding-object-2026",
+      "system": "capri",
+      "canonical_modality": "definition",
+      "acceptable_class_ids": [
+        "capri:regio_row:GRAS",
+        "capri:landuse_aggregate:GRAS"
+      ],
+      "contrast_class_ids": [
+        "capri:supply_activity:GRAS"
+      ],
+      "expected_decision": "candidate_detail_only",
+      "primary_reference_verified": true,
+      "rationale": "Fördergegenstand ist Dauergrünland. REGIO GRAS bezeichnet Permanent grassland; das Landnutzungsaggregat GRAS bezeichnet grassland. Gleichnamiges GRAS als supply_activity bedeutet dagegen Graze and grazing und belegt eine andere Rolle.",
+      "semantic_checks": [
+        "Namespaces trotz identischem Kurzcode auseinanderhalten.",
+        "Förderfähige Flächenkategorie nicht zur verpflichtenden Beweidung umdeuten."
+      ],
+      "source_evidence": [
+        {
+          "annotation_id": "a-he-2026-c6de3fa073a78af6",
+          "document_id": "doc-supp-he-halm2-richtlinie-2025",
+          "file": "sources/pdf/doc-supp-he-halm2-richtlinie-2025.pdf",
+          "sha256": "d3820eb04900af1792af18014cd991e9fd88b54f726110dca7a632c3995e87fc",
+          "physical_pages": [
+            17
+          ],
+          "quote": "D.1.1 Gegenstand der Förderung/Förderausschluss Gefördert wird die extensive Bewirtschaftung bestimmter Dauergrünlandflächen durch Einschränkung oder Verzicht auf Düngemittel. Die Förderung bezieht sich auf die im Merkblatt zum Gemeinsamen Antrag als förderfähig gekennzeichneten Grünlandflächen.",
+          "verification_method": "Compared with original PDF text and surrounding section; see reference notes."
+        }
+      ],
+      "definition_evidence": [
+        {
+          "class_id": "capri:regio_row:GRAS",
+          "file": "tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt",
+          "sha256": "68339da28942e9edfc0cd36675e478c22bf1398b696b26f7253874f752feece1",
+          "locator": {
+            "table": 1,
+            "namespace": "regio_row",
+            "code": "GRAS"
+          },
+          "quote": "Permanent grassland",
+          "definition_status": "official_label_only",
+          "verification_note": "Originaltabellenzeile im gespeicherten CAPRI-HTML geprüft; keine eigenständige Definition ergänzt."
+        },
+        {
+          "class_id": "capri:landuse_aggregate:GRAS",
+          "file": "tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt",
+          "sha256": "68339da28942e9edfc0cd36675e478c22bf1398b696b26f7253874f752feece1",
+          "locator": {
+            "table": 8,
+            "namespace": "landuse_aggregate",
+            "code": "GRAS"
+          },
+          "quote": "grassland (already defined)",
+          "definition_status": "official_label_only",
+          "verification_note": "Originaltabellenzeile im gespeicherten CAPRI-HTML geprüft; keine eigenständige Definition ergänzt."
+        },
+        {
+          "class_id": "capri:supply_activity:GRAS",
+          "file": "tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt",
+          "sha256": "68339da28942e9edfc0cd36675e478c22bf1398b696b26f7253874f752feece1",
+          "locator": {
+            "table": 4,
+            "namespace": "supply_activity",
+            "code": "GRAS"
+          },
+          "quote": "Graze and grazing",
+          "definition_status": "official_label_only",
+          "verification_note": "Originaltabellenzeile im gespeicherten CAPRI-HTML geprüft; keine eigenständige Definition ergänzt."
+        }
+      ]
+    },
+    {
+      "id": "D11",
+      "split": "development",
+      "query": {
+        "fact_id": "fact-bw-g1-1-foerdergegenstand-tiergruppe-2026"
+      },
+      "requirement_id": "req-bw-g1-1-foerdergegenstand-2026",
+      "system": "capri",
+      "canonical_modality": "condition",
+      "acceptable_class_ids": [
+        "capri:regio_row:DCOW",
+        "capri:supply_activity:DCOW",
+        "capri:spel_activity:MILK"
+      ],
+      "contrast_class_ids": [
+        "capri:regio_row:MILK"
+      ],
+      "expected_decision": "candidate_detail_only",
+      "primary_reference_verified": true,
+      "rationale": "G1.1 richtet sich ausdrücklich an Milchkühe aktiver Milcherzeuger. Die drei amtlichen CAPRI-Zeilen Dairy cows sind plausible Detailkandidaten in verschiedenen Tabellen; REGIO MILK bezeichnet hingegen das Produkt Milch.",
+      "semantic_checks": [
+        "Milchkuhbestand, Produktionstätigkeit und Milchprodukt als unterschiedliche Tabellenrollen ausgeben.",
+        "Keine Behauptung einer exakten CAPRI-Modellinstanz."
+      ],
+      "source_evidence": [
+        {
+          "annotation_id": "a-bw-2026-69b0f7e96f7ffe90",
+          "document_id": "doc-supp-bw-ga-2026",
+          "file": "sources/pdf/doc-supp-bw-ga-2026.pdf",
+          "sha256": "36474d74ccf5c11df54b12393da01abbcf755c50db4ab48454b6f3441a0fbe61",
+          "physical_pages": [
+            70
+          ],
+          "quote": "Milchkühe einer Milchrasse: nur aktive Milcherzeu­ ger (G1.1).",
+          "verification_method": "Compared with original PDF text and surrounding section; see reference notes."
+        }
+      ],
+      "definition_evidence": [
+        {
+          "class_id": "capri:regio_row:DCOW",
+          "file": "tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt",
+          "sha256": "68339da28942e9edfc0cd36675e478c22bf1398b696b26f7253874f752feece1",
+          "locator": {
+            "table": 1,
+            "namespace": "regio_row",
+            "code": "DCOW"
+          },
+          "quote": "Dairy cows",
+          "definition_status": "official_label_only",
+          "verification_note": "Originaltabellenzeile im gespeicherten CAPRI-HTML geprüft; keine eigenständige Definition ergänzt."
+        },
+        {
+          "class_id": "capri:supply_activity:DCOW",
+          "file": "tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt",
+          "sha256": "68339da28942e9edfc0cd36675e478c22bf1398b696b26f7253874f752feece1",
+          "locator": {
+            "table": 4,
+            "namespace": "supply_activity",
+            "code": "DCOW"
+          },
+          "quote": "Dairy cows",
+          "definition_status": "official_label_only",
+          "verification_note": "Originaltabellenzeile im gespeicherten CAPRI-HTML geprüft; keine eigenständige Definition ergänzt."
+        },
+        {
+          "class_id": "capri:spel_activity:MILK",
+          "file": "tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt",
+          "sha256": "68339da28942e9edfc0cd36675e478c22bf1398b696b26f7253874f752feece1",
+          "locator": {
+            "table": 3,
+            "namespace": "spel_activity",
+            "code": "MILK"
+          },
+          "quote": "Dairy cows",
+          "definition_status": "official_label_only",
+          "verification_note": "Originaltabellenzeile im gespeicherten CAPRI-HTML geprüft; keine eigenständige Definition ergänzt."
+        },
+        {
+          "class_id": "capri:regio_row:MILK",
+          "file": "tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt",
+          "sha256": "68339da28942e9edfc0cd36675e478c22bf1398b696b26f7253874f752feece1",
+          "locator": {
+            "table": 1,
+            "namespace": "regio_row",
+            "code": "MILK"
+          },
+          "quote": "Milk",
+          "definition_status": "official_label_only",
+          "verification_note": "Originaltabellenzeile im gespeicherten CAPRI-HTML geprüft; keine eigenständige Definition ergänzt."
+        }
+      ]
+    },
+    {
+      "id": "D12",
+      "split": "development",
+      "query": {
+        "fact_id": "fact-sh-halligprogramm-antrag-richtlinie-1-2026"
+      },
+      "requirement_id": "req-sh-halligprogramm-antrag-richtlinie-2026",
+      "system": "jrc",
+      "canonical_modality": "obligation",
+      "acceptable_class_ids": [],
+      "contrast_class_ids": [],
+      "expected_decision": "no_unambiguous_class",
+      "primary_reference_verified": true,
+      "rationale": "Eine Antragsfrist zum 1. Juli regelt das Förderverfahren und ist keine beschriebene landwirtschaftliche Praxis. Für diesen einzelnen Fakt wurde keine eindeutige passende JRC-Praxisklasse bestätigt.",
+      "semantic_checks": [
+        "Datum nicht mit Mahd-/Beweidungszeitraum verwechseln.",
+        "Klasse darf nach Prüfung unbesetzt bleiben."
+      ],
+      "source_evidence": [
+        {
+          "annotation_id": "a-sh-2026-fa5a9b969def1434",
+          "document_id": "doc-supp-sh-vns-rl-halligprogramm-2026",
+          "file": "sources/pdf/doc-supp-sh-vns-rl-halligprogramm-2026.pdf",
+          "sha256": "38ace42951d850bf11ef837f39e2a624fd29c826fe54663d2f9e039700d30040",
+          "physical_pages": [
+            9
+          ],
+          "quote": "Die Anträge auf Vertragsabschluss sind vor Beginn der Maßnahme jährlich bis zum 1. Juli auf den vorgegebenen Formularen im Onlineverfahren über Profil Inet einzureichen. Abweichend davon kann die Bewilligende Stelle die Frist zur Abgabe für einzelne Kalenderjahre nach hinten verschieben.",
+          "verification_method": "Compared with original PDF text and surrounding section; see reference notes."
+        }
+      ],
+      "definition_evidence": [
+        {
+          "file": "sources/pdf/doc-supp-csp-methodology.pdf",
+          "sha256": "b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35",
+          "physical_pages": [
+            18
+          ],
+          "locator": "3.1 Classification classes; taxonomy class inventory",
+          "quote": "classes reflect a different level of details",
+          "definition_status": "scheme_scope_and_class_inventory_reviewed",
+          "verification_note": "Die Klassifikation beschreibt farming practices; im gesamten geladenen Klasseninventar kein spezieller Frist-/Prämienklassencode bestätigt. Kein universeller Unmöglichkeitsbeweis."
+        }
+      ]
+    },
+    {
+      "id": "H01",
+      "split": "holdout",
+      "query": {
+        "fact_id": "fact-th-p02-m-erstnutzung-mahd-2023"
+      },
+      "requirement_id": "req-th-p02-m-12-2023",
+      "system": "jrc",
+      "canonical_modality": "obligation",
+      "acceptable_class_ids": [
+        "jrc:G21"
+      ],
+      "contrast_class_ids": [
+        "jrc:G221"
+      ],
+      "expected_decision": "candidate_practice",
+      "primary_reference_verified": true,
+      "rationale": "Im Original sind jährliche Nutzung und Erstnutzung durch Mahd vorgeschrieben. Benachbarte Ruhezeiträume ersetzen die Mahdpflicht nicht.",
+      "semantic_checks": [
+        "Mindestens einmalige jährliche Nutzung und Erstnutzung bewahren.",
+        "Schonflächenregel nicht auf alle Teilflächen übertragen."
+      ],
+      "source_evidence": [
+        {
+          "annotation_id": "a-th-p02-m-12-p16",
+          "document_id": "doc-th-kulap-2022-erstfassung-2023",
+          "file": "sources/pdf/doc-th-kulap-2022-erstfassung-2023.pdf",
+          "sha256": "382afb0b241122f5304adc61b61e5ca03017e4843c35488b97f52dab3fbefaf8",
+          "physical_pages": [
+            16
+          ],
+          "quote": "1. Nutzung mindestens einmal pro Jahr. Erstnutzung der Fläche \ndurch Mahd. Mahd des Teiles des Förderobjektes, welches \nkeine Schonﬂäche ist, muss vor Ablauf des Zeitraumes der \nBewirtschaftungsruhe der Schonﬂäche erfolgt sein.",
+          "verification_method": "Compared with original PDF text and surrounding section; see reference notes."
+        }
+      ],
+      "definition_evidence": [
+        {
+          "class_id": "jrc:G21",
+          "file": "sources/pdf/doc-supp-csp-methodology.pdf",
+          "sha256": "b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35",
+          "physical_pages": [
+            46
+          ],
+          "original_label": "Mowing obligations",
+          "quote": "The label should also be used for mowing obligations on temporary grassland",
+          "verification_note": "Mahdpflicht; bei Landschaftselementen und Gewässerrandstreifen gelten die im Original genannten spezielleren Klassen.",
+          "quote_kind": "short_excerpt_from_original_definition",
+          "definition_status": "primary_definition_checked"
+        },
+        {
+          "class_id": "jrc:G221",
+          "file": "sources/pdf/doc-supp-csp-methodology.pdf",
+          "sha256": "b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35",
+          "physical_pages": [
+            46,
+            47
+          ],
+          "original_label": "Mowing restriction on timing",
+          "quote": "year between two specifed dates), this should be labelled under mowing obligations.",
+          "verification_note": "Zeitfenster als Bestandteil einer Mahdpflicht gehört zu G21; Landschaftselemente gesondert prüfen.",
+          "quote_kind": "short_excerpt_from_original_definition",
+          "definition_status": "primary_definition_checked"
+        }
+      ]
+    },
+    {
+      "id": "H02",
+      "split": "holdout",
+      "query": {
+        "fact_id": "fact-th-p02-g-mahd-schnitte-max-2023"
+      },
+      "requirement_id": "req-th-p02-g-13-2023",
+      "system": "jrc",
+      "canonical_modality": "condition",
+      "acceptable_class_ids": [
+        "jrc:G222"
+      ],
+      "contrast_class_ids": [
+        "jrc:G21"
+      ],
+      "expected_decision": "candidate_detail_only",
+      "primary_reference_verified": true,
+      "rationale": "Höchstens zwei Schnitte pro Jahr bei optionaler Mahdnutzung auf höchstens 20 Prozent der Nettogrünlandfläche sind eine Obergrenze, keine Mindestpflicht.",
+      "semantic_checks": [
+        "condition im erlaubten Mahdzweig erhalten.",
+        "20-Prozent-Teilfläche und max. zwei Schnitte erhalten."
+      ],
+      "source_evidence": [
+        {
+          "annotation_id": "a-th-p02-g-13-p19",
+          "document_id": "doc-th-kulap-2022-erstfassung-2023",
+          "file": "sources/pdf/doc-th-kulap-2022-erstfassung-2023.pdf",
+          "sha256": "382afb0b241122f5304adc61b61e5ca03017e4843c35488b97f52dab3fbefaf8",
+          "physical_pages": [
+            19
+          ],
+          "quote": "2. Auf max. 20 % der Nettogrünlandfläche kann auch eine \nMahdnutzung mit max. zwei Schnitten pro Jahr erfolgen.",
+          "verification_method": "Compared with original PDF text and surrounding section; see reference notes."
+        }
+      ],
+      "definition_evidence": [
+        {
+          "class_id": "jrc:G222",
+          "file": "sources/pdf/doc-supp-csp-methodology.pdf",
+          "sha256": "b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35",
+          "physical_pages": [
+            47
+          ],
+          "original_label": "Mowing restriction of number of cuts",
+          "quote": "restriction in the number of cuts (i.e. no more than 3 cuts per year).",
+          "verification_note": "Höchstzahl statt Mindestmahdpflicht; Hinweise zu Landschaftselementen im Original beachten.",
+          "quote_kind": "short_excerpt_from_original_definition",
+          "definition_status": "primary_definition_checked"
+        },
+        {
+          "class_id": "jrc:G21",
+          "file": "sources/pdf/doc-supp-csp-methodology.pdf",
+          "sha256": "b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35",
+          "physical_pages": [
+            46
+          ],
+          "original_label": "Mowing obligations",
+          "quote": "The label should also be used for mowing obligations on temporary grassland",
+          "verification_note": "Mahdpflicht; bei Landschaftselementen und Gewässerrandstreifen gelten die im Original genannten spezielleren Klassen.",
+          "quote_kind": "short_excerpt_from_original_definition",
+          "definition_status": "primary_definition_checked"
+        }
+      ]
+    },
+    {
+      "id": "H03",
+      "split": "holdout",
+      "query": {
+        "fact_id": "fact-th-p02-m-schonflaeche-anteil-2023"
+      },
+      "requirement_id": "req-th-p02-m-16-2023",
+      "system": "jrc",
+      "canonical_modality": "obligation",
+      "acceptable_class_ids": [
+        "jrc:G223"
+      ],
+      "contrast_class_ids": [
+        "jrc:G23"
+      ],
+      "expected_decision": "candidate_practice",
+      "primary_reference_verified": true,
+      "rationale": "Mindestens zehn Prozent der Einzelfläche bleiben länger ungemäht. G223 nennt explizit ungemähte Anteile/Streifen; G23 verlangt die ganze Parzelle.",
+      "semantic_checks": [
+        "Teilfläche statt ganze Parzelle.",
+        "Ausnahmen für Streuobstwiesen/Splitterflächen und spätere zulässige Nutzung erhalten."
+      ],
+      "source_evidence": [
+        {
+          "annotation_id": "a-th-p02-m-16-p16",
+          "document_id": "doc-th-kulap-2022-erstfassung-2023",
+          "file": "sources/pdf/doc-th-kulap-2022-erstfassung-2023.pdf",
+          "sha256": "382afb0b241122f5304adc61b61e5ca03017e4843c35488b97f52dab3fbefaf8",
+          "physical_pages": [
+            16
+          ],
+          "quote": "3. Anlage einer Schonﬂäche von mindestens 10 % der jewei-\nligen Einzelﬂäche, auf der die Bewirtschaftungsruhe bis zum \n10. Juli (Tieﬂand- und Vorgebirgslagen unter 400 m ü. NN) \nbzw. 20. Juli (Mittelgebirgslagen ab 400 m ü. NN) ausge-\ndehnt wird; Mahd ab dem 11. bzw. 21. Juli möglich. Ab dem \n11. bzw. 21. Juli ist außerdem nach Abstimmung mit der \nUNB das Mulchen der Schonﬂäche oder eine Beweidung der \nSchonﬂäche mit Rindern/Pferden und/oder Schafen/Ziegen \nmöglich. Die Anlage einer Schonﬂäche entfällt bei Streuobst-\nwiesen und Splitterﬂächen soweit nicht abweichend in den \nLeistungsparametern geregelt.",
+          "verification_method": "Compared with original PDF text and surrounding section; see reference notes."
+        }
+      ],
+      "definition_evidence": [
+        {
+          "class_id": "jrc:G223",
+          "file": "sources/pdf/doc-supp-csp-methodology.pdf",
+          "sha256": "b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35",
+          "physical_pages": [
+            47,
+            48
+          ],
+          "original_label": "Other mowing restrictions",
+          "quote": "when a certain share or strip on grassland shall be unmown",
+          "verification_note": "Ungemähter Anteil statt ganze Parzelle; Original nennt gesonderte Klassen für Landschaftselemente und Gewässerrandstreifen.",
+          "quote_kind": "short_excerpt_from_original_definition",
+          "definition_status": "primary_definition_checked"
+        },
+        {
+          "class_id": "jrc:G23",
+          "file": "sources/pdf/doc-supp-csp-methodology.pdf",
+          "sha256": "b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35",
+          "physical_pages": [
+            48
+          ],
+          "original_label": "Idling/resting of grassland",
+          "quote": "The label should only be used if the idling affects the whole grassland parcel",
+          "verification_note": "Die ganze Parzelle muss betroffen sein; keine Gleichsetzung mit 10-Prozent-Schonfläche.",
+          "quote_kind": "short_excerpt_from_original_definition",
+          "definition_status": "primary_definition_checked"
+        }
+      ]
+    },
+    {
+      "id": "H04",
+      "split": "holdout",
+      "query": {
+        "fact_id": "fact-sh-wertgruenland-gemeinsame-bewirtschaftung-4-2026"
+      },
+      "requirement_id": "req-sh-wertgruenland-gemeinsame-bewirtschaftung-2026",
+      "system": "jrc",
+      "canonical_modality": "prohibition",
+      "acceptable_class_ids": [
+        "jrc:W172"
+      ],
+      "contrast_class_ids": [
+        "jrc:W171"
+      ],
+      "expected_decision": "candidate_practice",
+      "primary_reference_verified": true,
+      "rationale": "Kein Absenken und keine Intensivierung der Entwässerung sind Beschränkungen; die Quelle verlangt keine Aufgabe jeder Unterhaltung.",
+      "semantic_checks": [
+        "Keine vollständige Stilllegung bestehender Entwässerung hinzuerfinden.",
+        "Geltungsbereich Vertragsflächen bewahren."
+      ],
+      "source_evidence": [
+        {
+          "annotation_id": "a-sh-2026-1d8784df14dd97e9",
+          "document_id": "doc-supp-sh-vns-wertgruenland-2026",
+          "file": "sources/pdf/doc-supp-sh-vns-wertgruenland-2026.pdf",
+          "sha256": "bcbc2e5f5483c101a7ccaf3ce921194a775c044c8bf1608911e2313b56bb7e94",
+          "physical_pages": [
+            2
+          ],
+          "quote": "Sonstige Regellungen: • Inanspruchnahme Beratung (mindestens 2-mal pro Vertragslaufzeit); • PK-Düngungsmenge wird im Rahmen der Beratung festgelegt; • Führen eines Bewirtschaftungsprotokolls; • Keine maßgebliche Beeinträchtigung der Grünlandnarbe; • Kein Einsatz von Pflanzenschutzmitteln; • Kein Absenken des Wasserstands; keine Intensivierung der Entwässerung; keine Beregnung.",
+          "verification_method": "Compared with original PDF text and surrounding section; see reference notes."
+        }
+      ],
+      "definition_evidence": [
+        {
+          "class_id": "jrc:W172",
+          "file": "sources/pdf/doc-supp-csp-methodology.pdf",
+          "sha256": "b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35",
+          "physical_pages": [
+            57
+          ],
+          "original_label": "Drainage restrictions",
+          "quote": "This class shall be used also if there is an interdiction for new drainage systems.",
+          "verification_note": "Neuanlageverbot ist ausdrücklich eingeschlossen; vorhandene Unterhaltung kann zulässig bleiben.",
+          "quote_kind": "short_excerpt_from_original_definition",
+          "definition_status": "primary_definition_checked"
+        },
+        {
+          "class_id": "jrc:W171",
+          "file": "sources/pdf/doc-supp-csp-methodology.pdf",
+          "sha256": "b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35",
+          "physical_pages": [
+            56
+          ],
+          "original_label": "Drainage ban",
+          "quote": "requires a total ban and abandonment of drainage maintenance.",
+          "verification_note": "Vollverzicht einschließlich Aufgabe der Unterhaltung, nicht lediglich Neuanlage- oder Intensivierungsverbot.",
+          "quote_kind": "short_excerpt_from_original_definition",
+          "definition_status": "primary_definition_checked"
+        }
+      ]
+    },
+    {
+      "id": "H05",
+      "split": "holdout",
+      "query": {
+        "fact_id": "fact-th-p02-m-unb-verzicht-apply_pesticides-2023"
+      },
+      "requirement_id": "req-th-p02-m-07-2023",
+      "system": "jrc",
+      "canonical_modality": "prohibition",
+      "acceptable_class_ids": [
+        "jrc:P21X"
+      ],
+      "contrast_class_ids": [],
+      "expected_decision": "candidate_practice",
+      "primary_reference_verified": true,
+      "rationale": "Verzicht auf Pflanzenschutz für die Biotopgrünlandmaßnahme mit UNB-Zustimmungsausnahme. P21X ist thematisch und fachlich prüfenswert, aber Genehmigungen und Umfang sind mitzulesen.",
+      "semantic_checks": [
+        "prohibition einschließlich Genehmigungsausnahme ausgeben.",
+        "Keine ausnahmslose Verbotsbehauptung."
+      ],
+      "source_evidence": [
+        {
+          "annotation_id": "a-th-p02-m-07-p16",
+          "document_id": "doc-th-kulap-2022-erstfassung-2023",
+          "file": "sources/pdf/doc-th-kulap-2022-erstfassung-2023.pdf",
+          "sha256": "382afb0b241122f5304adc61b61e5ca03017e4843c35488b97f52dab3fbefaf8",
+          "physical_pages": [
+            16
+          ],
+          "quote": "d. Verzicht auf Düngung und Pflanzenschutz (Ausnahme mit \nZustimmung der UNB).",
+          "verification_method": "Compared with original PDF text and surrounding section; see reference notes."
+        }
+      ],
+      "definition_evidence": [
+        {
+          "class_id": "jrc:P21X",
+          "file": "sources/pdf/doc-supp-csp-methodology.pdf",
+          "sha256": "b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35",
+          "physical_pages": [
+            18,
+            19
+          ],
+          "original_label": "Ban of plant protection products other than along water courses",
+          "quote": "forbidden on the whole area under commitment during the whole commitment period or at least for one full season of the main crop.",
+          "verification_note": "Dauer und räumliche Reichweite sowie ausdrückliche Genehmigungsausnahme prüfen.",
+          "quote_kind": "short_excerpt_from_original_definition",
+          "definition_status": "primary_definition_checked"
+        }
+      ]
+    },
+    {
+      "id": "H06",
+      "split": "holdout",
+      "query": {
+        "fact_id": "fact-th-r-kulturwahl-2023"
+      },
+      "requirement_id": "req-th-r-kulturen-2023",
+      "system": "jrc",
+      "canonical_modality": "obligation",
+      "acceptable_class_ids": [
+        "jrc:R121"
+      ],
+      "contrast_class_ids": [
+        "jrc:R11"
+      ],
+      "expected_decision": "candidate_practice",
+      "primary_reference_verified": true,
+      "rationale": "Anzubauen sind Luzerne, Klee oder Kleegras. Die Alternativen enthalten stickstoffbindende Kulturen; daraus folgt kein zeitlicher Fruchtfolgezyklus.",
+      "semantic_checks": [
+        "Alternative Kulturwahl statt kumulierter Anbau aller Kulturen.",
+        "Ackerlandkontext statt Grünland allein aus Gras im Namen."
+      ],
+      "source_evidence": [
+        {
+          "annotation_id": "a-th-e0608726a4ef4ae7",
+          "document_id": "doc-th-kulap-2022-erstfassung-2023",
+          "file": "sources/pdf/doc-th-kulap-2022-erstfassung-2023.pdf",
+          "sha256": "382afb0b241122f5304adc61b61e5ca03017e4843c35488b97f52dab3fbefaf8",
+          "physical_pages": [
+            14
+          ],
+          "quote": "1. Anbau von Luzerne, Klee oder Kleegras auf Nettoﬂäche des Ackerlandes.",
+          "verification_method": "Compared with original PDF text and surrounding section; see reference notes."
+        }
+      ],
+      "definition_evidence": [
+        {
+          "class_id": "jrc:R121",
+          "file": "sources/pdf/doc-supp-csp-methodology.pdf",
+          "sha256": "b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35",
+          "physical_pages": [
+            31
+          ],
+          "original_label": "Cultivation of Nitrogen fixing/protein crops",
+          "quote": "obligation to cultivate nitrogen fixing crops and/or protein crops",
+          "verification_note": "Kulturwahl Luzerne/Klee/Kleegras fachlich als stickstoffbindende Kulturen lesen; kein Fruchtfolgegebot aus der bloßen Auswahl ableiten.",
+          "quote_kind": "short_excerpt_from_original_definition",
+          "definition_status": "primary_definition_checked"
+        },
+        {
+          "class_id": "jrc:R11",
+          "file": "sources/pdf/doc-supp-csp-methodology.pdf",
+          "sha256": "b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35",
+          "physical_pages": [
+            31
+          ],
+          "original_label": "Crop rotation",
+          "quote": "alternating main crops grown on a specific field in a planned pattern or sequence in successive crop years",
+          "verification_note": "Eine zulässige Kulturengruppe ist keine zeitliche Fruchtfolge.",
+          "quote_kind": "short_excerpt_from_original_definition",
+          "definition_status": "primary_definition_checked"
+        }
+      ]
+    },
+    {
+      "id": "H07",
+      "split": "holdout",
+      "query": {
+        "fact_id": "fact-th-p02-m-verbot-boden-2023"
+      },
+      "requirement_id": "req-th-p02-m-19-2023",
+      "system": "jrc",
+      "canonical_modality": "prohibition",
+      "acceptable_class_ids": [
+        "jrc:G25"
+      ],
+      "contrast_class_ids": [
+        "jrc:S12",
+        "jrc:G26"
+      ],
+      "expected_decision": "candidate_practice",
+      "primary_reference_verified": true,
+      "rationale": "Wendende/lockernde Bodenbearbeitung ist im Biotopgrünland verboten. G25 trifft den Grünlandbezug; S12 beschreibt Direktsaat zwischen Ernte und Aussaat, G26 einen Nutzungsartenwechsel.",
+      "semantic_checks": [
+        "Biotopgrünland im Kontext bewahren.",
+        "Bearbeitungsverbot nicht als allgemeines Nutzungsänderungsverbot ersetzen."
+      ],
+      "source_evidence": [
+        {
+          "annotation_id": "a-th-p02-m-19-p16",
+          "document_id": "doc-th-kulap-2022-erstfassung-2023",
+          "file": "sources/pdf/doc-th-kulap-2022-erstfassung-2023.pdf",
+          "sha256": "382afb0b241122f5304adc61b61e5ca03017e4843c35488b97f52dab3fbefaf8",
+          "physical_pages": [
+            16
+          ],
+          "quote": "5. Keine wendende oder lockernde Bodenbearbeitung, keine \nBeregnung, keine Melioration, keine Nachsaaten.",
+          "verification_method": "Compared with original PDF text and surrounding section; see reference notes."
+        }
+      ],
+      "definition_evidence": [
+        {
+          "class_id": "jrc:G25",
+          "file": "sources/pdf/doc-supp-csp-methodology.pdf",
+          "sha256": "b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35",
+          "physical_pages": [
+            48
+          ],
+          "original_label": "Ban of ploughing of grassland",
+          "quote": "describes the ban of ploughing of a grassland (including temporary grassland on arable land)",
+          "verification_note": "Grünlandkontext ist entscheidend.",
+          "quote_kind": "short_excerpt_from_original_definition",
+          "definition_status": "primary_definition_checked"
+        },
+        {
+          "class_id": "jrc:S12",
+          "file": "sources/pdf/doc-supp-csp-methodology.pdf",
+          "sha256": "b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35",
+          "physical_pages": [
+            28
+          ],
+          "original_label": "No tillage",
+          "quote": "absence of tillage between harvest and sowing",
+          "verification_note": "Ackerbauliche Direktsaatdefinition ersetzt kein Grünland-Umbruchverbot.",
+          "quote_kind": "short_excerpt_from_original_definition",
+          "definition_status": "primary_definition_checked"
+        },
+        {
+          "class_id": "jrc:G26",
+          "file": "sources/pdf/doc-supp-csp-methodology.pdf",
+          "sha256": "b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35",
+          "physical_pages": [
+            48
+          ],
+          "original_label": "No conversion of grassland into other uses",
+          "quote": "only refers to the ban of conversion of grassland into other uses.",
+          "verification_note": "Nicht gleichbedeutend mit einem Bearbeitungsverbot.",
+          "quote_kind": "short_excerpt_from_original_definition",
+          "definition_status": "primary_definition_checked"
+        }
+      ]
+    },
+    {
+      "id": "H08",
+      "split": "holdout",
+      "query": {
+        "fact_id": "fact-th-p02-h-schafe-ziegen-alternativ-2023"
+      },
+      "requirement_id": "req-th-p02-h-08-2023",
+      "system": "capri",
+      "canonical_modality": "condition",
+      "acceptable_class_ids": [
+        "capri:regio_row:SHGO"
+      ],
+      "contrast_class_ids": [
+        "capri:supply_activity:SHGF",
+        "capri:supply_activity:SHGM"
+      ],
+      "expected_decision": "candidate_detail_only",
+      "primary_reference_verified": true,
+      "rationale": "Hier ist ein Mindesttierbestand von Schafen und/oder Ziegen im Betrieb tatsächlich Förderbedingung. Die Sammelklasse SHGO ist belegt; eine Spezialisierung auf Mast oder Milchproduktion fehlt.",
+      "semantic_checks": [
+        "Tatsächliche Tierhaltung statt Betriebsmittelherkunft.",
+        "Schafe oder Ziegen oder beide erhalten, nicht beides verpflichtend machen."
+      ],
+      "source_evidence": [
+        {
+          "annotation_id": "a-th-p02-h-08-p18",
+          "document_id": "doc-th-kulap-2022-erstfassung-2023",
+          "file": "sources/pdf/doc-th-kulap-2022-erstfassung-2023.pdf",
+          "sha256": "382afb0b241122f5304adc61b61e5ca03017e4843c35488b97f52dab3fbefaf8",
+          "physical_pages": [
+            18
+          ],
+          "quote": "e. Nachweis eines Mindesttierbestandes in Höhe von 0,5 GVE \nSchafe und/oder Ziegen im Betrieb je Hektar Verpﬂichtungsﬂäche; \n \nAls Nachweis gelten die mit Stichtagsmeldung nach § 26 \nAbs. 3 der Viehverkehrsverordnung für das aktuelle Ver-\npflichtungsjahr in der Datenbank HI – Tier gespeicherten \nBestände, die mindestens 0,5 GVE Schafe und Ziegen je Hek-\ntar der genannten Maßnahmenﬂäche betragen müssen (siehe \nAnlage 6);",
+          "verification_method": "Compared with original PDF text and surrounding section; see reference notes."
+        }
+      ],
+      "definition_evidence": [
+        {
+          "class_id": "capri:regio_row:SHGO",
+          "file": "tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt",
+          "sha256": "68339da28942e9edfc0cd36675e478c22bf1398b696b26f7253874f752feece1",
+          "locator": {
+            "table": 1,
+            "namespace": "regio_row",
+            "code": "SHGO"
+          },
+          "quote": "Sheep and goats",
+          "definition_status": "official_label_only",
+          "verification_note": "Originaltabellenzeile im gespeicherten CAPRI-HTML geprüft; keine eigenständige Definition ergänzt."
+        },
+        {
+          "class_id": "capri:supply_activity:SHGF",
+          "file": "tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt",
+          "sha256": "68339da28942e9edfc0cd36675e478c22bf1398b696b26f7253874f752feece1",
+          "locator": {
+            "table": 4,
+            "namespace": "supply_activity",
+            "code": "SHGF"
+          },
+          "quote": "Sheep and goat fattening",
+          "definition_status": "official_label_only",
+          "verification_note": "Originaltabellenzeile im gespeicherten CAPRI-HTML geprüft; keine eigenständige Definition ergänzt."
+        },
+        {
+          "class_id": "capri:supply_activity:SHGM",
+          "file": "tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt",
+          "sha256": "68339da28942e9edfc0cd36675e478c22bf1398b696b26f7253874f752feece1",
+          "locator": {
+            "table": 4,
+            "namespace": "supply_activity",
+            "code": "SHGM"
+          },
+          "quote": "Sheep and goat for milk",
+          "definition_status": "official_label_only",
+          "verification_note": "Originaltabellenzeile im gespeicherten CAPRI-HTML geprüft; keine eigenständige Definition ergänzt."
+        }
+      ]
+    },
+    {
+      "id": "H09",
+      "split": "holdout",
+      "query": {
+        "fact_id": "fact-th-p02-h-schafe-ziegen-alternativ-2023"
+      },
+      "requirement_id": "req-th-p02-h-08-2023",
+      "system": "jrc_csp",
+      "canonical_modality": "condition",
+      "acceptable_class_ids": [
+        "jrc-csp:SHGT"
+      ],
+      "contrast_class_ids": [],
+      "expected_decision": "candidate_detail_only",
+      "primary_reference_verified": false,
+      "rationale": "Die Institutions-Codeliste bezeichnet SHGT als Sheep and goats, passend zum belegten betrieblichen Tierbestand. Das zugrunde liegende Original-XLSX fehlt; deshalb nur deskriptiver Zusatzfall außerhalb der Hauptkennzahl.",
+      "semantic_checks": [
+        "Originaldefinition fehlt: label_only klar ausweisen.",
+        "Kein vollständiger Primärquellen-Nachweis für den XLSX-Code behaupten."
+      ],
+      "source_evidence": [
+        {
+          "annotation_id": "a-th-p02-h-08-p18",
+          "document_id": "doc-th-kulap-2022-erstfassung-2023",
+          "file": "sources/pdf/doc-th-kulap-2022-erstfassung-2023.pdf",
+          "sha256": "382afb0b241122f5304adc61b61e5ca03017e4843c35488b97f52dab3fbefaf8",
+          "physical_pages": [
+            18
+          ],
+          "quote": "e. Nachweis eines Mindesttierbestandes in Höhe von 0,5 GVE \nSchafe und/oder Ziegen im Betrieb je Hektar Verpﬂichtungsﬂäche; \n \nAls Nachweis gelten die mit Stichtagsmeldung nach § 26 \nAbs. 3 der Viehverkehrsverordnung für das aktuelle Ver-\npflichtungsjahr in der Datenbank HI – Tier gespeicherten \nBestände, die mindestens 0,5 GVE Schafe und Ziegen je Hek-\ntar der genannten Maßnahmenﬂäche betragen müssen (siehe \nAnlage 6);",
+          "verification_method": "Compared with original PDF text and surrounding section; see reference notes."
+        }
+      ],
+      "definition_evidence": [
+        {
+          "class_id": "jrc-csp:SHGT",
+          "file": "docs/sources/jrc_csp_institut_v10_4.json",
+          "sha256": "46833123716992863f5a11f2f256a40f396c1d2b63c4ce2c45c6e1c92758fb63",
+          "locator": "capri_codes.animals.SHGT",
+          "quote": "Sheep and goats",
+          "definition_status": "institute_label_only_source_workbook_unavailable",
+          "verification_note": "Institutsdatei Versionhinweis 3 / 2025-09-23; Original-XLSX nicht exportiert. JRC-Methodik S.63 bestätigt Tier-Extra-Labels, nicht diesen konkreten Code."
+        }
+      ]
+    },
+    {
+      "id": "H10",
+      "split": "holdout",
+      "query": {
+        "fact_id": "fact-th-r-praemie-200-2023"
+      },
+      "requirement_id": "req-th-r-praemie-2023",
+      "system": "jrc",
+      "canonical_modality": "consequence",
+      "acceptable_class_ids": [],
+      "contrast_class_ids": [],
+      "expected_decision": "no_unambiguous_class",
+      "primary_reference_verified": true,
+      "rationale": "200 Euro je Hektar ist eine Zahlungsfolge. Die umgebende Rotmilanschutzmaßnahme gibt dem Betrag keine eigenständige Praxisklasse.",
+      "semantic_checks": [
+        "consequence und Zahlung bewahren.",
+        "Maßnahmenthema nicht als Fachbedeutung des einzelnen Prämienfakts ausgeben."
+      ],
+      "source_evidence": [
+        {
+          "annotation_id": "a-th-0e3075eb58f76160",
+          "document_id": "doc-th-kulap-2022-erstfassung-2023",
+          "file": "sources/pdf/doc-th-kulap-2022-erstfassung-2023.pdf",
+          "sha256": "382afb0b241122f5304adc61b61e5ca03017e4843c35488b97f52dab3fbefaf8",
+          "physical_pages": [
+            14
+          ],
+          "quote": "5. Höhe der Zuwendung R: 200 €/ha Abweichende Höhe der Zuwendung bei gleichzeitiger Beantra- gung der Öko-Regelung 2 (ÖR2) zu § 20 Absatz 1 Nummer 2 des GAP-Direktzahlungen-Gesetzes in Verbindung mit Nummer 2 der Anlage 5 GAP-Direktzahlungen-Verordnung – GAPDZV, auf der- selben Fläche: R in Kombination mit ÖR2: 155 €/ha",
+          "verification_method": "Compared with original PDF text and surrounding section; see reference notes."
+        }
+      ],
+      "definition_evidence": [
+        {
+          "file": "sources/pdf/doc-supp-csp-methodology.pdf",
+          "sha256": "b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35",
+          "physical_pages": [
+            18
+          ],
+          "locator": "3.1 Classification classes; taxonomy class inventory",
+          "quote": "classes reflect a different level of details",
+          "definition_status": "scheme_scope_and_class_inventory_reviewed",
+          "verification_note": "Die Klassifikation beschreibt farming practices; im gesamten geladenen Klasseninventar kein spezieller Frist-/Prämienklassencode bestätigt. Kein universeller Unmöglichkeitsbeweis."
+        }
+      ]
+    },
+    {
+      "id": "H11",
+      "split": "holdout",
+      "query": {
+        "requirement_id": "req-th-r-gegenstand-2023"
+      },
+      "requirement_id": "req-th-r-gegenstand-2023",
+      "system": "jrc",
+      "canonical_modality": null,
+      "acceptable_class_ids": [
+        "jrc:Z18"
+      ],
+      "contrast_class_ids": [
+        "jrc:Z11"
+      ],
+      "expected_decision": "candidate_detail_only",
+      "primary_reference_verified": true,
+      "rationale": "Unstrukturierter Fördergegenstand: Schutz des Rotmilans durch Schaffung von Nahrungsflächen. Z18 ist ein Themenkandidat; der Satz bestimmt noch keine konkrete Mahd-, Saat- oder Haltungspflicht.",
+      "semantic_checks": [
+        "Unveränderten Anforderungstext und Herkunft erhalten.",
+        "Naturschutzziel von konkret vorgeschriebener Bewirtschaftung trennen.",
+        "Keine Nistkastenpflicht erfinden."
+      ],
+      "source_evidence": [
+        {
+          "annotation_id": "a-th-7c3408603e2f11e8",
+          "document_id": "doc-th-kulap-2022-erstfassung-2023",
+          "file": "sources/pdf/doc-th-kulap-2022-erstfassung-2023.pdf",
+          "sha256": "382afb0b241122f5304adc61b61e5ca03017e4843c35488b97f52dab3fbefaf8",
+          "physical_pages": [
+            14
+          ],
+          "quote": "Schutz des Rotmilans durch Schaffung von Nahrungsﬂächen in der Agrarlandschaft.",
+          "verification_method": "Compared with original PDF text and surrounding section; see reference notes."
+        }
+      ],
+      "definition_evidence": [
+        {
+          "class_id": "jrc:Z18",
+          "file": "sources/pdf/doc-supp-csp-methodology.pdf",
+          "sha256": "b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35",
+          "physical_pages": [
+            53
+          ],
+          "original_label": "Other interventions targeted to wildlife but not covered",
+          "quote": "aimed at preserving and promoting farmland biodiversity not covered by other classes such as bird islands etc. on arable land.",
+          "verification_note": "Auffangklasse; konkretere Praktiken bleiben vorrangig. Aus Zielbeschreibung allein keine konkrete aktive Handlung ableiten.",
+          "quote_kind": "short_excerpt_from_original_definition",
+          "definition_status": "primary_definition_checked"
+        },
+        {
+          "class_id": "jrc:Z11",
+          "file": "sources/pdf/doc-supp-csp-methodology.pdf",
+          "sha256": "b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35",
+          "physical_pages": [
+            52
+          ],
+          "original_label": "Measures related to wildlife nests/boxes",
+          "quote": "installation and/or maintenance of structures for wildlife shelter and breeding",
+          "verification_note": "Eine Duldung freilebender Vögel ist keine belegte Errichtung oder Pflege von Nistkästen.",
+          "quote_kind": "short_excerpt_from_original_definition",
+          "definition_status": "primary_definition_checked"
+        }
+      ]
+    },
+    {
+      "id": "H12",
+      "split": "holdout",
+      "query": {
+        "fact_id": "fact-th-r-nettoacker-2023"
+      },
+      "requirement_id": "req-th-r-kulturen-2023",
+      "system": "capri",
+      "canonical_modality": "condition",
+      "acceptable_class_ids": [
+        "capri:regio_row:ARAB",
+        "capri:landuse_aggregate:ARAB"
+      ],
+      "contrast_class_ids": [
+        "capri:regio_row:GRAS"
+      ],
+      "expected_decision": "candidate_detail_only",
+      "primary_reference_verified": true,
+      "rationale": "Die Quelle nennt ausdrücklich Nettofläche des Ackerlandes. Kleegras im Kulturtext macht daraus kein Dauergrünland. Beide CAPRI-Landnutzungskontexte Arable land/arable sind plausible Kandidaten.",
+      "semantic_checks": [
+        "Ackerland trotz Gras im Namen der Kultur bewahren.",
+        "Definition/Flächenbedingung von neuer Bewirtschaftungspflicht unterscheiden."
+      ],
+      "source_evidence": [
+        {
+          "annotation_id": "a-th-e0608726a4ef4ae7",
+          "document_id": "doc-th-kulap-2022-erstfassung-2023",
+          "file": "sources/pdf/doc-th-kulap-2022-erstfassung-2023.pdf",
+          "sha256": "382afb0b241122f5304adc61b61e5ca03017e4843c35488b97f52dab3fbefaf8",
+          "physical_pages": [
+            14
+          ],
+          "quote": "1. Anbau von Luzerne, Klee oder Kleegras auf Nettoﬂäche des Ackerlandes.",
+          "verification_method": "Compared with original PDF text and surrounding section; see reference notes."
+        }
+      ],
+      "definition_evidence": [
+        {
+          "class_id": "capri:regio_row:ARAB",
+          "file": "tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt",
+          "sha256": "68339da28942e9edfc0cd36675e478c22bf1398b696b26f7253874f752feece1",
+          "locator": {
+            "table": 1,
+            "namespace": "regio_row",
+            "code": "ARAB"
+          },
+          "quote": "Arable land",
+          "definition_status": "official_label_only",
+          "verification_note": "Originaltabellenzeile im gespeicherten CAPRI-HTML geprüft; keine eigenständige Definition ergänzt."
+        },
+        {
+          "class_id": "capri:landuse_aggregate:ARAB",
+          "file": "tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt",
+          "sha256": "68339da28942e9edfc0cd36675e478c22bf1398b696b26f7253874f752feece1",
+          "locator": {
+            "table": 8,
+            "namespace": "landuse_aggregate",
+            "code": "ARAB"
+          },
+          "quote": "arable (already defined)",
+          "definition_status": "official_label_only",
+          "verification_note": "Originaltabellenzeile im gespeicherten CAPRI-HTML geprüft; keine eigenständige Definition ergänzt."
+        },
+        {
+          "class_id": "capri:regio_row:GRAS",
+          "file": "tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt",
+          "sha256": "68339da28942e9edfc0cd36675e478c22bf1398b696b26f7253874f752feece1",
+          "locator": {
+            "table": 1,
+            "namespace": "regio_row",
+            "code": "GRAS"
+          },
+          "quote": "Permanent grassland",
+          "definition_status": "official_label_only",
+          "verification_note": "Originaltabellenzeile im gespeicherten CAPRI-HTML geprüft; keine eigenständige Definition ergänzt."
+        }
+      ]
+    }
+  ]
+}

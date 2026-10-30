@@ -1,0 +1,5 @@
+# Optional local embedding backend; lexical retrieval uses the Python standard library.
+# Install explicitly before model preparation. No dependency installs occur during search.
+numpy>=1.26,<3
+onnxruntime==1.23.2
+tokenizers==0.22.1

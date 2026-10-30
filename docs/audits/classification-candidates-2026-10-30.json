@@ -1,0 +1,3089 @@
+{
+  "schema_version": "1.0",
+  "tool": "evaluate-classification-candidates",
+  "score_note": "Nur ein Suchscore, keine Wahrscheinlichkeit fachlicher Richtigkeit. Scores verschiedener Systeme oder Suchmethoden sind nicht vergleichbar. Auch bei hohen Scores kann keine passende Klasse vorliegen.",
+  "snapshot": {
+    "sha256": "5ec5f1ddbc8cdd67b642a2a9f65467342a0fdafcc0fdc84a364ad2b44f237fab",
+    "method": "SHA-256 of sorted UTF-8 path + NUL + file SHA-256 + LF",
+    "file_count": 772,
+    "bytes": 113769299,
+    "requirements_sha256": "a5cf93147a874be2bc4fe10e515fa3d6af9d0c1af04c79743ec478ac8a4f82d7",
+    "missing_context_files": [],
+    "retrieval_definition_inputs": {
+      "var/classification-candidates/jrc-definitions.json": "9be69ba9a0a8d1967b44d383af58e6b806792cac6eecb13e4bd102b53e4c854b"
+    },
+    "definition_preparation": {
+      "jrc": {
+        "status": "prepared_primary_table_text",
+        "resource": "var/classification-candidates/jrc-definitions.json",
+        "sha256": "9be69ba9a0a8d1967b44d383af58e6b806792cac6eecb13e4bd102b53e4c854b"
+      }
+    }
+  },
+  "selection": {
+    "split": "all",
+    "cases": 24,
+    "systems": {
+      "jrc": 17,
+      "capri": 5,
+      "eurostat_animals": 1,
+      "jrc_csp": 1
+    },
+    "negative_cases": 4,
+    "limited_reference_cases": 1,
+    "no_parameter_optimisation_performed_by_evaluator": true
+  },
+  "metric_definitions": {
+    "macro_recall_at_k": "Mean |retrieved top k intersect acceptable classes| / |acceptable classes|.",
+    "hit_rate_at_k": "Fraction of eligible queries with at least one acceptable class in top k.",
+    "denominator": "Positive cases with independently checked available primary references only.",
+    "negative_cases": "Descriptive rankings only; retrieval does not decide semantic acceptance.",
+    "excluded_from_retrieval": "All additionally displayed existing assignments and neighbours."
+  },
+  "methods": {
+    "lexical": {
+      "name": "BM25",
+      "k1": 1.2,
+      "b": 0.75,
+      "tokenization": "Unicode NFKC, casefold, Unicode letters/numbers; tokens of length >= 2",
+      "stemming": false,
+      "translation": false,
+      "stop_words": false,
+      "document_frequency_scope": "each classification system separately"
+    },
+    "embedding": {
+      "model": {
+        "dimensions": 384,
+        "files": {
+          "model.onnx": {
+            "sha256": "dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88",
+            "size": 118346824,
+            "source": "onnx/model_qint8_avx512_vnni.onnx"
+          },
+          "tokenizer.json": {
+            "sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+            "size": 17082730,
+            "source": "tokenizer.json"
+          }
+        },
+        "id": "intfloat/multilingual-e5-small",
+        "license": "MIT",
+        "preprocessing": {
+          "dtype": "float32",
+          "pooling": "attention-mask mean, L2; window mean, L2",
+          "prefixes": {
+            "document": "passage: ",
+            "query": "query: "
+          },
+          "special_tokens": [
+            "<s>",
+            "</s>"
+          ],
+          "truncation": false,
+          "version": 1,
+          "window_body_tokens": 480,
+          "window_overlap_tokens": 64
+        },
+        "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3"
+      },
+      "runtime": {
+        "onnxruntime": "1.23.2",
+        "tokenizers": "0.22.1",
+        "numpy": "2.5.4",
+        "provider": "CPUExecutionProvider",
+        "threads": 2,
+        "batch_size": 8
+      },
+      "dimensions": 384,
+      "dtype": "float32"
+    },
+    "hybrid": {
+      "name": "alternating_semantic_lexical",
+      "selection": "Alternate embedding and BM25 ranks, embedding first; skip duplicate class IDs.",
+      "score_type": "cosine_similarity; final rank is the alternating selection order",
+      "components": {
+        "embedding": {
+          "model": {
+            "dimensions": 384,
+            "files": {
+              "model.onnx": {
+                "sha256": "dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88",
+                "size": 118346824,
+                "source": "onnx/model_qint8_avx512_vnni.onnx"
+              },
+              "tokenizer.json": {
+                "sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+                "size": 17082730,
+                "source": "tokenizer.json"
+              }
+            },
+            "id": "intfloat/multilingual-e5-small",
+            "license": "MIT",
+            "preprocessing": {
+              "dtype": "float32",
+              "pooling": "attention-mask mean, L2; window mean, L2",
+              "prefixes": {
+                "document": "passage: ",
+                "query": "query: "
+              },
+              "special_tokens": [
+                "<s>",
+                "</s>"
+              ],
+              "truncation": false,
+              "version": 1,
+              "window_body_tokens": 480,
+              "window_overlap_tokens": 64
+            },
+            "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3"
+          },
+          "runtime": {
+            "onnxruntime": "1.23.2",
+            "tokenizers": "0.22.1",
+            "numpy": "2.5.4",
+            "provider": "CPUExecutionProvider",
+            "threads": 2,
+            "batch_size": 8
+          },
+          "dimensions": 384,
+          "dtype": "float32"
+        },
+        "lexical": {
+          "name": "BM25",
+          "k1": 1.2,
+          "b": 0.75,
+          "tokenization": "Unicode NFKC, casefold, Unicode letters/numbers; tokens of length >= 2",
+          "stemming": false,
+          "translation": false,
+          "stop_words": false,
+          "document_frequency_scope": "each classification system separately"
+        }
+      }
+    }
+  },
+  "verified_evidence_files": {
+    "sources/pdf/doc-supp-bw-ga-2026.pdf": "36474d74ccf5c11df54b12393da01abbcf755c50db4ab48454b6f3441a0fbe61",
+    "sources/pdf/doc-supp-csp-methodology.pdf": "b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35",
+    "sources/pdf/doc-supp-he-halm2-richtlinie-2025.pdf": "d3820eb04900af1792af18014cd991e9fd88b54f726110dca7a632c3995e87fc",
+    "sources/pdf/doc-supp-sh-vns-rastplaetze-2026.pdf": "1bca732915f8990320971b562548e202dec8cc1bf1266099248f72aa11b17df5",
+    "sources/pdf/doc-supp-sh-vns-rl-halligprogramm-2026.pdf": "38ace42951d850bf11ef837f39e2a624fd29c826fe54663d2f9e039700d30040",
+    "tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt": "68339da28942e9edfc0cd36675e478c22bf1398b696b26f7253874f752feece1",
+    "tools/taxonomy_sources/eurostat_animals/animals.sdmx.xml": "8963c2cc31a6910ab97a2b1abe1a8fd10ecc3e9ce32e83c810f289184694db75",
+    "docs/sources/jrc_csp_institut_v10_4.json": "46833123716992863f5a11f2f256a40f396c1d2b63c4ce2c45c6e1c92758fb63",
+    "sources/pdf/doc-supp-sh-vns-wertgruenland-2026.pdf": "bcbc2e5f5483c101a7ccaf3ce921194a775c044c8bf1608911e2313b56bb7e94",
+    "sources/pdf/doc-th-kulap-2022-erstfassung-2023.pdf": "382afb0b241122f5304adc61b61e5ca03017e4843c35488b97f52dab3fbefaf8"
+  },
+  "metrics": {
+    "all_selected": {
+      "lexical": {
+        "eligible_cases": 19,
+        "macro_recall_at_5": 0.394737,
+        "hit_rate_at_5": 0.421053,
+        "cases_with_hit_at_5": 8,
+        "macro_recall_at_10": 0.5,
+        "hit_rate_at_10": 0.526316,
+        "cases_with_hit_at_10": 10
+      },
+      "embedding": {
+        "eligible_cases": 19,
+        "macro_recall_at_5": 0.350877,
+        "hit_rate_at_5": 0.368421,
+        "cases_with_hit_at_5": 7,
+        "macro_recall_at_10": 0.535088,
+        "hit_rate_at_10": 0.578947,
+        "cases_with_hit_at_10": 11
+      },
+      "hybrid": {
+        "eligible_cases": 19,
+        "macro_recall_at_5": 0.342105,
+        "hit_rate_at_5": 0.368421,
+        "cases_with_hit_at_5": 7,
+        "macro_recall_at_10": 0.657895,
+        "hit_rate_at_10": 0.684211,
+        "cases_with_hit_at_10": 13
+      }
+    },
+    "development": {
+      "lexical": {
+        "eligible_cases": 9,
+        "macro_recall_at_5": 0.5,
+        "hit_rate_at_5": 0.555556,
+        "cases_with_hit_at_5": 5,
+        "macro_recall_at_10": 0.5,
+        "hit_rate_at_10": 0.555556,
+        "cases_with_hit_at_10": 5
+      },
+      "embedding": {
+        "eligible_cases": 9,
+        "macro_recall_at_5": 0.518519,
+        "hit_rate_at_5": 0.555556,
+        "cases_with_hit_at_5": 5,
+        "macro_recall_at_10": 0.685185,
+        "hit_rate_at_10": 0.777778,
+        "cases_with_hit_at_10": 7
+      },
+      "hybrid": {
+        "eligible_cases": 9,
+        "macro_recall_at_5": 0.388889,
+        "hit_rate_at_5": 0.444444,
+        "cases_with_hit_at_5": 4,
+        "macro_recall_at_10": 0.833333,
+        "hit_rate_at_10": 0.888889,
+        "cases_with_hit_at_10": 8
+      }
+    },
+    "holdout": {
+      "lexical": {
+        "eligible_cases": 10,
+        "macro_recall_at_5": 0.3,
+        "hit_rate_at_5": 0.3,
+        "cases_with_hit_at_5": 3,
+        "macro_recall_at_10": 0.5,
+        "hit_rate_at_10": 0.5,
+        "cases_with_hit_at_10": 5
+      },
+      "embedding": {
+        "eligible_cases": 10,
+        "macro_recall_at_5": 0.2,
+        "hit_rate_at_5": 0.2,
+        "cases_with_hit_at_5": 2,
+        "macro_recall_at_10": 0.4,
+        "hit_rate_at_10": 0.4,
+        "cases_with_hit_at_10": 4
+      },
+      "hybrid": {
+        "eligible_cases": 10,
+        "macro_recall_at_5": 0.3,
+        "hit_rate_at_5": 0.3,
+        "cases_with_hit_at_5": 3,
+        "macro_recall_at_10": 0.5,
+        "hit_rate_at_10": 0.5,
+        "cases_with_hit_at_10": 5
+      }
+    },
+    "jrc": {
+      "lexical": {
+        "eligible_cases": 15,
+        "macro_recall_at_5": 0.333333,
+        "hit_rate_at_5": 0.333333,
+        "cases_with_hit_at_5": 5,
+        "macro_recall_at_10": 0.466667,
+        "hit_rate_at_10": 0.466667,
+        "cases_with_hit_at_10": 7
+      },
+      "embedding": {
+        "eligible_cases": 15,
+        "macro_recall_at_5": 0.4,
+        "hit_rate_at_5": 0.4,
+        "cases_with_hit_at_5": 6,
+        "macro_recall_at_10": 0.533333,
+        "hit_rate_at_10": 0.533333,
+        "cases_with_hit_at_10": 8
+      },
+      "hybrid": {
+        "eligible_cases": 15,
+        "macro_recall_at_5": 0.266667,
+        "hit_rate_at_5": 0.266667,
+        "cases_with_hit_at_5": 4,
+        "macro_recall_at_10": 0.666667,
+        "hit_rate_at_10": 0.666667,
+        "cases_with_hit_at_10": 10
+      }
+    },
+    "capri": {
+      "lexical": {
+        "eligible_cases": 4,
+        "macro_recall_at_5": 0.625,
+        "hit_rate_at_5": 0.75,
+        "cases_with_hit_at_5": 3,
+        "macro_recall_at_10": 0.625,
+        "hit_rate_at_10": 0.75,
+        "cases_with_hit_at_10": 3
+      },
+      "embedding": {
+        "eligible_cases": 4,
+        "macro_recall_at_5": 0.166667,
+        "hit_rate_at_5": 0.25,
+        "cases_with_hit_at_5": 1,
+        "macro_recall_at_10": 0.541667,
+        "hit_rate_at_10": 0.75,
+        "cases_with_hit_at_10": 3
+      },
+      "hybrid": {
+        "eligible_cases": 4,
+        "macro_recall_at_5": 0.625,
+        "hit_rate_at_5": 0.75,
+        "cases_with_hit_at_5": 3,
+        "macro_recall_at_10": 0.625,
+        "hit_rate_at_10": 0.75,
+        "cases_with_hit_at_10": 3
+      }
+    },
+    "jrc_csp": {
+      "lexical": {
+        "eligible_cases": 0,
+        "macro_recall_at_5": null,
+        "hit_rate_at_5": null,
+        "cases_with_hit_at_5": 0,
+        "macro_recall_at_10": null,
+        "hit_rate_at_10": null,
+        "cases_with_hit_at_10": 0
+      },
+      "embedding": {
+        "eligible_cases": 0,
+        "macro_recall_at_5": null,
+        "hit_rate_at_5": null,
+        "cases_with_hit_at_5": 0,
+        "macro_recall_at_10": null,
+        "hit_rate_at_10": null,
+        "cases_with_hit_at_10": 0
+      },
+      "hybrid": {
+        "eligible_cases": 0,
+        "macro_recall_at_5": null,
+        "hit_rate_at_5": null,
+        "cases_with_hit_at_5": 0,
+        "macro_recall_at_10": null,
+        "hit_rate_at_10": null,
+        "cases_with_hit_at_10": 0
+      }
+    },
+    "eurostat_animals": {
+      "lexical": {
+        "eligible_cases": 0,
+        "macro_recall_at_5": null,
+        "hit_rate_at_5": null,
+        "cases_with_hit_at_5": 0,
+        "macro_recall_at_10": null,
+        "hit_rate_at_10": null,
+        "cases_with_hit_at_10": 0
+      },
+      "embedding": {
+        "eligible_cases": 0,
+        "macro_recall_at_5": null,
+        "hit_rate_at_5": null,
+        "cases_with_hit_at_5": 0,
+        "macro_recall_at_10": null,
+        "hit_rate_at_10": null,
+        "cases_with_hit_at_10": 0
+      },
+      "hybrid": {
+        "eligible_cases": 0,
+        "macro_recall_at_5": null,
+        "hit_rate_at_5": null,
+        "cases_with_hit_at_5": 0,
+        "macro_recall_at_10": null,
+        "hit_rate_at_10": null,
+        "cases_with_hit_at_10": 0
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "D01",
+      "split": "development",
+      "system": "jrc",
+      "query_id": "req-he-d-1-annual-use-2026/fact-he-d-1-annual-use-mow-2026",
+      "search_text": "Fakt: Dauergrünland mähen\noperator: required\nmodality: obligation\nRegelrollen: body",
+      "search_text_sha256": "65f6710c3710186213cfe9789919f7f1afd925845d6907b073b83aba3204df49",
+      "acceptable_class_ids": [
+        "jrc:G21"
+      ],
+      "contrast_class_ids": [
+        "jrc:G221"
+      ],
+      "primary_reference_verified": true,
+      "expected_decision": "candidate_practice",
+      "methods": {
+        "lexical": {
+          "class_ids": [
+            "jrc:R11",
+            "jrc:G21",
+            "jrc:W133",
+            "jrc:W134",
+            "jrc:A121",
+            "jrc:L72",
+            "jrc:G11",
+            "jrc:R12X",
+            "jrc:R121",
+            "jrc:G29"
+          ],
+          "scores": [
+            5.353913,
+            4.944599,
+            4.68873,
+            4.610354,
+            4.078281,
+            4.059625,
+            3.912021,
+            3.912021,
+            3.729568,
+            3.370768
+          ],
+          "acceptable_ranks": {
+            "jrc:G21": 2
+          },
+          "contrast_ranks": {
+            "jrc:G221": null
+          }
+        },
+        "embedding": {
+          "class_ids": [
+            "jrc:G29",
+            "jrc:G21",
+            "jrc:Y2X",
+            "jrc:W133",
+            "jrc:G2X",
+            "jrc:S1X",
+            "jrc:G222",
+            "jrc:Z16",
+            "jrc:G28",
+            "jrc:G221"
+          ],
+          "scores": [
+            0.861753,
+            0.860793,
+            0.852141,
+            0.845217,
+            0.843614,
+            0.839867,
+            0.839396,
+            0.838833,
+            0.838407,
+            0.836979
+          ],
+          "acceptable_ranks": {
+            "jrc:G21": 2
+          },
+          "contrast_ranks": {
+            "jrc:G221": 10
+          }
+        },
+        "hybrid": {
+          "class_ids": [
+            "jrc:G29",
+            "jrc:R11",
+            "jrc:G21",
+            "jrc:Y2X",
+            "jrc:W133",
+            "jrc:W134",
+            "jrc:G2X",
+            "jrc:A121",
+            "jrc:S1X",
+            "jrc:L72"
+          ],
+          "scores": [
+            0.861753,
+            0.809204,
+            0.860793,
+            0.852141,
+            0.845217,
+            0.831372,
+            0.843614,
+            0.819545,
+            0.839867,
+            0.835025
+          ],
+          "acceptable_ranks": {
+            "jrc:G21": 3
+          },
+          "contrast_ranks": {
+            "jrc:G221": null
+          }
+        }
+      }
+    },
+    {
+      "id": "D02",
+      "split": "development",
+      "system": "jrc",
+      "query_id": "req-sh-rastplaetze-maehweide-wahlfreiheit-2026/fact-sh-rastplaetze-maehweide-wahlfreiheit-1-2026",
+      "search_text": "Fakt: Mahd frühestens bei Mähweide\noperator: gte\nmodality: permission\nvalue: 06-21\nunit: month_day\nscope: {\"applies_when\": \"Grünlandrastplätze; nur bei tatsächlich gewählter Mähweide, fest vereinbart oder im Rahmen der Option Wahlfreiheit\"}\nconditional: true",
+      "search_text_sha256": "c002650ddfc5a9c9b809a4a153ec294d5a0acc2bf2fc0f4cea65bab43c28394c",
+      "acceptable_class_ids": [
+        "jrc:G221"
+      ],
+      "contrast_class_ids": [
+        "jrc:G21"
+      ],
+      "primary_reference_verified": true,
+      "expected_decision": "candidate_detail_only",
+      "methods": {
+        "lexical": {
+          "class_ids": [
+            "jrc:G221",
+            "jrc:L45",
+            "jrc:G222",
+            "jrc:W131",
+            "jrc:G28",
+            "jrc:A72",
+            "jrc:A11",
+            "jrc:A55",
+            "jrc:G29",
+            "jrc:S14"
+          ],
+          "scores": [
+            9.425614,
+            8.174276,
+            7.323369,
+            7.229354,
+            7.164623,
+            7.114491,
+            6.902675,
+            6.837338,
+            6.66285,
+            6.645979
+          ],
+          "acceptable_ranks": {
+            "jrc:G221": 1
+          },
+          "contrast_ranks": {
+            "jrc:G21": null
+          }
+        },
+        "embedding": {
+          "class_ids": [
+            "jrc:G29",
+            "jrc:G21",
+            "jrc:Z16",
+            "jrc:W133",
+            "jrc:F433",
+            "jrc:F434",
+            "jrc:G28",
+            "jrc:Y2X",
+            "jrc:G221",
+            "jrc:G23"
+          ],
+          "scores": [
+            0.831983,
+            0.820708,
+            0.820103,
+            0.816114,
+            0.816055,
+            0.814952,
+            0.813611,
+            0.812824,
+            0.811583,
+            0.810449
+          ],
+          "acceptable_ranks": {
+            "jrc:G221": 9
+          },
+          "contrast_ranks": {
+            "jrc:G21": 2
+          }
+        },
+        "hybrid": {
+          "class_ids": [
+            "jrc:G29",
+            "jrc:G221",
+            "jrc:G21",
+            "jrc:L45",
+            "jrc:Z16",
+            "jrc:G222",
+            "jrc:W133",
+            "jrc:W131",
+            "jrc:F433",
+            "jrc:G28"
+          ],
+          "scores": [
+            0.831983,
+            0.811583,
+            0.820708,
+            0.795327,
+            0.820103,
+            0.792812,
+            0.816114,
+            0.7999,
+            0.816055,
+            0.813611
+          ],
+          "acceptable_ranks": {
+            "jrc:G221": 2
+          },
+          "contrast_ranks": {
+            "jrc:G21": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "D03",
+      "split": "development",
+      "system": "jrc",
+      "query_id": "req-he-d-1-soil-water-2026/fact-he-d-1-soil-water-drainage-2026",
+      "search_text": "Fakt: Neue Be- und Entwässerungsmaßnahmen\noperator: prohibited\nmodality: prohibition",
+      "search_text_sha256": "c0092c7209b7c26719c27cd0870de8e57f6ccbcfa743ab8bf89cd1f905acbcfb",
+      "acceptable_class_ids": [
+        "jrc:W172"
+      ],
+      "contrast_class_ids": [
+        "jrc:W171"
+      ],
+      "primary_reference_verified": true,
+      "expected_decision": "candidate_practice",
+      "methods": {
+        "lexical": {
+          "class_ids": [
+            "jrc:A562",
+            "jrc:S24",
+            "jrc:L51X",
+            "jrc:D1X",
+            "jrc:B21X",
+            "jrc:W13X",
+            "jrc:L512",
+            "jrc:L52X",
+            "jrc:L511",
+            "jrc:L142"
+          ],
+          "scores": [
+            8.019697,
+            6.201977,
+            3.549683,
+            3.475478,
+            3.2285,
+            3.183214,
+            3.151253,
+            3.123212,
+            3.078984,
+            3.027637
+          ],
+          "acceptable_ranks": {
+            "jrc:W172": null
+          },
+          "contrast_ranks": {
+            "jrc:W171": null
+          }
+        },
+        "embedding": {
+          "class_ids": [
+            "jrc:W142",
+            "jrc:W141",
+            "jrc:W144",
+            "jrc:W13X",
+            "jrc:W131",
+            "jrc:W122",
+            "jrc:G28",
+            "jrc:W143",
+            "jrc:W134",
+            "jrc:F14"
+          ],
+          "scores": [
+            0.856474,
+            0.85502,
+            0.853952,
+            0.85192,
+            0.851771,
+            0.850213,
+            0.850062,
+            0.849951,
+            0.848719,
+            0.847833
+          ],
+          "acceptable_ranks": {
+            "jrc:W172": null
+          },
+          "contrast_ranks": {
+            "jrc:W171": null
+          }
+        },
+        "hybrid": {
+          "class_ids": [
+            "jrc:W142",
+            "jrc:A562",
+            "jrc:W141",
+            "jrc:S24",
+            "jrc:W144",
+            "jrc:L51X",
+            "jrc:W13X",
+            "jrc:D1X",
+            "jrc:W131",
+            "jrc:B21X"
+          ],
+          "scores": [
+            0.856474,
+            0.827114,
+            0.85502,
+            0.832761,
+            0.853952,
+            0.818019,
+            0.85192,
+            0.797951,
+            0.851771,
+            0.816406
+          ],
+          "acceptable_ranks": {
+            "jrc:W172": null
+          },
+          "contrast_ranks": {
+            "jrc:W171": null
+          }
+        }
+      }
+    },
+    {
+      "id": "D04",
+      "split": "development",
+      "system": "jrc",
+      "query_id": "req-he-d-1-soil-water-2026/fact-he-d-1-soil-water-maintain-existing-2026",
+      "search_text": "Fakt: Vorhandene Be- und Entwässerungseinrichtungen ordnungsgemäß unterhalten\noperator: permitted\nmodality: permission\nconditional: true",
+      "search_text_sha256": "5ff31537106797610c621185aab8c3e0641293b948735a112e8feb36e65c2bb8",
+      "acceptable_class_ids": [
+        "jrc:W173"
+      ],
+      "contrast_class_ids": [
+        "jrc:W171"
+      ],
+      "primary_reference_verified": true,
+      "expected_decision": "candidate_detail_only",
+      "methods": {
+        "lexical": {
+          "class_ids": [
+            "jrc:L51X",
+            "jrc:D1X",
+            "jrc:B21X",
+            "jrc:W13X",
+            "jrc:L512",
+            "jrc:L52X",
+            "jrc:L511",
+            "jrc:L142",
+            "jrc:W152",
+            "jrc:L7X"
+          ],
+          "scores": [
+            3.549683,
+            3.475478,
+            3.2285,
+            3.183214,
+            3.151253,
+            3.123212,
+            3.078984,
+            3.027637,
+            3.027637,
+            2.957904
+          ],
+          "acceptable_ranks": {
+            "jrc:W173": null
+          },
+          "contrast_ranks": {
+            "jrc:W171": null
+          }
+        },
+        "embedding": {
+          "class_ids": [
+            "jrc:G29",
+            "jrc:A59",
+            "jrc:W142",
+            "jrc:W173",
+            "jrc:W174",
+            "jrc:O11",
+            "jrc:W134",
+            "jrc:W133",
+            "jrc:W13X",
+            "jrc:L44"
+          ],
+          "scores": [
+            0.834508,
+            0.83286,
+            0.83254,
+            0.832207,
+            0.831817,
+            0.828516,
+            0.825196,
+            0.824718,
+            0.821058,
+            0.820681
+          ],
+          "acceptable_ranks": {
+            "jrc:W173": 4
+          },
+          "contrast_ranks": {
+            "jrc:W171": null
+          }
+        },
+        "hybrid": {
+          "class_ids": [
+            "jrc:G29",
+            "jrc:L51X",
+            "jrc:A59",
+            "jrc:D1X",
+            "jrc:W142",
+            "jrc:B21X",
+            "jrc:W173",
+            "jrc:W13X",
+            "jrc:W174",
+            "jrc:L512"
+          ],
+          "scores": [
+            0.834508,
+            0.802867,
+            0.83286,
+            0.783391,
+            0.83254,
+            0.793458,
+            0.832207,
+            0.821058,
+            0.831817,
+            0.807913
+          ],
+          "acceptable_ranks": {
+            "jrc:W173": 7
+          },
+          "contrast_ranks": {
+            "jrc:W171": null
+          }
+        }
+      }
+    },
+    {
+      "id": "D05",
+      "split": "development",
+      "system": "jrc",
+      "query_id": "req-he-d-1-b-fertiliser-2026/fact-he-d-1-b-fertiliser-solid-manure-2026",
+      "search_text": "Fakt: Festmist von Huf- und Klauentieren\noperator: permitted\nmodality: exception",
+      "search_text_sha256": "6ae8374b789e23a868ad31e44b623e2cd15e6175bd43ec43967e5ba3846c89bd",
+      "acceptable_class_ids": [
+        "jrc:F421"
+      ],
+      "contrast_class_ids": [
+        "jrc:F422"
+      ],
+      "primary_reference_verified": true,
+      "expected_decision": "candidate_detail_only",
+      "methods": {
+        "lexical": {
+          "class_ids": [
+            "jrc:F213",
+            "jrc:F214",
+            "jrc:F215",
+            "jrc:F421",
+            "jrc:L5X",
+            "jrc:L182",
+            "jrc:L192",
+            "jrc:M1X",
+            "jrc:L172",
+            "jrc:L161"
+          ],
+          "scores": [
+            6.349856,
+            6.302814,
+            6.129808,
+            5.653328,
+            3.759266,
+            3.725291,
+            3.725291,
+            3.725291,
+            3.595318,
+            3.533674
+          ],
+          "acceptable_ranks": {
+            "jrc:F421": 4
+          },
+          "contrast_ranks": {
+            "jrc:F422": null
+          }
+        },
+        "embedding": {
+          "class_ids": [
+            "jrc:Z16",
+            "jrc:E15",
+            "jrc:W13X",
+            "jrc:A42",
+            "jrc:F213",
+            "jrc:F11X",
+            "jrc:F14",
+            "jrc:G29",
+            "jrc:F214",
+            "jrc:Z18"
+          ],
+          "scores": [
+            0.817714,
+            0.815507,
+            0.815187,
+            0.813985,
+            0.811026,
+            0.810554,
+            0.810234,
+            0.809969,
+            0.809584,
+            0.808935
+          ],
+          "acceptable_ranks": {
+            "jrc:F421": null
+          },
+          "contrast_ranks": {
+            "jrc:F422": null
+          }
+        },
+        "hybrid": {
+          "class_ids": [
+            "jrc:Z16",
+            "jrc:F213",
+            "jrc:E15",
+            "jrc:F214",
+            "jrc:W13X",
+            "jrc:F215",
+            "jrc:A42",
+            "jrc:F421",
+            "jrc:L5X",
+            "jrc:F11X"
+          ],
+          "scores": [
+            0.817714,
+            0.811026,
+            0.815507,
+            0.809584,
+            0.815187,
+            0.797035,
+            0.813985,
+            0.793124,
+            0.78427,
+            0.810554
+          ],
+          "acceptable_ranks": {
+            "jrc:F421": 8
+          },
+          "contrast_ranks": {
+            "jrc:F422": null
+          }
+        }
+      }
+    },
+    {
+      "id": "D06",
+      "split": "development",
+      "system": "capri",
+      "query_id": "req-he-d-1-b-fertiliser-2026/fact-he-d-1-b-fertiliser-solid-manure-2026",
+      "search_text": "Fakt: Festmist von Huf- und Klauentieren\noperator: permitted\nmodality: exception",
+      "search_text_sha256": "6ae8374b789e23a868ad31e44b623e2cd15e6175bd43ec43967e5ba3846c89bd",
+      "acceptable_class_ids": [],
+      "contrast_class_ids": [
+        "capri:regio_row:DCOW",
+        "capri:regio_row:SHGO"
+      ],
+      "primary_reference_verified": true,
+      "expected_decision": "no_unambiguous_class",
+      "methods": {
+        "lexical": {
+          "class_ids": [
+            "capri:regio_row:H2SL",
+            "capri:regio_row:BUL2",
+            "capri:regio_row:H2BR",
+            "capri:database_item:REPB",
+            "capri:database_item:REPM",
+            "capri:database_item:RQUO",
+            "capri:database_item:FMIL",
+            "capri:database_item:APPFACT",
+            "capri:regio_row:ENER",
+            "capri:regio_row:FERT"
+          ],
+          "scores": [
+            3.980974,
+            3.840422,
+            3.840422,
+            3.709456,
+            3.709456,
+            3.264195,
+            3.07938,
+            2.766148,
+            2.671147,
+            2.671147
+          ],
+          "acceptable_ranks": {},
+          "contrast_ranks": {
+            "capri:regio_row:DCOW": null,
+            "capri:regio_row:SHGO": null
+          }
+        },
+        "embedding": {
+          "class_ids": [
+            "capri:regio_row:GILM",
+            "capri:landuse:OART",
+            "capri:supply_activity:NONF",
+            "capri:regio_row:SOWM",
+            "capri:supply_activity:HEIR",
+            "capri:regio_row:H3BR",
+            "capri:supply_activity:OATS",
+            "capri:supply_activity:CAFF",
+            "capri:regio_row:FERT",
+            "capri:supply_activity:SETA"
+          ],
+          "scores": [
+            0.84128,
+            0.838896,
+            0.83341,
+            0.831512,
+            0.830596,
+            0.830518,
+            0.829567,
+            0.828852,
+            0.828724,
+            0.82848
+          ],
+          "acceptable_ranks": {},
+          "contrast_ranks": {
+            "capri:regio_row:DCOW": null,
+            "capri:regio_row:SHGO": null
+          }
+        },
+        "hybrid": {
+          "class_ids": [
+            "capri:regio_row:GILM",
+            "capri:regio_row:H2SL",
+            "capri:landuse:OART",
+            "capri:regio_row:BUL2",
+            "capri:supply_activity:NONF",
+            "capri:regio_row:H2BR",
+            "capri:regio_row:SOWM",
+            "capri:database_item:REPB",
+            "capri:supply_activity:HEIR",
+            "capri:database_item:REPM"
+          ],
+          "scores": [
+            0.84128,
+            0.819231,
+            0.838896,
+            0.801669,
+            0.83341,
+            0.800946,
+            0.831512,
+            0.806118,
+            0.830596,
+            0.803243
+          ],
+          "acceptable_ranks": {},
+          "contrast_ranks": {
+            "capri:regio_row:DCOW": null,
+            "capri:regio_row:SHGO": null
+          }
+        }
+      }
+    },
+    {
+      "id": "D07",
+      "split": "development",
+      "system": "jrc",
+      "query_id": "req-sh-rastplaetze-gegenstand-2026/fact-sh-rastplaetze-gegenstand-1-2026",
+      "search_text": "Fakt: Aufenthalt und Nahrungsaufnahme rastender Wildvögel dulden\noperator: required\nmodality: obligation\nBeleg: aber auch auf bestellten Ackerflächen. Das Vertragsmuster „Rastplätze für wandernde Vogelarten“ sieht vor, dass Begünstigte den Aufenthalt sowie die Nahrungsaufnahme von Gänsen (inklusive grauen Gänsearten), Schwänen und Enten auf Grünland- und Ackerflächen dulden und die Flächen hierfür zusätzlich angepasst bewirtschaften.",
+      "search_text_sha256": "534f7147a4da12eb7a1df517ddff55ceef1b5dc8cd645a7543a96ab4961acd4a",
+      "acceptable_class_ids": [
+        "jrc:Z18"
+      ],
+      "contrast_class_ids": [
+        "jrc:Z11"
+      ],
+      "primary_reference_verified": true,
+      "expected_decision": "candidate_practice",
+      "methods": {
+        "lexical": {
+          "class_ids": [
+            "jrc:G25",
+            "jrc:L7X",
+            "jrc:G132",
+            "jrc:012",
+            "jrc:L72",
+            "jrc:A65X",
+            "jrc:W153",
+            "jrc:G29",
+            "jrc:R122",
+            "jrc:L2X"
+          ],
+          "scores": [
+            8.223359,
+            8.058302,
+            8.008178,
+            7.75574,
+            7.210286,
+            6.928475,
+            6.884957,
+            6.771714,
+            6.252493,
+            6.124743
+          ],
+          "acceptable_ranks": {
+            "jrc:Z18": null
+          },
+          "contrast_ranks": {
+            "jrc:Z11": null
+          }
+        },
+        "embedding": {
+          "class_ids": [
+            "jrc:G29",
+            "jrc:G21",
+            "jrc:L72",
+            "jrc:O1X",
+            "jrc:Z18",
+            "jrc:W13X",
+            "jrc:G23",
+            "jrc:E111",
+            "jrc:G28",
+            "jrc:W133"
+          ],
+          "scores": [
+            0.865448,
+            0.858271,
+            0.850547,
+            0.847211,
+            0.846889,
+            0.845415,
+            0.844899,
+            0.841452,
+            0.841246,
+            0.838457
+          ],
+          "acceptable_ranks": {
+            "jrc:Z18": 5
+          },
+          "contrast_ranks": {
+            "jrc:Z11": null
+          }
+        },
+        "hybrid": {
+          "class_ids": [
+            "jrc:G29",
+            "jrc:G25",
+            "jrc:G21",
+            "jrc:L7X",
+            "jrc:L72",
+            "jrc:G132",
+            "jrc:O1X",
+            "jrc:012",
+            "jrc:Z18",
+            "jrc:W13X"
+          ],
+          "scores": [
+            0.865448,
+            0.817882,
+            0.858271,
+            0.823444,
+            0.850547,
+            0.814806,
+            0.847211,
+            0.832992,
+            0.846889,
+            0.845415
+          ],
+          "acceptable_ranks": {
+            "jrc:Z18": 9
+          },
+          "contrast_ranks": {
+            "jrc:Z11": null
+          }
+        }
+      }
+    },
+    {
+      "id": "D08",
+      "split": "development",
+      "system": "eurostat_animals",
+      "query_id": "req-sh-rastplaetze-gegenstand-2026/fact-sh-rastplaetze-gegenstand-1-2026",
+      "search_text": "Fakt: Aufenthalt und Nahrungsaufnahme rastender Wildvögel dulden\noperator: required\nmodality: obligation\nBeleg: aber auch auf bestellten Ackerflächen. Das Vertragsmuster „Rastplätze für wandernde Vogelarten“ sieht vor, dass Begünstigte den Aufenthalt sowie die Nahrungsaufnahme von Gänsen (inklusive grauen Gänsearten), Schwänen und Enten auf Grünland- und Ackerflächen dulden und die Flächen hierfür zusätzlich angepasst bewirtschaften.",
+      "search_text_sha256": "534f7147a4da12eb7a1df517ddff55ceef1b5dc8cd645a7543a96ab4961acd4a",
+      "acceptable_class_ids": [],
+      "contrast_class_ids": [
+        "eurostat:animals:A5210",
+        "eurostat:animals:A5220"
+      ],
+      "primary_reference_verified": true,
+      "expected_decision": "no_unambiguous_class",
+      "methods": {
+        "lexical": {
+          "class_ids": [
+            "eurostat:animals:A6210",
+            "eurostat:animals:A4110",
+            "eurostat:animals:A5110OH",
+            "eurostat:animals:A4210KB",
+            "eurostat:animals:A5110ONH",
+            "eurostat:animals:A4210K",
+            "eurostat:animals:A2000",
+            "eurostat:animals:A2230_2300",
+            "eurostat:animals:A6100",
+            "eurostat:animals:A6900"
+          ],
+          "scores": [
+            14.086544,
+            9.990512,
+            8.518433,
+            8.431808,
+            8.42786,
+            7.943955,
+            7.727062,
+            7.437325,
+            6.917646,
+            6.370783
+          ],
+          "acceptable_ranks": {},
+          "contrast_ranks": {
+            "eurostat:animals:A5210": null,
+            "eurostat:animals:A5220": null
+          }
+        },
+        "embedding": {
+          "class_ids": [
+            "eurostat:animals:A0011",
+            "eurostat:animals:A4110K",
+            "eurostat:animals:A4210KB",
+            "eurostat:animals:A4110",
+            "eurostat:animals:A6900",
+            "eurostat:animals:A4210K",
+            "eurostat:animals:A2230_2300",
+            "eurostat:animals:A6520",
+            "eurostat:animals:A3200",
+            "eurostat:animals:A6710"
+          ],
+          "scores": [
+            0.849916,
+            0.849608,
+            0.849371,
+            0.848455,
+            0.845071,
+            0.84154,
+            0.835207,
+            0.835176,
+            0.834724,
+            0.832159
+          ],
+          "acceptable_ranks": {},
+          "contrast_ranks": {
+            "eurostat:animals:A5210": null,
+            "eurostat:animals:A5220": null
+          }
+        },
+        "hybrid": {
+          "class_ids": [
+            "eurostat:animals:A0011",
+            "eurostat:animals:A6210",
+            "eurostat:animals:A4110K",
+            "eurostat:animals:A4110",
+            "eurostat:animals:A4210KB",
+            "eurostat:animals:A5110OH",
+            "eurostat:animals:A6900",
+            "eurostat:animals:A5110ONH",
+            "eurostat:animals:A4210K",
+            "eurostat:animals:A2230_2300"
+          ],
+          "scores": [
+            0.849916,
+            0.824949,
+            0.849608,
+            0.848455,
+            0.849371,
+            0.806087,
+            0.845071,
+            0.80607,
+            0.84154,
+            0.835207
+          ],
+          "acceptable_ranks": {},
+          "contrast_ranks": {
+            "eurostat:animals:A5210": null,
+            "eurostat:animals:A5220": null
+          }
+        }
+      }
+    },
+    {
+      "id": "D09",
+      "split": "development",
+      "system": "jrc",
+      "query_id": "req-he-d-1-soil-water-2026/fact-he-d-1-soil-water-irrigation-2026",
+      "search_text": "Fakt: Beregnung\noperator: prohibited\nmodality: prohibition",
+      "search_text_sha256": "83663681ecf0888f4bf4ad05c24d4ba27ceb8a205758e21d55456851a3c87d53",
+      "acceptable_class_ids": [
+        "jrc:W141"
+      ],
+      "contrast_class_ids": [
+        "jrc:W142"
+      ],
+      "primary_reference_verified": true,
+      "expected_decision": "candidate_practice",
+      "methods": {
+        "lexical": {
+          "class_ids": [
+            "jrc:A562",
+            "jrc:S24"
+          ],
+          "scores": [
+            8.019697,
+            6.201977
+          ],
+          "acceptable_ranks": {
+            "jrc:W141": null
+          },
+          "contrast_ranks": {
+            "jrc:W142": null
+          }
+        },
+        "embedding": {
+          "class_ids": [
+            "jrc:W131",
+            "jrc:G28",
+            "jrc:F113",
+            "jrc:W141",
+            "jrc:W142",
+            "jrc:Z16",
+            "jrc:A42",
+            "jrc:S24",
+            "jrc:A562",
+            "jrc:W123"
+          ],
+          "scores": [
+            0.840096,
+            0.83717,
+            0.837009,
+            0.835101,
+            0.83298,
+            0.832852,
+            0.832428,
+            0.831087,
+            0.830653,
+            0.830459
+          ],
+          "acceptable_ranks": {
+            "jrc:W141": 4
+          },
+          "contrast_ranks": {
+            "jrc:W142": 5
+          }
+        },
+        "hybrid": {
+          "class_ids": [
+            "jrc:W131",
+            "jrc:A562",
+            "jrc:G28",
+            "jrc:S24",
+            "jrc:F113",
+            "jrc:W141",
+            "jrc:W142",
+            "jrc:Z16",
+            "jrc:A42",
+            "jrc:W123"
+          ],
+          "scores": [
+            0.840096,
+            0.830653,
+            0.83717,
+            0.831087,
+            0.837009,
+            0.835101,
+            0.83298,
+            0.832852,
+            0.832428,
+            0.830459
+          ],
+          "acceptable_ranks": {
+            "jrc:W141": 6
+          },
+          "contrast_ranks": {
+            "jrc:W142": 7
+          }
+        }
+      }
+    },
+    {
+      "id": "D10",
+      "split": "development",
+      "system": "capri",
+      "query_id": "req-he-d-1-funding-object-2026/fact-he-d-1-funding-object-permanent-grassland-2026",
+      "search_text": "Fakt: Förderfähiges Dauergrünland\noperator: eq\nmodality: definition\nvalue: Dauergrünland\nBeleg: D.1.1 Gegenstand der Förderung/Förderausschluss Gefördert wird die extensive Bewirtschaftung bestimmter Dauergrünlandflächen durch Einschränkung oder Verzicht auf Düngemittel. Die Förderung bezieht sich auf die im Merkblatt zum Gemeinsamen Antrag als förderfähig gekennzeichneten Grünlandflächen.",
+      "search_text_sha256": "ec6dbff144ba66c52c15ca10aadcf74f0de838ed488e330bf254be67ba6b56e1",
+      "acceptable_class_ids": [
+        "capri:regio_row:GRAS",
+        "capri:landuse_aggregate:GRAS"
+      ],
+      "contrast_class_ids": [
+        "capri:supply_activity:GRAS"
+      ],
+      "primary_reference_verified": true,
+      "expected_decision": "candidate_detail_only",
+      "methods": {
+        "lexical": {
+          "class_ids": [
+            "capri:regio_row:EUQI",
+            "capri:regio_row:GRAS",
+            "capri:landuse_aggregate:OWL",
+            "capri:fadn_input:FERT",
+            "capri:input_allocation:FERT",
+            "capri:regio_row:FERT",
+            "capri:database_item:PRMD",
+            "capri:landuse:GRAT",
+            "capri:regio_row:GREF",
+            "capri:regio_row:GILM"
+          ],
+          "scores": [
+            7.418645,
+            7.34829,
+            6.770492,
+            5.714634,
+            5.714634,
+            5.479694,
+            5.006727,
+            4.947501,
+            4.799629,
+            4.413728
+          ],
+          "acceptable_ranks": {
+            "capri:regio_row:GRAS": 2,
+            "capri:landuse_aggregate:GRAS": null
+          },
+          "contrast_ranks": {
+            "capri:supply_activity:GRAS": null
+          }
+        },
+        "embedding": {
+          "class_ids": [
+            "capri:landuse_aggregate:PERM",
+            "capri:fadn_input:PLAP",
+            "capri:landuse:GRATC",
+            "capri:database_item:SERI",
+            "capri:landuse:OART",
+            "capri:landuse_aggregate:CROP",
+            "capri:fadn_input:FERT",
+            "capri:landuse_aggregate:GRAS",
+            "capri:regio_row:AGRI",
+            "capri:landuse_arto:UAAR"
+          ],
+          "scores": [
+            0.85053,
+            0.849802,
+            0.849529,
+            0.848851,
+            0.848196,
+            0.846338,
+            0.84562,
+            0.844284,
+            0.843655,
+            0.843573
+          ],
+          "acceptable_ranks": {
+            "capri:regio_row:GRAS": null,
+            "capri:landuse_aggregate:GRAS": 8
+          },
+          "contrast_ranks": {
+            "capri:supply_activity:GRAS": null
+          }
+        },
+        "hybrid": {
+          "class_ids": [
+            "capri:landuse_aggregate:PERM",
+            "capri:regio_row:EUQI",
+            "capri:fadn_input:PLAP",
+            "capri:regio_row:GRAS",
+            "capri:landuse:GRATC",
+            "capri:landuse_aggregate:OWL",
+            "capri:database_item:SERI",
+            "capri:fadn_input:FERT",
+            "capri:landuse:OART",
+            "capri:input_allocation:FERT"
+          ],
+          "scores": [
+            0.85053,
+            0.812785,
+            0.849802,
+            0.834838,
+            0.849529,
+            0.835111,
+            0.848851,
+            0.84562,
+            0.848196,
+            0.831165
+          ],
+          "acceptable_ranks": {
+            "capri:regio_row:GRAS": 4,
+            "capri:landuse_aggregate:GRAS": null
+          },
+          "contrast_ranks": {
+            "capri:supply_activity:GRAS": null
+          }
+        }
+      }
+    },
+    {
+      "id": "D11",
+      "split": "development",
+      "system": "capri",
+      "query_id": "req-bw-g1-1-foerdergegenstand-2026/fact-bw-g1-1-foerdergegenstand-tiergruppe-2026",
+      "search_text": "Fakt: Milchkühe einer Milchrasse\noperator: in\nmodality: condition\nvalue: Milchkühe einer Milchrasse\nBeleg: Milchkühe einer Milchrasse: nur aktive Milcherzeu­ ger (G1.1).",
+      "search_text_sha256": "012d1ed0a1a58f5c9ce1a6909a4005e256cb526a7e7c95fb8cd61c8ee0d64c99",
+      "acceptable_class_ids": [
+        "capri:regio_row:DCOW",
+        "capri:supply_activity:DCOW",
+        "capri:spel_activity:MILK"
+      ],
+      "contrast_class_ids": [
+        "capri:regio_row:MILK"
+      ],
+      "primary_reference_verified": true,
+      "expected_decision": "candidate_detail_only",
+      "methods": {
+        "lexical": {
+          "class_ids": [
+            "capri:supply_activity:DCOW",
+            "capri:regio_row:DCOW",
+            "capri:spel_activity:MILK",
+            "capri:database_item:TOOU",
+            "capri:regio_row:GVAF",
+            "capri:regio_row:GVAM",
+            "capri:database_item:GVAB",
+            "capri:database_item:GVAP",
+            "capri:database_item:MGVA",
+            "capri:regio_column:VALE"
+          ],
+          "scores": [
+            7.079436,
+            6.250618,
+            5.479694,
+            4.252195,
+            4.252195,
+            4.252195,
+            3.486583,
+            3.486583,
+            2.954603,
+            2.250028
+          ],
+          "acceptable_ranks": {
+            "capri:regio_row:DCOW": 2,
+            "capri:supply_activity:DCOW": 1,
+            "capri:spel_activity:MILK": 3
+          },
+          "contrast_ranks": {
+            "capri:regio_row:MILK": null
+          }
+        },
+        "embedding": {
+          "class_ids": [
+            "capri:supply_activity:DCOW",
+            "capri:regio_row:DCOW",
+            "capri:supply_activity:NONF",
+            "capri:regio_row:AGRI",
+            "capri:supply_activity:SCOW",
+            "capri:database_item:COCM",
+            "capri:landuse:OART",
+            "capri:supply_activity:GRAS",
+            "capri:database_item:MOLA",
+            "capri:supply_activity:OATS"
+          ],
+          "scores": [
+            0.867772,
+            0.857523,
+            0.854312,
+            0.853506,
+            0.852382,
+            0.848955,
+            0.847602,
+            0.846164,
+            0.846026,
+            0.845142
+          ],
+          "acceptable_ranks": {
+            "capri:regio_row:DCOW": 2,
+            "capri:supply_activity:DCOW": 1,
+            "capri:spel_activity:MILK": null
+          },
+          "contrast_ranks": {
+            "capri:regio_row:MILK": null
+          }
+        },
+        "hybrid": {
+          "class_ids": [
+            "capri:supply_activity:DCOW",
+            "capri:regio_row:DCOW",
+            "capri:supply_activity:NONF",
+            "capri:spel_activity:MILK",
+            "capri:regio_row:AGRI",
+            "capri:database_item:TOOU",
+            "capri:supply_activity:SCOW",
+            "capri:regio_row:GVAF",
+            "capri:database_item:COCM",
+            "capri:regio_row:GVAM"
+          ],
+          "scores": [
+            0.867772,
+            0.857523,
+            0.854312,
+            0.841173,
+            0.853506,
+            0.828854,
+            0.852382,
+            0.837132,
+            0.848955,
+            0.83851
+          ],
+          "acceptable_ranks": {
+            "capri:regio_row:DCOW": 2,
+            "capri:supply_activity:DCOW": 1,
+            "capri:spel_activity:MILK": 4
+          },
+          "contrast_ranks": {
+            "capri:regio_row:MILK": null
+          }
+        }
+      }
+    },
+    {
+      "id": "D12",
+      "split": "development",
+      "system": "jrc",
+      "query_id": "req-sh-halligprogramm-antrag-richtlinie-2026/fact-sh-halligprogramm-antrag-richtlinie-1-2026",
+      "search_text": "Fakt: Reguläre Antragsfrist\noperator: lte\nmodality: obligation\nvalue: 07-01\nunit: month_day\nconditional: true\nBeleg: Die Anträge auf Vertragsabschluss sind vor Beginn der Maßnahme jährlich bis zum 1. Juli auf den vorgegebenen Formularen im Onlineverfahren über Profil Inet einzureichen. Abweichend davon kann die Bewilligende Stelle die Frist zur Abgabe für einzelne Kalenderjahre nach hinten verschieben.",
+      "search_text_sha256": "15bb97c4c67fd6df836978b30c459c6bf5f5b3d9a8f49964fc7052075fd8aaaa",
+      "acceptable_class_ids": [],
+      "contrast_class_ids": [],
+      "primary_reference_verified": true,
+      "expected_decision": "no_unambiguous_class",
+      "methods": {
+        "lexical": {
+          "class_ids": [
+            "jrc:012",
+            "jrc:F221",
+            "jrc:L45",
+            "jrc:A51",
+            "jrc:A65X",
+            "jrc:S13",
+            "jrc:B31",
+            "jrc:L72",
+            "jrc:G24",
+            "jrc:L3X"
+          ],
+          "scores": [
+            15.08403,
+            8.495223,
+            8.174276,
+            7.688556,
+            6.928475,
+            6.562401,
+            6.369985,
+            6.365098,
+            5.952504,
+            5.938042
+          ],
+          "acceptable_ranks": {},
+          "contrast_ranks": {}
+        },
+        "embedding": {
+          "class_ids": [
+            "jrc:F213",
+            "jrc:012",
+            "jrc:F217",
+            "jrc:F214",
+            "jrc:F216",
+            "jrc:L72",
+            "jrc:S1X",
+            "jrc:G29",
+            "jrc:G21",
+            "jrc:O1X"
+          ],
+          "scores": [
+            0.82196,
+            0.81998,
+            0.818196,
+            0.817903,
+            0.816364,
+            0.814513,
+            0.813691,
+            0.813254,
+            0.812142,
+            0.811194
+          ],
+          "acceptable_ranks": {},
+          "contrast_ranks": {}
+        },
+        "hybrid": {
+          "class_ids": [
+            "jrc:F213",
+            "jrc:012",
+            "jrc:F221",
+            "jrc:F217",
+            "jrc:L45",
+            "jrc:F214",
+            "jrc:A51",
+            "jrc:F216",
+            "jrc:A65X",
+            "jrc:L72"
+          ],
+          "scores": [
+            0.82196,
+            0.81998,
+            0.787621,
+            0.818196,
+            0.773019,
+            0.817903,
+            0.794432,
+            0.816364,
+            0.781649,
+            0.814513
+          ],
+          "acceptable_ranks": {},
+          "contrast_ranks": {}
+        }
+      }
+    },
+    {
+      "id": "H01",
+      "split": "holdout",
+      "system": "jrc",
+      "query_id": "req-th-p02-m-12-2023/fact-th-p02-m-erstnutzung-mahd-2023",
+      "search_text": "Fakt: Erstnutzung durch Mahd\noperator: required\nmodality: obligation\nBeleg: Erstnutzung der Fläche \ndurch Mahd",
+      "search_text_sha256": "d1dce3de8454f6ab1e9a10fdc5c64a3c92e1ed713ce9ecbaeb7cb53bdaa7b957",
+      "acceptable_class_ids": [
+        "jrc:G21"
+      ],
+      "contrast_class_ids": [
+        "jrc:G221"
+      ],
+      "primary_reference_verified": true,
+      "expected_decision": "candidate_practice",
+      "methods": {
+        "lexical": {
+          "class_ids": [
+            "jrc:G221",
+            "jrc:G29",
+            "jrc:R11",
+            "jrc:G222",
+            "jrc:M146",
+            "jrc:G21",
+            "jrc:L62",
+            "jrc:W133",
+            "jrc:M144",
+            "jrc:W134"
+          ],
+          "scores": [
+            7.374419,
+            6.741536,
+            5.353913,
+            5.29685,
+            4.985357,
+            4.944599,
+            4.896845,
+            4.68873,
+            4.649212,
+            4.610354
+          ],
+          "acceptable_ranks": {
+            "jrc:G21": 6
+          },
+          "contrast_ranks": {
+            "jrc:G221": 1
+          }
+        },
+        "embedding": {
+          "class_ids": [
+            "jrc:G29",
+            "jrc:W133",
+            "jrc:G21",
+            "jrc:S1X",
+            "jrc:L72",
+            "jrc:A121",
+            "jrc:Z16",
+            "jrc:G222",
+            "jrc:Y2X",
+            "jrc:G221"
+          ],
+          "scores": [
+            0.862789,
+            0.84942,
+            0.848428,
+            0.838013,
+            0.837089,
+            0.832065,
+            0.830542,
+            0.830538,
+            0.829702,
+            0.82877
+          ],
+          "acceptable_ranks": {
+            "jrc:G21": 3
+          },
+          "contrast_ranks": {
+            "jrc:G221": 10
+          }
+        },
+        "hybrid": {
+          "class_ids": [
+            "jrc:G29",
+            "jrc:G221",
+            "jrc:W133",
+            "jrc:G21",
+            "jrc:R11",
+            "jrc:S1X",
+            "jrc:G222",
+            "jrc:L72",
+            "jrc:M146",
+            "jrc:A121"
+          ],
+          "scores": [
+            0.862789,
+            0.82877,
+            0.84942,
+            0.848428,
+            0.796592,
+            0.838013,
+            0.830538,
+            0.837089,
+            0.787682,
+            0.832065
+          ],
+          "acceptable_ranks": {
+            "jrc:G21": 4
+          },
+          "contrast_ranks": {
+            "jrc:G221": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "H02",
+      "split": "holdout",
+      "system": "jrc",
+      "query_id": "req-th-p02-g-13-2023/fact-th-p02-g-mahd-schnitte-max-2023",
+      "search_text": "Fakt: Höchstens zwei jährliche Schnitte auf G-Mahdanteil\noperator: lte\nmodality: condition\nvalue: 2\nunit: event\nscope: {\"applies_when\": \"Maximal 20 % Nettogrünlandfläche werden gemäht\", \"time_basis\": \"je Kalenderjahr\"}\nconditional: true\nBeleg: max. zwei Schnitten pro Jahr",
+      "search_text_sha256": "cfe68a35024b78dd489f49cbf4a737adfef1c181a2fa4dbf7e0a23bbad4f6adb",
+      "acceptable_class_ids": [
+        "jrc:G222"
+      ],
+      "contrast_class_ids": [
+        "jrc:G21"
+      ],
+      "primary_reference_verified": true,
+      "expected_decision": "candidate_detail_only",
+      "methods": {
+        "lexical": {
+          "class_ids": [
+            "jrc:G222",
+            "jrc:L45",
+            "jrc:S14",
+            "jrc:A55",
+            "jrc:A58",
+            "jrc:F123",
+            "jrc:F124",
+            "jrc:F125",
+            "jrc:F121",
+            "jrc:F122"
+          ],
+          "scores": [
+            8.365377,
+            8.174276,
+            7.352065,
+            6.837338,
+            6.710306,
+            6.475277,
+            6.400148,
+            6.400148,
+            6.255001,
+            6.255001
+          ],
+          "acceptable_ranks": {
+            "jrc:G222": 1
+          },
+          "contrast_ranks": {
+            "jrc:G21": null
+          }
+        },
+        "embedding": {
+          "class_ids": [
+            "jrc:G222",
+            "jrc:G29",
+            "jrc:Y2X",
+            "jrc:G21",
+            "jrc:G221",
+            "jrc:W142",
+            "jrc:G28",
+            "jrc:G2X",
+            "jrc:G22X",
+            "jrc:L45"
+          ],
+          "scores": [
+            0.838082,
+            0.834287,
+            0.827228,
+            0.825697,
+            0.825046,
+            0.824896,
+            0.823049,
+            0.821154,
+            0.821151,
+            0.820251
+          ],
+          "acceptable_ranks": {
+            "jrc:G222": 1
+          },
+          "contrast_ranks": {
+            "jrc:G21": 4
+          }
+        },
+        "hybrid": {
+          "class_ids": [
+            "jrc:G222",
+            "jrc:G29",
+            "jrc:L45",
+            "jrc:Y2X",
+            "jrc:S14",
+            "jrc:G21",
+            "jrc:A55",
+            "jrc:G221",
+            "jrc:A58",
+            "jrc:W142"
+          ],
+          "scores": [
+            0.838082,
+            0.834287,
+            0.820251,
+            0.827228,
+            0.791624,
+            0.825697,
+            0.762959,
+            0.825046,
+            0.793295,
+            0.824896
+          ],
+          "acceptable_ranks": {
+            "jrc:G222": 1
+          },
+          "contrast_ranks": {
+            "jrc:G21": 6
+          }
+        }
+      }
+    },
+    {
+      "id": "H03",
+      "split": "holdout",
+      "system": "jrc",
+      "query_id": "req-th-p02-m-16-2023/fact-th-p02-m-schonflaeche-anteil-2023",
+      "search_text": "Fakt: Schonfläche – Mindestanteil je Einzelfläche\noperator: gte\nmodality: obligation\nvalue: 10\nunit: percent\nscope: {\"applies_when\": \"Nicht Streuobstwiese/Splitterfläche oder abweichende UNB-Leistungsparameter\", \"denominator\": \"jeweilige Einzelfläche\", \"interpretation\": \"Nicht pauschal 10 % des Gesamtbetriebs\"}\nBeleg: mindestens 10 %",
+      "search_text_sha256": "606ca0851e03bde9b7bee0aa7c2b90bf452986a94fedebc900e7c531f1d8f3cb",
+      "acceptable_class_ids": [
+        "jrc:G223"
+      ],
+      "contrast_class_ids": [
+        "jrc:G23"
+      ],
+      "primary_reference_verified": true,
+      "expected_decision": "candidate_practice",
+      "methods": {
+        "lexical": {
+          "class_ids": [
+            "jrc:S14",
+            "jrc:L45",
+            "jrc:G221",
+            "jrc:A72",
+            "jrc:G222",
+            "jrc:A55",
+            "jrc:A58",
+            "jrc:R12X",
+            "jrc:L72",
+            "jrc:R121"
+          ],
+          "scores": [
+            9.364623,
+            8.174276,
+            7.192437,
+            7.114491,
+            7.086433,
+            6.837338,
+            6.710306,
+            6.244379,
+            6.197596,
+            5.953147
+          ],
+          "acceptable_ranks": {
+            "jrc:G223": null
+          },
+          "contrast_ranks": {
+            "jrc:G23": null
+          }
+        },
+        "embedding": {
+          "class_ids": [
+            "jrc:L72",
+            "jrc:G29",
+            "jrc:G21",
+            "jrc:W142",
+            "jrc:E15",
+            "jrc:O1X",
+            "jrc:W13X",
+            "jrc:A121",
+            "jrc:G131",
+            "jrc:G222"
+          ],
+          "scores": [
+            0.841915,
+            0.838694,
+            0.835215,
+            0.83351,
+            0.833181,
+            0.83053,
+            0.830379,
+            0.829533,
+            0.825585,
+            0.824725
+          ],
+          "acceptable_ranks": {
+            "jrc:G223": null
+          },
+          "contrast_ranks": {
+            "jrc:G23": null
+          }
+        },
+        "hybrid": {
+          "class_ids": [
+            "jrc:L72",
+            "jrc:S14",
+            "jrc:G29",
+            "jrc:L45",
+            "jrc:G21",
+            "jrc:G221",
+            "jrc:W142",
+            "jrc:A72",
+            "jrc:E15",
+            "jrc:G222"
+          ],
+          "scores": [
+            0.841915,
+            0.815878,
+            0.838694,
+            0.808439,
+            0.835215,
+            0.807409,
+            0.83351,
+            0.793049,
+            0.833181,
+            0.824725
+          ],
+          "acceptable_ranks": {
+            "jrc:G223": null
+          },
+          "contrast_ranks": {
+            "jrc:G23": null
+          }
+        }
+      }
+    },
+    {
+      "id": "H04",
+      "split": "holdout",
+      "system": "jrc",
+      "query_id": "req-sh-wertgruenland-gemeinsame-bewirtschaftung-2026/fact-sh-wertgruenland-gemeinsame-bewirtschaftung-4-2026",
+      "search_text": "Fakt: Wasserstand absenken und Entwässerung intensivieren\noperator: prohibited\nmodality: prohibition",
+      "search_text_sha256": "431478764851971baa075ecd96f8bc9dc988247126e0d34729cce8da9905abc1",
+      "acceptable_class_ids": [
+        "jrc:W172"
+      ],
+      "contrast_class_ids": [
+        "jrc:W171"
+      ],
+      "primary_reference_verified": true,
+      "expected_decision": "candidate_practice",
+      "methods": {
+        "lexical": {
+          "class_ids": [
+            "jrc:A562",
+            "jrc:W17X",
+            "jrc:S24",
+            "jrc:A53",
+            "jrc:Z1X",
+            "jrc:A57",
+            "jrc:L5X",
+            "jrc:L182",
+            "jrc:L192",
+            "jrc:M1X"
+          ],
+          "scores": [
+            8.019697,
+            7.474042,
+            6.201977,
+            2.512186,
+            2.419697,
+            2.397629,
+            2.397629,
+            2.37596,
+            2.37596,
+            2.37596
+          ],
+          "acceptable_ranks": {
+            "jrc:W172": null
+          },
+          "contrast_ranks": {
+            "jrc:W171": null
+          }
+        },
+        "embedding": {
+          "class_ids": [
+            "jrc:W144",
+            "jrc:W141",
+            "jrc:W142",
+            "jrc:W122",
+            "jrc:W143",
+            "jrc:W121",
+            "jrc:W131",
+            "jrc:W123",
+            "jrc:W12X",
+            "jrc:W134"
+          ],
+          "scores": [
+            0.861046,
+            0.859315,
+            0.85869,
+            0.85668,
+            0.856481,
+            0.855442,
+            0.852468,
+            0.852264,
+            0.850958,
+            0.850374
+          ],
+          "acceptable_ranks": {
+            "jrc:W172": null
+          },
+          "contrast_ranks": {
+            "jrc:W171": null
+          }
+        },
+        "hybrid": {
+          "class_ids": [
+            "jrc:W144",
+            "jrc:A562",
+            "jrc:W141",
+            "jrc:W17X",
+            "jrc:W142",
+            "jrc:S24",
+            "jrc:W122",
+            "jrc:A53",
+            "jrc:W143",
+            "jrc:Z1X"
+          ],
+          "scores": [
+            0.861046,
+            0.814632,
+            0.859315,
+            0.850343,
+            0.85869,
+            0.83081,
+            0.85668,
+            0.800459,
+            0.856481,
+            0.810531
+          ],
+          "acceptable_ranks": {
+            "jrc:W172": null
+          },
+          "contrast_ranks": {
+            "jrc:W171": null
+          }
+        }
+      }
+    },
+    {
+      "id": "H05",
+      "split": "holdout",
+      "system": "jrc",
+      "query_id": "req-th-p02-m-07-2023/fact-th-p02-m-unb-verzicht-apply_pesticides-2023",
+      "search_text": "Fakt: unb verzicht apply_pesticides\noperator: prohibited\nmodality: prohibition\nscope: {\"applies_to\": \"Auszahlung M/W/H/G; Ausnahme nur mit ausdrücklicher UNB-Zustimmung\", \"interpretation\": \"Düngung UND Pflanzenschutz verboten, keine Alternativen\"}\nBeleg: Pflanzenschutz",
+      "search_text_sha256": "f1c0d16b49646b210ff2b715f10f68df4dca340a1e71e7ad2e1b4688bd66b48e",
+      "acceptable_class_ids": [
+        "jrc:P21X"
+      ],
+      "contrast_class_ids": [],
+      "primary_reference_verified": true,
+      "expected_decision": "candidate_practice",
+      "methods": {
+        "lexical": {
+          "class_ids": [
+            "jrc:A562",
+            "jrc:D22",
+            "jrc:E112",
+            "jrc:S14",
+            "jrc:F13",
+            "jrc:A55",
+            "jrc:A42",
+            "jrc:F221",
+            "jrc:W141",
+            "jrc:P21X"
+          ],
+          "scores": [
+            8.403792,
+            7.786754,
+            7.698964,
+            7.439967,
+            7.143389,
+            6.837338,
+            6.779515,
+            6.603973,
+            6.446034,
+            6.273254
+          ],
+          "acceptable_ranks": {
+            "jrc:P21X": 10
+          },
+          "contrast_ranks": {}
+        },
+        "embedding": {
+          "class_ids": [
+            "jrc:W13X",
+            "jrc:E112",
+            "jrc:F1X",
+            "jrc:W11",
+            "jrc:W12X",
+            "jrc:P21X",
+            "jrc:F14",
+            "jrc:W121",
+            "jrc:E15",
+            "jrc:F113"
+          ],
+          "scores": [
+            0.856946,
+            0.851915,
+            0.84833,
+            0.847069,
+            0.846879,
+            0.846645,
+            0.846044,
+            0.845218,
+            0.845176,
+            0.845088
+          ],
+          "acceptable_ranks": {
+            "jrc:P21X": 6
+          },
+          "contrast_ranks": {}
+        },
+        "hybrid": {
+          "class_ids": [
+            "jrc:W13X",
+            "jrc:A562",
+            "jrc:E112",
+            "jrc:D22",
+            "jrc:F1X",
+            "jrc:W11",
+            "jrc:S14",
+            "jrc:W12X",
+            "jrc:F13",
+            "jrc:P21X"
+          ],
+          "scores": [
+            0.856946,
+            0.815144,
+            0.851915,
+            0.825618,
+            0.84833,
+            0.847069,
+            0.825708,
+            0.846879,
+            0.828474,
+            0.846645
+          ],
+          "acceptable_ranks": {
+            "jrc:P21X": 10
+          },
+          "contrast_ranks": {}
+        }
+      }
+    },
+    {
+      "id": "H06",
+      "split": "holdout",
+      "system": "jrc",
+      "query_id": "req-th-r-kulturen-2023/fact-th-r-kulturwahl-2023",
+      "search_text": "Fakt: Luzerne, Klee oder Kleegras als alternative Kulturen\noperator: in\nmodality: obligation\nvalue: [\"Luzerne\", \"Klee\", \"Kleegras\"]",
+      "search_text_sha256": "b93ae09758396797d08265e895553381d9d63a59d43596adf9bdba3889ee29d6",
+      "acceptable_class_ids": [
+        "jrc:R121"
+      ],
+      "contrast_class_ids": [
+        "jrc:R11"
+      ],
+      "primary_reference_verified": true,
+      "expected_decision": "candidate_practice",
+      "methods": {
+        "lexical": {
+          "class_ids": [
+            "jrc:L45",
+            "jrc:P1X",
+            "jrc:R12X",
+            "jrc:Z14",
+            "jrc:R121",
+            "jrc:G21",
+            "jrc:A121",
+            "jrc:L72",
+            "jrc:G11",
+            "jrc:R11"
+          ],
+          "scores": [
+            8.174276,
+            6.837338,
+            6.244379,
+            6.19257,
+            5.953147,
+            5.650781,
+            5.108598,
+            4.059625,
+            3.912021,
+            3.655688
+          ],
+          "acceptable_ranks": {
+            "jrc:R121": 5
+          },
+          "contrast_ranks": {
+            "jrc:R11": 10
+          }
+        },
+        "embedding": {
+          "class_ids": [
+            "jrc:L10X",
+            "jrc:Z21",
+            "jrc:G29",
+            "jrc:L72",
+            "jrc:W134",
+            "jrc:R12X",
+            "jrc:Z16",
+            "jrc:E15",
+            "jrc:S1X",
+            "jrc:R123"
+          ],
+          "scores": [
+            0.83043,
+            0.827821,
+            0.82781,
+            0.823525,
+            0.823316,
+            0.820694,
+            0.820167,
+            0.819775,
+            0.819489,
+            0.819371
+          ],
+          "acceptable_ranks": {
+            "jrc:R121": null
+          },
+          "contrast_ranks": {
+            "jrc:R11": null
+          }
+        },
+        "hybrid": {
+          "class_ids": [
+            "jrc:L10X",
+            "jrc:L45",
+            "jrc:Z21",
+            "jrc:P1X",
+            "jrc:G29",
+            "jrc:R12X",
+            "jrc:L72",
+            "jrc:Z14",
+            "jrc:W134",
+            "jrc:R121"
+          ],
+          "scores": [
+            0.83043,
+            0.802024,
+            0.827821,
+            0.781549,
+            0.82781,
+            0.820694,
+            0.823525,
+            0.793769,
+            0.823316,
+            0.804764
+          ],
+          "acceptable_ranks": {
+            "jrc:R121": 10
+          },
+          "contrast_ranks": {
+            "jrc:R11": null
+          }
+        }
+      }
+    },
+    {
+      "id": "H07",
+      "split": "holdout",
+      "system": "jrc",
+      "query_id": "req-th-p02-m-19-2023/fact-th-p02-m-verbot-boden-2023",
+      "search_text": "Fakt: verbot boden\noperator: prohibited\nmodality: prohibition\nscope: {\"applies_to\": \"Bewirtschaftung des Förderobjekts, vorbehaltlich ausdrücklich genehmigter Nachsaat-Ausnahme\"}\nBeleg: wendende oder lockernde Bodenbearbeitung",
+      "search_text_sha256": "06b0a5fbd853ca0336a33d22704b2ab42aeee2312d5afe598633ac69fdbb147f",
+      "acceptable_class_ids": [
+        "jrc:G25"
+      ],
+      "contrast_class_ids": [
+        "jrc:S12",
+        "jrc:G26"
+      ],
+      "primary_reference_verified": true,
+      "expected_decision": "candidate_practice",
+      "methods": {
+        "lexical": {
+          "class_ids": [
+            "jrc:S24",
+            "jrc:A562",
+            "jrc:A72",
+            "jrc:S14",
+            "jrc:G24",
+            "jrc:A55",
+            "jrc:S1X",
+            "jrc:S13",
+            "jrc:A75",
+            "jrc:L5X"
+          ],
+          "scores": [
+            14.08809,
+            11.320685,
+            7.691162,
+            7.677803,
+            7.037167,
+            6.837338,
+            6.616618,
+            6.143333,
+            6.012634,
+            6.012634
+          ],
+          "acceptable_ranks": {
+            "jrc:G25": null
+          },
+          "contrast_ranks": {
+            "jrc:S12": null,
+            "jrc:G26": null
+          }
+        },
+        "embedding": {
+          "class_ids": [
+            "jrc:G29",
+            "jrc:S1X",
+            "jrc:F14",
+            "jrc:F113",
+            "jrc:G28",
+            "jrc:L71",
+            "jrc:W131",
+            "jrc:S31",
+            "jrc:F311",
+            "jrc:F3X"
+          ],
+          "scores": [
+            0.84889,
+            0.843717,
+            0.842076,
+            0.841074,
+            0.840511,
+            0.840355,
+            0.83924,
+            0.838512,
+            0.837747,
+            0.837746
+          ],
+          "acceptable_ranks": {
+            "jrc:G25": null
+          },
+          "contrast_ranks": {
+            "jrc:S12": null,
+            "jrc:G26": null
+          }
+        },
+        "hybrid": {
+          "class_ids": [
+            "jrc:G29",
+            "jrc:S24",
+            "jrc:S1X",
+            "jrc:A562",
+            "jrc:F14",
+            "jrc:A72",
+            "jrc:F113",
+            "jrc:S14",
+            "jrc:G28",
+            "jrc:G24"
+          ],
+          "scores": [
+            0.84889,
+            0.8278,
+            0.843717,
+            0.806879,
+            0.842076,
+            0.817222,
+            0.841074,
+            0.83738,
+            0.840511,
+            0.814245
+          ],
+          "acceptable_ranks": {
+            "jrc:G25": null
+          },
+          "contrast_ranks": {
+            "jrc:S12": null,
+            "jrc:G26": null
+          }
+        }
+      }
+    },
+    {
+      "id": "H08",
+      "split": "holdout",
+      "system": "capri",
+      "query_id": "req-th-p02-h-08-2023/fact-th-p02-h-schafe-ziegen-alternativ-2023",
+      "search_text": "Fakt: Schafe oder Ziegen oder beide Tierarten für H-Mindestbestand\noperator: in\nmodality: condition\nvalue: [\"Schafe\", \"Ziegen\"]\nscope: {\"interpretation\": \"Alternativen zulässig, bei Kombination gemeinsam zu mindestens 0,5 GVE/ha.\"}\nBeleg: Schafe und/oder Ziegen",
+      "search_text_sha256": "4cd674d876d749633c5d0e41ae2050412e3fe52bb650e74b37e76e0795f04312",
+      "acceptable_class_ids": [
+        "capri:regio_row:SHGO"
+      ],
+      "contrast_class_ids": [
+        "capri:supply_activity:SHGF",
+        "capri:supply_activity:SHGM"
+      ],
+      "primary_reference_verified": true,
+      "expected_decision": "candidate_detail_only",
+      "methods": {
+        "lexical": {
+          "class_ids": [
+            "capri:regio_row:SHGO",
+            "capri:supply_activity:SHGM",
+            "capri:spel_activity:MUTM",
+            "capri:regio_row:GVAF",
+            "capri:regio_row:GVAM",
+            "capri:database_item:GVAB",
+            "capri:database_item:GVAP",
+            "capri:regio_row:SHEP",
+            "capri:database_item:MGVA",
+            "capri:supply_activity:HEIF"
+          ],
+          "scores": [
+            13.345114,
+            10.202553,
+            9.120741,
+            8.359711,
+            8.359711,
+            6.854536,
+            6.854536,
+            5.970621,
+            5.808678,
+            5.72022
+          ],
+          "acceptable_ranks": {
+            "capri:regio_row:SHGO": 1
+          },
+          "contrast_ranks": {
+            "capri:supply_activity:SHGF": null,
+            "capri:supply_activity:SHGM": 2
+          }
+        },
+        "embedding": {
+          "class_ids": [
+            "capri:supply_activity:SHGM",
+            "capri:regio_column:LEVL",
+            "capri:spel_activity:MUTT",
+            "capri:database_item:SGMF",
+            "capri:regio_row:SHEP",
+            "capri:supply_activity:SHGF",
+            "capri:fadn_input:FEDP",
+            "capri:spel_activity:MUTM",
+            "capri:regio_row:SHGO",
+            "capri:database_item:SGMT"
+          ],
+          "scores": [
+            0.858512,
+            0.858454,
+            0.856965,
+            0.856155,
+            0.855336,
+            0.8542,
+            0.849124,
+            0.848563,
+            0.847859,
+            0.847355
+          ],
+          "acceptable_ranks": {
+            "capri:regio_row:SHGO": 9
+          },
+          "contrast_ranks": {
+            "capri:supply_activity:SHGF": 6,
+            "capri:supply_activity:SHGM": 1
+          }
+        },
+        "hybrid": {
+          "class_ids": [
+            "capri:supply_activity:SHGM",
+            "capri:regio_row:SHGO",
+            "capri:regio_column:LEVL",
+            "capri:spel_activity:MUTT",
+            "capri:spel_activity:MUTM",
+            "capri:database_item:SGMF",
+            "capri:regio_row:GVAF",
+            "capri:regio_row:SHEP",
+            "capri:regio_row:GVAM",
+            "capri:supply_activity:SHGF"
+          ],
+          "scores": [
+            0.858512,
+            0.847859,
+            0.858454,
+            0.856965,
+            0.848563,
+            0.856155,
+            0.830381,
+            0.855336,
+            0.829866,
+            0.8542
+          ],
+          "acceptable_ranks": {
+            "capri:regio_row:SHGO": 2
+          },
+          "contrast_ranks": {
+            "capri:supply_activity:SHGF": 10,
+            "capri:supply_activity:SHGM": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "H09",
+      "split": "holdout",
+      "system": "jrc_csp",
+      "query_id": "req-th-p02-h-08-2023/fact-th-p02-h-schafe-ziegen-alternativ-2023",
+      "search_text": "Fakt: Schafe oder Ziegen oder beide Tierarten für H-Mindestbestand\noperator: in\nmodality: condition\nvalue: [\"Schafe\", \"Ziegen\"]\nscope: {\"interpretation\": \"Alternativen zulässig, bei Kombination gemeinsam zu mindestens 0,5 GVE/ha.\"}\nBeleg: Schafe und/oder Ziegen",
+      "search_text_sha256": "4cd674d876d749633c5d0e41ae2050412e3fe52bb650e74b37e76e0795f04312",
+      "acceptable_class_ids": [
+        "jrc-csp:SHGT"
+      ],
+      "contrast_class_ids": [],
+      "primary_reference_verified": false,
+      "expected_decision": "candidate_detail_only",
+      "methods": {
+        "lexical": {
+          "class_ids": [
+            "jrc-csp:SHGT"
+          ],
+          "scores": [
+            5.437396
+          ],
+          "acceptable_ranks": {
+            "jrc-csp:SHGT": 1
+          },
+          "contrast_ranks": {}
+        },
+        "embedding": {
+          "class_ids": [
+            "jrc-csp:SHGT",
+            "jrc-csp:OANI",
+            "jrc-csp:DCOW",
+            "jrc-csp:PIGS",
+            "jrc-csp:OPOU",
+            "jrc-csp:OCAT",
+            "jrc-csp:HENS",
+            "jrc-csp:HORT",
+            "jrc-csp:OPRM",
+            "jrc-csp:ARAB"
+          ],
+          "scores": [
+            0.858367,
+            0.851623,
+            0.840911,
+            0.839406,
+            0.839115,
+            0.830358,
+            0.82751,
+            0.827498,
+            0.82262,
+            0.821737
+          ],
+          "acceptable_ranks": {
+            "jrc-csp:SHGT": 1
+          },
+          "contrast_ranks": {}
+        },
+        "hybrid": {
+          "class_ids": [
+            "jrc-csp:SHGT",
+            "jrc-csp:OANI",
+            "jrc-csp:DCOW",
+            "jrc-csp:PIGS",
+            "jrc-csp:OPOU",
+            "jrc-csp:OCAT",
+            "jrc-csp:HENS",
+            "jrc-csp:HORT",
+            "jrc-csp:OPRM",
+            "jrc-csp:ARAB"
+          ],
+          "scores": [
+            0.858367,
+            0.851623,
+            0.840911,
+            0.839406,
+            0.839115,
+            0.830358,
+            0.82751,
+            0.827498,
+            0.82262,
+            0.821737
+          ],
+          "acceptable_ranks": {
+            "jrc-csp:SHGT": 1
+          },
+          "contrast_ranks": {}
+        }
+      }
+    },
+    {
+      "id": "H10",
+      "split": "holdout",
+      "system": "jrc",
+      "query_id": "req-th-r-praemie-2023/fact-th-r-praemie-200-2023",
+      "search_text": "Fakt: Jährliche R-Prämie ohne ÖR2-Absenkung\noperator: eq\nmodality: consequence\nvalue: 200\nunit: EUR/ha\ntemporal: {\"recurrence\": \"year\"}\nconditional: true\nRegelrollen: then\nBeleg: R: 200 €/ha",
+      "search_text_sha256": "669773fee9868752e1dff33b7425c4b46a77f59250e559a2ed1476864d8fd63f",
+      "acceptable_class_ids": [],
+      "contrast_class_ids": [],
+      "primary_reference_verified": true,
+      "expected_decision": "no_unambiguous_class",
+      "methods": {
+        "lexical": {
+          "class_ids": [
+            "jrc:W142",
+            "jrc:L45",
+            "jrc:L3X",
+            "jrc:G142",
+            "jrc:M121",
+            "jrc:F413",
+            "jrc:A8",
+            "jrc:G222",
+            "jrc:G13X",
+            "jrc:R13X"
+          ],
+          "scores": [
+            9.92863,
+            8.174276,
+            5.938042,
+            5.419593,
+            5.369248,
+            4.954982,
+            4.166523,
+            3.646652,
+            3.382335,
+            3.302349
+          ],
+          "acceptable_ranks": {},
+          "contrast_ranks": {}
+        },
+        "embedding": {
+          "class_ids": [
+            "jrc:W142",
+            "jrc:E15",
+            "jrc:012",
+            "jrc:E11X",
+            "jrc:E112",
+            "jrc:Y2X",
+            "jrc:R1X",
+            "jrc:O1X",
+            "jrc:E113",
+            "jrc:Z16"
+          ],
+          "scores": [
+            0.827489,
+            0.82605,
+            0.823333,
+            0.813636,
+            0.812744,
+            0.810755,
+            0.810368,
+            0.810261,
+            0.810186,
+            0.809851
+          ],
+          "acceptable_ranks": {},
+          "contrast_ranks": {}
+        },
+        "hybrid": {
+          "class_ids": [
+            "jrc:W142",
+            "jrc:E15",
+            "jrc:L45",
+            "jrc:012",
+            "jrc:L3X",
+            "jrc:E11X",
+            "jrc:G142",
+            "jrc:E112",
+            "jrc:M121",
+            "jrc:Y2X"
+          ],
+          "scores": [
+            0.827489,
+            0.82605,
+            0.802366,
+            0.823333,
+            0.75933,
+            0.813636,
+            0.768638,
+            0.812744,
+            0.781807,
+            0.810755
+          ],
+          "acceptable_ranks": {},
+          "contrast_ranks": {}
+        }
+      }
+    },
+    {
+      "id": "H11",
+      "split": "holdout",
+      "system": "jrc",
+      "query_id": "req-th-r-gegenstand-2023/text:0:79",
+      "search_text": "Schutz des Rotmilans durch Schaffung von Nahrungsﬂächen in der Agrarlandschaft.",
+      "search_text_sha256": "86bc36079439c95607ac23c3f99fb612664135374d3df3608e2077e5303a8dc9",
+      "acceptable_class_ids": [
+        "jrc:Z18"
+      ],
+      "contrast_class_ids": [
+        "jrc:Z11"
+      ],
+      "primary_reference_verified": true,
+      "expected_decision": "candidate_detail_only",
+      "methods": {
+        "lexical": {
+          "class_ids": [
+            "jrc:L62",
+            "jrc:W142",
+            "jrc:S24",
+            "jrc:W127",
+            "jrc:P2X",
+            "jrc:S31",
+            "jrc:P31",
+            "jrc:M146",
+            "jrc:F1X",
+            "jrc:A54"
+          ],
+          "scores": [
+            6.222219,
+            5.946087,
+            5.83022,
+            5.557343,
+            5.421039,
+            5.316813,
+            4.990224,
+            4.985357,
+            4.954697,
+            4.87883
+          ],
+          "acceptable_ranks": {
+            "jrc:Z18": null
+          },
+          "contrast_ranks": {
+            "jrc:Z11": null
+          }
+        },
+        "embedding": {
+          "class_ids": [
+            "jrc:L4X",
+            "jrc:O1X",
+            "jrc:R11",
+            "jrc:Z23",
+            "jrc:R122",
+            "jrc:Z21",
+            "jrc:L126",
+            "jrc:L71",
+            "jrc:L322",
+            "jrc:G28"
+          ],
+          "scores": [
+            0.813843,
+            0.812861,
+            0.812662,
+            0.811899,
+            0.811807,
+            0.81108,
+            0.810561,
+            0.809134,
+            0.808896,
+            0.808384
+          ],
+          "acceptable_ranks": {
+            "jrc:Z18": null
+          },
+          "contrast_ranks": {
+            "jrc:Z11": null
+          }
+        },
+        "hybrid": {
+          "class_ids": [
+            "jrc:L4X",
+            "jrc:L62",
+            "jrc:O1X",
+            "jrc:W142",
+            "jrc:R11",
+            "jrc:S24",
+            "jrc:Z23",
+            "jrc:W127",
+            "jrc:R122",
+            "jrc:P2X"
+          ],
+          "scores": [
+            0.813843,
+            0.79827,
+            0.812861,
+            0.789035,
+            0.812662,
+            0.794017,
+            0.811899,
+            0.752155,
+            0.811807,
+            0.77255
+          ],
+          "acceptable_ranks": {
+            "jrc:Z18": null
+          },
+          "contrast_ranks": {
+            "jrc:Z11": null
+          }
+        }
+      }
+    },
+    {
+      "id": "H12",
+      "split": "holdout",
+      "system": "capri",
+      "query_id": "req-th-r-kulturen-2023/fact-th-r-nettoacker-2023",
+      "search_text": "Fakt: Kulturanbau auf Nettoackerland\noperator: eq\nmodality: condition\nvalue: Nettofläche des Ackerlandes",
+      "search_text_sha256": "2e1d0ab534704ee4e2b81fd68a2d311322ecd9aba4de8598a1d1ea81a37f62c7",
+      "acceptable_class_ids": [
+        "capri:regio_row:ARAB",
+        "capri:landuse_aggregate:ARAB"
+      ],
+      "contrast_class_ids": [
+        "capri:regio_row:GRAS"
+      ],
+      "primary_reference_verified": true,
+      "expected_decision": "candidate_detail_only",
+      "methods": {
+        "lexical": {
+          "class_ids": [
+            "capri:regio_row:GREF",
+            "capri:database_item:TOOU",
+            "capri:regio_row:GVAF",
+            "capri:regio_row:GVAM",
+            "capri:supply_activity:OFAR",
+            "capri:database_item:PRMD",
+            "capri:database_item:FMIL",
+            "capri:supply_activity:NONF",
+            "capri:database_item:GVAB",
+            "capri:database_item:GVAP"
+          ],
+          "scores": [
+            4.799629,
+            4.252195,
+            4.252195,
+            4.252195,
+            3.908716,
+            3.791853,
+            3.576755,
+            3.576755,
+            3.486583,
+            3.486583
+          ],
+          "acceptable_ranks": {
+            "capri:regio_row:ARAB": null,
+            "capri:landuse_aggregate:ARAB": null
+          },
+          "contrast_ranks": {
+            "capri:regio_row:GRAS": null
+          }
+        },
+        "embedding": {
+          "class_ids": [
+            "capri:landuse_aggregate:CROP",
+            "capri:landuse:OART",
+            "capri:landuse_aggregate:ARAC",
+            "capri:regio_row:AGRI",
+            "capri:landuse_aggregate:SHRU",
+            "capri:supply_activity:NONF",
+            "capri:regio_column:VALN",
+            "capri:regio_column:VALE",
+            "capri:supply_activity:OFAR",
+            "capri:landuse_arto:UAAR"
+          ],
+          "scores": [
+            0.871394,
+            0.86808,
+            0.861039,
+            0.860512,
+            0.859642,
+            0.858615,
+            0.857444,
+            0.855445,
+            0.854434,
+            0.85147
+          ],
+          "acceptable_ranks": {
+            "capri:regio_row:ARAB": null,
+            "capri:landuse_aggregate:ARAB": null
+          },
+          "contrast_ranks": {
+            "capri:regio_row:GRAS": null
+          }
+        },
+        "hybrid": {
+          "class_ids": [
+            "capri:landuse_aggregate:CROP",
+            "capri:regio_row:GREF",
+            "capri:landuse:OART",
+            "capri:database_item:TOOU",
+            "capri:landuse_aggregate:ARAC",
+            "capri:regio_row:GVAF",
+            "capri:regio_row:AGRI",
+            "capri:regio_row:GVAM",
+            "capri:landuse_aggregate:SHRU",
+            "capri:supply_activity:OFAR"
+          ],
+          "scores": [
+            0.871394,
+            0.851018,
+            0.86808,
+            0.82387,
+            0.861039,
+            0.827371,
+            0.860512,
+            0.83001,
+            0.859642,
+            0.854434
+          ],
+          "acceptable_ranks": {
+            "capri:regio_row:ARAB": null,
+            "capri:landuse_aggregate:ARAB": null
+          },
+          "contrast_ranks": {
+            "capri:regio_row:GRAS": null
+          }
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Kleines gezielt zusammengestelltes Prüfset, kein repräsentativer Genauigkeitsnachweis.",
+    "Referenzen sind begründete Fachbewertungen, keine menschliche Freigabe.",
+    "Treffer belegen weder Modalität noch fachliche Anwendbarkeit noch ein Standardlabel.",
+    "Hohe Scores negativer Fälle sind ausdrücklich möglich; kein kalibrierter Ablehnungsschwellwert."
+  ],
+  "cases_sha256": "b1714a0b0b1aace5380b8075595aa716fbb842c061c748c14ea9025af2cd80c0",
+  "execution": {
+    "aggregation": "Development and holdout outputs concatenated without rerunning or changing any ranking.",
+    "development_command": "python -B -m tools.evaluate_classification_candidates --split development --model-dir /tmp/deja-mett-models/e5-small --cache-dir /tmp/deja-mett-candidate-cache-final",
+    "holdout_command": "python -B -m tools.evaluate_classification_candidates --split holdout --model-dir /tmp/deja-mett-models/e5-small --cache-dir /tmp/deja-mett-candidate-cache-final",
+    "development_sha256": "eedf7b40b562e3cf44a0b72e1ae2c40db7a0b97fe39cd70753edc8fce35ae2cc",
+    "holdout_sha256": "a450778beb04fd1915e4c40f8a9a7ab51ecd9ddcaf44bfab5bd7af28435d18c6",
+    "pythonpath": "/tmp/deja-mett-embedding-tools:."
+  },
+  "development_decision": {
+    "freeze_time_utc": "2026-10-30T13:06:44.357452+00:00",
+    "default_backend": "hybrid",
+    "default_top_k_per_system": 10,
+    "no_holdout_scores_seen": true,
+    "decision_basis": "Development positives: hit@10 lexical 5/9, embedding 7/9, alternating 8/9; at5 hybrid 4/9, hence10. No semantic threshold.",
+    "sha256": {
+      "tools/classification_candidates.py": "31e5dbd69c38a2d74baad27052af4d62829d702f0e96dcd5f6fec33bcadd4c2e",
+      "tools/classification_candidate_data.py": "316a048fe8466a70b1c6124309c3d587a98b8ebc9be56e05dbfed4266b235376",
+      "tools/classification_candidate_embeddings.py": "103b917f4d62cee3c22967b1ae136e90f51d3d7f25fefb0d8f58e1b786e83f6a",
+      "tools/extract_candidate_definitions.py": "58b0f7a37c12aaffb7ba7e65feccc09536fe4af49468e7dab0c5aa301e8c01e6",
+      "tests/fixtures/classification_candidate_cases.json": "b1714a0b0b1aace5380b8075595aa716fbb842c061c748c14ea9025af2cd80c0",
+      "var/classification-candidates/jrc-definitions.json": "9be69ba9a0a8d1967b44d383af58e6b806792cac6eecb13e4bd102b53e4c854b"
+    }
+  },
+  "release_decision": {
+    "default_backend": "lexical",
+    "top_k_per_system": 10,
+    "reason": "No improvement over BM25 on held-out primary-reference cases: hit@10 lexical5/10, embedding4/10, hybrid5/10. Optional embedding modes retained; no further retrieval tuning after holdout.",
+    "post_holdout_change": "Only CLI default mode changed from hybrid to lexical; algorithms, source processing, reference cases and ranking parameters unchanged."
+  }
+}
