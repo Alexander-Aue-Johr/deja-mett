@@ -1,0 +1,1714 @@
+{
+  "report_date": "2026-10-30",
+  "request_id": "4d0fb1e68eae417fac301294d697540a",
+  "status": "implemented_and_tested_with_documented_limits",
+  "scope": "Read-only candidate selection and review packets. No automatic canonical corrections or legal correctness verdicts.",
+  "runtime": {
+    "python": "3.12.14",
+    "pymupdf": "1.26.6"
+  },
+  "canonical_counts": {
+    "measures": 761,
+    "requirements": 6810,
+    "facts": 16536,
+    "rules": 1963,
+    "classification_assertions": 7189,
+    "annotations": 26827,
+    "documents": 200,
+    "structured_status": {
+      "curated": 2319,
+      "partial": 4491
+    }
+  },
+  "scan_command": "python -B -m tools.review_requirements --limit 0",
+  "snapshot": {
+    "sha256": "5ec5f1ddbc8cdd67b642a2a9f65467342a0fdafcc0fdc84a364ad2b44f237fab",
+    "method": "SHA-256 of sorted UTF-8 path + NUL + file SHA-256 + LF",
+    "file_count": 772,
+    "bytes": 113769299,
+    "requirements_sha256": "a5cf93147a874be2bc4fe10e515fa3d6af9d0c1af04c79743ec478ac8a4f82d7",
+    "missing_context_files": []
+  },
+  "summary": {
+    "active_requirements": 6810,
+    "source_contexts": 1025,
+    "selected_requirements": 6810,
+    "candidates_before_kind_filter": 531,
+    "candidates_after_kind_filter": 531,
+    "matching_review_packets": 531,
+    "returned_packets": 0,
+    "remaining_after_page": 531,
+    "candidate_kinds": {
+      "dangling_ending": 34,
+      "internal_sections": 28,
+      "length_outlier": 400,
+      "multiple_fact_topics": 83,
+      "multiple_list_items": 215,
+      "source_segment_continues": 41,
+      "trailing_heading": 24,
+      "unclosed_delimiter": 24
+    },
+    "candidate_priorities": {
+      "P1": 84,
+      "P2": 270,
+      "P3": 177
+    },
+    "source_issues_in_returned_packets": {}
+  },
+  "calibration": {
+    "method": {
+      "quantile": "nearest rank: sorted_values[ceil(p * n) - 1]",
+      "population": "All active requirements before selection; explicit source_context is separate.",
+      "characters": "Unicode code points in the unchanged stored text, including whitespace.",
+      "words": "Unicode word tokens; hyphen, slash and apostrophe compounds stay together.",
+      "sentences_heuristic": "Protected German abbreviations/numbers; punctuation and final fragment, not PDF lines.",
+      "length_signal": "At least one metric strictly exceeds its own population p95; correlated measures form one family."
+    },
+    "populations": {
+      "requirement": {
+        "count": 5785,
+        "thresholds": {
+          "characters": 1211,
+          "words": 160,
+          "sentences_heuristic": 6
+        },
+        "characters": {
+          "p50": 197,
+          "p75": 394,
+          "p90": 785,
+          "p95": 1211,
+          "p99": 2710,
+          "max": 14523
+        },
+        "words": {
+          "p50": 27,
+          "p75": 52,
+          "p90": 102,
+          "p95": 160,
+          "p99": 366,
+          "max": 3024
+        },
+        "sentences_heuristic": {
+          "p50": 1,
+          "p75": 2,
+          "p90": 4,
+          "p95": 6,
+          "p99": 13,
+          "max": 44
+        }
+      },
+      "source_context": {
+        "count": 1025,
+        "thresholds": {
+          "characters": 2156,
+          "words": 274,
+          "sentences_heuristic": 11
+        },
+        "characters": {
+          "p50": 285,
+          "p75": 655,
+          "p90": 1480,
+          "p95": 2156,
+          "p99": 5329,
+          "max": 11184
+        },
+        "words": {
+          "p50": 37,
+          "p75": 84,
+          "p90": 186,
+          "p95": 274,
+          "p99": 691,
+          "max": 1567
+        },
+        "sentences_heuristic": {
+          "p50": 2,
+          "p75": 3,
+          "p90": 7,
+          "p95": 11,
+          "p99": 20,
+          "max": 178
+        }
+      }
+    }
+  },
+  "cli_runs": [
+    {
+      "name": "default",
+      "command": "python -B -m tools.review_requirements",
+      "returncode": 0,
+      "elapsed_seconds": 7.305,
+      "bytes": 579808,
+      "sha256": "669cd41c8b24bac71b979f75a70f8ec71288b8556c3e34ddcc0027d8585a276b",
+      "summary": {
+        "active_requirements": 6810,
+        "source_contexts": 1025,
+        "selected_requirements": 6810,
+        "candidates_before_kind_filter": 531,
+        "candidates_after_kind_filter": 531,
+        "matching_review_packets": 531,
+        "returned_packets": 10,
+        "remaining_after_page": 521,
+        "candidate_kinds": {
+          "dangling_ending": 34,
+          "internal_sections": 28,
+          "length_outlier": 400,
+          "multiple_fact_topics": 83,
+          "multiple_list_items": 215,
+          "source_segment_continues": 41,
+          "trailing_heading": 24,
+          "unclosed_delimiter": 24
+        },
+        "candidate_priorities": {
+          "P1": 84,
+          "P2": 270,
+          "P3": 177
+        },
+        "source_issues_in_returned_packets": {}
+      }
+    },
+    {
+      "name": "default_repeat",
+      "command": "python -B -m tools.review_requirements",
+      "returncode": 0,
+      "elapsed_seconds": 7.447,
+      "bytes": 579808,
+      "sha256": "669cd41c8b24bac71b979f75a70f8ec71288b8556c3e34ddcc0027d8585a276b",
+      "summary": {
+        "active_requirements": 6810,
+        "source_contexts": 1025,
+        "selected_requirements": 6810,
+        "candidates_before_kind_filter": 531,
+        "candidates_after_kind_filter": 531,
+        "matching_review_packets": 531,
+        "returned_packets": 10,
+        "remaining_after_page": 521,
+        "candidate_kinds": {
+          "dangling_ending": 34,
+          "internal_sections": 28,
+          "length_outlier": 400,
+          "multiple_fact_topics": 83,
+          "multiple_list_items": 215,
+          "source_segment_continues": 41,
+          "trailing_heading": 24,
+          "unclosed_delimiter": 24
+        },
+        "candidate_priorities": {
+          "P1": 84,
+          "P2": 270,
+          "P3": 177
+        },
+        "source_issues_in_returned_packets": {}
+      }
+    },
+    {
+      "name": "examples",
+      "command": "python -B -m tools.review_requirements --requirement req-he-c-1-object-2026 --requirement req-he-e-1-plot-change-2026 --requirement req-sh-rastplaetze-vertragsdauer-2026 --requirement req-he-c-3-5-use-and-payment-exclusion-2026 --requirement req-bw-g4-1-weiteres-material-2026 --requirement req-a0c9b24c2d6ef33f --requirement req-v5-byh-2022-legal-basis --requirement req-he-h-2-common-nc-col-22-x-2026 --requirement req-sn-gl-5a-2026-management-2026 --requirement req-mv-dgl-6-2-gegenstand-2026 --sort id",
+      "returncode": 0,
+      "elapsed_seconds": 5.28,
+      "bytes": 3731037,
+      "sha256": "84d21b2134131c9ad23e668e578576d2545c53b02cdca2febf20d32c1b7bf769",
+      "summary": {
+        "active_requirements": 6810,
+        "source_contexts": 1025,
+        "selected_requirements": 10,
+        "candidates_before_kind_filter": 9,
+        "candidates_after_kind_filter": 9,
+        "matching_review_packets": 10,
+        "returned_packets": 10,
+        "remaining_after_page": 0,
+        "candidate_kinds": {
+          "dangling_ending": 1,
+          "internal_sections": 1,
+          "length_outlier": 4,
+          "multiple_fact_topics": 1,
+          "multiple_list_items": 3,
+          "source_segment_continues": 2,
+          "trailing_heading": 4,
+          "unclosed_delimiter": 1
+        },
+        "candidate_priorities": {
+          "P1": 3,
+          "P2": 6
+        },
+        "source_issues_in_returned_packets": {}
+      }
+    }
+  ],
+  "validation": {
+    "new_tests": {
+      "command": "python -B -m unittest tests.test_review_requirements tests.test_requirement_text_review tests.test_requirement_review_sources -v",
+      "returncode": 0,
+      "elapsed_seconds": 3.499,
+      "tests_run": 53,
+      "skipped": 0
+    },
+    "existing_python_tests": {
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest tests.test_fact_anchoring tests.test_applicability tests.test_requirement_lifecycle tests.test_pdf_files tests.test_document_representations -v",
+      "returncode": 0,
+      "elapsed_seconds": 0.168,
+      "tests_run": 29,
+      "skipped": 0
+    },
+    "existing_node_tests": {
+      "command": "node --test tests/he-halm2-d1-rules.test.mjs tests/requirement-scope.test.mjs tests/requirement-lifecycle.test.mjs tests/classification-context.test.mjs",
+      "returncode": 0,
+      "elapsed_seconds": 0.609,
+      "test_files": 4,
+      "skipped": 0
+    },
+    "catalog_check": {
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B tools/build_catalog.py --check --verify-pdfs",
+      "returncode": 1,
+      "elapsed_seconds": 23.034,
+      "error_count": 21,
+      "baseline_identical": true,
+      "cause": "Two explicitly omitted legacy animal manifests and 19 unresolved legacy assets; no change to validators."
+    }
+  },
+  "separate_existing_validators": {
+    "validate_applicability": {
+      "error_count": 0,
+      "errors": []
+    },
+    "validate_current_data": {
+      "error_count": 0,
+      "errors": []
+    },
+    "validate_requirement_lifecycle": {
+      "error_count": 0,
+      "errors": []
+    },
+    "validate_subject_model": {
+      "error_count": 0,
+      "errors": []
+    },
+    "validate_classification_assertions": {
+      "error_count": 0,
+      "errors": []
+    },
+    "validate_classification_review": {
+      "error_count": 0,
+      "errors": []
+    },
+    "validate_source_references": {
+      "error_count": 0,
+      "errors": []
+    },
+    "validate_annotation_reachability": {
+      "error_count": 0,
+      "errors": []
+    },
+    "validate_compact_facts": {
+      "error_count": 0,
+      "errors": []
+    },
+    "validate_pdf_files": {
+      "document_count": 200,
+      "error_count": 0,
+      "errors": []
+    },
+    "validate_document_representation": {
+      "document_count": 200,
+      "error_count": 0,
+      "errors": []
+    }
+  },
+  "unchanged_canonical_and_source_files": {
+    "count": 980,
+    "verification": "Every exported data/ and sources/ file compared against the original SHA-256 in request.json",
+    "unchanged": true
+  },
+  "source_representation_counts": {
+    "compressed": 9,
+    "original": 189,
+    "text_reconstruction": 2
+  },
+  "source_geometry_review": {
+    "physical_pages": 4344,
+    "size_mismatches_over_0_01_pt": 0,
+    "missing_registered_geometry": 0,
+    "rotated_pages_not_evaluated_by_new_context": 30,
+    "not_a_full_source_read": true
+  },
+  "example_documents": [
+    {
+      "id": "doc-03",
+      "title": "Bayern · AUM-Richtlinie 2021 und historische Anlagen",
+      "versions": [],
+      "provenance": null,
+      "availability": {
+        "status": "verified_local_source",
+        "path": "sources/pdf/doc-03.pdf",
+        "representation_kind": "original",
+        "expected_sha256": "3797a89d10337b2f09a40288f022a079059cfefb26ef68399a2c6a7cdd2bfa49",
+        "actual_sha256": "3797a89d10337b2f09a40288f022a079059cfefb26ef68399a2c6a7cdd2bfa49",
+        "bytes": 714286
+      }
+    },
+    {
+      "id": "doc-10",
+      "title": "NRW · AUM 2014–2022 · Richtlinie (12.11.2021)",
+      "versions": [],
+      "provenance": null,
+      "availability": {
+        "status": "verified_local_source",
+        "path": "sources/pdf/doc-10.pdf",
+        "representation_kind": "original",
+        "expected_sha256": "aacbf44644d7064c60aa7569f9cc1a03ee78c13ded283736d608f653f3ace12c",
+        "actual_sha256": "aacbf44644d7064c60aa7569f9cc1a03ee78c13ded283736d608f653f3ace12c",
+        "bytes": 163372
+      }
+    },
+    {
+      "id": "doc-supp-bw-ga-2026",
+      "title": "Erläuterungen und Ausfüllhinweise zum Gemeinsamen Antrag 2026",
+      "versions": null,
+      "provenance": {
+        "publisher": "Ministerium für Ernährung, Ländlichen Raum und Verbraucherschutz Baden-Württemberg (MLR)",
+        "original_title": "Erläuterungen und Ausfüllhinweise zum Gemeinsamen Antrag 2026",
+        "edition": "Stand 1. Juni 2026",
+        "original_url": "https://foerderung.landwirtschaft-bw.de/site/pbs-bw-rebrush2024/get/documents_E-682549887/MLR.LEL/PB5Documents/fiona/2026/Merkblaetter/GA%20-%20Erlaeuterungen%20und%20Ausfuellhinweise%202026.pdf",
+        "download_url": "https://foerderung.landwirtschaft-bw.de/site/pbs-bw-rebrush2024/get/documents_E-682549887/MLR.LEL/PB5Documents/fiona/2026/Merkblaetter/GA%20-%20Erlaeuterungen%20und%20Ausfuellhinweise%202026.pdf",
+        "retrieved_at": "2026-10-21"
+      },
+      "availability": {
+        "status": "verified_local_source",
+        "path": "sources/pdf/doc-supp-bw-ga-2026.pdf",
+        "representation_kind": "compressed",
+        "expected_sha256": "36474d74ccf5c11df54b12393da01abbcf755c50db4ab48454b6f3441a0fbe61",
+        "actual_sha256": "36474d74ccf5c11df54b12393da01abbcf755c50db4ab48454b6f3441a0fbe61",
+        "bytes": 2604180
+      }
+    },
+    {
+      "id": "doc-supp-he-halm2-nutzcodes-2026",
+      "title": "Anlage 10 – Förderfähige Kulturen in HALM 2 und AGZ",
+      "versions": null,
+      "provenance": {
+        "publisher": "Hessisches Ministerium für Landwirtschaft und Umwelt, Weinbau, Forsten, Jagd und Heimat",
+        "original_title": "Anlage 10 – Förderfähige Kulturen in HALM 2 und AGZ",
+        "edition": "März 2026",
+        "original_url": "https://landwirtschaft.hessen.de/sites/landwirtschaft.hessen.de/files/2025-03/anlage_10_foerderfaehige_kulturen_in_halm_2_und_agz.pdf",
+        "download_url": "https://landwirtschaft.hessen.de/sites/landwirtschaft.hessen.de/files/2025-03/anlage_10_foerderfaehige_kulturen_in_halm_2_und_agz.pdf",
+        "retrieved_at": "2026-10-21"
+      },
+      "availability": {
+        "status": "verified_local_source",
+        "path": "sources/pdf/doc-supp-he-halm2-nutzcodes-2026.pdf",
+        "representation_kind": "original",
+        "expected_sha256": "3a091898e32d52ea3b065c02b733f2ad6dc0711159f695a98f048d6985fbe4b1",
+        "actual_sha256": "3a091898e32d52ea3b065c02b733f2ad6dc0711159f695a98f048d6985fbe4b1",
+        "bytes": 241979
+      }
+    },
+    {
+      "id": "doc-supp-he-halm2-richtlinie-2025",
+      "title": "Hessisches Programm für Agrarumwelt- und Landschaftspflege-Maßnahmen HALM 2 – Richtlinien",
+      "versions": null,
+      "provenance": {
+        "publisher": "Hessisches Ministerium für Landwirtschaft und Umwelt, Weinbau, Forsten, Jagd und Heimat",
+        "original_title": "Hessisches Programm für Agrarumwelt- und Landschaftspflege-Maßnahmen HALM 2 – Richtlinien",
+        "edition": "02.06.2025; in Kraft seit 10.06.2025",
+        "original_url": "https://landwirtschaft.hessen.de/sites/landwirtschaft.hessen.de/files/2024-02/halm_2-richtlinien_unterschrieben_0.pdf",
+        "download_url": "https://landwirtschaft.hessen.de/sites/landwirtschaft.hessen.de/files/2024-02/halm_2-richtlinien_unterschrieben_0.pdf",
+        "retrieved_at": "2026-10-21"
+      },
+      "availability": {
+        "status": "verified_local_source",
+        "path": "sources/pdf/doc-supp-he-halm2-richtlinie-2025.pdf",
+        "representation_kind": "original",
+        "expected_sha256": "d3820eb04900af1792af18014cd991e9fd88b54f726110dca7a632c3995e87fc",
+        "actual_sha256": "d3820eb04900af1792af18014cd991e9fd88b54f726110dca7a632c3995e87fc",
+        "bytes": 858040
+      }
+    },
+    {
+      "id": "doc-supp-mv-dgl-richtlinie-2023",
+      "title": "Richtlinie extensive und naturschutzgerechte Dauergrünlandbewirtschaftung",
+      "versions": null,
+      "provenance": {
+        "publisher": "Ministerium für Klimaschutz, Landwirtschaft, ländliche Räume und Umwelt Mecklenburg-Vorpommern / Landesrecht M-V",
+        "original_title": "Richtlinie extensive und naturschutzgerechte Dauergrünlandbewirtschaftung",
+        "edition": "14.12.2023; AmtsBl. M-V 2024 S. 79, berichtigt S. 202; Textfassung ohne die separat veröffentlichten Anlagen 1 und 2",
+        "original_url": "https://fm.europa-mv.de/?id=51",
+        "download_url": "https://service.mvnet.de/download?id=1671453",
+        "retrieved_at": "2026-10-21"
+      },
+      "availability": {
+        "status": "verified_local_source",
+        "path": "sources/pdf/doc-supp-mv-dgl-richtlinie-2023.pdf",
+        "representation_kind": "original",
+        "expected_sha256": "6a8358ef2f07cfef83dd181cc54377417243d4eaf30417cc0fa0e148579d62df",
+        "actual_sha256": "6a8358ef2f07cfef83dd181cc54377417243d4eaf30417cc0fa0e148579d62df",
+        "bytes": 100630
+      }
+    },
+    {
+      "id": "doc-supp-sh-vns-rastplaetze-2026",
+      "title": "Rastplätze für wandernde Vogelarten",
+      "versions": null,
+      "provenance": {
+        "publisher": "Ministerium für Energiewende, Klimaschutz, Umwelt und Natur des Landes Schleswig-Holstein (MEKUN)",
+        "original_title": "6177_Kurzinfo_Rastplätze_wandernde_Vögel",
+        "edition": "11.03.2026",
+        "original_url": "https://www.schleswig-holstein.de/DE/landesregierung/themen/umwelt-naturschutz/vertragsnaturschutz",
+        "download_url": "https://www.schleswig-holstein.de/DE/fachinhalte/V/vertragsnaturschutz/Downloads/RastplaetzeVogelarten.pdf?__blob=publicationFile&v=5",
+        "retrieved_at": "2026-10-21"
+      },
+      "availability": {
+        "status": "verified_local_source",
+        "path": "sources/pdf/doc-supp-sh-vns-rastplaetze-2026.pdf",
+        "representation_kind": "original",
+        "expected_sha256": "1bca732915f8990320971b562548e202dec8cc1bf1266099248f72aa11b17df5",
+        "actual_sha256": "1bca732915f8990320971b562548e202dec8cc1bf1266099248f72aa11b17df5",
+        "bytes": 93506
+      }
+    },
+    {
+      "id": "doc-supp-sn-auk-gl-5a-2026",
+      "title": "GL 5a – Spezielle artenschutzgerechte Grünlandnutzung – erste Nutzung ab 01.06.",
+      "versions": null,
+      "provenance": {
+        "publisher": "Sächsisches Staatsministerium für Umwelt und Landwirtschaft (SMUL)",
+        "original_title": "GL 5a – Spezielle artenschutzgerechte Grünlandnutzung – erste Nutzung ab 01.06.",
+        "edition": "Stand 13. Februar 2026",
+        "original_url": "https://www.smul-foerderung.sachsen.de/foerderrichtlinie-agrarumwelt-und-klimamassnahmen-frl-auk-2023-11982.html",
+        "download_url": "https://www.smul-foerderung.sachsen.de/download/Steckbrief_GL_5a.pdf",
+        "retrieved_at": "2026-10-21"
+      },
+      "availability": {
+        "status": "verified_local_source",
+        "path": "sources/pdf/doc-supp-sn-auk-gl-5a-2026.pdf",
+        "representation_kind": "original",
+        "expected_sha256": "a28c028b70613a6a4d7ae63ec028c29f4dca9c2ecffa5e154929408e1d8c4933",
+        "actual_sha256": "a28c028b70613a6a4d7ae63ec028c29f4dca9c2ecffa5e154929408e1d8c4933",
+        "bytes": 146274
+      }
+    }
+  ],
+  "examples": [
+    {
+      "requirement_id": "req-a0c9b24c2d6ef33f",
+      "candidate": true,
+      "priority": {
+        "band": "P2",
+        "reason": "Konkreter Textgrenzenhinweis oder zwei unterstützende Signalfamilien.",
+        "independent_families": [
+          "length",
+          "structure"
+        ]
+      },
+      "characters": 1313,
+      "signal_kinds": [
+        "length_outlier",
+        "multiple_list_items"
+      ],
+      "object_type": "requirement",
+      "measure_ids": [
+        "nw-2014-aum-b"
+      ],
+      "primary_sources": [
+        {
+          "source_ref": "a-99aaea13a8b1bb3b",
+          "document_id": "doc-10",
+          "physical_page": 7
+        },
+        {
+          "source_ref": "a-5f7ddd767e8c413e",
+          "document_id": "doc-10",
+          "physical_page": 8
+        }
+      ],
+      "manual_assessment": {
+        "status": "coherent_long_requirement",
+        "note": "Original section 8.2.2 contains connected prohibition, approval alternatives, 0.25-ha exception and legal limits; section end checked on physical pages 7–8.",
+        "full_measure_audit": false,
+        "canonical_change": false
+      },
+      "missing_sources": []
+    },
+    {
+      "requirement_id": "req-bw-g4-1-weiteres-material-2026",
+      "candidate": true,
+      "priority": {
+        "band": "P2",
+        "reason": "Konkreter Textgrenzenhinweis oder zwei unterstützende Signalfamilien.",
+        "independent_families": [
+          "ending"
+        ]
+      },
+      "characters": 134,
+      "signal_kinds": [
+        "unclosed_delimiter"
+      ],
+      "object_type": "requirement",
+      "measure_ids": [
+        "bw-2023-fakt-g4-1-2026"
+      ],
+      "primary_sources": [
+        {
+          "source_ref": "a-bw-2026-5fb184c8ba21a4ec",
+          "document_id": "doc-supp-bw-ga-2026",
+          "physical_page": 75
+        }
+      ],
+      "manual_assessment": {
+        "status": "confirmed_punctuation_difference",
+        "note": "Closing ). missing; no missing substantive content established; source page read and rendered.",
+        "full_measure_audit": false,
+        "canonical_change": false
+      },
+      "missing_sources": []
+    },
+    {
+      "requirement_id": "req-he-c-1-object-2026",
+      "candidate": true,
+      "priority": {
+        "band": "P2",
+        "reason": "Konkreter Textgrenzenhinweis oder zwei unterstützende Signalfamilien.",
+        "independent_families": [
+          "structure"
+        ]
+      },
+      "characters": 559,
+      "signal_kinds": [
+        "trailing_heading"
+      ],
+      "object_type": "requirement",
+      "measure_ids": [
+        "he-2023-halm2-c-1-2026",
+        "he-2023-halm2-c-1-a-2026",
+        "he-2023-halm2-c-1-b-2026",
+        "he-2023-halm2-c-1-c-2026",
+        "he-2023-halm2-c-1-d-2026",
+        "he-2023-halm2-c-1-e-2026"
+      ],
+      "primary_sources": [
+        {
+          "source_ref": "a-he-2026-b7fb2c9f8554d134",
+          "document_id": "doc-supp-he-halm2-richtlinie-2025",
+          "physical_page": 10
+        }
+      ],
+      "manual_assessment": {
+        "status": "confirmed_text_boundary",
+        "note": "Separately set C.1.2 heading included after complete C.1.1 paragraph; source page read and rendered.",
+        "full_measure_audit": false,
+        "canonical_change": false
+      },
+      "missing_sources": []
+    },
+    {
+      "requirement_id": "req-he-c-3-5-use-and-payment-exclusion-2026",
+      "candidate": true,
+      "priority": {
+        "band": "P1",
+        "reason": "Quelllauf-Fortsetzung oder mehrere unabhängige Hinweise; zuerst ansehen.",
+        "independent_families": [
+          "length",
+          "source_boundary",
+          "structure"
+        ]
+      },
+      "characters": 572,
+      "signal_kinds": [
+        "length_outlier",
+        "internal_sections",
+        "trailing_heading",
+        "source_segment_continues"
+      ],
+      "object_type": "requirement",
+      "measure_ids": [
+        "he-2023-halm2-c-3-5-2026"
+      ],
+      "primary_sources": [
+        {
+          "source_ref": "a-he-2026-5f11ea9f622231c8",
+          "document_id": "doc-supp-he-halm2-richtlinie-2025",
+          "physical_page": 15
+        },
+        {
+          "source_ref": "a-he-2026-2da67e29ee6fc9b3",
+          "document_id": "doc-supp-he-halm2-richtlinie-2025",
+          "physical_page": 15
+        }
+      ],
+      "manual_assessment": {
+        "status": "confirmed_text_boundary",
+        "note": "Segment 0 ends after f. Eine Kombination while the original continues the combination condition; source page read and rendered. Whether its missing content is recorded elsewhere is a separate question.",
+        "full_measure_audit": false,
+        "canonical_change": false
+      },
+      "missing_sources": []
+    },
+    {
+      "requirement_id": "req-he-e-1-plot-change-2026",
+      "candidate": true,
+      "priority": {
+        "band": "P1",
+        "reason": "Quelllauf-Fortsetzung oder mehrere unabhängige Hinweise; zuerst ansehen.",
+        "independent_families": [
+          "source_boundary",
+          "structure"
+        ]
+      },
+      "characters": 78,
+      "signal_kinds": [
+        "trailing_heading",
+        "source_segment_continues"
+      ],
+      "object_type": "requirement",
+      "measure_ids": [
+        "he-2023-halm2-e-1-2026"
+      ],
+      "primary_sources": [
+        {
+          "source_ref": "a-he-2026-eb8f5bbc9ac65069",
+          "document_id": "doc-supp-he-halm2-richtlinie-2025",
+          "physical_page": 20
+        }
+      ],
+      "manual_assessment": {
+        "status": "confirmed_text_boundary",
+        "note": "Fragment E.2 Erhaltung belongs to following heading Erhaltung von Streuobstbeständen; source page read and rendered.",
+        "full_measure_audit": false,
+        "canonical_change": false
+      },
+      "missing_sources": []
+    },
+    {
+      "requirement_id": "req-he-h-2-common-nc-col-22-x-2026",
+      "candidate": true,
+      "priority": {
+        "band": "P2",
+        "reason": "Konkreter Textgrenzenhinweis oder zwei unterstützende Signalfamilien.",
+        "independent_families": [
+          "length",
+          "structure"
+        ]
+      },
+      "characters": 14523,
+      "signal_kinds": [
+        "length_outlier",
+        "multiple_list_items"
+      ],
+      "object_type": "requirement",
+      "measure_ids": [
+        "he-2023-halm2-h-2-2026"
+      ],
+      "primary_sources": [
+        {
+          "source_ref": "a-he-2026-fa34461f3cd814ad",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-15240563096bd963",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-c388d8dc8796238b",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-a1906cb58a0674b2",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-e9a18985407239ae",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-0573fdd8ae3fdb95",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-19e5e4d05e10bf18",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-69f5d61cdd31fc6c",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-1ae3b100e48f14fd",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-f2d56cbffea23c1a",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-02ae8d0c7620ca81",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-a628e5d89eb835a6",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-a75e7271229e166a",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-ed38f629cc24670b",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-d855835807e13386",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-ca3050a3165398d3",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-ef7b8aeeafcd514a",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-22ea12103e7ec7e7",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-378f7bfc236a6b5c",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-6b24e80283808781",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-8e358d76f8d74ef7",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-bd82a24ef3a37d1a",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-d7fbbc5aacb58854",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-2ece84318349ef94",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-91890e69696b9bc2",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-cb9db3a4f97292b0",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-e553d389dfdec9a1",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-f4762c98a1a7bb7f",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-1689b042a8b054cd",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-67ca5b359bd6c1f2",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-bc7062c36d0d1623",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-85a995458f2ed4e2",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-6150b423dad3f428",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-1d9ffc05c356bdcf",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-c212168692d8ce4d",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-bdc5155c5aaee270",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-82580e959a3795f9",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-6ae98ad3ba36f3cd",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-d0aeee92691cf254",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-4211c2a1d2cb21e1",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-88fb7af53f56d57d",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-678d9bc30e616660",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-3eb97a09e0e70ecb",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-4acd421e24d22d9c",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-e26c1aa67f814260",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-47b3e70c314b9417",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-c28c2b4ef4a16ebf",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-8387c28d5c6ce69e",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-7b2679be0cb990ce",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-67f6d2a5118584c2",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-ae8df2590a40ac24",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-07c87378eb3ce767",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-de82009582c104c7",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-63174833349e241f",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-380772bb45fc26b3",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-4fda5b7b4c5e7cf0",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-ee4762901c236d4d",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-bb2c379c9fe710f9",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-0f750f19d4262e01",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-d028a9ac93a6ee7d",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-8babe93b473a2079",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-7b4ca479f992d1e8",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-b638855def033ae5",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-084466f68a93f9fa",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-546ef4e25432a920",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-b10080f50402bdba",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-d4a5df5737b54862",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-40967f219945ef8e",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-he-2026-4202e461f0b0f1c6",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-e6e8910e84d9d16c",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-c1674ef0043e1dae",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-c4025225e56007b3",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-33773b29aeddbd90",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-9f55409d012d9e61",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-bb11b28cdc1c233c",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-d3be28e16f9f9975",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-8c15f55a32b21810",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-617f68ee0a3a7320",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-fcd81735cb1499f0",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-a36845ff275a7472",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-c17c2503be5ccd94",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-9e146c34d96243ee",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-4c856cef31235451",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-a1dff2a56939bccd",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-e329c8651d7cb222",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-c56fe984cf59e281",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-100fa3e9ddc67df1",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-3d4ea49cb36ac9c8",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-029c1432d2db6c00",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-0b5330d3c79c5ed4",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-ce11c7dcaa7ef005",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-8254502648baa633",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-77419d7a6019aba2",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-9be168a563b0860e",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-f6f725dd9e0a8c85",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-071e8ed414c8fd99",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-0950e118403b554d",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-cd4e58e761a0071b",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-654d750965da0144",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-c5365160ce79b469",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-59daec4c657e62bf",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-912ffa6acbd19ece",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-1cb9ddd173f2b7c4",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-241c431256f7f7d8",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-cac0745f5c1b4c65",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-1d984722406f81d2",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-005fe49daa12617c",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-4732e5e79c94d6ea",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-ef4190870a3db210",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-9199c8a4e9c8c28b",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-8a19ab316370cd63",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-79b541b95af66954",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-6b62f3436f4745f7",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-82e594a33ad88f72",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-2dc2168d71d15b1c",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-98f0edc1be7b81a0",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-7101e331d0bdbdfb",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-48b345f4f50f4bab",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-73f873b1df3008ae",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-397a2245c62575b7",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-31a505441d23a541",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-139a711d18950bc1",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-ef51c904b6ae9f3f",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-0f4d0e0cef92fa67",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-c126085c05fda4d9",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-9cf4afacc7a1d84f",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-f7180bb4e4c7e7d4",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-49d8a159f54cc096",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-e533f86a5e5d0efb",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-994f26e59e3c7825",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-3e7dee8c2faf0ce4",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-a72bcbe56041b31f",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-c665eeb28b81ece5",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-6044a4cb6bc300a8",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-7cef431df0a5e4e5",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-4c6cfba705aa741a",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "a-he-2026-a029ef84d335813a",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 3
+        },
+        {
+          "source_ref": "a-he-2026-ab8991618d763ed8",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 3
+        },
+        {
+          "source_ref": "a-he-2026-ac842ccf4d68fe79",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 3
+        },
+        {
+          "source_ref": "a-he-2026-d7e772b0d0adedda",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 3
+        },
+        {
+          "source_ref": "a-he-2026-3e100f75be65e87a",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 3
+        },
+        {
+          "source_ref": "a-he-2026-541223c796f1fb20",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 3
+        },
+        {
+          "source_ref": "a-he-2026-4d061a72a8109a0b",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 3
+        },
+        {
+          "source_ref": "a-he-2026-e74146c59a6e7bcb",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 3
+        },
+        {
+          "source_ref": "a-he-2026-f8c8d86eef687c89",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 3
+        },
+        {
+          "source_ref": "a-he-2026-792d595b3f4438b7",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 3
+        },
+        {
+          "source_ref": "a-he-2026-28000fb718ea4b5c",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 3
+        },
+        {
+          "source_ref": "a-he-2026-5738ce0d2b7537f3",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 3
+        },
+        {
+          "source_ref": "a-he-2026-c019a0379b04abe9",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 3
+        },
+        {
+          "source_ref": "a-he-2026-4f9f66c0db98a3db",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 3
+        },
+        {
+          "source_ref": "a-he-2026-6159888a96f98560",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 3
+        },
+        {
+          "source_ref": "a-he-2026-79dcd9a049292950",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 3
+        },
+        {
+          "source_ref": "a-he-2026-93cb0a40f696cc06",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 3
+        },
+        {
+          "source_ref": "a-he-2026-c213ad503e1368f0",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 3
+        },
+        {
+          "source_ref": "a-he-2026-41178ba6ba8a0752",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 3
+        },
+        {
+          "source_ref": "a-he-2026-1244297cf792220e",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 3
+        },
+        {
+          "source_ref": "a-he-2026-a88f998653375cd9",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 3
+        },
+        {
+          "source_ref": "a-he-2026-5edcefe9926c3ff4",
+          "document_id": "doc-supp-he-halm2-nutzcodes-2026",
+          "physical_page": 3
+        }
+      ],
+      "manual_assessment": {
+        "status": "open_context_case",
+        "note": "Large permitted-use table described by stored coverage note; no independent complete table audit.",
+        "full_measure_audit": false,
+        "canonical_change": false
+      },
+      "missing_sources": []
+    },
+    {
+      "requirement_id": "req-mv-dgl-6-2-gegenstand-2026",
+      "candidate": true,
+      "priority": {
+        "band": "P2",
+        "reason": "Konkreter Textgrenzenhinweis oder zwei unterstützende Signalfamilien.",
+        "independent_families": [
+          "structure"
+        ]
+      },
+      "characters": 727,
+      "signal_kinds": [
+        "trailing_heading"
+      ],
+      "object_type": "requirement",
+      "measure_ids": [
+        "mv-2023-dgl-6-2-2026"
+      ],
+      "primary_sources": [
+        {
+          "source_ref": "a-mv-140273d8f97138a31c",
+          "document_id": "doc-supp-mv-dgl-richtlinie-2023",
+          "physical_page": 3
+        },
+        {
+          "source_ref": "a-mv-6bde95a9e476248bc3",
+          "document_id": "doc-supp-mv-dgl-richtlinie-2023",
+          "physical_page": 6
+        }
+      ],
+      "manual_assessment": {
+        "status": "open_context_case",
+        "note": "Source segments join object text on physical page 3 and separate variant heading on page 6; ending alone does not establish accidental following-heading capture.",
+        "full_measure_audit": false,
+        "canonical_change": false
+      },
+      "missing_sources": []
+    },
+    {
+      "requirement_id": "req-sh-rastplaetze-vertragsdauer-2026",
+      "candidate": true,
+      "priority": {
+        "band": "P2",
+        "reason": "Konkreter Textgrenzenhinweis oder zwei unterstützende Signalfamilien.",
+        "independent_families": [
+          "ending"
+        ]
+      },
+      "characters": 91,
+      "signal_kinds": [
+        "dangling_ending"
+      ],
+      "object_type": "requirement",
+      "measure_ids": [
+        "sh-2023-vns-6177-2026"
+      ],
+      "primary_sources": [
+        {
+          "source_ref": "a-sh-2026-bd204228dfed6bcf",
+          "document_id": "doc-supp-sh-vns-rastplaetze-2026",
+          "physical_page": 2
+        }
+      ],
+      "manual_assessment": {
+        "status": "confirmed_text_boundary",
+        "note": "Original sentence continues after Verlängerung der with Verträge im Sinne eines nachhaltigen freiwilligen Naturschutzes.; source page read and rendered.",
+        "full_measure_audit": false,
+        "canonical_change": false
+      },
+      "missing_sources": []
+    },
+    {
+      "requirement_id": "req-sn-gl-5a-2026-management-2026",
+      "candidate": true,
+      "priority": {
+        "band": "P1",
+        "reason": "Quelllauf-Fortsetzung oder mehrere unabhängige Hinweise; zuerst ansehen.",
+        "independent_families": [
+          "length",
+          "structure",
+          "subjects"
+        ]
+      },
+      "characters": 1694,
+      "signal_kinds": [
+        "length_outlier",
+        "multiple_list_items",
+        "multiple_fact_topics"
+      ],
+      "object_type": "requirement",
+      "measure_ids": [
+        "sn-2023-auk-gl-5a-2026"
+      ],
+      "primary_sources": [
+        {
+          "source_ref": "a-sn-d92ec0e5de8615f823",
+          "document_id": "doc-supp-sn-auk-gl-5a-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-sn-79bcaf4bbc2c44cd65",
+          "document_id": "doc-supp-sn-auk-gl-5a-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-sn-f783a8b4bfbee4dd42",
+          "document_id": "doc-supp-sn-auk-gl-5a-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-sn-9ce4196f911a2d5de5",
+          "document_id": "doc-supp-sn-auk-gl-5a-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-sn-dbd82875c4ba249426",
+          "document_id": "doc-supp-sn-auk-gl-5a-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-sn-ae99630ccb34466985",
+          "document_id": "doc-supp-sn-auk-gl-5a-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-sn-6e939673ee0c347062",
+          "document_id": "doc-supp-sn-auk-gl-5a-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-sn-e8a26318dbddc21949",
+          "document_id": "doc-supp-sn-auk-gl-5a-2026",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "a-sn-66d4622e47e832e6dd",
+          "document_id": "doc-supp-sn-auk-gl-5a-2026",
+          "physical_page": 1
+        }
+      ],
+      "manual_assessment": {
+        "status": "unreviewed_suspicion",
+        "note": "Several list items and pre-existing normalised subject topics; no independent complete source audit or split decision.",
+        "full_measure_audit": false,
+        "canonical_change": false
+      },
+      "missing_sources": []
+    },
+    {
+      "requirement_id": "req-v5-byh-2022-legal-basis",
+      "candidate": false,
+      "priority": null,
+      "characters": 9046,
+      "signal_kinds": [],
+      "object_type": "source_context",
+      "measure_ids": [
+        "by-2014-b19-2022-reference",
+        "by-2014-b43-2022-reference",
+        "by-2014-b49-2022",
+        "by-2014-b56-2022",
+        "by-2014-b58-2022-reference",
+        "by-2014-b59-investiv-2022",
+        "by-2014-b60-2022",
+        "by-2014-b62-2022-reference",
+        "by-2014-b63-2022-reference",
+        "by-2014-vnp-teiche-2022-group"
+      ],
+      "primary_sources": [
+        {
+          "source_ref": "audit-v5-byh-a-8ebf7c3c537f4608",
+          "document_id": "doc-03",
+          "physical_page": 1
+        },
+        {
+          "source_ref": "audit-v5-byh-a-2ad21f64938254e1",
+          "document_id": "doc-03",
+          "physical_page": 2
+        },
+        {
+          "source_ref": "audit-v5-byh-a-14fd5d177ef92e4c",
+          "document_id": "doc-03",
+          "physical_page": 3
+        },
+        {
+          "source_ref": "audit-v5-byh-a-b61b5e45f24f27cf",
+          "document_id": "doc-03",
+          "physical_page": 4
+        },
+        {
+          "source_ref": "audit-v5-byh-a-f7ebe13bbf3b3198",
+          "document_id": "doc-03",
+          "physical_page": 5
+        }
+      ],
+      "manual_assessment": {
+        "status": "intentional_source_context",
+        "note": "Long explicit source context; beginning/end checked, final boundary before B. Haushaltsvorbehalt rendered. No full examination of every legal reference.",
+        "full_measure_audit": false,
+        "canonical_change": false
+      },
+      "missing_sources": []
+    }
+  ],
+  "not_performed": [
+    "Complete semantic review of all 531 candidates",
+    "Precision/recall estimation",
+    "Generic rule eligibility solving",
+    "Complete Python/npm suite",
+    "Browser/Windows/WebView checks",
+    "Independent comparison with omitted SEPL originals"
+  ],
+  "canonical_edits": [],
+  "commits": false,
+  "push": false,
+  "publication": false
+}

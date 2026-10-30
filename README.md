@@ -329,6 +329,13 @@ Regressionstests werden dauerhaft gepflegt.
 
 ## Prüfen
 
+Das nur lesende Auflagen-Prüfwerkzeug stellt verdächtige Textgrenzen und lange
+Auflagen mit ihren Fakten, Regeln und lokalen PDF-Belegen für eine fachliche
+Sichtung zusammen. `python -B -m tools.review_requirements` liefert standardmäßig
+zehn JSON-Prüfpakete; `--limit 0` nur Verteilung und Anzahlen. Es ändert keine
+Fachdaten und benötigt weder Git-Historie noch Netzwerk oder einen Katalogbuild.
+[Bedienung, Heuristiken und Prüfgrenzen](docs/AUFLAGEN_TEXT_REVIEW.md).
+
 ```sh
 python -m unittest discover -s tests
 npm test
