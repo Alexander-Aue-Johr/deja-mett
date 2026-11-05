@@ -3,36 +3,161 @@ import {billboardCorners, DEFAULT_PITCH, fitCameraDistance, measureElevation, or
 
 const FIELD_OF_VIEW = 42;
 const DEFAULT_FAR_PLANE = 1_000_000;
+const CURVE_SEGMENTS = 24;
+const FLOW_SPEED = 0.28;
+const FLOW_TRAIL = 0.18;
+const FLOW_REST = 0.04;
 const CONNECTION_STYLES = Object.freeze({
-  direct: {opacity: 0.92, radius: 1.25, endpointRadius: 2.7, endpointOpacity: 1},
-  shared: {color: '#b2a3d7', opacity: 0.48, radius: 0.65, endpointRadius: 2, endpointOpacity: 0.6},
-  global: {color: '#98abc0', opacity: 0.3, radius: 0.45, endpointRadius: 1.6, endpointOpacity: 0.4},
+  direct: {opacity: 0.92, beamOpacity: 0.30, radius: 1.25, endpointRadius: 2.7, endpointOpacity: 1},
+  shared: {color: '#b2a3d7', opacity: 0.48, beamOpacity: 0.17, radius: 0.65, endpointRadius: 2, endpointOpacity: 0.6},
+  global: {color: '#98abc0', opacity: 0.3, beamOpacity: 0.10, radius: 0.45, endpointRadius: 1.6, endpointOpacity: 0.4},
 });
 
-/** Apply a travelling light band to the existing curve geometry.
- * Tube UV.x runs from measure (0) to source text (1). Only a shared time uniform
- * changes per frame; neither curve vertices nor endpoint instances are rebuilt.
+/** Extend the usual vertex-coloured material with a translucent shell or a
+ * travelling light band. Progress is arc length from measure (0) to PDF (1).
  */
-function addConnectionFlow(material, uniforms) {
-  material.customProgramCacheKey = () => 'pdf-atlas-sourceward-flow-v1';
+function shadeConnection(material, uniforms, {beam, animate}) {
+  if (!beam && !animate) return;
+  material.customProgramCacheKey = () => `pdf-atlas-connection-v2:${beam}:${animate}`;
   material.onBeforeCompile = shader => {
-    shader.uniforms.atlasFlowTime = uniforms.time;
-    shader.uniforms.atlasFlowEnabled = uniforms.enabled;
-    shader.vertexShader = 'attribute float atlasProgress;\nvarying float vAtlasProgress;\n'
-      + shader.vertexShader.replace('#include <begin_vertex>',
+    let vertexDeclarations = '', fragmentDeclarations = '', shading = '';
+    if (beam) {
+      vertexDeclarations += 'varying vec3 vAtlasViewPosition;\n';
+      fragmentDeclarations += 'varying vec3 vAtlasViewPosition;\n';
+      shader.vertexShader = shader.vertexShader.replace('#include <project_vertex>',
+        '#include <project_vertex>\nvAtlasViewPosition = mvPosition.xyz;');
+      // Grazing facets catch more light; face-on surfaces and the footprint
+      // stay transparent enough to read the PDF through the volume.
+      shading += `
+        vec3 surface = cross(dFdx(vAtlasViewPosition), dFdy(vAtlasViewPosition));
+        vec3 view = isOrthographic ? vec3(0.0, 0.0, 1.0) : normalize(-vAtlasViewPosition);
+        float facing = abs(dot(surface / max(length(surface), 1.0e-10), view));
+        diffuseColor.a *= mix(1.0, 0.42, clamp(facing, 0.0, 1.0));
+      `;
+    }
+    if (animate) {
+      shader.uniforms.atlasFlowHead = uniforms.head;
+      shader.uniforms.atlasFlowEnabled = uniforms.enabled;
+      vertexDeclarations += 'attribute float atlasProgress;\nvarying float vAtlasProgress;\n';
+      fragmentDeclarations += 'uniform float atlasFlowHead;\nuniform float atlasFlowEnabled;\nvarying float vAtlasProgress;\n';
+      shader.vertexShader = shader.vertexShader.replace('#include <begin_vertex>',
         '#include <begin_vertex>\nvAtlasProgress = atlasProgress;');
-    shader.fragmentShader = 'uniform float atlasFlowTime;\nuniform float atlasFlowEnabled;\nvarying float vAtlasProgress;\n'
-      + shader.fragmentShader.replace('#include <color_fragment>', `
-        #include <color_fragment>
+      shading += `
         if (atlasFlowEnabled > 0.5) {
-          float head = fract(atlasFlowTime * 0.28);
-          float behind = head - vAtlasProgress;
-          float pulse = step(0.0, behind) * (1.0 - smoothstep(0.0, 0.18, behind));
+          float behind = atlasFlowHead - vAtlasProgress;
+          float pulse = smoothstep(0.0, 0.025, behind)
+            * (1.0 - smoothstep(0.025, ${FLOW_TRAIL}, behind));
           diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.0), pulse * 0.85);
           diffuseColor.a *= mix(0.46, 1.0, pulse);
         }
-      `);
+      `;
+    }
+    shader.vertexShader = vertexDeclarations + shader.vertexShader;
+    shader.fragmentShader = fragmentDeclarations
+      + shader.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n' + shading);
   };
+}
+
+function connectionCurve(start, end, pageHeight, local, beam) {
+  const first = start.clone().lerp(end, 0.28);
+  const second = start.clone().lerp(end, 0.72);
+  if (local) {
+    // A pin sits directly over its text. Do not arch upwards through the card:
+    // a small sideways bow makes the descending path visible even from above.
+    const drop = Math.max(0, start.z - end.z);
+    first.z = start.z - drop * 0.16;
+    second.z = end.z + drop * 0.52;
+    const bend = Math.min(drop * 0.45, pageHeight * 0.12);
+    if (Math.hypot(start.x - end.x, start.y - end.y) <= bend) {
+      first.x += bend;
+      second.x += bend;
+    }
+  } else {
+    const height = Math.min(Math.max(pageHeight * 0.32, start.distanceTo(end) * 0.2), pageHeight * 1.8);
+    first.z = start.z + height;
+    second.z = height;
+  }
+  // Approach the footprint normal to the paper. This gives the sweep an
+  // unambiguous final frame even when the source is far outside the page.
+  if (beam) {
+    second.x = end.x;
+    second.y = end.y;
+  }
+  return new THREE.CubicBezierCurve3(start, first, second, end);
+}
+
+function appendTube(batch, curve, color, radius) {
+  const tube = new THREE.TubeGeometry(curve, CURVE_SEGMENTS, radius, 5, false);
+  const positions = tube.getAttribute('position');
+  const uv = tube.getAttribute('uv');
+  const offset = batch.positions.length / 3;
+  for (let index = 0; index < positions.count; index++) {
+    batch.positions.push(positions.getX(index), positions.getY(index), positions.getZ(index));
+    batch.colors.push(color.r, color.g, color.b);
+    batch.progress.push(uv.getX(index));
+  }
+  for (const index of tube.getIndex().array) batch.indices.push(offset + index);
+  tube.dispose();
+}
+
+/** Sweep an ordered, convex, world-space PDF footprint back to one apex.
+ * Parallel-transported frames turn the growing cross-sections with the curve.
+ * The last ring uses the original vertices exactly. Each safe convex piece
+ * remains a separate closed shell; no triangle spans two pieces.
+ */
+function appendBeam(batch, start, corners, color, pageHeight, local) {
+  const end = new THREE.Vector3();
+  for (const corner of corners) end.add(corner);
+  end.divideScalar(corners.length);
+  const curve = connectionCurve(start, end, pageHeight, local, true);
+  const centres = curve.getSpacedPoints(CURVE_SEGMENTS);
+  const frames = curve.computeFrenetFrames(CURVE_SEGMENTS, false);
+  const offsets = corners.map(corner => {
+    const delta = corner.clone().sub(end);
+    return new THREE.Vector3(delta.dot(frames.normals[CURVE_SEGMENTS]),
+      delta.dot(frames.binormals[CURVE_SEGMENTS]), delta.dot(frames.tangents[CURVE_SEGMENTS]));
+  });
+  const appendVertex = (point, progress) => {
+    batch.positions.push(point.x, point.y, point.z);
+    batch.colors.push(color.r, color.g, color.b);
+    batch.progress.push(progress);
+  };
+  const apex = batch.positions.length / 3;
+  appendVertex(start, 0);
+  const point = new THREE.Vector3();
+  for (let step = 1; step <= CURVE_SEGMENTS; step++) {
+    const progress = step / CURVE_SEGMENTS;
+    const ring = batch.positions.length / 3;
+    const centre = centres[step];
+    const normal = frames.normals[step], binormal = frames.binormals[step], tangent = frames.tangents[step];
+    // A broad paragraph can be wider than its pin is high. Near the paper a
+    // fully tilted cross-section could penetrate the PDF. Flatten its vertical
+    // extent uniformly: the section stays planar and convex, with no clipped
+    // holes or extra vertices. Its exact footprint is restored at the base.
+    let deepest = 0;
+    for (const offset of offsets) {
+      deepest = Math.min(deepest, progress * (normal.z * offset.x + binormal.z * offset.y + tangent.z * offset.z));
+    }
+    const verticalScale = deepest < 0 ? Math.min(1, 0.90 * centre.z / -deepest) : 1;
+    for (let i = 0; i < corners.length; i++) {
+      if (step === CURVE_SEGMENTS) appendVertex(corners[i], 1);
+      else {
+        const offset = offsets[i];
+        point.copy(centre).addScaledVector(normal, offset.x * progress)
+          .addScaledVector(binormal, offset.y * progress).addScaledVector(tangent, offset.z * progress);
+        point.z = centre.z + (point.z - centre.z) * verticalScale;
+        appendVertex(point, progress);
+      }
+      const next = (i + 1) % corners.length;
+      if (step === 1) batch.indices.push(apex, ring + i, ring + next);
+      else {
+        const previous = ring - corners.length;
+        batch.indices.push(previous + i, ring + i, ring + next, previous + i, ring + next, previous + next);
+      }
+    }
+  }
+  const base = batch.positions.length / 3 - corners.length;
+  for (let i = 1; i + 1 < corners.length; i++) batch.indices.push(base, base + i + 1, base + i);
 }
 
 /** On-demand WebGL surface. It owns GPU resources, never the shared PDF.
@@ -49,7 +174,7 @@ export class PdfAtlasScene {
     this.frame = null;
     this.labelsDirty = true;
     this.flowing = false;
-    this.flowUniforms = {time: {value: 0}, enabled: {value: 0}};
+    this.flowUniforms = {head: {value: 0}, enabled: {value: 0}};
     this.projection = 'perspective';
     this.state = {yaw: 0, pitch: DEFAULT_PITCH, distance: 1000, target: {x: 0, y: 0, z: 0}};
     this.renderer = new THREE.WebGLRenderer({antialias: true, powerPreference: 'low-power'});
@@ -106,16 +231,9 @@ export class PdfAtlasScene {
   }
 
   setLayout(layout, perimeter) {
-    this.flowing = false;
-    this.clearGroup(this.linkGroup);
     this.clearGroup(this.pageGroup);
-    this.clearGroup(this.nodeGroup);
     this.pages.clear();
-    this.nodes.clear();
-    this.measureNodes.clear();
-    this.connections = [];
     this.layout = layout;
-    this.perimeter = perimeter;
     const pageHeight = layout.pages[0]?.height || 842;
     this.nodeHeight = measureElevation(pageHeight);
     for (const page of layout.pages) {
@@ -127,9 +245,23 @@ export class PdfAtlasScene {
       this.pageGroup.add(mesh);
       this.pages.set(page.number, {page, mesh});
     }
-    this.buildMeasureNodes(perimeter.nodes);
-    this.updateContentRadius();
+    this.setMeasureNodes(perimeter);
     this.fit();
+  }
+
+  /** Replace pins on the unchanged board without disturbing its textures or orbit. */
+  setMeasureNodes(arrangement) {
+    this.clearGroup(this.linkGroup);
+    this.clearGroup(this.nodeGroup);
+    this.nodes.clear();
+    this.measureNodes.clear();
+    this.connections = [];
+    this.flowing = false;
+    this.perimeter = arrangement;
+    this.buildMeasureNodes(arrangement.nodes);
+    this.updateContentRadius();
+    this.labelsDirty = true;
+    this.invalidate();
   }
 
   /** Conservative bound for pages, upright labels and elevated curve controls.
@@ -150,14 +282,17 @@ export class PdfAtlasScene {
   buildMeasureNodes(nodes) {
     this.nodeMarkers = null;
     if (!nodes.length) return;
+    const footCount = nodes.filter(node => node.anchor && this.pages.has(node.pageNumber)).length;
     const markers = new THREE.InstancedMesh(this.pointGeometry,
-      new THREE.MeshBasicMaterial(), nodes.length);
+      new THREE.MeshBasicMaterial(), nodes.length + footCount);
+    let nextFoot = nodes.length;
     const transform = new THREE.Object3D();
     const stemPositions = new Float32Array(nodes.length * 6);
     const stemColors = new Float32Array(nodes.length * 6);
     for (let index = 0; index < nodes.length; index++) {
       const node = nodes[index];
       const measureId = node.measureId || node.id;
+      const measureIds = node.measureIds?.length ? node.measureIds : [measureId];
       const elevation = Number.isFinite(node.z) ? node.z : this.nodeHeight;
       const position = this.worldPoint(node.x, node.y, elevation);
       const baseColor = new THREE.Color(node.color);
@@ -166,13 +301,29 @@ export class PdfAtlasScene {
       transform.updateMatrix();
       markers.setMatrixAt(index, transform.matrix);
       markers.setColorAt(index, baseColor);
-      const ground = this.worldPoint(node.x, node.y, 0);
+      const page = this.pages.get(node.pageNumber)?.page;
+      const ground = node.anchor && page
+        ? this.worldPoint(page.x + node.anchor.x, page.y + node.anchor.y) : this.worldPoint(node.x, node.y);
+      let footIndex = null;
+      if (node.anchor && page) {
+        // The flattened luminous pin foot lands on the actual ink, including
+        // when its curved connection is hidden by the assignment filter.
+        footIndex = nextFoot++;
+        const radius = Math.max(4, node.height * 0.13);
+        transform.position.copy(ground);
+        transform.scale.set(radius, radius, radius * 0.18);
+        transform.updateMatrix();
+        markers.setMatrixAt(footIndex, transform.matrix);
+        markers.setColorAt(footIndex, baseColor);
+      }
       stemPositions.set([ground.x, ground.y, ground.z, position.x, position.y, position.z], index * 6);
       stemColors.set([baseColor.r, baseColor.g, baseColor.b, baseColor.r, baseColor.g, baseColor.b], index * 6);
-      const entry = {node, measureId, position, instanceIndex: index, baseColor};
+      const entry = {node, measureId, measureIds, position, instanceIndex: index, footIndex, baseColor};
       this.nodes.set(node.id, entry);
-      if (!this.measureNodes.has(measureId)) this.measureNodes.set(measureId, []);
-      this.measureNodes.get(measureId).push(entry);
+      for (const id of measureIds) {
+        if (!this.measureNodes.has(id)) this.measureNodes.set(id, []);
+        this.measureNodes.get(id).push(entry);
+      }
     }
     markers.instanceMatrix.needsUpdate = true;
     markers.instanceColor.setUsage(THREE.DynamicDrawUsage);
@@ -212,50 +363,56 @@ export class PdfAtlasScene {
   setActiveMeasure(id) {
     const color = new THREE.Color();
     for (const entry of this.nodes.values()) {
-      const intensity = !id || id === entry.measureId ? 1 : 0.45;
+      const intensity = !id || entry.measureIds.includes(id) ? 1 : 0.45;
       color.copy(entry.baseColor).multiplyScalar(intensity);
       this.nodeMarkers.setColorAt(entry.instanceIndex, color);
+      if (entry.footIndex !== null) this.nodeMarkers.setColorAt(entry.footIndex, color);
     }
     if (this.nodeMarkers) this.nodeMarkers.instanceColor.needsUpdate = true;
     this.invalidate();
   }
 
-  /** Resolve a repeated measure to its page-local node in layout C. */
+  /** A physical pin may be shared by several measures, or a measure repeated
+   * at distinct regions on one page. Never resolve an ambiguous local source.
+   */
   nodeForConnection(link) {
+    // An explicitly chosen C occurrence can emit toward the other occurrences
+    // of its measure. Its own page is not a restriction on the target page.
+    if (link.sourceNodeId) {
+      const source = this.nodes.get(link.sourceNodeId);
+      return source?.node.anchor && source.node.pageNumber != null
+        && source.measureIds.includes(link.measureId) ? source : undefined;
+    }
     if (link.nodeId) {
       const exact = this.nodes.get(link.nodeId);
-      return exact?.measureId === link.measureId
+      return exact?.measureIds.includes(link.measureId)
         && (exact.node.pageNumber == null || exact.node.pageNumber === link.pageNumber) ? exact : undefined;
     }
     const entries = this.measureNodes.get(link.measureId) || [];
-    return entries.find(entry => entry.node.pageNumber === link.pageNumber)
-      || entries.find(entry => entry.node.pageNumber == null);
+    const local = entries.filter(entry => entry.node.pageNumber === link.pageNumber);
+    if (link.regionIndex != null && local.length) {
+      return local.find(entry => entry.node.regionIndex === link.regionIndex);
+    }
+    if (local.length) return local.length === 1 ? local[0] : undefined;
+    return entries.find(entry => entry.node.pageNumber == null);
   }
 
-  /** A link ends inside an original text rectangle chosen by region geometry.
-   * animateFlow is used only for direct assignments; reduced-motion keeps the
-   * same connections visible without scheduling an ongoing animation.
+  /** Draw point-target lines or bent, translucent volumes over safe convex
+   * footprints supplied in page-local PDF space. Both modes share the same
+   * measure-to-text pulse, selection and reduced-motion behaviour.
    */
-  setConnections(links, {animateFlow = false} = {}) {
+  setConnections(links, {animateFlow = false, shape = 'line'} = {}) {
     this.clearGroup(this.linkGroup);
     this.flowing = false;
     this.connections = links.slice();
     if (!this.layout) return;
+    const beam = shape === 'beam';
     const unit = this.unitsPerPixel();
     const batches = new Map();
     for (const link of links) {
       const node = this.nodeForConnection(link);
       const page = this.pages.get(link.pageNumber)?.page;
       if (!node || !page) continue;
-      const start = node.position;
-      const end = this.worldPoint(page.x + link.anchor.x, page.y + link.anchor.y, 3);
-      const distance = start.distanceTo(end);
-      const height = Math.min(Math.max(page.height * 0.32, distance * 0.2), page.height * 1.8);
-      const first = start.clone().lerp(end, 0.28);
-      const second = start.clone().lerp(end, 0.72);
-      first.z = start.z + height;
-      second.z = height;
-      const curve = new THREE.CubicBezierCurve3(start, first, second, end);
       const kind = Object.hasOwn(CONNECTION_STYLES, link.kind) ? link.kind : 'direct';
       const style = CONNECTION_STYLES[kind];
       if (!batches.has(kind)) {
@@ -263,22 +420,23 @@ export class PdfAtlasScene {
       }
       const batch = batches.get(kind);
       const color = new THREE.Color(style.color || link.color);
-      const tube = new THREE.TubeGeometry(curve, 24, unit * style.radius, 5, false);
-      const positions = tube.getAttribute('position');
-      const uv = tube.getAttribute('uv');
-      const offset = batch.positions.length / 3;
-      for (let index = 0; index < positions.count; index++) {
-        batch.positions.push(positions.getX(index), positions.getY(index), positions.getZ(index));
-        batch.colors.push(color.r, color.g, color.b);
-        batch.progress.push(uv.getX(index));
+      const local = node.node.pageNumber === link.pageNumber && (!link.sourceNodeId
+        || (link.nodeId ? link.nodeId === node.node.id
+          : node.node.anchor?.x === link.anchor.x && node.node.anchor?.y === link.anchor.y));
+      if (beam) {
+        for (const polygon of link.footprints || []) {
+          if (polygon.length < 3) continue;
+          const corners = polygon.map(point => this.worldPoint(page.x + point.x, page.y + point.y));
+          appendBeam(batch, node.position, corners, color, page.height, local);
+        }
+      } else {
+        const end = this.worldPoint(page.x + link.anchor.x, page.y + link.anchor.y, 3);
+        appendTube(batch, connectionCurve(node.position, end, page.height, local, false), color, unit * style.radius);
+        batch.endpoints.push({position: end, color});
       }
-      for (const index of tube.getIndex().array) batch.indices.push(offset + index);
-      batch.endpoints.push({position: end, color});
-      tube.dispose();
     }
-    // Each assignment type uses one curve batch and one instanced endpoint
-    // batch, so all-measure mode does not add a draw call for every connection.
     for (const batch of batches.values()) {
+      if (!batch.indices.length) continue;
       const geometry = new THREE.BufferGeometry();
       geometry.setAttribute('position', new THREE.Float32BufferAttribute(batch.positions, 3));
       geometry.setAttribute('color', new THREE.Float32BufferAttribute(batch.colors, 3));
@@ -287,14 +445,18 @@ export class PdfAtlasScene {
       const material = new THREE.MeshBasicMaterial({
         vertexColors: true,
         transparent: true,
-        opacity: batch.style.opacity,
+        opacity: beam ? batch.style.beamOpacity : batch.style.opacity,
+        side: beam ? THREE.DoubleSide : THREE.FrontSide,
         depthWrite: false,
+        // Footprints lie exactly on the page; bias depth instead of displacing them.
+        polygonOffset: beam, polygonOffsetFactor: -1, polygonOffsetUnits: -1,
       });
-      if (animateFlow && batch.kind === 'direct') {
-        addConnectionFlow(material, this.flowUniforms);
-        this.flowing = true;
-      }
+      material.forceSinglePass = true;
+      const animate = animateFlow && batch.kind === 'direct';
+      shadeConnection(material, this.flowUniforms, {beam, animate});
+      if (animate) this.flowing = true;
       this.linkGroup.add(new THREE.Mesh(geometry, material));
+      if (beam) continue;
       const endpoints = new THREE.InstancedMesh(this.pointGeometry,
         new THREE.MeshBasicMaterial({transparent: true, opacity: batch.style.endpointOpacity, depthWrite: false}),
         batch.endpoints.length);
@@ -453,12 +615,12 @@ export class PdfAtlasScene {
 
   projectNodes() {
     const basis = orbitBasis(this.state.yaw, this.state.pitch);
-    return [...this.nodes.values()].map(({node, position}) => {
+    return [...this.nodes.values()].map(({node, position, measureId, measureIds}) => {
       const centre = this.screenPoint(position);
       const corners = billboardCorners(position, node.width, node.height, basis).map(point => this.screenPoint(point));
       const width = Math.max(...corners.map(p => p.x)) - Math.min(...corners.map(p => p.x));
       const height = Math.max(...corners.map(p => p.y)) - Math.min(...corners.map(p => p.y));
-      return {id: node.id, measureId: node.measureId || node.id, pageNumber: node.pageNumber ?? null,
+      return {id: node.id, measureId, measureIds, pageNumber: node.pageNumber ?? null,
         x: centre.x, y: centre.y, width, height,
         visible: centre.depth >= -1 && centre.depth <= 1 && centre.x + width / 2 >= 0 && centre.x - width / 2 <= this.width && centre.y + height / 2 >= 0 && centre.y - height / 2 <= this.height};
     });
@@ -571,7 +733,9 @@ export class PdfAtlasScene {
       if (this.disposed || this.paused || this.contextLost) return;
       const animate = this.flowing && !this.reducedMotion;
       this.flowUniforms.enabled.value = animate ? 1 : 0;
-      this.flowUniforms.time.value = timestamp / 1000;
+      // The pulse moves past progress=1 until its trailing edge has left
+      // the PDF. Both ends are dark for a short interval around the wrap.
+      this.flowUniforms.head.value = (timestamp / 1000 * FLOW_SPEED) % (1 + FLOW_TRAIL + FLOW_REST);
       this.updateCamera();
       this.renderer.render(this.scene, this.camera);
       if (this.labelsDirty) {

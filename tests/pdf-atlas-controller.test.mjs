@@ -3,12 +3,14 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
 import * as model from '../web/js/pdf-atlas-model.js';
+import {beamFootprintsForPage} from '../web/js/pdf-atlas-beam-footprints.js';
 import {overviewLabelMargin} from '../web/js/pdf-atlas-camera.js';
 import {mergeHighlightRegions} from '../web/js/pdf-highlight-regions.js';
 import {deferred, makePdfFixture} from './helpers/pdf-fixture.mjs';
 
 const source = readFileSync(new URL('../web/js/pdf-atlas.js', import.meta.url), 'utf8')
   .replace(/^import[\s\S]*?;\n/gm, '')
+  .replace(/^export \{connectionsPerPage\};\n/m, '')
   .replace(/^export (class|function) /gm, '$1 ');
 const flush = () => new Promise(resolve => setImmediate(resolve));
 
@@ -27,7 +29,7 @@ function fixture(count, {automatic = false, holdGetPage = false, width = 1000, h
     return canvas;
   };
   const context = vm.createContext({
-    ...model, overviewLabelMargin, mergeHighlightRegions,
+    ...model, overviewLabelMargin, mergeHighlightRegions, beamFootprintsForPage,
     paintHighlightRegions(_context, regions) { stats.painted.push(regions.map(region => region.kind)); },
     PdfAtlasScene: class {},
     document: {createElement(tag) { assert.equal(tag, 'canvas'); return makeCanvas(); }},
@@ -130,7 +132,7 @@ function controlsFixture(pageCount = 3) {
     byDoc: new Map([['doc', {id: 'doc', title: 'Dokument'}]]),
   };
   const context = vm.createContext({
-    ...model, overviewLabelMargin, mergeHighlightRegions, paintHighlightRegions() {},
+    ...model, overviewLabelMargin, mergeHighlightRegions, beamFootprintsForPage, paintHighlightRegions() {},
     PdfAtlasScene: class {}, document, window, setTimeout, clearTimeout, console,
   });
   vm.runInContext(source + '\nglobalThis.Controller = PdfAtlas;', context);
@@ -150,6 +152,7 @@ function controlsFixture(pageCount = 3) {
   atlas.scene = {
     resize() {},
     setLayout(layout, arrangement) { stats.layouts.push({layout, arrangement}); },
+    setMeasureNodes(arrangement) { stats.lastPins = arrangement; },
     setConnections(links, options) { stats.connections.push({links: Array.from(links), options}); },
     setActiveMeasure() {}, clearPageTextures() {},
     focusPage(page) { stats.focusedPages.push(page); },
@@ -419,6 +422,70 @@ test('C repeats a measure per page with unique node identities and retains the s
   assert.equal(atlas.currentGrid().columns, 3);
   assert.equal(atlas.currentGrid().rows, 1);
   assert.equal(atlas.pinnedMeasure, 'a');
+  atlas.dispose();
+});
+
+test('beam shape targets only safe regions, without scheduling PDF renders or replacing the board', () => {
+  const {atlas, stats} = controlsFixture();
+  atlas.setSelection('a');
+  const before = stats.renderPlans;
+  const layouts = stats.layouts.length;
+  assert.equal(atlas.connectionShape, 'line');
+  atlas.action('shape-beam');
+  assert.equal(stats.connections.at(-1).options.shape, 'beam');
+  assert.ok(atlas.currentConnections.length > 0);
+  const pageOne = atlas.currentConnections.find(link => link.pageNumber === 1);
+  assert.deepEqual(pageOne.footprints[0], [
+    {x: 10, y: 10}, {x: 80, y: 10}, {x: 80, y: 30}, {x: 10, y: 30},
+  ]);
+  atlas.action('all-direct');
+  assert.equal(stats.connections.at(-1).options.animateFlow, true);
+  atlas.action('shape-line');
+  assert.ok(atlas.currentConnections.every(link => !link.footprints));
+  assert.equal(stats.connections.at(-1).options.animateFlow, true);
+  assert.equal(stats.renderPlans, before);
+  assert.equal(stats.layouts.length, layouts);
+  atlas.dispose();
+});
+
+test('C chooses a physical origin, keeps disjoint regions separate and lets shared owners use one pin', () => {
+  const {atlas, stats} = controlsFixture();
+  atlas.annotations.push({id: 'a1-later', doc: 'doc', page: 1,
+    boxes: [[10, 280, 80, 300]], owners: [{measure_id: 'a'}]});
+  atlas.regions.delete(1);
+  atlas.action('layout-pages');
+  const board = atlas.layout;
+  atlas.action('links-region');
+  atlas.setSelection('a');
+  const sources = atlas.layoutNodes.filter(node => node.pageNumber === 1 && node.measureIds.includes('a'));
+  assert.equal(sources.length, 2);
+  assert.ok(sources.every(node => atlas.currentConnections.some(link => link.nodeId === node.id
+    && link.anchor.x === node.anchor.x && link.anchor.y === node.anchor.y)));
+  const first = atlas.cards.get(sources[0].id);
+  atlas.hoverCard(first);
+  assert.ok(atlas.currentConnections.some(link => link.pageNumber === 2 && link.sourceNodeId === sources[0].id));
+  atlas.selectCard(first);
+  atlas.hoverCard(null);
+  assert.equal(atlas.pinnedNodeId, sources[0].id);
+  atlas.selectCard(atlas.cards.get(sources[1].id));
+  atlas.action('read');
+  assert.deepEqual([...stats.regions.at(-1).annotationIds], ['a1-later']);
+  atlas.action('all-direct');
+  assert.ok(atlas.currentConnections.every(link => !link.sourceNodeId));
+
+  atlas.action('assignment-shared');
+  atlas.setSelection('shared-only');
+  assert.equal(atlas.layout, board);
+  const shared = atlas.layoutNodes.filter(node => node.pageNumber === 1);
+  assert.equal(shared.length, 1);
+  assert.deepEqual([...shared[0].measureIds].sort(), ['a', 'shared-only']);
+  assert.equal(atlas.currentConnections[0].nodeId, shared[0].id);
+  const card = atlas.cards.get(shared[0].id);
+  assert.ok(card.classList.contains('is-active'));
+  atlas.selectCard(card);
+  assert.equal(atlas.searchResults.hidden, false);
+  assert.equal(atlas.searchResults.querySelectorAll('button[data-measure]').length, 2);
+  assert.equal(stats.lastPins.nodes, atlas.layoutNodes);
   atlas.dispose();
 });
 

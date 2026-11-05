@@ -1,12 +1,9 @@
-/** Pure ownership and layout decisions for the PDF perimeter view.
+/** Pure ownership and layout decisions for the spatial PDF overview.
  * Coordinates remain in PDF points; camera projection and canvas work belong
  * to the view. The authored annotations and their generated owners are never
  * changed by this module.
  */
-import {DEFAULT_PITCH} from './pdf-atlas-camera.js';
-
-const LOCAL_DETAIL_CARD_LIMIT = 12;
-const LOCAL_DETAIL_CARD_SCALE = 1.25;
+import {DEFAULT_PITCH, measureElevation} from './pdf-atlas-camera.js';
 
 export const PDF_MEASURE_COLORS = Object.freeze([
   '#23c9c2', '#4ca9ef', '#ae85e8', '#ef8291', '#8bc98b', '#e5bd59',
@@ -364,6 +361,10 @@ export function layoutPerimeter(measures, board, {
     innerHeight += 2 * (cardHeight + gap);
     lane++;
   }
+  return measureArrangement(nodes, board);
+}
+
+function measureArrangement(nodes, board) {
   const bounds = {minX: 0, minY: 0, maxX: board.width, maxY: board.height};
   for (const node of nodes) {
     bounds.minX = Math.min(bounds.minX, node.x - node.width / 2);
@@ -374,109 +375,112 @@ export function layoutPerimeter(measures, board, {
   return {nodes, bounds, width: bounds.maxX - bounds.minX, height: bounds.maxY - bounds.minY};
 }
 
-/** Variant C: repeat each measure above every visible page carrying its text.
- * Each page has a reserved card band; rows/columns grow to fit those bands
- * without covering the original page rectangles. Pages with up to twelve
- * cards get larger detail labels, capped at one quarter of their page height;
- * denser bands retain the compact one-twelfth cap. Local projection clearance
- * keeps a sparse band close to its page instead of importing B's perimeter
- * spacing. Dense bands add columns to avoid an arbitrarily tall stack.
+/** Source area used for the representative anchor, independent of the camera. */
+export function regionWeight(region) {
+  return region.boxes.reduce((sum, box) => sum + (box[2] - box[0]) * (box[3] - box[1]), 0);
+}
+
+/** Pick an existing region anchor near the area-weighted centre on each page.
+ * Ties retain document order. Keeping this decision common to the cards and
+ * the connections ensures both refer to the exact same physical text region.
+ */
+export function connectionsPerPage(links) {
+  const groups = new Map();
+  for (const link of links) {
+    const key = JSON.stringify([link.measureId, link.pageNumber, link.kind]);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(link);
+  }
+  return [...groups.values()].map(group => {
+    const weight = group.reduce((sum, link) => sum + link.weight, 0);
+    const centre = {
+      x: group.reduce((sum, link) => sum + link.anchor.x * link.weight, 0) / weight,
+      y: group.reduce((sum, link) => sum + link.anchor.y * link.weight, 0) / weight,
+    };
+    return group.reduce((best, link) => {
+      const distance = Math.hypot(link.anchor.x - centre.x, link.anchor.y - centre.y);
+      const previous = Math.hypot(best.anchor.x - centre.x, best.anchor.y - centre.y);
+      return distance < previous ? link : best;
+    });
+  });
+}
+
+/** Index in the unfiltered, deterministically ordered region list of this page. */
+export function regionNodeId(pageNumber, regionIndex) {
+  return JSON.stringify(['region', pageNumber, regionIndex]);
+}
+
+/** Select physical pins, with all canonical owners that use each pin. */
+function pinsForPage(pageNumber, regions, measures, present, assignmentMode, connectionMode) {
+  const pins = new Map();
+  const candidates = [];
+  regions.forEach((region, regionIndex) => {
+    const owners = [...new Set(region.measureIds)].filter(id => measures.has(id));
+    for (const id of owners) present.add(id);
+    if (!owners.length || !regionMatchesAssignment(region, assignmentMode)) return;
+    if (connectionMode === 'region') {
+      pins.set(regionIndex, owners);
+      return;
+    }
+    const weight = regionWeight(region);
+    for (const measureId of owners) {
+      candidates.push({pageNumber, regionIndex, measureId, kind: region.kind, anchor: region.anchor, weight});
+    }
+  });
+  for (const {regionIndex, measureId} of connectionsPerPage(candidates)) {
+    if (!pins.has(regionIndex)) pins.set(regionIndex, []);
+    pins.get(regionIndex).push(measureId);
+  }
+  return [...pins].sort(([left], [right]) => left - right);
+}
+
+/** Variant C: suspend each local pin vertically above its selected region.
+ * x/y are the text anchor itself, translated only by its page's board position.
+ * The PDF grid is unchanged. A shared location has one physical pin with all
+ * of its participating measureIds; measureId is its first owner for display.
+ * A visible measure with no eligible source stays on the perimeter with an
+ * explicit reason, never above a blank page or a filtered-out highlight.
  *
- * Returns the adjusted page layout alongside the usual nodes/bounds surface.
- * Node id identifies a card instance; measureId identifies the canonical
- * measure. Measures with no current-page region receive separate perimeter
- * cards when the caller includes them (the "all measures" setting).
+ * @see connectionsPerPage for the shared selection rule in "Je Seite".
  */
 export function layoutPageAnchors(measures, layout, regionsByPage, {
   cardWidth = 210, cardHeight = 44, gap = 16, margin = 70,
+  assignmentMode = 'direct', connectionMode = 'page',
 } = {}) {
   positive(cardWidth, 'Card width');
   positive(cardHeight, 'Card height');
-  nonnegative(gap, 'Card gap');
-  nonnegative(margin, 'Card margin');
-  const columns = layout.columns;
-  const rows = layout.rows;
-  gridCapacity({columns, rows});
-  const pageGap = layout.gap ?? 18;
-  const fallbackWidth = Math.max(1, ...layout.pages.map(page => page.width));
-  const fallbackHeight = Math.max(1, ...layout.pages.map(page => page.height));
-  const widths = layout.columnWidths?.slice() || Array(columns).fill(fallbackWidth);
-  const heights = layout.rowHeights?.slice() || Array(rows).fill(fallbackHeight);
-  const bands = Array(rows).fill(0);
-  const present = new Set();
-  const plans = layout.pages.map((page, index) => {
-    const regions = regionsByPage.get(page.number) || [];
-    const ids = new Set(regions.flatMap(region => region.measureIds));
-    const members = measures.filter(measure => ids.has(measure.id));
-    for (const measure of members) present.add(measure.id);
-    const compact = members.length > LOCAL_DETAIL_CARD_LIMIT;
-    // Extra bands make the camera step back. A modest detail scale compensates
-    // on ordinary pages; dense source matrices keep the compact label budget.
-    const scale = Math.min(compact ? 1 : LOCAL_DETAIL_CARD_SCALE,
-      page.height / ((compact ? 12 : 4) * cardHeight));
-    const width = cardWidth * scale, height = cardHeight * scale;
-    const spacing = gap * scale;
-    const elevation = page.height * 0.08;
-    // A local card needs clearance from the preceding page row, but does not
-    // need B's surrounding perimeter margin on both sides of its small band.
-    const clearance = compact ? margin * scale
-      : Math.max(spacing / 2, elevation * Math.tan(DEFAULT_PITCH)
-        + height / 2 * (1 / Math.cos(DEFAULT_PITCH) - 1));
-    const fittingColumns = Math.max(1, Math.floor((page.width + spacing) / (width + spacing)));
-    const balancedColumns = Math.max(1, Math.ceil(Math.sqrt(members.length * (compact ? height / width : 1))));
-    const cardColumns = Math.min(members.length || 1, Math.max(fittingColumns, balancedColumns));
-    const cardRows = Math.ceil(members.length / cardColumns);
-    const bandWidth = cardColumns * width + (cardColumns - 1) * spacing;
-    const bandHeight = cardRows ? cardRows * height + (cardRows - 1) * spacing + 2 * clearance : 0;
-    const column = index % columns, row = Math.floor(index / columns);
-    widths[column] = Math.max(widths[column], members.length ? bandWidth : 0, page.width);
-    heights[row] = Math.max(heights[row], page.height);
-    bands[row] = Math.max(bands[row], bandHeight);
-    return {page, column, row, members, regions, width, height, spacing, clearance, elevation, cardColumns, cardRows};
-  });
-  const lefts = [0], tops = [0];
-  for (let column = 1; column < columns; column++) lefts.push(lefts[column - 1] + widths[column - 1] + pageGap);
-  for (let row = 1; row < rows; row++) tops.push(tops[row - 1] + bands[row - 1] + heights[row - 1] + pageGap);
-  const adjusted = {
-    ...layout,
-    width: widths.reduce((sum, value) => sum + value, 0) + pageGap * (columns - 1),
-    height: heights.reduce((sum, value, row) => sum + value + bands[row], 0) + pageGap * (rows - 1),
-    columnWidths: widths, rowHeights: heights, headerHeights: bands, gap: pageGap,
-    pages: [],
-  };
+  const byId = new Map(measures.map(measure => [measure.id, measure]));
+  const present = new Set(), anchored = new Set();
   const nodes = [];
-  for (const plan of plans) {
-    const {page, column, row, members, regions, width, height, spacing, clearance, elevation, cardColumns, cardRows} = plan;
-    const nextPage = {
-      ...page,
-      x: lefts[column] + (widths[column] - page.width) / 2,
-      y: tops[row] + bands[row] + (heights[row] - page.height) / 2,
-    };
-    adjusted.pages.push(nextPage);
-    const bandHeight = cardRows * height + Math.max(0, cardRows - 1) * spacing;
-    const bandTop = nextPage.y - clearance - bandHeight;
-    members.forEach((measure, index) => {
-      const cardRow = Math.floor(index / cardColumns);
-      const inRow = Math.min(cardColumns, members.length - cardRow * cardColumns);
-      const rowWidth = inRow * width + (inRow - 1) * spacing;
-      const anchor = regions.find(region => region.measureIds.includes(measure.id))?.anchor;
+  for (const page of layout.pages) {
+    const regions = regionsByPage.get(page.number) || [];
+    const pins = pinsForPage(page.number, regions, byId, present, assignmentMode, connectionMode);
+    // A local label retains its aspect ratio and is bounded by its own page,
+    // even when the caller fits an extremely wide or mostly empty custom grid.
+    const scale = Math.min(1, page.width * 0.75 / cardWidth, page.height / (5 * cardHeight));
+    const width = cardWidth * scale, height = cardHeight * scale;
+    // Leave a visible stem below the label in the default angled view.
+    const z = Math.max(measureElevation(page.height), height / Math.sin(DEFAULT_PITCH));
+    for (const [regionIndex, measureIds] of pins) {
+      const region = regions[regionIndex];
+      const primary = byId.get(measureIds[0]);
+      for (const id of measureIds) anchored.add(id);
       nodes.push({
-        ...measure,
-        id: JSON.stringify(['page', page.number, measure.id]), measureId: measure.id,
-        pageNumber: page.number, side: 'page', lane: cardRow,
-        x: nextPage.x + nextPage.width / 2 - rowWidth / 2 + (index % cardColumns) * (width + spacing) + width / 2,
-        y: bandTop + cardRow * (height + spacing) + height / 2,
-        z: elevation,
-        width, height,
-        anchor: anchor ? {...anchor} : null,
+        ...primary, id: regionNodeId(page.number, regionIndex), measureId: primary.id, measureIds,
+        pageNumber: page.number, regionIndex, kind: region.kind, side: 'page',
+        x: page.x + region.anchor.x, y: page.y + region.anchor.y, z,
+        anchor: {...region.anchor}, width, height,
       });
+    }
+  }
+  const unanchored = measures.filter(measure => !anchored.has(measure.id));
+  const perimeter = layoutPerimeter(unanchored, layout, {cardWidth, cardHeight, gap, margin});
+  for (const node of perimeter.nodes) {
+    const fallbackReason = present.has(node.measureId) ? 'filtered' : 'off-page';
+    nodes.push({
+      ...node, id: JSON.stringify([fallbackReason, node.measureId]),
+      measureIds: [node.measureId], pageNumber: null, fallbackReason,
     });
   }
-  const offPage = measures.filter(measure => !present.has(measure.id));
-  const perimeter = layoutPerimeter(offPage, adjusted, {cardWidth, cardHeight, gap, margin});
-  for (const node of perimeter.nodes) {
-    nodes.push({...node, id: JSON.stringify(['off-page', node.measureId]), pageNumber: null});
-  }
-  // Local bands lie inside the adjusted board; only off-page cards extend it.
-  return {...perimeter, nodes, layout: adjusted};
+  return {...measureArrangement(nodes, layout), layout};
 }

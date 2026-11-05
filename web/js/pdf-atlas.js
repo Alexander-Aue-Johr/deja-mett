@@ -1,9 +1,10 @@
 import {
-  choosePageGrid, documentMeasureNodes, gridOptions, layoutPageGrid,
+  choosePageGrid, connectionsPerPage, documentMeasureNodes, gridOptions, layoutPageGrid,
   layoutPageAnchors, layoutPerimeter, measuresForPages, pageHighlightRectangles,
   pageWindow, PDF_GRID_LIMITS, regionMatchesAssignment, validateCustomGrid,
-  viewIndexForPage,
+  regionNodeId, regionWeight, viewIndexForPage,
 } from './pdf-atlas-model.js';
+import {beamFootprintsForPage} from './pdf-atlas-beam-footprints.js';
 import {mergeHighlightRegions} from './pdf-highlight-regions.js';
 import {paintHighlightRegions} from './pdf-region-painter.js';
 import {PdfAtlasScene} from './pdf-atlas-scene.js';
@@ -42,29 +43,7 @@ function element(tag, className, text) {
   return node;
 }
 
-/** Pick an existing region anchor near the area-weighted centre on each page.
- * Shared and direct evidence remain separate; no line ends in empty page space.
- */
-export function connectionsPerPage(links) {
-  const groups = new Map();
-  for (const link of links) {
-    const key = JSON.stringify([link.measureId, link.pageNumber, link.kind]);
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(link);
-  }
-  return [...groups.values()].map(group => {
-    const weight = group.reduce((sum, link) => sum + link.weight, 0);
-    const centre = {
-      x: group.reduce((sum, link) => sum + link.anchor.x * link.weight, 0) / weight,
-      y: group.reduce((sum, link) => sum + link.anchor.y * link.weight, 0) / weight,
-    };
-    return group.reduce((best, link) => {
-      const distance = Math.hypot(link.anchor.x - centre.x, link.anchor.y - centre.y);
-      const previous = Math.hypot(best.anchor.x - centre.x, best.anchor.y - centre.y);
-      return distance < previous ? link : best;
-    });
-  });
-}
+export {connectionsPerPage};
 
 /**
  * Modal spatial companion to SourceViewer. The shared PDF and catalogue stay
@@ -81,6 +60,7 @@ export class PdfAtlas {
     this.disposed = false;
     this.listeners = [];
     this.regions = new Map();
+    this.beamBases = new WeakMap();
     this.textures = new Map();
     this.renderTasks = new Map();
     this.reservations = new Map();
@@ -91,6 +71,7 @@ export class PdfAtlas {
     this.cards = new Map();
     this.titleLabels = false;
     this.connectionMode = 'page';
+    this.connectionShape = 'line';
     this.assignmentMode = 'direct';
     this.onlyVisibleMeasures = true;
     this.showAllDirect = false;
@@ -101,6 +82,8 @@ export class PdfAtlas {
     this.currentConnections = [];
     this.hoveredMeasure = null;
     this.pinnedMeasure = null;
+    this.hoveredNodeId = null;
+    this.pinnedNodeId = null;
   }
 
   /** Opens the overlay. Resolves once page sizes and the first layout are ready. */
@@ -170,7 +153,7 @@ export class PdfAtlas {
           <span>Anordnung</span>
           <div class="pdf-atlas-segment" role="group" aria-label="Räumliche Anordnung">
             <button type="button" data-action="layout-perimeter" aria-pressed="true">B · Am Rand</button>
-            <button type="button" data-action="layout-pages" aria-pressed="false">C · Bei den Seiten</button>
+            <button type="button" data-action="layout-pages" aria-pressed="false">C · Über den Textstellen</button>
           </div>
         </div>
         <div class="pdf-atlas-option">
@@ -215,12 +198,18 @@ export class PdfAtlas {
           <span><i class="pdf-atlas-key-direct"></i>Maßnahmenspezifisch</span>
           <span><i class="pdf-atlas-key-shared"></i>Gemeinsam</span>
           <span><i class="pdf-atlas-key-global"></i>Für alle</span>
+          <span class="pdf-atlas-fallback-key" hidden><i></i>Randkarte ohne passenden Textanker</span>
         </div>
         <div class="pdf-atlas-link-controls">
           <span>Verbindungen</span>
+          <div class="pdf-atlas-segment" role="group" aria-label="Form der Verbindungen">
+            <button type="button" data-action="shape-line" aria-pressed="true">Linie</button>
+            <button type="button" data-action="shape-beam" aria-pressed="false"
+              title="Gebogener, transparenter Lichtkegel mit Grundfläche auf dem markierten Text">Lichtkegel</button>
+          </div>
           <div class="pdf-atlas-segment" role="group" aria-label="Verbindungslinien zusammenfassen">
-            <button type="button" data-action="links-page" aria-pressed="true">Je Seite</button>
-            <button type="button" data-action="links-region" aria-pressed="false">Je Bereich</button>
+            <button type="button" data-action="links-page" aria-pressed="true" title="Je Maßnahme und Zuordnungsart eine repräsentative Textstelle pro Seite">Je Seite</button>
+            <button type="button" data-action="links-region" aria-pressed="false" title="Jeden zusammenhängenden markierten Textbereich einzeln verbinden">Je Bereich</button>
           </div>
         </div>
         <span class="pdf-atlas-status" role="status"></span>
@@ -295,7 +284,10 @@ export class PdfAtlas {
       const result = event.target.closest('button[data-measure]');
       if (!result) return;
       this.pinnedMeasure = result.dataset.measure;
+      this.pinnedNodeId = this.ownerPickerNodeId || null;
+      this.ownerPickerNodeId = null;
       this.hoveredMeasure = null;
+      this.hoveredNodeId = null;
       this.search.value = '';
       this.searchResults.hidden = true;
       this.updateActiveMeasure();
@@ -310,10 +302,7 @@ export class PdfAtlas {
       if (!event.relatedTarget?.closest?.('.pdf-atlas-card')) this.hoverCard(null);
     });
     this.listen(this.labelLayer, 'click', event => {
-      const card = event.target.closest('.pdf-atlas-card');
-      if (!card) return;
-      this.pinnedMeasure = this.pinnedMeasure === card.dataset.measure ? null : card.dataset.measure;
-      this.updateActiveMeasure();
+      this.selectCard(event.target.closest('.pdf-atlas-card'));
     });
     document.body.append(this.dialog);
     this.dialog.showModal();
@@ -368,22 +357,47 @@ export class PdfAtlas {
   }
 
   searchMeasures() {
+    this.ownerPickerNodeId = null;
     const query = this.search.value.trim().toLocaleLowerCase('de');
     this.searchResults.hidden = !query;
     if (!query) return;
     const matches = (this.shownMeasures || this.measures).filter(measure =>
       `${measure.code} ${measure.title} ${measure.id}`.toLocaleLowerCase('de').includes(query));
-    const fragment = document.createDocumentFragment();
-    fragment.append(element('p', '', matches.length > 30
+    this.showMeasureChoices(matches.slice(0, 30), matches.length > 30
       ? `${matches.length} Treffer · erste 30, Suche weiter eingrenzen`
-      : `${matches.length} Treffer`));
-    for (const measure of matches.slice(0, 30)) {
+      : `${matches.length} Treffer`);
+  }
+
+  showMeasureChoices(measures, caption) {
+    const fragment = document.createDocumentFragment();
+    fragment.append(element('p', '', caption));
+    for (const measure of measures) {
       const button = element('button', '', `${measure.code} · ${measure.title}`);
       button.type = 'button';
       button.dataset.measure = measure.id;
       fragment.append(button);
     }
     this.searchResults.replaceChildren(fragment);
+    this.searchResults.hidden = false;
+  }
+
+  /** A shared physical pin offers all measures it represents at this scale. */
+  selectCard(card) {
+    if (!card) return;
+    const node = this.nodesById.get(card.dataset.node);
+    if (node?.measureIds?.length > 1) {
+      this.ownerPickerNodeId = node.id;
+      this.search.value = '';
+      this.showMeasureChoices(node.measureIds.map(id => this.measureById.get(id)),
+        `Maßnahme an dieser Textstelle auswählen · Seite ${node.pageNumber}`);
+      this.searchResults.querySelector('button')?.focus({preventScroll: true});
+      return;
+    }
+    const localId = node?.pageNumber != null ? node.id : null;
+    const unpin = this.pinnedMeasure === card.dataset.measure && this.pinnedNodeId === localId;
+    this.pinnedMeasure = unpin ? null : card.dataset.measure;
+    this.pinnedNodeId = unpin ? null : localId;
+    this.updateActiveMeasure();
   }
 
   selectGrid(index) {
@@ -449,31 +463,8 @@ export class PdfAtlas {
       fallbackWidth: Math.max(...this.pages.map(page => page.width)),
       fallbackHeight: Math.max(...this.pages.map(page => page.height)),
     });
-    const card = this.cardSize();
-    const units = Math.max(this.layout.width / this.available.width, this.layout.height / this.available.height);
-    const options = {
-      cardWidth: card.width * units,
-      cardHeight: card.height * units,
-      gap: 12 * units,
-      margin: overviewLabelMargin({
-        pageHeight: this.layout.pages[0]?.height || 842,
-        labelHeight: card.height * units,
-        gap: 25 * units,
-      }),
-    };
-    const arrangement = this.layoutMode === 'pages'
-      ? layoutPageAnchors(this.shownMeasures, this.layout, this.regions, options)
-      : layoutPerimeter(this.shownMeasures, this.layout, options);
-    if (arrangement.layout) this.layout = arrangement.layout;
-    this.layoutNodes = arrangement.nodes;
-    this.nodeByMeasurePage = new Map();
-    this.nodeByMeasure = new Map();
-    for (const node of this.layoutNodes) {
-      const measureId = node.measureId || node.id;
-      if (node.pageNumber != null) this.nodeByMeasurePage.set(JSON.stringify([measureId, node.pageNumber]), node.id);
-      else this.nodeByMeasure.set(measureId, node.id);
-    }
-    this.renderCards();
+    const arrangement = this.measureArrangement();
+    this.renderCards(arrangement.nodes);
     this.scene.setLayout(this.layout, arrangement);
     for (const [number, texture] of this.textures) this.scene.setPageTexture(number, texture.canvas);
     this.renderControls();
@@ -481,6 +472,34 @@ export class PdfAtlas {
     this.updateActiveMeasure();
     this.reflowing = false;
     this.queuePageRenders();
+  }
+
+  measureArrangement() {
+    const card = this.cardSize();
+    const units = Math.max(this.layout.width / this.available.width, this.layout.height / this.available.height);
+    const options = {
+      cardWidth: card.width * units,
+      cardHeight: card.height * units,
+      assignmentMode: this.assignmentMode,
+      connectionMode: this.connectionMode,
+      gap: 12 * units,
+      margin: overviewLabelMargin({
+        pageHeight: this.layout.pages[0]?.height || 842,
+        labelHeight: card.height * units,
+        gap: 25 * units,
+      }),
+    };
+    return this.layoutMode === 'pages'
+      ? layoutPageAnchors(this.shownMeasures, this.layout, this.regions, options)
+      : layoutPerimeter(this.shownMeasures, this.layout, options);
+  }
+
+  /** A different set of painted regions needs different pins, on the same PDF board. */
+  refreshSourcePins() {
+    if (this.layoutMode !== 'pages' || !this.layout) return;
+    const arrangement = this.measureArrangement();
+    this.renderCards(arrangement.nodes);
+    this.scene.setMeasureNodes(arrangement);
   }
 
   regionsForPage(number) {
@@ -497,8 +516,11 @@ export class PdfAtlas {
     return this.regionsForPage(number).filter(region => regionMatchesAssignment(region, this.assignmentMode));
   }
 
-  renderCards() {
+  renderCards(nodes) {
     const fragment = document.createDocumentFragment();
+    this.layoutNodes = nodes;
+    this.nodesById = new Map(nodes.map(node => [node.id, node]));
+    this.hoveredNodeId = this.hoveredMeasure = this.ownerPickerNodeId = null;
     this.cards.clear();
     for (const node of this.layoutNodes) {
       const measure = this.measureById.get(node.measureId || node.id);
@@ -509,30 +531,81 @@ export class PdfAtlas {
       card.dataset.node = node.id;
       if (node.pageNumber != null) card.dataset.page = node.pageNumber;
       card.style.setProperty('--measure-color', measure.color);
-      const pageLabel = node.pageNumber == null ? '' : ` · Seite ${node.pageNumber}`;
-      card.setAttribute('aria-label', `${measure.code}: ${measure.title}${pageLabel}`);
+      const ownerCount = node.measureIds?.length || 1;
+      const group = ownerCount > 1;
+      let location = node.pageNumber == null ? '' : ` · Seite ${node.pageNumber}`;
+      if (node.fallbackReason) {
+        card.classList.add('is-unanchored');
+        location = node.fallbackReason === 'filtered'
+          ? ' · Keine Textstelle im gewählten Zuordnungsfilter'
+          : ' · Fundstellen außerhalb dieser Seitenansicht';
+      }
+      if (group) card.setAttribute('aria-haspopup', 'true');
       card.setAttribute('aria-pressed', 'false');
-      card.title = `${measure.code} · ${measure.title}${pageLabel}`;
-      card.append(element('strong', '', measure.code));
-      if (this.titleLabels) card.append(element('span', '', measure.title));
+      card.title = group ? `${ownerCount} Maßnahmen an dieser Textstelle${location} · Zum Auswählen klicken`
+        : `${measure.code} · ${measure.title}${location}`;
+      card.setAttribute('aria-label', card.title);
+      card.append(element('strong', '', group ? `${measure.code} +${ownerCount - 1}` : measure.code));
+      if (this.titleLabels) card.append(element('span', '', group ? `${ownerCount} Maßnahmen · auswählen` : measure.title));
       fragment.append(card);
       this.cards.set(node.id, card);
     }
     this.labelLayer.classList.toggle('has-titles', this.titleLabels);
     this.labelLayer.replaceChildren(fragment);
+    this.dialog.querySelector('.pdf-atlas-fallback-key').hidden = !nodes.some(node => node.fallbackReason);
+    // A picker from a previous filter or page may refer to a vanished source.
+    if (!this.search.value) this.searchResults.hidden = true;
   }
 
   positionCards(nodes) {
     if (this.disposed) return;
     const cardSize = this.cardSize();
+    const sourceLayout = this.layoutMode === 'pages';
+    const activeId = this.hoveredMeasure || this.pinnedMeasure;
+    if (sourceLayout && activeId) {
+      const selected = [], others = [];
+      for (const node of nodes) {
+        const active = node.measureId === activeId || node.measureIds?.includes(activeId);
+        (active ? selected : others).push(node);
+      }
+      nodes = selected.concat(others);
+    }
+    // Reserve screen space for readable source labels, without moving their
+    // actual pins. Each label touches a bounded number of small screen cells.
+    const occupied = new Set();
+    function reserveLabel(left, top, width, height) {
+      const cells = [];
+      const unit = 12;
+      for (let y = Math.floor(top / unit); y < Math.ceil((top + height) / unit); y++) {
+        for (let x = Math.floor(left / unit); x < Math.ceil((left + width) / unit); x++) {
+          const cell = x + ':' + y;
+          if (occupied.has(cell)) return false;
+          cells.push(cell);
+        }
+      }
+      for (const cell of cells) occupied.add(cell);
+      return true;
+    }
     for (const node of nodes) {
       const card = this.cards.get(node.id);
       if (!card) continue;
       card.hidden = !node.visible;
+      if (!node.visible) continue;
       card.style.left = `${node.x}px`;
       card.style.top = `${node.y}px`;
       const scale = Math.min(node.width / cardSize.width, node.height / cardSize.height);
-      card.style.transform = `translate(-50%, -50%) scale(${scale})`;
+      if (!sourceLayout || node.pageNumber == null) {
+        card.style.transform = `translate(-50%, -50%) scale(${scale})`;
+        continue;
+      }
+      const readableScale = Math.max(0.85, Math.min(1, scale));
+      const width = cardSize.width * readableScale, height = cardSize.height * readableScale;
+      const expanded = reserveLabel(node.x - width / 2, node.y - height - 3, width, height);
+      card.classList.add('is-source-label');
+      card.classList.toggle('is-pin-dot', !expanded);
+      card.style.transform = expanded
+        ? `translate(-50%, -100%) translateY(-3px) scale(${readableScale})`
+        : 'translate(-50%, -50%)';
     }
   }
 
@@ -633,9 +706,14 @@ export class PdfAtlas {
   }
 
   hoverCard(target) {
-    const next = target?.closest?.('.pdf-atlas-card')?.dataset.measure || null;
-    if (next === this.hoveredMeasure) return;
+    const card = target?.closest?.('.pdf-atlas-card');
+    const node = card && this.nodesById?.get(card.dataset.node);
+    const next = node?.measureIds?.includes(this.pinnedMeasure)
+      ? this.pinnedMeasure : card?.dataset.measure || null;
+    const nodeId = node?.pageNumber != null ? node.id : null;
+    if (next === this.hoveredMeasure && nodeId === this.hoveredNodeId) return;
     this.hoveredMeasure = next;
+    this.hoveredNodeId = nodeId;
     this.updateActiveMeasure();
   }
 
@@ -650,15 +728,15 @@ export class PdfAtlas {
     const links = [];
     if (wanted.size && this.window) {
       for (let page = this.window.start + 1; page <= this.window.end; page++) {
-        for (const region of this.displayedRegionsForPage(page)) {
+        for (const [regionIndex, region] of this.regionsForPage(page).entries()) {
+          if (!regionMatchesAssignment(region, this.assignmentMode)) continue;
           for (const measureId of region.measureIds) {
             const measure = wanted.get(measureId);
             if (!measure) continue;
-            const nodeId = this.nodeByMeasurePage?.get(JSON.stringify([measureId, page]))
-              || this.nodeByMeasure?.get(measureId);
-            links.push({nodeId, measureId, pageNumber: page, anchor: region.anchor,
+            const nodeId = this.layoutMode === 'pages' ? regionNodeId(page, regionIndex) : measureId;
+            links.push({nodeId, measureId, pageNumber: page, regionIndex, anchor: region.anchor,
               kind: region.kind, color: measure.color,
-              weight: region.boxes.reduce((sum, box) => sum + (box[2] - box[0]) * (box[3] - box[1]), 0)});
+              weight: regionWeight(region)});
           }
         }
       }
@@ -666,29 +744,54 @@ export class PdfAtlas {
     return links;
   }
 
+  /** Compute footprints only for beam mode; hidden assignments still obstruct the base. */
+  withBeamFootprints(links) {
+    const beams = [];
+    for (const link of links) {
+      const regions = this.regionsForPage(link.pageNumber);
+      let bases = this.beamBases.get(regions);
+      if (!bases) {
+        bases = beamFootprintsForPage(regions);
+        this.beamBases.set(regions, bases);
+      }
+      const footprints = bases.get(regions[link.regionIndex]);
+      if (footprints?.length) beams.push({...link, footprints});
+    }
+    return beams;
+  }
+
   updateActiveMeasure() {
     if (this.disposed) return;
     const measure = this.activeMeasure();
     const allDirect = this.showAllDirect && this.assignmentMode === 'direct';
-    const signature = JSON.stringify([this.epoch, this.assignmentMode, this.connectionMode,
-      allDirect ? 'all-direct' : measure?.id || null]);
+    // An explicitly chosen C pin is the origin for that measure's other
+    // occurrences. The all-measure overview retains each target's local pin.
+    const origin = !allDirect && this.layoutMode === 'pages' && measure
+      ? this.nodesById?.get(this.hoveredMeasure ? this.hoveredNodeId : this.pinnedNodeId) : null;
+    const sourceNodeId = origin?.measureIds?.includes(measure?.id) ? origin.id : null;
+    const signature = JSON.stringify([this.epoch, this.assignmentMode, this.connectionMode, this.connectionShape,
+      allDirect ? 'all-direct' : measure?.id || null, sourceNodeId]);
     // Hover still updates card emphasis and detail text in the all-measures
     // view, but does not rebuild the unchanged set of animated connections.
     if (signature !== this.connectionSignature) {
       this.currentLinks = this.linksForMeasures(allDirect
         ? this.shownMeasures || this.measures
         : measure ? [measure] : []);
-      this.currentConnections = this.connectionMode === 'page'
+      const targets = this.connectionMode === 'page'
         ? connectionsPerPage(this.currentLinks) : this.currentLinks;
-      this.scene?.setConnections(this.currentConnections, {animateFlow: allDirect});
+      this.currentConnections = this.connectionShape === 'beam' ? this.withBeamFootprints(targets) : targets;
+      if (sourceNodeId) this.currentConnections = this.currentConnections.map(link => ({...link, sourceNodeId}));
+      this.occludedBaseCount = targets.length - this.currentConnections.length;
+      this.scene?.setConnections(this.currentConnections, {animateFlow: allDirect, shape: this.connectionShape});
       this.connectionSignature = signature;
     }
     this.scene?.setActiveMeasure(allDirect ? null : measure?.id);
-    for (const card of this.cards.values()) {
-      const id = card.dataset.measure;
-      card.classList.toggle('is-active', id === measure?.id);
-      card.classList.toggle('is-pinned', id === this.pinnedMeasure);
-      card.setAttribute('aria-pressed', String(id === this.pinnedMeasure));
+    for (const [nodeId, card] of this.cards) {
+      const owners = this.nodesById.get(nodeId).measureIds;
+      const belongsTo = id => owners ? owners.includes(id) : id === card.dataset.measure;
+      card.classList.toggle('is-active', belongsTo(measure?.id));
+      card.classList.toggle('is-pinned', belongsTo(this.pinnedMeasure));
+      card.setAttribute('aria-pressed', String(belongsTo(this.pinnedMeasure)));
     }
     const title = this.detail.querySelector('strong');
     const description = this.detail.querySelector('.pdf-atlas-detail-text span');
@@ -705,6 +808,9 @@ export class PdfAtlas {
     } else {
       description.textContent = 'Der vollständige Titel erscheint hier. Ein Klick heftet die Auswahl an; die Seiten behalten ihre ursprüngliche Reihenfolge.';
     }
+    if (this.occludedBaseCount) {
+      description.textContent += ` · ${this.occludedBaseCount} ohne eindeutige Kegelgrundfläche`;
+    }
     this.detail.style.setProperty('--measure-color', measure?.color || '#60788d');
     for (const name of ['focus-measure', 'open-measure']) {
       this.detail.querySelector(`[data-action="${name}"]`).disabled = !measure;
@@ -716,12 +822,19 @@ export class PdfAtlas {
   /** A source jump follows the same page window and assignment filter as the view. */
   readableRegion(measureId) {
     if (!measureId || !this.window) return null;
+    const target = (page, region) => ({
+      page, annotationIds: region.annotationIds.slice(),
+      box: region.boxes.find(box => contains(box, region.anchor))?.slice(),
+    });
+    const origin = this.nodesById?.get(this.hoveredMeasure ? this.hoveredNodeId : this.pinnedNodeId);
+    if (origin?.pageNumber != null && origin.measureIds.includes(measureId)) {
+      return target(origin.pageNumber, this.regionsForPage(origin.pageNumber)[origin.regionIndex]);
+    }
     for (let page = this.window.start + 1; page <= this.window.end; page++) {
       const region = this.displayedRegionsForPage(page)
         .find(candidate => candidate.measureIds.includes(measureId));
       if (!region) continue;
-      const box = region.boxes.find(candidate => contains(candidate, region.anchor));
-      return {page, annotationIds: region.annotationIds.slice(), box: box?.slice()};
+      return target(page, region);
     }
     return null;
   }
@@ -738,6 +851,7 @@ export class PdfAtlas {
     for (const texture of this.textures.values()) texture.canvas.width = texture.canvas.height = 0;
     this.textures.clear();
     this.renderErrors.clear();
+    this.refreshSourcePins();
     this.updateFilterControls();
     this.updateActiveMeasure();
     this.queuePageRenders();
@@ -747,7 +861,7 @@ export class PdfAtlas {
   setSelection(measureId, annotationIds = []) {
     this.annotationIds = annotationIds.slice();
     this.pinnedMeasure = this.measureById?.has(measureId) ? measureId : null;
-    this.hoveredMeasure = null;
+    this.hoveredMeasure = this.hoveredNodeId = this.pinnedNodeId = null;
     this.updateActiveMeasure();
   }
 
@@ -819,11 +933,21 @@ export class PdfAtlas {
       this.relayout();
       return;
     }
+    if (name === 'shape-line' || name === 'shape-beam') {
+      this.connectionShape = name === 'shape-beam' ? 'beam' : 'line';
+      for (const value of ['line', 'beam']) {
+        this.dialog.querySelector(`[data-action="shape-${value}"]`).setAttribute('aria-pressed', String(value === this.connectionShape));
+      }
+      this.updateActiveMeasure();
+      return;
+    }
     if (name === 'links-page' || name === 'links-region') {
+      if (this.connectionMode === name.slice('links-'.length)) return;
       this.connectionMode = name === 'links-page' ? 'page' : 'region';
       for (const value of ['links-page', 'links-region']) {
         this.dialog.querySelector(`[data-action="${value}"]`).setAttribute('aria-pressed', String(value === name));
       }
+      this.refreshSourcePins();
       this.updateActiveMeasure();
       return;
     }
@@ -836,6 +960,7 @@ export class PdfAtlas {
     }
     if (name === 'unpin') {
       this.pinnedMeasure = this.hoveredMeasure = null;
+      this.pinnedNodeId = this.hoveredNodeId = null;
       this.updateActiveMeasure();
       return;
     }
