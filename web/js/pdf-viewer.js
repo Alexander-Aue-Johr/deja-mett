@@ -25,6 +25,7 @@ export class SourceViewer {
   // source click keeps the shell, canvases, zoom and overlay buttons intact.
   const loaded=await this.loadDocument(nextDocumentId,targetPage,false);
   if(!loaded||!this.opened||request!==this.targetNavigation)return false;
+  this.atlas?.setSelection?.(this.measureId,this.selectedIds.slice());
   if(this.selectedIds.some(id=>this.data.annotationById.get(id)?.doc===nextDocumentId))this.gotoSelected();else this.goPage(targetPage);
   return true;
  }
@@ -42,6 +43,94 @@ export class SourceViewer {
    selector.hidden=docs.length<2;if(selector.value!==documentId)selector.value=documentId;
   }
  }
+ /** Open the spatial overview without taking ownership of the cached PDF. */
+ async showAtlas() {
+  if (!this.opened || !this.pdfDocument) return false;
+  this.closeAtlas();
+  const request = this.atlasRequest;
+  const documentId = this.documentId;
+  const pdf = this.pdfDocument;
+  const button = this.host.querySelector('[data-pdf="atlas"]');
+  if (button) button.disabled = true;
+  this.host.querySelector('.pdf-atlas-error')?.remove();
+  let atlas = null;
+  try {
+   const load = this.options.loadAtlas || (() => import('./pdf-atlas.js'));
+   const {PdfAtlas} = await load();
+   if (request !== this.atlasRequest || !this.opened
+       || this.documentId !== documentId || this.pdfDocument !== pdf) return false;
+   atlas = new PdfAtlas(this.data, {
+    onClose: () => {
+     if (this.atlas !== atlas) return;
+     this.atlas = null;
+     this.atlasRequest++;
+     if (button) button.disabled = false;
+    },
+    onOpenPage: page => {
+     if (this.atlas !== atlas) return;
+     this.closeAtlas();
+     this.goPage(page);
+    },
+    onOpenRegion: ({page, annotationIds, box}) => {
+     if (this.atlas !== atlas) return;
+     this.closeAtlas();
+     const annotation = annotationIds.map(id => this.data.annotationById.get(id))
+      .find(item => item?.doc === documentId && item.page === page);
+     if (annotation) this.goAnnotation(annotation, box || annotation.boxes?.[0]);
+     else this.goPage(page);
+     this.showAnnotation(annotationIds);
+    },
+    onOpenMeasure: measure => {
+     if (this.atlas !== atlas) return;
+     this.closeAtlas();
+     this.navigateOwner({
+      measure_id: measure.id,
+      annotationIds: measure.annotationIds,
+      label: measure.title,
+     });
+    },
+   });
+   this.atlas = atlas;
+   await atlas.open({
+    documentId, pdf, pageNumber: this.pageNo,
+    measureId: this.measureId, annotationIds: this.selectedIds.slice(),
+   });
+   if (request !== this.atlasRequest || !this.opened || this.documentId !== documentId) {
+    atlas.dispose();
+    return false;
+   }
+   return true;
+  } catch (error) {
+   atlas?.dispose();
+   if (this.atlas === atlas) this.atlas = null;
+   if (request === this.atlasRequest && this.opened) {
+    const notice = document.createElement('p');
+    notice.className = 'pdf-atlas-error';
+    notice.setAttribute('role', 'alert');
+    notice.textContent = 'Die 3D-Übersicht konnte nicht geöffnet werden: '
+     + error.message + ' Die PDF-Leseansicht bleibt verfügbar.';
+    this.panel.append(notice);
+   }
+   return false;
+  } finally {
+   // An old import must not enable the launcher of a newer pending request.
+   if (button && request === this.atlasRequest) button.disabled = false;
+  }
+ }
+
+ closeAtlas() {
+  this.atlasRequest = (this.atlasRequest || 0) + 1;
+  const atlas = this.atlas;
+  this.atlas = null;
+  atlas?.dispose();
+  const button = this.host.querySelector('[data-pdf="atlas"]');
+  if (button) button.disabled = false;
+ }
+
+ /** A hidden source pane must not leave a modal or graphics work alive. */
+ setVisible(visible) {
+  if (!visible) this.closeAtlas();
+ }
  renderShell(){
   this.resizeObserver?.disconnect();clearTimeout(this.resizeTimer);
   const m=this.data.byId.get(this.measureId),doc=this.data.byDoc.get(this.documentId);
@@ -51,6 +140,7 @@ export class SourceViewer {
    <section class="pdf-panel${this.wide?' wide':''}" role="region" aria-labelledby="pdf-heading">
     <div class="pdf-head"><div class="pdf-head-main"><strong id="pdf-heading">${h(doc.title)}</strong><small>${m?h(m.code||'')+' · '+h(m.title):'Original-PDF mit zugeordneten Fundstellen'}</small></div>
      ${this.embedded?'':`<button class="btn icon-only wide-toggle" data-pdf="wide" title="PDF allein anzeigen" aria-label="PDF allein anzeigen" aria-pressed="false">${icon('expand')}</button>`}
+     <button class="btn small" data-pdf="atlas" title="PDF-Seiten und Maßnahmen räumlich erkunden">3D-Übersicht</button>
      <button class="btn icon-only" data-pdf="close" title="${this.embedded?'PDF ausblenden':'PDF schließen (Escape)'}" aria-label="${this.embedded?'PDF ausblenden':'PDF schließen'}">${icon('x')}</button></div>
     <div class="pdf-controls"><label>Seite <input id="pdf-page-input" aria-label="PDF-Seite" type="number" min="1" max="${doc.page_count}" value="${this.pageNo}"> / <span id="pdf-page-count">${doc.page_count}</span></label><button class="btn icon-only small" data-pdf="zoom-out" aria-label="Verkleinern">${icon('minus')}</button><span id="pdf-zoom">100 %</span><button class="btn icon-only small" data-pdf="zoom-in" aria-label="Vergrößern">${icon('plus')}</button><button class="btn small" data-pdf="fit">Einpassen</button><span class="spacer"></span>${docs.length>1?`<select id="pdf-document" aria-label="Quelldokument">${docs.map(id=>`<option value="${h(id)}" ${id===this.documentId?'selected':''}>${h(this.data.byDoc.get(id)?.short_title||id)}</option>`).join('')}</select>`:''}<a class="btn small" id="pdf-original" href="${h((doc.representation||doc.pdf_files)?pdfResourceURL(doc,document.baseURI).href:doc.url)}#page=${this.pageNo}" target="_blank" rel="noopener">${h(pdfRepresentationLabel(doc))}</a></div>
     <p class="pdf-representation-note" ${pdfRepresentationNote(doc)?'':'hidden'}>${h(pdfRepresentationNote(doc))}</p>
@@ -64,6 +154,7 @@ export class SourceViewer {
    const b=e.target.closest('[data-pdf]');if(b){const a=b.dataset.pdf;
     if(a==='close'){if(this.options.onClose)this.options.onClose();else this.close();}
     if(a==='wide')this.toggleWide();if(a==='zoom-in')this.changeZoom(Math.min(2.5,this.zoom+.2));if(a==='zoom-out')this.changeZoom(Math.max(.5,this.zoom-.2));if(a==='fit')this.changeZoom(1);
+    if(a==='atlas')void this.showAtlas();
     if(a==='guide-jump'){const target=this.selectedTargetRegions()[Number(b.dataset.targetIndex)];if(target){this.targetNavigation++;const index=this.selectedIds.indexOf(target.annotation.id);if(index>=0)this.targetIndex=index;this.goAnnotation(target.annotation,target.boxes[0]);}}
     if(a==='target'){this.targetNavigation++;this.gotoSelected();}if(a==='next-target')this.nextTarget();if(a==='json')this.onOpenJson?.(this.detail);
    }
@@ -82,6 +173,7 @@ export class SourceViewer {
   const request=this.targetNavigation;
   let loaded=Boolean(this.pdfDocument&&this.documentId===id);
   if(!loaded){
+   this.closeAtlas();
    if(this.loadingDocument?.id!==id||this.loadingDocument.generation!==this.generation){
     const gen=++this.generation;this.cancelRenders();this.cancelPulses();this.observer?.disconnect();this.pdfDocument=null;this.highlightGroups=[];this.pageHighlights=new Map();this.pageHolders=null;this.clearTargetGuides();this.host.querySelector('.pdf-popover')?.remove();
     this.host.querySelector('.pdf-pages').innerHTML='<div class="empty">PDF wird geladen …</div>';
@@ -411,7 +503,7 @@ export class SourceViewer {
   const kindLabels={title:'Titel',code:'Maßnahmencode',summary:'Kurzbeschreibung',payment:'Prämie',requirement:'Auflage',source_context:'Quellenkontext',fact:'Einzelangabe',structured_fact:'Einzelangabe',rule:'Logische Regel',structured_rule:'Logische Regel',classification:'Klassifikation',relation:'Beziehung',document:'Dokument'};
   const pop=document.createElement('div');pop.className='pdf-popover';
   pop.innerHTML=`<button class="close-pop" aria-label="Fundstellendetails schließen">${icon('x')}</button><h3>Fundstelle auf Seite ${annotations[0].page}</h3>
-   ${annotations.length>1?`<p class="inline-note">${annotations.length} Angaben teilen dieses Rechteck. Alle zugehörigen Belege und Detailzuordnungen sind hier erreichbar.</p>`:''}
+   ${annotations.length>1?`<p class="inline-note">${annotations.length} Angaben gehören zu diesem Bereich. Alle zugehörigen Belege und Detailzuordnungen sind hier erreichbar.</p>`:''}
    ${[...quotes].map(([quote,as])=>`<div class="annotation-quote" data-source-annotation-ids="${h(as.map(a=>a.id).join(' '))}">${as.some(a=>this.selectedIds.includes(a.id))?'<span class="tag note">Ausgewählte Angabe</span>':''}<p>${h(quote)}</p></div>`).join('')}
    <div class="annotation-owner-list">${measureIds.map(measureId=>{
     const m=this.data.byId.get(measureId),category=m?relationCategory(this.data,this.measureId,m.id):'other';
@@ -447,9 +539,10 @@ export class SourceViewer {
   const measure=this.data.byId.get(id),label=this.host.querySelector('.pdf-head small'),selected=this.host.querySelector('.pdf-selected');
   if(label)label.textContent=measure?`${measure.code||''} · ${measure.title}`:'';if(selected)selected.hidden=true;
   this.host.querySelector('.pdf-popover')?.remove();this.refreshHighlights();
+  this.atlas?.setSelection?.(id,[]);
  }
  scheduleReflow(){clearTimeout(this.resizeTimer);this.resizeTimer=setTimeout(()=>{if(!this.opened||!this.pdfDocument||(this.embedded&&this.scroll.clientWidth===0)||this.lastRenderWidth!=null&&Math.abs(this.scroll.clientWidth-this.lastRenderWidth)<=2)return;const anchor=this.captureView();this.generation++;this.buildPages();if(anchor)this.restoreView(anchor);else this.goPage(this.pageNo);},100);}
 
- close(){const dashboard=document.getElementById('app'),scrollTop=this.wide?this.dashboardScroll||0:dashboard.scrollTop;this.opened=false;this.targetNavigation++;this.generation++;this.observer?.disconnect();this.resizeObserver?.disconnect();clearTimeout(this.resizeTimer);this.cancelRenders();this.cancelPulses();this.clearTargetGuides();this.targetOverlay=null;this.loadingDocument=null;this.pdfDocument=null;this.highlightGroups=[];this.pageHighlights=new Map();this.pageHolders=null;this.nearPages=null;this.host.innerHTML='';if(!this.embedded){document.body.classList.remove('source-open','source-wide','resizing-panes');window.scrollTo(0,scrollTop);this.returnFocus?.focus?.({preventScroll:true});}}
+ close(){const dashboard=document.getElementById('app'),scrollTop=this.wide?this.dashboardScroll||0:dashboard.scrollTop;this.closeAtlas();this.opened=false;this.targetNavigation++;this.generation++;this.observer?.disconnect();this.resizeObserver?.disconnect();clearTimeout(this.resizeTimer);this.cancelRenders();this.cancelPulses();this.clearTargetGuides();this.targetOverlay=null;this.loadingDocument=null;this.pdfDocument=null;this.highlightGroups=[];this.pageHighlights=new Map();this.pageHolders=null;this.nearPages=null;this.host.innerHTML='';if(!this.embedded){document.body.classList.remove('source-open','source-wide','resizing-panes');window.scrollTo(0,scrollTop);this.returnFocus?.focus?.({preventScroll:true});}}
 
 }

@@ -84,6 +84,7 @@ export class SourceWorkspace {
   if(signature===this.layoutSignature)return;
   this.layoutSignature=signature;
   this.pdfSlot.hidden=!this.pdfVisible;this.jsonSlot.hidden=!this.jsonVisible;
+  this.pdf?.setVisible?.(this.pdfVisible);
   this.splitter.hidden=!(this.pdfVisible&&this.jsonVisible);
   const layout=this.pdfVisible?(this.jsonVisible?'both':'pdf'):(this.jsonVisible?'json':'empty');this.stages.dataset.layout=layout;
   this.host.querySelector('.source-empty-all').hidden=layout!=='empty';

@@ -1,0 +1,544 @@
+.pdf-atlas {
+  --atlas-ink: #e6eff6;
+  --atlas-muted: #a0b3c3;
+  --atlas-border: #334759;
+  color-scheme: dark;
+  box-sizing: border-box;
+  position: fixed;
+  inset: 14px;
+  width: calc(100vw - 28px);
+  height: calc(100dvh - 28px);
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--atlas-border);
+  border-radius: 16px;
+  background: #142330;
+  color: var(--atlas-ink);
+  box-shadow: 0 25px 100px #0008;
+  font: 13px/1.4 system-ui, sans-serif;
+}
+
+.pdf-atlas[open] {
+  display: grid;
+  grid-template-rows: auto minmax(120px, 1fr) auto auto auto;
+}
+
+.pdf-atlas::backdrop {
+  background: #07111bd9;
+}
+.pdf-atlas *, .pdf-atlas *::before, .pdf-atlas *::after {
+  box-sizing: border-box;
+}
+.pdf-atlas [hidden] {
+  display: none !important;
+}
+
+.pdf-atlas button {
+  appearance: none;
+  padding: 7px 10px;
+  border: 1px solid var(--atlas-border);
+  border-radius: 7px;
+  background: #1b2f40;
+  color: var(--atlas-ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.pdf-atlas button:hover:not(:disabled) {
+  background: #284459;
+  border-color: #7594ad;
+}
+.pdf-atlas button:focus-visible {
+  outline: 2px solid #8ae4de;
+  outline-offset: 3px;
+}
+.pdf-atlas button:disabled {
+  opacity: .35;
+  cursor: default;
+}
+.pdf-atlas button[aria-pressed="true"] {
+  background: #174b51;
+  border-color: #55c8c4;
+  color: #d7fffc;
+}
+
+.pdf-atlas-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--atlas-border);
+}
+.pdf-atlas-heading {
+  min-width: 0;
+}
+.pdf-atlas-eyebrow {
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: .14em;
+  color: #7fc9c7;
+}
+.pdf-atlas-heading h2 {
+  margin: 2px 0;
+  color: var(--atlas-ink);
+  font-size: 21px;
+  line-height: 1.2;
+  font-weight: 650;
+}
+.pdf-atlas-document {
+  margin: 4px 0 0;
+  max-width: 50vw;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--atlas-muted);
+  font-size: 11px;
+}
+.pdf-atlas-tools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pdf-atlas-search {
+  position: relative;
+}
+.pdf-atlas-search input {
+  width: 170px;
+  border: 1px solid var(--atlas-border);
+  border-radius: 7px;
+  padding: 8px 9px;
+  background: #102130;
+  color: var(--atlas-ink);
+  font: inherit;
+  font-size: 11px;
+}
+.pdf-atlas-search input::placeholder {
+  color: var(--atlas-muted);
+}
+.pdf-atlas-search-results {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 5px);
+  right: 0;
+  width: min(380px, 80vw);
+  max-height: 45vh;
+  overflow: auto;
+  border: 1px solid #60788d;
+  border-radius: 8px;
+  padding: 6px;
+  background: #142330;
+  box-shadow: 0 10px 30px #0008;
+}
+.pdf-atlas-search-results p {
+  margin: 3px 6px 7px;
+  color: var(--atlas-muted);
+  font-size: 10px;
+}
+.pdf-atlas-search-results button {
+  display: block;
+  width: 100%;
+  margin-top: 3px;
+  text-align: left;
+  font-size: 11px;
+}
+.pdf-atlas-segment {
+  display: flex;
+}
+.pdf-atlas-segment button {
+  border-radius: 0;
+}
+.pdf-atlas-segment button:first-child {
+  border-radius: 7px 0 0 7px;
+}
+.pdf-atlas-segment button:last-child {
+  border-radius: 0 7px 7px 0;
+  margin-left: -1px;
+}
+.pdf-atlas button.pdf-atlas-close {
+  font-size: 22px;
+  line-height: 20px;
+  padding: 7px 11px;
+}
+
+.pdf-atlas-stage {
+  position: relative;
+  min-width: 0;
+  min-height: 120px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #101d29;
+}
+.pdf-atlas-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  outline-offset: -3px !important;
+}
+.pdf-atlas-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.pdf-atlas button.pdf-atlas-card {
+  --measure-color: #23c9c2;
+  position: absolute;
+  width: 78px;
+  height: 28px;
+  padding: 3px 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--measure-color);
+  border-left-width: 3px;
+  border-radius: 6px;
+  background: #172b3df5;
+  color: #e9f3fa;
+  font-size: 12px;
+  line-height: 1.2;
+  text-align: left;
+  white-space: nowrap;
+  pointer-events: auto;
+  transform-origin: center;
+  box-shadow: 0 4px 12px #0005;
+}
+
+.pdf-atlas-card strong {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pdf-atlas .has-titles .pdf-atlas-card {
+  width: 190px;
+  height: 44px;
+  display: block;
+  padding: 5px 9px;
+}
+.pdf-atlas .has-titles .pdf-atlas-card strong {
+  display: block;
+  font-size: 11px;
+  color: var(--measure-color);
+}
+.pdf-atlas-card span {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  margin-top: 3px;
+  font-size: 11px;
+}
+.pdf-atlas button.pdf-atlas-card.is-active {
+  background: #254255;
+  outline: 1px solid var(--measure-color);
+  z-index: 2;
+}
+.pdf-atlas button.pdf-atlas-card.is-pinned::after {
+  content: '';
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--measure-color);
+}
+.pdf-atlas-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #101d29e8;
+  color: var(--atlas-muted);
+  z-index: 4;
+}
+.pdf-atlas-zoom {
+  display: grid;
+  position: absolute;
+  right: 12px;
+  bottom: 30px;
+  gap: 4px;
+}
+.pdf-atlas-zoom button {
+  width: 31px;
+  height: 31px;
+  padding: 0;
+  font-size: 20px;
+  background: #1b2f40db;
+}
+.pdf-atlas-navigation {
+  position: absolute;
+  bottom: 4px;
+  left: 12px;
+  margin: 0;
+  pointer-events: none;
+  color: #8197aa;
+  font-size: 10px;
+}
+
+.pdf-atlas-detail {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 64px;
+  padding: 10px 20px;
+  border-top: 1px solid var(--atlas-border);
+  background: #192b3a;
+}
+.pdf-atlas-detail-swatch {
+  width: 4px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 4px;
+  background: var(--measure-color);
+}
+.pdf-atlas-detail-text {
+  flex: 1;
+  min-width: 80px;
+}
+.pdf-atlas-detail-text strong {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+.pdf-atlas-detail-text span {
+  display: block;
+  margin-top: 3px;
+  color: var(--atlas-muted);
+  font-size: 11px;
+}
+.pdf-atlas-detail button {
+  flex-shrink: 0;
+  font-size: 11px;
+}
+.pdf-atlas-feedback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  padding: 9px 20px;
+  font-size: 10px;
+  color: var(--atlas-muted);
+}
+.pdf-atlas-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.pdf-atlas-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.pdf-atlas-legend i {
+  display: inline-block;
+  width: 14px;
+  height: 8px;
+  border-radius: 3px;
+}
+.pdf-atlas-key-direct {
+  background: #23c9c2;
+}
+.pdf-atlas-key-shared {
+  background: #b2a3d7;
+  opacity: .7;
+}
+.pdf-atlas-key-unassigned {
+  background: #e9b85f;
+}
+.pdf-atlas-status {
+  margin-left: auto;
+}
+.pdf-atlas-feedback button {
+  font-size: 10px;
+  padding: 3px 6px;
+}
+.pdf-atlas-link-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pdf-atlas-footer {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-height: 76px;
+  padding: 8px 16px 11px;
+  border-top: 1px solid var(--atlas-border);
+}
+.pdf-atlas-pagination {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.pdf-atlas-pagination button {
+  padding: 5px;
+  min-width: 25px;
+  height: 31px;
+  font-size: 17px;
+  line-height: 17px;
+}
+.pdf-atlas-page-count {
+  padding: 0 6px;
+  font-size: 11px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.pdf-atlas-grids {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  padding: 3px 2px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.pdf-atlas button.pdf-atlas-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+  gap: 4px;
+  min-width: 54px;
+  padding: 5px 7px;
+  font-size: 9px;
+}
+.pdf-atlas-grid-mini {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), 1fr);
+  grid-template-rows: repeat(var(--rows), 1fr);
+  gap: 1px;
+  width: clamp(33px, calc(var(--columns) * 3px), 68px);
+  height: 26px;
+  align-content: center;
+}
+.pdf-atlas-grid-mini i {
+  display: block;
+  background: #a3becf;
+  min-width: 1px;
+  min-height: 1px;
+  max-height: 6px;
+  align-self: center;
+}
+.pdf-atlas-grid[aria-pressed="true"] .pdf-atlas-grid-mini i {
+  background: #6de2d7;
+}
+.pdf-atlas-grid-mini i.is-empty {
+  opacity: .2;
+  background: transparent !important;
+  border: 1px dashed #c4d6e1;
+}
+.pdf-atlas-error {
+  padding: 10px 14px;
+  color: #8f2e1f;
+  background: #fff0e9;
+  border: 1px solid #eac5b9;
+  border-radius: 7px;
+}
+
+@media (max-width: 900px) {
+  .pdf-atlas {
+    inset: 5px;
+    width: calc(100vw - 10px);
+    height: calc(100dvh - 10px);
+    border-radius: 10px;
+  }
+  .pdf-atlas-head {
+    padding: 10px 12px;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .pdf-atlas-heading h2 {
+    font-size: 17px;
+  }
+  .pdf-atlas-document {
+    max-width: 34vw;
+  }
+  .pdf-atlas-tools {
+    max-width: 60%;
+    gap: 5px;
+  }
+  .pdf-atlas-tools button {
+    padding: 5px 7px;
+    font-size: 11px;
+  }
+  .pdf-atlas-search input {
+    padding: 6px 7px;
+    width: 148px;
+  }
+  .pdf-atlas-detail {
+    flex-wrap: wrap;
+    padding: 8px 12px;
+  }
+  .pdf-atlas-detail-text {
+    flex-basis: calc(100% - 24px);
+  }
+  .pdf-atlas-detail button {
+    padding: 4px 7px;
+  }
+  .pdf-atlas-feedback {
+    padding: 7px 12px;
+  }
+  .pdf-atlas-footer {
+    gap: 9px;
+    padding: 7px 10px;
+  }
+  .pdf-atlas-pagination {
+    gap: 2px;
+  }
+  .pdf-atlas-pagination button {
+    min-width: 21px;
+  }
+  .pdf-atlas-page-count {
+    padding: 0 3px;
+    font-size: 10px;
+  }
+  .pdf-atlas-navigation {
+    font-size: 9px;
+    max-width: calc(100% - 45px);
+  }
+}
+
+@media (max-width: 560px) {
+  .pdf-atlas-head {
+    display: block;
+  }
+  .pdf-atlas-tools {
+    justify-content: flex-start;
+    max-width: none;
+    margin-top: 8px;
+  }
+  .pdf-atlas-document {
+    max-width: 85vw;
+  }
+  .pdf-atlas-eyebrow {
+    font-size: 8px;
+  }
+  .pdf-atlas-footer {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .pdf-atlas-pagination {
+    justify-content: center;
+  }
+  .pdf-atlas-legend {
+    gap: 6px;
+    font-size: 9px;
+  }
+  .pdf-atlas-detail-text strong {
+    font-size: 11px;
+  }
+  .pdf-atlas-detail-text span {
+    font-size: 10px;
+  }
+}
