@@ -1,6 +1,8 @@
 import {
   choosePageGrid, documentMeasureNodes, gridOptions, layoutPageGrid,
-  layoutPerimeter, pageHighlightRectangles, pageWindow, viewIndexForPage,
+  layoutPageAnchors, layoutPerimeter, measuresForPages, pageHighlightRectangles,
+  pageWindow, PDF_GRID_LIMITS, regionMatchesAssignment, validateCustomGrid,
+  viewIndexForPage,
 } from './pdf-atlas-model.js';
 import {mergeHighlightRegions} from './pdf-highlight-regions.js';
 import {paintHighlightRegions} from './pdf-region-painter.js';
@@ -46,7 +48,7 @@ function element(tag, className, text) {
 export function connectionsPerPage(links) {
   const groups = new Map();
   for (const link of links) {
-    const key = `${link.pageNumber}:${link.kind}`;
+    const key = JSON.stringify([link.measureId, link.pageNumber, link.kind]);
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(link);
   }
@@ -89,6 +91,14 @@ export class PdfAtlas {
     this.cards = new Map();
     this.titleLabels = false;
     this.connectionMode = 'page';
+    this.assignmentMode = 'direct';
+    this.onlyVisibleMeasures = true;
+    this.showAllDirect = false;
+    this.layoutMode = 'perimeter';
+    this.customGrid = null;
+    this.layoutNodes = [];
+    this.currentLinks = [];
+    this.currentConnections = [];
     this.hoveredMeasure = null;
     this.pinnedMeasure = null;
   }
@@ -155,6 +165,34 @@ export class PdfAtlas {
           <button type="button" data-action="close" class="pdf-atlas-close" aria-label="3D-Übersicht schließen">×</button>
         </div>
       </header>
+      <section class="pdf-atlas-options" aria-label="Anordnung und Zuordnungsfilter">
+        <div class="pdf-atlas-option">
+          <span>Anordnung</span>
+          <div class="pdf-atlas-segment" role="group" aria-label="Räumliche Anordnung">
+            <button type="button" data-action="layout-perimeter" aria-pressed="true">B · Am Rand</button>
+            <button type="button" data-action="layout-pages" aria-pressed="false">C · Bei den Seiten</button>
+          </div>
+        </div>
+        <div class="pdf-atlas-option">
+          <span>Maßnahmen</span>
+          <div class="pdf-atlas-segment" role="group" aria-label="Angezeigte Maßnahmen">
+            <button type="button" data-action="measures-visible" aria-pressed="true">Auf diesen Seiten</button>
+            <button type="button" data-action="measures-all" aria-pressed="false">Im ganzen Dokument</button>
+          </div>
+        </div>
+        <div class="pdf-atlas-option">
+          <span>Zuordnungen</span>
+          <div class="pdf-atlas-segment" role="group" aria-label="Art der Zuordnung">
+            <button type="button" data-action="assignment-direct" aria-pressed="true">Direkt</button>
+            <button type="button" data-action="assignment-shared" aria-pressed="false">Gemeinsam</button>
+            <button type="button" data-action="assignment-global" aria-pressed="false">Für alle</button>
+            <button type="button" data-action="assignment-all" aria-pressed="false">Alle Zuordnungen</button>
+          </div>
+        </div>
+        <button type="button" class="pdf-atlas-all-direct" data-action="all-direct" aria-pressed="false"
+          title="Direkte Verbindungen aller angezeigten Maßnahmen, mit Bewegung von der Maßnahme zum Text">Alle Direktverbindungen</button>
+        <p class="pdf-atlas-assignment-note" role="status" hidden></p>
+      </section>
       <section class="pdf-atlas-stage" aria-label="PDF und Maßnahmen">
         <div class="pdf-atlas-labels"></div>
         <div class="pdf-atlas-loading" role="status">Seitengrößen werden geladen …</div>
@@ -176,7 +214,7 @@ export class PdfAtlas {
         <div class="pdf-atlas-legend" aria-label="Markierungen">
           <span><i class="pdf-atlas-key-direct"></i>Maßnahmenspezifisch</span>
           <span><i class="pdf-atlas-key-shared"></i>Gemeinsam</span>
-          <span><i class="pdf-atlas-key-unassigned"></i>Noch ohne Zuordnung</span>
+          <span><i class="pdf-atlas-key-global"></i>Für alle</span>
         </div>
         <div class="pdf-atlas-link-controls">
           <span>Verbindungen</span>
@@ -196,7 +234,16 @@ export class PdfAtlas {
           <button type="button" data-action="next" aria-label="Nächste Ansicht">›</button>
           <button type="button" data-action="last" aria-label="Letzte Ansicht">›|</button>
         </nav>
+        <form class="pdf-atlas-custom-grid" aria-label="Eigenes Seitenraster">
+          <label>Spalten<input name="columns" type="number" inputmode="numeric" min="1" max="${PDF_GRID_LIMITS.axis}" step="1" required value="1"></label>
+          <span class="pdf-atlas-grid-times" aria-hidden="true">×</span>
+          <label>Zeilen<input name="rows" type="number" inputmode="numeric" min="1" max="${PDF_GRID_LIMITS.axis}" step="1" required value="1"></label>
+          <button type="submit">Übernehmen</button>
+          <button type="button" data-action="grid-auto" title="Automatisch optimiertes Gesamtraster">Auto</button>
+          <span class="pdf-atlas-grid-state"></span>
+        </form>
         <div class="pdf-atlas-grids" role="group" aria-label="Seitenraster"></div>
+        <p class="pdf-atlas-grid-error" role="alert" hidden></p>
       </footer>`;
     this.viewport = this.dialog.querySelector('.pdf-atlas-stage');
     this.labelLayer = this.dialog.querySelector('.pdf-atlas-labels');
@@ -205,30 +252,43 @@ export class PdfAtlas {
     this.status = this.dialog.querySelector('.pdf-atlas-status');
     this.search = this.dialog.querySelector('.pdf-atlas-search input');
     this.searchResults = this.dialog.querySelector('.pdf-atlas-search-results');
+    this.gridForm = this.dialog.querySelector('.pdf-atlas-custom-grid');
+    this.columnsInput = this.gridForm.querySelector('[name="columns"]');
+    this.rowsInput = this.gridForm.querySelector('[name="rows"]');
+    this.gridError = this.dialog.querySelector('.pdf-atlas-grid-error');
     const documentInfo = this.catalogue.byDoc.get(this.documentId);
     this.dialog.querySelector('.pdf-atlas-document').textContent =
       `${documentInfo?.short_title || documentInfo?.title || this.documentId} · ${this.pdf.numPages} Seiten · ${this.measures.length} Maßnahmen`;
     this.listen(this.dialog, 'cancel', event => { event.preventDefault(); this.close(); });
-    this.listen(this.dialog, 'keydown', event => {
-      if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); this.close(); }
-    });
+    // A focused pagination button can become disabled and leave focus outside
+    // the dialog. Capture Escape before SourceViewer's document-level handler.
+    this.listen(document, 'keydown', event => {
+      if (event.key !== 'Escape' || this.disposed || !this.dialog.open) return;
+      event.preventDefault();
+      event.stopPropagation();
+      if (!this.searchResults.hidden) {
+        this.search.value = '';
+        this.searchResults.hidden = true;
+        this.search.focus({preventScroll: true});
+        return;
+      }
+      this.close();
+    }, {capture: true});
     this.listen(this.dialog, 'click', event => {
       const button = event.target.closest('button[data-action]');
       if (button) this.action(button.dataset.action);
       const grid = event.target.closest('button[data-grid]');
       if (grid) this.selectGrid(Number(grid.dataset.grid));
     });
+    this.listen(this.gridForm, 'submit', event => {
+      event.preventDefault();
+      this.applyCustomGrid(Number(this.columnsInput.value), Number(this.rowsInput.value));
+    });
     this.listen(this.search, 'input', () => this.searchMeasures());
     this.listen(this.search, 'keydown', event => {
       if (event.key === 'ArrowDown') {
         event.preventDefault();
         this.searchResults.querySelector('button')?.focus();
-      }
-      if (event.key === 'Escape' && !this.searchResults.hidden) {
-        event.preventDefault();
-        event.stopPropagation();
-        this.search.value = '';
-        this.searchResults.hidden = true;
       }
     });
     this.listen(this.searchResults, 'click', event => {
@@ -287,17 +347,18 @@ export class PdfAtlas {
     if (this.disposed || !this.pages?.length) return;
     this.scene.resize();
     const card = this.cardSize();
+    const reservePerimeter = this.layoutMode === 'perimeter';
     const available = {
-      width: Math.max(120, this.viewport.clientWidth - card.width * 2 - 64),
-      height: Math.max(120, this.viewport.clientHeight - card.height * 2 - 74),
+      width: Math.max(120, this.viewport.clientWidth - (reservePerimeter ? card.width * 2 : 0) - 64),
+      height: Math.max(120, this.viewport.clientHeight - (reservePerimeter ? card.height * 2 : 0) - 74),
       gap: PAGE_GAP,
     };
-    const wasOverview = initial || this.gridIndex === this.grids?.length - 1;
+    const wasOverview = initial || (!this.customGrid && this.gridIndex === this.grids?.length - 1);
     const optimum = choosePageGrid(this.pages, available);
     this.grids = gridOptions(optimum);
     this.gridIndex = wasOverview ? this.grids.length - 1 : Math.min(this.gridIndex, this.grids.length - 1);
     this.available = available;
-    const grid = this.grids[this.gridIndex];
+    const grid = this.currentGrid();
     this.viewIndex = viewIndexForPage(anchorPage, grid, this.pages.length);
     this.displayWindow();
   }
@@ -310,7 +371,7 @@ export class PdfAtlas {
     const query = this.search.value.trim().toLocaleLowerCase('de');
     this.searchResults.hidden = !query;
     if (!query) return;
-    const matches = this.measures.filter(measure =>
+    const matches = (this.shownMeasures || this.measures).filter(measure =>
       `${measure.code} ${measure.title} ${measure.id}`.toLocaleLowerCase('de').includes(query));
     const fragment = document.createDocumentFragment();
     fragment.append(element('p', '', matches.length > 30
@@ -326,11 +387,36 @@ export class PdfAtlas {
   }
 
   selectGrid(index) {
-    if (!this.grids?.[index] || index === this.gridIndex) return;
+    if (!this.grids?.[index] || (!this.customGrid && index === this.gridIndex)) return;
     const anchorPage = this.window.start + 1;
+    this.customGrid = null;
     this.gridIndex = index;
     this.viewIndex = viewIndexForPage(anchorPage, this.grids[index], this.pages.length);
     this.displayWindow();
+  }
+
+  currentGrid() {
+    return this.customGrid || this.grids?.[this.gridIndex];
+  }
+
+  /** Commit a manual raster without losing the current place in the document. */
+  applyCustomGrid(columns, rows) {
+    if (!this.pages?.length) return false;
+    let grid;
+    try {
+      grid = validateCustomGrid(columns, rows, this.pages.length);
+    } catch (error) {
+      if (this.gridError) {
+        this.gridError.textContent = error.message;
+        this.gridError.hidden = false;
+      }
+      return false;
+    }
+    const anchorPage = (this.window?.start || 0) + 1;
+    this.customGrid = grid;
+    this.viewIndex = viewIndexForPage(anchorPage, grid, this.pages.length);
+    this.displayWindow();
+    return true;
   }
 
   displayWindow() {
@@ -340,11 +426,17 @@ export class PdfAtlas {
     clearTimeout(this.refineTimer);
     for (const task of this.renderTasks.values()) task.cancel();
     this.renderQueue = [];
-    const grid = this.grids[this.gridIndex];
+    const grid = this.currentGrid();
     this.window = pageWindow(this.pages.length, grid, this.viewIndex);
     this.viewIndex = this.window.index;
     const pages = this.pages.slice(this.window.start, this.window.end);
     this.visiblePages = new Set(pages.map(page => page.number));
+    for (const page of pages) this.regionsForPage(page.number);
+    this.shownMeasures = this.onlyVisibleMeasures
+      ? measuresForPages(this.measures, this.visiblePages, this.regions)
+      : this.measures;
+    this.shownMeasureIds = new Set(this.shownMeasures.map(measure => measure.id));
+    if (!this.shownMeasureIds.has(this.hoveredMeasure)) this.hoveredMeasure = null;
     this.renderErrors.clear();
     for (const [number, texture] of this.textures) {
       if (!this.visiblePages.has(number)) {
@@ -359,7 +451,7 @@ export class PdfAtlas {
     });
     const card = this.cardSize();
     const units = Math.max(this.layout.width / this.available.width, this.layout.height / this.available.height);
-    const perimeter = layoutPerimeter(this.measures, this.layout, {
+    const options = {
       cardWidth: card.width * units,
       cardHeight: card.height * units,
       gap: 12 * units,
@@ -368,12 +460,24 @@ export class PdfAtlas {
         labelHeight: card.height * units,
         gap: 25 * units,
       }),
-    });
-    for (const page of pages) this.regionsForPage(page.number);
+    };
+    const arrangement = this.layoutMode === 'pages'
+      ? layoutPageAnchors(this.shownMeasures, this.layout, this.regions, options)
+      : layoutPerimeter(this.shownMeasures, this.layout, options);
+    if (arrangement.layout) this.layout = arrangement.layout;
+    this.layoutNodes = arrangement.nodes;
+    this.nodeByMeasurePage = new Map();
+    this.nodeByMeasure = new Map();
+    for (const node of this.layoutNodes) {
+      const measureId = node.measureId || node.id;
+      if (node.pageNumber != null) this.nodeByMeasurePage.set(JSON.stringify([measureId, node.pageNumber]), node.id);
+      else this.nodeByMeasure.set(measureId, node.id);
+    }
     this.renderCards();
-    this.scene.setLayout(this.layout, perimeter);
+    this.scene.setLayout(this.layout, arrangement);
     for (const [number, texture] of this.textures) this.scene.setPageTexture(number, texture.canvas);
     this.renderControls();
+    if (this.search?.value.trim()) this.searchMeasures();
     this.updateActiveMeasure();
     this.reflowing = false;
     this.queuePageRenders();
@@ -389,21 +493,30 @@ export class PdfAtlas {
     return regions;
   }
 
+  displayedRegionsForPage(number) {
+    return this.regionsForPage(number).filter(region => regionMatchesAssignment(region, this.assignmentMode));
+  }
+
   renderCards() {
     const fragment = document.createDocumentFragment();
     this.cards.clear();
-    for (const measure of this.measures) {
+    for (const node of this.layoutNodes) {
+      const measure = this.measureById.get(node.measureId || node.id);
+      if (!measure) continue;
       const card = element('button', 'pdf-atlas-card');
       card.type = 'button';
       card.dataset.measure = measure.id;
+      card.dataset.node = node.id;
+      if (node.pageNumber != null) card.dataset.page = node.pageNumber;
       card.style.setProperty('--measure-color', measure.color);
-      card.setAttribute('aria-label', `${measure.code}: ${measure.title}`);
+      const pageLabel = node.pageNumber == null ? '' : ` · Seite ${node.pageNumber}`;
+      card.setAttribute('aria-label', `${measure.code}: ${measure.title}${pageLabel}`);
       card.setAttribute('aria-pressed', 'false');
-      card.title = `${measure.code} · ${measure.title}`;
+      card.title = `${measure.code} · ${measure.title}${pageLabel}`;
       card.append(element('strong', '', measure.code));
       if (this.titleLabels) card.append(element('span', '', measure.title));
       fragment.append(card);
-      this.cards.set(measure.id, card);
+      this.cards.set(node.id, card);
     }
     this.labelLayer.classList.toggle('has-titles', this.titleLabels);
     this.labelLayer.replaceChildren(fragment);
@@ -434,22 +547,89 @@ export class PdfAtlas {
       const button = element('button', 'pdf-atlas-grid');
       button.type = 'button';
       button.dataset.grid = index;
-      button.setAttribute('aria-pressed', String(index === this.gridIndex));
+      button.setAttribute('aria-pressed', String(!this.customGrid && index === this.gridIndex));
       const view = pageWindow(this.pages.length, grid, viewIndexForPage(start + 1, grid, this.pages.length));
       const label = `${grid.columns} × ${grid.rows}`;
       button.setAttribute('aria-label', `${label}, höchstens ${grid.capacity} Seiten, ${view.count} Ansichten`);
       button.title = `${label} · ${view.count} Ansichten · ${view.empty} freie Positionen in der zugehörigen Ansicht`;
-      const miniature = element('span', 'pdf-atlas-grid-mini');
-      miniature.setAttribute('aria-hidden', 'true');
-      miniature.style.setProperty('--columns', grid.columns);
-      miniature.style.setProperty('--rows', grid.rows);
-      for (let cell = 0; cell < grid.capacity; cell++) {
-        miniature.append(element('i', cell >= view.end - view.start ? 'is-empty' : ''));
-      }
+      const miniature = this.gridMiniature(grid, view, !this.customGrid && index === this.gridIndex);
       button.append(miniature, element('span', '', label));
       fragment.append(button);
     });
+    if (this.customGrid) {
+      const preview = element('span', 'pdf-atlas-grid pdf-atlas-custom-preview');
+      preview.setAttribute('aria-label', `Eigenes Raster: ${this.customGrid.columns} Spalten, ${this.customGrid.rows} Zeilen`);
+      preview.append(this.gridMiniature(this.customGrid, this.window, true),
+        element('span', '', `${this.customGrid.columns} × ${this.customGrid.rows}`));
+      fragment.prepend(preview);
+    }
     this.dialog.querySelector('.pdf-atlas-grids').replaceChildren(fragment);
+    const current = this.currentGrid();
+    this.columnsInput.value = current.columns;
+    this.rowsInput.value = current.rows;
+    this.gridForm.classList.toggle('is-custom', Boolean(this.customGrid));
+    this.dialog.querySelector('.pdf-atlas-grid-state').textContent = this.customGrid ? 'Eigenes Raster aktiv' : 'Rastervorgabe';
+    this.gridError.hidden = true;
+    this.updateFilterControls();
+  }
+
+  /** Large custom grids use a raster preview, keeping the DOM bounded. */
+  gridMiniature(grid, view, active) {
+    const large = grid.capacity > 512 || grid.columns > 24 || grid.rows > 12;
+    const miniature = element(large ? 'canvas' : 'span', 'pdf-atlas-grid-mini');
+    miniature.setAttribute('aria-hidden', 'true');
+    miniature.style.setProperty('--columns', grid.columns);
+    miniature.style.setProperty('--rows', grid.rows);
+    const used = view.end - view.start;
+    if (!large) {
+      for (let cell = 0; cell < grid.capacity; cell++) {
+        miniature.append(element('i', cell >= used ? 'is-empty' : ''));
+      }
+      return miniature;
+    }
+    miniature.classList.add('is-raster');
+    miniature.width = grid.columns * 3;
+    miniature.height = grid.rows * 3;
+    const context = miniature.getContext('2d');
+    context.fillStyle = active ? '#6de2d7' : '#a3becf';
+    context.strokeStyle = '#c4d6e1';
+    for (let cell = 0; cell < grid.capacity; cell++) {
+      const x = cell % grid.columns * 3;
+      const y = Math.floor(cell / grid.columns) * 3;
+      context.globalAlpha = cell < used ? 1 : 0.2;
+      if (cell < used) context.fillRect(x, y, 2, 2);
+      else context.strokeRect(x + 0.5, y + 0.5, 1, 1);
+    }
+    return miniature;
+  }
+
+  updateFilterControls() {
+    const groups = [
+      ['layout-', ['perimeter', 'pages'], this.layoutMode],
+      ['measures-', ['visible', 'all'], this.onlyVisibleMeasures ? 'visible' : 'all'],
+      ['assignment-', ['direct', 'shared', 'global', 'all'], this.assignmentMode],
+    ];
+    for (const [prefix, values, selected] of groups) {
+      for (const value of values) {
+        this.dialog.querySelector(`[data-action="${prefix}${value}"]`)
+          .setAttribute('aria-pressed', String(value === selected));
+      }
+    }
+    const allDirect = this.dialog.querySelector('[data-action="all-direct"]');
+    allDirect.disabled = this.assignmentMode !== 'direct';
+    allDirect.setAttribute('aria-pressed', String(this.showAllDirect));
+    allDirect.title = this.assignmentMode === 'direct'
+      ? 'Direkte Verbindungen aller angezeigten Maßnahmen, mit Bewegung von der Maßnahme zum Text'
+      : 'Alle Direktverbindungen sind im Zuordnungsfilter „Direkt“ verfügbar.';
+    const note = this.dialog.querySelector('.pdf-atlas-assignment-note');
+    const noGlobal = this.assignmentMode === 'global' && this.visiblePages
+      && ![...this.visiblePages].some(number => this.displayedRegionsForPage(number).length);
+    note.hidden = !noGlobal;
+    note.textContent = noGlobal
+      ? 'Auf diesen Seiten sind keine ausdrücklich für alle Maßnahmen gültigen Zuordnungen hinterlegt.' : '';
+    const currentCount = this.shownMeasures?.length ?? this.measures.length;
+    this.dialog.querySelector('[aria-label="Angezeigte Maßnahmen"]').title =
+      `${currentCount} von ${this.measures.length} Maßnahmen angezeigt. Der Seitenfilter berücksichtigt alle Zuordnungsarten.`;
   }
 
   hoverCard(target) {
@@ -460,43 +640,107 @@ export class PdfAtlas {
   }
 
   activeMeasure() {
-    return this.measureById?.get(this.hoveredMeasure || this.pinnedMeasure) || null;
+    const id = this.hoveredMeasure || this.pinnedMeasure;
+    if (this.shownMeasureIds && !this.shownMeasureIds.has(id)) return null;
+    return this.measureById?.get(id) || null;
   }
 
-  updateActiveMeasure() {
-    if (this.disposed) return;
-    const measure = this.activeMeasure();
+  linksForMeasures(measures) {
+    const wanted = new Map(measures.map(measure => [measure.id, measure]));
     const links = [];
-    if (measure && this.window) {
+    if (wanted.size && this.window) {
       for (let page = this.window.start + 1; page <= this.window.end; page++) {
-        for (const region of this.regionsForPage(page)) {
-          if (region.measureIds.includes(measure.id)) {
-            links.push({measureId: measure.id, pageNumber: page, anchor: region.anchor,
+        for (const region of this.displayedRegionsForPage(page)) {
+          for (const measureId of region.measureIds) {
+            const measure = wanted.get(measureId);
+            if (!measure) continue;
+            const nodeId = this.nodeByMeasurePage?.get(JSON.stringify([measureId, page]))
+              || this.nodeByMeasure?.get(measureId);
+            links.push({nodeId, measureId, pageNumber: page, anchor: region.anchor,
               kind: region.kind, color: measure.color,
               weight: region.boxes.reduce((sum, box) => sum + (box[2] - box[0]) * (box[3] - box[1]), 0)});
           }
         }
       }
     }
-    const connections = this.connectionMode === 'page' ? connectionsPerPage(links) : links;
-    this.scene?.setActiveMeasure(measure?.id);
-    this.scene?.setConnections(connections);
-    for (const [id, card] of this.cards) {
+    return links;
+  }
+
+  updateActiveMeasure() {
+    if (this.disposed) return;
+    const measure = this.activeMeasure();
+    const allDirect = this.showAllDirect && this.assignmentMode === 'direct';
+    const signature = JSON.stringify([this.epoch, this.assignmentMode, this.connectionMode,
+      allDirect ? 'all-direct' : measure?.id || null]);
+    // Hover still updates card emphasis and detail text in the all-measures
+    // view, but does not rebuild the unchanged set of animated connections.
+    if (signature !== this.connectionSignature) {
+      this.currentLinks = this.linksForMeasures(allDirect
+        ? this.shownMeasures || this.measures
+        : measure ? [measure] : []);
+      this.currentConnections = this.connectionMode === 'page'
+        ? connectionsPerPage(this.currentLinks) : this.currentLinks;
+      this.scene?.setConnections(this.currentConnections, {animateFlow: allDirect});
+      this.connectionSignature = signature;
+    }
+    this.scene?.setActiveMeasure(allDirect ? null : measure?.id);
+    for (const card of this.cards.values()) {
+      const id = card.dataset.measure;
       card.classList.toggle('is-active', id === measure?.id);
       card.classList.toggle('is-pinned', id === this.pinnedMeasure);
       card.setAttribute('aria-pressed', String(id === this.pinnedMeasure));
     }
     const title = this.detail.querySelector('strong');
     const description = this.detail.querySelector('.pdf-atlas-detail-text span');
-    title.textContent = measure ? `${measure.code} · ${measure.title}` : 'Maßnahme berühren oder auswählen';
+    title.textContent = measure ? `${measure.code} · ${measure.title}`
+      : allDirect ? 'Direkte Zuordnungen aller angezeigten Maßnahmen' : 'Maßnahme berühren oder auswählen';
     const remaining = measure?.pageNumbers.filter(number => !this.visiblePages?.has(number)).length || 0;
-    description.textContent = measure
-      ? `${links.length} Bereiche · ${connections.length} Verbindungen in dieser Ansicht${remaining ? ` · Fundstellen auf ${remaining} weiteren Seiten` : ''}${this.pinnedMeasure === measure.id ? ' · Auswahl angeheftet' : ''}`
-      : 'Der vollständige Titel erscheint hier. Ein Klick heftet die Auswahl an; die Seiten behalten ihre ursprüngliche Reihenfolge.';
+    if (allDirect) {
+      const connectedMeasures = new Set(this.currentLinks.map(link => link.measureId)).size;
+      description.textContent = `${connectedMeasures} Maßnahmen · ${this.currentLinks.length} direkte Bereiche · ${this.currentConnections.length} Verbindungen · Flussrichtung: Maßnahme → Text`;
+    } else if (measure) {
+      description.textContent = `${this.currentLinks.length} Bereiche · ${this.currentConnections.length} Verbindungen in dieser Ansicht${remaining ? ` · Fundstellen auf ${remaining} weiteren Seiten` : ''}${this.pinnedMeasure === measure.id ? ' · Auswahl angeheftet' : ''}`;
+    } else if (this.pinnedMeasure && this.shownMeasureIds && !this.shownMeasureIds.has(this.pinnedMeasure)) {
+      description.textContent = 'Die angeheftete Maßnahme hat auf diesen Seiten keine markierten Fundstellen. Ihre Auswahl bleibt für die Rückkehr erhalten.';
+    } else {
+      description.textContent = 'Der vollständige Titel erscheint hier. Ein Klick heftet die Auswahl an; die Seiten behalten ihre ursprüngliche Reihenfolge.';
+    }
     this.detail.style.setProperty('--measure-color', measure?.color || '#60788d');
-    for (const name of ['focus-measure', 'read', 'open-measure', 'unpin']) {
+    for (const name of ['focus-measure', 'open-measure']) {
       this.detail.querySelector(`[data-action="${name}"]`).disabled = !measure;
     }
+    this.detail.querySelector('[data-action="read"]').disabled = !this.readableRegion(measure?.id);
+    this.detail.querySelector('[data-action="unpin"]').disabled = !this.pinnedMeasure && !this.hoveredMeasure;
+  }
+
+  /** A source jump follows the same page window and assignment filter as the view. */
+  readableRegion(measureId) {
+    if (!measureId || !this.window) return null;
+    for (let page = this.window.start + 1; page <= this.window.end; page++) {
+      const region = this.displayedRegionsForPage(page)
+        .find(candidate => candidate.measureIds.includes(measureId));
+      if (!region) continue;
+      const box = region.boxes.find(candidate => contains(candidate, region.anchor));
+      return {page, annotationIds: region.annotationIds.slice(), box: box?.slice()};
+    }
+    return null;
+  }
+
+  /** Only an assignment change invalidates painted page textures; hover does not. */
+  changeAssignmentMode(mode) {
+    if (!['direct', 'shared', 'global', 'all'].includes(mode) || mode === this.assignmentMode) return;
+    this.assignmentMode = mode;
+    if (mode !== 'direct') this.showAllDirect = false;
+    this.epoch++;
+    this.renderQueue = [];
+    for (const task of this.renderTasks.values()) task.cancel();
+    this.scene?.clearPageTextures?.();
+    for (const texture of this.textures.values()) texture.canvas.width = texture.canvas.height = 0;
+    this.textures.clear();
+    this.renderErrors.clear();
+    this.updateFilterControls();
+    this.updateActiveMeasure();
+    this.queuePageRenders();
   }
 
   /** Keep the selection aligned when SourceViewer changes measure context. */
@@ -508,7 +752,7 @@ export class PdfAtlas {
   }
 
   openRegion({pageNumber, point}) {
-    const regions = this.regionsForPage(pageNumber);
+    const regions = this.displayedRegionsForPage(pageNumber);
     let hits = regions.filter(region => region.boxes.some(box => contains(box, point)));
     if (!hits.length) hits = regions.filter(region => region.bridges.some(box => contains(box, point)));
     if (!hits.length) {
@@ -532,6 +776,34 @@ export class PdfAtlas {
     if (name === 'fit') return this.scene?.fit();
     if (name === 'zoom-in') return this.scene?.zoom(1.25);
     if (name === 'zoom-out') return this.scene?.zoom(0.8);
+    if (name === 'layout-perimeter' || name === 'layout-pages') {
+      this.layoutMode = name === 'layout-pages' ? 'pages' : 'perimeter';
+      this.updateFilterControls();
+      this.relayout();
+      return;
+    }
+    if (name === 'measures-visible' || name === 'measures-all') {
+      this.onlyVisibleMeasures = name === 'measures-visible';
+      this.updateFilterControls();
+      this.relayout();
+      return;
+    }
+    if (name.startsWith('assignment-')) {
+      this.changeAssignmentMode(name.slice('assignment-'.length));
+      return;
+    }
+    if (name === 'all-direct') {
+      if (this.assignmentMode !== 'direct') return;
+      this.showAllDirect = !this.showAllDirect;
+      this.updateFilterControls();
+      this.updateActiveMeasure();
+      return;
+    }
+    if (name === 'grid-auto') {
+      if (!this.grids?.length) return;
+      this.selectGrid(this.grids.length - 1);
+      return;
+    }
     if (name === 'perspective' || name === 'orthographic') {
       this.scene?.setProjection(name);
       for (const value of ['perspective', 'orthographic']) {
@@ -558,11 +830,9 @@ export class PdfAtlas {
     if (name === 'focus-measure' && measure) return this.scene?.focusMeasure?.(measure.id);
     if (name === 'open-measure' && measure) return this.callbacks.onOpenMeasure?.(measure);
     if (name === 'read' && measure) {
-      const page = measure.pageNumbers.find(number => this.visiblePages?.has(number)) || measure.pageNumbers[0];
-      const annotation = this.annotations.find(row => row.page === page && measure.annotationIds.includes(row.id));
-      return annotation
-        ? this.callbacks.onOpenRegion?.({page, annotationIds: [annotation.id], box: annotation.boxes?.[0]?.slice()})
-        : this.callbacks.onOpenPage?.(page || this.pageNumber);
+      const target = this.readableRegion(measure.id);
+      if (target) this.callbacks.onOpenRegion?.(target);
+      return;
     }
     if (name === 'unpin') {
       this.pinnedMeasure = this.hoveredMeasure = null;
@@ -681,11 +951,11 @@ export class PdfAtlas {
       this.renderTasks.set(request.number, task);
       await task.promise;
       if (this.disposed || request.epoch !== this.epoch) return;
-      paintHighlightRegions(context, this.regionsForPage(request.number), {
+      paintHighlightRegions(context, this.displayedRegionsForPage(request.number), {
         scale: request.scale,
-        opacity: region => region.kind === 'shared' ? 0.18 : 0.22,
+        opacity: region => region.kind === 'global' ? 0.13 : region.kind === 'shared' ? 0.18 : 0.22,
         colorForRegion: region => region.kind === 'shared' ? '#b2a3d7'
-          : region.kind === 'unassigned' ? '#e9b85f'
+          : region.kind === 'global' ? '#98abc0'
             : this.measureById.get(region.measureIds[0])?.color || '#23c9c2',
       });
       this.scene.setPageTexture(request.number, canvas);

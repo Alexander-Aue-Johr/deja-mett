@@ -23,7 +23,7 @@
 
 .pdf-atlas[open] {
   display: grid;
-  grid-template-rows: auto minmax(120px, 1fr) auto auto auto;
+  grid-template-rows: auto auto minmax(120px, 1fr) auto auto auto;
 }
 
 .pdf-atlas::backdrop {
@@ -164,6 +164,37 @@
   font-size: 22px;
   line-height: 20px;
   padding: 7px 11px;
+}
+
+.pdf-atlas-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 9px 20px;
+  border-bottom: 1px solid var(--atlas-border);
+  background: #182a38;
+}
+.pdf-atlas-option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.pdf-atlas-option > span {
+  color: var(--atlas-muted);
+  font-size: 10px;
+}
+.pdf-atlas-options button {
+  padding: 5px 7px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.pdf-atlas-assignment-note {
+  flex-basis: 100%;
+  margin: 0;
+  color: #b7c7d4;
+  font-size: 11px;
 }
 
 .pdf-atlas-stage {
@@ -350,8 +381,8 @@
   background: #b2a3d7;
   opacity: .7;
 }
-.pdf-atlas-key-unassigned {
-  background: #e9b85f;
+.pdf-atlas-key-global {
+  background: #98abc0;
 }
 .pdf-atlas-status {
   margin-left: auto;
@@ -367,12 +398,64 @@
 }
 
 .pdf-atlas-footer {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
   align-items: center;
   gap: 15px;
   min-height: 76px;
   padding: 8px 16px 11px;
   border-top: 1px solid var(--atlas-border);
+}
+.pdf-atlas-custom-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 4px;
+  width: 230px;
+  padding: 5px 7px;
+  border: 1px solid var(--atlas-border);
+  border-radius: 8px;
+}
+.pdf-atlas-custom-grid.is-custom {
+  border-color: #55c8c4;
+  background: #174b512b;
+}
+.pdf-atlas-custom-grid label {
+  display: grid;
+  gap: 3px;
+  color: var(--atlas-muted);
+  font-size: 9px;
+}
+.pdf-atlas-custom-grid input {
+  width: 47px;
+  min-width: 0;
+  padding: 4px;
+  border: 1px solid var(--atlas-border);
+  border-radius: 4px;
+  background: #102130;
+  color: var(--atlas-ink);
+  font: inherit;
+  font-size: 11px;
+}
+.pdf-atlas-custom-grid button {
+  padding: 5px 6px;
+  font-size: 10px;
+}
+.pdf-atlas-grid-times {
+  align-self: center;
+  margin-top: 12px;
+  color: var(--atlas-muted);
+}
+.pdf-atlas-grid-state {
+  flex-basis: 100%;
+  color: var(--atlas-muted);
+  font-size: 9px;
+}
+.pdf-atlas-grid-error {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #ffc79a;
+  font-size: 11px;
 }
 .pdf-atlas-pagination {
   display: flex;
@@ -421,13 +504,38 @@
   height: 26px;
   align-content: center;
 }
+.pdf-atlas-grid-mini.is-raster {
+  display: block;
+}
+.pdf-atlas-custom-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+  gap: 4px;
+  min-width: 54px;
+  padding: 5px 7px;
+  border: 1px solid #55c8c4;
+  border-radius: 7px;
+  background: #174b51;
+  color: #d7fffc;
+  font-size: 9px;
+}
+.pdf-atlas-custom-preview .pdf-atlas-grid-mini i {
+  background: #6de2d7;
+}
 .pdf-atlas-grid-mini i {
   display: block;
   background: #a3becf;
+  width: 100%;
+  height: 100%;
   min-width: 1px;
   min-height: 1px;
+  max-width: 4px;
   max-height: 6px;
   align-self: center;
+  justify-self: center;
 }
 .pdf-atlas-grid[aria-pressed="true"] .pdf-atlas-grid-mini i {
   background: #6de2d7;
@@ -474,6 +582,10 @@
   .pdf-atlas-search input {
     padding: 6px 7px;
     width: 148px;
+  }
+  .pdf-atlas-options {
+    padding: 7px 12px;
+    gap: 7px 12px;
   }
   .pdf-atlas-detail {
     flex-wrap: wrap;
@@ -525,8 +637,23 @@
   }
   .pdf-atlas-footer {
     align-items: stretch;
-    flex-direction: column;
-    gap: 3px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+  }
+  .pdf-atlas-custom-grid {
+    width: 100%;
+    justify-content: center;
+  }
+  .pdf-atlas-grid-state {
+    text-align: center;
+  }
+  .pdf-atlas-option {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .pdf-atlas-options button {
+    padding: 5px 6px;
+    font-size: 10px;
   }
   .pdf-atlas-pagination {
     justify-content: center;
@@ -540,5 +667,14 @@
   }
   .pdf-atlas-detail-text span {
     font-size: 10px;
+  }
+}
+
+@media (max-height: 650px) {
+  .pdf-atlas {
+    overflow-y: auto;
+  }
+  .pdf-atlas[open] {
+    grid-template-rows: auto auto minmax(180px, 1fr) auto auto auto;
   }
 }

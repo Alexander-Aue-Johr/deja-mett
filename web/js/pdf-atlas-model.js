@@ -3,11 +3,59 @@
  * to the view. The authored annotations and their generated owners are never
  * changed by this module.
  */
+import {DEFAULT_PITCH} from './pdf-atlas-camera.js';
+
+const LOCAL_DETAIL_CARD_LIMIT = 12;
+const LOCAL_DETAIL_CARD_SCALE = 1.25;
 
 export const PDF_MEASURE_COLORS = Object.freeze([
   '#23c9c2', '#4ca9ef', '#ae85e8', '#ef8291', '#8bc98b', '#e5bd59',
   '#69bedb', '#cf9bd5', '#b6cb6f', '#df9b69', '#81c6af', '#8f9fe8',
 ]);
+
+// The free grid is independent of document length. These generous technical
+// limits bound row/column arrays and miniature work, including empty positions.
+export const PDF_GRID_LIMITS = Object.freeze({axis: 1024, capacity: 65536});
+
+/** Validate an explicitly requested raster without clamping or changing it. */
+export function validateCustomGrid(columns, rows) {
+  const parsedColumns = Number(columns);
+  const parsedRows = Number(rows);
+  if (![parsedColumns, parsedRows].every(value => Number.isInteger(value)
+      && value >= 1 && value <= PDF_GRID_LIMITS.axis)) {
+    throw new RangeError(`Spalten und Zeilen müssen ganze Zahlen zwischen 1 und ${PDF_GRID_LIMITS.axis} sein.`);
+  }
+  const capacity = parsedColumns * parsedRows;
+  if (capacity > PDF_GRID_LIMITS.capacity) {
+    throw new RangeError(`Das Raster darf höchstens ${PDF_GRID_LIMITS.capacity.toLocaleString('de-DE')} Positionen enthalten.`);
+  }
+  return {columns: parsedColumns, rows: parsedRows, capacity};
+}
+
+/** Filter connections by their explicit region kind, never by visible owners.
+ * The current catalogue does not assert a global annotation kind. The global
+ * mode therefore has no matches until such evidence is actually represented;
+ * common/parent applicability and broad owner coverage do not imply it.
+ */
+export function regionMatchesAssignment(region, mode) {
+  const assignedKinds = ['direct', 'shared', 'global'];
+  if (!assignedKinds.includes(region.kind)) return false;
+  return mode === 'all' || mode === region.kind;
+}
+
+/** Keep original measure objects/order/colours when their actual regions occur
+ * on the selected page window. Boxless and historical annotation references
+ * cannot make a measure visible. The assignment filter is intentionally absent.
+ */
+export function measuresForPages(measures, pageNumbers, regionsByPage) {
+  const present = new Set();
+  for (const number of pageNumbers) {
+    for (const region of regionsByPage.get(number) || []) {
+      for (const id of region.measureIds) present.add(id);
+    }
+  }
+  return measures.filter(measure => present.has(measure.id));
+}
 
 const codeOrder = new Intl.Collator('de', {numeric: true, sensitivity: 'base'});
 
@@ -209,6 +257,7 @@ export function layoutPageGrid(pages, {
   for (let index = 1; index < rows; index++) tops.push(tops[index - 1] + size.heights[index - 1] + gap);
   return {
     columns, rows, capacity, width: size.width, height: size.height,
+    columnWidths: size.widths, rowHeights: size.heights, gap,
     pages: dimensions.map((page, index) => {
       const column = index % columns;
       const row = Math.floor(index / columns);
@@ -304,7 +353,8 @@ export function layoutPerimeter(measures, board, {
           ? centerY + (side === 2 ? 1 : -1) * (innerHeight + cardHeight) / 2
           : centerY + along * (innerHeight - cardHeight);
         nodes.push({
-          ...measures[nodes.length], x, y, width: cardWidth, height: cardHeight,
+          ...measures[nodes.length], measureId: measures[nodes.length].id,
+          x, y, width: cardWidth, height: cardHeight,
           side: sides[side], lane,
         });
       }
@@ -322,4 +372,111 @@ export function layoutPerimeter(measures, board, {
     bounds.maxY = Math.max(bounds.maxY, node.y + node.height / 2);
   }
   return {nodes, bounds, width: bounds.maxX - bounds.minX, height: bounds.maxY - bounds.minY};
+}
+
+/** Variant C: repeat each measure above every visible page carrying its text.
+ * Each page has a reserved card band; rows/columns grow to fit those bands
+ * without covering the original page rectangles. Pages with up to twelve
+ * cards get larger detail labels, capped at one quarter of their page height;
+ * denser bands retain the compact one-twelfth cap. Local projection clearance
+ * keeps a sparse band close to its page instead of importing B's perimeter
+ * spacing. Dense bands add columns to avoid an arbitrarily tall stack.
+ *
+ * Returns the adjusted page layout alongside the usual nodes/bounds surface.
+ * Node id identifies a card instance; measureId identifies the canonical
+ * measure. Measures with no current-page region receive separate perimeter
+ * cards when the caller includes them (the "all measures" setting).
+ */
+export function layoutPageAnchors(measures, layout, regionsByPage, {
+  cardWidth = 210, cardHeight = 44, gap = 16, margin = 70,
+} = {}) {
+  positive(cardWidth, 'Card width');
+  positive(cardHeight, 'Card height');
+  nonnegative(gap, 'Card gap');
+  nonnegative(margin, 'Card margin');
+  const columns = layout.columns;
+  const rows = layout.rows;
+  gridCapacity({columns, rows});
+  const pageGap = layout.gap ?? 18;
+  const fallbackWidth = Math.max(1, ...layout.pages.map(page => page.width));
+  const fallbackHeight = Math.max(1, ...layout.pages.map(page => page.height));
+  const widths = layout.columnWidths?.slice() || Array(columns).fill(fallbackWidth);
+  const heights = layout.rowHeights?.slice() || Array(rows).fill(fallbackHeight);
+  const bands = Array(rows).fill(0);
+  const present = new Set();
+  const plans = layout.pages.map((page, index) => {
+    const regions = regionsByPage.get(page.number) || [];
+    const ids = new Set(regions.flatMap(region => region.measureIds));
+    const members = measures.filter(measure => ids.has(measure.id));
+    for (const measure of members) present.add(measure.id);
+    const compact = members.length > LOCAL_DETAIL_CARD_LIMIT;
+    // Extra bands make the camera step back. A modest detail scale compensates
+    // on ordinary pages; dense source matrices keep the compact label budget.
+    const scale = Math.min(compact ? 1 : LOCAL_DETAIL_CARD_SCALE,
+      page.height / ((compact ? 12 : 4) * cardHeight));
+    const width = cardWidth * scale, height = cardHeight * scale;
+    const spacing = gap * scale;
+    const elevation = page.height * 0.08;
+    // A local card needs clearance from the preceding page row, but does not
+    // need B's surrounding perimeter margin on both sides of its small band.
+    const clearance = compact ? margin * scale
+      : Math.max(spacing / 2, elevation * Math.tan(DEFAULT_PITCH)
+        + height / 2 * (1 / Math.cos(DEFAULT_PITCH) - 1));
+    const fittingColumns = Math.max(1, Math.floor((page.width + spacing) / (width + spacing)));
+    const balancedColumns = Math.max(1, Math.ceil(Math.sqrt(members.length * (compact ? height / width : 1))));
+    const cardColumns = Math.min(members.length || 1, Math.max(fittingColumns, balancedColumns));
+    const cardRows = Math.ceil(members.length / cardColumns);
+    const bandWidth = cardColumns * width + (cardColumns - 1) * spacing;
+    const bandHeight = cardRows ? cardRows * height + (cardRows - 1) * spacing + 2 * clearance : 0;
+    const column = index % columns, row = Math.floor(index / columns);
+    widths[column] = Math.max(widths[column], members.length ? bandWidth : 0, page.width);
+    heights[row] = Math.max(heights[row], page.height);
+    bands[row] = Math.max(bands[row], bandHeight);
+    return {page, column, row, members, regions, width, height, spacing, clearance, elevation, cardColumns, cardRows};
+  });
+  const lefts = [0], tops = [0];
+  for (let column = 1; column < columns; column++) lefts.push(lefts[column - 1] + widths[column - 1] + pageGap);
+  for (let row = 1; row < rows; row++) tops.push(tops[row - 1] + bands[row - 1] + heights[row - 1] + pageGap);
+  const adjusted = {
+    ...layout,
+    width: widths.reduce((sum, value) => sum + value, 0) + pageGap * (columns - 1),
+    height: heights.reduce((sum, value, row) => sum + value + bands[row], 0) + pageGap * (rows - 1),
+    columnWidths: widths, rowHeights: heights, headerHeights: bands, gap: pageGap,
+    pages: [],
+  };
+  const nodes = [];
+  for (const plan of plans) {
+    const {page, column, row, members, regions, width, height, spacing, clearance, elevation, cardColumns, cardRows} = plan;
+    const nextPage = {
+      ...page,
+      x: lefts[column] + (widths[column] - page.width) / 2,
+      y: tops[row] + bands[row] + (heights[row] - page.height) / 2,
+    };
+    adjusted.pages.push(nextPage);
+    const bandHeight = cardRows * height + Math.max(0, cardRows - 1) * spacing;
+    const bandTop = nextPage.y - clearance - bandHeight;
+    members.forEach((measure, index) => {
+      const cardRow = Math.floor(index / cardColumns);
+      const inRow = Math.min(cardColumns, members.length - cardRow * cardColumns);
+      const rowWidth = inRow * width + (inRow - 1) * spacing;
+      const anchor = regions.find(region => region.measureIds.includes(measure.id))?.anchor;
+      nodes.push({
+        ...measure,
+        id: JSON.stringify(['page', page.number, measure.id]), measureId: measure.id,
+        pageNumber: page.number, side: 'page', lane: cardRow,
+        x: nextPage.x + nextPage.width / 2 - rowWidth / 2 + (index % cardColumns) * (width + spacing) + width / 2,
+        y: bandTop + cardRow * (height + spacing) + height / 2,
+        z: elevation,
+        width, height,
+        anchor: anchor ? {...anchor} : null,
+      });
+    });
+  }
+  const offPage = measures.filter(measure => !present.has(measure.id));
+  const perimeter = layoutPerimeter(offPage, adjusted, {cardWidth, cardHeight, gap, margin});
+  for (const node of perimeter.nodes) {
+    nodes.push({...node, id: JSON.stringify(['off-page', node.measureId]), pageNumber: null});
+  }
+  // Local bands lie inside the adjusted board; only off-page cards extend it.
+  return {...perimeter, nodes, layout: adjusted};
 }

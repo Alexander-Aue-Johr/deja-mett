@@ -2,6 +2,38 @@ import * as THREE from '../vendor/three/three.module.min.js';
 import {billboardCorners, DEFAULT_PITCH, fitCameraDistance, measureElevation, orbitBasis} from './pdf-atlas-camera.js';
 
 const FIELD_OF_VIEW = 42;
+const DEFAULT_FAR_PLANE = 1_000_000;
+const CONNECTION_STYLES = Object.freeze({
+  direct: {opacity: 0.92, radius: 1.25, endpointRadius: 2.7, endpointOpacity: 1},
+  shared: {color: '#b2a3d7', opacity: 0.48, radius: 0.65, endpointRadius: 2, endpointOpacity: 0.6},
+  global: {color: '#98abc0', opacity: 0.3, radius: 0.45, endpointRadius: 1.6, endpointOpacity: 0.4},
+});
+
+/** Apply a travelling light band to the existing curve geometry.
+ * Tube UV.x runs from measure (0) to source text (1). Only a shared time uniform
+ * changes per frame; neither curve vertices nor endpoint instances are rebuilt.
+ */
+function addConnectionFlow(material, uniforms) {
+  material.customProgramCacheKey = () => 'pdf-atlas-sourceward-flow-v1';
+  material.onBeforeCompile = shader => {
+    shader.uniforms.atlasFlowTime = uniforms.time;
+    shader.uniforms.atlasFlowEnabled = uniforms.enabled;
+    shader.vertexShader = 'attribute float atlasProgress;\nvarying float vAtlasProgress;\n'
+      + shader.vertexShader.replace('#include <begin_vertex>',
+        '#include <begin_vertex>\nvAtlasProgress = atlasProgress;');
+    shader.fragmentShader = 'uniform float atlasFlowTime;\nuniform float atlasFlowEnabled;\nvarying float vAtlasProgress;\n'
+      + shader.fragmentShader.replace('#include <color_fragment>', `
+        #include <color_fragment>
+        if (atlasFlowEnabled > 0.5) {
+          float head = fract(atlasFlowTime * 0.28);
+          float behind = head - vAtlasProgress;
+          float pulse = step(0.0, behind) * (1.0 - smoothstep(0.0, 0.18, behind));
+          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.0), pulse * 0.85);
+          diffuseColor.a *= mix(0.46, 1.0, pulse);
+        }
+      `);
+  };
+}
 
 /** On-demand WebGL surface. It owns GPU resources, never the shared PDF.
  * Page and perimeter positions use the model's top-left PDF coordinates;
@@ -13,7 +45,11 @@ export class PdfAtlasScene {
     this.callbacks = callbacks;
     this.disposed = false;
     this.paused = false;
+    this.contextLost = false;
     this.frame = null;
+    this.labelsDirty = true;
+    this.flowing = false;
+    this.flowUniforms = {time: {value: 0}, enabled: {value: 0}};
     this.projection = 'perspective';
     this.state = {yaw: 0, pitch: DEFAULT_PITCH, distance: 1000, target: {x: 0, y: 0, z: 0}};
     this.renderer = new THREE.WebGLRenderer({antialias: true, powerPreference: 'low-power'});
@@ -25,24 +61,35 @@ export class PdfAtlasScene {
     host.prepend(this.renderer.domElement);
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color(0x101d29);
-    this.perspective = new THREE.PerspectiveCamera(FIELD_OF_VIEW, 1, 1, 1000000);
-    this.orthographic = new THREE.OrthographicCamera(-1, 1, 1, -1, 1, 1000000);
+    this.perspective = new THREE.PerspectiveCamera(FIELD_OF_VIEW, 1, 1, DEFAULT_FAR_PLANE);
+    this.orthographic = new THREE.OrthographicCamera(-1, 1, 1, -1, 1, DEFAULT_FAR_PLANE);
     this.camera = this.perspective;
     this.pageGroup = new THREE.Group();
     this.nodeGroup = new THREE.Group();
+    this.nodeMarkers = null;
     this.linkGroup = new THREE.Group();
     this.scene.add(this.pageGroup, this.nodeGroup, this.linkGroup);
     this.pageGeometry = new THREE.PlaneGeometry(1, 1);
     this.pointGeometry = new THREE.SphereGeometry(1, 10, 8);
     this.pages = new Map();
     this.nodes = new Map();
+    this.measureNodes = new Map();
     this.connections = [];
     this.raycaster = new THREE.Raycaster();
     this.pointer = new THREE.Vector2();
     this.listeners = [];
+    this.motionPreference = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    this.reducedMotion = Boolean(this.motionPreference?.matches);
+    if (this.motionPreference?.addEventListener) {
+      this.listen(this.motionPreference, 'change', event => {
+        this.reducedMotion = event.matches;
+        this.invalidate();
+      });
+    }
     this.bindNavigation();
     this.listen(this.renderer.domElement, 'webglcontextlost', event => {
       event.preventDefault();
+      this.contextLost = true;
       this.pause(true);
       this.callbacks.onContextLost?.();
     });
@@ -59,11 +106,13 @@ export class PdfAtlasScene {
   }
 
   setLayout(layout, perimeter) {
+    this.flowing = false;
     this.clearGroup(this.linkGroup);
     this.clearGroup(this.pageGroup);
     this.clearGroup(this.nodeGroup);
     this.pages.clear();
     this.nodes.clear();
+    this.measureNodes.clear();
     this.connections = [];
     this.layout = layout;
     this.perimeter = perimeter;
@@ -78,21 +127,63 @@ export class PdfAtlasScene {
       this.pageGroup.add(mesh);
       this.pages.set(page.number, {page, mesh});
     }
-    for (const node of perimeter.nodes) {
-      const position = this.worldPoint(node.x, node.y, this.nodeHeight);
-      const material = new THREE.MeshBasicMaterial({color: node.color});
-      const marker = new THREE.Mesh(this.pointGeometry, material);
-      marker.position.copy(position);
-      marker.scale.setScalar(Math.max(4, node.height * 0.08));
-      this.nodeGroup.add(marker);
-      const stem = new THREE.Line(
-        new THREE.BufferGeometry().setFromPoints([this.worldPoint(node.x, node.y, 0), position]),
-        new THREE.LineBasicMaterial({color: node.color, transparent: true, opacity: 0.35}),
-      );
-      this.nodeGroup.add(stem);
-      this.nodes.set(node.id, {node, position, marker});
-    }
+    this.buildMeasureNodes(perimeter.nodes);
+    this.updateContentRadius();
     this.fit();
+  }
+
+  /** Conservative bound for pages, upright labels and elevated curve controls.
+   * Compute once per layout so animated frames need only a cheap depth update.
+   */
+  updateContentRadius() {
+    let radius = Math.hypot(this.layout.width, this.layout.height) / 2;
+    let elevation = 0;
+    for (const {node, position} of this.nodes.values()) {
+      radius = Math.max(radius, position.length() + Math.hypot(node.width, node.height) / 2);
+      elevation = Math.max(elevation, Math.abs(position.z));
+    }
+    const pageHeight = this.layout.pages.reduce((height, page) => Math.max(height, page.height), 0);
+    this.contentRadius = radius + pageHeight * 2 + elevation;
+  }
+
+  /** Keep page-local repetitions cheap: all markers and stems use two batches. */
+  buildMeasureNodes(nodes) {
+    this.nodeMarkers = null;
+    if (!nodes.length) return;
+    const markers = new THREE.InstancedMesh(this.pointGeometry,
+      new THREE.MeshBasicMaterial(), nodes.length);
+    const transform = new THREE.Object3D();
+    const stemPositions = new Float32Array(nodes.length * 6);
+    const stemColors = new Float32Array(nodes.length * 6);
+    for (let index = 0; index < nodes.length; index++) {
+      const node = nodes[index];
+      const measureId = node.measureId || node.id;
+      const elevation = Number.isFinite(node.z) ? node.z : this.nodeHeight;
+      const position = this.worldPoint(node.x, node.y, elevation);
+      const baseColor = new THREE.Color(node.color);
+      transform.position.copy(position);
+      transform.scale.setScalar(Math.max(4, node.height * 0.08));
+      transform.updateMatrix();
+      markers.setMatrixAt(index, transform.matrix);
+      markers.setColorAt(index, baseColor);
+      const ground = this.worldPoint(node.x, node.y, 0);
+      stemPositions.set([ground.x, ground.y, ground.z, position.x, position.y, position.z], index * 6);
+      stemColors.set([baseColor.r, baseColor.g, baseColor.b, baseColor.r, baseColor.g, baseColor.b], index * 6);
+      const entry = {node, measureId, position, instanceIndex: index, baseColor};
+      this.nodes.set(node.id, entry);
+      if (!this.measureNodes.has(measureId)) this.measureNodes.set(measureId, []);
+      this.measureNodes.get(measureId).push(entry);
+    }
+    markers.instanceMatrix.needsUpdate = true;
+    markers.instanceColor.setUsage(THREE.DynamicDrawUsage);
+    markers.instanceColor.needsUpdate = true;
+    markers.frustumCulled = false;
+    const stems = new THREE.BufferGeometry();
+    stems.setAttribute('position', new THREE.BufferAttribute(stemPositions, 3));
+    stems.setAttribute('color', new THREE.BufferAttribute(stemColors, 3));
+    this.nodeGroup.add(markers, new THREE.LineSegments(stems,
+      new THREE.LineBasicMaterial({vertexColors: true, transparent: true, opacity: 0.35})));
+    this.nodeMarkers = markers;
   }
 
   setPageTexture(pageNumber, canvas) {
@@ -108,23 +199,52 @@ export class PdfAtlasScene {
     this.invalidate();
   }
 
-  setActiveMeasure(id) {
-    for (const [measureId, entry] of this.nodes) {
-      entry.marker.material.opacity = !id || id === measureId ? 1 : 0.45;
-      entry.marker.material.transparent = true;
+  /** Remove obsolete highlight textures without changing the current camera. */
+  clearPageTextures() {
+    for (const {mesh} of this.pages.values()) {
+      mesh.material.map?.dispose();
+      mesh.material.map = null;
+      mesh.material.needsUpdate = true;
     }
     this.invalidate();
   }
 
-  /** A link ends inside an original text rectangle chosen by region geometry. */
-  setConnections(links) {
+  setActiveMeasure(id) {
+    const color = new THREE.Color();
+    for (const entry of this.nodes.values()) {
+      const intensity = !id || id === entry.measureId ? 1 : 0.45;
+      color.copy(entry.baseColor).multiplyScalar(intensity);
+      this.nodeMarkers.setColorAt(entry.instanceIndex, color);
+    }
+    if (this.nodeMarkers) this.nodeMarkers.instanceColor.needsUpdate = true;
+    this.invalidate();
+  }
+
+  /** Resolve a repeated measure to its page-local node in layout C. */
+  nodeForConnection(link) {
+    if (link.nodeId) {
+      const exact = this.nodes.get(link.nodeId);
+      return exact?.measureId === link.measureId
+        && (exact.node.pageNumber == null || exact.node.pageNumber === link.pageNumber) ? exact : undefined;
+    }
+    const entries = this.measureNodes.get(link.measureId) || [];
+    return entries.find(entry => entry.node.pageNumber === link.pageNumber)
+      || entries.find(entry => entry.node.pageNumber == null);
+  }
+
+  /** A link ends inside an original text rectangle chosen by region geometry.
+   * animateFlow is used only for direct assignments; reduced-motion keeps the
+   * same connections visible without scheduling an ongoing animation.
+   */
+  setConnections(links, {animateFlow = false} = {}) {
     this.clearGroup(this.linkGroup);
+    this.flowing = false;
     this.connections = links.slice();
     if (!this.layout) return;
     const unit = this.unitsPerPixel();
     const batches = new Map();
     for (const link of links) {
-      const node = this.nodes.get(link.measureId);
+      const node = this.nodeForConnection(link);
       const page = this.pages.get(link.pageNumber)?.page;
       if (!node || !page) continue;
       const start = node.position;
@@ -133,46 +253,53 @@ export class PdfAtlasScene {
       const height = Math.min(Math.max(page.height * 0.32, distance * 0.2), page.height * 1.8);
       const first = start.clone().lerp(end, 0.28);
       const second = start.clone().lerp(end, 0.72);
-      first.z = this.nodeHeight + height;
+      first.z = start.z + height;
       second.z = height;
       const curve = new THREE.CubicBezierCurve3(start, first, second, end);
-      const shared = link.kind === 'shared';
-      const kind = shared ? 'shared' : 'direct';
+      const kind = Object.hasOwn(CONNECTION_STYLES, link.kind) ? link.kind : 'direct';
+      const style = CONNECTION_STYLES[kind];
       if (!batches.has(kind)) {
-        batches.set(kind, {positions: [], colors: [], indices: [], endpoints: [], shared});
+        batches.set(kind, {positions: [], colors: [], progress: [], indices: [], endpoints: [], kind, style});
       }
       const batch = batches.get(kind);
-      const color = new THREE.Color(shared ? 0xb2a3d7 : link.color);
-      const tube = new THREE.TubeGeometry(curve, 24, unit * (shared ? 0.65 : 1.25), 5, false);
+      const color = new THREE.Color(style.color || link.color);
+      const tube = new THREE.TubeGeometry(curve, 24, unit * style.radius, 5, false);
       const positions = tube.getAttribute('position');
+      const uv = tube.getAttribute('uv');
       const offset = batch.positions.length / 3;
       for (let index = 0; index < positions.count; index++) {
         batch.positions.push(positions.getX(index), positions.getY(index), positions.getZ(index));
         batch.colors.push(color.r, color.g, color.b);
+        batch.progress.push(uv.getX(index));
       }
       for (const index of tube.getIndex().array) batch.indices.push(offset + index);
       batch.endpoints.push({position: end, color});
       tube.dispose();
     }
-    // A dense measure can have hundreds of regions. Two curve batches and two
-    // instanced endpoint batches keep GPU draw calls independent of that count.
+    // Each assignment type uses one curve batch and one instanced endpoint
+    // batch, so all-measure mode does not add a draw call for every connection.
     for (const batch of batches.values()) {
       const geometry = new THREE.BufferGeometry();
       geometry.setAttribute('position', new THREE.Float32BufferAttribute(batch.positions, 3));
       geometry.setAttribute('color', new THREE.Float32BufferAttribute(batch.colors, 3));
+      geometry.setAttribute('atlasProgress', new THREE.Float32BufferAttribute(batch.progress, 1));
       geometry.setIndex(batch.indices);
       const material = new THREE.MeshBasicMaterial({
         vertexColors: true,
         transparent: true,
-        opacity: batch.shared ? 0.48 : 0.92,
+        opacity: batch.style.opacity,
         depthWrite: false,
       });
+      if (animateFlow && batch.kind === 'direct') {
+        addConnectionFlow(material, this.flowUniforms);
+        this.flowing = true;
+      }
       this.linkGroup.add(new THREE.Mesh(geometry, material));
       const endpoints = new THREE.InstancedMesh(this.pointGeometry,
-        new THREE.MeshBasicMaterial({transparent: true, opacity: batch.shared ? 0.6 : 1, depthWrite: false}),
+        new THREE.MeshBasicMaterial({transparent: true, opacity: batch.style.endpointOpacity, depthWrite: false}),
         batch.endpoints.length);
       const transform = new THREE.Object3D();
-      transform.scale.setScalar(unit * (batch.shared ? 2 : 2.7));
+      transform.scale.setScalar(unit * batch.style.endpointRadius);
       for (let index = 0; index < batch.endpoints.length; index++) {
         const endpoint = batch.endpoints[index];
         transform.position.copy(endpoint.position);
@@ -241,10 +368,11 @@ export class PdfAtlasScene {
 
   /** Frame one measure and its connected visible pages without changing the orbit. */
   focusMeasure(id) {
-    const entry = this.nodes.get(id);
-    if (!entry) return;
+    const entries = this.measureNodes.get(id) || [];
+    if (!entries.length) return;
     const basis = orbitBasis(this.state.yaw, this.state.pitch);
-    const points = billboardCorners(entry.position, entry.node.width, entry.node.height, basis);
+    const points = entries.flatMap(entry =>
+      billboardCorners(entry.position, entry.node.width, entry.node.height, basis));
     const pageNumbers = new Set(this.connections
       .filter(link => link.measureId === id).map(link => link.pageNumber));
     for (const number of pageNumbers) {
@@ -286,6 +414,7 @@ export class PdfAtlasScene {
     this.width = Math.max(1, this.host.clientWidth);
     this.height = Math.max(1, this.host.clientHeight);
     this.renderer.setSize(this.width, this.height, false);
+    this.labelsDirty = true;
     this.invalidate();
   }
 
@@ -306,6 +435,13 @@ export class PdfAtlasScene {
     this.orthographic.right = halfHeight * aspect;
     this.orthographic.top = halfHeight;
     this.orthographic.bottom = -halfHeight;
+    // Free grids may contain long empty rows/columns and need a fitted camera
+    // beyond the old fixed far plane. Include pan and zoom without changing the
+    // established depth range of ordinary document views.
+    const far = Math.max(DEFAULT_FAR_PLANE,
+      (distance + Math.hypot(target.x, target.y, target.z) + (this.contentRadius || 0)) * 1.05);
+    this.perspective.far = far;
+    this.orthographic.far = far;
     this.camera.updateProjectionMatrix();
     this.camera.updateMatrixWorld();
   }
@@ -322,7 +458,8 @@ export class PdfAtlasScene {
       const corners = billboardCorners(position, node.width, node.height, basis).map(point => this.screenPoint(point));
       const width = Math.max(...corners.map(p => p.x)) - Math.min(...corners.map(p => p.x));
       const height = Math.max(...corners.map(p => p.y)) - Math.min(...corners.map(p => p.y));
-      return {id: node.id, x: centre.x, y: centre.y, width, height,
+      return {id: node.id, measureId: node.measureId || node.id, pageNumber: node.pageNumber ?? null,
+        x: centre.x, y: centre.y, width, height,
         visible: centre.depth >= -1 && centre.depth <= 1 && centre.x + width / 2 >= 0 && centre.x - width / 2 <= this.width && centre.y + height / 2 >= 0 && centre.y - height / 2 <= this.height};
     });
   }
@@ -422,18 +559,26 @@ export class PdfAtlasScene {
   }
 
   changed() {
+    this.labelsDirty = true;
     this.invalidate();
     this.callbacks.onCameraChange?.();
   }
 
   invalidate() {
-    if (this.disposed || this.paused || this.frame !== null) return;
-    this.frame = requestAnimationFrame(() => {
+    if (this.disposed || this.paused || this.contextLost || this.frame !== null) return;
+    this.frame = requestAnimationFrame(timestamp => {
       this.frame = null;
-      if (this.disposed || this.paused) return;
+      if (this.disposed || this.paused || this.contextLost) return;
+      const animate = this.flowing && !this.reducedMotion;
+      this.flowUniforms.enabled.value = animate ? 1 : 0;
+      this.flowUniforms.time.value = timestamp / 1000;
       this.updateCamera();
       this.renderer.render(this.scene, this.camera);
-      this.callbacks.onFrame?.(this.projectNodes());
+      if (this.labelsDirty) {
+        this.labelsDirty = false;
+        this.callbacks.onFrame?.(this.projectNodes());
+      }
+      if (animate) this.invalidate();
     });
   }
 
@@ -468,7 +613,10 @@ export class PdfAtlasScene {
     this.clearGroup(this.pageGroup);
     this.pages.clear();
     this.nodes.clear();
+    this.measureNodes.clear();
+    this.nodeMarkers = null;
     this.connections = [];
+    this.flowing = false;
     this.pageGeometry.dispose();
     this.pointGeometry.dispose();
     this.renderer.dispose();

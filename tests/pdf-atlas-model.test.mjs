@@ -2,8 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   documentMeasureNodes, pageHighlightRectangles, choosePageGrid, layoutPageGrid,
-  gridOptions, pageWindow, viewIndexForPage, layoutPerimeter,
+  gridOptions, pageWindow, viewIndexForPage, layoutPerimeter, layoutPageAnchors,
+  validateCustomGrid, PDF_GRID_LIMITS, measuresForPages, regionMatchesAssignment,
 } from '../web/js/pdf-atlas-model.js';
+import {
+  billboardCorners, DEFAULT_PITCH, dot, fitCameraDistance, orbitBasis,
+  overviewLabelMargin,
+} from '../web/js/pdf-atlas-camera.js';
 
 const a4 = count => Array.from({length: count}, (_, index) => ({
   number: index + 1, width: 1, height: Math.SQRT2,
@@ -195,4 +200,188 @@ test('202 and 240 measures fill compact outward lanes without losing identity or
   assert.deepEqual(layoutPerimeter([], {width: 600, height: 800}), {
     nodes: [], bounds: {minX: 0, minY: 0, maxX: 600, maxY: 800}, width: 600, height: 800,
   });
+});
+
+test('Free grids preserve requested dimensions, including empty cells, and reject invalid work sizes', () => {
+  assert.deepEqual(validateCustomGrid('7', '2'), {columns: 7, rows: 2, capacity: 14});
+  const four = validateCustomGrid(2, 2);
+  assert.equal(pageWindow(1, four).empty, 3, 'A one-page document may still use a 2×2 raster');
+  const custom = validateCustomGrid(3, 2);
+  const previous = pageWindow(141, {columns: 12, rows: 2}, 4);
+  const next = pageWindow(141, custom, viewIndexForPage(previous.start + 1, custom, 141));
+  assert.ok(next.start <= previous.start && next.end > previous.start);
+  assert.equal(validateCustomGrid(256, 256).capacity, PDF_GRID_LIMITS.capacity);
+  for (const [columns, rows] of [[0, 2], [2, -1], [2.5, 1], ['x', 1], [Infinity, 1], [1025, 1], [1024, 65]]) {
+    assert.throws(() => validateCustomGrid(columns, rows), RangeError);
+  }
+});
+
+test('Visible measures follow actual current-page regions and retain stable identities and colours', () => {
+  const measures = [
+    {id: 'a', code: 'A', color: 'red', pageNumbers: [1]},
+    {id: 'b', code: 'B', color: 'blue', pageNumbers: [1]},
+    {id: 'c', code: 'C', color: 'green', pageNumbers: [2]},
+    {id: 'boxless', code: 'D', color: 'orange', pageNumbers: [1]},
+  ];
+  const regions = new Map([
+    [1, [{kind: 'direct', measureIds: ['a']}, {kind: 'shared', measureIds: ['a', 'b']}]],
+    [2, [{kind: 'direct', measureIds: ['c']}]],
+  ]);
+  const visible = measuresForPages(measures, new Set([1]), regions);
+  assert.deepEqual(visible.map(measure => measure.id), ['a', 'b']);
+  assert.equal(visible[0], measures[0]);
+  assert.equal(visible[1], measures[1], 'A shared-only measure remains a visible card in direct-link mode');
+  assert.deepEqual(measuresForPages(measures, [2], regions), [measures[2]]);
+  assert.deepEqual(measuresForPages(measures, [3], regions), []);
+});
+
+test('Assignment filters distinguish explicit kinds without promoting shared coverage to global', () => {
+  const kinds = ['direct', 'shared', 'global', 'unassigned'];
+  for (const mode of ['direct', 'shared', 'global']) {
+    assert.deepEqual(kinds.filter(kind => regionMatchesAssignment({kind}, mode)), [mode]);
+  }
+  assert.deepEqual(kinds.filter(kind => regionMatchesAssignment({kind}, 'all')), ['direct', 'shared', 'global']);
+  const rows = pageHighlightRectangles([mark('all-known-owners', 1, ['a', 'b'], [1, 1, 5, 5])], 1, 'doc');
+  assert.equal(rows[0].kind, 'shared');
+  assert.equal(regionMatchesAssignment(rows[0], 'global'), false);
+  assert.equal(regionMatchesAssignment(rows[0], 'unexpected'), false);
+});
+
+function labelRectangle(node) {
+  return {x: node.x - node.width / 2, y: node.y - node.height / 2, width: node.width, height: node.height};
+}
+
+function assertLocalLayoutClear(result) {
+  const rectangles = result.nodes.map(labelRectangle);
+  for (let index = 0; index < rectangles.length; index++) {
+    const rectangle = rectangles[index];
+    assert.ok(rectangle.x >= result.bounds.minX - 1e-8 && rectangle.y >= result.bounds.minY - 1e-8);
+    assert.ok(rectangle.x + rectangle.width <= result.bounds.maxX + 1e-8);
+    assert.ok(rectangle.y + rectangle.height <= result.bounds.maxY + 1e-8);
+    for (const page of result.layout.pages) {
+      assert.equal(intersects(rectangle, page), false, `Card ${index} covers page ${page.number}`);
+    }
+    for (let other = index + 1; other < rectangles.length; other++) {
+      assert.equal(intersects(rectangle, rectangles[other]), false, `Cards ${index} and ${other} overlap`);
+    }
+  }
+}
+
+test('Variant C repeats measures per page with unique card IDs and reserves page-local bands', () => {
+  const pages = [
+    {number: 49, width: 595, height: 842},
+    {number: 50, width: 842, height: 595},
+    {number: 51, width: 595, height: 842},
+    {number: 52, width: 500, height: 700},
+  ];
+  const layout = layoutPageGrid(pages, {columns: 2, rows: 2, gap: 18});
+  const original = structuredClone(layout);
+  const measures = ['a', 'b', 'c', 'off-page'].map((id, index) => ({id, code: 'Same code', color: 'colour-' + index}));
+  const region = (measureIds, anchor = {x: 10, y: 20}) => ({measureIds, anchor});
+  const regions = new Map([[49, [region(['a', 'b'])]], [50, [region(['a'])]], [52, [region(['c'])]]]);
+  const result = layoutPageAnchors(measures, layout, regions);
+  assert.deepEqual(layout, original, 'Local layout never mutates the base raster');
+  assert.deepEqual(result.layout.pages.map(({number, width, height}) => ({number, width, height})), pages);
+  assert.deepEqual(result.nodes.map(node => [node.measureId, node.pageNumber]),
+    [['a', 49], ['b', 49], ['a', 50], ['c', 52], ['off-page', null]]);
+  assert.equal(new Set(result.nodes.map(node => node.id)).size, result.nodes.length);
+  assert.equal(result.nodes[0].color, result.nodes[2].color);
+  assert.deepEqual(result.nodes[0].anchor, {x: 10, y: 20});
+  assert.notEqual(result.nodes[0].anchor, regions.get(49)[0].anchor);
+  assert.ok(result.layout.headerHeights.every(height => height > 0));
+  assertLocalLayoutClear(result);
+  const reordered = new Map([...regions].toReversed().map(([number, values]) => [number, values.toReversed()]));
+  assert.deepEqual(layoutPageAnchors(measures, layout, reordered), result);
+});
+
+test('Dense variant C pages keep all 202 identities without covering any page or card', () => {
+  const measures = Array.from({length: 202}, (_, index) => ({id: `m-${index}`, code: `M${index}`, color: `colour-${index}`}));
+  const pages = [
+    {number: 1, width: 595, height: 842},
+    {number: 2, width: 595, height: 842},
+    {number: 3, width: 842, height: 595},
+  ];
+  const layout = layoutPageGrid(pages, {columns: 2, rows: 2, gap: 18});
+  const regions = new Map([
+    [1, [{measureIds: measures.map(measure => measure.id), anchor: {x: 100, y: 200}}]],
+    [2, [{measureIds: ['m-0'], anchor: {x: 20, y: 40}}]],
+  ]);
+  const result = layoutPageAnchors(measures, layout, regions, {cardWidth: 780, cardHeight: 280, gap: 120, margin: 400});
+  assert.equal(result.nodes.length, 203);
+  assert.equal(result.nodes.filter(node => node.pageNumber === 1).length, 202);
+  assert.equal(new Set(result.nodes.map(node => node.id)).size, 203);
+  assert.ok(result.nodes.filter(node => node.pageNumber === 1).every(node => node.height <= 842 / 12 + 1e-8));
+  assert.ok(result.nodes.filter(node => node.pageNumber === 2).every(node => node.height <= 842 / 4 + 1e-8));
+  assertLocalLayoutClear(result);
+  const empty = layoutPageAnchors([], layout, new Map());
+  assert.equal(empty.nodes.length, 0);
+  assert.deepEqual(empty.layout.pages, layout.pages);
+  assert.equal(empty.layout.capacity, layout.capacity);
+});
+
+function polygonOverlap(a, b) {
+  for (const polygon of [a, b]) {
+    for (let index = 0; index < polygon.length; index++) {
+      const first = polygon[index], second = polygon[(index + 1) % polygon.length];
+      const axis = {x: second.y - first.y, y: first.x - second.x};
+      const project = points => points.map(point => point.x * axis.x + point.y * axis.y);
+      const aa = project(a), bb = project(b);
+      if (Math.max(...aa) <= Math.min(...bb) + 1e-8
+          || Math.max(...bb) <= Math.min(...aa) + 1e-8) return false;
+    }
+  }
+  return true;
+}
+
+test('Ten local cards on six ordinary pages remain readable at overview scale', () => {
+  // Mirrors the real page-31–36 density, not its dataset-specific identifiers.
+  // A 12px code font on a 28px CSS card previously projected to about 4.6px.
+  const pages = Array.from({length: 6}, (_, index) => ({number: 31 + index, width: 595, height: 842}));
+  const measures = Array.from({length: 6}, (_, index) => ({id: `m${index}`}));
+  const members = [['m0', 'm1', 'm2', 'm3'], ['m0'], ['m1'], ['m1'], ['m4', 'm5'], ['m5']];
+  const regions = new Map(pages.map((page, index) => [page.number, [{measureIds: members[index], anchor: {x: 20, y: 20}}]]));
+  const base = layoutPageGrid(pages, {columns: 2, rows: 3, gap: 18});
+  const viewport = {width: 1280, height: 640};
+  const unit = Math.max(base.width / 1216, base.height / 566);
+  const result = layoutPageAnchors(measures, base, regions, {
+    cardWidth: 78 * unit, cardHeight: 28 * unit, gap: 12 * unit,
+    margin: overviewLabelMargin({pageHeight: 842, labelHeight: 28 * unit, gap: 25 * unit}),
+  });
+  assert.equal(result.nodes.length, 10);
+  assertLocalLayoutClear(result);
+  const {layout} = result;
+  const basis = orbitBasis(0, DEFAULT_PITCH);
+  const world = (x, y, z = 0) => ({x: x - layout.width / 2, y: layout.height / 2 - y, z});
+  const rectangle = (x, y, width, height) => [[x, y], [x + width, y], [x + width, y + height], [x, y + height]]
+    .map(([x, y]) => world(x, y));
+  const labels = result.nodes.map(node => {
+    const corners = billboardCorners(world(node.x, node.y, node.z), node.width, node.height, basis);
+    return [corners[0], corners[1], corners[3], corners[2]];
+  });
+  const points = [...rectangle(0, 0, layout.width, layout.height), ...labels.flat()];
+  const target = {
+    x: (Math.min(...points.map(point => point.x)) + Math.max(...points.map(point => point.x))) / 2,
+    y: (Math.min(...points.map(point => point.y)) + Math.max(...points.map(point => point.y))) / 2, z: 0,
+  };
+  const distance = fitCameraDistance(points, target, basis, {
+    aspect: viewport.width / viewport.height, fov: 42 * Math.PI / 180, padding: 1.1,
+  });
+  const project = point => {
+    const relative = {x: point.x - target.x, y: point.y - target.y, z: point.z};
+    const halfHeight = (distance - dot(relative, basis.outward)) * Math.tan(42 * Math.PI / 360);
+    return {
+      x: viewport.width / 2 + dot(relative, basis.right) / halfHeight * viewport.height / 2,
+      y: viewport.height / 2 - dot(relative, basis.up) / halfHeight * viewport.height / 2,
+    };
+  };
+  const projectedLabels = labels.map(label => label.map(project));
+  const fonts = projectedLabels.map(label => (Math.max(...label.map(point => point.y))
+    - Math.min(...label.map(point => point.y))) * 12 / 28).sort((a, b) => a - b);
+  assert.ok(fonts[0] >= 9, 'Even the distant row should keep a usable code label');
+  assert.ok(fonts[Math.floor(fonts.length / 2)] >= 10, 'Ordinary local labels should not collapse into subpixel text');
+  for (const label of projectedLabels) {
+    for (const page of layout.pages) {
+      assert.equal(polygonOverlap(label, rectangle(page.x, page.y, page.width, page.height).map(project)), false);
+    }
+  }
 });
