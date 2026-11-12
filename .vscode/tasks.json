@@ -188,6 +188,163 @@
       },
       "problemMatcher": [],
       "detail": "JRC/CAPRI, lexikalisch, 20 Kandidaten je System. Speichert lokal in SQLite und setzt beim erneuten Start fort. Nutzt direkt die projektlokale .venv."
+    },
+    {
+      "label": "Deja METT: Embedding-Pakete installieren",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv-embeddings/bin/python",
+      "windows": {
+        "command": "${workspaceFolder}\\.venv-embeddings\\Scripts\\python.exe"
+      },
+      "args": [
+        "-u",
+        "-B",
+        "-m",
+        "pip",
+        "install",
+        "-r",
+        "requirements-classification-candidates.txt"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": false
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "problemMatcher": [],
+      "detail": "Explizite Paketinstallation aus dem Netz in die lokale .venv; nur fuer Embeddings erforderlich."
+    },
+    {
+      "label": "Deja METT: JRC-Klassendefinitionen vorbereiten",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "windows": {
+        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+      },
+      "args": [
+        "-u",
+        "-B",
+        "-m",
+        "tools.extract_candidate_definitions",
+        "--output",
+        "var/classification-candidates/jrc-definitions.json"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": false
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "problemMatcher": [],
+      "detail": "Liest das lokale JRC-Original-PDF; kein Download und keine Fachdaten?nderung."
+    },
+    {
+      "label": "Deja METT: Embedding-Modell herunterladen",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv-embeddings/bin/python",
+      "windows": {
+        "command": "${workspaceFolder}\\.venv-embeddings\\Scripts\\python.exe"
+      },
+      "args": [
+        "-u",
+        "-B",
+        "-m",
+        "tools.classification_candidates",
+        "prepare-model",
+        "--download"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": false
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "problemMatcher": [],
+      "detail": "Expliziter Download des gepinnten Modells mit Hashpruefung; keine Projekttexte werden hochgeladen."
+    },
+    {
+      "label": "Deja METT: Klassen-Embeddings berechnen",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv-embeddings/bin/python",
+      "windows": {
+        "command": "${workspaceFolder}\\.venv-embeddings\\Scripts\\python.exe"
+      },
+      "args": [
+        "-u",
+        "-B",
+        "-m",
+        "tools.classification_candidates",
+        "prepare-index"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": false
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "problemMatcher": [],
+      "detail": "Berechnet lokal die Klassenvektoren. Benoetigt Embedding-Pakete und heruntergeladenes Modell."
+    },
+    {
+      "label": "Deja METT: Klassifikationskandidaten mit Embeddings suchen (Nachtlauf)",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv-embeddings/bin/python",
+      "windows": {
+        "command": "${workspaceFolder}\\.venv-embeddings\\Scripts\\python.exe"
+      },
+      "args": [
+        "-u",
+        "-B",
+        "-m",
+        "tools.candidate_review_exchange",
+        "batch",
+        "--backend",
+        "embedding",
+        "--system",
+        "jrc",
+        "--system",
+        "capri",
+        "--top-k",
+        "20"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": false
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "problemMatcher": [],
+      "detail": "Fortsetzbare Suche aller aktiven Auflagen mit Embeddings. Speichert Kandidaten und Fortschritt in SQLite; kein Download."
     }
   ],
   "inputs": [

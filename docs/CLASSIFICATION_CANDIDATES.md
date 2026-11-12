@@ -251,3 +251,33 @@ Die separate [Pruefliste](CANDIDATE_REVIEW_QUEUE.md) speichert Kandidaten und
 begruendete Entscheidungen mit Inhaltsfingerabdruecken. `sync` erweitert die
 Liste, `list` zeigt offene oder veraltete Faelle, `decide` protokolliert ein
 Urteil. Kanonische Zuordnungen werden dabei nicht automatisch geaendert.
+
+## VS-Code-Tasks fuer Embeddings
+
+Unter `Tasks: Run Task` sind diese einzeln startbaren Schritte verfuegbar:
+
+1. **Deja METT: Embedding-Pakete installieren** (explizite Netzinstallation).
+2. **Deja METT: JRC-Klassendefinitionen vorbereiten** (lokales Original-PDF).
+3. **Deja METT: Embedding-Modell herunterladen** (expliziter Download).
+4. **Deja METT: Klassen-Embeddings berechnen** (lokal).
+5. **Deja METT: Klassifikationskandidaten mit Embeddings suchen (Nachtlauf)**.
+
+Die Embedding-Tasks verwenden `.venv-embeddings` mit Python 3.12; die
+JRC-Quellenvorbereitung verwendet weiterhin `.venv`. Bereits vorbereitete Schritte
+muessen nicht vor jedem Lauf erneut ausgefuehrt werden. Es gibt keine automatisch
+verketteten Installationen oder Downloads. Paketinstallation und Modellbetrieb
+setzen eine mit den gepinnten Abhaengigkeiten kompatible Python-Version voraus.
+Der Embedding-Nachtlauf speichert Kandidaten in derselben SQLite-Pruefliste wie
+die lexikalische Suche. Unveraenderte Suchanfragen derselben Konfiguration werden
+uebersprungen. Er persistiert Klassenvektoren; Faktenvektoren werden bei der Suche
+berechnet. Die lexikalische Suche bleibt der bisher evaluierte Standard.
+
+### Python-Version unter Windows
+
+Die gepinnte ONNX Runtime 1.23.2 ist mit der hier verwendeten Python-3.14-Umgebung
+nicht installierbar. Daher nutzen die Embedding-Tasks die separate, ignorierte
+`.venv-embeddings` mit Python 3.12. Fuer eine neue Installation zuerst mit einem
+Python-3.12-Interpreter `-m venv .venv-embeddings` ausfuehren; danach den Task
+**Embedding-Pakete installieren** starten. Die normale `.venv` bleibt erhalten.
+Auch direkte Embedding-Suchbefehle muessen diesen Interpreter verwenden:
+`.\.venv-embeddings\Scripts\python.exe` (Linux: `.venv-embeddings/bin/python`).
