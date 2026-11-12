@@ -166,3 +166,13 @@ Die neuen Tests verwenden kleine eigenständige Fixtures und gezielte Beispiele
 des aktuellen Bestands. Keine Git-Historie oder vorherige Browserprojektion ist
 erforderlich. PDF-Tests werden bei fehlendem PyMuPDF sichtbar übersprungen;
 Textfilter und gespeicherte Quellenkontexte bleiben funktionsfähig.
+
+## VS-Code-Task fuer lange Auflagentexte
+
+`Tasks: Run Task` -> **Deja METT: Lange Auflagentexte anzeigen** fragt die
+Anzahl an (Standard: 10) und zeigt die laengsten `length_outlier`-Verdachtsfaelle
+mit ihrem vollstaendigen Text im eigenen Terminal. Der Task verwendet die lokale
+`.venv`; PyMuPDF ermoeglicht den Quellenkontext. Es werden keine Fachdaten oder
+Embeddings geaendert. Diese Pruefung ist unabhaengig von der Vektorsuche und
+benoetigt normalerweise keinen Nachtlauf. Verdachtsfaelle sind keine bestaetigten
+Extraktionsfehler.

@@ -345,6 +345,56 @@
       },
       "problemMatcher": [],
       "detail": "Fortsetzbare Suche aller aktiven Auflagen mit Embeddings. Speichert Kandidaten und Fortschritt in SQLite; kein Download."
+    },
+    {
+      "label": "Deja METT: Lange Auflagentexte anzeigen",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "windows": {
+        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+      },
+      "args": [
+        "-u",
+        "-B",
+        "-m",
+        "tools.review_requirements",
+        "--kind",
+        "length_outlier",
+        "--sort",
+        "length",
+        "--limit",
+        "${input:dejaMettLongTextLimit}",
+        "--format",
+        "text"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": false
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "problemMatcher": [],
+      "detail": "Zeigt die laengsten Verdachtsfaelle mit vollstaendigem Auflagentext. Nur lesend, normalerweise kein Nachtlauf erforderlich."
+    },
+    {
+      "label": "Deja METT: Gesamtlauf Embeddings und Textpruefung (inkl. Installation und Download)",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "Deja METT: Embedding-Pakete installieren",
+        "Deja METT: JRC-Klassendefinitionen vorbereiten",
+        "Deja METT: Embedding-Modell herunterladen",
+        "Deja METT: Klassen-Embeddings berechnen",
+        "Deja METT: Klassifikationskandidaten mit Embeddings suchen (Nachtlauf)",
+        "Deja METT: Lange Auflagentexte anzeigen"
+      ],
+      "problemMatcher": [],
+      "detail": "Fuehrt alle sechs Schritte nacheinander aus. Installiert Pakete und laedt das Modell bei Bedarf herunter; danach lokale Berechnung, fortsetzbare Kandidatensuche und Textlaengenpruefung. Stoppt bei einem fehlgeschlagenen Schritt."
     }
   ],
   "inputs": [
@@ -353,6 +403,12 @@
       "type": "promptString",
       "description": "Port für den lokalen Entwicklungsserver",
       "default": "8766"
+    },
+    {
+      "id": "dejaMettLongTextLimit",
+      "type": "promptString",
+      "description": "Wie viele der laengsten Auflagentexte anzeigen? Positive ganze Zahl.",
+      "default": "10"
     }
   ]
 }

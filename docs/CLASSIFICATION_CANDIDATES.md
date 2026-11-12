@@ -272,6 +272,19 @@ die lexikalische Suche. Unveraenderte Suchanfragen derselben Konfiguration werde
 uebersprungen. Er persistiert Klassenvektoren; Faktenvektoren werden bei der Suche
 berechnet. Die lexikalische Suche bleibt der bisher evaluierte Standard.
 
+### Gesamtlauf
+
+**Deja METT: Gesamtlauf Embeddings und Textpruefung (inkl. Installation und Download)**
+fuehrt die fuenf Embedding-Schritte und anschliessend **Lange Auflagentexte anzeigen**
+in dieser Reihenfolge aus. Ein fehlgeschlagener Schritt stoppt die Kette.
+Der Task beinhaltet ausdruecklich Paketinstallation und Modelldownload; er startet
+nur auf manuellen Aufruf. VS Code fragt die gewuenschte Anzahl langer Texte ab.
+Nach einem Abbruch laesst sich der Gesamtlauf erneut starten: Die Vorbereitung
+wird erneut aufgerufen, die Kandidatensuche verwendet ihre gespeicherten
+Fortschrittsmarker. Die Textlaengenpruefung ist davon unabhaengig und kann auch
+allein ausgefuehrt werden. Fuer einen reinen Offline-Folgelauf die vorbereiteten
+Berechnungs-/Such-Tasks direkt verwenden.
+
 ### Python-Version unter Windows
 
 Die gepinnte ONNX Runtime 1.23.2 ist mit der hier verwendeten Python-3.14-Umgebung
