@@ -257639,6 +257639,42 @@
         },
         "qualification": "Nur by-2007-g28-2012, Merkblatt 20.12.2011, physische S. 12, Abschnitt 2.2: Bei einem jährlichen Bewirtschaftungsgang gilt Bewirtschaftungsruhe vom 15.03. bis einschließlich 01.08. auf der brachgelegten Wiese in Biberlebensräumen. Keine Pflicht zu jährlichem Gang oder Mahd, keine Übernahme aus Abschnitt 2.1, kein Gewässerrand-/Waldstatus. Z16 erfasst die allgemeine, wildtierschützende zeitliche Arbeitsbeschränkung; G23/GRAS bleiben bestehende eigene Aussagen."
       }
+    },
+    {
+      "id": "cla-byq03-b6d67418dc588a11",
+      "scheme": "capri",
+      "class_id": "capri:supply_activity:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2007-a27-2012"
+      ],
+      "requirement_id": "req-034a6794683d1812",
+      "fact_id": "fact-a5a89d43352e85e4",
+      "facet_fact_ids": [],
+      "status": "mapped-added",
+      "source_refs": [
+        "fact-a-8b86e86a41393a96",
+        "a-e2eb425428c72f31",
+        "a-64c07b41e11ac023"
+      ],
+      "rule_context": [],
+      "rationale": "doc-02, phys. S. 6, Abschnitt 2.5 A27: Auf allen Förderflächen ist jährlich eine gezielte Beweidung während der Vegetationsperiode mit Hauptnutzung bis spätestens 15.11. durchzuführen. Die Überschrift begrenzt diese Maßnahme auf Schaf-/Ziegenweidenutzung. CAPRI Annex Table 4 und die native Activities-Liste führen GRAS ausdrücklich als Graze and grazing unter Fodder production. Zugeordnet wird ausschließlich die dort benannte tatsächliche Beweidungsaktivität. Das Datenbankkapitel unterscheidet Aktivitäten von ihren Output- und Inputkoeffizienten; deshalb folgt daraus weder ein bestimmter Futterertrag oder Futterbedarf noch eine Mengen-, Wert-, REGIO- oder Bilanzaussage. Die vorhandenen LandUseAgg:GRAS-Zuordnungen beschreiben den Flächengegenstand und JRC G11 die Bewirtschaftungspflicht; sie ersetzen diese eigenständige CAPRI-Aktivitätsrolle nicht.",
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "plot",
+        "evidence_kind": "linked_context",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur BY by-2007-a27-2012 in der historischen Fassung vom 20.12.2011: jährliche gezielte Beweidung sämtlicher einbezogener Förderflächen in der Vegetationsperiode, Hauptnutzung bis spätestens 15.11., im Maßnahmenrahmen der Schaf-/Ziegenweidenutzung. Schafe und Ziegen sind die Artenalternativen des Maßnahmenrahmens; dieser Hauptfakt erzeugt keine separate Tierzahl-, Futterherkunfts-, Düngungs- oder Besatzregel. Der Aktivitätsbezug bezieht sich auf CAPRI Table 4 GRAS unter Fodder production. Er behauptet keinen Ertrag, Produktzwang, Inputkoeffizienten, vollständige CAPRI-Modellimplementierung oder Crosswalk zu REGIO, LandUseAgg oder database_item:GRAS/FGRA. LLM-geprüfter getrennter Entwurf, nicht menschlich freigegeben."
+      }
     }
   ],
   "reviewed_fact_bundles": [
