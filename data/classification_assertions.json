@@ -256435,6 +256435,374 @@
           "human": "not_reviewed"
         }
       }
+    },
+    {
+      "id": "cla-embedding-68397ea2e8cc0ae5",
+      "scheme": "jrc",
+      "class_id": "jrc:Y1X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010",
+        "ni-2007-nau-a3-2010",
+        "ni-2007-nau-a5-2010",
+        "ni-2007-nau-a6-2010",
+        "ni-2007-nau-a7-2010"
+      ],
+      "requirement_id": "req-ni-nau-2010-a-dgl-retention",
+      "fact_id": "fact-ni-nau-2010-a-dgl-afforest",
+      "facet_fact_ids": [],
+      "status": "mapped-added",
+      "source_refs": [
+        "a-ni10-1845a23d0053a56498",
+        "a-ni10-554f9ea995b2bf9b3a",
+        "a-ni10-3d8c4a3d2a79d094d2",
+        "a-ni10-6260fecba5513c76e1",
+        "a-ni10-e1a2e00eb1422d42b3",
+        "a-ni10-f7c4bd0ffe1910bbbf"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-ni-nau-2010-a-dgl-exceptions",
+          "branch": "exception",
+          "negated": false,
+          "alternative": true
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "exception",
+        "scope": "general",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "exception",
+        "conditional": true,
+        "mention": "Erstaufforstung als Ausnahme vom Verbot, den betrieblichen Dauergrünlandumfang zu verringern",
+        "qualification": "Ausschließlich Ausnahme zur Erhaltung des betrieblichen Dauergrünlandumfangs in NAU/BAU 2010 (Fassung mit Änderung vom 02.12.2010), Nr. 11.2/15.4/19.1.8/23.1.8/27.1.5. Gilt nur für die ausdrücklich verknüpften Maßnahmen A2, A3, A5, A6 und A7 dieser Fassung. Keine Aufforstungspflicht, eigenständige Förderung oder allgemeine Genehmigung; der Ausnahmezweig und die gemeinsame Herkunft bleiben erhalten.",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Der ausgewählte Ausnahmefakt nennt Erstaufforstung ausdrücklich; JRC133862 Y1X betrifft die Umwandlung landwirtschaftlicher Fläche in Wald. Quellenprüfung: doc-ni-nau-bau-2010-fassung-2010, physische Seiten 16/18/20/23/24; Taxonomiedefinition: doc-supp-csp-methodology, physische Seiten 44–45. Qualifizierte Detailreferenz, kein positives Standardlabel."
+    },
+    {
+      "id": "cla-embedding-af1d2cb7222b9b9a",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:AGRI",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "ni-2007-nau-a2-2010",
+        "ni-2007-nau-a3-2010",
+        "ni-2007-nau-a5-2010",
+        "ni-2007-nau-a6-2010",
+        "ni-2007-nau-a7-2010"
+      ],
+      "requirement_id": "req-ni-nau-2010-a-dgl-retention",
+      "fact_id": "fact-ni-nau-2010-a-dgl-afforest",
+      "facet_fact_ids": [],
+      "status": "mapped-added",
+      "source_refs": [
+        "a-ni10-1845a23d0053a56498",
+        "a-ni10-554f9ea995b2bf9b3a",
+        "a-ni10-3d8c4a3d2a79d094d2",
+        "a-ni10-6260fecba5513c76e1",
+        "a-ni10-e1a2e00eb1422d42b3",
+        "a-ni10-f7c4bd0ffe1910bbbf"
+      ],
+      "rule_context": [
+        {
+          "alternative": true,
+          "branch": "exception",
+          "negated": false,
+          "rule_id": "rule-ni-nau-2010-a-dgl-exceptions"
+        }
+      ],
+      "rationale": "Unterstützt ausschließlich als qualifizierter Ausgangsflächenbezug der Erstaufforstungsausnahme. Der ausgewählte Fakt Erstaufforstung ist syntaktisch unmittelbar an die Verringerung der Dauergrünlandfläche des Betriebes gebunden; damit ist die landwirtschaftliche Ausgangsfläche dieses möglichen Nutzungswechsels konkret belegt. AGRI wird nur auf diesen vor der gegebenenfalls erfolgenden Aufforstung bestehenden Dauergrünlandbezug angewandt. Die Zuordnung behauptet weder einen tatsächlich vollzogenen Nutzungswechsel noch weiterhin landwirtschaftlich genutzten Wald, eine Aufforstungspflicht oder einen Flächenwert. Sie bleibt eine bedingte Detailreferenz im Ausnahmezweig für die fünf ausdrücklich verknüpften Maßnahmen der Fassung 2010. Quellen: doc-ni-nau-bau-2010-fassung-2010, physische S. 16/18/20/23/24, Nr. 11.2/15.4/19.1.8/23.1.8/27.1.5; capri_annex, Table 1, REGIO rows, AGRI.",
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "exception",
+        "scope": "general",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "exception",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "mention": "Betriebliche Dauergrünlandfläche als Ausgangsfläche einer gegebenenfalls erfolgenden Erstaufforstung",
+        "qualification": "Ausschließlich landwirtschaftlicher Ausgangsflächenbezug innerhalb der Ausnahme zur Erhaltung des betrieblichen Dauergrünlandumfangs. Gemeint ist die in der Regel genannte Dauergrünlandfläche vor einer gegebenenfalls erfolgenden Erstaufforstung; kein Beleg eines tatsächlich vollzogenen oder datierten Nutzungswechsels und keine AGRI-Zuordnung der späteren Waldfläche. Nur NAU/BAU-Fassung 2010 mit Änderung vom 02.12.2010, Maßnahmen A2/A3/A5/A6/A7 und die ausdrücklich referenzierten Regelstellen. Keine Aufforstungspflicht, eigenständige Förderung, allgemeine Genehmigung oder statistische Gleichsetzung des gesamten Betriebs mit einem REGIO-Flächenwert. Ausnahme, Alternativzweig und Betriebsumfang bleiben erhalten; kein positives Standardlabel."
+      }
+    },
+    {
+      "id": "cla-embedding-270f576fb515939f",
+      "scheme": "jrc",
+      "class_id": "jrc:S1X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "sh-2023-vns-6147-2026"
+      ],
+      "requirement_id": "req-sh-gruenlandlebensraeume-entwicklung-jahr1-2026",
+      "fact_id": "fact-sh-gruenlandlebensraeume-entwicklung-jahr1-2-2026",
+      "facet_fact_ids": [],
+      "status": "mapped-added",
+      "source_refs": [
+        "a-sh-2026-f2dfd44bf4213aeb"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "conditional": true,
+        "mention": "Vorbereitende Bodenbearbeitung als Bestandteil der Neuansaat",
+        "qualification": "Nur für die Entwicklungsvariante im ersten Vertragsjahr: vorbereitende Bodenbearbeitung zur vorgegebenen Regiosaatgut-Neuansaat im Spätsommer/Herbst unter fachlicher Begleitung. Keine allgemeine oder fortdauernde Bearbeitungspflicht; insbesondere keine Übertragung auf die Erhaltungsvariante. Das gesonderte Verbot weiterer Bodenbearbeitung nach der Ansaat und dessen Ausnahmen bleiben beim anderen Fakt.",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Der zweite Aufzählungspunkt unter Entwicklung/Erstes Vertragsjahr verbindet Neuansaat ausdrücklich mit vorbereitender Bodenbearbeitung und belegt damit JRC S1X. Quellenprüfung: doc-supp-sh-vns-gruenlandlebensraeume-2026, physische Seite 1; Taxonomiedefinition: doc-supp-csp-methodology, physische Seite 28. Ergänzt die vorhandene G24-Assertion cla-sh-f87eab661e2ccd28e4 um die belegte Vorbereitung; keine Übernahme des separaten Nach-Ansaat-Verbots."
+    },
+    {
+      "id": "cla-embedding-38465222179204e5",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:FERT",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "sn-2023-auk-al-1-2026"
+      ],
+      "requirement_id": "req-sn-al-1-2026-management-2026",
+      "fact_id": "fact-sn-al-1-2026-management-2026-fertiliser-ban",
+      "facet_fact_ids": [],
+      "status": "mapped-added",
+      "source_refs": [
+        "a-sn-931cbca4039fd85580"
+      ],
+      "rule_context": [],
+      "rationale": "Der Fakt benennt Düngemittel ausdrücklich als verbotenen Input. Damit ist ein qualifizierter Detailbezug auf den Düngemittelbestandteil der REGIO-Zeile FERT (Fertilizers and enrichments) belegt. Er bezeichnet ausschließlich das Verbot des Einsatzes auf den AL1-Flächen, keinen tatsächlichen Verbrauch oder Kostenwert. Die Quelle belegt kein pauschales Verbot sämtlicher weiterer enrichments; diese Begrenzung bleibt in der kanonischen Qualifikation erhalten. Der andere Namensraum fadn_input wird nicht übernommen. doc-supp-sn-auk-al-1-2026, physische PDF-S. 1, linke Tabellenspalte Förderverpflichtungen im Verpflichtungszeitraum, sechster Spiegelstrich: kein Einsatz von Düngemitteln und Pflanzenschutzmitteln. Die Klammerausnahme betrifft chemische Ampfer-/Neophytenregulierung. Unter Sonstiges ist bestand- und narbenschonende Beweidung ausdrücklich zulässig; der dritte Spiegelstrich verlangt jährliche Nutzung bis 15.11. Anker a-sn-931cbca4039fd85580; Kontextanker a-sn-e2a3d3d2f0fe2b2001. Kopfzeile: Kulisse nein; Ackerland Freistaat Sachsen. Taxonomieoriginal capri_annex, CAPRI Online Manual – Annex: Code lists, Stand 2022-11-07, Table 1 (REGIO rows), Namensraum regio_row, Code FERT, Originalzeile 533: Fertilizers and enrichments. Mitgelieferter HTML-Snapshot tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt; HTML ohne physische PDF-Seiten. Keine eigenständige weitergehende Definition im Export; die originale Tabellenrolle wurde mitgelesen.",
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "plot",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur der ausdrücklich verbotene Düngemittelbestandteil der REGIO-Zeile FERT (Fertilizers and enrichments) wird quellengebunden referenziert. Keine Aussage über tatsächlichen Verbrauch, Aufwand/Kosten, alle übrigen Bodenverbesserungsmittel oder eine Zuordnung zu fadn_input:FERT. Das Verbot betrifft die AL1-Förderflächen im Verpflichtungszeitraum des Merkblatts 2026; die chemische Einzelfallausnahme betrifft Pflanzenschutz, die zulässige Beweidung bleibt erhalten. Negativer Detailbezug, kein positives Standardlabel für Düngemitteleinsatz."
+      }
+    },
+    {
+      "id": "cla-embedding-0f42b110b7eba416",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:SUBS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "ni-2014-nib-aum-bv2-2021"
+      ],
+      "requirement_id": "req-ni-nib-2021-bv2-double-funding",
+      "fact_id": "fact-ni-nib-2021-bv2-double-funding-sanction",
+      "facet_fact_ids": [],
+      "status": "mapped-added",
+      "source_refs": [
+        "a-ni21-bv-bv2-double-funding-sanction-p25",
+        "a-ni21-bv-bv2-double-funding-p25",
+        "a-ni21-bv-bv2-payment-p24"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-ni-nib-2021-bv2-double-funding-consequence",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "rationale": "doc-ni-nib-aum-2014-fassung-2021, physische S. 25 Nr. 18.4, benennt die Förderung nach diesem Programm ausdrücklich als Gegenstand der Sanktion; S. 24 Nr. 16.1 identifiziert sie als jährliche monetäre Zuwendung. CAPRI Annex: Code lists, Tabelle 1 REGIO rows, SUBS = Subsidies. Quellengebundene Detailreferenz auf die betroffene Subvention im bestehenden THEN-Fakt der Doppelförderungsregel; keine neue Förderhandlung oder Zahlungsgröße.",
+      "context": {
+        "role": "other",
+        "meaning": "consequence",
+        "scope": "measure",
+        "evidence_kind": "linked_context",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "mention": "Sanktionierung der Förderung nach diesem Programm",
+        "qualification": "SUBS bezeichnet hier ausschließlich den ausdrücklich genannten monetären Fördergegenstand der bedingten BV2-Sanktionsfolge bei gleichzeitiger Förderung vergleichbarer Gülle-Ausbringungstechnik. Die Sanktion selbst wird nicht als Subvention eingeordnet. Weder tatsächlicher Zahlungsbezug, Förderanspruch, Betrag noch Gleichheit aller REGIO-Abgrenzungen wird behauptet; diese Konsequenz ist kein positives Standardlabel einer Bewirtschaftungspraxis. Die Bedingung und ihr THEN-Zweig bleiben im vorhandenen Regelfakt."
+      }
+    },
+    {
+      "id": "cla-embedding-45b053a5b1f7f36b",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:AGRI",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "sh-2023-vns-6167-2026"
+      ],
+      "requirement_id": "req-sh-halligprogramm-dauergruenland-2026",
+      "fact_id": "fact-sh-halligprogramm-dauergruenland-1-2026",
+      "facet_fact_ids": [],
+      "status": "mapped-added",
+      "source_refs": [
+        "a-sh-2026-420e9427f09ca888",
+        "a-sh-2026-63fd79e098eceeaa"
+      ],
+      "rule_context": [],
+      "rationale": "doc-supp-sh-vns-rl-halligprogramm-2026, physische S. 3 Nr. 2.1.1: Die Einleitung nennt landwirtschaftlich genutzte Flächen auf den Halligen als Geltungsbereich; der erste unmittelbar folgende Punkt schreibt deren Dauergrünlandnutzung vor. CAPRI Annex: Code lists, Tabelle 1 REGIO rows, AGRI = Utilized agricultural area. Belegter breiter Flächenbezug neben den bestehenden spezifischen GRAS-Referenzen, ausschließlich für diesen bedingten Dauergrünland-Nutzungsfakt.",
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "obligation",
+        "scope": "plot",
+        "evidence_kind": "linked_context",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "mention": "landwirtschaftlich genutzten Flächen auf den Halligen; Flächen sind als Dauergrünland zu nutzen",
+        "qualification": "AGRI bezeichnet ausschließlich die ausdrücklich landwirtschaftlich genutzten, von Nr. 2.1.1 erfassten Halligparzellen, für die im Baustein Bewirtschaftungsentgelt Dauergrünlandnutzung verpflichtend ist. Die Quoten- und Variantenbedingungen bleiben in den vorhandenen Fakten; kein Bezug auf jede Fläche oder jeden Baustein des Halligprogramms und keine statistische Gleichsetzung mit der vollständigen REGIO-Gesamtfläche. Keine Mahdpflicht und keine Produktionsaktivität werden ergänzt; das separate Bearbeitungsverbot und die spezifischeren GRAS-Referenzen bleiben eigenständig."
+      }
+    },
+    {
+      "id": "cla-embedding-beaa130836b8a00a",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:AGRI",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "bb-2023-aukm-fp3110-2026"
+      ],
+      "requirement_id": "req-bb-3110-sward-2026",
+      "fact_id": "fact-bb-3110-sward-2026-tillage-ban",
+      "facet_fact_ids": [],
+      "status": "mapped-added",
+      "source_refs": [
+        "a-bb-2026-cc78fa555e48a8f1d9",
+        "a-bb-2026-6bb36b24c09aa5c846"
+      ],
+      "rule_context": [],
+      "rationale": "Ein eng begrenzter AGRI-Detailbezug ist belegt: Gegenstand des Hauptfakts sind ausdrücklich Dauergrünlandflächen, deren landwirtschaftliche Nutzung durch Mahd/Beweidung Nr. 6.1 derselben Quelle bestätigt. Die breitere REGIO-Kategorie wird ausschließlich auf die vom Bearbeitungsverbot betroffenen landwirtschaftlich genutzten Flächen bezogen. Sie bedeutet weder Verbot der Flächennutzung noch Stilllegung, positive Produktionspflicht oder zusätzliche Flächenförderfähigkeit. Die modalitätsgebundene Zuordnung ist qualified und kein positives Standardlabel; eine identische AGRI-Assertion fehlt. doc-supp-bb-aukm-biodiversitaet-2026, physische PDF-S. 11, Teil II A 6, Nr. 6.3 (Verzicht auf Pflügen, Grubbern und Scheiben auf Dauergrünland; Anker a-bb-2026-cc78fa555e48a8f1d9); Nr. 6.1 bestätigt die Nutzung durch Beweidung/Mahd, Nr. 6.2 erlaubt bis 10 % überjährig wechselnd stehenzulassen (Anker a-bb-2026-6bb36b24c09aa5c846). Nr. 6.7 über ausgesparte Brutplätze ist ein anderer Tatbestand. capri_annex, CAPRI Annex: Code lists, Fassung 2022-11-07, Table 1, Namespace regio_row, Code AGRI: Utilized agricultural area. Original-HTML tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt; keine PDF-Seitenzählung.",
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "plot",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "qualification": "Ausschließlich Detailbezug auf die im Hauptfakt ausdrücklich genannten bewirtschafteten Dauergrünlandflächen als Gegenstand des Verbots von Pflügen, Grubbern und Scheiben. Nr. 6.1/6.2 bestätigt ihren landwirtschaftlichen Nutzungszusammenhang einschließlich rotierender Nutzungsausnahme. Das Verbot betrifft die genannten Bearbeitungsverfahren, nicht die landwirtschaftliche Fläche oder ihre Nutzung selbst. Keine Stilllegung, allgemeine Betriebsflächenbehauptung, UAA-Summenberechnung oder zusätzliche Förderfähigkeit; kein positives Standardlabel.",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      }
+    },
+    {
+      "id": "cla-embedding-f671b91c6b92e89a",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:AGRI",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "rp-2023-gap-saba-2026"
+      ],
+      "requirement_id": "req-rp-saba-foerderumfang",
+      "fact_id": "fact-rp-saba-kleinbetrieb-foerderflaeche",
+      "facet_fact_ids": [],
+      "status": "mapped-added",
+      "source_refs": [
+        "a-rp-saba-foerderumfang"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-rp-saba-kleinbetrieb-grenze",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "rationale": "Ein qualifizierter Berechnungsbezug zur AGRI-Oberkategorie ist belegt: Die 2-ha-Erlaubnis trägt im selben Satz und im eigenen applies_when ausdrücklich die Gesamtackerfläche des Betriebs bis 10 ha als Bedingung. Nur diese ackerbezogene landwirtschaftliche Bezugsfläche wird referenziert, nicht die gesamte AGRI-Fläche als Schwellenwert. Die erlaubte Förderfläche von Saum-/Bandstrukturen bleibt höchstens 2 ha; der THEN-Zweig und der Betriebsbezug bleiben erhalten. Dies ergänzt die vorhandene eligible_land_use-Assertion cla-rp-saba-1 am anderen Ackerland-Fakt um eine eigene, nicht standardprägende calculation-Rolle am ausgewählten Erlaubnisfakt. doc-supp-rp-saba-2023-03, physische PDF-S. 3 (gedruckt Seite 1), Nr. 2.1 „Anbauverfahren“, erster Absatz: allgemein 20 % der Gesamtackerfläche; bei Betrieben bis einschließlich 10 ha Gesamtackerfläche sind bis 2 ha Saum-/Bandstrukturen möglich. Anker a-rp-saba-foerderumfang; rule-rp-saba-kleinbetrieb-grenze verknüpft die 10-ha-Bedingung mit dem ausgewählten 2-ha-Erlaubnisfakt. capri_annex, CAPRI Annex: Code lists, Fassung 2022-11-07, Table 1, Namespace regio_row, Code AGRI: Utilized agricultural area. Original-HTML tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt; keine PDF-Seitenzählung.",
+      "context": {
+        "role": "calculation",
+        "meaning": "permission",
+        "scope": "general",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "conditional": true,
+        "qualification": "Betriebsbezogene Berechnungs-/Bedingungsreferenz nur zur Gesamtackerfläche bis einschließlich 10 ha, an die der ausgewählte Erlaubnisfakt selbst (scope.applies_when) und rule-rp-saba-kleinbetrieb-grenze im THEN-Zweig die Möglichkeit von höchstens 2 ha Saum-/Bandstrukturen knüpfen. AGRI wird ausschließlich in diesem ackerbezogenen Teilumfang angesprochen; nicht die gesamte landwirtschaftlich genutzte Fläche ist die 10-ha-Schwelle. Keine 20-Prozent-Regel je Einzelfläche, keine Behauptung tatsächlicher Inanspruchnahme, Anbauhandlung oder gesamten Betriebsumfangs. Keine fremden Faktfacetten und kein positives Standardlabel; der getrennte Ackerland-Fakt und seine vorhandenen Assertions bleiben unverändert.",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      }
+    },
+    {
+      "id": "cla-embedding-b3aa91c0e264e6b4",
+      "scheme": "capri",
+      "class_id": "capri:landuse_aggregate:CROP",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "rp-2023-gap-saba-2026"
+      ],
+      "requirement_id": "req-rp-saba-foerderumfang",
+      "fact_id": "fact-rp-saba-kleinbetrieb-foerderflaeche",
+      "facet_fact_ids": [],
+      "status": "mapped-added",
+      "source_refs": [
+        "a-rp-saba-foerderumfang"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-rp-saba-kleinbetrieb-grenze",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "rationale": "CROP im ausgewählten Namespace landuse_aggregate umfasst Acker- und Dauerkulturflächen. Die bedingte 2-ha-Erlaubnis hat einen belegten Berechnungsbezug ausschließlich zu dessen Ackeranteil: Der eigene Fakt und derselbe Quellensatz binden sie an höchstens 10 ha Gesamtackerfläche des Betriebs. Eine qualified-Detailreferenz bewahrt genau diesen Teilbezug; Dauerkulturen werden weder in die 10-ha-Schwelle einbezogen noch als förderfähige Saumfläche behauptet. Keine Gleichsetzung mit regio_row:CROP (gesamte pflanzliche Produktion), keine tatsächliche Anbauaktivität und kein positives Standardlabel. doc-supp-rp-saba-2023-03, physische PDF-S. 3 (gedruckt Seite 1), Nr. 2.1 „Anbauverfahren“, erster Absatz: allgemein 20 % der Gesamtackerfläche; bei Betrieben bis einschließlich 10 ha Gesamtackerfläche sind bis 2 ha Saum-/Bandstrukturen möglich. Anker a-rp-saba-foerderumfang; rule-rp-saba-kleinbetrieb-grenze verknüpft die 10-ha-Bedingung mit dem ausgewählten 2-ha-Erlaubnisfakt. capri_annex, CAPRI Annex: Code lists, Fassung 2022-11-07, Table 8, Namespace landuse_aggregate, Code CROP: crop area - arable and permanent. Original-HTML tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt; keine PDF-Seitenzählung.",
+      "context": {
+        "role": "calculation",
+        "meaning": "permission",
+        "scope": "general",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "conditional": true,
+        "qualification": "Betriebsbezogene Berechnungs-/Bedingungsreferenz nur zur Gesamtackerfläche bis einschließlich 10 ha, an die der ausgewählte Erlaubnisfakt selbst (scope.applies_when) und rule-rp-saba-kleinbetrieb-grenze im THEN-Zweig die Möglichkeit von höchstens 2 ha Saum-/Bandstrukturen knüpfen. CROP wird ausschließlich hinsichtlich seines Ackeranteils angesprochen; Dauerkulturflächen werden nicht in die 10-ha-Schwelle aufgenommen und nicht als förderfähige Saum-/Bandflächen behauptet. Keine Verwechslung mit regio_row:CROP. Keine 20-Prozent-Regel je Einzelfläche, keine Behauptung tatsächlicher Inanspruchnahme, Anbauhandlung oder gesamten Betriebsumfangs. Keine fremden Faktfacetten und kein positives Standardlabel; der getrennte Ackerland-Fakt und seine vorhandenen Assertions bleiben unverändert.",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      }
     }
   ],
   "reviewed_fact_bundles": [
