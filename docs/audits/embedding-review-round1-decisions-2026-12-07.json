@@ -1,0 +1,1020 @@
+{
+  "round": 1,
+  "review_date": "2026-12-07",
+  "reviewer_kind": "llm",
+  "format": "decision-summary/1; not an import packet",
+  "decisions": [
+    {
+      "pair_id": "43116c47bf469de45dcffc7887715790f9c2a7f87c2728c169ef55c37ab69aba",
+      "query_id": "req-0053bfe3c98063e2/fact-0953cea8cf7382a9",
+      "requirement_id": "req-0053bfe3c98063e2",
+      "fact_id": "fact-0953cea8cf7382a9",
+      "scheme": "capri",
+      "class_id": "capri:activity_group:CERE",
+      "review_fingerprint": "67790c68e6b815fb120f7855e2ca30c36d560440fc89cd255b9b6ee0b3fcdf78",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (gedruckte Seite 13), linke Spalte, Abschnitt 0.2 „Verzicht auf Mineraldüngung und organische Düngemittel (außer Festmist) – N12“, zweiter Aufzählungspunkt: „Kombinierbar nur mit der Grundleistung H11.“; Anker a-f7a2edba5b8651db / fact-a-39344d9394e3aae2, Box [42.58, 322.0, 220.014, 330.397]. Primär-PDF sources/pdf/doc-04.pdf textuell und visuell geprüft.",
+          "capri_annex, CAPRI Online Manual – Annex: Code lists, Stand 2022-11-07, mitgelieferte Original-HTML-Kopie tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt; Tabelle 6, Absatz 2 unterhalb der Tabelle („activity groups … replacement … coefficients“), Gruppe CERE={SWHE, DWHE, BARL, OATS, RYEM, MAIZ}, HTML-Zeile 1476.",
+          "doc-04, physische PDF-Seite 35 (gedruckte Seite 12), rechte Spalte, Abschnitt 1.1 „Extensive Ackernutzung für Feldbrüter und Ackerwildkräuter – H11“: erster Aufzählungspunkt zu den Getreide-Winterungen; Aufzählungspunkte zu nur einmaliger Brachlegung im 5-jährigen Verpflichtungszeitraum und zur Unzulässigkeit von NC 560. Eigenständige Auflagen der Grundleistung, keine automatische Klassifikation des N12-Kombinationsfakts."
+        ],
+        "reason": "CERE ist in Tabelle 6 eine konkrete Aktivitätsgruppe für die Ersetzung fehlender/negativer Inputkoeffizienten mit SWHE, DWHE, BARL, OATS, RYEM und MAIZ. Der ausgewählte Fakt legt ausschließlich H11 als erforderliche Grundleistung für N12 fest. Die auf physischer Seite 35 separat beschriebenen Getreide-Winterungen von H11 sind keine Zuordnung dieses Kombinationsfakts zur Modellgruppe; CERE im Namensraum regio_row ist zudem eine andere Klasse.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "rejected"
+      }
+    },
+    {
+      "pair_id": "65f4d6a428a379d81ab900ec1bd5a6adb1796ace88b3831881e731a3f93e68f2",
+      "query_id": "req-0053bfe3c98063e2/fact-0953cea8cf7382a9",
+      "requirement_id": "req-0053bfe3c98063e2",
+      "fact_id": "fact-0953cea8cf7382a9",
+      "scheme": "capri",
+      "class_id": "capri:activity_group:FOD",
+      "review_fingerprint": "675f3e5aa66d72513f214bcf5aa0157ae0eabae5c162f32e14e0bc9930990d84",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (gedruckte Seite 13), linke Spalte, Abschnitt 0.2 „Verzicht auf Mineraldüngung und organische Düngemittel (außer Festmist) – N12“, zweiter Aufzählungspunkt: „Kombinierbar nur mit der Grundleistung H11.“; Anker a-f7a2edba5b8651db / fact-a-39344d9394e3aae2, Box [42.58, 322.0, 220.014, 330.397]. Primär-PDF sources/pdf/doc-04.pdf textuell und visuell geprüft.",
+          "capri_annex, CAPRI Online Manual – Annex: Code lists, Stand 2022-11-07, mitgelieferte Original-HTML-Kopie tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt; Tabelle 6, Absatz 2 zu Aktivitätsgruppen, FOD={ROOF, MAIF}, HTML-Zeile 1466."
+        ],
+        "reason": "FOD umfasst in Tabelle 6 die Aktivitäten ROOF und MAIF für die Inputkoeffizientenschätzung. Die N12-Bedingung „nur mit H11“ behauptet weder Futterpflanzenanbau noch diese Modellgruppenzugehörigkeit. Auch aus dem getrennten Düngeverzicht und der Festmist-Ausnahme folgt keine Futterproduktion.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "rejected"
+      }
+    },
+    {
+      "pair_id": "446ecf75cf77ccc3a80d886b4142813c7eb4cb28ba5fdd1087c0680955669ed2",
+      "query_id": "req-0053bfe3c98063e2/fact-0953cea8cf7382a9",
+      "requirement_id": "req-0053bfe3c98063e2",
+      "fact_id": "fact-0953cea8cf7382a9",
+      "scheme": "capri",
+      "class_id": "capri:activity_group:FRU",
+      "review_fingerprint": "c81473b93f9e52c2ec34601536cf8a22a456a6421a93eba53623c717ddad9e0d",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (gedruckte Seite 13), linke Spalte, Abschnitt 0.2 „Verzicht auf Mineraldüngung und organische Düngemittel (außer Festmist) – N12“, zweiter Aufzählungspunkt: „Kombinierbar nur mit der Grundleistung H11.“; Anker a-f7a2edba5b8651db / fact-a-39344d9394e3aae2, Box [42.58, 322.0, 220.014, 330.397]. Primär-PDF sources/pdf/doc-04.pdf textuell und visuell geprüft.",
+          "capri_annex, CAPRI Online Manual – Annex: Code lists, Stand 2022-11-07, mitgelieferte Original-HTML-Kopie tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt; Tabelle 6, Absatz 2 zu Aktivitätsgruppen, FRU={APPL, CITR, TAGR, TWIN}, HTML-Zeile 1464."
+        ],
+        "reason": "FRU umfasst die Modellaktivitäten APPL, CITR, TAGR und TWIN. Der ausgewählte Fakt ist eine Förderkombinationsbedingung für N12 und enthält keinen Obst- oder Traubenanbau. Die auf derselben PDF-Seite separat aufgeführte Zusatzleistung W07 zum Erhalt von Streuobstbäumen gilt dadurch nicht automatisch für N12 oder seinen Kombinationsfakt.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "rejected"
+      }
+    },
+    {
+      "pair_id": "36e8eb7a9aceb7cb978620d83c4700d3a86ec8e02f47fe433e5f949ff23d3462",
+      "query_id": "req-0053bfe3c98063e2/fact-0953cea8cf7382a9",
+      "requirement_id": "req-0053bfe3c98063e2",
+      "fact_id": "fact-0953cea8cf7382a9",
+      "scheme": "capri",
+      "class_id": "capri:activity_group:OTHER",
+      "review_fingerprint": "0aa5a161f5287568fb5cd65ccef10a7c9235315db49a17a8cbcfffaa61bfed6f",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (gedruckte Seite 13), linke Spalte, Abschnitt 0.2 „Verzicht auf Mineraldüngung und organische Düngemittel (außer Festmist) – N12“, zweiter Aufzählungspunkt: „Kombinierbar nur mit der Grundleistung H11.“; Anker a-f7a2edba5b8651db / fact-a-39344d9394e3aae2, Box [42.58, 322.0, 220.014, 330.397]. Primär-PDF sources/pdf/doc-04.pdf textuell und visuell geprüft.",
+          "capri_annex, CAPRI Online Manual – Annex: Code lists, Stand 2022-11-07, mitgelieferte Original-HTML-Kopie tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt; Tabelle 6, Absatz 1 unterhalb der Tabelle („Other activities … omitted from the econometric estimation“), OTHER={OCER, OFRU, OVEG, OCRO, OWIN, OIND, OOIL, OFAR, OANI}, HTML-Zeile 1440."
+        ],
+        "reason": "OTHER ist die explizite Menge von Aktivitäten, die bei der ökonometrischen Schätzung ausgelassen wurden (OCER, OFRU, OVEG, OCRO, OWIN, OIND, OOIL, OFAR, OANI). Diese fachlich begrenzte Modellmenge ist keine Auffangklasse für sonstige Auflagen. Die N12-Kombinationsbedingung belegt keines ihrer Elemente.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "rejected"
+      }
+    },
+    {
+      "pair_id": "f95264cc82eddb5597b7d13efcd60f60f2bfd96b73f153df5fb93e7e6372424f",
+      "query_id": "req-0053bfe3c98063e2/fact-0953cea8cf7382a9",
+      "requirement_id": "req-0053bfe3c98063e2",
+      "fact_id": "fact-0953cea8cf7382a9",
+      "scheme": "capri",
+      "class_id": "capri:database_item:APPFACT",
+      "review_fingerprint": "e6804437841e59fdc7bf87c34dc93591fd4e01d8fa67eedc6fe73e4248496356",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (gedruckte Seite 13), linke Spalte, Abschnitt 0.2 „Verzicht auf Mineraldüngung und organische Düngemittel (außer Festmist) – N12“, zweiter Aufzählungspunkt: „Kombinierbar nur mit der Grundleistung H11.“; Anker a-f7a2edba5b8651db / fact-a-39344d9394e3aae2, Box [42.58, 322.0, 220.014, 330.397]. Primär-PDF sources/pdf/doc-04.pdf textuell und visuell geprüft.",
+          "capri_annex, CAPRI Online Manual – Annex: Code lists, Stand 2022-11-07, mitgelieferte Original-HTML-Kopie tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt; Tabelle 5, Abschnitt „Policy variables Relating to activities“, Zeile APPFACT – „Factor converting PRMR into PRMD“, HTML-Zeile 1268."
+        ],
+        "reason": "APPFACT bezeichnet den Faktor zur Umrechnung von PRMR in PRMD. Die Voraussetzung, N12 nur mit H11 zu kombinieren, enthält weder eine solche Umrechnung noch einen Umrechnungsfaktor. Der bloße Förderbezug reicht für diese spezifische CAPRI-Politikvariable nicht aus.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "rejected"
+      }
+    },
+    {
+      "pair_id": "0a097cbf43031e0f67c752d0edcc545dbb397f002ce0e564bc651e801ead5fe4",
+      "query_id": "req-0053bfe3c98063e2/fact-0953cea8cf7382a9",
+      "requirement_id": "req-0053bfe3c98063e2",
+      "fact_id": "fact-0953cea8cf7382a9",
+      "scheme": "capri",
+      "class_id": "capri:database_item:CEILCUT",
+      "review_fingerprint": "9e76df8efe9b081ccccc4da58cf3c1ecbecb2cfcb7fe42ff3d71a6549ef034dc",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (gedruckte Seite 13), linke Spalte, Abschnitt 0.2 „Verzicht auf Mineraldüngung und organische Düngemittel (außer Festmist) – N12“, zweiter Aufzählungspunkt: „Kombinierbar nur mit der Grundleistung H11.“; Anker a-f7a2edba5b8651db / fact-a-39344d9394e3aae2, Box [42.58, 322.0, 220.014, 330.397]. Primär-PDF sources/pdf/doc-04.pdf textuell und visuell geprüft.",
+          "capri_annex, CAPRI Online Manual – Annex: Code lists, Stand 2022-11-07, mitgelieferte Original-HTML-Kopie tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt; Tabelle 5, Abschnitt „Policy variables Relating to activities“, Zeile CEILCUT – „Ceiling cut factor“, HTML-Zeile 1271."
+        ],
+        "reason": "CEILCUT bezeichnet einen Kürzungsfaktor bei einer Prämienobergrenze. Der ausgewählte Fakt fordert eine bestimmte Kombination von Förderleistungen; er regelt keine Obergrenze und keinen Kürzungsfaktor. Auch die separat geregelte Nichtauszahlung im Brachejahr ist keine im Fakt ausgewiesene CAPRI-CEILCUT-Variable.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "rejected"
+      }
+    },
+    {
+      "pair_id": "540840d46d53a1f0f5c8dce5402d1aed99e9d596231ed847ce772423be7f607e",
+      "query_id": "req-0053bfe3c98063e2/fact-0953cea8cf7382a9",
+      "requirement_id": "req-0053bfe3c98063e2",
+      "fact_id": "fact-0953cea8cf7382a9",
+      "scheme": "capri",
+      "class_id": "capri:database_item:INPO",
+      "review_fingerprint": "b1152b8aeba1cd35c187a410c85bc0bfe158539ca5711b90f771e0397a285b19",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (gedruckte Seite 13), linke Spalte, Abschnitt 0.2 „Verzicht auf Mineraldüngung und organische Düngemittel (außer Festmist) – N12“, zweiter Aufzählungspunkt: „Kombinierbar nur mit der Grundleistung H11.“; Anker a-f7a2edba5b8651db / fact-a-39344d9394e3aae2, Box [42.58, 322.0, 220.014, 330.397]. Primär-PDF sources/pdf/doc-04.pdf textuell und visuell geprüft.",
+          "capri_annex, CAPRI Online Manual – Annex: Code lists, Stand 2022-11-07, mitgelieferte Original-HTML-Kopie tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt; Tabelle 5, Abschnitt „General inputs“, Zeile INPO – „Other inputs“, HTML-Zeile 1223."
+        ],
+        "reason": "INPO im Namensraum database_item bezeichnet sonstige Vorleistungen unter „General inputs“. Die N12-H11-Kombinationsregel ist keine Aussage über betriebliche Produktionsinputs oder deren Kosten. Der Ausdruck „Grundleistung“ bezeichnet hier eine Förderleistung, keine ökonomische Vorleistung.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "rejected"
+      }
+    },
+    {
+      "pair_id": "5fd08f4a513829efd375ae3100a1f5bc1270adae6b74782b4cb8507c40391579",
+      "query_id": "req-0053bfe3c98063e2/fact-0953cea8cf7382a9",
+      "requirement_id": "req-0053bfe3c98063e2",
+      "fact_id": "fact-0953cea8cf7382a9",
+      "scheme": "capri",
+      "class_id": "capri:database_item:PRET",
+      "review_fingerprint": "2b9151ec3a7e7a45958350c0744750cecd71771204ef5521edbd712306bfe2cc",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (gedruckte Seite 13), linke Spalte, Abschnitt 0.2 „Verzicht auf Mineraldüngung und organische Düngemittel (außer Festmist) – N12“, zweiter Aufzählungspunkt: „Kombinierbar nur mit der Grundleistung H11.“; Anker a-f7a2edba5b8651db / fact-a-39344d9394e3aae2, Box [42.58, 322.0, 220.014, 330.397]. Primär-PDF sources/pdf/doc-04.pdf textuell und visuell geprüft.",
+          "capri_annex, CAPRI Online Manual – Annex: Code lists, Stand 2022-11-07, mitgelieferte Original-HTML-Kopie tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt; Tabelle 5, Abschnitt „Policy variables Relating to activities“, Zeile PRET – „Premium per ton historic yield“, HTML-Zeile 1250."
+        ],
+        "reason": "PRET ist eine Prämie je Tonne historischen Ertrags. Die Kombinationsbedingung nennt weder einen Ertrag noch diese Bemessungseinheit. Im N12-Abschnitt steht getrennt ein Betrag von 130 €/ha; auch dieser Flächenbetrag würde die ertragsbezogene Klasse PRET nicht belegen.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "rejected"
+      }
+    },
+    {
+      "pair_id": "5d04f2e050dbe141bae4f08c6ae98527b0db6fb335552b97659f8f16e198a6d4",
+      "query_id": "req-0053bfe3c98063e2/fact-0953cea8cf7382a9",
+      "requirement_id": "req-0053bfe3c98063e2",
+      "fact_id": "fact-0953cea8cf7382a9",
+      "scheme": "capri",
+      "class_id": "capri:database_item:PRMC",
+      "review_fingerprint": "4d4a91e6547070967e27784ce80002d7ea111d3ae956f5a2b1a558a0a10a9ddc",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (gedruckte Seite 13), linke Spalte, Abschnitt 0.2 „Verzicht auf Mineraldüngung und organische Düngemittel (außer Festmist) – N12“, zweiter Aufzählungspunkt: „Kombinierbar nur mit der Grundleistung H11.“; Anker a-f7a2edba5b8651db / fact-a-39344d9394e3aae2, Box [42.58, 322.0, 220.014, 330.397]. Primär-PDF sources/pdf/doc-04.pdf textuell und visuell geprüft.",
+          "capri_annex, CAPRI Online Manual – Annex: Code lists, Stand 2022-11-07, mitgelieferte Original-HTML-Kopie tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt; Tabelle 5, Abschnitt „Policy variables Relating to activities“, Zeile PRMC – „Premium ceiling“, HTML-Zeile 1244."
+        ],
+        "reason": "PRMC bezeichnet eine Prämienobergrenze. Die Formulierung „nur mit der Grundleistung H11“ beschränkt die zulässige Kombination, nicht die Höhe der Prämie. Der ausgewählte Fakt und der N12-Abschnitt enthalten keine Prämienobergrenze dieses Typs.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "rejected"
+      }
+    },
+    {
+      "pair_id": "af5be93a8e05d805852964be78ee30060764b33bb088190e1523f6e6390c0a32",
+      "query_id": "req-0053bfe3c98063e2/fact-0953cea8cf7382a9",
+      "requirement_id": "req-0053bfe3c98063e2",
+      "fact_id": "fact-0953cea8cf7382a9",
+      "scheme": "capri",
+      "class_id": "capri:fadn_input:ANIO",
+      "review_fingerprint": "7a303d18266603c05bbe65511f0b56d8151240047e8c22da24b89f4e591bb765",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (gedruckte Seite 13), linke Spalte, Abschnitt 0.2 „Verzicht auf Mineraldüngung und organische Düngemittel (außer Festmist) – N12“, zweiter Aufzählungspunkt: „Kombinierbar nur mit der Grundleistung H11.“; Anker a-f7a2edba5b8651db / fact-a-39344d9394e3aae2, Box [42.58, 322.0, 220.014, 330.397]. Primär-PDF sources/pdf/doc-04.pdf textuell und visuell geprüft.",
+          "capri_annex, CAPRI Online Manual – Annex: Code lists, Stand 2022-11-07, mitgelieferte Original-HTML-Kopie tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt; Tabelle 6, Abschnitt „The set of FADN inputs (FI)“, Zeile ANIO – „other animal inputs“, HTML-Zeile 1379."
+        ],
+        "reason": "ANIO bezeichnet in der FADN-Inputmenge sonstige tierbezogene Vorleistungen. Der ausgewählte Fakt verlangt nur die Kombination mit H11 und belegt weder Tierhaltung noch tierbezogene Inputs. Die im getrennten N12-Düngeverzicht enthaltene Festmist-Ausnahme ist insbesondere kein Nachweis eigener Tiere oder tierbezogener Vorleistungen.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "rejected"
+      }
+    },
+    {
+      "pair_id": "2a4f56ebcdedaeb160711862f4a385454516c8720b063082fce4ce20fd97c26d",
+      "query_id": "req-0053bfe3c98063e2/fact-0953cea8cf7382a9",
+      "requirement_id": "req-0053bfe3c98063e2",
+      "fact_id": "fact-0953cea8cf7382a9",
+      "scheme": "capri",
+      "class_id": "capri:fadn_input:FEDG",
+      "review_fingerprint": "14bd3184d71a89de2da9beb1080a3d4f5e469e9d8d8e15d05cbc5b6fdf6b9dd0",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (gedruckte Seite 13), linke Spalte, Abschnitt 0.2 „Verzicht auf Mineraldüngung und organische Düngemittel (außer Festmist) – N12“, zweiter Aufzählungspunkt: „Kombinierbar nur mit der Grundleistung H11.“; Anker a-f7a2edba5b8651db / fact-a-39344d9394e3aae2, Box [42.58, 322.0, 220.014, 330.397]. Primär-PDF sources/pdf/doc-04.pdf textuell und visuell geprüft.",
+          "capri_annex, CAPRI Online Manual – Annex: Code lists, Stand 2022-11-07, mitgelieferte Original-HTML-Kopie tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt; Tabelle 6, Abschnitt „The set of FADN inputs (FI)“, Zeile FEDG – „self grown feedings“, HTML-Zeile 1376."
+        ],
+        "reason": "FEDG bezeichnet selbst erzeugte Futtermittel. Die N12-H11-Kombinationsbedingung enthält keine Futtererzeugung, Fütterung oder Herkunftsvorgabe für Futtermittel. Ackerbezug oder eine Festmist-Ausnahme im Maßnahmenumfeld ersetzen diesen Beleg nicht.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "rejected"
+      }
+    },
+    {
+      "pair_id": "1d07ca4e35e00d105f3391339eb2a28a2e8080338a911d51c2ace2e970171861",
+      "query_id": "req-0053bfe3c98063e2/fact-0953cea8cf7382a9",
+      "requirement_id": "req-0053bfe3c98063e2",
+      "fact_id": "fact-0953cea8cf7382a9",
+      "scheme": "capri",
+      "class_id": "capri:fadn_input:TOIN",
+      "review_fingerprint": "c39bf44e3f69550112b424180bdbb6ff8853e4808bc44b771c8b6ac048dd6497",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (gedruckte Seite 13), linke Spalte, Abschnitt 0.2 „Verzicht auf Mineraldüngung und organische Düngemittel (außer Festmist) – N12“, zweiter Aufzählungspunkt: „Kombinierbar nur mit der Grundleistung H11.“; Anker a-f7a2edba5b8651db / fact-a-39344d9394e3aae2, Box [42.58, 322.0, 220.014, 330.397]. Primär-PDF sources/pdf/doc-04.pdf textuell und visuell geprüft.",
+          "capri_annex, CAPRI Online Manual – Annex: Code lists, Stand 2022-11-07, mitgelieferte Original-HTML-Kopie tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt; Tabelle 6, Abschnitt „The set of FADN inputs (FI)“, Zeile TOIN – „total inputs“, HTML-Zeile 1370; getrennt vom CI-Eintrag TOIN weiter unten."
+        ],
+        "reason": "TOIN im Namensraum fadn_input bezeichnet die gesamten FADN-Vorleistungen. „Grundleistung H11“ meint eine förderrechtliche Grundleistung und keine Gesamtheit ökonomischer Inputs. Der Fakt enthält weder eine Vorleistungsgröße noch eine Regel über deren Gesamtsumme; die gleichnamigen CAPRI-Namensräume werden nicht gleichgesetzt.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "rejected"
+      }
+    },
+    {
+      "pair_id": "9e7e2cf8014d32ba518787baae064ad70c9482a403bd0276045ef0aabdb8834f",
+      "query_id": "req-0053bfe3c98063e2/fact-0953cea8cf7382a9",
+      "requirement_id": "req-0053bfe3c98063e2",
+      "fact_id": "fact-0953cea8cf7382a9",
+      "scheme": "capri",
+      "class_id": "capri:landuse:OART",
+      "review_fingerprint": "c593b85bc3b195befc6bc0645a4e63ba0b026404cde015647e00c5c978800e06",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (gedruckte Seite 13), linke Spalte, Abschnitt 0.2 „Verzicht auf Mineraldüngung und organische Düngemittel (außer Festmist) – N12“, zweiter Aufzählungspunkt: „Kombinierbar nur mit der Grundleistung H11.“; Anker a-f7a2edba5b8651db / fact-a-39344d9394e3aae2, Box [42.58, 322.0, 220.014, 330.397]. Primär-PDF sources/pdf/doc-04.pdf textuell und visuell geprüft.",
+          "capri_annex, CAPRI Online Manual – Annex: Code lists, Stand 2022-11-07, mitgelieferte Original-HTML-Kopie tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt; Tabelle 7, „Codes of land use classes (Set LandUse)“, Zeile OART – „artificial“, HTML-Zeile 1493."
+        ],
+        "reason": "OART bezeichnet künstlich überprägte Flächen im CAPRI-Landnutzungsschema. Der Fakt ist eine Kombinationsbedingung für eine Zusatzleistung auf Acker; er benennt weder künstliche Flächen noch eine Umwandlung zu solchen Flächen. Der Maßnahmenkontext liefert ebenfalls keine OART-Eigenschaft.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "rejected"
+      }
+    },
+    {
+      "pair_id": "73fbe8046ec59b99dc73ce11f3623c5024a235c96b372521ab2b51825240cf37",
+      "query_id": "req-0053bfe3c98063e2/fact-0953cea8cf7382a9",
+      "requirement_id": "req-0053bfe3c98063e2",
+      "fact_id": "fact-0953cea8cf7382a9",
+      "scheme": "capri",
+      "class_id": "capri:regio_column:VALE",
+      "review_fingerprint": "f95ff8395e50f0859189bcf86b6d6c3fe227fd593d033450942691704f9120aa",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (gedruckte Seite 13), linke Spalte, Abschnitt 0.2 „Verzicht auf Mineraldüngung und organische Düngemittel (außer Festmist) – N12“, zweiter Aufzählungspunkt: „Kombinierbar nur mit der Grundleistung H11.“; Anker a-f7a2edba5b8651db / fact-a-39344d9394e3aae2, Box [42.58, 322.0, 220.014, 330.397]. Primär-PDF sources/pdf/doc-04.pdf textuell und visuell geprüft.",
+          "capri_annex, CAPRI Online Manual – Annex: Code lists, Stand 2022-11-07, mitgelieferte Original-HTML-Kopie tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt; Tabelle 2, „Codes used for storing the original REGIO tables … columns“, Zeile VALE – „EAA position in ECU“, HTML-Zeile 601."
+        ],
+        "reason": "VALE ist eine Spaltenkategorie zur Speicherung einer Position der landwirtschaftlichen Gesamtrechnung in ECU. Der ausgewählte Fakt enthält ausschließlich die erforderliche Grundleistung H11 und keine monetäre EAA-Datenposition. Eine Förderbedingung ist keine Aussage über diese statistische Wertespalte.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "rejected"
+      }
+    },
+    {
+      "pair_id": "6b83cc71b5152a736e4a0b5b3fdfd470eca2d5a7d6c48b2f2290a91f26d494fc",
+      "query_id": "req-0053bfe3c98063e2/fact-0953cea8cf7382a9",
+      "requirement_id": "req-0053bfe3c98063e2",
+      "fact_id": "fact-0953cea8cf7382a9",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:CAT1",
+      "review_fingerprint": "10371a6e30890ae81b0461e5f9224222caa0cb8c8bfad75c7f122ce51d1818ad",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (gedruckte Seite 13), linke Spalte, Abschnitt 0.2 „Verzicht auf Mineraldüngung und organische Düngemittel (außer Festmist) – N12“, zweiter Aufzählungspunkt: „Kombinierbar nur mit der Grundleistung H11.“; Anker a-f7a2edba5b8651db / fact-a-39344d9394e3aae2, Box [42.58, 322.0, 220.014, 330.397]. Primär-PDF sources/pdf/doc-04.pdf textuell und visuell geprüft.",
+          "capri_annex, CAPRI Online Manual – Annex: Code lists, Stand 2022-11-07, mitgelieferte Original-HTML-Kopie tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt; Tabelle 1, REGIO-Zeilencodes, Zeile CAT1 – „Total cattle under one year“, HTML-Zeile 344."
+        ],
+        "reason": "CAT1 bezeichnet den Gesamtbestand von Rindern unter einem Jahr. Die N12-H11-Kombinationsbedingung nennt weder Rinder noch Alter oder Bestand. Die benachbarte Ausnahme für Festmist lässt keine Tierart, Altersklasse oder eigene Tierhaltung ableiten.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "rejected"
+      }
+    },
+    {
+      "pair_id": "f09c1bbacab6182c05907e453d5a474c567e3cc8050680e0e68a2d0815124fe4",
+      "query_id": "req-0053bfe3c98063e2/fact-0953cea8cf7382a9",
+      "requirement_id": "req-0053bfe3c98063e2",
+      "fact_id": "fact-0953cea8cf7382a9",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:GVAF",
+      "review_fingerprint": "fdc1af31dbd68d92a57a1be737235b4f1d6b8ff0e298aa1d864b72ec500ea39c",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (gedruckte Seite 13), linke Spalte, Abschnitt 0.2 „Verzicht auf Mineraldüngung und organische Düngemittel (außer Festmist) – N12“, zweiter Aufzählungspunkt: „Kombinierbar nur mit der Grundleistung H11.“; Anker a-f7a2edba5b8651db / fact-a-39344d9394e3aae2, Box [42.58, 322.0, 220.014, 330.397]. Primär-PDF sources/pdf/doc-04.pdf textuell und visuell geprüft.",
+          "capri_annex, CAPRI Online Manual – Annex: Code lists, Stand 2022-11-07, mitgelieferte Original-HTML-Kopie tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt; Tabelle 1, REGIO-Zeilencodes, Zeile GVAF – „Gross value added at factor costs“, HTML-Zeile 551."
+        ],
+        "reason": "GVAF ist die Bruttowertschöpfung zu Faktorkosten. Der Fakt regelt die Kombination von N12 und H11 und enthält keine Wertschöpfungsgröße, Faktorkosten oder entsprechende Berechnung. Ein allgemeiner Förderzusammenhang belegt diese spezifische volkswirtschaftliche Kategorie nicht.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "rejected"
+      }
+    },
+    {
+      "pair_id": "8d90bb5a9d31c1cd92a9cf0da36194f725b6e909b236563fd4f0e2046cd85599",
+      "query_id": "req-0053bfe3c98063e2/fact-0953cea8cf7382a9",
+      "requirement_id": "req-0053bfe3c98063e2",
+      "fact_id": "fact-0953cea8cf7382a9",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:INPO",
+      "review_fingerprint": "34b691966a065f120bfe062d061695919de3423031a05a1ddcd129df0222f264",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (gedruckte Seite 13), linke Spalte, Abschnitt 0.2 „Verzicht auf Mineraldüngung und organische Düngemittel (außer Festmist) – N12“, zweiter Aufzählungspunkt: „Kombinierbar nur mit der Grundleistung H11.“; Anker a-f7a2edba5b8651db / fact-a-39344d9394e3aae2, Box [42.58, 322.0, 220.014, 330.397]. Primär-PDF sources/pdf/doc-04.pdf textuell und visuell geprüft.",
+          "capri_annex, CAPRI Online Manual – Annex: Code lists, Stand 2022-11-07, mitgelieferte Original-HTML-Kopie tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt; Tabelle 1, REGIO-Zeilencodes, Zeile INPO – „Other inputs“, HTML-Zeile 539."
+        ],
+        "reason": "INPO im Namensraum regio_row bezeichnet sonstige Vorleistungen als REGIO-Datenzeile. Der ausgewählte Kombinationsfakt enthält keine ökonomische Vorleistungsposition. Die förderrechtliche „Grundleistung H11“ ist begrifflich keine Vorleistung; gleichnamige Einträge anderer CAPRI-Namensräume begründen ebenfalls keine Zuordnung.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "rejected"
+      }
+    },
+    {
+      "pair_id": "94322b0eb9d20c3a96c56a84fb4eb4dede19684a94e1bb989efbd13e0e2b9043",
+      "query_id": "req-0053bfe3c98063e2/fact-0953cea8cf7382a9",
+      "requirement_id": "req-0053bfe3c98063e2",
+      "fact_id": "fact-0953cea8cf7382a9",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:INPU",
+      "review_fingerprint": "893ef5ac33e87a7aef67c7ea1ab5ba3ee29c109375bbdada35ed8a3dca89ee32",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (gedruckte Seite 13), linke Spalte, Abschnitt 0.2 „Verzicht auf Mineraldüngung und organische Düngemittel (außer Festmist) – N12“, zweiter Aufzählungspunkt: „Kombinierbar nur mit der Grundleistung H11.“; Anker a-f7a2edba5b8651db / fact-a-39344d9394e3aae2, Box [42.58, 322.0, 220.014, 330.397]. Primär-PDF sources/pdf/doc-04.pdf textuell und visuell geprüft.",
+          "capri_annex, CAPRI Online Manual – Annex: Code lists, Stand 2022-11-07, mitgelieferte Original-HTML-Kopie tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt; Tabelle 1, REGIO-Zeilencodes, Zeile INPU – „Intermediate consumption (total)“, HTML-Zeile 515."
+        ],
+        "reason": "INPU ist der Gesamtwert des Vorleistungsverbrauchs. Die N12-Bedingung „nur mit H11“ betrifft Förderkombinationen und sagt nichts über den gesamten Vorleistungsverbrauch des Betriebs. Der fehlende Bezug lässt sich auch nicht aus dem Namen der Düngeverzichtsmaßnahme ergänzen.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "rejected"
+      }
+    },
+    {
+      "pair_id": "776380f221813deab3eb48e825b2d4f91e311488c5a5e0f87c09434e3b878bb6",
+      "query_id": "req-0053bfe3c98063e2/fact-0953cea8cf7382a9",
+      "requirement_id": "req-0053bfe3c98063e2",
+      "fact_id": "fact-0953cea8cf7382a9",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:LABO",
+      "review_fingerprint": "ebea740ce32262e9c11b4d4f78c17a248b42fbd73abeec5380a9d5ee244bbad8",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (gedruckte Seite 13), linke Spalte, Abschnitt 0.2 „Verzicht auf Mineraldüngung und organische Düngemittel (außer Festmist) – N12“, zweiter Aufzählungspunkt: „Kombinierbar nur mit der Grundleistung H11.“; Anker a-f7a2edba5b8651db / fact-a-39344d9394e3aae2, Box [42.58, 322.0, 220.014, 330.397]. Primär-PDF sources/pdf/doc-04.pdf textuell und visuell geprüft.",
+          "capri_annex, CAPRI Online Manual – Annex: Code lists, Stand 2022-11-07, mitgelieferte Original-HTML-Kopie tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt; Tabelle 1, REGIO-Zeilencodes, Zeile LABO – „Compensation and social security contributions of employees“, HTML-Zeile 557."
+        ],
+        "reason": "LABO bezeichnet Arbeitnehmerentgelt einschließlich Sozialversicherungsbeiträgen. Die Förderkombinationsbedingung nennt weder Beschäftigte noch Arbeitsentgelt oder Sozialbeiträge. H11 als erforderliche Grundleistung ist kein Arbeitskostenbeleg.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "rejected"
+      }
+    },
+    {
+      "pair_id": "6659e4db60d8824dfd3e6a03a64362d556aa3af5b2bad30c9cf32d0efa306ad8",
+      "query_id": "req-0053bfe3c98063e2/fact-0953cea8cf7382a9",
+      "requirement_id": "req-0053bfe3c98063e2",
+      "fact_id": "fact-0953cea8cf7382a9",
+      "scheme": "capri",
+      "class_id": "capri:supply_activity:SETA",
+      "review_fingerprint": "59f9b33bd0094972fc548c6679f3a6f78ba3f48c13ea80baca235e5e5d722431",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (gedruckte Seite 13), linke Spalte, Abschnitt 0.2 „Verzicht auf Mineraldüngung und organische Düngemittel (außer Festmist) – N12“, zweiter Aufzählungspunkt: „Kombinierbar nur mit der Grundleistung H11.“; Anker a-f7a2edba5b8651db / fact-a-39344d9394e3aae2, Box [42.58, 322.0, 220.014, 330.397]. Primär-PDF sources/pdf/doc-04.pdf textuell und visuell geprüft.",
+          "capri_annex, CAPRI Online Manual – Annex: Code lists, Stand 2022-11-07, mitgelieferte Original-HTML-Kopie tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt; Tabelle 4, Abschnitt „Fallow land and set-aside“, Zeile SETA – „Set-aside idling“, HTML-Zeile 878; separat folgende Zeilen NONF und FALL.",
+          "doc-04, physische PDF-Seite 35 (gedruckte Seite 12), rechte Spalte, Abschnitt 1.1 „Extensive Ackernutzung für Feldbrüter und Ackerwildkräuter – H11“: erster Aufzählungspunkt zu den Getreide-Winterungen; Aufzählungspunkte zu nur einmaliger Brachlegung im 5-jährigen Verpflichtungszeitraum und zur Unzulässigkeit von NC 560. Eigenständige Auflagen der Grundleistung, keine automatische Klassifikation des N12-Kombinationsfakts."
+        ],
+        "reason": "SETA bezeichnet die Angebotsaktivität „Set-aside idling“, getrennt von FALL und NONF. Der ausgewählte Fakt verlangt nur die Kombination von N12 mit H11 und keine Stilllegung. Bei H11 ist eine Brachlegung lediglich in einem Jahr zulässig, NC 560 hingegen ausgeschlossen; für N12 entfällt im Brachejahr die Auszahlung. Daraus folgt weder eine Stilllegungspflicht noch die konkrete CAPRI-Aktivität SETA für diesen Kombinationsfakt.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "rejected"
+      }
+    },
+    {
+      "pair_id": "3ba2bcc5181512be68694835986bf3cc672151e53efb2847dbfea1677d43d5d2",
+      "query_id": "req-0053bfe3c98063e2/fact-0953cea8cf7382a9",
+      "requirement_id": "req-0053bfe3c98063e2",
+      "fact_id": "fact-0953cea8cf7382a9",
+      "scheme": "jrc",
+      "class_id": "jrc:A121",
+      "review_fingerprint": "96bdbd1f089b4ea6058f58225a6a6fdb4a6b5dc1b1e94149d3a240cfa63a8ead",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (Druckseite 13), linke Spalte, Abschnitt 0.2 „Verzicht auf Mineraldüngung und organische Düngemittel (außer Festmist) – N12“, zweiter Aufzählungspunkt „Kombinierbar nur mit der Grundleistung H11.“; Anker a-f7a2edba5b8651db / fact-a-39344d9394e3aae2, Box [42.58, 322.0, 220.014, 330.397]. Der davor stehende Düngeverzicht ist ein gesonderter Auflagensatz.",
+          "doc-supp-csp-methodology, JRC133862 (2024), physische PDF-Seite 49, Definitionszelle A121, Box [388.486, 395.53, 524.284, 451.37]: A121: vollständige Versorgung der Tiere mit im eigenen Betrieb erzeugtem Futter. Primär-PDF direkt gelesen; SHA-256 b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35."
+        ],
+        "reason": "A121 verlangt die vollständige Herkunft des Tierfutters aus dem eigenen Betrieb. Der ausgewählte Fakt regelt allein die Kombination der Zusatzleistung N12 mit der Grundleistung H11; weder Tierhaltung noch Fütterung oder Futterherkunft werden darin vorgeschrieben. Auch der unmittelbar zugehörige N12-Abschnitt und die Acker-Grundleistung H11 liefern dafür keinen Beleg.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "rejected"
+      }
+    },
+    {
+      "pair_id": "7abe099eb8bb0db44df16319deafbc4e9254475d0366e8c36f86ec7c34ff19b0",
+      "query_id": "req-0053bfe3c98063e2/fact-0953cea8cf7382a9",
+      "requirement_id": "req-0053bfe3c98063e2",
+      "fact_id": "fact-0953cea8cf7382a9",
+      "scheme": "jrc",
+      "class_id": "jrc:A5X",
+      "review_fingerprint": "4844a07beb9678d39b9b20fd4fa47f122a77df313b7713237e3710665c41bd26",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (Druckseite 13), linke Spalte, Abschnitt 0.2 „Verzicht auf Mineraldüngung und organische Düngemittel (außer Festmist) – N12“, zweiter Aufzählungspunkt „Kombinierbar nur mit der Grundleistung H11.“; Anker a-f7a2edba5b8651db / fact-a-39344d9394e3aae2, Box [42.58, 322.0, 220.014, 330.397]. Der davor stehende Düngeverzicht ist ein gesonderter Auflagensatz.",
+          "doc-supp-csp-methodology, JRC133862 (2024), physische PDF-Seite 50, Definitionszelle A5X, Box [117.26, 509.55, 228.53, 759.024]: A5X: Praktiken zur Verbesserung tierbezogener Haltungsbedingungen. Primär-PDF direkt gelesen; SHA-256 b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35."
+        ],
+        "reason": "A5X betrifft Praktiken zur Verbesserung der Haltungsbedingungen von Tieren. Die belegte N12/H11-Kombinationsbedingung enthält keine Tierhaltung, Stallausstattung oder Haltungsverbesserung. Die im benachbarten N12-Düngeverzicht zugelassene Pferchung ist ein anderer Sachverhalt und belegt weder eine Haltungsverbesserung noch eine Verpflichtung in diesem Fakt.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "rejected"
+      }
+    },
+    {
+      "pair_id": "ac10ccc00341e4e32f97b74ce467ceec74464e4b43c1d681cb7e3e4e7645907a",
+      "query_id": "req-0053bfe3c98063e2/fact-0953cea8cf7382a9",
+      "requirement_id": "req-0053bfe3c98063e2",
+      "fact_id": "fact-0953cea8cf7382a9",
+      "scheme": "jrc",
+      "class_id": "jrc:B24",
+      "review_fingerprint": "78720c7e85427ec435a6cbd5c0f76e5f5e31e899da25ff2e56bbf96e399f660b",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (Druckseite 13), linke Spalte, Abschnitt 0.2 „Verzicht auf Mineraldüngung und organische Düngemittel (außer Festmist) – N12“, zweiter Aufzählungspunkt „Kombinierbar nur mit der Grundleistung H11.“; Anker a-f7a2edba5b8651db / fact-a-39344d9394e3aae2, Box [42.58, 322.0, 220.014, 330.397]. Der davor stehende Düngeverzicht ist ein gesonderter Auflagensatz.",
+          "doc-supp-csp-methodology, JRC133862 (2024), physische PDF-Seite 58, Definitionszelle B24, Box [239.93, 469.61, 411.67, 548.95]: B24: sonstige, nicht spezieller erfasste Erzeugung erneuerbarer Energie. Primär-PDF direkt gelesen; SHA-256 b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35."
+        ],
+        "reason": "B24 setzt eine geförderte Erzeugung erneuerbarer Energie voraus, die keiner der spezielleren Energieklassen zugeordnet werden kann. Die Quelle regelt hier ausschließlich die Kombination von N12 und H11. Weder Energieerzeugung noch eine entsprechende Anlage oder Tätigkeit ist Gegenstand dieses Fakts.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "rejected"
+      }
+    },
+    {
+      "pair_id": "fdbeba03165a80f6bff24f7b15b074b5a537bada1befbb2fee4730ed1b9957f8",
+      "query_id": "req-0053bfe3c98063e2/fact-0953cea8cf7382a9",
+      "requirement_id": "req-0053bfe3c98063e2",
+      "fact_id": "fact-0953cea8cf7382a9",
+      "scheme": "jrc",
+      "class_id": "jrc:E111",
+      "review_fingerprint": "a44fc2216941adb0a2dab2c7f7670b011cbc0d1682f2716c053627da618325d1",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (Druckseite 13), linke Spalte, Abschnitt 0.2 „Verzicht auf Mineraldüngung und organische Düngemittel (außer Festmist) – N12“, zweiter Aufzählungspunkt „Kombinierbar nur mit der Grundleistung H11.“; Anker a-f7a2edba5b8651db / fact-a-39344d9394e3aae2, Box [42.58, 322.0, 220.014, 330.397]. Der davor stehende Düngeverzicht ist ein gesonderter Auflagensatz.",
+          "doc-supp-csp-methodology, JRC133862 (2024), physische PDF-Seite 60, Definitionszelle E111, Box [326.09, 414.89, 524.46, 459.17]: E111: Variable-Rate-Technologien bei der Düngemittelausbringung. Primär-PDF direkt gelesen; SHA-256 b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35."
+        ],
+        "reason": "E111 bezeichnet die teilflächenspezifische Ausbringung von Düngemitteln mit Variable-Rate-Technologien. Der ausgewählte Fakt nennt nur die erforderliche Grundleistung H11. Selbst der getrennte N12-Düngeverzicht mit Festmist-Ausnahme schreibt keine variable Ausbringungstechnik vor; der allgemeine Düngungsbezug des Maßnahmentitels rechtfertigt diese Klasse nicht.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "rejected"
+      }
+    },
+    {
+      "pair_id": "edf89ef7292d53bbf5c138a1d633b8932482be24aeecb0ec7d211f0ace9b4803",
+      "query_id": "req-0053bfe3c98063e2/fact-0953cea8cf7382a9",
+      "requirement_id": "req-0053bfe3c98063e2",
+      "fact_id": "fact-0953cea8cf7382a9",
+      "scheme": "jrc",
+      "class_id": "jrc:E11X",
+      "review_fingerprint": "31b4e7d024490cabf3e33d76f4464ce3f672c79bfeb902f969f2d40d9198762e",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (Druckseite 13), linke Spalte, Abschnitt 0.2 „Verzicht auf Mineraldüngung und organische Düngemittel (außer Festmist) – N12“, zweiter Aufzählungspunkt „Kombinierbar nur mit der Grundleistung H11.“; Anker a-f7a2edba5b8651db / fact-a-39344d9394e3aae2, Box [42.58, 322.0, 220.014, 330.397]. Der davor stehende Düngeverzicht ist ein gesonderter Auflagensatz.",
+          "doc-supp-csp-methodology, JRC133862 (2024), physische PDF-Seite 60, Definitionszelle E11X, Box [182.18, 414.89, 326.09, 547.87]: E11X: orts- oder flächeneigenschaftsabhängige Ausbringungsmenge. Primär-PDF direkt gelesen; SHA-256 b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35."
+        ],
+        "reason": "E11X verlangt eine orts- oder eigenschaftsabhängig variierte Ausbringungsmenge im Rahmen der Präzisionslandwirtschaft. Die N12/H11-Kombinationsbedingung beschreibt weder Ausbringung noch variable Dosierung oder entsprechende Technik. Eine solche Praxis darf aus dem benachbarten Düngeverzicht nicht abgeleitet werden.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "rejected"
+      }
+    },
+    {
+      "pair_id": "a14e9bfff2deb197ec67628846550f1fbd78638d9613020a8f4c8c046e643c87",
+      "query_id": "req-0053bfe3c98063e2/fact-0953cea8cf7382a9",
+      "requirement_id": "req-0053bfe3c98063e2",
+      "fact_id": "fact-0953cea8cf7382a9",
+      "scheme": "jrc",
+      "class_id": "jrc:E15",
+      "review_fingerprint": "3d7f57d676fbebc268b3dae19e349f8c3c6c0fbd8f776f5dd6162bef13e1da92",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (Druckseite 13), linke Spalte, Abschnitt 0.2 „Verzicht auf Mineraldüngung und organische Düngemittel (außer Festmist) – N12“, zweiter Aufzählungspunkt „Kombinierbar nur mit der Grundleistung H11.“; Anker a-f7a2edba5b8651db / fact-a-39344d9394e3aae2, Box [42.58, 322.0, 220.014, 330.397]. Der davor stehende Düngeverzicht ist ein gesonderter Auflagensatz.",
+          "doc-supp-csp-methodology, JRC133862 (2024), physische PDF-Seite 61, Definitionszelle E15, Box [182.18, 112.58, 326.09, 181.148]: E15: sonstige nicht zuvor erfasste Praktiken der Präzisionslandwirtschaft. Primär-PDF direkt gelesen; SHA-256 b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35."
+        ],
+        "reason": "E15 ist die Restklasse für tatsächlich bezeichnete Praktiken der Präzisionslandwirtschaft. Der Kombinationssatz enthält keine solche Praxis. Dass eine Förderbedingung keiner spezielleren Präzisionsklasse zuzuordnen ist, ist kein positiver Beleg für diese Restklasse.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "rejected"
+      }
+    },
+    {
+      "pair_id": "1f66f881029cf557e95c1126ea00286a7c463f5fc609c2048d8bbbe9645adce0",
+      "query_id": "req-0053bfe3c98063e2/fact-0953cea8cf7382a9",
+      "requirement_id": "req-0053bfe3c98063e2",
+      "fact_id": "fact-0953cea8cf7382a9",
+      "scheme": "jrc",
+      "class_id": "jrc:E1X",
+      "review_fingerprint": "5e5f31f29e67c95ed9ea9131fd407663223e83962d7df4127daf5517d50d5e29",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (Druckseite 13), linke Spalte, Abschnitt 0.2 „Verzicht auf Mineraldüngung und organische Düngemittel (außer Festmist) – N12“, zweiter Aufzählungspunkt „Kombinierbar nur mit der Grundleistung H11.“; Anker a-f7a2edba5b8651db / fact-a-39344d9394e3aae2, Box [42.58, 322.0, 220.014, 330.397]. Der davor stehende Düngeverzicht ist ein gesonderter Auflagensatz.",
+          "doc-supp-csp-methodology, JRC133862 (2024), physische PDF-Seite 60, Definitionszelle E1X, Box [120.14, 414.89, 182.18, 751.176]: E1X: betrieblicher Präzisionsansatz mit IT, GNSS, Fernerkundung oder ortsnaher Datenerhebung. Primär-PDF direkt gelesen; SHA-256 b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35."
+        ],
+        "reason": "E1X beschreibt einen Ansatz der Betriebsführung mit Informationstechnik, GNSS, Fernerkundung oder vergleichbarer Datenerhebung. Die hier geprüfte Bedingung regelt nur die erforderliche Kombination von N12 mit H11. Sie belegt keine dieser Technologien und keinen entsprechenden Betriebsführungsansatz.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "rejected"
+      }
+    },
+    {
+      "pair_id": "ead1f2cefeac44145f0222f7b075301efe9928bfb701c4c8ef31c582f97e0605",
+      "query_id": "req-0053bfe3c98063e2/fact-0953cea8cf7382a9",
+      "requirement_id": "req-0053bfe3c98063e2",
+      "fact_id": "fact-0953cea8cf7382a9",
+      "scheme": "jrc",
+      "class_id": "jrc:F21X",
+      "review_fingerprint": "8e8d7aa206d5abffa9872a96f1277ac63e746bcf44932b6eec9e28e9b0764457",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (Druckseite 13), linke Spalte, Abschnitt 0.2 „Verzicht auf Mineraldüngung und organische Düngemittel (außer Festmist) – N12“, zweiter Aufzählungspunkt „Kombinierbar nur mit der Grundleistung H11.“; Anker a-f7a2edba5b8651db / fact-a-39344d9394e3aae2, Box [42.58, 322.0, 220.014, 330.397]. Der davor stehende Düngeverzicht ist ein gesonderter Auflagensatz.",
+          "doc-supp-csp-methodology, JRC133862 (2024), physische PDF-Seite 21, Definitionszelle F21X, Box [219.77, 604.39, 377.35, 732.268]: F21X: Düngepraktiken mit Hauptziel geringer Ammoniakemissionen. Primär-PDF direkt gelesen; SHA-256 b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35."
+        ],
+        "reason": "F21X setzt eine Düngepraxis voraus, deren Hauptziel die Verringerung von Ammoniakemissionen ist. Der ausgewählte Fakt ist eine Kombinationsbedingung ohne Düngetechnik oder Emissionsziel. Der gesonderte N12-Düngeverzicht mit Festmist-Ausnahme darf weder diesem Fakt zugerechnet noch ohne Zielbeleg als emissionsarme Ausbringung klassifiziert werden.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "rejected"
+      }
+    },
+    {
+      "pair_id": "165a5ce9f584b5a413b8e9b7e5af189f0bb0ae4fdceb6becb43863f21e710e2d",
+      "query_id": "req-0053bfe3c98063e2/fact-0953cea8cf7382a9",
+      "requirement_id": "req-0053bfe3c98063e2",
+      "fact_id": "fact-0953cea8cf7382a9",
+      "scheme": "jrc",
+      "class_id": "jrc:F433",
+      "review_fingerprint": "2187a2bb3725548b7d23266c60daf68c0407662815a07dfaf8da50ad96aeabc2",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (Druckseite 13), linke Spalte, Abschnitt 0.2 „Verzicht auf Mineraldüngung und organische Düngemittel (außer Festmist) – N12“, zweiter Aufzählungspunkt „Kombinierbar nur mit der Grundleistung H11.“; Anker a-f7a2edba5b8651db / fact-a-39344d9394e3aae2, Box [42.58, 322.0, 220.014, 330.397]. Der davor stehende Düngeverzicht ist ein gesonderter Auflagensatz.",
+          "doc-supp-csp-methodology, JRC133862 (2024), physische PDF-Seite 25, Definitionszelle F433, Box [377.35, 184.82, 524.287, 241.7]: F433: Ausbringung von ausschließlich aus Wirtschaftsdünger erzeugten Gärresten. Primär-PDF direkt gelesen; SHA-256 b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35."
+        ],
+        "reason": "F433 bezeichnet die Ausbringung von Gärresten ausschließlich aus Wirtschaftsdünger. Der Kombinationsfakt enthält keine Ausbringungsaussage. Auch die benachbarte Festmist-Ausnahme von N12 belegt weder Gärreste noch deren ausschließliche Substratherkunft und erst recht keine tatsächliche Anwendung oder Pflicht dazu.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "rejected"
+      }
+    },
+    {
+      "pair_id": "ad0ede2e7650270c20c215943d36c32cc172b91c5b5b22c298cb8e9143db35fb",
+      "query_id": "req-0053bfe3c98063e2/fact-0953cea8cf7382a9",
+      "requirement_id": "req-0053bfe3c98063e2",
+      "fact_id": "fact-0953cea8cf7382a9",
+      "scheme": "jrc",
+      "class_id": "jrc:G21",
+      "review_fingerprint": "febedaf092b90701604e5b5a145a52bd34bbad7853fda528a807b777e587d582",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (Druckseite 13), linke Spalte, Abschnitt 0.2 „Verzicht auf Mineraldüngung und organische Düngemittel (außer Festmist) – N12“, zweiter Aufzählungspunkt „Kombinierbar nur mit der Grundleistung H11.“; Anker a-f7a2edba5b8651db / fact-a-39344d9394e3aae2, Box [42.58, 322.0, 220.014, 330.397]. Der davor stehende Düngeverzicht ist ein gesonderter Auflagensatz.",
+          "doc-supp-csp-methodology, JRC133862 (2024), physische PDF-Seite 46, Definitionszelle G21, Box [206.374, 481.39, 405.716, 630.872]: G21: vorgeschriebene Mahd, auch auf temporärem Grünland; Landschaftselemente und Gewässerrandstreifen sind abgegrenzt. Primär-PDF direkt gelesen; SHA-256 b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35.",
+          "doc-04, physische PDF-Seite 35 (Druckseite 12), rechte Spalte, Abschnitt E 1.1 „Extensive Ackernutzung für Feldbrüter und Ackerwildkräuter – H11“: eigene Ackerbewirtschaftung, Pflanzenschutzverzicht und Bewirtschaftungsruhe; vom N12-Kombinationssatz auf Seite 36 getrennte Grundleistung. Der Prüfkontext weist für den ausgewählten Fakt keine explicit_base_relations und keine related_facts aus."
+        ],
+        "reason": "G21 verlangt eine Mahdpflicht. Der Satz zur Kombination mit H11 schreibt keine Mahd vor. Die eigene Acker-Grundleistung H11 regelt unter anderem Bewirtschaftungsruhe und spätere Mulcherlaubnisse; daraus entsteht keine Mahdpflicht des hier abgefragten Kombinationsfakts.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "rejected"
+      }
+    },
+    {
+      "pair_id": "531b6b7e10f4e6e9aeddaff170cf8169a6a4d281d7b298bc2e5fb68610aacc54",
+      "query_id": "req-0053bfe3c98063e2/fact-0953cea8cf7382a9",
+      "requirement_id": "req-0053bfe3c98063e2",
+      "fact_id": "fact-0953cea8cf7382a9",
+      "scheme": "jrc",
+      "class_id": "jrc:G29",
+      "review_fingerprint": "f469198eb906892a3812bfe1a332f8eea2632bf809a49f76df9d7ebb4dba4149",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (Druckseite 13), linke Spalte, Abschnitt 0.2 „Verzicht auf Mineraldüngung und organische Düngemittel (außer Festmist) – N12“, zweiter Aufzählungspunkt „Kombinierbar nur mit der Grundleistung H11.“; Anker a-f7a2edba5b8651db / fact-a-39344d9394e3aae2, Box [42.58, 322.0, 220.014, 330.397]. Der davor stehende Düngeverzicht ist ein gesonderter Auflagensatz.",
+          "doc-supp-csp-methodology, JRC133862 (2024), physische PDF-Seite 48, Definitionszelle G29, Box [206.33, 588.31, 405.79, 692.668]: G29: Pflicht zu Mahd oder Beweidung auf begrenzten Teilflächen außerhalb von Gewässerrandbereichen. Primär-PDF direkt gelesen; SHA-256 b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35."
+        ],
+        "reason": "G29 verlangt Mahd oder Beweidung auf begrenzten Teilflächen außerhalb von Gewässerrandbereichen. Die N12/H11-Kombinationsbedingung benennt weder eine solche Tätigkeitspflicht noch entsprechende Teilflächen. Die im anderen N12-Auflagensatz erlaubte Pferchung ist keine Beweidungspflicht auf solchen Teilflächen.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "rejected"
+      }
+    },
+    {
+      "pair_id": "dd1ee33aed163efbbdb3bcb2ecb1427340d51b3be0a560f559c7f6108b812e7f",
+      "query_id": "req-0053bfe3c98063e2/fact-0953cea8cf7382a9",
+      "requirement_id": "req-0053bfe3c98063e2",
+      "fact_id": "fact-0953cea8cf7382a9",
+      "scheme": "jrc",
+      "class_id": "jrc:L45",
+      "review_fingerprint": "3bf084e8facfb14739063c3fd705f532796ecc8733f1405a4921c080ca6d9048",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (Druckseite 13), linke Spalte, Abschnitt 0.2 „Verzicht auf Mineraldüngung und organische Düngemittel (außer Festmist) – N12“, zweiter Aufzählungspunkt „Kombinierbar nur mit der Grundleistung H11.“; Anker a-f7a2edba5b8651db / fact-a-39344d9394e3aae2, Box [42.58, 322.0, 220.014, 330.397]. Der davor stehende Düngeverzicht ist ein gesonderter Auflagensatz.",
+          "doc-supp-csp-methodology, JRC133862 (2024), physische PDF-Seite 42, Definitionszelle L45, Box [256.197, 325.73, 378.79, 500.89]: L45: nach JRC/EEA-Methodik eingestufte HNV-Flächen oder umweltsensibles Grünland. Primär-PDF direkt gelesen; SHA-256 b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35.",
+          "doc-04, physische PDF-Seite 35 (Druckseite 12), rechte Spalte, Abschnitt E 1.1 „Extensive Ackernutzung für Feldbrüter und Ackerwildkräuter – H11“: eigene Ackerbewirtschaftung, Pflanzenschutzverzicht und Bewirtschaftungsruhe; vom N12-Kombinationssatz auf Seite 36 getrennte Grundleistung. Der Prüfkontext weist für den ausgewählten Fakt keine explicit_base_relations und keine related_facts aus.",
+          "doc-04, physische PDF-Seite 35, linke Spalte, Abschnitt D 2 „Was ist zu beachten?“: allgemeine naturschutzfachliche Gebietskulissen; keine HNV-Klassifikation nach der in JRC L45 genannten JRC/EEA-Methodik."
+        ],
+        "reason": "L45 setzt einen Bezug zu nach der JRC/EEA-Methodik als HNV eingestuften Landwirtschaftsflächen oder zu umweltsensiblem Grünland voraus. Der Kombinationsfakt belegt lediglich H11 als erforderliche Grundleistung. Weder dessen Naturschutzzweck noch die allgemeinen VNP-Gebietskulissen belegen eine solche HNV-Einstufung; die direkte Grund- und Zusatzleistung betrifft Acker, nicht als umweltsensibel bezeichnetes Grünland.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "rejected"
+      }
+    },
+    {
+      "pair_id": "a8ea707a946d173edb7f5f5a5f6a7375cd095b4cce4f06730d3ac95588c41878",
+      "query_id": "req-0053bfe3c98063e2/fact-0953cea8cf7382a9",
+      "requirement_id": "req-0053bfe3c98063e2",
+      "fact_id": "fact-0953cea8cf7382a9",
+      "scheme": "jrc",
+      "class_id": "jrc:M121",
+      "review_fingerprint": "9ad41de0575c8a111a9e7140ac730b26e9f1708124630e572684fed603f1aead",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (Druckseite 13), linke Spalte, Abschnitt 0.2 „Verzicht auf Mineraldüngung und organische Düngemittel (außer Festmist) – N12“, zweiter Aufzählungspunkt „Kombinierbar nur mit der Grundleistung H11.“; Anker a-f7a2edba5b8651db / fact-a-39344d9394e3aae2, Box [42.58, 322.0, 220.014, 330.397]. Der davor stehende Düngeverzicht ist ein gesonderter Auflagensatz.",
+          "doc-supp-csp-methodology, JRC133862 (2024), physische PDF-Seite 27, Definitionszelle M121, Box [340.27, 195.38, 492.6, 252.26]: M121: Kompostierung ohne Zwangsbelüftung. Primär-PDF direkt gelesen; SHA-256 b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35."
+        ],
+        "reason": "M121 bezeichnet Kompostierung ohne Zwangsbelüftung. Die Kombination N12/H11 enthält keine Kompostierungsanforderung. Die Festmist-Ausnahme in der gesonderten Düngeauflage belegt weder Kompostierung noch die Art ihrer Belüftung.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "rejected"
+      }
+    },
+    {
+      "pair_id": "411f937db1d5a167bb1b532f6f8301d4695f582429072c657ee4a2ea87dc3a4b",
+      "query_id": "req-0053bfe3c98063e2/fact-0953cea8cf7382a9",
+      "requirement_id": "req-0053bfe3c98063e2",
+      "fact_id": "fact-0953cea8cf7382a9",
+      "scheme": "jrc",
+      "class_id": "jrc:M122",
+      "review_fingerprint": "5ef722b0e15f998ce8084e4b2d0e36d56fb41f5600dce2a612709f9f19872b39",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (Druckseite 13), linke Spalte, Abschnitt 0.2 „Verzicht auf Mineraldüngung und organische Düngemittel (außer Festmist) – N12“, zweiter Aufzählungspunkt „Kombinierbar nur mit der Grundleistung H11.“; Anker a-f7a2edba5b8651db / fact-a-39344d9394e3aae2, Box [42.58, 322.0, 220.014, 330.397]. Der davor stehende Düngeverzicht ist ein gesonderter Auflagensatz.",
+          "doc-supp-csp-methodology, JRC133862 (2024), physische PDF-Seite 27, Definitionszelle M122, Box [340.27, 252.26, 492.6, 308.21]: M122: Kompostierung mit Zwangsbelüftung. Primär-PDF direkt gelesen; SHA-256 b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35."
+        ],
+        "reason": "M122 bezeichnet Kompostierung mit Zwangsbelüftung. Die Kombination N12/H11 enthält keine Kompostierungsanforderung. Aus der Festmist-Ausnahme in der gesonderten Düngeauflage lassen sich weder Kompostierung noch aktive Belüftung ableiten.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "rejected"
+      }
+    },
+    {
+      "pair_id": "8d3f08c55126409a25fa643a08ba2e733eb25116ac3d25db577ab7848c533319",
+      "query_id": "req-0053bfe3c98063e2/fact-0953cea8cf7382a9",
+      "requirement_id": "req-0053bfe3c98063e2",
+      "fact_id": "fact-0953cea8cf7382a9",
+      "scheme": "jrc",
+      "class_id": "jrc:S1X",
+      "review_fingerprint": "1e73553e85af96f32e5407e49836e7af9972e3045fe1c26e32b8ee61facff47c",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (Druckseite 13), linke Spalte, Abschnitt 0.2 „Verzicht auf Mineraldüngung und organische Düngemittel (außer Festmist) – N12“, zweiter Aufzählungspunkt „Kombinierbar nur mit der Grundleistung H11.“; Anker a-f7a2edba5b8651db / fact-a-39344d9394e3aae2, Box [42.58, 322.0, 220.014, 330.397]. Der davor stehende Düngeverzicht ist ein gesonderter Auflagensatz.",
+          "doc-supp-csp-methodology, JRC133862 (2024), physische PDF-Seite 28, Definitionszelle S1X, Box [137.06, 335.81, 219.89, 760.104]: S1X: ausdrücklich geregelte Bodenbearbeitung. Primär-PDF direkt gelesen; SHA-256 b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35.",
+          "doc-04, physische PDF-Seite 36, rechte Spalte oben, Abschnitt 0.3/06 W06: jährlicher Bewirtschaftungsgang zur Bodenbearbeitung vom 01.09. bis 31.10.; unmittelbar darunter ausdrücklich nur mit H12–H14 kombinierbar. Dies ist nicht die geprüfte N12/H11-Bedingung."
+        ],
+        "reason": "S1X setzt ausdrücklich geregelte Bodenbearbeitung voraus. Der abgefragte Fakt regelt ausschließlich die erforderliche Grundleistung H11. Die auf derselben PDF-Seite separat genannte Bodenbearbeitung W06 gehört zu H12–H14 und darf nicht auf N12/H11 übertragen werden; auch H11-Auflagen sind keine Aussagen dieses Kombinationsfakts.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "rejected"
+      }
+    },
+    {
+      "pair_id": "611dfd3a26f190d833421f7a93f09a5536493e13507a6aaff1230415837c3f16",
+      "query_id": "req-0053bfe3c98063e2/fact-0953cea8cf7382a9",
+      "requirement_id": "req-0053bfe3c98063e2",
+      "fact_id": "fact-0953cea8cf7382a9",
+      "scheme": "jrc",
+      "class_id": "jrc:S3X",
+      "review_fingerprint": "7e788ca93b4b0ee8f287e6d0092e8c711e881e6a3898e71e766abfe85fcb3595",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (Druckseite 13), linke Spalte, Abschnitt 0.2 „Verzicht auf Mineraldüngung und organische Düngemittel (außer Festmist) – N12“, zweiter Aufzählungspunkt „Kombinierbar nur mit der Grundleistung H11.“; Anker a-f7a2edba5b8651db / fact-a-39344d9394e3aae2, Box [42.58, 322.0, 220.014, 330.397]. Der davor stehende Düngeverzicht ist ein gesonderter Auflagensatz.",
+          "doc-supp-csp-methodology, JRC133862 (2024), physische PDF-Seite 30, Definitionszelle S3X, Box [137.06, 312.41, 219.89, 566.83]: S3X: sonstige Maschinenbeschränkungen, mit ausdrücklicher Abgrenzung von wildtierbezogenen Arbeitszeitbeschränkungen sowie Mahd und Bodenbearbeitung. Primär-PDF direkt gelesen; SHA-256 b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35.",
+          "doc-04, physische PDF-Seite 35 (Druckseite 12), rechte Spalte, Abschnitt E 1.1 „Extensive Ackernutzung für Feldbrüter und Ackerwildkräuter – H11“: eigene Ackerbewirtschaftung, Pflanzenschutzverzicht und Bewirtschaftungsruhe; vom N12-Kombinationssatz auf Seite 36 getrennte Grundleistung. Der Prüfkontext weist für den ausgewählten Fakt keine explicit_base_relations und keine related_facts aus."
+        ],
+        "reason": "S3X erfasst bestimmte Beschränkungen des Maschineneinsatzes; Mahd, Bodenbearbeitung und saisonale Arbeitsbeschränkungen zum Wildtierschutz sind ausdrücklich anders zu klassifizieren. Der Kombinationssatz regelt keinerlei Maschineneinsatz. Auch die eigene Bewirtschaftungsruhe der Acker-Grundleistung H11 begründet daher keine Zuordnung dieses Fakts zu S3X.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "rejected"
+      }
+    },
+    {
+      "pair_id": "4fc853f64944ad0138241251da1c4d92d9fcb070039df348434cd15ef79b4076",
+      "query_id": "req-0053bfe3c98063e2/fact-0953cea8cf7382a9",
+      "requirement_id": "req-0053bfe3c98063e2",
+      "fact_id": "fact-0953cea8cf7382a9",
+      "scheme": "jrc",
+      "class_id": "jrc:W143",
+      "review_fingerprint": "fda3bea0de5486ac9dc9fc989d80aa0d40dfbc91fbed33d3065a9d8e49f72d9e",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (Druckseite 13), linke Spalte, Abschnitt 0.2 „Verzicht auf Mineraldüngung und organische Düngemittel (außer Festmist) – N12“, zweiter Aufzählungspunkt „Kombinierbar nur mit der Grundleistung H11.“; Anker a-f7a2edba5b8651db / fact-a-39344d9394e3aae2, Box [42.58, 322.0, 220.014, 330.397]. Der davor stehende Düngeverzicht ist ein gesonderter Auflagensatz.",
+          "doc-supp-csp-methodology, JRC133862 (2024), physische PDF-Seite 55, Definitionszelle W143, Box [359.59, 548.59, 524.287, 662.98]: W143: Maßnahmen zur Verbesserung der Wassernutzungseffizienz; Beschränkungen einzelner Bewässerungsmethoden sind separat klassifiziert. Primär-PDF direkt gelesen; SHA-256 b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35."
+        ],
+        "reason": "W143 verlangt konkrete Maßnahmen zur Verbesserung der Wassernutzungseffizienz. Die N12/H11-Kombinationsbedingung betrifft weder Wasserverbrauch noch Bewässerung oder Effizienztechnik. Ein allgemeiner Umweltzweck ersetzt den erforderlichen Beleg einer solchen Maßnahme nicht.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "rejected"
+      }
+    },
+    {
+      "pair_id": "c8e4f7d487ba60fa40e63a5f21128a52cd3c5693fd44580cf2f2f77c273c1fc3",
+      "query_id": "req-0053bfe3c98063e2/fact-0953cea8cf7382a9",
+      "requirement_id": "req-0053bfe3c98063e2",
+      "fact_id": "fact-0953cea8cf7382a9",
+      "scheme": "jrc",
+      "class_id": "jrc:Y1X",
+      "review_fingerprint": "89972c1e33a07d7c9060448f855eb1eb1e75afe1f740ac588ffc4c8c7da340a4",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (Druckseite 13), linke Spalte, Abschnitt 0.2 „Verzicht auf Mineraldüngung und organische Düngemittel (außer Festmist) – N12“, zweiter Aufzählungspunkt „Kombinierbar nur mit der Grundleistung H11.“; Anker a-f7a2edba5b8651db / fact-a-39344d9394e3aae2, Box [42.58, 322.0, 220.014, 330.397]. Der davor stehende Düngeverzicht ist ein gesonderter Auflagensatz.",
+          "doc-supp-csp-methodology, JRC133862 (2024), physische PDF-Seite 44, Definitionszelle Y1X, Box [134.18, 679.78, 245.45, 735.868]; physische PDF-Seite 45, Definitionszelle Y1X, Box [134.18, 70.916, 245.45, 126.62]: Y1X: Praktiken zur Umwandlung landwirtschaftlicher Fläche in Wald, Definition über die Seitenfortsetzung hinweg. Primär-PDF direkt gelesen; SHA-256 b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35.",
+          "doc-04, physische PDF-Seite 35 (Druckseite 12), rechte Spalte, Abschnitt E 1.1 „Extensive Ackernutzung für Feldbrüter und Ackerwildkräuter – H11“: eigene Ackerbewirtschaftung, Pflanzenschutzverzicht und Bewirtschaftungsruhe; vom N12-Kombinationssatz auf Seite 36 getrennte Grundleistung. Der Prüfkontext weist für den ausgewählten Fakt keine explicit_base_relations und keine related_facts aus."
+        ],
+        "reason": "Y1X bezeichnet Praktiken im Zusammenhang mit der Umwandlung landwirtschaftlicher Flächen in Wald. Die N12/H11-Kombinationsbedingung belegt keine Aufforstung; der zugehörige H11-Abschnitt betrifft extensive Ackernutzung. Ein Waldumwandlungsbezug ist weder im Fakt noch im zugehörigen Quellenkontext vorhanden.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "rejected"
+      }
+    },
+    {
+      "pair_id": "1ebfa81993d52f0daf7f0703083adbcbfbd3d68da4b4320792b0f29491b37060",
+      "query_id": "req-0053bfe3c98063e2/fact-0953cea8cf7382a9",
+      "requirement_id": "req-0053bfe3c98063e2",
+      "fact_id": "fact-0953cea8cf7382a9",
+      "scheme": "jrc",
+      "class_id": "jrc:Z18",
+      "review_fingerprint": "21684c91898e4b35ffe47d73fc7277d6dc6a73ab19dab8a12218a7c37c2bc18b",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (Druckseite 13), linke Spalte, Abschnitt 0.2 „Verzicht auf Mineraldüngung und organische Düngemittel (außer Festmist) – N12“, zweiter Aufzählungspunkt „Kombinierbar nur mit der Grundleistung H11.“; Anker a-f7a2edba5b8651db / fact-a-39344d9394e3aae2, Box [42.58, 322.0, 220.014, 330.397]. Der davor stehende Düngeverzicht ist ein gesonderter Auflagensatz.",
+          "doc-supp-csp-methodology, JRC133862 (2024), physische PDF-Seite 53, Definitionszelle Z18, Box [260.39, 184.46, 474.82, 264.62]: Z18: konkrete anderweitig nicht abgedeckte Biodiversitätsmaßnahmen; ungemähte Grasstreifen sind anders einzuordnen. Primär-PDF direkt gelesen; SHA-256 b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35.",
+          "doc-04, physische PDF-Seite 35 (Druckseite 12), rechte Spalte, Abschnitt E 1.1 „Extensive Ackernutzung für Feldbrüter und Ackerwildkräuter – H11“: eigene Ackerbewirtschaftung, Pflanzenschutzverzicht und Bewirtschaftungsruhe; vom N12-Kombinationssatz auf Seite 36 getrennte Grundleistung. Der Prüfkontext weist für den ausgewählten Fakt keine explicit_base_relations und keine related_facts aus."
+        ],
+        "reason": "Z18 erfasst konkrete, anderweitig nicht abgedeckte Maßnahmen für wildlebende Tiere und Pflanzen. Der ausgewählte Fakt ist nur die Kombinationsvoraussetzung N12 mit H11. Der auf der Vorseite ausdrücklich genannte H11-Zweck für Feldbrüter und Ackerwildkräuter gehört zu dessen eigener Grundleistung; er macht nicht jede Kombinationsbedingung von N12 zu einer zusätzlichen Z18-Praktik. Eine automatische Übertragung wäre eine unbelegte Aussagebindung.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "rejected"
+      }
+    },
+    {
+      "pair_id": "fe4a550104c1f8c3a7136ee4fffd6b339bcd4daf5223e47b35a25368d16b3e9e",
+      "query_id": "req-0053bfe3c98063e2/fact-0953cea8cf7382a9",
+      "requirement_id": "req-0053bfe3c98063e2",
+      "fact_id": "fact-0953cea8cf7382a9",
+      "scheme": "jrc",
+      "class_id": "jrc:Z1X",
+      "review_fingerprint": "2cd4c62d881f78544a14c840d9b12cf6ecf79ce04de71eb488e09a992413b1a8",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (Druckseite 13), linke Spalte, Abschnitt 0.2 „Verzicht auf Mineraldüngung und organische Düngemittel (außer Festmist) – N12“, zweiter Aufzählungspunkt „Kombinierbar nur mit der Grundleistung H11.“; Anker a-f7a2edba5b8651db / fact-a-39344d9394e3aae2, Box [42.58, 322.0, 220.014, 330.397]. Der davor stehende Düngeverzicht ist ein gesonderter Auflagensatz.",
+          "doc-supp-csp-methodology, JRC133862 (2024), physische PDF-Seite 52, Definitionszelle Z1X, Box [148.82, 281.06, 260.09, 759.896]: Z1X: Praktiken und Pflichten zur Wechselwirkung mit wildlebenden Arten, soweit nicht anderweitig klassifiziert. Primär-PDF direkt gelesen; SHA-256 b75dcda34c762e70beefbe0f5a3b0b4ebe11f59f12a6c6730601f26f39a38b35.",
+          "doc-04, physische PDF-Seite 35 (Druckseite 12), rechte Spalte, Abschnitt E 1.1 „Extensive Ackernutzung für Feldbrüter und Ackerwildkräuter – H11“: eigene Ackerbewirtschaftung, Pflanzenschutzverzicht und Bewirtschaftungsruhe; vom N12-Kombinationssatz auf Seite 36 getrennte Grundleistung. Der Prüfkontext weist für den ausgewählten Fakt keine explicit_base_relations und keine related_facts aus."
+        ],
+        "reason": "Z1X erfasst konkrete Praktiken und Pflichten zum Umgang der Landwirtschaft mit wildlebenden Arten, die nicht unter andere Abschnitte fallen. Der Fakt regelt nur, dass N12 ausschließlich mit H11 kombinierbar ist. Der Naturschutzzweck im eigenen H11-Abschnitt wurde mitgelesen, ist aber keine in diesem Fakt geregelte Praxis; die Förderrelation darf nicht in eine zusätzliche Wildtier- oder Wildpflanzenauflage umgedeutet werden.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "rejected"
+      }
+    },
+    {
+      "pair_id": "eb66237651bea5cd6fd91affc71a470911ea100d35c4bd4a867128dd2db5407d",
+      "query_id": "req-0061d721dad70eef/fact-1094f65abfa1f802",
+      "requirement_id": "req-0061d721dad70eef",
+      "fact_id": "fact-1094f65abfa1f802",
+      "scheme": "capri",
+      "class_id": "capri:database_item:SERI",
+      "review_fingerprint": "2de0d345e02f8939978aad40d3c80425af995839684ea5ed03742c2958f90b47",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (Druckseite 13), rechte Spalte unten, Abschnitt „2.0 Umwandlung von Ackerland in Grünland – H20“, erster Aufzählungspunkt (K): Einbeziehung nur nach Acker-Hauptnutzung in beiden Vorjahren des ersten Verpflichtungsjahrs; Quellenanker a-d31eca2f37cf74fd und fact-a-c6ab3e25b6f62a3a, Textbereich x=311,70–552,58 / y=615,50–676,37 pt.",
+          "CAPRI-Primärquelle capri_annex / https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists; unveränderter Offline-Snapshot tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt (Stand 07.11.2022), Tabelle 5 „Output, inputs, income indicators, policy variables and processed products in the data base“, Gruppe General inputs, Zeile SERI / Agricultural services input (HTML-Zeile 1220)."
+        ],
+        "reason": "Die Auflage verlangt eine zweijährige Acker-Vornutzung der beantragten Fläche als Teilnahmevoraussetzung. SERI im Namensraum database_item bezeichnet dagegen den Input „Agricultural services input“ unter General inputs. Die Bewirtschaftung als Acker beweist weder einen Bezug externer landwirtschaftlicher Dienstleistungen noch einen entsprechenden Inputwert; eine solche Beschaffung wird auch nicht verlangt. Die bloße historische Bewirtschaftung trägt diese Zuordnung nicht.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "rejected"
+      }
+    },
+    {
+      "pair_id": "66207c9431a8e27a16f146a64d0b730ef8ddbe29b1433cdbabc056b5a85a3d26",
+      "query_id": "req-0061d721dad70eef/fact-1094f65abfa1f802",
+      "requirement_id": "req-0061d721dad70eef",
+      "fact_id": "fact-1094f65abfa1f802",
+      "scheme": "capri",
+      "class_id": "capri:database_item:SERO",
+      "review_fingerprint": "86ec9e7a085a8afa20b406ef877df3034fe217e13f167ab8ea9c7e81d7b3df37",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (Druckseite 13), rechte Spalte unten, Abschnitt „2.0 Umwandlung von Ackerland in Grünland – H20“, erster Aufzählungspunkt (K): Einbeziehung nur nach Acker-Hauptnutzung in beiden Vorjahren des ersten Verpflichtungsjahrs; Quellenanker a-d31eca2f37cf74fd und fact-a-c6ab3e25b6f62a3a, Textbereich x=311,70–552,58 / y=615,50–676,37 pt.",
+          "CAPRI-Primärquelle capri_annex / https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists; unveränderter Offline-Snapshot tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt (Stand 07.11.2022), Tabelle 5 „Output, inputs, income indicators, policy variables and processed products in the data base“, Gruppe Other Output from EAA, Zeile SERO / Agricultural services (HTML-Zeile 1117)."
+        ],
+        "reason": "SERO ist in CAPRI ein Output „Agricultural services“ unter Other Output from EAA. Der geprüfte Fakt betrifft ausschließlich die zweijährige Acker-Vornutzung einer einzubeziehenden Fläche. Er sagt nichts über erbrachte landwirtschaftliche Dienstleistungen oder deren Erlöse aus; eigene Flächenbewirtschaftung ist kein Nachweis dieses Dienstleistungsoutputs.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "rejected"
+      }
+    },
+    {
+      "pair_id": "a00e8064964281a54ff0ca94571cbd27534974acb0b2fa880904debc3deade56",
+      "query_id": "req-0061d721dad70eef/fact-1094f65abfa1f802",
+      "requirement_id": "req-0061d721dad70eef",
+      "fact_id": "fact-1094f65abfa1f802",
+      "scheme": "capri",
+      "class_id": "capri:fadn_input:COSC",
+      "review_fingerprint": "c4c1cdd891aeeca856244a8b1ec9d47d1d498bfa9ab31044e8cbd63731cda281",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (Druckseite 13), rechte Spalte unten, Abschnitt „2.0 Umwandlung von Ackerland in Grünland – H20“, erster Aufzählungspunkt (K): Einbeziehung nur nach Acker-Hauptnutzung in beiden Vorjahren des ersten Verpflichtungsjahrs; Quellenanker a-d31eca2f37cf74fd und fact-a-c6ab3e25b6f62a3a, Textbereich x=311,70–552,58 / y=615,50–676,37 pt.",
+          "CAPRI-Primärquelle capri_annex / https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists; unveränderter Offline-Snapshot tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt (Stand 07.11.2022), Tabelle 6 „Codes of the input allocation estimation“, Teil The set of FADN inputs (FI), Zeile COSC / crop specific inputs."
+        ],
+        "reason": "COSC bezeichnet im geprüften Namensraum fadn_input kulturpflanzenspezifische Vorleistungen. Die Quelle regelt die Dauer und Art der bisherigen Flächennutzung, ohne irgendeine Vorleistung oder eine Kostenposition zu benennen. Aus Acker-Hauptnutzung werden keine bestimmten oder gesamten kulturpflanzenspezifischen Inputs abgeleitet.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "rejected"
+      }
+    },
+    {
+      "pair_id": "32694ff9c47b999f9220324d62758f50e6464946e36af64a2f237e968a49f0eb",
+      "query_id": "req-0061d721dad70eef/fact-1094f65abfa1f802",
+      "requirement_id": "req-0061d721dad70eef",
+      "fact_id": "fact-1094f65abfa1f802",
+      "scheme": "capri",
+      "class_id": "capri:fadn_input:FERT",
+      "review_fingerprint": "2406ef36a2a4784877b5748ae93baed186abb2d2783f9d359373f3747d56d3a0",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (Druckseite 13), rechte Spalte unten, Abschnitt „2.0 Umwandlung von Ackerland in Grünland – H20“, erster Aufzählungspunkt (K): Einbeziehung nur nach Acker-Hauptnutzung in beiden Vorjahren des ersten Verpflichtungsjahrs; Quellenanker a-d31eca2f37cf74fd und fact-a-c6ab3e25b6f62a3a, Textbereich x=311,70–552,58 / y=615,50–676,37 pt.",
+          "CAPRI-Primärquelle capri_annex / https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists; unveränderter Offline-Snapshot tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt (Stand 07.11.2022), Tabelle 6 „Codes of the input allocation estimation“, Teil The set of FADN inputs (FI), Zeile FERT / fertilisers."
+        ],
+        "reason": "FERT im FADN-Inputkontext bezeichnet Düngemittel. Die Bedingung über zwei Acker-Vorjahre enthält weder einen Düngemitteleinsatz noch eine Düngungspflicht, -erlaubnis oder ein Verbot. Dass Ackernutzung häufig mit Düngung verbunden sein kann, belegt den Input im konkreten Fakt nicht.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "rejected"
+      }
+    },
+    {
+      "pair_id": "029df04154d496d9d5d85a286472ec4a87a36794b7979a46efae4f6d1cc5f750",
+      "query_id": "req-0061d721dad70eef/fact-1094f65abfa1f802",
+      "requirement_id": "req-0061d721dad70eef",
+      "fact_id": "fact-1094f65abfa1f802",
+      "scheme": "capri",
+      "class_id": "capri:fadn_input:PLAP",
+      "review_fingerprint": "d57a7d1c28149970ff4b259eab8f3a2f98727e92bbd7ef399ef9085be3383a9c",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (Druckseite 13), rechte Spalte unten, Abschnitt „2.0 Umwandlung von Ackerland in Grünland – H20“, erster Aufzählungspunkt (K): Einbeziehung nur nach Acker-Hauptnutzung in beiden Vorjahren des ersten Verpflichtungsjahrs; Quellenanker a-d31eca2f37cf74fd und fact-a-c6ab3e25b6f62a3a, Textbereich x=311,70–552,58 / y=615,50–676,37 pt.",
+          "CAPRI-Primärquelle capri_annex / https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists; unveränderter Offline-Snapshot tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt (Stand 07.11.2022), Tabelle 6 „Codes of the input allocation estimation“, Teil The set of FADN inputs (FI), Zeile PLAP / plant protection."
+        ],
+        "reason": "PLAP im FADN-Inputkontext bezeichnet Pflanzenschutz. Der Fakt legt ausschließlich den historischen Ackerstatus und dessen Mindestdauer fest. Er belegt weder Pflanzenschutzmittel bzw. entsprechende Inputs noch eine konkrete Pflanzenschutzhandlung; diese kann aus der Landnutzung nicht hinzugedacht werden.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "rejected"
+      }
+    },
+    {
+      "pair_id": "5c9e7f36b3688d85f9a1fb0eed64deea37a0a6127f2ca4e681ddf36dc70fdd17",
+      "query_id": "req-0061d721dad70eef/fact-1094f65abfa1f802",
+      "requirement_id": "req-0061d721dad70eef",
+      "fact_id": "fact-1094f65abfa1f802",
+      "scheme": "capri",
+      "class_id": "capri:fadn_input:TOIN",
+      "review_fingerprint": "4283c14c1f071ba3bb8f7c94b8de8cd14dd0d8f22ca0947ac60dea049d155268",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (Druckseite 13), rechte Spalte unten, Abschnitt „2.0 Umwandlung von Ackerland in Grünland – H20“, erster Aufzählungspunkt (K): Einbeziehung nur nach Acker-Hauptnutzung in beiden Vorjahren des ersten Verpflichtungsjahrs; Quellenanker a-d31eca2f37cf74fd und fact-a-c6ab3e25b6f62a3a, Textbereich x=311,70–552,58 / y=615,50–676,37 pt.",
+          "CAPRI-Primärquelle capri_annex / https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists; unveränderter Offline-Snapshot tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt (Stand 07.11.2022), Tabelle 6 „Codes of the input allocation estimation“, Teil The set of FADN inputs (FI), Zeile TOIN / total inputs."
+        ],
+        "reason": "TOIN im Namensraum fadn_input bezeichnet die gesamten Vorleistungen. Die Quelle enthält eine flächenbezogene Fördervoraussetzung, keine Summe von Vorleistungen und keine Aussage über deren Verwendung oder Kosten. Die bisherige Ackerbewirtschaftung ist hierfür kein fachlicher Beleg.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "rejected"
+      }
+    },
+    {
+      "pair_id": "fd1086dfb202c39749507a1dfcf57bba338323645c892783366e97871281001e",
+      "query_id": "req-0061d721dad70eef/fact-1094f65abfa1f802",
+      "requirement_id": "req-0061d721dad70eef",
+      "fact_id": "fact-1094f65abfa1f802",
+      "scheme": "capri",
+      "class_id": "capri:input_allocation:SERI",
+      "review_fingerprint": "27d61833c6b0dae04d1a403331a5b0fca2eeba99064b0f2d0571831fa4a4b8f2",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (Druckseite 13), rechte Spalte unten, Abschnitt „2.0 Umwandlung von Ackerland in Grünland – H20“, erster Aufzählungspunkt (K): Einbeziehung nur nach Acker-Hauptnutzung in beiden Vorjahren des ersten Verpflichtungsjahrs; Quellenanker a-d31eca2f37cf74fd und fact-a-c6ab3e25b6f62a3a, Textbereich x=311,70–552,58 / y=615,50–676,37 pt.",
+          "CAPRI-Primärquelle capri_annex / https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists; unveränderter Offline-Snapshot tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt (Stand 07.11.2022), Tabelle 6 „Codes of the input allocation estimation“, Teil The set of CAPRI inputs (CI) used in the reconcilation, Zeile SERI / agricultural services input (HTML-Zeile 1430)."
+        ],
+        "reason": "SERI im eigenständigen Namensraum input_allocation ist eine CAPRI-Inputposition für zugekaufte landwirtschaftliche Dienstleistungen in der Vorleistungszuordnung. Die vorausgesetzte Acker-Hauptnutzung in den beiden Vorjahren verlangt oder belegt keinen solchen Leistungsbezug. Der gleichlautende database_item-Code ersetzt keine Prüfung dieses Namensraums.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "rejected"
+      }
+    },
+    {
+      "pair_id": "f191309000320a01be94d6b5ecb14218ac390847f9e9d9702b7bf987f504e800",
+      "query_id": "req-0061d721dad70eef/fact-1094f65abfa1f802",
+      "requirement_id": "req-0061d721dad70eef",
+      "fact_id": "fact-1094f65abfa1f802",
+      "scheme": "capri",
+      "class_id": "capri:landuse:OART",
+      "review_fingerprint": "73bb07711f267a8dbeb59f5c66a5e9b2e3dedcaca52692496ec04b322529531a",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (Druckseite 13), rechte Spalte unten, Abschnitt „2.0 Umwandlung von Ackerland in Grünland – H20“, erster Aufzählungspunkt (K): Einbeziehung nur nach Acker-Hauptnutzung in beiden Vorjahren des ersten Verpflichtungsjahrs; Quellenanker a-d31eca2f37cf74fd und fact-a-c6ab3e25b6f62a3a, Textbereich x=311,70–552,58 / y=615,50–676,37 pt.",
+          "CAPRI-Primärquelle capri_annex / https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists; unveränderter Offline-Snapshot tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt (Stand 07.11.2022), Tabelle 7 „Codes of land use classes (Set LandUse)“, Zeile OART / artificial (erste Datenzeile)."
+        ],
+        "reason": "OART ist die CAPRI-Landnutzungsklasse „artificial“ für künstlich überprägte Flächen. Der konkrete Beleg nennt Ackerflächen als Hauptnutzung in beiden Vorjahren; künstliche/baulich überprägte Flächennutzung ist weder genannt noch eine passende Klassifikation dieser Vornutzung. „Bewirtschaftet“ bedeutet hier nicht „artificial“.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "rejected"
+      }
+    },
+    {
+      "pair_id": "e2237c15da29ba4fe8a7b64685a8e619f447d23f72751e997c3c7ec03dede54a",
+      "query_id": "req-0061d721dad70eef/fact-1094f65abfa1f802",
+      "requirement_id": "req-0061d721dad70eef",
+      "fact_id": "fact-1094f65abfa1f802",
+      "scheme": "capri",
+      "class_id": "capri:landuse_aggregate:ARAC",
+      "review_fingerprint": "4df1b14bb0f84d7fd96ed0f693d96c091d12f8037775ef455057af481c7de13b",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (Druckseite 13), rechte Spalte unten, Abschnitt „2.0 Umwandlung von Ackerland in Grünland – H20“, erster Aufzählungspunkt (K): Einbeziehung nur nach Acker-Hauptnutzung in beiden Vorjahren des ersten Verpflichtungsjahrs; Quellenanker a-d31eca2f37cf74fd und fact-a-c6ab3e25b6f62a3a, Textbereich x=311,70–552,58 / y=615,50–676,37 pt.",
+          "doc-04, physische PDF-Seite 36 (Druckseite 13), Abschnitt H20, unmittelbar folgender Aufzählungspunkt (*): ab dem ersten Verpflichtungsjahr Hauptnutzung als Wiese oder Mähweide während des gesamten Verpflichtungszeitraums; keine Fortsetzung der Acker-Vornutzung als Förderpflicht.",
+          "CAPRI-Primärquelle capri_annex / https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists; unveränderter Offline-Snapshot tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt (Stand 07.11.2022), Tabelle 8 „Codes of land use aggregates (Set LandUseAgg)“, Zeile ARAC / arable crops; Tabelle 7, ARAO / all arable crops excluding rice and fallow; originale Abbildung 48 (tools/taxonomy_sources/capri_evidence/figure_48.png), visuell geprüfte Verschachtelung ARAO + PARI + FALL in ARAC, getrennt von GRAS.",
+          "CAPRI-Primärquelle the_capri_data_base, https://www.capri-model.org/dokuwiki_help/doku.php?id=the_capri_data_base; Offline-Snapshot tools/taxonomy_sources/capri_evidence/the_capri_data_base.html.txt (Stand 31.03.2026), Abschnitt Include file coco1_landuse.gms, Datenquelle LEVAgriProd (HTML-Zeile 1427): ausdrückliche Zuordnung „arable land ARAC“; nachfolgender Abschnitt LEVCLC (HTML-Zeile 1431): annual crops LUCAS → arable crops, CAPRI code ARAC."
+        ],
+        "reason": "Belegt ist ein qualifizierter Flächenbezug: Die Fördervoraussetzung verlangt Acker-Hauptnutzung der einbezogenen Fläche in beiden unmittelbar vorausgehenden Jahren. CAPRI benennt ARAC in Tabelle 8 als „arable crops“ und im Datenbankkapitel zu coco1_landuse.gms ausdrücklich als „arable land ARAC“; Abbildung 48 zeigt das Flächenaggregat aus ARAO, PARI und FALL getrennt von GRAS. Die Zuordnung gilt ausschließlich als historische Flächennutzung in einer Bedingung (eligible_land_use / condition / plot), nicht als aktuelle Ackerbewirtschaftung oder positives Standardlabel für H20: Der nächste Quellenpunkt verlangt ab Jahr 1 Wiese/Mähweide. Eine exakte Gleichsetzung der im Betriebsdatenblatt maßgeblichen bayerischen FNN-Nutzcodes mit sämtlichen CAPRI-Komponenten ist nicht belegt und wird nicht behauptet.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "supported"
+      }
+    },
+    {
+      "pair_id": "2dd74e29005934cb35452806d08e2e17b7af13cde4936c16a1f83ad1d97f1d16",
+      "query_id": "req-0061d721dad70eef/fact-1094f65abfa1f802",
+      "requirement_id": "req-0061d721dad70eef",
+      "fact_id": "fact-1094f65abfa1f802",
+      "scheme": "capri",
+      "class_id": "capri:landuse_aggregate:ARTM",
+      "review_fingerprint": "ffac685aeb8c09623892fdf9bbaf8e0a888a109c3480274b6da993dc60487065",
+      "previous_decision": null,
+      "review": {
+        "evidence": [
+          "doc-04, physische PDF-Seite 36 (Druckseite 13), rechte Spalte unten, Abschnitt „2.0 Umwandlung von Ackerland in Grünland – H20“, erster Aufzählungspunkt (K): Einbeziehung nur nach Acker-Hauptnutzung in beiden Vorjahren des ersten Verpflichtungsjahrs; Quellenanker a-d31eca2f37cf74fd und fact-a-c6ab3e25b6f62a3a, Textbereich x=311,70–552,58 / y=615,50–676,37 pt.",
+          "CAPRI-Primärquelle capri_annex / https://www.capri-model.org/dokuwiki_help/doku.php?id=annex_code_lists; unveränderter Offline-Snapshot tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt (Stand 07.11.2022), Tabelle 8 „Codes of land use aggregates (Set LandUseAgg)“, Zeile ARTM / total area including marine waters."
+        ],
+        "reason": "ARTM ist das Aggregat „total area including marine waters“. Der Fakt qualifiziert einzelne einbezogene Flächen nach zwei Jahren Acker-Vornutzung; er behandelt weder eine Gesamtflächenbilanz noch Meeresgewässer. Dass eine Ackerfläche abstrakt Bestandteil einer umfassenderen Gesamtfläche sein kann, begründet keine direkte Zuordnung zu diesem Bilanzaggregat.",
+        "reviewer": "ChatGPT (LLM), SCE-Embedding-Prüfung 2026-12-07",
+        "reviewer_kind": "llm",
+        "verdict": "rejected"
+      }
+    }
+  ]
+}

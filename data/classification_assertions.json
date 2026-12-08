@@ -256402,6 +256402,39 @@
         "qualification": "Nr. 6.3 erlaubt Dauergrünland, Dauerweideland, Wechselgrünland, Ackergras und Kleegras als Weidenutzungsalternativen. Die Klasse erfasst nur den jeweils passenden Flächenfall. Eine Gesamtpflicht zu Dauergrünland oder Ackerfutter und ein konkreter Nutzcode werden nicht aus der Aufzählung abgeleitet."
       },
       "rationale": "Nr. 6.3 erlaubt Dauergrünland, Dauerweideland, Wechselgrünland, Ackergras und Kleegras als Weidenutzungsalternativen. Die Klasse erfasst nur den jeweils passenden Flächenfall. Eine Gesamtpflicht zu Dauergrünland oder Ackerfutter und ein konkreter Nutzcode werden nicht aus der Aufzählung abgeleitet."
+    },
+    {
+      "id": "cla-embedding-e2237c15da29ba4f",
+      "scheme": "capri",
+      "class_id": "capri:landuse_aggregate:ARAC",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2014-h20-2015"
+      ],
+      "requirement_id": "req-0061d721dad70eef",
+      "fact_id": "fact-1094f65abfa1f802",
+      "facet_fact_ids": [],
+      "status": "mapped-added",
+      "source_refs": [
+        "fact-a-c6ab3e25b6f62a3a",
+        "a-d31eca2f37cf74fd"
+      ],
+      "rule_context": [],
+      "rationale": "doc-04, physische Seite 36 (Druckseite 13), H20, erster Aufzählungspunkt: Acker-Hauptnutzung in den beiden Vorjahren ist ein Förderkriterium. CAPRI Annex Tabelle 8 bezeichnet ARAC als arable crops; das offizielle Datenbankkapitel, Abschnitt coco1_landuse.gms / LEVAgriProd, nennt ausdrücklich arable land ARAC. Abbildung 48 ordnet ARAO, PARI und FALL diesem Flächenaggregat zu. Die belegte Acker-Vornutzung ist deshalb als qualifizierte, historische Flächenvoraussetzung zugeordnet. Der nachfolgende Quellenpunkt verlangt Wiese/Mähweide ab dem ersten Verpflichtungsjahr. Die exakte förderrechtliche FNN-Nutzcodeabgrenzung wird nicht mit CAPRI gleichgesetzt.",
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "condition",
+        "position": "condition",
+        "scope": "plot",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "qualification": "Ausschließlich die historische Acker-Hauptnutzung der einzubeziehenden Fläche in beiden unmittelbar vor dem ersten Verpflichtungsjahr liegenden Jahren. Ab dem ersten Verpflichtungsjahr verlangt H20 Wiese oder Mähweide. Der CAPRI-Bezug gilt als qualifizierte Detailreferenz der Fördervoraussetzung; keine aktuelle Ackernutzung, keine Kulturarten- oder Handlungspflicht und keine exakte Gleichsetzung der maßgeblichen bayerischen FNN-Nutzcodes mit sämtlichen ARAC-Komponenten.",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      }
     }
   ],
   "reviewed_fact_bundles": [
