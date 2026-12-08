@@ -256803,6 +256803,659 @@
           "human": "not_reviewed"
         }
       }
+    },
+    {
+      "id": "cla-embedding-28acf7955f24a3d1",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:AGRI",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "nw-2023-aum-e"
+      ],
+      "requirement_id": "req-0078eaca4ff0dfef",
+      "fact_id": "fact-7708e8be7756a027",
+      "facet_fact_ids": [],
+      "status": "mapped-added",
+      "source_refs": [
+        "fact-a-e742f1c81dc2c85d",
+        "a-bc68e6fe10d13e14"
+      ],
+      "rule_context": [
+        {
+          "alternative": false,
+          "branch": "then",
+          "negated": false,
+          "rule_id": "rule-4f819325105568f5"
+        }
+      ],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "obligation",
+        "scope": "plot",
+        "evidence_kind": "linked_context",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Ausschließlich breiter landwirtschaftlicher Flächenbezug auf die Buntbrachen der in Nr. 11.2.1 ausdrücklich benannten Acker- oder Dauerkulturflächen, deren ursprünglicher Umfang und Lage bei der bestehenden Abweichungsbedingung wiederherzustellen sind. Der Hauptfakt bleibt eine bedingte Wiederherstellungspflicht im THEN-Zweig; Schwelle und Termin bleiben in den verknüpften Fakten. Kein Beleg laufender Ernte/Produktion, keine Umwandlung der Brache zurück zur Produktionskultur und keine Gleichsetzung mit einer vollständigen REGIO-UAA-Summe. Nur der bereitgestellte historische NW-Quellenstand; kein positives Standardlabel."
+      },
+      "rationale": "Supported als qualifizierter Flächenbezug des Wiederherstellungsfakts: Nr. 11.2.3 verweist auf dieselben erstmalig angelegten Buntbrachen, die Nr. 11.2.1 ausdrücklich auf Acker- oder Dauerkulturflächen des Betriebs verortet. Das belegt einen konkreten landwirtschaftlichen Flächengegenstand für AGRI (Utilized agricultural area), nicht bloß ein Agrarumwelt-Programmetikett. Die Referenz bleibt auf diese Vertragsflächen beschränkt und erhält obligation sowie den bedingten THEN-Zweig bei Abweichung ab 2 %. Sie behauptet keine laufende Ernte, UAA-Summe oder Wiederaufnahme einer Produktionskultur und erzeugt kein positives Standardlabel. doc-15, physische PDF-S. 12, Abschnitt 11 E Anlage mehrjähriger Buntbrachen, Nr. 11.2.3: Lage/Umfang erhalten und bei Abweichung ab 2 % bis 15. Mai des Folgejahres wiederherstellen. Hauptfaktanker fact-a-e742f1c81dc2c85d, Elternanker a-0618d1b4310056ff. Originaltext und Seitenlayout kontrolliert. CAPRI Annex: Code lists, Table 1 REGIO rows, AGRI = Utilized agricultural area."
+    },
+    {
+      "id": "cla-embedding-d4596f89ad06c45f",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:AGRI",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "bb-2007-kulap-b1-2007"
+      ],
+      "requirement_id": "req-bb-2007-b1-a-bird-support",
+      "fact_id": "fact-bb-2007-b1-a-bird-support-variant",
+      "facet_fact_ids": [],
+      "status": "mapped-added",
+      "source_refs": [
+        "a-bb-kulap-2007-bc-b1-a-bird-support-variant-1-p10",
+        "a-bb-kulap-2007-bc-b1-a-bird-support-2-p10",
+        "a-bb-kulap-2007-bc-b1-funding-scope-option-a-1-p9"
+      ],
+      "rule_context": [
+        {
+          "alternative": false,
+          "branch": "condition",
+          "negated": false,
+          "rule_id": "rule-bb-2007-b1-a-bird-support-condition"
+        }
+      ],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "condition",
+        "scope": "plot",
+        "evidence_kind": "linked_context",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "condition",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur die kultivierten Obstflächen innerhalb der historischen B1-a-Variante als landwirtschaftlicher Flächengegenstand der Bedingung für Nistkästen/Sitzkrücken. Nicht jede Fläche der ebenfalls Weinbau und Baumschulen umfassenden Variante a und nicht B1 b/c. Keine zusätzliche Produktionspflicht oder UAA-Gesamtsumme; condition im vorhandenen IF-Zweig, kein positives Standardlabel. Richtlinienfassung 20.11.2007 bleibt historisch."
+      },
+      "rationale": "Supported als qualifizierter landwirtschaftlicher Flächenbezug der Bedingung: Der Fakt Zusätzliche Auflage für a wird durch II.B 1.2 a (Obst-/Weinanbau und Baumschulenproduktion) und den ausdrücklich auf Obstflächen beschränkten Nistkasten-/Sitzkrückenpunkt in II.B 1.3 konkretisiert. Für genau diese kultivierten Obstflächen ist der breite AGRI-Bezug belegt. Die Assertion bleibt condition im IF-Zweig, eligible_land_use, plot und conditional; sie erweitert die Vogelschutzpflicht weder auf alle B1-a-Flächen noch auf andere Varianten und behauptet keine UAA-Gesamtsumme. Eine exakte Assertion am ausgewählten Bedingungsfakt fehlt. doc-bb-kulap-2007-fassung-2007, physische PDF-S. 10, II.B 1.3 unter Zusätzlich für a, letzter Punkt vor Zusätzlich für b: Obstflächen mit mindestens vier Nistkästen und zwei Sitzkrücken je Hektar. Hauptbedingungsanker a-bb-kulap-2007-bc-b1-a-bird-support-variant-1-p10; Objektbeleg a-bb-kulap-2007-bc-b1-a-bird-support-2-p10. Überschriften-/Listenstruktur visuell geprüft. CAPRI Annex: Code lists, Table 1 REGIO rows, AGRI = Utilized agricultural area."
+    },
+    {
+      "id": "cla-embedding-c1d3732a36eb6ac5",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:AGRI",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "ni-2023-aukm-an1-2026"
+      ],
+      "requirement_id": "req-ni-an1-22-1-2026",
+      "fact_id": "fact-ni-an1-22-1-fixed-parcel-2026",
+      "facet_fact_ids": [],
+      "status": "mapped-added",
+      "source_refs": [
+        "a-ni-2026-74bb3c212606f01f",
+        "a-ni-2026-239079c1266dfa38"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "condition",
+        "scope": "plot",
+        "evidence_kind": "linked_context",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Ausschließlich Flächengegenstand der lagegenauen AN1-Bedingung: dieselbe beantragte Ackerparzelle für mehrjährige Wild-/Kulturpflanzen nach Nr. 19, deren Lage gemäß Nr. 22.1 während der Verpflichtung gebunden ist. Keine neue Anbau-, Ernte-, Tierhaltungs- oder Stilllegungsbehauptung aus anderen Nummern, keine allgemeine Betriebsfläche oder UAA-Summenberechnung. Landnutzungsdetail mit meaning condition, kein positives Standardlabel."
+      },
+      "rationale": "Supported als qualifizierter Flächenbezug der Lagebedingung: Nr. 22.1 bindet dieselbe beantragte AN1-Fläche während der Verpflichtung; Nr. 19 desselben AN1-Abschnitts identifiziert diesen Fördergegenstand ausdrücklich als Anbau mehrjähriger Wild- und Kulturpflanzen auf Ackerflächen. Damit ist der landwirtschaftliche Flächengegenstand konkret belegt. AGRI wird nur auf diese lagegebundene Parzelle bezogen, nicht auf den gesamten Betrieb oder die UAA-Gesamtsumme; die Referenz bleibt condition/eligible_land_use ohne zusätzliche Anbau- oder Erntepflicht. doc-supp-ni-aukm-richtlinie-2025, physische PDF-S. 28 (gedruckte S. 27), AN1 Nr. 22.1: gesamte Verpflichtung auf derselben Fläche, lagegenau. Hauptanker a-ni-2026-74bb3c212606f01f. Originaltext samt Nr. 22.2–22.10 gelesen; Saat-, Ernte- und Inputregeln sind getrennte Tatbestände. CAPRI Annex: Code lists, Table 1 REGIO rows, AGRI = Utilized agricultural area."
+    },
+    {
+      "id": "cla-embedding-e9ce624aa649d199",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:AGRI",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "sh-2023-vns-6147-2026"
+      ],
+      "requirement_id": "req-sh-gruenlandlebensraeume-entwicklung-jahr1-2026",
+      "fact_id": "fact-sh-gruenlandlebensraeume-entwicklung-jahr1-3-2026",
+      "facet_fact_ids": [],
+      "status": "mapped-added",
+      "source_refs": [
+        "a-sh-2026-f2dfd44bf4213aeb"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "plot",
+        "evidence_kind": "linked_context",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur die extensiv bewirtschafteten Grünland-Vertragsparzellen der Entwicklungsvariante im ersten Vertragsjahr als Gegenstand der Nutzung-/Bodenbearbeitungssperre nach der Ansaat. Das zeitweilige Verbot und die Ausnahmen Anwalzen des Saatguts bzw. gegebenenfalls Schröpfschnitt bleiben erhalten; keine Behauptung tatsächlicher Nutzung während der Sperre. Keine Stilllegungsaktivität, keine pauschale UAA-Summe und keine Übertragung auf spätere Jahre oder die Erhaltungsvariante. Die vorherige Beweidung/Mahd sowie Ansaat bleiben eigenständige Fakten; kein positives Standardlabel."
+      },
+      "rationale": "Supported ausschließlich als qualifizierter Flächengegenstand des Verbots: Der Abschnitt Entwicklung ordnet die Flächen ausdrücklich extensiv bewirtschaftetem Grünland zu; der verknüpfte Erstjahresblock belegt Beweidung oder Mahd vor der Neuansaat und danach die begrenzte Nutzung-/Bearbeitungssperre. Für diese konkreten Vertragsparzellen ist AGRI als breiter landwirtschaftlicher Flächenbezug nachvollziehbar. Die Assertion erhält prohibition, conditional und plot, nur Entwicklungsvariante/erstes Vertragsjahr/nach Ansaat einschließlich Anwalzen und gegebenenfalls Schröpfschnitt. Sie behauptet keine Nutzung während der Sperre, keine Stilllegung, UAA-Summe oder Ausweitung auf spätere Vertragsjahre. doc-supp-sh-vns-gruenlandlebensraeume-2026, physische PDF-S. 1, Abschnitt a Entwicklung von Grünlandlebensräumen, Erstes Vertragsjahr, dritter Aufzählungspunkt: nach Ansaat keine weitere Nutzung/Bodenbearbeitung, Ausnahme Anwalzen des Saatguts und gegebenenfalls Schröpfschnitt. Hauptanker a-sh-2026-f2dfd44bf4213aeb. Überschriften, Jahresblöcke und Ausnahmen visuell geprüft. CAPRI Annex: Code lists, Table 1 REGIO rows, AGRI = Utilized agricultural area."
+    },
+    {
+      "id": "cla-embedding-41b627b0d544dc8c",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:AGRI",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "sn-2023-auk-al-10-2026"
+      ],
+      "requirement_id": "req-sn-al-10-2026-eligibility-payment-2026",
+      "fact_id": "fact-sn-al-10-2026-eligibility-payment-2026-location",
+      "facet_fact_ids": [],
+      "status": "mapped-added",
+      "source_refs": [
+        "a-sn-a07c72a9473867dcbf"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "permission",
+        "scope": "plot",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur der Gegenstand der Erlaubnis Lage: rotierend für ausdrücklich benanntes Ackerland in Sachsen (AL 10, Steckbrief 13.02.2026). AGRI ist hier ein qualifizierter übergeordneter Flächenbezug, keine Aussage über tatsächlichen Flächenwechsel, statistische Gesamtfläche oder Bewirtschaftung des gesamten Betriebs. Die bestehende aktuelle Ackerland-Klassifikation am anderen Fakt bleibt eigenständig; kein positives Standardlabel aus der Erlaubnis."
+      },
+      "rationale": "Der Hauptfakt regelt unmittelbar den möglichen Wechsel der Verpflichtungsfläche. Die Kopfzeile bindet diese rotierende Lage ausdrücklich an Ackerland im Freistaat Sachsen. Damit ist AGRI als übergeordneter Flächenbegriff für genau den Gegenstand dieser Erlaubnis sachlich belegt. Die Ergänzung bleibt ein qualifizierter Flächenbezug mit meaning=permission: Sie behauptet weder einen tatsächlich vollzogenen Flächenwechsel noch eine statistische Gesamtfläche, Pflichtrotation oder Öko-Umstellung. Die vorhandene ARAB-Assertion betrifft den anderen Fakt zur aktuellen förderfähigen Ackerfläche und erfasst diese Erlaubnis nicht exakt. Quellen-/Taxonomiebeleg: doc-supp-sn-auk-al-10-2026, physische PDF-S. 1, Steckbriefkopf AL 10 – Faunaschonende Mahd auf Ackerland, Zeile Kulisse: nein, Ackerland Freistaat Sachsen / Lage: rotierend; Anker a-sn-a07c72a9473867dcbf. Originaltext und Tabellenlayout geprüft, Stand 13. Februar 2026. Mindestschlaggröße, Verpflichtungsdauer und Fördersatz sind gesonderte Angaben; die untere Tabelle erlaubt bestimmte Kombinationen, nicht eine Öko-Umstellung. Taxonomieoriginal capri_annex, CAPRI Online Manual – Annex: Code lists, Fassung 2022-11-07, Table 1, Namespace regio_row, Code AGRI: Utilized agricultural area; gesondert von FORE (Forest land), nicht bloß allgemeiner Landwirtschaftskontext. Lokaler Originalsnapshot tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt, Zeile 272 und zugehöriger Tabellenkopf; HTML ohne physische PDF-Seite. Keine fachliche Gleichsetzung aus bloßer Kürzel- oder Gruppenübereinstimmung."
+    },
+    {
+      "id": "cla-embedding-1e0be53b7b8cbf45",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:AGRI",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "st-2023-msul-ms20-2027",
+        "st-2023-msul-ms21-2027"
+      ],
+      "requirement_id": "req-st-msul-blue-feldvogelschutz-2027",
+      "fact_id": "fact-st-msul-blue-feldvogelschutz-2-2027",
+      "facet_fact_ids": [],
+      "status": "mapped-added",
+      "source_refs": [
+        "a-st-msul-2d6ec80cfec161fe9f"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "exception",
+        "scope": "plot",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "exception",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur die von der Ausnahme unmittelbar betroffenen nicht für Erzeugung genutzten Acker-/Dauergrünlandflächen. Ab 2026 dürfen im Feldvogelschutzzeitraum 01.04.–15.08. Arbeiten zur Erfüllung von Öko-Regelungen, AUKM oder vergleichbaren freiwilligen Verpflichtungen erfolgen; Artenschutzrecht bleibt verbindlich. Anwendbar auf MS20/MS21 im belegten Merkblatt für Verpflichtungsbeginn 2027. Keine allgemeine Arbeitsfreigabe, keine aktuelle Erzeugungsbehauptung und keine Zuordnung zu SETA/FALL oder einer statistischen Flächensumme."
+      },
+      "rationale": "Die Ausnahme bezieht sich durch abweichend von Satz 1 unmittelbar auf das dort ausdrücklich genannte Ackerland und Dauergrünland, das nicht für landwirtschaftliche Erzeugung genutzt wird. Ihr Gegenstand ist somit eine zulässige Flächenbewirtschaftung im Schutzzeitraum; AGRI trägt dafür einen eng qualifizierten Flächenbezug. Er gilt nur ab 2026 für Arbeiten zur Erfüllung von Öko-Regelungen, AUKM oder vergleichbaren freiwilligen Verpflichtungen, bei fortgeltendem Artenschutzrecht. Er behauptet weder aktuelle Erzeugung noch eine bestimmte CAPRI-Stilllegungsaktivität oder statistische Flächensumme und erzeugt kein positives Standardlabel. Quellen-/Taxonomiebeleg: doc-supp-st-msul-blue-2027, physische PDF-S. 8 (gedruckt 8), Nr. 3.6 Pflege, hervorgehobener Feldvogelschutz-Absatz: Grundverbot 01.04.–15.08. auf nichtproduktivem Acker-/Dauergrünland und ab 2026 Ausnahme für Maßnahmen zur Erfüllung freiwilliger Verpflichtungen; nachfolgender WICHTIG-Absatz erhält § 44 BNatSchG. Anker a-st-msul-2d6ec80cfec161fe9f. Die vorherige Saatgutsonderregel für Ökobetriebe ist ein anderer Inhalt. Taxonomieoriginal capri_annex, CAPRI Online Manual – Annex: Code lists, Fassung 2022-11-07, Table 1, Namespace regio_row, Code AGRI: Utilized agricultural area; gesondert von FORE (Forest land), nicht bloß allgemeiner Landwirtschaftskontext. Lokaler Originalsnapshot tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt, Zeile 272 und zugehöriger Tabellenkopf; HTML ohne physische PDF-Seite. Keine fachliche Gleichsetzung aus bloßer Kürzel- oder Gruppenübereinstimmung."
+    },
+    {
+      "id": "cla-embedding-4a3be0dc46c7a553",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:FERT",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "bw-2023-fakt-b4-2026",
+        "bw-2023-fakt-b7-2026",
+        "bw-2023-fakt-e11-2026"
+      ],
+      "requirement_id": "req-bw-b4-common-chemical-definition-2026",
+      "fact_id": "fact-bw-b4-common-chemical-definition-definition-2026",
+      "facet_fact_ids": [],
+      "status": "mapped-added",
+      "source_refs": [
+        "a-bw-2026-79ab03b31c065f40",
+        "a-bw-2026-83344ee35490d444"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "definition",
+        "meaning": "definition",
+        "scope": "general",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Ausschließlich der ausdrücklich genannte Düngemittelanteil der gemeinsamen Begriffsdefinition im FAKT-II-Kontext 2026: chemisch-synthetisch sind hier nicht nach den genannten EU-Öko-Vorschriften zulässige Mittel. Keine Gleichsetzung der zusätzlich genannten Pflanzenschutzmittel mit FERT, keine Erfassung sämtlicher Bodenverbesserungsmittel und keine tatsächlichen Inputs/Kosten. Die Verknüpfung mit B4, B7 und E11 übernimmt nur die Definition; sie begründet insbesondere kein neues Düngungsverbot oder einen Düngemitteleinsatz bei E11. Spezifische Verbote/Erlaubnisse bleiben ihren eigenen Fakten vorbehalten."
+      },
+      "rationale": "Im Hauptfakt werden neben Pflanzenschutzmitteln ausdrücklich Düngemittel definiert. Der Düngemittelanteil hat daher einen belegten, eng qualifizierten Materialbezug zur REGIO-Zeile FERT (Fertilizers and enrichments). Die Ergänzung erfasst ausschließlich diese Definition nicht nach den genannten Öko-Vorschriften zulässiger Düngemittel. Sie erfasst weder Pflanzenschutzmittel als FERT noch sämtliche Bodenverbesserungsmittel und behauptet weder tatsächliche Anwendung oder Kosten noch ein neues gemeinsames Düngeverbot in B4, B7 und E11. Die maßnahmenspezifischen Einsatzregeln bleiben gesondert; role=definition und meaning=definition verhindern ein positives Praxislabel. Quellen-/Taxonomiebeleg: doc-supp-bw-ga-2026, physische PDF-S. 52–53 (gedruckt 51–52), allgemeine FAKT-II-Hinweise, rechte Spalte unten S. 52 und Fortsetzung linke Spalte oben S. 53: Definition chemisch-synthetischer Pflanzenschutz- und Düngemittel durch fehlende Zulässigkeit nach VO (EU) 2018/848 und Durchführungsbestimmungen VO (EU) 2021/1165 in jeweils geltender Fassung. Anker a-bw-2026-79ab03b31c065f40 und a-bw-2026-83344ee35490d444. Seitenübergang und Spalten visuell geprüft. Der Hinweis spricht nur bei einem Teil der Maßnahmen von Einsatzverboten; die Definition selbst schafft kein einheitliches Verbot. Taxonomieoriginal capri_annex, CAPRI Online Manual – Annex: Code lists, Fassung 2022-11-07, Table 1, Namespace regio_row, Code FERT: Fertilizers and enrichments; dieser REGIO-Zeilenbegriff wird getrennt von gleichlautenden Codes der FADN-/CAPRI-Inputtabellen beurteilt. Lokaler Originalsnapshot tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt, Zeile 533 und zugehöriger Tabellenkopf; HTML ohne physische PDF-Seite. Keine fachliche Gleichsetzung aus bloßer Kürzel- oder Gruppenübereinstimmung."
+    },
+    {
+      "id": "cla-embedding-c351f0bf16d42078",
+      "scheme": "jrc",
+      "class_id": "jrc:Y1X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "he-2007-agz-2007"
+      ],
+      "requirement_id": "req-he-agz07-commitments-and-exemptions",
+      "fact_id": "fact-he-agz07-commitments-and-exemptions-approved-afforestation",
+      "facet_fact_ids": [],
+      "status": "mapped-added",
+      "source_refs": [
+        "a-he-agz07-2319a99996b13edb",
+        "a-he-agz07-644b02ce85cf51b8",
+        "a-he-agz07-87586a82dfb3ad01"
+      ],
+      "rule_context": [
+        {
+          "alternative": true,
+          "branch": "exception",
+          "negated": false,
+          "rule_id": "rule-he-agz07-commitments-and-exemptions-local-exemptions"
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "exception",
+        "scope": "general",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "exception",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur genehmigte Aufforstung als alternative Ausnahme nach III.4.2 von den AGZ-Verpflichtungen nach III.4.1, historische Richtlinie 22.12.2007. Landwirtschaftlicher Ausgangs-/Verpflichtungsflächenbezug aus III.4.1 und III.2; keine Behauptung einer erfolgten Umwandlung, einer Aufforstungspflicht oder einer Aufforstungsförderung. Befreiung und Verzicht auf Rückerstattung bleiben an den ausdrücklich bezeichneten Ausnahmefall gebunden; nicht auf alle Flächen oder andere Förderrichtlinien übertragen."
+      },
+      "rationale": "Genehmigte Aufforstung ist im Hauptfakt ausdrücklich ein Befreiungsfall von den zuvor geregelten AGZ-Verpflichtungen. Der gebundene Regelabschnitt nennt die fortgesetzte Nutzung landwirtschaftlicher Fläche; III.2 bestimmt die förderfähigen Acker-/Grünland-Kulturgruppen. Das trägt eine qualifizierte Inferenz zum Y1X-Bezug der Umwandlung landwirtschaftlicher Fläche in Wald. Erhalten bleiben Genehmigung, Ausnahmecharakter und historische Richtlinienfassung vom 22.12.2007: keine Aufforstungspflicht, kein Aufforstungs-Fördergegenstand und keine Behauptung einer tatsächlich erfolgten oder flächendeckenden Umwandlung. Der Draft ergänzt den vorhandenen III.2-Kontextanker; dessen Aufnahme kann die Review-Fingerprints der fünf Paare dieser Auflage verändern. Quellen-/Taxonomiebeleg: doc-he-hiap-agz-2007-fassung-2007, physische PDF-S. 24 (gedruckt 24), III.4.2 erster Spiegelpunkt: im Falle genehmigter Aufforstungen, Hauptanker a-he-agz07-2319a99996b13edb. Die Einleitung befreit von den vorgenannten Verpflichtungen und verzichtet auf Rückerstattung. III.4.1 nennt zuvor Mindestnutzung 3 ha LF in benachteiligten Gebieten und Fortführung der Erwerbstätigkeit; Absatzanker a-he-agz07-644b02ce85cf51b8, spezifischer LF-Anker a-he-agz07-4ab16dc989e93e9c. S. 25 führt andere Ausnahmefälle getrennt fort; keine Übertragung dieser Bedingungen auf den Aufforstungsfall. Taxonomieoriginal doc-supp-csp-methodology, JRC133862 (2024), DOI 10.2760/33560, Klasse jrc:Y1X, physische S. 44, Zelle [134.18, 679.78, 245.45, 735.868]; physische S. 45, Zelle [134.18, 70.916, 245.45, 126.62]. Originalzelle(n) gelesen: Afforestation (Y1X) - this class includes the practices related to land that was converted from agricultural land into forest"
+    },
+    {
+      "id": "cla-embedding-5a914a3e4ebb2e26",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:AGRI",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "he-2007-agz-2007"
+      ],
+      "requirement_id": "req-he-agz07-commitments-and-exemptions",
+      "fact_id": "fact-he-agz07-commitments-and-exemptions-approved-afforestation",
+      "facet_fact_ids": [],
+      "status": "mapped-added",
+      "source_refs": [
+        "a-he-agz07-2319a99996b13edb",
+        "a-he-agz07-644b02ce85cf51b8",
+        "a-he-agz07-87586a82dfb3ad01"
+      ],
+      "rule_context": [
+        {
+          "alternative": true,
+          "branch": "exception",
+          "negated": false,
+          "rule_id": "rule-he-agz07-commitments-and-exemptions-local-exemptions"
+        }
+      ],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "exception",
+        "scope": "general",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "exception",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur die landwirtschaftliche Ausgangs-/Verpflichtungsfläche, auf deren fortgesetzte Nutzung sich III.4.1 bezieht und von deren Verpflichtung die genehmigte Aufforstung nach III.4.2 ausnimmt. Historische AGZ-Fassung 22.12.2007; Ausnahme gilt im Betriebs-/Verpflichtungszusammenhang. Kein aktuelles AGRI-Label für späteren Wald, keine behauptete Aufforstungsfläche oder Gesamtfläche in Hektar, keine Aufforstungspflicht und keine generelle Gleichsetzung von Wald und landwirtschaftlicher Fläche."
+      },
+      "rationale": "Der Ausnahmefakt ist durch von den vorgenannten Verpflichtungen ausdrücklich an die zuvor verlangte Nutzung von mindestens 3 ha landwirtschaftlicher Fläche in benachteiligten Gebieten gebunden. In diesem eng begrenzten Befreiungszusammenhang ist AGRI als Kategorie der betroffenen landwirtschaftlichen Ausgangs-/Verpflichtungsfläche belegt. Die Ergänzung bewahrt die genehmigte Aufforstung als alternative Ausnahme, den Betriebs-/Verpflichtungsumfang und die historische Fassung 2007. Sie klassifiziert weder eine später bewaldete Fläche als aktuell genutzte Agrarfläche noch behauptet sie deren Hektarzahl oder eine Aufforstungspflicht. III.2 dient nur der belegten Flächenabgrenzung; sein zusätzlich eingebundener Quellenanker kann die fünf Reviewkontexte dieser Auflage erweitern. Quellen-/Taxonomiebeleg: doc-he-hiap-agz-2007-fassung-2007, physische PDF-S. 24 (gedruckt 24), III.4.2 erster Spiegelpunkt: im Falle genehmigter Aufforstungen, Hauptanker a-he-agz07-2319a99996b13edb. Die Einleitung befreit von den vorgenannten Verpflichtungen und verzichtet auf Rückerstattung. III.4.1 nennt zuvor Mindestnutzung 3 ha LF in benachteiligten Gebieten und Fortführung der Erwerbstätigkeit; Absatzanker a-he-agz07-644b02ce85cf51b8, spezifischer LF-Anker a-he-agz07-4ab16dc989e93e9c. S. 25 führt andere Ausnahmefälle getrennt fort; keine Übertragung dieser Bedingungen auf den Aufforstungsfall. Taxonomieoriginal capri_annex, CAPRI Online Manual – Annex: Code lists, Fassung 2022-11-07, Table 1, Namespace regio_row, Code AGRI: Utilized agricultural area; gesondert von FORE (Forest land), nicht bloß allgemeiner Landwirtschaftskontext. Lokaler Originalsnapshot tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt, Zeile 272 und zugehöriger Tabellenkopf; HTML ohne physische PDF-Seite. Keine fachliche Gleichsetzung aus bloßer Kürzel- oder Gruppenübereinstimmung."
+    },
+    {
+      "id": "cla-embedding-a14e13817037db72",
+      "scheme": "capri",
+      "class_id": "capri:supply_activity:DCOW",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "requirement_id": "req-rp-eg-bestandsregister-abgabe",
+      "fact_id": "fact-rp-eg-gemischtbetrieb",
+      "facet_fact_ids": [],
+      "status": "mapped-added",
+      "source_refs": [
+        "a-rp-eg-15ad194776ae6424",
+        "a-rp-eg-be1ce1791400846d"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-rp-eg-gemischtbetrieb-milchzahl",
+          "branch": "condition",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "rationale": "Milchkühe werden im ausgewählten Bedingungsfakt ausdrücklich neben Mutterkühen genannt. Die Originalzeile DCOW in CAPRI Tabelle4 bezeichnet Dairy cows. Damit ist eine qualifizierte Detailreferenz auf den Milchkuhanteil der Gemischtbetriebsbedingung belegt. Sie bleibt Dokumentationsbedingung und behauptet weder eine allgemeine Milchkuhhaltungspflicht noch tatsächlich modellierte Produktionsaktivität oder eine Herdenzahl; JRC-CSP/DCOW an einem anderen Weidegangfakt ist kein exakter Bestand dieses Paars. doc-supp-rp-eg-2025-01, physische PDF-S.4 (gedruckte S.2), Nr.3.2.2 Bestandsregister, zweiter Satz: Bei Gemischtbetrieben mit Mutterkühen und Milchkühen muss die Anzahl der Milchkühe angegeben werden; Bedingungsanker a-rp-eg-15ad194776ae6424, vollständiger Absatz a-rp-eg-be1ce1791400846d. CAPRI Online Manual, Annex: Code lists, Originaldatei tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt, Stand 2022-11-07, Tabelle4, Namensraum supply_activity, HTML-Zeile row38, Code DCOW, Abschnitt Tabellenkörper: Cattle | Dairy cows | DCOW. HTML-Quelle ohne physische PDF-Seite.",
+      "context": {
+        "role": "other",
+        "meaning": "condition",
+        "scope": "measure",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "condition",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "mention": "Milchkühe in Gemischtbetrieben mit Mutterkühen und Milchkühen",
+        "qualification": "Die CAPRI-Kategorie bezeichnet ausschließlich den ausdrücklich genannten Milchkuhanteil der Gemischtbetriebsbedingung für die Bestandsangabe. Sie wird als Dokumentationsbedingung erhalten: keine allgemeine Pflicht zur Milchkuhhaltung, keine Zahl von Milchkühen und keine Feststellung einer im CAPRI-Angebotsmodell tatsächlich ausgeführten Aktivität. Die Mutterkuhkomponente und die daraus folgende Pflicht zur Angabe der Milchkuhzahl bleiben in den vorhandenen Fakten und im Regelzweig. Keine Gleichsetzung mit dem gleichnamigen REGIO-Code oder JRC-CSP-Code."
+      }
+    },
+    {
+      "id": "cla-embedding-29d8e1cd90da1c80",
+      "scheme": "capri",
+      "class_id": "capri:supply_activity:SCOW",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "rp-2023-gap-eg-2026"
+      ],
+      "requirement_id": "req-rp-eg-bestandsregister-abgabe",
+      "fact_id": "fact-rp-eg-gemischtbetrieb",
+      "facet_fact_ids": [],
+      "status": "mapped-added",
+      "source_refs": [
+        "a-rp-eg-15ad194776ae6424",
+        "a-rp-eg-be1ce1791400846d"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-rp-eg-gemischtbetrieb-milchzahl",
+          "branch": "condition",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "rationale": "Mutterkühe werden im ausgewählten Bedingungsfakt ausdrücklich genannt. CAPRI Tabelle4 führt SCOW unter Cattle mit dem Originalwortlaut Sucker cows. Der qualifizierte Bezug gilt allein dem Mutterkuhanteil der Gemischtbetriebsbedingung für die gesonderte Milchkuhzahl-Angabe. Er behauptet keine allgemeine Mutterkuhhaltungspflicht, keine Tierzahl und keine tatsächlich ausgeführte CAPRI-Produktionsaktivität. doc-supp-rp-eg-2025-01, physische PDF-S.4 (gedruckte S.2), Nr.3.2.2 Bestandsregister, zweiter Satz: Bei Gemischtbetrieben mit Mutterkühen und Milchkühen muss die Anzahl der Milchkühe angegeben werden; Bedingungsanker a-rp-eg-15ad194776ae6424, vollständiger Absatz a-rp-eg-be1ce1791400846d. CAPRI Online Manual, Annex: Code lists, Originaldatei tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt, Stand 2022-11-07, Tabelle4, Namensraum supply_activity, HTML-Zeile row39, Code SCOW, Abschnitt Tabellenkörper: Sucker cows | SCOW. HTML-Quelle ohne physische PDF-Seite.",
+      "context": {
+        "role": "other",
+        "meaning": "condition",
+        "scope": "measure",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "condition",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "mention": "Mutterkühe in Gemischtbetrieben mit Mutterkühen und Milchkühen",
+        "qualification": "Die CAPRI-Kategorie bezeichnet ausschließlich den ausdrücklich genannten Mutterkuhanteil der Gemischtbetriebsbedingung. Der Originaleintrag SCOW steht in Tabelle4 unter Cattle und lautet Sucker cows. Der Bezug löst eine Dokumentationsregel zur Milchkuhzahl aus, keine allgemeine Mutterkuhhaltungspflicht; weder Tierzahl noch tatsächlich modellierte Produktionsaktivität werden behauptet. Milchkuhkomponente, Meldungsfolge und Bedingungszweig bleiben eigenständig erhalten."
+      }
+    },
+    {
+      "id": "cla-embedding-f0a8eb70053f12d2",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:AGRI",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "sh-2023-vns-6167-2026"
+      ],
+      "requirement_id": "req-sh-halligprogramm-entwaesserung-2026",
+      "fact_id": "fact-sh-halligprogramm-entwaesserung-2-2026",
+      "facet_fact_ids": [],
+      "status": "mapped-added",
+      "source_refs": [
+        "a-sh-2026-73c2673fb7c8136e",
+        "a-sh-2026-63fd79e098eceeaa"
+      ],
+      "rule_context": [],
+      "rationale": "Der unmittelbar vorangestellte Geltungsbereich von Nr.2.1.1 nennt ausdrücklich landwirtschaftlich genutzte Halligflächen. Darauf bezieht sich das Verfüllungsverbot als Bewirtschaftungsauflage. AGRI ist daher als qualifizierter Bezug auf die betroffenen landwirtschaftlichen Parzellen tragfähig, bei unverändertem Verbot, Küstenschutzausnahme und Beschränkung auf den Baustein Bewirtschaftungsentgelt. Die vorhandene AGRI-Assertion zum anderen Dauergrünland-Nutzungsfakt erfasst diesen Verbotsfakt noch nicht. doc-supp-sh-vns-rl-halligprogramm-2026, physische PDF-S.3, Nr.2.1.1 Baustein Bewirtschaftungsentgelt, Einleitung und dritter/vierter Aufzählungspunkt: landwirtschaftlich genutzte Halligflächen; Beibehaltung bisheriger halligtypischer Entwässerung; keine Verfüllung von Bodensenken/Mäandern außer für Küstenschutz. Anker a-sh-2026-63fd79e098eceeaa und a-sh-2026-73c2673fb7c8136e. CAPRI Online Manual, Annex: Code lists, Originaldatei tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt, Stand 2022-11-07, Tabelle1, Namensraum regio_row, HTML-Zeile row3, Code AGRI, Abschnitt Tabellenkörper: AGRI | Utilized agricultural area. HTML-Quelle ohne physische PDF-Seite.",
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "plot",
+        "evidence_kind": "linked_context",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "mention": "landwirtschaftlich genutzte Halligflächen; Verfüllung von Bodensenken und Mäandern",
+        "qualification": "AGRI bezeichnet allein die in Nr.2.1.1 ausdrücklich landwirtschaftlich genutzten Halligparzellen als Flächenbezug des Verfüllungsverbots. Die Bedingung Baustein Bewirtschaftungsentgelt und die Ausnahme für Küstenschutz bleiben erhalten; die Quotenbedingung bleibt in den vorhandenen Fakten. Weder wird AGRI-Nutzung verboten noch jeder Mäander als eigene landwirtschaftliche Flächeneinheit klassifiziert. Keine Aussage über sämtliche Halligflächen, statistische REGIO-Gesamtfläche oder künstliche Landbedeckung. Die Beibehaltung bisheriger Entwässerung ist getrennt; es entsteht kein Totalentwässerungsverbot."
+      }
+    },
+    {
+      "id": "cla-embedding-ac1a1df353f784c0",
+      "scheme": "capri",
+      "class_id": "capri:landuse:NUPC",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "sl-2023-oeko-2026"
+      ],
+      "requirement_id": "req-sl-oeko-kulturgruppenwechsel-2026",
+      "fact_id": "fact-sl-oeko-kulturwechsel-2026",
+      "facet_fact_ids": [],
+      "status": "mapped-added",
+      "source_refs": [
+        "a-sl-oeko-b4108af651ae3319",
+        "a-sl-oeko-908f73c83bd611f0"
+      ],
+      "rule_context": [],
+      "rationale": "Dauer- und Baumschulkulturen werden ausdrücklich als jährlich wählbare Kulturgruppe genannt. Die Originalklasse landuse:NUPC entspricht nursery and permanent crops. Eine qualifizierte Detailzuordnung zur erlaubten Kulturgruppen- und Prämienoption ist sinnvoll; sie behauptet keinen tatsächlichen Anbau auf allen Flächen oder in jedem Jahr. NUPC wird dabei nicht mit dem breiteren Aggregat PERM gleichgesetzt, das laut Originalhinweis zusätzlich Blumen und weitere Gemüse umfasst. doc-sl-oeko-2026, physische PDF-S.6, Absatz unmittelbar vor Kombinierbarkeit: jährlicher Wechsel zwischen Gemüsebau, Ackerfläche, Grünland sowie Dauer- und Baumschulkulturen möglich; Prämie nach beantragter Kulturgruppe. Anker a-sl-oeko-b4108af651ae3319. CAPRI Online Manual, Annex: Code lists, Originaldatei tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt, Stand 2022-11-07, Tabelle7, Namensraum landuse, HTML-Zeile row7, Code NUPC, Abschnitt Tabellenkörper: NUPC | nursery and permanent crops (Note: the aggregate PERM also includes flowers and other vegetables. HTML-Quelle ohne physische PDF-Seite.",
+      "context": {
+        "role": "payment_variant",
+        "meaning": "permission",
+        "scope": "option",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "alternative",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "mention": "Dauer- und Baumschulkulturen als mögliche jährliche Kulturgruppe",
+        "qualification": "NUPC bezeichnet die ausdrücklich genannte Dauer- und Baumschulkultur-Option innerhalb des erlaubten Wechsels zwischen Kulturgruppen. Der Bezug gilt nur für die jeweils beantragte Kulturgruppe in einzelnen Verpflichtungsjahren; kein tatsächlicher Anbau aller Gruppen, keine Pflicht zum Wechsel und keine zusätzliche Maßnahme. Die jährliche Prämienzuordnung bleibt an die beantragte Gruppe gebunden. Die LandUse-Klasse NUPC wird nicht mit dem breiteren CAPRI-Aggregat PERM gleichgesetzt; Blumen und weitere Gemüse werden nicht zusätzlich dieser Option zugeschlagen."
+      }
+    },
+    {
+      "id": "cla-embedding-f180e07319fe4a1e",
+      "scheme": "capri",
+      "class_id": "capri:supply_activity:NURS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "sl-2023-oeko-2026"
+      ],
+      "requirement_id": "req-sl-oeko-kulturgruppenwechsel-2026",
+      "fact_id": "fact-sl-oeko-kulturwechsel-2026",
+      "facet_fact_ids": [],
+      "status": "mapped-added",
+      "source_refs": [
+        "a-sl-oeko-b4108af651ae3319",
+        "a-sl-oeko-908f73c83bd611f0"
+      ],
+      "rule_context": [],
+      "rationale": "Baumschulkulturen sind ausdrücklich Teil der möglichen jährlichen Kulturgruppenwechsel. CAPRI supply_activity:NURS lautet Nurseries. Dies trägt eine qualifizierte Referenz auf die Baumschuloption des erlaubten Wechsels; sie bezeichnet weder die gesamte Gruppe der Dauerkulturen noch eine überall tatsächliche Produktionsaktivität. Die Prämie richtet sich weiterhin nach der jeweils beantragten Gruppe; es entsteht keine zusätzliche Maßnahme. doc-sl-oeko-2026, physische PDF-S.6, Absatz unmittelbar vor Kombinierbarkeit: jährlicher Wechsel zwischen Gemüsebau, Ackerfläche, Grünland sowie Dauer- und Baumschulkulturen möglich; Prämie nach beantragter Kulturgruppe. Anker a-sl-oeko-b4108af651ae3319. CAPRI Online Manual, Annex: Code lists, Originaldatei tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt, Stand 2022-11-07, Tabelle4, Namensraum supply_activity, HTML-Zeile row28, Code NURS, Abschnitt Tabellenkörper: Nurseries | NURS. HTML-Quelle ohne physische PDF-Seite.",
+      "context": {
+        "role": "payment_variant",
+        "meaning": "permission",
+        "scope": "option",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "alternative",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "mention": "Baumschulkulturen als mögliche jährliche Kulturgruppe",
+        "qualification": "NURS bezeichnet ausschließlich den ausdrücklich genannten Baumschulanteil der zulässigen Kulturgruppenoption. Die erlaubte Wahl bzw. der Wechsel und die Prämie nach jährlich beantragter Kulturgruppe bleiben erhalten. Die Referenz stellt keine tatsächliche CAPRI-Produktionsaktivität aller Betriebe oder Flächen fest, erfasst nicht sämtliche Dauerkulturen und begründet keine zusätzliche Maßnahme oder Anbaupflicht. Gleichnamige NURS-Einträge anderer CAPRI-Namensräume werden nicht übernommen."
+      }
+    },
+    {
+      "id": "cla-embedding-2e8b005c587b0d7f",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:AGRI",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "th-2023-kulap-m-2023"
+      ],
+      "requirement_id": "req-th-p02-m-16-2023",
+      "fact_id": "fact-th-p02-m-schonflaeche-streuobst-ausnahme-2023",
+      "facet_fact_ids": [],
+      "status": "mapped-added",
+      "source_refs": [
+        "a-th-p02-m-16-p16",
+        "a-th-a56735af27d6e708"
+      ],
+      "rule_context": [],
+      "rationale": "Der Ausnahmefakt benennt Streuobstwiesen und Splitterflächen als konkrete betroffene Flächentypen. Die ergänzend gelesene Nr.6.3 beschränkt die für M zuwendungsfähigen Flächen ausdrücklich auf landwirtschaftliche Flächen mit hauptsächlicher landwirtschaftlicher Tätigkeit; die dort gesondert aufgezählten Ausnahmen betreffen andere Maßnahmen. Damit ist AGRI als qualifizierter Flächenbezug der Schonflächen-Ausnahme belegt. Die Ausnahme bleibt auf die zusätzliche Schonfläche begrenzt und unterliegt abweichenden UNB-Leistungsparametern; sie befreit weder von der übrigen M-Bewirtschaftung noch von der landwirtschaftlichen Nutzungsvoraussetzung. doc-th-kulap-2022-erstfassung-2023, physische PDF-S.16 (gedruckte S.314), Maßnahme M, Nr.3 Zuwendungsvoraussetzungen, Punkt3 rechte Spalte: zusätzliche Schonfläche entfällt bei Streuobstwiesen und Splitterflächen, soweit UNB-Leistungsparameter nichts anderes regeln; Punkt1 erhält jährliche Nutzung mit Erstnutzung durch Mahd. Anker a-th-p02-m-16-p16. CAPRI Online Manual, Annex: Code lists, Originaldatei tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt, Stand 2022-11-07, Tabelle1, Namensraum regio_row, HTML-Zeile row3, Code AGRI, Abschnitt Tabellenkörper: AGRI | Utilized agricultural area. HTML-Quelle ohne physische PDF-Seite.",
+      "context": {
+        "role": "management",
+        "meaning": "exception",
+        "scope": "plot",
+        "evidence_kind": "linked_context",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "exception",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "mention": "Streuobstwiesen und Splitterflächen der Maßnahme M; Ausnahme von zusätzlicher Schonflächenanlage",
+        "qualification": "AGRI bezeichnet allein die von der M-Ausnahme betroffenen landwirtschaftlich genutzten Streuobstwiesen und Splitterflächen. Der Flächenstatus ergibt sich aus Nr.6.3, die für M landwirtschaftliche Flächen mit hauptsächlicher landwirtschaftlicher Tätigkeit verlangt; die gesonderten B/ST/F2/F3-Regeln werden nicht auf M übertragen. Die Ausnahme betrifft nur die zusätzliche Schonfläche und gilt vorbehaltlich abweichender UNB-Leistungsparameter. Sie befreit nicht von der übrigen M-Bewirtschaftung oder der landwirtschaftlichen Nutzungsvoraussetzung. Kein positiver Nachweis einer Stilllegung und keine statistische Gleichsetzung mit der gesamten REGIO-UAA."
+      }
+    },
+    {
+      "id": "cla-embedding-60bebe5dd74a57eb",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:AGRI",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "bw-2023-fakt-e8-2026"
+      ],
+      "requirement_id": "req-bw-e8-management-rest-2026",
+      "fact_id": "fact-bw-e8-management-rest-drive-2026",
+      "facet_fact_ids": [],
+      "status": "mapped-added",
+      "source_refs": [
+        "a-bw-2026-b837b9b4b8577a7b",
+        "a-bw-2026-ccb090b5c7750d41",
+        "a-bw-2026-75a7027a96afb6f1"
+      ],
+      "rule_context": [],
+      "rationale": "Unterstützt ausschließlich als qualifizierter Flächengegenstand des Befahrverbots: Die eigene Auflage bezeichnet dieselben bereitgestellten Ackerflächen, und die unmittelbar vorangehenden E8-Fördervoraussetzungen legen ihre Entnahme aus der Erzeugung und mehrjährige Standzeit fest. AGRI referenziert nur diesen landwirtschaftlichen Ackerflächenbezug. Es werden weder laufende Erzeugung noch ein REGIO-Flächenwert, eine SETA-Aktivität oder ein allgemeines Verbot landwirtschaftlicher Nutzung behauptet. Nach-Aussaat-Zeitraum, Vertragsfläche und ULB-Zustimmung zur Etablierung bleiben erhalten; kein positives Standardlabel. Quellen: doc-supp-bw-ga-2026, physische PDF-S. 64 (gedruckt 63), rechte Spalte E8 „Brachebegrünung mit mehrjährigen Blühmischungen“, Fördervoraussetzungen und Auflagen: aus der Erzeugung genommene Ackerflächen; nach Aussaat grundsätzlich kein Befahren, Bearbeiten oder Nutzen während der Verpflichtung; Nach-/Neuansaat oder Schröpfschnitt bei Etablierungsproblemen nur nach Zustimmung der ULB. Die links stehende E7-Regel wird nicht auf E8 übertragen. capri_annex, CAPRI Online Manual – Annex: Code lists, Fassung 2022-11-07, Table 1, Namespace regio_row, Code AGRI: Utilized agricultural area. Original-HTML tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt; keine PDF-Seitenzählung.",
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "plot",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "AGRI beschreibt ausschließlich die in der E8-Auflage selbst genannten bereitgestellten Ackerflächen als Gegenstand des Befahrverbots nach der Aussaat. Die mehrjährige Brachebegrünung und Entnahme aus der Erzeugung sind keine Aussage laufender Erzeugung; eine SETA-Zuordnung folgt daraus nicht. Nur die Verpflichtungsfläche, grundsätzlich über den Verpflichtungszeitraum; Nach-/Neuansaat und Schröpfschnitt bei Etablierungsproblemen bleiben nach Zustimmung der ULB möglich. Kein allgemeines Verbot landwirtschaftlicher Nutzung, kein statistischer Flächenwert und kein positives Standardlabel. Vorhandene FALL-/ARAB-Fördergegenstandszuordnungen und der S13-Bodenbearbeitungsfakt bleiben getrennt."
+      }
+    },
+    {
+      "id": "cla-embedding-0366b3c4e5f8558c",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:AGRI",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "sh-2023-vns-6157-2026"
+      ],
+      "requirement_id": "req-sh-umwandlung-jahre2bis5-2026",
+      "fact_id": "fact-sh-umwandlung-jahre2bis5-weidezeit-ausnahme-2026",
+      "facet_fact_ids": [],
+      "status": "mapped-added",
+      "source_refs": [
+        "a-sh-2026-f5476de5d183ead8"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-sh-umwandlung-jahre2bis5-nutzungsalternative-2026",
+          "branch": "args",
+          "negated": false,
+          "alternative": true
+        }
+      ],
+      "rationale": "Unterstützt nur als qualifizierter landwirtschaftlicher Flächenbezug der Beweidungs-Ausnahme. Die Ausnahme ist über den eigenen applies_when, affects_fact_ids und den Nutzungsalternativzweig unmittelbar an die bewirtschaftete, in Grünland umgewandelte Vertragsfläche gebunden. AGRI bezeichnet allein dieses Weideland als Gegenstand der abweichenden Nutzungsterminregel. Es werden weder ein tatsächlich genutzter Ausnahmezeitraum noch ein gesamter Betriebsflächenwert oder eine zusätzliche Mahdpflicht behauptet. Zweites bis fünftes Vertragsjahr, Wahl der Beweidung, tatsächliche Absprache und Einhaltung der Absprache bleiben erhalten; kein positives Standardlabel. Quellen: doc-supp-sh-vns-umwandlung-2026, physische PDF-S. 2, „Ab dem zweiten bis fünften Vertragsjahr“, dritter Spiegelstrich: Beweidung mindestens 01.05.–31.10. bzw. nach Absprache mit der beratenden Stelle ODER Mahd mit Abfuhr vom 01.06.–31.07. Der ausgewählte Fakt erlaubt ausschließlich einen tatsächlich abgestimmten abweichenden Weidezeitraum innerhalb der Beweidungsalternative; rule-sh-umwandlung-jahre2bis5-nutzungsalternative-2026 erhält beide Nutzungszweige. capri_annex, CAPRI Online Manual – Annex: Code lists, Fassung 2022-11-07, Table 1, Namespace regio_row, Code AGRI: Utilized agricultural area. Original-HTML tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt; keine PDF-Seitenzählung.",
+      "context": {
+        "role": "management",
+        "meaning": "exception",
+        "scope": "variant",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "alternative",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur der landwirtschaftliche Flächengegenstand der bedingten Beweidungs-Ausnahme auf der in Grünland umgewandelten Vertragsfläche wird referenziert. Ausschließlich zweites bis fünftes Vertragsjahr und Wahl der Beweidungsalternative; abweichender Zeitraum nur bei tatsächlich erfolgter Absprache mit der beratenden Stelle und deren Einhaltung. Keine allgemeine zeitliche Freigabe, keine Mahdpflicht neben Beweidung, kein Beleg tatsächlicher Ausnahmennutzung und kein REGIO-Flächenwert oder Betriebsumfang. Die bestehenden spezifischen GRAS-Bezüge an anderen Fakten bleiben getrennt; kein positives Standardlabel."
+      }
     }
   ],
   "reviewed_fact_bundles": [
