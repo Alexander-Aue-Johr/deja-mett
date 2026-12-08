@@ -257456,6 +257456,152 @@
         },
         "qualification": "Nur der landwirtschaftliche Flächengegenstand der bedingten Beweidungs-Ausnahme auf der in Grünland umgewandelten Vertragsfläche wird referenziert. Ausschließlich zweites bis fünftes Vertragsjahr und Wahl der Beweidungsalternative; abweichender Zeitraum nur bei tatsächlich erfolgter Absprache mit der beratenden Stelle und deren Einhaltung. Keine allgemeine zeitliche Freigabe, keine Mahdpflicht neben Beweidung, kein Beleg tatsächlicher Ausnahmennutzung und kein REGIO-Flächenwert oder Betriebsumfang. Die bestehenden spezifischen GRAS-Bezüge an anderen Fakten bleiben getrennt; kein positives Standardlabel."
       }
+    },
+    {
+      "id": "cla-bayern-20261208-ce6a2b1ada408970",
+      "scheme": "capri",
+      "class_id": "capri:database_item:MANN",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2007-a22-2012",
+        "by-2007-a23-2012"
+      ],
+      "requirement_id": "req-1c00ceb393d57d8a",
+      "fact_id": "fact-8915a3ec02896a50",
+      "facet_fact_ids": [],
+      "status": "mapped-added",
+      "source_refs": [
+        "fact-a-61ed82a61a94ef32"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "incidental",
+        "meaning": "eligibility_exclusion",
+        "scope": "measure",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Ausschließlich der explizite Stoffbezug auf Gesamtstickstoff aus Wirtschaftsdüngern tierischer Herkunft innerhalb des Ausschlusskriteriums für Antragsteller mit beanspruchter Ausnahmegenehmigung. Kein tatsächlicher MANN-Output oder Inputwert und keine neu gesetzte Düngemengenpflicht von 170 kg N/ha/Jahr. Die Output-/Bilanzfunktion des CAPRI-Datenbankpostens wird nicht auf die Bayern-Aussage übertragen; auch eine tatsächlich genehmigte Überschreitung wird nicht behauptet. Keine Ableitung von Kalium, Tierbesatz, Düngungsverbot, Ökolandbau oder Gewässerrandregel. Nur A22/A23 der historischen Bayern-Fassung 20.12.2011; kein prägendes Standardlabel."
+      },
+      "rationale": "Der referenzierte Stoff ist ausdrücklich Gesamtstickstoff aus Wirtschaftsdüngern tierischer Herkunft und entspricht damit dem Stoffbezug von MANN (Nitrogen from manure). Belegt ist ausschließlich dieser Bestandteil des Ausschlusskriteriums für Antragsteller mit beanspruchter Ausnahmegenehmigung. Die Aussage belegt weder eine tatsächliche N-Produktion oder Ausbringungsmenge noch eine neue 170-kg-Düngungspflicht der Maßnahme; eine Zuordnung ist nur mit dieser Qualifikation und ohne prägendes Standardlabel tragfähig. doc-02, physische PDF-S. 6, Abschnitt C 2.2 „Grünlandextensivierung durch Mineraldüngerverzicht – A22, A23“, Spiegelstrich beginnend „Betriebe, die eine Ausnahmegenehmigung“; historische Merkblattfassung 20.12.2011 zur Verlängerung bis 2013. Vollständige Seite mit angrenzenden Dünge-/Besatzauflagen gelesen. Der Satz schließt Antragsteller mit beanspruchter Ausnahme von 170 kg Gesamtstickstoff aus Wirtschaftsdüngern tierischer Herkunft je Hektar/Jahr für intensiv genutztes Grünland aus. Anker fact-a-61ed82a61a94ef32, Elternanker a-c8cf9f7dd82752cd; Hauptfakt fact-8915a3ec02896a50. Taxonomie: CAPRI Annex, Table 5, database_item:MANN: Nitrogen from manure, unter Intermediate products from animal production. CAPRI Data Base, Production Activities as the core: Tieraktivitäten erzeugen NPK comprised in manure; der Code bezeichnet den Stickstoffbestandteil, keine allgemeine Förder- oder Genehmigungskategorie."
+    },
+    {
+      "id": "cla-bayern-20261208-27156f196bc3d6bc",
+      "scheme": "capri",
+      "class_id": "capri:database_item:PLAP",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2007-z12-2012"
+      ],
+      "requirement_id": "req-05aa08805326c6da",
+      "fact_id": "fact-a4cee4ee9a09243c",
+      "facet_fact_ids": [],
+      "status": "mapped-added",
+      "source_refs": [
+        "fact-a-4657b07aff154088"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "plot",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Ausschließlich chemische Pflanzenschutzmittel als ausdrücklich verbotener Input auf den Z12-Verpflichtungsflächen der historischen Bayern-Fassung 20.12.2011. Kein Verbot sämtlicher mechanischer, biologischer oder anderer Pflanzenschutzverfahren; keine tatsächliche Anwendung, Beschaffung, Verbrauchsmenge oder Kostenposition. Keine Übernahme der getrennten FADN-/CAPRI-Allokationscodes PLAP. Die Z12-Zusatzleistung ist nur mit G11 kombinierbar; die Ergänzung bleibt ausschließlich an by-2007-z12-2012 gebunden und erzeugt keine neue G11-Assertion. Negativer Detailbezug ohne positives Standardlabel für Pflanzenschutzmitteleinsatz."
+      },
+      "rationale": "Chemische Pflanzenschutzmittel sind ausdrücklich der verbotene Input. Ein enger negativer Detailbezug auf PLAP (Plant protection) ist deshalb belegt, sofern er ausschließlich diese chemischen Mittel und deren Einsatzverbot bezeichnet. Er belegt weder tatsächlichen Verbrauch oder Aufwand noch einen Verzicht auf sämtliche mechanischen, biologischen oder sonstigen Pflanzenschutzverfahren; die FADN- und Allokationsnamensräume werden daraus nicht übernommen. doc-02, physische PDF-S. 11, rechte Spalte oben, Zusatzleistung 0.2 „Verzicht auf Mineraldüngung, organische Düngemittel (außer Festmist) und chemische Pflanzenschutzmittel – Z12“, zweiter Spiegelstrich: Verzicht auf den Einsatz chemischer Pflanzenschutzmittel. Historische Merkblattfassung 20.12.2011 zur Verlängerung bis 2013. Ganze Seite als Text und Seitenbild gelesen; Z12 nur mit Grundleistung G11 kombinierbar. Der identische Satz links unter Z11 und die anderen G11-/Z12-Auflagen werden nicht als zusätzliche Hauptfaktaussagen übernommen. Anker fact-a-4657b07aff154088 und a-d6f54d5a8eae858b liegen bei x=334.484–557.474, y=113–130 in der rechten Spalte. Taxonomie: CAPRI Annex, Table 5, database_item:PLAP: Plant protection, unter Inputs zwischen Seed und Feeding stuff. Die originale Zeile belegt die Inputkategorie, keine pauschale Gleichsetzung sämtlicher Pflanzenschutzmethoden mit chemischen Mitteln."
+    },
+    {
+      "id": "cla-byq-5dade79e3ba3ecb2",
+      "scheme": "jrc",
+      "class_id": "jrc:G21",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "by-2023-g29"
+      ],
+      "requirement_id": "req-52b19d7bfe38d076",
+      "fact_id": "fact-v4-59a3803d77433382",
+      "facet_fact_ids": [],
+      "status": "mapped-added",
+      "source_refs": [
+        "fact-a-77f18ba91c27ba45",
+        "a-e507c32081481917",
+        "a-f2426fe7b768ca46"
+      ],
+      "rule_context": [
+        {
+          "alternative": false,
+          "branch": "condition",
+          "negated": true,
+          "rule_id": "rule-v4-df5e9585baf8b687"
+        }
+      ],
+      "rationale": "Original doc-01, physische S. 78, G29-Hinweise: Die NC-583-Ausnahme lässt die Mindestpflege entfallen, zu deren alternativen Erfüllungsformen Mähen und Abfahren ohne landwirtschaftliche Aufwuchsverwertung gehört. JRC133862 (2024), physische S. 46, G21 bezeichnet Mahdverpflichtungen. Die Zuordnung beschreibt ausschließlich die quellengebundene Ausnahme von diesem Mahdteil, keine positive Mahdpflicht. Nur Entfall der Mahd-/Abfuhr-Alternative der sonst zur Einkommensgrundstützung nötigen Mindestpflege bei NC 583. Mulchen ist eine eigenständige Alternative; keine Mahdpflicht, kein Mahdverbot und keine neue Mindestpflegepflicht für NC 583. Der Ausgangstatbestand gilt sonst je Teilfläche mindestens jedes zweite der fünf Verpflichtungsjahre bis 15.11.; die Ausnahme ist als negierte Bedingung im unveränderten Regelbaum gebunden. Ausschließlich Maßnahme by-2023-g29; keine Übertragung des gleichlautenden Vergleichstexts auf G12/G13. Natura-2000-Gebietslage wird nicht behauptet.",
+      "context": {
+        "role": "management",
+        "meaning": "exception",
+        "scope": "plot",
+        "position": "condition",
+        "conditional": true,
+        "applicability": "conditional",
+        "evidence_kind": "linked_context",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur Entfall der Mahd-/Abfuhr-Alternative der sonst zur Einkommensgrundstützung nötigen Mindestpflege bei NC 583. Mulchen ist eine eigenständige Alternative; keine Mahdpflicht, kein Mahdverbot und keine neue Mindestpflegepflicht für NC 583. Der Ausgangstatbestand gilt sonst je Teilfläche mindestens jedes zweite der fünf Verpflichtungsjahre bis 15.11.; die Ausnahme ist als negierte Bedingung im unveränderten Regelbaum gebunden. Ausschließlich Maßnahme by-2023-g29; keine Übertragung des gleichlautenden Vergleichstexts auf G12/G13. Natura-2000-Gebietslage wird nicht behauptet."
+      }
+    },
+    {
+      "id": "cla-bayern-20261208-a1bb36855962b7fe",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:FERT",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2023-p11"
+      ],
+      "requirement_id": "req-063a3f190cc6ac28",
+      "fact_id": "fact-ebdb2e1efda85c5a",
+      "facet_fact_ids": [],
+      "status": "mapped-added",
+      "source_refs": [
+        "fact-a-ae622beac7b4c8e2"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "permission",
+        "scope": "plot",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Ausschließlich mineralischer Ergänzungsdünger zur erlaubten Schwefeldüngung als ausdrücklich geregelter Düngemittelgegenstand der P11-Ausnahme. Alle Bedingungen gelten zusammen: Kleegras oder kleinkörnige Leguminosen der NC 421–423, 425, 430; nachgewiesener Bedarf zur Vorbeugung von Mangelerscheinungen; Zulassung des mineralischen Ergänzungsdüngers im ökologischen Landbau. Kein allgemeiner Düngeauftrag, kein tatsächlicher Einsatz, kein Aufwand, keine Menge und keine REGIO-/EAA-Buchungsfunktion. Keine Ableitung von Stickstoff-, Kalium-, Phosphat- oder Wirtschaftsdüngereinsatz, organisch-mineralischer Mischung oder ökologischer Wirtschaftsweise des Betriebs. Nur by-2023-p11 im Biotoptyp Äcker des Merkblatts Februar 2023; P11 ist nur mit G11 kombinierbar, doch die Assertion wird nicht auf G11 oder den wortgleichen P12-Absatz übertragen. Der gesonderte Nichtauszahlungshinweis für diese NC ändert die Düngeerlaubnis nicht in einen Förderanspruch. Kein positives Standardlabel einer ausgeübten Düngung und keine Übertragung auf die FADN-/CAPRI-Allokationsnamensräume."
+      },
+      "rationale": "Der Fakt regelt die bedingte Verwendung eines ausdrücklich mineralischen Ergänzungsdüngers für Schwefel. Table 1 des CAPRI-Annex bezeichnet FERT als Fertilizers and enrichments; damit ist ein enger materieller Detailbezug tragfähig, während die statistische REGIO-/EAA-Rolle nicht behauptet wird. Die vollständig geprüften elf P11-Bestandsassertions enthalten zwar genau am Fakt den Ackerflächenbezug cla-109f504d496dea7f (CAPRI ARAB) und cla-2e60bb8132a2d3e3 (CSP ARAB) sowie F11X am getrennten Grundverbot; sie erschließen aber noch nicht den erlaubten Düngemittelgegenstand. Daher ergänzt diese qualifizierte Assertion einen eigenständigen Inhalt. Quelle: doc-01.pdf, physische S. 75 (gedruckt 17), rechte Spalte, P11, Hinweise, erster Spiegelstrich; ganze physische S. 74–76 textlich und S. 75 visuell gelesen. Die gleichlautende P12-Ausnahme steht getrennt weiter unten. Taxonomieoriginal: project/tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt, Table 1, REGIO rows, FERT; Table 6 und Datenbankkapitel Input Allocation grenzen FADN-Inputs und CAPRI-Allokationsgrößen gesondert ab."
     }
   ],
   "reviewed_fact_bundles": [
