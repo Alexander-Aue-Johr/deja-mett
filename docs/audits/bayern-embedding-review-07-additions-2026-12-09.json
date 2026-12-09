@@ -1,0 +1,472 @@
+{
+  "assertions": [
+    {
+      "scheme": "capri",
+      "class_id": "capri:landuse_aggregate:ARAC",
+      "requirement_id": "req-0b2f031b4d1f01fd",
+      "fact_id": "fact-57e06e468986b98f",
+      "measure_ids": [
+        "by-2023-q08"
+      ],
+      "source_refs": [
+        "a-4707bc56e5df1706",
+        "fact-a-40aaee01de4b0cab",
+        "a-54cc42bd9f564491",
+        "fact-a-dc701c5fdb50810e",
+        "a-f79c105139db255b",
+        "a-9c0da1cad658493d"
+      ],
+      "context": {
+        "role": "eligible_land_use",
+        "scope": "variant",
+        "meaning": "condition",
+        "position": "alternative",
+        "conditional": true,
+        "applicability": "conditional",
+        "mapping_status": "qualified",
+        "evidence_kind": "linked_context",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Q08, Merkblatt Februar2023: ausschließlich der temporäre Ackergrünland-Zweig bei tatsächlich gewählter Kombination mit G20 und einer zulässigen Mäh-Grundleistung. Der ausgewählte Fact verbietet weiterhin Mähgutaufbereiter; ARAC bezeichnet nur den bedingten Flächenobjektbezug dieses Verbots, kein Verbot der Ackerlandnutzung. Kein allgemeines ARAC-Label für alle Q08-Wiesen, keine Übertragung auf G18-Dauergrünland, keine positive Produktionsmenge und keine zusätzliche Pflichtenvererbung auf G20."
+      },
+      "rationale": "Original doc-01 phys.S.76–77/80; CAPRI Annex Tabellen7/8 und Figure48. Die bestehende GRAS-Assertion cla-aed4db57b67b4be4 bezeichnet permanente Grünlandkategorien; CSP-GRAS cla-20a55ae9175a10a0 grenzt temporäre Zweige ausdrücklich ab. TGRA liegt laut Originalabbildung48 in ARAC. Die belegte temporäre Teilvariante benötigt deshalb eine eigene, ausdrücklich konditionale Flächenreferenz.",
+      "id": "cla-bayern07-b9cb6fb19f522ed8",
+      "relation": "category_assignment",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "rule_context": []
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:F1X",
+      "requirement_id": "req-0d6507a56ac72d23",
+      "fact_id": "fact-222ab2b1dfc27d03",
+      "measure_ids": [
+        "by-2007-z12-2012"
+      ],
+      "source_refs": [
+        "a-c3a3047b8c50ea96"
+      ],
+      "relation": "practice_reference",
+      "status": "proposed",
+      "context": {
+        "role": "management",
+        "scope": "plot",
+        "meaning": "prohibition",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "qualification": "Z12, document dated 20.12.2011: mineral and organic fertiliser application prohibited except solid manure. No obligation to apply solid manure, no ban on all fertilisers, no quantity ceiling or watercourse-buffer restriction. Combination only with G11; assertion scoped to Z12.",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "F112 assertion cla-77cb91e415694d61 covers mineral fertilisers only. F1X adds the combined organic restriction with the explicitly permitted solid-manure exception, which excludes absolute F111/F113/F11X.",
+      "id": "cla-bayern07-15310364489093d6",
+      "facet_fact_ids": [],
+      "rule_context": []
+    },
+    {
+      "scheme": "capri",
+      "class_id": "capri:regio_row:FERT",
+      "requirement_id": "req-0d6507a56ac72d23",
+      "fact_id": "fact-222ab2b1dfc27d03",
+      "measure_ids": [
+        "by-2007-z12-2012"
+      ],
+      "source_refs": [
+        "a-c3a3047b8c50ea96"
+      ],
+      "relation": "category_assignment",
+      "status": "proposed",
+      "context": {
+        "role": "management",
+        "scope": "plot",
+        "meaning": "prohibition",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "qualification": "Nur Z12 der historischen Fassung20.12.2011 und dessen eigene Acker-Verpflichtungsfläche: mineralische und organische Düngemittel ausgeschlossen, Festmist ausdrücklich ausgenommen. Ausschließlich dieser Düngemittelanteil von REGIO-FERT; keine tatsächliche Anwendung, Menge, Kosten oder EAA-Buchung und kein Verbot aller sonstigen enrichments. Keine Übertragung auf FI/CI-FERT, keine Pflicht zur Festmistausbringung, kein positives Standardlabel. Z12 nur mit G11 kombinierbar, Assertion wird nicht auf G11 übertragen.",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Mineralische und organische Düngemittel sind ausdrücklich Gegenstand des Verbots mit Festmistausnahme. Der Düngemittelanteil von REGIO-FERT ist daher als qualifizierter negativer Materialbezug belegt, ohne tatsächlichen Verbrauch, Aufwand/Kosten oder alle übrigen enrichments zu behaupten. Die bestehenden F112 cla-77cb91e415694d61 und ARAB cla-a32c28971c31aa25 erfassen Praxis bzw. Fläche, nicht dieses Materialobjekt. Eine eng qualifizierte FERT-Ergänzung ist sinnvoll; FI/CI-Namensräume bleiben getrennt.",
+      "id": "cla-bayern07-efa522026c4d72d0",
+      "facet_fact_ids": [],
+      "rule_context": []
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:P23",
+      "requirement_id": "req-22205ec85b8ba58b",
+      "fact_id": "fact-6d6db6504942c16d",
+      "measure_ids": [
+        "by-2014-h29-2015"
+      ],
+      "source_refs": [
+        "fact-a-1970821bbe36da47",
+        "a-67baddb7ce807641"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-bbb446204b47da42",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "scope": "plot",
+        "meaning": "exception",
+        "position": "exception",
+        "conditional": true,
+        "applicability": "conditional",
+        "mapping_status": "qualified",
+        "evidence_kind": "linked_context",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "H29, Stand Dezember 2014: chemische Einzelpflanzenbekämpfung ausschließlich nach vorheriger Zustimmung der uNB als Ausnahme vom flächigen Pflanzenschutzverzicht; keine Anwendungspflicht, kein Vollverbot und keine bestimmte Präzisionstechnik."
+      },
+      "rationale": "doc-04 phys. S.37 H29; JRC133862 phys. S.19 P23. Hauptverbotsassertion cla-pdf-e53f997949b4b74c betrifft einen anderen Fakt; der ausgewählte Erlaubnisfakt hält die eigenständige genehmigungsgebundene Ausnahme fest.",
+      "id": "cla-bayern07-ff6f0f06dbd0c983",
+      "relation": "practice_reference",
+      "facet_fact_ids": [],
+      "status": "proposed"
+    },
+    {
+      "scheme": "jrc",
+      "class_id": "jrc:F1X",
+      "requirement_id": "req-099c5fb0329d7c5a",
+      "fact_id": "fact-ad3135206df5f90a",
+      "measure_ids": [
+        "by-2014-h28-2015"
+      ],
+      "source_refs": [
+        "fact-a-1d96b97fa924fa8e",
+        "a-97e61522184a4953"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "scope": "plot",
+        "meaning": "permission",
+        "position": "fact",
+        "conditional": true,
+        "applicability": "conditional",
+        "mapping_status": "qualified",
+        "evidence_kind": "linked_context",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur der in §0.3/07 ausdrücklich erlaubte Kombinationsbezug von H28 zu H27 (Stand Dezember 2014). Düngeverzicht ist Gegenstand der zusätzlich gewählten H27-Leistung; kein unbedingtes Verbot für H28 allein und keine Übertragung auf W07. Die Kalkungsausnahme des verwiesenen §0.1 bleibt erhalten."
+      },
+      "rationale": "doc-04 phys. S.38 Einzelleistung H28, Verweis §0.1 H27 auf S.37–38; JRC133862 phys. S.20 F1X. Der ausgewählte pattern-Fakt wird nur im vollständigen Kombinationskontext verwendet.",
+      "id": "cla-bayern07-27cc79c9e309f40d",
+      "relation": "practice_reference",
+      "facet_fact_ids": [],
+      "status": "proposed"
+    },
+    {
+      "scheme": "capri",
+      "class_id": "capri:database_item:PRMR",
+      "requirement_id": "req-04536a9872ac1f15",
+      "measure_ids": [
+        "by-2014-h11-2015"
+      ],
+      "source_refs": [
+        "a-c182e476c4199c01",
+        "a-3c36eb1418811bb3"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "calculation",
+        "scope": "plot",
+        "meaning": "definition",
+        "position": "requirement",
+        "mapping_status": "qualified",
+        "evidence_kind": "explicit_mention",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "H11 im Stand Dezember 2014/Beginn 2015: festgesetzter Zuwendungssatz 420 €/ha, keine tatsächlich ausgezahlte Gesamtsumme. Die im H11-Abschnitt genannten Nichtauszahlungsfälle bleiben unberührt."
+      },
+      "rationale": "doc-04 phys. S.35, H11 Höhe der Zuwendung; CAPRI Original Annex Tabelle 5 PRMR = Premium amount in regulation.",
+      "id": "cla-bayern07-227d37c3b7213a0a",
+      "relation": "category_assignment",
+      "facet_fact_ids": [],
+      "status": "proposed"
+    },
+    {
+      "scheme": "capri",
+      "class_id": "capri:regio_row:SUBS",
+      "requirement_id": "req-2f9389e8263ae9e2",
+      "fact_id": "fact-bcae6cb6757ad144",
+      "measure_ids": [
+        "by-2023-d19",
+        "by-2023-d21",
+        "by-2023-d22",
+        "by-2023-d23",
+        "by-2023-d26",
+        "by-2023-g19",
+        "by-2023-g21",
+        "by-2023-g22",
+        "by-2023-g23",
+        "by-2023-g24",
+        "by-2023-g25",
+        "by-2023-g26"
+      ],
+      "source_refs": [
+        "fact-a-75469d073dcd829c",
+        "a-518a24b6857bb198"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-a8b4c250ae66d3dd",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "funding_object",
+        "scope": "plot",
+        "meaning": "consequence",
+        "position": "fact",
+        "conditional": true,
+        "applicability": "conditional",
+        "mapping_status": "qualified",
+        "evidence_kind": "explicit_mention",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Merkblatt Februar 2023, VNP/EA-D-Mähnutzung: ausschließlich Gegenstand einer bedingten Bescheidsaufhebung und Rückforderung sämtlicher Zahlungen für die betroffene Fläche im Verpflichtungszeitraum bei Abschluss einer nicht kombinierbaren Ökoregelung. Kein positiver Förderanspruch, keine tatsächliche Sanktion und keine neue Bewirtschaftungsfrist."
+      },
+      "rationale": "doc-01 phys. S.77 rechte Spalte Hinweise, ÖR1d-Kombinationsfolge; CAPRI Original Annex Tabelle 1 REGIO SUBS = Subsidies.",
+      "id": "cla-bayern07-09c5993c6fcd5270",
+      "relation": "category_assignment",
+      "facet_fact_ids": [],
+      "status": "proposed"
+    },
+    {
+      "requirement_id": "req-0ccd26f42de072d2",
+      "fact_id": "fact-v10-299f8f276c4ce8e5",
+      "measure_ids": [
+        "by-2023-d32",
+        "by-2023-g32"
+      ],
+      "source_refs": [
+        "a-21f7cad4cd371852"
+      ],
+      "status": "proposed",
+      "scheme": "jrc",
+      "class_id": "jrc:F1X",
+      "relation": "practice_reference",
+      "context": {
+        "role": "management",
+        "scope": "plot",
+        "meaning": "prohibition",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur D32/G32 des Merkblatts Februar 2023, eigene Alm-/Alpen-Verpflichtungsflächen: jegliche Düngung verboten mit ausdrücklicher Ausnahme almeigenen Festmists. Kein vollständiger Düngerausschluss, kein allgemeines Festmistprivileg ohne Herkunftsbindung, keine Pflicht zur Ausbringung, keine Mengenobergrenze und kein Gewässerrandregime. Die gesonderte genehmigte Einzelpflanzenbehandlung betrifft ausschließlich Pflanzenschutz."
+      },
+      "rationale": "F1X umfasst Beschränkungen oder Verbote von Düngemitteln außerhalb von Pufferstreifen. Die Quelle beschränkt sämtliche Düngung mit der engen Ausnahme almeigenen Festmists. Die vorhandenen F112 cla-source-fbd68f82a209f8bd83 und F115 cla-review-4f19714de92373ec erfassen Mineral- bzw. Klärschlammausschluss, nicht die zusätzlich eingeschränkten übrigen organischen Materialien und die Herkunftsausnahme. Daher ist F1X hier eine sinnvolle qualifizierte Ergänzung, ohne Vollverbot oder Anwendungspflicht zu behaupten.",
+      "id": "cla-bayern07-ad7019b8c06009b0",
+      "facet_fact_ids": [],
+      "rule_context": []
+    },
+    {
+      "requirement_id": "req-0ccd26f42de072d2",
+      "fact_id": "fact-v10-299f8f276c4ce8e5",
+      "measure_ids": [
+        "by-2023-d32",
+        "by-2023-g32"
+      ],
+      "source_refs": [
+        "a-21f7cad4cd371852"
+      ],
+      "status": "proposed",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:FERT",
+      "relation": "category_assignment",
+      "context": {
+        "role": "management",
+        "scope": "plot",
+        "meaning": "prohibition",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur D32/G32 des Merkblatts Februar 2023, eigene Alm-/Alpen-Verpflichtungsflächen: jegliche Düngung verboten mit ausdrücklicher Ausnahme almeigenen Festmists. Kein vollständiger Düngerausschluss, kein allgemeines Festmistprivileg ohne Herkunftsbindung, keine Pflicht zur Ausbringung, keine Mengenobergrenze und kein Gewässerrandregime. Die gesonderte genehmigte Einzelpflanzenbehandlung betrifft ausschließlich Pflanzenschutz. Ausschließlich negativer/ausgenommener Düngemittel-Materialbezug in REGIO-FERT; keine tatsächliche Inputmenge, kein Kosten-/EAA-Wert, keine pauschale Aussage über übrige enrichments und keine Übertragung auf FADN oder input_allocation. Kein positives Standardlabel einer ausgeübten Düngung."
+      },
+      "rationale": "Die Quelle verbietet den Einsatz von Düngemitteln mit der ausdrücklich benannten Ausnahme almeigenen Festmists. Damit ist der Düngemittelanteil der REGIO-Zeile FERT als qualifizierter negativer Materialbezug belegt. Es wird weder tatsächlicher Verbrauch/Kosten noch ein Verbot aller sonstigen Bodenverbesserungsmittel behauptet. Die bestehenden F112 cla-source-fbd68f82a209f8bd83 und F115 cla-review-4f19714de92373ec sind Praxisverbote und erfassen diesen CAPRI-Materialbezug nicht als eigenes Objekt; eine eng qualifizierte Ergänzung ist sinnvoll.",
+      "id": "cla-bayern07-f1abb42e6fab389c",
+      "facet_fact_ids": [],
+      "rule_context": []
+    },
+    {
+      "requirement_id": "req-09b14ea68a991d54",
+      "fact_id": "fact-7d580d0da8d79885",
+      "measure_ids": [
+        "by-2007-a36-2012"
+      ],
+      "source_refs": [
+        "a-e88629d23ed8c4ba",
+        "fact-a-470202d908f364a0"
+      ],
+      "class_id": "capri:landuse_aggregate:ARAC",
+      "scheme": "capri",
+      "context": {
+        "role": "eligible_land_use",
+        "scope": "plot",
+        "meaning": "eligibility",
+        "position": "fact",
+        "mapping_status": "qualified",
+        "evidence_kind": "explicit_mention",
+        "applicability": "applicable",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "A36, Fassung 2012: nur ausdrücklich benannte Acker-Ausgangsflächen für agrarökologische Bereitstellung. Die Produktion wird eingestellt oder stark reduziert; keine Festlegung der späteren Landbedeckung und keine gemessene Fläche oder Erzeugungsmenge."
+      },
+      "rationale": "Original doc-02 S.9 A36 und CAPRI Tabelle8 ARAC: ausdrücklich benannte Acker-Ausgangsfläche der agrarökologischen Bereitstellung, keine aktuelle Gesamtfläche/Erzeugungsbehauptung.",
+      "id": "cla-bayern07-a74a0caa854813de",
+      "relation": "category_assignment",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "rule_context": []
+    },
+    {
+      "requirement_id": "req-09b14ea68a991d54",
+      "fact_id": "fact-7d580d0da8d79885",
+      "measure_ids": [
+        "by-2007-a36-2012"
+      ],
+      "source_refs": [
+        "a-e88629d23ed8c4ba",
+        "fact-a-470202d908f364a0"
+      ],
+      "class_id": "capri:supply_activity:SETA",
+      "scheme": "capri",
+      "context": {
+        "role": "management",
+        "scope": "variant",
+        "meaning": "obligation",
+        "position": "alternative",
+        "mapping_status": "qualified",
+        "evidence_kind": "linked_context",
+        "applicability": "conditional",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "conditional": true,
+        "qualification": "A36, Fassung 2012: ausschließlich die textlich angebotene Variante der vollständigen Einstellung landwirtschaftlicher Produktion ist als SETA belegt. Die Alternative starke Reduzierung genügt dafür nicht. Detail der Einstellungsvariante; kein Standardlabel für die gesamte Maßnahme. Die Alternativen stehen im Originalsatz; der vorhandene Fakt und seine AST-Struktur bleiben unverändert."
+      },
+      "rationale": "Original doc-02 S.9 und CAPRI Tabelle4 SETA: nur textliche Einstellungsvariante. Position alternative und scope variant bewahren den Detailstatus; unveränderter AST wird nicht um erfundene Zweige erweitert.",
+      "id": "cla-bayern07-c43e7f6e8efb5ea5",
+      "relation": "category_assignment",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "rule_context": []
+    },
+    {
+      "requirement_id": "req-0d6507a56ac72d23",
+      "fact_id": "fact-9e99af0926987a51",
+      "measure_ids": [
+        "by-2007-z12-2012"
+      ],
+      "source_refs": [
+        "a-c3a3047b8c50ea96",
+        "fact-a-6a2f2a47f1c3d464"
+      ],
+      "class_id": "jrc:P21X",
+      "scheme": "jrc",
+      "context": {
+        "role": "management",
+        "scope": "plot",
+        "meaning": "prohibition",
+        "position": "fact",
+        "mapping_status": "exact",
+        "evidence_kind": "explicit_mention",
+        "applicability": "applicable",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Z12, Fassung 2012: Verzicht auf chemische Pflanzenschutzmittel auf der einbezogenen Ackerfläche ohne saisonale oder Teilflächenbegrenzung. Nur kombinierbar mit G11; keine Gewässerrandregel und keine Behauptung produktspezifischer Verbote."
+      },
+      "rationale": "Original doc-02 S.11 Z12 und JRC133862 S.18–19: flächiger chemischer PSM-Verzicht auf Vertragsacker ohne saisonale oder Teilflächenbegrenzung, eigenständige fehlende Praxisreferenz.",
+      "id": "cla-bayern07-a8cf82fc43c7b6eb",
+      "relation": "practice_reference",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "rule_context": []
+    },
+    {
+      "requirement_id": "req-0d6507a56ac72d23",
+      "fact_id": "fact-9e99af0926987a51",
+      "measure_ids": [
+        "by-2007-z12-2012"
+      ],
+      "source_refs": [
+        "a-c3a3047b8c50ea96",
+        "fact-a-6a2f2a47f1c3d464"
+      ],
+      "class_id": "capri:database_item:PLAP",
+      "scheme": "capri",
+      "context": {
+        "role": "management",
+        "scope": "plot",
+        "meaning": "prohibition",
+        "position": "fact",
+        "mapping_status": "qualified",
+        "evidence_kind": "explicit_mention",
+        "applicability": "applicable",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Z12, Fassung 2012: CAPRI Tabelle5 PLAP nur als Gegenstand des Verbots chemischer Pflanzenschutzmittel. Keine positive Anwendung, Verbrauchsmenge oder Kostenwirkung; vorhandene Faktmodalität prohibition bleibt unverändert. FI/CI werden nicht als zusätzliche Bilanz- oder Allokationsaussage übernommen."
+      },
+      "rationale": "Original doc-02 S.11 Z12 und CAPRI Tabelle5: Plant-protection-Vorleistung als qualifizierter Verbotsgegenstand, kein tatsächlicher Verbrauch oder Kostenwert. FADN/CI nicht zusätzlich kanonisiert.",
+      "id": "cla-bayern07-7418657aec9c94cb",
+      "relation": "category_assignment",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "rule_context": []
+    }
+  ]
+}
