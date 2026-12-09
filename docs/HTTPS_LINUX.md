@@ -1,5 +1,36 @@
 # Linux, VS Code und HTTPS · Wartungsstand 10.3.0
 
+## Versionsordner per SSH veröffentlichen
+
+Task **Deja METT: Version per SSH publishen** starten. Als Ordner `auto` für
+`0.<Anzahl aller erreichbaren HEAD-Commits>` oder ausdrücklich z. B. `0.109`
+eingeben. Die bisherige Veröffentlichung `0.97` entsprach 97 Commits.
+Der Arbeitsstand muss vollständig committed sein; eine flache Git-Kopie genügt
+nicht. Danach fragt OpenSSH das Passwort direkt im Terminal ab. Das Passwort
+wird nicht in VS-Code-Inputs, Argumenten, Umgebungsvariablen oder Dateien abgelegt.
+SSH-Schlüssel können die Anmeldung ebenfalls übernehmen.
+
+```powershell
+.venv/Scripts/python.exe -B -X utf8 -m tools.publish_site --version auto
+```
+
+Der Befehl baut mit `--verify-pdfs`, erstellt ein Archiv mit Datei-Prüfsummen
+und überträgt es an `johr@fslr01-bs.ux.thuenen.de`. Ziel ist
+`/home/johr/deja-mett/web/0.<Version>`, erreichbar unter
+`https://fslr01-bs.ux.thuenen.de/deja-mett/0.<Version>/`.
+Bestehende Versionsordner werden nicht überschrieben. Nach Prüfung des Archivs
+wird der vollständige neue Ordner atomar freigeschaltet. Startseite und Dienst
+bleiben bestehen. `release.json` dokumentiert Version, Commit und Dateihashes.
+HTTP-Ressourcen werden vom Server aus geprüft; die öffentliche HTTPS-Prüfung
+meldet Zertifikats-/Verbindungsprobleme ausdrücklich und schaltet die Prüfung
+nicht ab. Ein Upload kann bereits veröffentlicht sein, auch wenn eine spätere
+HTTP-Prüfung fehlschlägt; dann zuerst das Protokoll prüfen statt erneut zu senden.
+
+Mit `--prepare-only` nur bauen und packen, mit `--upload-prepared` danach das
+geprüfte Paket desselben HEAD hochladen. Protokolle und Archive liegen unter
+`var/publish-<Version>/`. Der Upload enthält nur `web/` und das Release-Manifest,
+keine lokale Reviewqueue oder SCE-Arbeitsverzeichnisse.
+
 ## 1. Portabfrage in VS Code
 
 Den Ordner **deja-mett** öffnen, nicht nur den ZIP- oder übergeordneten Ordner.

@@ -2,6 +2,18 @@
   "version": "2.0.0",
   "tasks": [
     {
+      "label": "Deja METT: Version per SSH publishen",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "windows": { "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe" },
+      "args": ["-u", "-B", "-X", "utf8", "-m", "tools.publish_site", "--version", "${input:dejaMettPublishVersion}"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "focus": true, "panel": "dedicated", "clear": true },
+      "runOptions": { "instanceLimit": 1 },
+      "problemMatcher": [],
+      "detail": "Baut und prueft web/, dann SSH-Upload als neuer Versionsordner. Passwort direkt im OpenSSH-Prompt; auto berechnet 0.<Commitanzahl>. Bestehende Versionen werden nicht ueberschrieben."
+    },
+    {
       "label": "Deja METT: Windows lokal starten (Port wählen)",
       "type": "process",
       "command": "${env:SystemRoot}\\System32\\cmd.exe",
@@ -398,6 +410,12 @@
     }
   ],
   "inputs": [
+    {
+      "id": "dejaMettPublishVersion",
+      "type": "promptString",
+      "description": "Versionsordner (z. B. 0.109); auto = 0.<Git-Commitanzahl>",
+      "default": "auto"
+    },
     {
       "id": "dejaMettPort",
       "type": "promptString",
