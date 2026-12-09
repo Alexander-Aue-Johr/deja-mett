@@ -1,0 +1,492 @@
+{
+  "assertions": [
+    {
+      "id": "cla-edd645c24f445e4b",
+      "scheme": "capri",
+      "class_id": "capri:landuse_aggregate:ARAB",
+      "relation": "category_assignment",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "fact-a-304fecb2cbb3b25c"
+      ],
+      "rule_context": [],
+      "requirement_id": "req-0bbc7b9cd35342ab",
+      "fact_id": "fact-8b723ccb59ebe6ba",
+      "rationale": "Bayern G11, doc-01 physische S. 74–75: Der Biotoptyp Äcker und die extensive Ackernutzung bestimmen die Trägerfläche. Auf S. 75 wird die Maßnahmenfläche durch Abzug der auf GLÖZ8 angerechneten Landschaftselemente definiert. CAPRI Tabelle 8, LandUseAgg ARAB (arable; referenziert Tabelle 1 Arable land) bildet diesen Acker-Berechnungsflächenbezug ab, ohne eine neue Bewirtschaftungspflicht auszusagen.",
+      "context": {
+        "role": "definition",
+        "scope": "plot",
+        "evidence_kind": "linked_context",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur Bezug zur G11-Acker-Maßnahmenfläche als Berechnungsbasis. Die abgezogenen Landschaftselemente werden nicht selbst als Ackerland klassifiziert; keine Erhaltungs-/Pflegepflicht, keine zusätzliche GLÖZ8-Quote und kein prägendes Praxislabel."
+      },
+      "measure_ids": [
+        "by-2023-g11"
+      ]
+    },
+    {
+      "id": "cla-bayern06-05e62693eecc657065",
+      "scheme": "jrc",
+      "class_id": "jrc:A1X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "by-2023-d31",
+        "by-2023-g31"
+      ],
+      "requirement_id": "req-6ad9b31b414f6fe6",
+      "fact_id": "fact-v4-590c1a975ff00b41",
+      "facet_fact_ids": [],
+      "source_refs": [
+        "fact-a-047de34b57e812ef"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "scope": "plot",
+        "meaning": "exception",
+        "evidence_kind": "linked_context",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "G31/D31, Merkblatt Februar 2023: Geringe Futtermengen allein zum Anlocken (beispielsweise für Tierarzt- oder Hirtenarbeit) und notwendige Mineralien wie Salzlecksteine gelten nicht als verbotene Zufütterung. Erfasst wird ausschließlich diese Ausnahme, keine allgemeine Fütterungspflicht und keine bestimmte Futterherkunft oder Futtermischung.",
+        "conditional": true
+      },
+      "status": "mapped-added",
+      "rationale": "Original doc-01 physische S. 82 beschreibt die konkrete Ausnahme. JRC133862 physische S. 49, Tabelle 9, A1X umfasst Anforderungen an die Tierernährung, auch im Zusammenhang mit der Flächennutzung. Die Bestandsassertion cla-source-9942848d7f82e5fe09 betrifft ausschließlich fact-v4-a87cc7d55dda54ad (das Hauptverbot); die Ausnahmemodalität des hier ausgewählten Fakts ist eine eigenständige belegte Facette."
+    },
+    {
+      "id": "cla-bayern06-e71fe647c6deaa0401",
+      "scheme": "capri",
+      "class_id": "capri:landuse_aggregate:CROP",
+      "relation": "category_assignment",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "fact-a-d264678bef3b4487"
+      ],
+      "rule_context": [],
+      "requirement_id": "req-08244d5505a19d97",
+      "fact_id": "fact-c70b689695cebcdb",
+      "rationale": "Bayern O10, doc-01 physische S. 63–64, Merkblatt Februar 2023. CAPRI Tabelle 8 (LandUseAgg), CROP = crop area - arable and permanent; qualifizierter Gegenstand des O10-Förderausschlusses in FFH-Gebieten, keine Produktionsgröße.",
+      "context": {
+        "role": "eligible_land_use",
+        "scope": "land_use",
+        "meaning": "eligibility_exclusion",
+        "evidence_kind": "verified_synonym",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Ausschließlich O10-Förderausschluss für Acker- und Dauerkulturflächen in FFH-Gebieten. Kein Verbot der landwirtschaftlichen oder ökologischen Bewirtschaftung und kein prägendes positives Standardlabel; keine Ausweitung auf sonstige Flächen oder Förderperioden."
+      },
+      "measure_ids": [
+        "by-2023-o10"
+      ]
+    },
+    {
+      "id": "cla-bayern06-977948a8b6149b3d6a",
+      "scheme": "jrc",
+      "class_id": "jrc:O1X",
+      "relation": "practice_reference",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "fact-a-d264678bef3b4487",
+        "fact-a-b558fea289a16569"
+      ],
+      "rule_context": [],
+      "requirement_id": "req-08244d5505a19d97",
+      "fact_id": "fact-c70b689695cebcdb",
+      "rationale": "Bayern O10, doc-01 physische S. 63–64, Merkblatt Februar 2023. JRC133862 phys. S. 61–62, O1X = Organic farming gemäß VO (EU) 2018/848; O10 wird auf doc-01 phys. S. 63 entsprechend definiert. Der Fakt auf S. 64 schließt nur seine Förderung bestimmter FFH-Flächen aus.",
+      "context": {
+        "role": "funding_object",
+        "scope": "land_use",
+        "meaning": "eligibility_exclusion",
+        "evidence_kind": "linked_context",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Ausschließlich O10-Förderausschluss für Acker- und Dauerkulturflächen in FFH-Gebieten. Kein Verbot der landwirtschaftlichen oder ökologischen Bewirtschaftung und kein prägendes positives Standardlabel; keine Ausweitung auf sonstige Flächen oder Förderperioden."
+      },
+      "measure_ids": [
+        "by-2023-o10"
+      ]
+    },
+    {
+      "id": "cla-bayern06-92e4449a6e9412dd",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:SUBS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2007-a11-2012",
+        "by-2007-a22-2012",
+        "by-2007-a23-2012",
+        "by-2007-a24-2012",
+        "by-2007-a25-2012",
+        "by-2007-a26-2012",
+        "by-2007-a27-2012",
+        "by-2007-a31-2012",
+        "by-2007-a32-2012",
+        "by-2007-a33-2012",
+        "by-2007-a34-2012",
+        "by-2007-a35-2012",
+        "by-2007-a36-2012",
+        "by-2007-a37-2012",
+        "by-2007-a41-a42-2012",
+        "by-2007-a43-a44-2012",
+        "by-2007-a45-2012",
+        "by-2007-a46-a47-2012",
+        "by-2007-a48-2012",
+        "by-2007-a51-2012",
+        "by-2007-e22-2012",
+        "by-2007-e23-2012",
+        "by-2007-e24-2012",
+        "by-2007-e25-2012",
+        "by-2007-g11-2012",
+        "by-2007-g12-2012",
+        "by-2007-g13-2012",
+        "by-2007-g21-2012",
+        "by-2007-g22-2012",
+        "by-2007-g23-2012",
+        "by-2007-g24-2012",
+        "by-2007-g25-2012",
+        "by-2007-g26-2012",
+        "by-2007-g27-2012",
+        "by-2007-g28-2012",
+        "by-2007-g31-2012",
+        "by-2007-g32-2012",
+        "by-2007-g41-2012",
+        "by-2007-g42-2012",
+        "by-2007-g43-2012",
+        "by-2007-g44-2012",
+        "by-2007-z11-2012",
+        "by-2007-z12-2012",
+        "by-2007-z14-2012",
+        "by-2007-z21-2012",
+        "by-2007-z22-2012",
+        "by-2007-z24-2012",
+        "by-2007-z34-2012",
+        "by-2007-z45-2012",
+        "by-2007-zc1-2012",
+        "by-2007-zc2-2012",
+        "by-2007-zc3-2012",
+        "by-2007-zc4-2012",
+        "by-2007-ze1-2012",
+        "by-2007-ze2-2012",
+        "by-2007-ze3-2012",
+        "by-2007-ze4-2012",
+        "by-2007-zw1-2012",
+        "by-2007-zw2-2012",
+        "by-2007-zw3-2012",
+        "by-2007-zw4-2012",
+        "by-2007-zw5-2012",
+        "by-2007-zw6-2012",
+        "by-2007-zw7-2012",
+        "by-2007-zw8-2012",
+        "by-2007-zw9-2012"
+      ],
+      "requirement_id": "req-7cc3c5cec2bbccd7",
+      "fact_id": "fact-65cbb58c8691e5dc",
+      "facet_fact_ids": [],
+      "status": "mapped-added",
+      "source_refs": [
+        "fact-a-34f5aca598310cbf",
+        "a-6795f4faa8b5b0e3"
+      ],
+      "rule_context": [
+        {
+          "alternative": false,
+          "branch": "then",
+          "negated": false,
+          "rule_id": "rule-f37fe560b66e2f19"
+        }
+      ],
+      "rationale": "doc-02, physische S. 3, Abschnitt A8a/b, bezeichnet KULAP-/VNP-Zuwendungen und die Förderung der betroffenen Fläche ausdrücklich als Gegenstand eines Ausschlusses bei überschneidungsrelevanter Doppelzahlung. CAPRI Original Annex Code lists, Tabelle 1 REGIO rows, SUBS = Subsidies. Qualifizierte Referenz auf den Fördergegenstand im vorhandenen Konsequenzfakt, ohne neue Förderhandlung oder statistischen Zahlungswert.",
+      "context": {
+        "role": "other",
+        "meaning": "consequence",
+        "scope": "plot",
+        "evidence_kind": "linked_context",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "conditional": true,
+        "mention": "Förderung der betroffenen Fläche: Ausgeschlossen",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "SUBS bezeichnet ausschließlich die öffentlich finanzierte KULAP-/VNP-AUM-Zuwendung als Gegenstand der bedingten Förderausschlussfolge bei überschneidungsrelevanten identischen oder teilidentischen Auflagen UND zusätzlicher öffentlicher oder privater Zahlung. Der Ausschluss selbst und die zusätzlich möglichen privaten Mittel werden nicht als Subvention eingeordnet. Keine Aussage über tatsächlichen Zahlungsbezug, Anspruch, Betrag oder Gleichheit aller REGIO-Abgrenzungen; kein positives Standardlabel einer Bewirtschaftungspraxis. Die Folge bleibt im THEN-Zweig der vorhandenen Regel."
+      }
+    },
+    {
+      "id": "cla-97d69eb0a64e524e",
+      "scheme": "jrc",
+      "class_id": "jrc:P23",
+      "relation": "practice_reference",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "fact-a-029a5bb75b5f81cd",
+        "a-be03b2544987476f",
+        "a-e599d8b7d0ffb700"
+      ],
+      "rule_context": [],
+      "requirement_id": "req-348af153ff4860ac",
+      "fact_id": "fact-2d39cb501c77a741",
+      "rationale": "A37, doc-02 physische S.9: Einzelpflanzenbehandlung gegen Unkräuter bleibt als Ausnahme vom flächigen chemischen Pflanzenschutzverbot möglich. JRC P23 (Original physische S.19) erfasst sonstige Beschränkungen des Pflanzenschutzmitteleinsatzes. Vorhandenes cla-source-38b0bf97173d7374 benennt die Ausnahme bereits, ist aber ausschließlich an den Verbotsfakt gebunden und projiziert meaning=prohibition. Dieser ergänzende Detailbezug würde die eigenständig modellierte Erlaubnis strukturiert zugänglich machen.",
+      "context": {
+        "role": "management",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "meaning": "permission",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur ausdrücklich erlaubte Unkraut-Einzelpflanzenbehandlung als Ausnahme vom Verbot flächigen chemischen Pflanzenschutzes auf A37-Blühflächen. Keine Behandlungspflicht, kein tatsächlicher Einsatz, keine uneingeschränkte Anwendung und keine Präzisionstechnik. Die benachbarte Begrenzung auf notwendige Bekämpfung starker Verunkrautung beziehungsweise Problemunkräutern bleibt maßgeblich; kein prägendes Standardlabel."
+      },
+      "measure_ids": [
+        "by-2007-a37-2012"
+      ]
+    },
+    {
+      "id": "cla-134bde41612b4108",
+      "scheme": "jrc",
+      "class_id": "jrc:P23",
+      "relation": "practice_reference",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-a3291c8246a6a70a"
+      ],
+      "rule_context": [],
+      "requirement_id": "req-0cfdfbad90e8ab7a",
+      "fact_id": "fact-a2825bbcca9f9536",
+      "rationale": "Die Quelle verbietet flächigen chemischen Pflanzenschutz und lässt ausschließlich die ausdrücklich beschriebene Einzelpflanzenbehandlung zur Bestandssicherung ausgenommen. Das ist eine sonstige Anwendungsbeschränkung auf den gesamten einbezogenen Alm-/Alpflächen und passt zu P23. P21X wäre zu absolut, P22 würde eine Mengenbegrenzung erfinden, P24 würde den Geltungsbereich mit der punktuellen Anwendungsform verwechseln. Die bestehenden GRAS-Assertions am Hauptfakt enthalten noch keinen JRC-Praxisbezug; eine neue qualifizierte P23-Assertion für beide ausdrücklich verknüpften Almvarianten ist sinnvoll. Original doc-02 physische S.9, C.4.1; Taxonomie JRC133862 physische S.19, P23.",
+      "context": {
+        "role": "other",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "meaning": "prohibition",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Verbot flächigen chemischen Pflanzenschutzes auf den einbezogenen Almen/Alpen mit ausdrücklicher Ausnahme für Einzelpflanzenbehandlung per Streichgerät oder Rückenspritze zur Sicherung ökologisch wertvoller Bestände. Kein Totalverbot aller Pflanzenschutzmittel, keine Mengenbegrenzung und keine räumliche Teilflächenregel; keine Behauptung tatsächlicher Anwendung. Qualifizierter Detailbezug innerhalb der Alm-/Alpweideförderung; kein neues prägendes Standardlabel."
+      },
+      "measure_ids": [
+        "by-2007-a41-a42-2012",
+        "by-2007-a43-a44-2012"
+      ]
+    },
+    {
+      "id": "cla-400aadabf1c29e71",
+      "scheme": "capri",
+      "class_id": "capri:database_item:PLAP",
+      "relation": "category_assignment",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-a3291c8246a6a70a"
+      ],
+      "rule_context": [],
+      "requirement_id": "req-0cfdfbad90e8ab7a",
+      "fact_id": "fact-a2825bbcca9f9536",
+      "rationale": "PLAP in Tabelle 5 benennt Plant protection als Inputgegenstand. Chemische Pflanzenschutzmittel sind hier ausdrücklich der flächig verbotene Gegenstand; die begrenzte Einzelpflanzen-Ausnahme mit Streichgerät oder Rückenspritze zur Sicherung ökologisch wertvoller Bestände bleibt erhalten. Der enge negative Detailbezug belegt weder tatsächlichen Verbrauch oder Kosten noch ein Verbot aller nichtchemischen Verfahren. Er ist unabhängig von den bestehenden GRAS-Flächenzuordnungen sinnvoll neu; die FI-/CI-Namensräume werden nicht übertragen. Original doc-02 physische S.9, C.4.1; Taxonomie CAPRI Annex Tabelle 5, database_item:PLAP, Plant protection unter Inputs.",
+      "context": {
+        "role": "other",
+        "scope": "plot",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "meaning": "prohibition",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Ausschließlich chemische Pflanzenschutzmittel als geregelter Inputgegenstand: flächiger Einsatz verboten, bedingte Einzelpflanzenbehandlung per Streichgerät/Rückenspritze zur Bestandssicherung ausgenommen. Keine tatsächliche Anwendung, Beschaffung, Verbrauchsmenge oder Kostenposition; keine Übertragung auf FADN-/CI-Allokationscodes und kein Verbot sämtlicher nichtchemischer Verfahren. Negativer Detailbezug, kein prägendes positives Standardlabel."
+      },
+      "measure_ids": [
+        "by-2007-a41-a42-2012",
+        "by-2007-a43-a44-2012"
+      ]
+    },
+    {
+      "id": "cla-bayern06-88a1aee569f8f41f54",
+      "scheme": "capri",
+      "class_id": "capri:database_item:PRMR",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2007-ze1-2012",
+        "by-2007-ze2-2012",
+        "by-2007-ze3-2012",
+        "by-2007-ze4-2012"
+      ],
+      "requirement_id": "req-1c0d120c4c5cff57",
+      "facet_fact_ids": [],
+      "source_refs": [
+        "a-5c2fa0526083cd7f",
+        "a-f5cea32533193ca6",
+        "a-c59c1d4c337aeade",
+        "a-c76ed4268dc4c2a1",
+        "a-11f41604040fcc77",
+        "a-e22bebf207680b52",
+        "a-87e985d91e56679d",
+        "a-9ca9342295eef5e5"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "payment_variant",
+        "scope": "variant",
+        "meaning": "definition",
+        "evidence_kind": "verified_synonym",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Historisches VNP/EA-Merkblatt (20.12.2011, Verlängerung bis 2013), Zusatzleistung 0.3 nur in Kombination mit G31: normativ vorgesehener Fördersatz nach UNB-Erschwernisstufe ZE1 50, ZE2 110, ZE3 175 beziehungsweise ZE4 235 €/ha. Bezug allein auf die Prämienhöhe laut Regelung (PRMR), keine tatsächliche Auszahlung, Gesamtsubventionssumme, Prämienobergrenze oder konkrete Bewirtschaftungsauflage.",
+        "conditional": true
+      },
+      "status": "mapped-added",
+      "rationale": "Original doc-02 physische S. 13 enthält die vollständige ZE1–ZE4-Tariftabelle. CAPRI Original-Annex Tabelle 5 (database_item) trennt PRMR Premium amount in regulation von PRME Premium effectively paid, PRMC Premium ceiling und CEILCUT. CurrentContext-Bestandsprüfung ergab keine Assertion zu dieser Auflage/Textquery; die qualifizierte Zahlungsvariante bewahrt den historischen Bezug."
+    },
+    {
+      "id": "cla-bayern06-1a7ab6ad685da81807",
+      "scheme": "jrc",
+      "class_id": "jrc:F1X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "by-2014-h11-2015"
+      ],
+      "requirement_id": "req-ded24da65b76c07d",
+      "fact_id": "fact-1b5affc6dfc2b392",
+      "facet_fact_ids": [],
+      "source_refs": [
+        "a-71fd9daf7fdee461",
+        "fact-a-c9630565751b1f6e",
+        "a-2082d824dce65669",
+        "a-6ca92c5c878bf23f"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "payment_variant",
+        "scope": "variant",
+        "meaning": "eligibility_exclusion",
+        "evidence_kind": "linked_context",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Zahlungsgegenstandsbezug ausschließlich für die benannten N11/N12-Düngeverzichtszuschläge: N11 vollständiger Düngungsverzicht; N12 Verzicht mit Festmist-/Pferchausnahme. Historisches H11-Merkblatt Dezember2014, Beginn2015: im optionalen, höchstens einmaligen Brachejahr NC591 werden die genannten Zuschläge nicht ausgezahlt. Die Assertion bildet nur diese bedingte Zahlungsausschlussfolge ab, keine neue positive Düngeverbotspflicht, keine Aufhebung anderer Verpflichtungen und keine Düngungserlaubnis. W01/W05 sind nicht Bestandteil dieses Düngeklassenbezugs.",
+        "conditional": true
+      },
+      "status": "mapped-added",
+      "rationale": "Die Nichtauszahlung benennt ausdrücklich die Zusatzleistungen für Düngeverzicht N11/N12. Deren Definitionen auf S.36 belegen vollständigen beziehungsweise qualifizierten Düngeverzicht außerhalb eines Pufferstreifens; damit trägt F1X einen qualifizierten Zahlungsgegenstandsbezug. Die Assertion muss auf N11/N12 und die Konsequenz Nichtauszahlung im Brachejahr begrenzt bleiben; keine neue positive Düngeverbotspflicht, kein pauschales Aussetzen bestehender Pflichten und keine Anwendung auf W01/W05. CurrentContext-Bestandsprüfung: keine Assertion am ausgewählten Konsequenzfakt; vorhandene cla-5ac1bdf7ecadb7ce, cla-76c8e4459e3cf6b8 und cla-7a00ab840cfc2377 gehören zu anderen Fakten."
+    },
+    {
+      "id": "cla-bayern06-7831de5de12da80b",
+      "scheme": "capri",
+      "class_id": "capri:landuse:GRATC",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2014-b40-2015"
+      ],
+      "requirement_id": "req-23eca8909bc1caf5",
+      "fact_id": "fact-5372ea47e180d6c7",
+      "facet_fact_ids": [],
+      "status": "mapped-added",
+      "source_refs": [
+        "fact-a-c349f0dbf5e6a299",
+        "a-df6ebd35ba81bfcf"
+      ],
+      "rule_context": [],
+      "rationale": "B40, doc-04, physische S. 32, nennt NC 451–454,460 als förderfähige Dauergrünlandnutzungen. Die gleichjährige Original-FNN-Liste, doc-supp-by-fnn-2015 S. 12, bestätigt die Nutzungen; NC 451 schließt Streuobstwiesen ein. CAPRI Original Annex Code lists, Tabelle 7 GRATC = Grassland - tree cover. Ausschließlich die über NC 451 eingeschlossene optionale Unterform Streuobstwiese innerhalb der förderfähigen Wiesen. Keine Aussage, dass alle B40-Flächen Baumdeckung aufweisen; keine Baumpflanzungs-, Obstbau- oder Forstpflicht und keine statistische Flächenmenge. Der Hauptfakt bleibt eine Förderfähigkeitsdefinition.",
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "eligibility",
+        "scope": "land_use",
+        "evidence_kind": "linked_context",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "alternative",
+        "conditional": true,
+        "mention": "NC 451: Wiesen einschließlich Streuobstwiesen",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Ausschließlich die über NC 451 eingeschlossene optionale Unterform Streuobstwiese innerhalb der förderfähigen Wiesen. Keine Aussage, dass alle B40-Flächen Baumdeckung aufweisen; keine Baumpflanzungs-, Obstbau- oder Forstpflicht und keine statistische Flächenmenge. Der Hauptfakt bleibt eine Förderfähigkeitsdefinition."
+      }
+    },
+    {
+      "id": "cla-bayern06-7fb6c273172ee743",
+      "scheme": "capri",
+      "class_id": "capri:landuse_aggregate:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "by-2014-b40-2015"
+      ],
+      "requirement_id": "req-23eca8909bc1caf5",
+      "fact_id": "fact-5372ea47e180d6c7",
+      "facet_fact_ids": [],
+      "status": "mapped-added",
+      "source_refs": [
+        "fact-a-c349f0dbf5e6a299",
+        "a-df6ebd35ba81bfcf"
+      ],
+      "rule_context": [],
+      "rationale": "B40, doc-04, physische S. 32, nennt NC 451–454,460 als förderfähige Dauergrünlandnutzungen. Die gleichjährige Original-FNN-Liste, doc-supp-by-fnn-2015 S. 12, bestätigt die Nutzungen; NC 451 schließt Streuobstwiesen ein. CAPRI Original Annex Code lists, Tabelle 8 GRAS = grassland (already defined). Grünland bezeichnet die förderfähige Objektkategorie der gesamten NC-Liste 451–454,460 in B40, Verpflichtungsbeginn 2015. Keine zusätzliche Mahd-, Weide- oder Tierhaltungspflicht, kein tatsächlicher Flächenbestand und keine statistische Menge; die einzelnen Nutzungsarten bleiben Alternativen.",
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "eligibility",
+        "scope": "land_use",
+        "evidence_kind": "linked_context",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "mention": "Förderfähig sind nur Wiesen, Mähweiden, Weiden, Hutungen und Sommerweiden für Wanderschafe (NC: 451 – 454, 460).",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Grünland bezeichnet die förderfähige Objektkategorie der gesamten NC-Liste 451–454,460 in B40, Verpflichtungsbeginn 2015. Keine zusätzliche Mahd-, Weide- oder Tierhaltungspflicht, kein tatsächlicher Flächenbestand und keine statistische Menge; die einzelnen Nutzungsarten bleiben Alternativen."
+      }
+    }
+  ]
+}
