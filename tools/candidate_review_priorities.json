@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-08",
+  "scope": "Future classification review packets, all regions",
+  "deprioritized_topics": [
+    {
+      "id": "pond_management",
+      "label": "Teiche und Fischbesatz",
+      "reason": "User requested lower priority for colleagues' review work."
+    },
+    {
+      "id": "water_management",
+      "label": "Gewässer und Wasserhaushalt",
+      "reason": "User requested lower priority for colleagues' review work."
+    }
+  ],
+  "behavior": {
+    "match": "Selected fact subject.normalized.topic; no keyword or taxonomy-wide inference",
+    "ordering": "Normal topics before deprioritized topics, then retain score-priority and stable original order within each tier",
+    "unknown_topic": "Keep normal priority; do not infer irrelevance",
+    "rechecks": "Do not deprioritize explicitly assigned stale-decision rechecks",
+    "exclude_candidates": false,
+    "write_rejected_decisions": false,
+    "change_catalogue_or_dashboard": false,
+    "rewrite_existing_packets": false
+  }
+}

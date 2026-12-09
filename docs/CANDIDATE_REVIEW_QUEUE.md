@@ -1,5 +1,22 @@
 # Klassifikationskandidaten dauerhaft sichten
 
+## Prioritäten für neue Prüfpakete
+
+Die verbindliche Themenpriorität für künftig zusammengestellte Prüfpakete steht
+in `tools/candidate_review_priorities.json`. Seit 08.12.2026 werden auf Nutzerwunsch
+`pond_management` (Teiche und Fischbesatz) und `water_management` (Gewässer und
+Wasserhaushalt) nach anderen Themen eingeordnet, für alle Regionen.
+
+Die Zuordnung erfolgt über `subject.normalized.topic` des ausgewählten Fakts.
+Unbekannte Themen bleiben normal priorisiert. Innerhalb beider Prioritätsstufen
+bleiben Scorepriorisierung und stabile Reihenfolge erhalten. Paketgeneratoren
+müssen die Richtlinie einlesen, die angewandte Stufe in der Arbeitsliste ausweisen
+und die Richtlinie im Paket dokumentieren.
+
+Es werden keine Kandidaten gelöscht oder als abgelehnt markiert. Gezielte
+Nachprüfungen bereits entschiedener, veralteter Kontexte bleiben davon ausgenommen.
+Katalog und Dashboard sowie bereits ausgegebene ZIPs werden nicht verändert.
+
 Die separate SQLite-Pruefliste ergaenzt die Kandidatensuche. Sie speichert
 Vorschlaege und begruendete Entscheidungen, niemals kanonische Assertions.
 Es gibt keine automatische LLM-Auswertung und keinen Vollstaendigkeitsnachweis.
