@@ -259059,6 +259059,596 @@
         "qualification": "CAPRI Annex Tabelle 1 CERE bezeichnet Getreide. Hier ausschließlich die Obergrenze des Getreideanteils von 66 %, kein Gebot zum Getreideanbau und keine Vollzuordnung aller Kulturen des Programms."
       },
       "rationale": "CAPRI Annex Tabelle 1 CERE bezeichnet Getreide. Hier ausschließlich die Obergrenze des Getreideanteils von 66 %, kein Gebot zum Getreideanbau und keine Vollzuordnung aller Kulturen des Programms."
+    },
+    {
+      "id": "cla-bb-kw-2023-a-jrc-g27",
+      "scheme": "jrc",
+      "class_id": "jrc:G27",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2023-klima-wasser-a"
+      ],
+      "requirement_id": "req-bb-kw-2023-a-object",
+      "fact_id": "fact-bb-kw-2023-a-object",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-kw-2023-a-object-s1-p9"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "definition",
+        "scope": "measure",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Fördergegenstand der historischen Fassung; keine Aussage über tatsächliche Teilnahme eines Betriebs."
+      },
+      "rationale": "II A2, PDF-S.9: dauerhafte Umwandlung von Ackerland in extensives Dauergrünland. JRC133862, physischeS.48/gedruckte44, G27 benennt genau die Umwandlungsrichtung; G26 ist das gegengerichtete Umwandlungsverbot.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-bb-kw-2023-b-jrc-l512",
+      "scheme": "jrc",
+      "class_id": "jrc:L512",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2023-klima-wasser-b1",
+        "bb-2023-klima-wasser-b2",
+        "bb-2023-klima-wasser-b3",
+        "bb-2023-klima-wasser-b4",
+        "bb-2023-klima-wasser-b5",
+        "bb-2023-klima-wasser-b6",
+        "bb-2023-klima-wasser-b7"
+      ],
+      "requirement_id": "req-bb-kw-2023-b-funding-object",
+      "fact_id": "fact-bb-kw-2023-b-funding-object",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-kw-2023-b-funding-object-s1-p10",
+        "a-bb-kw-2023-b-purpose-s1-p10"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "definition",
+        "scope": "measure",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Bewirtschaftung konkret ausgewiesener Moorstandorte; keine Klassifikation allein aus allgemeinem Wasser- oder Klimaschutzzweck."
+      },
+      "rationale": "II B1–2, PDF-S.10: als Moorstandort ausgewiesene Flächen werden durch hohe Stauhaltung und Nutzungsbeschränkungen vor Austrocknung/weiterer Degradation geschützt. JRC133862, physischeS.42–43/gedruckte38–39, L512 betrifft gezielte Moorerhaltung. L522 wird nicht unterstellt.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-bb-kw-2023-b7-jrc-l53",
+      "scheme": "jrc",
+      "class_id": "jrc:L53",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2023-klima-wasser-b7"
+      ],
+      "requirement_id": "req-bb-kw-2023-b-variant-7",
+      "fact_id": "fact-bb-kw-2023-b-paludiculture-crops",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-kw-2023-b-variant-7-s1-p11"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "condition",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Gilt nur für B2.7; keine Übertragung auf die anderen sechs Zusatzförderungen und keine Erweiterung auf beliebige Paludikulturarten."
+      },
+      "rationale": "II B2.7, PDF-S.11: gezielter Schilf- und Rohrkolbenanbau auf Ackerland bei dauerhaft flurnahen Wasserständen und zeitweiser flacher Überstauung. JRC133862, physischeS.43/gedruckte39, L53 beschreibt produktive Nutzung nasser/wiedervernässter Flächen.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-bb-kw-2023-c-jrc-w15x",
+      "scheme": "jrc",
+      "class_id": "jrc:W15X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2023-klima-wasser-c1",
+        "bb-2023-klima-wasser-c2",
+        "bb-2023-klima-wasser-c3"
+      ],
+      "requirement_id": "req-bb-kw-2023-c-structural-retention",
+      "fact_id": "fact-bb-kw-2023-c-structural-retention",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-kw-2023-c-structural-retention-s1-p13"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "plot",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Direkte operative Retentionspflicht; keine Unterstellung eines Bewässerungszwecks, eines Reservoirbaus oder einer Umleitung von Hochwasser zugunsten eines konkreten Unterliegers."
+      },
+      "rationale": "II C4.1, PDF-S.13: Wasserrückhalt durch bauliche Anlagen oder Maßnahmen, ausdrücklich Stauanlage/Rohrverplombung. JRC133862, physischeS.56/gedruckte52, W15X erfasst infrastrukturbasierte Wasserspeicherung beliebigen Ursprungs. Keine KindklasseW151/W152/W153 ist für alleC-Flächen vollständig belegt.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-bb-kw-2023-d-jrc-w11",
+      "scheme": "jrc",
+      "class_id": "jrc:W11",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2023-klima-wasser-d"
+      ],
+      "requirement_id": "req-bb-kw-2023-d-inputs-prohibition",
+      "fact_id": "fact-bb-kw-2023-d-all-pesticides-prohibited",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-kw-2023-d-inputs-prohibition-s1-p15"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Räumlicher Geltungsbereich sind die beantragten Streifen entlang von Gewässern; keine betriebsweite PSM-Sperre."
+      },
+      "rationale": "II D4.2, PDF-S.15, untersagt jeglichen PSM-Einsatz auf den beantragten Gewässerrandstreifen. JRC133862, physischeS.53/gedruckte49, W11 ist die spezielle Klasse für das Verbot entlang von Gewässern.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-bb-kw-2023-d-jrc-w12x",
+      "scheme": "jrc",
+      "class_id": "jrc:W12X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2023-klima-wasser-d"
+      ],
+      "requirement_id": "req-bb-kw-2023-d-inputs-prohibition",
+      "fact_id": "fact-bb-kw-2023-d-all-fertilisation-prohibited",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-kw-2023-d-inputs-prohibition-s1-p15"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Keine Übertragung des Verbots auf fremde Flächen oder auf die anders ausgestalteten A/B/C/E-Düngevorgaben."
+      },
+      "rationale": "II D4.2, PDF-S.15, untersagt jegliche Düngung auf beantragten Gewässerrandstreifen. JRC133862, physischeS.54/gedruckte50, W12X bezeichnet dieses Düngeverbot entlang von Gewässern. Der allgemeineTatbestand ist direkt belegt; einzelneDüngemittel-Kinder müssen nicht künstlich vervielfacht werden.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-bb-kw-2023-d-jrc-w133",
+      "scheme": "jrc",
+      "class_id": "jrc:W133",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2023-klima-wasser-d"
+      ],
+      "requirement_id": "req-bb-kw-2023-d-annual-mowing-winter-remainder",
+      "fact_id": "fact-bb-kw-2023-d-annual-mowing-frequency",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-kw-2023-d-annual-mowing-winter-remainder-s1-p15",
+        "a-bb-kw-2023-d-annual-mowing-winter-remainder-s2-p15",
+        "a-bb-kw-2023-d-annual-mowing-winter-remainder-s3-p15"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Klassifiziert die Mahdpflicht mit dokumentierter Winterrestoption. Weder flächendeckende Wintermahd noch Pflicht zur Nutzung der Ausnahme wird behauptet."
+      },
+      "rationale": "II D6.1–6.2, PDF-S.15: mindestens jährliche ausschließliche Mahd mit Beräumung; zulässiger jährlich wechselnder Winterrest bis50% der betreffenden Teilfläche bleibt erhalten. JRC133862, physischeS.55/gedruckte51, W133 erfasst Mahdpflichten entlang von Gewässern.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-bb-kw-2023-e-jrc-p21x",
+      "scheme": "jrc",
+      "class_id": "jrc:P21X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2023-klima-wasser-e"
+      ],
+      "requirement_id": "req-bb-kw-2023-e-pesticide-prohibition",
+      "fact_id": "fact-bb-kw-2023-e-pesticides-prohibited",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-kw-2023-e-pesticide-prohibition-s1-p16"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Antragsflächenbezogen, nicht gesamtbetrieblich. Die Zuordnung beruht auf dem ausdrücklichen Verbot und seinem Geltungsbereich, nicht auf dem Programmtitel."
+      },
+      "rationale": "II E6.3, PDF-S.16: PSM-Verzicht während des Verpflichtungszeitraums auf den Antragsflächen. E betrifft beantragte Ackerflächen in der Erosions- oder nährstoffsensiblen Kulisse, ohne D-artige Streifenabgrenzung. JRC133862, physischeS.18–19/gedruckte14–15, P21X verlangt das vollständige Verbot auf der Verpflichtungsfläche über den Verpflichtungszeitraum; W11 ist für bloße Gewässerrandstreifen vorgesehen.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-bb-kw-2023-e-jrc-s13",
+      "scheme": "jrc",
+      "class_id": "jrc:S13",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2023-klima-wasser-e"
+      ],
+      "requirement_id": "req-bb-kw-2023-e-tillage-prohibition",
+      "fact_id": "fact-bb-kw-2023-e-inverting-and-loosening-tillage-prohibited",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-kw-2023-e-tillage-prohibition-s1-p16"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "plot",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur die belegte methodische Bearbeitungsbeschränkung; keine universelle Direktsaat- oder No-till-Zusage."
+      },
+      "rationale": "II E6.2, PDF-S.16: Verzicht auf wendende und lockernde Bodenbearbeitung (Pflug, Grubber, Scheibenegge). JRC133862, physischeS.28/gedruckte24, S13 erfasst Beschränkungen der Bodenbearbeitung; seine Beispiele zu Terminen/Richtung sind nicht abschließend. S12 setzt zusätzlich vollständige Nichtbearbeitung zwischen Ernte und Aussaat sowie Direktsaat voraus und wird nicht zugeordnet.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-bb-kw-2023-a-capri-prior-arab",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "bb-2023-klima-wasser-a"
+      ],
+      "requirement_id": "req-bb-kw-2023-a-prior-arable",
+      "fact_id": "fact-bb-kw-2023-a-prior-arable",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-kw-2023-a-prior-arable-s1-p9"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "condition",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Ackerland ist hier historische Zugangsvoraussetzung. Ab Beginn des ersten Verpflichtungsjahres gilt lautA6.5 Dauergrünland; keine gleichzeitige doppelte aktuelle Hauptbodennutzung."
+      },
+      "rationale": "II A3.4, PDF-S.9: Hauptnutzung Ackerland in beiden Vorjahren des ersten Verpflichtungsjahres. CAPRI Online Manual, Annex Code lists, Table1 (REGIO rows), rowARAB: Arable land. Andere gleichnamige Namensräume werden nicht gleichgesetzt.",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07"
+    },
+    {
+      "id": "cla-bb-kw-2023-a-capri-current-gras",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "bb-2023-klima-wasser-a"
+      ],
+      "requirement_id": "req-bb-kw-2023-a-land-use-status",
+      "fact_id": "fact-bb-kw-2023-a-land-use-status",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-kw-2023-a-land-use-status-s1-p10"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "definition",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Maßgeblich ist der ausdrücklich festgelegte Dauergrünlandstatus; die vorherige Ackernutzung bleibt getrennt."
+      },
+      "rationale": "II A6.5, PDF-S.10: Hauptbodennutzung Dauergrünland ab Beginn des ersten Verpflichtungsjahres. CAPRI Online Manual, Annex Code lists, Table1 (REGIO rows), rowGRAS: Permanent grassland. Andere gleichnamige Namensräume werden nicht gleichgesetzt.",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07"
+    },
+    {
+      "id": "cla-bb-kw-2023-b7-capri-arab",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "bb-2023-klima-wasser-b7"
+      ],
+      "requirement_id": "req-bb-kw-2023-b-variant-7",
+      "fact_id": "fact-bb-kw-2023-b-paludiculture-crops",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-kw-2023-b-variant-7-s1-p11"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "condition",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Ackerlandkategorie nur fürB2.7; Paludikultur nicht automatisch als Dauergrünland oder Dauerkultur umdeuten."
+      },
+      "rationale": "II B2.7, PDF-S.11: Schilf- und Rohrkolbenanbau ausdrücklich auf Ackerland. CAPRI Online Manual, Annex Code lists, Table1 (REGIO rows), rowARAB: Arable land. Andere gleichnamige Namensräume werden nicht gleichgesetzt.",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07"
+    },
+    {
+      "id": "cla-bb-kw-2023-c1-capri-gras",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "bb-2023-klima-wasser-c1"
+      ],
+      "requirement_id": "req-bb-kw-2023-c-variant-1",
+      "fact_id": "fact-bb-kw-2023-c-variant-1",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-kw-2023-c-variant-1-s1-p12"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "condition",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Flächenkategorie der VarianteC2.1; keine Aussage zu deren tatsächlicher Betriebsfläche."
+      },
+      "rationale": "II C2.1, PDF-S.12: Wasserrückhalt auf Dauergrünland. CAPRI Online Manual, Annex Code lists, Table1 (REGIO rows), rowGRAS: Permanent grassland. Andere gleichnamige Namensräume werden nicht gleichgesetzt.",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07"
+    },
+    {
+      "id": "cla-bb-kw-2023-c2-capri-gras",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "bb-2023-klima-wasser-c2"
+      ],
+      "requirement_id": "req-bb-kw-2023-c-variant-2",
+      "fact_id": "fact-bb-kw-2023-c-variant-2",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-kw-2023-c-variant-2-s1-p13"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "condition",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Schutzgebietseigenschaft macht aus Dauergrünland keine eigenständig belegte CAPRI-Spezialklasse."
+      },
+      "rationale": "II C2.2, PDF-S.13: Wasserrückhalt auf Dauergrünland in Schutzgebieten. CAPRI Online Manual, Annex Code lists, Table1 (REGIO rows), rowGRAS: Permanent grassland. Andere gleichnamige Namensräume werden nicht gleichgesetzt.",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07"
+    },
+    {
+      "id": "cla-bb-kw-2023-c3-capri-arab",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "bb-2023-klima-wasser-c3"
+      ],
+      "requirement_id": "req-bb-kw-2023-c-variant-3",
+      "fact_id": "fact-bb-kw-2023-c-variant-3",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-kw-2023-c-variant-3-s1-p13"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "condition",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Ackerlandkategorie nur fürC2.3; nicht aus allgemeinem Wasserschutz auf Grünland schließen."
+      },
+      "rationale": "II C2.3, PDF-S.13: Wasserrückhalt auf Ackerland. CAPRI Online Manual, Annex Code lists, Table1 (REGIO rows), rowARAB: Arable land. Andere gleichnamige Namensräume werden nicht gleichgesetzt.",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07"
+    },
+    {
+      "id": "cla-bb-kw-2023-d-capri-arab",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "bb-2023-klima-wasser-d"
+      ],
+      "requirement_id": "req-bb-kw-2023-d-arable-main-land-use",
+      "fact_id": "fact-bb-kw-2023-d-main-land-use-remains-arable",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-kw-2023-d-arable-main-land-use-s1-p15",
+        "a-bb-kw-2023-d-arable-main-land-use-s2-p15"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "definition",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Der bewachsene Streifen wird nicht zur Dauergrünland-Flächenkategorie umgedeutet; ausdrücklich genannter Rechts-/Antragsstatus entscheidet."
+      },
+      "rationale": "II D6.4, PDF-S.15: Streifen behalten Grünlandbestand, zählen aber weiter zur Hauptbodennutzung Ackerland. CAPRI Online Manual, Annex Code lists, Table1 (REGIO rows), rowARAB: Arable land. Andere gleichnamige Namensräume werden nicht gleichgesetzt.",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07"
+    },
+    {
+      "id": "cla-bb-kw-2023-e-capri-arab",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "bb-2023-klima-wasser-e"
+      ],
+      "requirement_id": "req-bb-kw-2023-e-funding-subject",
+      "fact_id": "fact-bb-kw-2023-e-funding-subject",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-kw-2023-e-funding-subject-s1-p16"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "definition",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Ackerland alsFördergegenstand; aus den ausgeschlossenenNC werden keine zusätzlichen förderfähigenKulturarten erfunden."
+      },
+      "rationale": "II E2, PDF-S.16: extensive Bewirtschaftung von Ackerflächen. CAPRI Online Manual, Annex Code lists, Table1 (REGIO rows), rowARAB: Arable land. Andere gleichnamige Namensräume werden nicht gleichgesetzt.",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07"
     }
   ],
   "reviewed_fact_bundles": [

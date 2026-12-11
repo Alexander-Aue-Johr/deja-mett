@@ -2727,9 +2727,14 @@
     {
       "document_id": "doc-supp-bb-aukm-klima-wasser-2023",
       "source_status": "available_original",
-      "review_status": "unreviewed",
-      "pdf_reviewed_ranges": [],
-      "note": "Quelle im bereitgestellten Archiv verfügbar und unverändert registriert. Geprüft sind Dateiidentität, vollständiger Anfang und dokumentierte Grenzen; keine vollständige fachliche Inhalts- oder Klassifikationsprüfung dieser Quelle."
+      "review_status": "pdf_text_and_layout",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          21
+        ]
+      ],
+      "note": "Fassung 24.01.2023 vollständig einschließlich allgemeiner Regeln, II A–E, Verfahren und Anhang 1 gelesen; relevante Seiten visuell geprüft. 13 tatsächliche Fördergegenstände/Varianten, belegte Fakten und Grenzen separat dokumentiert. Keine menschliche oder behördliche Freigabe."
     },
     {
       "document_id": "doc-supp-bb-aukm-kooperative-massnahmen-2023",
@@ -6438,6 +6443,45 @@
       "secured": "Gemeinsame Obergrenze 30 % der produktiven MV-Ackerfläche unverändert erfasst.",
       "dependency": "Quellenbelegte Kulturdefinitionen zur Trennung von Gemüse und sonstigen Gartengewächsen.",
       "resolution": "Keine pauschale VEGE/OVEG-Zuordnung."
+    },
+    {
+      "id": "classification-open-bb-kw-2023-jrc-csp-land-use",
+      "status": "mapping_open",
+      "scheme": "jrc_csp",
+      "measure_ids": [
+        "bb-2023-klima-wasser-a",
+        "bb-2023-klima-wasser-b7",
+        "bb-2023-klima-wasser-c1",
+        "bb-2023-klima-wasser-c2",
+        "bb-2023-klima-wasser-c3",
+        "bb-2023-klima-wasser-d",
+        "bb-2023-klima-wasser-e"
+      ],
+      "requirement_ids": [
+        "req-bb-kw-2023-a-prior-arable",
+        "req-bb-kw-2023-a-land-use-status",
+        "req-bb-kw-2023-b-variant-7",
+        "req-bb-kw-2023-c-variant-1",
+        "req-bb-kw-2023-c-variant-2",
+        "req-bb-kw-2023-c-variant-3",
+        "req-bb-kw-2023-d-arable-main-land-use",
+        "req-bb-kw-2023-e-funding-subject"
+      ],
+      "source_refs": [
+        "a-bb-kw-2023-a-prior-arable-s1-p9",
+        "a-bb-kw-2023-a-land-use-status-s1-p10",
+        "a-bb-kw-2023-b-variant-7-s1-p11",
+        "a-bb-kw-2023-c-variant-1-s1-p12",
+        "a-bb-kw-2023-c-variant-2-s1-p13",
+        "a-bb-kw-2023-c-variant-3-s1-p13",
+        "a-bb-kw-2023-d-arable-main-land-use-s1-p15",
+        "a-bb-kw-2023-d-arable-main-land-use-s2-p15",
+        "a-bb-kw-2023-e-funding-subject-s1-p16"
+      ],
+      "reason": "Acht geprüfte Landnutzungskandidaten bleiben ohne kanonische JRC-CSP-Assertion. Der Primärbericht JRC133862 (physische S. 63) erläutert Landkategorien, belegt aber nicht die Codezeichen ARAB/GRAS der im lokalen Register benannten JRC-CSP-v3-Codeliste. Das Original-XLSX liegt nicht im Export vor und konnte nicht gelesen werden; bloße Alias- oder CAPRI-Codegleichheit genügt nicht.",
+      "secured": "Die konkrete frühere bzw. geltende Ackernutzung oder Dauergrünlandkategorie ist in der BB-Originalquelle belegt und getrennt als Fakt sowie anhand des gelesenen CAPRI-REGIO-Originals vorgeschlagen.",
+      "dependency": "Tatsächlich lesbare originale JRC-CSP-v3-Codequelle im registrierten GAMS-Format vom 23.09.2025 mit ARAB-/GRAS-Definition und Fassungsnachweis.",
+      "resolution": "Originaldatei beschaffen und Code, Definition, zeitlichen Bezug und Kontext erneut vergleichen; erst anschließend belegte Vorschläge ergänzen. Keine Ableitung allein aus gleichlautenden CAPRI-Codes."
     }
   ],
   "coverage_limits": [
@@ -6467,6 +6511,7 @@
     "Hamburg 29.10.2026: elf Maßnahmenfassungen partiell erschlossen. Die 34 neu vorbereiteten PDFs sind ein Quellenvorrat, keine 34 Programme und kein vollständig digitalisierter Formularbestand. Konkrete Verträge, Schutzgebietsverordnungen, Bewilligungen und erforderliche Genehmigungen bleiben fallabhängig. Quellenkonflikte zu BV1/ÖR1d, AN8-Düngung, UNB/Agri-PV und Sommerweideformularen sind nicht aufgelöst. Die NWG-TWS- und NAGBNatSchG-EEA-Tabellen begründen keine Hamburger Regeln.",
     "FP520, Fassung 14.12.2023: zur Antragstellung bekannt gegebenes Merkblatt mit Grundanforderungen/GLÖZ-Details (Nr. 6.10) und unveröffentlichter Sanktionserlass (Nr. 8.2.3.9) liegen nicht in diesem Quellenpaket vor. Nur abgedruckte Pflichten, Schwellen und Verwaltungsfolgen sind formalisiert; keine erfundenen jährlichen Standards oder nicht veröffentlichten Kürzungssätze.",
     "FP520: die 0,1-ha-Mindestgröße bleibt am Wortlaut Größe der beantragten Ackerflächen; eine Mindestgröße jeder Einzelparzelle wird nicht behauptet. Saatgutnachweis des überwiegenden Leguminosenanteils ohne unbelegte Gewichts-/Kornzahleinteilung. Detailfragen zu Kulturarten, Förderung und Ausnahmen bleiben quellen- bzw. behördengebunden.",
-    "FP520: Tabellenkombinationen gelten für dieselbe beantragte Fläche; Nein bedeutet keine allgemeine Unvereinbarkeit zweier Programme innerhalb desselben Betriebs. Historische Fassung und Laufzeit sind dokumentiert, eine aktuelle offene Antragsrunde wird nicht behauptet."
+    "FP520: Tabellenkombinationen gelten für dieselbe beantragte Fläche; Nein bedeutet keine allgemeine Unvereinbarkeit zweier Programme innerhalb desselben Betriebs. Historische Fassung und Laufzeit sind dokumentiert, eine aktuelle offene Antragsrunde wird nicht behauptet.",
+    "BB Klima/Wasser 24.01.2023: D/E-Begünstigtenwiderspruch, B-Stützschwellen-/Winterstau-Spannung, fehlende historische Kombinationstabelle/Kulissen und externe Einzelfallunterlagen bleiben offen. Zusammengefasste Bewertungsstufen des Anhangs ergeben keine vollständige Sanktionsautomatik. Klassifikationen bleiben vorgeschlagen, menschlich ungeprüft."
   ]
 }

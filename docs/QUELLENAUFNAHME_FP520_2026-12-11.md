@@ -19,7 +19,7 @@ Alle Seitenangaben im Inventar sind **physische PDF-Seiten**. Bei MV-Familien be
 | Quelle / Dokument-ID | Ausgabe | Familien und Folgearbeit | Priorität |
 |---|---|---|---|
 | BB KULAP 2014<br>`doc-supp-bb-kulap-2014-fassung-2020` | 2020-09-14 | Ökolandbau; Acker-/Grünlandverfahren; Obstpflege; genetische Ressourcen | 2 |
-| BB Klima/Wasser<br>`doc-supp-bb-aukm-klima-wasser-2023` | 2023-01-24 | Fünf Familien II A–E | 1 |
+| BB Klima/Wasser<br>`doc-supp-bb-aukm-klima-wasser-2023` | 2023-01-24 | II A–E erfasst: 13 Fördergegenstände/Varianten einschließlich allgemeiner Regeln und Anhang 1; Kombinationstabelle, Kulissen und benannte Quellspannungen offen. Siehe `BB_KLIMA_WASSER_ERFASSUNG_2026-12-11.*`. | 1 |
 | BB Kooperative Maßnahmen<br>`doc-supp-bb-aukm-kooperative-massnahmen-2023` | 2023-01-24 | Kooperatives Klima-/Biodiversitätsprogramm | 1 |
 | BB Vertragsnaturschutz Offenland<br>`doc-supp-bb-vn-offenland-2024` | 2024-06-06 | Grünland; Acker; Biotoppflege; Artenhilfen | 1 |
 | BB Vertragsnaturschutz Wald<br>`doc-supp-bb-vn-wald-2024` | 2024-08-29 | A1–A4 und B–E: Waldstrukturen, Rohboden, Biotoppflege, Nutzungsverzicht, Artenhilfen | 1 |

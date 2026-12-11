@@ -10689,8 +10689,22 @@
     },
     {
       "document_id": "doc-supp-bb-aukm-klima-wasser-2023",
-      "purpose": "Quellenaufnahme 11.12.2026 und begrenztes Folgearbeitsinventar. Keine eigenständigen Maßnahmen dieser fünf Richtlinienabschnitte. Das bestehende 2026-Antragsinventar führt die einschlägigen Förderthemen als not_imported. Folgeauftrag: Familien II A–E in eigenständigem Folgeauftrag aufnehmen; FP-Zuordnungen aus Antragsunterlagen mit den Abschnitten abgleichen und Kombinationen auf derselben Fläche explizit belegen.",
-      "measure_ids": [],
+      "purpose": "Beleggebundene Erfassung der fünf Abschnitte II A–E mit 13 tatsächlichen Fördergegenständen/Varianten der Fassung 24.01.2023. Allgemeine Regeln, Verfahren und Anhang 1 berücksichtigt. Bereits vorhanden bezeichnet die erfasste historische Identität; externe Abhängigkeiten und partielle Formalisierung bleiben dokumentiert.",
+      "measure_ids": [
+        "bb-2023-klima-wasser-a",
+        "bb-2023-klima-wasser-b1",
+        "bb-2023-klima-wasser-b2",
+        "bb-2023-klima-wasser-b3",
+        "bb-2023-klima-wasser-b4",
+        "bb-2023-klima-wasser-b5",
+        "bb-2023-klima-wasser-b6",
+        "bb-2023-klima-wasser-b7",
+        "bb-2023-klima-wasser-c1",
+        "bb-2023-klima-wasser-c2",
+        "bb-2023-klima-wasser-c3",
+        "bb-2023-klima-wasser-d",
+        "bb-2023-klima-wasser-e"
+      ],
       "inventory": [
         {
           "code": "II A",
@@ -10699,9 +10713,12 @@
             9,
             10
           ],
-          "status": "not_imported",
+          "status": "already_present",
           "edition": "2023-01-24",
-          "note": "Diese Programm-/Fassungsidentität ist nicht fachlich erfasst. Folgeauftrag und benötigte Unterlagen siehe Quellenaufnahmebericht."
+          "note": "Diese historische Programm-/Fassungsidentität ist quellenbelegt erfasst; eigenständige FP-Nummern fehlen in der Quelle. Verbleibende Quellen- und Auslegungsgrenzen siehe BB_KLIMA_WASSER_ERFASSUNG_2026-12-11. Keine aktuelle Förderzusage.",
+          "existing_measure_ids": [
+            "bb-2023-klima-wasser-a"
+          ]
         },
         {
           "code": "II B",
@@ -10711,9 +10728,18 @@
             11,
             12
           ],
-          "status": "not_imported",
+          "status": "already_present",
           "edition": "2023-01-24",
-          "note": "Diese Programm-/Fassungsidentität ist nicht fachlich erfasst. Folgeauftrag und benötigte Unterlagen siehe Quellenaufnahmebericht."
+          "note": "Diese historische Programm-/Fassungsidentität ist quellenbelegt erfasst; eigenständige FP-Nummern fehlen in der Quelle. Verbleibende Quellen- und Auslegungsgrenzen siehe BB_KLIMA_WASSER_ERFASSUNG_2026-12-11. Keine aktuelle Förderzusage.",
+          "existing_measure_ids": [
+            "bb-2023-klima-wasser-b1",
+            "bb-2023-klima-wasser-b2",
+            "bb-2023-klima-wasser-b3",
+            "bb-2023-klima-wasser-b4",
+            "bb-2023-klima-wasser-b5",
+            "bb-2023-klima-wasser-b6",
+            "bb-2023-klima-wasser-b7"
+          ]
         },
         {
           "code": "II C",
@@ -10723,9 +10749,14 @@
             13,
             14
           ],
-          "status": "not_imported",
+          "status": "already_present",
           "edition": "2023-01-24",
-          "note": "Diese Programm-/Fassungsidentität ist nicht fachlich erfasst. Folgeauftrag und benötigte Unterlagen siehe Quellenaufnahmebericht."
+          "note": "Diese historische Programm-/Fassungsidentität ist quellenbelegt erfasst; eigenständige FP-Nummern fehlen in der Quelle. Verbleibende Quellen- und Auslegungsgrenzen siehe BB_KLIMA_WASSER_ERFASSUNG_2026-12-11. Keine aktuelle Förderzusage.",
+          "existing_measure_ids": [
+            "bb-2023-klima-wasser-c1",
+            "bb-2023-klima-wasser-c2",
+            "bb-2023-klima-wasser-c3"
+          ]
         },
         {
           "code": "II D",
@@ -10734,9 +10765,12 @@
             14,
             15
           ],
-          "status": "not_imported",
+          "status": "already_present",
           "edition": "2023-01-24",
-          "note": "Diese Programm-/Fassungsidentität ist nicht fachlich erfasst. Folgeauftrag und benötigte Unterlagen siehe Quellenaufnahmebericht."
+          "note": "Diese historische Programm-/Fassungsidentität ist quellenbelegt erfasst; eigenständige FP-Nummern fehlen in der Quelle. Verbleibende Quellen- und Auslegungsgrenzen siehe BB_KLIMA_WASSER_ERFASSUNG_2026-12-11. Keine aktuelle Förderzusage.",
+          "existing_measure_ids": [
+            "bb-2023-klima-wasser-d"
+          ]
         },
         {
           "code": "II E",
@@ -10745,9 +10779,12 @@
             15,
             16
           ],
-          "status": "not_imported",
+          "status": "already_present",
           "edition": "2023-01-24",
-          "note": "Diese Programm-/Fassungsidentität ist nicht fachlich erfasst. Folgeauftrag und benötigte Unterlagen siehe Quellenaufnahmebericht."
+          "note": "Diese historische Programm-/Fassungsidentität ist quellenbelegt erfasst; eigenständige FP-Nummern fehlen in der Quelle. Verbleibende Quellen- und Auslegungsgrenzen siehe BB_KLIMA_WASSER_ERFASSUNG_2026-12-11. Keine aktuelle Förderzusage.",
+          "existing_measure_ids": [
+            "bb-2023-klima-wasser-e"
+          ]
         }
       ]
     },
