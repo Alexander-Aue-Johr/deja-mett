@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0.0",
   "method": "original_pdf_statement_review_shared_context",
-  "scope_note": "Gemeinsames Kontextmodell pro belegter Klassifikationsaussage in vier unveränderten Taxonomien. Der aktuelle gezielte Restdurchgang bearbeitet 149 im Ausgangsstand offene oder blockierte Maßnahme-System-Paare und notwendige Folgewirkungen gemeinsam genutzter Belege. Quellen sind an die tatsächliche Dokument- und Maßnahmenfassung gebunden; ergänzende spätere Quellen ersetzen keine historischen Auflagen. Die frühere Gesamtprüfung der 458 Maßnahmen bleibt ein gesonderter Ausgangsstand. Quellenlektüre und taxonomischer Abgleich durch KI sind keine menschliche Freigabe. Taxonomische Grenzen und zwingend individuelle Entscheidungen bleiben ausdrücklich ausgewiesen. Zweite Erweiterung am 21.10.2026: Brandenburg, Sachsen-Anhalt und Mecklenburg-Vorpommern ergänzen quellengebundene Vorschläge. Optionale Bewirtschaftungszweige, Verbote, erlaubte Tieralternativen und Duldungspflichten bleiben unterscheidbar. Wildvögel, bloße Umrechnungstabellen und unspezifische Rindernennungen erzeugen keine unbelegten Produktionsklassen; alle neuen Klassifikationen bleiben proposed und human:not_reviewed. Rheinland-Pfalz 21.10.2026: quellengebundene Vorschläge für vier Programmteile. Ausgangsacker und Zielgrünland, alternative Nutzungen, Berechnungskoeffizienten und genehmigungspflichtige Ausnahmen bleiben unterscheidbar. Alle Ergänzungen proposed und human:not_reviewed. Saarland/Thüringen, Erfassung 21.10.2026: drei SEPL-Programme des Saarlandes mit datiertem Stand 2026 und vier KULAP-Maßnahmen aus der Thüringer Erstfassung 2023. Varianten sind keine zusätzlichen Programme. Thüringens Änderung vom 14.05.2024 ist nicht eingearbeitet; keine aktuelle Förderauskunft für 2026.",
+  "scope_note": "Gemeinsames Kontextmodell pro belegter Klassifikationsaussage in vier unveränderten Taxonomien. Der aktuelle gezielte Restdurchgang bearbeitet 149 im Ausgangsstand offene oder blockierte Maßnahme-System-Paare und notwendige Folgewirkungen gemeinsam genutzter Belege. Quellen sind an die tatsächliche Dokument- und Maßnahmenfassung gebunden; ergänzende spätere Quellen ersetzen keine historischen Auflagen. Die frühere Gesamtprüfung der 458 Maßnahmen bleibt ein gesonderter Ausgangsstand. Quellenlektüre und taxonomischer Abgleich durch KI sind keine menschliche Freigabe. Taxonomische Grenzen und zwingend individuelle Entscheidungen bleiben ausdrücklich ausgewiesen. Zweite Erweiterung am 21.10.2026: Brandenburg, Sachsen-Anhalt und Mecklenburg-Vorpommern ergänzen quellengebundene Vorschläge. Optionale Bewirtschaftungszweige, Verbote, erlaubte Tieralternativen und Duldungspflichten bleiben unterscheidbar. Wildvögel, bloße Umrechnungstabellen und unspezifische Rindernennungen erzeugen keine unbelegten Produktionsklassen; alle neuen Klassifikationen bleiben proposed und human:not_reviewed. Rheinland-Pfalz 21.10.2026: quellengebundene Vorschläge für vier Programmteile. Ausgangsacker und Zielgrünland, alternative Nutzungen, Berechnungskoeffizienten und genehmigungspflichtige Ausnahmen bleiben unterscheidbar. Alle Ergänzungen proposed und human:not_reviewed. Saarland/Thüringen, Erfassung 21.10.2026: drei SEPL-Programme des Saarlandes mit datiertem Stand 2026 und vier KULAP-Maßnahmen aus der Thüringer Erstfassung 2023. Varianten sind keine zusätzlichen Programme. Thüringens Änderung vom 14.05.2024 ist nicht eingearbeitet; keine aktuelle Förderauskunft für 2026. FP520-Ergänzung 11.12.2026: fünf konkret belegte Zuordnungen (JRC R14/R121, JRC-CSP ARAB, CAPRI ARAB/CERE); generische Folgefrucht und weite Kulturgruppen bleiben offen. Alle Ergänzungen proposed, source:pdf_text_and_layout, taxonomy:machine_reviewed, human:not_reviewed.",
   "assertions": [
     {
       "id": "cla-16b5e51e8e251ffc",
@@ -258892,6 +258892,173 @@
       "facet_fact_ids": [],
       "status": "proposed",
       "rule_context": []
+    },
+    {
+      "id": "cla-mv-fp520-2023-csp-arable",
+      "scheme": "jrc_csp",
+      "class_id": "jrc-csp:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "mv-2023-fp520-2023"
+      ],
+      "requirement_id": "req-mv-fp520-2023-area-denominator",
+      "fact_id": "fact-mv-fp520-2023-mv-arable-denominator",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-mv-fp520-2023-area-denominator-s1-p5",
+        "a-mv-fp520-2023-area-denominator-s2-p5"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "definition",
+        "scope": "measure",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Ausdrücklich Ackerfläche; begrenzt auf produktive Ackerflächen des Betriebs in MV. Keine Gleichsetzung mit dessen gesamter landwirtschaftlicher Nutzfläche."
+      },
+      "rationale": "Ausdrücklich Ackerfläche; begrenzt auf produktive Ackerflächen des Betriebs in MV. Keine Gleichsetzung mit dessen gesamter landwirtschaftlicher Nutzfläche."
+    },
+    {
+      "id": "cla-mv-fp520-2023-capri-arable",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "mv-2023-fp520-2023"
+      ],
+      "requirement_id": "req-mv-fp520-2023-area-denominator",
+      "fact_id": "fact-mv-fp520-2023-mv-arable-denominator",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-mv-fp520-2023-area-denominator-s1-p5",
+        "a-mv-fp520-2023-area-denominator-s2-p5"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "definition",
+        "scope": "measure",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "CAPRI Annex Tabelle 1 ARAB = Arable land. Die maßnahmenspezifische MV-/Produktivitätsabgrenzung bleibt als Qualifikation erhalten."
+      },
+      "rationale": "CAPRI Annex Tabelle 1 ARAB = Arable land. Die maßnahmenspezifische MV-/Produktivitätsabgrenzung bleibt als Qualifikation erhalten."
+    },
+    {
+      "id": "cla-mv-fp520-2023-crop-diversification",
+      "scheme": "jrc",
+      "class_id": "jrc:R14",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "mv-2023-fp520-2023"
+      ],
+      "requirement_id": "req-mv-fp520-2023-crop-count",
+      "fact_id": "fact-mv-fp520-2023-minimum-five-crops",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-mv-fp520-2023-crop-count-p5"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "measure",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "JRC R14 erfasst mehrere Hauptfruchtarten in demselben Betrieb und Jahr sowie Mindestzahlen/Anteile. Hier keine verpflichtende zeitliche Fruchtfolge gleicher Parzellen; deshalb kein R11."
+      },
+      "rationale": "JRC R14 erfasst mehrere Hauptfruchtarten in demselben Betrieb und Jahr sowie Mindestzahlen/Anteile. Hier keine verpflichtende zeitliche Fruchtfolge gleicher Parzellen; deshalb kein R11."
+    },
+    {
+      "id": "cla-mv-fp520-2023-protein-crops",
+      "scheme": "jrc",
+      "class_id": "jrc:R121",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "mv-2023-fp520-2023"
+      ],
+      "requirement_id": "req-mv-fp520-2023-legume-share",
+      "fact_id": "fact-mv-fp520-2023-legume-share",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-mv-fp520-2023-legume-share-p5"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "measure",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "JRC R121: Verpflichtung zum Anbau stickstoffbindender/Protein-Kulturen. Belegt sind großkörnige Leguminosen einschließlich qualifizierter Gemenge mit mindestens 10 % der produktiven MV-Ackerfläche; keine konkrete Art oder CAPRI-Produktklasse ergänzt."
+      },
+      "rationale": "JRC R121: Verpflichtung zum Anbau stickstoffbindender/Protein-Kulturen. Belegt sind großkörnige Leguminosen einschließlich qualifizierter Gemenge mit mindestens 10 % der produktiven MV-Ackerfläche; keine konkrete Art oder CAPRI-Produktklasse ergänzt."
+    },
+    {
+      "id": "cla-mv-fp520-2023-cereal-cap",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:CERE",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "mv-2023-fp520-2023"
+      ],
+      "requirement_id": "req-mv-fp520-2023-cereal-share",
+      "fact_id": "fact-mv-fp520-2023-cereal-share",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-mv-fp520-2023-cereal-share-p6"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "calculation",
+        "meaning": "obligation",
+        "scope": "measure",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "CAPRI Annex Tabelle 1 CERE bezeichnet Getreide. Hier ausschließlich die Obergrenze des Getreideanteils von 66 %, kein Gebot zum Getreideanbau und keine Vollzuordnung aller Kulturen des Programms."
+      },
+      "rationale": "CAPRI Annex Tabelle 1 CERE bezeichnet Getreide. Hier ausschließlich die Obergrenze des Getreideanteils von 66 %, kein Gebot zum Getreideanbau und keine Vollzuordnung aller Kulturen des Programms."
     }
   ],
   "reviewed_fact_bundles": [

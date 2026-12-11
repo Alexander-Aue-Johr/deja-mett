@@ -1,0 +1,1054 @@
+{
+  "format": "deja-mett-source-intake-followup-report",
+  "schema_version": "1.0.0",
+  "date": "2026-12-11",
+  "request_id": "d1a48b5a4c584c9697684c35159b28c2",
+  "status": "completed",
+  "canonical_inventory": "data/source_supplements.json",
+  "document_register": "data/documents.json",
+  "source_provenance_fields": [
+    "provenance",
+    "audit.acquisition",
+    "audit.download_check",
+    "audit.composition.components",
+    "audit.reading_copy_membership",
+    "sections"
+  ],
+  "delivery": {
+    "new_pdf_total": 56,
+    "pdf_payloads": 41,
+    "sce_downloads": 15,
+    "download_integrity": "Die 15 öffentlich verifizierten Originale werden beim SCE-Import über URL, SHA-256 und Größe nachgeladen. Alle 56 Dateien liegen im geprüften Arbeitsbestand vor; nicht alle sind als PDF-Bytes im Patch eingebettet.",
+    "separate_source_archive": false
+  },
+  "scope": {
+    "main_sources": 22,
+    "additional_evidence_sources": 2,
+    "component_sources": 32,
+    "full_capture_target": "mv-2023-fp520-2023",
+    "inventory_only_other_programmes": true,
+    "excluded_sources": "BW-GA-2013-Auszug, BW-FAKT-Auszüge/Amtsblattausschnitte, MV-Sommerweide-Änderungsartikel und frühe RP-Auszüge bleiben ausgeschlossen."
+  },
+  "interpretation": {
+    "pages": "Physische Seiten des jeweiligen registrierten Dokuments; MV-Familienseiten beziehen sich auf die Lesefassung.",
+    "not_imported": "Die genannte Programm-/Fassungsidentität fehlt als Facherfassung; einzelne wiederkehrende Regeln können im vorhandenen Bestand stehen.",
+    "uncertain": "Belegte Teilerfassung mit noch offener Fassungs-/Vollständigkeitsfrage; keine Behauptung vollständiger Abdeckung.",
+    "already_present": "Die konkret referenzierte Programmaufnahme ist vorhanden; offene externe Detailgrundlagen und Formalisierungsgrenzen bleiben ausdrücklich dokumentiert.",
+    "related_measure_ids": "Bestehende Vergleichs- oder Teilüberschneidungsreferenzen; kein Identitäts- oder Vollständigkeitsnachweis.",
+    "inventory_codes": "Verweise auf die Familienzeilen im bestehenden source_supplements-Inventar, keine zweite Maßnahmenverwaltung. Wo keine belegte Kurzkennung vorliegt, dient die ausgeschriebene Abschnittsbezeichnung als Inventarschlüssel; sie behauptet keinen amtlichen Programmcode."
+  },
+  "sources": [
+    {
+      "document_id": "doc-supp-bb-kulap-2014-fassung-2020",
+      "edition": "2020-09-14",
+      "role": "main_source",
+      "state": "BB",
+      "inventory_codes": [
+        "B.1",
+        "C.1",
+        "D.1",
+        "D.2",
+        "D.3",
+        "D.4",
+        "E.1",
+        "G.1",
+        "G.2"
+      ],
+      "existing_coverage": "Keine Maßnahmenedition KULAP 2014/2020 vorhanden. KULAP 2007 und AUKM 2026 sind getrennte Bestände; nur einzelne Obstpflegebedingungen überschneiden sich.",
+      "related_measure_ids": [
+        "bb-2007-kulap-a5-2007",
+        "bb-2023-aukm-fp3150-2026"
+      ],
+      "overlap_evidence": [
+        {
+          "requirement_id": "req-bb-3150-eligibility-2026",
+          "source_pages": [
+            15
+          ],
+          "finding": "40–100 Bäume/ha als gemeinsame Teilbedingung; keine identische Gesamtausgabe.",
+          "canonical_document_id": "doc-supp-bb-aukm-biodiversitaet-2026",
+          "canonical_pages": [
+            17
+          ]
+        },
+        {
+          "requirement_id": "req-bb-3150-maintenance-2026",
+          "source_pages": [
+            15
+          ],
+          "finding": "Erhaltungsschnitt im ersten oder zweiten Verpflichtungsjahr wiederkehrend; weitere Pflegebedingungen unterscheiden sich."
+        }
+      ],
+      "gaps": [
+        "Historische Programmstruktur, Zahlungen und Bindungen fehlen als eigene Edition.",
+        "Allgemeine Pflichten, Kombinationen und RGV-/GVE-Schlüssel sind für 2020 getrennt zuzuordnen."
+      ],
+      "needed_material": [
+        "Anlagen 1–4 sind enthalten: Kombinationen S. 21, Definitionen S. 22, Viehschlüssel S. 23, pflanzengenetische Ressourcen S. 24.",
+        "Bei Erfassung genehmigte Kulissen, Vertrags-/Antragsbedingungen und einschlägige Nutzpflanzen-/Rassennachweise der Zielperiode beiziehen."
+      ],
+      "follow_up": "Historische KULAP-2020-Edition mit Familien B–G erfassen; gemeinsame Obstpflegebedingungen als konkrete Quellenbeziehungen prüfen, ohne 2007/2026 zu überschreiben.",
+      "uncertainties": [
+        "Keine vollständige Prüfung aller Einzelauflagen und Rechtsverweise; keine Aussage über heutige Antragsoffenheit."
+      ],
+      "priority": 2
+    },
+    {
+      "document_id": "doc-supp-bb-aukm-klima-wasser-2023",
+      "edition": "2023-01-24",
+      "role": "main_source",
+      "state": "BB",
+      "inventory_codes": [
+        "II A",
+        "II B",
+        "II C",
+        "II D",
+        "II E"
+      ],
+      "existing_coverage": "Keine eigenständigen Maßnahmen dieser fünf Richtlinienabschnitte. Das bestehende 2026-Antragsinventar führt die einschlägigen Förderthemen als not_imported.",
+      "related_measure_ids": [],
+      "overlap_evidence": [],
+      "gaps": [
+        "Alle fünf Familien einschließlich Bindungsvarianten, Bezugsflächen und Zahlungen fachlich offen."
+      ],
+      "needed_material": [
+        "Bewertungsmatrix/Sanktionshinweise sind im PDF S. 20–21 enthalten.",
+        "Fassungsbezogene Kulissen, Nutzungsplan, genehmigte Stauziele sowie die in III.1.1 verlangte Kombinationstabelle benötigen eigene belastbare Quellen."
+      ],
+      "follow_up": "Familien II A–E in eigenständigem Folgeauftrag aufnehmen; FP-Zuordnungen aus Antragsunterlagen mit den Abschnitten abgleichen und Kombinationen auf derselben Fläche explizit belegen.",
+      "uncertainties": [
+        "Die Richtlinie vom 24.01.2023 wird nicht als aktuelle 2026-Gesamtfassung behandelt."
+      ],
+      "priority": 1
+    },
+    {
+      "document_id": "doc-supp-bb-aukm-kooperative-massnahmen-2023",
+      "edition": "2023-01-24",
+      "role": "main_source",
+      "state": "BB",
+      "inventory_codes": [
+        "II"
+      ],
+      "existing_coverage": "Ein gemeinsamer Ausschluss-/Doppelförderungsinhalt ist in req-bb-all-cooperative-exclusion-2026 vorhanden. Anerkennung, Fachkonzept, Projektmanagement und Zahlungslogik sind kein vorhandenes FP-3220-Programm.",
+      "related_measure_ids": [],
+      "overlap_evidence": [
+        {
+          "requirement_id": "req-bb-all-cooperative-exclusion-2026",
+          "source_pages": [
+            8
+          ],
+          "finding": "AUKM auf Kooperativenflächen ausschließlich nach der Kooperationsrichtlinie; späterer Antragsbestand enthält den Vorrang/Ausschluss als Regelinhalt."
+        }
+      ],
+      "gaps": [
+        "Eigenständige Kooperative als Begünstigte, jährlicher Nutzungsplan, Managementkontrolle und projektbezogene Finanzierung fehlen."
+      ],
+      "needed_material": [
+        "Bewertungsmatrix S. 12–13 enthalten.",
+        "Anerkennungsanforderungen, bestätigtes Fachkonzept, jährlicher Nutzungsplan und konkrete Projektmaßnahmen müssen für die Zielausgabe belegt werden."
+      ],
+      "follow_up": "Kooperativenprogramm mit Projekt- und Flächenbezug erfassen; Vorhandensein einer Ausschlussauflage nicht als Programmaufnahme zählen.",
+      "uncertainties": [
+        "Die konkrete Ausgestaltung der Maßnahmen ist projektabhängig und aus der Rahmenrichtlinie allein nicht abschließend ableitbar."
+      ],
+      "priority": 1
+    },
+    {
+      "document_id": "doc-supp-bb-vn-offenland-2024",
+      "edition": "2024-06-06",
+      "role": "main_source",
+      "state": "BB",
+      "inventory_codes": [
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4"
+      ],
+      "existing_coverage": "Einzelne Grünlandbedingungen/Zahlungsbestandteile sind in AUKM FP 3110 vorhanden. VV-Vertragsnaturschutz ist ein eigener Programm- und Vertragsbestand.",
+      "related_measure_ids": [
+        "bb-2023-aukm-fp3110-2026"
+      ],
+      "overlap_evidence": [
+        {
+          "requirement_id": "req-bb-3110-obligations-2026",
+          "source_pages": [
+            11
+          ],
+          "finding": "Mineral-N-Verzicht mit zusätzlichen Bindungen als wiederkehrender Teilinhalt; Vertragsvoraussetzungen bleiben gesondert."
+        }
+      ],
+      "gaps": [
+        "Vertragsvoraussetzungen, besondere Pflegeleistungen, zusätzliche Acker- und Biotopvarianten sowie Einzelfallkalkulationen fehlen."
+      ],
+      "needed_material": [
+        "Das PDF enthält Grundregeln und besondere Regelungen vollständig; keine abgetrennte Anlage im Inhaltsverzeichnis.",
+        "Naturschutzfachliche Konzepte, Fachplanungen und vereinbarte Vertragsauflagen sind für eine belastbare Abbildung individueller Maßnahmen notwendig."
+      ],
+      "follow_up": "VV-VN-Offenland als eigenen Bestand erfassen; vier Familien schrittweise modellieren und AUKM-Überschneidungen getrennt belegen.",
+      "uncertainties": [
+        "Einzelfallkalkulationen und fachliche Abweichungsentscheidungen lassen sich nicht pauschal aus der Richtlinie in allgemeine Beträge umwandeln."
+      ],
+      "priority": 1
+    },
+    {
+      "document_id": "doc-supp-bb-vn-wald-2024",
+      "edition": "2024-08-29",
+      "role": "main_source",
+      "state": "BB",
+      "inventory_codes": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "existing_coverage": "Kein eigenständiger BB-Waldnaturschutzbestand vorhanden. Die fachliche Erweiterung ist im aktuellen Auftrag ausdrücklich freigegeben.",
+      "related_measure_ids": [],
+      "overlap_evidence": [],
+      "gaps": [
+        "Fördergegenstände A1–A4 und B–E, Zielhabitate/-arten, Einmal-/Jahreszahlungen und Einzelfallkalkulationen fehlen."
+      ],
+      "needed_material": [
+        "Anlage 1 S. 9 und Anlage 2 S. 10–12 sind enthalten; gemeinsame Voraussetzungen S. 3–8 beachten.",
+        "Bei Einzelfallkalkulationen: fachliche Planung, Vertragslaufzeit, Mengeneinheit und Berechnung nachvollziehbar belegen."
+      ],
+      "follow_up": "Neue Wald-VN-Familie fachlich erfassen, einschließlich zulässiger Landschaftspflege/Beweidung; keine weitere Umfangsfreigabe als Voraussetzung erfinden.",
+      "uncertainties": [
+        "Gedruckte Jahresraten und einmalige Auszahlung sind getrennte Größen; keine ungeprüfte Ableitung einer jährlich wiederkehrenden Auszahlung."
+      ],
+      "priority": 1
+    },
+    {
+      "document_id": "doc-supp-he-halm-2020",
+      "edition": "2020-11-02",
+      "role": "main_source",
+      "state": "HE",
+      "inventory_codes": [
+        "A.1",
+        "A.2",
+        "B.1",
+        "C.1",
+        "C.2",
+        "C.3.1",
+        "C.3.2",
+        "C.3.3",
+        "C.3.4",
+        "C.3.5",
+        "D.1",
+        "D.2",
+        "D.3",
+        "E.1",
+        "E.2",
+        "E.3",
+        "G.2",
+        "H.1",
+        "H.2"
+      ],
+      "existing_coverage": "HALM 2020 ist keine vorhandene Maßnahmenedition. In HALM 2 sind verwandte Familien erfasst. Die gesamte Artenliste S. 57 stimmt im alphanumerischen Text mit req-he-h-2-wildlife-targets-2026 und der 2025-Quelle überein; das belegt nur diese Liste.",
+      "related_measure_ids": [
+        "he-2023-halm2-h-2-2026",
+        "he-2023-halm2-e-1-2026"
+      ],
+      "overlap_evidence": [
+        {
+          "requirement_id": "req-he-h-2-wildlife-targets-2026",
+          "source_pages": [
+            57
+          ],
+          "finding": "Vollständige Artenliste erneut direkt mit PDF und Auflagentext verglichen: 2.105 alphanumerische Zeichen ohne Seitenzahl stimmen überein.",
+          "canonical_document_id": "doc-supp-he-halm2-richtlinie-2025",
+          "canonical_pages": [
+            57
+          ]
+        },
+        {
+          "requirement_id": "req-he-e-1-chemical-exception-2026",
+          "source_pages": [
+            19
+          ],
+          "finding": "Chemischer Pflanzenschutz mit gleichem Bekämpfungsziel grundsätzlich ausgeschlossen; genehmigte Ausnahme als Teilregel vorhanden."
+        }
+      ],
+      "gaps": [
+        "Historische Verfahren, Prämien, Auswahlkriterien und Kombinationen fehlen als eigene Edition; insbesondere C.2, C.3.1/C.3.4 sowie D.2/D.3 nicht aus HALM-2-Codes ableiten."
+      ],
+      "needed_material": [
+        "Anlagen 1–13 sind enthalten (S. 28–66): Kombinationen, Saatgut, Kennarten, Obstsorten, NSL/ABO, Definitionen, Viehschlüssel und Tiergenetik.",
+        "Gebietskulissen und individuelle H.1/H.2-Vereinbarungen gegebenenfalls ergänzen."
+      ],
+      "follow_up": "HALM-2020-Edition strukturiert erfassen; genaue Listen-/Klauselüberschneidungen als Quellenbeziehungen nutzen und abweichende Beträge/Varianten erhalten.",
+      "uncertainties": [
+        "Gleiche Tabelleninhalte bedeuten weder Fassungsidentität noch vollständige Erfassung sämtlicher H.2-Regeln."
+      ],
+      "priority": 2
+    },
+    {
+      "document_id": "doc-supp-mv-acker-dauergruenland-2023",
+      "edition": "2023-12-14",
+      "role": "main_source",
+      "state": "MV",
+      "inventory_codes": [
+        "FP 530"
+      ],
+      "existing_coverage": "Kein FP-530-Programm vorhanden; die vorhandenen MV-DGL-Verfahren 6.2–6.8 sind keine Umwandlungsmaßnahme dieser Richtlinie.",
+      "related_measure_ids": [],
+      "overlap_evidence": [],
+      "gaps": [
+        "Dauerhafte Umwandlung, Eigentümerzustimmung, Nutzungs- und Pflegeregeln, Finanzierung und Kombinationen fehlen."
+      ],
+      "needed_material": [
+        "Anlagen 1/2 (Kombinationen) und 3 (Eigentümereinverständnis) sind enthalten, Lesefassung S. 16–18.",
+        "Zielkulisse, Maßnahmetagebuch und fassungsbezogene Antragsvorgaben prüfen."
+      ],
+      "follow_up": "FP 530 mit dauerhafter Flächenwirkung und befristeter Zahlungsverpflichtung gesondert erfassen.",
+      "uncertainties": [
+        "Herkunft/Live-Nachweis und Zusammensetzung nach dem Quellenaufnahmebericht beachten; die Registrierung sagt nichts über eine derzeit offene Antragsrunde aus.",
+        "Die vier Anlagen sind visuell lesbar, ihre Textschicht ist fehlerhaft kodiert. Tabellen, Zeilen und Fußnoten visuell oder mit geprüfter OCR-Arbeitsdarstellung auswerten; Originalbytes nicht ersetzen."
+      ],
+      "priority": 1
+    },
+    {
+      "document_id": "doc-supp-mv-erosionsschutz-2023",
+      "edition": "2023-12-14",
+      "role": "main_source",
+      "state": "MV",
+      "inventory_codes": [
+        "FP 532",
+        "FP 533"
+      ],
+      "existing_coverage": "Beide Förderprogramme fehlen als eigenständige Maßnahmen.",
+      "related_measure_ids": [],
+      "overlap_evidence": [],
+      "gaps": [
+        "Flächenanlage/Pflege und Aussaatverfahren sind verschiedene Fördergegenstände und dürfen nicht zu einer generischen Erosionsauflage verschmolzen werden."
+      ],
+      "needed_material": [
+        "Anlagen 1/2 sind enthalten, S. 18–19.",
+        "Zugehöriges Jahresmerkblatt, Erosionskulisse und gegebenenfalls Saatgutmischungen benötigen fassungsbezogene Prüfung."
+      ],
+      "follow_up": "FP 532 und FP 533 getrennt mit Varianten, Bezugsflächen, Zahlungen und flächenbezogenen Kombinationen erfassen.",
+      "uncertainties": [
+        "Herkunft/Live-Nachweis und Zusammensetzung nach dem Quellenaufnahmebericht beachten; die Registrierung sagt nichts über eine derzeit offene Antragsrunde aus.",
+        "Die vier Anlagen sind visuell lesbar, ihre Textschicht ist fehlerhaft kodiert. Tabellen, Zeilen und Fußnoten visuell oder mit geprüfter OCR-Arbeitsdarstellung auswerten; Originalbytes nicht ersetzen."
+      ],
+      "priority": 1
+    },
+    {
+      "document_id": "doc-supp-mv-extensivierung-2026",
+      "edition": "2026-01-06",
+      "role": "main_source",
+      "state": "MV",
+      "inventory_codes": [
+        "FP 528"
+      ],
+      "existing_coverage": "FP 528 ist nicht fachlich erfasst. Vorhandene MV-DGL-Kombinationshinweise sind kein Ökolandbauprogramm.",
+      "related_measure_ids": [],
+      "overlap_evidence": [],
+      "gaps": [
+        "Gesamtbetriebliche Verpflichtung, Einführung/Beibehaltung, Flächengruppen, Mindestviehbesatz, Kontrollen und abweichende Verpflichtungsdauern fehlen."
+      ],
+      "needed_material": [
+        "Anlagen 1–3 der 2026-Lesefassung sind enthalten, S. 19–21.",
+        "Die zusätzlich registrierte Basis 14.12.2023 und das Merkblatt für 2025 sind andere Quellen; konsolidierte Fassung 17.03.2025 bleibt offen."
+      ],
+      "follow_up": "FP 528 erst nach Festlegung der Zielausgabe vollständig erfassen; 2023, 2025-Merkblatt und 2026 ausdrücklich auseinanderhalten.",
+      "uncertainties": [
+        "Herkunft/Live-Nachweis und Zusammensetzung nach dem Quellenaufnahmebericht beachten; die Registrierung sagt nichts über eine derzeit offene Antragsrunde aus.",
+        "Die Verkürzung bei erstmaligen Verpflichtungen hängt vom Beginn ab; nicht pauschal eine Laufzeit aus dem Merkblatt auf 2026 übertragen.",
+        "Die drei Anlagen sind visuell lesbar, ihre Textschicht ist fehlerhaft kodiert. Spätere Fachaufnahme anhand der Seitenbilder oder geprüfter OCR-Arbeitsdarstellung; Originalbytes unverändert erhalten."
+      ],
+      "priority": 1
+    },
+    {
+      "document_id": "doc-supp-mv-gewaesserschutzstreifen-2023",
+      "edition": "2023-12-14",
+      "role": "main_source",
+      "state": "MV",
+      "inventory_codes": [
+        "FP 521"
+      ],
+      "existing_coverage": "Kein FP-521-Programm vorhanden.",
+      "related_measure_ids": [],
+      "overlap_evidence": [],
+      "gaps": [
+        "Kulisse, Streifenbreite, Ansaat, Erhaltungs-/Nutzungsregeln, Zahlungen und Kombinationen fehlen."
+      ],
+      "needed_material": [
+        "Anlagen 1/2 sind enthalten, S. 17–18.",
+        "Nach Nr. 6.2 bekanntzugebende Saatgutmischungen/Jahresmerkblatt und Maßnahmetagebuch beiziehen."
+      ],
+      "follow_up": "FP 521 einschließlich Saatgutgrundlage, Aufwuchsnutzung und Kombination mit Ökolandbau erfassen.",
+      "uncertainties": [
+        "Herkunft/Live-Nachweis und Zusammensetzung nach dem Quellenaufnahmebericht beachten; die Registrierung sagt nichts über eine derzeit offene Antragsrunde aus.",
+        "Die vier Anlagen sind visuell lesbar, ihre Textschicht ist fehlerhaft kodiert. Tabellen, Zeilen und Fußnoten visuell oder mit geprüfter OCR-Arbeitsdarstellung auswerten; Originalbytes nicht ersetzen."
+      ],
+      "priority": 1
+    },
+    {
+      "document_id": "doc-supp-mv-moorschonende-stauhaltung-paludi-2023",
+      "edition": "2023-12-14",
+      "role": "main_source",
+      "state": "MV",
+      "inventory_codes": [
+        "FP 531",
+        "FP 535"
+      ],
+      "existing_coverage": "Beide Programme fehlen. mv-2023-dgl-6-4-2026 regelt ein anderes Dauergrünlandverfahren; gleicher Paludikulturbegriff belegt keine Abdeckung.",
+      "related_measure_ids": [
+        "mv-2023-dgl-6-4-2026"
+      ],
+      "overlap_evidence": [],
+      "gaps": [
+        "Stauvarianten, genehmigte Pegel, Wiedervernässungs-/Bewirtschaftungsbezug, Paludikulturbedingungen und Zahlungsanrechnung fehlen."
+      ],
+      "needed_material": [
+        "Anlagen 1/2 (Kombinationen) und 3 (Stauhöhennachweis) sind enthalten, S. 20–22.",
+        "Wasserrechtliche Zulassung, Staukonzept/Kulisse und anwendungsbezogene Nachweise gesondert beiziehen."
+      ],
+      "follow_up": "FP 531/535 als eigene Familien erfassen und Bedingungen der wechselseitigen Kombination sowie der Ökolandbau-/DGL-Anrechnung explizit modellieren.",
+      "uncertainties": [
+        "Herkunft/Live-Nachweis und Zusammensetzung nach dem Quellenaufnahmebericht beachten; die Registrierung sagt nichts über eine derzeit offene Antragsrunde aus.",
+        "Die vier Anlagen sind visuell lesbar, ihre Textschicht ist fehlerhaft kodiert. Tabellen, Zeilen und Fußnoten visuell oder mit geprüfter OCR-Arbeitsdarstellung auswerten; Originalbytes nicht ersetzen."
+      ],
+      "priority": 1
+    },
+    {
+      "document_id": "doc-supp-mv-natura-2000-ausgleich-2025",
+      "edition": "2025-03-17",
+      "role": "main_source",
+      "state": "MV",
+      "inventory_codes": [
+        "6.1",
+        "6.2",
+        "6.3",
+        "6.4",
+        "6.5",
+        "6.6"
+      ],
+      "existing_coverage": "Natura-2000-/PSM-Ausgleich ist kein vorhandenes MV-DGL-Programm. Die tatsächliche Quellenausgabe ist 17.03.2025.",
+      "related_measure_ids": [],
+      "overlap_evidence": [],
+      "gaps": [
+        "Ausgleichsfamilien und Gebietsbeschränkungen, Voraussetzungen, Flächenarten, Kürzungen und Zahlungsbezug fehlen."
+      ],
+      "needed_material": [
+        "Anlage 1 (ÖR-Kombinationen) S. 20 und Anlage 2 (Lebensraumtypen/Arten) S. 21–23 enthalten.",
+        "Rechtsverbindliche Schutzgebietsvorgaben und Förderkulisse sind für die Abgrenzung zwischen freiwilliger Verpflichtung und Ausgleich erforderlich."
+      ],
+      "follow_up": "Natura-2000-Ausgleich und PSM-Erschwernisausgleich getrennt mit Unterfamilien 6.1–6.6 erfassen; nicht in freiwillige DGL-Verpflichtungen umbenennen.",
+      "uncertainties": [
+        "Herkunft/Live-Nachweis und Zusammensetzung nach dem Quellenaufnahmebericht beachten; die Registrierung sagt nichts über eine derzeit offene Antragsrunde aus.",
+        "Die vier Anlagen sind visuell lesbar, ihre Textschicht ist fehlerhaft kodiert. Tabellen, Zeilen und Fußnoten visuell oder mit geprüfter OCR-Arbeitsdarstellung auswerten; Originalbytes nicht ersetzen."
+      ],
+      "priority": 1
+    },
+    {
+      "document_id": "doc-supp-mv-naturschutz-ackernutzung-2023",
+      "edition": "2023-12-14",
+      "role": "main_source",
+      "state": "MV",
+      "inventory_codes": [
+        "FP 523",
+        "FP 522",
+        "FP 524"
+      ],
+      "existing_coverage": "Drei eigenständige Programme fehlen; bloße Erwähnung in Kombinationstabellen ist keine Erfassung.",
+      "related_measure_ids": [],
+      "overlap_evidence": [],
+      "gaps": [
+        "Kulturen/Ansaat, Geometrie, Pflege- und Verbotszeiträume sowie differenzierte Zahlungen fehlen."
+      ],
+      "needed_material": [
+        "Anlagen 1/2 sind enthalten, S. 19–20.",
+        "Bekanntgegebene Blühmischungen, Kulissen-/Biotopnachweise und Jahresmerkblatt benötigen eigene Prüfung."
+      ],
+      "follow_up": "FP 522/523/524 getrennt erfassen; Flächenkombinationen nicht aus einer Betriebszulässigkeit ableiten.",
+      "uncertainties": [
+        "Herkunft/Live-Nachweis und Zusammensetzung nach dem Quellenaufnahmebericht beachten; die Registrierung sagt nichts über eine derzeit offene Antragsrunde aus.",
+        "Die vier Anlagen sind visuell lesbar, ihre Textschicht ist fehlerhaft kodiert. Tabellen, Zeilen und Fußnoten visuell oder mit geprüfter OCR-Arbeitsdarstellung auswerten; Originalbytes nicht ersetzen."
+      ],
+      "priority": 1
+    },
+    {
+      "document_id": "doc-supp-mv-obst-gemuese-2023",
+      "edition": "2023-12-14",
+      "role": "main_source",
+      "state": "MV",
+      "inventory_codes": [
+        "FP 527 / 6.2",
+        "FP 527 / 6.3",
+        "FP 527 / 6.4"
+      ],
+      "existing_coverage": "FP 527 und seine Obst-, Gemüse- und Biodiversitätsvarianten sind nicht als Maßnahmen erfasst.",
+      "related_measure_ids": [],
+      "overlap_evidence": [],
+      "gaps": [
+        "Verfahrensauswahl, culturespezifische Bedingungen, kombinierte Varianten und Leistungen je Flächenart fehlen."
+      ],
+      "needed_material": [
+        "Anlage 1 Varianten S. 21–22, Anlage 2/3 Kombinationen S. 23–24 und Anlage 4 Nist-/Strukturelemente S. 25 sind enthalten.",
+        "Zugelassene Kulturen/Präparate und maßgebliche Beratung-/Nachweisvorgaben der Zielperiode prüfen."
+      ],
+      "follow_up": "FP 527 mit fachlichen Varianten erfassen; gleiche Tabellenzeilen in Haupttext/Anlagen nicht als zusätzliche Programme anlegen.",
+      "uncertainties": [
+        "Herkunft/Live-Nachweis und Zusammensetzung nach dem Quellenaufnahmebericht beachten; die Registrierung sagt nichts über eine derzeit offene Antragsrunde aus.",
+        "Die vier Anlagen sind visuell lesbar, ihre Textschicht ist fehlerhaft kodiert. Tabellen, Zeilen und Fußnoten visuell oder mit geprüfter OCR-Arbeitsdarstellung auswerten; Originalbytes nicht ersetzen."
+      ],
+      "priority": 1
+    },
+    {
+      "document_id": "doc-supp-mv-vielfaeltige-kulturen-2023",
+      "edition": "2023-12-14",
+      "role": "main_source",
+      "state": "MV",
+      "inventory_codes": [
+        "FP 520"
+      ],
+      "existing_coverage": "Die neue Maßnahme mv-2023-fp520-2023 ist fachlich aufgenommen und unabhängig gegengeprüft. Der gelieferte Haupttext und beide Anlagen sind über 117 Auflagen-/Kontexteinträge, 157 Fakten und 17 logische Regeln erschlossen; Formalisierungs- und externe Detailgrenzen bleiben mit extraction_status=partial transparent.",
+      "related_measure_ids": [
+        "mv-2023-fp520-2023"
+      ],
+      "overlap_evidence": [],
+      "gaps": [
+        "Jährliches Merkblatt und darin genannte Konditionalitäts-/Anwendungsdetails sowie unveröffentlichter Sanktionserlass sind keine zusätzlich erfundenen Inhalte der gelieferten Richtlinie.",
+        "Individuelle Bewilligungs-/Ausnahmeentscheidungen bleiben fallbezogen.",
+        "CAPRI-Abgrenzungen für breite Leguminosen-/Gemüsegruppen sowie JRC-Folgefruchtzuordnung bleiben ohne hinreichenden Entsprechungsbeleg offen."
+      ],
+      "needed_material": [
+        "Haupttext 15 Seiten sowie Anlage 1/2 je eine Seite sind vorhanden.",
+        "Extern erwähnte Kultur-/Saatgutdefinitionen, Jahresmerkblatt und Sanktionserlass nur bei verfügbaren Belegen weiter konkretisieren."
+      ],
+      "follow_up": "Nur externe Detailgrundlagen und gegebenenfalls spätere Ausgaben ergänzen; offene Taxonomiezuordnungen erst bei belastbarer Entsprechung präzisieren. Die vorhandene FP-520-Aufnahme wird nicht als neues Programm nochmals angelegt.",
+      "uncertainties": [
+        "Keine Aussage über heutige Neuantragsmöglichkeit; für Zieljahr nötige weitere Ausgaben gegebenenfalls gesondert registrieren."
+      ],
+      "priority": 2
+    },
+    {
+      "document_id": "doc-supp-nw-msl-2011",
+      "edition": "2011-11-18",
+      "role": "main_source",
+      "state": "NW",
+      "inventory_codes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "existing_coverage": "Keine MSL-Maßnahmenedition 2011 vorhanden. Jahresnutzung bei Dauergrünland ist als einzelne Regel im AUM-2014/2021-Bestand enthalten.",
+      "related_measure_ids": [
+        "nw-2014-aum-b"
+      ],
+      "overlap_evidence": [
+        {
+          "requirement_id": "req-83906200b9a5e593",
+          "source_pages": [
+            5
+          ],
+          "finding": "Mindestens einmal jährliche Dauergrünlandnutzung stimmt als Einzelregel überein.",
+          "canonical_document_id": "doc-10",
+          "canonical_pages": [
+            9
+          ]
+        }
+      ],
+      "gaps": [
+        "Programme A–F, historische Zahlungen, Viehbesatz-Bezugsgrößen und Kombinationen fehlen als eigene Edition."
+      ],
+      "needed_material": [
+        "Anlagen 1–4 S. 19–22 enthalten Kombinationen, Viehschlüssel, Blühmischungen und Zwischenfrucht-/Untersaatliste.",
+        "Gegebenenfalls fassungsbezogene Kulissen und damalige Antragsunterlagen ergänzen."
+      ],
+      "follow_up": "MSL-2011-Edition getrennt aufnehmen; gleiche Jahresnutzung teilen, abweichende RGV-/GVE-Basis und Beträge erhalten.",
+      "uncertainties": [
+        "Keine pauschale Gleichsetzung mit AUM 2014/2021 oder 2023/2025."
+      ],
+      "priority": 2
+    },
+    {
+      "document_id": "doc-supp-nw-vns-handbuch-2010",
+      "edition": "2010-03",
+      "role": "main_source",
+      "state": "NW",
+      "inventory_codes": [
+        "4000/4010",
+        "4021–4042",
+        "4100",
+        "4121–4156",
+        "4170",
+        "4200–4212",
+        "4500–4560",
+        "4301/4302",
+        "4400"
+      ],
+      "existing_coverage": "2010-Handbuch und seine 4xxx-Pakete sind nicht als eigene Edition erfasst. Die 30-cm-Pfluggrenze ist als begrenzter Regelinhalt im späteren Paket 5022 vorhanden.",
+      "related_measure_ids": [
+        "nw-2023-vns-5022"
+      ],
+      "overlap_evidence": [
+        {
+          "requirement_id": "req-4727af3c4732a864",
+          "source_pages": [
+            7,
+            11
+          ],
+          "finding": "Pflügen bis 30 cm als gemeinsame Teilregel; heutiger Text nennt zusätzlich Grubbern.",
+          "canonical_document_id": "doc-16",
+          "canonical_pages": [
+            1
+          ]
+        }
+      ],
+      "gaps": [
+        "Historische Pakete, Kulissen, Saatmischungen und kumulative Zahlungen fehlen; Empfehlung und verbindliche Eckwerte müssen getrennt werden."
+      ],
+      "needed_material": [
+        "Anhänge 1–4 S. 43–51 sind enthalten (Acker-/Streuobstkulissen, Saatmischungen, Kombinationen).",
+        "Die ausdrücklich zugrunde gelegte vorläufige Rahmenrichtlinie vom 25.08.2009 ist für die normative Abgrenzung zusätzlich erforderlich."
+      ],
+      "follow_up": "Historische Empfehlungen/Handhabungsregeln mit zugehöriger 2009-Rahmenrichtlinie erfassen; keine automatische Übertragung auf aktuelle 5xxx-Codes.",
+      "uncertainties": [
+        "Das Handbuch beschreibt sich auf S. 2 ausdrücklich als situationsbezogene Empfehlung innerhalb der Rahmenrichtlinien."
+      ],
+      "priority": 2
+    },
+    {
+      "document_id": "doc-supp-nw-vns-2017",
+      "edition": "2017-01-12",
+      "role": "main_source",
+      "state": "NW",
+      "inventory_codes": [
+        "5000/5010",
+        "5021–5042",
+        "5100",
+        "5121–5124",
+        "5131–5163",
+        "5170",
+        "5200/5210",
+        "5500–5560",
+        "5301/5302",
+        "5400"
+      ],
+      "existing_coverage": "Die historische Maßnahmenedition 2017 fehlt. Die GVE-Tabelle S. 25 ist bereits vollständig als gemeinsame Textauflage req-e31b297e1f850f20 vorhanden; das ersetzt keine historischen Maßnahmen.",
+      "related_measure_ids": [
+        "nw-2023-vns-5131",
+        "nw-2023-vns-5170"
+      ],
+      "overlap_evidence": [
+        {
+          "requirement_id": "req-e31b297e1f850f20",
+          "source_pages": [
+            25
+          ],
+          "finding": "Alle acht Tiergruppen und Umrechnungswerte im vorhandenen gemeinsamen Auflagentext enthalten.",
+          "canonical_document_id": "doc-16",
+          "canonical_pages": [
+            13
+          ]
+        }
+      ],
+      "gaps": [
+        "Pakete, historische Ausgleichsbeträge, allgemeine Bedingungen und Kombinationen fehlen für 2017."
+      ],
+      "needed_material": [
+        "Anlage 1 mit Maßnahmen/Viehschlüssel S. 13–25 und Anlage 2 Kombinationen S. 26 sind enthalten.",
+        "Damals geltende Gebietskulissen und geeignete Handhabungshinweise bei Bedarf ergänzen; 2023-Handbuch nicht als fassungsgleich behandeln."
+      ],
+      "follow_up": "2017-Edition fachlich erfassen; die vollständige GVE-Tabelle als konkret begrenzte Quellenbeziehung wiederverwenden, übrige Paketbedingungen neu prüfen.",
+      "uncertainties": [
+        "Gleiche 5xxx-Codes können unterschiedliche Beträge und Ausnahmen tragen."
+      ],
+      "priority": 2
+    },
+    {
+      "document_id": "doc-supp-rp-gap-kurzfassung-lw-2023",
+      "edition": "2023-11",
+      "role": "main_source",
+      "state": "RP",
+      "inventory_codes": [
+        "ÖWW",
+        "SaBa",
+        "Alternative Pflanzenschutzverfahren",
+        "EG",
+        "UAG",
+        "Talauen Südpfalz",
+        "Steil-/Steilstlagenweinbau",
+        "BTW",
+        "Vielfältige Kulturen"
+      ],
+      "existing_coverage": "Vier Programmfamilien sind in späteren Detailgrundsätzen teilweise vorhanden (SaBa, EG, UAG, BTW); fünf weitere fehlen. Quellenausgabe November 2023 ist eigenständig.",
+      "related_measure_ids": [
+        "rp-2023-gap-saba-2026",
+        "rp-2023-gap-eg-2026",
+        "rp-2023-gap-uag-2026",
+        "rp-2023-gap-btw-2026"
+      ],
+      "overlap_evidence": [
+        {
+          "requirement_id": "req-rp-saba-saatverfahren-hinweise",
+          "source_pages": [
+            4
+          ],
+          "finding": "Quellenseite verlangt ausschließlich Drillsaat, vorhandene Detailquelle empfiehlt vorzugsweise Drillsaat; offener Fassungs-/Verbindlichkeitskonflikt.",
+          "canonical_document_id": "doc-supp-rp-saba-2023-03",
+          "canonical_pages": [
+            4,
+            5
+          ]
+        },
+        {
+          "requirement_id": "req-rp-saba-geometrie",
+          "source_pages": [
+            4
+          ],
+          "finding": "6 m Mindestbreite und ganze Schläge bis 2 ha konkret wiederkehrend."
+        },
+        {
+          "requirement_id": "req-rp-saba-pflegeumfang",
+          "source_pages": [
+            4
+          ],
+          "finding": "15.07.–31.10. und 50–70 % Pflegeanteil als gemeinsame Teilregeln."
+        },
+        {
+          "requirement_id": "req-rp-eg-mindestflaeche",
+          "source_pages": [
+            6
+          ],
+          "finding": "Mindestens 8 ha bei einschlägiger Tierhaltung wiederkehrend."
+        },
+        {
+          "requirement_id": "req-rp-uag-jaehrliche-nutzung-2026",
+          "source_pages": [
+            7
+          ],
+          "finding": "Jährliche Mahd mit Abfuhr und/oder Beweidung wiederkehrend."
+        },
+        {
+          "requirement_id": "req-rp-btw-procedure-and-exceptions-2026",
+          "source_pages": [
+            10
+          ],
+          "finding": "Pheromonverfahren vorhanden, Produktliste Dezember 2024 weiterentwickelt gegenüber Juli 2022."
+        }
+      ],
+      "gaps": [
+        "ÖWW, APV, Talauen, Steilweinbau und vielfältige Kulturen fehlen als Programmfamilien.",
+        "Modalitätskonflikt Drillsaat und Listen-/Fassungsbezug der bestehenden vier Familien offen."
+      ],
+      "needed_material": [
+        "Für die fünf fehlenden Familien die ausdrücklich maßgeblichen Detailgrundsätze, Anlagen, Vertragsbedingungen und Listen der Zielausgabe beschaffen.",
+        "Für SaBa die maßgebliche Vertragsfassung und Änderungen zwischen Detailgrundsätzen März/April 2023 und Kurzfassung November 2023 klären."
+      ],
+      "follow_up": "Zuerst SaBa-Quellenfrage klären; fehlende fünf Familien anschließend anhand vollständiger Grundsätze erfassen. Vorhandene RP-Regeln in diesem Auftrag unverändert lassen.",
+      "uncertainties": [
+        "Deckblatt nennt November 2023, dessen Fußzeile noch April 2023. Das Deckblattdatum wird beibehalten und der Konflikt dokumentiert.",
+        "Die Kurzfassung bezeichnet verbindliche Formulierungen als gesondert von den Kreisverwaltungen ausgehändigte Unterlagen."
+      ],
+      "priority": 1
+    },
+    {
+      "document_id": "doc-supp-rp-gap-kurzfassung-vn-2023",
+      "edition": "2023-04",
+      "role": "main_source",
+      "state": "RP",
+      "inventory_codes": [
+        "VN Acker / Ackerbrache",
+        "VN Acker / Extensivgetreide",
+        "VN Grünland / Artenreich",
+        "VN Grünland / Mähwiesen-Weiden",
+        "VN GUAA",
+        "VN Grünland / Kennarten",
+        "VN Streuobst",
+        "VN Weinberg / Freistellung",
+        "VN Weinberg / Offenhaltung"
+      ],
+      "existing_coverage": "Keine eigene RP-Vertragsnaturschutzmaßnahme vorhanden. Prämienübersicht, Doppelförderungshinweise und GUAA-Kontext sind kein Ersatz für neun Programmfamilien.",
+      "related_measure_ids": [],
+      "overlap_evidence": [],
+      "gaps": [
+        "Neun Familien einschließlich Grünlandzusatzmodulen, Naturschutzvereinbarungen, Pflegefenstern und Varianten fehlen."
+      ],
+      "needed_material": [
+        "Zugehörige VN-Detailgrundsätze, anerkannte Kennartenliste, Saatgut-/Pflanzvorgaben und individuelle Vertragsauflagen benötigt.",
+        "Zusatzmodule S. 8 zu den Grünlandfamilien zuordnen; nicht als zehnte Programmfamilie zählen."
+      ],
+      "follow_up": "VN-Familien auf Basis ihrer vollständigen Grundsätze schrittweise aufnehmen; GUAA und UAG getrennt modellieren.",
+      "uncertainties": [
+        "Die Kurzfassung enthält einen Überblick; Empfehlungen und individuell vereinbarte Pflichten dürfen nicht pauschal als allgemeine Verpflichtungen erfasst werden."
+      ],
+      "priority": 1
+    },
+    {
+      "document_id": "doc-supp-rp-eulla-kurzfassung-lw-2021",
+      "edition": "2021-01",
+      "role": "main_source",
+      "state": "RP",
+      "inventory_codes": [
+        "ÖWW",
+        "Gewässerrandstreifen",
+        "Winterbegrünung",
+        "SaBa",
+        "Alternative Pflanzenschutzverfahren",
+        "Umweltschonende Grünlandbewirtschaftung",
+        "UAG",
+        "Talauen Südpfalz",
+        "Steil-/Steilstlagenweinbau",
+        "BTW",
+        "Vielfältige Kulturen"
+      ],
+      "existing_coverage": "Keine EULLa-Maßnahmenedition Januar 2021 vorhanden. Einzelne SaBa-/UAG-Regeln kehren in GAP-Grundsätzen wieder; historische UG- und Prämien-/Listenlogik bleibt eigenständig.",
+      "related_measure_ids": [
+        "rp-2023-gap-saba-2026",
+        "rp-2023-gap-uag-2026",
+        "rp-2023-gap-btw-2026"
+      ],
+      "overlap_evidence": [
+        {
+          "requirement_id": "req-rp-saba-pflegeumfang",
+          "source_pages": [
+            8
+          ],
+          "finding": "Pflegefenster 15.07.–31.10. und Pflegeanteil 50–70 % wiederkehrend."
+        },
+        {
+          "requirement_id": "req-rp-uag-jaehrliche-nutzung-2026",
+          "source_pages": [
+            12
+          ],
+          "finding": "Jährliche Nutzung durch Mahd mit Abfuhr und/oder Beweidung wiederkehrend."
+        }
+      ],
+      "gaps": [
+        "Elf Programmfamilien dieser historischen Kurzfassung, EMZ-/Greening-Bezüge und Publizitätsvorgaben fehlen als eigene Edition."
+      ],
+      "needed_material": [
+        "Historische Detailgrundsätze samt Anlagen, Kennarten-/Saatgut-/Präparatelisten und Vertragsbedingungen passend zu Januar 2021 beschaffen.",
+        "Die enthaltene Präparateliste Oktober 2020 ist nicht die frühere Oktober-2019-Liste; jene Ausgabe bleibt getrennte Recherchefrage."
+      ],
+      "follow_up": "EULLa-2021-Edition anhand vollständiger Detailgrundsätze erfassen; zeitabhängige Zahlungen/Produktlisten nicht auf GAP-IDs rückdatieren.",
+      "uncertainties": [
+        "Januar 2021 ist das belegte Deckblattdatum. Der aktuelle Auftrag erlaubt diese vollständige spätere Ausgabe; der alte Ausschnitt wird nicht rekonstruiert."
+      ],
+      "priority": 2
+    },
+    {
+      "document_id": "doc-supp-sn-auk-2015-fassung-2022",
+      "edition": "2022-04-26",
+      "role": "main_source",
+      "state": "SN",
+      "inventory_codes": [
+        "AL.1–AL.4",
+        "AL.5a–AL.5d",
+        "AL.6a/AL.6b",
+        "AL.7",
+        "GL.1a–GL.1c",
+        "GL.2a–GL.2h",
+        "GL.3",
+        "GL.4a/GL.4b",
+        "GL.5a–GL.5e"
+      ],
+      "existing_coverage": "FRL AUK/2015 in Fassung 26.04.2022 fehlt als Maßnahmenedition. Einzelne Regeln kehren in AUK/2023 wieder; gleiche oder verschobene Codes sind kein Identitätsbeleg.",
+      "related_measure_ids": [
+        "sn-2023-auk-gl-1a-2026",
+        "sn-2023-auk-gl-1b-2026",
+        "sn-2023-auk-al-15-2026"
+      ],
+      "overlap_evidence": [
+        {
+          "requirement_id": "req-sn-gl-1-2026-management-2026",
+          "source_pages": [
+            6
+          ],
+          "finding": "Mindestens jährliche Nutzung als Teilregel vorhanden; Kennartenstufen und weitere Bedingungen abweichend."
+        },
+        {
+          "requirement_id": "req-sn-al-15-2026-management-2026",
+          "source_pages": [
+            5
+          ],
+          "finding": "Bearbeitungsverzicht nach Ernte bis 15. Februar wiederkehrend; weitere Kulturen-/PSM-Ausnahmen unterscheiden sich.",
+          "canonical_document_id": "doc-supp-sn-auk-al-15-2026",
+          "canonical_pages": [
+            1
+          ]
+        }
+      ],
+      "gaps": [
+        "Historische AL-/GL-Varianten, Prämien, Verpflichtungs-/Übergangszeiten und Kombinationsregeln fehlen."
+      ],
+      "needed_material": [
+        "Rechtsgrundlagen-Anlage S. 15–18 und Prämientabelle S. 10 enthalten.",
+        "Historische Kennartenreferenzliste sowie maßnahmenspezifische Fachhinweise/Kulissen müssen passend zur alten Förderperiode beschafft werden."
+      ],
+      "follow_up": "AUK/2015-Edition getrennt erfassen; GL.1-Kennartenstufen, GL.2-/Teil-B-Nachfolger und AL.7/AL.15 fachlich statt nur über Codes zuordnen.",
+      "uncertainties": [
+        "Aktuelle Kennartenlisten oder ÖR-Bedingungen dürfen die fehlenden historischen Grundlagen nicht ersetzen."
+      ],
+      "priority": 2
+    },
+    {
+      "document_id": "doc-supp-mv-extensivierung-basis-2023",
+      "edition": "2023-12-14",
+      "role": "additional_evidence",
+      "state": "MV",
+      "inventory_codes": [
+        "FP 528 / Basis"
+      ],
+      "existing_coverage": "Ergänzender historischer Haupttext vom 14.12.2023; FP 528 nicht fachlich erfasst.",
+      "related_measure_ids": [],
+      "overlap_evidence": [],
+      "gaps": [
+        "Anlagen 1–3 sind im 18-seitigen PDF nur aufgelistet, ihre Inhalte fehlen.",
+        "Keine konsolidierte Fassung 17.03.2025."
+      ],
+      "needed_material": [
+        "Anlage 1 Kontrollnachweis und Anlagen 2/3 Kombinationen passend zur Basisfassung beschaffen.",
+        "Änderungsakte und konsolidierte Fassung 17.03.2025 separat sichern."
+      ],
+      "follow_up": "Als Basisbeleg für einen späteren FP-528-Editionsvergleich nutzen; nicht aus der vollständigeren 2026-Anlage eine scheinbar vollständige 2023-Fassung erzeugen.",
+      "uncertainties": [
+        "Die später gelieferten Anlagen gehören zur 2026-Fassung und dürfen nicht ungeprüft rückdatiert werden."
+      ],
+      "priority": 1
+    },
+    {
+      "document_id": "doc-supp-mv-fp528-merkblatt-2025",
+      "edition": "2024-11-18",
+      "role": "additional_evidence",
+      "state": "MV",
+      "inventory_codes": [
+        "FP 528 / Merkblatt 2025"
+      ],
+      "existing_coverage": "Ergänzender Jahresbeleg, Stand 18.11.2024; kein eigener Förderprogramm-Datensatz und keine vollständige Richtlinie.",
+      "related_measure_ids": [],
+      "overlap_evidence": [],
+      "gaps": [
+        "Fehlende konsolidierte Fassung 17.03.2025 wird durch das Merkblatt nicht ersetzt."
+      ],
+      "needed_material": [
+        "Maßgebliche Richtlinienfassung und zugehörige Anlagen gesondert beschaffen.",
+        "Kontroll-/Tierbestandsnachweise und Anrechnungen bei späterer Facherfassung passend zum Verpflichtungsbeginn prüfen."
+      ],
+      "follow_up": "Im FP-528-Folgeauftrag nur jahresbezogene Erläuterungen ergänzen und ausdrücklich benannte Grenzen des Merkblatts erhalten.",
+      "uncertainties": [
+        "Das Merkblatt sagt auf S. 1 selbst, dass es nicht sämtliche Zuwendungsvoraussetzungen und Verpflichtungen enthält."
+      ],
+      "priority": 1
+    }
+  ],
+  "open_source_questions": [
+    {
+      "id": "rp-saba-drillsaat-edition",
+      "source_document_id": "doc-supp-rp-gap-kurzfassung-lw-2023",
+      "source_pages": [
+        4
+      ],
+      "detail_document_id": "doc-supp-rp-saba-2023-03",
+      "detail_pages": [
+        4,
+        5
+      ],
+      "existing_requirement_id": "req-rp-saba-saatverfahren-hinweise",
+      "finding": "Kurzfassung: ausschließlich Drillsaat. Detailgrundsätze: vorzugsweise Drillsaat; Saat ohne Drillsaat wird ebenfalls behandelt.",
+      "action": "Vertrags-/Fassungsbezug und geltende Änderung klären. Vorhandene RP-Auflagen bleiben unverändert."
+    }
+  ],
+  "fp520_capture": {
+    "measure_id": "mv-2023-fp520-2023",
+    "status": "present_independently_checked",
+    "edition": "2023-12-14",
+    "complete_supplied_text_read": true,
+    "source_documents": [
+      {
+        "document_id": "doc-supp-mv-vielfaeltige-kulturen-2023-haupttext",
+        "physical_pages": 15
+      },
+      {
+        "document_id": "doc-supp-mv-vielfaeltige-kulturen-2023-anlage-1",
+        "physical_pages": 1
+      },
+      {
+        "document_id": "doc-supp-mv-vielfaeltige-kulturen-2023-anlage-2",
+        "physical_pages": 1
+      }
+    ],
+    "counts": {
+      "requirements_and_context_entries": 117,
+      "facts": 157,
+      "logical_rules": 17,
+      "annotations": 137,
+      "combination_relations": 25,
+      "classification_assertions": 5
+    },
+    "section_review": {
+      "content_sections": 75,
+      "structural_headings": 19,
+      "table_rows": 26,
+      "self_row_not_a_combination_relation": true
+    },
+    "extraction_status": "partial",
+    "human_review_status": "not_reviewed",
+    "exact_anchor_checks": {
+      "annotations": 137,
+      "word_runs": 3236,
+      "errors": 0
+    },
+    "independent_review": "Three findings resolved; final canonical measure equals reviewed payload.",
+    "taxonomy_limit": "CAPRI PULS/VEGE and JRC follow-crop inference remain open without sufficient correspondence evidence."
+  },
+  "verification": {
+    "inventory_method": "Alle 24 freigegebenen Haupt-/Ergänzungs-PDFs erneut aus aktuellen Eingabebytes extrahiert; Titel, Gliederung, operative Familienabschnitte und Anlagenverweise gelesen. Bestehende Maßnahmeneditionen, relevante source_supplements-Zeilen und ausgewählte konkrete Auflagentexte geprüft. Wald-Anlage 1 und RP-SaBa-Tabelle zusätzlich als Seitenbild geprüft.",
+    "existing_inventory_preserved": true,
+    "complete_specialist_audit_of_other_programmes": false,
+    "baseline_limit": "Die Gesamtprüfung meldet bereits im Ausgangsexport 21 Fehler zu zwei nicht exportierten gobkit-/quaternius-3D-Assetmanifesten. Diese Dateien werden nicht geändert; Fach-, Quellen-, Schema- und Referenzprüfungen sind separat und gegen den Ausgangsfehlerstand zu bewerten.",
+    "final_checks": {
+      "source_reference_pdf_scope_new_errors": 0,
+      "new_pdf_count": 56,
+      "new_pdf_pages": 718,
+      "original_documents_unchanged": 200,
+      "original_data_rows_unchanged": true,
+      "existing_unit_tests_passed": 46,
+      "new_fp520_schema_errors": 0,
+      "anchor_errors": 0,
+      "requirement_review": {
+        "entries": 117,
+        "suspicions": 1,
+        "confirmed_errors": 0,
+        "reason": "Original conjunction at end of 4.1 c; 4.1 d separately complete and common sentence scope preserved."
+      },
+      "build_catalog": {
+        "exit_success": false,
+        "errors": 21,
+        "identical_to_baseline": true,
+        "reason": "Two non-exported legacy 3D asset manifests and dependent legacy asset identifiers."
+      },
+      "global_json_schema": {
+        "exit_success": false,
+        "baseline_messages": 97,
+        "end_state_messages": 97,
+        "baseline_count_comparison": "identical_error_multisets",
+        "raw_path_message_multisets_identical": true,
+        "id_normalized_error_multisets_identical": true,
+        "new_errors": 0,
+        "resolved_errors": 0,
+        "affected_original_records_unchanged": true,
+        "duplicate_source_refs_messages": 5,
+        "duplicate_source_refs_requirement_id": "req-hh-aukm-bf2-saatqualitaet-2026",
+        "legacy_null_fact_id_messages": 92,
+        "legacy_null_fact_id_region": "TH",
+        "known_legacy_findings": [
+          "duplicate source_refs in req-hh-aukm-bf2-saatqualitaet-2026",
+          "fact_id:null in 92 legacy TH classification assertions"
+        ]
+      },
+      "new_records_schema_errors": 0,
+      "new_pdf_page_count_basis": "Physical file pages, counting MV reading copies and their original components separately; not a count of distinct content pages."
+    }
+  }
+}
