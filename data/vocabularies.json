@@ -15201,6 +15201,99 @@
         "aliases": [],
         "definition": "Quellengebundene ordinale Gehaltsklasse eines Bodenuntersuchungsergebnisses; keine Ertragsmesszahl oder Nährstoffmenge.",
         "scope_note": "Ordinale Einordnung wie A–E nur im ausdrücklich belegten Nährstoff-/Untersuchungskontext; keine stoffübergreifende Konzentrationsschwelle."
+      },
+      {
+        "id": "EUR/contract",
+        "label": "€/Vertrag",
+        "aliases": [],
+        "definition": "Geldbetrag je Vertrag, ohne zusätzlich unterstellten jährlichen Bezug.",
+        "scope_note": "Unter anderem quellenbezogene Bagatellgrenze der VV-VN Offenland 2024."
+      },
+      {
+        "id": "GVE_equivalent/ha/year",
+        "label": "GVE-Dunganfalläquivalent/ha/Jahr",
+        "aliases": [],
+        "definition": "Nährstoffanfall entsprechend einer Großvieheinheitenzahl je Hektar und Jahr.",
+        "scope_note": "Bemessungsäquivalent für Düngemengen nach VV-VN Offenland 8.1.1.7; keine Besatzdichte oder Tierhaltungspflicht."
+      },
+      {
+        "id": "degC",
+        "label": "°C",
+        "aliases": [
+          "Celsius"
+        ],
+        "definition": "Temperatur in Grad Celsius.",
+        "scope_note": "Vom Winkelmaß Grad getrennt; unter anderem Temperaturbedingung des Streuobstschnitts."
+      },
+      {
+        "id": "branch/tree",
+        "label": "Äste/Baum",
+        "aliases": [],
+        "definition": "Anzahl der im jeweiligen Fakt abgegrenzten Äste je Baum.",
+        "scope_note": "Die Mindeststärke und weitere Bedingungen stehen im Fakt; keine Zusammenfassung beliebiger Äste."
+      },
+      {
+        "id": "tree/site/year",
+        "label": "Bäume/Standort/Jahr",
+        "aliases": [],
+        "definition": "Anzahl Bäume je Standort und Jahr.",
+        "scope_note": "Bezugsgröße des ausdrücklich belegten Erschwerniskriteriums; keine allgemeine jährliche Pflegepflicht."
+      },
+      {
+        "id": "EUR/m3",
+        "label": "€/m³",
+        "aliases": [],
+        "definition": "Geldbetrag je Kubikmeter.",
+        "scope_note": "Vergütung von Pflegematerialentsorgung mit den jeweils belegten Material- und Durchmesserbedingungen."
+      },
+      {
+        "id": "EUR/bee_colony",
+        "label": "€/Bienenvolk",
+        "aliases": [],
+        "definition": "Geldbetrag je Bienenvolk.",
+        "scope_note": "Ein Jahresbezug folgt daraus nicht automatisch."
+      },
+      {
+        "id": "EUR/holding",
+        "label": "€/Betrieb",
+        "aliases": [],
+        "definition": "Geldbetrag je Betrieb beziehungsweise dem im Fakt ausdrücklich abgegrenzten Unternehmen.",
+        "scope_note": "Die betriebliche Obergrenze ist vom Satz je Bienenvolk und einem nicht belegten Jahresbezug getrennt."
+      },
+      {
+        "id": "criterion",
+        "label": "Kriterien",
+        "aliases": [],
+        "definition": "Anzahl ausdrücklich abgegrenzter Kriterien.",
+        "scope_note": "Etwa Erschwerniskriterien der Kopfweidenpflege; überlappende Schwellen werden durch die Einheit nicht aufgelöst."
+      },
+      {
+        "id": "EUR/1000_m2",
+        "label": "€/1.000 m²",
+        "aliases": [],
+        "definition": "Geldbetrag je eintausend Quadratmeter.",
+        "scope_note": "Originale Berechnungsbasis der Wald-Biotoppflege; keine stillschweigende Umrechnung in Hektar oder Jahresvergütung."
+      },
+      {
+        "id": "bee_colony",
+        "label": "Bienenvölker",
+        "aliases": [],
+        "definition": "Anzahl Bienenvölker.",
+        "scope_note": "Keine Anzahl einzelner Bienen."
+      },
+      {
+        "id": "ha*a",
+        "label": "ha × Jahr (Berechnungsbasis)",
+        "aliases": [],
+        "definition": "Flächen-Zeit-Bezugsgröße der in der Quelle als EUR/ha*a bezeichneten Kalkulationsbasis.",
+        "scope_note": "Bei den Waldvarianten A2 und D bleibt die Auszahlung einmalig; aus der jährlichen Berechnungsbasis wird weder eine jährliche Auszahlung noch eine Gesamtvergütung abgeleitet."
+      },
+      {
+        "id": "1000 m²",
+        "label": "1.000 m²",
+        "aliases": [],
+        "definition": "Fläche von eintausend Quadratmetern.",
+        "scope_note": "Zahlungseinheit für manuelle/motormanuelle, maschinelle Pflege und ergänzende Entsorgung im Waldverfahren B."
       }
     ]
   },

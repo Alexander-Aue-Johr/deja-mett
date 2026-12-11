@@ -10790,8 +10790,10 @@
     },
     {
       "document_id": "doc-supp-bb-aukm-kooperative-massnahmen-2023",
-      "purpose": "Quellenaufnahme 11.12.2026 und begrenztes Folgearbeitsinventar. Ein gemeinsamer Ausschluss-/Doppelförderungsinhalt ist in req-bb-all-cooperative-exclusion-2026 vorhanden. Anerkennung, Fachkonzept, Projektmanagement und Zahlungslogik sind kein vorhandenes FP-3220-Programm. Folgeauftrag: Kooperativenprogramm mit Projekt- und Flächenbezug erfassen; Vorhandensein einer Ausschlussauflage nicht als Programmaufnahme zählen.",
-      "measure_ids": [],
+      "purpose": "Quellenaufnahme und vollständige Lektüre aller 13 physischen Seiten einschließlich Sanktionsmatrix/-hinweisen abgeschlossen. Kooperatives Programm der Fassung 24.01.2023 mit Anerkennung, Management, Konzept, jährlichem Nutzungsplan, Kontrolle und Finanzierung eigenständig erfasst; keine FP-Nummer aus späteren Fassungen übernommen. Strukturierte Formalisierung bleibt partial: historische Kombinationstabelle, externe Normen, Projektgebiet, Anerkennungsakt, Genehmigungen und tatsächliche Kostenkalkulationen sind externe Abhängigkeiten. Zweiter Quellen-/Datenprüfpass und Bericht BB_KOOP_VN_ERFASSUNG_2026-12-11.",
+      "measure_ids": [
+        "bb-2023-aukm-kooperative-massnahmen"
+      ],
       "inventory": [
         {
           "code": "II",
@@ -10800,16 +10802,74 @@
             7,
             8
           ],
-          "status": "not_imported",
-          "note": "Diese Programm-/Fassungsidentität ist nicht fachlich erfasst. Projektgebiets-/Kooperativenprogramm; nicht aus dem vorhandenen Ausschluss einzelbetrieblicher Förderungen ableiten.",
-          "edition": "2023-01-24"
+          "status": "already_present",
+          "note": "Diese eigene historische Programm-/Fassungsidentität ist im aktuellen Patch erfasst. Quelle vollständig gelesen; belegte Aussagen und Varianten geprüft, fachliche Formalisierung weiterhin partial. Tatsächliche Abschnitts-/Variantenabdeckung und offene Abhängigkeiten im Bericht BB_KOOP_VN_ERFASSUNG_2026-12-11.",
+          "edition": "2023-01-24",
+          "existing_measure_ids": [
+            "bb-2023-aukm-kooperative-massnahmen"
+          ]
         }
       ]
     },
     {
       "document_id": "doc-supp-bb-vn-offenland-2024",
-      "purpose": "Quellenaufnahme 11.12.2026 und begrenztes Folgearbeitsinventar. Einzelne Grünlandbedingungen/Zahlungsbestandteile sind in AUKM FP 3110 vorhanden. VV-Vertragsnaturschutz ist ein eigener Programm- und Vertragsbestand. Folgeauftrag: VV-VN-Offenland als eigenen Bestand erfassen; vier Familien schrittweise modellieren und AUKM-Überschneidungen getrennt belegen.",
-      "measure_ids": [],
+      "purpose": "Quellenaufnahme und vollständige Lektüre aller 27 vorhandenen physischen Seiten der VV vom 06.06.2024 abgeschlossen. Alle 28 nummerierten Förderfamilien mit fachlich eigenständigen Varianten, allgemeinen Regeln, Zahlungen und belegten Beziehungen erfasst; Formalisierung partial. Die genannte Kombinationstabelle fehlt in der PDF/im Export und wurde amtlich nicht eindeutig beschafft. Ausschließlich tabellenabhängige Kombinationen bleiben offen; spätere Tabellen werden nicht ersetzt. Weitere externe Abhängigkeiten: EU-Genehmigungsschreiben, Fachpläne/Kulissen, Einzelfallverträge, Kostenkalkulationen und externe Rechtsinhalte. Getrennter Quellen-/Datenprüfpass im Bericht BB_KOOP_VN_ERFASSUNG_2026-12-11.",
+      "measure_ids": [
+        "bb-2024-vn-offenland-8-1-2-a",
+        "bb-2024-vn-offenland-8-1-2-b",
+        "bb-2024-vn-offenland-8-1-2-c",
+        "bb-2024-vn-offenland-8-1-2-d",
+        "bb-2024-vn-offenland-8-1-2-e",
+        "bb-2024-vn-offenland-8-1-2-f",
+        "bb-2024-vn-offenland-8-1-2-g",
+        "bb-2024-vn-offenland-8-1-3-a",
+        "bb-2024-vn-offenland-8-1-3-b",
+        "bb-2024-vn-offenland-8-1-3-c",
+        "bb-2024-vn-offenland-8-1-3-d",
+        "bb-2024-vn-offenland-8-1-3-e",
+        "bb-2024-vn-offenland-8-1-4",
+        "bb-2024-vn-offenland-8-1-5-a",
+        "bb-2024-vn-offenland-8-1-5-b",
+        "bb-2024-vn-offenland-8-1-6",
+        "bb-2024-vn-offenland-8-1-7",
+        "bb-2024-vn-offenland-8-1-8",
+        "bb-2024-vn-offenland-8-1-9-a",
+        "bb-2024-vn-offenland-8-1-9-b",
+        "bb-2024-vn-offenland-8-1-10-a",
+        "bb-2024-vn-offenland-8-1-10-b",
+        "bb-2024-vn-offenland-8-1-10-c",
+        "bb-2024-vn-offenland-8-1-10-d",
+        "bb-2024-vn-offenland-8-2-1",
+        "bb-2024-vn-offenland-8-2-2",
+        "bb-2024-vn-offenland-8-2-3",
+        "bb-2024-vn-offenland-8-2-4",
+        "bb-2024-vn-offenland-8-2-5-a",
+        "bb-2024-vn-offenland-8-2-5-b",
+        "bb-2024-vn-offenland-8-2-5-c",
+        "bb-2024-vn-offenland-8-2-5-d",
+        "bb-2024-vn-offenland-8-2-6",
+        "bb-2024-vn-offenland-8-2-7",
+        "bb-2024-vn-offenland-8-2-8",
+        "bb-2024-vn-offenland-8-2-9",
+        "bb-2024-vn-offenland-8-3-1-a",
+        "bb-2024-vn-offenland-8-3-1-b",
+        "bb-2024-vn-offenland-8-3-2-a",
+        "bb-2024-vn-offenland-8-3-2-b",
+        "bb-2024-vn-offenland-8-3-3",
+        "bb-2024-vn-offenland-8-3-4",
+        "bb-2024-vn-offenland-8-3-5-a",
+        "bb-2024-vn-offenland-8-3-5-b",
+        "bb-2024-vn-offenland-8-3-6-a",
+        "bb-2024-vn-offenland-8-3-6-b",
+        "bb-2024-vn-offenland-8-3-7",
+        "bb-2024-vn-offenland-8-3-8-a",
+        "bb-2024-vn-offenland-8-3-8-b",
+        "bb-2024-vn-offenland-8-3-8-c",
+        "bb-2024-vn-offenland-8-3-9-a",
+        "bb-2024-vn-offenland-8-3-9-b",
+        "bb-2024-vn-offenland-8-3-9-c",
+        "bb-2024-vn-offenland-8-4"
+      ],
       "inventory": [
         {
           "code": "8.1",
@@ -10823,9 +10883,35 @@
             15,
             16
           ],
-          "status": "not_imported",
-          "note": "Diese Programm-/Fassungsidentität ist nicht fachlich erfasst. Mineral-N-Verzicht und erste zusätzliche Förderbedingungen überschneiden sich mit FP 3110; eigenständige Vertragslogik fehlt.",
-          "edition": "2024-06-06"
+          "status": "already_present",
+          "note": "Diese eigene historische Programm-/Fassungsidentität ist im aktuellen Patch erfasst. Quelle vollständig gelesen; belegte Aussagen und Varianten geprüft, fachliche Formalisierung weiterhin partial. Tatsächliche Abschnitts-/Variantenabdeckung und offene Abhängigkeiten im Bericht BB_KOOP_VN_ERFASSUNG_2026-12-11.",
+          "edition": "2024-06-06",
+          "existing_measure_ids": [
+            "bb-2024-vn-offenland-8-1-2-a",
+            "bb-2024-vn-offenland-8-1-2-b",
+            "bb-2024-vn-offenland-8-1-2-c",
+            "bb-2024-vn-offenland-8-1-2-d",
+            "bb-2024-vn-offenland-8-1-2-e",
+            "bb-2024-vn-offenland-8-1-2-f",
+            "bb-2024-vn-offenland-8-1-2-g",
+            "bb-2024-vn-offenland-8-1-3-a",
+            "bb-2024-vn-offenland-8-1-3-b",
+            "bb-2024-vn-offenland-8-1-3-c",
+            "bb-2024-vn-offenland-8-1-3-d",
+            "bb-2024-vn-offenland-8-1-3-e",
+            "bb-2024-vn-offenland-8-1-4",
+            "bb-2024-vn-offenland-8-1-5-a",
+            "bb-2024-vn-offenland-8-1-5-b",
+            "bb-2024-vn-offenland-8-1-6",
+            "bb-2024-vn-offenland-8-1-7",
+            "bb-2024-vn-offenland-8-1-8",
+            "bb-2024-vn-offenland-8-1-9-a",
+            "bb-2024-vn-offenland-8-1-9-b",
+            "bb-2024-vn-offenland-8-1-10-a",
+            "bb-2024-vn-offenland-8-1-10-b",
+            "bb-2024-vn-offenland-8-1-10-c",
+            "bb-2024-vn-offenland-8-1-10-d"
+          ]
         },
         {
           "code": "8.2",
@@ -10838,9 +10924,23 @@
             20,
             21
           ],
-          "status": "not_imported",
+          "status": "already_present",
           "edition": "2024-06-06",
-          "note": "Diese Programm-/Fassungsidentität ist nicht fachlich erfasst. Folgeauftrag und benötigte Unterlagen siehe Quellenaufnahmebericht."
+          "note": "Diese eigene historische Programm-/Fassungsidentität ist im aktuellen Patch erfasst. Quelle vollständig gelesen; belegte Aussagen und Varianten geprüft, fachliche Formalisierung weiterhin partial. Tatsächliche Abschnitts-/Variantenabdeckung und offene Abhängigkeiten im Bericht BB_KOOP_VN_ERFASSUNG_2026-12-11.",
+          "existing_measure_ids": [
+            "bb-2024-vn-offenland-8-2-1",
+            "bb-2024-vn-offenland-8-2-2",
+            "bb-2024-vn-offenland-8-2-3",
+            "bb-2024-vn-offenland-8-2-4",
+            "bb-2024-vn-offenland-8-2-5-a",
+            "bb-2024-vn-offenland-8-2-5-b",
+            "bb-2024-vn-offenland-8-2-5-c",
+            "bb-2024-vn-offenland-8-2-5-d",
+            "bb-2024-vn-offenland-8-2-6",
+            "bb-2024-vn-offenland-8-2-7",
+            "bb-2024-vn-offenland-8-2-8",
+            "bb-2024-vn-offenland-8-2-9"
+          ]
         },
         {
           "code": "8.3",
@@ -10852,9 +10952,28 @@
             25,
             26
           ],
-          "status": "not_imported",
+          "status": "already_present",
           "edition": "2024-06-06",
-          "note": "Diese Programm-/Fassungsidentität ist nicht fachlich erfasst. Folgeauftrag und benötigte Unterlagen siehe Quellenaufnahmebericht."
+          "note": "Diese eigene historische Programm-/Fassungsidentität ist im aktuellen Patch erfasst. Quelle vollständig gelesen; belegte Aussagen und Varianten geprüft, fachliche Formalisierung weiterhin partial. Tatsächliche Abschnitts-/Variantenabdeckung und offene Abhängigkeiten im Bericht BB_KOOP_VN_ERFASSUNG_2026-12-11.",
+          "existing_measure_ids": [
+            "bb-2024-vn-offenland-8-3-1-a",
+            "bb-2024-vn-offenland-8-3-1-b",
+            "bb-2024-vn-offenland-8-3-2-a",
+            "bb-2024-vn-offenland-8-3-2-b",
+            "bb-2024-vn-offenland-8-3-3",
+            "bb-2024-vn-offenland-8-3-4",
+            "bb-2024-vn-offenland-8-3-5-a",
+            "bb-2024-vn-offenland-8-3-5-b",
+            "bb-2024-vn-offenland-8-3-6-a",
+            "bb-2024-vn-offenland-8-3-6-b",
+            "bb-2024-vn-offenland-8-3-7",
+            "bb-2024-vn-offenland-8-3-8-a",
+            "bb-2024-vn-offenland-8-3-8-b",
+            "bb-2024-vn-offenland-8-3-8-c",
+            "bb-2024-vn-offenland-8-3-9-a",
+            "bb-2024-vn-offenland-8-3-9-b",
+            "bb-2024-vn-offenland-8-3-9-c"
+          ]
         },
         {
           "code": "8.4",
@@ -10863,16 +10982,28 @@
             26,
             27
           ],
-          "status": "not_imported",
+          "status": "already_present",
           "edition": "2024-06-06",
-          "note": "Diese Programm-/Fassungsidentität ist nicht fachlich erfasst. Folgeauftrag und benötigte Unterlagen siehe Quellenaufnahmebericht."
+          "note": "Diese eigene historische Programm-/Fassungsidentität ist im aktuellen Patch erfasst. Quelle vollständig gelesen; belegte Aussagen und Varianten geprüft, fachliche Formalisierung weiterhin partial. Tatsächliche Abschnitts-/Variantenabdeckung und offene Abhängigkeiten im Bericht BB_KOOP_VN_ERFASSUNG_2026-12-11.",
+          "existing_measure_ids": [
+            "bb-2024-vn-offenland-8-4"
+          ]
         }
       ]
     },
     {
       "document_id": "doc-supp-bb-vn-wald-2024",
-      "purpose": "Quellenaufnahme 11.12.2026 und begrenztes Folgearbeitsinventar. Kein eigenständiger BB-Waldnaturschutzbestand vorhanden. Die fachliche Erweiterung ist im aktuellen Auftrag ausdrücklich freigegeben. Folgeauftrag: Neue Wald-VN-Familie fachlich erfassen, einschließlich zulässiger Landschaftspflege/Beweidung; keine weitere Umfangsfreigabe als Voraussetzung erfinden.",
-      "measure_ids": [],
+      "purpose": "Quellenaufnahme und vollständige Lektüre aller 12 physischen Seiten einschließlich beider Anlagen der VV vom 29.08.2024 abgeschlossen. Acht Maßnahmen A1–A4 und B–E mit Varianten/Leistungsphasen, bedingten Zahlungen und quelleneigenen Rahmenregeln erfasst. Einmalzahlungen und jährliche Berechnungsbasis sowie ergänzende Entsorgungskosten getrennt erhalten. Formalisierung partial: individuelle Verträge/Konzepte, Behördenabstimmungen, Eigentümerzustimmung, EFK, de-minimis-Prüfung und externe Rechtsinhalte fehlen; zeitweiser Nutzungsverzicht versus dauerhafter Fledermausschutz bleibt qualifiziert. Getrennter Prüfpass im Bericht BB_KOOP_VN_ERFASSUNG_2026-12-11.",
+      "measure_ids": [
+        "bb-2024-vn-wald-a1",
+        "bb-2024-vn-wald-a2",
+        "bb-2024-vn-wald-a3",
+        "bb-2024-vn-wald-a4",
+        "bb-2024-vn-wald-b",
+        "bb-2024-vn-wald-c",
+        "bb-2024-vn-wald-d",
+        "bb-2024-vn-wald-e"
+      ],
       "inventory": [
         {
           "code": "A1",
@@ -10881,9 +11012,12 @@
             9,
             10
           ],
-          "status": "not_imported",
+          "status": "already_present",
           "edition": "2024-08-29",
-          "note": "Diese Programm-/Fassungsidentität ist nicht fachlich erfasst. Folgeauftrag und benötigte Unterlagen siehe Quellenaufnahmebericht."
+          "note": "Diese eigene historische Programm-/Fassungsidentität ist im aktuellen Patch erfasst. Quelle vollständig gelesen; belegte Aussagen und Varianten geprüft, fachliche Formalisierung weiterhin partial. Tatsächliche Abschnitts-/Variantenabdeckung und offene Abhängigkeiten im Bericht BB_KOOP_VN_ERFASSUNG_2026-12-11.",
+          "existing_measure_ids": [
+            "bb-2024-vn-wald-a1"
+          ]
         },
         {
           "code": "A2",
@@ -10892,9 +11026,12 @@
             9,
             10
           ],
-          "status": "not_imported",
+          "status": "already_present",
           "edition": "2024-08-29",
-          "note": "Diese Programm-/Fassungsidentität ist nicht fachlich erfasst. Folgeauftrag und benötigte Unterlagen siehe Quellenaufnahmebericht."
+          "note": "Diese eigene historische Programm-/Fassungsidentität ist im aktuellen Patch erfasst. Quelle vollständig gelesen; belegte Aussagen und Varianten geprüft, fachliche Formalisierung weiterhin partial. Tatsächliche Abschnitts-/Variantenabdeckung und offene Abhängigkeiten im Bericht BB_KOOP_VN_ERFASSUNG_2026-12-11.",
+          "existing_measure_ids": [
+            "bb-2024-vn-wald-a2"
+          ]
         },
         {
           "code": "A3",
@@ -10903,9 +11040,12 @@
             9,
             10
           ],
-          "status": "not_imported",
+          "status": "already_present",
           "edition": "2024-08-29",
-          "note": "Diese Programm-/Fassungsidentität ist nicht fachlich erfasst. Folgeauftrag und benötigte Unterlagen siehe Quellenaufnahmebericht."
+          "note": "Diese eigene historische Programm-/Fassungsidentität ist im aktuellen Patch erfasst. Quelle vollständig gelesen; belegte Aussagen und Varianten geprüft, fachliche Formalisierung weiterhin partial. Tatsächliche Abschnitts-/Variantenabdeckung und offene Abhängigkeiten im Bericht BB_KOOP_VN_ERFASSUNG_2026-12-11.",
+          "existing_measure_ids": [
+            "bb-2024-vn-wald-a3"
+          ]
         },
         {
           "code": "A4",
@@ -10914,9 +11054,12 @@
             9,
             11
           ],
-          "status": "not_imported",
+          "status": "already_present",
           "edition": "2024-08-29",
-          "note": "Diese Programm-/Fassungsidentität ist nicht fachlich erfasst. Folgeauftrag und benötigte Unterlagen siehe Quellenaufnahmebericht."
+          "note": "Diese eigene historische Programm-/Fassungsidentität ist im aktuellen Patch erfasst. Quelle vollständig gelesen; belegte Aussagen und Varianten geprüft, fachliche Formalisierung weiterhin partial. Tatsächliche Abschnitts-/Variantenabdeckung und offene Abhängigkeiten im Bericht BB_KOOP_VN_ERFASSUNG_2026-12-11.",
+          "existing_measure_ids": [
+            "bb-2024-vn-wald-a4"
+          ]
         },
         {
           "code": "B",
@@ -10925,9 +11068,12 @@
             9,
             11
           ],
-          "status": "not_imported",
+          "status": "already_present",
           "edition": "2024-08-29",
-          "note": "Diese Programm-/Fassungsidentität ist nicht fachlich erfasst. Folgeauftrag und benötigte Unterlagen siehe Quellenaufnahmebericht."
+          "note": "Diese eigene historische Programm-/Fassungsidentität ist im aktuellen Patch erfasst. Quelle vollständig gelesen; belegte Aussagen und Varianten geprüft, fachliche Formalisierung weiterhin partial. Tatsächliche Abschnitts-/Variantenabdeckung und offene Abhängigkeiten im Bericht BB_KOOP_VN_ERFASSUNG_2026-12-11.",
+          "existing_measure_ids": [
+            "bb-2024-vn-wald-b"
+          ]
         },
         {
           "code": "C",
@@ -10936,9 +11082,12 @@
             9,
             11
           ],
-          "status": "not_imported",
+          "status": "already_present",
           "edition": "2024-08-29",
-          "note": "Diese Programm-/Fassungsidentität ist nicht fachlich erfasst. Folgeauftrag und benötigte Unterlagen siehe Quellenaufnahmebericht."
+          "note": "Diese eigene historische Programm-/Fassungsidentität ist im aktuellen Patch erfasst. Quelle vollständig gelesen; belegte Aussagen und Varianten geprüft, fachliche Formalisierung weiterhin partial. Tatsächliche Abschnitts-/Variantenabdeckung und offene Abhängigkeiten im Bericht BB_KOOP_VN_ERFASSUNG_2026-12-11.",
+          "existing_measure_ids": [
+            "bb-2024-vn-wald-c"
+          ]
         },
         {
           "code": "D",
@@ -10947,9 +11096,12 @@
             9,
             12
           ],
-          "status": "not_imported",
+          "status": "already_present",
           "edition": "2024-08-29",
-          "note": "Diese Programm-/Fassungsidentität ist nicht fachlich erfasst. Folgeauftrag und benötigte Unterlagen siehe Quellenaufnahmebericht."
+          "note": "Diese eigene historische Programm-/Fassungsidentität ist im aktuellen Patch erfasst. Quelle vollständig gelesen; belegte Aussagen und Varianten geprüft, fachliche Formalisierung weiterhin partial. Tatsächliche Abschnitts-/Variantenabdeckung und offene Abhängigkeiten im Bericht BB_KOOP_VN_ERFASSUNG_2026-12-11.",
+          "existing_measure_ids": [
+            "bb-2024-vn-wald-d"
+          ]
         },
         {
           "code": "E",
@@ -10958,9 +11110,12 @@
             9,
             12
           ],
-          "status": "not_imported",
+          "status": "already_present",
           "edition": "2024-08-29",
-          "note": "Diese Programm-/Fassungsidentität ist nicht fachlich erfasst. Folgeauftrag und benötigte Unterlagen siehe Quellenaufnahmebericht."
+          "note": "Diese eigene historische Programm-/Fassungsidentität ist im aktuellen Patch erfasst. Quelle vollständig gelesen; belegte Aussagen und Varianten geprüft, fachliche Formalisierung weiterhin partial. Tatsächliche Abschnitts-/Variantenabdeckung und offene Abhängigkeiten im Bericht BB_KOOP_VN_ERFASSUNG_2026-12-11.",
+          "existing_measure_ids": [
+            "bb-2024-vn-wald-e"
+          ]
         }
       ]
     },

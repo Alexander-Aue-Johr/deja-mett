@@ -166552,5 +166552,900 @@
     ],
     "edition": "Richtlinie AUKM Klimaschutz und Wasserqualität vom 24.01.2023; Wirkung 01.01.2023, Geltung bis 31.12.2027",
     "group_rule": true
+  },
+  {
+    "id": "rel-bb-koop-2023-other-aukm-project-area",
+    "from": "bb-2023-aukm-kooperative-massnahmen",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "AUKM auf Flächen im räumlich abgegrenzten Projektgebiet dieser Kooperative",
+    "description": "Auf diesen Projektgebietsflächen erfolgt die AUKM-Förderung ausschließlich nach der Kooperativenrichtlinie. Die Quelle nennt keine FP-Liste und kein Verbot sämtlicher Förderungen für den gesamten Betrieb.",
+    "target_external": {
+      "label": "Andere AUKM-Fördergrundlagen auf Flächen im abgegrenzten Projektgebiet"
+    },
+    "source_version": "Richtlinie vom 24.01.2023",
+    "source_refs": [
+      "a-bb-koop-2023-specific-project-area-exclusivity-s1-p8"
+    ]
+  },
+  {
+    "id": "rel-bb-koop-2023-double-funding-same-content",
+    "from": "bb-2023-aukm-kooperative-massnahmen",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "Dieselbe Fläche bei jeweils gleichem Förderinhalt",
+    "description": "Förderung ist bei gleichen Förderinhalten aus anderen Stützungsmaßnahmen oder Finanzierungen Dritter auf derselben Fläche ausgeschlossen. Bestimmte Öko-Regelungen können gleichfalls Doppelförderung auslösen; keine pauschale Unvereinbarkeit aller Öko-Regelungen.",
+    "target_external": {
+      "label": "Andere Stützungsmaßnahmen, Finanzierungen Dritter bzw. inhaltsgleiche Öko-Regelungen"
+    },
+    "source_version": "Richtlinie vom 24.01.2023",
+    "source_refs": [
+      "a-bb-koop-2023-general-double-funding-s1-p3",
+      "a-bb-koop-2023-general-eco-scheme-distinction-s1-p3"
+    ]
+  },
+  {
+    "id": "rel-bb-vno-2024-g2-a-requires-combination",
+    "from": "bb-2024-vn-offenland-8-1-2-a",
+    "to": null,
+    "type": "requires",
+    "status": "documented",
+    "scope": "Dieselbe Maßnahmenfläche",
+    "description": "Grundförderung a wird nur zusammen mit mindestens einer Zusatzförderung b–g oder einer Maßnahme nach 8.1.3–8.1.10 gewährt; die Quellenaussage bezeichnet Alternativen, keine Pflicht zu allen Varianten und keine automatisch addierte Summe.",
+    "source_version": "2024-06-06",
+    "edition": "VV-VN Offenland vom 06.06.2024; Geltung 06.06.2024 bis 31.12.2030",
+    "source_refs": [
+      "a-bb-vno-2024-g2-base-combination-s1-p11"
+    ],
+    "combination": {
+      "mode": "not_determined"
+    },
+    "target_external": {
+      "program": "Mindestens eine Zusatzförderung nach 8.1.2.1 b–g oder eine Maßnahme nach 8.1.3–8.1.10",
+      "region": "BB"
+    }
+  },
+  {
+    "id": "rel-bb-vno-2024-g2-a-external-base",
+    "from": "bb-2024-vn-offenland-8-1-2-a",
+    "to": null,
+    "type": "modifies",
+    "status": "documented",
+    "scope": "Dieselbe Maßnahmenfläche",
+    "description": "Die Grundförderung a kann durch entsprechende ÖR4- oder AUM-Förderung ersetzt werden.",
+    "source_version": "2024-06-06",
+    "edition": "VV-VN Offenland vom 06.06.2024; Geltung 06.06.2024 bis 31.12.2030",
+    "source_refs": [
+      "a-bb-vno-2024-g2-base-replacement-s1-p11"
+    ],
+    "combination": {
+      "mode": "not_determined"
+    },
+    "target_external": {
+      "program": "Ökoregelung 4 oder entsprechende Grundförderung nach einer AUM-Richtlinie",
+      "region": "BB"
+    }
+  },
+  {
+    "id": "rel-bb-vno-2024-g2-b-requires-base",
+    "from": "bb-2024-vn-offenland-8-1-2-b",
+    "to": null,
+    "type": "requires",
+    "status": "documented",
+    "scope": "Dieselbe Maßnahmenfläche",
+    "description": "Zusatzförderung zusätzlich zu a oder einer entsprechenden ersetzenden ÖR4-/AUM-Grundförderung. Die Quelle erlaubt Alternativen und verlangt keine gleichzeitige VN-Grundzahlung.",
+    "source_version": "2024-06-06",
+    "edition": "VV-VN Offenland vom 06.06.2024; Geltung 06.06.2024 bis 31.12.2030",
+    "source_refs": [
+      "a-bb-vno-2024-variant-8-1-2-a-s1-p11",
+      "a-bb-vno-2024-variant-8-1-2-b-s2-p11",
+      "a-bb-vno-2024-g2-base-replacement-s1-p11"
+    ],
+    "combination": {
+      "mode": "not_determined"
+    },
+    "target_external": {
+      "program": "Grundförderung nach 8.1.2.1a oder entsprechende Ökoregelung 4 oder entsprechende AUM-Grundförderung",
+      "region": "BB"
+    }
+  },
+  {
+    "id": "rel-bb-vno-2024-g2-b-external-base",
+    "from": "bb-2024-vn-offenland-8-1-2-b",
+    "to": null,
+    "type": "modifies",
+    "status": "documented",
+    "scope": "Dieselbe Maßnahmenfläche",
+    "description": "Die Grundförderung a kann durch entsprechende ÖR4- oder AUM-Förderung ersetzt werden.",
+    "source_version": "2024-06-06",
+    "edition": "VV-VN Offenland vom 06.06.2024; Geltung 06.06.2024 bis 31.12.2030",
+    "source_refs": [
+      "a-bb-vno-2024-g2-base-replacement-s1-p11"
+    ],
+    "combination": {
+      "mode": "not_determined"
+    },
+    "target_external": {
+      "program": "Ökoregelung 4 oder entsprechende Grundförderung nach einer AUM-Richtlinie",
+      "region": "BB"
+    }
+  },
+  {
+    "id": "rel-bb-vno-2024-g2-c-requires-base",
+    "from": "bb-2024-vn-offenland-8-1-2-c",
+    "to": null,
+    "type": "requires",
+    "status": "documented",
+    "scope": "Dieselbe Maßnahmenfläche",
+    "description": "Zusatzförderung zusätzlich zu a oder einer entsprechenden ersetzenden ÖR4-/AUM-Grundförderung. Die Quelle erlaubt Alternativen und verlangt keine gleichzeitige VN-Grundzahlung.",
+    "source_version": "2024-06-06",
+    "edition": "VV-VN Offenland vom 06.06.2024; Geltung 06.06.2024 bis 31.12.2030",
+    "source_refs": [
+      "a-bb-vno-2024-variant-8-1-2-a-s1-p11",
+      "a-bb-vno-2024-variant-8-1-2-c-s2-p11",
+      "a-bb-vno-2024-g2-base-replacement-s1-p11"
+    ],
+    "combination": {
+      "mode": "not_determined"
+    },
+    "target_external": {
+      "program": "Grundförderung nach 8.1.2.1a oder entsprechende Ökoregelung 4 oder entsprechende AUM-Grundförderung",
+      "region": "BB"
+    }
+  },
+  {
+    "id": "rel-bb-vno-2024-g2-c-external-base",
+    "from": "bb-2024-vn-offenland-8-1-2-c",
+    "to": null,
+    "type": "modifies",
+    "status": "documented",
+    "scope": "Dieselbe Maßnahmenfläche",
+    "description": "Die Grundförderung a kann durch entsprechende ÖR4- oder AUM-Förderung ersetzt werden.",
+    "source_version": "2024-06-06",
+    "edition": "VV-VN Offenland vom 06.06.2024; Geltung 06.06.2024 bis 31.12.2030",
+    "source_refs": [
+      "a-bb-vno-2024-g2-base-replacement-s1-p11"
+    ],
+    "combination": {
+      "mode": "not_determined"
+    },
+    "target_external": {
+      "program": "Ökoregelung 4 oder entsprechende Grundförderung nach einer AUM-Richtlinie",
+      "region": "BB"
+    }
+  },
+  {
+    "id": "rel-bb-vno-2024-g2-d-requires-base",
+    "from": "bb-2024-vn-offenland-8-1-2-d",
+    "to": null,
+    "type": "requires",
+    "status": "documented",
+    "scope": "Dieselbe Maßnahmenfläche",
+    "description": "Zusatzförderung zusätzlich zu a oder einer entsprechenden ersetzenden ÖR4-/AUM-Grundförderung. Die Quelle erlaubt Alternativen und verlangt keine gleichzeitige VN-Grundzahlung.",
+    "source_version": "2024-06-06",
+    "edition": "VV-VN Offenland vom 06.06.2024; Geltung 06.06.2024 bis 31.12.2030",
+    "source_refs": [
+      "a-bb-vno-2024-variant-8-1-2-a-s1-p11",
+      "a-bb-vno-2024-variant-8-1-2-d-s2-p11",
+      "a-bb-vno-2024-g2-base-replacement-s1-p11"
+    ],
+    "combination": {
+      "mode": "not_determined"
+    },
+    "target_external": {
+      "program": "Grundförderung nach 8.1.2.1a oder entsprechende Ökoregelung 4 oder entsprechende AUM-Grundförderung",
+      "region": "BB"
+    }
+  },
+  {
+    "id": "rel-bb-vno-2024-g2-d-external-base",
+    "from": "bb-2024-vn-offenland-8-1-2-d",
+    "to": null,
+    "type": "modifies",
+    "status": "documented",
+    "scope": "Dieselbe Maßnahmenfläche",
+    "description": "Die Grundförderung a kann durch entsprechende ÖR4- oder AUM-Förderung ersetzt werden.",
+    "source_version": "2024-06-06",
+    "edition": "VV-VN Offenland vom 06.06.2024; Geltung 06.06.2024 bis 31.12.2030",
+    "source_refs": [
+      "a-bb-vno-2024-g2-base-replacement-s1-p11"
+    ],
+    "combination": {
+      "mode": "not_determined"
+    },
+    "target_external": {
+      "program": "Ökoregelung 4 oder entsprechende Grundförderung nach einer AUM-Richtlinie",
+      "region": "BB"
+    }
+  },
+  {
+    "id": "rel-bb-vno-2024-g2-e-requires-base",
+    "from": "bb-2024-vn-offenland-8-1-2-e",
+    "to": null,
+    "type": "requires",
+    "status": "documented",
+    "scope": "Dieselbe Maßnahmenfläche",
+    "description": "Zusatzförderung zusätzlich zu a oder einer entsprechenden ersetzenden ÖR4-/AUM-Grundförderung. Die Quelle erlaubt Alternativen und verlangt keine gleichzeitige VN-Grundzahlung.",
+    "source_version": "2024-06-06",
+    "edition": "VV-VN Offenland vom 06.06.2024; Geltung 06.06.2024 bis 31.12.2030",
+    "source_refs": [
+      "a-bb-vno-2024-variant-8-1-2-a-s1-p11",
+      "a-bb-vno-2024-variant-8-1-2-e-s2-p11",
+      "a-bb-vno-2024-g2-base-replacement-s1-p11"
+    ],
+    "combination": {
+      "mode": "not_determined"
+    },
+    "target_external": {
+      "program": "Grundförderung nach 8.1.2.1a oder entsprechende Ökoregelung 4 oder entsprechende AUM-Grundförderung",
+      "region": "BB"
+    }
+  },
+  {
+    "id": "rel-bb-vno-2024-g2-e-external-base",
+    "from": "bb-2024-vn-offenland-8-1-2-e",
+    "to": null,
+    "type": "modifies",
+    "status": "documented",
+    "scope": "Dieselbe Maßnahmenfläche",
+    "description": "Die Grundförderung a kann durch entsprechende ÖR4- oder AUM-Förderung ersetzt werden.",
+    "source_version": "2024-06-06",
+    "edition": "VV-VN Offenland vom 06.06.2024; Geltung 06.06.2024 bis 31.12.2030",
+    "source_refs": [
+      "a-bb-vno-2024-g2-base-replacement-s1-p11"
+    ],
+    "combination": {
+      "mode": "not_determined"
+    },
+    "target_external": {
+      "program": "Ökoregelung 4 oder entsprechende Grundförderung nach einer AUM-Richtlinie",
+      "region": "BB"
+    }
+  },
+  {
+    "id": "rel-bb-vno-2024-g2-f-requires-base",
+    "from": "bb-2024-vn-offenland-8-1-2-f",
+    "to": null,
+    "type": "requires",
+    "status": "documented",
+    "scope": "Dieselbe Maßnahmenfläche",
+    "description": "Zusatzförderung zusätzlich zu a oder einer entsprechenden ersetzenden ÖR4-/AUM-Grundförderung. Die Quelle erlaubt Alternativen und verlangt keine gleichzeitige VN-Grundzahlung.",
+    "source_version": "2024-06-06",
+    "edition": "VV-VN Offenland vom 06.06.2024; Geltung 06.06.2024 bis 31.12.2030",
+    "source_refs": [
+      "a-bb-vno-2024-variant-8-1-2-a-s1-p11",
+      "a-bb-vno-2024-variant-8-1-2-f-s2-p11",
+      "a-bb-vno-2024-g2-base-replacement-s1-p11"
+    ],
+    "combination": {
+      "mode": "not_determined"
+    },
+    "target_external": {
+      "program": "Grundförderung nach 8.1.2.1a oder entsprechende Ökoregelung 4 oder entsprechende AUM-Grundförderung",
+      "region": "BB"
+    }
+  },
+  {
+    "id": "rel-bb-vno-2024-g2-f-external-base",
+    "from": "bb-2024-vn-offenland-8-1-2-f",
+    "to": null,
+    "type": "modifies",
+    "status": "documented",
+    "scope": "Dieselbe Maßnahmenfläche",
+    "description": "Die Grundförderung a kann durch entsprechende ÖR4- oder AUM-Förderung ersetzt werden.",
+    "source_version": "2024-06-06",
+    "edition": "VV-VN Offenland vom 06.06.2024; Geltung 06.06.2024 bis 31.12.2030",
+    "source_refs": [
+      "a-bb-vno-2024-g2-base-replacement-s1-p11"
+    ],
+    "combination": {
+      "mode": "not_determined"
+    },
+    "target_external": {
+      "program": "Ökoregelung 4 oder entsprechende Grundförderung nach einer AUM-Richtlinie",
+      "region": "BB"
+    }
+  },
+  {
+    "id": "rel-bb-vno-2024-g2-g-requires-base",
+    "from": "bb-2024-vn-offenland-8-1-2-g",
+    "to": null,
+    "type": "requires",
+    "status": "documented",
+    "scope": "Dieselbe Maßnahmenfläche",
+    "description": "Zusatzförderung zusätzlich zu a oder einer entsprechenden ersetzenden ÖR4-/AUM-Grundförderung. Die Quelle erlaubt Alternativen und verlangt keine gleichzeitige VN-Grundzahlung.",
+    "source_version": "2024-06-06",
+    "edition": "VV-VN Offenland vom 06.06.2024; Geltung 06.06.2024 bis 31.12.2030",
+    "source_refs": [
+      "a-bb-vno-2024-variant-8-1-2-a-s1-p11",
+      "a-bb-vno-2024-variant-8-1-2-g-s2-p11",
+      "a-bb-vno-2024-g2-base-replacement-s1-p11"
+    ],
+    "combination": {
+      "mode": "not_determined"
+    },
+    "target_external": {
+      "program": "Grundförderung nach 8.1.2.1a oder entsprechende Ökoregelung 4 oder entsprechende AUM-Grundförderung",
+      "region": "BB"
+    }
+  },
+  {
+    "id": "rel-bb-vno-2024-g2-g-external-base",
+    "from": "bb-2024-vn-offenland-8-1-2-g",
+    "to": null,
+    "type": "modifies",
+    "status": "documented",
+    "scope": "Dieselbe Maßnahmenfläche",
+    "description": "Die Grundförderung a kann durch entsprechende ÖR4- oder AUM-Förderung ersetzt werden.",
+    "source_version": "2024-06-06",
+    "edition": "VV-VN Offenland vom 06.06.2024; Geltung 06.06.2024 bis 31.12.2030",
+    "source_refs": [
+      "a-bb-vno-2024-g2-base-replacement-s1-p11"
+    ],
+    "combination": {
+      "mode": "not_determined"
+    },
+    "target_external": {
+      "program": "Ökoregelung 4 oder entsprechende Grundförderung nach einer AUM-Richtlinie",
+      "region": "BB"
+    }
+  },
+  {
+    "id": "rel-bb-vno-2024-g3-a-base-options",
+    "from": "bb-2024-vn-offenland-8-1-3-a",
+    "to": null,
+    "type": "requires",
+    "status": "documented",
+    "scope": "Dieselbe Maßnahmenfläche",
+    "description": "Eine von drei Grundförderungsalternativen: 8.1.2.1, entsprechende AUM-Grundförderung oder ÖR4.",
+    "source_version": "2024-06-06",
+    "edition": "VV-VN Offenland vom 06.06.2024; Geltung 06.06.2024 bis 31.12.2030",
+    "source_refs": [
+      "a-bb-vno-2024-g3-required-base-s1-p12"
+    ],
+    "combination": {
+      "mode": "not_determined"
+    },
+    "target_external": {
+      "program": "Grundförderung nach 8.1.2.1 oder entsprechende AUM-Grundförderung oder Ökoregelung 4",
+      "region": "BB"
+    }
+  },
+  {
+    "id": "rel-bb-vno-2024-g3-b-base-options",
+    "from": "bb-2024-vn-offenland-8-1-3-b",
+    "to": null,
+    "type": "requires",
+    "status": "documented",
+    "scope": "Dieselbe Maßnahmenfläche",
+    "description": "Eine von drei Grundförderungsalternativen: 8.1.2.1, entsprechende AUM-Grundförderung oder ÖR4.",
+    "source_version": "2024-06-06",
+    "edition": "VV-VN Offenland vom 06.06.2024; Geltung 06.06.2024 bis 31.12.2030",
+    "source_refs": [
+      "a-bb-vno-2024-g3-required-base-s1-p12"
+    ],
+    "combination": {
+      "mode": "not_determined"
+    },
+    "target_external": {
+      "program": "Grundförderung nach 8.1.2.1 oder entsprechende AUM-Grundförderung oder Ökoregelung 4",
+      "region": "BB"
+    }
+  },
+  {
+    "id": "rel-bb-vno-2024-g3-c-base-options",
+    "from": "bb-2024-vn-offenland-8-1-3-c",
+    "to": null,
+    "type": "requires",
+    "status": "documented",
+    "scope": "Dieselbe Maßnahmenfläche",
+    "description": "Eine von drei Grundförderungsalternativen: 8.1.2.1, entsprechende AUM-Grundförderung oder ÖR4.",
+    "source_version": "2024-06-06",
+    "edition": "VV-VN Offenland vom 06.06.2024; Geltung 06.06.2024 bis 31.12.2030",
+    "source_refs": [
+      "a-bb-vno-2024-g3-required-base-s1-p12"
+    ],
+    "combination": {
+      "mode": "not_determined"
+    },
+    "target_external": {
+      "program": "Grundförderung nach 8.1.2.1 oder entsprechende AUM-Grundförderung oder Ökoregelung 4",
+      "region": "BB"
+    }
+  },
+  {
+    "id": "rel-bb-vno-2024-g3-d-base-options",
+    "from": "bb-2024-vn-offenland-8-1-3-d",
+    "to": null,
+    "type": "requires",
+    "status": "documented",
+    "scope": "Dieselbe Maßnahmenfläche",
+    "description": "Eine von drei Grundförderungsalternativen: 8.1.2.1, entsprechende AUM-Grundförderung oder ÖR4.",
+    "source_version": "2024-06-06",
+    "edition": "VV-VN Offenland vom 06.06.2024; Geltung 06.06.2024 bis 31.12.2030",
+    "source_refs": [
+      "a-bb-vno-2024-g3-required-base-s1-p12"
+    ],
+    "combination": {
+      "mode": "not_determined"
+    },
+    "target_external": {
+      "program": "Grundförderung nach 8.1.2.1 oder entsprechende AUM-Grundförderung oder Ökoregelung 4",
+      "region": "BB"
+    }
+  },
+  {
+    "id": "rel-bb-vno-2024-g3-e-base-options",
+    "from": "bb-2024-vn-offenland-8-1-3-e",
+    "to": null,
+    "type": "requires",
+    "status": "documented",
+    "scope": "Dieselbe Maßnahmenfläche",
+    "description": "Eine von drei Grundförderungsalternativen: 8.1.2.1, entsprechende AUM-Grundförderung oder ÖR4.",
+    "source_version": "2024-06-06",
+    "edition": "VV-VN Offenland vom 06.06.2024; Geltung 06.06.2024 bis 31.12.2030",
+    "source_refs": [
+      "a-bb-vno-2024-g3-required-base-s1-p12"
+    ],
+    "combination": {
+      "mode": "not_determined"
+    },
+    "target_external": {
+      "program": "Grundförderung nach 8.1.2.1 oder entsprechende AUM-Grundförderung oder Ökoregelung 4",
+      "region": "BB"
+    }
+  },
+  {
+    "id": "rel-bb-vno-2024-g5-a-eco1d",
+    "from": "bb-2024-vn-offenland-8-1-5-a",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "Dieselbe Maßnahmenfläche",
+    "description": "Keine VN-Schonflächenförderung auf Maßnahmenflächen mit bereits beantragter ÖR1d.",
+    "source_version": "2024-06-06",
+    "edition": "VV-VN Offenland vom 06.06.2024; Geltung 06.06.2024 bis 31.12.2030",
+    "source_refs": [
+      "a-bb-vno-2024-g5-eco1d-s1-p13"
+    ],
+    "combination": {
+      "mode": "not_determined"
+    },
+    "target_external": {
+      "program": "Ökoregelung 1d"
+    }
+  },
+  {
+    "id": "rel-bb-vno-2024-g5-b-eco1d",
+    "from": "bb-2024-vn-offenland-8-1-5-b",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "Dieselbe Maßnahmenfläche",
+    "description": "Keine VN-Schonflächenförderung auf Maßnahmenflächen mit bereits beantragter ÖR1d.",
+    "source_version": "2024-06-06",
+    "edition": "VV-VN Offenland vom 06.06.2024; Geltung 06.06.2024 bis 31.12.2030",
+    "source_refs": [
+      "a-bb-vno-2024-g5-eco1d-s1-p13"
+    ],
+    "combination": {
+      "mode": "not_determined"
+    },
+    "target_external": {
+      "program": "Ökoregelung 1d"
+    }
+  },
+  {
+    "id": "rel-bb-vno-2024-g9-a-agz",
+    "from": "bb-2024-vn-offenland-8-1-9-a",
+    "to": null,
+    "type": "modifies",
+    "status": "documented",
+    "scope": "Dieselbe Maßnahmenfläche",
+    "description": "Wurde AGZ für dieselbe Maßnahmenfläche gewährt, VN-Förderung um den AGZ-Betrag kürzen.",
+    "source_version": "2024-06-06",
+    "edition": "VV-VN Offenland vom 06.06.2024; Geltung 06.06.2024 bis 31.12.2030",
+    "source_refs": [
+      "a-bb-vno-2024-g9-agz-deduction-s1-p15"
+    ],
+    "combination": {
+      "mode": "deduction"
+    },
+    "target_external": {
+      "program": "Ausgleichszulage für landwirtschaftliche Unternehmen in benachteiligten Gebieten (AGZ)"
+    }
+  },
+  {
+    "id": "rel-bb-vno-2024-g9-b-agz",
+    "from": "bb-2024-vn-offenland-8-1-9-b",
+    "to": null,
+    "type": "modifies",
+    "status": "documented",
+    "scope": "Dieselbe Maßnahmenfläche",
+    "description": "Wurde AGZ für dieselbe Maßnahmenfläche gewährt, VN-Förderung um den AGZ-Betrag kürzen.",
+    "source_version": "2024-06-06",
+    "edition": "VV-VN Offenland vom 06.06.2024; Geltung 06.06.2024 bis 31.12.2030",
+    "source_refs": [
+      "a-bb-vno-2024-g9-agz-deduction-s1-p15"
+    ],
+    "combination": {
+      "mode": "deduction"
+    },
+    "target_external": {
+      "program": "Ausgleichszulage für landwirtschaftliche Unternehmen in benachteiligten Gebieten (AGZ)"
+    }
+  },
+  {
+    "id": "rel-bb-vno-2024-a5-b-base",
+    "from": "bb-2024-vn-offenland-8-2-5-b",
+    "to": "bb-2024-vn-offenland-8-2-5-a",
+    "type": "requires",
+    "status": "documented",
+    "scope": "Dieselbe Maßnahmenfläche",
+    "description": "Zusatzfördergegenstand ausdrücklich zusätzlich zu Grundförderung a.",
+    "source_version": "2024-06-06",
+    "edition": "VV-VN Offenland vom 06.06.2024; Geltung 06.06.2024 bis 31.12.2030",
+    "source_refs": [
+      "a-bb-vno-2024-variant-8-2-5-b-s1-p19"
+    ],
+    "combination": {
+      "mode": "not_determined"
+    }
+  },
+  {
+    "id": "rel-bb-vno-2024-a5-c-base",
+    "from": "bb-2024-vn-offenland-8-2-5-c",
+    "to": "bb-2024-vn-offenland-8-2-5-a",
+    "type": "requires",
+    "status": "documented",
+    "scope": "Dieselbe Maßnahmenfläche",
+    "description": "Zusatzfördergegenstand ausdrücklich zusätzlich zu Grundförderung a.",
+    "source_version": "2024-06-06",
+    "edition": "VV-VN Offenland vom 06.06.2024; Geltung 06.06.2024 bis 31.12.2030",
+    "source_refs": [
+      "a-bb-vno-2024-variant-8-2-5-c-s1-p19"
+    ],
+    "combination": {
+      "mode": "not_determined"
+    }
+  },
+  {
+    "id": "rel-bb-vno-2024-a5-d-base",
+    "from": "bb-2024-vn-offenland-8-2-5-d",
+    "to": "bb-2024-vn-offenland-8-2-5-a",
+    "type": "requires",
+    "status": "documented",
+    "scope": "Dieselbe Maßnahmenfläche",
+    "description": "Zusatzfördergegenstand ausdrücklich zusätzlich zu Grundförderung a.",
+    "source_version": "2024-06-06",
+    "edition": "VV-VN Offenland vom 06.06.2024; Geltung 06.06.2024 bis 31.12.2030",
+    "source_refs": [
+      "a-bb-vno-2024-variant-8-2-5-d-s1-p19"
+    ],
+    "combination": {
+      "mode": "not_determined"
+    }
+  },
+  {
+    "id": "rel-bb-vno-2024-a6-eco-1b",
+    "from": "bb-2024-vn-offenland-8-2-6",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "Dieselbe Maßnahmenfläche",
+    "description": "Keine Kombination mit Ökoregelung 1b.",
+    "source_version": "2024-06-06",
+    "edition": "VV-VN Offenland vom 06.06.2024; Geltung 06.06.2024 bis 31.12.2030",
+    "source_refs": [
+      "a-bb-vno-2024-a6-eco-exclusion-s1-p20"
+    ],
+    "combination": {
+      "mode": "not_determined"
+    },
+    "target_external": {
+      "program": "Ökoregelung 1b"
+    }
+  },
+  {
+    "id": "rel-bb-vno-2024-a6-eco-1c",
+    "from": "bb-2024-vn-offenland-8-2-6",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "Dieselbe Maßnahmenfläche",
+    "description": "Keine Kombination mit Ökoregelung 1c.",
+    "source_version": "2024-06-06",
+    "edition": "VV-VN Offenland vom 06.06.2024; Geltung 06.06.2024 bis 31.12.2030",
+    "source_refs": [
+      "a-bb-vno-2024-a6-eco-exclusion-s1-p20"
+    ],
+    "combination": {
+      "mode": "not_determined"
+    },
+    "target_external": {
+      "program": "Ökoregelung 1c"
+    }
+  },
+  {
+    "id": "rel-bb-vno-2024-a7-eco1",
+    "from": "bb-2024-vn-offenland-8-2-7",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "Dieselbe Maßnahmenfläche",
+    "description": "Keine Kombination mit Ökoregelung 1.",
+    "source_version": "2024-06-06",
+    "edition": "VV-VN Offenland vom 06.06.2024; Geltung 06.06.2024 bis 31.12.2030",
+    "source_refs": [
+      "a-bb-vno-2024-a7-eco-exclusion-s1-p20"
+    ],
+    "combination": {
+      "mode": "not_determined"
+    },
+    "target_external": {
+      "program": "Ökoregelung 1"
+    }
+  },
+  {
+    "id": "rel-bb-vno-2024-a5-b-c",
+    "from": "bb-2024-vn-offenland-8-2-5-b",
+    "to": "bb-2024-vn-offenland-8-2-5-c",
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "Dieselbe Maßnahmenfläche",
+    "description": "Die Fördergegenstände b (Gülleverzicht) und c (Verzicht jeglicher Düngung) dürfen nicht kombiniert werden.",
+    "source_version": "2024-06-06",
+    "edition": "VV-VN Offenland vom 06.06.2024; Geltung 06.06.2024 bis 31.12.2030",
+    "source_refs": [
+      "a-bb-vno-2024-a5-combinations-s1-p19"
+    ],
+    "combination": {
+      "mode": "not_determined"
+    }
+  },
+  {
+    "id": "rel-bb-vno-2024-a5-a-d",
+    "from": "bb-2024-vn-offenland-8-2-5-a",
+    "to": "bb-2024-vn-offenland-8-2-5-d",
+    "type": "combinable",
+    "status": "documented",
+    "scope": "Dieselbe Maßnahmenfläche",
+    "description": "Kombination der Fördergegenstände zulässig, ausgenommen b+c; keine automatisch berechnete Summe.",
+    "source_version": "2024-06-06",
+    "edition": "VV-VN Offenland vom 06.06.2024; Geltung 06.06.2024 bis 31.12.2030",
+    "source_refs": [
+      "a-bb-vno-2024-a5-combinations-s1-p19"
+    ],
+    "combination": {
+      "mode": "not_determined"
+    }
+  },
+  {
+    "id": "rel-bb-vno-2024-a5-b-d",
+    "from": "bb-2024-vn-offenland-8-2-5-b",
+    "to": "bb-2024-vn-offenland-8-2-5-d",
+    "type": "combinable",
+    "status": "documented",
+    "scope": "Dieselbe Maßnahmenfläche",
+    "description": "Kombination der Fördergegenstände zulässig, ausgenommen b+c; keine automatisch berechnete Summe.",
+    "source_version": "2024-06-06",
+    "edition": "VV-VN Offenland vom 06.06.2024; Geltung 06.06.2024 bis 31.12.2030",
+    "source_refs": [
+      "a-bb-vno-2024-a5-combinations-s1-p19"
+    ],
+    "combination": {
+      "mode": "not_determined"
+    }
+  },
+  {
+    "id": "rel-bb-vno-2024-a5-c-d",
+    "from": "bb-2024-vn-offenland-8-2-5-c",
+    "to": "bb-2024-vn-offenland-8-2-5-d",
+    "type": "combinable",
+    "status": "documented",
+    "scope": "Dieselbe Maßnahmenfläche",
+    "description": "Kombination der Fördergegenstände zulässig, ausgenommen b+c; keine automatisch berechnete Summe.",
+    "source_version": "2024-06-06",
+    "edition": "VV-VN Offenland vom 06.06.2024; Geltung 06.06.2024 bis 31.12.2030",
+    "source_refs": [
+      "a-bb-vno-2024-a5-combinations-s1-p19"
+    ],
+    "combination": {
+      "mode": "not_determined"
+    }
+  },
+  {
+    "id": "rel-bb-vnw-2024-a1-other-funded-measure",
+    "from": "bb-2024-vn-wald-a1",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "Dieselbe bereits durch andere Förderprogramme geförderte Maßnahme nach 2.2.5",
+    "description": "Für bereits durch andere Förderprogramme geförderte Maßnahmen dürfen keine Wald-Zuwendungsverträge geschlossen werden; Doppelförderung und Kumulierung sind ausgeschlossen. Keine pauschale betriebliche Sperre oder namentlich unbelegte Programmkombination.",
+    "source_refs": [
+      "a-bb-vnw-2024-excluded-impact-compensation-s1-p3",
+      "a-bb-vnw-2024-excluded-other-program-funding-s2-p4"
+    ],
+    "source_version": "2024-08-29",
+    "edition": "VV-VN-Wald vom 29.08.2024; Inkrafttreten mit Unterzeichnung, Geltung bis 31.12.2029",
+    "target_external": {
+      "record_scope": "external_reference_only",
+      "title": "Andere Förderung derselben Maßnahme",
+      "region": "BB"
+    },
+    "combination": {
+      "mode": "not_determined",
+      "note": "Ausschluss der bereits anderweitig geförderten Maßnahme, kein Rechenmodell für Gesamtzahlungen."
+    }
+  },
+  {
+    "id": "rel-bb-vnw-2024-a2-other-funded-measure",
+    "from": "bb-2024-vn-wald-a2",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "Dieselbe bereits durch andere Förderprogramme geförderte Maßnahme nach 2.2.5",
+    "description": "Für bereits durch andere Förderprogramme geförderte Maßnahmen dürfen keine Wald-Zuwendungsverträge geschlossen werden; Doppelförderung und Kumulierung sind ausgeschlossen. Keine pauschale betriebliche Sperre oder namentlich unbelegte Programmkombination.",
+    "source_refs": [
+      "a-bb-vnw-2024-excluded-impact-compensation-s1-p3",
+      "a-bb-vnw-2024-excluded-other-program-funding-s2-p4"
+    ],
+    "source_version": "2024-08-29",
+    "edition": "VV-VN-Wald vom 29.08.2024; Inkrafttreten mit Unterzeichnung, Geltung bis 31.12.2029",
+    "target_external": {
+      "record_scope": "external_reference_only",
+      "title": "Andere Förderung derselben Maßnahme",
+      "region": "BB"
+    },
+    "combination": {
+      "mode": "not_determined",
+      "note": "Ausschluss der bereits anderweitig geförderten Maßnahme, kein Rechenmodell für Gesamtzahlungen."
+    }
+  },
+  {
+    "id": "rel-bb-vnw-2024-a3-other-funded-measure",
+    "from": "bb-2024-vn-wald-a3",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "Dieselbe bereits durch andere Förderprogramme geförderte Maßnahme nach 2.2.5",
+    "description": "Für bereits durch andere Förderprogramme geförderte Maßnahmen dürfen keine Wald-Zuwendungsverträge geschlossen werden; Doppelförderung und Kumulierung sind ausgeschlossen. Keine pauschale betriebliche Sperre oder namentlich unbelegte Programmkombination.",
+    "source_refs": [
+      "a-bb-vnw-2024-excluded-impact-compensation-s1-p3",
+      "a-bb-vnw-2024-excluded-other-program-funding-s2-p4"
+    ],
+    "source_version": "2024-08-29",
+    "edition": "VV-VN-Wald vom 29.08.2024; Inkrafttreten mit Unterzeichnung, Geltung bis 31.12.2029",
+    "target_external": {
+      "record_scope": "external_reference_only",
+      "title": "Andere Förderung derselben Maßnahme",
+      "region": "BB"
+    },
+    "combination": {
+      "mode": "not_determined",
+      "note": "Ausschluss der bereits anderweitig geförderten Maßnahme, kein Rechenmodell für Gesamtzahlungen."
+    }
+  },
+  {
+    "id": "rel-bb-vnw-2024-a4-other-funded-measure",
+    "from": "bb-2024-vn-wald-a4",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "Dieselbe bereits durch andere Förderprogramme geförderte Maßnahme nach 2.2.5",
+    "description": "Für bereits durch andere Förderprogramme geförderte Maßnahmen dürfen keine Wald-Zuwendungsverträge geschlossen werden; Doppelförderung und Kumulierung sind ausgeschlossen. Keine pauschale betriebliche Sperre oder namentlich unbelegte Programmkombination.",
+    "source_refs": [
+      "a-bb-vnw-2024-excluded-impact-compensation-s1-p3",
+      "a-bb-vnw-2024-excluded-other-program-funding-s2-p4"
+    ],
+    "source_version": "2024-08-29",
+    "edition": "VV-VN-Wald vom 29.08.2024; Inkrafttreten mit Unterzeichnung, Geltung bis 31.12.2029",
+    "target_external": {
+      "record_scope": "external_reference_only",
+      "title": "Andere Förderung derselben Maßnahme",
+      "region": "BB"
+    },
+    "combination": {
+      "mode": "not_determined",
+      "note": "Ausschluss der bereits anderweitig geförderten Maßnahme, kein Rechenmodell für Gesamtzahlungen."
+    }
+  },
+  {
+    "id": "rel-bb-vnw-2024-b-other-funded-measure",
+    "from": "bb-2024-vn-wald-b",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "Dieselbe bereits durch andere Förderprogramme geförderte Maßnahme nach 2.2.5",
+    "description": "Für bereits durch andere Förderprogramme geförderte Maßnahmen dürfen keine Wald-Zuwendungsverträge geschlossen werden; Doppelförderung und Kumulierung sind ausgeschlossen. Keine pauschale betriebliche Sperre oder namentlich unbelegte Programmkombination.",
+    "source_refs": [
+      "a-bb-vnw-2024-excluded-impact-compensation-s1-p3",
+      "a-bb-vnw-2024-excluded-other-program-funding-s2-p4"
+    ],
+    "source_version": "2024-08-29",
+    "edition": "VV-VN-Wald vom 29.08.2024; Inkrafttreten mit Unterzeichnung, Geltung bis 31.12.2029",
+    "target_external": {
+      "record_scope": "external_reference_only",
+      "title": "Andere Förderung derselben Maßnahme",
+      "region": "BB"
+    },
+    "combination": {
+      "mode": "not_determined",
+      "note": "Ausschluss der bereits anderweitig geförderten Maßnahme, kein Rechenmodell für Gesamtzahlungen."
+    }
+  },
+  {
+    "id": "rel-bb-vnw-2024-c-other-funded-measure",
+    "from": "bb-2024-vn-wald-c",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "Dieselbe bereits durch andere Förderprogramme geförderte Maßnahme nach 2.2.5",
+    "description": "Für bereits durch andere Förderprogramme geförderte Maßnahmen dürfen keine Wald-Zuwendungsverträge geschlossen werden; Doppelförderung und Kumulierung sind ausgeschlossen. Keine pauschale betriebliche Sperre oder namentlich unbelegte Programmkombination.",
+    "source_refs": [
+      "a-bb-vnw-2024-excluded-impact-compensation-s1-p3",
+      "a-bb-vnw-2024-excluded-other-program-funding-s2-p4"
+    ],
+    "source_version": "2024-08-29",
+    "edition": "VV-VN-Wald vom 29.08.2024; Inkrafttreten mit Unterzeichnung, Geltung bis 31.12.2029",
+    "target_external": {
+      "record_scope": "external_reference_only",
+      "title": "Andere Förderung derselben Maßnahme",
+      "region": "BB"
+    },
+    "combination": {
+      "mode": "not_determined",
+      "note": "Ausschluss der bereits anderweitig geförderten Maßnahme, kein Rechenmodell für Gesamtzahlungen."
+    }
+  },
+  {
+    "id": "rel-bb-vnw-2024-d-other-funded-measure",
+    "from": "bb-2024-vn-wald-d",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "Dieselbe bereits durch andere Förderprogramme geförderte Maßnahme nach 2.2.5",
+    "description": "Für bereits durch andere Förderprogramme geförderte Maßnahmen dürfen keine Wald-Zuwendungsverträge geschlossen werden; Doppelförderung und Kumulierung sind ausgeschlossen. Keine pauschale betriebliche Sperre oder namentlich unbelegte Programmkombination.",
+    "source_refs": [
+      "a-bb-vnw-2024-excluded-impact-compensation-s1-p3",
+      "a-bb-vnw-2024-excluded-other-program-funding-s2-p4"
+    ],
+    "source_version": "2024-08-29",
+    "edition": "VV-VN-Wald vom 29.08.2024; Inkrafttreten mit Unterzeichnung, Geltung bis 31.12.2029",
+    "target_external": {
+      "record_scope": "external_reference_only",
+      "title": "Andere Förderung derselben Maßnahme",
+      "region": "BB"
+    },
+    "combination": {
+      "mode": "not_determined",
+      "note": "Ausschluss der bereits anderweitig geförderten Maßnahme, kein Rechenmodell für Gesamtzahlungen."
+    }
+  },
+  {
+    "id": "rel-bb-vnw-2024-e-other-funded-measure",
+    "from": "bb-2024-vn-wald-e",
+    "to": null,
+    "type": "incompatible",
+    "status": "documented",
+    "scope": "Dieselbe bereits durch andere Förderprogramme geförderte Maßnahme nach 2.2.5",
+    "description": "Für bereits durch andere Förderprogramme geförderte Maßnahmen dürfen keine Wald-Zuwendungsverträge geschlossen werden; Doppelförderung und Kumulierung sind ausgeschlossen. Keine pauschale betriebliche Sperre oder namentlich unbelegte Programmkombination.",
+    "source_refs": [
+      "a-bb-vnw-2024-excluded-impact-compensation-s1-p3",
+      "a-bb-vnw-2024-excluded-other-program-funding-s2-p4"
+    ],
+    "source_version": "2024-08-29",
+    "edition": "VV-VN-Wald vom 29.08.2024; Inkrafttreten mit Unterzeichnung, Geltung bis 31.12.2029",
+    "target_external": {
+      "record_scope": "external_reference_only",
+      "title": "Andere Förderung derselben Maßnahme",
+      "region": "BB"
+    },
+    "combination": {
+      "mode": "not_determined",
+      "note": "Ausschluss der bereits anderweitig geförderten Maßnahme, kein Rechenmodell für Gesamtzahlungen."
+    }
   }
 ]

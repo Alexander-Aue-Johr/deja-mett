@@ -259649,6 +259649,1127 @@
       },
       "rationale": "II E2, PDF-S.16: extensive Bewirtschaftung von Ackerflächen. CAPRI Online Manual, Annex Code lists, Table1 (REGIO rows), rowARAB: Arable land. Andere gleichnamige Namensräume werden nicht gleichgesetzt.",
       "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07"
+    },
+    {
+      "id": "cla-bb-koop-2023-jrc-d24-specific-landscape-concept",
+      "scheme": "jrc",
+      "class_id": "jrc:D24",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2023-aukm-kooperative-massnahmen"
+      ],
+      "requirement_id": "req-bb-koop-2023-specific-landscape-concept",
+      "fact_id": "fact-bb-koop-2023-specific-landscape-concept",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-koop-2023-specific-landscape-concept-s1-p7"
+      ],
+      "rule_context": [],
+      "taxonomy_version": "JRC133862 (2024)",
+      "rationale": "Das Fachkonzept enthält ausdrücklich Biodiversitätsziele und die zugehörigen konkreten Maßnahmen und ist verpflichtender Interventionsbestandteil. D24 umfasst sowohl geförderte Pläne als auch Teilnahmevoraussetzungen. Die Aussage benennt nicht nur ein abstraktes Biodiversitätsziel.",
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "measure",
+        "evidence_kind": "verified_synonym",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "mention": "Die Kooperative grenzt das betreffende Projektgebiet ab, legt die gemeinsamen Biodiversitäts- und Klima- schutzziele sowie die dazugehörigen konkreten Maßnahmen in einem landschaftsbezogenen Fachkonzept fest.",
+        "qualification": "Nur Fakt des landschaftsbezogenen Fachkonzepts; weder Gebietsabgrenzung noch Prämienkalkulation erhält diese Klasse."
+      }
+    },
+    {
+      "id": "cla-bb-koop-2023-jrc-d2x-specific-annual-use-plan",
+      "scheme": "jrc",
+      "class_id": "jrc:D2X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2023-aukm-kooperative-massnahmen"
+      ],
+      "requirement_id": "req-bb-koop-2023-specific-annual-use-plan",
+      "fact_id": "fact-bb-koop-2023-specific-annual-use-plan",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-koop-2023-specific-annual-use-plan-s1-p7"
+      ],
+      "rule_context": [],
+      "taxonomy_version": "JRC133862 (2024)",
+      "rationale": "Jährlicher Nutzungsplan ist eine ausdrücklich verpflichtende Managementplanung. Die jährliche operative Planung kann die projektindividuell festgelegten Klima- und Biodiversitätsmaßnahmen betreffen; die allgemeinere Klasse wird daher für diesen Fakt verwendet.",
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "measure",
+        "evidence_kind": "verified_synonym",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "mention": "Auf Grundlage des landschaftsbezogenen Fachkonzeptes hat das Projektmanagement zusammen mit den Mitgliedern der Kooperative jährlich einen Nutzungsplan zu erstellen und mit der zuständigen Umweltschutz- behörde abzustimmen.",
+        "qualification": "Nur Erstellen des jährlichen Plans; Behördenabstimmung, Kontrolle, Dokumentation, Beihilfe und Anerkennung erhalten keine solche Praxiszuordnung."
+      }
+    },
+    {
+      "id": "cla-bb-vno-2024-balkenmaehwerk-g223",
+      "scheme": "jrc",
+      "class_id": "jrc:G223",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2024-vn-offenland-8-1-4"
+      ],
+      "requirement_id": "req-bb-vno-2024-variant-8-1-4-standard",
+      "fact_id": "fact-bb-vno-2024-variant-8-1-4-standard-1",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-vno-2024-variant-8-1-4-standard-s1-p13"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "obligation",
+        "scope": "measure",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "VV 8.1.4 verlangt das Balkenmähwerk. JRC133862, physische Seiten 46–48: G223 passt zur Maschinenwahl beim Mähen; G221/G222 betreffen andere Beschränkungen, G28/W131 besondere Flächenkontexte.",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices"
+    },
+    {
+      "id": "cla-bb-vno-2024-teilmahd-g223",
+      "scheme": "jrc",
+      "class_id": "jrc:G223",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2024-vn-offenland-8-1-6"
+      ],
+      "requirement_id": "req-bb-vno-2024-g6-max-share",
+      "fact_id": "fact-bb-vno-2024-g6-max-share-1",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-vno-2024-g6-max-share-s1-p14"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "measure",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "VV 8.1.6 begrenzt die gleichzeitig gemähte Schlagfläche. Geprüft: JRC G2X/G22X/G221/G222/G223/G28, physische Seiten 46–48. Die gestaffelte Mahd wird nicht als Landschaftsaufteilung L61 oder als Maximalzahl jährlicher Schnitte erfasst.",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices"
+    },
+    {
+      "id": "cla-bb-vno-2024-mosaikmahd-g223",
+      "scheme": "jrc",
+      "class_id": "jrc:G223",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2024-vn-offenland-8-1-7"
+      ],
+      "requirement_id": "req-bb-vno-2024-g7-max-share",
+      "fact_id": "fact-bb-vno-2024-g7-max-share-1",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-vno-2024-g7-max-share-s1-p14"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "measure",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "VV 8.1.7 begrenzt die gemähte Maßnahmenfläche je Termin. Nach JRC G223, physische Seiten 47–48, ist dies eine sonstige Mahdbeschränkung; G222 und L61 würden Schnittzahl bzw. physische Flurteilung ausdrücken.",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices"
+    },
+    {
+      "id": "cla-bb-vno-2024-gruenland-pflugverbot-g25",
+      "scheme": "jrc",
+      "class_id": "jrc:G25",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2024-vn-offenland-8-1-2-a",
+        "bb-2024-vn-offenland-8-1-2-b",
+        "bb-2024-vn-offenland-8-1-2-c",
+        "bb-2024-vn-offenland-8-1-2-d",
+        "bb-2024-vn-offenland-8-1-2-e",
+        "bb-2024-vn-offenland-8-1-2-f",
+        "bb-2024-vn-offenland-8-1-2-g",
+        "bb-2024-vn-offenland-8-1-3-a",
+        "bb-2024-vn-offenland-8-1-3-b",
+        "bb-2024-vn-offenland-8-1-3-c",
+        "bb-2024-vn-offenland-8-1-3-d",
+        "bb-2024-vn-offenland-8-1-3-e",
+        "bb-2024-vn-offenland-8-1-4",
+        "bb-2024-vn-offenland-8-1-5-a",
+        "bb-2024-vn-offenland-8-1-5-b",
+        "bb-2024-vn-offenland-8-1-6",
+        "bb-2024-vn-offenland-8-1-7",
+        "bb-2024-vn-offenland-8-1-8",
+        "bb-2024-vn-offenland-8-1-9-a",
+        "bb-2024-vn-offenland-8-1-9-b",
+        "bb-2024-vn-offenland-8-1-10-a",
+        "bb-2024-vn-offenland-8-1-10-b",
+        "bb-2024-vn-offenland-8-1-10-c",
+        "bb-2024-vn-offenland-8-1-10-d"
+      ],
+      "requirement_id": "req-bb-vno-2024-grassland-prohibition-ploughing",
+      "fact_id": "fact-bb-vno-2024-grassland-prohibition-ploughing-1",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-vno-2024-grassland-prohibition-psm-s1-p10",
+        "a-bb-vno-2024-grassland-prohibition-ploughing-s2-p10"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "general",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "VV 8.1.1.1 verbietet Pflügen für die ausdrücklich zugeordneten Grünlandmaßnahmen. Geprüft: JRC G25 mit G2X, G24 und G26, physische Seiten 46–48. Ein allgemeines Umwandlungsverbot wird daraus nicht zusätzlich abgeleitet.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-bb-vno-2024-acker-dauergruenland-g27",
+      "scheme": "jrc",
+      "class_id": "jrc:G27",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2024-vn-offenland-8-2-2"
+      ],
+      "requirement_id": "req-bb-vno-2024-variant-8-2-2-standard",
+      "fact_id": "fact-bb-vno-2024-variant-8-2-2-standard-1",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-vno-2024-variant-8-2-2-standard-s1-p17"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "obligation",
+        "scope": "measure",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "VV 8.2.2 nennt die dauerhafte Umwandlung von Acker in Grünland. Geprüft: JRC G27, G2X, G24 und G26, physische Seiten 46–48; die Maßnahme stellt keine Nachsaat bereits bestehenden Grünlands dar.",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices"
+    },
+    {
+      "id": "cla-bb-vno-2024-acker-temporaer-gruenland-g2x",
+      "scheme": "jrc",
+      "class_id": "jrc:G2X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2024-vn-offenland-8-2-1"
+      ],
+      "requirement_id": "req-bb-vno-2024-variant-8-2-1-standard",
+      "fact_id": "fact-bb-vno-2024-variant-8-2-1-standard-1",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-vno-2024-variant-8-2-1-standard-s1-p16"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "definition",
+        "scope": "measure",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "VV 8.2.1 nutzt Acker als extensives Grünland und erhält den Ackerstatus. JRC G2X, physische Seite 46, umfasst temporäres Grünland. Die speziellere Umwandlungsklasse G27 wird hier wegen des ausdrücklich verbleibenden Ackerstatus nicht behauptet.",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices"
+    },
+    {
+      "id": "cla-bb-vno-2024-gruenland-mineral-n-f1x",
+      "scheme": "jrc",
+      "class_id": "jrc:F1X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2024-vn-offenland-8-1-2-a"
+      ],
+      "requirement_id": "req-bb-vno-2024-variant-8-1-2-a",
+      "fact_id": "fact-bb-vno-2024-variant-8-1-2-a-1",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-vno-2024-variant-8-1-2-a-s1-p11",
+        "a-bb-vno-2024-variant-8-1-2-a-s2-p11"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "prohibition",
+        "scope": "measure",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur mineralischer Stickstoff ist ausdrücklich ausgeschlossen. Keine Gleichsetzung mit F112 als Verzicht auf alle Mineraldünger und keine mengenmäßige Obergrenze ergänzt."
+      },
+      "rationale": "Der Quellengegenstand ist der Verzicht auf mineralische Stickstoffdünger. JRC F1X und Nachbarn F11X/F112/F12X, physische Seite 20, wurden geprüft. Die Aussage trägt die Oberklasse der Düngebeschränkungen; eine allgemeine Mineraldüngerfreiheit wäre weiter als die Quelle.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-bb-vno-2024-acker-mineral-n-f1x",
+      "scheme": "jrc",
+      "class_id": "jrc:F1X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2024-vn-offenland-8-2-5-a"
+      ],
+      "requirement_id": "req-bb-vno-2024-variant-8-2-5-a",
+      "fact_id": "fact-bb-vno-2024-variant-8-2-5-a-1",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-vno-2024-variant-8-2-5-a-s1-p19"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "prohibition",
+        "scope": "measure",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur mineralischer Stickstoff ist ausdrücklich ausgeschlossen. Keine Gleichsetzung mit F112 als Verzicht auf alle Mineraldünger und keine mengenmäßige Obergrenze ergänzt."
+      },
+      "rationale": "Der Quellengegenstand ist der Verzicht auf mineralische Stickstoffdünger. JRC F1X und Nachbarn F11X/F112/F12X, physische Seite 20, wurden geprüft. Die Aussage trägt die Oberklasse der Düngebeschränkungen; eine allgemeine Mineraldüngerfreiheit wäre weiter als die Quelle.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-bb-vno-2024-gruenland-guelle-f116",
+      "scheme": "jrc",
+      "class_id": "jrc:F116",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2024-vn-offenland-8-1-2-f"
+      ],
+      "requirement_id": "req-bb-vno-2024-variant-8-1-2-f",
+      "fact_id": "fact-bb-vno-2024-variant-8-1-2-f-1",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-vno-2024-variant-8-1-2-a-s1-p11",
+        "a-bb-vno-2024-variant-8-1-2-f-s2-p11"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "prohibition",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Zusatzvariante; nur Unternehmen mit Gülleanfall. Die Voraussetzung sowie die Grundförderung nach 8.1.2.1a beziehungsweise deren nach 8.1.2.2 zugelassene Ersetzung bleiben maßgeblich."
+      },
+      "rationale": "VV 8.1.2f nennt keinen Gülleeinsatz bei Unternehmen mit Gülleanfall. JRC F116 wurde mit F11X/F113/F111, physische Seite 20, verglichen; die spezielle Stoffart ist belegt.",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices"
+    },
+    {
+      "id": "cla-bb-vno-2024-acker-guelle-f116",
+      "scheme": "jrc",
+      "class_id": "jrc:F116",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2024-vn-offenland-8-2-5-b"
+      ],
+      "requirement_id": "req-bb-vno-2024-variant-8-2-5-b",
+      "fact_id": "fact-bb-vno-2024-variant-8-2-5-b-1",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-vno-2024-variant-8-2-5-b-s1-p19"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "prohibition",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Zusatzförderung zu 8.2.5a; kein eigenständiger betriebsweiter Düngestandard."
+      },
+      "rationale": "VV 8.2.5b fordert zusätzlichen Gülleverzicht. Geprüft: JRC F116/F11X/F113/F111, physische Seite 20; kein umfassender Verzicht auf alle organischen Dünger wird abgeleitet.",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices"
+    },
+    {
+      "id": "cla-bb-vno-2024-regiosaat-blueten-l211",
+      "scheme": "jrc",
+      "class_id": "jrc:L211",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2024-vn-offenland-8-2-6"
+      ],
+      "requirement_id": "req-bb-vno-2024-variant-8-2-6-standard",
+      "fact_id": "fact-bb-vno-2024-variant-8-2-6-standard-1",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-vno-2024-variant-8-2-6-standard-s1-p19"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "definition",
+        "scope": "measure",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "VV 8.2.6 beschreibt mehrjährige, mit Regiosaatgut angelegte Blühstreifen. Geprüft: JRC L2X/L21X/L211/L22X/L223 und R13X, physische Seiten 31 und 40–41. Der ausdrücklich eingesäte Blühstreifen begründet die spezifische Zuordnung.",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices"
+    },
+    {
+      "id": "cla-bb-vno-2024-feldvogelinsel-z18",
+      "scheme": "jrc",
+      "class_id": "jrc:Z18",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2024-vn-offenland-8-2-3"
+      ],
+      "requirement_id": "req-bb-vno-2024-variant-8-2-3-standard",
+      "fact_id": "fact-bb-vno-2024-variant-8-2-3-standard-1",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-vno-2024-variant-8-2-3-standard-s1-p18"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "definition",
+        "scope": "measure",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "VV 8.2.3 fördert Feldvogelinseln. Geprüft: JRC Z1X/Z14/Z16/Z18, physische Seiten 52–53, sowie G223; die Feldvogelinsel ist ein ausdrücklich erfasstes Beispiel für Z18.",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices"
+    },
+    {
+      "id": "cla-bb-vno-2024-streuobst-kontext-l41",
+      "scheme": "jrc",
+      "class_id": "jrc:L41",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2024-vn-offenland-8-3-8-a",
+        "bb-2024-vn-offenland-8-3-8-b",
+        "bb-2024-vn-offenland-8-3-8-c"
+      ],
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-vno-2024-title-8-3-8-p25",
+        "a-bb-vno-2024-variant-8-3-8-a-s1-p25"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "conservation_target",
+        "meaning": "description",
+        "scope": "measure",
+        "evidence_kind": "linked_context",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "requirement",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "mention": "Pflege von Streuobstbeständen",
+        "qualification": "Nur Kontextbezug des Förderbereichs 8.3.8 zur Pflege von Streuobstbeständen. L41 wird nicht als exakte Klasse für Erziehungs-, Erhaltungs- oder Altbaumschnitt beziehungsweise das Setzen auf Torso verwendet. Der Umfang einer landschaftsweiten Verpflichtung ist im konkreten Vertrag zu prüfen."
+      },
+      "rationale": "Der Titel und die Einleitung zu 8.3.8 belegen Streuobstbestände als Erhaltungsgegenstand. Der vollständige JRC-Elternknoten L4X auf physischen Seiten 41–42 verlangt den Landschaftsbezug; konkrete Elemente und Tätigkeiten sind anders zu klassifizieren. Deshalb bleibt nur dieser qualifizierte Kontextbezug ohne Bindung an die Schnitt- oder Torso-Fakten. Keine ungeprüfte Ersatzklasse oder Baumgeometrie.",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices"
+    },
+    {
+      "id": "cla-bb-vno-2024-biotop-8-3-1-a-g11",
+      "scheme": "jrc",
+      "class_id": "jrc:G11",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2024-vn-offenland-8-3-1-a"
+      ],
+      "requirement_id": "req-bb-vno-2024-variant-8-3-1-a",
+      "fact_id": "fact-bb-vno-2024-variant-8-3-1-a-1",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-vno-2024-variant-8-3-1-a-s1-p22",
+        "a-bb-vno-2024-variant-8-3-1-a-s2-p22"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "obligation",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Der Fördergegenstand verlangt Beweidung mit den ausdrücklich genannten Tiergruppen. Geprüft: JRC G1X/G11/G12/G13X, physische Seiten 45–46. Die Pflegebeweidung wird erfasst, ohne eine nicht genannte Mindestzahl von Weidetagen oder Besatzdichte zu ergänzen.",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices"
+    },
+    {
+      "id": "cla-bb-vno-2024-biotop-8-3-1-b-g11",
+      "scheme": "jrc",
+      "class_id": "jrc:G11",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2024-vn-offenland-8-3-1-b"
+      ],
+      "requirement_id": "req-bb-vno-2024-variant-8-3-1-b",
+      "fact_id": "fact-bb-vno-2024-variant-8-3-1-b-1",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-vno-2024-variant-8-3-1-a-s1-p22",
+        "a-bb-vno-2024-variant-8-3-1-b-s2-p22"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "obligation",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Der Fördergegenstand verlangt Beweidung mit den ausdrücklich genannten Tiergruppen. Geprüft: JRC G1X/G11/G12/G13X, physische Seiten 45–46. Die Pflegebeweidung wird erfasst, ohne eine nicht genannte Mindestzahl von Weidetagen oder Besatzdichte zu ergänzen.",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices"
+    },
+    {
+      "id": "cla-bb-vno-2024-biotop-8-3-2-a-g11",
+      "scheme": "jrc",
+      "class_id": "jrc:G11",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2024-vn-offenland-8-3-2-a"
+      ],
+      "requirement_id": "req-bb-vno-2024-variant-8-3-2-a",
+      "fact_id": "fact-bb-vno-2024-variant-8-3-2-a-1",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-vno-2024-variant-8-3-2-a-s1-p22",
+        "a-bb-vno-2024-variant-8-3-2-a-s2-p22"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "obligation",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Der Fördergegenstand verlangt Beweidung mit den ausdrücklich genannten Tiergruppen. Geprüft: JRC G1X/G11/G12/G13X, physische Seiten 45–46. Die Pflegebeweidung wird erfasst, ohne eine nicht genannte Mindestzahl von Weidetagen oder Besatzdichte zu ergänzen.",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices"
+    },
+    {
+      "id": "cla-bb-vno-2024-biotop-8-3-2-b-g11",
+      "scheme": "jrc",
+      "class_id": "jrc:G11",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2024-vn-offenland-8-3-2-b"
+      ],
+      "requirement_id": "req-bb-vno-2024-variant-8-3-2-b",
+      "fact_id": "fact-bb-vno-2024-variant-8-3-2-b-1",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-vno-2024-variant-8-3-2-a-s1-p22",
+        "a-bb-vno-2024-variant-8-3-2-b-s2-p22"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "obligation",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Der Fördergegenstand verlangt Beweidung mit den ausdrücklich genannten Tiergruppen. Geprüft: JRC G1X/G11/G12/G13X, physische Seiten 45–46. Die Pflegebeweidung wird erfasst, ohne eine nicht genannte Mindestzahl von Weidetagen oder Besatzdichte zu ergänzen.",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices"
+    },
+    {
+      "id": "cla-bb-vno-2024-gruenland-tierwahl-c-g12",
+      "scheme": "jrc",
+      "class_id": "jrc:G12",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2024-vn-offenland-8-1-2-c"
+      ],
+      "requirement_id": "req-bb-vno-2024-variant-8-1-2-c",
+      "fact_id": "fact-bb-vno-2024-variant-8-1-2-c-1",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-vno-2024-variant-8-1-2-a-s1-p11",
+        "a-bb-vno-2024-variant-8-1-2-c-s2-p11"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "obligation",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Gilt bei Wahl der Zusatzvariante und deren Grundförderung; keine Übertragung auf die anderen Grünlandvarianten."
+      },
+      "rationale": "VV 8.1.2 begrenzt in dieser Zusatzvariante die Beweidung ausdrücklich auf Schafe und/oder Ziegen. Geprüft: JRC G12 mit G11/G13X/G28, physische Seiten 45–48. Die Tierartenbeschränkung begründet die Zuordnung; keine Tierzahl wird unterstellt.",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices"
+    },
+    {
+      "id": "cla-bb-vno-2024-gruenland-tierwahl-d-g12",
+      "scheme": "jrc",
+      "class_id": "jrc:G12",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2024-vn-offenland-8-1-2-d"
+      ],
+      "requirement_id": "req-bb-vno-2024-variant-8-1-2-d",
+      "fact_id": "fact-bb-vno-2024-variant-8-1-2-d-1",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-vno-2024-variant-8-1-2-a-s1-p11",
+        "a-bb-vno-2024-variant-8-1-2-d-s2-p11"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "obligation",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Gilt bei Wahl der Zusatzvariante und deren Grundförderung; keine Übertragung auf die anderen Grünlandvarianten."
+      },
+      "rationale": "VV 8.1.2 begrenzt in dieser Zusatzvariante die Beweidung ausdrücklich auf Schafe und/oder Ziegen. Geprüft: JRC G12 mit G11/G13X/G28, physische Seiten 45–48. Die Tierartenbeschränkung begründet die Zuordnung; keine Tierzahl wird unterstellt.",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices"
+    },
+    {
+      "id": "cla-bb-vno-2024-spreewald-mahd-a-g21",
+      "scheme": "jrc",
+      "class_id": "jrc:G21",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2024-vn-offenland-8-1-9-a"
+      ],
+      "requirement_id": "req-bb-vno-2024-variant-8-1-9-a",
+      "fact_id": "fact-bb-vno-2024-variant-8-1-9-a-1",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-vno-2024-variant-8-1-9-a-s1-p15"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "obligation",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "VV 8.1.9 nennt eine Mahd einmal jährlich. Geprüft: JRC G21/G221/G222/G29, physische Seiten 46–48; eine positive Mahdpflicht wird nicht als Höchstzahl der Schnitte codiert.",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices"
+    },
+    {
+      "id": "cla-bb-vno-2024-spreewald-mahd-b-g21",
+      "scheme": "jrc",
+      "class_id": "jrc:G21",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2024-vn-offenland-8-1-9-b"
+      ],
+      "requirement_id": "req-bb-vno-2024-variant-8-1-9-b",
+      "fact_id": "fact-bb-vno-2024-variant-8-1-9-b-1",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-vno-2024-variant-8-1-9-b-s1-p15"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "obligation",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "VV 8.1.9 nennt eine Mahd einmal jährlich. Geprüft: JRC G21/G221/G222/G29, physische Seiten 46–48; eine positive Mahdpflicht wird nicht als Höchstzahl der Schnitte codiert.",
+      "taxonomy_version": "JRC133862, 2024 — A classification scheme based on farming practices"
+    },
+    {
+      "id": "cla-bb-vno-2024-wasserhaltung-a-w1x",
+      "scheme": "jrc",
+      "class_id": "jrc:W1X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2024-vn-offenland-8-1-10-a"
+      ],
+      "requirement_id": "req-bb-vno-2024-variant-8-1-10-a",
+      "fact_id": "fact-bb-vno-2024-variant-8-1-10-a-1",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-vno-2024-variant-8-1-10-a-s1-p16",
+        "a-bb-vno-2024-variant-8-1-10-a-s2-p16"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "obligation",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Zuordnung zur geprüften Oberklasse W1X; kein automatischer Schluss auf neue Speicherinvestition, Hochwasserrückhalt, Moorwiedervernässung oder konkrete Drainageklasse."
+      },
+      "rationale": "VV 8.1.10 verlangt zeitweise bestimmte Grundwasserstände mit Blänkenbildung und setzt Regulierungseinrichtungen voraus. Geprüft: JRC W1X/W15X/W152/W153/W17X/W171/W172, physische Seiten 53 und 56–57. Wassermanagement ist belegt; die technische Ausgestaltung einer Drainagebeschränkung ist nicht abschließend beschrieben.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-bb-vno-2024-wasserhaltung-b-w1x",
+      "scheme": "jrc",
+      "class_id": "jrc:W1X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2024-vn-offenland-8-1-10-b"
+      ],
+      "requirement_id": "req-bb-vno-2024-variant-8-1-10-b",
+      "fact_id": "fact-bb-vno-2024-variant-8-1-10-b-1",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-vno-2024-variant-8-1-10-a-s1-p16",
+        "a-bb-vno-2024-variant-8-1-10-b-s2-p16"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "obligation",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Zuordnung zur geprüften Oberklasse W1X; kein automatischer Schluss auf neue Speicherinvestition, Hochwasserrückhalt, Moorwiedervernässung oder konkrete Drainageklasse."
+      },
+      "rationale": "VV 8.1.10 verlangt zeitweise bestimmte Grundwasserstände mit Blänkenbildung und setzt Regulierungseinrichtungen voraus. Geprüft: JRC W1X/W15X/W152/W153/W17X/W171/W172, physische Seiten 53 und 56–57. Wassermanagement ist belegt; die technische Ausgestaltung einer Drainagebeschränkung ist nicht abschließend beschrieben.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-bb-vno-2024-wasserhaltung-c-w1x",
+      "scheme": "jrc",
+      "class_id": "jrc:W1X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2024-vn-offenland-8-1-10-c"
+      ],
+      "requirement_id": "req-bb-vno-2024-variant-8-1-10-c",
+      "fact_id": "fact-bb-vno-2024-variant-8-1-10-c-1",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-vno-2024-variant-8-1-10-a-s1-p16",
+        "a-bb-vno-2024-variant-8-1-10-c-s2-p16"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "obligation",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Zuordnung zur geprüften Oberklasse W1X; kein automatischer Schluss auf neue Speicherinvestition, Hochwasserrückhalt, Moorwiedervernässung oder konkrete Drainageklasse."
+      },
+      "rationale": "VV 8.1.10 verlangt zeitweise bestimmte Grundwasserstände mit Blänkenbildung und setzt Regulierungseinrichtungen voraus. Geprüft: JRC W1X/W15X/W152/W153/W17X/W171/W172, physische Seiten 53 und 56–57. Wassermanagement ist belegt; die technische Ausgestaltung einer Drainagebeschränkung ist nicht abschließend beschrieben.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-bb-vno-2024-wasserhaltung-d-w1x",
+      "scheme": "jrc",
+      "class_id": "jrc:W1X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2024-vn-offenland-8-1-10-d"
+      ],
+      "requirement_id": "req-bb-vno-2024-variant-8-1-10-d",
+      "fact_id": "fact-bb-vno-2024-variant-8-1-10-d-1",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-vno-2024-variant-8-1-10-a-s1-p16",
+        "a-bb-vno-2024-variant-8-1-10-d-s2-p16"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "obligation",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Zuordnung zur geprüften Oberklasse W1X; kein automatischer Schluss auf neue Speicherinvestition, Hochwasserrückhalt, Moorwiedervernässung oder konkrete Drainageklasse."
+      },
+      "rationale": "VV 8.1.10 verlangt zeitweise bestimmte Grundwasserstände mit Blänkenbildung und setzt Regulierungseinrichtungen voraus. Geprüft: JRC W1X/W15X/W152/W153/W17X/W171/W172, physische Seiten 53 und 56–57. Wassermanagement ist belegt; die technische Ausgestaltung einer Drainagebeschränkung ist nicht abschließend beschrieben.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-bb-vno-2024-ackerstatus-capri-arab",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "bb-2024-vn-offenland-8-2-1"
+      ],
+      "requirement_id": "req-bb-vno-2024-a1-land-status",
+      "fact_id": "fact-bb-vno-2024-a1-land-status-1",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-vno-2024-a1-land-status-s1-p17"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "definition",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "VV 8.2.1 erhält ausdrücklich die Hauptbodennutzung Ackerland. CAPRI-Primärmanual, Annex Table 1: ARAB ist die REGIO-Landnutzungszeile Ackerland; GRAS derselben Tabelle bedeutet Dauergrünland. Der temporäre Grünlandbestand ändert die hier belegte Zuordnung nicht.",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07"
+    },
+    {
+      "id": "cla-bb-vno-2024-ackerbereich-capri-arab",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "bb-2024-vn-offenland-8-2-3",
+        "bb-2024-vn-offenland-8-2-4",
+        "bb-2024-vn-offenland-8-2-5-a",
+        "bb-2024-vn-offenland-8-2-5-b",
+        "bb-2024-vn-offenland-8-2-5-c",
+        "bb-2024-vn-offenland-8-2-5-d",
+        "bb-2024-vn-offenland-8-2-6",
+        "bb-2024-vn-offenland-8-2-7",
+        "bb-2024-vn-offenland-8-2-8",
+        "bb-2024-vn-offenland-8-2-9"
+      ],
+      "requirement_id": "req-bb-vno-2024-arable-land-use",
+      "fact_id": "fact-bb-vno-2024-arable-land-use-1",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-vno-2024-arable-land-use-s1-p16"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "definition",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Der Einführungssatz zu VV 8.2 bezeichnet ausdrücklich Ackerflächen. CAPRI Annex Table 1, REGIO-Zeile ARAB und Nachbarn GRAS/PERM/GREF, wurden im gespeicherten Primär-HTML gelesen. Die dauerhaft umgewandelte Fläche 8.2.2 bleibt wegen ihrer besonderen Statusregel außerhalb dieser Zuordnung.",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified 2022-11-07"
+    },
+    {
+      "id": "cla-bb-vno-2024-dauergruenland-capri-gras",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "bb-2024-vn-offenland-8-2-2"
+      ],
+      "requirement_id": "req-bb-vno-2024-a2-land-status",
+      "fact_id": "fact-bb-vno-2024-a2-land-status-1",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-vno-2024-a2-land-status-s1-p17"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "definition",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "VV 8.2.2 legt die Hauptbodenart Dauergrünland ab Verpflichtungsbeginn fest. Geprüft: CAPRI Annex Table 1, GRAS/ARAB/PERM/GREF. Ausschließlich der Namensraum regio_row mit der Bedeutung Permanent grassland wird verwendet, nicht gleichlautende Futter- oder Aktivitätscodes anderer Tabellen.",
+      "taxonomy_version": "CAPRI Online Manual – Annex (2022-11-07)"
+    },
+    {
+      "id": "ca-bb-vnw-2024-funding-object-jrc-y2x",
+      "scheme": "jrc",
+      "class_id": "jrc:Y2X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2024-vn-wald-a1",
+        "bb-2024-vn-wald-a2",
+        "bb-2024-vn-wald-a3",
+        "bb-2024-vn-wald-a4",
+        "bb-2024-vn-wald-b",
+        "bb-2024-vn-wald-c",
+        "bb-2024-vn-wald-d",
+        "bb-2024-vn-wald-e"
+      ],
+      "requirement_id": "req-bb-vnw-2024-funding-object",
+      "fact_id": "fact-bb-vnw-2024-funding-object",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-vnw-2024-funding-object-s1-p3"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "description",
+        "scope": "general",
+        "evidence_kind": "linked_context",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "source_kind": "linked_source",
+        "qualification": "Nur der breite gemeinsame Fördergegenstand Waldmanagement. Keine Bestätigung der engeren Y22-Nachhaltigkeitsdefinition und keine Landwirtschafts-, Agroforst- oder CAPRI-Landnutzungsaussage.",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "VV-VN Wald, Nr.2.1, physische PDF-Seite3: Bewirtschaftung, Pflege oder Nutzungsverzicht auf forstwirtschaftlich genutzten oder nutzbaren Flächen. JRC133862 (2024), Tabelle7, physische PDF-Seite45: Y2X umfasst Forstmanagement auf Waldflächen. Nur breiter Fördergegenstandsbezug; keine Behauptung der engeren Nachhaltigkeits-/Wiederaufforstungskriterien.",
+      "taxonomy_version": "JRC133862 (2024), Table 7, physical PDF page45"
     }
   ],
   "reviewed_fact_bundles": [
