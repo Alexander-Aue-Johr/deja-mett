@@ -1,0 +1,71 @@
+/* App = violet, state data = teal; amber also labels corrections in words. */
+.history-overview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 28px;
+  border: 1px solid #dce5ef;
+  border-radius: 14px;
+  background: linear-gradient(120deg, #f8f6ff, #f1faf8);
+  color: #23364e;
+}
+.history-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #61728b; }
+.history-overview h2 { margin: 8px 0; padding: 0; border: 0; font-size: 23px; line-height: 1.3; }
+.history-overview p { margin: 0; max-width: 580px; color: #52657b; font-size: 13px; line-height: 1.65; }
+.history-stats { display: flex; gap: 24px; flex-shrink: 0; margin: 0; }
+.history-stats div { display: flex; flex-direction: column-reverse; gap: 4px; }
+.history-stats dt { color: #5c6e83; font-size: 11px; }
+.history-stats dd { margin: 0; font-size: 28px; font-weight: 750; font-variant-numeric: tabular-nums; }
+.history-legend, .history-filters, .history-regions, .commit-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.history-legend { margin: 20px 0 8px; gap: 20px; }
+.history-key { display: inline-flex; align-items: center; gap: 7px; color: #52657b; font-size: 12px; }
+.history-key::before { content: ''; width: 9px; height: 9px; border-radius: 3px; background: #64748b; }
+.history-key--app::before { background: #7954b6; }
+.history-key--data::before { background: #218778; }
+.history-key--patch::before { background: #c17a21; }
+.history-note, .history-snapshot { color: #64748b; font-size: 12px; line-height: 1.65; }
+.history-filters { margin: 25px 0 12px; }
+.history-filter, .history-region { border: 1px solid #d5dfeb; border-radius: 8px; background: #fff; color: #445a73; text-decoration: none; font-size: 12px; font-weight: 600; }
+.history-filter { padding: 9px 14px; }
+.history-region { padding: 6px 9px; font-family: ui-monospace, "Cascadia Code", monospace; }
+.history-filter:hover, .history-region:hover { border-color: #9eafc5; background: #f5f8fc; }
+.history-filter[aria-current], .history-region[aria-current] { background: #eaf3f2; border-color: #8ebeb4; color: #185f54; }
+.history-result-count { margin: 18px 0; color: #62748b; font-size: 12px; }
+.history-result-count a { margin-left: 10px; }
+.commit-timeline { display: grid; gap: 12px; }
+.commit-entry { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 12px; scroll-margin-top: 90px; }
+.commit-number { align-self: stretch; position: relative; padding-top: 22px; color: #7a8aa0; text-align: center; font: 11px/1.5 ui-monospace, "Cascadia Code", monospace; }
+.commit-number::after { content: ''; position: absolute; width: 1px; background: #e0e7f0; top: 45px; bottom: -12px; left: 50%; }
+.commit-entry:last-child .commit-number::after { display: none; }
+.commit-card { padding: 20px 22px; border: 1px solid #dce4ee; border-radius: 11px; background: #fff; min-width: 0; }
+.commit-card h2 { font-size: 15px; line-height: 1.55; margin: 10px 0 12px; padding: 0; border: 0; overflow-wrap: anywhere; color: #283e57; }
+.commit-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; color: #6b7b90; font-size: 11px; }
+.commit-kind { font-weight: 650; color: #5b6d84; }
+.commit-kind--feature { color: #386e61; }
+.commit-kind--fix { color: #8a5412; }
+.commit-hash { margin-left: auto; font-family: ui-monospace, "Cascadia Code", monospace; color: #61758f; text-decoration: none; }
+.commit-hash:hover { text-decoration: underline; }
+.release-tag { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 7px; max-width: 100%; padding: 5px 8px; border: 1px solid #d6deea; border-radius: 6px; background: #f4f6fa; color: #4a5e77; text-decoration: none; font-size: 11px; line-height: 1.5; }
+.release-tag-name { font-family: ui-monospace, "Cascadia Code", monospace; overflow-wrap: anywhere; }
+.release-tag--app { color: #5d3694; background: #f4effb; border-color: #d9c9ed; }
+.release-tag--data { color: #176557; background: #edf8f4; border-color: #b6dccc; }
+.release-tag:hover { box-shadow: 0 0 0 2px #314e7315; text-decoration: underline; }
+.release-tag-patch { padding: 1px 5px; background: #fff3dc; color: #83500a; border: 1px solid #e8ca90; border-radius: 4px; font: 600 10px/1.5 system-ui, sans-serif; }
+.commit-untagged { color: #718198; font-size: 11px; }
+.commit-description { margin-top: 14px; border-top: 1px solid #edf0f5; padding-top: 10px; color: #53677e; font-size: 12px; }
+.commit-description summary { cursor: pointer; }
+.commit-description > div { margin-top: 10px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.7; }
+.history-filter:focus-visible, .history-region:focus-visible, .release-tag:focus-visible, .commit-hash:focus-visible, .commit-description summary:focus-visible { outline: 2px solid #576d9c; outline-offset: 3px; }
+@media (max-width: 800px) {
+  .history-overview { align-items: flex-start; flex-direction: column; padding: 20px; gap: 20px; }
+  .history-stats { gap: 30px; }
+  .commit-entry { grid-template-columns: 28px minmax(0, 1fr); gap: 6px; }
+  .commit-card { padding: 15px; }
+  .commit-card h2 { font-size: 14px; }
+}
+@media print {
+  .history-filters, .history-regions, .history-result-count { display: none; }
+  .commit-entry { break-inside: avoid; }
+  .release-tag { border-style: solid; }
+}

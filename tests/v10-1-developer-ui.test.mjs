@@ -81,7 +81,8 @@ test('Explicit URL mode is restored visibly; inactive and unavailable technical 
 });
 
 test('Changelog renders all ten ordered versions and separates the current addendum',async()=>{
-  const h=await create();h.setRoute('changelog');const html=h.html();
+  const legacy=structuredClone(input);delete legacy.changelog.commits;
+  const h=await create({catalogue:legacy});h.setRoute('changelog');const html=h.html();
   assert.deepEqual([...html.matchAll(/data-changelog-version="([^"]+)"/g)].map(m=>m[1]),['0.10','0.9','0.8','0.7','0.6','0.5','0.4','0.3','0.2','0.1']);
   assert.match(html,/Nachtrag zur Katalogversion 0\.10/);assert.match(html,/class="changelog-addendum"/);
   assert.match(html,/Förderperiode und Dokumentfassung/);assert.match(html,/href="#changelog" aria-current="page"/);

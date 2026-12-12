@@ -238,5 +238,1643 @@
       ],
       "evidence_note": "Für die erste Fassung ist kein eigener V1-Änderungsbericht erhalten. Die Zusammenfassung stützt sich auf den ursprünglichen gemeinsamen Funktionsauftrag und die im V2-Bericht dokumentierten Ausgangsfunktionen."
     }
+  ],
+  "git_history": {
+    "head": "42970412c463880a48ef86712c2e9edbe431b380",
+    "commit_count": 115,
+    "tag_count": 158
+  },
+  "commits": [
+    {
+      "hash": "42970412c463880a48ef86712c2e9edbe431b380",
+      "sequence": 115,
+      "parents": [
+        "7f07fa3003e2c41a46f70dbdd604ee0a8e238be3"
+      ],
+      "authored_at": "2026-12-11T17:13:48+01:00",
+      "committed_at": "2026-12-11T17:13:48+01:00",
+      "subject": "fix(vocabulary): remove unsupported branch thickness qualifier",
+      "body": "The pollard-willow criterion counts branches without specifying their thickness. Correct the unit note and record the independent review of the Brandenburg cooperative and conservation measures.",
+      "tags": [
+        "data/bb/0.5.1"
+      ]
+    },
+    {
+      "hash": "7f07fa3003e2c41a46f70dbdd604ee0a8e238be3",
+      "sequence": 114,
+      "parents": [
+        "4506ad3260d3e75f34a27b38d5b7edc4e895930a"
+      ],
+      "authored_at": "2026-12-11T15:55:15+01:00",
+      "committed_at": "2026-12-11T15:55:15+01:00",
+      "subject": "feat(data-bb): add cooperative and contract conservation measures",
+      "body": "Capture the 2023 cooperative programme and the 2024 open-land and woodland measures with source-linked conditions and payments. Keep the missing combination table and case-specific calculations explicit.",
+      "tags": [
+        "data/bb/0.5.0"
+      ]
+    },
+    {
+      "hash": "4506ad3260d3e75f34a27b38d5b7edc4e895930a",
+      "sequence": 113,
+      "parents": [
+        "3a8dbef4c2ab70f3f0c6f29d3f2e16f92014d544"
+      ],
+      "authored_at": "2026-12-11T10:11:10+01:00",
+      "committed_at": "2026-12-11T10:11:10+01:00",
+      "subject": "docs(data-bb): record climate and water source review",
+      "body": "Document the independent review of the 2023 measures and their source coverage. Preserve unresolved source conflicts and external dependencies.",
+      "tags": []
+    },
+    {
+      "hash": "3a8dbef4c2ab70f3f0c6f29d3f2e16f92014d544",
+      "sequence": 112,
+      "parents": [
+        "5ddad8f9691deae63b8d3d41c8135284dc1258d0"
+      ],
+      "authored_at": "2026-12-11T09:15:57+01:00",
+      "committed_at": "2026-12-11T09:15:57+01:00",
+      "subject": "feat(data-bb): add 2023 climate and water measures",
+      "body": "Capture the five guideline sections as thirteen funded variants, with shared conditions, payments and source anchors. Preserve the 2023 edition and document unresolved source conflicts.",
+      "tags": [
+        "data/bb/0.4.0"
+      ]
+    },
+    {
+      "hash": "5ddad8f9691deae63b8d3d41c8135284dc1258d0",
+      "sequence": 111,
+      "parents": [
+        "5b1cab7707f54911f7b027e7f761f4430b987af2"
+      ],
+      "authored_at": "2026-12-11T03:36:25+01:00",
+      "committed_at": "2026-12-11T03:36:25+01:00",
+      "subject": "fix(data-mv): preserve FP 520 source qualifiers",
+      "body": "Restore the severity condition for weather events and remove an unsupported annual qualifier for the guidance leaflet. Document the independent review of FP 520.",
+      "tags": [
+        "data/mv/0.2.1"
+      ]
+    },
+    {
+      "hash": "5b1cab7707f54911f7b027e7f761f4430b987af2",
+      "sequence": 110,
+      "parents": [
+        "42ba51cc66f11ca63eef5769cc6c9fd3927b33c1"
+      ],
+      "authored_at": "2026-12-11T02:33:26+01:00",
+      "committed_at": "2026-12-11T02:33:26+01:00",
+      "subject": "feat(data): add source editions and MV crop diversification",
+      "body": "Register the approved source documents and their original components. Capture MV FP 520 with source-linked requirements, payments and combination rules; record the remaining extraction work.",
+      "tags": [
+        "data/mv/0.2.0"
+      ]
+    },
+    {
+      "hash": "42ba51cc66f11ca63eef5769cc6c9fd3927b33c1",
+      "sequence": 109,
+      "parents": [
+        "80b9b452759e3491871164642cd56ab7669a4226"
+      ],
+      "authored_at": "2026-12-09T12:39:31+01:00",
+      "committed_at": "2026-12-09T12:39:31+01:00",
+      "subject": "feat(deploy): publish static versions through interactive SSH",
+      "body": "Build and verify the site, derive default folder from commit count, and publish a checksummed release atomically without overwriting existing versions. Add a VS Code folder prompt and native OpenSSH authentication, plus corruption and stale-package checks.",
+      "tags": [
+        "app/v0.50.0"
+      ]
+    },
+    {
+      "hash": "80b9b452759e3491871164642cd56ab7669a4226",
+      "sequence": 108,
+      "parents": [
+        "988b67e8c91e0ed5ddb55b54e1d0633faef5ed8c"
+      ],
+      "authored_at": "2026-12-09T12:27:38+01:00",
+      "committed_at": "2026-12-09T12:27:38+01:00",
+      "subject": "fix(classification): qualify Bayern input and subsidy references",
+      "body": "Add scoped references for historical arable conditions, fertilizer and pesticide restrictions, and subsidy context. Preserve deferred and newly stale decisions without reconfirming them.",
+      "tags": [
+        "data/by/0.10.8"
+      ]
+    },
+    {
+      "hash": "988b67e8c91e0ed5ddb55b54e1d0633faef5ed8c",
+      "sequence": 107,
+      "parents": [
+        "345a70e5d726f7cfcfa3252cbd5d3bbfa2687e31"
+      ],
+      "authored_at": "2026-12-09T03:37:30+01:00",
+      "committed_at": "2026-12-09T03:37:30+01:00",
+      "subject": "fix(classification): add source-qualified Bayern references",
+      "body": "Record supported land-use, input and subsidy references. Keep decisions made stale by source-context additions separate from current review results.",
+      "tags": [
+        "data/by/0.10.7"
+      ]
+    },
+    {
+      "hash": "345a70e5d726f7cfcfa3252cbd5d3bbfa2687e31",
+      "sequence": 106,
+      "parents": [
+        "997060c5b0a9156cb1e6e3d65c657b3a2f654304"
+      ],
+      "authored_at": "2026-12-09T02:36:29+01:00",
+      "committed_at": "2026-12-09T02:36:29+01:00",
+      "subject": "docs(review): record Bayern decisions and scoped followups",
+      "body": "Keep the canonical assertions unchanged. Separate supported, rejected and unclear decisions, and retain the H/F mowing qualifications for targeted followup.",
+      "tags": []
+    },
+    {
+      "hash": "997060c5b0a9156cb1e6e3d65c657b3a2f654304",
+      "sequence": 105,
+      "parents": [
+        "1efb990c17efbbb7e8c14e22b7ef71c12aa11e1e"
+      ],
+      "authored_at": "2026-12-09T01:36:57+01:00",
+      "committed_at": "2026-12-09T01:36:57+01:00",
+      "subject": "docs(review): prioritize future packets by relevant topics",
+      "body": "",
+      "tags": []
+    },
+    {
+      "hash": "1efb990c17efbbb7e8c14e22b7ef71c12aa11e1e",
+      "sequence": 104,
+      "parents": [
+        "f4a38097937e9bea534d16dd27b80afe7ae356c5"
+      ],
+      "authored_at": "2026-12-09T00:50:43+01:00",
+      "committed_at": "2026-12-09T00:50:43+01:00",
+      "subject": "fix(classification): qualify Bayern fertilizer and idle-land rules",
+      "body": "Add JRC F1X and G21 references with their source context. Preserve deferred decisions and review progress.",
+      "tags": [
+        "data/by/0.10.6"
+      ]
+    },
+    {
+      "hash": "f4a38097937e9bea534d16dd27b80afe7ae356c5",
+      "sequence": 103,
+      "parents": [
+        "d0f17549fe603c3b21bdde3a4f84c45917bcfe7b"
+      ],
+      "authored_at": "2026-12-08T22:11:22+01:00",
+      "committed_at": "2026-12-08T22:11:22+01:00",
+      "subject": "fix(classification): record qualified grazing activity for Bayern A27",
+      "body": "Add the CAPRI GRAS activity reference alongside the existing land-use and JRC mappings. Keep deferred and changed contexts distinct from completed reviews.",
+      "tags": [
+        "data/by/0.10.5"
+      ]
+    },
+    {
+      "hash": "d0f17549fe603c3b21bdde3a4f84c45917bcfe7b",
+      "sequence": 102,
+      "parents": [
+        "2c6393a92567082c0b5b2e3819d402b3b9a2b252"
+      ],
+      "authored_at": "2026-12-08T18:41:55+01:00",
+      "committed_at": "2026-12-08T18:41:55+01:00",
+      "subject": "fix(classification): record conditional wildlife work restriction for G28",
+      "body": "Add the historical Z16 reference with its annual-work condition. Keep changed review contexts open for recheck.",
+      "tags": [
+        "data/by/0.10.4"
+      ]
+    },
+    {
+      "hash": "2c6393a92567082c0b5b2e3819d402b3b9a2b252",
+      "sequence": 101,
+      "parents": [
+        "ecf47ebcd0eac0b3f6e0b1956f3f49a9fffa010d"
+      ],
+      "authored_at": "2026-12-08T17:28:15+01:00",
+      "committed_at": "2026-12-08T17:28:15+01:00",
+      "subject": "fix(classification): qualify Bayern manure and land-use references",
+      "body": "Add source-qualified manure, pesticide and grassland references. Retain the review decisions and remaining work without replacing existing assertions.",
+      "tags": [
+        "data/by/0.10.3"
+      ]
+    },
+    {
+      "hash": "ecf47ebcd0eac0b3f6e0b1956f3f49a9fffa010d",
+      "sequence": 100,
+      "parents": [
+        "beb535298370b2801d4c7356c0501957b29d3929"
+      ],
+      "authored_at": "2026-12-08T16:06:05+01:00",
+      "committed_at": "2026-12-08T16:06:05+01:00",
+      "subject": "fix(classification): add seventeen qualified mappings from round three",
+      "body": "Resolve stale reviews and preserve the source scope of conditions, prohibitions and exceptions. Record unresolved contexts without treating them as confirmed mappings.",
+      "tags": [
+        "data/bb/0.3.2",
+        "data/bw/0.1.1",
+        "data/he/0.2.3",
+        "data/ni/0.3.2",
+        "data/nw/0.10.2",
+        "data/rp/0.1.2",
+        "data/sh/0.1.3",
+        "data/sl/0.2.1",
+        "data/sn/0.1.2",
+        "data/st/0.1.1",
+        "data/th/0.4.1"
+      ]
+    },
+    {
+      "hash": "beb535298370b2801d4c7356c0501957b29d3929",
+      "sequence": 99,
+      "parents": [
+        "7fd2014e5564d1f00a592d1a94026b1d55a2738f"
+      ],
+      "authored_at": "2026-12-08T14:24:08+01:00",
+      "committed_at": "2026-12-08T14:24:08+01:00",
+      "subject": "fix(classification): add nine qualified mappings from embedding review",
+      "body": "Preserve prohibitions, exceptions and eligibility conditions as detail references rather than characterizing labels. Keep stale and unresolved review decisions separate from accepted mappings.",
+      "tags": [
+        "data/bb/0.3.1",
+        "data/hb/0.2.1",
+        "data/ni/0.3.1",
+        "data/rp/0.1.1",
+        "data/sh/0.1.2",
+        "data/sn/0.1.1"
+      ]
+    },
+    {
+      "hash": "7fd2014e5564d1f00a592d1a94026b1d55a2738f",
+      "sequence": 98,
+      "parents": [
+        "9014c739bd0dea11870e50cc7f0740c46aff91be"
+      ],
+      "authored_at": "2026-12-08T14:23:32+01:00",
+      "committed_at": "2026-12-08T14:23:53+01:00",
+      "subject": "fix(classification): record historical arable-land condition for H20",
+      "body": "Add the qualified CAPRI ARAC reference without implying current arable use.",
+      "tags": [
+        "data/by/0.10.2"
+      ]
+    },
+    {
+      "hash": "9014c739bd0dea11870e50cc7f0740c46aff91be",
+      "sequence": 97,
+      "parents": [
+        "a4fa1ffd5d84f05a78e74af9637f031f438e6389"
+      ],
+      "authored_at": "2026-11-12T13:24:25+01:00",
+      "committed_at": "2026-11-12T13:24:25+01:00",
+      "subject": "feat(tasks): add long-text review and combined embedding run",
+      "body": "",
+      "tags": [
+        "app/v0.49.0"
+      ]
+    },
+    {
+      "hash": "a4fa1ffd5d84f05a78e74af9637f031f438e6389",
+      "sequence": 96,
+      "parents": [
+        "8936684b24b04ccbce577266a6fd4779b6575305"
+      ],
+      "authored_at": "2026-11-12T13:24:24+01:00",
+      "committed_at": "2026-11-12T13:24:24+01:00",
+      "subject": "feat(tasks): add local embedding preparation and candidate search workflow",
+      "body": "",
+      "tags": [
+        "app/v0.48.0"
+      ]
+    },
+    {
+      "hash": "8936684b24b04ccbce577266a6fd4779b6575305",
+      "sequence": 95,
+      "parents": [
+        "fcb44c2b5e2125e994e54ff60e7c063de1c1a325"
+      ],
+      "authored_at": "2026-11-05T12:17:20+01:00",
+      "committed_at": "2026-11-05T12:17:20+01:00",
+      "subject": "feat(pdf-atlas): anchor pins to text and add curved light beams",
+      "body": "",
+      "tags": [
+        "app/v0.47.0"
+      ]
+    },
+    {
+      "hash": "fcb44c2b5e2125e994e54ff60e7c063de1c1a325",
+      "sequence": 94,
+      "parents": [
+        "05f7c55dd20b386d79430f628103cd8d6ff4373c"
+      ],
+      "authored_at": "2026-11-05T12:17:05+01:00",
+      "committed_at": "2026-11-05T12:17:05+01:00",
+      "subject": "feat(pdf-atlas): add custom grids, assignment filters and page-local layout",
+      "body": "",
+      "tags": [
+        "app/v0.46.0"
+      ]
+    },
+    {
+      "hash": "05f7c55dd20b386d79430f628103cd8d6ff4373c",
+      "sequence": 93,
+      "parents": [
+        "6c5b5ed287607aaf15e53ebf1a0067b849e8b31c"
+      ],
+      "authored_at": "2026-11-05T12:16:38+01:00",
+      "committed_at": "2026-11-05T12:16:38+01:00",
+      "subject": "feat(pdf-atlas): add spatial document overview",
+      "body": "",
+      "tags": [
+        "app/v0.45.0"
+      ]
+    },
+    {
+      "hash": "6c5b5ed287607aaf15e53ebf1a0067b849e8b31c",
+      "sequence": 92,
+      "parents": [
+        "3f53a312dab890e647f041e6f57f071a76dd6c5d"
+      ],
+      "authored_at": "2026-10-30T19:09:37+01:00",
+      "committed_at": "2026-10-30T19:09:37+01:00",
+      "subject": "feat(review): persist candidate decisions and exchange SCE review packets",
+      "body": "",
+      "tags": [
+        "app/v0.44.0"
+      ]
+    },
+    {
+      "hash": "3f53a312dab890e647f041e6f57f071a76dd6c5d",
+      "sequence": 91,
+      "parents": [
+        "bd4d07bdead8667d59b5c2b7a11d169849d0aac6"
+      ],
+      "authored_at": "2026-10-30T16:30:56+01:00",
+      "committed_at": "2026-10-30T16:30:56+01:00",
+      "subject": "feat(review): show full requirement text in console output",
+      "body": "",
+      "tags": [
+        "app/v0.43.0"
+      ]
+    },
+    {
+      "hash": "bd4d07bdead8667d59b5c2b7a11d169849d0aac6",
+      "sequence": 90,
+      "parents": [
+        "fd121fd1a50bd18028addf4f7a4143f7c42ad73c"
+      ],
+      "authored_at": "2026-10-30T16:30:37+01:00",
+      "committed_at": "2026-10-30T16:30:37+01:00",
+      "subject": "feat(classification): add local candidate search and retrieval evaluation",
+      "body": "",
+      "tags": [
+        "app/v0.42.0"
+      ]
+    },
+    {
+      "hash": "fd121fd1a50bd18028addf4f7a4143f7c42ad73c",
+      "sequence": 89,
+      "parents": [
+        "eb7697681241d906683f397d097fe9c3cabf64e4"
+      ],
+      "authored_at": "2026-10-30T14:38:02+01:00",
+      "committed_at": "2026-10-30T14:38:02+01:00",
+      "subject": "feat(review): flag suspicious requirement texts with source context",
+      "body": "",
+      "tags": [
+        "app/v0.41.0"
+      ]
+    },
+    {
+      "hash": "eb7697681241d906683f397d097fe9c3cabf64e4",
+      "sequence": 88,
+      "parents": [
+        "731e5cbdf80852b8ee84c08d79404dc24290ec21"
+      ],
+      "authored_at": "2026-10-30T11:21:56+01:00",
+      "committed_at": "2026-10-30T11:21:56+01:00",
+      "subject": "fix(data-he): correct D1 drainage classification and source evidence",
+      "body": "",
+      "tags": [
+        "data/he/0.2.2"
+      ]
+    },
+    {
+      "hash": "731e5cbdf80852b8ee84c08d79404dc24290ec21",
+      "sequence": 87,
+      "parents": [
+        "45e239bb7c5618045b3edd532b6b699703088708"
+      ],
+      "authored_at": "2026-10-30T02:24:18+01:00",
+      "committed_at": "2026-10-30T02:24:18+01:00",
+      "subject": "fix(data-sh): preserve grazing exceptions and correct mowing classifications",
+      "body": "",
+      "tags": [
+        "data/sh/0.1.1"
+      ]
+    },
+    {
+      "hash": "45e239bb7c5618045b3edd532b6b699703088708",
+      "sequence": 86,
+      "parents": [
+        "fc8a2b08035e191effeaf3479af7bb864a6aba9a"
+      ],
+      "authored_at": "2026-10-30T02:17:05+01:00",
+      "committed_at": "2026-10-30T02:17:05+01:00",
+      "subject": "fix(data-mv): correct DGL exceptions and source conditions",
+      "body": "",
+      "tags": [
+        "data/mv/0.1.1"
+      ]
+    },
+    {
+      "hash": "fc8a2b08035e191effeaf3479af7bb864a6aba9a",
+      "sequence": 85,
+      "parents": [
+        "7f50673245e523646aa856d8f759ac8071bde72a"
+      ],
+      "authored_at": "2026-10-29T21:04:35+01:00",
+      "committed_at": "2026-10-29T21:04:35+01:00",
+      "subject": "fix(data-bb): correct AUKM conditions and add combination rules",
+      "body": "Preserve variant-specific eligibility and source conflicts when recording the 2026 combination matrix. Keep totals undetermined where the sources do not establish a payment calculation.",
+      "tags": [
+        "data/bb/0.3.0"
+      ]
+    },
+    {
+      "hash": "7f50673245e523646aa856d8f759ac8071bde72a",
+      "sequence": 84,
+      "parents": [
+        "3f34a24a84564780837ca3702bdc47559e795d10"
+      ],
+      "authored_at": "2026-10-29T20:50:28+01:00",
+      "committed_at": "2026-10-29T20:50:28+01:00",
+      "subject": "fix(data-hh): preserve commitment conditions and VNS exceptions",
+      "body": "Keep commitment transfers and adaptations bound to their source conditions. Preserve VNS permissions and case-specific exceptions, and distinguish Werktage from Arbeitstage.",
+      "tags": [
+        "data/hh/0.1.1"
+      ]
+    },
+    {
+      "hash": "3f34a24a84564780837ca3702bdc47559e795d10",
+      "sequence": 83,
+      "parents": [
+        "569786d98d2389b3ae6f0216248a299ae8291d74"
+      ],
+      "authored_at": "2026-10-29T19:01:04+01:00",
+      "committed_at": "2026-10-29T19:01:04+01:00",
+      "subject": "feat(data-hh): add AUKM, VNS and summer grazing programmes",
+      "body": "Include the plant-protection compensation scheme and retain programme-specific conditions and sources.",
+      "tags": [
+        "data/hh/0.1.0"
+      ]
+    },
+    {
+      "hash": "569786d98d2389b3ae6f0216248a299ae8291d74",
+      "sequence": 82,
+      "parents": [
+        "79890eb4433938ef386d583ff762ebf47086d570"
+      ],
+      "authored_at": "2026-10-29T14:55:39+01:00",
+      "committed_at": "2026-10-29T14:55:39+01:00",
+      "subject": "feat(sources): add Hamburg programme PDFs and acquisition inventory",
+      "body": "",
+      "tags": []
+    },
+    {
+      "hash": "79890eb4433938ef386d583ff762ebf47086d570",
+      "sequence": 81,
+      "parents": [
+        "d1083fccb3c789793a91c318c410014320c958fb"
+      ],
+      "authored_at": "2026-10-29T00:59:00+01:00",
+      "committed_at": "2026-10-29T00:59:00+01:00",
+      "subject": "feat(data-sl): complete SEPL V4 procedures 421, 422, 423 and 427",
+      "body": "",
+      "tags": [
+        "data/sl/0.2.0"
+      ]
+    },
+    {
+      "hash": "d1083fccb3c789793a91c318c410014320c958fb",
+      "sequence": 80,
+      "parents": [
+        "3d8408e2ff5cafce1b3cc70ef56384d57b3b0daf"
+      ],
+      "authored_at": "2026-10-28T19:59:37+01:00",
+      "committed_at": "2026-10-28T19:59:37+01:00",
+      "subject": "feat(data-th): expand KULAP annex coverage and classifications",
+      "body": "Add source-backed combination links and classification evidence while retaining unresolved source questions.",
+      "tags": [
+        "data/th/0.4.0"
+      ]
+    },
+    {
+      "hash": "3d8408e2ff5cafce1b3cc70ef56384d57b3b0daf",
+      "sequence": 79,
+      "parents": [
+        "82b8e2cc6d880cc011f192ce3caca75d95ed96fe"
+      ],
+      "authored_at": "2026-10-28T16:09:00+01:00",
+      "committed_at": "2026-10-28T16:09:13+01:00",
+      "subject": "fix(data-th): preserve KULAP annex conditions and applicability",
+      "body": "Restore organic farming and livestock-conversion conditions, narrow UNB consultation to K2 and correct combination targets.",
+      "tags": [
+        "data/th/0.3.1"
+      ]
+    },
+    {
+      "hash": "82b8e2cc6d880cc011f192ce3caca75d95ed96fe",
+      "sequence": 78,
+      "parents": [
+        "9d5904d1d6b9303c0944a8cb40d8edeba771db70"
+      ],
+      "authored_at": "2026-10-23T13:22:33+02:00",
+      "committed_at": "2026-10-23T13:22:33+02:00",
+      "subject": "feat(data-th): structure KULAP 2022 grassland requirements",
+      "body": "Add grassland facts and rules, shared applicability and variant-specific payment combinations.",
+      "tags": [
+        "data/th/0.3.0"
+      ]
+    },
+    {
+      "hash": "9d5904d1d6b9303c0944a8cb40d8edeba771db70",
+      "sequence": 77,
+      "parents": [
+        "e6a602f6949c3d18c453dc044db024e7f8be52ac"
+      ],
+      "authored_at": "2026-10-23T12:08:08+02:00",
+      "committed_at": "2026-10-23T12:08:08+02:00",
+      "subject": "chore(data-th): checkpoint incomplete KULAP grassland imports",
+      "body": "Record the M/W/H/BE/G/K source contexts before structured extraction. Applicability assignments and review reasons are missing, so catalogue validation fails at this checkpoint.",
+      "tags": []
+    },
+    {
+      "hash": "e6a602f6949c3d18c453dc044db024e7f8be52ac",
+      "sequence": 76,
+      "parents": [
+        "458edcbc7161391b390bb660a9dee5058247cc35"
+      ],
+      "authored_at": "2026-10-23T03:19:58+02:00",
+      "committed_at": "2026-10-23T03:19:58+02:00",
+      "subject": "feat(data-th): add KULAP 2022 arable and special measures",
+      "body": "Preserve the first-publication conditions, payment alternatives and organic subsidy caps.",
+      "tags": [
+        "data/th/0.2.0"
+      ]
+    },
+    {
+      "hash": "458edcbc7161391b390bb660a9dee5058247cc35",
+      "sequence": 75,
+      "parents": [
+        "a3f7e75b7c6af832cf0e982469a01e6f6aa4f87a"
+      ],
+      "authored_at": "2026-10-23T02:46:11+02:00",
+      "committed_at": "2026-10-23T02:46:11+02:00",
+      "subject": "perf(sources): compress processing PDFs and retain viewer originals",
+      "body": "",
+      "tags": [
+        "app/v0.40.1"
+      ]
+    },
+    {
+      "hash": "a3f7e75b7c6af832cf0e982469a01e6f6aa4f87a",
+      "sequence": 74,
+      "parents": [
+        "0b8bc418637c808115d438736ec04c2821cdfdbd"
+      ],
+      "authored_at": "2026-10-23T02:46:09+02:00",
+      "committed_at": "2026-10-23T02:46:09+02:00",
+      "subject": "refactor(sources): separate processing PDFs from viewer assets",
+      "body": "Use verified processing copies for extraction and retain compatible originals for the viewer.",
+      "tags": [
+        "app/v0.40.0"
+      ]
+    },
+    {
+      "hash": "0b8bc418637c808115d438736ec04c2821cdfdbd",
+      "sequence": 73,
+      "parents": [
+        "b1d5ba9fddf97f28dbd2507d8f4f121a7fb55eb3"
+      ],
+      "authored_at": "2026-10-22T20:03:38+02:00",
+      "committed_at": "2026-10-22T20:03:38+02:00",
+      "subject": "fix(data-he): preserve HIAP alternatives and variant combinations",
+      "body": "Separate the GV alternative from the RGV minimum and retain both sanction years. Bind combination rules to their documented payment variants.",
+      "tags": [
+        "app/v0.39.2",
+        "data/he/0.2.1"
+      ]
+    },
+    {
+      "hash": "b1d5ba9fddf97f28dbd2507d8f4f121a7fb55eb3",
+      "sequence": 72,
+      "parents": [
+        "86404850edd30a17de9a6a3df63925776ec9d56e"
+      ],
+      "authored_at": "2026-10-22T19:53:10+02:00",
+      "committed_at": "2026-10-22T19:53:10+02:00",
+      "subject": "fix(sources): avoid JSON links to absent measure fields",
+      "body": "",
+      "tags": [
+        "app/v0.39.1"
+      ]
+    },
+    {
+      "hash": "86404850edd30a17de9a6a3df63925776ec9d56e",
+      "sequence": 71,
+      "parents": [
+        "6498efc34e90ecf61064dac0287e7afd7905b328"
+      ],
+      "authored_at": "2026-10-22T19:53:08+02:00",
+      "committed_at": "2026-10-22T19:53:08+02:00",
+      "subject": "fix(data-bb): qualify KULAP 2007 exceptions and classifications",
+      "body": "Require an issued pesticide permit and bind mowing conditions to their documented triggers.",
+      "tags": [
+        "data/bb/0.2.1",
+        "data/be/0.1.1"
+      ]
+    },
+    {
+      "hash": "6498efc34e90ecf61064dac0287e7afd7905b328",
+      "sequence": 70,
+      "parents": [
+        "18383821b08db6ce569df2e4911bf8434732c350"
+      ],
+      "authored_at": "2026-10-22T19:52:36+02:00",
+      "committed_at": "2026-10-22T19:52:36+02:00",
+      "subject": "feat(data-ni): add NiB-AUM 2021 for Niedersachsen and Bremen",
+      "body": "Keep calculated payments separate from their coefficients and preserve conditional combination exclusions.",
+      "tags": [
+        "app/v0.39.0",
+        "data/hb/0.2.0",
+        "data/ni/0.3.0"
+      ]
+    },
+    {
+      "hash": "18383821b08db6ce569df2e4911bf8434732c350",
+      "sequence": 69,
+      "parents": [
+        "7268e7a4c9ee4d83dd7b7c24c49ece9416eb95a7"
+      ],
+      "authored_at": "2026-10-22T19:51:02+02:00",
+      "committed_at": "2026-10-22T19:51:02+02:00",
+      "subject": "feat(sources): use searchable SEPL PDFs and retain originals",
+      "body": "Keep the original editions separately and identify the searchable working copies in the PDF viewer.",
+      "tags": [
+        "app/v0.38.0"
+      ]
+    },
+    {
+      "hash": "7268e7a4c9ee4d83dd7b7c24c49ece9416eb95a7",
+      "sequence": 68,
+      "parents": [
+        "50654cec4f5173f555c351bad151bef1b91d280d"
+      ],
+      "authored_at": "2026-10-22T11:52:25+02:00",
+      "committed_at": "2026-10-22T11:52:25+02:00",
+      "subject": "feat(data-ni): add NAU/BAU 2010 for Niedersachsen and Bremen",
+      "body": "",
+      "tags": [
+        "data/hb/0.1.0",
+        "data/ni/0.2.0"
+      ]
+    },
+    {
+      "hash": "50654cec4f5173f555c351bad151bef1b91d280d",
+      "sequence": 67,
+      "parents": [
+        "95c8bc278e89b2cdd8b3ff067f3707514911633a"
+      ],
+      "authored_at": "2026-10-22T08:57:55+02:00",
+      "committed_at": "2026-10-22T08:57:55+02:00",
+      "subject": "feat(data-he): add HIAP and AGZ from the 2007 directive",
+      "body": "Preserve historical payment alternatives, contract limits and pending approval conditions.",
+      "tags": [
+        "data/he/0.2.0"
+      ]
+    },
+    {
+      "hash": "95c8bc278e89b2cdd8b3ff067f3707514911633a",
+      "sequence": 66,
+      "parents": [
+        "b8c24c690a947ee3c38a3ede359141e0bcc8d33c"
+      ],
+      "authored_at": "2026-10-22T03:43:37+02:00",
+      "committed_at": "2026-10-22T03:43:37+02:00",
+      "subject": "feat(data-bb): add KULAP 2007 for Brandenburg and Berlin",
+      "body": "Represent shared state applicability in filters, CSV exports and SQL without duplicating measures.",
+      "tags": [
+        "app/v0.37.0",
+        "data/bb/0.2.0",
+        "data/be/0.1.0"
+      ]
+    },
+    {
+      "hash": "b8c24c690a947ee3c38a3ede359141e0bcc8d33c",
+      "sequence": 65,
+      "parents": [
+        "8ca1f95a983756c759f0e4dd509ba5fe96344d78"
+      ],
+      "authored_at": "2026-10-22T01:12:25+02:00",
+      "committed_at": "2026-10-22T01:12:25+02:00",
+      "subject": "feat(sources): add historical BB, HE and NI programme PDFs",
+      "body": "",
+      "tags": []
+    },
+    {
+      "hash": "8ca1f95a983756c759f0e4dd509ba5fe96344d78",
+      "sequence": 64,
+      "parents": [
+        "da5f20c014e80c9682b295e73516b874367ac604"
+      ],
+      "authored_at": "2026-10-21T18:46:31+02:00",
+      "committed_at": "2026-10-21T18:46:31+02:00",
+      "subject": "feat(data): add Saarland programmes and Thueringen KULAP 2023",
+      "body": "Add Saarland SEPL programmes with 2026 guidance and Thueringen measures\nfrom the original 2023 publication. Keep the unapplied 2024 amendment\nexplicit and retain edition-specific evidence and payment alternatives.",
+      "tags": [
+        "data/sl/0.1.0",
+        "data/th/0.1.0"
+      ]
+    },
+    {
+      "hash": "da5f20c014e80c9682b295e73516b874367ac604",
+      "sequence": 63,
+      "parents": [
+        "3dce94684f71ce056546d40cf55074ce6555b255"
+      ],
+      "authored_at": "2026-10-21T16:43:23+02:00",
+      "committed_at": "2026-10-21T16:43:23+02:00",
+      "subject": "feat(data-rp): add four GAP programmes with source evidence",
+      "body": "Add grassland conversion, extensive grassland management, biological\npest control in vineyards and arable margins. Include official sources,\nstatement-bound classification contexts and payment alternatives.",
+      "tags": [
+        "data/rp/0.1.0"
+      ]
+    },
+    {
+      "hash": "3dce94684f71ce056546d40cf55074ce6555b255",
+      "sequence": 62,
+      "parents": [
+        "34be10adf640b0617bd3666a441446c8c6d14a68"
+      ],
+      "authored_at": "2026-10-21T13:15:39+02:00",
+      "committed_at": "2026-10-21T13:15:39+02:00",
+      "subject": "feat(data): add BB AUKM, ST MSUL and MV grassland programmes",
+      "body": "Add Brandenburg AUKM 2026, Sachsen-Anhalt commitments starting in 2027\nand Mecklenburg-Vorpommern grassland variants. Retain source-specific\nconditions, payment alternatives and documented coverage limits.",
+      "tags": [
+        "data/bb/0.1.0",
+        "data/mv/0.1.0",
+        "data/st/0.1.0"
+      ]
+    },
+    {
+      "hash": "34be10adf640b0617bd3666a441446c8c6d14a68",
+      "sequence": 61,
+      "parents": [
+        "f4a431a93c53d7aa9b354ff3c664dfec4f89f813"
+      ],
+      "authored_at": "2026-10-21T08:38:19+02:00",
+      "committed_at": "2026-10-21T08:38:19+02:00",
+      "subject": "feat(data): add NI, SN and SH programmes for 2026",
+      "body": "Add Niedersachsen AUKM, Sachsen AUK and Schleswig-Holstein VNS records\nwith official PDFs, edition-specific requirements and payment options.\nPreserve point-based payment denominators and support gram quantities\nwithout mixing incompatible units.",
+      "tags": [
+        "app/v0.36.0",
+        "data/ni/0.1.0",
+        "data/sh/0.1.0",
+        "data/sn/0.1.0"
+      ]
+    },
+    {
+      "hash": "f4a431a93c53d7aa9b354ff3c664dfec4f89f813",
+      "sequence": 60,
+      "parents": [
+        "c83f4e3c97a7fedd5a175ebacd4e45773e2888a1"
+      ],
+      "authored_at": "2026-10-21T05:55:37+02:00",
+      "committed_at": "2026-10-21T05:55:37+02:00",
+      "subject": "feat(data-he): add HALM 2 measures and evidence for 2026",
+      "body": "Add records from the 2025 directive and supporting 2026 documents with\nrequirements, payment variants, classification contexts and land-use\ncode eligibility. Render fence voltage with its own dimension and unit.",
+      "tags": [
+        "app/v0.35.1",
+        "data/he/0.1.0"
+      ]
+    },
+    {
+      "hash": "c83f4e3c97a7fedd5a175ebacd4e45773e2888a1",
+      "sequence": 59,
+      "parents": [
+        "cae1963067e20cddb7d75b2e7230c734c24d7542"
+      ],
+      "authored_at": "2026-10-21T04:37:36+02:00",
+      "committed_at": "2026-10-21T04:37:36+02:00",
+      "subject": "feat(query-lab): add SQL queries and Baden-Wuerttemberg FAKT II",
+      "body": "Project canonical statements into a read-only SQLite dataset with guided\nqueries, SQL editing and source-linked results. Bundle sql.js locally\nand add the 2026 FAKT II records with their official source documents.",
+      "tags": [
+        "app/v0.35.0",
+        "data/bw/0.1.0"
+      ]
+    },
+    {
+      "hash": "cae1963067e20cddb7d75b2e7230c734c24d7542",
+      "sequence": 58,
+      "parents": [
+        "9d71ce6fe6c9d05e2dd65a47d15d35c9d261de68"
+      ],
+      "authored_at": "2026-10-21T04:36:27+02:00",
+      "committed_at": "2026-10-21T04:36:27+02:00",
+      "subject": "fix(assets): complete the grass model and handle Windows symlink limits",
+      "body": "Bundle the missing farm grass model and texture. Skip symlink-specific\ntests only when Windows denies symlink creation, while retaining the\nseparate path-escape checks.",
+      "tags": [
+        "app/v0.34.1"
+      ]
+    },
+    {
+      "hash": "9d71ce6fe6c9d05e2dd65a47d15d35c9d261de68",
+      "sequence": 57,
+      "parents": [
+        "94fa32f3d754c3aab60af6927fb0856caeb39947"
+      ],
+      "authored_at": "2026-10-21T03:03:43+02:00",
+      "committed_at": "2026-10-21T03:03:43+02:00",
+      "subject": "feat(filters): expand source-bound subject search",
+      "body": "Add role-specific concepts and statement-bound search coverage. Refine\natlas compositions and register the supplied illustration assets.",
+      "tags": [
+        "app/v0.34.0",
+        "data/by/0.10.1",
+        "data/nw/0.10.1"
+      ]
+    },
+    {
+      "hash": "94fa32f3d754c3aab60af6927fb0856caeb39947",
+      "sequence": 56,
+      "parents": [
+        "0c2052bee2f6a16f97b731e2efc7f6d86302f046"
+      ],
+      "authored_at": "2026-10-20T20:14:22+02:00",
+      "committed_at": "2026-10-20T20:14:22+02:00",
+      "subject": "feat(taxonomy): add maximized views and model visibility controls",
+      "body": "Keep visible models within the atlas viewport and expose a configurable\nminimum model size alongside dialog maximization.",
+      "tags": [
+        "app/v0.33.0"
+      ]
+    },
+    {
+      "hash": "0c2052bee2f6a16f97b731e2efc7f6d86302f046",
+      "sequence": 55,
+      "parents": [
+        "12aea08e4c9376199605e7af2e04d653ef3eb4c1"
+      ],
+      "authored_at": "2026-10-20T18:19:46+02:00",
+      "committed_at": "2026-10-20T18:19:46+02:00",
+      "subject": "refactor(assets): retire the taxonomy model installer",
+      "body": "Remove the one-time installer while retaining asset availability and\nintegrity checks for the bundled models.",
+      "tags": []
+    },
+    {
+      "hash": "12aea08e4c9376199605e7af2e04d653ef3eb4c1",
+      "sequence": 54,
+      "parents": [
+        "88e22c6fb8b35aaab07b76c1d5d0418ee4d234c6"
+      ],
+      "authored_at": "2026-10-20T18:14:50+02:00",
+      "committed_at": "2026-10-20T18:14:50+02:00",
+      "subject": "build(assets): bundle verified taxonomy models and textures",
+      "body": "Include the registered model payloads, textures and downloader with\nintegrity checks for local atlas rendering.",
+      "tags": [
+        "app/v0.32.1"
+      ]
+    },
+    {
+      "hash": "88e22c6fb8b35aaab07b76c1d5d0418ee4d234c6",
+      "sequence": 53,
+      "parents": [
+        "6d8920d95eb48d031a96ce2c87d39a3427f605ca"
+      ],
+      "authored_at": "2026-10-20T18:13:55+02:00",
+      "committed_at": "2026-10-20T18:13:55+02:00",
+      "subject": "feat(taxonomy): add licensed illustrations across classification atlases",
+      "body": "Register model assets and illustration assignments with source and\nlicense metadata. Render compositions across classification atlases\nand validate their assignment semantics.",
+      "tags": [
+        "app/v0.32.0"
+      ]
+    },
+    {
+      "hash": "6d8920d95eb48d031a96ce2c87d39a3427f605ca",
+      "sequence": 52,
+      "parents": [
+        "ac705559fb7759c9c45dee9b94878d46a857a7c1"
+      ],
+      "authored_at": "2026-10-20T18:02:32+02:00",
+      "committed_at": "2026-10-20T18:02:32+02:00",
+      "subject": "feat(tasks): restart local Windows dashboard servers",
+      "body": "",
+      "tags": [
+        "app/v0.31.0"
+      ]
+    },
+    {
+      "hash": "ac705559fb7759c9c45dee9b94878d46a857a7c1",
+      "sequence": 51,
+      "parents": [
+        "f43da80cedeb9badaf52b62f27949c71596b58ba"
+      ],
+      "authored_at": "2026-10-20T15:50:11+02:00",
+      "committed_at": "2026-10-20T15:50:11+02:00",
+      "subject": "docs(sources): remove export handover logs from the review report",
+      "body": "",
+      "tags": []
+    },
+    {
+      "hash": "f43da80cedeb9badaf52b62f27949c71596b58ba",
+      "sequence": 50,
+      "parents": [
+        "818e8fce5d7744701faf40372fc5ac0528844fb5"
+      ],
+      "authored_at": "2026-10-20T15:49:38+02:00",
+      "committed_at": "2026-10-20T15:49:38+02:00",
+      "subject": "feat(sources): bundle supplementary PDFs and a download helper",
+      "body": "Include the registered supplementary PDFs and a helper for obtaining\nand verifying the original source files.",
+      "tags": [
+        "app/v0.30.0"
+      ]
+    },
+    {
+      "hash": "818e8fce5d7744701faf40372fc5ac0528844fb5",
+      "sequence": 49,
+      "parents": [
+        "8dedcbc31296149716a98593f05f374c516f54a3"
+      ],
+      "authored_at": "2026-10-20T15:49:20+02:00",
+      "committed_at": "2026-10-20T15:49:20+02:00",
+      "subject": "feat(sources): resolve classification gaps with supplementary evidence",
+      "body": "Register supplementary source documents and bind revised facts and\nclassification decisions to their evidence. Expose supplements through\nthe existing source navigation while preserving edition-specific scope.",
+      "tags": [
+        "app/v0.29.0",
+        "data/by/0.10.0",
+        "data/nw/0.10.0"
+      ]
+    },
+    {
+      "hash": "8dedcbc31296149716a98593f05f374c516f54a3",
+      "sequence": 48,
+      "parents": [
+        "73f9d937be2bcee2ca610d66419f29f16c0061ba"
+      ],
+      "authored_at": "2026-10-20T01:57:45+02:00",
+      "committed_at": "2026-10-20T01:57:45+02:00",
+      "subject": "docs(classification): remove delivery logs from the review report",
+      "body": "",
+      "tags": []
+    },
+    {
+      "hash": "73f9d937be2bcee2ca610d66419f29f16c0061ba",
+      "sequence": 47,
+      "parents": [
+        "e35b05ec19ea2ea9c0b67ca0396145e8f3bd104c"
+      ],
+      "authored_at": "2026-10-20T01:56:30+02:00",
+      "committed_at": "2026-10-20T01:56:30+02:00",
+      "subject": "fix(classification): refine source-bound decisions and applicability",
+      "body": "Add missing fact and classification evidence and correct source-specific\nroles, alternatives and applicability in the context projection.",
+      "tags": [
+        "app/v0.28.1",
+        "data/by/0.9.0",
+        "data/nw/0.9.0"
+      ]
+    },
+    {
+      "hash": "e35b05ec19ea2ea9c0b67ca0396145e8f3bd104c",
+      "sequence": 46,
+      "parents": [
+        "e6d6dbf01b47a1c65a43d1310b066828abb894fa"
+      ],
+      "authored_at": "2026-10-19T19:18:02+02:00",
+      "committed_at": "2026-10-19T19:18:02+02:00",
+      "subject": "feat(classification)!: unify source-bound contexts and label preferences",
+      "body": "Represent CAPRI, JRC, JRC-CSP and animal references through shared\nclassification contexts. Retain source-specific applicability and review\nstatus, and distinguish display preferences from factual assignments.\n\nBREAKING CHANGE: Unified classification contexts replace legacy measure labels and the separate animal review model.",
+      "tags": [
+        "app/v0.28.0",
+        "data/by/0.8.0",
+        "data/nw/0.8.0"
+      ]
+    },
+    {
+      "hash": "e6d6dbf01b47a1c65a43d1310b066828abb894fa",
+      "sequence": 45,
+      "parents": [
+        "12c614f595d8f9240349cf546433ac7a78281da5"
+      ],
+      "authored_at": "2026-10-19T14:22:04+02:00",
+      "committed_at": "2026-10-19T14:22:04+02:00",
+      "subject": "fix(taxonomy): align chapter surfaces on a common depth plane",
+      "body": "",
+      "tags": [
+        "app/v0.27.2"
+      ]
+    },
+    {
+      "hash": "12c614f595d8f9240349cf546433ac7a78281da5",
+      "sequence": 44,
+      "parents": [
+        "f835d97366eeae650150337a1ccabada024c8bc8"
+      ],
+      "authored_at": "2026-10-19T14:19:46+02:00",
+      "committed_at": "2026-10-19T14:19:46+02:00",
+      "subject": "test(taxonomy): avoid timestamp rounding in camera assertions",
+      "body": "",
+      "tags": []
+    },
+    {
+      "hash": "f835d97366eeae650150337a1ccabada024c8bc8",
+      "sequence": 43,
+      "parents": [
+        "3c3a0906c28c0e452fce39ccb75799a714b35f86"
+      ],
+      "authored_at": "2026-10-19T14:19:45+02:00",
+      "committed_at": "2026-10-19T14:19:45+02:00",
+      "subject": "fix(taxonomy): place JRC section parents beside the first tier",
+      "body": "",
+      "tags": [
+        "app/v0.27.1"
+      ]
+    },
+    {
+      "hash": "3c3a0906c28c0e452fce39ccb75799a714b35f86",
+      "sequence": 42,
+      "parents": [
+        "fffc98983cfa842cb453a1c7aea696ce38c8225c"
+      ],
+      "authored_at": "2026-10-19T14:12:55+02:00",
+      "committed_at": "2026-10-19T14:12:55+02:00",
+      "subject": "feat(taxonomy): connect classes with interactive relationship bands",
+      "body": "",
+      "tags": [
+        "app/v0.27.0"
+      ]
+    },
+    {
+      "hash": "fffc98983cfa842cb453a1c7aea696ce38c8225c",
+      "sequence": 41,
+      "parents": [
+        "34d41e3cd58192a04dbc90912fd0d41cc34e1fba"
+      ],
+      "authored_at": "2026-10-19T12:56:50+02:00",
+      "committed_at": "2026-10-19T12:56:50+02:00",
+      "subject": "fix(taxonomy): keep wheel zoom consistent across chapter depths",
+      "body": "",
+      "tags": [
+        "app/v0.26.1"
+      ]
+    },
+    {
+      "hash": "34d41e3cd58192a04dbc90912fd0d41cc34e1fba",
+      "sequence": 40,
+      "parents": [
+        "a106fa4e9243f9a653ac079afc995d8cf6a04a17"
+      ],
+      "authored_at": "2026-10-19T12:41:37+02:00",
+      "committed_at": "2026-10-19T12:41:37+02:00",
+      "subject": "feat(taxonomy): add continuous atlas navigation and animal previews",
+      "body": "Keep navigation continuous across atlas chapters and provide animal\npreviews alongside readable label placement.",
+      "tags": [
+        "app/v0.26.0"
+      ]
+    },
+    {
+      "hash": "a106fa4e9243f9a653ac079afc995d8cf6a04a17",
+      "sequence": 39,
+      "parents": [
+        "ae9a6a529c042483217a81c61620add9dc636d54"
+      ],
+      "authored_at": "2026-10-19T06:14:51+02:00",
+      "committed_at": "2026-10-19T06:14:51+02:00",
+      "subject": "feat(animals): show groups and nearby models in the atlas",
+      "body": "Render animal groups and nearby model instances with separate display\nplanning and resource handling.",
+      "tags": [
+        "app/v0.25.0"
+      ]
+    },
+    {
+      "hash": "ae9a6a529c042483217a81c61620add9dc636d54",
+      "sequence": 38,
+      "parents": [
+        "a8ecaac50d7c226e71a132697a10c474fe656cea"
+      ],
+      "authored_at": "2026-10-19T06:14:02+02:00",
+      "committed_at": "2026-10-19T06:14:02+02:00",
+      "subject": "feat(animals): add local Quaternius farm models",
+      "body": "Bundle horse, cow, llama and pug models with their original idle action,\nsource hashes, conversion settings, previews and CC0 license evidence.",
+      "tags": [
+        "app/v0.24.0"
+      ]
+    },
+    {
+      "hash": "a8ecaac50d7c226e71a132697a10c474fe656cea",
+      "sequence": 37,
+      "parents": [
+        "18c6e8e61739d9342deaad7999974e0c5d0b3727"
+      ],
+      "authored_at": "2026-10-19T05:47:37+02:00",
+      "committed_at": "2026-10-19T05:47:37+02:00",
+      "subject": "feat(animals): add eleven CC0 atlas models",
+      "body": "Bundle animal models and previews with their source and license records.",
+      "tags": [
+        "app/v0.23.0"
+      ]
+    },
+    {
+      "hash": "18c6e8e61739d9342deaad7999974e0c5d0b3727",
+      "sequence": 36,
+      "parents": [
+        "fc54174eedfc095356077d6310e14f6630838294"
+      ],
+      "authored_at": "2026-10-19T05:37:28+02:00",
+      "committed_at": "2026-10-19T05:37:28+02:00",
+      "subject": "feat(animals): reuse ancestor illustrations for subclasses",
+      "body": "Resolve missing illustrations through explicit subclass edges. Keep\nstatistical groups and other relation types out of model inheritance.",
+      "tags": [
+        "app/v0.22.0"
+      ]
+    },
+    {
+      "hash": "fc54174eedfc095356077d6310e14f6630838294",
+      "sequence": 35,
+      "parents": [
+        "1d6c6e1249220a972b4a8a696fc23205f2cc7d84"
+      ],
+      "authored_at": "2026-10-19T05:28:16+02:00",
+      "committed_at": "2026-10-19T05:28:16+02:00",
+      "subject": "refactor(animals): extract controls and share browser check setup",
+      "body": "Extract filter markup and review-state handling from app.js. Share\nbrowser setup and reporting, and replace repeated release notes with\nfocused usage and source documentation.",
+      "tags": [
+        "app/v0.21.1"
+      ]
+    },
+    {
+      "hash": "1d6c6e1249220a972b4a8a696fc23205f2cc7d84",
+      "sequence": 34,
+      "parents": [
+        "f12d54718bab5075460d4555ae5cadc33d574e01"
+      ],
+      "authored_at": "2026-10-19T05:21:33+02:00",
+      "committed_at": "2026-10-19T05:21:33+02:00",
+      "subject": "feat(animals): add classification filters and atlas illustrations",
+      "body": "Expose animal classification filters and local 3D illustrations in the\ntaxonomy atlas, with source navigation and licensed assets.",
+      "tags": [
+        "app/v0.21.0"
+      ]
+    },
+    {
+      "hash": "f12d54718bab5075460d4555ae5cadc33d574e01",
+      "sequence": 33,
+      "parents": [
+        "51313ad1f7d59a28b36aa0d8eb84ff9dcaaf9f62"
+      ],
+      "authored_at": "2026-10-19T05:21:24+02:00",
+      "committed_at": "2026-10-19T05:21:24+02:00",
+      "subject": "feat(classification): add source-bound animal references and scope checks",
+      "body": "Record animal mentions with their role, scope and PDF evidence. Reuse\nexisting facts and rules, retain unresolved mappings, and validate\nreview coverage and applicability during catalogue builds.",
+      "tags": [
+        "app/v0.20.0",
+        "data/by/0.7.0",
+        "data/nw/0.7.0"
+      ]
+    },
+    {
+      "hash": "51313ad1f7d59a28b36aa0d8eb84ff9dcaaf9f62",
+      "sequence": 32,
+      "parents": [
+        "f3ab5350ee8a35b582a7bf9745bee7f7c088beac"
+      ],
+      "authored_at": "2026-10-19T05:21:03+02:00",
+      "committed_at": "2026-10-19T05:21:03+02:00",
+      "subject": "feat(taxonomy): add source-backed Eurostat animal categories",
+      "body": "Pin ANIMALS 7.0 with bilingual labels and supporting definitions. Keep\nstatistical groups, subclasses and reporting units distinct, and build\nthe registry from local source evidence.",
+      "tags": [
+        "app/v0.19.0"
+      ]
+    },
+    {
+      "hash": "f3ab5350ee8a35b582a7bf9745bee7f7c088beac",
+      "sequence": 31,
+      "parents": [
+        "c25b518d0337eeccce7b3c183d322933fe294571"
+      ],
+      "authored_at": "2026-10-19T03:28:43+02:00",
+      "committed_at": "2026-10-19T03:28:43+02:00",
+      "subject": "feat(taxonomy): render the atlas with Three.js and typed CAPRI relations",
+      "body": "Add an offline WebGL atlas with deterministic layouts, camera controls\nand a 2D fallback. Derive typed CAPRI relations from local source evidence\nwhile preserving class identities and existing measure assignments.",
+      "tags": [
+        "app/v0.18.0"
+      ]
+    },
+    {
+      "hash": "c25b518d0337eeccce7b3c183d322933fe294571",
+      "sequence": 30,
+      "parents": [
+        "7476d25b3277972facf43c62d4eb9981b4cd4872"
+      ],
+      "authored_at": "2026-10-19T03:27:41+02:00",
+      "committed_at": "2026-10-19T03:27:41+02:00",
+      "subject": "feat(taxonomy): add bilingual labels and depth navigation",
+      "body": "Share German and English display labels across filters and taxonomy views.\nPreserve source labels and qualified class IDs, and add section navigation\nwith keyboard controls and remembered view preferences.",
+      "tags": [
+        "app/v0.17.0"
+      ]
+    },
+    {
+      "hash": "7476d25b3277972facf43c62d4eb9981b4cd4872",
+      "sequence": 29,
+      "parents": [
+        "576a8faeae6ecd95333cbe80e3b99de6d25fbbe5"
+      ],
+      "authored_at": "2026-10-19T00:00:36+02:00",
+      "committed_at": "2026-10-19T00:00:36+02:00",
+      "subject": "chore(migrations): retire the relation-context migration",
+      "body": "Keep the exact migration proof in the preceding commit. Retain the reusable context expander, strict validators and JSON-navigation regression tests without one-off audit tooling in the current tree.",
+      "tags": []
+    },
+    {
+      "hash": "576a8faeae6ecd95333cbe80e3b99de6d25fbbe5",
+      "sequence": 28,
+      "parents": [
+        "2043ba78e9ac4944fdfa14f2a99839a59bb18215"
+      ],
+      "authored_at": "2026-10-19T00:00:29+02:00",
+      "committed_at": "2026-10-19T00:00:29+02:00",
+      "subject": "refactor(relations)!: share repeated rules through canonical contexts",
+      "body": "Store repeated relation descriptors once and expand them for catalogue\nconsumers. Preserve relation IDs, evidence, order and conditions, and keep\nboth the relation and its shared context accessible in the JSON inspector.\n\nBREAKING CHANGE: Canonical relations can reference shared relation contexts.",
+      "tags": [
+        "app/v0.16.0"
+      ]
+    },
+    {
+      "hash": "2043ba78e9ac4944fdfa14f2a99839a59bb18215",
+      "sequence": 27,
+      "parents": [
+        "2c8d7950bf0fef703deed88b7044acaab85d5264"
+      ],
+      "authored_at": "2026-10-18T23:56:24+02:00",
+      "committed_at": "2026-10-18T23:56:24+02:00",
+      "subject": "chore(migrations): retire the PDF owner-cache migration",
+      "body": "Keep the migration and its exact deletion checks in the preceding commit. Retain only the reusable projection, authoring support, scope tests and source-integrity validators in the current tree.",
+      "tags": []
+    },
+    {
+      "hash": "2c8d7950bf0fef703deed88b7044acaab85d5264",
+      "sequence": 26,
+      "parents": [
+        "6d75d74e69741e5faf05f98ef4c5db6a26a01170"
+      ],
+      "authored_at": "2026-10-18T23:56:08+02:00",
+      "committed_at": "2026-10-18T23:56:08+02:00",
+      "subject": "refactor(sources)!: derive PDF owners from canonical evidence",
+      "body": "Derive reverse PDF indexes during catalogue loading instead of persisting\nthem in source annotations. Retain introductory evidence on requirements\nand validate source reachability and fact scope.\n\nBREAKING CHANGE: Annotation owners are generated rather than authored fields.",
+      "tags": [
+        "app/v0.15.0"
+      ]
+    },
+    {
+      "hash": "6d75d74e69741e5faf05f98ef4c5db6a26a01170",
+      "sequence": 25,
+      "parents": [
+        "962459399c2b8ddb83a35faccd57e2e85ecc7bf4"
+      ],
+      "authored_at": "2026-10-18T23:45:26+02:00",
+      "committed_at": "2026-10-18T23:46:09+02:00",
+      "subject": "refactor(sources): retire obsolete snapshot and text-repair migrations",
+      "body": "Remove the one-time history retirement checker and the old version-2 patch manifest. Keep general geometry and semantic authoring tools, current-source preservation and reusable data-integrity tests without producing new editorial snapshots.",
+      "tags": []
+    },
+    {
+      "hash": "962459399c2b8ddb83a35faccd57e2e85ecc7bf4",
+      "sequence": 24,
+      "parents": [
+        "c7e75d6a30edc992a82b4ed2dbbdc4df2170119d"
+      ],
+      "authored_at": "2026-10-18T23:43:45+02:00",
+      "committed_at": "2026-10-18T23:43:45+02:00",
+      "subject": "refactor(data)!: keep editorial snapshots in Git",
+      "body": "Remove editorial revision snapshots from canonical records while preserving\nhistorical funding periods and document editions. Validate current source\nreferences and keep earlier editorial states accessible in Git.\n\nBREAKING CHANGE: Canonical JSON no longer contains editorial history fields.",
+      "tags": [
+        "app/v0.14.0"
+      ]
+    },
+    {
+      "hash": "c7e75d6a30edc992a82b4ed2dbbdc4df2170119d",
+      "sequence": 23,
+      "parents": [
+        "cdfbe30a1a7bbc73b4328b0d1d52181c17278df1"
+      ],
+      "authored_at": "2026-10-18T20:52:00+02:00",
+      "committed_at": "2026-10-18T20:52:00+02:00",
+      "subject": "chore(history): retain the visual identity backport checkpoint",
+      "body": "Empty checkpoint after visual identity and server tasks were backported.",
+      "tags": []
+    },
+    {
+      "hash": "cdfbe30a1a7bbc73b4328b0d1d52181c17278df1",
+      "sequence": 22,
+      "parents": [
+        "0e5b797160cf1d3d43f76185527f60292988c0f6"
+      ],
+      "authored_at": "2026-10-18T20:19:12+02:00",
+      "committed_at": "2026-10-18T20:19:12+02:00",
+      "subject": "chore(history): retain the deployment documentation checkpoint",
+      "body": "Empty checkpoint after deployment documentation was backported.",
+      "tags": []
+    },
+    {
+      "hash": "0e5b797160cf1d3d43f76185527f60292988c0f6",
+      "sequence": 21,
+      "parents": [
+        "2d035eb9ced78f5c2f9e552a2f019efd45a2889d"
+      ],
+      "authored_at": "2026-10-18T20:12:20+02:00",
+      "committed_at": "2026-10-18T20:12:20+02:00",
+      "subject": "chore(history): retain the follow-up history checkpoint",
+      "body": "Empty checkpoint after the version documentation was backported.",
+      "tags": []
+    },
+    {
+      "hash": "2d035eb9ced78f5c2f9e552a2f019efd45a2889d",
+      "sequence": 20,
+      "parents": [
+        "a54cf360d9281909744932997a657d5cd9d31768"
+      ],
+      "authored_at": "2026-10-18T20:11:35+02:00",
+      "committed_at": "2026-10-18T20:11:35+02:00",
+      "subject": "chore(history): retain the version-history checkpoint",
+      "body": "Empty checkpoint after the version documentation was backported.",
+      "tags": []
+    },
+    {
+      "hash": "a54cf360d9281909744932997a657d5cd9d31768",
+      "sequence": 19,
+      "parents": [
+        "a6e694130fc6a331250ad6cfcd0a996a825a47c6"
+      ],
+      "authored_at": "2026-10-18T20:11:05+02:00",
+      "committed_at": "2026-10-18T20:11:05+02:00",
+      "subject": "docs(history): explain archive imports and history editing",
+      "body": "",
+      "tags": []
+    },
+    {
+      "hash": "a6e694130fc6a331250ad6cfcd0a996a825a47c6",
+      "sequence": 18,
+      "parents": [
+        "cf148106d47d278e8bfa4752ef38f026a2b29bbc"
+      ],
+      "authored_at": "2026-10-18T19:58:36+02:00",
+      "committed_at": "2026-10-18T19:58:36+02:00",
+      "subject": "feat(sources)!: add PDF target guides and retire review tools",
+      "body": "Add clickable guides for selected evidence outside the visible PDF\narea. Prevent cached application modules from mixing incompatible\nrelease files after an update.\n\nRemove the temporary assignment comparison workspace and its\nserver-side feedback support while retaining the canonical catalogue.\n\nBREAKING CHANGE: Remove the assignment review page and its comment API.",
+      "tags": [
+        "app/v0.13.0"
+      ]
+    },
+    {
+      "hash": "cf148106d47d278e8bfa4752ef38f026a2b29bbc",
+      "sequence": 17,
+      "parents": [
+        "ab1f8e8a5bc741c46b072ade1a58b26dc3811178"
+      ],
+      "authored_at": "2026-10-18T19:58:25+02:00",
+      "committed_at": "2026-10-18T19:58:25+02:00",
+      "subject": "fix(review): repair feedback requests and comparison groups",
+      "body": "Calling the native fetch function with the wrong receiver can prevent\ncomments from loading or saving. Preserve its global receiver and\nresolve the feedback endpoint relative to the dashboard URL.\n\nRefine comparison groups and carry existing comments across the\nrevised grouping without changing canonical assignments.",
+      "tags": [
+        "app/v0.12.1"
+      ]
+    },
+    {
+      "hash": "ab1f8e8a5bc741c46b072ade1a58b26dc3811178",
+      "sequence": 16,
+      "parents": [
+        "fdff1b37da5cd4fff0b2dd5ac1efbb3b758d4792"
+      ],
+      "authored_at": "2026-10-18T19:58:16+02:00",
+      "committed_at": "2026-10-18T19:58:16+02:00",
+      "subject": "feat(review): add assignment comparison and persistent comments",
+      "body": "Provide a separate workspace for comparing manual classification\nassignments with catalogue evidence. Group related cases and reuse\nthe existing PDF, JSON and taxonomy views.\n\nStore reviewer comments through a local API without writing review\nchoices back into canonical country data.",
+      "tags": [
+        "app/v0.12.0"
+      ]
+    },
+    {
+      "hash": "fdff1b37da5cd4fff0b2dd5ac1efbb3b758d4792",
+      "sequence": 15,
+      "parents": [
+        "5c4804998b2e4aabd813aa5cced6cf4200bd1c69"
+      ],
+      "authored_at": "2026-10-18T19:58:06+02:00",
+      "committed_at": "2026-10-18T19:58:06+02:00",
+      "subject": "feat(taxonomy): add class navigation and scoped search",
+      "body": "Show classification definitions and hierarchies in a taxonomy dialog\nwith separate PDF and JSON actions. Include measure counts without\ncounting repeated evidence as additional measures.\n\nAllow catalogue searches to target measure codes, titles or\nrequirement text while leaving country records unchanged.",
+      "tags": [
+        "app/v0.11.0"
+      ]
+    },
+    {
+      "hash": "5c4804998b2e4aabd813aa5cced6cf4200bd1c69",
+      "sequence": 14,
+      "parents": [
+        "ac332333b327cf658c863a32f795b0b7a13992eb"
+      ],
+      "authored_at": "2026-10-18T19:57:53+02:00",
+      "committed_at": "2026-10-18T19:57:53+02:00",
+      "subject": "feat(server): support HTTPS for the local dashboard",
+      "body": "Allow the local server to use an explicit certificate, private key\nand public URL. Handle bind addresses and ports explicitly and\nserve application files with the appropriate content types.\n\nApply source-backed CSP assignment corrections and expose animal\nreferences in fact segments without changing original source PDFs.",
+      "tags": [
+        "app/v0.10.0",
+        "data/by/0.6.4",
+        "data/nw/0.6.4"
+      ]
+    },
+    {
+      "hash": "ac332333b327cf658c863a32f795b0b7a13992eb",
+      "sequence": 13,
+      "parents": [
+        "463ee9635771d01688f236b0fa3938c16d2e8eec"
+      ],
+      "authored_at": "2026-10-18T19:57:43+02:00",
+      "committed_at": "2026-10-18T19:57:43+02:00",
+      "subject": "chore(audits): remove completed review artifacts",
+      "body": "Remove one-off audit reports, revision scripts and their dedicated\ntests after their results have been incorporated into canonical data.\nKeep the application behavior and reusable validation tools.",
+      "tags": []
+    },
+    {
+      "hash": "463ee9635771d01688f236b0fa3938c16d2e8eec",
+      "sequence": 12,
+      "parents": [
+        "5c941b94a34cc546ab9bc905254e34aa4254d903"
+      ],
+      "authored_at": "2026-10-18T19:57:32+02:00",
+      "committed_at": "2026-10-18T19:57:32+02:00",
+      "subject": "feat(developer): add catalogue inspection filters",
+      "body": "Add optional filters for catalogue version, stored subject IDs and\ncoverage notes. Apply them consistently to measure results,\ncombination axes and CSV exports.\n\nRecord catalogue versions and development history. Consolidate\nconfirmed duplicate facts while retaining predecessor references\nand distinct source-backed statements.",
+      "tags": [
+        "app/v0.9.0",
+        "data/by/0.6.3",
+        "data/nw/0.6.3"
+      ]
+    },
+    {
+      "hash": "5c941b94a34cc546ab9bc905254e34aa4254d903",
+      "sequence": 11,
+      "parents": [
+        "d097a4e6a869acc2ff297205bd39dc1737c83158"
+      ],
+      "authored_at": "2026-10-18T19:57:21+02:00",
+      "committed_at": "2026-10-18T19:57:21+02:00",
+      "subject": "feat(facts): link individual fact segments to canonical JSON",
+      "body": "Make subject, operator, value and unit segments address their actual\nJSON fields while preserving access to the complete fact.\n\nAdd hierarchical class selection and evidence-bound multi-value\nfilters. Correct affected source interpretations and keep documented\nexceptions distinct from unreviewed cases.",
+      "tags": [
+        "app/v0.8.0",
+        "data/by/0.6.2",
+        "data/nw/0.6.2"
+      ]
+    },
+    {
+      "hash": "d097a4e6a869acc2ff297205bd39dc1737c83158",
+      "sequence": 10,
+      "parents": [
+        "6af4e88e7b88027c3b0f48898b93adc762f54f06"
+      ],
+      "authored_at": "2026-10-18T19:57:10+02:00",
+      "committed_at": "2026-10-18T19:57:10+02:00",
+      "subject": "fix(data): reconcile animal filters and classification assignments",
+      "body": "Animal filters and classification selections omit different\nsource-backed measures. Correct the affected BY and NW assignments\nand add missing animal references to the relevant existing facts.\n\nRetain justified differences where an animal is mentioned only in\na prohibition or where the source does not support a narrower class.",
+      "tags": [
+        "data/by/0.6.1",
+        "data/nw/0.6.1"
+      ]
+    },
+    {
+      "hash": "6af4e88e7b88027c3b0f48898b93adc762f54f06",
+      "sequence": 9,
+      "parents": [
+        "9f124a269d23860273f63e58e1a5bf9ea11e083f"
+      ],
+      "authored_at": "2026-10-18T19:57:01+02:00",
+      "committed_at": "2026-10-18T19:57:01+02:00",
+      "subject": "feat(classifications): add JRC-CSP facets and CSV export",
+      "body": "Add JRC-CSP alongside CAPRI and JRC, and connect classification\nassertions to their supporting facts and rule branches. Match facet\nconditions within the same evidence context rather than across\nunrelated requirements.\n\nExport the complete filtered measure selection as CSV and extend\nclassification coverage for the existing BY and NW records.",
+      "tags": [
+        "app/v0.7.0",
+        "data/by/0.6.0",
+        "data/nw/0.6.0"
+      ]
+    },
+    {
+      "hash": "9f124a269d23860273f63e58e1a5bf9ea11e083f",
+      "sequence": 8,
+      "parents": [
+        "9af591cabfeac2d8c3258f7f73090d5db21e8b7c"
+      ],
+      "authored_at": "2026-10-18T19:56:52+02:00",
+      "committed_at": "2026-10-18T19:56:52+02:00",
+      "subject": "feat(filters): share typed conditions across catalogue views",
+      "body": "Use the same advanced filters for measures and combinations. Add\ncontrolled labels, typed subject roles and explicit AND/OR grouping\nso available conditions retain their meaning in either view.\n\nPreserve distinct animal groups, units and original source wording\nwhen normalizing existing facts.",
+      "tags": [
+        "app/v0.6.0",
+        "data/by/0.5.2",
+        "data/nw/0.5.2"
+      ]
+    },
+    {
+      "hash": "9af591cabfeac2d8c3258f7f73090d5db21e8b7c",
+      "sequence": 7,
+      "parents": [
+        "a6c4848c041a6accbd80eb5431800026f4df5b73"
+      ],
+      "authored_at": "2026-10-18T19:56:38+02:00",
+      "committed_at": "2026-10-18T19:56:38+02:00",
+      "subject": "perf(sources): reuse PDF and JSON views across source selections",
+      "body": "Repeated source selections rebuild views and duplicate pending loads.\nReuse rendered pages and JSON trees, share identical requests and\nhighlight all regions belonging to the selected source.\n\nReplace superseded requirement summaries with source-bound successors\nwhile retaining their history and correcting affected BY and NW data.",
+      "tags": [
+        "app/v0.5.1",
+        "data/by/0.5.1",
+        "data/nw/0.5.1"
+      ]
+    },
+    {
+      "hash": "a6c4848c041a6accbd80eb5431800026f4df5b73",
+      "sequence": 6,
+      "parents": [
+        "9d7472d07c00676c37d6aa76e0bde0041c5a00e0"
+      ],
+      "authored_at": "2026-10-18T19:56:26+02:00",
+      "committed_at": "2026-10-18T19:56:26+02:00",
+      "subject": "feat(requirements): separate direct, inherited and shared rules",
+      "body": "Record explicit requirement applicability instead of inferring it from\ncombination links or reuse counts. Show each scope in its own detail\npanel and open the correct panel when navigating back from a source.\n\nExtend the BY and NW source coverage, including historical Bavarian\neditions, and retain edition-specific payment and eligibility limits.",
+      "tags": [
+        "app/v0.5.0",
+        "data/by/0.5.0",
+        "data/nw/0.5.0"
+      ]
+    },
+    {
+      "hash": "9d7472d07c00676c37d6aa76e0bde0041c5a00e0",
+      "sequence": 5,
+      "parents": [
+        "5ac4407add3d7acb8d3604b4f169cdff3cb9e4c0"
+      ],
+      "authored_at": "2026-10-18T19:56:16+02:00",
+      "committed_at": "2026-10-18T19:56:16+02:00",
+      "subject": "fix(data): correct source conditions and payment boundaries",
+      "body": "Some requirements use incorrect comparisons, reference areas\nor conditions from combination-table footnotes.\n\nCorrect the affected BY and NW records against their source\npassages. Distinguish payment ceilings from regular premiums\nin summaries and filters so limits are not treated as payouts.",
+      "tags": [
+        "app/v0.4.0",
+        "data/by/0.4.0",
+        "data/nw/0.4.0"
+      ]
+    },
+    {
+      "hash": "5ac4407add3d7acb8d3604b4f169cdff3cb9e4c0",
+      "sequence": 4,
+      "parents": [
+        "f0bf50b59e34ed3bad066a14fd94cc4b3dade4bc"
+      ],
+      "authored_at": "2026-10-18T19:56:08+02:00",
+      "committed_at": "2026-10-18T19:56:08+02:00",
+      "subject": "feat(sources): connect dashboard details with PDF and JSON",
+      "body": "Source navigation needs to identify the specific field behind\na requirement, payment or interpretation.\n\nAdd field-level navigation between dashboard details, PDF\nhighlights and the canonical JSON tree. Reveal collapsed targets\nand preserve the source selection when returning to a detail.\nAlso repair fragmented requirements and incorrect source links.",
+      "tags": [
+        "app/v0.3.0",
+        "data/by/0.3.0",
+        "data/nw/0.3.0"
+      ]
+    },
+    {
+      "hash": "f0bf50b59e34ed3bad066a14fd94cc4b3dade4bc",
+      "sequence": 3,
+      "parents": [
+        "a3abb6eb209d98155c5a7ecdfdeaef5769935a1e"
+      ],
+      "authored_at": "2026-10-18T19:56:01+02:00",
+      "committed_at": "2026-10-18T19:56:01+02:00",
+      "subject": "feat(requirements): add structured facts and split PDF views",
+      "body": "Some requirement conditions are only available in source text\nand cannot be filtered individually.\n\nRepresent these conditions as facts and rules with a readable\nsemantic view. Display the PDF beside the dashboard and refine\nsource highlights for comparison with the original wording.",
+      "tags": [
+        "app/v0.2.0",
+        "data/by/0.2.0",
+        "data/nw/0.2.0"
+      ]
+    },
+    {
+      "hash": "a3abb6eb209d98155c5a7ecdfdeaef5769935a1e",
+      "sequence": 2,
+      "parents": [
+        "52e525ed088537655030281bbfeba65603bed6a4"
+      ],
+      "authored_at": "2026-10-18T19:55:53+02:00",
+      "committed_at": "2026-10-18T19:55:53+02:00",
+      "subject": "feat(catalogue): add the initial BY and NW measure browser",
+      "body": "Provide a local browser for the supplied Bavarian and\nNorth Rhine-Westphalian programme documents.\n\nConnect requirements, payments and combination rules to their\nPDF evidence. Include catalogue generation and a local server.",
+      "tags": [
+        "app/v0.1.0",
+        "data/by/0.1.0",
+        "data/nw/0.1.0"
+      ]
+    },
+    {
+      "hash": "52e525ed088537655030281bbfeba65603bed6a4",
+      "sequence": 1,
+      "parents": [],
+      "authored_at": "2026-10-18T19:34:35+02:00",
+      "committed_at": "2026-10-18T19:34:35+02:00",
+      "subject": "docs: add the project README",
+      "body": "",
+      "tags": []
+    }
   ]
 }

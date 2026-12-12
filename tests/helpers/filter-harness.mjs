@@ -1,3 +1,4 @@
+import {commitChangelogHTML} from '../../web/js/changelog.js';
 import {hierarchyGlyph,TaxonomyDialogFixture} from './taxonomy-fixture.mjs';
 /** Execute the original app boot and events with an explicit minimal DOM fixture.
  * This exercises application logic and HTML generation, not native browser layout.
@@ -29,7 +30,7 @@ export async function createFilterHarness({baseURL = null, catalogue = null, sto
   if (baseURL && source !== localSource) throw new Error('HTTP app.js and imported project dependencies belong to different builds.');
   if (baseURL) {
     for (const module of ['model.js', 'filter-model.js', 'fact-search.js', 'developer-filters.js', 'classification-model.js', 'animal-model.js', 'animal-controls.js', 'fact-segments.js',
-      'json-viewer.js', 'source-workspace.js', 'detail-locator.js', 'semantics.js', 'csv-export.js']) {
+      'changelog.js', 'json-viewer.js', 'source-workspace.js', 'detail-locator.js', 'semantics.js', 'csv-export.js']) {
       const bytes = await get(new URL('js/' + module, baseURL));
       if (!bytes.equals(fs.readFileSync(new URL('../../web/js/' + module, import.meta.url)))) {
         throw new Error(`HTTP module differs from the imported original: ${module}`);
@@ -64,7 +65,7 @@ export async function createFilterHarness({baseURL = null, catalogue = null, sto
   }
   const browserLocation = {hash: initialHash};
   let actualInput;
-  const context = vm.createContext({hierarchyGlyph,TaxonomyDialog:TaxonomyDialogFixture,
+  const context = vm.createContext({commitChangelogHTML,hierarchyGlyph,TaxonomyDialog:TaxonomyDialogFixture,
     ...model, ...locator, ...classificationConfig, ...factSegments, ...csv, ...taxonomyLabels, ...animalModel, ...animalControls, h: model.escapeHTML, URL:FixtureURL, URLSearchParams, Blob, console,
     localStorage: {getItem(key) {return storage.get(key) ?? null;},setItem(key,value) {storage.set(key,String(value));}},
     setTimeout() {return 1;}, clearTimeout() {}, requestAnimationFrame() {},

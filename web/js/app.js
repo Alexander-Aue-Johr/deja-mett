@@ -1,3 +1,4 @@
+import {commitChangelogHTML} from './changelog.js';
 import { measureRegionIds, measureHasRegion, DE, UNIT_LABELS, DIMENSIONS, ANIMALS, relationLabel, pairState, norm, num, escapeHTML as h, paymentText, paymentSummary, constraintText, filterMeasures, prepareCatalogue, matchingRequirements, calculateCombination, isPayable, requirementStructuredView, requirementScope, partitionRequirements, REQUIREMENT_SCOPE_LABELS, REQUIREMENT_SCOPE_ORDER, activateRequirementTab, createRule, normalizeRule, ruleOptions, sanitizeRule, ruleExpressionSummary, ruleIsActive, normalizedSubjectParts, filterOptionLabel, subjectConcept, searchSubjectConcepts, factSearchStatus, CLASSIFICATION_SCHEMES, normalizeClassificationFacets, classificationFacetOptions, classificationHierarchyOptions, classificationDefinitionOptions, classificationCountOptions, classificationCodes, classificationEvidence, matchingClassificationEvidence, DEVELOPER_FILTER_KEYS, developerFilterDefaults, normalizeDeveloperFilters, developerFilterOptions, coverageNoteLabel, matchingDeveloperRequirements } from './model.js';
 import { TaxonomyDialog, hierarchyGlyph } from './taxonomy-dialog.js';
 import { taxonomyLabel, taxonomySearchText, taxonomyLanguageToggle, getTaxonomyLanguage, setTaxonomyLanguage } from './taxonomy-labels.js';
@@ -613,6 +614,18 @@ function changelogBlockHTML(block,addendum=false){
  return `${addendum?`<h3>${h(block.title||'Nachtrag')}</h3>`:''}${block.summary?`<p>${h(block.summary)}</p>`:''}<ul class="changelog-changes">${(block.changes||[]).map(change=>`<li>${h(change)}</li>`).join('')}</ul>${changelogEvidenceHTML(block)}`;
 }
 function renderChangelog(){
+ if(Array.isArray(data.changelog?.commits)){
+  const content=commitChangelogHTML(data.changelog,{
+   escapeHTML:h,
+   kind:route.params.get('kind')||'',
+   region:route.params.get('region')||'',
+   tag:route.params.get('tag')||'',
+   commit:route.params.get('commit')||'',
+  });
+  shell(heading('Changelog','Commits und Versionsstände des Projekts.')+content+
+   `<section class="changelog-mode-panel"><div><h2>Werkzeuge zur Datenpflege</h2><p>Zusätzliche Filter für Katalogversion, Subject-ID und Coverage-Notiz aktivieren.</p></div>${developerToggleHTML()}</section>`,'Changelog');
+  return;
+ }
  const history=data.changelog||{},entries=[...(history.entries||[])].sort((a,b)=>String(b.version).localeCompare(String(a.version),'de',{numeric:true}));
  const current=history.current_version||data.catalog_version||'',selected=route.params.get('version')||current;
  shell(heading('Changelog',h(history.description||'Die Entwicklung des Maßnahmenkatalogs von 0.1 bis 0.10.'),current?`<span class="changelog-current-version">Katalogversion <strong>${h(current)}</strong></span>`:'')+`<section class="changelog-mode-panel"><div><h2>Werkzeuge zur Datenpflege</h2><p>Im Entwicklermodus stehen zusätzliche Filter für Katalogversion, Subject-ID und Coverage-Notiz bei Maßnahmen und Kombinationen bereit. Die Einstellung bleibt auf diesem Gerät gespeichert.</p><p class="help">Beim Ausschalten werden die zusätzlichen Filter aufgehoben.</p></div>${developerToggleHTML()}</section>${history.history_note?`<p class="changelog-history-note">${h(history.history_note)}</p>`:''}${entries.length?`<div class="changelog-layout"><nav class="changelog-version-nav" aria-label="Katalogversionen">${entries.map(entry=>`<a href="${path('changelog',{version:entry.version})}" ${entry.version===selected?'aria-current="true"':''}>${h(entry.version)}${entry.version===current?'<span>Aktuell</span>':''}</a>`).join('')}</nav><div class="changelog-entries">${entries.map(entry=>`<article class="section-card changelog-entry${entry.version===current?' current':''}" id="changelog-${h(String(entry.version).replaceAll('.','-'))}" data-changelog-version="${h(entry.version)}"><header><span class="changelog-version">${h(entry.version)}</span><h2>${h(entry.title)}</h2>${entry.version===current?'<span class="tag">Aktueller Katalogstand</span>':''}</header><div class="section-body">${entry.addendum?`<section class="changelog-addendum">${changelogBlockHTML(entry.addendum,true)}</section>`:''}${changelogBlockHTML(entry)}</div></article>`).join('')}</div></div>`:'<div class="empty"><h2>Noch keine Versionshistorie hinterlegt</h2></div>'}`,'Changelog');
