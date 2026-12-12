@@ -2,12 +2,24 @@
 
 Diese Datei wird aus Git erzeugt. Jeder Eintrag entspricht genau einem Commit; Betreff, Beschreibung und direkte Tags werden unverändert übernommen.
 
-Stand: `42970412c463880a48ef86712c2e9edbe431b380` · 115 Commits · 158 direkte Tags.
+Stand: `9cb9a6a1474a6254569234d874ffd3b77bc81ca6` · 117 Commits · 161 direkte Tags.
 
 App-Tags versionieren Funktionen; `data/<land>/…` versioniert die jeweilige Datenreihe. Die Nummern beschreiben Bearbeitungsstände, keine Vollständigkeit. Commits ohne Tag gehören ebenfalls zur Historie.
 
 Aktualisieren: `python -B -m tools.update_changelog`
 Prüfen: `python -B -m tools.update_changelog --check`
+
+## 117. feat(data-bb): add KULAP 2014 measures from the 2020 directive
+
+`9cb9a6a` · 2026-12-12T17:06:04+01:00
+
+Tags: `data/bb/0.6.0`, `data/be/0.2.0`
+
+## 116. feat(changelog): show commits and version tags
+
+`a2024a8` · 2026-12-12T16:58:07+01:00
+
+Tags: `app/v0.51.0`
 
 ## 115. fix(vocabulary): remove unsupported branch thickness qualifier
 
