@@ -10583,8 +10583,23 @@
     },
     {
       "document_id": "doc-supp-bb-kulap-2014-fassung-2020",
-      "purpose": "Quellenaufnahme 11.12.2026 und begrenztes Folgearbeitsinventar. Keine Maßnahmenedition KULAP 2014/2020 vorhanden. KULAP 2007 und AUKM 2026 sind getrennte Bestände; nur einzelne Obstpflegebedingungen überschneiden sich. Folgeauftrag: Historische KULAP-2020-Edition mit Familien B–G erfassen; gemeinsame Obstpflegebedingungen als konkrete Quellenbeziehungen prüfen, ohne 2007/2026 zu überschreiben.",
-      "measure_ids": [],
+      "purpose": "Historische KULAP2014-Fassung vom14.09.2020 für Brandenburg und Berlin vollständig auf allen24 physischen Originalseiten einschließlich Anlagen1–4 gelesen. TeileB,C,D,E,G als14 gemeinsame BB/BE-Maßnahmenfassungen mit Varianten, allgemeinen Regeln, Zahlungen und belegten Kombinationen erfasst; F entfällt. Getrennter Quellen-/Datenprüfpass und unabhängige Gegenprüfungen im Bericht BB_KULAP_2020_ERFASSUNG_2026-12-11. Inhaltliche Formalisierung weiterhin partial:externeKulissen/Rechtsakte/EPLR-Nutzpflanzenliste/Fachprogramme/Bescheide/Einzelfallentscheidungen, G1-Kleinpartienzuschlag-Bezugseinheit, einzelneJahres-/Terminbezüge und ausdrücklich offeneMatrixkonstellationen bleiben qualifiziert. Keine aktuelleFörderzusage, keine menschliche/behördlicheFreigabe und keine Vermischung mit2007/2023/2024/2026-Fassungen.",
+      "measure_ids": [
+        "bb-2014-kulap-b1a-2020",
+        "bb-2014-kulap-b1b-2020",
+        "bb-2014-kulap-b1c-2020",
+        "bb-2014-kulap-b1d-2020",
+        "bb-2014-kulap-b1e-2020",
+        "bb-2014-kulap-c1a-2020",
+        "bb-2014-kulap-c1b-2020",
+        "bb-2014-kulap-d1-2020",
+        "bb-2014-kulap-d2-2020",
+        "bb-2014-kulap-d3-2020",
+        "bb-2014-kulap-d4-2020",
+        "bb-2014-kulap-e1-2020",
+        "bb-2014-kulap-g1-2020",
+        "bb-2014-kulap-g2-2020"
+      ],
       "inventory": [
         {
           "code": "B.1",
@@ -10594,9 +10609,16 @@
             7,
             8
           ],
-          "status": "not_imported",
+          "status": "already_present",
           "edition": "2020-09-14",
-          "note": "Diese Programm-/Fassungsidentität ist nicht fachlich erfasst. Folgeauftrag und benötigte Unterlagen siehe Quellenaufnahmebericht."
+          "note": "Diese historische Programm-/Fassungsidentität ist im vorliegenden Patch erfasst. Quelle vollständig gelesen und beidseitig geprüft; tatsächliche Varianten-/Belegabdeckung und offene Abhängigkeiten siehe BB_KULAP_2020_ERFASSUNG_2026-12-11. Formalisierung bleibt partial.",
+          "existing_measure_ids": [
+            "bb-2014-kulap-b1a-2020",
+            "bb-2014-kulap-b1b-2020",
+            "bb-2014-kulap-b1c-2020",
+            "bb-2014-kulap-b1d-2020",
+            "bb-2014-kulap-b1e-2020"
+          ]
         },
         {
           "code": "C.1",
@@ -10605,9 +10627,13 @@
             8,
             9
           ],
-          "status": "not_imported",
+          "status": "already_present",
           "edition": "2020-09-14",
-          "note": "Diese Programm-/Fassungsidentität ist nicht fachlich erfasst. Folgeauftrag und benötigte Unterlagen siehe Quellenaufnahmebericht."
+          "note": "Diese historische Programm-/Fassungsidentität ist im vorliegenden Patch erfasst. Quelle vollständig gelesen und beidseitig geprüft; tatsächliche Varianten-/Belegabdeckung und offene Abhängigkeiten siehe BB_KULAP_2020_ERFASSUNG_2026-12-11. Formalisierung bleibt partial.",
+          "existing_measure_ids": [
+            "bb-2014-kulap-c1a-2020",
+            "bb-2014-kulap-c1b-2020"
+          ]
         },
         {
           "code": "D.1",
@@ -10616,9 +10642,12 @@
             9,
             10
           ],
-          "status": "not_imported",
+          "status": "already_present",
           "edition": "2020-09-14",
-          "note": "Diese Programm-/Fassungsidentität ist nicht fachlich erfasst. Folgeauftrag und benötigte Unterlagen siehe Quellenaufnahmebericht."
+          "note": "Diese historische Programm-/Fassungsidentität ist im vorliegenden Patch erfasst. Quelle vollständig gelesen und beidseitig geprüft; tatsächliche Varianten-/Belegabdeckung und offene Abhängigkeiten siehe BB_KULAP_2020_ERFASSUNG_2026-12-11. Formalisierung bleibt partial.",
+          "existing_measure_ids": [
+            "bb-2014-kulap-d1-2020"
+          ]
         },
         {
           "code": "D.2",
@@ -10628,9 +10657,12 @@
             11,
             12
           ],
-          "status": "not_imported",
+          "status": "already_present",
           "edition": "2020-09-14",
-          "note": "Diese Programm-/Fassungsidentität ist nicht fachlich erfasst. Folgeauftrag und benötigte Unterlagen siehe Quellenaufnahmebericht."
+          "note": "Diese historische Programm-/Fassungsidentität ist im vorliegenden Patch erfasst. Quelle vollständig gelesen und beidseitig geprüft; tatsächliche Varianten-/Belegabdeckung und offene Abhängigkeiten siehe BB_KULAP_2020_ERFASSUNG_2026-12-11. Formalisierung bleibt partial.",
+          "existing_measure_ids": [
+            "bb-2014-kulap-d2-2020"
+          ]
         },
         {
           "code": "D.3",
@@ -10638,9 +10670,12 @@
           "pages": [
             13
           ],
-          "status": "not_imported",
+          "status": "already_present",
           "edition": "2020-09-14",
-          "note": "Diese Programm-/Fassungsidentität ist nicht fachlich erfasst. Folgeauftrag und benötigte Unterlagen siehe Quellenaufnahmebericht."
+          "note": "Diese historische Programm-/Fassungsidentität ist im vorliegenden Patch erfasst. Quelle vollständig gelesen und beidseitig geprüft; tatsächliche Varianten-/Belegabdeckung und offene Abhängigkeiten siehe BB_KULAP_2020_ERFASSUNG_2026-12-11. Formalisierung bleibt partial.",
+          "existing_measure_ids": [
+            "bb-2014-kulap-d3-2020"
+          ]
         },
         {
           "code": "D.4",
@@ -10648,9 +10683,12 @@
           "pages": [
             14
           ],
-          "status": "not_imported",
+          "status": "already_present",
           "edition": "2020-09-14",
-          "note": "Diese Programm-/Fassungsidentität ist nicht fachlich erfasst. Folgeauftrag und benötigte Unterlagen siehe Quellenaufnahmebericht."
+          "note": "Diese historische Programm-/Fassungsidentität ist im vorliegenden Patch erfasst. Quelle vollständig gelesen und beidseitig geprüft; tatsächliche Varianten-/Belegabdeckung und offene Abhängigkeiten siehe BB_KULAP_2020_ERFASSUNG_2026-12-11. Formalisierung bleibt partial.",
+          "existing_measure_ids": [
+            "bb-2014-kulap-d4-2020"
+          ]
         },
         {
           "code": "E.1",
@@ -10658,9 +10696,12 @@
           "pages": [
             15
           ],
-          "status": "not_imported",
-          "note": "Diese Programm-/Fassungsidentität ist nicht fachlich erfasst. Einzelne Dichte- und Schnittbedingungen entsprechen 2026-Regeln; 2020-Zahlung und Pflegetermin bilden eine eigene Edition.",
-          "edition": "2020-09-14"
+          "status": "already_present",
+          "note": "Diese historische Programm-/Fassungsidentität ist im vorliegenden Patch erfasst. Quelle vollständig gelesen und beidseitig geprüft; tatsächliche Varianten-/Belegabdeckung und offene Abhängigkeiten siehe BB_KULAP_2020_ERFASSUNG_2026-12-11. Formalisierung bleibt partial.",
+          "edition": "2020-09-14",
+          "existing_measure_ids": [
+            "bb-2014-kulap-e1-2020"
+          ]
         },
         {
           "code": "G.1",
@@ -10670,9 +10711,12 @@
             17,
             24
           ],
-          "status": "not_imported",
+          "status": "already_present",
           "edition": "2020-09-14",
-          "note": "Diese Programm-/Fassungsidentität ist nicht fachlich erfasst. Folgeauftrag und benötigte Unterlagen siehe Quellenaufnahmebericht."
+          "note": "Diese historische Programm-/Fassungsidentität ist im vorliegenden Patch erfasst. Quelle vollständig gelesen und beidseitig geprüft; tatsächliche Varianten-/Belegabdeckung und offene Abhängigkeiten siehe BB_KULAP_2020_ERFASSUNG_2026-12-11. Formalisierung bleibt partial.",
+          "existing_measure_ids": [
+            "bb-2014-kulap-g1-2020"
+          ]
         },
         {
           "code": "G.2",
@@ -10681,9 +10725,12 @@
             17,
             18
           ],
-          "status": "not_imported",
+          "status": "already_present",
           "edition": "2020-09-14",
-          "note": "Diese Programm-/Fassungsidentität ist nicht fachlich erfasst. Folgeauftrag und benötigte Unterlagen siehe Quellenaufnahmebericht."
+          "note": "Diese historische Programm-/Fassungsidentität ist im vorliegenden Patch erfasst. Quelle vollständig gelesen und beidseitig geprüft; tatsächliche Varianten-/Belegabdeckung und offene Abhängigkeiten siehe BB_KULAP_2020_ERFASSUNG_2026-12-11. Formalisierung bleibt partial.",
+          "existing_measure_ids": [
+            "bb-2014-kulap-g2-2020"
+          ]
         }
       ]
     },

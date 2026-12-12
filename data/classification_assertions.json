@@ -260770,6 +260770,1931 @@
       },
       "rationale": "VV-VN Wald, Nr.2.1, physische PDF-Seite3: Bewirtschaftung, Pflege oder Nutzungsverzicht auf forstwirtschaftlich genutzten oder nutzbaren Flächen. JRC133862 (2024), Tabelle7, physische PDF-Seite45: Y2X umfasst Forstmanagement auf Waldflächen. Nur breiter Fördergegenstandsbezug; keine Behauptung der engeren Nachhaltigkeits-/Wiederaufforstungskriterien.",
       "taxonomy_version": "JRC133862 (2024), Table 7, physical PDF page45"
+    },
+    {
+      "id": "cla-bb-kulap-2020-b-organic-introduction-jrc-012",
+      "scheme": "jrc",
+      "class_id": "jrc:012",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2014-kulap-b1a-2020",
+        "bb-2014-kulap-b1b-2020",
+        "bb-2014-kulap-b1c-2020",
+        "bb-2014-kulap-b1d-2020",
+        "bb-2014-kulap-b1e-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-b-organic-whole-holding",
+      "fact_id": "fac-bb-kulap-2020-b-organic-introduction",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-b-organic-introduction-ev1-p6"
+      ],
+      "rule_context": [],
+      "rationale": "KULAP S.6 II B1.2 nennt diese Öko-Förderoption ausdrücklich. JRC133862 (2024), phys.S.61–62, O1X und Geschwister O11/012 am Primär-PDF geprüft. O1X bezieht sich auf VO(EU)2018/848; die Zuordnung ist eine qualifizierte fachliche Entsprechung und ersetzt nicht den historischen Rechtsbezug VO(EG)834/2007. Originalcode 012 bleibt erhalten.",
+      "context": {
+        "role": "funding_object",
+        "scope": "option",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "alternative",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "meaning": "condition",
+        "qualification": "Nur die jeweils in Anspruch genommene Einführung oder Beibehaltung; historische Rechtsfassung bleibt unverändert."
+      }
+    },
+    {
+      "id": "cla-bb-kulap-2020-b-organic-maintenance-jrc-o11",
+      "scheme": "jrc",
+      "class_id": "jrc:O11",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2014-kulap-b1a-2020",
+        "bb-2014-kulap-b1b-2020",
+        "bb-2014-kulap-b1c-2020",
+        "bb-2014-kulap-b1d-2020",
+        "bb-2014-kulap-b1e-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-b-organic-whole-holding",
+      "fact_id": "fac-bb-kulap-2020-b-organic-maintenance",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-b-organic-maintenance-ev1-p6"
+      ],
+      "rule_context": [],
+      "rationale": "KULAP S.6 II B1.2 nennt diese Öko-Förderoption ausdrücklich. JRC133862 (2024), phys.S.61–62, O1X und Geschwister O11/012 am Primär-PDF geprüft. O1X bezieht sich auf VO(EU)2018/848; die Zuordnung ist eine qualifizierte fachliche Entsprechung und ersetzt nicht den historischen Rechtsbezug VO(EG)834/2007. Originalcode 012 bleibt erhalten.",
+      "context": {
+        "role": "funding_object",
+        "scope": "option",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "alternative",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "meaning": "condition",
+        "qualification": "Nur die jeweils in Anspruch genommene Einführung oder Beibehaltung; historische Rechtsfassung bleibt unverändert."
+      }
+    },
+    {
+      "id": "cla-bb-kulap-2020-b-usage-a-capri-regio_row-arab",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "bb-2014-kulap-b1a-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-b-usage-a",
+      "fact_id": "fac-bb-kulap-2020-b-usage-a",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-b-usage-a-s1-p6"
+      ],
+      "rule_context": [],
+      "rationale": "KULAP S.6 II B1.2a: Ackerland. CAPRI-Primärquelle Annex Code Lists, Tabelle1 (REGIO-Zeilen), mit Nachbargruppen und Tabellen7–8 gelesen. Der REGIO-Namensraum bezeichnet die entsprechende Landnutzung; produkt- oder aktivitätsbezogene gleichlautende Codes werden nicht übernommen.",
+      "context": {
+        "role": "eligible_land_use",
+        "scope": "measure",
+        "evidence_kind": "verified_synonym",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "meaning": "condition"
+      }
+    },
+    {
+      "id": "cla-bb-kulap-2020-b-usage-b-capri-regio_row-gras",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "bb-2014-kulap-b1b-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-b-usage-b",
+      "fact_id": "fac-bb-kulap-2020-b-usage-b",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-b-usage-b-s1-p6"
+      ],
+      "rule_context": [],
+      "rationale": "KULAP S.6 II B1.2b: Dauergrünland. CAPRI-Primärquelle Annex Code Lists, Tabelle1 (REGIO-Zeilen), mit Nachbargruppen und Tabellen7–8 gelesen. Der REGIO-Namensraum bezeichnet die entsprechende Landnutzung; produkt- oder aktivitätsbezogene gleichlautende Codes werden nicht übernommen.",
+      "context": {
+        "role": "eligible_land_use",
+        "scope": "measure",
+        "evidence_kind": "verified_synonym",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "meaning": "condition"
+      }
+    },
+    {
+      "id": "cla-bb-kulap-2020-b-usage-c-vegetables-capri-regio_row-vege",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:VEGE",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "bb-2014-kulap-b1c-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-b-usage-c",
+      "fact_id": "fac-bb-kulap-2020-b-usage-c-vegetables",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-b-usage-c-vegetables-ev1-p6"
+      ],
+      "rule_context": [],
+      "rationale": "KULAP S.6 nennt diese Teilgruppe ausdrücklich. CAPRI Annex Tabelle1: VEGE Fresh vegetables, FLOW Flowers and ornamental plants; Nachbargruppen FRUI/NURS/OCRO und alternative Aktivitätscodes gelesen. Zuordnung nur der benannten Teilgruppe; keine Zuordnung sämtlicher B1c-Kulturen zu einer einzigen Kategorie.",
+      "context": {
+        "role": "eligible_land_use",
+        "scope": "branch",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "alternative",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "meaning": "condition",
+        "qualification": "Nur die ausdrücklich genannte Gemüse- beziehungsweise Zierpflanzen-Teilgruppe in B1c; keine Gesamteinordnung der anderen eingeschlossenen Kulturen."
+      }
+    },
+    {
+      "id": "cla-bb-kulap-2020-b-usage-c-ornamentals-capri-regio_row-flow",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:FLOW",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "bb-2014-kulap-b1c-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-b-usage-c",
+      "fact_id": "fac-bb-kulap-2020-b-usage-c-ornamentals",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-b-usage-c-ornamentals-ev1-p6"
+      ],
+      "rule_context": [],
+      "rationale": "KULAP S.6 nennt diese Teilgruppe ausdrücklich. CAPRI Annex Tabelle1: VEGE Fresh vegetables, FLOW Flowers and ornamental plants; Nachbargruppen FRUI/NURS/OCRO und alternative Aktivitätscodes gelesen. Zuordnung nur der benannten Teilgruppe; keine Zuordnung sämtlicher B1c-Kulturen zu einer einzigen Kategorie.",
+      "context": {
+        "role": "eligible_land_use",
+        "scope": "branch",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "alternative",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "meaning": "condition",
+        "qualification": "Nur die ausdrücklich genannte Gemüse- beziehungsweise Zierpflanzen-Teilgruppe in B1c; keine Gesamteinordnung der anderen eingeschlossenen Kulturen."
+      }
+    },
+    {
+      "id": "cla-bb-kulap-2020-b-usage-d-capri-regio_row-perm",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:PERM",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "bb-2014-kulap-b1d-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-b-usage-d",
+      "fact_id": "fac-bb-kulap-2020-b-usage-d",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-b-usage-d-s1-p6"
+      ],
+      "rule_context": [],
+      "rationale": "KULAP S.6 II B1.2d: Dauerkulturen von Stein- und Kernobst sowie dazugehörige Baumschulkulturen. CAPRI-Primärquelle Annex Code Lists, Tabelle1 (REGIO-Zeilen), mit Nachbargruppen und Tabellen7–8 gelesen. Der REGIO-Namensraum bezeichnet die entsprechende Landnutzung; produkt- oder aktivitätsbezogene gleichlautende Codes werden nicht übernommen.",
+      "context": {
+        "role": "eligible_land_use",
+        "scope": "measure",
+        "evidence_kind": "verified_synonym",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "meaning": "condition"
+      }
+    },
+    {
+      "id": "cla-bb-kulap-2020-b-usage-d-nursery-capri-regio_row-nurs",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:NURS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "bb-2014-kulap-b1d-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-b-usage-d",
+      "fact_id": "fac-bb-kulap-2020-b-usage-d-nursery",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-b-usage-d-nursery-ev1-p6"
+      ],
+      "rule_context": [],
+      "rationale": "KULAP S.6 nennt die zugehörigen Baumschulkulturen. CAPRI Annex Tabelle1 NURS Nursery plants sowie PERM, FLOW und Tabellen3/4/7–8 primär gelesen. Nur die ausdrücklich einbezogene Baumschulteilgruppe wird zugeordnet; keine Forstbaumschule und kein einzelner Obstsortencode ergänzt.",
+      "context": {
+        "role": "eligible_land_use",
+        "scope": "branch",
+        "evidence_kind": "verified_synonym",
+        "mapping_status": "exact",
+        "applicability": "conditional",
+        "position": "alternative",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "meaning": "condition"
+      }
+    },
+    {
+      "id": "cla-bb-kulap-2020-b-usage-e-capri-regio_row-perm",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:PERM",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "bb-2014-kulap-b1e-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-b-usage-e",
+      "fact_id": "fac-bb-kulap-2020-b-usage-e",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-b-usage-e-s1-p6"
+      ],
+      "rule_context": [],
+      "rationale": "KULAP S.6 II B1.2e: Dauerkulturen von Beeren- und Wildobst sowie dazugehörige Baumschulkulturen. CAPRI-Primärquelle Annex Code Lists, Tabelle1 (REGIO-Zeilen), mit Nachbargruppen und Tabellen7–8 gelesen. Der REGIO-Namensraum bezeichnet die entsprechende Landnutzung; produkt- oder aktivitätsbezogene gleichlautende Codes werden nicht übernommen.",
+      "context": {
+        "role": "eligible_land_use",
+        "scope": "measure",
+        "evidence_kind": "verified_synonym",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "meaning": "condition"
+      }
+    },
+    {
+      "id": "cla-bb-kulap-2020-b-usage-e-nursery-capri-regio_row-nurs",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:NURS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "bb-2014-kulap-b1e-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-b-usage-e",
+      "fact_id": "fac-bb-kulap-2020-b-usage-e-nursery",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-b-usage-e-nursery-ev1-p6"
+      ],
+      "rule_context": [],
+      "rationale": "KULAP S.6 nennt die zugehörigen Baumschulkulturen. CAPRI Annex Tabelle1 NURS Nursery plants sowie PERM, FLOW und Tabellen3/4/7–8 primär gelesen. Nur die ausdrücklich einbezogene Baumschulteilgruppe wird zugeordnet; keine Forstbaumschule und kein einzelner Obstsortencode ergänzt.",
+      "context": {
+        "role": "eligible_land_use",
+        "scope": "branch",
+        "evidence_kind": "verified_synonym",
+        "mapping_status": "exact",
+        "applicability": "conditional",
+        "position": "alternative",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "meaning": "condition"
+      }
+    },
+    {
+      "id": "cla-bb-kulap-2020-b-diversity-count-3-jrc-r14",
+      "scheme": "jrc",
+      "class_id": "jrc:R14",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2014-kulap-b1a-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-b-diversity-count-3",
+      "fact_id": "fac-bb-kulap-2020-b-diversity-count-3",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-b-diversity-count-3-ev1-p6"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-bb-kulap-2020-b-diversity-count-3",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "rationale": "KULAP S.6 II B1.3.2b legt pro Jahr eine Hauptfruchtanzahl abhängig von Betriebsackerfläche fest. JRC133862 Primär-PDF phys.S.31–32: R1X/R11/R12X/R14 und Nachbarn geprüft; jährliche Artenanzahl und Anteile gehören ausdrücklich zu R14 und nicht zur zeitlichen Fruchtfolge R11. Ausnahme B1.5d/e bleibt anwendbar.",
+      "context": {
+        "role": "management",
+        "scope": "measure",
+        "evidence_kind": "verified_synonym",
+        "mapping_status": "exact",
+        "applicability": "conditional",
+        "position": "fact",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "meaning": "obligation"
+      }
+    },
+    {
+      "id": "cla-bb-kulap-2020-b-diversity-count-4-jrc-r14",
+      "scheme": "jrc",
+      "class_id": "jrc:R14",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2014-kulap-b1a-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-b-diversity-count-4",
+      "fact_id": "fac-bb-kulap-2020-b-diversity-count-4",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-b-diversity-count-4-ev1-p6"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-bb-kulap-2020-b-diversity-count-4",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "rationale": "KULAP S.6 II B1.3.2b legt pro Jahr eine Hauptfruchtanzahl abhängig von Betriebsackerfläche fest. JRC133862 Primär-PDF phys.S.31–32: R1X/R11/R12X/R14 und Nachbarn geprüft; jährliche Artenanzahl und Anteile gehören ausdrücklich zu R14 und nicht zur zeitlichen Fruchtfolge R11. Ausnahme B1.5d/e bleibt anwendbar.",
+      "context": {
+        "role": "management",
+        "scope": "measure",
+        "evidence_kind": "verified_synonym",
+        "mapping_status": "exact",
+        "applicability": "conditional",
+        "position": "fact",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "meaning": "obligation"
+      }
+    },
+    {
+      "id": "cla-bb-kulap-2020-c-subject-a-jrc-g27",
+      "scheme": "jrc",
+      "class_id": "jrc:G27",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2014-kulap-c1a-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-c-subject-a",
+      "fact_id": "fac-bb-kulap-2020-c-subject-a",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-c-subject-a-s1-p8"
+      ],
+      "rule_context": [],
+      "rationale": "KULAP S.8 II C1.2 verlangt Grünlandnutzung beziehungsweise dauerhafte Umwandlung von Ackerland. JRC133862 phys.S.46–48 G2X und G24–G29 primär gelesen; G2X umfasst temporäres und dauerhaftes Grünland, G27 die Umwandlung von Acker in Grünland. C1a erhält den rechtlichen Ackerstatus, C1b ändert ihn ab Verpflichtungsbeginn; die Zuordnung erweitert die KULAP-Pflicht nicht.",
+      "context": {
+        "role": "funding_object",
+        "scope": "measure",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "meaning": "condition",
+        "qualification": "C1a stellt die Vegetation auf Grünland um, bleibt jedoch während der Verpflichtung rechtlich Ackerland; JRC-G2X umfasst temporäres Grünland."
+      }
+    },
+    {
+      "id": "cla-bb-kulap-2020-c-subject-b-jrc-g27",
+      "scheme": "jrc",
+      "class_id": "jrc:G27",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2014-kulap-c1b-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-c-subject-b",
+      "fact_id": "fac-bb-kulap-2020-c-subject-b",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-c-subject-b-s1-p8"
+      ],
+      "rule_context": [],
+      "rationale": "KULAP S.8 II C1.2 verlangt Grünlandnutzung beziehungsweise dauerhafte Umwandlung von Ackerland. JRC133862 phys.S.46–48 G2X und G24–G29 primär gelesen; G2X umfasst temporäres und dauerhaftes Grünland, G27 die Umwandlung von Acker in Grünland. C1a erhält den rechtlichen Ackerstatus, C1b ändert ihn ab Verpflichtungsbeginn; die Zuordnung erweitert die KULAP-Pflicht nicht.",
+      "context": {
+        "role": "funding_object",
+        "scope": "measure",
+        "evidence_kind": "verified_synonym",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "meaning": "condition"
+      }
+    },
+    {
+      "id": "cla-bb-kulap-2020-c-no-inversion-tillage-jrc-g25",
+      "scheme": "jrc",
+      "class_id": "jrc:G25",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2014-kulap-c1b-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-c-tillage-ban",
+      "fact_id": "fac-bb-kulap-2020-c-no-inversion-tillage",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-c-no-inversion-tillage-ev1-p8"
+      ],
+      "rule_context": [],
+      "rationale": "KULAP S.8 C1.3.2b untersagt wendende Bearbeitung des entstandenen Grünlands. JRC133862 phys.S.48 G25 (Pflugverbot auch temporären Grünlands), G26–29 sowie S.54–55 W13X/W131 geprüft. Für C1b auf der gesamten Umwandlungsfläche passt G25; die gesamte C1a-Mischkulisse erhält daraus keine pauschale Gewässerrandklassifikation.",
+      "context": {
+        "role": "management",
+        "scope": "measure",
+        "evidence_kind": "verified_synonym",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "meaning": "prohibition"
+      }
+    },
+    {
+      "id": "cla-bb-kulap-2020-c-no-plant-protection-jrc-p21x",
+      "scheme": "jrc",
+      "class_id": "jrc:P21X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2014-kulap-c1b-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-c-prohibited-operations",
+      "fact_id": "fac-bb-kulap-2020-c-no-plant-protection",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-c-no-plant-protection-ev1-p8"
+      ],
+      "rule_context": [],
+      "rationale": "KULAP S.8–9 C1.5b verbietet Pflanzenschutz im Verpflichtungszeitraum, mit eng belegter Behördenausnahme. JRC133862 phys.S.18–19 P2X/P21X/P211–216/P22/P23/P24 sowie S.53 W11 primär gelesen. Für die gesamte C1b-Moorumwandlungsfläche passt P21X; die Ausnahme bleibt lokal. C1a erfordert getrennte Gewässerrand-/Erosionskontexte und wird nicht pauschal hierher zugeordnet.",
+      "context": {
+        "role": "management",
+        "scope": "measure",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "meaning": "prohibition",
+        "qualification": "PSM-Ausnahmegenehmigung bei unangemessenen Ergebnissen des Verzichts bleibt erhalten."
+      }
+    },
+    {
+      "id": "cla-bb-kulap-2020-c-arable-status-capri-regio_row-arab",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "bb-2014-kulap-c1a-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-c-arable-status-retention",
+      "fact_id": "fac-bb-kulap-2020-c-arable-status",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-c-arable-status-ev1-p9"
+      ],
+      "rule_context": [],
+      "rationale": "KULAP S.9 C1.5d legt Hauptbodennutzung Ackerland ausdrücklich fest. CAPRI Annex Tabelle1 ARAB Arable land gelesen; temporäre Grünlandvegetation ändert diesen belegten rechtlichen Flächenstatus nicht.",
+      "context": {
+        "role": "eligible_land_use",
+        "scope": "measure",
+        "evidence_kind": "verified_synonym",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "meaning": "definition"
+      }
+    },
+    {
+      "id": "cla-bb-kulap-2020-c-permanent-grassland-status-capri-regio_row-gras",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "bb-2014-kulap-c1b-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-c-permanent-grassland-status",
+      "fact_id": "fac-bb-kulap-2020-c-permanent-grassland-status",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-c-permanent-grassland-status-s1-p9"
+      ],
+      "rule_context": [],
+      "rationale": "KULAP S.9 C1.5e legt Dauergrünlandstatus ab Verpflichtungsbeginn fest. CAPRI Annex Tabelle1 GRAS Permanent grassland mit den anderen GRAS-Namensräumen verglichen. Zuordnung betrifft den neuen Status und nicht eine behauptete Dauergrünland-Vornutzung.",
+      "context": {
+        "role": "eligible_land_use",
+        "scope": "measure",
+        "evidence_kind": "verified_synonym",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "meaning": "consequence"
+      }
+    },
+    {
+      "id": "cla-bb-kulap-2020-d1-tillage-inversion-jrc-g25",
+      "scheme": "jrc",
+      "class_id": "jrc:G25",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2014-kulap-d1-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-d-d1-tillage",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-d-d1-tillage-s1-p10"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "measure",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Das ausdrückliche Pflugverbot auf Grünland entspricht G25. S12 setzt einen Direktsaatkontext voraus und wird nicht verwendet. Primärdefinition und relevante Nachbarklassen: doc-supp-csp-methodology, physische Seiten 28, 48.",
+      "fact_id": "fac-bb-kulap-2020-d-d1-tillage-inversion"
+    },
+    {
+      "id": "cla-bb-kulap-2020-d1-stocking-minimum-jrc-a8",
+      "scheme": "jrc",
+      "class_id": "jrc:A8",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2014-kulap-d1-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-d-d1-stocking",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-d-d1-stocking-s1-p10"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "stocking_requirement",
+        "meaning": "obligation",
+        "scope": "measure",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Der Besatz wird auf die Hauptfutterfläche des Betriebs bezogen. A8 ist betrieblicher Besatz; G131 wäre eine Weidetierdichte auf dem einzelnen Feld. Primärdefinition und relevante Nachbarklassen: doc-supp-csp-methodology, physische Seiten 45, 46, 49.",
+      "fact_id": "fac-bb-kulap-2020-d-d1-stocking-minimum"
+    },
+    {
+      "id": "cla-bb-kulap-2020-d1-binding-a-no-fertiliser-jrc-f112",
+      "scheme": "jrc",
+      "class_id": "jrc:F112",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2014-kulap-d1-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-d-d1-binding-a",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-d-d1-binding-a-no-fertiliser-ev1-p9"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-bb-kulap-2020-d-d1-binding-a-binding",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "variant",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "II D 1.2.2 a): Verzicht auf jegliche Düngung, Beweidung zulässig"
+      },
+      "rationale": "Düngungsverzicht umfasst hier alle mineralischen Düngemittel. Die Primärdefinition F11X verlangt bei weiterhin zulässiger Beweidung spezifische Teilklassen; keine pauschale F111-Zuordnung. Primärdefinition und relevante Nachbarklassen: doc-supp-csp-methodology, physische Seiten 20, 21.",
+      "fact_id": "fac-bb-kulap-2020-d-d1-binding-a-no-fertiliser"
+    },
+    {
+      "id": "cla-bb-kulap-2020-d1-binding-a-no-fertiliser-jrc-f113",
+      "scheme": "jrc",
+      "class_id": "jrc:F113",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2014-kulap-d1-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-d-d1-binding-a",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-d-d1-binding-a-no-fertiliser-ev1-p9"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-bb-kulap-2020-d-d1-binding-a-binding",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "variant",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "II D 1.2.2 a): Verzicht auf jegliche Düngung, Beweidung zulässig"
+      },
+      "rationale": "Kein Ausbringen von Wirtschaftsdünger; Weidetiere bleiben zulässig. Die Primärdefinition F11X verlangt bei weiterhin zulässiger Beweidung spezifische Teilklassen; keine pauschale F111-Zuordnung. Primärdefinition und relevante Nachbarklassen: doc-supp-csp-methodology, physische Seiten 20, 21.",
+      "fact_id": "fac-bb-kulap-2020-d-d1-binding-a-no-fertiliser"
+    },
+    {
+      "id": "cla-bb-kulap-2020-d1-binding-c-no-fertiliser-jrc-f112",
+      "scheme": "jrc",
+      "class_id": "jrc:F112",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2014-kulap-d1-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-d-d1-binding-c",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-d-d1-binding-c-no-fertiliser-ev1-p9"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-bb-kulap-2020-d-d1-binding-c-binding",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "variant",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "II D 1.2.2 c): Düngungsverzicht und ausschließliche Beweidung mit Schafen und/oder Ziegen"
+      },
+      "rationale": "Düngungsverzicht umfasst hier alle mineralischen Düngemittel. Die Primärdefinition F11X verlangt bei weiterhin zulässiger Beweidung spezifische Teilklassen; keine pauschale F111-Zuordnung. Primärdefinition und relevante Nachbarklassen: doc-supp-csp-methodology, physische Seiten 20, 21.",
+      "fact_id": "fac-bb-kulap-2020-d-d1-binding-c-no-fertiliser"
+    },
+    {
+      "id": "cla-bb-kulap-2020-d1-binding-c-no-fertiliser-jrc-f113",
+      "scheme": "jrc",
+      "class_id": "jrc:F113",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2014-kulap-d1-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-d-d1-binding-c",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-d-d1-binding-c-no-fertiliser-ev1-p9"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-bb-kulap-2020-d-d1-binding-c-binding",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "variant",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "II D 1.2.2 c): Düngungsverzicht und ausschließliche Beweidung mit Schafen und/oder Ziegen"
+      },
+      "rationale": "Kein Ausbringen von Wirtschaftsdünger; Weidetiere bleiben zulässig. Die Primärdefinition F11X verlangt bei weiterhin zulässiger Beweidung spezifische Teilklassen; keine pauschale F111-Zuordnung. Primärdefinition und relevante Nachbarklassen: doc-supp-csp-methodology, physische Seiten 20, 21.",
+      "fact_id": "fac-bb-kulap-2020-d-d1-binding-c-no-fertiliser"
+    },
+    {
+      "id": "cla-bb-kulap-2020-d1-binding-b-grazing-jrc-g11",
+      "scheme": "jrc",
+      "class_id": "jrc:G11",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2014-kulap-d1-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-d-d1-binding-b",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-d-d1-binding-b-grazing-ev1-p9"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-bb-kulap-2020-d-d1-binding-b-binding",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "variant",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "II D 1.2.2 b): ausschließliche Beweidung mit Schafen und/oder Ziegen"
+      },
+      "rationale": "Beweidungspflicht mit Schafen und/oder Ziegen; G11 schließt Weidepflichten ohne bezifferte Mindestdauer ein. Primärdefinition und relevante Nachbarklassen: doc-supp-csp-methodology, physische Seiten 45, 46.",
+      "fact_id": "fac-bb-kulap-2020-d-d1-binding-b-grazing"
+    },
+    {
+      "id": "cla-bb-kulap-2020-d1-binding-b-grazing-jrc-g12",
+      "scheme": "jrc",
+      "class_id": "jrc:G12",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2014-kulap-d1-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-d-d1-binding-b",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-d-d1-binding-b-grazing-ev1-p9"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-bb-kulap-2020-d-d1-binding-b-binding",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "variant",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "II D 1.2.2 b): ausschließliche Beweidung mit Schafen und/oder Ziegen"
+      },
+      "rationale": "Ausschließliche Beweidung mit den ausdrücklich genannten Tiergruppen ist eine Tierartenbeschränkung der Beweidung. Primärdefinition und relevante Nachbarklassen: doc-supp-csp-methodology, physische Seiten 45, 46.",
+      "fact_id": "fac-bb-kulap-2020-d-d1-binding-b-grazing"
+    },
+    {
+      "id": "cla-bb-kulap-2020-d1-binding-c-grazing-jrc-g11",
+      "scheme": "jrc",
+      "class_id": "jrc:G11",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2014-kulap-d1-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-d-d1-binding-c",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-d-d1-binding-c-grazing-ev1-p9"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-bb-kulap-2020-d-d1-binding-c-binding",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "variant",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "II D 1.2.2 c): Düngungsverzicht und ausschließliche Beweidung mit Schafen und/oder Ziegen"
+      },
+      "rationale": "Beweidungspflicht mit Schafen und/oder Ziegen; G11 schließt Weidepflichten ohne bezifferte Mindestdauer ein. Primärdefinition und relevante Nachbarklassen: doc-supp-csp-methodology, physische Seiten 45, 46.",
+      "fact_id": "fac-bb-kulap-2020-d-d1-binding-c-grazing"
+    },
+    {
+      "id": "cla-bb-kulap-2020-d1-binding-c-grazing-jrc-g12",
+      "scheme": "jrc",
+      "class_id": "jrc:G12",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2014-kulap-d1-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-d-d1-binding-c",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-d-d1-binding-c-grazing-ev1-p9"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-bb-kulap-2020-d-d1-binding-c-binding",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "variant",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "II D 1.2.2 c): Düngungsverzicht und ausschließliche Beweidung mit Schafen und/oder Ziegen"
+      },
+      "rationale": "Ausschließliche Beweidung mit den ausdrücklich genannten Tiergruppen ist eine Tierartenbeschränkung der Beweidung. Primärdefinition und relevante Nachbarklassen: doc-supp-csp-methodology, physische Seiten 45, 46.",
+      "fact_id": "fac-bb-kulap-2020-d-d1-binding-c-grazing"
+    },
+    {
+      "id": "cla-bb-kulap-2020-d1-subject-land-capri-regio_row-gras",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "bb-2014-kulap-d1-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-d-d1-subject",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-d-d1-subject-s1-p9"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "description",
+        "scope": "measure",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "CAPRI Annex Code lists, Tabelle 1: GRAS bezeichnet Permanent grassland. Die anderen GRAS-Namensräume in Tabellen 3/4 bezeichnen Grünfutter bzw. Produktionsaktivität und werden nicht gleichgesetzt.",
+      "fact_id": "fac-bb-kulap-2020-d-d1-subject-land"
+    },
+    {
+      "id": "cla-bb-kulap-2020-d2-tillage-inversion-jrc-g25",
+      "scheme": "jrc",
+      "class_id": "jrc:G25",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2014-kulap-d2-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-d-d2-tillage",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-d-d2-tillage-s1-p12"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "measure",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Explizites Pflugverbot auf Dauergrünland, nicht Direktsaat. Primärdefinition und relevante Nachbarklassen: doc-supp-csp-methodology, physische Seiten 28, 48.",
+      "fact_id": "fac-bb-kulap-2020-d-d2-tillage-inversion"
+    },
+    {
+      "id": "cla-bb-kulap-2020-d2-stocking-maximum-jrc-g132",
+      "scheme": "jrc",
+      "class_id": "jrc:G132",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2014-kulap-d2-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-d-d2-stocking",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-d-d2-stocking-s1-p11"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "stocking_requirement",
+        "meaning": "condition",
+        "scope": "plot",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "1,5 GVE/ha ist ausdrücklich Beweidungsdichte während der Nutzungsbeschränkung auf der betroffenen Fläche. Die Zuordnung begründet keine Beweidungserlaubnis. Primärdefinition und relevante Nachbarklassen: doc-supp-csp-methodology, physische Seiten 45, 46, 49.",
+      "fact_id": "fac-bb-kulap-2020-d-d2-stocking-maximum"
+    },
+    {
+      "id": "cla-bb-kulap-2020-d2-rest-period-fertilise-jrc-f13",
+      "scheme": "jrc",
+      "class_id": "jrc:F13",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2014-kulap-d2-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-d-d2-rest-period",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-d-d2-rest-period-fertilise-ev1-p11"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "variant",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "II D 2.2.1 a, b oder c"
+      },
+      "rationale": "Das Düngungsverbot betrifft bestimmte Sperrzeiten, nicht die gesamte Förderperiode oder volle Hauptkultursaison. Deshalb F13 statt F11X. Primärdefinition und relevante Nachbarklassen: doc-supp-csp-methodology, physische Seiten 20, 21.",
+      "fact_id": "fac-bb-kulap-2020-d-d2-rest-period-fertilise"
+    },
+    {
+      "id": "cla-bb-kulap-2020-d2-rest-period-mow-jrc-g221",
+      "scheme": "jrc",
+      "class_id": "jrc:G221",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2014-kulap-d2-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-d-d2-rest-period",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-d-d2-rest-period-graze-ev1-p11"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "variant",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "II D 2.2.1 a, b oder c"
+      },
+      "rationale": "Die Mahd ist während einer bestimmten Sperrzeit verboten; zeitliche Mahdbeschränkung unabhängig von der zusätzlichen jährlichen Nutzungspflicht. Primärdefinition und relevante Nachbarklassen: doc-supp-csp-methodology, physische Seiten 46, 47, 48.",
+      "fact_id": "fac-bb-kulap-2020-d-d2-rest-period-mow"
+    },
+    {
+      "id": "cla-bb-kulap-2020-d2-rest-period-graze-jrc-g12",
+      "scheme": "jrc",
+      "class_id": "jrc:G12",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2014-kulap-d2-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-d-d2-rest-period",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-d-d2-rest-period-graze-ev1-p11"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "variant",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "II D 2.2.1 a, b oder c"
+      },
+      "rationale": "Die ausdrückliche Nutzungssperre umfasst die Beweidung. Primärdefinition und relevante Nachbarklassen: doc-supp-csp-methodology, physische Seiten 45, 46.",
+      "fact_id": "fac-bb-kulap-2020-d-d2-rest-period-graze"
+    },
+    {
+      "id": "cla-bb-kulap-2020-d2-rest-period-land-capri-regio_row-gras",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "bb-2014-kulap-d2-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-d-d2-rest-period",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-d-d2-rest-period-land-ev1-p11"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "description",
+        "scope": "measure",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "CAPRI Annex Code lists, Tabelle 1: Permanent grassland; Quelle nennt Dauergrünland ausdrücklich. Keine Verwechslung mit Grünfutterprodukt/Erzeugungsaktivität GRAS in anderen Tabellen.",
+      "fact_id": "fac-bb-kulap-2020-d-d2-rest-period-land"
+    },
+    {
+      "id": "cla-bb-kulap-2020-d3-variant-a-graze-jrc-g11",
+      "scheme": "jrc",
+      "class_id": "jrc:G11",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2014-kulap-d3-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-d-d3-variant-a",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-d-d3-variant-a-s2-p13"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-bb-kulap-2020-d-d3-variant-a-species",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "variant",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "II D 3.3.2 a"
+      },
+      "rationale": "Variante verlangt die Beweidung mit genannten Tiergruppen. JRC G11 umfasst Weidepflichten ohne ausdrücklich bezifferte Mindestdauer. Primärdefinition und relevante Nachbarklassen: doc-supp-csp-methodology, physische Seiten 45, 46.",
+      "fact_id": "fac-bb-kulap-2020-d-d3-variant-a-graze"
+    },
+    {
+      "id": "cla-bb-kulap-2020-d3-variant-b-graze-jrc-g11",
+      "scheme": "jrc",
+      "class_id": "jrc:G11",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2014-kulap-d3-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-d-d3-variant-b",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-d-d3-variant-b-s2-p13"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-bb-kulap-2020-d-d3-variant-b-species",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "variant",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "II D 3.3.2 b"
+      },
+      "rationale": "Variante verlangt die Beweidung mit genannten Tiergruppen. JRC G11 umfasst Weidepflichten ohne ausdrücklich bezifferte Mindestdauer. Primärdefinition und relevante Nachbarklassen: doc-supp-csp-methodology, physische Seiten 45, 46.",
+      "fact_id": "fac-bb-kulap-2020-d-d3-variant-b-graze"
+    },
+    {
+      "id": "cla-bb-kulap-2020-d3-variant-c-graze-jrc-g11",
+      "scheme": "jrc",
+      "class_id": "jrc:G11",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2014-kulap-d3-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-d-d3-variant-c",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-d-d3-variant-c-s2-p13"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-bb-kulap-2020-d-d3-variant-c-species",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "variant",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "II D 3.3.2 c"
+      },
+      "rationale": "Variante verlangt die Beweidung mit genannten Tiergruppen. JRC G11 umfasst Weidepflichten ohne ausdrücklich bezifferte Mindestdauer. Primärdefinition und relevante Nachbarklassen: doc-supp-csp-methodology, physische Seiten 45, 46.",
+      "fact_id": "fac-bb-kulap-2020-d-d3-variant-c-graze"
+    },
+    {
+      "id": "cla-bb-kulap-2020-d3-variant-d-graze-jrc-g11",
+      "scheme": "jrc",
+      "class_id": "jrc:G11",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2014-kulap-d3-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-d-d3-variant-d",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-d-d3-variant-d-s2-p13"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-bb-kulap-2020-d-d3-variant-d-species",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "variant",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "II D 3.3.2 d"
+      },
+      "rationale": "Variante verlangt die Beweidung mit genannten Tiergruppen. JRC G11 umfasst Weidepflichten ohne ausdrücklich bezifferte Mindestdauer. Primärdefinition und relevante Nachbarklassen: doc-supp-csp-methodology, physische Seiten 45, 46.",
+      "fact_id": "fac-bb-kulap-2020-d-d3-variant-d-graze"
+    },
+    {
+      "id": "cla-bb-kulap-2020-d3-variant-e-mow-jrc-g21",
+      "scheme": "jrc",
+      "class_id": "jrc:G21",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2014-kulap-d3-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-d-d3-variant-e",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-d-d3-variant-e-s2-p13"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-bb-kulap-2020-d-d3-variant-e-binding",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "variant",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "II D 3.3.2 e"
+      },
+      "rationale": "Reine Mahd ist ausdrücklich vorgeschrieben; keine bloße unbedingte Ableitung aus einer Mahd-/Weidealternative. Primärdefinition und relevante Nachbarklassen: doc-supp-csp-methodology, physische Seiten 46, 47, 48.",
+      "fact_id": "fac-bb-kulap-2020-d-d3-variant-e-mow"
+    },
+    {
+      "id": "cla-bb-kulap-2020-d3-variant-e-no-grazing-jrc-g12",
+      "scheme": "jrc",
+      "class_id": "jrc:G12",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2014-kulap-d3-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-d-d3-variant-e",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-d-d3-variant-e-no-grazing-ev2-p13"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-bb-kulap-2020-d-d3-variant-e-binding",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "variant",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "fact",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "II D 3.3.2 e"
+      },
+      "rationale": "In D3 e ist Beweidung ausdrücklich nicht zulässig. Primärdefinition und relevante Nachbarklassen: doc-supp-csp-methodology, physische Seiten 45, 46.",
+      "fact_id": "fac-bb-kulap-2020-d-d3-variant-e-no-grazing"
+    },
+    {
+      "id": "cla-bb-kulap-2020-d4-purpose-source-jrc-l512",
+      "scheme": "jrc",
+      "class_id": "jrc:L512",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2014-kulap-d4-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-d-d4-purpose",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-d-d4-purpose-s1-p14"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "conservation_target",
+        "meaning": "description",
+        "scope": "measure",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "requirement",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Die Maßnahme richtet sich ausdrücklich auf Moorerhaltung und Schutz. L512 passt; eine Wiederherstellungspflicht L522 oder Paludikultur L53 wird nicht unterstellt. Primärdefinition und relevante Nachbarklassen: doc-supp-csp-methodology, physische Seiten 42, 43."
+    },
+    {
+      "id": "cla-bb-kulap-2020-d4-water-target-level-jrc-w172",
+      "scheme": "jrc",
+      "class_id": "jrc:W172",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2014-kulap-d4-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-d-d4-water-target",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-d-d4-water-target-s1-p14",
+        "ann-bb-kulap-2020-d-d4-water-system-s1-p14",
+        "ann-bb-kulap-2020-d-d4-lowering-s1-p14"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "measure",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Ganzjährige hohe Stauhaltung am wasserregulierbaren System mit bedingter saisonaler Absenkung entspricht Einschränkungen über regulierbare Entwässerungssysteme/Wehre. W171 setzt ein totales Verbot und Aufgeben der Drainageunterhaltung voraus und passt nicht. Primärdefinition und relevante Nachbarklassen: doc-supp-csp-methodology, physische Seiten 55, 56, 57.",
+      "fact_id": "fac-bb-kulap-2020-d-d4-water-target-level"
+    },
+    {
+      "id": "cla-bb-kulap-2020-d4-water-target-land-capri-regio_row-gras",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "bb-2014-kulap-d4-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-d-d4-water-target",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-d-d4-water-target-land-ev1-p14",
+        "ann-bb-kulap-2020-d-d4-title"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "description",
+        "scope": "measure",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "CAPRI Annex Code lists, Tabelle 1: Permanent grassland. Der Maßnahmentitel und Gegenstand betreffen Dauergrünland/Moorgrünland; nicht Grünfutterproduktion als andersnamige GRAS-Aktivität.",
+      "fact_id": "fac-bb-kulap-2020-d-d4-water-target-land"
+    },
+    {
+      "id": "cla-bb-kulap-2020-e1-subject-orchard-jrc-l41",
+      "scheme": "jrc",
+      "class_id": "jrc:L41",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2014-kulap-e1-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-e-e1-subject",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-e-e1-subject-s1-p15"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "description",
+        "scope": "measure",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Streuobstpflege entspricht der Erhaltung/Pflege traditioneller Obstgärten. L114 betrifft isolierte nichtproduktive Bäume und wird nicht pauschal auf den Obstbestand übertragen. Primärdefinition und relevante Nachbarklassen: doc-supp-csp-methodology, physische Seiten 41, 42.",
+      "fact_id": "fac-bb-kulap-2020-e-e1-subject-orchard"
+    },
+    {
+      "id": "cla-bb-kulap-2020-g-g1-z21",
+      "scheme": "jrc",
+      "class_id": "jrc:Z21",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2014-kulap-g1-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-g-g1-funding-scope",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-g-g1-funding-scope-s1-p16",
+        "ann-bb-kulap-2020-g-g1-cultivation-ev1-p16",
+        "ann-bb-kulap-2020-g-g1-small-lot-object-ev1-p16",
+        "ann-bb-kulap-2020-g-g1-gene-reserve-ev1-p16",
+        "ann-bb-kulap-2020-g-g1-scope-prefix"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "scope": "measure",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "meaning": "description"
+      },
+      "rationale": "JRC133862 (2024), physische Seite 53/Druckseite 49, Z21 samt Z2X/ZX und Z22/Z23 gelesen: Die Förderung des Anbaus und der Erhaltung seltener/regionaltypischer Kulturpflanzen entspricht Z21. Keine Ableitung von Landschaftspflege oder wertvollen Grünlandarten."
+    },
+    {
+      "id": "cla-bb-kulap-2020-g-g1-arab",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "bb-2014-kulap-g1-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-g-g1-land-types",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-g-g1-arable-land-ev1-p17"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-bb-kulap-2020-g-g1-land-types",
+          "branch": "args",
+          "negated": false,
+          "alternative": true
+        }
+      ],
+      "context": {
+        "role": "funding_object",
+        "scope": "branch",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "meaning": "eligibility",
+        "qualification": "Nur die bezeichnete Flächenalternative von II G1.5a; keine vollständige Förderpflanzenliste und keine Pflicht zur gleichzeitigen Nutzung beider Flächenarten."
+      },
+      "rationale": "Primärquelle CAPRI Online Manual, Annex Code lists, Tabelle 1 (REGIO) gelesen: Arable land. Tabellen 3/7/8 und benachbarte Kategorien geprüft; regiospezifische Klasse wird nicht mit gleichnamigen Aggregatsets oder Produktionsaktivitäten gleichgesetzt.",
+      "fact_id": "fac-bb-kulap-2020-g-g1-arable-land"
+    },
+    {
+      "id": "cla-bb-kulap-2020-g-g1-perm",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:PERM",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "bb-2014-kulap-g1-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-g-g1-land-types",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-g-g1-arable-land-ev1-p17"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-bb-kulap-2020-g-g1-land-types",
+          "branch": "args",
+          "negated": false,
+          "alternative": true
+        }
+      ],
+      "context": {
+        "role": "funding_object",
+        "scope": "branch",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "meaning": "eligibility",
+        "qualification": "Nur die bezeichnete Flächenalternative von II G1.5a; keine vollständige Förderpflanzenliste und keine Pflicht zur gleichzeitigen Nutzung beider Flächenarten."
+      },
+      "rationale": "Primärquelle CAPRI Online Manual, Annex Code lists, Tabelle 1 (REGIO) gelesen: Permanent crops. Tabellen 3/7/8 und benachbarte Kategorien geprüft; regiospezifische Klasse wird nicht mit gleichnamigen Aggregatsets oder Produktionsaktivitäten gleichgesetzt.",
+      "fact_id": "fac-bb-kulap-2020-g-g1-permanent-crops"
+    },
+    {
+      "id": "cla-bb-kulap-2020-g-g2-z22",
+      "scheme": "jrc",
+      "class_id": "jrc:Z22",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2014-kulap-g2-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-g-g2-object",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-g-g2-object-s1-p17"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "scope": "measure",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "meaning": "description"
+      },
+      "rationale": "JRC133862 (2024), physische Seite 53/Druckseite 49, Z22 und Eltern/Geschwister gelesen. Z22 umfasst Zucht, Aufzucht und Erhaltung lokaler/seltener Nutztierrassen und entspricht G2. Keine leistungsbezogene Tierselektion nach A2X aus dem bloßen Zuchtbezug.",
+      "fact_id": "fac-bb-kulap-2020-g-g2-object"
+    },
+    {
+      "id": "cla-bb-kulap-2020-g-g2-cattle",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:CATT",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "bb-2014-kulap-g2-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-g-g2-breeds",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-g-g2-breeds-cattle-ev1-p17",
+        "ann-bb-kulap-2020-g-g2-breed-group-cattle"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-bb-kulap-2020-g-g2-breed-alternatives",
+          "branch": "args",
+          "negated": false,
+          "alternative": true
+        }
+      ],
+      "context": {
+        "role": "funding_object",
+        "scope": "branch",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "meaning": "eligibility",
+        "qualification": "Nur die in G2 zugelassenen Rassen dieser Tiergruppe; keine Ableitung von Milch-, Mast-, Geschlechts- oder Altersklassen. Die breite Kategorie erweitert die förderfähige Rassenliste nicht."
+      },
+      "rationale": "Primärquelle CAPRI Online Manual, Annex Code lists, Tabelle 1: Cattle (total). Tabelle 3/4 und Nachbar-/Unterkategorien gelesen. Belegt ist die Tiergruppe; Zucht/Haltung liefert keinen Produktionszweck.",
+      "fact_id": "fac-bb-kulap-2020-g-g2-breeds-cattle"
+    },
+    {
+      "id": "cla-bb-kulap-2020-g-g2-sheep",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:SHEP",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "bb-2014-kulap-g2-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-g-g2-breeds",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-g-g2-breeds-sheep-ev1-p17",
+        "ann-bb-kulap-2020-g-g2-breed-group-sheep"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-bb-kulap-2020-g-g2-breed-alternatives",
+          "branch": "args",
+          "negated": false,
+          "alternative": true
+        }
+      ],
+      "context": {
+        "role": "funding_object",
+        "scope": "branch",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "meaning": "eligibility",
+        "qualification": "Nur die in G2 zugelassenen Rassen dieser Tiergruppe; keine Ableitung von Milch-, Mast-, Geschlechts- oder Altersklassen. Die breite Kategorie erweitert die förderfähige Rassenliste nicht."
+      },
+      "rationale": "Primärquelle CAPRI Online Manual, Annex Code lists, Tabelle 1: Sheep total. Tabelle 3/4 und Nachbar-/Unterkategorien gelesen. Belegt ist die Tiergruppe; Zucht/Haltung liefert keinen Produktionszweck.",
+      "fact_id": "fac-bb-kulap-2020-g-g2-breeds-sheep"
+    },
+    {
+      "id": "cla-bb-kulap-2020-g-g2-pigs",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:PIGS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "bb-2014-kulap-g2-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-g-g2-breeds",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-g-g2-breeds-pigs-ev1-p17",
+        "ann-bb-kulap-2020-g-g2-breed-group-pigs"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-bb-kulap-2020-g-g2-breed-alternatives",
+          "branch": "args",
+          "negated": false,
+          "alternative": true
+        }
+      ],
+      "context": {
+        "role": "funding_object",
+        "scope": "branch",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "meaning": "eligibility",
+        "qualification": "Nur die in G2 zugelassenen Rassen dieser Tiergruppe; keine Ableitung von Milch-, Mast-, Geschlechts- oder Altersklassen. Die breite Kategorie erweitert die förderfähige Rassenliste nicht."
+      },
+      "rationale": "Primärquelle CAPRI Online Manual, Annex Code lists, Tabelle 1: Total pigs (total). Tabelle 3/4 und Nachbar-/Unterkategorien gelesen. Belegt ist die Tiergruppe; Zucht/Haltung liefert keinen Produktionszweck.",
+      "fact_id": "fac-bb-kulap-2020-g-g2-breeds-pigs"
+    },
+    {
+      "id": "cla-bb-kulap-2020-g-g2-horses",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:EUQI",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "bb-2014-kulap-g2-2020"
+      ],
+      "requirement_id": "req-bb-kulap-2020-g-g2-breeds",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-kulap-2020-g-g2-breeds-horses-ev1-p17",
+        "ann-bb-kulap-2020-g-g2-breed-group-horses"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-bb-kulap-2020-g-g2-breed-alternatives",
+          "branch": "args",
+          "negated": false,
+          "alternative": true
+        }
+      ],
+      "context": {
+        "role": "funding_object",
+        "scope": "branch",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "meaning": "eligibility",
+        "qualification": "Nur die in G2 zugelassenen Rassen dieser Tiergruppe; keine Ableitung von Milch-, Mast-, Geschlechts- oder Altersklassen. Die konkrete Pferderasse ist eine Teilmenge der breiteren Equidengruppe; keine Förderfähigkeit anderer Equiden."
+      },
+      "rationale": "Primärquelle CAPRI Online Manual, Annex Code lists, Tabelle 1: Equidae (total). Tabelle 3/4 und Nachbar-/Unterkategorien gelesen. Belegt ist die Tiergruppe; Zucht/Haltung liefert keinen Produktionszweck.",
+      "fact_id": "fac-bb-kulap-2020-g-g2-breeds-horses"
     }
   ],
   "reviewed_fact_bundles": [
