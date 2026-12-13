@@ -8895,13 +8895,24 @@
     },
     {
       "document_id": "doc-supp-bb-aukm-biodiversitaet-2026",
-      "purpose": "Brandenburg, ausschließlich fünf Programme II A–E. Am 29.10.2026 unabhängig gegen einschlägige Teile I/III, II A–E und Anlagen 1/3 geprüft; partielle Formalisierung bleibt ausdrücklich erhalten. F–H und Anlage 2 sind nicht Gegenstand dieser Gegenprüfung.",
+      "purpose": "Brandenburg/Berlin, Fassung 31.03.2026. Die bestehende Erfassung und frühere Gegenprüfung der fünf Programme II A–E bleibt erhalten. Ergänzung am 13.12.2026: Ersterfassung II F/G/H mit einschlägigen gemeinsamen Teilen I/III und Anhängen 1–3. Die gesamte Richtlinie wurde zur Einordnung gelesen; daraus folgt keine erneute pauschale Abnahme von A–E. Partielle Formalisierung bleibt erhalten.",
       "measure_ids": [
         "bb-2023-aukm-fp3110-2026",
         "bb-2023-aukm-fp3120-2026",
         "bb-2023-aukm-fp3210-2026",
         "bb-2023-aukm-fp3150-2026",
-        "bb-2023-aukm-fp3230-2026"
+        "bb-2023-aukm-fp3230-2026",
+        "bb-2023-aukm-fp3180-acker-2026",
+        "bb-2023-aukm-fp3180-dgl-2026",
+        "bb-2023-aukm-fp3180-gemuese-2026",
+        "bb-2023-aukm-fp3180-stein-kernobst-2026",
+        "bb-2023-aukm-fp3180-beeren-strauchobst-2026",
+        "bb-2023-aukm-fp3160-druschkulturen-2026",
+        "bb-2023-aukm-fp3160-dauerkulturen-2026",
+        "bb-2023-aukm-fp3170-rinder-2026",
+        "bb-2023-aukm-fp3170-schafe-ziegen-2026",
+        "bb-2023-aukm-fp3170-schweine-2026",
+        "bb-2023-aukm-fp3170-pferde-2026"
       ],
       "inventory": [
         {
@@ -8988,8 +8999,15 @@
             21,
             22
           ],
-          "status": "not_imported",
-          "note": "Außerhalb des ausgewählten Teilbestands. Erwähnungen und ausdrücklich einschlägige Kombinationseinschränkungen erzeugen keinen zusätzlichen Programm-Datensatz."
+          "status": "already_present",
+          "note": "Am 13.12.2026 anhand der unveränderten bereitgestellten Original-PDFs erfasst; Varianten, Zahlungen und belegte Bedingungen getrennt. Gemeinsame Bestimmungen werden über Applicability wiederverwendet. Erfassung bleibt partial; externe Abhängigkeiten und Quellenkonflikte siehe docs/BB_OEKO_GENRESSOURCEN_2026_ERFASSUNG_2026-12-13.json. Die fehlende archivierte Kombinationstabelle wurde nicht durch eine spätere Fassung ersetzt.",
+          "existing_measure_ids": [
+            "bb-2023-aukm-fp3180-acker-2026",
+            "bb-2023-aukm-fp3180-dgl-2026",
+            "bb-2023-aukm-fp3180-gemuese-2026",
+            "bb-2023-aukm-fp3180-stein-kernobst-2026",
+            "bb-2023-aukm-fp3180-beeren-strauchobst-2026"
+          ]
         },
         {
           "code": "FP 3160",
@@ -9000,8 +9018,12 @@
             23,
             24
           ],
-          "status": "not_imported",
-          "note": "Außerhalb des ausgewählten Teilbestands. Erwähnungen und ausdrücklich einschlägige Kombinationseinschränkungen erzeugen keinen zusätzlichen Programm-Datensatz."
+          "status": "already_present",
+          "note": "Am 13.12.2026 anhand der unveränderten bereitgestellten Original-PDFs erfasst; Varianten, Zahlungen und belegte Bedingungen getrennt. Gemeinsame Bestimmungen werden über Applicability wiederverwendet. Erfassung bleibt partial; externe Abhängigkeiten und Quellenkonflikte siehe docs/BB_OEKO_GENRESSOURCEN_2026_ERFASSUNG_2026-12-13.json. Die fehlende archivierte Kombinationstabelle wurde nicht durch eine spätere Fassung ersetzt.",
+          "existing_measure_ids": [
+            "bb-2023-aukm-fp3160-druschkulturen-2026",
+            "bb-2023-aukm-fp3160-dauerkulturen-2026"
+          ]
         },
         {
           "code": "FP 3170",
@@ -9011,20 +9033,37 @@
             24,
             25
           ],
-          "status": "not_imported",
-          "note": "Außerhalb des ausgewählten Teilbestands. Erwähnungen und ausdrücklich einschlägige Kombinationseinschränkungen erzeugen keinen zusätzlichen Programm-Datensatz."
+          "status": "already_present",
+          "note": "Am 13.12.2026 anhand der unveränderten bereitgestellten Original-PDFs erfasst; Varianten, Zahlungen und belegte Bedingungen getrennt. Gemeinsame Bestimmungen werden über Applicability wiederverwendet. Erfassung bleibt partial; externe Abhängigkeiten und Quellenkonflikte siehe docs/BB_OEKO_GENRESSOURCEN_2026_ERFASSUNG_2026-12-13.json. Die fehlende archivierte Kombinationstabelle wurde nicht durch eine spätere Fassung ersetzt.",
+          "existing_measure_ids": [
+            "bb-2023-aukm-fp3170-rinder-2026",
+            "bb-2023-aukm-fp3170-schafe-ziegen-2026",
+            "bb-2023-aukm-fp3170-schweine-2026",
+            "bb-2023-aukm-fp3170-pferde-2026"
+          ]
         }
       ]
     },
     {
       "document_id": "doc-supp-bb-agrarfoerderantrag-2026",
-      "purpose": "Brandenburg, fünf Programme aus Teil II A–E. Ergänzende Antragscodes, konkrete Hinweise für 2026 und abweichende amtliche Aussagen. Nur die dokumentierten Seitenbereiche gelesen; kein vollständiger Import aller in der Broschüre erwähnten Förderungen.",
+      "purpose": "Brandenburg/Berlin, Antragshinweise 2026, Stand 24.02.2026. Bestehende A–E-Erfassung bleibt erhalten. Ergänzung am 13.12.2026 nur für FP 3160/3170/3180: Zielabschnitte 88–91 und tatsächlich einschlägige allgemeine Hinweise und Querverweise. Abweichende amtliche Einheiten bleiben als Quellenkonflikte erhalten. Kein vollständiger Import aller Programme des Antragshefts.",
       "measure_ids": [
         "bb-2023-aukm-fp3110-2026",
         "bb-2023-aukm-fp3120-2026",
         "bb-2023-aukm-fp3210-2026",
         "bb-2023-aukm-fp3150-2026",
-        "bb-2023-aukm-fp3230-2026"
+        "bb-2023-aukm-fp3230-2026",
+        "bb-2023-aukm-fp3180-acker-2026",
+        "bb-2023-aukm-fp3180-dgl-2026",
+        "bb-2023-aukm-fp3180-gemuese-2026",
+        "bb-2023-aukm-fp3180-stein-kernobst-2026",
+        "bb-2023-aukm-fp3180-beeren-strauchobst-2026",
+        "bb-2023-aukm-fp3160-druschkulturen-2026",
+        "bb-2023-aukm-fp3160-dauerkulturen-2026",
+        "bb-2023-aukm-fp3170-rinder-2026",
+        "bb-2023-aukm-fp3170-schafe-ziegen-2026",
+        "bb-2023-aukm-fp3170-schweine-2026",
+        "bb-2023-aukm-fp3170-pferde-2026"
       ],
       "inventory": [
         {
@@ -9132,8 +9171,12 @@
             88,
             89
           ],
-          "status": "not_imported",
-          "note": "Außerhalb des ausgewählten Teilbestands. Erwähnungen und ausdrücklich einschlägige Kombinationseinschränkungen erzeugen keinen zusätzlichen Programm-Datensatz."
+          "status": "already_present",
+          "note": "Am 13.12.2026 anhand der unveränderten bereitgestellten Original-PDFs erfasst; Varianten, Zahlungen und belegte Bedingungen getrennt. Gemeinsame Bestimmungen werden über Applicability wiederverwendet. Erfassung bleibt partial; externe Abhängigkeiten und Quellenkonflikte siehe docs/BB_OEKO_GENRESSOURCEN_2026_ERFASSUNG_2026-12-13.json. Die fehlende archivierte Kombinationstabelle wurde nicht durch eine spätere Fassung ersetzt.",
+          "existing_measure_ids": [
+            "bb-2023-aukm-fp3160-druschkulturen-2026",
+            "bb-2023-aukm-fp3160-dauerkulturen-2026"
+          ]
         },
         {
           "code": "FP 3170",
@@ -9143,8 +9186,14 @@
             89,
             90
           ],
-          "status": "not_imported",
-          "note": "Außerhalb des ausgewählten Teilbestands. Erwähnungen und ausdrücklich einschlägige Kombinationseinschränkungen erzeugen keinen zusätzlichen Programm-Datensatz."
+          "status": "already_present",
+          "note": "Am 13.12.2026 anhand der unveränderten bereitgestellten Original-PDFs erfasst; Varianten, Zahlungen und belegte Bedingungen getrennt. Gemeinsame Bestimmungen werden über Applicability wiederverwendet. Erfassung bleibt partial; externe Abhängigkeiten und Quellenkonflikte siehe docs/BB_OEKO_GENRESSOURCEN_2026_ERFASSUNG_2026-12-13.json. Die fehlende archivierte Kombinationstabelle wurde nicht durch eine spätere Fassung ersetzt.",
+          "existing_measure_ids": [
+            "bb-2023-aukm-fp3170-rinder-2026",
+            "bb-2023-aukm-fp3170-schafe-ziegen-2026",
+            "bb-2023-aukm-fp3170-schweine-2026",
+            "bb-2023-aukm-fp3170-pferde-2026"
+          ]
         },
         {
           "code": "FP 3180",
@@ -9154,8 +9203,15 @@
             90,
             91
           ],
-          "status": "not_imported",
-          "note": "Außerhalb des ausgewählten Teilbestands. Erwähnungen und ausdrücklich einschlägige Kombinationseinschränkungen erzeugen keinen zusätzlichen Programm-Datensatz."
+          "status": "already_present",
+          "note": "Am 13.12.2026 anhand der unveränderten bereitgestellten Original-PDFs erfasst; Varianten, Zahlungen und belegte Bedingungen getrennt. Gemeinsame Bestimmungen werden über Applicability wiederverwendet. Erfassung bleibt partial; externe Abhängigkeiten und Quellenkonflikte siehe docs/BB_OEKO_GENRESSOURCEN_2026_ERFASSUNG_2026-12-13.json. Die fehlende archivierte Kombinationstabelle wurde nicht durch eine spätere Fassung ersetzt.",
+          "existing_measure_ids": [
+            "bb-2023-aukm-fp3180-acker-2026",
+            "bb-2023-aukm-fp3180-dgl-2026",
+            "bb-2023-aukm-fp3180-gemuese-2026",
+            "bb-2023-aukm-fp3180-stein-kernobst-2026",
+            "bb-2023-aukm-fp3180-beeren-strauchobst-2026"
+          ]
         },
         {
           "code": "FP 3190",

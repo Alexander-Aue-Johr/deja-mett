@@ -15301,6 +15301,48 @@
         "aliases": [],
         "definition": "Die Quelle nennt keine eindeutig normalisierbare Bezugseinheit des Betrags.",
         "scope_note": "Offener Quellenbezug; keine gewöhnliche Hektar-, Sorten-, Tier- oder Betriebszahlung daraus ableiten."
+      },
+      {
+        "id": "variety",
+        "label": "Sorte",
+        "aliases": [],
+        "definition": "Eine in der Quelle bezeichnete Nutzpflanzensorte als Zahlungseinheit.",
+        "scope_note": "FP 3160 II G 5.2: Zuschlag je Sorte. Von Fläche, Pflanzenanzahl und Kulturart getrennt; Jahresbezug steht am Zahlungsdatensatz."
+      },
+      {
+        "id": "EUR/variety/year",
+        "label": "€/Sorte/Jahr",
+        "aliases": [],
+        "definition": "Jährlicher Geldbetrag je Nutzpflanzensorte.",
+        "scope_note": "Richtlinie 31.03.2026 II G 5/G 5.2: 85 Euro je Sorte und Jahr; der Betriebsdeckel und die abweichende Broschüreneinheit werden gesondert behandelt."
+      },
+      {
+        "id": "plants/150m2",
+        "label": "Pflanzen/150 m²",
+        "aliases": [],
+        "definition": "Anzahl der im Fakt abgegrenzten Pflanzen je Prüfstreifen von 150 Quadratmetern.",
+        "scope_note": "Anhang 2 der BB-Richtlinie 31.03.2026: Besatz- und Krankheitsgrenzen für Getreide- beziehungsweise Buchweizenbestände. Die Pflanzengruppe und mögliche Sonderfälle stehen am Fakt."
+      },
+      {
+        "id": "commitment_year",
+        "label": "Verpflichtungsjahr",
+        "aliases": [],
+        "definition": "Ordinales Jahr innerhalb des individuell maßgeblichen Verpflichtungszeitraums.",
+        "scope_note": "F5.1 bezeichnet die ersten zwei Verpflichtungsjahre der Einführungsphase; keine Kalenderjahresangabe und keine allgemeine Laufzeit von zwei Jahren."
+      },
+      {
+        "id": "calendar_year_offset",
+        "label": "Kalenderjahresabstand",
+        "aliases": [],
+        "definition": "Abstand zwischen Kalenderjahren relativ zu einem ausdrücklich bezeichneten Ereignisjahr.",
+        "scope_note": "F4.2.2 verlangt die Nachpflanzung im Beseitigungsjahr, spätestens im folgenden Kalenderjahr. Der Wert eins bedeutet kein rollierendes Zwölfmonatsintervall."
+      },
+      {
+        "id": "EUR/holding/year",
+        "label": "€/Unternehmen/Jahr",
+        "aliases": [],
+        "definition": "Geldbetrag je ausdrücklich abgegrenztem Unternehmen beziehungsweise Betrieb und Jahr.",
+        "scope_note": "F5.3: ein gemeinsamer jährlicher Transaktionskostendeckel von 600 EUR je Unternehmen über sämtliche FP3180-Nutzungsarten; kein Deckel je Einzelmaßnahme."
       }
     ]
   },

@@ -262695,6 +262695,703 @@
       },
       "rationale": "Primärquelle CAPRI Online Manual, Annex Code lists, Tabelle 1: Equidae (total). Tabelle 3/4 und Nachbar-/Unterkategorien gelesen. Belegt ist die Tiergruppe; Zucht/Haltung liefert keinen Produktionszweck.",
       "fact_id": "fac-bb-kulap-2020-g-g2-breeds-horses"
+    },
+    {
+      "id": "cla-bb-2026-f3180-jrc-organic",
+      "scheme": "jrc",
+      "class_id": "jrc:O1X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2023-aukm-fp3180-acker-2026",
+        "bb-2023-aukm-fp3180-dgl-2026",
+        "bb-2023-aukm-fp3180-gemuese-2026",
+        "bb-2023-aukm-fp3180-stein-kernobst-2026",
+        "bb-2023-aukm-fp3180-beeren-strauchobst-2026"
+      ],
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-2026-f3180-2e1389aacca90845"
+      ],
+      "rule_context": [],
+      "rationale": "JRC-Original phys.61–62 definiert O1X ausdrücklich durch VO(EU)2018/848. Richtlinie F2 ordnet genau diese gesamtbetriebliche ökologische Bewirtschaftung an. Nachbarschaft C1 schließt Ökolandbau aus; automatisch abgedeckte PSM-/Mineraldüngerpraktiken werden nicht zusätzlich gelabelt.",
+      "context": {
+        "role": "funding_object",
+        "meaning": "obligation",
+        "scope": "measure",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "requirement_id": "req-bb-aukm-2026-f-gesamtbetrieb",
+      "fact_id": "fac-bb-aukm-2026-f-gesamtbetrieb-oekologische-bewirtschaftung"
+    },
+    {
+      "id": "cla-bb-2026-f3180-jrc-einfuehrung",
+      "scheme": "jrc",
+      "class_id": "jrc:012",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2023-aukm-fp3180-acker-2026",
+        "bb-2023-aukm-fp3180-dgl-2026",
+        "bb-2023-aukm-fp3180-gemuese-2026",
+        "bb-2023-aukm-fp3180-stein-kernobst-2026",
+        "bb-2023-aukm-fp3180-beeren-strauchobst-2026"
+      ],
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-2026-f3180-5462aa76c69af1de"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-bb-aukm-2026-f-zahlung-einfuehrung-phase-betrag-acker",
+          "branch": "condition",
+          "negated": false,
+          "alternative": false
+        },
+        {
+          "rule_id": "rule-bb-aukm-2026-f-zahlung-einfuehrung-phase-betrag-dgl",
+          "branch": "condition",
+          "negated": false,
+          "alternative": false
+        },
+        {
+          "rule_id": "rule-bb-aukm-2026-f-zahlung-einfuehrung-phase-betrag-gemuese",
+          "branch": "condition",
+          "negated": false,
+          "alternative": false
+        },
+        {
+          "rule_id": "rule-bb-aukm-2026-f-zahlung-einfuehrung-phase-betrag-stein-kernobst",
+          "branch": "condition",
+          "negated": false,
+          "alternative": false
+        },
+        {
+          "rule_id": "rule-bb-aukm-2026-f-zahlung-einfuehrung-phase-betrag-beeren-strauchobst",
+          "branch": "condition",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "rationale": "Richtlinie F5.1/F5.2 unterscheidet ausdrücklich die Förderphase. JRC-Original phys.61:012 (führende Ziffer Null visuell bestätigt) bezeichnet Umstellung, O11 Beibehaltung. Beide sind Kinder von O1X; Phasen werden nicht zu fünfzehn neuen Maßnahmen vervielfacht.",
+      "context": {
+        "role": "payment_variant",
+        "meaning": "eligibility",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "conditional",
+        "position": "condition",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "requirement_id": "req-bb-aukm-2026-f-zahlung-einfuehrung",
+      "fact_id": "fac-bb-aukm-2026-f-zahlung-einfuehrung-phase"
+    },
+    {
+      "id": "cla-bb-2026-f3180-jrc-beibehaltung",
+      "scheme": "jrc",
+      "class_id": "jrc:O11",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2023-aukm-fp3180-acker-2026",
+        "bb-2023-aukm-fp3180-dgl-2026",
+        "bb-2023-aukm-fp3180-gemuese-2026",
+        "bb-2023-aukm-fp3180-stein-kernobst-2026",
+        "bb-2023-aukm-fp3180-beeren-strauchobst-2026"
+      ],
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-2026-f3180-09ea8853b411b3ec"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-bb-aukm-2026-f-zahlung-beibehaltung-phase-betrag-acker",
+          "branch": "condition",
+          "negated": false,
+          "alternative": false
+        },
+        {
+          "rule_id": "rule-bb-aukm-2026-f-zahlung-beibehaltung-phase-betrag-dgl",
+          "branch": "condition",
+          "negated": false,
+          "alternative": false
+        },
+        {
+          "rule_id": "rule-bb-aukm-2026-f-zahlung-beibehaltung-phase-betrag-gemuese",
+          "branch": "condition",
+          "negated": false,
+          "alternative": false
+        },
+        {
+          "rule_id": "rule-bb-aukm-2026-f-zahlung-beibehaltung-phase-betrag-stein-kernobst",
+          "branch": "condition",
+          "negated": false,
+          "alternative": false
+        },
+        {
+          "rule_id": "rule-bb-aukm-2026-f-zahlung-beibehaltung-phase-betrag-beeren-strauchobst",
+          "branch": "condition",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "rationale": "Richtlinie F5.1/F5.2 unterscheidet ausdrücklich die Förderphase. JRC-Original phys.61:012 (führende Ziffer Null visuell bestätigt) bezeichnet Umstellung, O11 Beibehaltung. Beide sind Kinder von O1X; Phasen werden nicht zu fünfzehn neuen Maßnahmen vervielfacht.",
+      "context": {
+        "role": "payment_variant",
+        "meaning": "eligibility",
+        "scope": "variant",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "conditional",
+        "position": "condition",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "requirement_id": "req-bb-aukm-2026-f-zahlung-beibehaltung",
+      "fact_id": "fac-bb-aukm-2026-f-zahlung-beibehaltung-phase"
+    },
+    {
+      "id": "cla-bb-2026-f3180-jrc-dgl-beweidung",
+      "scheme": "jrc",
+      "class_id": "jrc:G1X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2023-aukm-fp3180-dgl-2026"
+      ],
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-2026-f3180-087444e67fcba69b"
+      ],
+      "rule_context": [],
+      "rationale": "JRC-Original phys.45 beschreibt G1X als Weidemanagement einschließlich Beweidungspraktiken. F4.1 erlaubt Beweidung als DGL-Nutzungsalternative. G11 verlangt eine Beweidungsverpflichtung und wird nicht aus der bloßen Erlaubnis abgeleitet; G21 setzt ausdrücklich Mahd voraus.",
+      "context": {
+        "role": "management",
+        "meaning": "permission",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "conditional",
+        "position": "alternative",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Erlaubte alternative DGL-Nutzung; keine tatsächliche Beweidung, keine Mindestweidedauer und kein Tierbesatz behauptet."
+      },
+      "requirement_id": "req-bb-aukm-2026-f-jaehrliche-beerntung",
+      "fact_id": "fac-bb-aukm-2026-f-jaehrliche-beerntung-beweidung-dgl"
+    },
+    {
+      "id": "cla-bb-2026-f3180-capri-acker",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "bb-2023-aukm-fp3180-acker-2026"
+      ],
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-2026-f3180-9d9d50ec120176a5"
+      ],
+      "rule_context": [],
+      "rationale": "CAPRI-Primärsnapshot Annex Table 1 bezeichnet ARAB als Arable land beziehungsweise GRAS als Permanent grassland. Die jeweilige F2-Nutzungsart ist ausdrücklich genannt. Gleichnamige Codes in LandUseAgg, Aktivitäten und Outputs sind getrennte Namensräume und werden nicht automatisch gleichgesetzt.",
+      "context": {
+        "role": "funding_object",
+        "meaning": "eligibility",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "requirement_id": "req-bb-aukm-2026-f-gegenstand-acker",
+      "fact_id": "fac-bb-aukm-2026-f-gegenstand-acker-nutzungsart"
+    },
+    {
+      "id": "cla-bb-2026-f3180-capri-dgl",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "bb-2023-aukm-fp3180-dgl-2026"
+      ],
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-2026-f3180-a02878aab9df0442"
+      ],
+      "rule_context": [],
+      "rationale": "CAPRI-Primärsnapshot Annex Table 1 bezeichnet ARAB als Arable land beziehungsweise GRAS als Permanent grassland. Die jeweilige F2-Nutzungsart ist ausdrücklich genannt. Gleichnamige Codes in LandUseAgg, Aktivitäten und Outputs sind getrennte Namensräume und werden nicht automatisch gleichgesetzt.",
+      "context": {
+        "role": "funding_object",
+        "meaning": "eligibility",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "requirement_id": "req-bb-aukm-2026-f-gegenstand-dgl",
+      "fact_id": "fac-bb-aukm-2026-f-gegenstand-dgl-nutzungsart"
+    },
+    {
+      "id": "cla-bb-2026-f3180-capri-gemuese-ackerbindung",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "bb-2023-aukm-fp3180-gemuese-2026"
+      ],
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-2026-f3180-0d72e973d1eecee2"
+      ],
+      "rule_context": [],
+      "rationale": "Antrag phys.90 nennt 3183 ausdrücklich Öko-Ackerbindung. CAPRI-Primärsnapshot Table 1:ARAB=Arable land; Table 3 führt Gemüseaktivitäten als ARAB-Bezüge. OVEG ist enger und schließt insbesondere die gesondert geführten Tomaten nicht mit ein; das gesamte deutsche 3183-Spektrum einschließlich Erdbeeren/Heilpflanzen wird deshalb nicht pauschal OVEG zugewiesen.",
+      "context": {
+        "role": "funding_object",
+        "meaning": "eligibility",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Flächenkategorie aus ausdrücklich genannter Ackerbindung 3183, keine vollständige feinere CAPRI-Kulturzuordnung."
+      },
+      "requirement_id": "req-bb-aukm-2026-f-bindungswechsel-dauerkultur"
+    },
+    {
+      "id": "cla-bb-2026-f3180-capri-stein-kernobst",
+      "scheme": "capri",
+      "class_id": "capri:landuse_aggregate:FRUN",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "bb-2023-aukm-fp3180-stein-kernobst-2026"
+      ],
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-2026-f3180-d502cef15f651df2"
+      ],
+      "rule_context": [],
+      "rationale": "CAPRI-Primärsnapshot Annex Table 8:FRUN umfasst fruits, nursery and(other)permanent crops. F2 bezeichnet Obst-Dauerkulturen einschließlich zugehöriger Baumschulkulturen. Table 7 FRCT/NUPC und Table 4 APPL/OFRU/NURS sind enger beziehungsweise andere Namensräume; keine unbelegte Auflösung sämtlichen Stein-/Kern- oder Beeren-/Strauchobsts in einzelne Produktklassen.",
+      "context": {
+        "role": "funding_object",
+        "meaning": "eligibility",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Breiteres Flächenaggregat umfasst die ausdrücklich geförderte Obst-/Baumschulnutzung; andere FRUN-Nutzungen werden dadurch nicht förderfähig."
+      },
+      "requirement_id": "req-bb-aukm-2026-f-gegenstand-stein-kernobst",
+      "fact_id": "fac-bb-aukm-2026-f-gegenstand-stein-kernobst-nutzungsart"
+    },
+    {
+      "id": "cla-bb-2026-f3180-capri-beeren-strauchobst",
+      "scheme": "capri",
+      "class_id": "capri:landuse_aggregate:FRUN",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "bb-2023-aukm-fp3180-beeren-strauchobst-2026"
+      ],
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-bb-2026-f3180-f6cc9a89bdf71392"
+      ],
+      "rule_context": [],
+      "rationale": "CAPRI-Primärsnapshot Annex Table 8:FRUN umfasst fruits, nursery and(other)permanent crops. F2 bezeichnet Obst-Dauerkulturen einschließlich zugehöriger Baumschulkulturen. Table 7 FRCT/NUPC und Table 4 APPL/OFRU/NURS sind enger beziehungsweise andere Namensräume; keine unbelegte Auflösung sämtlichen Stein-/Kern- oder Beeren-/Strauchobsts in einzelne Produktklassen.",
+      "context": {
+        "role": "funding_object",
+        "meaning": "eligibility",
+        "scope": "land_use",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Breiteres Flächenaggregat umfasst die ausdrücklich geförderte Obst-/Baumschulnutzung; andere FRUN-Nutzungen werden dadurch nicht förderfähig."
+      },
+      "requirement_id": "req-bb-aukm-2026-f-gegenstand-beeren-strauchobst",
+      "fact_id": "fac-bb-aukm-2026-f-gegenstand-beeren-strauchobst-nutzungsart"
+    },
+    {
+      "id": "cla-bb-aukm-2026-g-jrc-drusch-z21",
+      "scheme": "jrc",
+      "class_id": "jrc:Z21",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2023-aukm-fp3160-druschkulturen-2026"
+      ],
+      "requirement_id": "req-bb-aukm-2026-g-drusch-cultivation",
+      "fact_id": "fac-bb-aukm-2026-g-drusch-cultivation-cultivation",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-aukm-2026-g-drusch-cultivation-1-p22"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "obligation",
+        "scope": "measure",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "Primärdefinition JRC 133862, physische Seite 53 (Tabelle 10): Z21 erfasst Anbau und Erhaltung lokaler und seltener Nutzpflanzen. G 2.1 belegt gefährdete heimische Druschkulturen. Die Elternklasse Z 2 X ist weiter gefasst; Z 22 (Nutztierrassen) und Z 23 (wertvolle Grünlandarten) betreffen andere Gegenstände."
+    },
+    {
+      "id": "cla-bb-aukm-2026-g-jrc-permanent-z21",
+      "scheme": "jrc",
+      "class_id": "jrc:Z21",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2023-aukm-fp3160-dauerkulturen-2026"
+      ],
+      "requirement_id": "req-bb-aukm-2026-g-permanent-maintenance",
+      "fact_id": "fac-bb-aukm-2026-g-permanent-maintenance-maintenance",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-aukm-2026-g-permanent-maintenance-1-p22"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "obligation",
+        "scope": "measure",
+        "evidence_kind": "linked_context",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "JRC 133862, physische Seite 53: Z 21 schließt die Erhaltung lokaler und seltener Nutzpflanzen ein. Die Pflege als Genreserve nach G 2.3 ist durch G 2/G 3.3 und Antrag Seite 88 auf gefährdete Dauerkulturen bezogen. Für L 41 fehlt ein Beleg, dass die Anlagen traditionelle Obstanlagen im Sinne dieser engeren Klasse sind."
+      },
+      "rationale": "JRC 133862, physische Seite 53: Z 21 schließt die Erhaltung lokaler und seltener Nutzpflanzen ein. Die Pflege als Genreserve nach G 2.3 ist durch G 2/G 3.3 und Antrag Seite 88 auf gefährdete Dauerkulturen bezogen. Für L 41 fehlt ein Beleg, dass die Anlagen traditionelle Obstanlagen im Sinne dieser engeren Klasse sind."
+    },
+    {
+      "id": "cla-bb-aukm-2026-g-capri-arable",
+      "scheme": "capri",
+      "class_id": "capri:landuse_aggregate:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "bb-2023-aukm-fp3160-druschkulturen-2026"
+      ],
+      "requirement_id": "req-bb-aukm-2026-g-drusch-cultivation",
+      "fact_id": "fac-bb-aukm-2026-g-drusch-cultivation-arable-area",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-aukm-2026-g-drusch-cultivation-1-p22"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "condition",
+        "scope": "measure",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "CAPRI Annex Code Lists, Tabelle 8: ARAB (arable), geprüft gegen Tabelle 1 ARAB (Arable land) und die Nachbarn ARAC, GRAS und PERM. G 2.1 belegt Ackerfläche. Der gleichnamige Eintrag der Aktivitätsgruppe ARAB umfasst POTA und SUGB und ist eine andere Modellkategorie."
+    },
+    {
+      "id": "cla-bb-aukm-2026-g-capri-permanent",
+      "scheme": "capri",
+      "class_id": "capri:landuse_aggregate:PERM",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "bb-2023-aukm-fp3160-dauerkulturen-2026"
+      ],
+      "requirement_id": "req-bb-aukm-2026-g-land-use",
+      "fact_id": "fac-bb-aukm-2026-g-land-use-permanent",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-aukm-2026-g-land-use-1-p23"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "condition",
+        "scope": "measure",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "conditional",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "CAPRI Annex Code Lists, Tabelle 8: PERM (permanent crops), geprüft gegen Tabelle 1 PERM und die Nachbarn ARAB, GRAS, FRUN und NUPC. G 6.1 belegt grundsätzlich Dauerkulturflächen für die Pflege. Die zuständige Beratungsstelle belegt keine bestimmte engere Obstart."
+    },
+    {
+      "id": "cla-bb-aukm-2026-h-conserve-breeds",
+      "scheme": "jrc",
+      "class_id": "jrc:Z22",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "bb-2023-aukm-fp3170-rinder-2026",
+        "bb-2023-aukm-fp3170-schafe-ziegen-2026",
+        "bb-2023-aukm-fp3170-schweine-2026",
+        "bb-2023-aukm-fp3170-pferde-2026"
+      ],
+      "requirement_id": "req-bb-aukm-2026-h-object",
+      "fact_id": "fac-bb-aukm-2026-h-object",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-aukm-2026-h-object-p24"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "scope": "measure",
+        "meaning": "eligibility",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Zucht und Haltung gefährdeter einheimischer Rassen im Erhaltungszuchtprogramm; keine zusätzlichen Leistungsauslese-, Weide- oder Tierwohlpflichten."
+      },
+      "rationale": "JRC133862 (2024), Original-PDF physische S53 (gedruckte S49), Tabelle10: Z22 umfasst breeding, rearing and maintenance lokaler/seltener Nutztierrassen. Eltern Z2X/ZX, Geschwister Z21/Z23 und Nachbarbereich Z1X gelesen. A2X/A21–A23 (physische S49–50) betreffen Merkmalsauslese auf Leistung/Gesundheit; ein solcher Zweck ist hier nicht belegt."
+    },
+    {
+      "id": "cla-bb-aukm-2026-h-catt",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:CATT",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "bb-2023-aukm-fp3170-rinder-2026"
+      ],
+      "requirement_id": "req-bb-aukm-2026-h-breeds-rinder",
+      "fact_id": "fac-bb-aukm-2026-h-breeds-rinder",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-aukm-2026-h-breeds-rinder-p24",
+        "ann-bb-aukm-2026-h-payment-rinder-p25"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "scope": "branch",
+        "meaning": "eligibility",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur ausdrücklich genannte Rassen; die breite Klasse erweitert die Rassenliste nicht. Keine Alters-, Geschlechts-, Milch-, Muttertier- oder Mastklasse aus Zucht/Haltung abgeleitet."
+      },
+      "rationale": "CAPRI Online Manual, Annex Code lists, offizielle unveränderte lokale Primärquellenkopie (Manifest: last modified 2022-11-07), Tabelle1: Rinder insgesamt. Die artbezogenen Nachbarn in Tabelle1 sowie Produktionsaktivitäten in Tabellen3/4 wurden gelesen. Die Förderung belegt die breite Tiergruppe, nicht die dort getrennt definierten Produktions-/Alters-/Geschlechtskategorien."
+    },
+    {
+      "id": "cla-bb-aukm-2026-h-shep",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:SHEP",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "bb-2023-aukm-fp3170-schafe-ziegen-2026"
+      ],
+      "requirement_id": "req-bb-aukm-2026-h-breeds-schafe-ziegen",
+      "fact_id": "fac-bb-aukm-2026-h-breeds-schafe-ziegen",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-aukm-2026-h-breeds-schafe-ziegen-p24",
+        "ann-bb-aukm-2026-h-payment-schafe-ziegen-p25"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "scope": "branch",
+        "meaning": "eligibility",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur ausdrücklich genannte Rassen; die breite Klasse erweitert die Rassenliste nicht. Keine Alters-, Geschlechts-, Milch-, Muttertier- oder Mastklasse aus Zucht/Haltung abgeleitet. Schafe und/oder Ziegen sind Alternativen dieser Fördergruppe, keine gemeinsame Mindesthaltung beider Arten."
+      },
+      "rationale": "CAPRI Online Manual, Annex Code lists, offizielle unveränderte lokale Primärquellenkopie (Manifest: last modified 2022-11-07), Tabelle1: Schafe insgesamt. Die artbezogenen Nachbarn in Tabelle1 sowie Produktionsaktivitäten in Tabellen3/4 wurden gelesen. Die Förderung belegt die breite Tiergruppe, nicht die dort getrennt definierten Produktions-/Alters-/Geschlechtskategorien."
+    },
+    {
+      "id": "cla-bb-aukm-2026-h-goat",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:GOAT",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "bb-2023-aukm-fp3170-schafe-ziegen-2026"
+      ],
+      "requirement_id": "req-bb-aukm-2026-h-breeds-schafe-ziegen",
+      "fact_id": "fac-bb-aukm-2026-h-breeds-schafe-ziegen",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-aukm-2026-h-breeds-schafe-ziegen-p24",
+        "ann-bb-aukm-2026-h-payment-schafe-ziegen-p25"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "scope": "branch",
+        "meaning": "eligibility",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur ausdrücklich genannte Rassen; die breite Klasse erweitert die Rassenliste nicht. Keine Alters-, Geschlechts-, Milch-, Muttertier- oder Mastklasse aus Zucht/Haltung abgeleitet. Schafe und/oder Ziegen sind Alternativen dieser Fördergruppe, keine gemeinsame Mindesthaltung beider Arten."
+      },
+      "rationale": "CAPRI Online Manual, Annex Code lists, offizielle unveränderte lokale Primärquellenkopie (Manifest: last modified 2022-11-07), Tabelle1: Ziegen insgesamt. Die artbezogenen Nachbarn in Tabelle1 sowie Produktionsaktivitäten in Tabellen3/4 wurden gelesen. Die Förderung belegt die breite Tiergruppe, nicht die dort getrennt definierten Produktions-/Alters-/Geschlechtskategorien."
+    },
+    {
+      "id": "cla-bb-aukm-2026-h-pigs",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:PIGS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "bb-2023-aukm-fp3170-schweine-2026"
+      ],
+      "requirement_id": "req-bb-aukm-2026-h-breeds-schweine",
+      "fact_id": "fac-bb-aukm-2026-h-breeds-schweine",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-aukm-2026-h-breeds-schweine-p24",
+        "ann-bb-aukm-2026-h-payment-schweine-p25"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "scope": "branch",
+        "meaning": "eligibility",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur ausdrücklich genannte Rassen; die breite Klasse erweitert die Rassenliste nicht. Keine Alters-, Geschlechts-, Milch-, Muttertier- oder Mastklasse aus Zucht/Haltung abgeleitet."
+      },
+      "rationale": "CAPRI Online Manual, Annex Code lists, offizielle unveränderte lokale Primärquellenkopie (Manifest: last modified 2022-11-07), Tabelle1: Schweine insgesamt. Die artbezogenen Nachbarn in Tabelle1 sowie Produktionsaktivitäten in Tabellen3/4 wurden gelesen. Die Förderung belegt die breite Tiergruppe, nicht die dort getrennt definierten Produktions-/Alters-/Geschlechtskategorien."
+    },
+    {
+      "id": "cla-bb-aukm-2026-h-euqi",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:EUQI",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "bb-2023-aukm-fp3170-pferde-2026"
+      ],
+      "requirement_id": "req-bb-aukm-2026-h-breeds-pferde",
+      "fact_id": "fac-bb-aukm-2026-h-breeds-pferde",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-bb-aukm-2026-h-breeds-pferde-p24",
+        "ann-bb-aukm-2026-h-payment-pferde-p25"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "scope": "branch",
+        "meaning": "eligibility",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur ausdrücklich genannte Rassen; die breite Klasse erweitert die Rassenliste nicht. Keine Alters-, Geschlechts-, Milch-, Muttertier- oder Mastklasse aus Zucht/Haltung abgeleitet. Rheinisch Deutsches Kaltblut ist eine Pferderasse innerhalb der breiteren Equidengruppe; Esel und andere Equiden werden damit nicht förderfähig."
+      },
+      "rationale": "CAPRI Online Manual, Annex Code lists, offizielle unveränderte lokale Primärquellenkopie (Manifest: last modified 2022-11-07), Tabelle1: Equiden insgesamt. Die artbezogenen Nachbarn in Tabelle1 sowie Produktionsaktivitäten in Tabellen3/4 wurden gelesen. Die Förderung belegt die breite Tiergruppe, nicht die dort getrennt definierten Produktions-/Alters-/Geschlechtskategorien."
     }
   ],
   "reviewed_fact_bundles": [
