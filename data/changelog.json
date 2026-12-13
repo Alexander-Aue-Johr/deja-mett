@@ -240,11 +240,38 @@
     }
   ],
   "git_history": {
-    "head": "9cb9a6a1474a6254569234d874ffd3b77bc81ca6",
-    "commit_count": 117,
-    "tag_count": 161
+    "head": "607224a318e4fa69dce274028e8cc2e50d64f46b",
+    "commit_count": 119,
+    "tag_count": 163
   },
   "commits": [
+    {
+      "hash": "607224a318e4fa69dce274028e8cc2e50d64f46b",
+      "sequence": 119,
+      "parents": [
+        "086b1f8e3f80d314a5ea5ed21de6aadfb785dbd3"
+      ],
+      "authored_at": "2026-12-13T10:18:00+01:00",
+      "committed_at": "2026-12-13T10:18:00+01:00",
+      "subject": "fix(data-bb): correct KULAP 2020 requirement assignments",
+      "body": "",
+      "tags": [
+        "data/bb/0.6.1",
+        "data/be/0.2.1"
+      ]
+    },
+    {
+      "hash": "086b1f8e3f80d314a5ea5ed21de6aadfb785dbd3",
+      "sequence": 118,
+      "parents": [
+        "9cb9a6a1474a6254569234d874ffd3b77bc81ca6"
+      ],
+      "authored_at": "2026-12-12T17:06:11+01:00",
+      "committed_at": "2026-12-12T17:06:11+01:00",
+      "subject": "docs(changelog): record KULAP and changelog releases",
+      "body": "",
+      "tags": []
+    },
     {
       "hash": "9cb9a6a1474a6254569234d874ffd3b77bc81ca6",
       "sequence": 117,

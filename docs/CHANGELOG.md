@@ -2,12 +2,24 @@
 
 Diese Datei wird aus Git erzeugt. Jeder Eintrag entspricht genau einem Commit; Betreff, Beschreibung und direkte Tags werden unverändert übernommen.
 
-Stand: `9cb9a6a1474a6254569234d874ffd3b77bc81ca6` · 117 Commits · 161 direkte Tags.
+Stand: `607224a318e4fa69dce274028e8cc2e50d64f46b` · 119 Commits · 163 direkte Tags.
 
 App-Tags versionieren Funktionen; `data/<land>/…` versioniert die jeweilige Datenreihe. Die Nummern beschreiben Bearbeitungsstände, keine Vollständigkeit. Commits ohne Tag gehören ebenfalls zur Historie.
 
 Aktualisieren: `python -B -m tools.update_changelog`
 Prüfen: `python -B -m tools.update_changelog --check`
+
+## 119. fix(data-bb): correct KULAP 2020 requirement assignments
+
+`607224a` · 2026-12-13T10:18:00+01:00
+
+Tags: `data/bb/0.6.1`, `data/be/0.2.1`
+
+## 118. docs(changelog): record KULAP and changelog releases
+
+`086b1f8` · 2026-12-12T17:06:11+01:00
+
+Tags: kein direkter Tag
 
 ## 117. feat(data-bb): add KULAP 2014 measures from the 2020 directive
 
