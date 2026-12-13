@@ -187209,11 +187209,12 @@
         "bb-2014-kulap-d3-2020",
         "bb-2014-kulap-d4-2020",
         "bb-2014-kulap-e1-2020",
-        "bb-2014-kulap-g1-2020"
+        "bb-2014-kulap-g1-2020",
+        "bb-2014-kulap-g2-2020"
       ],
       "scope": "common",
-      "reason": "III.1.1 verlangt zulässige Kombinationen nach Anlage1. Die vollständige Matrix wird mit Variante, Farb-/Zeichenbedeutung und Zahlbetrag separat erschlossen.",
-      "method": "pdf_source_review_bb_kulap_2020",
+      "reason": "III.1.1 verpflichtet alle Antragsteller zu zulässigen Kombinationen nach Anlage 1, einschließlich G2 bei ausdrücklich bezeichneten Kombinationen. Die bestehenden bindungs- und schlagbezogenen Matrixregeln gelten; weiße Leerzellen bleiben offen.",
+      "method": "independent_second_source_review_bb_kulap_2020",
       "source_refs": [
         "ann-bb-kulap-2020-common-application-combinations-s1-p19"
       ],
@@ -188401,26 +188402,36 @@
     {
       "requirement_id": "req-bb-kulap-2020-b-legume-share",
       "measure_ids": [
-        "bb-2014-kulap-b1a-2020"
+        "bb-2014-kulap-b1a-2020",
+        "bb-2014-kulap-b1b-2020",
+        "bb-2014-kulap-b1c-2020",
+        "bb-2014-kulap-b1d-2020",
+        "bb-2014-kulap-b1e-2020"
       ],
-      "scope": "direct",
-      "reason": "10% Leguminosen/Leguminosengemenge bezogen auf Ackerfläche; ausdrückliche Betriebsgrößenbefreiung bis einschließlich10ha.",
-      "method": "pdf_source_review_bb_kulap_2020",
+      "scope": "common",
+      "reason": "Gemeinsame B-Regel nach II B1.3.2c: mindestens 10 % Leguminosen/Leguminosengemenge auf der Betriebsackerfläche, sofern diese mehr als 10 ha umfasst. Die Befreiung bis einschließlich 10 ha bleibt erhalten.",
+      "method": "independent_second_source_review_bb_kulap_2020",
       "source_refs": [
         "ann-bb-kulap-2020-b-legume-share-s1-p6"
-      ]
+      ],
+      "group_id": "app-bb-kulap-2020-bc"
     },
     {
       "requirement_id": "req-bb-kulap-2020-b-legume-successor",
       "measure_ids": [
-        "bb-2014-kulap-b1a-2020"
+        "bb-2014-kulap-b1a-2020",
+        "bb-2014-kulap-b1b-2020",
+        "bb-2014-kulap-b1c-2020",
+        "bb-2014-kulap-b1d-2020",
+        "bb-2014-kulap-b1e-2020"
       ],
-      "scope": "direct",
-      "reason": "Folgeanbau nach Leguminosenende im Antragsjahr; bei Luzerne nach drei- bis fünfjährigem Anbau. Winterkultur oder Winterzwischenfrucht ist eine offene ODER-Alternative.",
-      "method": "pdf_source_review_bb_kulap_2020",
+      "scope": "common",
+      "reason": "Gemeinsame B-Regel nach II B1.3.2c ausschließlich nach Ende des Leguminosen-/Gemengeanbaus auf Acker im Antragsjahr, bei Luzerne nach drei- bis fünfjährigem Anbau. Abtragende Winterkultur oder Winterzwischenfrucht bleiben alternative Nachfolgen.",
+      "method": "independent_second_source_review_bb_kulap_2020",
       "source_refs": [
         "ann-bb-kulap-2020-b-legume-successor-s1-p6"
-      ]
+      ],
+      "group_id": "app-bb-kulap-2020-bc"
     },
     {
       "requirement_id": "req-bb-kulap-2020-b-grassland-stocking",
@@ -188692,62 +188703,87 @@
     {
       "requirement_id": "req-bb-kulap-2020-b-legume-seed-composition",
       "measure_ids": [
-        "bb-2014-kulap-b1a-2020"
+        "bb-2014-kulap-b1a-2020",
+        "bb-2014-kulap-b1b-2020",
+        "bb-2014-kulap-b1c-2020",
+        "bb-2014-kulap-b1d-2020",
+        "bb-2014-kulap-b1e-2020"
       ],
-      "scope": "direct",
-      "reason": "Gewichtsanteile an der Aussaatmenge, nach Korngröße unterschieden; Belege/Rückstellproben erforderlich, Eigenerklärungen reichen nicht.",
-      "method": "pdf_source_review_bb_kulap_2020",
+      "scope": "common",
+      "reason": "Gemeinsame B-Regel nach II B1.5c bei tatsächlicher Aussaat von Leguminosengemengen: Gewichtsanteile an der Aussaatmenge nach Korngröße; Saatgutbelege, Rückstellproben oder andere geeignete Belege. Eigenerklärungen reichen nicht.",
+      "method": "independent_second_source_review_bb_kulap_2020",
       "source_refs": [
         "ann-bb-kulap-2020-b-legume-seed-composition-s1-p7"
-      ]
+      ],
+      "group_id": "app-bb-kulap-2020-bc"
     },
     {
       "requirement_id": "req-bb-kulap-2020-b-forage-diversification-exception",
       "measure_ids": [
-        "bb-2014-kulap-b1a-2020"
+        "bb-2014-kulap-b1a-2020",
+        "bb-2014-kulap-b1b-2020",
+        "bb-2014-kulap-b1c-2020",
+        "bb-2014-kulap-b1d-2020",
+        "bb-2014-kulap-b1e-2020"
       ],
-      "scope": "direct",
-      "reason": ">75%-Konstellation verbindet Nachweis0,5RGV/ha Futter-/Leguminosenfläche plusDGL mit einer Diversifizierungsausnahme nur für diese Flächen. Quelle nennt hier nicht 'mindestens' und nicht 'mittlerer'.",
-      "method": "pdf_source_review_bb_kulap_2020",
+      "scope": "common",
+      "reason": "Gemeinsame B-Regel nach II B1.5d bei mehr als 75 % Gras/Grünfutterpflanzen und/oder Leguminosen auf der Ackerfläche, vorbehaltlich der Befreiung nach B1.5e. Jährlicher Nachweis von 0,5 RGV/ha dieser Flächen zusammen mit DGL; Diversifizierungsausnahme für diese Flächen. Quelle nennt hier nicht 'mindestens' oder 'mittlerer'.",
+      "method": "independent_second_source_review_bb_kulap_2020",
       "source_refs": [
         "ann-bb-kulap-2020-b-forage-diversification-exception-s1-p7"
-      ]
+      ],
+      "group_id": "app-bb-kulap-2020-bc"
     },
     {
       "requirement_id": "req-bb-kulap-2020-b-forage-remainder",
       "measure_ids": [
-        "bb-2014-kulap-b1a-2020"
+        "bb-2014-kulap-b1a-2020",
+        "bb-2014-kulap-b1b-2020",
+        "bb-2014-kulap-b1c-2020",
+        "bb-2014-kulap-b1d-2020",
+        "bb-2014-kulap-b1e-2020"
       ],
-      "scope": "direct",
-      "reason": "Nur im Zusammenhang B1.5d: verbleibende Restackerfläche über10ha muss die Diversifizierungsanforderungen erfüllen.",
-      "method": "pdf_source_review_bb_kulap_2020",
+      "scope": "common",
+      "reason": "Gemeinsame B-Regel ausschließlich innerhalb der Konstellation II B1.5d: übersteigt die Restackerfläche 10 ha, sind dort die Diversifizierungsanforderungen einzuhalten. Die ausdrücklich auf B1.2a begrenzten Nachbarregeln werden dadurch nicht allgemein übertragen.",
+      "method": "independent_second_source_review_bb_kulap_2020",
       "source_refs": [
         "ann-bb-kulap-2020-b-forage-remainder-s1-p7"
-      ]
+      ],
+      "group_id": "app-bb-kulap-2020-bc"
     },
     {
       "requirement_id": "req-bb-kulap-2020-b-forage-small-holding",
       "measure_ids": [
-        "bb-2014-kulap-b1a-2020"
+        "bb-2014-kulap-b1a-2020",
+        "bb-2014-kulap-b1b-2020",
+        "bb-2014-kulap-b1c-2020",
+        "bb-2014-kulap-b1d-2020",
+        "bb-2014-kulap-b1e-2020"
       ],
-      "scope": "direct",
-      "reason": "Die ≤10ha-Ausnahme betrifft ausdrücklich nur Prüfung und Viehbesatz nach B1.5d; B1.3.2d-DGL-Mindestbesatz wird nicht aufgehoben.",
-      "method": "pdf_source_review_bb_kulap_2020",
+      "scope": "common",
+      "reason": "Gemeinsame B-Ausnahme nach II B1.5e bei höchstens 10 ha Betriebsackerfläche, ausschließlich von Prüfung und Viehbesatznachweis nach II B1.5d. Der gesonderte B1b-Mindestbesatz nach II B1.3.2d bleibt erhalten.",
+      "method": "independent_second_source_review_bb_kulap_2020",
       "source_refs": [
         "ann-bb-kulap-2020-b-forage-small-holding-s1-p7"
-      ]
+      ],
+      "group_id": "app-bb-kulap-2020-bc"
     },
     {
       "requirement_id": "req-bb-kulap-2020-b-grassland-annual-use",
       "measure_ids": [
-        "bb-2014-kulap-b1b-2020"
+        "bb-2014-kulap-b1a-2020",
+        "bb-2014-kulap-b1b-2020",
+        "bb-2014-kulap-b1c-2020",
+        "bb-2014-kulap-b1d-2020",
+        "bb-2014-kulap-b1e-2020"
       ],
-      "scope": "direct",
-      "reason": "Mindestens einmal jährliche Nutzung bis15.Oktober; Beweidung und/oder Mahd mit Abfuhr, kein zwingendes UND und keine ungenannte Mulchalternative.",
-      "method": "pdf_source_review_bb_kulap_2020",
+      "scope": "common",
+      "reason": "Gemeinsame B-Regel nach II B1.5f für vorhandenes Dauergrünland des Betriebs: im Verpflichtungszeitraum mindestens einmal jährlich bis 15. Oktober durch Beweidung und/oder Mahd mit Beräumung nutzen. Die Bedingung begründet keine Anlage von DGL oder Mahd-/Weidepflicht auf anderen Flächennutzungen.",
+      "method": "independent_second_source_review_bb_kulap_2020",
       "source_refs": [
         "ann-bb-kulap-2020-b-grassland-annual-use-s1-p7"
-      ]
+      ],
+      "group_id": "app-bb-kulap-2020-bc"
     },
     {
       "requirement_id": "req-bb-kulap-2020-b-grassland-prohibited-operations",
