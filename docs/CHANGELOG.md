@@ -2,12 +2,24 @@
 
 Diese Datei wird aus Git erzeugt. Jeder Eintrag entspricht genau einem Commit; Betreff, Beschreibung und direkte Tags werden unverändert übernommen.
 
-Stand: `607224a318e4fa69dce274028e8cc2e50d64f46b` · 119 Commits · 163 direkte Tags.
+Stand: `c4b2ee88323ba2ec9d08cba0f6bb59355bcd74ea` · 121 Commits · 165 direkte Tags.
 
 App-Tags versionieren Funktionen; `data/<land>/…` versioniert die jeweilige Datenreihe. Die Nummern beschreiben Bearbeitungsstände, keine Vollständigkeit. Commits ohne Tag gehören ebenfalls zur Historie.
 
 Aktualisieren: `python -B -m tools.update_changelog`
 Prüfen: `python -B -m tools.update_changelog --check`
+
+## 121. feat(data-bb): add organic farming and genetic resource measures
+
+`c4b2ee8` · 2026-12-13T17:58:03+01:00
+
+Tags: `data/bb/0.7.0`, `data/be/0.3.0`
+
+## 120. docs(changelog): record KULAP review corrections
+
+`f785196` · 2026-12-13T10:18:05+01:00
+
+Tags: kein direkter Tag
 
 ## 119. fix(data-bb): correct KULAP 2020 requirement assignments
 
