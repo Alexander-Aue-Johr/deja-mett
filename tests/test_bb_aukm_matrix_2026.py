@@ -45,7 +45,16 @@ class BrandenburgMatrix2026Tests(unittest.TestCase):
         return self.external(programme, binding, target, "Natura-2000-Ausgleich FP 3050")
 
     def organic(self, programme, binding):
-        return self.external(programme, binding, "3182", "Ökologischer Landbau FP 3180")
+        rows = [
+            relation for relation in self.relations
+            if relation["from"] == f"bb-2023-aukm-fp{programme}-2026"
+            and relation.get("to") == "bb-2023-aukm-fp3180-dgl-2026"
+            and any(binding in condition["from_bindings"]
+                    and "3182" in condition["target_bindings"]
+                    for condition in relation["eligibility_conditions"])
+        ]
+        self.assertEqual(len(rows), 1, (programme, binding, "3182"))
+        return rows[0]
 
     def test_xlsx_locators_are_real_sheet_cells_not_fabricated_pdf_annotations(self):
         self.assertEqual(len(self.relations), 93)
@@ -78,8 +87,10 @@ class BrandenburgMatrix2026Tests(unittest.TestCase):
                 self.assertIn("11.03.2026", locator["edition"])
 
     def test_all_ten_programme_pairs_are_scoped_to_the_same_parcel(self):
-        pairs = [r for r in self.relations if r.get("to")]
         expected_ids = {f"bb-2023-aukm-fp{p}-2026" for p in PROGRAMMES}
+        # Keep the original ten A-E pairs separate from newly resolved F targets.
+        pairs = [r for r in self.relations
+                 if r["from"] in expected_ids and r.get("to") in expected_ids]
         self.assertEqual(len(pairs), 10)
         self.assertEqual(len({frozenset((r["from"], r["to"])) for r in pairs}), 10)
         for relation in pairs:
@@ -91,6 +102,18 @@ class BrandenburgMatrix2026Tests(unittest.TestCase):
             self.assertTrue(relation["conditional"])
             self.assertTrue(relation["eligibility_conditions"][0]["same_area"])
             self.assertEqual(len(relation["source_locator"]["ranges"]), 2)
+
+    def test_resolved_organic_targets_keep_binding_and_same_area_conditions(self):
+        rows = [r for r in self.relations
+                if r.get("to") == "bb-2023-aukm-fp3180-dgl-2026"]
+        self.assertEqual(len(rows), 8)
+        for relation in rows:
+            self.assertNotIn("target_external", relation)
+            self.assertEqual(relation["scope"], "same_area")
+            self.assertTrue(relation["conditional"])
+            self.assertTrue(all("3182" in c["target_bindings"]
+                                and c["same_area"] for c in relation["eligibility_conditions"]))
+            self.assertEqual(relation["source_locator"]["sha256"], SOURCE_SHA256)
 
     def test_3120_heath_and_grassland_variants_have_different_eco_scheme_relations(self):
         for binding in ["3121", "3122"]:

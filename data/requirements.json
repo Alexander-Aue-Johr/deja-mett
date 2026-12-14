@@ -506482,7 +506482,7 @@
           },
           "exception_status": "unreviewed",
           "scope": {
-            "area": "Brandenburg; im Import nur BB erfasst"
+            "area": "Brandenburg und Berlin; maßnahmenspezifische Förderkulissen bleiben zusätzlich maßgeblich."
           }
         }
       ],
@@ -506498,10 +506498,10 @@
     },
     "review": {
       "status": "reviewed_structured",
-      "method": "source_review_bb_aukm_2026",
-      "reviewed_at": "2026-10-21",
+      "method": "independent_original_source_second_review_2026_12_13",
+      "reviewed_at": "2026-12-13",
       "reviewer": "ChatGPT",
-      "reason": "Originalabschnitt gelesen und nur den ausdrücklich betroffenen Programmen zugeordnet. Keine menschliche Freigabe.",
+      "reason": "RL I 4.1.1, physische Seite 3: Fördergebiet Brandenburg und Berlin. Die gemeinsame Flächenvoraussetzung wird an den unveränderten Quelltext und die gemeinsamen BB/BE-Zielmaßnahmen angepasst; individuelle Kulissen bleiben erforderlich.",
       "input_sha256": "feb9c4f6fb057cb90ae74b3370830af84acfb18476f676443d11fff8642f906c"
     },
     "source_fidelity": {
@@ -509068,7 +509068,18 @@
             "method": "source_review_bb_aukm_2026",
             "confidence": "high"
           },
-          "exception_status": "unreviewed"
+          "exception_status": "unreviewed",
+          "applies_to": {
+            "excluded_measure_ids": [
+              "bb-2023-aukm-fp3170-pferde-2026",
+              "bb-2023-aukm-fp3170-rinder-2026",
+              "bb-2023-aukm-fp3170-schafe-ziegen-2026",
+              "bb-2023-aukm-fp3170-schweine-2026"
+            ]
+          },
+          "scope": {
+            "basis": "Zu fördernde Schläge flächenbezogener Maßnahmen nach III 1.1; die Kennzeichnungspflicht bezieht sich auf diese Schläge."
+          }
         }
       ],
       "rules": [],
@@ -509083,10 +509094,10 @@
     },
     "review": {
       "status": "reviewed_structured",
-      "method": "source_review_bb_aukm_2026",
-      "reviewed_at": "2026-10-21",
+      "method": "independent_original_source_second_review_2026_12_13",
+      "reviewed_at": "2026-12-13",
       "reviewer": "ChatGPT",
-      "reason": "Förderantrag vor Beginn und jährlicher Zahlungsantrag sind getrennt. Die widersprüchlichen Verspätungsfristen werden nicht zu einem endgültigen Annahmeschluss verrechnet.",
+      "reason": "III 1.1, physische Seite 26: Die einzelne Pflicht zur Bindungs-/NC-Kennzeichnung betrifft Förderschläge. Sie wird für die vier tierbezogenen H-Maßnahmen ausgeschlossen; deren gemeinsame Förder- und Zahlungsantragspflichten bleiben erhalten.",
       "input_sha256": "a4c8538708174df37b44a73df1ca0099a5c326885a96c9cc036c189d2345de09"
     },
     "source_fidelity": {
@@ -1316363,14 +1316374,14 @@
           "reason": "Antragshinweise erklären x,▲undx). Die nicht vorliegende historische Matrix wird damit nicht rekonstruiert. Die Antragsbindung beim höheren Satz wird von der Fortgeltung beider Verpflichtungen in spezifischen Beispielen unterschieden."
         }
       ],
-      "coverage_note": "Antragshinweise erklären x,▲undx). Die nicht vorliegende historische Matrix wird damit nicht rekonstruiert. Die Antragsbindung beim höheren Satz wird von der Fortgeltung beider Verpflichtungen in spezifischen Beispielen unterschieden."
+      "coverage_note": "Die Antragshinweise erläutern x, ▲ und x). Die archivierte XLSX mit SHA-256 408ca4f80fe629e9c8a0bd8867e4adfe05df8cce427444a588f387a6727fbdda wurde für die Zielbindungen FP3180 und FP3160 einschließlich Gegenrichtungen, Legenden und Blattständen geprüft. FP3170 ist in dieser Flächenmatrix nicht bezeichnet. Konkrete Beziehungsbelege stehen in source_locator und im Zweitprüfbericht; offene Quellenkonflikte und individuelle Förderbedingungen bleiben bestehen. Die frühere Nichtlieferung ist im Erstbericht historisch dokumentiert."
     },
     "review": {
       "status": "reviewed_context",
-      "method": "source_semantic_review_bb_fgh_2026",
+      "method": "independent_original_source_second_review_2026_12_13",
       "reviewed_at": "2026-12-13",
       "reviewer": "ChatGPT",
-      "reason": "Antragshinweise erklären x,▲undx). Die nicht vorliegende historische Matrix wird damit nicht rekonstruiert. Die Antragsbindung beim höheren Satz wird von der Fortgeltung beider Verpflichtungen in spezifischen Beispielen unterschieden.",
+      "reason": "Die Antragshinweise erläutern x, ▲ und x). Die archivierte XLSX mit SHA-256 408ca4f80fe629e9c8a0bd8867e4adfe05df8cce427444a588f387a6727fbdda wurde für die Zielbindungen FP3180 und FP3160 einschließlich Gegenrichtungen, Legenden und Blattständen geprüft. FP3170 ist in dieser Flächenmatrix nicht bezeichnet. Konkrete Beziehungsbelege stehen in source_locator und im Zweitprüfbericht; offene Quellenkonflikte und individuelle Förderbedingungen bleiben bestehen. Die frühere Nichtlieferung ist im Erstbericht historisch dokumentiert.",
       "input_sha256": "b4f7062ef680ee05f7de3f706912608855d679fca29a20e85e08881144b6aad8"
     },
     "source_fidelity": {
@@ -1327832,7 +1327843,11 @@
           "value": "Spätherbst oder Winter2025",
           "temporal": {
             "reference_period": "Spätherbst oder Winter 2025"
-          }
+          },
+          "scope": {
+            "applies_when": "Tatsächliche Inanspruchnahme der erlaubten rauen Winterfurche im bezeichneten frühen Sommerkulturfall"
+          },
+          "conditional": true
         },
         {
           "id": "fac-bb-aukm-2026-f-baseline-gloez5-oeko-unbearbeitet-bis",
@@ -1327867,7 +1327882,7 @@
           "value": "2026-02-15",
           "unit": "date",
           "scope": {
-            "applies_when": "zulässige raue Winterfurche im bezeichneten Ausnahmefall"
+            "applies_when": "Tatsächliche Inanspruchnahme der erlaubten rauen Winterfurche im bezeichneten frühen Sommerkulturfall"
           },
           "conditional": true
         },
@@ -1328011,6 +1328026,43 @@
             "relation": "unmittelbar"
           },
           "conditional": true
+        },
+        {
+          "id": "fac-bb-aukm-2026-f-baseline-gloez5-oeko-winterfurche-inanspruchnahme",
+          "kind": "category",
+          "subject": {
+            "id": "winterfurche_inanspruchnahme",
+            "label": "Die erlaubte raue Winterfurche wird im bezeichneten frühen Sommerkulturfall tatsächlich in Anspruch genommen",
+            "normalized": {
+              "version": "2",
+              "status": "decomposed",
+              "mapping_status": "partial",
+              "topic": "soil_management",
+              "object": "arable_land"
+            }
+          },
+          "operator": "eq",
+          "modality": "condition",
+          "value": "Inanspruchnahme der erlaubten rauen Winterfurche",
+          "scope": {
+            "area": "betroffene Ackerfläche mit früher Sommerkultur nach Anlage 5 GAPKondV außer Reihenkultur auf KWasser1 oder KWasser2",
+            "holding": "Unternehmen im Öko-Kontrollverfahren",
+            "interpretation": "Gewählter Ausnahmezweig; keine Behauptung, dass ein einzelner Betrieb tatsächlich pflügt oder die Ausnahme nutzen muss."
+          },
+          "evidence": {
+            "quote": "Auf wassererosionsgefährdeten Flächen der Kategorie KWasser1 und KWasser2 Beim Anbau früher Sommerkulturen nach Anlage 5 der GAPKondV (Reihenkulturen ausgenom- men) ist für ökologisch wirtschaftende Betriebe (Unternehmen im Öko-Kontrollverfahren) eine raue Winterfurche zulässig. Die raue Winterfurche wird durch Pflügen im Spätherbst oder Winter 2025 hergestellt und muss ohne jede weitere Bearbeitung bis mindestens zum 15. Februar 2026 vorhanden sein.",
+            "source_span": {
+              "start": 0,
+              "end": 454
+            },
+            "source_refs": [
+              "a-bb-2026-f3180-10b4951ecc4b0b27"
+            ]
+          },
+          "extraction": {
+            "method": "independent_original_source_second_review_2026_12_13",
+            "confidence": "high"
+          }
         }
       ],
       "rules": [
@@ -1328033,21 +1328085,8 @@
             "fact_id": "fac-bb-aukm-2026-f-baseline-gloez5-oeko-fruehe-sommerkultur"
           },
           "then": {
-            "op": "all",
-            "args": [
-              {
-                "op": "fact",
-                "fact_id": "fac-bb-aukm-2026-f-baseline-gloez5-oeko-raue-winterfurche"
-              },
-              {
-                "op": "fact",
-                "fact_id": "fac-bb-aukm-2026-f-baseline-gloez5-oeko-pfluegen-vorjahr"
-              },
-              {
-                "op": "fact",
-                "fact_id": "fac-bb-aukm-2026-f-baseline-gloez5-oeko-unbearbeitet-bis"
-              }
-            ]
+            "op": "fact",
+            "fact_id": "fac-bb-aukm-2026-f-baseline-gloez5-oeko-raue-winterfurche"
           }
         },
         {
@@ -1328081,6 +1328120,47 @@
             "op": "fact",
             "fact_id": "fac-bb-aukm-2026-f-baseline-gloez5-oeko-pfluegen-unmittelbar-vor-einsaat"
           }
+        },
+        {
+          "id": "rule-bb-aukm-2026-f-baseline-gloez5-oeko-winterfurche-bedingungen",
+          "kind": "if",
+          "status": "curated",
+          "evidence": {
+            "quote": "Auf wassererosionsgefährdeten Flächen der Kategorie KWasser1 und KWasser2 Beim Anbau früher Sommerkulturen nach Anlage 5 der GAPKondV (Reihenkulturen ausgenom- men) ist für ökologisch wirtschaftende Betriebe (Unternehmen im Öko-Kontrollverfahren) eine raue Winterfurche zulässig. Die raue Winterfurche wird durch Pflügen im Spätherbst oder Winter 2025 hergestellt und muss ohne jede weitere Bearbeitung bis mindestens zum 15. Februar 2026 vorhanden sein.",
+            "source_span": {
+              "start": 0,
+              "end": 454
+            },
+            "source_refs": [
+              "a-bb-2026-f3180-10b4951ecc4b0b27"
+            ]
+          },
+          "condition": {
+            "op": "all",
+            "args": [
+              {
+                "op": "fact",
+                "fact_id": "fac-bb-aukm-2026-f-baseline-gloez5-oeko-fruehe-sommerkultur"
+              },
+              {
+                "op": "fact",
+                "fact_id": "fac-bb-aukm-2026-f-baseline-gloez5-oeko-winterfurche-inanspruchnahme"
+              }
+            ]
+          },
+          "then": {
+            "op": "all",
+            "args": [
+              {
+                "op": "fact",
+                "fact_id": "fac-bb-aukm-2026-f-baseline-gloez5-oeko-pfluegen-vorjahr"
+              },
+              {
+                "op": "fact",
+                "fact_id": "fac-bb-aukm-2026-f-baseline-gloez5-oeko-unbearbeitet-bis"
+              }
+            ]
+          }
         }
       ],
       "residual_spans": [],
@@ -1328088,10 +1328168,10 @@
     },
     "review": {
       "status": "reviewed_context",
-      "method": "original_pdf_bb_fp3180_2026_12_13",
+      "method": "independent_original_source_second_review_2026_12_13",
       "reviewed_at": "2026-12-13",
       "reviewer": "ChatGPT",
-      "reason": "Bedingte GLÖZ5-Ausnahmen für Öko-Kontrollbetriebe mit tatsächlich betroffenen Ackerflächen und Kulturen. Frühe Sommerkulturen und Sommerkulturen in Reihenkultur bleiben verschiedene Fälle; keine allgemeine Winterfurche- oder Zwischenfruchtpflicht.",
+      "reason": "Antrag 2026, physische Seite 44: Erlaubnis der rauen Winterfurche und tatsächliche Inanspruchnahme sind getrennt. Herstellung im Vorjahr und Erhaltung bis 15.02.2026 gelten erst bei Wahl dieser Ausnahme. Der zweite Reihenkulturfall bleibt unverändert.",
       "input_sha256": "00c90eab55eccb054270460f832675ae846f2bba2152014345cb7f489c9d5ec6"
     },
     "source_fidelity": {
