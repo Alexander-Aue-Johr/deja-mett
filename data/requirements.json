@@ -1345910,12 +1345910,11 @@
           "modality": "consequence",
           "evidence": {
             "source_refs": [
-              "ann-he-halm2020-8fdf4b3d6f74bb1a8f7f",
               "ann-he-halm2020-7bad09510da9727ae2a6"
             ],
-            "quote": "50 Euro je Hektar Zwischenfrüchte in der Maßnahmenkulisse „C.2 a Zwischenfrüchte“ (siehe Anlage 5), b. 100 Euro je Hektar Zwischenfrüchte in der Maßnahmenkulisse „C.2 b Zwischenfrüchte“ (siehe Anlage 5),\n50 Euro je Hektar Zwischenfrüchte bei Betrieben, die an dem Förderverfahren ökologischer Landbau teilnehmen,",
+            "quote": "50 Euro je Hektar Zwischenfrüchte bei Betrieben, die an dem Förderverfahren ökologischer Landbau teilnehmen,",
             "source_span": {
-              "start": 46,
+              "start": 250,
               "end": 358
             },
             "locator_status": "source_words"
@@ -1369705,8 +1369704,8 @@
               "action": "sow"
             }
           },
-          "operator": "required",
-          "modality": "obligation",
+          "operator": "permitted",
+          "modality": "permission",
           "evidence": {
             "source_refs": [
               "ann-he-halm2020-ce3a7e1de5209e03bb14"
@@ -1369843,6 +1369842,43 @@
             "area_basis": "Zwischenzeilenbereich der Junganlage",
             "object": "geeignetes organisches Material, z.B. Rindenmulch/Stroh"
           }
+        },
+        {
+          "id": "fac-he-halm2020-e3-b2-greening",
+          "kind": "action",
+          "subject": {
+            "id": "greening",
+            "label": "Zwischenzeilenbereich der Junganlage im Winter begrünen",
+            "normalized": {
+              "version": "2",
+              "status": "grouped",
+              "mapping_status": "partial",
+              "topic": "soil_management"
+            }
+          },
+          "operator": "required",
+          "modality": "obligation",
+          "evidence": {
+            "source_refs": [
+              "ann-he-halm2020-ce3a7e1de5209e03bb14"
+            ],
+            "quote": "B2. Junganlagen (1. bis 4. Standjahr) sind in der Zeit vom 15. September eines Jahres bis zum 15. März des darauffolgenden Jahres im Zwischenzeilenbereich zu begrünen.",
+            "source_span": {
+              "start": 0,
+              "end": 167
+            },
+            "locator_status": "source_words"
+          },
+          "extraction": {
+            "method": "original_source_extraction_he_halm_2020",
+            "confidence": "source_bound"
+          },
+          "conditional": true,
+          "scope": {
+            "area": "alle Steillagenflächen des teilnehmenden Betriebs mit mehr als 30 Prozent Hangneigung",
+            "area_basis": "Zwischenzeilenbereich",
+            "applies_when": "Junganlage1.–4.Standjahr"
+          }
         }
       ],
       "rules": [
@@ -1369868,6 +1369904,10 @@
           "then": {
             "op": "all",
             "args": [
+              {
+                "op": "fact",
+                "fact_id": "fac-he-halm2020-e3-b2-greening"
+              },
               {
                 "op": "fact",
                 "fact_id": "fac-he-halm2020-e3-b2-sown-cover"
@@ -1369914,14 +1369954,14 @@
         }
       ],
       "residual_spans": [],
-      "coverage_note": "Junganlagen1.–4.Standjahr müssen im Winter begrünt sein. Saat mit einer Pflanze oder Mischung; nur bei unzureichender Bodenbedeckung daraus zusätzlich organische Abdeckung."
+      "coverage_note": "Junganlagen im 1. bis 4. Standjahr müssen vom 15. September bis zum 15. März des Folgejahres im Zwischenzeilenbereich begrünt sein. Einsaat einer Begrünungspflanze oder einer Begrünungspflanzenmischung ist als Methode zulässig. Ergibt eine solche Einsaat im Einzelfall keine ausreichende Bodenbedeckung, ist eine geeignete organische Bodenabdeckung erforderlich; weder eine allgemeine Einsaatpflicht noch andere konkrete Begrünungsmethoden werden zusätzlich behauptet."
     },
     "review": {
       "status": "reviewed_structured",
       "method": "original_source_extraction_he_halm_2020",
       "reviewer": "ChatGPT",
       "reviewed_at": "2026-12-14",
-      "reason": "Junganlagen1.–4.Standjahr müssen im Winter begrünt sein. Saat mit einer Pflanze oder Mischung; nur bei unzureichender Bodenbedeckung daraus zusätzlich organische Abdeckung.",
+      "reason": "Junganlagen im 1. bis 4. Standjahr müssen vom 15. September bis zum 15. März des Folgejahres im Zwischenzeilenbereich begrünt sein. Einsaat einer Begrünungspflanze oder einer Begrünungspflanzenmischung ist als Methode zulässig. Ergibt eine solche Einsaat im Einzelfall keine ausreichende Bodenbedeckung, ist eine geeignete organische Bodenabdeckung erforderlich; weder eine allgemeine Einsaatpflicht noch andere konkrete Begrünungsmethoden werden zusätzlich behauptet.",
       "input_sha256": "053caa8a105b0541aae7ac1e8b5ac67fc6195612fe165dcdf234d051e7654fa8"
     },
     "source_fidelity": {
