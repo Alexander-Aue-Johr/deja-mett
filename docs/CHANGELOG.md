@@ -2,12 +2,24 @@
 
 Diese Datei wird aus Git erzeugt. Jeder Eintrag entspricht genau einem Commit; Betreff, Beschreibung und direkte Tags werden unverändert übernommen.
 
-Stand: `69b5988a04fcb046a787e584be0c8cc015a7b78d` · 125 Commits · 168 direkte Tags.
+Stand: `e920551d954c2744358827166f78b85617fef1a9` · 127 Commits · 169 direkte Tags.
 
 App-Tags versionieren Funktionen; `data/<land>/…` versioniert die jeweilige Datenreihe. Die Nummern beschreiben Bearbeitungsstände, keine Vollständigkeit. Commits ohne Tag gehören ebenfalls zur Historie.
 
 Aktualisieren: `python -B -m tools.update_changelog`
 Prüfen: `python -B -m tools.update_changelog --check`
+
+## 127. fix(data-he): qualify HALM 2020 evidence and classifications
+
+`e920551` · 2026-12-14T13:24:32+01:00
+
+Tags: `data/he/0.3.1`
+
+## 126. docs(changelog): record HALM 2020 data release
+
+`2b940a3` · 2026-12-14T12:27:33+01:00
+
+Tags: kein direkter Tag
 
 ## 125. feat(data-he): add historical HALM 2020 measures
 
