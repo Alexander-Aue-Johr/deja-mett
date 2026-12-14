@@ -2,12 +2,24 @@
 
 Diese Datei wird aus Git erzeugt. Jeder Eintrag entspricht genau einem Commit; Betreff, Beschreibung und direkte Tags werden unverändert übernommen.
 
-Stand: `311a7ee97fac959820f0b8cfb37543638278afbb` · 123 Commits · 167 direkte Tags.
+Stand: `69b5988a04fcb046a787e584be0c8cc015a7b78d` · 125 Commits · 168 direkte Tags.
 
 App-Tags versionieren Funktionen; `data/<land>/…` versioniert die jeweilige Datenreihe. Die Nummern beschreiben Bearbeitungsstände, keine Vollständigkeit. Commits ohne Tag gehören ebenfalls zur Historie.
 
 Aktualisieren: `python -B -m tools.update_changelog`
 Prüfen: `python -B -m tools.update_changelog --check`
+
+## 125. feat(data-he): add historical HALM 2020 measures
+
+`69b5988` · 2026-12-14T12:27:27+01:00
+
+Tags: `data/he/0.3.0`
+
+## 124. docs(changelog): record organic and genetic resource review
+
+`301e751` · 2026-12-14T09:30:48+01:00
+
+Tags: kein direkter Tag
 
 ## 123. fix(data-bb): qualify organic obligations and combinations
 
