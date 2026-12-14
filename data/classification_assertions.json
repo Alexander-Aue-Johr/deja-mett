@@ -263392,6 +263392,1860 @@
         "qualification": "Nur ausdrücklich genannte Rassen; die breite Klasse erweitert die Rassenliste nicht. Keine Alters-, Geschlechts-, Milch-, Muttertier- oder Mastklasse aus Zucht/Haltung abgeleitet. Rheinisch Deutsches Kaltblut ist eine Pferderasse innerhalb der breiteren Equidengruppe; Esel und andere Equiden werden damit nicht förderfähig."
       },
       "rationale": "CAPRI Online Manual, Annex Code lists, offizielle unveränderte lokale Primärquellenkopie (Manifest: last modified 2022-11-07), Tabelle1: Equiden insgesamt. Die artbezogenen Nachbarn in Tabelle1 sowie Produktionsaktivitäten in Tabellen3/4 wurden gelesen. Die Förderung belegt die breite Tiergruppe, nicht die dort getrennt definierten Produktions-/Alters-/Geschlechtskategorien."
+    },
+    {
+      "id": "cla-he-halm2020-d1-annual-use-mow-jrc-g21",
+      "scheme": "jrc",
+      "class_id": "jrc:G21",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "he-2014-halm-d-1-2020"
+      ],
+      "requirement_id": "req-he-halm2020-d1-annual-use",
+      "fact_id": "fac-he-halm2020-d1-annual-use-mow",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-he-halm2020-073ddc8cb9f2cd27210a"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-he-halm2020-d1-annual-use-use-options",
+          "branch": "body",
+          "negated": false,
+          "alternative": true
+        }
+      ],
+      "context": {
+        "role": "management",
+        "scope": "branch",
+        "meaning": "obligation",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur der Mahd-Zweig der Alternative Beweidung ODER (Mahd UND Mahdgutabfuhr). Keine zusätzliche Mahdpflicht bei ausschließlicher zulässiger Beweidung; tatsächlicher Regelkontext bleibt erhalten.",
+        "conditional": true,
+        "position": "alternative",
+        "applicability": "conditional"
+      },
+      "rationale": "JRC133862, Primär-PDF physische S.45–48, Tabelle8: G21 bezeichnet Mahdpflichten auch mit Mindesthäufigkeit/Zeitfenster. Eltern GX/G2X sowie Geschwister G221/G222/G223 wurden gelesen: ein positiver jährlicher Nutzungsnachweis zwischen zwei Terminen ist keine allgemeine Mahdsperrzeit und keine maximale Schnittzahl. G29 betrifft begrenzte Landschaftselemente, hier ist die Verpflichtungsfläche betroffen.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-he-halm2020-d1-tillage-inversion-jrc-g25",
+      "scheme": "jrc",
+      "class_id": "jrc:G25",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "he-2014-halm-d-1-2020"
+      ],
+      "requirement_id": "req-he-halm2020-d1-tillage",
+      "fact_id": "fac-he-halm2020-d1-tillage-inversion",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-he-halm2020-5541f0a8f4aa5bb6e69b"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "scope": "plot",
+        "meaning": "prohibition",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Verbot auf der jeweiligen Grünland-Verpflichtungsfläche. Die Klasse beschreibt das Pflugverbot; weitere Bodenbearbeitungsverbote werden dadurch nicht abgeschwächt. Keine unbelegte Umwandlungsregel.",
+        "conditional": false,
+        "position": "fact",
+        "applicability": "applicable"
+      },
+      "rationale": "JRC133862, Primär-PDF physische S.46–48, Tabelle8: G25 ist das ausdrückliche Pflugverbot auf Grünland. Eltern GX/G2X; G24 verlangt tatsächliche Nachsaat, G26 eine ausdrückliche Nutzungsumwandlungssperre, G28 beschränkt sich auf Teilflächen/Landschaftselemente. Diese Nachbarklassen werden aus dem Bodenbearbeitungsverbot nicht abgeleitet.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-he-halm2020-d2-annual-use-mow-jrc-g21",
+      "scheme": "jrc",
+      "class_id": "jrc:G21",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "he-2014-halm-d-2-2020"
+      ],
+      "requirement_id": "req-he-halm2020-d2-annual-use",
+      "fact_id": "fac-he-halm2020-d2-annual-use-mow",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-he-halm2020-ec39a4b1a576412a14b7"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-he-halm2020-d2-annual-use-use-options",
+          "branch": "body",
+          "negated": false,
+          "alternative": true
+        }
+      ],
+      "context": {
+        "role": "management",
+        "scope": "branch",
+        "meaning": "obligation",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur der Mahd-Zweig der Alternative Beweidung ODER (Mahd UND Mahdgutabfuhr). Keine zusätzliche Mahdpflicht bei ausschließlicher zulässiger Beweidung; tatsächlicher Regelkontext bleibt erhalten.",
+        "conditional": true,
+        "position": "alternative",
+        "applicability": "conditional"
+      },
+      "rationale": "JRC133862, Primär-PDF physische S.45–48, Tabelle8: G21 bezeichnet Mahdpflichten auch mit Mindesthäufigkeit/Zeitfenster. Eltern GX/G2X sowie Geschwister G221/G222/G223 wurden gelesen: ein positiver jährlicher Nutzungsnachweis zwischen zwei Terminen ist keine allgemeine Mahdsperrzeit und keine maximale Schnittzahl. G29 betrifft begrenzte Landschaftselemente, hier ist die Verpflichtungsfläche betroffen.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-he-halm2020-d2-tillage-inversion-jrc-g25",
+      "scheme": "jrc",
+      "class_id": "jrc:G25",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "he-2014-halm-d-2-2020"
+      ],
+      "requirement_id": "req-he-halm2020-d2-tillage",
+      "fact_id": "fac-he-halm2020-d2-tillage-inversion",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-he-halm2020-1f791517e686b62dc69a"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "scope": "plot",
+        "meaning": "prohibition",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Verbot auf der jeweiligen Grünland-Verpflichtungsfläche. Die Klasse beschreibt das Pflugverbot; weitere Bodenbearbeitungsverbote werden dadurch nicht abgeschwächt. Keine unbelegte Umwandlungsregel.",
+        "conditional": false,
+        "position": "fact",
+        "applicability": "applicable"
+      },
+      "rationale": "JRC133862, Primär-PDF physische S.46–48, Tabelle8: G25 ist das ausdrückliche Pflugverbot auf Grünland. Eltern GX/G2X; G24 verlangt tatsächliche Nachsaat, G26 eine ausdrückliche Nutzungsumwandlungssperre, G28 beschränkt sich auf Teilflächen/Landschaftselemente. Diese Nachbarklassen werden aus dem Bodenbearbeitungsverbot nicht abgeleitet.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-he-halm2020-d3-annual-use-mow-jrc-g21",
+      "scheme": "jrc",
+      "class_id": "jrc:G21",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "he-2014-halm-d-3-2020"
+      ],
+      "requirement_id": "req-he-halm2020-d3-annual-use",
+      "fact_id": "fac-he-halm2020-d3-annual-use-mow",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-he-halm2020-4d282c34a57b0c3c334e"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-he-halm2020-d3-annual-use-use-options",
+          "branch": "body",
+          "negated": false,
+          "alternative": true
+        }
+      ],
+      "context": {
+        "role": "management",
+        "scope": "branch",
+        "meaning": "obligation",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur der Mahd-Zweig der Alternative Beweidung ODER (Mahd UND Mahdgutabfuhr). Keine zusätzliche Mahdpflicht bei ausschließlicher zulässiger Beweidung; tatsächlicher Regelkontext bleibt erhalten.",
+        "conditional": true,
+        "position": "alternative",
+        "applicability": "conditional"
+      },
+      "rationale": "JRC133862, Primär-PDF physische S.45–48, Tabelle8: G21 bezeichnet Mahdpflichten auch mit Mindesthäufigkeit/Zeitfenster. Eltern GX/G2X sowie Geschwister G221/G222/G223 wurden gelesen: ein positiver jährlicher Nutzungsnachweis zwischen zwei Terminen ist keine allgemeine Mahdsperrzeit und keine maximale Schnittzahl. G29 betrifft begrenzte Landschaftselemente, hier ist die Verpflichtungsfläche betroffen.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-he-halm2020-d3-tillage-tillage-jrc-g25",
+      "scheme": "jrc",
+      "class_id": "jrc:G25",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "he-2014-halm-d-3-2020"
+      ],
+      "requirement_id": "req-he-halm2020-d3-tillage",
+      "fact_id": "fac-he-halm2020-d3-tillage-tillage",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-he-halm2020-9d45b3f26e25a7c9f44c"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-he-halm2020-d3-tillage-care-exception",
+          "branch": "body",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "scope": "plot",
+        "meaning": "prohibition",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Verbot auf der jeweiligen Grünland-Verpflichtungsfläche. Die Klasse beschreibt das Pflugverbot; weitere Bodenbearbeitungsverbote werden dadurch nicht abgeschwächt. Keine unbelegte Umwandlungsregel.",
+        "conditional": false,
+        "position": "fact",
+        "applicability": "applicable"
+      },
+      "rationale": "JRC133862, Primär-PDF physische S.46–48, Tabelle8: G25 ist das ausdrückliche Pflugverbot auf Grünland. Eltern GX/G2X; G24 verlangt tatsächliche Nachsaat, G26 eine ausdrückliche Nutzungsumwandlungssperre, G28 beschränkt sich auf Teilflächen/Landschaftselemente. Diese Nachbarklassen werden aus dem Bodenbearbeitungsverbot nicht abgeleitet.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-he-halm2020-d2-grazing-density-maximum-jrc-g132",
+      "scheme": "jrc",
+      "class_id": "jrc:G132",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "he-2014-halm-d-2-2020"
+      ],
+      "requirement_id": "req-he-halm2020-d2-grazing-density",
+      "fact_id": "fac-he-halm2020-d2-grazing-density-maximum",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-he-halm2020-c0b4630eb7ba21f7ba25",
+        "ann-he-halm2020-91acda4935f8894d4dfa"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "stocking_requirement",
+        "scope": "plot",
+        "meaning": "obligation",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Höchstens1,5GVE/ha der betroffenen Verpflichtungsfläche ausschließlich im maßgeblichen Zweimonatszeitraum. Keine gesamtbetriebliche Grenze und keine Gleichsetzung mit den RGV-Grenzen von H.1.",
+        "conditional": false,
+        "position": "fact",
+        "applicability": "applicable"
+      },
+      "rationale": "JRC133862, Primär-PDF physische S.45–46, Tabelle8: G13X betrifft tatsächlich weidende Tiere auf einer Fläche; G132 ist die maximale Dichte auf Feldebene, G131 die Mindestdichte. Die Definition verweist allgemeine Betriebsbesatzgrenzen in eine andere Klasse. Die D.2-Dichte erfüllt den Flächen-/Beweidungsbezug.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-he-halm2020-d3-count-minimum-4-jrc-z23",
+      "scheme": "jrc",
+      "class_id": "jrc:Z23",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "he-2014-halm-d-3-2020"
+      ],
+      "requirement_id": "req-he-halm2020-d3-count",
+      "fact_id": "fac-he-halm2020-d3-count-minimum-4",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-he-halm2020-dfce6d74472e18c03122",
+        "ann-he-halm2020-84a39a12d9a44807c036"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-he-halm2020-d3-count-selected-minimum-4",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "conservation_target",
+        "scope": "variant",
+        "meaning": "obligation",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur die bewilligte Kennartenvariante mit mindestens4Kennarten/Kennartengruppen pro Abschnitt. Andere Mindestzahlen sind keine zusätzlichen Pflichten; die Nachweis- und Zählregeln bleiben in D.3/Anlage7.",
+        "conditional": true,
+        "position": "fact",
+        "applicability": "conditional"
+      },
+      "rationale": "JRC133862, Primär-PDF physische S.53, Tabelle10: Z23 umfasst Erhalt/Bewirtschaftung wertvoller Grünlandarten und -gemeinschaften unter Z2X/ZX. Z21 betrifft seltene Kulturpflanzen und Z22 Nutztierrassen. D.3 ist ergebnisorientierter Erhalt wertvoller Grünlandvegetation, kein Saat-/Pflanzgebot sämtlicher Kennarten.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-he-halm2020-d3-count-minimum-6-jrc-z23",
+      "scheme": "jrc",
+      "class_id": "jrc:Z23",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "he-2014-halm-d-3-2020"
+      ],
+      "requirement_id": "req-he-halm2020-d3-count",
+      "fact_id": "fac-he-halm2020-d3-count-minimum-6",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-he-halm2020-dfce6d74472e18c03122",
+        "ann-he-halm2020-84a39a12d9a44807c036"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-he-halm2020-d3-count-selected-minimum-6",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "conservation_target",
+        "scope": "variant",
+        "meaning": "obligation",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur die bewilligte Kennartenvariante mit mindestens6Kennarten/Kennartengruppen pro Abschnitt. Andere Mindestzahlen sind keine zusätzlichen Pflichten; die Nachweis- und Zählregeln bleiben in D.3/Anlage7.",
+        "conditional": true,
+        "position": "fact",
+        "applicability": "conditional"
+      },
+      "rationale": "JRC133862, Primär-PDF physische S.53, Tabelle10: Z23 umfasst Erhalt/Bewirtschaftung wertvoller Grünlandarten und -gemeinschaften unter Z2X/ZX. Z21 betrifft seltene Kulturpflanzen und Z22 Nutztierrassen. D.3 ist ergebnisorientierter Erhalt wertvoller Grünlandvegetation, kein Saat-/Pflanzgebot sämtlicher Kennarten.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-he-halm2020-d3-count-minimum-8-jrc-z23",
+      "scheme": "jrc",
+      "class_id": "jrc:Z23",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "he-2014-halm-d-3-2020"
+      ],
+      "requirement_id": "req-he-halm2020-d3-count",
+      "fact_id": "fac-he-halm2020-d3-count-minimum-8",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-he-halm2020-dfce6d74472e18c03122",
+        "ann-he-halm2020-84a39a12d9a44807c036"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-he-halm2020-d3-count-selected-minimum-8",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "conservation_target",
+        "scope": "variant",
+        "meaning": "obligation",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur die bewilligte Kennartenvariante mit mindestens8Kennarten/Kennartengruppen pro Abschnitt. Andere Mindestzahlen sind keine zusätzlichen Pflichten; die Nachweis- und Zählregeln bleiben in D.3/Anlage7.",
+        "conditional": true,
+        "position": "fact",
+        "applicability": "conditional"
+      },
+      "rationale": "JRC133862, Primär-PDF physische S.53, Tabelle10: Z23 umfasst Erhalt/Bewirtschaftung wertvoller Grünlandarten und -gemeinschaften unter Z2X/ZX. Z21 betrifft seltene Kulturpflanzen und Z22 Nutztierrassen. D.3 ist ergebnisorientierter Erhalt wertvoller Grünlandvegetation, kein Saat-/Pflanzgebot sämtlicher Kennarten.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-he-halm2020-e21-subject-object-jrc-l41",
+      "scheme": "jrc",
+      "class_id": "jrc:L41",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "he-2014-halm-e-2-1-2020"
+      ],
+      "requirement_id": "req-he-halm2020-e21-subject",
+      "fact_id": "fac-he-halm2020-e21-subject-object",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-he-halm2020-5ea72c1d8d44205472b5"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "scope": "measure",
+        "meaning": "definition",
+        "evidence_kind": "verified_synonym",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Erhalt des extensiven Hochstamm-Streuobstbestands als Fördergegenstand; konkrete Schnitt- und Mindestanteilspflichten bleiben gesondert. Keine Einstufung beliebiger Einzelbäume als nichtproduktives Landschaftselement.",
+        "conditional": false,
+        "position": "fact",
+        "applicability": "applicable"
+      },
+      "rationale": "JRC133862, Primär-PDF physische S.41–42: L41 umfasst Erhaltung/Wiederherstellung/Pflege traditioneller Obstgärten; L4X zielt auf die Landschaft als Ganzes. L3X/L31X/L32X verlangen andere ausdrücklich belegte Agroforstsysteme, L42/L43 betreffen Wein-/Olivenkulturen. Die extensive Hochstamm-Streuobstpflege wird qualifiziert L41 zugeordnet.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-he-halm2020-e22-subject-object-jrc-l41",
+      "scheme": "jrc",
+      "class_id": "jrc:L41",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "he-2014-halm-e-2-2-2020"
+      ],
+      "requirement_id": "req-he-halm2020-e22-subject",
+      "fact_id": "fac-he-halm2020-e22-subject-object",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-he-halm2020-b2e6bc96e2cc262a992e"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "scope": "measure",
+        "meaning": "definition",
+        "evidence_kind": "verified_synonym",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nachpflanzung zur Erhaltung extensiver Hochstamm-Obsterzeugung, mit den E.2.2-/Anlage8-Grenzen. Kein allgemeines Aufforstungs- oder Neuanlageprogramm und keine Förderfähigkeit ungenannter Kulturen.",
+        "conditional": false,
+        "position": "fact",
+        "applicability": "applicable"
+      },
+      "rationale": "JRC133862, Primär-PDF physische S.41–42: L41 schließt Wiederherstellung traditioneller Obstgärten ein; L4X-Landschaftskontext und Nachbarn L3X/L42/L43 wurden geprüft. Ersatzpflanzung im bestehenden extensiven Streuobstkontext wird qualifiziert als Erhalt/Wiederherstellung eingeordnet.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-he-halm2020-g2-subject-object-jrc-z22",
+      "scheme": "jrc",
+      "class_id": "jrc:Z22",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "he-2014-halm-g-2-2020"
+      ],
+      "requirement_id": "req-he-halm2020-g2-subject",
+      "fact_id": "fac-he-halm2020-g2-subject-object",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-he-halm2020-1aad7317e0a7e9db5412"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "scope": "measure",
+        "meaning": "definition",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Ausschließlich die in Anlage13 aufgeführten Rassen und dort qualifizierten Zuchttiere im Erhaltungszuchtprogramm. Keine Ausweitung auf alle Rinder, Schafe oder Ziegen.",
+        "conditional": false,
+        "position": "fact",
+        "applicability": "applicable"
+      },
+      "rationale": "JRC133862, Primär-PDF physische S.53, Tabelle10: Z22 umfasst Zucht, Haltung und Erhalt seltener/lokaler Nutztierrassen; Eltern Z2X/ZX und Nachbarn Z21 (Kulturpflanzen), Z23 (Grünlandgemeinschaften) wurden gelesen. G.2 benennt diese Förderung ausdrücklich.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-he-halm2020-d1-subject-object-capri-regio_row-gras",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "he-2014-halm-d-1-2020"
+      ],
+      "requirement_id": "req-he-halm2020-d1-subject",
+      "fact_id": "fac-he-halm2020-d1-subject-object",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-he-halm2020-0fc4cf5e01d285540325"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "scope": "land_use",
+        "meaning": "eligibility",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Dauergrünland im engeren maßnahmenspezifischen Förderumfang. Keine Freigabe sämtlichen Dauergrünlands; Kulissen, Nachweise und Bescheid bleiben erforderlich.",
+        "conditional": false,
+        "position": "fact",
+        "applicability": "applicable"
+      },
+      "rationale": "CAPRI Online Manual, Annex Code lists, unveränderte lokale Primärquellenkopie tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt, Tabelle1 (Regio rows), im Quellenmanifest letzter Änderungsstand2022-11-07. Primärtabelle1 und die abweichenden Aktivitäts-/Produkt-/Aggregattabellen wurden gelesen. GRAS bezeichnet permanent grassland, anders als GREF (green fodder on arable land) und GRAS in den Produktionsaktivitätstabellen. ARAB/PERM sind getrennte Flächennachbarn.",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists; local primary snapshot 2022-11-07"
+    },
+    {
+      "id": "cla-he-halm2020-d3-subject-eligible-grassland-capri-regio_row-gras",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "he-2014-halm-d-3-2020"
+      ],
+      "requirement_id": "req-he-halm2020-d3-subject",
+      "fact_id": "fac-he-halm2020-d3-subject-eligible-grassland",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-he-halm2020-50a683fa1af105cf536c"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "scope": "land_use",
+        "meaning": "eligibility",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Dauergrünland im engeren maßnahmenspezifischen Förderumfang. Keine Freigabe sämtlichen Dauergrünlands; Kulissen, Nachweise und Bescheid bleiben erforderlich.",
+        "conditional": false,
+        "position": "condition",
+        "applicability": "applicable"
+      },
+      "rationale": "CAPRI Online Manual, Annex Code lists, unveränderte lokale Primärquellenkopie tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt, Tabelle1 (Regio rows), im Quellenmanifest letzter Änderungsstand2022-11-07. Primärtabelle1 und die abweichenden Aktivitäts-/Produkt-/Aggregattabellen wurden gelesen. GRAS bezeichnet permanent grassland, anders als GREF (green fodder on arable land) und GRAS in den Produktionsaktivitätstabellen. ARAB/PERM sind getrennte Flächennachbarn.",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists; local primary snapshot 2022-11-07"
+    },
+    {
+      "id": "cla-he-halm2020-e1-subject-lawful-vineyard-capri-regio_row-vine",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:VINE",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "he-2014-halm-e-1-2020"
+      ],
+      "requirement_id": "req-he-halm2020-e1-subject",
+      "fact_id": "fac-he-halm2020-e1-subject-lawful-vineyard",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-he-halm2020-f76c82c143e2d6f799aa"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-he-halm2020-e1-subject-eligible-vineyard",
+          "branch": "body",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "eligible_land_use",
+        "scope": "land_use",
+        "meaning": "eligibility",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Rebflächen nur im beschriebenen hessischen Fördergebiet und mit den jeweiligen Bestockungs-/Lagegrenzen; die breite Klasse hebt keine Ausschlüsse auf.",
+        "conditional": false,
+        "position": "condition",
+        "applicability": "applicable"
+      },
+      "rationale": "CAPRI Online Manual, Annex Code lists, unveränderte lokale Primärquellenkopie tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt, Tabelle1 (Regio rows), im Quellenmanifest letzter Änderungsstand2022-11-07. Primärtabelle1 und die abweichenden Aktivitäts-/Produkt-/Aggregattabellen wurden gelesen. VINE bezeichnet vineyards innerhalb der Flächentabelle; ORCH/PERM und Produktionsaktivitäten sind gesonderte Kategorien. Keine Anrechnung aller Dauerkulturen als Weinbau.",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists; local primary snapshot 2022-11-07"
+    },
+    {
+      "id": "cla-he-halm2020-e3-subject-stocked-steep-vines-capri-regio_row-vine",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:VINE",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "he-2014-halm-e-3-2020"
+      ],
+      "requirement_id": "req-he-halm2020-e3-subject",
+      "fact_id": "fac-he-halm2020-e3-subject-stocked-steep-vines",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-he-halm2020-2162d7c3fade534416e3"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "scope": "land_use",
+        "meaning": "eligibility",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Rebflächen nur im beschriebenen hessischen Fördergebiet und mit den jeweiligen Bestockungs-/Lagegrenzen; die breite Klasse hebt keine Ausschlüsse auf.",
+        "conditional": false,
+        "position": "condition",
+        "applicability": "applicable"
+      },
+      "rationale": "CAPRI Online Manual, Annex Code lists, unveränderte lokale Primärquellenkopie tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt, Tabelle1 (Regio rows), im Quellenmanifest letzter Änderungsstand2022-11-07. Primärtabelle1 und die abweichenden Aktivitäts-/Produkt-/Aggregattabellen wurden gelesen. VINE bezeichnet vineyards innerhalb der Flächentabelle; ORCH/PERM und Produktionsaktivitäten sind gesonderte Kategorien. Keine Anrechnung aller Dauerkulturen als Weinbau.",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists; local primary snapshot 2022-11-07"
+    },
+    {
+      "id": "cla-he-halm2020-g2-annex13-catalogue-breeds-cattle-capri-regio_row-catt",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:CATT",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "he-2014-halm-g-2-2020"
+      ],
+      "requirement_id": "req-he-halm2020-g2-annex13-catalogue",
+      "fact_id": "fac-he-halm2020-g2-annex13-catalogue-breeds-cattle",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-he-halm2020-fa91f1884a1e65384e8c"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "scope": "branch",
+        "meaning": "eligibility",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur die expliziten Rassen sowie die Zuchtbuch-/Geschlechts-/Programmqualifikationen der Anlage13. Die breite Artengruppe macht nicht die gesamte Tierart förderfähig und begründet keine Alters-/Milch-/Mastgruppe.",
+        "conditional": true,
+        "position": "condition",
+        "applicability": "conditional"
+      },
+      "rationale": "CAPRI Online Manual, Annex Code lists, unveränderte lokale Primärquellenkopie tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt, Tabelle1 (Regio rows), im Quellenmanifest letzter Änderungsstand2022-11-07. Primärtabelle1 und die abweichenden Aktivitäts-/Produkt-/Aggregattabellen wurden gelesen. CATT ist die breite Artengruppe in Tabelle1. Nachbarn COWT/DCOW/CALV und Altersklassen wurden abgegrenzt; keine spezifische Produktionsklasse aus Zucht/Haltung. GOAT in Tabelle10 ist eine andere Aktivitätsgruppe und wird hier nicht verwendet.",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists; local primary snapshot 2022-11-07"
+    },
+    {
+      "id": "cla-he-halm2020-g2-annex13-catalogue-breeds-sheep-capri-regio_row-shep",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:SHEP",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "he-2014-halm-g-2-2020"
+      ],
+      "requirement_id": "req-he-halm2020-g2-annex13-catalogue",
+      "fact_id": "fac-he-halm2020-g2-annex13-catalogue-breeds-sheep",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-he-halm2020-fa91f1884a1e65384e8c"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "scope": "branch",
+        "meaning": "eligibility",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur die expliziten Rassen sowie die Zuchtbuch-/Geschlechts-/Programmqualifikationen der Anlage13. Die breite Artengruppe macht nicht die gesamte Tierart förderfähig und begründet keine Alters-/Milch-/Mastgruppe.",
+        "conditional": true,
+        "position": "condition",
+        "applicability": "conditional"
+      },
+      "rationale": "CAPRI Online Manual, Annex Code lists, unveränderte lokale Primärquellenkopie tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt, Tabelle1 (Regio rows), im Quellenmanifest letzter Änderungsstand2022-11-07. Primärtabelle1 und die abweichenden Aktivitäts-/Produkt-/Aggregattabellen wurden gelesen. SHEP ist die breite Artengruppe in Tabelle1. Nachbarn COWT/DCOW/CALV und Altersklassen wurden abgegrenzt; keine spezifische Produktionsklasse aus Zucht/Haltung. GOAT in Tabelle10 ist eine andere Aktivitätsgruppe und wird hier nicht verwendet.",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists; local primary snapshot 2022-11-07"
+    },
+    {
+      "id": "cla-he-halm2020-g2-annex13-catalogue-breeds-goat-capri-regio_row-goat",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:GOAT",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "he-2014-halm-g-2-2020"
+      ],
+      "requirement_id": "req-he-halm2020-g2-annex13-catalogue",
+      "fact_id": "fac-he-halm2020-g2-annex13-catalogue-breeds-goat",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-he-halm2020-fa91f1884a1e65384e8c"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "scope": "branch",
+        "meaning": "eligibility",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur die expliziten Rassen sowie die Zuchtbuch-/Geschlechts-/Programmqualifikationen der Anlage13. Die breite Artengruppe macht nicht die gesamte Tierart förderfähig und begründet keine Alters-/Milch-/Mastgruppe.",
+        "conditional": true,
+        "position": "condition",
+        "applicability": "conditional"
+      },
+      "rationale": "CAPRI Online Manual, Annex Code lists, unveränderte lokale Primärquellenkopie tools/taxonomy_sources/capri_evidence/annex_code_lists.html.txt, Tabelle1 (Regio rows), im Quellenmanifest letzter Änderungsstand2022-11-07. Primärtabelle1 und die abweichenden Aktivitäts-/Produkt-/Aggregattabellen wurden gelesen. GOAT ist die breite Artengruppe in Tabelle1. Nachbarn COWT/DCOW/CALV und Altersklassen wurden abgegrenzt; keine spezifische Produktionsklasse aus Zucht/Haltung. GOAT in Tabelle10 ist eine andere Aktivitätsgruppe und wird hier nicht verwendet.",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists; local primary snapshot 2022-11-07"
+    },
+    {
+      "id": "cla-he-halm2020-c1-annual-crop-count-count-jrc-r14",
+      "scheme": "jrc",
+      "class_id": "jrc:R14",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "he-2014-halm-c-1-2020"
+      ],
+      "requirement_id": "req-he-halm2020-c1-annual-crop-count",
+      "fact_id": "fac-he-halm2020-c1-annual-crop-count-count",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-he-halm2020-e0a618d930a666be3f56"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "scope": "plot",
+        "meaning": "obligation",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "R11 ausdrücklich verworfen: Der JRC-R11-Nachsatz verweist reine Mindestzahlen/Anteile auf Diversifizierung. Der deutsche Maßnahmenname allein begründet keine Rotationspflicht.",
+        "conditional": false,
+        "position": "fact",
+        "applicability": "applicable"
+      },
+      "rationale": "JRC133862, tatsächliche Primär-PDF physische S.31–32. Die Pflicht fordert jährlich mindestens fünf Hauptfruchtarten auf der Betriebsackerfläche. Genau dieses gleichzeitige jährliche Kulturartenspektrum und dessen Mindestzahl definiert R14. Eine Abfolge auf demselben Schlag in mehreren Jahren ist hier nicht vorgeschrieben. Gelesene Eltern: R1X; abgegrenzte Nachbarn: R11, R15, R12X.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-he-halm2020-c1-legume-minimum-and-mixtures-area-minimum-jrc-r121",
+      "scheme": "jrc",
+      "class_id": "jrc:R121",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "he-2014-halm-c-1-2020"
+      ],
+      "requirement_id": "req-he-halm2020-c1-legume-minimum-and-mixtures",
+      "fact_id": "fac-he-halm2020-c1-legume-minimum-and-mixtures-area-minimum",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-he-halm2020-5e8fea07a730e12e5cf9"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "scope": "plot",
+        "meaning": "obligation",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur der konkret belegte Förderumfang der historischen Fassung; keine zusätzliche Praxis aus dem Programmtitel.",
+        "conditional": false,
+        "position": "fact",
+        "applicability": "applicable"
+      },
+      "rationale": "JRC133862, tatsächliche Primär-PDF physische S.31–32. Die eigenständige Pflicht, mindestens zehn Prozent der Ackerfläche mit Leguminosen oder Leguminosengemengen zu bestellen, belegt die verpflichtende Kultivierung stickstofffixierender/eiweißliefernder Kulturen. Dieser konkrete Mengenfakt trägt die Zuordnung unabhängig von der allgemeinen Diversifizierung. Gelesene Eltern: R12X, R1X; abgegrenzte Nachbarn: R11, R122, R14.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-he-halm2020-c2-winter-cover-establish-cover-jrc-s232",
+      "scheme": "jrc",
+      "class_id": "jrc:S232",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "he-2014-halm-c-2-2020"
+      ],
+      "requirement_id": "req-he-halm2020-c2-winter-cover",
+      "fact_id": "fac-he-halm2020-c2-winter-cover-establish-cover",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-he-halm2020-2f403d1cd00fb9f53ee5",
+        "ann-he-halm2020-28dbca73b004169abf3d"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "scope": "plot",
+        "meaning": "obligation",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "S231 nicht aus der freiwilligen bienengerechten Frühansaat herleiten; für das allgemeine C.2 ist keine zweimonatige Sommerbedeckung vorgeschrieben. Mulchen zur Verhinderung des Aussamens ist erlaubt; diese Erlaubnis ist keine zusätzliche Pflicht zur Mulchaufbringung und trägt kein eigenständiges S21X. Die Quelle erlaubt anschließend auch Brache. S232 wird auf die explizite Zwischenfrucht-Winterbedeckung gestützt, nicht auf eine ausnahmslos nachfolgende Sommerhauptfrucht. Eine zulässige tatsächlich gewählte Aussetzung nach I.3 bleibt ausgenommen; daraus entsteht keine zusätzliche Winteransaatpflicht.",
+        "conditional": true,
+        "position": "fact",
+        "applicability": "conditional"
+      },
+      "rationale": "JRC133862, tatsächliche Primär-PDF physische S.29,31–32. Gezielte Ansaat muss bodenbedeckenden Zwischenfruchtbestand vom 1. Oktober bis 31. Januar des Folgejahres herstellen. Die Pflicht enthält November, Dezember und Januar vollständig und erfüllt damit den JRC-Mindestzeitraum von zwei Wintermonaten November bis Februar. Gelesene Eltern: S23X, S2X; abgegrenzte Nachbarn: S231, S22, R17.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-he-halm2020-c31-annual-establishment-annual-sowing-jrc-l211",
+      "scheme": "jrc",
+      "class_id": "jrc:L211",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "he-2014-halm-c-3-1-a-2020",
+        "he-2014-halm-c-3-1-b-2020"
+      ],
+      "requirement_id": "req-he-halm2020-c31-annual-establishment",
+      "fact_id": "fac-he-halm2020-c31-annual-establishment-annual-sowing",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-he-halm2020-5c1bf06d2cb688c2395d",
+        "ann-he-halm2020-f002f7dc14f0ed897fe1",
+        "ann-he-halm2020-54d584ad141762d9fa7c"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "scope": "plot",
+        "meaning": "obligation",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur der konkret belegte Förderumfang der historischen Fassung; keine zusätzliche Praxis aus dem Programmtitel.",
+        "conditional": false,
+        "position": "fact",
+        "applicability": "applicable"
+      },
+      "rationale": "JRC133862, tatsächliche Primär-PDF physische S.40–41. Jährliche Neuansaat und Pflege blütenreicher Streifen/Flächen für Nützlinge, Bienen und Wildtiere bei verbotenem Aufwuchsgebrauch erfüllen die bewusste Aussaat nichtproduktiver Blühpflanzen für Biodiversitätszwecke. Die Anker belegen Handlung, Zweck und Nichtnutzung. Gelesene Eltern: L21X, L2X; abgegrenzte Nachbarn: L22X, L222, L223, R122.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-he-halm2020-c32-establishment-care-establish-and-maintain-jrc-l211",
+      "scheme": "jrc",
+      "class_id": "jrc:L211",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "he-2014-halm-c-3-2-2020"
+      ],
+      "requirement_id": "req-he-halm2020-c32-establishment-care",
+      "fact_id": "fac-he-halm2020-c32-establishment-care-establish-and-maintain",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-he-halm2020-cefe95b2fa1bc791bc69",
+        "ann-he-halm2020-d942ba66e17bf77586d8",
+        "ann-he-halm2020-7724a4c1f9e4980953cf"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "scope": "plot",
+        "meaning": "obligation",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Ausnahmsweise Übernahme vorhandener hochwertiger Blühflächen bedeutet keine ausnahmslose erneute Anlagepflicht; die Kandidatur stützt die alternativ einschlägige Erhaltung.",
+        "conditional": false,
+        "position": "fact",
+        "applicability": "applicable"
+      },
+      "rationale": "JRC133862, tatsächliche Primär-PDF physische S.40–41. Anlage und mehrjährige Erhaltung blütenreicher nicht nutzbarer Bestände auf derselben Fläche entsprechen L211. Die Definition umfasst creation and/or maintenance; daher fällt auch die bei erfüllten Bedingungen zugelassene Übernahme wertvoller vorhandener Bestände unter den begrenzten Pflegezweig. Gelesene Eltern: L21X, L2X; abgegrenzte Nachbarn: L22X, L222, L223, R122.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-he-halm2020-b1-object-organic-framework-jrc-o11",
+      "scheme": "jrc",
+      "class_id": "jrc:O11",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "he-2014-halm-b-1-2020"
+      ],
+      "requirement_id": "req-he-halm2020-b1-object",
+      "fact_id": "fac-he-halm2020-b1-object-organic-framework",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-he-halm2020-b10c2c86ee7291d8f6c1",
+        "ann-he-halm2020-47b2549f7fe53012cdfd"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "scope": "branch",
+        "meaning": "eligibility",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur der Beibehaltungszweig. O1X bindet die Definition ausdrücklich an EU2018/848. HALM2020 verlangt EG834/2007. Deshalb keine uneingeschränkte direkte Entsprechung und keine Behauptung, HALM2020 enthalte spätere EU2018/848-Pflichten. B.1 bleibt ein Datensatz; O11 beschreibt nur den Beibehaltungszweig. Keine zusätzlichen PSM-/Mineraldünger-/Leguminosen-Klassen allein aus dem extern referenzierten Öko-Regime ableiten; der JRC-O1X-Kontext enthält ausdrücklich Ausschlüsse für automatisch abgedeckte Praktiken.",
+        "conditional": true,
+        "position": "condition",
+        "applicability": "conditional"
+      },
+      "rationale": "JRC133862, tatsächliche Primär-PDF physische S.61–62. Die Richtlinie fördert ausdrücklich Beibehaltung ökologischer Anbauverfahren und verpflichtet den gesamten Betrieb auf ökologische Landwirtschaft. Der Tätigkeitszweck entspricht der O11-Erhaltung, aber das übergeordnete Rechtsregime ist eine frühere Fassung. Gelesene Eltern: O1X; abgegrenzte Nachbarn: 012, C1.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-he-halm2020-b1-object-organic-framework-jrc-012",
+      "scheme": "jrc",
+      "class_id": "jrc:012",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "he-2014-halm-b-1-2020"
+      ],
+      "requirement_id": "req-he-halm2020-b1-object",
+      "fact_id": "fac-he-halm2020-b1-object-organic-framework",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-he-halm2020-b10c2c86ee7291d8f6c1",
+        "ann-he-halm2020-07735391e8e063ef1036",
+        "ann-he-halm2020-cf1d4773eceb40166cee"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "scope": "branch",
+        "meaning": "eligibility",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur der Umstellungszweig. Historische Rechtsregimedifferenz EG834/2007 versus EU2018/848 wie bei O11. Gedruckter Code im Original-PDF physisch61 ist012 (Ziffer0), visuell geprüft. Nicht eigenmächtig zuO12 umschreiben. B.1 hat2020 einheitliche kulturgruppenbezogene Fördersätze; die Klassifikation erzeugt keine separaten Maßnahmendatensätze oder neuen Zahlungen.",
+        "conditional": true,
+        "position": "condition",
+        "applicability": "conditional"
+      },
+      "rationale": "JRC133862, tatsächliche Primär-PDF physische S.61–62. Die Richtlinie fördert auch Einführung und nennt die entsprechenden zwei- bzw. dreijährigen Umstellungsfristen. Dies belegt den Umstellungszweck der gedruckten Klasse012, ohne eine besondere spätere Umstellungsprämie zu behaupten. Gelesene Eltern: O1X; abgegrenzte Nachbarn: O11, C1.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-he-halm2020-h1-nsl-c4-s1-mowing-ban-jrc-g221",
+      "scheme": "jrc",
+      "class_id": "jrc:G221",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "he-2014-halm-h-1-2020"
+      ],
+      "requirement_id": "req-he-halm2020-h1-nsl-c4-s1",
+      "fact_id": "fac-he-halm2020-h1-nsl-c4-s1-mowing-ban",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-he-halm2020-2d912e39e2f5413df9c5"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-he-halm2020-h1-nsl-c4-s1-chosen",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "scope": "option",
+        "meaning": "prohibition",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur bei tatsächlich gewähltem NSL-Baustein; keine pauschale H.1-Verpflichtung.  Ausdrückliches Mahdverbot zwischen 1.5. und 1.10.; Nachmahd/-mulchen bleibt als Quellausnahme erhalten. G21 verlangt eine positive Mahdpflicht und passt hier nicht.",
+        "conditional": true,
+        "position": "fact",
+        "applicability": "conditional"
+      },
+      "rationale": "JRC133862, tatsächliche Primär-PDF physische S.45–48, Tabelle8. Ausdrückliches Mahdverbot zwischen 1.5. und 1.10.; Nachmahd/-mulchen bleibt als Quellausnahme erhalten. G21 verlangt eine positive Mahdpflicht und passt hier nicht. G1X/G2X sowie G11/G12/G13X/G131/G132, G14X/G141/G142, G21/G22X/G221/G222/G223 und G23/G28/G29 in ihrem räumlichen und normativen Zusammenhang gelesen. Die Klasse bezieht sich ausschließlich auf das ausgewählte NSL-Element; spätere Termine und andere Stufen werden nicht ergänzt.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-he-halm2020-h1-nsl-c4-s2-mowing-ban-jrc-g221",
+      "scheme": "jrc",
+      "class_id": "jrc:G221",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "he-2014-halm-h-1-2020"
+      ],
+      "requirement_id": "req-he-halm2020-h1-nsl-c4-s2",
+      "fact_id": "fac-he-halm2020-h1-nsl-c4-s2-mowing-ban",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-he-halm2020-473d97129a6b4d376c32"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-he-halm2020-h1-nsl-c4-s2-chosen",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "scope": "option",
+        "meaning": "prohibition",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur bei tatsächlich gewähltem NSL-Baustein; keine pauschale H.1-Verpflichtung.  Ausdrückliches Mahdverbot zwischen 1.5. und 1.10.; Nachmahd/-mulchen bleibt als Quellausnahme erhalten. G21 verlangt eine positive Mahdpflicht und passt hier nicht.",
+        "conditional": true,
+        "position": "fact",
+        "applicability": "conditional"
+      },
+      "rationale": "JRC133862, tatsächliche Primär-PDF physische S.45–48, Tabelle8. Ausdrückliches Mahdverbot zwischen 1.5. und 1.10.; Nachmahd/-mulchen bleibt als Quellausnahme erhalten. G21 verlangt eine positive Mahdpflicht und passt hier nicht. G1X/G2X sowie G11/G12/G13X/G131/G132, G14X/G141/G142, G21/G22X/G221/G222/G223 und G23/G28/G29 in ihrem räumlichen und normativen Zusammenhang gelesen. Die Klasse bezieht sich ausschließlich auf das ausgewählte NSL-Element; spätere Termine und andere Stufen werden nicht ergänzt.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-he-halm2020-h1-nsl-c4-s3-mowing-ban-jrc-g221",
+      "scheme": "jrc",
+      "class_id": "jrc:G221",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "he-2014-halm-h-1-2020"
+      ],
+      "requirement_id": "req-he-halm2020-h1-nsl-c4-s3",
+      "fact_id": "fac-he-halm2020-h1-nsl-c4-s3-mowing-ban",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-he-halm2020-1b98edb30854f8218c2f"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-he-halm2020-h1-nsl-c4-s3-chosen",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "scope": "option",
+        "meaning": "prohibition",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur bei tatsächlich gewähltem NSL-Baustein; keine pauschale H.1-Verpflichtung.  Ausdrückliches Mahdverbot zwischen 1.5. und 1.10.; Nachmahd/-mulchen bleibt als Quellausnahme erhalten. G21 verlangt eine positive Mahdpflicht und passt hier nicht.",
+        "conditional": true,
+        "position": "fact",
+        "applicability": "conditional"
+      },
+      "rationale": "JRC133862, tatsächliche Primär-PDF physische S.45–48, Tabelle8. Ausdrückliches Mahdverbot zwischen 1.5. und 1.10.; Nachmahd/-mulchen bleibt als Quellausnahme erhalten. G21 verlangt eine positive Mahdpflicht und passt hier nicht. G1X/G2X sowie G11/G12/G13X/G131/G132, G14X/G141/G142, G21/G22X/G221/G222/G223 und G23/G28/G29 in ihrem räumlichen und normativen Zusammenhang gelesen. Die Klasse bezieht sich ausschließlich auf das ausgewählte NSL-Element; spätere Termine und andere Stufen werden nicht ergänzt.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-he-halm2020-h1-nsl-c5-s1-mowing-ban-jrc-g221",
+      "scheme": "jrc",
+      "class_id": "jrc:G221",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "he-2014-halm-h-1-2020"
+      ],
+      "requirement_id": "req-he-halm2020-h1-nsl-c5-s1",
+      "fact_id": "fac-he-halm2020-h1-nsl-c5-s1-mowing-ban",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-he-halm2020-742ecee4a2da654449e1"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-he-halm2020-h1-nsl-c5-s1-chosen",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "scope": "option",
+        "meaning": "prohibition",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur bei tatsächlich gewähltem NSL-Baustein; keine pauschale H.1-Verpflichtung.  Ausdrückliches Mahdverbot zwischen 1.5. und 1.10.; Nachmahd/-mulchen bleibt als Quellausnahme erhalten. G21 verlangt eine positive Mahdpflicht und passt hier nicht.",
+        "conditional": true,
+        "position": "fact",
+        "applicability": "conditional"
+      },
+      "rationale": "JRC133862, tatsächliche Primär-PDF physische S.45–48, Tabelle8. Ausdrückliches Mahdverbot zwischen 1.5. und 1.10.; Nachmahd/-mulchen bleibt als Quellausnahme erhalten. G21 verlangt eine positive Mahdpflicht und passt hier nicht. G1X/G2X sowie G11/G12/G13X/G131/G132, G14X/G141/G142, G21/G22X/G221/G222/G223 und G23/G28/G29 in ihrem räumlichen und normativen Zusammenhang gelesen. Die Klasse bezieht sich ausschließlich auf das ausgewählte NSL-Element; spätere Termine und andere Stufen werden nicht ergänzt.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-he-halm2020-h1-nsl-c5-s2-mowing-ban-jrc-g221",
+      "scheme": "jrc",
+      "class_id": "jrc:G221",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "he-2014-halm-h-1-2020"
+      ],
+      "requirement_id": "req-he-halm2020-h1-nsl-c5-s2",
+      "fact_id": "fac-he-halm2020-h1-nsl-c5-s2-mowing-ban",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-he-halm2020-e8e1fa5f221c19728849"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-he-halm2020-h1-nsl-c5-s2-chosen",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "scope": "option",
+        "meaning": "prohibition",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur bei tatsächlich gewähltem NSL-Baustein; keine pauschale H.1-Verpflichtung.  Ausdrückliches Mahdverbot zwischen 1.5. und 1.10.; Nachmahd/-mulchen bleibt als Quellausnahme erhalten. G21 verlangt eine positive Mahdpflicht und passt hier nicht.",
+        "conditional": true,
+        "position": "fact",
+        "applicability": "conditional"
+      },
+      "rationale": "JRC133862, tatsächliche Primär-PDF physische S.45–48, Tabelle8. Ausdrückliches Mahdverbot zwischen 1.5. und 1.10.; Nachmahd/-mulchen bleibt als Quellausnahme erhalten. G21 verlangt eine positive Mahdpflicht und passt hier nicht. G1X/G2X sowie G11/G12/G13X/G131/G132, G14X/G141/G142, G21/G22X/G221/G222/G223 und G23/G28/G29 in ihrem räumlichen und normativen Zusammenhang gelesen. Die Klasse bezieht sich ausschließlich auf das ausgewählte NSL-Element; spätere Termine und andere Stufen werden nicht ergänzt.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-he-halm2020-h1-nsl-c6-s1-care-ban-jrc-g221",
+      "scheme": "jrc",
+      "class_id": "jrc:G221",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "he-2014-halm-h-1-2020"
+      ],
+      "requirement_id": "req-he-halm2020-h1-nsl-c6-s1",
+      "fact_id": "fac-he-halm2020-h1-nsl-c6-s1-care-ban",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-he-halm2020-b5e0f9f33e8262a97b15"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-he-halm2020-h1-nsl-c6-s1-chosen",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "scope": "option",
+        "meaning": "prohibition",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur bei tatsächlich gewähltem NSL-Baustein; keine pauschale H.1-Verpflichtung.  Der ausdrücklich genannte Mahdanteil des Pflegeverbots gilt im individuellen Schonzeitraum; nur dieser Mahdanteil trägt G221. Frühmahd-Fußnote in Stufe1/2 beachten.",
+        "conditional": true,
+        "position": "fact",
+        "applicability": "conditional"
+      },
+      "rationale": "JRC133862, tatsächliche Primär-PDF physische S.45–48, Tabelle8. Der ausdrücklich genannte Mahdanteil des Pflegeverbots gilt im individuellen Schonzeitraum; nur dieser Mahdanteil trägt G221. Frühmahd-Fußnote in Stufe1/2 beachten. G1X/G2X sowie G11/G12/G13X/G131/G132, G14X/G141/G142, G21/G22X/G221/G222/G223 und G23/G28/G29 in ihrem räumlichen und normativen Zusammenhang gelesen. Die Klasse bezieht sich ausschließlich auf das ausgewählte NSL-Element; spätere Termine und andere Stufen werden nicht ergänzt.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-he-halm2020-h1-nsl-c6-s2-care-ban-jrc-g221",
+      "scheme": "jrc",
+      "class_id": "jrc:G221",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "he-2014-halm-h-1-2020"
+      ],
+      "requirement_id": "req-he-halm2020-h1-nsl-c6-s2",
+      "fact_id": "fac-he-halm2020-h1-nsl-c6-s2-care-ban",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-he-halm2020-b68ea3faaf4f827981f6"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-he-halm2020-h1-nsl-c6-s2-chosen",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "scope": "option",
+        "meaning": "prohibition",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur bei tatsächlich gewähltem NSL-Baustein; keine pauschale H.1-Verpflichtung.  Der ausdrücklich genannte Mahdanteil des Pflegeverbots gilt im individuellen Schonzeitraum; nur dieser Mahdanteil trägt G221. Frühmahd-Fußnote in Stufe1/2 beachten.",
+        "conditional": true,
+        "position": "fact",
+        "applicability": "conditional"
+      },
+      "rationale": "JRC133862, tatsächliche Primär-PDF physische S.45–48, Tabelle8. Der ausdrücklich genannte Mahdanteil des Pflegeverbots gilt im individuellen Schonzeitraum; nur dieser Mahdanteil trägt G221. Frühmahd-Fußnote in Stufe1/2 beachten. G1X/G2X sowie G11/G12/G13X/G131/G132, G14X/G141/G142, G21/G22X/G221/G222/G223 und G23/G28/G29 in ihrem räumlichen und normativen Zusammenhang gelesen. Die Klasse bezieht sich ausschließlich auf das ausgewählte NSL-Element; spätere Termine und andere Stufen werden nicht ergänzt.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-he-halm2020-h1-nsl-c6-s3-care-ban-jrc-g221",
+      "scheme": "jrc",
+      "class_id": "jrc:G221",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "he-2014-halm-h-1-2020"
+      ],
+      "requirement_id": "req-he-halm2020-h1-nsl-c6-s3",
+      "fact_id": "fac-he-halm2020-h1-nsl-c6-s3-care-ban",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-he-halm2020-089a71e05e6a902a54b7"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-he-halm2020-h1-nsl-c6-s3-chosen",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "scope": "option",
+        "meaning": "prohibition",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur bei tatsächlich gewähltem NSL-Baustein; keine pauschale H.1-Verpflichtung.  Der ausdrücklich genannte Mahdanteil des Pflegeverbots gilt im individuellen Schonzeitraum; nur dieser Mahdanteil trägt G221. Frühmahd-Fußnote in Stufe1/2 beachten.",
+        "conditional": true,
+        "position": "fact",
+        "applicability": "conditional"
+      },
+      "rationale": "JRC133862, tatsächliche Primär-PDF physische S.45–48, Tabelle8. Der ausdrücklich genannte Mahdanteil des Pflegeverbots gilt im individuellen Schonzeitraum; nur dieser Mahdanteil trägt G221. Frühmahd-Fußnote in Stufe1/2 beachten. G1X/G2X sowie G11/G12/G13X/G131/G132, G14X/G141/G142, G21/G22X/G221/G222/G223 und G23/G28/G29 in ihrem räumlichen und normativen Zusammenhang gelesen. Die Klasse bezieht sich ausschließlich auf das ausgewählte NSL-Element; spätere Termine und andere Stufen werden nicht ergänzt.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-he-halm2020-h1-nsl-c6-s1-stocking-density-jrc-g132",
+      "scheme": "jrc",
+      "class_id": "jrc:G132",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "he-2014-halm-h-1-2020"
+      ],
+      "requirement_id": "req-he-halm2020-h1-nsl-c6-s1",
+      "fact_id": "fac-he-halm2020-h1-nsl-c6-s1-stocking-density",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-he-halm2020-6f1913a585ff1f7e53b0"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-he-halm2020-h1-nsl-c6-s1-chosen",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "stocking_requirement",
+        "scope": "option",
+        "meaning": "obligation",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur bei tatsächlich gewähltem NSL-Baustein; keine pauschale H.1-Verpflichtung.  Maximal1,5RGV/ha auf der gewählten NSL-Fläche während des festgelegten Zeitraums ist ein parzellenbezogener Höchstbesatz. Keine betriebliche Jahresdurchschnittsgrenze und kein G131-Minimum.",
+        "conditional": true,
+        "position": "fact",
+        "applicability": "conditional"
+      },
+      "rationale": "JRC133862, tatsächliche Primär-PDF physische S.45–48, Tabelle8. Maximal1,5RGV/ha auf der gewählten NSL-Fläche während des festgelegten Zeitraums ist ein parzellenbezogener Höchstbesatz. Keine betriebliche Jahresdurchschnittsgrenze und kein G131-Minimum. G1X/G2X sowie G11/G12/G13X/G131/G132, G14X/G141/G142, G21/G22X/G221/G222/G223 und G23/G28/G29 in ihrem räumlichen und normativen Zusammenhang gelesen. Die Klasse bezieht sich ausschließlich auf das ausgewählte NSL-Element; spätere Termine und andere Stufen werden nicht ergänzt.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-he-halm2020-h1-nsl-c6-s2-stocking-density-jrc-g132",
+      "scheme": "jrc",
+      "class_id": "jrc:G132",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "he-2014-halm-h-1-2020"
+      ],
+      "requirement_id": "req-he-halm2020-h1-nsl-c6-s2",
+      "fact_id": "fac-he-halm2020-h1-nsl-c6-s2-stocking-density",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-he-halm2020-d086072c48e3d79e3646"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-he-halm2020-h1-nsl-c6-s2-chosen",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "stocking_requirement",
+        "scope": "option",
+        "meaning": "obligation",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur bei tatsächlich gewähltem NSL-Baustein; keine pauschale H.1-Verpflichtung.  Maximal1,5RGV/ha auf der gewählten NSL-Fläche während des festgelegten Zeitraums ist ein parzellenbezogener Höchstbesatz. Keine betriebliche Jahresdurchschnittsgrenze und kein G131-Minimum.",
+        "conditional": true,
+        "position": "fact",
+        "applicability": "conditional"
+      },
+      "rationale": "JRC133862, tatsächliche Primär-PDF physische S.45–48, Tabelle8. Maximal1,5RGV/ha auf der gewählten NSL-Fläche während des festgelegten Zeitraums ist ein parzellenbezogener Höchstbesatz. Keine betriebliche Jahresdurchschnittsgrenze und kein G131-Minimum. G1X/G2X sowie G11/G12/G13X/G131/G132, G14X/G141/G142, G21/G22X/G221/G222/G223 und G23/G28/G29 in ihrem räumlichen und normativen Zusammenhang gelesen. Die Klasse bezieht sich ausschließlich auf das ausgewählte NSL-Element; spätere Termine und andere Stufen werden nicht ergänzt.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-he-halm2020-h1-nsl-c4-s1-graze-jrc-g11",
+      "scheme": "jrc",
+      "class_id": "jrc:G11",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "he-2014-halm-h-1-2020"
+      ],
+      "requirement_id": "req-he-halm2020-h1-nsl-c4-s1",
+      "fact_id": "fac-he-halm2020-h1-nsl-c4-s1-graze",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-he-halm2020-ac54e2a3f0ea83caacd0"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-he-halm2020-h1-nsl-c4-s1-chosen",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "scope": "option",
+        "meaning": "obligation",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur bei tatsächlich gewähltem NSL-Baustein; keine pauschale H.1-Verpflichtung.  Der gewählte Baustein verlangt eine tatsächliche Beweidungsform. Die Primärdefinition G11 umfasst Beweidungspflichten auch ohne numerisch genannten Mindestzeitraum.",
+        "conditional": true,
+        "position": "fact",
+        "applicability": "conditional"
+      },
+      "rationale": "JRC133862, tatsächliche Primär-PDF physische S.45–48, Tabelle8. Der gewählte Baustein verlangt eine tatsächliche Beweidungsform. Die Primärdefinition G11 umfasst Beweidungspflichten auch ohne numerisch genannten Mindestzeitraum. G1X/G2X sowie G11/G12/G13X/G131/G132, G14X/G141/G142, G21/G22X/G221/G222/G223 und G23/G28/G29 in ihrem räumlichen und normativen Zusammenhang gelesen. Die Klasse bezieht sich ausschließlich auf das ausgewählte NSL-Element; spätere Termine und andere Stufen werden nicht ergänzt.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-he-halm2020-h1-nsl-c4-s2-graze-jrc-g11",
+      "scheme": "jrc",
+      "class_id": "jrc:G11",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "he-2014-halm-h-1-2020"
+      ],
+      "requirement_id": "req-he-halm2020-h1-nsl-c4-s2",
+      "fact_id": "fac-he-halm2020-h1-nsl-c4-s2-graze",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-he-halm2020-5b7d627a2eb260d34186"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-he-halm2020-h1-nsl-c4-s2-chosen",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "scope": "option",
+        "meaning": "obligation",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur bei tatsächlich gewähltem NSL-Baustein; keine pauschale H.1-Verpflichtung.  Der gewählte Baustein verlangt eine tatsächliche Beweidungsform. Die Primärdefinition G11 umfasst Beweidungspflichten auch ohne numerisch genannten Mindestzeitraum.",
+        "conditional": true,
+        "position": "fact",
+        "applicability": "conditional"
+      },
+      "rationale": "JRC133862, tatsächliche Primär-PDF physische S.45–48, Tabelle8. Der gewählte Baustein verlangt eine tatsächliche Beweidungsform. Die Primärdefinition G11 umfasst Beweidungspflichten auch ohne numerisch genannten Mindestzeitraum. G1X/G2X sowie G11/G12/G13X/G131/G132, G14X/G141/G142, G21/G22X/G221/G222/G223 und G23/G28/G29 in ihrem räumlichen und normativen Zusammenhang gelesen. Die Klasse bezieht sich ausschließlich auf das ausgewählte NSL-Element; spätere Termine und andere Stufen werden nicht ergänzt.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-he-halm2020-h1-nsl-c4-s3-graze-jrc-g11",
+      "scheme": "jrc",
+      "class_id": "jrc:G11",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "he-2014-halm-h-1-2020"
+      ],
+      "requirement_id": "req-he-halm2020-h1-nsl-c4-s3",
+      "fact_id": "fac-he-halm2020-h1-nsl-c4-s3-graze",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-he-halm2020-e13fe9e12edf8698a247"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-he-halm2020-h1-nsl-c4-s3-chosen",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "scope": "option",
+        "meaning": "obligation",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur bei tatsächlich gewähltem NSL-Baustein; keine pauschale H.1-Verpflichtung.  Der gewählte Baustein verlangt eine tatsächliche Beweidungsform. Die Primärdefinition G11 umfasst Beweidungspflichten auch ohne numerisch genannten Mindestzeitraum.",
+        "conditional": true,
+        "position": "fact",
+        "applicability": "conditional"
+      },
+      "rationale": "JRC133862, tatsächliche Primär-PDF physische S.45–48, Tabelle8. Der gewählte Baustein verlangt eine tatsächliche Beweidungsform. Die Primärdefinition G11 umfasst Beweidungspflichten auch ohne numerisch genannten Mindestzeitraum. G1X/G2X sowie G11/G12/G13X/G131/G132, G14X/G141/G142, G21/G22X/G221/G222/G223 und G23/G28/G29 in ihrem räumlichen und normativen Zusammenhang gelesen. Die Klasse bezieht sich ausschließlich auf das ausgewählte NSL-Element; spätere Termine und andere Stufen werden nicht ergänzt.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-he-halm2020-h1-nsl-c5-s1-graze-jrc-g11",
+      "scheme": "jrc",
+      "class_id": "jrc:G11",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "he-2014-halm-h-1-2020"
+      ],
+      "requirement_id": "req-he-halm2020-h1-nsl-c5-s1",
+      "fact_id": "fac-he-halm2020-h1-nsl-c5-s1-graze",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-he-halm2020-0e3151745feba1f70f87"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-he-halm2020-h1-nsl-c5-s1-chosen",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "scope": "option",
+        "meaning": "obligation",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur bei tatsächlich gewähltem NSL-Baustein; keine pauschale H.1-Verpflichtung.  Der gewählte Baustein verlangt eine tatsächliche Beweidungsform. Die Primärdefinition G11 umfasst Beweidungspflichten auch ohne numerisch genannten Mindestzeitraum.",
+        "conditional": true,
+        "position": "fact",
+        "applicability": "conditional"
+      },
+      "rationale": "JRC133862, tatsächliche Primär-PDF physische S.45–48, Tabelle8. Der gewählte Baustein verlangt eine tatsächliche Beweidungsform. Die Primärdefinition G11 umfasst Beweidungspflichten auch ohne numerisch genannten Mindestzeitraum. G1X/G2X sowie G11/G12/G13X/G131/G132, G14X/G141/G142, G21/G22X/G221/G222/G223 und G23/G28/G29 in ihrem räumlichen und normativen Zusammenhang gelesen. Die Klasse bezieht sich ausschließlich auf das ausgewählte NSL-Element; spätere Termine und andere Stufen werden nicht ergänzt.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-he-halm2020-h1-nsl-c5-s2-graze-jrc-g11",
+      "scheme": "jrc",
+      "class_id": "jrc:G11",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "he-2014-halm-h-1-2020"
+      ],
+      "requirement_id": "req-he-halm2020-h1-nsl-c5-s2",
+      "fact_id": "fac-he-halm2020-h1-nsl-c5-s2-graze",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-he-halm2020-4071721bf939531f53f3"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-he-halm2020-h1-nsl-c5-s2-chosen",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "scope": "option",
+        "meaning": "obligation",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur bei tatsächlich gewähltem NSL-Baustein; keine pauschale H.1-Verpflichtung.  Der gewählte Baustein verlangt eine tatsächliche Beweidungsform. Die Primärdefinition G11 umfasst Beweidungspflichten auch ohne numerisch genannten Mindestzeitraum.",
+        "conditional": true,
+        "position": "fact",
+        "applicability": "conditional"
+      },
+      "rationale": "JRC133862, tatsächliche Primär-PDF physische S.45–48, Tabelle8. Der gewählte Baustein verlangt eine tatsächliche Beweidungsform. Die Primärdefinition G11 umfasst Beweidungspflichten auch ohne numerisch genannten Mindestzeitraum. G1X/G2X sowie G11/G12/G13X/G131/G132, G14X/G141/G142, G21/G22X/G221/G222/G223 und G23/G28/G29 in ihrem räumlichen und normativen Zusammenhang gelesen. Die Klasse bezieht sich ausschließlich auf das ausgewählte NSL-Element; spätere Termine und andere Stufen werden nicht ergänzt.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-he-halm2020-h1-nsl-c5-s3-graze-jrc-g11",
+      "scheme": "jrc",
+      "class_id": "jrc:G11",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "he-2014-halm-h-1-2020"
+      ],
+      "requirement_id": "req-he-halm2020-h1-nsl-c5-s3",
+      "fact_id": "fac-he-halm2020-h1-nsl-c5-s3-graze",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-he-halm2020-331f8c473be78be9b919"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-he-halm2020-h1-nsl-c5-s3-chosen",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "scope": "option",
+        "meaning": "obligation",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur bei tatsächlich gewähltem NSL-Baustein; keine pauschale H.1-Verpflichtung.  Der gewählte Baustein verlangt eine tatsächliche Beweidungsform. Die Primärdefinition G11 umfasst Beweidungspflichten auch ohne numerisch genannten Mindestzeitraum.",
+        "conditional": true,
+        "position": "fact",
+        "applicability": "conditional"
+      },
+      "rationale": "JRC133862, tatsächliche Primär-PDF physische S.45–48, Tabelle8. Der gewählte Baustein verlangt eine tatsächliche Beweidungsform. Die Primärdefinition G11 umfasst Beweidungspflichten auch ohne numerisch genannten Mindestzeitraum. G1X/G2X sowie G11/G12/G13X/G131/G132, G14X/G141/G142, G21/G22X/G221/G222/G223 und G23/G28/G29 in ihrem räumlichen und normativen Zusammenhang gelesen. Die Klasse bezieht sich ausschließlich auf das ausgewählte NSL-Element; spätere Termine und andere Stufen werden nicht ergänzt.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-he-halm2020-h1-nsl-c4-s2-graze-jrc-g141",
+      "scheme": "jrc",
+      "class_id": "jrc:G141",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "he-2014-halm-h-1-2020"
+      ],
+      "requirement_id": "req-he-halm2020-h1-nsl-c4-s2",
+      "fact_id": "fac-he-halm2020-h1-nsl-c4-s2-graze",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-he-halm2020-5b7d627a2eb260d34186"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-he-halm2020-h1-nsl-c4-s2-chosen",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "scope": "option",
+        "meaning": "obligation",
+        "evidence_kind": "verified_synonym",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur bei tatsächlich gewähltem NSL-Baustein; keine pauschale H.1-Verpflichtung.  Hütebeweidung beziehungsweise Multi-Spezies-Hütebeweidung ist als gewählte Pflicht ausdrücklich benannt; G141 verlangt einen Hirten beim Bewegen der Herde.",
+        "conditional": true,
+        "position": "fact",
+        "applicability": "conditional"
+      },
+      "rationale": "JRC133862, tatsächliche Primär-PDF physische S.45–48, Tabelle8. Hütebeweidung beziehungsweise Multi-Spezies-Hütebeweidung ist als gewählte Pflicht ausdrücklich benannt; G141 verlangt einen Hirten beim Bewegen der Herde. G1X/G2X sowie G11/G12/G13X/G131/G132, G14X/G141/G142, G21/G22X/G221/G222/G223 und G23/G28/G29 in ihrem räumlichen und normativen Zusammenhang gelesen. Die Klasse bezieht sich ausschließlich auf das ausgewählte NSL-Element; spätere Termine und andere Stufen werden nicht ergänzt.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-he-halm2020-h1-nsl-c4-s3-graze-jrc-g141",
+      "scheme": "jrc",
+      "class_id": "jrc:G141",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "he-2014-halm-h-1-2020"
+      ],
+      "requirement_id": "req-he-halm2020-h1-nsl-c4-s3",
+      "fact_id": "fac-he-halm2020-h1-nsl-c4-s3-graze",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-he-halm2020-e13fe9e12edf8698a247"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-he-halm2020-h1-nsl-c4-s3-chosen",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "scope": "option",
+        "meaning": "obligation",
+        "evidence_kind": "verified_synonym",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur bei tatsächlich gewähltem NSL-Baustein; keine pauschale H.1-Verpflichtung.  Hütebeweidung beziehungsweise Multi-Spezies-Hütebeweidung ist als gewählte Pflicht ausdrücklich benannt; G141 verlangt einen Hirten beim Bewegen der Herde.",
+        "conditional": true,
+        "position": "fact",
+        "applicability": "conditional"
+      },
+      "rationale": "JRC133862, tatsächliche Primär-PDF physische S.45–48, Tabelle8. Hütebeweidung beziehungsweise Multi-Spezies-Hütebeweidung ist als gewählte Pflicht ausdrücklich benannt; G141 verlangt einen Hirten beim Bewegen der Herde. G1X/G2X sowie G11/G12/G13X/G131/G132, G14X/G141/G142, G21/G22X/G221/G222/G223 und G23/G28/G29 in ihrem räumlichen und normativen Zusammenhang gelesen. Die Klasse bezieht sich ausschließlich auf das ausgewählte NSL-Element; spätere Termine und andere Stufen werden nicht ergänzt.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-he-halm2020-h1-nsl-c5-s3-mowing-ban-jrc-g223",
+      "scheme": "jrc",
+      "class_id": "jrc:G223",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "he-2014-halm-h-1-2020"
+      ],
+      "requirement_id": "req-he-halm2020-h1-nsl-c5-s3",
+      "fact_id": "fac-he-halm2020-h1-nsl-c5-s3-mowing-ban",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-he-halm2020-6a020ac1dfc31e28ad6d"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-he-halm2020-h1-nsl-c5-s3-chosen",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "scope": "option",
+        "meaning": "prohibition",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur bei tatsächlich gewähltem NSL-Baustein; keine pauschale H.1-Verpflichtung.  Hier fehlt anders als in den Nachbarzellen ein gedruckter Mahdzeitraum. Die Einschränkung erlaubt nur Nachmahd/-mulchen und ist damit eine sonstige Mahdbeschränkung; keine erfundene G221-Terminspanne.",
+        "conditional": true,
+        "position": "fact",
+        "applicability": "conditional"
+      },
+      "rationale": "JRC133862, tatsächliche Primär-PDF physische S.45–48, Tabelle8. Hier fehlt anders als in den Nachbarzellen ein gedruckter Mahdzeitraum. Die Einschränkung erlaubt nur Nachmahd/-mulchen und ist damit eine sonstige Mahdbeschränkung; keine erfundene G221-Terminspanne. G1X/G2X sowie G11/G12/G13X/G131/G132, G14X/G141/G142, G21/G22X/G221/G222/G223 und G23/G28/G29 in ihrem räumlichen und normativen Zusammenhang gelesen. Die Klasse bezieht sich ausschließlich auf das ausgewählte NSL-Element; spätere Termine und andere Stufen werden nicht ergänzt.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-he-halm2020-h1-nsl-c3-s1-leave-first-jrc-g223",
+      "scheme": "jrc",
+      "class_id": "jrc:G223",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "he-2014-halm-h-1-2020"
+      ],
+      "requirement_id": "req-he-halm2020-h1-nsl-c3-s1",
+      "fact_id": "fac-he-halm2020-h1-nsl-c3-s1-leave-first",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-he-halm2020-2a2dee0ddb29fefa3715"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-he-halm2020-h1-nsl-c3-s1-chosen",
+          "branch": "then",
+          "negated": false,
+          "alternative": true
+        }
+      ],
+      "context": {
+        "role": "management",
+        "scope": "branch",
+        "meaning": "obligation",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Nur bei tatsächlich gewähltem NSL-Baustein; keine pauschale H.1-Verpflichtung. Spalte3/Stufe1 Alternativea: bei erster Nutzung stehenlassen; nicht die alternative Frühmahdfläche. G223 nennt ausdrücklich einen ungemähten Anteil oder Streifen auf Grünland. Das Stehenlassen bei erster Nutzung betrifft5–25%des bewirtschafteten Schlages; G23 setzt dagegen die gesamte Grünlandparzelle voraus.",
+        "conditional": true,
+        "position": "alternative",
+        "applicability": "conditional"
+      },
+      "rationale": "JRC133862, tatsächliche Primär-PDF physische S.45–48, Tabelle8. G223 nennt ausdrücklich einen ungemähten Anteil oder Streifen auf Grünland. Das Stehenlassen bei erster Nutzung betrifft5–25%des bewirtschafteten Schlages; G23 setzt dagegen die gesamte Grünlandparzelle voraus. G1X/G2X sowie G11/G12/G13X/G131/G132, G14X/G141/G142, G21/G22X/G221/G222/G223 und G23/G28/G29 in ihrem räumlichen und normativen Zusammenhang gelesen. Die Klasse bezieht sich ausschließlich auf das ausgewählte NSL-Element; spätere Termine und andere Stufen werden nicht ergänzt.",
+      "taxonomy_version": "JRC133862 (2024)"
     }
   ],
   "reviewed_fact_bundles": [

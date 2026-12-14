@@ -2776,9 +2776,14 @@
     {
       "document_id": "doc-supp-he-halm-2020",
       "source_status": "available_original",
-      "review_status": "unreviewed",
-      "pdf_reviewed_ranges": [],
-      "note": "Quelle im bereitgestellten Archiv verfügbar und unverändert registriert. Geprüft sind Dateiidentität, vollständiger Anfang und dokumentierte Grenzen; keine vollständige fachliche Inhalts- oder Klassifikationsprüfung dieser Quelle."
+      "review_status": "pdf_text_and_layout",
+      "pdf_reviewed_ranges": [
+        [
+          1,
+          66
+        ]
+      ],
+      "note": "Alle66physischen Seiten textlich gelesen; Identität, Anfang/Ende, Tabellen und maßgebliche Layoutgrenzen am unveränderten Original geprüft. Eigene getrennte Quelle→Daten-/Daten→Quelle-Gegenprüfung. JRC/CAPRI nur gezielte primärdefinitionsgebundene Vorschläge; proposed/human:not_reviewed. Externe Normen, individuelle Bescheide/Kulissen und dokumentierte Quellenspannungen bleiben offen. Keine vollständige Klassifizierung sämtlicher Fakten behauptet. Bericht HE_HALM_2020_ERFASSUNG_2026-12-14."
     },
     {
       "document_id": "doc-supp-mv-acker-dauergruenland-2023",
@@ -6498,6 +6503,63 @@
       "secured": "Die konkrete frühere bzw. geltende Ackernutzung oder Dauergrünlandkategorie ist in der BB-Originalquelle belegt und getrennt als Fakt sowie anhand des gelesenen CAPRI-REGIO-Originals vorgeschlagen.",
       "dependency": "Tatsächlich lesbare originale JRC-CSP-v3-Codequelle im registrierten GAMS-Format vom 23.09.2025 mit ARAB-/GRAS-Definition und Fassungsnachweis.",
       "resolution": "Originaldatei beschaffen und Code, Definition, zeitlichen Bezug und Kontext erneut vergleichen; erst anschließend belegte Vorschläge ergänzen. Keine Ableitung allein aus gleichlautenden CAPRI-Codes."
+    },
+    {
+      "id": "open-he-halm2020-organic-edition",
+      "status": "edition_scope_open",
+      "scheme": "jrc",
+      "measure_ids": [
+        "he-2014-halm-b-1-2020"
+      ],
+      "requirement_ids": [
+        "req-he-halm2020-b1-whole-holding"
+      ],
+      "source_refs": [
+        "ann-he-halm2020-47b2549f7fe53012cdfd"
+      ],
+      "reason": "HALM2020 nennt VO834/2007; die JRC2024-Definition O1X nennt VO2018/848.",
+      "secured": "Historische Ökobewirtschaftung, Umstellung und Beibehaltung samt Kontroll- und Nachweispflichten sind quellengebunden erfasst.",
+      "dependency": "Eine Gleichheit sämtlicher fachlicher oder rechtlicher Einzelpflichten zwischen den Ökorechtsfassungen ist nicht belegt.",
+      "resolution": "Nur qualifizierte semantische O11-/012-Vorschläge; keine Übertragung neuerer Pflichten oder automatische rechtliche Gleichsetzung."
+    },
+    {
+      "id": "open-he-halm2020-h2-individual-management",
+      "status": "case_dependent",
+      "scheme": "jrc",
+      "measure_ids": [
+        "he-2014-halm-h-2-2020"
+      ],
+      "requirement_ids": [
+        "req-he-halm2020-h2-individual-management"
+      ],
+      "source_refs": [
+        "ann-he-halm2020-479c336801fd6977c64b"
+      ],
+      "reason": "Konkrete Pflege-/Bewirtschaftungsleistungen hängen vom individuellen naturschutzfachlichen Vorhaben und Bescheid ab.",
+      "secured": "Förderrahmen, Gebiets-/Artenkontext, Kalkulation und äußerer Höchstbetrag sind erfasst.",
+      "dependency": "Konkreter H.2-Bescheid, Managementplan und maßnahmenindividuelle Leistungsbeschreibung.",
+      "resolution": "Keine vollständige operative Praktikenklassifizierung aus den Arten-/Biotoplisten; konkrete Pflichten erst am jeweiligen Bescheid ergänzen."
+    },
+    {
+      "id": "open-he-halm2020-orchard-land-use",
+      "status": "mapping_open",
+      "scheme": "capri",
+      "measure_ids": [
+        "he-2014-halm-e-2-1-2020",
+        "he-2014-halm-e-2-2-2020"
+      ],
+      "requirement_ids": [
+        "req-he-halm2020-e21-subject",
+        "req-he-halm2020-e22-subject"
+      ],
+      "source_refs": [
+        "ann-he-halm2020-5ea72c1d8d44205472b5",
+        "ann-he-halm2020-b2e6bc96e2cc262a992e"
+      ],
+      "reason": "Fördergegenstand sind extensiv genutzte Hochstamm-Obstbäume; eine einheitliche Flächennutzungsklasse aller geförderten Bestände ist daraus nicht ableitbar.",
+      "secured": "Baumbezug und Leistungs-/Zahlungsphasen bleiben getrennt; JRC-L41 ist als qualifizierter Vorschlag dokumentiert.",
+      "dependency": "Tatsächliche Flächennutzung und die maßgebliche historische Nutzungscodeeinordnung des konkreten Bestands.",
+      "resolution": "Keine pauschale CAPRI-PERM- oder GRAS-Zuweisung aus der Baumförderung."
     }
   ],
   "coverage_limits": [
@@ -6529,6 +6591,7 @@
     "FP520: die 0,1-ha-Mindestgröße bleibt am Wortlaut Größe der beantragten Ackerflächen; eine Mindestgröße jeder Einzelparzelle wird nicht behauptet. Saatgutnachweis des überwiegenden Leguminosenanteils ohne unbelegte Gewichts-/Kornzahleinteilung. Detailfragen zu Kulturarten, Förderung und Ausnahmen bleiben quellen- bzw. behördengebunden.",
     "FP520: Tabellenkombinationen gelten für dieselbe beantragte Fläche; Nein bedeutet keine allgemeine Unvereinbarkeit zweier Programme innerhalb desselben Betriebs. Historische Fassung und Laufzeit sind dokumentiert, eine aktuelle offene Antragsrunde wird nicht behauptet.",
     "BB Klima/Wasser 24.01.2023: D/E-Begünstigtenwiderspruch, B-Stützschwellen-/Winterstau-Spannung, fehlende historische Kombinationstabelle/Kulissen und externe Einzelfallunterlagen bleiben offen. Zusammengefasste Bewertungsstufen des Anhangs ergeben keine vollständige Sanktionsautomatik. Klassifikationen bleiben vorgeschlagen, menschlich ungeprüft.",
-    "BB F/G/H, Ersterfassung 13.12.2026: sources/xlsx/doc-supp-bb-kombinationen-2026.xlsx (96.510 Bytes; SHA-256 408ca4f80fe629e9c8a0bd8867e4adfe05df8cce427444a588f387a6727fbdda) fehlt im Export und wurde gezielt angefordert. Die amtliche URL lieferte eine abweichende November-2026-Fassung, die nicht als Ersatz verwendet wurde. Nur unmittelbar belegte PDF-Kombinationen wurden ergänzt; vorhandene XLSX-Relationen bleiben unverändert und werden für F/G/H nicht als unabhängig verifiziert ausgegeben. Quellenkonflikte, externe Listen, Anerkennungen, Bescheide und begrenzte Formalisierung sind im Erfassungsbericht ausgewiesen."
+    "BB F/G/H, Ersterfassung 13.12.2026: sources/xlsx/doc-supp-bb-kombinationen-2026.xlsx (96.510 Bytes; SHA-256 408ca4f80fe629e9c8a0bd8867e4adfe05df8cce427444a588f387a6727fbdda) fehlt im Export und wurde gezielt angefordert. Die amtliche URL lieferte eine abweichende November-2026-Fassung, die nicht als Ersatz verwendet wurde. Nur unmittelbar belegte PDF-Kombinationen wurden ergänzt; vorhandene XLSX-Relationen bleiben unverändert und werden für F/G/H nicht als unabhängig verifiziert ausgegeben. Quellenkonflikte, externe Listen, Anerkennungen, Bescheide und begrenzte Formalisierung sind im Erfassungsbericht ausgewiesen.",
+    "HE HALM02.11.2020: vollständige66-Seiten-Ersterfassung mit eigener Gegenprüfung, keine unabhängige menschliche Abnahme. JRC/CAPRI bleiben gezielte vorgeschlagene Zuordnungen. Historischer Ökorahmen, individuelleH.2-/NSL-Leistungen, Kulissen, Bescheide und widersprüchliche RichtungenC.3.4/C.3.5 inAnlage3 begrenzen eine automatische Auslegung; konkrete Abhängigkeiten sieheHE_HALM_2020_ERFASSUNG_2026-12-14."
   ]
 }
