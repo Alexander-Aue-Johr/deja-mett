@@ -2,12 +2,24 @@
 
 Diese Datei wird aus Git erzeugt. Jeder Eintrag entspricht genau einem Commit; Betreff, Beschreibung und direkte Tags werden unverändert übernommen.
 
-Stand: `c4b2ee88323ba2ec9d08cba0f6bb59355bcd74ea` · 121 Commits · 165 direkte Tags.
+Stand: `311a7ee97fac959820f0b8cfb37543638278afbb` · 123 Commits · 167 direkte Tags.
 
 App-Tags versionieren Funktionen; `data/<land>/…` versioniert die jeweilige Datenreihe. Die Nummern beschreiben Bearbeitungsstände, keine Vollständigkeit. Commits ohne Tag gehören ebenfalls zur Historie.
 
 Aktualisieren: `python -B -m tools.update_changelog`
 Prüfen: `python -B -m tools.update_changelog --check`
+
+## 123. fix(data-bb): qualify organic obligations and combinations
+
+`311a7ee` · 2026-12-14T09:30:42+01:00
+
+Tags: `data/bb/0.7.1`, `data/be/0.3.1`
+
+## 122. docs(changelog): record organic and genetic resource releases
+
+`2438439` · 2026-12-13T17:58:10+01:00
+
+Tags: kein direkter Tag
 
 ## 121. feat(data-bb): add organic farming and genetic resource measures
 

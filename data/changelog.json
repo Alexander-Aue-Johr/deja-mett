@@ -240,11 +240,38 @@
     }
   ],
   "git_history": {
-    "head": "c4b2ee88323ba2ec9d08cba0f6bb59355bcd74ea",
-    "commit_count": 121,
-    "tag_count": 165
+    "head": "311a7ee97fac959820f0b8cfb37543638278afbb",
+    "commit_count": 123,
+    "tag_count": 167
   },
   "commits": [
+    {
+      "hash": "311a7ee97fac959820f0b8cfb37543638278afbb",
+      "sequence": 123,
+      "parents": [
+        "243843999da31de632abd078712602f28c3eb1ab"
+      ],
+      "authored_at": "2026-12-14T09:30:42+01:00",
+      "committed_at": "2026-12-14T09:30:42+01:00",
+      "subject": "fix(data-bb): qualify organic obligations and combinations",
+      "body": "",
+      "tags": [
+        "data/bb/0.7.1",
+        "data/be/0.3.1"
+      ]
+    },
+    {
+      "hash": "243843999da31de632abd078712602f28c3eb1ab",
+      "sequence": 122,
+      "parents": [
+        "c4b2ee88323ba2ec9d08cba0f6bb59355bcd74ea"
+      ],
+      "authored_at": "2026-12-13T17:58:10+01:00",
+      "committed_at": "2026-12-13T17:58:10+01:00",
+      "subject": "docs(changelog): record organic and genetic resource releases",
+      "body": "",
+      "tags": []
+    },
     {
       "hash": "c4b2ee88323ba2ec9d08cba0f6bb59355bcd74ea",
       "sequence": 121,
