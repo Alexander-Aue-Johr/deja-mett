@@ -265246,6 +265246,951 @@
       },
       "rationale": "JRC133862, tatsächliche Primär-PDF physische S.45–48, Tabelle8. G223 nennt ausdrücklich einen ungemähten Anteil oder Streifen auf Grünland. Das Stehenlassen bei erster Nutzung betrifft5–25%des bewirtschafteten Schlages; G23 setzt dagegen die gesamte Grünlandparzelle voraus. G1X/G2X sowie G11/G12/G13X/G131/G132, G14X/G141/G142, G21/G22X/G221/G222/G223 und G23/G28/G29 in ihrem räumlichen und normativen Zusammenhang gelesen. Die Klasse bezieht sich ausschließlich auf das ausgewählte NSL-Element; spätere Termine und andere Stufen werden nicht ergänzt.",
       "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-mvbw-gws2023-jrc-w11",
+      "scheme": "jrc",
+      "class_id": "jrc:W11",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "mv-2023-fp521-gewaesserschutzstreifen-2023"
+      ],
+      "requirement_id": "req-mvbw-gws2023-6-5",
+      "fact_id": "fact-mvbw-gws2023-pesticide-ban",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-mvbw-gws2023-fact-pesticide-ban-p6",
+        "a-mvbw-gws2023-req-6-3-p5"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "scope": "plot",
+        "meaning": "prohibition",
+        "evidence_kind": "verified_synonym",
+        "mapping_status": "exact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "JRC133862, physische Seite 53: W11 bezeichnet ein Pflanzenschutzmittelverbot innerhalb eines Abstands zu Gewässern. Die Oberklassen W1X und WX betreffen Wassermanagement; P21X klammert Gewässerstreifen ausdrücklich aus. MV Nr. 6.5 verbietet die Anwendung von Pflanzenschutzmitteln auf den nach Nr. 6.3 entlang offener Fließ- oder Standgewässer angelegten Streifen.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-mvbw-gws2023-jrc-w12x",
+      "scheme": "jrc",
+      "class_id": "jrc:W12X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "mv-2023-fp521-gewaesserschutzstreifen-2023"
+      ],
+      "requirement_id": "req-mvbw-gws2023-6-5",
+      "fact_id": "fact-mvbw-gws2023-fertiliser-ban",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-mvbw-gws2023-fact-fertiliser-ban-p6",
+        "a-mvbw-gws2023-req-6-3-p5",
+        "a-mvbw-gws2023-req-6-7-p6"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "scope": "plot",
+        "meaning": "prohibition",
+        "evidence_kind": "verified_synonym",
+        "mapping_status": "qualified",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Zuordnung zur Oberklasse für das Anwendungsverbot. W121 wäre zu weit, weil die Definition auch Dungeintrag durch Weidetiere ausschließt; ein Tierverbot nach W127 ist nicht belegt. Kein pauschales Verbot jedes Nährstoffeintrags."
+      },
+      "rationale": "JRC133862, physische Seite 54: W12X erfasst das Verbot der Anwendung von Düngemitteln entlang Gewässern. W1X und die Unterklassen W121 bis W127 wurden geprüft. MV Nr. 6.5 verbietet die Anwendung aller Düngemittel, lässt nach Nr. 6.7 b jedoch Beweidung zu.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-mvbw-gws2023-jrc-w131-mowing",
+      "scheme": "jrc",
+      "class_id": "jrc:W131",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "mv-2023-fp521-gewaesserschutzstreifen-2023"
+      ],
+      "requirement_id": "req-mvbw-gws2023-6-7",
+      "fact_id": "fact-mvbw-gws2023-mowing-use-permission",
+      "facet_fact_ids": [
+        "fact-mvbw-gws2023-mowing-use-after-august"
+      ],
+      "status": "proposed",
+      "source_refs": [
+        "a-mvbw-gws2023-fact-mowing-use-permission-p6",
+        "a-mvbw-gws2023-req-6-3-p5"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-mvbw-gws2023-mowing-use-timing",
+          "branch": "condition",
+          "negated": false,
+          "alternative": true
+        }
+      ],
+      "context": {
+        "role": "management",
+        "scope": "plot",
+        "meaning": "permission",
+        "evidence_kind": "verified_synonym",
+        "mapping_status": "qualified",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Ausdrückliche Nutzungserlaubnis mit Terminbedingung. Nr. 6.7 a begründet weder eine allgemeine Mahdpflicht noch eine Pflicht zur Abfuhr des Mähguts. Die Bedingung betrifft die tatsächlich gewählte Mahdnutzung.",
+        "applicability": "conditional"
+      },
+      "rationale": "JRC133862, physische Seiten 54–55: W131 unter W13X erfasst Mahdbeschränkungen entlang Gewässern. G21 und G22 auf physischen Seiten 46–47 verweisen Gewässerstreifen auf die Wasserklassen. MV Nr. 6.7 a erlaubt Mahdnutzung erst nach dem 31. August.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-mvbw-gws2023-jrc-w131-grazing",
+      "scheme": "jrc",
+      "class_id": "jrc:W131",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "mv-2023-fp521-gewaesserschutzstreifen-2023"
+      ],
+      "requirement_id": "req-mvbw-gws2023-6-7",
+      "fact_id": "fact-mvbw-gws2023-grazing-permission",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-mvbw-gws2023-fact-grazing-permission-p6",
+        "a-mvbw-gws2023-req-6-3-p5"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-mvbw-gws2023-grazing-conditions",
+          "branch": "condition",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "scope": "plot",
+        "meaning": "permission",
+        "evidence_kind": "verified_synonym",
+        "mapping_status": "qualified",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Qualitativ bedingte Beweidungserlaubnis ohne genannte Besatzobergrenze, Tierverbot oder Beweidungspflicht.",
+        "applicability": "conditional"
+      },
+      "rationale": "JRC133862, physische Seiten 54–55: W131 erfasst Beweidungsbeschränkungen auf Gewässerstreifen. MV Nr. 6.7 b erlaubt Beweidung bei erhaltener Bodenbedeckung und ohne Übernutzung. W127 (Tierverbot) und G11 (Beweidungspflicht) treffen den belegten Inhalt nicht.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-mvbw-gws2023-jrc-w133",
+      "scheme": "jrc",
+      "class_id": "jrc:W133",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "mv-2023-fp521-gewaesserschutzstreifen-2023"
+      ],
+      "requirement_id": "req-mvbw-gws2023-6-8",
+      "fact_id": "fact-mvbw-gws2023-fallback-mow",
+      "facet_fact_ids": [
+        "fact-mvbw-gws2023-fallback-interval",
+        "fact-mvbw-gws2023-fallback-deadline"
+      ],
+      "status": "proposed",
+      "source_refs": [
+        "a-mvbw-gws2023-fact-fallback-mow-p6",
+        "a-mvbw-gws2023-req-6-3-p5"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-mvbw-gws2023-fallback-maintenance",
+          "branch": "then",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "management",
+        "scope": "plot",
+        "meaning": "obligation",
+        "evidence_kind": "verified_synonym",
+        "mapping_status": "exact",
+        "conditional": true,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "applicability": "conditional"
+      },
+      "rationale": "JRC133862, physische Seite 55: W133 erfasst Mahdverpflichtungen entlang Gewässern, abgegrenzt von W131 (Beschränkungen) und G21 (allgemeine Mahdpflicht). MV Nr. 6.8 begründet bei Ausbleiben der Nutzungen nach Nr. 6.7 eine Mahdpflicht spätestens alle zwei Jahre.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-mvbw-gws2023-jrc-w134-establishment",
+      "scheme": "jrc",
+      "class_id": "jrc:W134",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "mv-2023-fp521-gewaesserschutzstreifen-2023"
+      ],
+      "requirement_id": "req-mvbw-gws2023-6-2",
+      "fact_id": "fact-mvbw-gws2023-establish-strip",
+      "facet_fact_ids": [
+        "fact-mvbw-gws2023-establishment-deadline"
+      ],
+      "status": "proposed",
+      "source_refs": [
+        "a-mvbw-gws2023-fact-establish-strip-p5",
+        "a-mvbw-gws2023-req-6-3-p5"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "scope": "plot",
+        "meaning": "obligation",
+        "evidence_kind": "verified_synonym",
+        "mapping_status": "qualified",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Breite W134-Zuordnung für die konkrete Ansaatpflicht. L125 auf physischer Seite 35 verlangt ausdrücklich nichtproduktive Streifen. MV Nr. 6.7 erlaubt Aufwuchsnutzung; eine Zuordnung zu L125 ist deshalb nicht gesichert."
+      },
+      "rationale": "JRC133862, physische Seite 55: W134 erfasst andere verpflichtende Handlungen entlang Gewässern. Die Ansaatpflicht nach MV Nr. 6.2 in Verbindung mit Nr. 6.3 ist eine solche Handlung; die benachbarten Klassen W133 (Mahd) und W131 (Beschränkungen) bilden diese Ansaatpflicht nicht ab.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-mvbw-gws2023-jrc-w134-cover",
+      "scheme": "jrc",
+      "class_id": "jrc:W134",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "mv-2023-fp521-gewaesserschutzstreifen-2023"
+      ],
+      "requirement_id": "req-mvbw-gws2023-6-4",
+      "fact_id": "fact-mvbw-gws2023-retain-cover",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-mvbw-gws2023-fact-retain-cover-p6",
+        "a-mvbw-gws2023-req-6-3-p5"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "scope": "plot",
+        "meaning": "obligation",
+        "evidence_kind": "verified_synonym",
+        "mapping_status": "qualified",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "Erhalt der Vegetationsdecke entlang Gewässern. Weder eine Dauergrünlandumwandlung noch Nichtproduktivität im Sinne von L126 auf physischer Seite 36 wird daraus abgeleitet."
+      },
+      "rationale": "JRC133862, physische Seite 55: W134 erfasst sonstige verpflichtende Handlungen entlang Gewässern. MV Nr. 6.4 verlangt den Bewuchserhalt und eine geschlossene Vegetationsdecke während des gesamten Verpflichtungszeitraums.",
+      "taxonomy_version": "JRC133862 (2024)"
+    },
+    {
+      "id": "cla-mvbw-gws2023-capri-arab",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "mv-2023-fp521-gewaesserschutzstreifen-2023"
+      ],
+      "requirement_id": "req-mvbw-gws2023-4-1",
+      "fact_id": "fact-mvbw-gws2023-arable-use",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-mvbw-gws2023-fact-arable-use-p4"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-mvbw-gws2023-area-prerequisites",
+          "branch": "body",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "eligible_land_use",
+        "scope": "land_use",
+        "meaning": "condition",
+        "evidence_kind": "verified_synonym",
+        "mapping_status": "exact",
+        "conditional": false,
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      },
+      "rationale": "CAPRI-Primärsnapshot annex_code_lists.html.txt, Tabelle 1: Die REGIO-Zeile ARAB bezeichnet Arable land. Die benachbarten Einträge GRAS (Permanent grassland), PERM (Permanent crops) und GREF (Green fodder on arable land) wurden geprüft. MV Nr. 4.1 d verlangt Ackerlandnutzung. Der technische Eintrag activity_group:ARAB ist kein Synonym dieser REGIO-Zeile; Futter- und Weideaktivitäten sowie FALL und SETA in Tabelle 4 haben andere Bedeutungen.",
+      "taxonomy_version": "CAPRI Online Manual, Annex Code lists, last modified2022-11-07"
+    },
+    {
+      "id": "cla-mvbw-erosion2023-capri-arable",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "mv-2023-fp532-erosionsschutzflaechen-2023",
+        "mv-2023-fp533-strip-till-2023",
+        "mv-2023-fp533-direktsaat-2023"
+      ],
+      "requirement_id": "req-mvbw-erosion2023-arable-land",
+      "fact_id": "fac-mvbw-erosion2023-eligible-arable-land",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-mvbw-erosion2023-minimum-parcel-p3",
+        "ann-mvbw-erosion2023-arable-land-p4"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "condition",
+        "scope": "measure",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "CAPRI Annex Tabelle 1 definiert ARAB als Arable land; Nr. 4.1 c verlangt ausdrücklich Ackerland. Beschränkung auf förderfähige Parzellen in M-V bleibt erhalten. Der dauerhafte Bewuchs einer 6.2-Fläche macht sie in dieser Richtlinie nicht zu CAPRI-Dauergrünland."
+      },
+      "rationale": "CAPRI Annex Tabelle 1 definiert ARAB als Arable land; Nr. 4.1 c verlangt ausdrücklich Ackerland. Beschränkung auf förderfähige Parzellen in M-V bleibt erhalten. Der dauerhafte Bewuchs einer 6.2-Fläche macht sie in dieser Richtlinie nicht zu CAPRI-Dauergrünland."
+    },
+    {
+      "id": "cla-mvbw-erosion2023-erosion-vegetative-cover",
+      "scheme": "jrc",
+      "class_id": "jrc:S2X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "mv-2023-fp532-erosionsschutzflaechen-2023"
+      ],
+      "requirement_id": "req-mvbw-erosion2023-retain-cover",
+      "fact_id": "fac-mvbw-erosion2023-retain-erosion-cover",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-mvbw-erosion2023-retain-cover-p6"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "measure",
+        "evidence_kind": "verified_synonym",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "JRC S2X umfasst Bodenbedeckung mit Vegetation. 6.2.3 verlangt Erhaltung des Bewuchses während der gesamten Verpflichtung. Die Klasse bleibt bewusst allgemein: kein Zwischenfruchtzeitraum zwischen zwei Hauptkulturen, keine Dauerkultur und keine verpflichtende Feldrand-/Gewässerstreifenform belegt."
+      },
+      "rationale": "JRC S2X umfasst Bodenbedeckung mit Vegetation. 6.2.3 verlangt Erhaltung des Bewuchses während der gesamten Verpflichtung. Die Klasse bleibt bewusst allgemein: kein Zwischenfruchtzeitraum zwischen zwei Hauptkulturen, keine Dauerkultur und keine verpflichtende Feldrand-/Gewässerstreifenform belegt."
+    },
+    {
+      "id": "cla-mvbw-erosion2023-area-pesticide-ban",
+      "scheme": "jrc",
+      "class_id": "jrc:P21X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "mv-2023-fp532-erosionsschutzflaechen-2023"
+      ],
+      "requirement_id": "req-mvbw-erosion2023-input-prohibitions",
+      "fact_id": "fac-mvbw-erosion2023-pesticide-ban",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-mvbw-erosion2023-input-prohibitions-p6"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "measure",
+        "evidence_kind": "verified_synonym",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "JRC P21X erfasst das Verbot von Pflanzenschutzmitteln auf der gesamten Verpflichtungsfläche über den Verpflichtungszeitraum. 6.2.6 belegt dieses Verbot für Erosionsschutzflächen; keine Übertragung auf die 6.3-Verfahren. Weder gewässerbezogene Begrenzung noch bloßer Saisonzeitraum sind hier genannt."
+      },
+      "rationale": "JRC P21X erfasst das Verbot von Pflanzenschutzmitteln auf der gesamten Verpflichtungsfläche über den Verpflichtungszeitraum. 6.2.6 belegt dieses Verbot für Erosionsschutzflächen; keine Übertragung auf die 6.3-Verfahren. Weder gewässerbezogene Begrenzung noch bloßer Saisonzeitraum sind hier genannt."
+    },
+    {
+      "id": "cla-mvbw-erosion2023-area-nitrogen-fertiliser-restriction",
+      "scheme": "jrc",
+      "class_id": "jrc:F1X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "mv-2023-fp532-erosionsschutzflaechen-2023"
+      ],
+      "requirement_id": "req-mvbw-erosion2023-input-prohibitions",
+      "fact_id": "fac-mvbw-erosion2023-nitrogen-fertiliser-ban",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-mvbw-erosion2023-input-prohibitions-p6"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "measure",
+        "evidence_kind": "verified_synonym",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "JRC F1X umfasst Beschränkungen oder Verbote von Düngemitteln. Hier ist ausschließlich der Einsatz stickstoffhaltiger Düngemittel verboten. F11X als Verbot aller Düngemittel oder F124 als Nullgrenze des gesamten N-Inputs wären weiter als die Quelle; erlaubte Weidenutzung bleibt erhalten."
+      },
+      "rationale": "JRC F1X umfasst Beschränkungen oder Verbote von Düngemitteln. Hier ist ausschließlich der Einsatz stickstoffhaltiger Düngemittel verboten. F11X als Verbot aller Düngemittel oder F124 als Nullgrenze des gesamten N-Inputs wären weiter als die Quelle; erlaubte Weidenutzung bleibt erhalten."
+    },
+    {
+      "id": "cla-mvbw-erosion2023-area-phosphorus-fertiliser-ban",
+      "scheme": "jrc",
+      "class_id": "jrc:F114",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "mv-2023-fp532-erosionsschutzflaechen-2023"
+      ],
+      "requirement_id": "req-mvbw-erosion2023-input-prohibitions",
+      "fact_id": "fac-mvbw-erosion2023-phosphorus-fertiliser-ban",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-mvbw-erosion2023-input-prohibitions-p6"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "measure",
+        "evidence_kind": "verified_synonym",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "JRC F114 bezeichnet ausdrücklich das Verbot phosphorhaltiger Düngemittel. 6.2.6 verbietet deren Anwendung auf Erosionsschutzflächen. Der Aussageumfang bleibt P-haltige Düngemittel; keine Erweiterung auf alle Nährstoffe oder automatische Untersagung der nach 6.2.7 erlaubten Weidenutzung."
+      },
+      "rationale": "JRC F114 bezeichnet ausdrücklich das Verbot phosphorhaltiger Düngemittel. 6.2.6 verbietet deren Anwendung auf Erosionsschutzflächen. Der Aussageumfang bleibt P-haltige Düngemittel; keine Erweiterung auf alle Nährstoffe oder automatische Untersagung der nach 6.2.7 erlaubten Weidenutzung."
+    },
+    {
+      "id": "cla-mvbw-erosion2023-strip-till-low-tillage",
+      "scheme": "jrc",
+      "class_id": "jrc:S11",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "mv-2023-fp533-strip-till-2023"
+      ],
+      "requirement_id": "req-mvbw-erosion2023-strip-till-method",
+      "fact_id": "fac-mvbw-erosion2023-strip-till-sowing",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-mvbw-erosion2023-strip-till-sowing-p7"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "variant",
+        "evidence_kind": "verified_synonym",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "JRC S11 umfasst Bodenmanagement mit geringer Bodenstörung. 6.3.1 verlangt einmalig bearbeitete und gelockerte Streifen und verbietet flächige Bearbeitung. Die Streifenbearbeitung ist begrenzte Bodenbearbeitung, daher S11 und keine Direktsaatklasse S12."
+      },
+      "rationale": "JRC S11 umfasst Bodenmanagement mit geringer Bodenstörung. 6.3.1 verlangt einmalig bearbeitete und gelockerte Streifen und verbietet flächige Bearbeitung. Die Streifenbearbeitung ist begrenzte Bodenbearbeitung, daher S11 und keine Direktsaatklasse S12."
+    },
+    {
+      "id": "cla-mvbw-erosion2023-direct-sowing-no-tillage",
+      "scheme": "jrc",
+      "class_id": "jrc:S12",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "mv-2023-fp533-direktsaat-2023"
+      ],
+      "requirement_id": "req-mvbw-erosion2023-direct-sowing-method",
+      "fact_id": "fac-mvbw-erosion2023-direct-sowing",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-mvbw-erosion2023-direct-sowing-method-p7"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "variant",
+        "evidence_kind": "verified_synonym",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "JRC S12 verlangt Aussaat in seit voriger Ernte nicht bearbeiteten Boden. 6.3.2 fordert direkte Aussaat ohne vorherige Bodenbearbeitung; 6.3.4 erhält Pflanzenreste als Mulch. Diese Zuordnung gilt ausschließlich für die Direktsaatvariante und macht den erlaubten Herbizideinsatz nicht zur Pflicht."
+      },
+      "rationale": "JRC S12 verlangt Aussaat in seit voriger Ernte nicht bearbeiteten Boden. 6.3.2 fordert direkte Aussaat ohne vorherige Bodenbearbeitung; 6.3.4 erhält Pflanzenreste als Mulch. Diese Zuordnung gilt ausschließlich für die Direktsaatvariante und macht den erlaubten Herbizideinsatz nicht zur Pflicht."
+    },
+    {
+      "id": "cla-mvbw-erosion2023-procedure-residue-cover",
+      "scheme": "jrc",
+      "class_id": "jrc:S22",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "mv-2023-fp533-strip-till-2023",
+        "mv-2023-fp533-direktsaat-2023"
+      ],
+      "requirement_id": "req-mvbw-erosion2023-residue-retention",
+      "fact_id": "fac-mvbw-erosion2023-retain-residues",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-mvbw-erosion2023-retain-residues-p7"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "measure",
+        "evidence_kind": "verified_synonym",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "JRC S22 erfasst das Belassen von Hauptkulturresten zur Bodenbedeckung bis zur Vorbereitung der Folgekultur. 6.3.4 verlangt Verbleib der Vor- und Zwischenkulturreste als Mulch und verbietet ihre Ernte/Abfuhr. Die Verpflichtung gilt für beide Verfahren; keine Pflicht zum Import von Mulchmaterial."
+      },
+      "rationale": "JRC S22 erfasst das Belassen von Hauptkulturresten zur Bodenbedeckung bis zur Vorbereitung der Folgekultur. 6.3.4 verlangt Verbleib der Vor- und Zwischenkulturreste als Mulch und verbietet ihre Ernte/Abfuhr. Die Verpflichtung gilt für beide Verfahren; keine Pflicht zum Import von Mulchmaterial."
+    },
+    {
+      "id": "cla-mvbw-conversion2023-conversion",
+      "scheme": "jrc",
+      "class_id": "jrc:G27",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "mv-2023-fp530-acker-dauergruenland-2023"
+      ],
+      "requirement_id": "req-mvbw-conversion2023-2",
+      "fact_id": "fact-mvbw-conversion2023-permanent-conversion",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-mvbw-conversion2023-fact-permanent-conversion-p3"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "JRC-Primärdefinition G27, physische PDF-Seite 48: Umwandlung von Ackerland in Grünland. Nr. 2 verlangt ausdrücklich die dauerhafte Umwandlung. Keine Verwechslung mit Grünlandnachsaat G24 oder bloßem Umbruchverbot G25."
+      },
+      "rationale": "JRC-Primärdefinition G27, physische PDF-Seite 48: Umwandlung von Ackerland in Grünland. Nr. 2 verlangt ausdrücklich die dauerhafte Umwandlung. Keine Verwechslung mit Grünlandnachsaat G24 oder bloßem Umbruchverbot G25."
+    },
+    {
+      "id": "cla-mvbw-conversion2023-permanent-preservation",
+      "scheme": "jrc",
+      "class_id": "jrc:G26",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "mv-2023-fp530-acker-dauergruenland-2023"
+      ],
+      "requirement_id": "req-mvbw-conversion2023-6-8-1",
+      "fact_id": "fact-mvbw-conversion2023-permanent-preservation",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-mvbw-conversion2023-fact-permanent-preservation-p6"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "plot",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "JRC G26, physische PDF-Seite 48: Grünland nicht in andere Nutzungen umwandeln. Der ausdrücklich dauerhafte Erhalt in Nr. 6.8.1 erfüllt dies auch über das Zahlungsende hinaus; daraus folgt kein gesondertes generelles Bodenbearbeitungsverbot G25."
+      },
+      "rationale": "JRC G26, physische PDF-Seite 48: Grünland nicht in andere Nutzungen umwandeln. Der ausdrücklich dauerhafte Erhalt in Nr. 6.8.1 erfüllt dies auch über das Zahlungsende hinaus; daraus folgt kein gesondertes generelles Bodenbearbeitungsverbot G25."
+    },
+    {
+      "id": "cla-mvbw-conversion2023-pesticide-ban",
+      "scheme": "jrc",
+      "class_id": "jrc:P21X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "mv-2023-fp530-acker-dauergruenland-2023"
+      ],
+      "requirement_id": "req-mvbw-conversion2023-6-4",
+      "fact_id": "fact-mvbw-conversion2023-pesticide-ban",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-mvbw-conversion2023-fact-pesticide-ban-p5"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "JRC P21X, physische PDF-Seiten 18–19: Verbot auf der gesamten Verpflichtungsfläche über die gesamte Verpflichtungsdauer. Nr. 6.4 erfüllt diese Reichweite. Keine bloße zeitliche Beschränkung P23 und kein Gewässerrandstreifenfall."
+      },
+      "rationale": "JRC P21X, physische PDF-Seiten 18–19: Verbot auf der gesamten Verpflichtungsfläche über die gesamte Verpflichtungsdauer. Nr. 6.4 erfüllt diese Reichweite. Keine bloße zeitliche Beschränkung P23 und kein Gewässerrandstreifenfall."
+    },
+    {
+      "id": "cla-mvbw-conversion2023-source-arable",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:ARAB",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "mv-2023-fp530-acker-dauergruenland-2023"
+      ],
+      "requirement_id": "req-mvbw-conversion2023-4-1",
+      "fact_id": "fact-mvbw-conversion2023-arable-at-application",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-mvbw-conversion2023-fact-arable-at-application-p3"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-mvbw-conversion2023-eligibility-necessary",
+          "branch": "body",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "context": {
+        "role": "eligible_land_use",
+        "meaning": "condition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "condition",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "CAPRI-Primärsnapshot Annex Code lists, Tabelle 1: ARAB = Arable land. Hier ausschließlich die Ausgangsnutzung im Feldblockkataster bei Antragstellung; keine gleichzeitige Behauptung des Zielstatus."
+      },
+      "rationale": "CAPRI-Primärsnapshot Annex Code lists, Tabelle 1: ARAB = Arable land. Hier ausschließlich die Ausgangsnutzung im Feldblockkataster bei Antragstellung; keine gleichzeitige Behauptung des Zielstatus."
+    },
+    {
+      "id": "cla-mvbw-conversion2023-target-grassland",
+      "scheme": "capri",
+      "class_id": "capri:regio_row:GRAS",
+      "relation": "category_assignment",
+      "measure_ids": [
+        "mv-2023-fp530-acker-dauergruenland-2023"
+      ],
+      "requirement_id": "req-mvbw-conversion2023-2",
+      "fact_id": "fact-mvbw-conversion2023-permanent-conversion",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "a-mvbw-conversion2023-fact-permanent-conversion-p3"
+      ],
+      "rule_context": [],
+      "context": {
+        "role": "funding_object",
+        "meaning": "obligation",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "review": {
+          "source": "pdf_text",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        },
+        "qualification": "CAPRI-Primärsnapshot Annex Code lists, Tabelle 1: GRAS = Permanent grassland. Hier Zielnutzung der dauerhaften Umwandlung. Die gleichnamigen Futter-/Aktivitätscodes in Tabellen 3–5 bezeichnen andere Konzepte und werden nicht verwendet."
+      },
+      "rationale": "CAPRI-Primärsnapshot Annex Code lists, Tabelle 1: GRAS = Permanent grassland. Hier Zielnutzung der dauerhaften Umwandlung. Die gleichnamigen Futter-/Aktivitätscodes in Tabellen 3–5 bezeichnen andere Konzepte und werden nicht verwendet."
+    },
+    {
+      "id": "cla-mvbw-moor2023-water-drainage-restrictions",
+      "scheme": "jrc",
+      "class_id": "jrc:W172",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "mv-2023-fp531-moorschonende-stauhaltung-2023",
+        "mv-2023-fp535-paludikulturen-2023"
+      ],
+      "requirement_id": "req-mvbw-moor2023-annual-height-setting",
+      "fact_id": "fac-mvbw-moor2023-annual-height-setting",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-mvbw-moor2023-annual-height-setting-s1-p7",
+        "ann-mvbw-moor2023-active-drawdown-s1-p7",
+        "ann-mvbw-moor2023-paludi-water-cross-reference-s1-p8"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-mvbw-moor2023-height-setting-active-exception",
+          "branch": "body",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "rationale": "JRC W172 bezeichnet Entwässerungsbeschränkungen, ausdrücklich auch steuerbare Entwässerungssysteme und Wehre. 6.2.1 schreibt eine individuelle ganzjährige technische Stauhöhenstellung vor; 6.2.5 begrenzt aktive Absenkungen, 6.3.1 überträgt diese Regeln auf Paludi.",
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "plot",
+        "evidence_kind": "justified_inference",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "qualification": "Bedingte Ernte-/Unterhaltungsabsenkungen bleiben im unless-AST erhalten. Kein vollständiges Entwässerungsverbot W171 und keine Pflicht zur Entwässerungsunterhaltung W173.",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      }
+    },
+    {
+      "id": "cla-mvbw-moor2023-peatland-conservation",
+      "scheme": "jrc",
+      "class_id": "jrc:L512",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "mv-2023-fp531-moorschonende-stauhaltung-2023",
+        "mv-2023-fp535-paludikulturen-2023"
+      ],
+      "requirement_id": "req-mvbw-moor2023-annual-height-setting",
+      "fact_id": "fac-mvbw-moor2023-annual-height-setting",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-mvbw-moor2023-annual-height-setting-s1-p7",
+        "ann-mvbw-moor2023-purpose-s1-p2",
+        "ann-mvbw-moor2023-eligible-layer-s1-p4",
+        "ann-mvbw-moor2023-eligible-layer-s2-p4",
+        "ann-mvbw-moor2023-paludi-water-cross-reference-s1-p8"
+      ],
+      "rule_context": [
+        {
+          "rule_id": "rule-mvbw-moor2023-height-setting-active-exception",
+          "branch": "body",
+          "negated": false,
+          "alternative": false
+        }
+      ],
+      "rationale": "JRC L512 verlangt speziell auf Torfböden gerichtete Erhaltung. Der Förderzweck 1.1 benennt Moor-/Anmoorböden und Torferhaltung; die technische Stauhöhenpflicht setzt die dafür geförderte Wasserhaltung um. W172 erlaubt für speziell adressierte Torfböden ausdrücklich die ergänzende Torfbodenklasse.",
+      "context": {
+        "role": "conservation_target",
+        "meaning": "obligation",
+        "scope": "plot",
+        "evidence_kind": "linked_context",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "qualification": "Qualifizierte Verknüpfung von operativer Wasserhaltung und ausdrücklich moorspezifischem Förderzweck. Keine eigenständige Wiederherstellungspflicht nach L522 aus bloßer Zwecknennung abgeleitet.",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      }
+    },
+    {
+      "id": "cla-mvbw-moor2023-paludiculture",
+      "scheme": "jrc",
+      "class_id": "jrc:L53",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "mv-2023-fp535-paludikulturen-2023"
+      ],
+      "requirement_id": "req-mvbw-moor2023-paludi-crops",
+      "fact_id": "fac-mvbw-moor2023-paludi-cultivation",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-mvbw-moor2023-paludi-crops-s1-p8",
+        "ann-mvbw-moor2023-eligible-layer-s1-p4",
+        "ann-mvbw-moor2023-paludi-water-depth-s2-p4",
+        "ann-mvbw-moor2023-natural-drawdown-s1-p7",
+        "ann-mvbw-moor2023-active-drawdown-s1-p7",
+        "ann-mvbw-moor2023-paludi-biomass-documentation-s1-p8"
+      ],
+      "rule_context": [],
+      "rationale": "JRC L53 umfasst produktive Nutzung nasser oder wiedervernässter Flächen, insbesondere Torfböden, einschließlich Schilfnutzung. 6.3.2 verlangt tatsächlichen Paludikulturanbau des benannten Artenspektrums; 6.3.3 verlangt Nutzungs-/Biomassedokumentation.",
+      "context": {
+        "role": "management",
+        "meaning": "obligation",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "qualification": "Nur FP535. Die Stauhaltungsmaßnahme FP531 erhält L53 nicht allein wegen Wasserstand, Kombinationserlaubnis oder des gemeinsamen Dokumenttitels.",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      }
+    },
+    {
+      "id": "cla-mvbw-moor2023-pesticide-ban",
+      "scheme": "jrc",
+      "class_id": "jrc:P21X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "mv-2023-fp531-moorschonende-stauhaltung-2023",
+        "mv-2023-fp535-paludikulturen-2023"
+      ],
+      "requirement_id": "req-mvbw-moor2023-input-ban",
+      "fact_id": "fac-mvbw-moor2023-pesticide-ban",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-mvbw-moor2023-input-ban-s1-p8",
+        "ann-mvbw-moor2023-input-ban-alt1-p9"
+      ],
+      "rule_context": [],
+      "rationale": "JRC P21X erfasst das vollständige Pflanzenschutzmittelverbot auf der Verpflichtungsfläche über die ganze Verpflichtung. 6.2.9 und 6.3.5 verbieten sämtliche Pflanzenschutzmittel ohne räumliche Teilflächen- oder zeitliche Beschränkung.",
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "exact",
+        "applicability": "applicable",
+        "position": "fact",
+        "qualification": "Prohibition bleibt Prohibition. Keine zusätzliche Behauptung ökologischer Wirtschaftsweise oder biologischer Schädlingsbekämpfung.",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      }
+    },
+    {
+      "id": "cla-mvbw-moor2023-fertiliser-ban",
+      "scheme": "jrc",
+      "class_id": "jrc:F11X",
+      "relation": "practice_reference",
+      "measure_ids": [
+        "mv-2023-fp531-moorschonende-stauhaltung-2023",
+        "mv-2023-fp535-paludikulturen-2023"
+      ],
+      "requirement_id": "req-mvbw-moor2023-input-ban",
+      "fact_id": "fac-mvbw-moor2023-fertiliser-ban",
+      "facet_fact_ids": [],
+      "status": "proposed",
+      "source_refs": [
+        "ann-mvbw-moor2023-input-ban-s1-p8",
+        "ann-mvbw-moor2023-input-ban-alt1-p9",
+        "ann-mvbw-moor2023-use-timing-s1-p8",
+        "ann-mvbw-moor2023-use-timing-alt1-p8"
+      ],
+      "rule_context": [],
+      "rationale": "JRC F11X betrifft vollständige Düngemittelverbote auf der ganzen Verpflichtungsfläche und für die ganze Verpflichtung. 6.2.9/6.3.5 verbieten sämtliche Düngemittelanwendungen; keine nur zeitliche oder räumliche Begrenzung ist genannt.",
+      "context": {
+        "role": "management",
+        "meaning": "prohibition",
+        "scope": "plot",
+        "evidence_kind": "explicit_mention",
+        "mapping_status": "qualified",
+        "applicability": "applicable",
+        "position": "fact",
+        "qualification": "Qualifiziert als ausdrückliches Anwendungsverbot sämtlicher Düngemittel. Keine daraus abgeleitete Viehbesatz-, Beweidungs- oder Ausscheidungsregel. Der JRC-Sonderfall ausdrücklich erlaubter Beweidung wurde geprüft; die zeitlich unbeschränkte Nutzung in dieser Quelle enthält keine eigenständige ausdrückliche Beweidungserlaubnis.",
+        "review": {
+          "source": "pdf_text_and_layout",
+          "taxonomy": "machine_reviewed",
+          "human": "not_reviewed"
+        }
+      }
     }
   ],
   "reviewed_fact_bundles": [
