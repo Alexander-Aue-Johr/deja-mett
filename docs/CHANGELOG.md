@@ -2,12 +2,24 @@
 
 Diese Datei wird aus Git erzeugt. Jeder Eintrag entspricht genau einem Commit; Betreff, Beschreibung und direkte Tags werden unverändert übernommen.
 
-Stand: `e920551d954c2744358827166f78b85617fef1a9` · 127 Commits · 169 direkte Tags.
+Stand: `7fda947631f6c2cb8eaea63a227f4f2fa5057049` · 129 Commits · 170 direkte Tags.
 
 App-Tags versionieren Funktionen; `data/<land>/…` versioniert die jeweilige Datenreihe. Die Nummern beschreiben Bearbeitungsstände, keine Vollständigkeit. Commits ohne Tag gehören ebenfalls zur Historie.
 
 Aktualisieren: `python -B -m tools.update_changelog`
 Prüfen: `python -B -m tools.update_changelog --check`
+
+## 129. feat(data-mv): add soil and water measures from 2023
+
+`7fda947` · 2026-12-14T14:56:58+01:00
+
+Tags: `data/mv/0.3.0`
+
+## 128. docs(changelog): record HALM 2020 review corrections
+
+`b49a810` · 2026-12-14T13:24:38+01:00
+
+Tags: kein direkter Tag
 
 ## 127. fix(data-he): qualify HALM 2020 evidence and classifications
 
