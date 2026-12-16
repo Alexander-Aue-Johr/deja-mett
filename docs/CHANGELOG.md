@@ -2,12 +2,24 @@
 
 Diese Datei wird aus Git erzeugt. Jeder Eintrag entspricht genau einem Commit; Betreff, Beschreibung und direkte Tags werden unverändert übernommen.
 
-Stand: `7fda947631f6c2cb8eaea63a227f4f2fa5057049` · 129 Commits · 170 direkte Tags.
+Stand: `452df099d158b37f36878b87cfc020120ae34edf` · 131 Commits · 171 direkte Tags.
 
 App-Tags versionieren Funktionen; `data/<land>/…` versioniert die jeweilige Datenreihe. Die Nummern beschreiben Bearbeitungsstände, keine Vollständigkeit. Commits ohne Tag gehören ebenfalls zur Historie.
 
 Aktualisieren: `python -B -m tools.update_changelog`
 Prüfen: `python -B -m tools.update_changelog --check`
+
+## 131. fix(data-mv): clarify soil and water conditions
+
+`452df09` · 2026-12-16T10:56:47+01:00
+
+Tags: `data/mv/0.3.1`
+
+## 130. docs(changelog): record MV soil and water release
+
+`d8129d5` · 2026-12-14T14:57:16+01:00
+
+Tags: kein direkter Tag
 
 ## 129. feat(data-mv): add soil and water measures from 2023
 
